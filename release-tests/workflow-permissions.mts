@@ -58,8 +58,8 @@ function readJobs(lines: readonly string[], from: number): Job[] {
 
 function readWorkflow(file: string, text: string): Workflow {
   const lines = text.split('\n');
-  const top = lines.findIndex(line => line.startsWith('permissions:'));
-  const jobs = lines.findIndex(line => line.startsWith('jobs:'));
+  const top = lines.findIndex((line) => line.startsWith('permissions:'));
+  const jobs = lines.findIndex((line) => line.startsWith('jobs:'));
   return {
     file,
     permissions: top < 0 ? undefined : readPermissions(lines, top, ' {2}'),
@@ -75,9 +75,9 @@ function gaps(granted: Permissions, asked: Permissions): string[] {
 
 /** The lines of `missingPermissions` for one calling job, named by `caller`, that grants `granted`. */
 function callGaps(caller: string, granted: Permissions, called: Workflow): string[] {
-  return called.jobs.flatMap(calledJob =>
+  return called.jobs.flatMap((calledJob) =>
     gaps(granted, calledJob.permissions ?? called.permissions ?? {}).map(
-      gap => `${caller}, does not grant ${gap}, which ${called.file}, job ${calledJob.name}, asks for`,
+      (gap) => `${caller}, does not grant ${gap}, which ${called.file}, job ${calledJob.name}, asks for`,
     ),
   );
 }
@@ -86,7 +86,7 @@ function callGaps(caller: string, granted: Permissions, called: Workflow): strin
 export function missingPermissions(texts: Readonly<Record<string, string>>): string[] {
   const workflows = new Map(Object.entries(texts).map(([file, text]) => [file, readWorkflow(file, text)]));
   return [...workflows].flatMap(([file, workflow]) =>
-    workflow.jobs.flatMap(job => {
+    workflow.jobs.flatMap((job) => {
       const called = workflows.get(job.calls ?? '');
       return called === undefined ? [] : callGaps(`${file}, job ${job.name}`, job.permissions ?? workflow.permissions ?? {}, called);
     }),

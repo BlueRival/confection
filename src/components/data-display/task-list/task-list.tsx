@@ -12,8 +12,12 @@ const TONE: Record<string, string> = { 'Not started': 'neutral', 'In progress': 
 
 /** What the submit part says: what is left to do, or that everything is done. */
 function submitText(host: HTMLElement, total: number, remaining: number): string {
-  if (total === 1) return textOf(host, remaining ? 'completeTheTask' : 'taskComplete');
-  return remaining ? `${textOf(host, 'completeAllTasks', { count: total })} ${textOf(host, 'tasksRemain', { count: remaining })}` : textOf(host, 'allTasksComplete', { count: total });
+  if (total === 1) {
+    return textOf(host, remaining ? 'completeTheTask' : 'taskComplete');
+  }
+  return remaining
+    ? `${textOf(host, 'completeAllTasks', { count: total })} ${textOf(host, 'tasksRemain', { count: remaining })}`
+    : textOf(host, 'allTasksComplete', { count: total });
 }
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -51,8 +55,12 @@ const DEFAULTS = {
 @Component({
   tag: 'cf-task-list',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'task-list.css', '../../status/status-pill/status-pill.css',
-    '../../text-styles/section-heading/section-heading.css', 'task-list.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'task-list.css',
+    '../../status/status-pill/status-pill.css',
+    '../../text-styles/section-heading/section-heading.css',
+    'task-list.host.css',
   ],
   shadow: true,
 })
@@ -84,7 +92,9 @@ export class CfTaskList {
 
   // The stored status, except that a task that has not started and has tasks to wait for is Cannot start yet.
   private statusOf(task: TaskItem): string {
-    if (task.status !== 'Not started' || !task.needs?.length) return task.status;
+    if (task.status !== 'Not started' || !task.needs?.length) {
+      return task.status;
+    }
     const tasks = this.allTasks();
     return task.needs.every((id) => tasks.find((t) => t.id === id)?.status === 'Completed') ? 'Not started' : 'Cannot start yet';
   }
@@ -112,13 +122,33 @@ export class CfTaskList {
       <li part="task" class="cf-task-list__task">
         <div class="cf-task-list__body">
           <span part="name" class={{ 'cf-task-list__name': true, 'cf-task-list__name--blocked': blocked }}>
-            {blocked ? task.name : <a part="link" class="cf-task-list__link" href={`#${task.id}`} data-task={task.id} onClick={(event: Event) => this.open(event, task.id)}>{task.name}</a>}
+            {blocked ? (
+              task.name
+            ) : (
+              <a
+                part="link"
+                class="cf-task-list__link"
+                href={`#${task.id}`}
+                data-task={task.id}
+                onClick={(event: Event) => this.open(event, task.id)}
+              >
+                {task.name}
+              </a>
+            )}
           </span>
-          <p part="hint" class="cf-task-list__hint">{blocked ? task.needsText : task.hint}</p>
+          <p part="hint" class="cf-task-list__hint">
+            {blocked ? task.needsText : task.hint}
+          </p>
         </div>
-        {blocked
-          ? <span part="status" class="cf-task-list__status">{stateWord(this.host, status)}</span>
-          : <span part="status" class="cf-task-list__status"><span class={pill}>{stateWord(this.host, status)}</span></span>}
+        {blocked ? (
+          <span part="status" class="cf-task-list__status">
+            {stateWord(this.host, status)}
+          </span>
+        ) : (
+          <span part="status" class="cf-task-list__status">
+            <span class={pill}>{stateWord(this.host, status)}</span>
+          </span>
+        )}
       </li>
     );
   }
@@ -128,7 +158,10 @@ export class CfTaskList {
     return (
       <section part="section" class="cf-task-list__section" aria-labelledby={`section-${index}`}>
         <Heading part="heading" class="cf-task-list__heading" id={`section-${index}`}>
-          <span part="number" class="cf-task-list__number" aria-hidden="true">{index + 1}</span>{section.heading}
+          <span part="number" class="cf-task-list__number" aria-hidden="true">
+            {index + 1}
+          </span>
+          {section.heading}
         </Heading>
         <ul part="items" class="cf-task-list__items">
           {(section.tasks ?? []).map((task) => this.renderRow(task))}
@@ -141,9 +174,17 @@ export class CfTaskList {
     const Heading = headingTag(this.headingLevel, 2);
     return (
       <section part="submit" class="cf-task-list__submit" aria-labelledby={this.submitHeading ? 'submit' : undefined}>
-        {this.submitHeading ? <Heading part="submit-heading" class="cf-section-heading" id="submit">{this.submitHeading}</Heading> : null}
-        <p part="submit-text" class="cf-task-list__submit-text">{submitText(this.host, total, remaining)}</p>
-        <cf-button part="submit-button" disabled={remaining > 0} onClick={this.handleSubmit}>{this.submitLabel}</cf-button>
+        {this.submitHeading ? (
+          <Heading part="submit-heading" class="cf-section-heading" id="submit">
+            {this.submitHeading}
+          </Heading>
+        ) : null}
+        <p part="submit-text" class="cf-task-list__submit-text">
+          {submitText(this.host, total, remaining)}
+        </p>
+        <cf-button part="submit-button" disabled={remaining > 0} onClick={this.handleSubmit}>
+          {this.submitLabel}
+        </cf-button>
       </section>
     );
   }
@@ -153,7 +194,9 @@ export class CfTaskList {
     const done = tasks.filter((task) => task.status === 'Completed').length;
     return (
       <div part="base" class="cf-task-list">
-        <p part="progress" class="cf-task-list__progress" role="status">{textOf(this.host, 'tasksCompleted', { done, count: tasks.length })}</p>
+        <p part="progress" class="cf-task-list__progress" role="status">
+          {textOf(this.host, 'tasksCompleted', { done, count: tasks.length })}
+        </p>
         {this.sections.map((section, index) => this.renderSection(section, index))}
         {this.submitLabel ? this.renderSubmit(tasks.length, tasks.length - done) : null}
       </div>

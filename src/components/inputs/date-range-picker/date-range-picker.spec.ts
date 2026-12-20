@@ -1,22 +1,28 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './date-range-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, click, enter, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './date-range-picker.samples.ts';
 
 interface RangeHost extends HTMLElement {
-  start: string; end: string; open: boolean;
-  show(which?: 'start' | 'end'): Promise<void>; close(options?: { restoreFocus?: boolean }): Promise<void>;
+  start: string;
+  end: string;
+  open: boolean;
+  show(which?: 'start' | 'end'): Promise<void>;
+  close(options?: { restoreFocus?: boolean }): Promise<void>;
   formResetCallback(): void;
-  validate(options?: { focus?: boolean }): Promise<boolean>; getProblems(): Promise<{ start: string; end: string }>;
+  validate(options?: { focus?: boolean }): Promise<boolean>;
+  getProblems(): Promise<{ start: string; end: string }>;
 }
 
 // A range picker with a fixed today, and the parts of it that a person uses.
-async function range(settings: Record<string, unknown> = {}): Promise<{ host: RangeHost; start: HTMLInputElement; end: HTMLInputElement }> {
+async function range(settings: Record<string, SettingValue> = {}): Promise<{ host: RangeHost; start: HTMLInputElement; end: HTMLInputElement }> {
   const host = await mountElement<RangeHost>('cf-date-range-picker', { label: 'Stay', today: '2026-10-14', ...settings });
   return { host, start: inside<HTMLInputElement>(host, '#start'), end: inside<HTMLInputElement>(host, '#end') };
 }
@@ -39,7 +45,10 @@ describe('date-range-picker', () => {
     await enter(start, '10/20/2026');
     await enter(end, '10/25/2026');
     expect([host.start, host.end, start.value, end.value, inputs.length]).toEqual(['2026-10-20', '2026-10-25', '10/20/2026', '10/25/2026', 2]);
-    expect([...(internalsOf(host).value as FormData).entries()]).toEqual([['stay-start', '2026-10-20'], ['stay-end', '2026-10-25']]);
+    expect([...(internalsOf(host).value as FormData).entries()]).toEqual([
+      ['stay-start', '2026-10-20'],
+      ['stay-end', '2026-10-25'],
+    ]);
     const named = await range({ startName: 'from', endName: 'to', start: '2026-11-02', end: '2026-11-20' });
     expect([...(internalsOf(named.host).value as FormData).keys()]).toEqual(['from', 'to']);
   });
@@ -76,7 +85,10 @@ describe('date-range-picker', () => {
     expect(await host.getProblems()).toEqual({ start: '', end: '' });
     expect(await host.validate({ focus: false })).toBe(false);
     await rendered();
-    expect(await host.getProblems()).toEqual({ start: 'Enter a start date in the format MM/DD/YYYY, for example 07/01/2026', end: 'Enter an end date in the format MM/DD/YYYY, for example 07/01/2026' });
+    expect(await host.getProblems()).toEqual({
+      start: 'Enter a start date in the format MM/DD/YYYY, for example 07/01/2026',
+      end: 'Enter an end date in the format MM/DD/YYYY, for example 07/01/2026',
+    });
     expect(errorsOf(host)).toHaveLength(2);
     await host.validate();
     await rendered();
@@ -96,7 +108,11 @@ describe('date-range-picker', () => {
     expect(host.open).toBe(false);
     await press(end, 'ArrowDown', { altKey: true });
     await rendered();
-    expect([host.open, endButton.getAttribute('aria-expanded'), inside(host, 'cf-calendar').shadowRoot?.activeElement]).toEqual([true, 'true', day(host, '2026-10-20')]);
+    expect([host.open, endButton.getAttribute('aria-expanded'), inside(host, 'cf-calendar').shadowRoot?.activeElement]).toEqual([
+      true,
+      'true',
+      day(host, '2026-10-20'),
+    ]);
     await press(inside(host, 'cf-calendar'), 'Escape');
     expect([host.open, host.shadowRoot?.activeElement]).toEqual([false, endButton]);
   });
@@ -110,8 +126,21 @@ describe('date-range-picker', () => {
     expect([host.start, host.end, start.value, host.open, inputs.length, changes.length]).toEqual(['2026-10-20', '', '10/20/2026', true, 1, 0]);
     expect(status(host)).toBe('Start date October 20, 2026. Choose an end date.');
     await choose(host, '2026-10-24');
-    expect([host.start, host.end, end.value, host.open, inputs.length, changes.length]).toEqual(['2026-10-20', '2026-10-24', '10/24/2026', false, 2, 1]);
+    expect([host.start, host.end, end.value, host.open, inputs.length, changes.length]).toEqual([
+      '2026-10-20',
+      '2026-10-24',
+      '10/24/2026',
+      false,
+      2,
+      1,
+    ]);
     expect(internalsOf(host).value).toBeNull();
+  });
+
+  it('keeps its dates when it is told to close while it is already closed', async () => {
+    const { host } = await range({ start: '2026-10-05', end: '2026-10-08' });
+    await host.close();
+    expect([host.open, host.start, host.end]).toEqual([false, '2026-10-05', '2026-10-08']);
   });
 
   it('puts the dates back when it closes before an end date is chosen, and does not open when it is disabled', async () => {
@@ -128,7 +157,9 @@ describe('date-range-picker', () => {
   });
 
   it('submits the form when Enter is pressed in a field, and a form reset puts back the dates it started with', async () => {
-    const form = await mount<HTMLFormElement>('<form><cf-date-range-picker label="Stay" start="2026-10-20" end="2026-10-25"></cf-date-range-picker></form>');
+    const form = await mount<HTMLFormElement>(
+      '<form><cf-date-range-picker label="Stay" start="2026-10-20" end="2026-10-25"></cf-date-range-picker></form>',
+    );
     const host = inside(form, 'cf-date-range-picker') as RangeHost;
     await rendered();
     const submit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
@@ -160,7 +191,16 @@ describe('date-range-picker', () => {
     const { host, start, end } = await range({ name: 'stay', start: '2026-11-02', end: '2026-11-20' });
     await restoreForm(host, saved.host);
     const sent = [...(internalsOf(host).value as FormData).entries()];
-    expect([host.start, host.end, start.value, end.value, sent]).toEqual(['2026-10-20', '2026-10-25', '10/20/2026', '10/25/2026', [['stay-start', '2026-10-20'], ['stay-end', '2026-10-25']]]);
+    expect([host.start, host.end, start.value, end.value, sent]).toEqual([
+      '2026-10-20',
+      '2026-10-25',
+      '10/20/2026',
+      '10/25/2026',
+      [
+        ['stay-start', '2026-10-20'],
+        ['stay-end', '2026-10-25'],
+      ],
+    ]);
     await restoreForm(host, '2026-11-02');
     expect([host.start, host.end]).toEqual(['2026-10-20', '2026-10-25']);
   });
@@ -191,8 +231,12 @@ describe('date-range-picker', () => {
     const { host } = await range({ start: '2026-10-20', end: '2026-10-25' });
     const buttons = allInside(host, '.cf-date-picker__button');
     expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual(['Choose start date, October 20, 2026', 'Choose end date, October 25, 2026']);
-    await click(buttons[1]!);
-    expect([host.open, buttons[1]!.getAttribute('aria-expanded'), buttons[0]!.getAttribute('aria-expanded')]).toEqual([true, 'true', 'true']);
+    await click(present(buttons[1]));
+    expect([host.open, present(buttons[1]).getAttribute('aria-expanded'), present(buttons[0]).getAttribute('aria-expanded')]).toEqual([
+      true,
+      'true',
+      'true',
+    ]);
   });
 
   it('closes with the Close button, which puts the focus back on the calendar button and changes nothing', async () => {

@@ -40,7 +40,9 @@ const ownRuntime = (source: string): string => source.replace(RUNTIME_PACKAGE, "
 function writeRegister(output: string): void {
   const entry = path.join(output, 'index.d.ts');
   const names = defineNames(fs.readFileSync(entry, 'utf8'));
-  if (names.length === 0) throw new Error(`The built library in ${output} exports no component`);
+  if (names.length === 0) {
+    throw new Error(`The built library in ${output} exports no component`);
+  }
   fs.writeFileSync(path.join(output, 'define-all.js'), defineAllModule(names));
   fs.writeFileSync(path.join(output, 'define-all.d.ts'), DEFINE_ALL_TYPES);
   rewrite(entry, (text) => (text.includes(TAG_TYPES) ? text : text + TAG_TYPES));
@@ -51,7 +53,9 @@ function writeTypes(root: string, output: string): void {
   // The Angular wrappers: every output is named after its event.
   rewrite(path.join(root, '.build', 'wrappers', 'angular', 'components.ts'), namedOutputs);
   // The types file of each tag: the settings of the tag come before the HTML properties of the same name.
-  for (const file of fs.readdirSync(output).filter((name) => /^[a-z]+-.*\.d\.ts$/.test(name))) rewrite(path.join(output, file), elementInterface);
+  for (const file of fs.readdirSync(output).filter((name) => /^[a-z]+-.*\.d\.ts$/.test(name))) {
+    rewrite(path.join(output, file), elementInterface);
+  }
   rewrite(path.join(output, '..', 'types', 'components.d.ts'), globalElementInterfaces);
   // The React wrappers: the element of every tag is typed as an HTML element.
   rewrite(path.join(root, '.build', 'wrappers', 'react', 'components.ts'), htmlElementTypes);
@@ -62,7 +66,9 @@ function writeRuntimes(root: string): void {
   const runtimes = path.join(COMPILED_FOLDER, RUNTIMES_FOLDER);
   for (const framework of fs.readdirSync(runtimes)) {
     const wrappers = path.join(root, '.build', 'wrappers', framework);
-    for (const to of [wrappers, path.join(root, 'dist', framework)]) fs.cpSync(path.join(runtimes, framework), to, { recursive: true });
+    for (const to of [wrappers, path.join(root, 'dist', framework)]) {
+      fs.cpSync(path.join(runtimes, framework), to, { recursive: true });
+    }
     rewrite(path.join(wrappers, 'components.ts'), ownRuntime);
   }
 }
@@ -72,9 +78,21 @@ async function writeEmail(root: string): Promise<void> {
   const choice = path.join(root, '.build', 'source.json');
   const source = fs.existsSync(choice) ? sourceChoiceSchema.parse(JSON.parse(fs.readFileSync(choice, 'utf8'))).srcDir : 'src';
   const email = path.join(root, 'dist', 'email');
-  const { sourceMap } = sourceMapsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', 'source-maps.tsconfig.json'), 'utf8'))).compilerOptions;
+  const { sourceMap } = sourceMapsSchema.parse(
+    JSON.parse(fs.readFileSync(path.join(root, '.build', 'source-maps.tsconfig.json'), 'utf8')),
+  ).compilerOptions;
   const { minify } = minifySchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', 'minify.json'), 'utf8')));
-  await build({ entryPoints: [path.join(root, source, 'email', 'index.ts')], bundle: true, minify, sourcemap: sourceMap, format: 'esm', platform: 'neutral', outfile: path.join(email, 'index.js'), tsconfigRaw: {}, logLevel: 'warning' });
+  await build({
+    entryPoints: [path.join(root, source, 'email', 'index.ts')],
+    bundle: true,
+    minify,
+    sourcemap: sourceMap,
+    format: 'esm',
+    platform: 'neutral',
+    outfile: path.join(email, 'index.js'),
+    tsconfigRaw: {},
+    logLevel: 'warning',
+  });
   fs.copyFileSync(path.join(root, '.build', 'email', 'index.d.ts'), path.join(email, 'index.d.ts'));
 }
 
@@ -82,14 +100,22 @@ const TYPES_END = '.d.ts';
 
 // The exported types of the types files of the library, by the place of each file.
 function readDeclarations(folder: string): Declarations {
-  return new Map(listFiles(folder, (file) => file.endsWith(TYPES_END)).map((file) => [path.relative(folder, file).slice(0, -TYPES_END.length), declarationsIn(fs.readFileSync(file, 'utf8'))]));
+  return new Map(
+    listFiles(folder, (file) => file.endsWith(TYPES_END)).map((file) => [
+      path.relative(folder, file).slice(0, -TYPES_END.length),
+      declarationsIn(fs.readFileSync(file, 'utf8')),
+    ]),
+  );
 }
 
 // The description of the library: the items that the step before the build wrote, with the components that the Stencil build lists.
 function writeDescription(root: string): void {
   const items = sourceItemsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', SOURCE_ITEMS_FILE), 'utf8')));
   const docs = stencilDocsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, 'dist', 'docs.json'), 'utf8')));
-  fs.writeFileSync(path.join(root, 'dist', DESCRIPTION_FILE), `${JSON.stringify(describeLibrary(items, docs, readDeclarations(path.join(root, 'dist', 'types'))), null, 2)}\n`);
+  fs.writeFileSync(
+    path.join(root, 'dist', DESCRIPTION_FILE),
+    `${JSON.stringify(describeLibrary(items, docs, readDeclarations(path.join(root, 'dist', 'types'))), null, 2)}\n`,
+  );
 }
 
 /** Finishes the library that the Stencil build wrote under the root. */

@@ -7,4 +7,6 @@ import { parseConfig } from './config/parse-config.ts';
 
 const file = process.argv[2];
 const config = parseConfig(file === undefined ? {} : JSON.parse(fs.readFileSync(file, 'utf8')));
-for (const line of await buildLibrary(path.resolve(import.meta.dirname, '..'), config)) console.log(line);
+for (const line of await buildLibrary(path.resolve(import.meta.dirname, '..'), config)) {
+  console.log(line);
+}

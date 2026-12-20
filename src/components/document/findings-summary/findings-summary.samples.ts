@@ -2,7 +2,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: "Severity table only",
+    name: 'Severity table only',
     html: `<div class="cf-container"><div class="cf-findings-summary">
   <p class="cf-findings-summary__scope">Security findings export, 212 projects in 4 departments, October 1 to October 28, 2026. Export read 2026-10-28 06:00 UTC.</p>
   <div class="cf-findings-summary__total"><div class="cf-stat-block"><p class="cf-stat-block__label">Open findings, October 28, 2026</p><p class="cf-stat-block__value">154</p><p class="cf-stat-block__footer"><span class="cf-stat-block__delta cf-stat-block__delta--increase"><span class="cf-visually-hidden-text">Increase of </span>2</span><span class="cf-stat-block__context">since September</span></p></div></div>
@@ -23,7 +23,7 @@ export const samples: readonly Sample[] = [
 </div></div>`,
   },
   {
-    name: "Severity table with a chart",
+    name: 'Severity table with a chart',
     html: `<div class="cf-container"><div class="cf-findings-summary">
   <p class="cf-findings-summary__scope">Security findings export, 212 projects in 4 departments, October 1 to October 28, 2026. Export read 2026-10-28 06:00 UTC.</p>
   <div class="cf-findings-summary__total"><div class="cf-stat-block"><p class="cf-stat-block__label">Open findings, October 28, 2026</p><p class="cf-stat-block__value">154</p><p class="cf-stat-block__footer"><span class="cf-stat-block__delta cf-stat-block__delta--increase"><span class="cf-visually-hidden-text">Increase of </span>2</span><span class="cf-stat-block__context">since September</span></p></div></div>
@@ -44,7 +44,7 @@ export const samples: readonly Sample[] = [
 </div></div>`,
   },
   {
-    name: "Severity table with top findings",
+    name: 'Severity table with top findings',
     html: `<div class="cf-container"><div class="cf-findings-summary">
   <p class="cf-findings-summary__scope">Security findings export, 212 projects in 4 departments, October 1 to October 28, 2026. Export read 2026-10-28 06:00 UTC.</p>
   <div class="cf-findings-summary__total"><div class="cf-stat-block"><p class="cf-stat-block__label">Open findings, October 28, 2026</p><p class="cf-stat-block__value">154</p><p class="cf-stat-block__footer"><span class="cf-stat-block__delta cf-stat-block__delta--increase"><span class="cf-visually-hidden-text">Increase of </span>2</span><span class="cf-stat-block__context">since September</span></p></div></div>

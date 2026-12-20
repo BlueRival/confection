@@ -99,7 +99,11 @@
   }
 
   .cf-card-collection__card:active {
-    background: color-mix(in srgb, var(--cf-color-text-primary) calc(var(--cf-opacity-state-pressed) * 100%), var(--cf-color-background-surface-raised));
+    background: color-mix(
+      in srgb,
+      var(--cf-color-text-primary) calc(var(--cf-opacity-state-pressed) * 100%),
+      var(--cf-color-background-surface-raised)
+    );
   }
 
   .cf-card-collection__empty {

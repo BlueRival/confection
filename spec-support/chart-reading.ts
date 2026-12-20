@@ -2,9 +2,10 @@
 // text for a screen reader say the same value, and Escape hides it. A
 // reading of a value that is no longer in the data goes away.
 import { expect, it, vi } from 'vitest';
+import { z } from 'zod';
 import { rendered } from './mount.ts';
 import { mountSample } from './mount-sample.ts';
-import type { Sample } from './sample.ts';
+import type { Sample, SampleValue, SettingValue } from './sample.ts';
 import { allInside, heard, inside, point, press, textsOf } from './user.ts';
 
 /**
@@ -26,10 +27,15 @@ function placesIn(host: HTMLElement, plot: string): Array<{ mark: HTMLElement; c
 }
 
 /** Three tests: the first sample of a chart is read with the keyboard, and with a pointer, and every sample is drawn with unusual data. */
-export function checkReading(samples: readonly Sample[], { plot = '[part="plot"]', atEnd = 'starts again', keepsPlaces = false }: Reading = {}): void {
+export function checkReading(
+  samples: readonly Sample[],
+  { plot = '[part="plot"]', atEnd = 'starts again', keepsPlaces = false }: Reading = {},
+): void {
   it('reads its values with the arrow keys, and shows none after Escape or when the value is gone', async () => {
     const [sample] = samples;
-    if (sample === undefined) throw new Error('The chart has no sample');
+    if (sample === undefined) {
+      throw new Error('The chart has no sample');
+    }
     const host = await mountSample(sample);
     const told = heard(host, 'cf-point-focus');
     const reading = (): string => textsOf(host, '[aria-live="polite"]').join('');
@@ -51,7 +57,9 @@ export function checkReading(samples: readonly Sample[], { plot = '[part="plot"]
     expect(await after('Escape')).toBe('');
     expect(allInside(host, '[part="tooltip"]')).toHaveLength(0);
     expect(told.length > 0).toBe(true);
-    if (keepsPlaces || !Array.isArray(sample.settings?.['data'])) return;
+    if (keepsPlaces || !Array.isArray(sample.settings?.['data'])) {
+      return;
+    }
     expect(await after('End')).toBe(last);
     Reflect.set(host, 'data', []);
     await rendered();
@@ -60,47 +68,69 @@ export function checkReading(samples: readonly Sample[], { plot = '[part="plot"]
 
   it('reads the value under the pointer until the pointer leaves, and the value that a finger touches', async () => {
     const [sample] = samples;
-    if (sample === undefined) throw new Error('The chart has no sample');
+    if (sample === undefined) {
+      throw new Error('The chart has no sample');
+    }
     const host = await mountSample(sample);
     const reading = (): string => textsOf(host, '[aria-live="polite"]').join('');
     const found: ReturnType<typeof placesIn> = [];
     for (const { mark, clientX, clientY } of placesIn(host, plot)) {
       for (const name of ['pointerenter', 'pointermove']) {
-        if (reading() !== '') continue;
+        if (reading() !== '') {
+          continue;
+        }
         await point(mark, name, { clientX, clientY });
-        if (reading() !== '') found.push({ mark, clientX, clientY });
+        if (reading() !== '') {
+          found.push({ mark, clientX, clientY });
+        }
       }
     }
     const [place] = found;
-    if (place === undefined) throw new Error('No place of the chart gives a reading');
+    if (place === undefined) {
+      throw new Error('No place of the chart gives a reading');
+    }
     const read = reading();
     await point(inside(host, plot), 'pointerleave');
     expect(reading()).toBe('');
     // A finger enters and goes down in one place, and sends no move.
-    for (const name of ['pointerenter', 'pointerdown']) await point(place.mark, name, place);
+    for (const name of ['pointerenter', 'pointerdown']) {
+      await point(place.mark, name, place);
+    }
     expect(reading()).toBe(read);
   });
 
   it('draws data with a missing, zero or negative value, and a single row', async () => {
     const broken: string[] = [];
-    for (const sample of samples) broken.push(...(await brokenBy(sample, plot)).map((found) => `${sample.name}: ${found}`));
+    for (const sample of samples) {
+      broken.push(...(await brokenBy(sample, plot)).map((found) => `${sample.name}: ${found}`));
+    }
     expect(broken).toEqual([]);
   });
 }
 
-const isRow = (row: unknown): row is Record<string, unknown> => typeof row === 'object' && row !== null && !Array.isArray(row);
+type Row = { readonly [key: string]: SampleValue };
+const isRow = (row: SampleValue | undefined): row is Row => typeof row === 'object' && row !== null && !Array.isArray(row);
 
 // The row with the change made to its value, or to each of its values when it has several.
-function withValues(row: unknown, change: (value: unknown) => unknown): unknown {
-  if (!isRow(row)) return typeof row === 'number' ? change(row) : row;
-  const values = isRow(row['values']) ? { values: Object.fromEntries(Object.entries(row['values']).map(([key, value]) => [key, change(value)])) } : {};
-  return { ...row, ...('value' in row ? { value: change(row['value']) } : {}), ...values };
+function withValues(row: SampleValue, change: (value: SampleValue) => SampleValue): SampleValue {
+  if (!isRow(row)) {
+    return typeof row === 'number' ? change(row) : row;
+  }
+  const inner = row['values'];
+  const changed: Record<string, SampleValue> = { ...row };
+  if (isRow(inner)) {
+    changed['values'] = Object.fromEntries(Object.entries(inner).map(([key, value]) => [key, change(value ?? null)]));
+  }
+  if ('value' in row) {
+    changed['value'] = change(row['value'] ?? null);
+  }
+  return changed;
 }
 
-const negative = (value: unknown): unknown => (typeof value === 'number' ? -value : value);
+const negative = (value: SampleValue): SampleValue => (typeof value === 'number' ? -value : value);
 
 // The data a page may have besides the usual: each by name, made from the data of a sample.
-const UNUSUAL: Readonly<Record<string, (data: readonly unknown[]) => unknown[]>> = {
+const UNUSUAL: Readonly<Record<string, (data: readonly SampleValue[]) => SampleValue[]>> = {
   'the first value is missing': (data) => data.map((row, i) => (i === 0 ? withValues(row, () => null) : row)),
   'the last value is missing': (data) => data.map((row, i) => (i === data.length - 1 ? withValues(row, () => null) : row)),
   'every value is missing': (data) => data.map((row) => withValues(row, () => null)),
@@ -115,24 +145,30 @@ const BROKEN = /.{0,40}(?:\bNaN\b|\bundefined\b|\bInfinity\b).{0,10}/;
 /** The unusual data that the chart of the sample does not draw, or draws with a place or a text that could not be computed, also while its first value is read. */
 export async function brokenBy(sample: Sample, plot: string): Promise<string[]> {
   const data = sample.settings?.['data'];
-  if (!Array.isArray(data)) return [];
+  if (!Array.isArray(data)) {
+    return [];
+  }
   const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
   const broken: string[] = [];
   for (const [name, change] of Object.entries(UNUSUAL)) {
     errors.mockClear();
     const host = await mountSample(sample, { data: change(data) });
     const area = allInside(host, plot)[0];
-    if (area !== undefined) await press(area, 'ArrowRight');
+    if (area !== undefined) {
+      await press(area, 'ArrowRight');
+    }
     const [error] = errors.mock.calls;
     const found = error === undefined ? BROKEN.exec(host.shadowRoot?.innerHTML ?? '')?.[0] : String(error);
-    if (found !== undefined) broken.push(`${name}: ${found}`);
+    if (found !== undefined) {
+      broken.push(`${name}: ${found}`);
+    }
   }
   errors.mockRestore();
   return broken;
 }
 
 /** Presses each key on the plot, and gives the live text after each key and every cf-point-focus detail. */
-export async function readKeys(host: HTMLElement, keys: readonly string[]): Promise<{ texts: string[]; told: unknown[] }> {
+export async function readKeys(host: HTMLElement, keys: readonly string[]): Promise<{ texts: string[]; told: SettingValue[] }> {
   const told = heard(host, 'cf-point-focus');
   const texts: string[] = [];
   for (const key of keys) {
@@ -142,5 +178,7 @@ export async function readKeys(host: HTMLElement, keys: readonly string[]): Prom
   return { texts, told };
 }
 
+const detailSchema = z.object({ index: z.json() });
+
 /** The index of each cf-point-focus detail. */
-export const indexesOf = (told: readonly unknown[]): unknown[] => told.map((detail) => Reflect.get(detail as object, 'index'));
+export const indexesOf = (told: readonly SettingValue[]): SampleValue[] => told.map((detail) => detailSchema.parse(detail).index);

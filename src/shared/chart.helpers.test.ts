@@ -1,6 +1,6 @@
 // The numbers of every chart: the ticks of an axis, the text of a value, and the shape of a bar.
 import { describe, expect, it } from 'vitest';
-import { barPath, formatValue, linearScale, niceTicks, tickFormat, wrapLabel } from './chart.helpers.ts';
+import { bandScale, barPath, formatValue, linearScale, niceTicks, tickFormat, wrapLabel } from './chart.helpers.ts';
 import type { FormatOptions } from './chart.helpers.ts';
 
 const axis = (min: number, max: number, options?: FormatOptions): string[] => {
@@ -8,12 +8,29 @@ const axis = (min: number, max: number, options?: FormatOptions): string[] => {
   return ticks.map(tickFormat(ticks, options));
 };
 
+describe('the bands of a category axis', () => {
+  it('gives each category an equal slot, a mark narrower than the slot, and a centered mark, with defaults when no options are given', () => {
+    const scale = bandScale(4, [0, 100]);
+    expect([scale.band, scale.mark, scale.start(1), scale.center(1)]).toEqual([25, 17.5, 25, 37.5]);
+    expect(bandScale(1, [0, 400], { padding: 0, maxMark: 50 }).mark).toBe(50);
+  });
+
+  it('has one slot for no categories', () => {
+    expect(bandScale(0, [0, 100]).band).toBe(100);
+  });
+});
+
 describe('the ticks of an axis', () => {
   it('covers the values in clean steps, with a zero when they cross it, and still has a range when every value is the same', () => {
     expect(niceTicks(-7, 12)).toEqual([-10, -5, 0, 5, 10, 15]);
     expect(niceTicks(0, 100, 4)).toEqual([0, 25, 50, 75, 100]);
     expect(niceTicks(5, 5).at(-1)).toBeGreaterThan(5);
-    expect(Object.is(niceTicks(-0.6, 0.4).find((tick) => Math.abs(tick) < 0.01), 0)).toBe(true);
+    expect(
+      Object.is(
+        niceTicks(-0.6, 0.4).find((tick) => Math.abs(tick) < 0.01),
+        0,
+      ),
+    ).toBe(true);
   });
 
   it('writes every tick as the value it stands at, with the decimals the steps need and no more', () => {
@@ -31,13 +48,27 @@ describe('the ticks of an axis', () => {
 
 describe('the text of a value', () => {
   it('keeps the decimals of a small value, and writes a value of 100 or more as a whole number', () => {
-    expect([0.5, 1.4, 12.34, 99.5, 123.6, 1234.56, 5, 0, -0.25].map((v) => formatValue(v))).toEqual(['0.5', '1.4', '12.3', '99.5', '124', '1,235', '5', '0', '-0.25']);
+    expect([0.5, 1.4, 12.34, 99.5, 123.6, 1234.56, 5, 0, -0.25].map((v) => formatValue(v))).toEqual([
+      '0.5',
+      '1.4',
+      '12.3',
+      '99.5',
+      '124',
+      '1,235',
+      '5',
+      '0',
+      '-0.25',
+    ]);
     expect([4.5, 12.34, 5, 1234.56].map((v) => formatValue(v, { format: 'currency' }))).toEqual(['$4.50', '$12.34', '$5', '$1,235']);
     expect(formatValue(1.4, { digits: 0 })).toBe('1');
   });
 
   it('writes the unit and the percent sign, and says "No data" for a value that is missing or is no number', () => {
-    expect([formatValue(12, { unit: 'ms' }), formatValue(87.25, { format: 'percent' }), formatValue(12_400, { compact: true })]).toEqual(['12 ms', '87.3%', '12.4K']);
+    expect([formatValue(12, { unit: 'ms' }), formatValue(87.25, { format: 'percent' }), formatValue(12_400, { compact: true })]).toEqual([
+      '12 ms',
+      '87.3%',
+      '12.4K',
+    ]);
     expect([null, undefined, NaN].map((v) => formatValue(v, { unit: 'ms' }))).toEqual(['No data', 'No data', 'No data']);
   });
 });

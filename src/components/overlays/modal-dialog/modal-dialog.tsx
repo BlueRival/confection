@@ -28,7 +28,13 @@ import type { Size } from '../../../shared/setting-types';
  */
 @Component({
   tag: 'cf-modal-dialog',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/slotted-container.css', '../../../shared/visually-hidden-text.css', 'modal-dialog.css', 'modal-dialog.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/slotted-container.css',
+    '../../../shared/visually-hidden-text.css',
+    'modal-dialog.css',
+    'modal-dialog.host.css',
+  ],
   shadow: true,
 })
 export class CfModalDialog {
@@ -73,7 +79,9 @@ export class CfModalDialog {
   }
 
   private closeFor(reason: string): void {
-    if (!this.open) return;
+    if (!this.open) {
+      return;
+    }
     this.reason = reason;
     this.open = false;
   }
@@ -88,12 +96,16 @@ export class CfModalDialog {
 
   connectedCallback(): void {
     // A dialog that was connected with `open` set while it was off the page did not open then.
-    if (this.seenOpen !== null) this.syncDialog();
+    if (this.seenOpen !== null) {
+      this.syncDialog();
+    }
   }
 
   disconnectedCallback(): void {
     this.resizeObserver?.disconnect();
-    if (!this.locked) return;
+    if (!this.locked) {
+      return;
+    }
     this.locked = false;
     unlockScroll();
   }
@@ -102,9 +114,13 @@ export class CfModalDialog {
     if (!this.resizeObserver) {
       this.resizeObserver = resizeObserver(() => this.measure());
       const body = this.query('.cf-modal-dialog__body');
-      if (body) this.resizeObserver.observe(body);
+      if (body) {
+        this.resizeObserver.observe(body);
+      }
     }
-    if (this.seenOpen === this.open) return;
+    if (this.seenOpen === this.open) {
+      return;
+    }
     this.seenOpen = this.open;
     this.syncDialog();
   }
@@ -112,17 +128,21 @@ export class CfModalDialog {
   // Brings the native dialog to the state of `open`.
   private syncDialog(): void {
     const dialog = this.dialog();
-    if (!dialog) return;
-    if (this.open && !dialog.open) void this.openDialog(dialog);
-    else if (!this.open && dialog.open) {
-      dialog.close();
-      // The native close event can arrive late or not at all, so closing finishes here as well.
-      this.finishClose();
+    if (dialog) {
+      if (this.open && !dialog.open) {
+        void this.openDialog(dialog);
+      } else if (!this.open && dialog.open) {
+        dialog.close();
+        // The native close event can arrive late or not at all, so closing finishes here as well.
+        this.finishClose();
+      }
     }
   }
 
   private async openDialog(dialog: HTMLDialogElement): Promise<void> {
-    if (!this.host.isConnected) return;
+    if (!this.host.isConnected) {
+      return;
+    }
     this.opener = deepActiveElement();
     this.shown = true;
     dialog.showModal();
@@ -138,9 +158,10 @@ export class CfModalDialog {
   // Focus goes to the first focusable element in the body, or to the heading when the body has none.
   private async moveFocusIn(): Promise<void> {
     const target = this.focusableIn('slot:not([name])')[0] ?? this.query<HTMLElement>('.cf-modal-dialog__heading');
-    if (!target) return;
-    await whenDrawn(target);
-    target.focus();
+    if (target) {
+      await whenDrawn(target);
+      target.focus();
+    }
   }
 
   // The focusable elements assigned to a slot, in document order.
@@ -151,7 +172,9 @@ export class CfModalDialog {
 
   // Tab and Shift+Tab wrap inside the dialog, in the order close button, body, footer.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Tab' || event.defaultPrevented) return;
+    if (event.key !== 'Tab' || event.defaultPrevented) {
+      return;
+    }
     const order = [
       this.query<HTMLElement>('.cf-modal-dialog__close'),
       ...(this.scrolls ? [this.query<HTMLElement>('.cf-modal-dialog__body')] : []),
@@ -171,7 +194,9 @@ export class CfModalDialog {
 
   private measure(): void {
     const body = this.query('.cf-modal-dialog__body');
-    if (body) this.scrolls = body.scrollHeight > body.clientHeight;
+    if (body) {
+      this.scrolls = body.scrollHeight > body.clientHeight;
+    }
   }
 
   // Escape closes through the component's own path, so the close does not depend on the browser firing the native
@@ -183,12 +208,16 @@ export class CfModalDialog {
 
   // A late native close event from an earlier close must not close a dialog that has opened again.
   private readonly handleClose = (): void => {
-    if (!this.dialog()?.open) this.finishClose();
+    if (!this.dialog()?.open) {
+      this.finishClose();
+    }
   };
 
   // Runs once for each close, whether the native close event or the property change comes first.
   private finishClose(): void {
-    if (!this.shown) return;
+    if (!this.shown) {
+      return;
+    }
     this.shown = false;
     this.open = false;
     if (this.locked) {
@@ -199,7 +228,9 @@ export class CfModalDialog {
     this.reason = '';
     const opener = this.opener;
     this.opener = null;
-    if (opener?.isConnected && opener instanceof HTMLElement) opener.focus();
+    if (opener?.isConnected && opener instanceof HTMLElement) {
+      opener.focus();
+    }
     this.cfClose.emit({ reason });
   }
 
@@ -209,7 +240,9 @@ export class CfModalDialog {
 
   private readonly handleBackdropClick = (event: MouseEvent): void => {
     const frame = event.currentTarget;
-    if (event.target === frame && this.pointerDownTarget === frame && !this.persistent) this.closeFor('backdrop');
+    if (event.target === frame && this.pointerDownTarget === frame && !this.persistent) {
+      this.closeFor('backdrop');
+    }
     this.pointerDownTarget = null;
   };
 
@@ -223,18 +256,40 @@ export class CfModalDialog {
   render() {
     const classes = { 'cf-modal-dialog': true, [`cf-modal-dialog--${this.size}`]: true };
     return (
-      <dialog part="dialog" class={classes} role={this.alert ? 'alertdialog' : undefined} aria-labelledby="heading"
-        aria-describedby={this.alert ? 'body' : undefined} onCancel={this.handleCancel} onClose={this.handleClose} onKeyDown={this.handleKeydown}>
+      <dialog
+        part="dialog"
+        class={classes}
+        role={this.alert ? 'alertdialog' : undefined}
+        aria-labelledby="heading"
+        aria-describedby={this.alert ? 'body' : undefined}
+        onCancel={this.handleCancel}
+        onClose={this.handleClose}
+        onKeyDown={this.handleKeydown}
+      >
         <div class="cf-modal-dialog__frame" onPointerDown={this.handlePointerDown} onClick={this.handleBackdropClick}>
           <div part="surface" class="cf-modal-dialog__surface">
             <div part="header" class="cf-modal-dialog__header">
-              <h2 part="heading" class="cf-modal-dialog__heading" id="heading" tabindex="-1">{this.heading}</h2>
-              <button part="close-button" class="cf-modal-dialog__close" type="button" aria-label={textOf(this.host, 'close')} onClick={this.handleCloseButton}>
+              <h2 part="heading" class="cf-modal-dialog__heading" id="heading" tabindex="-1">
+                {this.heading}
+              </h2>
+              <button
+                part="close-button"
+                class="cf-modal-dialog__close"
+                type="button"
+                aria-label={textOf(this.host, 'close')}
+                onClick={this.handleCloseButton}
+              >
                 <Icon name="close" class="cf-modal-dialog__close-icon" />
               </button>
             </div>
-            <div part="body" class="cf-modal-dialog__body cf-slotted-container" id="body" tabindex={this.scrolls ? '0' : undefined}
-              role={this.scrolls ? 'region' : undefined} aria-labelledby={this.scrolls ? 'heading' : undefined}>
+            <div
+              part="body"
+              class="cf-modal-dialog__body cf-slotted-container"
+              id="body"
+              tabindex={this.scrolls ? '0' : undefined}
+              role={this.scrolls ? 'region' : undefined}
+              aria-labelledby={this.scrolls ? 'heading' : undefined}
+            >
               <slot></slot>
             </div>
             <div part="footer" class="cf-modal-dialog__footer" hidden={!this.hasFooter}>

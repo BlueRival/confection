@@ -23,7 +23,9 @@ describe('fontFamiliesOf', () => {
   });
 
   it('gives no family for system fonts', () => {
-    expect(fontFamiliesOf({ fonts: { display: { family: 'System UI' }, text: { family: 'System UI' }, mono: { family: 'System Mono' } } })).toEqual([]);
+    expect(fontFamiliesOf({ fonts: { display: { family: 'System UI' }, text: { family: 'System UI' }, mono: { family: 'System Mono' } } })).toEqual(
+      [],
+    );
   });
 });
 
@@ -31,12 +33,19 @@ describe('writeFonts', () => {
   it('writes the stylesheet of the faces and a whole copy of the folder of each family', () => {
     writeFonts([FIRA], STOCK_FONTS, to);
     const sheet = fs.readFileSync(path.join(to, FONTS_SHEET), 'utf8');
-    const files = fs.readdirSync(path.join(to, 'fira-code')).sort();
-    expect(files).toEqual(fs.readdirSync(path.join(STOCK_FONTS, 'fira-code')).filter((file) => !file.endsWith('.spec.ts')).sort());
+    const files = fs.readdirSync(path.join(to, 'fira-code')).toSorted();
+    expect(files).toEqual(
+      fs
+        .readdirSync(path.join(STOCK_FONTS, 'fira-code'))
+        .filter((file) => !file.endsWith('.spec.ts'))
+        .toSorted(),
+    );
     expect(files).toContain('LICENSE.txt');
     expect(sheet.match(/@font-face/g)?.length).toBeGreaterThan(0);
     expect(sheet).toContain('font-family: "Fira Code"');
-    for (const address of sheet.matchAll(/url\("([^"]+)"\)/g)) expect(fs.existsSync(path.join(to, address[1] ?? ''))).toBe(true);
+    for (const address of sheet.matchAll(/url\("([^"]+)"\)/g)) {
+      expect(fs.existsSync(path.join(to, address[1] ?? ''))).toBe(true);
+    }
   });
 
   it('writes the stylesheet alone for a build with system fonts only', () => {
@@ -46,7 +55,11 @@ describe('writeFonts', () => {
   });
 
   it.each([
-    ['a family that the stock does not have', { family: 'Gone', folder: 'gone' }, 'The font family "Gone" has no folder with font files in the stock'],
+    [
+      'a family that the stock does not have',
+      { family: 'Gone', folder: 'gone' },
+      'The font family "Gone" has no folder with font files in the stock',
+    ],
     ['a folder that leaves the stock', { family: 'Out', folder: path.join('..', 'tokens') }, 'is not inside'],
     ['a folder with no name', { family: 'None', folder: '' }, 'is not inside'],
   ])('stops at %s', (_what, font, message) => {

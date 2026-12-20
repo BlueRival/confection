@@ -39,7 +39,13 @@ type DomElement = NonNullable<ReturnType<Document['elementFromPoint']>>;
  */
 @Component({
   tag: 'cf-context-menu',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../dropdown-menu/dropdown-menu.css', 'context-menu.css', 'context-menu.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../dropdown-menu/dropdown-menu.css',
+    'context-menu.css',
+    'context-menu.host.css',
+  ],
   shadow: true,
 })
 export class CfContextMenu {
@@ -61,17 +67,22 @@ export class CfContextMenu {
   private origin: DomElement | null = null;
   private context = '';
   private readonly list = new MenuList(this, {
-    close: (restoreFocus) => this.close(restoreFocus), chosen: (choice) => this.cfSelect.emit({ ...choice, context: this.context }),
+    close: (restoreFocus) => this.close(restoreFocus),
+    chosen: (choice) => this.cfSelect.emit({ ...choice, context: this.context }),
   });
   private pending: { clientX: number; clientY: number } | null = null;
 
   private readonly outside = (event: Event): void => {
     const menu = this.menuElement();
-    if (this.open && !(menu && event.composedPath().includes(menu))) this.close();
+    if (this.open && !(menu && event.composedPath().includes(menu))) {
+      this.close();
+    }
   };
 
   private readonly dismiss = (): void => {
-    if (this.open) this.close();
+    if (this.open) {
+      this.close();
+    }
   };
 
   connectedCallback(): void {
@@ -97,20 +108,27 @@ export class CfContextMenu {
 
   // The menu is placed after the render that opened it.
   private placeAtPointer(): void {
-    if (!this.open || !this.pending) return;
+    if (!this.open || !this.pending) {
+      return;
+    }
     const { clientX, clientY } = this.pending;
     this.pending = null;
     const menu = this.menuElement();
-    if (!menu) return;
-    const host = this.host.getBoundingClientRect();
-    // The menu is positioned against the host. It moves left or up when it would run past the window.
-    let x = clientX - host.left;
-    let y = clientY - host.top;
-    if (clientX + menu.offsetWidth > window.innerWidth) x = Math.max(0, clientX - menu.offsetWidth - host.left);
-    if (clientY + menu.offsetHeight > window.innerHeight) y = Math.max(0, clientY - menu.offsetHeight - host.top);
-    menu.style.setProperty('--_x', `${x}px`);
-    menu.style.setProperty('--_y', `${y}px`);
-    this.list.focus('first');
+    if (menu) {
+      const host = this.host.getBoundingClientRect();
+      // The menu is positioned against the host. It moves left or up when it would run past the window.
+      let x = clientX - host.left;
+      let y = clientY - host.top;
+      if (clientX + menu.offsetWidth > window.innerWidth) {
+        x = Math.max(0, clientX - menu.offsetWidth - host.left);
+      }
+      if (clientY + menu.offsetHeight > window.innerHeight) {
+        y = Math.max(0, clientY - menu.offsetHeight - host.top);
+      }
+      menu.style.setProperty('--_x', `${x}px`);
+      menu.style.setProperty('--_y', `${y}px`);
+      this.list.focus('first');
+    }
   }
 
   private menuElement(): HTMLElement | null {
@@ -124,40 +142,58 @@ export class CfContextMenu {
   private readonly handleContextMenu = (event: MouseEvent): void => {
     const target = event.target as DomElement;
     const selection = window.getSelection?.()?.toString();
-    if (selection || target.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (selection || target.closest?.('input, textarea, select, [contenteditable]')) {
+      return;
+    }
     event.preventDefault();
     this.show(target, event.clientX, event.clientY);
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (!(event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey))) return;
+    if (!(event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey))) {
+      return;
+    }
     const target = event.composedPath()[0];
-    if (!(target instanceof globalThis.Element)) return;
-    event.preventDefault();
-    const box = target.getBoundingClientRect();
-    this.show(target, box.left + Math.min(box.width / 4, 48), box.bottom);
+    if (target instanceof globalThis.Element) {
+      event.preventDefault();
+      const box = target.getBoundingClientRect();
+      this.show(target, box.left + Math.min(box.width / 4, 48), box.bottom);
+    }
   };
 
   private show(target: DomElement, clientX: number, clientY: number): void {
     this.origin = target;
     this.context = this.contextOf(target);
-    if (this.cfContextOpen.emit({ context: this.context }).defaultPrevented) return;
+    if (this.cfContextOpen.emit({ context: this.context }).defaultPrevented) {
+      return;
+    }
     this.pending = { clientX, clientY };
     this.open = true;
   }
 
   private close(restoreFocus = false): void {
     this.open = false;
-    if (restoreFocus && this.origin instanceof HTMLElement) this.origin.focus();
+    if (restoreFocus && this.origin instanceof HTMLElement) {
+      this.origin.focus();
+    }
   }
 
   render() {
     return (
-      <div class={{ 'cf-context-menu': true, 'cf-dropdown-menu--open': this.open }}
-        onContextMenu={this.handleContextMenu} onKeyDown={this.handleKeydown}>
+      <div
+        class={{ 'cf-context-menu': true, 'cf-dropdown-menu--open': this.open }}
+        onContextMenu={this.handleContextMenu}
+        onKeyDown={this.handleKeydown}
+      >
         <slot></slot>
-        <div part="menu" id={`${this.uid}-menu`} class="cf-dropdown-menu__menu cf-context-menu__menu" role="menu"
-          aria-label={this.label ?? textOf(this.host, 'actions')} onKeyDown={this.list.handleKeydown}>
+        <div
+          part="menu"
+          id={`${this.uid}-menu`}
+          class="cf-dropdown-menu__menu cf-context-menu__menu"
+          role="menu"
+          aria-label={this.label ?? textOf(this.host, 'actions')}
+          onKeyDown={this.list.handleKeydown}
+        >
           {this.list.render()}
         </div>
       </div>

@@ -19,10 +19,20 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-area-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
-    '../reference-line/reference-line.css', '../chart-annotation/chart-annotation.css', '../line-chart/line-chart.css', 'area-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'area-chart.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
+    '../reference-line/reference-line.css',
+    '../chart-annotation/chart-annotation.css',
+    '../line-chart/line-chart.css',
+    'area-chart.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'area-chart.host.css',
   ],
   shadow: true,
 })
@@ -37,6 +47,8 @@ export class CfAreaChart extends CfLineChartBase {
   override componentWillRender(): void {
     super.componentWillRender();
     this.area = true;
-    if ((this.series?.length ?? 0) > 1) this.series = this.series.slice(0, 1);
+    if ((this.series?.length ?? 0) > 1) {
+      this.series = this.series.slice(0, 1);
+    }
   }
 }

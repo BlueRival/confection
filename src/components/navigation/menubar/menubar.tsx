@@ -49,7 +49,13 @@ interface Focused {
  */
 @Component({
   tag: 'cf-menubar',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../dropdown-menu/dropdown-menu.css', 'menubar.css', 'menubar.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../dropdown-menu/dropdown-menu.css',
+    'menubar.css',
+    'menubar.host.css',
+  ],
   shadow: true,
 })
 export class CfMenubar {
@@ -78,7 +84,9 @@ export class CfMenubar {
   private resting: number | undefined;
 
   private readonly outsidePointer = (event: PointerEvent): void => {
-    if (!event.composedPath().includes(this.host)) this.show(CLOSED);
+    if (!event.composedPath().includes(this.host)) {
+      this.show(CLOSED);
+    }
   };
 
   connectedCallback(): void {
@@ -100,8 +108,11 @@ export class CfMenubar {
     if (now !== this.placed) {
       this.placed = now;
       const parts = [`name-${this._menu}`, `menu-${this._menu}`, `submenu-${now}`].map((id) => this.byId(id));
-      if (this._menu === CLOSED) this.placement.stop();
-      else this.placement.start(parts.filter((part) => part !== null));
+      if (this._menu === CLOSED) {
+        this.placement.stop();
+      } else {
+        this.placement.start(parts.filter((part) => part !== null));
+      }
       this.place();
     }
     this.giveFocus();
@@ -115,28 +126,40 @@ export class CfMenubar {
   private show(menu: number, item = CLOSED, focus: string | null = null): void {
     clearTimeout(this.resting);
     const same = menu === this._menu && item === this._item;
-    if (!same) this._side = 'after';
+    if (!same) {
+      this._side = 'after';
+    }
     this._menu = menu;
     this._item = item;
-    if (menu !== CLOSED) this._tab = menu;
+    if (menu !== CLOSED) {
+      this._tab = menu;
+    }
     this.focusNext = focus;
-    if (same) this.giveFocus();
+    if (same) {
+      this.giveFocus();
+    }
   }
 
   private giveFocus(): void {
-    if (this.focusNext !== null) this.byId(this.focusNext)?.focus();
+    if (this.focusNext !== null) {
+      this.byId(this.focusNext)?.focus();
+    }
     this.focusNext = null;
   }
 
   private place(): void {
     const [name, menu] = [this.byId(`name-${this._menu}`), this.byId(`menu-${this._menu}`)];
-    if (!name || !menu) return;
+    if (!name || !menu) {
+      return;
+    }
     const { above, end } = placePopup(menu, name);
     this._above = above;
     this._end = end;
     const [entry, submenu] = [this.byId(`item-${this._menu}-${this._item}`), this.byId(`submenu-${this._menu}-${this._item}`)];
     // A submenu inside its menu takes the width of the menu, so its size no longer says whether it fits at the side. It stays inside until it closes.
-    if (!entry || !submenu || this._side === 'inside') return;
+    if (!entry || !submenu || this._side === 'inside') {
+      return;
+    }
     const { side, up } = placeSubmenu(entry.getBoundingClientRect(), submenu);
     this._side = side;
     this._up = up;
@@ -145,7 +168,9 @@ export class CfMenubar {
   private focused(): Focused | null {
     const active = this.host.shadowRoot?.activeElement;
     const list = active?.closest(LISTS);
-    if (!(active instanceof HTMLElement) || !list) return null;
+    if (!(active instanceof HTMLElement) || !list) {
+      return null;
+    }
     const items = [...list.querySelectorAll<HTMLElement>(MENU_ITEMS)].filter((item) => item.closest(LISTS) === list);
     const inside = list.id.startsWith('submenu') ? 'submenu' : 'menu';
     return { level: list.id === 'bar' ? 'bar' : inside, items, index: items.indexOf(active) };
@@ -159,8 +184,11 @@ export class CfMenubar {
   }
 
   private move(at: Focused, target: MoveTarget): void {
-    if (at.level === 'bar') this.moveInBar(target);
-    else at.items[movedIndex(target, at.index, at.items.length)]?.focus();
+    if (at.level === 'bar') {
+      this.moveInBar(target);
+    } else {
+      at.items[movedIndex(target, at.index, at.items.length)]?.focus();
+    }
   }
 
   private openFromBar(end: 'first' | 'last'): void {
@@ -169,8 +197,11 @@ export class CfMenubar {
   }
 
   private goForward(at: Focused): void {
-    if (at.level === 'menu' && opensSubmenu(this.menus[this._menu]?.items[at.index])) this.show(this._menu, at.index, `item-${this._menu}-${at.index}-0`);
-    else this.moveInBar('next');
+    if (at.level === 'menu' && opensSubmenu(this.menus[this._menu]?.items[at.index])) {
+      this.show(this._menu, at.index, `item-${this._menu}-${at.index}-0`);
+    } else {
+      this.moveInBar('next');
+    }
   }
 
   private closeSubmenu(): void {
@@ -178,13 +209,19 @@ export class CfMenubar {
   }
 
   private goBack(at: Focused): void {
-    if (at.level === 'submenu') this.closeSubmenu();
-    else this.moveInBar('previous');
+    if (at.level === 'submenu') {
+      this.closeSubmenu();
+    } else {
+      this.moveInBar('previous');
+    }
   }
 
   private escape(at: Focused): void {
-    if (at.level === 'submenu') this.closeSubmenu();
-    else this.show(CLOSED, CLOSED, `name-${this._tab}`);
+    if (at.level === 'submenu') {
+      this.closeSubmenu();
+    } else {
+      this.show(CLOSED, CLOSED, `name-${this._tab}`);
+    }
   }
 
   private actionOf(event: KeyboardEvent, at: Focused): (() => void) | undefined {
@@ -200,46 +237,69 @@ export class CfMenubar {
       Escape: () => this.escape(at),
     };
     // A link does not follow Space on its own. A button does.
-    if (event.key === ' ' && item instanceof HTMLAnchorElement) return () => item.click();
-    if (typesLetter(event)) return () => this.type(at, event.key);
+    if (event.key === ' ' && item instanceof HTMLAnchorElement) {
+      return () => item.click();
+    }
+    if (typesLetter(event)) {
+      return () => this.type(at, event.key);
+    }
     return actions[event.key];
   }
 
   private type(at: Focused, key: string): void {
     const found = this.typing(at.items, at.index, key);
-    if (!found) return;
-    if (at.level === 'bar') this._tab = at.items.indexOf(found);
-    if (at.level === 'bar' && this._menu !== CLOSED) this.show(this._tab);
+    if (!found) {
+      return;
+    }
+    if (at.level === 'bar') {
+      this._tab = at.items.indexOf(found);
+    }
+    if (at.level === 'bar' && this._menu !== CLOSED) {
+      this.show(this._tab);
+    }
     found.focus();
   }
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     // Tab closes the menus and lets the focus move on.
-    if (event.key === 'Tab') this.show(CLOSED);
+    if (event.key === 'Tab') {
+      this.show(CLOSED);
+    }
     const at = this.focused();
     const action = at ? this.actionOf(event, at) : undefined;
-    if (!action) return;
+    if (!action) {
+      return;
+    }
     event.preventDefault();
     action();
   };
 
   private readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
-    if (next instanceof Node && !this.host.shadowRoot?.contains(next)) this.show(CLOSED);
+    if (next instanceof Node && !this.host.shadowRoot?.contains(next)) {
+      this.show(CLOSED);
+    }
   };
 
   private clickName(index: number): void {
-    if (this._menu === index) this.show(CLOSED, CLOSED, `name-${index}`);
-    else this.show(index, CLOSED, `item-${index}-0`);
+    if (this._menu === index) {
+      this.show(CLOSED, CLOSED, `name-${index}`);
+    } else {
+      this.show(index, CLOSED, `item-${index}-0`);
+    }
   }
 
   // While one menu is open, the pointer opens the others by moving along the bar.
   private enterName(event: PointerEvent, index: number): void {
-    if (event.pointerType === 'mouse' && this._menu !== CLOSED && this._menu !== index) this.show(index, CLOSED, `name-${index}`);
+    if (event.pointerType === 'mouse' && this._menu !== CLOSED && this._menu !== index) {
+      this.show(index, CLOSED, `name-${index}`);
+    }
   }
 
   private enterItem(event: PointerEvent, index: number): void {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType !== 'mouse') {
+      return;
+    }
     clearTimeout(this.resting);
     this.resting = window.setTimeout(() => this.rest(index), REST_MS);
   }
@@ -247,7 +307,9 @@ export class CfMenubar {
   // The pointer rests on an item: its submenu opens, and the submenu of another item closes. The focus leaves a submenu that closes.
   private rest(index: number): void {
     const item = opensSubmenu(this.menus[this._menu]?.items[index]) ? index : CLOSED;
-    if (this._menu === CLOSED || item === this._item) return;
+    if (this._menu === CLOSED || item === this._item) {
+      return;
+    }
     this.show(this._menu, item, this.focused()?.level === 'submenu' ? `item-${this._menu}-${this._item}` : null);
   }
 
@@ -256,24 +318,53 @@ export class CfMenubar {
       event.preventDefault();
       return;
     }
-    if (item.type) this.menus = this.menus.map((menu) => ({ ...menu, items: itemsAfter(menu.items, item) }));
+    if (item.type) {
+      this.menus = this.menus.map((menu) => ({ ...menu, items: itemsAfter(menu.items, item) }));
+    }
     this.cfSelect.emit(choiceOf(item));
     // A person may check several items, so a checkbox leaves the menu open.
-    if (item.type !== 'checkbox') this.show(CLOSED, CLOSED, `name-${this._tab}`);
+    if (item.type !== 'checkbox') {
+      this.show(CLOSED, CLOSED, `name-${this._tab}`);
+    }
   }
 
   private renderChoice(item: DropdownMenuEntry, id: string) {
-    const common = { id, part: 'item', ...itemRole(item), class: itemClasses(item), tabindex: '-1', onClick: (event: MouseEvent) => this.choose(event, item) };
-    return isLink(item) ? <a {...common} href={item.href}>{itemContent(item)}</a> : <button {...common} type="button">{itemContent(item)}</button>;
+    const common = {
+      id,
+      part: 'item',
+      ...itemRole(item),
+      class: itemClasses(item),
+      tabindex: '-1',
+      onClick: (event: MouseEvent) => this.choose(event, item),
+    };
+    return isLink(item) ? (
+      <a {...common} href={item.href}>
+        {itemContent(item)}
+      </a>
+    ) : (
+      <button {...common} type="button">
+        {itemContent(item)}
+      </button>
+    );
   }
 
   private renderItem(item: DropdownMenuItem, menu: number, index: number) {
     const id = `${menu}-${index}`;
     const enterItem = (event: PointerEvent): void => this.enterItem(event, index);
-    if (!opensSubmenu(item)) return <div role="none" onPointerEnter={enterItem}>{this.renderChoice(item, `item-${id}`)}</div>;
+    if (!opensSubmenu(item)) {
+      return (
+        <div role="none" onPointerEnter={enterItem}>
+          {this.renderChoice(item, `item-${id}`)}
+        </div>
+      );
+    }
     return submenuItem({
-      item, id, place: menu === this._menu && index === this._item ? { side: this._side, up: this._up } : null,
-      open: () => this.show(menu, index, `item-${id}-0`), enterItem, enterSubmenu: () => clearTimeout(this.resting),
+      item,
+      id,
+      place: menu === this._menu && index === this._item ? { side: this._side, up: this._up } : null,
+      open: () => this.show(menu, index, `item-${id}-0`),
+      enterItem,
+      enterSubmenu: () => clearTimeout(this.resting),
       renderEntry: (entry, entryId) => this.renderChoice(entry, entryId),
     });
   }
@@ -288,9 +379,18 @@ export class CfMenubar {
     };
     return (
       <div role="none" class="cf-menubar__entry">
-        <button part="name" id={`name-${index}`} type="button" role="menuitem" class="cf-menubar__name"
-          tabindex={index === Math.min(this._tab, this.menus.length - 1) ? '0' : '-1'} aria-haspopup="menu" aria-expanded={open ? 'true' : 'false'}
-          onClick={() => this.clickName(index)} onPointerEnter={(event) => this.enterName(event, index)}>
+        <button
+          part="name"
+          id={`name-${index}`}
+          type="button"
+          role="menuitem"
+          class="cf-menubar__name"
+          tabindex={index === Math.min(this._tab, this.menus.length - 1) ? '0' : '-1'}
+          aria-haspopup="menu"
+          aria-expanded={open ? 'true' : 'false'}
+          onClick={() => this.clickName(index)}
+          onPointerEnter={(event) => this.enterName(event, index)}
+        >
           {label}
         </button>
         <div part="menu" id={`menu-${index}`} class={classes} role="menu" aria-labelledby={`name-${index}`}>
@@ -302,7 +402,15 @@ export class CfMenubar {
 
   render() {
     return (
-      <div part="bar" id="bar" class="cf-menubar" role="menubar" aria-label={this.label ?? textOf(this.host, 'commands')} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
+      <div
+        part="bar"
+        id="bar"
+        class="cf-menubar"
+        role="menubar"
+        aria-label={this.label ?? textOf(this.host, 'commands')}
+        onKeyDown={this.handleKeydown}
+        onFocusout={this.handleFocusout}
+      >
         {this.menus.map((menu, index) => this.renderMenu(menu, index))}
       </div>
     );

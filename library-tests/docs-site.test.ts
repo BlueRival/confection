@@ -10,7 +10,13 @@ import { launch, ENGINE_NAMES } from './engines.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const ORIGIN = 'https://docs.test';
-const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2' };
+const TYPES: Readonly<Record<string, string>> = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.woff2': 'font/woff2',
+};
 let site: string;
 
 beforeAll(async () => {
@@ -19,18 +25,30 @@ beforeAll(async () => {
 });
 afterAll(() => removeWhole(site));
 
+// The samples have links of their own, to addresses that are made up.
+const outside = (html: string): string => html.replaceAll(/<div class="docs-room">.*?<cf-tabs class="docs-code"/gs, '');
+
 it('has no link to a page or a heading that is not there', () => {
-  const pages = new Map(fs.readdirSync(site).filter((file) => file.endsWith('.html')).map((file) => [file, fs.readFileSync(path.join(site, file), 'utf8')]));
-  // The samples have links of their own, to addresses that are made up.
-  const outside = (html: string): string => html.replaceAll(/<div class="docs-room">.*?<cf-tabs class="docs-code"/gs, '');
-  const dead = [...pages].flatMap(([page, html]) => [...outside(html).matchAll(/ href="([^":]*)"/g)]
-    .map(([, link = '']) => link.split('#'))
-    .filter(([file = '', id]) => !file.endsWith('.css') && (id === undefined ? !pages.has(file) : !pages.get(file || page)?.includes(` id="${id}"`)))
-    .map((link) => `${page}: ${link.join('#')}`));
+  const pages = new Map(
+    fs
+      .readdirSync(site)
+      .filter((file) => file.endsWith('.html'))
+      .map((file) => [file, fs.readFileSync(path.join(site, file), 'utf8')]),
+  );
+  const dead = [...pages].flatMap(([page, html]) =>
+    [...outside(html).matchAll(/ href="([^":]*)"/g)]
+      .map(([, link = '']) => link.split('#'))
+      .filter(
+        ([file = '', id]) => !file.endsWith('.css') && (id === undefined ? !pages.has(file) : !pages.get(file || page)?.includes(` id="${id}"`)),
+      )
+      .map((link) => `${page}: ${link.join('#')}`),
+  );
   expect(dead).toEqual([]);
 });
 
 // The engines do not wait for each other, so each test has an `expect` of its own.
+const shown = (page: Page): Promise<string[]> => page.locator('.docs-code').getByRole('tab', { selected: true }).allInnerTexts();
+
 describe.concurrent.each(ENGINE_NAMES)('a reader in %s', (engine) => {
   let browser: Browser;
   let context: BrowserContext;
@@ -43,7 +61,11 @@ describe.concurrent.each(ENGINE_NAMES)('a reader in %s', (engine) => {
       const file = path.join(site, new URL(route.request().url()).pathname);
       return route.fulfill({ contentType: TYPES[path.extname(file)] ?? 'text/plain', body: fs.readFileSync(file) });
     });
-    context.on('console', (message) => { if (['error', 'warning'].includes(message.type())) faults.push(message.text()); });
+    context.on('console', (message) => {
+      if (['error', 'warning'].includes(message.type())) {
+        faults.push(message.text());
+      }
+    });
     context.on('weberror', (error) => faults.push(error.error().message));
   });
   afterAll(() => browser.close());
@@ -55,56 +77,62 @@ describe.concurrent.each(ENGINE_NAMES)('a reader in %s', (engine) => {
     return page;
   };
 
-  it('sees the samples with their settings, with the page marked in the menu', async ({ expect }) => {
+  it('sees the samples with their settings, with the page marked in the menu', async ({ expect: engineExpect }) => {
     const page = await open('data-table.html');
     const current = page.getByRole('navigation', { name: 'Documentation' }).locator('[aria-current="page"]');
-    expect([await current.innerText(), await page.locator('.docs-room').first().locator('tbody tr').count() > 1]).toEqual(['Data table', true]);
-    expect(faults).toEqual([]);
+    engineExpect([await current.innerText(), (await page.locator('.docs-room').first().locator('tbody tr').count()) > 1]).toEqual([
+      'Data table',
+      true,
+    ]);
+    engineExpect(faults).toEqual([]);
   });
 
-  it('starts at the top of a page whose samples take the focus', async ({ expect }) => {
+  it('starts at the top of a page whose samples take the focus', async ({ expect: engineExpect }) => {
     const page = await open('error-summary.html');
-    expect(await page.evaluate(() => [scrollY, document.activeElement?.localName])).toEqual([0, 'body']);
+    engineExpect(await page.evaluate(() => [scrollY, document.activeElement?.localName])).toEqual([0, 'body']);
   });
 
-  it('chooses a framework once, for every sample and every page', async ({ expect }) => {
-    const shown = (page: Page): Promise<string[]> => page.locator('.docs-code').getByRole('tab', { selected: true }).allInnerTexts();
+  it('chooses a framework once, for every sample and every page', async ({ expect: engineExpect }) => {
     const first = await open('button.html');
     await first.locator('.docs-code').first().getByRole('tab', { name: 'Vue' }).click();
-    await expect.poll(() => shown(first)).toEqual(['Vue', 'Vue', 'Vue']);
+    await engineExpect.poll(() => shown(first)).toEqual(['Vue', 'Vue', 'Vue']);
     const second = await open('badge.html');
-    await expect.poll(() => shown(second)).toEqual(['Vue', 'Vue', 'Vue']);
-    expect(faults).toEqual([]);
+    await engineExpect.poll(() => shown(second)).toEqual(['Vue', 'Vue', 'Vue']);
+    engineExpect(faults).toEqual([]);
   });
 
-  it('opens a window with a button, and a link of a sample goes nowhere', async ({ expect }) => {
+  it('opens a window with a button, and a link of a sample goes nowhere', async ({ expect: engineExpect }) => {
     const page = await open('modal-dialog.html');
-    expect(await page.getByRole('dialog').count()).toBe(0);
+    engineExpect(await page.getByRole('dialog').count()).toBe(0);
     await page.getByRole('button', { name: 'Open the sample' }).first().click();
     await page.getByRole('dialog').waitFor();
     const links = await open('link.html');
     await links.locator('.docs-room a').first().click();
-    expect([links.url(), faults]).toEqual([`${ORIGIN}/link.html`, []]);
+    engineExpect([links.url(), faults]).toEqual([`${ORIGIN}/link.html`, []]);
   });
 
-  it('starts at the heading that the address names, with room for an open list above the code', async ({ expect }) => {
+  it('starts at the heading that the address names, with room for an open list above the code', async ({ expect: engineExpect }) => {
     const page = await open('combobox.html#when-to-use-it');
     const heading = await page.locator('#when-to-use-it').boundingBox();
-    expect([await page.evaluate(() => scrollY > 0), heading !== null && heading.y >= 0 && heading.y < 800]).toEqual([true, true]);
+    engineExpect([await page.evaluate(() => scrollY > 0), heading !== null && heading.y >= 0 && heading.y < 800]).toEqual([true, true]);
     // The first sample is closed, and the other two show their list.
-    const lists = await page.locator('.docs-room').evaluateAll((rooms) => rooms.map((room) => {
-      const list = room.querySelector('cf-combobox')?.shadowRoot?.querySelector('[role="listbox"]')?.getBoundingClientRect();
-      if (list === undefined || list.height === 0) return 'closed';
-      return list.bottom <= room.getBoundingClientRect().bottom + 1 ? 'has room' : 'covers the code';
-    }));
-    expect(lists).toEqual(['closed', 'has room', 'has room']);
+    const lists = await page.locator('.docs-room').evaluateAll((rooms) =>
+      rooms.map((room) => {
+        const list = room.querySelector('cf-combobox')?.shadowRoot?.querySelector('[role="listbox"]')?.getBoundingClientRect();
+        if (list === undefined || list.height === 0) {
+          return 'closed';
+        }
+        return list.bottom <= room.getBoundingClientRect().bottom + 1 ? 'has room' : 'covers the code';
+      }),
+    );
+    engineExpect(lists).toEqual(['closed', 'has room', 'has room']);
   });
 
-  it('finds a page with the search', async ({ expect }) => {
+  it('finds a page with the search', async ({ expect: engineExpect }) => {
     const page = await open('button.html');
     await page.getByRole('combobox', { name: 'Search the documentation' }).fill('data tab');
     await page.getByRole('option', { name: 'Data table', exact: true }).click();
     await page.waitForURL(`${ORIGIN}/data-table.html`);
-    expect(faults).toEqual([]);
+    engineExpect(faults).toEqual([]);
   });
 });

@@ -36,7 +36,7 @@ export function placeTooltip({ anchor, size: [w, h], bounds: [W, H], labels = []
   const along = shifts.flatMap((x) => [above, below].map((y) => ({ x, y })));
   const gap = (anchor.half ?? 0) + 14;
   const beside = [anchor.x + gap, anchor.x - gap - w].map((x) => ({ x: Math.max(0, Math.min(room, x)), y: Math.max(0, Math.min(H - h, anchor.y)) }));
-  const clear = ({ x, y }: TooltipPlace): boolean => x >= 0 && y >= 0 && x + w <= W && y + h <= H
-    && !labels.some((label) => boxesTouch({ x0: x, y0: y, x1: x + w, y1: y + h }, label, 4));
+  const clear = ({ x, y }: TooltipPlace): boolean =>
+    x >= 0 && y >= 0 && x + w <= W && y + h <= H && !labels.some((label) => boxesTouch({ x0: x, y0: y, x1: x + w, y1: y + h }, label, 4));
   return [...along, ...beside].find(clear) ?? { x: centered, y: above >= 0 ? above : below };
 }

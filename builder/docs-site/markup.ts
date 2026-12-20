@@ -36,7 +36,21 @@ export interface Dialect {
 }
 
 /** The elements of HTML that never have content. */
-const VOID_TAGS: ReadonlySet<string> = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+const VOID_TAGS: ReadonlySet<string> = new Set([
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'source',
+  'track',
+  'wbr',
+]);
 /** How long a line of code may be before its attributes go on lines of their own. */
 export const LINE_LENGTH = 100;
 const INDENT = '  ';
@@ -44,11 +58,16 @@ const INDENT = '  ';
 const TAG_OR_TEXT = /<\/([a-z][\w-]*)\s*>|<([a-z][\w-]*)((?:\s+[^\s=>/]+(?:="[^"]*")?)*)\s*(\/?)>|([^<]+)/giy;
 const ATTRIBUTE = /([^\s=]+)(?:="([^"]*)")?/g;
 
-const readAttributes = (text: string): Attribute[] => [...text.matchAll(ATTRIBUTE)].map((found) => ({ name: found[1] ?? '', value: found[2] ?? null }));
+const readAttributes = (text: string): Attribute[] =>
+  [...text.matchAll(ATTRIBUTE)].map((found) => ({ name: found[1] ?? '', value: found[2] ?? null }));
 
 const tokenOf = ([, closed, opened, attributes = '', slash, text]: RegExpExecArray): Token => {
-  if (closed !== undefined) return { kind: 'close', tag: closed };
-  if (opened === undefined) return { kind: 'text', text: text ?? '' };
+  if (closed !== undefined) {
+    return { kind: 'close', tag: closed };
+  }
+  if (opened === undefined) {
+    return { kind: 'text', text: text ?? '' };
+  }
   return { kind: 'open', tag: opened, attributes: readAttributes(attributes), alone: slash === '/' || VOID_TAGS.has(opened) };
 };
 
@@ -59,7 +78,9 @@ export function readMarkup(html: string): Token[] {
   while (reader.lastIndex < html.length) {
     const at = reader.lastIndex;
     const found = reader.exec(html);
-    if (found === null) throw new Error(`cannot read the HTML at: ${html.slice(at, at + 60)}`);
+    if (found === null) {
+      throw new Error(`cannot read the HTML at: ${html.slice(at, at + 60)}`);
+    }
     tokens.push(tokenOf(found));
   }
   return tokens;
@@ -77,13 +98,25 @@ function brokenElements(tokens: readonly Token[]): ReadonlySet<number> {
   const open = [{ place: TOP, texts: false, elements: false }];
   for (const [place, token] of tokens.entries()) {
     const parent = open.at(-1);
-    if (token.kind === 'text' && parent !== undefined) parent.texts ||= !isLayout(token);
-    if (token.kind === 'open' && parent !== undefined) parent.elements = true;
-    if (token.kind === 'open' && !token.alone) open.push({ place, texts: false, elements: false });
-    if (token.kind === 'close' && open.pop()?.place === TOP) throw new Error(`the tag </${token.tag}> closes nothing`);
-    if (token.kind === 'close' && parent?.elements === true && !parent.texts) broken.add(parent.place);
+    if (token.kind === 'text' && parent !== undefined) {
+      parent.texts ||= !isLayout(token);
+    }
+    if (token.kind === 'open' && parent !== undefined) {
+      parent.elements = true;
+    }
+    if (token.kind === 'open' && !token.alone) {
+      open.push({ place, texts: false, elements: false });
+    }
+    if (token.kind === 'close' && open.pop()?.place === TOP) {
+      throw new Error(`the tag </${token.tag}> closes nothing`);
+    }
+    if (token.kind === 'close' && parent?.elements === true && !parent.texts) {
+      broken.add(parent.place);
+    }
   }
-  if (open[0]?.texts === false) broken.add(TOP);
+  if (open[0]?.texts === false) {
+    broken.add(TOP);
+  }
   return broken;
 }
 
@@ -93,7 +126,9 @@ function openTag(token: OpenTag, dialect: Dialect, depth: number): string {
   const alone = VOID_TAGS.has(token.tag) ? dialect.voidEnd : ' />';
   const end = token.alone ? alone : '>';
   const line = `<${[name, ...attributes].join(' ')}${end}`;
-  if (attributes.length < 2 || line.length + depth * INDENT.length <= LINE_LENGTH) return line;
+  if (attributes.length < 2 || line.length + depth * INDENT.length <= LINE_LENGTH) {
+    return line;
+  }
   const inner = INDENT.repeat(depth + 1);
   return `<${name}\n${attributes.map((one) => `${inner}${one}\n`).join('')}${INDENT.repeat(depth)}${end.trim()}`;
 }
@@ -108,7 +143,9 @@ const newSheet = (): { add: (piece: string, depth: number) => void; endLine: () 
       started = true;
     },
     endLine: () => {
-      if (started) code += '\n';
+      if (started) {
+        code += '\n';
+      }
       started = false;
     },
     text: () => code.trimEnd(),
@@ -125,16 +162,24 @@ export function printMarkup(tokens: readonly Token[], dialect: Dialect, depth = 
   for (const [place, token] of tokens.entries()) {
     const breaks = open.at(-1) === true;
     if (token.kind === 'text') {
-      if (!breaks) sheet.add(dialect.text(token.text.replace(/\s+/g, ' ')), depthNow());
+      if (!breaks) {
+        sheet.add(dialect.text(token.text.replace(/\s+/g, ' ')), depthNow());
+      }
       continue;
     }
-    if (token.kind === 'open') sheet.add(openTag(token, dialect, depthNow()), depthNow());
-    if (token.kind === 'open' && !token.alone) open.push(breaks && canBreak.has(place));
+    if (token.kind === 'open') {
+      sheet.add(openTag(token, dialect, depthNow()), depthNow());
+    }
+    if (token.kind === 'open' && !token.alone) {
+      open.push(breaks && canBreak.has(place));
+    }
     if (token.kind === 'close') {
       open.pop();
       sheet.add(`</${dialect.tag(token.tag)}>`, depthNow());
     }
-    if (open.at(-1) === true) sheet.endLine();
+    if (open.at(-1) === true) {
+      sheet.endLine();
+    }
   }
   return sheet.text();
 }

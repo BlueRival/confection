@@ -16,10 +16,17 @@ import { CfStackedBarChartBase } from '../../../shared/stacked-bar-chart/stacked
 @Component({
   tag: 'cf-stacked-bar-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'stacked-bar-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'stacked-bar-chart.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'stacked-bar-chart.host.css',
   ],
   shadow: true,
 })

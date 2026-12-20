@@ -91,12 +91,18 @@ export class CfExitThisPage {
   private readonly handleKey = (event: KeyboardEvent): void => {
     // Any other key resets the count, so typing capital letters does not exit.
     if (event.key !== 'Shift') {
-      if (this.presses) this.resetCount();
+      if (this.presses) {
+        this.resetCount();
+      }
       return;
     }
-    if (event.repeat) return;
+    if (event.repeat) {
+      return;
+    }
     this.presses += 1;
-    if (this.presses === 1) this.timer = window.setTimeout(() => this.resetCount(), WINDOW_MS);
+    if (this.presses === 1) {
+      this.timer = window.setTimeout(() => this.resetCount(), WINDOW_MS);
+    }
     if (this.presses >= PRESSES) {
       this.leave('keyboard');
       return;
@@ -106,7 +112,9 @@ export class CfExitThisPage {
   };
 
   private readonly handleClick = (event: MouseEvent): void => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
     event.preventDefault();
     this.leave('click');
   };
@@ -117,11 +125,17 @@ export class CfExitThisPage {
       <div part="container" class="cf-exit-this-page">
         <div part="bar" class="cf-exit-this-page__bar">
           <a part="link" class="cf-exit-this-page__link" href={this.href} onClick={this.handleClick}>
-            <span part="label" class="cf-exit-this-page__label">{this.label ?? textOf(this.host, 'exitPage')}</span>
-            <span part="hint" class="cf-exit-this-page__hint" aria-hidden="true">{this.shown || (this.hint ?? textOf(this.host, 'exitPageHint'))}</span>
+            <span part="label" class="cf-exit-this-page__label">
+              {this.label ?? textOf(this.host, 'exitPage')}
+            </span>
+            <span part="hint" class="cf-exit-this-page__hint" aria-hidden="true">
+              {this.shown || (this.hint ?? textOf(this.host, 'exitPageHint'))}
+            </span>
           </a>
         </div>
-        <p part="status" class="cf-exit-this-page__status" role="status">{this.announcement}</p>
+        <p part="status" class="cf-exit-this-page__status" role="status">
+          {this.announcement}
+        </p>
       </div>,
     ];
   }

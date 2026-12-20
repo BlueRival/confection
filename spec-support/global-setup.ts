@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { buildLibrary } from '../builder/build-library.ts';
 import { parseConfig } from '../builder/config/parse-config.ts';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
+import { oneMapComment } from './map-comment.ts';
 import { SAMPLES_END } from './sample.ts';
 import { ROOT, SOURCE, SPEC_COMPILED, SPEC_END, SPEC_ROOT, SPEC_SOURCE, TEST_END } from './spec-root.ts';
 
@@ -23,14 +24,19 @@ const run = promisify(execFile);
 function copySource(): void {
   removeInside(ROOT, SPEC_SOURCE);
   removeInside(ROOT, path.join(SPEC_ROOT, '.build'));
-  fs.cpSync(SOURCE, SPEC_SOURCE, { recursive: true, filter: (from) => from !== path.join(SOURCE, 'generated') && !from.endsWith(SPEC_END) && !from.endsWith(TEST_END) && !from.endsWith(SAMPLES_END) });
+  fs.cpSync(SOURCE, SPEC_SOURCE, {
+    recursive: true,
+    filter: (from) => from !== path.join(SOURCE, 'generated') && !from.endsWith(SPEC_END) && !from.endsWith(TEST_END) && !from.endsWith(SAMPLES_END),
+  });
 }
 
 // One value for the whole copy: the name and the content of every file in it, and the config of the compile.
 function sourceMark(): string {
   const hash = createHash('sha256').update(fs.readFileSync(path.join(ROOT, COMPILER_CONFIG)));
-  const files = fs.readdirSync(SPEC_SOURCE, { recursive: true, encoding: 'utf8' }).sort();
-  for (const file of files.filter((one) => fs.statSync(path.join(SPEC_SOURCE, one)).isFile())) hash.update(file).update(fs.readFileSync(path.join(SPEC_SOURCE, file)));
+  const files = fs.readdirSync(SPEC_SOURCE, { recursive: true, encoding: 'utf8' }).toSorted();
+  for (const file of files.filter((one) => fs.statSync(path.join(SPEC_SOURCE, one)).isFile())) {
+    hash.update(file).update(fs.readFileSync(path.join(SPEC_SOURCE, file)));
+  }
   return hash.digest('hex');
 }
 
@@ -38,6 +44,7 @@ const textOrNothing = (file: string): string | undefined => (fs.existsSync(file)
 
 // The source map of a compiled file names each source by its path from the root of the project, in the copy. A reader of the map takes a path from the
 // folder of the map, so each is rewritten as the path from there to the file of the source that was copied. Coverage then counts the source itself.
+// Each module keeps one source map comment (map-comment.ts).
 const mapSchema = z.looseObject({ sources: z.array(z.string()) });
 function pointMapsAtSource(): void {
   const copy = `${path.relative(ROOT, SPEC_SOURCE)}/`;
@@ -46,6 +53,8 @@ function pointMapsAtSource(): void {
     const file = path.join(SPEC_COMPILED, name);
     const map = mapSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')));
     fs.writeFileSync(file, JSON.stringify({ ...map, sources: map.sources.map((one) => one.replace(copy, source)) }));
+    const module = file.slice(0, -'.map'.length);
+    fs.writeFileSync(module, oneMapComment(fs.readFileSync(module, 'utf8')));
   }
 }
 
@@ -59,8 +68,9 @@ async function compile(mark: string): Promise<void> {
 
 export default async function setup(): Promise<void> {
   copySource();
-  const config: unknown = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'config.json'), 'utf8'));
-  await buildLibrary(SPEC_ROOT, parseConfig(config));
+  await buildLibrary(SPEC_ROOT, parseConfig(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'config.json'), 'utf8'))));
   const mark = sourceMark();
-  if (textOrNothing(COMPILED_FROM) !== mark) await compile(mark);
+  if (textOrNothing(COMPILED_FROM) !== mark) {
+    await compile(mark);
+  }
 }

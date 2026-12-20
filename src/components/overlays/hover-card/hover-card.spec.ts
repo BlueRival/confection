@@ -1,20 +1,37 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { type Place, placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { heard, inside, press, sendThroughSlot } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import '../../actions/link/link.tsx';
 import '../../media/avatar/avatar.tsx';
 import './hover-card.tsx';
 import { samples } from './hover-card.samples.ts';
 
-interface CardHost extends HTMLElement { open: boolean; show: () => Promise<void>; hide: () => Promise<void> }
+interface CardHost extends HTMLElement {
+  open: boolean;
+  show: () => Promise<void>;
+  hide: () => Promise<void>;
+}
 
 // A card about a link, with a link in the card. The frame hears the pointer and the focus.
-async function card(settings: Record<string, unknown> = {}): Promise<{ host: CardHost; frame: HTMLElement; link: HTMLElement; inner: HTMLElement }> {
-  const host = await mountElement<CardHost>('cf-hover-card', { delay: 300, ...settings }, '<a slot="trigger" href="#dana">Dana</a><a class="inner" href="#mail">Email</a>');
-  return { host, frame: inside(host, '.cf-hover-card'), link: host.querySelector<HTMLElement>('[slot]')!, inner: host.querySelector<HTMLElement>('.inner')! };
+async function card(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: CardHost; frame: HTMLElement; link: HTMLElement; inner: HTMLElement }> {
+  const host = await mountElement<CardHost>(
+    'cf-hover-card',
+    { delay: 300, ...settings },
+    '<a slot="trigger" href="#dana">Dana</a><a class="inner" href="#mail">Email</a>',
+  );
+  return {
+    host,
+    frame: inside(host, '.cf-hover-card'),
+    link: present(host.querySelector<HTMLElement>('[slot]')),
+    inner: present(host.querySelector<HTMLElement>('.inner')),
+  };
 }
 
 // Moves the mock clock on and draws what it changed.
@@ -30,7 +47,9 @@ const focus = (from: HTMLElement, frame: HTMLElement, visible: boolean): void =>
 
 // The renders that wait on the mock clock are drawn before the real clock is back. Without it they are lost, and no later test draws anything.
 afterEach(async () => {
-  if (vi.isFakeTimers()) await pass(100);
+  if (vi.isFakeTimers()) {
+    await pass(100);
+  }
   vi.useRealTimers();
 });
 
@@ -137,7 +156,14 @@ describe('placing a hover card', () => {
   it.each([
     { where: 'under the link', left: 100, top: 100, moved: '0px', above: false },
     { where: 'moved back into the window at the right edge', left: 1200, top: 100, moved: '-236px', above: false },
-    { where: 'along the right edge of the link on a page that reads from the right', left: 600, top: 100, moved: '-240px', above: false, direction: 'rtl' },
+    {
+      where: 'along the right edge of the link on a page that reads from the right',
+      left: 600,
+      top: 100,
+      moved: '-240px',
+      above: false,
+      direction: 'rtl',
+    },
     { where: 'above a link at the bottom', left: 100, top: 740, moved: '0px', above: true },
   ])('opens $where', async ({ left, top, moved, above, direction = 'ltr' }) => {
     document.documentElement.style.direction = direction;

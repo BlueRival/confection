@@ -11,23 +11,29 @@ import type { CodeColorChoices, HueKind, SyntaxKind } from '../boundaries/code-c
 import { BuilderError } from '../pipeline/builder-error.ts';
 import { contrast } from './color.ts';
 
-
 const syntaxStepSchema = z.object({ step: z.string(), hex: z.string() }).readonly();
 const syntaxFamilySchema = z.object({ name: z.string(), steps: z.array(syntaxStepSchema).readonly() }).readonly();
 export type SyntaxFamily = z.infer<typeof syntaxFamilySchema>;
 
 /** The palette as the build has it: every family with its steps (in the order of the palette), the name of the neutral family, and the name of the primary one. */
-export const syntaxPaletteSchema = z.object({ families: z.array(syntaxFamilySchema).readonly(), neutral: z.string(), primary: z.string() }).readonly();
+export const syntaxPaletteSchema = z
+  .object({ families: z.array(syntaxFamilySchema).readonly(), neutral: z.string(), primary: z.string() })
+  .readonly();
 export type SyntaxPalette = z.infer<typeof syntaxPaletteSchema>;
 
 const RAMP_STEP = /^color\.([a-z][a-z0-9-]*)\.(\d+)$/;
 
 /** The color families of the tokens (a token `color.<family>.<step>`), with their steps, in the order of the tokens. The brand colors and the chart colors are not steps of a ramp. */
-export function syntaxPaletteOf(tokens: Readonly<Record<string, string>>, roles: { readonly primary: string; readonly neutral: string }): SyntaxPalette {
+export function syntaxPaletteOf(
+  tokens: Readonly<Record<string, string>>,
+  roles: { readonly primary: string; readonly neutral: string },
+): SyntaxPalette {
   const families = new Map<string, SyntaxFamily['steps'][number][]>();
   for (const [path, hex] of Object.entries(tokens)) {
     const [, family, step] = RAMP_STEP.exec(path) ?? [];
-    if (family === undefined || step === undefined) continue;
+    if (family === undefined || step === undefined) {
+      continue;
+    }
     families.set(family, [...(families.get(family) ?? []), { step, hex }]);
   }
   return { families: [...families].map(([name, steps]) => ({ name, steps })), neutral: roles.neutral, primary: roles.primary };
@@ -44,21 +50,25 @@ export type SyntaxColors = z.infer<typeof syntaxColorsSchema>;
 const toOklch = converter('oklch');
 
 // A step with what the choice needs of it: its contrast against the surface, and its lightness, chroma, and hue in OKLCH.
-const candidateSchema = z.object({ family: z.string(), step: z.string(), hex: z.string(), ratio: z.number(), lightness: z.number(), chroma: z.number(), hue: z.number() }).readonly();
+const candidateSchema = z
+  .object({ family: z.string(), step: z.string(), hex: z.string(), ratio: z.number(), lightness: z.number(), chroma: z.number(), hue: z.number() })
+  .readonly();
 type Candidate = z.infer<typeof candidateSchema>;
 // A color family that has a readable step: its name, its hue (the hue of its liveliest readable step), and its readable steps.
 const readableFamilySchema = z.object({ name: z.string(), hue: z.number(), readable: z.array(candidateSchema).readonly() }).readonly();
 type Family = z.infer<typeof readableFamilySchema>;
 
-const candidateOf = (family: string, surface: string) => (one: { readonly step: string; readonly hex: string }): Candidate => {
-  const { l, c, h } = toOklch(one.hex) ?? { l: 0, c: 0, h: 0 };
-  return { family, step: one.step, hex: one.hex, ratio: contrast(one.hex, surface), lightness: l, chroma: c, hue: h ?? 0 };
-};
+const candidateOf =
+  (family: string, surface: string) =>
+  (one: { readonly step: string; readonly hex: string }): Candidate => {
+    const { l, c, h } = toOklch(one.hex) ?? { l: 0, c: 0, h: 0 };
+    return { family, step: one.step, hex: one.hex, ratio: contrast(one.hex, surface), lightness: l, chroma: c, hue: h ?? 0 };
+  };
 
 const tokenOf = ({ family, step }: Candidate): SyntaxToken => ({ family, step });
 
 // The steps of a family with the most chroma first. The sort is stable, so equal chroma keeps the order of the palette.
-const livelyFirst = (steps: readonly Candidate[]): Candidate[] => [...steps].sort((a, b) => b.chroma - a.chroma);
+const livelyFirst = (steps: readonly Candidate[]): Candidate[] => [...steps].toSorted((a, b) => b.chroma - a.chroma);
 
 const hueDistance = (a: number, b: number): number => {
   const apart = Math.abs(a - b) % 360;
@@ -100,8 +110,10 @@ const better = (a: readonly [number, number], b: readonly [number, number]): boo
 // primary joins the pool and a family serves more than one kind. The pool is in the order of hue, so a tie goes to the first hand-out in that order.
 function chooseFamilies(primary: Family, others: readonly Family[], choices: CodeColorChoices): Family[] {
   const injective = others.length >= choices.others.length;
-  const byHue = [...(injective ? others : [primary, ...others])].sort((a, b) => a.hue - b.hue);
-  const found = assignments(byHue, choices.others.length, !injective).reduce<{ readonly handOut: Family[]; readonly spread: readonly [number, number] } | undefined>((best, handOut) => {
+  const byHue = [...(injective ? others : [primary, ...others])].toSorted((a, b) => a.hue - b.hue);
+  const found = assignments(byHue, choices.others.length, !injective).reduce<
+    { readonly handOut: Family[]; readonly spread: readonly [number, number] } | undefined
+  >((best, handOut) => {
     const spread = spreadOf(primary, handOut, choices);
     return best === undefined || better(spread, best.spread) ? { handOut, spread } : best;
   }, undefined);
@@ -115,19 +127,34 @@ function chooseFamilies(primary: Family, others: readonly Family[], choices: Cod
  */
 export function syntaxColors(palette: SyntaxPalette, surface: string, choices: CodeColorChoices): SyntaxColors {
   const neutralFamily = palette.families.find((family) => family.name === palette.neutral);
-  if (neutralFamily === undefined) throw new BuilderError(`The palette has no neutral family named ${palette.neutral}.`);
+  if (neutralFamily === undefined) {
+    throw new BuilderError(`The palette has no neutral family named ${palette.neutral}.`);
+  }
   const neutral = neutralFamily.steps.map(candidateOf(neutralFamily.name, surface));
-  const byRatio = [...neutral].sort((a, b) => a.ratio - b.ratio);
+  const byRatio = [...neutral].toSorted((a, b) => a.ratio - b.ratio);
   const strongest = byRatio.at(-1);
-  if (strongest === undefined) throw new BuilderError(`The neutral family ${palette.neutral} has no steps.`);
+  if (strongest === undefined) {
+    throw new BuilderError(`The neutral family ${palette.neutral} has no steps.`);
+  }
   const comment = byRatio.find((one) => one.ratio >= choices.readable) ?? strongest;
-  const punctuation = byRatio.find((one) => one.ratio >= choices.punctuationReadable && one.ratio > comment.ratio && one.ratio < strongest.ratio) ?? byRatio.find((one) => one.ratio >= choices.punctuationReadable) ?? strongest;
+  const punctuation =
+    byRatio.find((one) => one.ratio >= choices.punctuationReadable && one.ratio > comment.ratio && one.ratio < strongest.ratio) ??
+    byRatio.find((one) => one.ratio >= choices.punctuationReadable) ??
+    strongest;
 
-  const colored = palette.families.filter((family) => family.name !== palette.neutral).flatMap((family) => readableFamily(family, surface, choices.readable) ?? []);
+  const colored = palette.families
+    .filter((family) => family.name !== palette.neutral)
+    .flatMap((family) => readableFamily(family, surface, choices.readable) ?? []);
   const primary = colored.find((family) => family.name === palette.primary) ?? colored[0];
   const hues: Record<HueKind, SyntaxToken> = (() => {
-    if (primary === undefined) return Object.fromEntries(choices.order.map((kind) => [kind, tokenOf(strongest)])) as Record<HueKind, SyntaxToken>;
-    const handOut = chooseFamilies(primary, colored.filter((family) => family !== primary), choices);
+    if (primary === undefined) {
+      return Object.fromEntries(choices.order.map((kind) => [kind, tokenOf(strongest)])) as Record<HueKind, SyntaxToken>;
+    }
+    const handOut = chooseFamilies(
+      primary,
+      colored.filter((family) => family !== primary),
+      choices,
+    );
     const familyOf = familyOfKind(primary, handOut, choices);
     // Each kind in turn takes the liveliest step of its family that is the gap apart in lightness from the steps the family already gave; with none, the liveliest step.
     const given = new Map<string, Candidate[]>();
@@ -136,7 +163,8 @@ export function syntaxColors(palette: SyntaxPalette, surface: string, choices: C
         const family = familyOf(kind);
         const lively = livelyFirst(family.readable);
         const used = given.get(family.name) ?? [];
-        const step = lively.find((one) => used.every((other) => Math.abs(one.lightness - other.lightness) >= choices.lightnessGap)) ?? lively[0] ?? strongest;
+        const step =
+          lively.find((one) => used.every((other) => Math.abs(one.lightness - other.lightness) >= choices.lightnessGap)) ?? lively[0] ?? strongest;
         given.set(family.name, [...used, step]);
         return [kind, tokenOf(step)];
       }),

@@ -25,10 +25,28 @@ const TARGET_SAMPLES = 60000;
 const PNG_SIGNATURE = '89504e470d0a1a0a';
 
 const NAMED_COLORS: Readonly<Record<string, string>> = {
-  black: '#000000', white: '#FFFFFF', red: '#FF0000', green: '#008000', blue: '#0000FF', yellow: '#FFFF00',
-  cyan: '#00FFFF', aqua: '#00FFFF', magenta: '#FF00FF', fuchsia: '#FF00FF', orange: '#FFA500', purple: '#800080',
-  pink: '#FFC0CB', gray: '#808080', grey: '#808080', silver: '#C0C0C0', maroon: '#800000', navy: '#000080',
-  olive: '#808000', teal: '#008080', lime: '#00FF00', brown: '#A52A2A',
+  black: '#000000',
+  white: '#FFFFFF',
+  red: '#FF0000',
+  green: '#008000',
+  blue: '#0000FF',
+  yellow: '#FFFF00',
+  cyan: '#00FFFF',
+  aqua: '#00FFFF',
+  magenta: '#FF00FF',
+  fuchsia: '#FF00FF',
+  orange: '#FFA500',
+  purple: '#800080',
+  pink: '#FFC0CB',
+  gray: '#808080',
+  grey: '#808080',
+  silver: '#C0C0C0',
+  maroon: '#800000',
+  navy: '#000080',
+  olive: '#808000',
+  teal: '#008080',
+  lime: '#00FF00',
+  brown: '#A52A2A',
 };
 
 const UNSUPPORTED = 'Logo colors need an SVG or an 8-bit RGB or RGBA PNG without interlacing. Supply an SVG or convert the PNG.';
@@ -37,7 +55,9 @@ function paeth(a: number, b: number, c: number): number {
   const pa = Math.abs(b - c);
   const pb = Math.abs(a - c);
   const pc = Math.abs(a + b - 2 * c);
-  if (pa <= pb && pa <= pc) return a;
+  if (pa <= pb && pa <= pc) {
+    return a;
+  }
   return pb <= pc ? b : c;
 }
 
@@ -52,10 +72,15 @@ function unfilter(raw: Buffer, w: number, h: number, bpp: number): Buffer {
       const b = y > 0 ? (out[(y - 1) * stride + x] ?? 0) : 0;
       const c = x >= bpp && y > 0 ? (out[(y - 1) * stride + x - bpp] ?? 0) : 0;
       let v = line[x] ?? 0;
-      if (filter === 1) v += a;
-      else if (filter === 2) v += b;
-      else if (filter === 3) v += (a + b) >> 1;
-      else if (filter === 4) v += paeth(a, b, c);
+      if (filter === 1) {
+        v += a;
+      } else if (filter === 2) {
+        v += b;
+      } else if (filter === 3) {
+        v += (a + b) >> 1;
+      } else if (filter === 4) {
+        v += paeth(a, b, c);
+      }
       out[y * stride + x] = v & 255;
     }
   }
@@ -71,11 +96,17 @@ export function decodePng(buf: Buffer): Png {
     const len = buf.readUInt32BE(p);
     const type = buf.toString('ascii', p + 4, p + 8);
     const data = buf.subarray(p + 8, p + 8 + len);
-    if (type === 'IHDR') header = { w: data.readUInt32BE(0), h: data.readUInt32BE(4), depth: data[8], type: data[9], interlace: data[12] };
-    if (type === 'IDAT') idat.push(data);
+    if (type === 'IHDR') {
+      header = { w: data.readUInt32BE(0), h: data.readUInt32BE(4), depth: data[8], type: data[9], interlace: data[12] };
+    }
+    if (type === 'IDAT') {
+      idat.push(data);
+    }
     p += 12 + len;
   }
-  if (!header || header.depth !== 8 || header.interlace !== 0 || (header.type !== 6 && header.type !== 2)) throw new Error(UNSUPPORTED);
+  if (!header || header.depth !== 8 || header.interlace !== 0 || (header.type !== 6 && header.type !== 2)) {
+    throw new Error(UNSUPPORTED);
+  }
   const bpp = header.type === 6 ? 4 : 3;
   return { w: header.w, h: header.h, bpp, data: unfilter(inflateSync(Buffer.concat(idat)), header.w, header.h, bpp) };
 }
@@ -88,7 +119,9 @@ function pngSamples(buf: Buffer): Sample[] {
   for (let y = 0; y < img.h; y += step) {
     for (let x = 0; x < img.w; x += step) {
       const i = (y * img.w + x) * img.bpp;
-      if (img.bpp === 4 && (img.data[i + 3] ?? 0) < MIN_ALPHA) continue;
+      if (img.bpp === 4 && (img.data[i + 3] ?? 0) < MIN_ALPHA) {
+        continue;
+      }
       samples.push({ r: img.data[i] ?? 0, g: img.data[i + 1] ?? 0, b: img.data[i + 2] ?? 0, weight: 1 });
     }
   }
@@ -104,7 +137,9 @@ function parseLiteral(text: string): number[] | null {
     return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
   }
   const rgb = /^rgb\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)\s*\)$/.exec(text);
-  if (rgb) return rgb.slice(1, 4).map((v) => Math.min(255, Number(v)));
+  if (rgb) {
+    return rgb.slice(1, 4).map((v) => Math.min(255, Number(v)));
+  }
   return null;
 }
 
@@ -120,7 +155,9 @@ function svgSamples(text: string): Sample[] {
   const counts = new Map<string, number>();
   for (const m of text.matchAll(pattern)) {
     const rgb = parseColor(m[1] ?? '');
-    if (rgb) counts.set(rgb.join(','), (counts.get(rgb.join(',')) ?? 0) + 1);
+    if (rgb) {
+      counts.set(rgb.join(','), (counts.get(rgb.join(',')) ?? 0) + 1);
+    }
   }
   return [...counts].map(([key, weight]) => {
     const [r = 0, g = 0, b = 0] = key.split(',').map(Number);
@@ -130,14 +167,16 @@ function svgSamples(text: string): Sample[] {
 
 function mergeClusters(clusters: readonly Cluster[]): Cluster[] {
   const merged: Cluster[] = [];
-  for (const c of [...clusters].sort((p, q) => q.n - p.n)) {
+  for (const c of [...clusters].toSorted((p, q) => q.n - p.n)) {
     const m = merged.find((k) => Math.hypot(k.l - c.l, k.a - c.a, k.b - c.b) < MERGE_DISTANCE);
     if (!m) {
       merged.push({ ...c });
       continue;
     }
     const total = m.n + c.n;
-    for (const axis of ['l', 'a', 'b'] as const) m[axis] = (m[axis] * m.n + c[axis] * c.n) / total;
+    for (const axis of ['l', 'a', 'b'] as const) {
+      m[axis] = (m[axis] * m.n + c[axis] * c.n) / total;
+    }
     m.n = total;
   }
   return merged;
@@ -153,7 +192,9 @@ export function clusterColors(samples: readonly Sample[]): LogoColor[] {
   let total = 0;
   for (const s of samples) {
     const lab = toOklab({ mode: 'rgb', r: s.r / 255, g: s.g / 255, b: s.b / 255 });
-    if (Math.hypot(lab.a, lab.b) < MIN_CHROMA) continue;
+    if (Math.hypot(lab.a, lab.b) < MIN_CHROMA) {
+      continue;
+    }
     total += s.weight;
     const key = [Math.round(lab.l / 0.06), Math.round(lab.a / 0.03), Math.round(lab.b / 0.03)].join(',');
     const e = bins.get(key) ?? { n: 0, l: 0, a: 0, b: 0 };
@@ -167,7 +208,7 @@ export function clusterColors(samples: readonly Sample[]): LogoColor[] {
   return mergeClusters(clusters)
     .map((c) => ({ ...c, share: c.n / total, chroma: Math.hypot(c.a, c.b) }))
     .filter((c) => c.share >= MIN_SHARE)
-    .sort((p, q) => q.share * q.chroma - p.share * p.chroma)
+    .toSorted((p, q) => q.share * q.chroma - p.share * p.chroma)
     .slice(0, MAX_CLUSTERS)
     .map((c) => {
       const rgb = toRgb({ mode: 'oklab', l: c.l, a: c.a, b: c.b });
@@ -179,8 +220,12 @@ export function clusterColors(samples: readonly Sample[]): LogoColor[] {
 export function seedsFromLogo(buffer: Buffer): LogoColor[] {
   const isPng = buffer.subarray(0, 8).toString('hex') === PNG_SIGNATURE;
   const text = isPng ? '' : buffer.toString('utf8');
-  if (!isPng && !/<svg[\s>]/i.test(text)) throw new Error(UNSUPPORTED);
+  if (!isPng && !/<svg[\s>]/i.test(text)) {
+    throw new Error(UNSUPPORTED);
+  }
   const clusters = clusterColors(isPng ? pngSamples(buffer) : svgSamples(text));
-  if (clusters.length === 0) throw new Error('The logo has no colored area that is large enough to serve as a key color. List the key colors in seeds.keys instead.');
+  if (clusters.length === 0) {
+    throw new Error('The logo has no colored area that is large enough to serve as a key color. List the key colors in seeds.keys instead.');
+  }
   return clusters;
 }

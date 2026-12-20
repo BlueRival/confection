@@ -22,9 +22,7 @@ const LIVE = ['status', 'alert'];
  */
 @Component({
   tag: 'cf-inline-message',
-  styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'inline-message.css', 'inline-message.host.css',
-  ],
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'inline-message.css', 'inline-message.host.css'],
   shadow: true,
 })
 export class CfInlineMessage {
@@ -40,11 +38,23 @@ export class CfInlineMessage {
   render() {
     const variant = PREFIXES[this.variant] ? this.variant : 'info';
     return (
-      <div part="base" class={{ 'cf-inline-message': true, [`cf-inline-message--${variant}`]: variant !== 'info' }}
-        role={LIVE.includes(this.live) ? this.live : undefined}>
+      <div
+        part="base"
+        class={{ 'cf-inline-message': true, [`cf-inline-message--${variant}`]: variant !== 'info' }}
+        role={LIVE.includes(this.live) ? this.live : undefined}
+      >
         <Icon name={ICONS[variant] ?? 'info'} class="cf-inline-message__icon" />
-        <span part="text" class="cf-inline-message__text"><span part="prefix" class="cf-visually-hidden-text">{PREFIXES[variant]}</span><slot></slot></span>
-        {this.action ? <a part="action" class="cf-inline-message__action" href={this.actionHref || '#'}>{this.action}</a> : null}
+        <span part="text" class="cf-inline-message__text">
+          <span part="prefix" class="cf-visually-hidden-text">
+            {PREFIXES[variant]}
+          </span>
+          <slot></slot>
+        </span>
+        {this.action ? (
+          <a part="action" class="cf-inline-message__action" href={this.actionHref || '#'}>
+            {this.action}
+          </a>
+        ) : null}
       </div>
     );
   }

@@ -5,18 +5,32 @@
     transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .cf-gauge__band--good { fill: var(--cf-color-dataviz-status-good); }
-  .cf-gauge__band--caution { fill: var(--cf-color-dataviz-status-caution); }
-  .cf-gauge__band--bad { fill: var(--cf-color-dataviz-status-bad); }
+  .cf-gauge__band--good {
+    fill: var(--cf-color-dataviz-status-good);
+  }
+  .cf-gauge__band--caution {
+    fill: var(--cf-color-dataviz-status-caution);
+  }
+  .cf-gauge__band--bad {
+    fill: var(--cf-color-dataviz-status-bad);
+  }
 
   .cf-gauge__band--active {
     opacity: 0.8;
   }
 
-  .cf-gauge__key--good { color: var(--cf-color-dataviz-status-good); }
-  .cf-gauge__key--caution { color: var(--cf-color-dataviz-status-caution); }
-  .cf-gauge__key--bad { color: var(--cf-color-dataviz-status-bad); }
-  .cf-gauge__key--neutral { color: var(--cf-color-dataviz-status-neutral); }
+  .cf-gauge__key--good {
+    color: var(--cf-color-dataviz-status-good);
+  }
+  .cf-gauge__key--caution {
+    color: var(--cf-color-dataviz-status-caution);
+  }
+  .cf-gauge__key--bad {
+    color: var(--cf-color-dataviz-status-bad);
+  }
+  .cf-gauge__key--neutral {
+    color: var(--cf-color-dataviz-status-neutral);
+  }
 
   .cf-gauge__marker-ring {
     fill: var(--cf-color-background-surface);

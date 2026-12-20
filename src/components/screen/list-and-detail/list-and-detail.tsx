@@ -39,9 +39,14 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-list-and-detail',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'list-and-detail.css', '../../cards/card/card.css',
-    '../../text-styles/caption-text/caption-text.css', '../../text-styles/eyebrow-label/eyebrow-label.css',
-    '../../text-styles/section-heading/section-heading.css', 'list-and-detail.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'list-and-detail.css',
+    '../../cards/card/card.css',
+    '../../text-styles/caption-text/caption-text.css',
+    '../../text-styles/eyebrow-label/eyebrow-label.css',
+    '../../text-styles/section-heading/section-heading.css',
+    'list-and-detail.host.css',
   ],
   shadow: true,
 })
@@ -92,8 +97,11 @@ export class CfListAndDetail {
   componentDidRender(): void {
     const task = this.pendingFocus;
     this.pendingFocus = null;
-    if (task === 'selected') this.focusSelected();
-    else if (task === 'detail' && this.listHidden()) this.focusDetailTitle();
+    if (task === 'selected') {
+      this.focusSelected();
+    } else if (task === 'detail' && this.listHidden()) {
+      this.focusDetailTitle();
+    }
   }
 
   private listHidden(): boolean {
@@ -104,12 +112,16 @@ export class CfListAndDetail {
   private focusSelected(): void {
     const options = [...(this.host.shadowRoot?.querySelectorAll('[role="option"]') ?? [])];
     const selected = options.find((option) => option.getAttribute('aria-selected') === 'true');
-    if (selected instanceof HTMLElement) selected.focus();
+    if (selected instanceof HTMLElement) {
+      selected.focus();
+    }
   }
 
   private focusDetailTitle(): void {
     const title = this.host.shadowRoot?.querySelector('#detail-title');
-    if (title instanceof HTMLElement) title.focus();
+    if (title instanceof HTMLElement) {
+      title.focus();
+    }
   }
 
   // The focus moves after the next draw. A draw is asked for, so it happens even when nothing else changed.
@@ -119,13 +131,17 @@ export class CfListAndDetail {
   }
 
   private setView(view: ListAndDetailView): void {
-    if (view === this.view) return;
+    if (view === this.view) {
+      return;
+    }
     this.view = view;
     this.cfViewChange.emit({ view });
   }
 
   private select(value: string): void {
-    if (value === this.selected) return;
+    if (value === this.selected) {
+      return;
+    }
     this.selected = value;
     this.cfSelect.emit({ value });
   }
@@ -151,7 +167,9 @@ export class CfListAndDetail {
       event.preventDefault();
       const values = this.items.elements.map((item) => itemText(item, 'value'));
       const target = targetValue(values, this.selected, event.key);
-      if (target !== undefined) this.select(target);
+      if (target !== undefined) {
+        this.select(target);
+      }
       this.focusAfterRender('selected');
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
@@ -171,11 +189,20 @@ export class CfListAndDetail {
     const value = itemText(item, 'value');
     const isSelected = value === this.selected;
     return (
-      <li part="item" class="cf-list-and-detail__item" role="option" aria-selected={isSelected ? 'true' : 'false'}
+      <li
+        part="item"
+        class="cf-list-and-detail__item"
+        role="option"
+        aria-selected={isSelected ? 'true' : 'false'}
         tabindex={isSelected || (!found && index === 0) ? '0' : '-1'}
-        onClick={() => this.choose(value)}>
-        <span class="cf-list-and-detail__item-title" title={itemText(item, 'heading')}>{itemText(item, 'heading')}</span>
-        <span class="cf-list-and-detail__item-aside"><slot name={this.items.slotName(index)}></slot></span>
+        onClick={() => this.choose(value)}
+      >
+        <span class="cf-list-and-detail__item-title" title={itemText(item, 'heading')}>
+          {itemText(item, 'heading')}
+        </span>
+        <span class="cf-list-and-detail__item-aside">
+          <slot name={this.items.slotName(index)}></slot>
+        </span>
         {itemText(item, 'meta') ? <span class="cf-list-and-detail__item-meta">{itemText(item, 'meta')}</span> : null}
       </li>
     );
@@ -186,8 +213,14 @@ export class CfListAndDetail {
     return (
       <div part="list-pane" class="cf-list-and-detail__list-pane">
         <div part="list-header" class="cf-list-and-detail__list-header">
-          <Title part="list-title" class="cf-card__title" id="list-title">{this.heading}</Title>
-          {this.summary ? <span part="summary" class="cf-caption-text">{this.summary}</span> : null}
+          <Title part="list-title" class="cf-card__title" id="list-title">
+            {this.heading}
+          </Title>
+          {this.summary ? (
+            <span part="summary" class="cf-caption-text">
+              {this.summary}
+            </span>
+          ) : null}
         </div>
         <ul part="list" class="cf-list-and-detail__list" role="listbox" aria-labelledby="list-title" onKeyDown={this.handleListKeydown}>
           {items.map((item, index) => this.renderItem(item, index, found))}
@@ -197,22 +230,39 @@ export class CfListAndDetail {
   }
 
   private renderDetail(found: Element | undefined): VNode | (VNode | null)[] {
-    if (!found) return <p part="empty" class="cf-list-and-detail__empty" id="detail-title">{this.emptyText ?? textOf(this.host, 'selectItem')}</p>;
+    if (!found) {
+      return (
+        <p part="empty" class="cf-list-and-detail__empty" id="detail-title">
+          {this.emptyText ?? textOf(this.host, 'selectItem')}
+        </p>
+      );
+    }
     const Title = headingTag(this.headingLevel, 2);
     const heading = itemText(found, 'heading');
     return [
-        <button part="back" class="cf-list-and-detail__back" type="button" onClick={this.handleBack}>
-          <Icon name="arrow-left" class="cf-list-and-detail__back-icon" />{this.backLabel ?? textOf(this.host, 'backToList')}
-        </button>,
-        <header part="detail-header" class="cf-list-and-detail__detail-header">
-          {this.detailEyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.detailEyebrow}</p> : null}
-          <div class="cf-list-and-detail__detail-title">
-            <Title part="detail-title" class="cf-section-heading cf-list-and-detail__heading" id="detail-title" tabindex="-1" title={heading}>{heading}</Title>
-            <slot name="status"></slot>
-          </div>
-        </header>,
-        <slot></slot>,
-        this.slots.has('actions') ? <div part="actions" class="cf-list-and-detail__actions"><slot name="actions"></slot></div> : null,
+      <button part="back" class="cf-list-and-detail__back" type="button" onClick={this.handleBack}>
+        <Icon name="arrow-left" class="cf-list-and-detail__back-icon" />
+        {this.backLabel ?? textOf(this.host, 'backToList')}
+      </button>,
+      <header part="detail-header" class="cf-list-and-detail__detail-header">
+        {this.detailEyebrow ? (
+          <p part="eyebrow" class="cf-eyebrow-label">
+            {this.detailEyebrow}
+          </p>
+        ) : null}
+        <div class="cf-list-and-detail__detail-title">
+          <Title part="detail-title" class="cf-section-heading cf-list-and-detail__heading" id="detail-title" tabindex="-1" title={heading}>
+            {heading}
+          </Title>
+          <slot name="status"></slot>
+        </div>
+      </header>,
+      <slot></slot>,
+      this.slots.has('actions') ? (
+        <div part="actions" class="cf-list-and-detail__actions">
+          <slot name="actions"></slot>
+        </div>
+      ) : null,
     ];
   }
 
@@ -220,12 +270,20 @@ export class CfListAndDetail {
     const items = this.items.elements;
     const found = items.find((item) => itemText(item, 'value') === this.selected);
     return (
-      <section part="base" class="cf-list-and-detail" data-view={this.view} aria-label={this.label || this.heading || undefined} onKeyDown={this.handleEscape}>
+      <section
+        part="base"
+        class="cf-list-and-detail"
+        data-view={this.view}
+        aria-label={this.label || this.heading || undefined}
+        onKeyDown={this.handleEscape}
+      >
         {this.renderListPane(items, Boolean(found))}
         <article part="detail" class="cf-list-and-detail__detail" aria-labelledby="detail-title">
           {this.renderDetail(found)}
         </article>
-        <p class="cf-visually-hidden-text" role="status">{this.status}</p>
+        <p class="cf-visually-hidden-text" role="status">
+          {this.status}
+        </p>
       </section>
     );
   }

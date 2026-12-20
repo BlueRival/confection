@@ -36,7 +36,9 @@ const cut = (value: number): number => Math.floor(value * 100) / 100;
 function nextCoverage(floor: Coverage, now: Coverage, part: string, worse: string[]): Coverage {
   const next = { ...floor };
   for (const kind of KINDS) {
-    if (now[kind] < floor[kind]) worse.push(`coverage of ${part}, ${kind}: ${String(now[kind])}, below the floor of ${String(floor[kind])}`);
+    if (now[kind] < floor[kind]) {
+      worse.push(`coverage of ${part}, ${kind}: ${String(now[kind])}, below the floor of ${String(floor[kind])}`);
+    }
     next[kind] = Math.max(floor[kind], cut(now[kind]));
   }
   return next;
@@ -50,7 +52,9 @@ export function nextMetrics(recorded: Metrics, measured: Measured): NextMetrics 
     worse.push(`vulnerabilities: ${String(measured.vulnerabilities)}, more than ${String(recorded.vulnerabilities)}`);
   }
   const scorecard = measured.scorecard ?? recorded.scorecard;
-  if (scorecard < recorded.scorecard) worse.push(`OpenSSF Scorecard: ${String(scorecard)}, below ${String(recorded.scorecard)}`);
+  if (scorecard < recorded.scorecard) {
+    worse.push(`OpenSSF Scorecard: ${String(scorecard)}, below ${String(recorded.scorecard)}`);
+  }
   const metrics: Metrics = {
     coverage: { builder: builder ?? recorded.coverage.builder, elements: elements ?? recorded.coverage.elements },
     testDefinitions: { ...measured.testDefinitions },
@@ -70,7 +74,9 @@ export function listedSuites(scripts: Readonly<Record<string, string>>): Record<
   const suites: Record<string, string> = {};
   for (const name of names) {
     const script = scripts[name] ?? '';
-    if (script.startsWith('vitest run')) suites[name] = `list --json${script.slice('vitest run'.length)}`;
+    if (script.startsWith('vitest run')) {
+      suites[name] = `list --json${script.slice('vitest run'.length)}`;
+    }
   }
   return suites;
 }

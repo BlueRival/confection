@@ -23,11 +23,17 @@ export class CfSettingsActions {
   @Prop({ reflect: true }) saved = false;
 
   render(): VNode {
-    const statusClasses = { 'cf-settings-screen__status': Boolean(this.status), 'cf-settings-screen__status--saved': this.saved && Boolean(this.status) };
+    const statusClasses = {
+      'cf-settings-screen__status': Boolean(this.status),
+      'cf-settings-screen__status--saved': this.saved && Boolean(this.status),
+    };
     return (
       <div part="base" class="cf-settings-screen__footer">
         <slot></slot>
-        <span part="status" class={statusClasses} role="status">{this.status && this.saved ? <Icon name="check" class="cf-settings-screen__status-icon" /> : null}{this.status || null}</span>
+        <span part="status" class={statusClasses} role="status">
+          {this.status && this.saved ? <Icon name="check" class="cf-settings-screen__status-icon" /> : null}
+          {this.status || null}
+        </span>
       </div>
     );
   }

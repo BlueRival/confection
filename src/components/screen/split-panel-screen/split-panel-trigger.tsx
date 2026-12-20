@@ -14,7 +14,12 @@ import { textOf } from '../../../shared/language/language';
  */
 @Component({
   tag: 'cf-split-panel-trigger',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'split-panel-screen.css', 'split-panel-trigger.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'split-panel-screen.css',
+    'split-panel-trigger.host.css',
+  ],
   shadow: { delegatesFocus: true },
 })
 export class CfSplitPanelTrigger {
@@ -24,6 +29,13 @@ export class CfSplitPanelTrigger {
   @Prop() action?: string;
 
   render(): VNode {
-    return <button part="base" class="cf-split-panel-screen__trigger" type="button" aria-expanded={this.expanded ? 'true' : 'false'}><slot></slot><span part="hidden-text" class="cf-visually-hidden-text">. {this.action ?? textOf(getElement(this), 'showDetails')}</span></button>;
+    return (
+      <button part="base" class="cf-split-panel-screen__trigger" type="button" aria-expanded={this.expanded ? 'true' : 'false'}>
+        <slot></slot>
+        <span part="hidden-text" class="cf-visually-hidden-text">
+          . {this.action ?? textOf(getElement(this), 'showDetails')}
+        </span>
+      </button>
+    );
   }
 }

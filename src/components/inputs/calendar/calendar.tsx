@@ -3,8 +3,23 @@ import { Component, Element, Method, Prop, State, Watch, forceUpdate, Event, h }
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import {
-  addDays, addMonths, blocked, compare, daysInMonth, endOfMonth, endOfWeek, formatFull, formatMonth, isValidISO,
-  parts, startOfMonth, startOfWeek, todayOf, toISO, uid as nextUid, weekday,
+  addDays,
+  addMonths,
+  blocked,
+  compare,
+  daysInMonth,
+  endOfMonth,
+  endOfWeek,
+  formatFull,
+  formatMonth,
+  isValidISO,
+  parts,
+  startOfMonth,
+  startOfWeek,
+  todayOf,
+  toISO,
+  uid as nextUid,
+  weekday,
 } from '../../../shared/dates';
 import type { DateLimits } from '../../../shared/dates';
 import { Icon } from '../../../shared/icon/icon';
@@ -96,7 +111,9 @@ export class CfCalendar {
 
   // The first visible month: the month the consumer set with `view`, or the month of the chosen date, or this month.
   get firstMonth(): string {
-    if (this._view) return this._view;
+    if (this._view) {
+      return this._view;
+    }
     const seed = [this.view && (this.view.length === 7 ? `${this.view}-01` : this.view), this.value, this.start, this.todayDate].find(isValidISO);
     return startOfMonth(seed ?? this.todayDate);
   }
@@ -122,7 +139,9 @@ export class CfCalendar {
 
   @Watch('view')
   onViewChange(): void {
-    if (!this.view) return;
+    if (!this.view) {
+      return;
+    }
     this._view = '';
     this._focus = '';
   }
@@ -141,13 +160,17 @@ export class CfCalendar {
   }
 
   private revealDate(date: string): void {
-    if (!isValidISO(date)) return;
+    if (!isValidISO(date)) {
+      return;
+    }
     this._focus = date;
     this.showMonthOf(date);
   }
 
   private showMonthOf(date: string): void {
-    if (this.isVisible(date)) return;
+    if (this.isVisible(date)) {
+      return;
+    }
     const count = this.monthStarts.length;
     this._view = compare(date, this.firstMonth) < 0 ? startOfMonth(date) : addMonths(startOfMonth(date), -(count - 1));
   }
@@ -159,18 +182,27 @@ export class CfCalendar {
   // Focus moves once the date is drawn: at once when its cell is there, else after the next drawing.
   private moveFocus(date: string): void {
     let target = date;
-    if (this.min && compare(target, this.min) < 0) target = this.min;
-    if (this.max && compare(target, this.max) > 0) target = this.max;
+    if (this.min && compare(target, this.min) < 0) {
+      target = this.min;
+    }
+    if (this.max && compare(target, this.max) > 0) {
+      target = this.max;
+    }
     this._focus = target;
     this.showMonthOf(target);
     const now = this.cell(target);
-    if (now && this.isVisible(target)) now.focus();
-    else this.pendingFocus = target;
+    if (now && this.isVisible(target)) {
+      now.focus();
+    } else {
+      this.pendingFocus = target;
+    }
   }
 
   componentDidRender(): void {
     const wanted = this.pendingFocus;
-    if (!wanted) return;
+    if (!wanted) {
+      return;
+    }
     this.pendingFocus = '';
     this.cell(wanted === 'tab' ? this.tabDate : wanted)?.focus();
   }
@@ -180,7 +212,9 @@ export class CfCalendar {
   }
 
   private select(date: string): void {
-    if (blocked(date, this.limits)) return;
+    if (blocked(date, this.limits)) {
+      return;
+    }
     this._focus = date;
     if (!this.range) {
       this.value = date;
@@ -208,13 +242,17 @@ export class CfCalendar {
 
   private readonly handleClick = (event: MouseEvent): void => {
     const date = this.dateOf(event);
-    if (!date) return;
+    if (!date) {
+      return;
+    }
     this.cell(date)?.focus();
     this.select(date);
   };
 
   private readonly handleHover = (event: PointerEvent): void => {
-    if (this.range && this.start && !this.end) this._hover = this.dateOf(event) ?? '';
+    if (this.range && this.start && !this.end) {
+      this._hover = this.dateOf(event) ?? '';
+    }
   };
 
   private readonly handleLeave = (): void => {
@@ -223,7 +261,9 @@ export class CfCalendar {
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     const date = this.dateOf(event);
-    if (!date) return;
+    if (!date) {
+      return;
+    }
     const { key, shiftKey } = event;
     const moves: Record<string, () => string> = {
       ArrowLeft: () => addDays(date, -1),
@@ -247,11 +287,13 @@ export class CfCalendar {
 
   // How the date relates to the chosen value or range.
   private dayState(date: string): DayState {
-    if (!this.range) return { selected: date === this.value };
+    if (!this.range) {
+      return { selected: date === this.value };
+    }
     const { start, end } = this;
     const picking = Boolean(start) && !end;
     // While the user picks the end, the date under the pointer or focus previews the range.
-    const preview = picking ? (this._hover || this._focus) : '';
+    const preview = picking ? this._hover || this._focus : '';
     const last = end || (preview && compare(preview, start) > 0 ? preview : '');
     return {
       selected: date === start || date === end,
@@ -278,11 +320,20 @@ export class CfCalendar {
     };
     const selectedLike = s.selected || s.inside || (s.last && !s.preview);
     return (
-      <td part="day" role="gridcell" class={classes} data-date={date} tabindex={date === tabDate ? '0' : '-1'}
+      <td
+        part="day"
+        role="gridcell"
+        class={classes}
+        data-date={date}
+        tabindex={date === tabDate ? '0' : '-1'}
         aria-selected={selectedLike ? 'true' : 'false'}
-        aria-disabled={off ? 'true' : undefined} aria-current={isToday ? 'date' : undefined}
-        aria-label={isToday ? textOf(this.host, 'dayIsToday', { date: formatFull(date, language) }) : formatFull(date, language)}>
-        <span class="cf-calendar__day" aria-hidden="true">{day}</span>
+        aria-disabled={off ? 'true' : undefined}
+        aria-current={isToday ? 'date' : undefined}
+        aria-label={isToday ? textOf(this.host, 'dayIsToday', { date: formatFull(date, language) }) : formatFull(date, language)}
+      >
+        <span class="cf-calendar__day" aria-hidden="true">
+          {day}
+        </span>
       </td>
     );
   }
@@ -302,9 +353,11 @@ export class CfCalendar {
       <tr role="row">
         {Array.from({ length: 7 }, (_, c) => {
           const dayNumber = w * 7 + c - lead + 1;
-          return dayNumber < 1 || dayNumber > total
-            ? <td role="gridcell" class="cf-calendar__cell cf-calendar__cell--empty" aria-hidden="true"></td>
-            : this.renderDay(toISO(year, month, dayNumber), tabDate);
+          return dayNumber < 1 || dayNumber > total ? (
+            <td role="gridcell" class="cf-calendar__cell cf-calendar__cell--empty" aria-hidden="true"></td>
+          ) : (
+            this.renderDay(toISO(year, month, dayNumber), tabDate)
+          );
         })}
       </tr>
     );
@@ -323,20 +376,31 @@ export class CfCalendar {
       <div part="month" class="cf-calendar__month">
         <div part="header" class="cf-calendar__header">
           {index === 0 ? this.renderNav('prev', prevBlocked) : <span class="cf-calendar__nav-space"></span>}
-          <div part="title" class="cf-calendar__title" id={titleId} aria-live="polite">{formatMonth(first, languageOf(this.host))}</div>
+          <div part="title" class="cf-calendar__title" id={titleId} aria-live="polite">
+            {formatMonth(first, languageOf(this.host))}
+          </div>
           {index === count - 1 ? this.renderNav('next', nextBlocked) : <span class="cf-calendar__nav-space"></span>}
         </div>
-        <table part="grid" class="cf-calendar__grid" role="grid" aria-labelledby={titleId}
-          onClick={this.handleClick} onKeyDown={this.handleKeydown} onPointerOver={this.handleHover}
-          onPointerLeave={this.handleLeave}>
+        <table
+          part="grid"
+          class="cf-calendar__grid"
+          role="grid"
+          aria-labelledby={titleId}
+          onClick={this.handleClick}
+          onKeyDown={this.handleKeydown}
+          onPointerOver={this.handleHover}
+          onPointerLeave={this.handleLeave}
+        >
           <thead>
             <tr role="row">
-              {weekFrom(firstDayOfWeek(languageOf(this.host))).map((day) => <th part="weekday" scope="col" class="cf-calendar__weekday" abbr={dateText(languageOf(this.host), day, 'weekdayLong')}>{dateText(languageOf(this.host), day, 'weekdayShort')}</th>)}
+              {weekFrom(firstDayOfWeek(languageOf(this.host))).map((day) => (
+                <th part="weekday" scope="col" class="cf-calendar__weekday" abbr={dateText(languageOf(this.host), day, 'weekdayLong')}>
+                  {dateText(languageOf(this.host), day, 'weekdayShort')}
+                </th>
+              ))}
             </tr>
           </thead>
-          <tbody>
-            {Array.from({ length: weeks }, (_, w) => this.renderWeek(year, month, w, lead, total, tabDate))}
-          </tbody>
+          <tbody>{Array.from({ length: weeks }, (_, w) => this.renderWeek(year, month, w, lead, total, tabDate))}</tbody>
         </table>
       </div>
     );

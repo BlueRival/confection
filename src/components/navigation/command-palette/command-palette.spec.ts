@@ -1,12 +1,18 @@
 import { describe, expect, it, vi } from 'vitest';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { allInside, click, heard, inside, point, press, send, textsOf } from '../../../../spec-support/user.ts';
 import './command-palette.tsx';
 import { samples } from './command-palette.samples.ts';
 
-interface PaletteHost extends HTMLElement { open: boolean; commands: unknown[]; show(): Promise<void>; close(): Promise<void> }
+interface PaletteHost extends HTMLElement {
+  open: boolean;
+  commands: SettingValue[];
+  show(): Promise<void>;
+  close(): Promise<void>;
+}
 
 const COMMANDS = [
   { label: 'New project', value: 'new', group: 'Create', keywords: 'add start' },
@@ -15,7 +21,7 @@ const COMMANDS = [
 ];
 
 // An open palette, and what a person sees and does in it: the commands shown, the one that Enter runs, and typed text.
-async function palette(settings: Record<string, unknown> = {}) {
+async function palette(settings: Record<string, SettingValue> = {}) {
   const host = await mountElement<PaletteHost>('cf-command-palette', { commands: COMMANDS, open: true, ...settings }, '');
   const input = inside<HTMLInputElement>(host, '#input');
   const shown = (): string[] => textsOf(host, '[role="option"]');
@@ -38,6 +44,8 @@ const hotkey = async (init: KeyboardEventInit): Promise<boolean> => {
   return event.defaultPrevented;
 };
 
+const locked = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
+
 describe('command-palette', () => {
   it('renders cf-command-palette with its defaults, closed', async () => {
     const host = await mount('<cf-command-palette></cf-command-palette>');
@@ -47,13 +55,19 @@ describe('command-palette', () => {
   it('shows every command before anything is typed, by group, with the first one ready', async () => {
     const { host, shown, active } = await palette();
     expect([shown(), active()]).toEqual([['New project', 'New invoice', 'Invoices'], 'New project']);
-    expect(allInside(host, '[role="group"]').map((group) => inside(host, `#${group.getAttribute('aria-labelledby')}`).textContent)).toEqual(['Create', 'Go to']);
+    expect(allInside(host, '[role="group"]').map((group) => inside(host, `#${group.getAttribute('aria-labelledby')}`).textContent)).toEqual([
+      'Create',
+      'Go to',
+    ]);
   });
 
   it('finds commands by every typed word, in any order, also by group and by words that are not shown', async () => {
     const { host, shown, active, type, input } = await palette();
     const found: string[][] = [];
-    for (const text of ['inv NEW', 'go to', 'start']) { await type(text); found.push(shown()); }
+    for (const text of ['inv NEW', 'go to', 'start']) {
+      await type(text);
+      found.push(shown());
+    }
     expect(found).toEqual([['New invoice'], ['Invoices'], ['New project']]);
     expect(inside(host, '[role="status"]').textContent).toBe('1 command available');
     await type('zebra');
@@ -65,7 +79,10 @@ describe('command-palette', () => {
   it('moves through the commands with the arrows, around both ends, and starts again at the first when the list changes', async () => {
     const { host, input, active, type } = await palette();
     const at: (string | undefined)[] = [];
-    for (const key of ['ArrowUp', 'ArrowDown', 'ArrowDown']) { await press(input, key); at.push(active()); }
+    for (const key of ['ArrowUp', 'ArrowDown', 'ArrowDown']) {
+      await press(input, key);
+      at.push(active());
+    }
     expect(at).toEqual(['Invoices', 'New project', 'New invoice']);
     await type('new');
     expect(active()).toBe('New project');
@@ -143,7 +160,11 @@ describe('command-palette', () => {
       () => click(inside(host, '#close')),
       () => point(inside(host, '.cf-command-palette__frame'), 'pointerdown'),
     ];
-    for (const way of ways) { await host.show(); await rendered(); await way(); }
+    for (const way of ways) {
+      await host.show();
+      await rendered();
+      await way();
+    }
     expect(closes).toEqual([{ reason: 'escape' }, { reason: 'close-button' }, { reason: 'backdrop' }]);
     await host.show();
     await rendered();
@@ -163,7 +184,11 @@ describe('command-palette', () => {
   it('keeps the focus in the field when a person presses anything else in the window', async () => {
     const { host, input } = await palette();
     const prevented = async (selector: string): Promise<boolean> => (await point(inside(host, selector), 'mousedown')).defaultPrevented;
-    expect([await prevented('[role="option"]'), await prevented('.cf-global-search__group-label'), await prevented('.cf-command-palette__surface')]).toEqual([true, true, true]);
+    expect([
+      await prevented('[role="option"]'),
+      await prevented('.cf-global-search__group-label'),
+      await prevented('.cf-command-palette__surface'),
+    ]).toEqual([true, true, true]);
     expect((await point(input, 'mousedown')).defaultPrevented).toBe(false);
   });
 
@@ -179,7 +204,9 @@ describe('command-palette', () => {
   it('opens and closes by its hotkey with Ctrl or Command, and by nothing else', async () => {
     const { isOpen, host } = await palette({ open: false, hotkey: 'k' });
     const others = [{ key: 'k' }, { key: 'k', ctrlKey: true, shiftKey: true }, { key: 'j', ctrlKey: true }];
-    for (const other of others) expect([await hotkey(other), isOpen()]).toEqual([false, false]);
+    for (const other of others) {
+      expect([await hotkey(other), isOpen()]).toEqual([false, false]);
+    }
     expect([await hotkey({ key: 'K', metaKey: true }), isOpen()]).toEqual([true, true]);
     expect([await hotkey({ key: 'k', ctrlKey: true }), isOpen()]).toEqual([true, false]);
     host.remove();
@@ -188,7 +215,6 @@ describe('command-palette', () => {
 
   it('lets the page scroll again when an open palette is taken off the page', async () => {
     const { host } = await palette();
-    const locked = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
     expect(locked()).toBe(true);
     host.remove();
     expect(locked()).toBe(false);

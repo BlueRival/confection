@@ -39,11 +39,7 @@ const baseRefEnvironmentSchema = z.object({
  * Runs git in a repository and returns what it printed. A failure throws with git's own
  * message. `environment` adds to the environment of that one call.
  */
-export function git(
-  repo: string,
-  args: readonly string[],
-  environment: GitEnvironment = {},
-): string {
+export function git(repo: string, args: readonly string[], environment: GitEnvironment = {}): string {
   return execFileSync('git', args, {
     cwd: repo,
     encoding: 'utf8',
@@ -69,10 +65,7 @@ export function gitSucceeds(repo: string, args: readonly string[]): boolean {
 export function baseRefOf(environment: Environment): string {
   const parsed = baseRefEnvironmentSchema.safeParse(environment);
   if (!parsed.success) {
-    throw new Error(
-      'BASE_REF is not valid. Name the target branch as this clone knows it, ' +
-        'or leave BASE_REF out for origin/main.',
-    );
+    throw new Error('BASE_REF is not valid. Name the target branch as this clone knows it, or leave BASE_REF out for origin/main.');
   }
   return parsed.data.BASE_REF;
 }

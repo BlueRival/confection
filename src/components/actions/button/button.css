@@ -85,7 +85,10 @@
   /* A system with no accent action has no accent tokens. Each value then falls back to the primary action, so the button looks like the primary button. */
   .cf-button--accent {
     --_button-background: var(--cf-color-action-accent-background, var(--cf-color-action-primary-background));
-    --_button-background-end: var(--cf-color-action-accent-background, var(--cf-color-action-primary-background-end, var(--cf-color-action-primary-background)));
+    --_button-background-end: var(
+      --cf-color-action-accent-background,
+      var(--cf-color-action-primary-background-end, var(--cf-color-action-primary-background))
+    );
     --_button-background-hover: var(--cf-color-action-accent-background-hover, var(--cf-color-action-primary-background-hover));
     --_button-background-pressed: var(--cf-color-action-accent-background-pressed, var(--cf-color-action-primary-background-pressed));
     --_button-text: var(--cf-color-action-accent-text, var(--cf-color-action-primary-text));

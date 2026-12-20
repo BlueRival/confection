@@ -26,7 +26,12 @@ export class CfBackLink {
 
   render() {
     return (
-      <a part="base" class="cf-back-link" href={this.href || '#'}><Icon name="arrow-left" class="cf-back-link__icon" /><span part="text" class="cf-back-link__text">{this.parent ? textOf(this.host, 'backTo', { page: this.parent }) : textOf(this.host, 'back')}</span></a>
+      <a part="base" class="cf-back-link" href={this.href || '#'}>
+        <Icon name="arrow-left" class="cf-back-link__icon" />
+        <span part="text" class="cf-back-link__text">
+          {this.parent ? textOf(this.host, 'backTo', { page: this.parent }) : textOf(this.host, 'back')}
+        </span>
+      </a>
     );
   }
 }

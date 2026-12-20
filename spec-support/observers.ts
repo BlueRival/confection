@@ -8,15 +8,26 @@ import { rendered } from './mount.ts';
  */
 export function mockResizes(): (width?: number) => Promise<void> {
   const callbacks = new Set<ResizeObserverCallback>();
-  vi.stubGlobal('ResizeObserver', class {
-    readonly callback: ResizeObserverCallback;
-    constructor(callback: ResizeObserverCallback) { this.callback = callback; }
-    observe(): void { callbacks.add(this.callback); }
-    unobserve(): void {}
-    disconnect(): void { callbacks.delete(this.callback); }
-  });
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      readonly callback: ResizeObserverCallback;
+      constructor(callback: ResizeObserverCallback) {
+        this.callback = callback;
+      }
+      observe(): void {
+        callbacks.add(this.callback);
+      }
+      unobserve(): void {}
+      disconnect(): void {
+        callbacks.delete(this.callback);
+      }
+    },
+  );
   return async (width = 0) => {
-    for (const callback of callbacks) callback([{ contentRect: { width } } as ResizeObserverEntry], {} as ResizeObserver);
+    for (const callback of callbacks) {
+      callback([{ contentRect: { width } } as ResizeObserverEntry], {} as ResizeObserver);
+    }
     await rendered();
     await rendered();
   };

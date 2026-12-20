@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './icon-button.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -50,7 +50,11 @@ describe('icon-button', () => {
   ])('says what its count or dot means in its name and its tooltip: %o', async (settings, name, shown) => {
     const host = await mountElement('cf-icon-button', { label: 'Inbox', ...settings });
     const mark = host.shadowRoot?.querySelector('[part="badge"]');
-    expect([inside(host, 'button').getAttribute('aria-label'), Reflect.get(inside(host, 'cf-tooltip'), 'text'), mark?.textContent]).toEqual([name, name, shown]);
+    expect([inside(host, 'button').getAttribute('aria-label'), Reflect.get(inside(host, 'cf-tooltip'), 'text'), mark?.textContent]).toEqual([
+      name,
+      name,
+      shown,
+    ]);
   });
 
   it('warns the developer once about a dot that says nothing to a screen reader', async () => {
@@ -59,6 +63,20 @@ describe('icon-button', () => {
     const calls = warn.mock.calls.map(([text]) => text);
     warn.mockRestore();
     expect(calls).toEqual(['cf-icon-button needs a badge-label: it says what the dot means.']);
+  });
+});
+
+describe('the warning of an icon button', () => {
+  it('is not repeated when the button is drawn again', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const host = await mountElement('cf-icon-button', { label: 'Inbox', dot: true });
+    Reflect.set(host, 'dot', false);
+    await rendered();
+    Reflect.set(host, 'dot', true);
+    await rendered();
+    const calls = warn.mock.calls.length;
+    warn.mockRestore();
+    expect(calls).toBe(1);
   });
 });
 

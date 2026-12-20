@@ -32,7 +32,9 @@ interface Reports {
 const reports = new Map<Brand, Reports>();
 const reportOf = (brand: Brand): Reports => {
   const report = reports.get(brand);
-  if (report === undefined) throw new Error(`The pages of the brand ${brand} were not loaded`);
+  if (report === undefined) {
+    throw new Error(`The pages of the brand ${brand} were not loaded`);
+  }
   return report;
 };
 
@@ -44,7 +46,10 @@ beforeAll(async () => {
   const load = async (name: Brand): Promise<void> => {
     const at = (page: string): PageFolders => ({ page, dist: DIST, brand: path.join(brands, name) });
     const schemes = READS_COLORS ? SCHEMES : [];
-    const [colors, widths] = await Promise.all([Promise.all(schemes.map((scheme) => loadBrandPage(browser, at(all), scheme))), loadNarrowPage(browser, at(narrow))]);
+    const [colors, widths] = await Promise.all([
+      Promise.all(schemes.map((scheme) => loadBrandPage(browser, at(all), scheme))),
+      loadNarrowPage(browser, at(narrow)),
+    ]);
     reports.set(name, { colors, widths });
   };
   try {

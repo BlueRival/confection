@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { defineLanguage } from '../../../shared/language/define-language.ts';
 import { spanish } from '../../../shared/language/spanish.ts';
 import './number-input.tsx';
@@ -9,10 +10,13 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { enter, heard, inside, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './number-input.samples.ts';
 
-interface NumberHost extends HTMLElement { value: string }
+interface NumberHost extends HTMLElement {
+  formResetCallback(): void;
+  value: string;
+}
 
 // The number field, and its native input.
-async function field(settings: Record<string, unknown> = {}): Promise<{ host: NumberHost; input: HTMLInputElement }> {
+async function field(settings: Record<string, SettingValue> = {}): Promise<{ host: NumberHost; input: HTMLInputElement }> {
   const host = await mountElement<NumberHost>('cf-number-input', { label: 'Amount', name: 'amount', ...settings });
   return { host, input: inside<HTMLInputElement>(host, '#control') };
 }
@@ -60,8 +64,12 @@ describe('number-input', () => {
       messages.push(shown(host));
     }
     expect(messages).toEqual([
-      'Error: Enter a number using digits, such as 1,250 or 12.5', '', 'Error: Enter a number that is 10 or more',
-      'Error: Enter a number that is 1,000 or less', '', '',
+      'Error: Enter a number using digits, such as 1,250 or 12.5',
+      '',
+      'Error: Enter a number that is 10 or more',
+      'Error: Enter a number that is 1,000 or less',
+      '',
+      '',
     ]);
     expect(input.getAttribute('aria-invalid')).toBeNull();
   });
@@ -71,7 +79,11 @@ describe('number-input', () => {
     await enter(input, '2.5');
     expect(shown(host)).toBe('');
     await blur(input);
-    expect([shown(host), input.getAttribute('aria-invalid'), input.inputMode]).toEqual(['Error: Enter a whole number with no decimal part', 'true', 'numeric']);
+    expect([shown(host), input.getAttribute('aria-invalid'), input.inputMode]).toEqual([
+      'Error: Enter a whole number with no decimal part',
+      'true',
+      'numeric',
+    ]);
     await enter(input, '3.5');
     expect(shown(host)).not.toBe('');
     await enter(input, '25');
@@ -116,7 +128,7 @@ describe('number-input', () => {
     await send(host, new Event('invalid'));
     expect(shown(host)).toBe('Error: Enter a number');
     await enter(input, '4');
-    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    host.formResetCallback();
     await send(host, new Event('x'));
     expect([host.value, shown(host)]).toEqual(['', '']);
   });
@@ -124,19 +136,25 @@ describe('number-input', () => {
   it('shows the prefix and suffix, blocks typing when read only, and is not editable when disabled', async () => {
     const { host, input } = await field({ prefixText: '$', suffixText: 'USD', size: 'sm', width: '10', readonly: true, placeholder: '0.00' });
     expect(textsOf(host, '.cf-text-input__prefix, .cf-text-input__suffix')).toEqual(['$', 'USD']);
-    expect([input.readOnly, input.placeholder, input.classList.contains('cf-text-input--sm'), input.classList.contains('cf-text-input--width-10')]).toEqual([true, '0.00', true, true]);
+    expect([
+      input.readOnly,
+      input.placeholder,
+      input.classList.contains('cf-text-input--sm'),
+      input.classList.contains('cf-text-input--width-10'),
+    ]).toEqual([true, '0.00', true, true]);
     const off = await field({ disabled: true });
     expect(off.input.disabled).toBe(true);
   });
 });
 
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
+const rests = async (settings: Record<string, SettingValue>): Promise<boolean> => {
+  const box = inside(await mountElement('cf-number-input', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
+  expect(box.querySelector('#control')).not.toBeNull();
+  return box.classList.contains('cf-floating-label--resting');
+};
+
 it('rests a floating label in the box only while the field is empty', async () => {
-  const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('cf-number-input', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
-    expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('cf-floating-label--resting');
-  };
   expect([await rests({}), await rests({ value: '12' })]).toEqual([true, false]);
 });
 

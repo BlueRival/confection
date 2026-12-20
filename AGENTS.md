@@ -56,9 +56,9 @@ The library achieves compatibility with as many valid, polished corporate brands
 
 Read the procedure in `.agents/` before doing that work:
 
-| Read | When |
-| --- | --- |
-| `.agents/add-element.md` | Adding a component, layout, token group, font or icon to the library. |
-| `.agents/fix-bug.md` | Fixing a fault in the library, the builder or the tests. |
-| `.agents/add-node-line.md` | Node.js releases a new line, or a line reaches its end of life. |
-| `.agents/release.md` | Releasing a version, or changing how releases work. |
+| Read                       | When                                                                  |
+| -------------------------- | --------------------------------------------------------------------- |
+| `.agents/add-element.md`   | Adding a component, layout, token group, font or icon to the library. |
+| `.agents/fix-bug.md`       | Fixing a fault in the library, the builder or the tests.              |
+| `.agents/add-node-line.md` | Node.js releases a new line, or a line reaches its end of life.       |
+| `.agents/release.md`       | Releasing a version, or changing how releases work.                   |

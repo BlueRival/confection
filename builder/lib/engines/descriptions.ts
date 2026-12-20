@@ -28,7 +28,18 @@ const descriptionsSchema = z
      * when it was moved to a grade (description, grade), the record of its source value (name, grade), and a color made for a role that no key color
      * serves (name, role), which for the accent names the harmony too (name, role, harmony).
      */
-    derived: z.strictObject({ anchor: text, brandOnly: text, moved: text, source: text, functional: text, functionalAccent: text, filled: text, filledAccent: text }).readonly(),
+    derived: z
+      .strictObject({
+        anchor: text,
+        brandOnly: text,
+        moved: text,
+        source: text,
+        functional: text,
+        functionalAccent: text,
+        filled: text,
+        filledAccent: text,
+      })
+      .readonly(),
     /** A stop of the band: the word for a stop of a gradient and of stripes, and the start of its sentence. Values: verb, place, count, band. */
     bandStop: z.strictObject({ verb: z.strictObject({ gradient: text, stripes: text }).readonly(), lead: text }).readonly(),
     radius: z.strictObject({ control: text, container: text, badge: text, detail: text }).readonly(),
@@ -52,7 +63,8 @@ export function descriptions(registry: Registry): Descriptions {
 }
 
 /** The word for a stop of a band of a style: a stripe of stripes, and a stop of any other band. */
-export const stopVerb = (style: BandStyle, registry: Registry): string => descriptions(registry).bandStop.verb[style === 'stripes' ? 'stripes' : 'gradient'];
+export const stopVerb = (style: BandStyle, registry: Registry): string =>
+  descriptions(registry).bandStop.verb[style === 'stripes' ? 'stripes' : 'gradient'];
 
 /** The start of the sentence of the stop at `index` (from 0) of a band, with no period: both tokens of a stop start with it. */
 export const stopLead = (band: NormalizedConfig['band'], index: number, registry: Registry): string =>

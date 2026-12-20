@@ -5,19 +5,41 @@
     transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .cf-proportion-bar__segment--s2 { fill: var(--cf-color-dataviz-categorical-2); }
-  .cf-proportion-bar__segment--s3 { fill: var(--cf-color-dataviz-categorical-3); }
-  .cf-proportion-bar__segment--s4 { fill: var(--cf-color-dataviz-categorical-4); }
-  .cf-proportion-bar__segment--s5 { fill: var(--cf-color-dataviz-categorical-5); }
-  .cf-proportion-bar__segment--s6 { fill: var(--cf-color-dataviz-categorical-6); }
-  .cf-proportion-bar__segment--s7 { fill: var(--cf-color-dataviz-categorical-7); }
-  .cf-proportion-bar__segment--s8 { fill: var(--cf-color-dataviz-categorical-8); }
+  .cf-proportion-bar__segment--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-proportion-bar__segment--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-proportion-bar__segment--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-proportion-bar__segment--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-proportion-bar__segment--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-proportion-bar__segment--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-proportion-bar__segment--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
 
   /* A part that is a severity level. Every level is a shade of the error color. */
-  .cf-proportion-bar__segment--severity-critical { fill: var(--cf-color-severity-critical); }
-  .cf-proportion-bar__segment--severity-high { fill: var(--cf-color-severity-high); }
-  .cf-proportion-bar__segment--severity-medium { fill: var(--cf-color-severity-medium); }
-  .cf-proportion-bar__segment--severity-low { fill: var(--cf-color-severity-low); }
+  .cf-proportion-bar__segment--severity-critical {
+    fill: var(--cf-color-severity-critical);
+  }
+  .cf-proportion-bar__segment--severity-high {
+    fill: var(--cf-color-severity-high);
+  }
+  .cf-proportion-bar__segment--severity-medium {
+    fill: var(--cf-color-severity-medium);
+  }
+  .cf-proportion-bar__segment--severity-low {
+    fill: var(--cf-color-severity-low);
+  }
 
   .cf-proportion-bar__segment--other {
     fill: var(--cf-color-dataviz-status-neutral);
@@ -40,21 +62,47 @@
   }
 
   /* The share inside a block takes the label color that the palette has for the series color of the block, which reaches 4.5:1 on it. */
-  .cf-proportion-bar__label--s1 { fill: var(--cf-color-dataviz-on-categorical-1); }
-  .cf-proportion-bar__label--s2 { fill: var(--cf-color-dataviz-on-categorical-2); }
-  .cf-proportion-bar__label--s3 { fill: var(--cf-color-dataviz-on-categorical-3); }
-  .cf-proportion-bar__label--s4 { fill: var(--cf-color-dataviz-on-categorical-4); }
-  .cf-proportion-bar__label--s5 { fill: var(--cf-color-dataviz-on-categorical-5); }
-  .cf-proportion-bar__label--s6 { fill: var(--cf-color-dataviz-on-categorical-6); }
-  .cf-proportion-bar__label--s7 { fill: var(--cf-color-dataviz-on-categorical-7); }
-  .cf-proportion-bar__label--s8 { fill: var(--cf-color-dataviz-on-categorical-8); }
-  .cf-proportion-bar__label--other { fill: var(--cf-color-dataviz-ink-on-pale); }
+  .cf-proportion-bar__label--s1 {
+    fill: var(--cf-color-dataviz-on-categorical-1);
+  }
+  .cf-proportion-bar__label--s2 {
+    fill: var(--cf-color-dataviz-on-categorical-2);
+  }
+  .cf-proportion-bar__label--s3 {
+    fill: var(--cf-color-dataviz-on-categorical-3);
+  }
+  .cf-proportion-bar__label--s4 {
+    fill: var(--cf-color-dataviz-on-categorical-4);
+  }
+  .cf-proportion-bar__label--s5 {
+    fill: var(--cf-color-dataviz-on-categorical-5);
+  }
+  .cf-proportion-bar__label--s6 {
+    fill: var(--cf-color-dataviz-on-categorical-6);
+  }
+  .cf-proportion-bar__label--s7 {
+    fill: var(--cf-color-dataviz-on-categorical-7);
+  }
+  .cf-proportion-bar__label--s8 {
+    fill: var(--cf-color-dataviz-on-categorical-8);
+  }
+  .cf-proportion-bar__label--other {
+    fill: var(--cf-color-dataviz-ink-on-pale);
+  }
 
   /* A label inside a severity block uses the text color made for that fill. */
-  .cf-proportion-bar__label--severity-critical { fill: var(--cf-color-severity-on-critical); }
-  .cf-proportion-bar__label--severity-high { fill: var(--cf-color-severity-on-high); }
-  .cf-proportion-bar__label--severity-medium { fill: var(--cf-color-severity-on-medium); }
-  .cf-proportion-bar__label--severity-low { fill: var(--cf-color-severity-on-low); }
+  .cf-proportion-bar__label--severity-critical {
+    fill: var(--cf-color-severity-on-critical);
+  }
+  .cf-proportion-bar__label--severity-high {
+    fill: var(--cf-color-severity-on-high);
+  }
+  .cf-proportion-bar__label--severity-medium {
+    fill: var(--cf-color-severity-on-medium);
+  }
+  .cf-proportion-bar__label--severity-low {
+    fill: var(--cf-color-severity-on-low);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .cf-proportion-bar__segment {

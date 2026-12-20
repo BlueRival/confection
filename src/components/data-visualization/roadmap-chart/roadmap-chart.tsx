@@ -6,9 +6,7 @@ import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { referenceLine } from '../../../shared/chart-parts/chart-parts';
-import {
-  HEADER, layoutOf, orderedOf, quarter, quarterLabel, rangeOf, statusOf, textBoxes, todayX,
-} from './roadmap-chart.helpers';
+import { HEADER, layoutOf, orderedOf, quarter, quarterLabel, rangeOf, statusOf, textBoxes, todayX } from './roadmap-chart.helpers';
 import { barOf, laneHead, quarterGrid, quarterLabels, statusKey, statusWords } from './roadmap-chart.parts';
 import type { RoadmapInitiative, RoadmapLane, RoadmapLayout, RoadmapPointFocus } from './roadmap-chart.types';
 import { textOf } from '../../../shared/language/language';
@@ -34,10 +32,18 @@ const REACH = 24;
 @Component({
   tag: 'cf-roadmap-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
-    '../reference-line/reference-line.css', 'roadmap-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'roadmap-chart.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
+    '../reference-line/reference-line.css',
+    'roadmap-chart.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'roadmap-chart.host.css',
   ],
   shadow: true,
 })
@@ -65,31 +71,56 @@ export class CfRoadmapChart extends CfChart {
 
   private readonly onPick = (event: PointerEvent): void => this.pick(event);
 
-  private get laneList(): RoadmapLane[] { return this.lanes ?? []; }
-  private get hasData(): boolean { return (this.initiatives ?? []).length > 0 && this.laneList.length > 0; }
+  private get laneList(): RoadmapLane[] {
+    return this.lanes ?? [];
+  }
+  private get hasData(): boolean {
+    return (this.initiatives ?? []).length > 0 && this.laneList.length > 0;
+  }
   // Initiatives in reading order: by lane, then by start.
-  private get ordered(): RoadmapInitiative[] { return orderedOf(this.laneList, this.initiatives ?? []); }
+  private get ordered(): RoadmapInitiative[] {
+    return orderedOf(this.laneList, this.initiatives ?? []);
+  }
   private layout(w: number): RoadmapLayout {
-    return layoutOf(this.laneList, this.initiatives ?? [], { range: rangeOf(this.initiatives ?? [], this.from, this.to), w, words: statusWords(this.host) });
+    return layoutOf(this.laneList, this.initiatives ?? [], {
+      range: rangeOf(this.initiatives ?? [], this.from, this.to),
+      w,
+      words: statusWords(this.host),
+    });
   }
 
+  // Read only while the plot draws, which renderLoaded reaches only with data.
   override get height(): number {
-    if (!this.hasData) return 0;
     return this.layout(this.width).bottom + 4;
   }
 
-  protected override get points(): ChartPoint[] { return this.ordered.map((i) => ({ label: i.label, value: null })); }
-  protected override get tableColumns(): string[] { return ['initiative', 'lane', 'start', 'end', 'status'].map((key) => textOf(this.host, key)); }
+  protected override get points(): ChartPoint[] {
+    return this.ordered.map((i) => ({ label: i.label, value: null }));
+  }
+  protected override get tableColumns(): string[] {
+    return ['initiative', 'lane', 'start', 'end', 'status'].map((key) => textOf(this.host, key));
+  }
   protected override get tableRows(): string[][] {
     const lane = (key: string): string => this.laneList.find((l) => l.key === key)?.label ?? key;
-    return this.ordered.map((i) => [i.label, lane(i.lane), quarterLabel(quarter(i.start)), quarterLabel(quarter(i.end)), statusWords(this.host)[statusOf(i)]]);
+    return this.ordered.map((i) => [
+      i.label,
+      lane(i.lane),
+      quarterLabel(quarter(i.start)),
+      quarterLabel(quarter(i.end)),
+      statusWords(this.host)[statusOf(i)],
+    ]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const item = this.ordered[i];
-    if (!item) return null;
+    if (!item) {
+      return null;
+    }
     const lane = this.laneList.find((l) => l.key === item.lane)?.label ?? '';
-    const span = quarter(item.start) === quarter(item.end) ? quarterLabel(quarter(item.start)) : textOf(this.host, 'fromTo', { from: quarterLabel(quarter(item.start)), to: quarterLabel(quarter(item.end)) });
+    const span =
+      quarter(item.start) === quarter(item.end)
+        ? quarterLabel(quarter(item.start))
+        : textOf(this.host, 'fromTo', { from: quarterLabel(quarter(item.start)), to: quarterLabel(quarter(item.end)) });
     return { value: `${statusWords(this.host)[statusOf(item)]}, ${span}`, label: `${item.label}, ${lane}` };
   }
 
@@ -103,7 +134,9 @@ export class CfRoadmapChart extends CfChart {
   // The initiative nearest the pointer, within 24 px of its bar.
   private pick(event: PointerEvent): void {
     const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
-    if (!svgEl) return;
+    if (!svgEl) {
+      return;
+    }
     const box = svgEl.getBoundingClientRect();
     const x = event.clientX - box.left;
     const y = event.clientY - box.top;
@@ -111,9 +144,14 @@ export class CfRoadmapChart extends CfChart {
     let bestD = REACH;
     for (const b of this.layout(this.width).bars) {
       const d = Math.hypot(Math.max(b.boxX - x, 0, x - (b.boxX + b.bw)), Math.max(b.by - y, 0, y - (b.by + b.bh)));
-      if (d < bestD) { best = b.i; bestD = d; }
+      if (d < bestD) {
+        best = b.i;
+        bestD = d;
+      }
     }
-    if (best !== this.active) this.active = best;
+    if (best !== this.active) {
+      this.active = best;
+    }
   }
 
   protected override renderLegend(): VNode | null {
@@ -122,23 +160,51 @@ export class CfRoadmapChart extends CfChart {
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading ?? textOf(this.host, 'noInitiatives')} text={this.emptyText} icon="calendar"></cf-chart-empty-state>;
+      return (
+        <cf-chart-empty-state
+          size={this.size}
+          heading={this.emptyHeading ?? textOf(this.host, 'noInitiatives')}
+          text={this.emptyText}
+          icon="calendar"
+        ></cf-chart-empty-state>
+      );
     }
     return super.renderLoaded();
   }
 
   private renderToday(l: RoadmapLayout): VNode | null {
     const at = todayX(this.today, l);
-    return at === null ? null : referenceLine({ axis: 'x', at, from: 24, to: l.bottom, label: textOf(this.host, 'today'), variant: 'today', bounds: [0, l.w], taken: textBoxes(l) });
+    return at === null
+      ? null
+      : referenceLine({
+          axis: 'x',
+          at,
+          from: 24,
+          to: l.bottom,
+          label: textOf(this.host, 'today'),
+          variant: 'today',
+          bounds: [0, l.w],
+          taken: textBoxes(l),
+        });
   }
 
   protected override renderPlot(w: number): VNode {
     const l = this.layout(w);
     const active = l.bars.find((bar) => bar.i === this.active);
-    if (active) this.anchor = { x: Math.min(active.boxX + active.bw / 2, l.x1 - 30), y: active.by };
+    if (active) {
+      this.anchor = { x: Math.min(active.boxX + active.bw / 2, l.x1 - 30), y: active.by };
+    }
     return (
       <Fragment>
-        <rect class="cf-chart-axis__hit" x="0" y={HEADER} width={w} height={l.bottom - HEADER} onPointerMove={this.onPick} onPointerDown={this.onPick}></rect>
+        <rect
+          class="cf-chart-axis__hit"
+          x="0"
+          y={HEADER}
+          width={w}
+          height={l.bottom - HEADER}
+          onPointerMove={this.onPick}
+          onPointerDown={this.onPick}
+        ></rect>
         {l.blocks.map((b) => laneHead(b, l.compact, w))}
         {quarterGrid(l)}
         <line class="cf-chart-axis__baseline" x1={l.x0} x2={l.x1} y1={HEADER - 2 + 0.5} y2={HEADER - 2 + 0.5}></line>

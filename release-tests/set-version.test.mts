@@ -4,11 +4,7 @@ import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'vitest';
 import { git, gitSucceeds } from '../.github/scripts/git.mts';
 import { parseManifest } from '../.github/scripts/release-rules.mts';
-import {
-  main,
-  setVersion,
-  wantedVersion,
-} from '../.github/scripts/set-version.mts';
+import { main, setVersion, wantedVersion } from '../.github/scripts/set-version.mts';
 import { BOT, commitAll, makeRepo, removeRepo, write } from './repo.mts';
 
 const CHANGE_LOG = 'CHANGELOG.md';
@@ -49,11 +45,7 @@ describe('setVersion', () => {
     assert.equal(versionIn(repo, 'package.json'), '1.3.0');
     assert.equal(versionIn(repo, 'package-lock.json'), '1.3.0');
     assert.equal(
-      git(repo, [
-        'log',
-        '-1',
-        '--format=%an <%ae>|%s|%(trailers:key=Version-Commit)',
-      ]),
+      git(repo, ['log', '-1', '--format=%an <%ae>|%s|%(trailers:key=Version-Commit)']),
       'release[bot] <release[bot]@example.com>|Set version to 1.3.0|Version-Commit: true',
     );
     assert.equal(git(repo, ['status', '--porcelain']), '');
@@ -85,15 +77,9 @@ describe('setVersion', () => {
     setVersion({ repo, baseRef: 'main', scope: 'minor', bot: BOT, ...RELEASE });
 
     const section = '## 1.3.0 - 2026-01-02\n\n- Fixed: a.\n';
-    assert.equal(
-      readFileSync(join(repo, CHANGE_LOG), 'utf8'),
-      `# Change log\n\n${section}`,
-    );
+    assert.equal(readFileSync(join(repo, CHANGE_LOG), 'utf8'), `# Change log\n\n${section}`);
     assert.equal(readFileSync(join(repo, HISTORY), 'utf8'), section);
-    assert.deepEqual(
-      git(repo, ['show', '--name-only', '--format=', 'HEAD']).split('\n'),
-      [CHANGE_LOG, 'package-lock.json', 'package.json', HISTORY],
-    );
+    assert.deepEqual(git(repo, ['show', '--name-only', '--format=', 'HEAD']).split('\n'), [CHANGE_LOG, 'package-lock.json', 'package.json', HISTORY]);
     assert.equal(git(repo, ['status', '--porcelain']), '');
   });
 
@@ -107,14 +93,8 @@ describe('setVersion', () => {
     setVersion({ repo, baseRef: 'main', scope: 'minor', bot: BOT, ...RELEASE });
 
     const section = '## 1.3.0 - 2026-01-02\n\n- Fixed: a.\n';
-    assert.equal(
-      readFileSync(join(repo, CHANGE_LOG), 'utf8'),
-      `# Change log\n\n${section}\n${older}`,
-    );
-    assert.equal(
-      readFileSync(join(repo, HISTORY), 'utf8'),
-      `${section}\n${older}`,
-    );
+    assert.equal(readFileSync(join(repo, CHANGE_LOG), 'utf8'), `# Change log\n\n${section}\n${older}`);
+    assert.equal(readFileSync(join(repo, HISTORY), 'utf8'), `${section}\n${older}`);
   });
 
   it('replaces the entries of its release when they change, in a new commit', () => {
@@ -130,10 +110,7 @@ describe('setVersion', () => {
     });
 
     assert.deepEqual(result, { version: '1.3.0', committed: true });
-    assert.equal(
-      readFileSync(join(repo, HISTORY), 'utf8'),
-      '## 1.3.0 - 2026-01-03\n\n- Fixed: b.\n- Added: c.\n',
-    );
+    assert.equal(readFileSync(join(repo, HISTORY), 'utf8'), '## 1.3.0 - 2026-01-03\n\n- Fixed: b.\n- Added: c.\n');
   });
 });
 
@@ -204,16 +181,10 @@ describe('set-version command line', () => {
   });
 
   it('sets the version, and leaves a branch that already holds it as it is', () => {
-    assert.equal(
-      main(['minor'], env, { repo, now }),
-      'version: 1.3.0 (committed)',
-    );
+    assert.equal(main(['minor'], env, { repo, now }), 'version: 1.3.0 (committed)');
     const tip = git(repo, ['rev-parse', 'HEAD']);
 
-    assert.equal(
-      main(['minor'], env, { repo, now }),
-      'version: 1.3.0 (unchanged)',
-    );
+    assert.equal(main(['minor'], env, { repo, now }), 'version: 1.3.0 (unchanged)');
     assert.equal(git(repo, ['rev-parse', 'HEAD']), tip);
   });
 
@@ -223,9 +194,7 @@ describe('set-version command line', () => {
     main(['minor'], env, { repo, now });
 
     assert.deepEqual(onTop(), ['Set version to 1.3.0', 'Add a']);
-    assert.ok(
-      gitSucceeds(repo, ['merge-base', '--is-ancestor', 'main', 'HEAD']),
-    );
+    assert.ok(gitSucceeds(repo, ['merge-base', '--is-ancestor', 'main', 'HEAD']));
     assert.equal(git(repo, ['status', '--porcelain']), '');
   });
 
@@ -233,10 +202,7 @@ describe('set-version command line', () => {
     main(['minor'], env, { repo, now });
     moveMain('package.json', '{ "name": "sample", "version": "1.3.0" }\n');
 
-    assert.equal(
-      main(['revision'], env, { repo, now }),
-      'version: 1.3.1 (committed)',
-    );
+    assert.equal(main(['revision'], env, { repo, now }), 'version: 1.3.1 (committed)');
     assert.deepEqual(onTop(), ['Set version to 1.3.1', 'Add a']);
   });
 
@@ -244,10 +210,7 @@ describe('set-version command line', () => {
     moveMain('a.txt', 'not a\n');
     const before = git(repo, ['rev-parse', 'HEAD']);
 
-    assert.equal(
-      main(['minor'], env, { repo, now }),
-      'needs hands: conflict in "Add a"',
-    );
+    assert.equal(main(['minor'], env, { repo, now }), 'needs hands: conflict in "Add a"');
     assert.equal(git(repo, ['rev-parse', 'HEAD']), before);
     assert.equal(git(repo, ['status', '--porcelain']), '');
   });
@@ -255,10 +218,7 @@ describe('set-version command line', () => {
   it('writes the entries of the description under the day of the call, in UTC', () => {
     main(['minor'], env, { repo, now });
 
-    assert.equal(
-      readFileSync(join(repo, HISTORY), 'utf8'),
-      '## 1.3.0 - 2026-01-02\n\n- Fixed: a.\n',
-    );
+    assert.equal(readFileSync(join(repo, HISTORY), 'utf8'), '## 1.3.0 - 2026-01-02\n\n- Fixed: a.\n');
   });
 
   it('writes the default entry for a description without a change log', () => {
@@ -270,44 +230,28 @@ describe('set-version command line', () => {
 
     main(['revision'], dependencyBot, { repo, now });
 
-    assert.equal(
-      readFileSync(join(repo, HISTORY), 'utf8'),
-      '## 1.2.4 - 2026-01-02\n\n- Internal: Bump a from 1 to 2\n',
-    );
+    assert.equal(readFileSync(join(repo, HISTORY), 'utf8'), '## 1.2.4 - 2026-01-02\n\n- Internal: Bump a from 1 to 2\n');
   });
 
   it('with --preview, prints the version a merge now would get, and changes nothing', () => {
     const before = git(repo, ['rev-parse', 'HEAD']);
 
-    assert.equal(
-      main(['--preview', 'minor'], env, { repo, now }),
-      'version: 1.3.0',
-    );
+    assert.equal(main(['--preview', 'minor'], env, { repo, now }), 'version: 1.3.0');
     assert.equal(git(repo, ['rev-parse', 'HEAD']), before);
   });
 
-  it.each([[['minor']], [['--preview', 'minor']]])(
-    'with %j, refuses a description without a change log, and changes nothing',
-    args => {
-      const before = git(repo, ['rev-parse', 'HEAD']);
+  it.each([[['minor']], [['--preview', 'minor']]])('with %j, refuses a description without a change log, and changes nothing', (args) => {
+    const before = git(repo, ['rev-parse', 'HEAD']);
 
-      assert.throws(
-        () => main(args, { ...env, BODY: 'A fix.' }, { repo, now }),
-        {
-          message: /^Change log: missing\. Add a section "## Change log"/u,
-        },
-      );
-      assert.equal(git(repo, ['rev-parse', 'HEAD']), before);
-      assert.equal(git(repo, ['status', '--porcelain']), '');
-    },
-  );
+    assert.throws(() => main(args, { ...env, BODY: 'A fix.' }, { repo, now }), {
+      message: /^Change log: missing\. Add a section "## Change log"/u,
+    });
+    assert.equal(git(repo, ['rev-parse', 'HEAD']), before);
+    assert.equal(git(repo, ['status', '--porcelain']), '');
+  });
 
   it('refuses to set the version without the identity of the bot', () => {
-    assert.throws(
-      () =>
-        main(['minor'], { BASE_REF: 'main', BODY: env.BODY }, { repo, now }),
-      /BOT_NAME and BOT_EMAIL are required/,
-    );
+    assert.throws(() => main(['minor'], { BASE_REF: 'main', BODY: env.BODY }, { repo, now }), /BOT_NAME and BOT_EMAIL are required/);
   });
 
   it.each([
@@ -319,31 +263,20 @@ describe('set-version command line', () => {
     });
   });
 
-  it.each([[['patch']], [['--preview', 'patch']]])(
-    'refuses the unknown scope of %j',
-    args => {
-      assert.throws(() => main(args, env, { repo, now }), {
-        message: 'scope "patch" is not revision, minor or major',
-      });
-    },
-  );
+  it.each([[['patch']], [['--preview', 'patch']]])('refuses the unknown scope of %j', (args) => {
+    assert.throws(() => main(args, env, { repo, now }), {
+      message: 'scope "patch" is not revision, minor or major',
+    });
+  });
 
   it('refuses a target branch that is set and empty', () => {
-    assert.throws(
-      () => main(['minor'], { ...env, BASE_REF: '' }, { repo, now }),
-      {
-        message:
-          'BASE_REF is not valid. Name the target branch as this clone knows it, ' +
-          'or leave BASE_REF out for origin/main.',
-      },
-    );
+    assert.throws(() => main(['minor'], { ...env, BASE_REF: '' }, { repo, now }), {
+      message: 'BASE_REF is not valid. Name the target branch as this clone knows it, or leave BASE_REF out for origin/main.',
+    });
   });
 
   it('counts from origin/main when no target branch is named', () => {
     git(repo, ['update-ref', 'refs/remotes/origin/main', 'main']);
-    assert.equal(
-      main(['--preview', 'revision'], { BODY: env.BODY }, { repo, now }),
-      'version: 1.2.4',
-    );
+    assert.equal(main(['--preview', 'revision'], { BODY: env.BODY }, { repo, now }), 'version: 1.2.4');
   });
 });

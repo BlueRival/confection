@@ -16,11 +16,11 @@ export const tokenSchema = z
     /** What the token is for. */
     $description: z.string(),
     /** The value, or the value that its alias points at. The parts of a typography stay aliases. */
-    $value: z.unknown(),
+    $value: z.json(),
     /** The extensions of the token by name: the system's own are under its prefix. */
-    $extensions: z.record(z.string(), z.unknown()).readonly().optional(),
+    $extensions: z.record(z.string(), z.json()).readonly().optional(),
     /** The token as its file wrote it, before aliases were followed. */
-    original: z.object({ $value: z.unknown() }).readonly(),
+    original: z.object({ $value: z.json() }).readonly(),
     /** The file the token is in. */
     filePath: z.string(),
   })
@@ -32,12 +32,21 @@ const dimensionSchema = z.object({ value: z.number(), unit: z.string() }).readon
 type Dimension = z.infer<typeof dimensionSchema>;
 const colorSchema = z.object({ hex: z.string(), alpha: z.number().optional() }).readonly();
 type Color = z.infer<typeof colorSchema>;
-const shadowLayerSchema = z.object({ offsetX: dimensionSchema, offsetY: dimensionSchema, blur: dimensionSchema, spread: dimensionSchema, color: colorSchema }).readonly();
+const shadowLayerSchema = z
+  .object({ offsetX: dimensionSchema, offsetY: dimensionSchema, blur: dimensionSchema, spread: dimensionSchema, color: colorSchema })
+  .readonly();
 const shadowSchema = z.union([shadowLayerSchema, z.array(shadowLayerSchema).readonly()]);
 const fluidSchema = z.object({ min: dimensionSchema, max: dimensionSchema, minViewport: z.string(), maxViewport: z.string() }).readonly();
 type Fluid = z.infer<typeof fluidSchema>;
 /** What the extension of the system on a token may say. */
-const extensionSchema = z.object({ unit: z.string().optional(), textTransform: z.string().optional(), fontVariantNumeric: z.string().optional(), fluid: fluidSchema.optional() }).readonly();
+const extensionSchema = z
+  .object({
+    unit: z.string().optional(),
+    textTransform: z.string().optional(),
+    fontVariantNumeric: z.string().optional(),
+    fluid: fluidSchema.optional(),
+  })
+  .readonly();
 const fontFamilySchema = z.union([z.string(), z.array(z.string()).readonly()]);
 
 /** What names things in the files the step writes: the prefix of the custom properties, and the group of tokens whose dimensions are written in rem (a role of the template). */
@@ -66,30 +75,38 @@ export const num = (value: number): string => String(Number(value.toFixed(4)));
 export const refName = (prefix: string, path: string): string => `--${prefix}-${path.split('.').join('-')}`;
 
 // The value of a token as `schema` reads it. A token file that gives a value of another shape is refused with the file and the token named.
-const valueOf = <Schema extends z.ZodType>(schema: Schema, token: Token): z.infer<Schema> => parsed(schema, token.$value, `${token.filePath}: ${token.path.join('.')}`);
+const valueOf = <Schema extends z.ZodType>(schema: Schema, token: Token): z.infer<Schema> =>
+  parsed(schema, token.$value, `${token.filePath}: ${token.path.join('.')}`);
 
 const extensionOf = (prefix: string, token: Token): z.infer<typeof extensionSchema> =>
   parsed(extensionSchema, token.$extensions?.[prefix] ?? {}, `${token.filePath}: ${token.path.join('.')} ($extensions.${prefix})`);
 
 function colorCss(color: Color): string {
-  if (color.alpha === undefined || color.alpha === 1) return color.hex;
+  if (color.alpha === undefined || color.alpha === 1) {
+    return color.hex;
+  }
   const [r, g, b] = [1, 3, 5].map((start) => parseInt(color.hex.slice(start, start + 2), 16));
   return `rgb(${r} ${g} ${b} / ${num(color.alpha)})`;
 }
 
 function dimensionCss(dimension: Dimension, path: string, space: string): string {
-  if (path.startsWith(`${space}.`)) return dimension.value === 0 ? '0' : `${num(dimension.value / 16)}rem`;
+  if (path.startsWith(`${space}.`)) {
+    return dimension.value === 0 ? '0' : `${num(dimension.value / 16)}rem`;
+  }
   return `${num(dimension.value)}${dimension.unit}`;
 }
 
-const familyCss = (families: readonly string[]): string => families.map((family) => (GENERIC_FAMILIES.has(family) ? family : `"${family}"`)).join(', ');
+const familyCss = (families: readonly string[]): string =>
+  families.map((family) => (GENERIC_FAMILIES.has(family) ? family : `"${family}"`)).join(', ');
 
 // A shadow that nobody sees. The word none is valid only alone: beside another shadow it makes the browser drop the whole list.
 const NO_SHADOW = '0 0 #0000';
 
 function shadowCss(value: z.infer<typeof shadowSchema>): string {
   const layers = ([] as readonly z.infer<typeof shadowLayerSchema>[]).concat(value);
-  if (layers.every((layer) => layer.color.alpha === 0)) return NO_SHADOW;
+  if (layers.every((layer) => layer.color.alpha === 0)) {
+    return NO_SHADOW;
+  }
   return layers
     .map((layer) =>
       [layer.offsetX, layer.offsetY, layer.blur, layer.spread]
@@ -132,8 +149,9 @@ export function scalarCss({ prefix, space }: TokenNames, token: Token): string {
 
 // The clamp() of a fluid size: the size grows with the viewport between the two viewports. read-tokens.ts has already followed the
 // aliases of the two ends, so the sizes are dimensions in rem.
+const px = (dimension: Dimension): number => dimension.value * 16;
+
 function fluidCss(fluid: Fluid): string {
-  const px = (dimension: Dimension): number => dimension.value * 16;
   const min = px(fluid.min);
   const max = px(fluid.max);
   const viewportMin = parseFloat(fluid.minViewport);
@@ -157,20 +175,30 @@ export function entries(names: TokenNames, token: Token, byPath: ReadonlyMap<str
   const name = token.path.join('.');
   const out: Entry[] = [];
   for (const [key, property] of TYPE_PROPS) {
-    const source = (original as Readonly<Record<string, unknown>>)[key];
-    if (!isAlias(source)) throw new BuilderError(`${name}: ${key} must be a token reference, and it is ${String(source)}`);
+    const source = typeof original === 'object' && original !== null && !Array.isArray(original) ? original[key] : undefined;
+    if (!isAlias(source)) {
+      throw new BuilderError(`${name}: ${key} must be a token reference, and it is ${String(source)}`);
+    }
     if (refs) {
       out.push([[...token.path, property], `var(${refName(prefix, aliasTarget(source))})`]);
       continue;
     }
     const target = byPath.get(aliasTarget(source));
-    if (target === undefined) throw new BuilderError(`${name}: ${key} refers to ${aliasTarget(source)}, which is not a token`);
+    if (target === undefined) {
+      throw new BuilderError(`${name}: ${key} refers to ${aliasTarget(source)}, which is not a token`);
+    }
     out.push([[...token.path, property], scalarCss(names, target)]);
   }
   const extension = extensionOf(prefix, token);
-  if (extension.textTransform) out.push([[...token.path, 'text-transform'], extension.textTransform]);
-  if (extension.fontVariantNumeric) out.push([[...token.path, 'font-variant-numeric'], extension.fontVariantNumeric]);
-  if (extension.fluid) out.push([[...token.path, 'size-fluid'], fluidCss(extension.fluid)]);
+  if (extension.textTransform) {
+    out.push([[...token.path, 'text-transform'], extension.textTransform]);
+  }
+  if (extension.fontVariantNumeric) {
+    out.push([[...token.path, 'font-variant-numeric'], extension.fontVariantNumeric]);
+  }
+  if (extension.fluid) {
+    out.push([[...token.path, 'size-fluid'], fluidCss(extension.fluid)]);
+  }
   return out;
 }
 
@@ -188,7 +216,9 @@ export function declarations(names: TokenNames, tokens: readonly Token[], byPath
       lines.push(`${indent}/* ${token.filePath.replace(/^.*foundations\/tokens\//, '').replace('.tokens.json', '')} */`);
       lastFile = token.filePath;
     }
-    for (const [segments, value] of entries(names, token, byPath, true)) lines.push(`${indent}--${names.prefix}-${segments.join('-')}: ${value};`);
+    for (const [segments, value] of entries(names, token, byPath, true)) {
+      lines.push(`${indent}--${names.prefix}-${segments.join('-')}: ${value};`);
+    }
   }
   return lines.join('\n');
 }
@@ -207,7 +237,9 @@ export function dependents(lightTokens: readonly Token[], darkPaths: readonly st
   while (changed) {
     changed = false;
     for (const token of lightTokens) {
-      if (modeSpecific.has(pathOf(token))) continue;
+      if (modeSpecific.has(pathOf(token))) {
+        continue;
+      }
       const hit = [...JSON.stringify(token.original.$value).matchAll(/\{([^}]+)\}/g)].some((match) => modeSpecific.has(match[1] ?? ''));
       if (hit) {
         modeSpecific.add(pathOf(token));
@@ -225,7 +257,9 @@ function darkBlockOf(light: readonly Token[], dark: readonly Token[]): Token[] {
   const darkOnly = dark.filter((token) => token.filePath.endsWith('.dark.tokens.json'));
   const shared = dependents(light, darkOnly.map(pathOf)).map((token) => {
     const inDark = darkBy.get(pathOf(token));
-    if (inDark === undefined) throw new BuilderError(`The dark theme has no token ${pathOf(token)}`);
+    if (inDark === undefined) {
+      throw new BuilderError(`The dark theme has no token ${pathOf(token)}`);
+    }
     return inDark;
   });
   return [...darkOnly, ...shared];
@@ -282,7 +316,11 @@ export const customMediaCss = (prefix: string, light: readonly Token[]): string 
 export function flatOf(names: TokenNames, tokens: readonly Token[]): TokenValues {
   const byPath = index(tokens);
   const out: Record<string, string> = {};
-  for (const token of tokens) for (const [segments, value] of entries(names, token, byPath, false)) out[segments.join('.')] = value;
+  for (const token of tokens) {
+    for (const [segments, value] of entries(names, token, byPath, false)) {
+      out[segments.join('.')] = value;
+    }
+  }
   return out;
 }
 

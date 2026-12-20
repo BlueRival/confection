@@ -9,14 +9,30 @@
     pointer-events: none;
   }
 
-  .cf-bubble-chart__bubble--s2 { --series: var(--cf-color-dataviz-categorical-2); }
-  .cf-bubble-chart__bubble--s3 { --series: var(--cf-color-dataviz-categorical-3); }
-  .cf-bubble-chart__bubble--s4 { --series: var(--cf-color-dataviz-categorical-4); }
-  .cf-bubble-chart__bubble--s5 { --series: var(--cf-color-dataviz-categorical-5); }
-  .cf-bubble-chart__bubble--s6 { --series: var(--cf-color-dataviz-categorical-6); }
-  .cf-bubble-chart__bubble--s7 { --series: var(--cf-color-dataviz-categorical-7); }
-  .cf-bubble-chart__bubble--s8 { --series: var(--cf-color-dataviz-categorical-8); }
-  .cf-bubble-chart__bubble--other { --series: var(--cf-color-dataviz-status-neutral); }
+  .cf-bubble-chart__bubble--s2 {
+    --series: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-bubble-chart__bubble--s3 {
+    --series: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-bubble-chart__bubble--s4 {
+    --series: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-bubble-chart__bubble--s5 {
+    --series: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-bubble-chart__bubble--s6 {
+    --series: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-bubble-chart__bubble--s7 {
+    --series: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-bubble-chart__bubble--s8 {
+    --series: var(--cf-color-dataviz-categorical-8);
+  }
+  .cf-bubble-chart__bubble--other {
+    --series: var(--cf-color-dataviz-status-neutral);
+  }
 
   /* The size key: 2 circles drawn at the same scale as the bubbles, each with its value. */
   .cf-bubble-chart__key {

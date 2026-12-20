@@ -4,10 +4,21 @@ import { articleFor, list, sameFile, sizeText, typeName } from './file-upload.he
 const KB = 1024;
 const MB = KB * KB;
 
+const file = (name: string, text: string, lastModified: number): File => new File([text], name, { lastModified });
+
 describe('what a file upload says about files', () => {
   it('writes a size in the largest unit that it fills, and never 1024 of a unit', () => {
-    expect([0, 1023, KB, 1536, MB - KB, MB - 1, MB, 2.5 * MB, 12.4 * MB].map((n) => sizeText(n, 'en'))).toEqual(
-      ['0 bytes', '1,023 bytes', '1 KB', '2 KB', '1,023 KB', '1.0 MB', '1.0 MB', '2.5 MB', '12 MB']);
+    expect([0, 1023, KB, 1536, MB - KB, MB - 1, MB, 2.5 * MB, 12.4 * MB].map((n) => sizeText(n, 'en'))).toEqual([
+      '0 bytes',
+      '1,023 bytes',
+      '1 KB',
+      '2 KB',
+      '1,023 KB',
+      '1.0 MB',
+      '1.0 MB',
+      '2.5 MB',
+      '12 MB',
+    ]);
   });
 
   it('writes a size in the language of the page', () => {
@@ -28,9 +39,9 @@ describe('what a file upload says about files', () => {
   });
 
   it('takes a file for the same one only when its name, its size and its time of change are the same', () => {
-    const file = (name: string, text: string, lastModified: number): File => new File([text], name, { lastModified });
     const first = file('a.csv', 'one', 1);
-    expect([file('a.csv', 'two', 1), file('b.csv', 'one', 1), file('a.csv', 'three', 1), file('a.csv', 'one', 2)].map((other) => sameFile(first, other)))
-      .toEqual([true, false, false, false]);
+    expect(
+      [file('a.csv', 'two', 1), file('b.csv', 'one', 1), file('a.csv', 'three', 1), file('a.csv', 'one', 2)].map((other) => sameFile(first, other)),
+    ).toEqual([true, false, false, false]);
   });
 });

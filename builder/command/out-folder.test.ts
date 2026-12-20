@@ -54,7 +54,7 @@ describe('the folder of a library', () => {
     writeBuild('new.js');
     write('ui/dist/old.js', 'old');
     replaceLibrary(at('work'), at('ui'));
-    expect(fs.readdirSync(at('ui')).sort()).toEqual(['LICENSE', 'dist', 'package.json']);
+    expect(fs.readdirSync(at('ui')).toSorted()).toEqual(['LICENSE', 'dist', 'package.json']);
     expect(fs.readdirSync(at('ui', 'dist'))).toEqual(['new.js']);
   });
 

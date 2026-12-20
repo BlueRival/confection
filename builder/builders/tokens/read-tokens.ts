@@ -35,8 +35,12 @@ interface PlacedToken {
 function placesInside({ path, members }: Place): Place[] {
   const inside = new Map<string, Member[]>();
   for (const { file, member } of members) {
-    if (isToken(member)) continue;
-    for (const [name, child] of Object.entries(member)) inside.set(name, [...(inside.get(name) ?? []), { file, member: child }]);
+    if (isToken(member)) {
+      continue;
+    }
+    for (const [name, child] of Object.entries(member)) {
+      inside.set(name, [...(inside.get(name) ?? []), { file, member: child }]);
+    }
   }
   return [...inside].map(([name, found]) => ({ path: [...path, name], members: found }));
 }
@@ -44,7 +48,9 @@ function placesInside({ path, members }: Place): Place[] {
 // The token at a place, or nothing when the place is a group. Only one file can have a token.
 function tokenAt({ path, members }: Place): PlacedToken | undefined {
   const [first, second] = members;
-  if (second !== undefined && first !== undefined && members.some(({ member }) => isToken(member))) throw new BuilderError(`${second.file}: ${path.join('.')} is already in ${first.file}`);
+  if (second !== undefined && first !== undefined && members.some(({ member }) => isToken(member))) {
+    throw new BuilderError(`${second.file}: ${path.join('.')} is already in ${first.file}`);
+  }
   return first !== undefined && isToken(first.member) ? { path, file: first.file, token: first.member } : undefined;
 }
 
@@ -54,15 +60,19 @@ function placedTokens(files: readonly TokenFile[]): PlacedToken[] {
   const pending: Place[] = [{ path: [], members: files.map(({ path, text }) => ({ file: path, member: parseTokenTree(text, path) })) }];
   for (let place = pending.pop(); place !== undefined; place = pending.pop()) {
     const token = tokenAt(place);
-    if (token !== undefined) tokens.push(token);
+    if (token !== undefined) {
+      tokens.push(token);
+    }
     // The stack gives the last one pushed first, so the places go on it from the end.
-    else pending.push(...placesInside(place).reverse());
+    else {
+      pending.push(...placesInside(place).toReversed());
+    }
   }
   return tokens;
 }
 
 /** The value that `value` stands for: itself, or the value at the end of its aliases. */
-type Follow = (value: unknown) => unknown;
+type Follow = (value: WrittenToken['$value']) => WrittenToken['$value'];
 
 // Follows the aliases of the token `from`. An alias that points at no token, or back at itself, is an error that names the file and the token.
 function followerOf(from: PlacedToken, byName: ReadonlyMap<string, WrittenToken>): Follow {
@@ -72,9 +82,13 @@ function followerOf(from: PlacedToken, byName: ReadonlyMap<string, WrittenToken>
     let value = written;
     while (isAlias(value)) {
       const name = aliasTarget(value);
-      if (passed.has(name)) throw new BuilderError(`${place} points back at itself: ${[...passed, name].join(', ')}`);
+      if (passed.has(name)) {
+        throw new BuilderError(`${place} points back at itself: ${[...passed, name].join(', ')}`);
+      }
       const target = byName.get(name);
-      if (target === undefined) throw new BuilderError(`${place} points at ${name}, which is not a token`);
+      if (target === undefined) {
+        throw new BuilderError(`${place} points at ${name}, which is not a token`);
+      }
       passed.add(name);
       value = target.$value;
     }
@@ -83,9 +97,12 @@ function followerOf(from: PlacedToken, byName: ReadonlyMap<string, WrittenToken>
 }
 
 // The extensions of a token, with the aliases at the two ends of a fluid size followed. No other member of an extension can be an alias.
-const followedExtensions = (extensions: NonNullable<WrittenToken['$extensions']>, follow: Follow): Record<string, unknown> =>
+const followedExtensions = (extensions: NonNullable<WrittenToken['$extensions']>, follow: Follow) =>
   Object.fromEntries(
-    Object.entries(extensions).map(([prefix, { fluid, ...rest }]) => [prefix, { ...rest, ...(fluid !== undefined && { fluid: { ...fluid, min: follow(fluid.min), max: follow(fluid.max) } }) }]),
+    Object.entries(extensions).map(([prefix, { fluid, ...rest }]) => [
+      prefix,
+      { ...rest, ...(fluid !== undefined && { fluid: { ...fluid, min: follow(fluid.min), max: follow(fluid.max) } }) },
+    ]),
   );
 
 /** Every token of the files, with its aliases followed. The tokens of a group stand together, at the place of the first file that has the group. A fault is a BuilderError that names the file and the token. */

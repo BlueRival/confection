@@ -16,7 +16,10 @@ export const paletteChoicesSchema = z
     steps: z
       .array(z.number().int().min(0).max(100))
       .min(2)
-      .refine((steps) => steps.every((step, at) => at === 0 || step > (steps[at - 1] ?? 0)), 'the steps go from the lightest to the darkest, each once')
+      .refine(
+        (steps) => steps.every((step, at) => at === 0 || step > (steps[at - 1] ?? 0)),
+        'the steps go from the lightest to the darkest, each once',
+      )
       .refine((steps) => steps.every((step) => steps.includes(100 - step)), 'every step has its mirror, 100 minus it, among the steps')
       .readonly(),
     /** The color tokens whose values no palette name may have as its background, in either theme: the colors that carry a meaning. */
@@ -32,4 +35,3 @@ export type PaletteChoices = z.infer<typeof paletteChoicesSchema>;
 
 /** The choices from the text of their file. A text that is not the choices stops the build with a message that names the file. */
 export const parsePaletteChoices = (text: string): PaletteChoices => parsedJson(paletteChoicesSchema, text, PALETTE_CHOICES_FILE);
-

@@ -13,25 +13,61 @@
     pointer-events: none;
   }
 
-  .cf-heatmap__cell--blue-1 { fill: var(--cf-color-dataviz-sequential-blue-1); }
-  .cf-heatmap__cell--blue-2 { fill: var(--cf-color-dataviz-sequential-blue-2); }
-  .cf-heatmap__cell--blue-3 { fill: var(--cf-color-dataviz-sequential-blue-3); }
-  .cf-heatmap__cell--blue-4 { fill: var(--cf-color-dataviz-sequential-blue-4); }
-  .cf-heatmap__cell--blue-5 { fill: var(--cf-color-dataviz-sequential-blue-5); }
-  .cf-heatmap__cell--blue-6 { fill: var(--cf-color-dataviz-sequential-blue-6); }
-  .cf-heatmap__cell--blue-7 { fill: var(--cf-color-dataviz-sequential-blue-7); }
-  .cf-heatmap__cell--blue-8 { fill: var(--cf-color-dataviz-sequential-blue-8); }
-  .cf-heatmap__cell--blue-9 { fill: var(--cf-color-dataviz-sequential-blue-9); }
+  .cf-heatmap__cell--blue-1 {
+    fill: var(--cf-color-dataviz-sequential-blue-1);
+  }
+  .cf-heatmap__cell--blue-2 {
+    fill: var(--cf-color-dataviz-sequential-blue-2);
+  }
+  .cf-heatmap__cell--blue-3 {
+    fill: var(--cf-color-dataviz-sequential-blue-3);
+  }
+  .cf-heatmap__cell--blue-4 {
+    fill: var(--cf-color-dataviz-sequential-blue-4);
+  }
+  .cf-heatmap__cell--blue-5 {
+    fill: var(--cf-color-dataviz-sequential-blue-5);
+  }
+  .cf-heatmap__cell--blue-6 {
+    fill: var(--cf-color-dataviz-sequential-blue-6);
+  }
+  .cf-heatmap__cell--blue-7 {
+    fill: var(--cf-color-dataviz-sequential-blue-7);
+  }
+  .cf-heatmap__cell--blue-8 {
+    fill: var(--cf-color-dataviz-sequential-blue-8);
+  }
+  .cf-heatmap__cell--blue-9 {
+    fill: var(--cf-color-dataviz-sequential-blue-9);
+  }
 
-  .cf-heatmap__cell--red-1 { fill: var(--cf-color-dataviz-sequential-red-1); }
-  .cf-heatmap__cell--red-2 { fill: var(--cf-color-dataviz-sequential-red-2); }
-  .cf-heatmap__cell--red-3 { fill: var(--cf-color-dataviz-sequential-red-3); }
-  .cf-heatmap__cell--red-4 { fill: var(--cf-color-dataviz-sequential-red-4); }
-  .cf-heatmap__cell--red-5 { fill: var(--cf-color-dataviz-sequential-red-5); }
-  .cf-heatmap__cell--red-6 { fill: var(--cf-color-dataviz-sequential-red-6); }
-  .cf-heatmap__cell--red-7 { fill: var(--cf-color-dataviz-sequential-red-7); }
-  .cf-heatmap__cell--red-8 { fill: var(--cf-color-dataviz-sequential-red-8); }
-  .cf-heatmap__cell--red-9 { fill: var(--cf-color-dataviz-sequential-red-9); }
+  .cf-heatmap__cell--red-1 {
+    fill: var(--cf-color-dataviz-sequential-red-1);
+  }
+  .cf-heatmap__cell--red-2 {
+    fill: var(--cf-color-dataviz-sequential-red-2);
+  }
+  .cf-heatmap__cell--red-3 {
+    fill: var(--cf-color-dataviz-sequential-red-3);
+  }
+  .cf-heatmap__cell--red-4 {
+    fill: var(--cf-color-dataviz-sequential-red-4);
+  }
+  .cf-heatmap__cell--red-5 {
+    fill: var(--cf-color-dataviz-sequential-red-5);
+  }
+  .cf-heatmap__cell--red-6 {
+    fill: var(--cf-color-dataviz-sequential-red-6);
+  }
+  .cf-heatmap__cell--red-7 {
+    fill: var(--cf-color-dataviz-sequential-red-7);
+  }
+  .cf-heatmap__cell--red-8 {
+    fill: var(--cf-color-dataviz-sequential-red-8);
+  }
+  .cf-heatmap__cell--red-9 {
+    fill: var(--cf-color-dataviz-sequential-red-9);
+  }
 
   .cf-heatmap__cell--empty {
     fill: var(--cf-color-background-surface-subtle);
@@ -59,8 +95,12 @@
     pointer-events: none;
   }
 
-  .cf-heatmap__value--mid { fill: var(--cf-color-dataviz-ink-on-pale); }
-  .cf-heatmap__value--high { fill: var(--cf-color-text-inverse); }
+  .cf-heatmap__value--mid {
+    fill: var(--cf-color-dataviz-ink-on-pale);
+  }
+  .cf-heatmap__value--high {
+    fill: var(--cf-color-text-inverse);
+  }
 
   .cf-heatmap__scale {
     display: flex;

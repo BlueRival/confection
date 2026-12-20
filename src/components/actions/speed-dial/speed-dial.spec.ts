@@ -4,11 +4,13 @@ import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { allInside, click, heard, inside, press } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import './speed-dial.tsx';
 import { samples } from './speed-dial.samples.ts';
 
 const ITEMS = [
-  { label: 'Add a folder', value: 'folder', icon: 'folder' }, { label: 'Upload a document', icon: 'upload' },
+  { label: 'Add a folder', value: 'folder', icon: 'folder' },
+  { label: 'Upload a document', icon: 'upload' },
   { label: 'Help', icon: 'info', href: '#help' },
 ];
 const dial = async (settings = {}): Promise<HTMLElement> => mountElement('cf-speed-dial', { label: 'Add', items: ITEMS, ...settings });
@@ -48,9 +50,12 @@ describe('speed-dial', () => {
     const host = await dial();
     const chosen = heard(host, 'cf-select');
     await click(trigger(host));
-    await click(allInside(host, '[part="item"]')[0]!);
-    expect([chosen, trigger(host).getAttribute('aria-expanded'), host.shadowRoot?.activeElement === trigger(host)])
-      .toEqual([[{ value: 'folder' }], 'false', true]);
+    await click(present(allInside(host, '[part="item"]')[0]));
+    expect([chosen, trigger(host).getAttribute('aria-expanded'), host.shadowRoot?.activeElement === trigger(host)]).toEqual([
+      [{ value: 'folder' }],
+      'false',
+      true,
+    ]);
   });
 
   it('is at the end edge from its first drawing, before its place is measured', () => {
@@ -58,13 +63,15 @@ describe('speed-dial', () => {
     const { resolve, promise } = Promise.withResolvers<boolean>();
     const watch = new MutationObserver(() => {
       const drawn = host.shadowRoot?.querySelector('.cf-speed-dial');
-      if (!drawn) return;
+      if (!drawn) {
+        return;
+      }
       watch.disconnect();
       resolve(drawn.classList.contains('cf-dropdown-menu--end'));
     });
     Object.assign(host, { label: 'Add', items: ITEMS, open: true });
     document.body.append(host);
-    watch.observe(host.shadowRoot!, { childList: true, subtree: true });
+    watch.observe(present(host.shadowRoot), { childList: true, subtree: true });
     return expect(promise).resolves.toBe(true);
   });
 

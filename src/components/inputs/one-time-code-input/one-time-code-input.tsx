@@ -5,6 +5,7 @@ import { liveValue } from '../../../shared/live';
 import { codeIn, codeLength } from './one-time-code-input.helpers';
 import type { CodeCharacters } from './one-time-code-input.helpers';
 import { textOf } from '../../../shared/language/language';
+import type { NativeControl } from '../../../shared/field';
 
 /**
  * A field for a security code that is sent to a person, with one box for each character. It is one native input, so a phone can fill it from a
@@ -22,8 +23,12 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-one-time-code-input',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'one-time-code-input.css', 'one-time-code-input.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    'one-time-code-input.css',
+    'one-time-code-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -54,7 +59,9 @@ export class CfOneTimeCodeInput extends CfFormControl {
       input.setSelectionRange(caret, caret);
     }
     this.handleInput(event);
-    if (code !== last && code.length === this.boxes) this.sayComplete(code);
+    if (code !== last && code.length === this.boxes) {
+      this.sayComplete(code);
+    }
   };
 
   // The validity is brought up to date first, not at the next render, so a page can submit its form on this event.
@@ -63,14 +70,25 @@ export class CfOneTimeCodeInput extends CfFormControl {
     this.host.dispatchEvent(new CustomEvent('cf-complete', { detail: { value: code }, bubbles: true, composed: true }));
   }
 
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) return;
+  protected override copyValidity(control: NativeControl): void {
     const letters = this.characters === 'letters-and-digits';
-    if (this.error) this.internals.setValidity({ customError: true }, this.error, control);
-    else if (this.required && !this.value) this.internals.setValidity({ valueMissing: true }, textOf(this.host, letters ? 'enterCharacterCode' : 'enterDigitCode', { count: this.boxes }), control);
-    else if (this.value && this.value.length < this.boxes) this.internals.setValidity({ tooShort: true }, textOf(this.host, letters ? 'enterAllCharacters' : 'enterAllDigits', { count: this.boxes }), control);
-    else this.internals.setValidity({});
+    if (this.error) {
+      this.internals.setValidity({ customError: true }, this.error, control);
+    } else if (this.required && !this.value) {
+      this.internals.setValidity(
+        { valueMissing: true },
+        textOf(this.host, letters ? 'enterCharacterCode' : 'enterDigitCode', { count: this.boxes }),
+        control,
+      );
+    } else if (this.value && this.value.length < this.boxes) {
+      this.internals.setValidity(
+        { tooShort: true },
+        textOf(this.host, letters ? 'enterAllCharacters' : 'enterAllDigits', { count: this.boxes }),
+        control,
+      );
+    } else {
+      this.internals.setValidity({});
+    }
   }
 
   private renderBoxes() {
@@ -83,14 +101,33 @@ export class CfOneTimeCodeInput extends CfFormControl {
         {this.renderLabel()}
         {this.renderHint()}
         {this.renderError()}
-        <div part="control" class={{ 'cf-one-time-code-input': true, 'cf-one-time-code-input--disabled': this.disabled }} style={{ '--cf-one-time-code-input-length': String(this.boxes) }}>
+        <div
+          part="control"
+          class={{ 'cf-one-time-code-input': true, 'cf-one-time-code-input--disabled': this.disabled }}
+          style={{ '--cf-one-time-code-input-length': String(this.boxes) }}
+        >
           <div class="cf-one-time-code-input__boxes">
             {this.renderBoxes()}
-            <input part="input" id="control" class="cf-one-time-code-input__input" type="text" name={this.name || undefined}
-              value={this.value} ref={liveValue(this.value)} autocomplete="one-time-code" autocapitalize="off" spellcheck={false}
-              inputMode={this.characters === 'letters-and-digits' ? 'text' : 'numeric'} required={this.required} disabled={this.disabled}
-              aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
-              onInput={this.handleCode} onChange={this.handleChange} onKeyDown={this.submitOnEnter} />
+            <input
+              part="input"
+              id="control"
+              class="cf-one-time-code-input__input"
+              type="text"
+              name={this.name || undefined}
+              value={this.value}
+              ref={liveValue(this.value)}
+              autocomplete="one-time-code"
+              autocapitalize="off"
+              spellcheck={false}
+              inputMode={this.characters === 'letters-and-digits' ? 'text' : 'numeric'}
+              required={this.required}
+              disabled={this.disabled}
+              aria-invalid={this.shownError ? 'true' : undefined}
+              aria-describedby={this.describedBy}
+              onInput={this.handleCode}
+              onChange={this.handleChange}
+              onKeyDown={this.submitOnEnter}
+            />
           </div>
         </div>
       </div>

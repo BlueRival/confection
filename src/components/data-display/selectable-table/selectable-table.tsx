@@ -39,10 +39,20 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-selectable-table',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../table/table.css', '../numeric-cell/numeric-cell.css', '../../status/status-pill/status-pill.css',
-    '../../status/badge/badge.css', '../../actions/button/button.css', '../../inputs/checkbox/checkbox.css', '../data-table/data-table.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', '../data-table/data-table.host.css',
-    'selectable-table.css', 'selectable-table.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../table/table.css',
+    '../numeric-cell/numeric-cell.css',
+    '../../status/status-pill/status-pill.css',
+    '../../status/badge/badge.css',
+    '../../actions/button/button.css',
+    '../../inputs/checkbox/checkbox.css',
+    '../data-table/data-table.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    '../data-table/data-table.host.css',
+    'selectable-table.css',
+    'selectable-table.host.css',
   ],
   shadow: true,
 })
@@ -58,7 +68,9 @@ export class CfSelectableTable extends CfDataTableBase {
     return (
       <div class="cf-selectable-table">
         {super.renderLoaded()}
-        <p part="summary" class="cf-selectable-table__summary">{this.selectedIds.length} of {this.rows.length} {this.itemName ?? textOf(this.host, 'rows')} selected</p>
+        <p part="summary" class="cf-selectable-table__summary">
+          {this.selectedIds.length} of {this.rows.length} {this.itemName ?? textOf(this.host, 'rows')} selected
+        </p>
       </div>
     );
   }

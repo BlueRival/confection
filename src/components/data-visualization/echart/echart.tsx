@@ -6,14 +6,21 @@ import { init, use } from 'echarts/core';
 import type { EChartsType } from 'echarts/core';
 import { LineChart, BarChart, SankeyChart, HeatmapChart, GraphChart } from 'echarts/charts';
 import {
-  GridComponent, TooltipComponent, DataZoomComponent, VisualMapComponent, LegendComponent, AriaComponent,
-  CalendarComponent, TitleComponent,
+  GridComponent,
+  TooltipComponent,
+  DataZoomComponent,
+  VisualMapComponent,
+  LegendComponent,
+  AriaComponent,
+  CalendarComponent,
+  TitleComponent,
 } from 'echarts/components';
 import { LegacyGridContainLabel, LabelLayout } from 'echarts/features';
 import { SVGRenderer } from 'echarts/renderers';
 import { isNumberCell } from '../../../shared/chart.helpers';
 import { numberFormat } from '../../../shared/language/formats';
 import { fontsOnTheirWay, inTime, withoutFonts } from './echart.fonts';
+import type { FontsLoading } from './echart.fonts';
 import { isRecord, list, rec } from './echart.helpers';
 import { buildOption, legendRoom, withZoom } from './echart.option';
 import { buildTheme, paletteOf, readTokens } from './echart.theme';
@@ -23,12 +30,26 @@ import type { Size } from '../../../shared/setting-types';
 import { languageOf, textOf } from '../../../shared/language/language';
 
 use([
-  LineChart, BarChart, SankeyChart, HeatmapChart, GraphChart,
-  GridComponent, TooltipComponent, DataZoomComponent, VisualMapComponent, LegendComponent, AriaComponent,
-  CalendarComponent, TitleComponent, LegacyGridContainLabel, LabelLayout, SVGRenderer,
+  LineChart,
+  BarChart,
+  SankeyChart,
+  HeatmapChart,
+  GraphChart,
+  GridComponent,
+  TooltipComponent,
+  DataZoomComponent,
+  VisualMapComponent,
+  LegendComponent,
+  AriaComponent,
+  CalendarComponent,
+  TitleComponent,
+  LegacyGridContainLabel,
+  LabelLayout,
+  SVGRenderer,
 ]);
 
-const WARNING = 'cf-echart: color settings in the option were removed. Colors come from the design system. Use the color-start attribute to move where the palette begins.';
+const WARNING =
+  'cf-echart: color settings in the option were removed. Colors come from the design system. Use the color-start attribute to move where the palette begins.';
 
 /**
  * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
@@ -47,8 +68,12 @@ const WARNING = 'cf-echart: color settings in the option were removed. Colors co
 @Component({
   tag: 'cf-echart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
-    '../chart-data-table/chart-data-table.css', 'echart.css', 'echart.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../chart-data-table/chart-data-table.css',
+    'echart.css',
+    'echart.host.css',
   ],
   shadow: true,
 })
@@ -91,7 +116,9 @@ export class CfEchart {
   private scheme?: MediaQueryList;
 
   private readonly onScheme = (): void => this.retheme();
-  private readonly setBox = (element?: HTMLDivElement): void => { this.box = element ?? null; };
+  private readonly setBox = (element?: HTMLDivElement): void => {
+    this.box = element ?? null;
+  };
 
   @Watch('option')
   @Watch('colorStart')
@@ -116,7 +143,9 @@ export class CfEchart {
   }
 
   componentDidRender(): void {
-    if (!this.redraw) return;
+    if (!this.redraw) {
+      return;
+    }
     this.redraw = false;
     this.draw();
   }
@@ -135,18 +164,24 @@ export class CfEchart {
   // Draws the chart when the box has a width, and fits it to the box afterward.
   private fit(): void {
     const box = this.box;
-    if (!box || !box.clientWidth) return;
+    if (!box || !box.clientWidth) {
+      return;
+    }
     if (!this.chart) {
       this.draw();
       return;
     }
     this.chart.resize();
-    if (this.legendTop !== legendRoom(this.baseOption(), readTokens(this.host), box.clientWidth)) this.retheme();
+    if (this.legendTop !== legendRoom(this.baseOption(), readTokens(this.host), box.clientWidth)) {
+      this.retheme();
+    }
   }
 
   // The theme changed. The chart is drawn again with the colors of the new theme and keeps its zoom range.
   private retheme(): void {
-    if (!this.chart) return;
+    if (!this.chart) {
+      return;
+    }
     this.keepZoom();
     this.draw();
   }
@@ -162,25 +197,37 @@ export class CfEchart {
       this.dispose();
       return;
     }
-    if (this.fonts === 'coming') return;
+    if (this.fonts === 'coming') {
+      return;
+    }
     const fonts = this.fonts === 'late' ? null : fontsOnTheirWay(this.option, readTokens(this.host));
-    if (fonts) void this.drawWith(fonts, this.option);
-    else this.show();
+    if (fonts) {
+      void this.drawWith(fonts, this.option);
+    } else {
+      this.show();
+    }
   }
 
   // Draws the chart when the fonts that this option needs are there. An option that was set in the meantime may need others, so it is drawn anew.
-  private async drawWith(fonts: Promise<unknown>, option: OptionObject): Promise<void> {
+  private async drawWith(fonts: FontsLoading, option: OptionObject): Promise<void> {
     this.fonts = 'coming';
     if (!(await inTime(fonts))) {
       this.fonts = 'late';
-      if (this.host.isConnected) this.show();
+      if (this.host.isConnected) {
+        this.show();
+      }
       await fonts;
       this.keepZoom();
     }
     this.fonts = 'there';
-    if (!this.host.isConnected) return;
-    if (this.option === option) this.show();
-    else this.draw();
+    if (!this.host.isConnected) {
+      return;
+    }
+    if (this.option === option) {
+      this.show();
+    } else {
+      this.draw();
+    }
   }
 
   // Makes the chart show the option, in the colors of the tokens now. The chart is made once and keeps its instance after that: a new option
@@ -206,8 +253,11 @@ export class CfEchart {
     this.legendTop = built.room;
     const option = withZoom(built.option, this.zoom ?? []);
     this.zoom = null;
-    if (!this.chart) this.chart = init(box, theme, { renderer: 'svg' });
-    else if (key !== this.themed) this.chart.setTheme(theme);
+    if (!this.chart) {
+      this.chart = init(box, theme, { renderer: 'svg' });
+    } else if (key !== this.themed) {
+      this.chart.setTheme(theme);
+    }
     this.themed = key;
     try {
       this.chart.setOption(option, { notMerge: true });
@@ -224,29 +274,55 @@ export class CfEchart {
 
   private numericColumns(table: EchartTable): boolean[] {
     const noData = textOf(this.host, 'noData');
-    return table.columns.map((_, i) => i > 0 && table.rows.every((row) => {
-      const cell = String(row[i] ?? '').trim();
-      return cell === '' || isNumberCell(cell, noData);
-    }));
+    return table.columns.map(
+      (_, i) =>
+        i > 0 &&
+        table.rows.every((row) => {
+          const cell = String(row[i] ?? '').trim();
+          return cell === '' || isNumberCell(cell, noData);
+        }),
+    );
   }
 
   private renderTable(): VNode | null {
     const table = this.table;
-    if (!table?.columns?.length) return null;
+    if (!table?.columns?.length) {
+      return null;
+    }
     const numeric = this.numericColumns(table);
     const end = (i: number): string => (numeric[i] ? 'cf-chart-data-table__number' : '');
-    const show = (cell: string | number | undefined): string | number | undefined => (typeof cell === 'number' ? numberFormat(languageOf(this.host)).format(cell) : cell);
+    const show = (cell: string | number | undefined): string | number | undefined =>
+      typeof cell === 'number' ? numberFormat(languageOf(this.host)).format(cell) : cell;
     return (
       <details class="cf-chart-data-table cf-echart__table" part="table">
         <summary class="cf-chart-data-table__toggle">{textOf(this.host, 'showDataAsTable')}</summary>
         <div class="cf-table__wrapper cf-chart-data-table__scroll cf-echart__scroll">
           <table class="cf-table cf-table--compact cf-chart-data-table__table">
             <caption class="cf-visually-hidden-text">{this.heading}</caption>
-            <thead class="cf-table__head"><tr class="cf-table__row">{table.columns.map((c, i) => (
-              <th scope="col" class={`cf-table__header-cell ${end(i)}`}>{c}</th>))}</tr></thead>
-            <tbody class="cf-table__body">{table.rows.map((row) => <tr class="cf-table__row">{row.map((cell, i) => (i
-              ? <td class={`cf-table__cell ${end(i)}`}>{show(cell)}</td>
-              : <th scope="row" class={`cf-table__cell cf-table__cell--row-header ${end(i)}`}>{show(cell)}</th>))}</tr>)}</tbody>
+            <thead class="cf-table__head">
+              <tr class="cf-table__row">
+                {table.columns.map((c, i) => (
+                  <th scope="col" class={`cf-table__header-cell ${end(i)}`}>
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody class="cf-table__body">
+              {table.rows.map((row) => (
+                <tr class="cf-table__row">
+                  {row.map((cell, i) =>
+                    i ? (
+                      <td class={`cf-table__cell ${end(i)}`}>{show(cell)}</td>
+                    ) : (
+                      <th scope="row" class={`cf-table__cell cf-table__cell--row-header ${end(i)}`}>
+                        {show(cell)}
+                      </th>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
           </table>
         </div>
       </details>
@@ -256,7 +332,9 @@ export class CfEchart {
   // The data table has a row for every row of the data, so it is built again only when what it shows changed (a new table or heading), not for a height or a color start.
   private guardedTable(): VNode | null {
     const drawn = this.tableDrawn;
-    if (drawn && drawn.table === this.table && drawn.heading === this.heading) return drawn.node;
+    if (drawn && drawn.table === this.table && drawn.heading === this.heading) {
+      return drawn.node;
+    }
     const node = this.renderTable();
     this.tableDrawn = { table: this.table, heading: this.heading, node };
     return node;
@@ -266,8 +344,16 @@ export class CfEchart {
     const size = ['sm', 'md', 'lg'].includes(this.height) ? this.height : 'md';
     return (
       <figure class="cf-echart" part="figure">
-        {this.heading && !this.hideHeading ? <p class="cf-echart__title" part="title">{this.heading}</p> : null}
-        {this.description ? <p class="cf-echart__description" part="description">{this.description}</p> : null}
+        {this.heading && !this.hideHeading ? (
+          <p class="cf-echart__title" part="title">
+            {this.heading}
+          </p>
+        ) : null}
+        {this.description ? (
+          <p class="cf-echart__description" part="description">
+            {this.description}
+          </p>
+        ) : null}
         <div class={`cf-echart__chart cf-echart__chart--${size}`} part="chart" role="img" aria-label={this.accessibleName()} ref={this.setBox}></div>
         {this.guardedTable()}
       </figure>

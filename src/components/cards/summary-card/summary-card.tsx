@@ -28,8 +28,13 @@ import type { CardVariant } from '../../../shared/setting-types';
 @Component({
   tag: 'cf-summary-card',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../card/card.css', 'summary-card.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'summary-card.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../card/card.css',
+    'summary-card.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'summary-card.host.css',
   ],
   shadow: true,
 })
@@ -55,12 +60,22 @@ export class CfSummaryCard extends CfSkeletonElement {
 
   // The eyebrow and the title, which the page gives the card before its data arrives. The skeleton draws them too.
   private renderHeader(): VNode | null {
-    if (!(this.eyebrow || this.heading)) return null;
+    if (!(this.eyebrow || this.heading)) {
+      return null;
+    }
     const Heading = headingTag(this.headingLevel);
     return (
       <header part="header" class="cf-card__header">
-        {this.eyebrow ? <p part="eyebrow" class="cf-card__eyebrow">{this.eyebrow}</p> : null}
-        {this.heading ? <Heading part="title" class="cf-card__title">{this.heading}</Heading> : null}
+        {this.eyebrow ? (
+          <p part="eyebrow" class="cf-card__eyebrow">
+            {this.eyebrow}
+          </p>
+        ) : null}
+        {this.heading ? (
+          <Heading part="title" class="cf-card__title">
+            {this.heading}
+          </Heading>
+        ) : null}
       </header>
     );
   }
@@ -83,20 +98,30 @@ export class CfSummaryCard extends CfSkeletonElement {
               </div>
             ))}
           </dl>
-          {this.linkText ? <div class="cf-summary-card__footer"><div class="cf-summary-card__link-skeleton">{lineShape('short')}</div></div> : null}
+          {this.linkText ? (
+            <div class="cf-summary-card__footer">
+              <div class="cf-summary-card__link-skeleton">{lineShape('short')}</div>
+            </div>
+          ) : null}
         </div>
       </article>
     );
   }
 
   private renderRows(rows: readonly SummaryRow[]): VNode | null {
-    if (!rows.length) return null;
+    if (!rows.length) {
+      return null;
+    }
     return (
       <dl part="rows" class="cf-summary-card__rows">
         {rows.map((row) => (
           <div part="row" class="cf-summary-card__row">
-            <dt part="label" class="cf-summary-card__label">{row.label}</dt>
-            <dd part="value" class="cf-summary-card__value">{row.value}</dd>
+            <dt part="label" class="cf-summary-card__label">
+              {row.label}
+            </dt>
+            <dd part="value" class="cf-summary-card__value">
+              {row.value}
+            </dd>
           </div>
         ))}
       </dl>
@@ -104,11 +129,14 @@ export class CfSummaryCard extends CfSkeletonElement {
   }
 
   private renderLink(): VNode | null {
-    if (!this.linkText) return null;
+    if (!this.linkText) {
+      return null;
+    }
     return (
       <div part="footer" class="cf-summary-card__footer">
         <a part="link" class="cf-summary-card__link" href={this.href || undefined}>
-          {this.linkText}{this.heading ? <span class="cf-visually-hidden-text">{' '}{textOf(this.host, 'forItem', { name: this.heading })}</span> : null}
+          {this.linkText}
+          {this.heading ? <span class="cf-visually-hidden-text"> {textOf(this.host, 'forItem', { name: this.heading })}</span> : null}
           <Icon name="arrow-right" class="cf-summary-card__icon" />
         </a>
       </div>

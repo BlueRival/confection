@@ -7,6 +7,7 @@ import { BuilderError } from '../../pipeline/builder-error.ts';
 import type { Mode } from '../../services/token-values.ts';
 import { choosePalette, paletteCss } from './palette-rules.ts';
 import type { HexOf, Palette, Resolved } from './palette-rules.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 /** The roles whose families are the hues of the palette, in the order of its names. */
 const PALETTE_ROLES = ['error', 'primary', 'visited', 'success', 'warning', 'accent', 'info', 'neutral'] as const;
@@ -28,9 +29,11 @@ type EngineData = z.infer<typeof engineDataSchema>;
 
 // The value at a token path in a tree of colors, or nothing when the tree does not hold the path.
 function valueOrNothing(tree: z.infer<typeof colorTree>, tokenPath: string): string | undefined {
-  let node: unknown = tree;
+  let node: JsonValue | undefined = tree;
   for (const key of tokenPath.split('.')) {
-    if (typeof node !== 'object' || node === null || Array.isArray(node)) return undefined;
+    if (typeof node !== 'object' || node === null || Array.isArray(node)) {
+      return undefined;
+    }
     node = Reflect.get(node, key);
   }
   return typeof node === 'string' ? node : undefined;
@@ -44,11 +47,16 @@ function rampPath(tokenPath: string, families: EngineData['families']): string {
 }
 
 // A color of a theme is read from the colors of that theme first, then from the ramps, which are the same in both themes.
-const hexOfData = (data: EngineData): HexOf => (mode: Mode, tokenPath: string) => {
-  const found = valueOrNothing(mode === 'light' ? data.hexLight : data.hexDark, tokenPath) ?? valueOrNothing(data.hex, rampPath(tokenPath, data.families));
-  if (found === undefined) throw new BuilderError(`The palette needs the color ${tokenPath}, and the tokens do not have it`);
-  return found;
-};
+const hexOfData =
+  (data: EngineData): HexOf =>
+  (mode: Mode, tokenPath: string) => {
+    const found =
+      valueOrNothing(mode === 'light' ? data.hexLight : data.hexDark, tokenPath) ?? valueOrNothing(data.hex, rampPath(tokenPath, data.families));
+    if (found === undefined) {
+      throw new BuilderError(`The palette needs the color ${tokenPath}, and the tokens do not have it`);
+    }
+    return found;
+  };
 
 /** What the palette step makes: the rules for a page, the rules for a shadow root, the names it offers with their colors, and the names of the primary and the neutral family. */
 export interface PaletteOutput {
@@ -63,7 +71,9 @@ export interface PaletteOutput {
 // Inside a shadow root the rules of the page do not match, and its custom properties do. One rule for each name maps them to the four properties that
 // the stylesheets of the elements read.
 const shadowRules = (offered: readonly string[], prefix: string): string =>
-  offered.map((name) => `[data-color="${name}"]{${PARTS.map((part) => `--${prefix}-palette-${part}:var(--${prefix}-palette-${name}-${part})`).join(';')}}`).join('\n');
+  offered
+    .map((name) => `[data-color="${name}"]{${PARTS.map((part) => `--${prefix}-palette-${part}:var(--${prefix}-palette-${name}-${part})`).join(';')}}`)
+    .join('\n');
 
 const partsOf = ({ background, foreground, border, icon }: Resolved) => ({ background, foreground, border, icon });
 
@@ -72,18 +82,27 @@ function colorsOf({ rules }: Palette): PaletteColor[] {
   const dark = new Map(rules.dark.map(({ name, colors }) => [name, colors]));
   return rules.light.map(({ name, colors }) => {
     const inDark = dark.get(name);
-    if (inDark === undefined) throw new BuilderError(`The dark theme has no palette color ${name}`);
+    if (inDark === undefined) {
+      throw new BuilderError(`The dark theme has no palette color ${name}`);
+    }
     return { name, light: partsOf(colors), dark: partsOf(inDark) };
   });
 }
 
 /** The palette of a config. `data` is the data that generateTokens gives back, and `choicesText` is the text of stock/palette.json. */
-export function buildPalette(data: unknown, { prefix, choicesText }: { readonly prefix: string; readonly choicesText: string }): PaletteOutput {
+export function buildPalette(data: JsonValue, { prefix, choicesText }: { readonly prefix: string; readonly choicesText: string }): PaletteOutput {
   const engine = engineDataSchema.parse(data);
   const choices = parsePaletteChoices(choicesText);
   const hues = PALETTE_ROLES.map((role) => engine.fam[role].name);
   const palette = choosePalette(hues, { hexOf: hexOfData(engine), neutral: engine.fam.neutral.name, choices });
-  return { css: paletteCss(palette, { prefix, header: choices.header }), shadowCss: shadowRules(palette.offered, prefix), offered: palette.offered, colors: colorsOf(palette), primary: engine.fam.primary.name, neutral: engine.fam.neutral.name };
+  return {
+    css: paletteCss(palette, { prefix, header: choices.header }),
+    shadowCss: shadowRules(palette.offered, prefix),
+    offered: palette.offered,
+    colors: colorsOf(palette),
+    primary: engine.fam.primary.name,
+    neutral: engine.fam.neutral.name,
+  };
 }
 
 export { PALETTE_CHOICES_FILE };

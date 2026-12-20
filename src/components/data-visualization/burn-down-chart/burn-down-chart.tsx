@@ -21,10 +21,17 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-burn-down-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'burn-down-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'burn-down-chart.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'burn-down-chart.host.css',
   ],
   shadow: true,
 })
@@ -38,7 +45,9 @@ export class CfBurnDownChart extends CfBurnChartBase {
 
   protected override kind: TextKey = 'burnDownChart';
 
-  protected override get prefix(): string { return 'cf-burn-down-chart'; }
+  protected override get prefix(): string {
+    return 'cf-burn-down-chart';
+  }
 
   protected override get lines(): BurnLine[] {
     const values = this.dates.map((d) => (typeof d.remaining === 'number' ? d.remaining : null));

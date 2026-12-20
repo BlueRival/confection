@@ -30,8 +30,11 @@ const isDisableable = (element: Element): element is Disableable => 'disabled' i
 @Component({
   tag: 'cf-fieldset',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'fieldset.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'fieldset.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'fieldset.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    'fieldset.host.css',
   ],
   shadow: true,
 })
@@ -76,10 +79,15 @@ export class CfFieldset {
   private readonly applyDisabled = (): void => {
     if (this.disabled) {
       for (const control of Array.from(this.host.querySelectorAll('*'))) {
-        if (isDisableable(control) && !control.disabled) { control.disabled = true; this.disabledHere.add(control); }
+        if (isDisableable(control) && !control.disabled) {
+          control.disabled = true;
+          this.disabledHere.add(control);
+        }
       }
     } else {
-      for (const control of this.disabledHere) control.disabled = false;
+      for (const control of this.disabledHere) {
+        control.disabled = false;
+      }
       this.disabledHere.clear();
     }
   };
@@ -89,7 +97,13 @@ export class CfFieldset {
     const pageHeading = this.size === 'page-heading';
     return (
       <div part="legend" id="legend" class={{ 'cf-fieldset__legend': true, 'cf-fieldset__legend--page-heading': pageHeading }}>
-        {pageHeading ? <Heading part="heading" class="cf-fieldset__heading">{this.legend}</Heading> : this.legend}
+        {pageHeading ? (
+          <Heading part="heading" class="cf-fieldset__heading">
+            {this.legend}
+          </Heading>
+        ) : (
+          this.legend
+        )}
       </div>
     );
   }
@@ -98,7 +112,8 @@ export class CfFieldset {
     return this.error ? (
       <p part="error" role="paragraph" class="cf-inline-validation-message" id="error">
         <Icon name="error" class="cf-inline-validation-message__icon" />
-        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>{this.error}
+        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>
+        {this.error}
       </p>
     ) : null;
   }
@@ -106,14 +121,27 @@ export class CfFieldset {
   render() {
     const describedBy = [this.hint ? 'hint' : '', this.error ? 'error' : ''].filter(Boolean).join(' ');
     return (
-      <div part="base" class={{ 'cf-fieldset': true, 'cf-fieldset--error': Boolean(this.error) }} role="group"
-        aria-labelledby="legend" aria-describedby={describedBy || undefined}>
+      <div
+        part="base"
+        class={{ 'cf-fieldset': true, 'cf-fieldset--error': Boolean(this.error) }}
+        role="group"
+        aria-labelledby="legend"
+        aria-describedby={describedBy || undefined}
+      >
         {this.renderLegend()}
         <div part="body" class="cf-fieldset__body">
-          {this.hint ? <p part="hint" class="cf-fieldset__hint" id="hint">{this.hint}</p> : null}
+          {this.hint ? (
+            <p part="hint" class="cf-fieldset__hint" id="hint">
+              {this.hint}
+            </p>
+          ) : null}
           {this.renderError()}
           <slot onSlotchange={this.applyDisabled}></slot>
-          {this.slots.has('row') ? <div part="row" class="cf-fieldset__row"><slot name="row"></slot></div> : null}
+          {this.slots.has('row') ? (
+            <div part="row" class="cf-fieldset__row">
+              <slot name="row"></slot>
+            </div>
+          ) : null}
         </div>
       </div>
     );

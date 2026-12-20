@@ -27,13 +27,27 @@
     stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-1) 18%, transparent);
   }
 
-  .cf-ring-progress__track--s2 { stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-2) 18%, transparent); }
-  .cf-ring-progress__track--s3 { stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-3) 18%, transparent); }
-  .cf-ring-progress__track--s4 { stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-4) 18%, transparent); }
-  .cf-ring-progress__track--s5 { stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-5) 18%, transparent); }
-  .cf-ring-progress__track--s6 { stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-6) 18%, transparent); }
-  .cf-ring-progress__track--s7 { stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-7) 18%, transparent); }
-  .cf-ring-progress__track--s8 { stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-8) 18%, transparent); }
+  .cf-ring-progress__track--s2 {
+    stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-2) 18%, transparent);
+  }
+  .cf-ring-progress__track--s3 {
+    stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-3) 18%, transparent);
+  }
+  .cf-ring-progress__track--s4 {
+    stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-4) 18%, transparent);
+  }
+  .cf-ring-progress__track--s5 {
+    stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-5) 18%, transparent);
+  }
+  .cf-ring-progress__track--s6 {
+    stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-6) 18%, transparent);
+  }
+  .cf-ring-progress__track--s7 {
+    stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-7) 18%, transparent);
+  }
+  .cf-ring-progress__track--s8 {
+    stroke: color-mix(in srgb, var(--cf-color-dataviz-categorical-8) 18%, transparent);
+  }
 
   .cf-ring-progress__arc {
     fill: none;
@@ -41,13 +55,27 @@
     stroke-linecap: round;
   }
 
-  .cf-ring-progress__arc--s2 { stroke: var(--cf-color-dataviz-categorical-2); }
-  .cf-ring-progress__arc--s3 { stroke: var(--cf-color-dataviz-categorical-3); }
-  .cf-ring-progress__arc--s4 { stroke: var(--cf-color-dataviz-categorical-4); }
-  .cf-ring-progress__arc--s5 { stroke: var(--cf-color-dataviz-categorical-5); }
-  .cf-ring-progress__arc--s6 { stroke: var(--cf-color-dataviz-categorical-6); }
-  .cf-ring-progress__arc--s7 { stroke: var(--cf-color-dataviz-categorical-7); }
-  .cf-ring-progress__arc--s8 { stroke: var(--cf-color-dataviz-categorical-8); }
+  .cf-ring-progress__arc--s2 {
+    stroke: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-ring-progress__arc--s3 {
+    stroke: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-ring-progress__arc--s4 {
+    stroke: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-ring-progress__arc--s5 {
+    stroke: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-ring-progress__arc--s6 {
+    stroke: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-ring-progress__arc--s7 {
+    stroke: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-ring-progress__arc--s8 {
+    stroke: var(--cf-color-dataviz-categorical-8);
+  }
 
   .cf-ring-progress__value {
     grid-area: 1 / 1;

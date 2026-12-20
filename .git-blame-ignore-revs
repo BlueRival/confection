@@ -1,0 +1,3 @@
+# Commits that only reformatted the code. `git blame --ignore-revs-file .git-blame-ignore-revs` skips them; GitHub skips them by itself.
+# #20: prettier formats the code.
+2b7218bac0b256f5637c2bf0361ce1c8ff448f210c13dc266edb7c507e8cf879

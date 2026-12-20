@@ -27,7 +27,13 @@ import { textOf } from '../../../shared/language/language';
  */
 @Component({
   tag: 'cf-multi-step-form',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'multi-step-form.css', '../form-page/form-page.css', 'multi-step-form.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'multi-step-form.css',
+    '../form-page/form-page.css',
+    'multi-step-form.host.css',
+  ],
   shadow: true,
 })
 export class CfMultiStepForm {
@@ -38,7 +44,11 @@ export class CfMultiStepForm {
   /** The reader chose the save button. Cancelable. The detail holds `step`. */
   @Event({ eventName: 'cf-save', bubbles: true, composed: true, cancelable: true }) cfSave!: EventEmitter<{ step: number }>;
   /** The tag moved to another step or page. The detail holds `step`, `view`, and `returning`. */
-  @Event({ eventName: 'cf-step-change', bubbles: true, composed: true, cancelable: false }) cfStepChange!: EventEmitter<{ step: number; view: FormView; returning: boolean }>;
+  @Event({ eventName: 'cf-step-change', bubbles: true, composed: true, cancelable: false }) cfStepChange!: EventEmitter<{
+    step: number;
+    view: FormView;
+    returning: boolean;
+  }>;
 
   /** The text of the heading. */
   @Prop() heading = '';
@@ -87,7 +97,9 @@ export class CfMultiStepForm {
   }
 
   componentDidRender(): void {
-    if (!this.moved) return;
+    if (!this.moved) {
+      return;
+    }
     this.moved = false;
     void this.moveFocus();
   }
@@ -108,14 +120,18 @@ export class CfMultiStepForm {
   private async moveFocus(): Promise<void> {
     const name = this.focusName;
     this.focusName = '';
-    if (name) focusIn(this.steps.elements[this.step]?.querySelector(`[name="${name}"]`));
-    else if (this.view === 'review') callMethod(this.host.querySelector('[slot="review"]'), 'focusHeading');
-    else if (this.view === 'done') {
+    if (name) {
+      focusIn(this.steps.elements[this.step]?.querySelector(`[name="${name}"]`));
+    } else if (this.view === 'review') {
+      callMethod(this.host.querySelector('[slot="review"]'), 'focusHeading');
+    } else if (this.view === 'done') {
       const done = this.host.querySelector('[slot="done"]');
       focusIn(done?.shadowRoot?.querySelector('main') ?? done?.querySelector('h1'));
     } else {
       const page = this.host.shadowRoot?.querySelector('cf-form-page');
-      if (page) await whenDrawn(page);
+      if (page) {
+        await whenDrawn(page);
+      }
       callMethod(page, 'focusHeading');
     }
   }
@@ -123,14 +139,18 @@ export class CfMultiStepForm {
   // The fields are the page's light DOM, so the browser does not join them to the form drawn here. Enter in a
   // single-line field submits it, as it would in a form that holds the field.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (!submitsOnEnter(event)) return;
+    if (!submitsOnEnter(event)) {
+      return;
+    }
     this.host.shadowRoot?.querySelector('form')?.requestSubmit();
   };
 
   private readonly handleContinue = (event: Event): void => {
     event.preventDefault();
     const proceed = !this.cfContinue.emit({ step: this.step }).defaultPrevented;
-    if (!proceed) return;
+    if (!proceed) {
+      return;
+    }
     if (this.returning || this.step >= this.stepCount - 1) {
       this.returning = false;
       this.show('review');
@@ -140,16 +160,21 @@ export class CfMultiStepForm {
   };
 
   private readonly handleBack = (): void => {
-    if (this.view === 'review') this.show('step', this.stepCount - 1);
-    else if (this.returning) {
+    if (this.view === 'review') {
+      this.show('step', this.stepCount - 1);
+    } else if (this.returning) {
       this.returning = false;
       this.show('review');
-    } else this.show('step', Math.max(0, this.step - 1));
+    } else {
+      this.show('step', Math.max(0, this.step - 1));
+    }
   };
 
   private readonly handleSave = (): void => {
     const proceed = !this.cfSave.emit({ step: this.step }).defaultPrevented;
-    if (proceed) this.show('saved');
+    if (proceed) {
+      this.show('saved');
+    }
   };
 
   private readonly handleResume = (): void => {
@@ -160,7 +185,9 @@ export class CfMultiStepForm {
   private readonly handleChange = (event: Event): void => {
     const name = changedName(event);
     const index = this.steps.elements.findIndex((step) => step.querySelector(`[name="${name}"]`));
-    if (index < 0) return;
+    if (index < 0) {
+      return;
+    }
     this.returning = true;
     this.show('step', index, name);
   };
@@ -171,14 +198,34 @@ export class CfMultiStepForm {
     const percent = this.returning ? 100 : Math.round((this.step / Math.max(1, steps.length)) * 100);
     return (
       <form noValidate onSubmit={this.handleContinue} onKeyDown={this.handleKeydown}>
-        <cf-form-page part="page" eyebrow={textOf(this.host, 'namedStepOf', { label: this.stepLabel ?? textOf(this.host, 'step'), step: this.step + 1, count: steps.length })} heading={current ? itemText(current, 'heading') : ''}
-          heading-level={this.headingLevel}>
-          {this.step > 0 || this.returning ? <cf-button slot="nav" class="cf-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>{this.backLabel ?? textOf(this.host, 'back')}</cf-button> : null}
+        <cf-form-page
+          part="page"
+          eyebrow={textOf(this.host, 'namedStepOf', { label: this.stepLabel ?? textOf(this.host, 'step'), step: this.step + 1, count: steps.length })}
+          heading={current ? itemText(current, 'heading') : ''}
+          heading-level={this.headingLevel}
+        >
+          {this.step > 0 || this.returning ? (
+            <cf-button slot="nav" class="cf-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>
+              {this.backLabel ?? textOf(this.host, 'back')}
+            </cf-button>
+          ) : null}
           <cf-error-summary slot="errors" errors={this.errors}></cf-error-summary>
-          <cf-progress-bar slot="progress" size="sm" label={this.progressLabel ?? textOf(this.host, 'progress')} value={percent} valueText={textOf(this.host, 'percentDone', { percent })}></cf-progress-bar>
+          <cf-progress-bar
+            slot="progress"
+            size="sm"
+            label={this.progressLabel ?? textOf(this.host, 'progress')}
+            value={percent}
+            valueText={textOf(this.host, 'percentDone', { percent })}
+          ></cf-progress-bar>
           <slot name={this.steps.slotName(this.step)}></slot>
-          <cf-button slot="actions" type="submit">{this.continueLabel ?? textOf(this.host, 'continue')}</cf-button>
-          {this.saveLabel ? <cf-button slot="actions" variant="secondary" onClick={this.handleSave}>{this.saveLabel}</cf-button> : null}
+          <cf-button slot="actions" type="submit">
+            {this.continueLabel ?? textOf(this.host, 'continue')}
+          </cf-button>
+          {this.saveLabel ? (
+            <cf-button slot="actions" variant="secondary" onClick={this.handleSave}>
+              {this.saveLabel}
+            </cf-button>
+          ) : null}
         </cf-form-page>
       </form>
     );
@@ -186,17 +233,42 @@ export class CfMultiStepForm {
 
   private renderSaved(): VNode {
     return (
-      <cf-form-page part="page" eyebrow={this.heading || undefined} heading={this.savedHeading ?? textOf(this.host, 'requestSaved')} heading-level={this.headingLevel}>
-        <div slot="status" role="status"><cf-success-callout><slot name="saved"></slot></cf-success-callout></div>
-        <cf-button slot="actions" onClick={this.handleResume}>{this.resumeLabel ?? textOf(this.host, 'continue')}</cf-button>
+      <cf-form-page
+        part="page"
+        eyebrow={this.heading || undefined}
+        heading={this.savedHeading ?? textOf(this.host, 'requestSaved')}
+        heading-level={this.headingLevel}
+      >
+        <div slot="status" role="status">
+          <cf-success-callout>
+            <slot name="saved"></slot>
+          </cf-success-callout>
+        </div>
+        <cf-button slot="actions" onClick={this.handleResume}>
+          {this.resumeLabel ?? textOf(this.host, 'continue')}
+        </cf-button>
       </cf-form-page>
     );
   }
 
   render(): VNode {
-    if (this.view === 'review') return <slot name="review" onCf-back={this.handleBack} onCf-change={this.handleChange}></slot>;
-    if (this.view === 'done') return <div class="cf-form-page"><div class="cf-form-page__body"><div class="cf-form-page__column"><slot name="done"></slot></div></div></div>;
-    if (this.view === 'saved') return this.renderSaved();
+    if (this.view === 'review') {
+      return <slot name="review" onCf-back={this.handleBack} onCf-change={this.handleChange}></slot>;
+    }
+    if (this.view === 'done') {
+      return (
+        <div class="cf-form-page">
+          <div class="cf-form-page__body">
+            <div class="cf-form-page__column">
+              <slot name="done"></slot>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    if (this.view === 'saved') {
+      return this.renderSaved();
+    }
     return this.renderStep();
   }
 }

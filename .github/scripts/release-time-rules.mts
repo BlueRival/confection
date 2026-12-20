@@ -17,8 +17,12 @@ export interface ReleaseTimes {
 export function releaseSeconds(release: ReleaseTimes): number | null {
   const { version, mergedAt, times } = release;
   const published = VERSION.test(version) ? times[version] : undefined;
-  if (published === undefined) return null;
+  if (published === undefined) {
+    return null;
+  }
   const seconds = (Date.parse(published) - Date.parse(mergedAt)) / 1000;
-  if (seconds < 0) throw new Error(`npm gives ${published} for ${version}, before the merge at ${mergedAt}`);
+  if (seconds < 0) {
+    throw new Error(`npm gives ${published} for ${version}, before the merge at ${mergedAt}`);
+  }
   return seconds;
 }

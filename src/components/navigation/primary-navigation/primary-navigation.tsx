@@ -79,7 +79,12 @@ export class CfPrimaryNavigation {
   componentDidRender(): void {
     this.watchRow();
     this.placePanel();
-    if (this.focusMoved) this.entries().findLast((_, index) => this.inRow(index))?.querySelector<HTMLElement>('.cf-primary-navigation__link')?.focus();
+    if (this.focusMoved) {
+      this.entries()
+        .findLast((_, index) => this.inRow(index))
+        ?.querySelector<HTMLElement>('.cf-primary-navigation__link')
+        ?.focus();
+    }
     this.focusMoved = false;
   }
 
@@ -87,10 +92,15 @@ export class CfPrimaryNavigation {
   private watchRow(): void {
     const items = this.overflow === 'more' ? this.items : null;
     const list = this.host.shadowRoot?.querySelector('.cf-primary-navigation__list');
-    if (!list || items === this.watched) return;
+    if (!list || items === this.watched) {
+      return;
+    }
     this.watched = items;
-    if (items) this.sizes.start([list, ...list.children]);
-    else this.sizes.stop();
+    if (items) {
+      this.sizes.start([list, ...list.children]);
+    } else {
+      this.sizes.stop();
+    }
     this.fit();
   }
 
@@ -100,32 +110,43 @@ export class CfPrimaryNavigation {
 
   // Whether the row shows an entry. The entry after the last one is the group of those that do not fit.
   private inRow(index: number, fitting = this._fitting): boolean {
-    if (fitting === null) return true;
+    if (fitting === null) {
+      return true;
+    }
     return index === this.items.length ? fitting < this.items.length : index < fitting;
   }
 
   // An entry that left the row keeps its size out of sight, so every measure sees the same widths.
   private fit(): void {
     const list = this.host.shadowRoot?.querySelector('.cf-primary-navigation__list');
-    if (!list) return;
-    const widths = this.entries().map((entry) => entry.getBoundingClientRect().width);
-    const count = this.items.length;
-    const fitting = entriesThatFit(list.getBoundingClientRect().width, widths.slice(0, count), widths[count] ?? 0);
-    if (fitting === this._fitting) return;
-    // Focus must not stay on an entry that goes out of sight, and an open panel goes with its entry.
-    const focused = this.entries().findIndex((entry) => entry.contains(this.host.shadowRoot?.activeElement ?? null));
-    this.focusMoved = focused >= 0 && !this.inRow(focused, fitting);
-    if (this.openGroup !== null && !this.inRow(this.openGroup, fitting)) this.openGroup = null;
-    this._fitting = fitting;
+    if (list) {
+      const widths = this.entries().map((entry) => entry.getBoundingClientRect().width);
+      const count = this.items.length;
+      const fitting = entriesThatFit(list.getBoundingClientRect().width, widths.slice(0, count), widths[count] ?? 0);
+      if (fitting === this._fitting) {
+        return;
+      }
+      // Focus must not stay on an entry that goes out of sight, and an open panel goes with its entry.
+      const focused = this.entries().findIndex((entry) => entry.contains(this.host.shadowRoot?.activeElement ?? null));
+      this.focusMoved = focused >= 0 && !this.inRow(focused, fitting);
+      if (this.openGroup !== null && !this.inRow(this.openGroup, fitting)) {
+        this.openGroup = null;
+      }
+      this._fitting = fitting;
+    }
   }
 
   // The panel has a size only once it is open and drawn.
   private placePanel(): void {
-    if (this.placed === this.openGroup) return;
+    if (this.placed === this.openGroup) {
+      return;
+    }
     this.placed = this.openGroup;
     const panel = this.openPanel();
     const button = this.openButton();
-    if (panel && button && floats(panel)) this._end = placePopup(panel, button).end;
+    if (panel && button && floats(panel)) {
+      this._end = placePopup(panel, button).end;
+    }
   }
 
   private openButton(): HTMLElement | null {
@@ -138,18 +159,24 @@ export class CfPrimaryNavigation {
 
   private readonly handlePointer = (event: PointerEvent): void => {
     const group = this.openPanel()?.parentElement;
-    if (group && !event.composedPath().includes(group)) this.closeFloating();
+    if (group && !event.composedPath().includes(group)) {
+      this.closeFloating();
+    }
   };
 
   private readonly handleFocusout = (event: FocusEvent): void => {
     const group = this.openPanel()?.parentElement;
     // With no next element the window lost the focus, or a pointer took it, which handlePointer handles.
-    if (group && event.relatedTarget instanceof Node && !group.contains(event.relatedTarget)) this.closeFloating();
+    if (group && event.relatedTarget instanceof Node && !group.contains(event.relatedTarget)) {
+      this.closeFloating();
+    }
   };
 
   // Escape closes the panel and nothing around it, such as the menu of an app header.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape' || this.openGroup === null) return;
+    if (event.key !== 'Escape' || this.openGroup === null) {
+      return;
+    }
     event.preventDefault();
     event.stopPropagation();
     this.openButton()?.focus();
@@ -159,7 +186,9 @@ export class CfPrimaryNavigation {
   // A panel in the list stays open when a person moves on: closing it would move everything below it.
   private closeFloating(): void {
     const panel = this.openPanel();
-    if (panel && floats(panel)) this.openGroup = null;
+    if (panel && floats(panel)) {
+      this.openGroup = null;
+    }
   }
 
   private entryClass(index: number): Record<string, boolean> {
@@ -172,8 +201,15 @@ export class CfPrimaryNavigation {
 
   private renderLink(item: PrimaryNavigationLink, child = false) {
     return (
-      <a part="link" class={{ 'cf-primary-navigation__link': true, 'cf-primary-navigation__link--child': child }} href={item.href}
-        aria-current={item.current ? 'page' : undefined} onClick={() => this.closeFloating()}>{item.label}</a>
+      <a
+        part="link"
+        class={{ 'cf-primary-navigation__link': true, 'cf-primary-navigation__link--child': child }}
+        href={item.href}
+        aria-current={item.current ? 'page' : undefined}
+        onClick={() => this.closeFloating()}
+      >
+        {item.label}
+      </a>
     );
   }
 
@@ -184,41 +220,69 @@ export class CfPrimaryNavigation {
       'cf-primary-navigation__group': true,
       'cf-primary-navigation__group--has-current': held.some(holdsCurrent),
     };
-    const panel = { 'cf-primary-navigation__panel': true, 'cf-primary-navigation__panel--open': open, 'cf-primary-navigation__panel--end': this._end };
+    const panel = {
+      'cf-primary-navigation__panel': true,
+      'cf-primary-navigation__panel--open': open,
+      'cf-primary-navigation__panel--end': this._end,
+    };
     return (
       <li class={this.entryClass(index)} onFocusout={this.handleFocusout}>
-        <button part="group" type="button" class={button} aria-expanded={open ? 'true' : 'false'} aria-controls={`panel-${index}`}
-          onClick={() => { this.openGroup = open ? null : index; }}>
+        <button
+          part="group"
+          type="button"
+          class={button}
+          aria-expanded={open ? 'true' : 'false'}
+          aria-controls={`panel-${index}`}
+          onClick={() => {
+            this.openGroup = open ? null : index;
+          }}
+        >
           {label}
           <Icon name="chevron-down" class="cf-primary-navigation__chevron" />
         </button>
-        <ul part="panel" id={`panel-${index}`} class={panel}>{held.map((item, place) => this.renderHeld(item, place))}</ul>
+        <ul part="panel" id={`panel-${index}`} class={panel}>
+          {held.map((item, place) => this.renderHeld(item, place))}
+        </ul>
       </li>
     );
   }
 
   // One entry of a panel. A group that left the row is its name with its links below it.
   private renderHeld(item: PrimaryNavigationItem, place: number) {
-    if (!isGroup(item)) return <li>{this.renderLink(item, true)}</li>;
+    if (!isGroup(item)) {
+      return <li>{this.renderLink(item, true)}</li>;
+    }
     return (
       <li>
-        <span part="heading" class="cf-primary-navigation__heading" id={`heading-${place}`}>{item.label}</span>
-        <ul class="cf-primary-navigation__links" aria-labelledby={`heading-${place}`}>{item.children.map((child) => <li>{this.renderLink(child, true)}</li>)}</ul>
+        <span part="heading" class="cf-primary-navigation__heading" id={`heading-${place}`}>
+          {item.label}
+        </span>
+        <ul class="cf-primary-navigation__links" aria-labelledby={`heading-${place}`}>
+          {item.children.map((child) => (
+            <li>{this.renderLink(child, true)}</li>
+          ))}
+        </ul>
       </li>
     );
   }
 
   render() {
     return (
-      <nav part="navigation" class={{
-        'cf-primary-navigation': true,
-        'cf-primary-navigation--on-brand': this.variant === 'on-brand',
-      }} aria-label={this.label ?? textOf(this.host, 'primary')} onKeyDown={this.handleKeydown}>
+      <nav
+        part="navigation"
+        class={{
+          'cf-primary-navigation': true,
+          'cf-primary-navigation--on-brand': this.variant === 'on-brand',
+        }}
+        aria-label={this.label ?? textOf(this.host, 'primary')}
+        onKeyDown={this.handleKeydown}
+      >
         <ul part="list" class="cf-primary-navigation__list">
-          {this.items.map((item, index) => (isGroup(item)
-            ? this.renderGroup(item.label, index, item.children)
-            : <li class={this.entryClass(index)}>{this.renderLink(item)}</li>))}
-          {this.overflow === 'more' && this.renderGroup(this.moreLabel ?? textOf(this.host, 'more'), this.items.length, this.items.slice(this._fitting ?? this.items.length))}
+          {this.items.map((item, index) =>
+            isGroup(item) ? this.renderGroup(item.label, index, item.children) : <li class={this.entryClass(index)}>{this.renderLink(item)}</li>,
+          )}
+          {this.overflow === 'more' &&
+            this.renderGroup(this.moreLabel ?? textOf(this.host, 'more'), this.items.length, this.items.slice(this._fitting ?? this.items.length))}
         </ul>
       </nav>
     );

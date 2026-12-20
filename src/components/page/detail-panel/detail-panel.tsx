@@ -21,8 +21,11 @@ import { marked } from '../../../shared/text-kinds';
 @Component({
   tag: 'cf-detail-panel',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../detail-page/detail-page.css',
-    '../../cards/card/card.css', 'detail-panel.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../detail-page/detail-page.css',
+    '../../cards/card/card.css',
+    'detail-panel.host.css',
   ],
   shadow: true,
 })
@@ -52,8 +55,12 @@ export class CfDetailPanel {
       <ol part="activity" class="cf-detail-page__activity">
         {items.map((item, index) => (
           <li part="item" class="cf-detail-page__activity-item">
-            <time part="time" class="cf-detail-page__activity-time">{marked(itemText(item, 'time'))}</time>
-            <span class="cf-detail-page__activity-text"><slot name={this.items.slotName(index)}></slot></span>
+            <time part="time" class="cf-detail-page__activity-time">
+              {marked(itemText(item, 'time'))}
+            </time>
+            <span class="cf-detail-page__activity-text">
+              <slot name={this.items.slotName(index)}></slot>
+            </span>
           </li>
         ))}
       </ol>
@@ -62,11 +69,20 @@ export class CfDetailPanel {
 
   render() {
     const Title = headingTag(this.headingLevel, 2);
-    const title = <Title part="title" class="cf-card__title" id="title">{this.heading}</Title>;
+    const title = (
+      <Title part="title" class="cf-card__title" id="title">
+        {this.heading}
+      </Title>
+    );
     const items = this.items.elements;
-    const head = this.slots.has('link')
-      ? <div part="header" class="cf-detail-page__panel-header">{title}<slot name="link"></slot></div>
-      : this.heading ? title : null;
+    const head = this.slots.has('link') ? (
+      <div part="header" class="cf-detail-page__panel-header">
+        {title}
+        <slot name="link"></slot>
+      </div>
+    ) : this.heading ? (
+      title
+    ) : null;
     return (
       <section part="base" class="cf-detail-page__panel" aria-labelledby={this.heading ? 'title' : undefined}>
         {head}

@@ -26,8 +26,11 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-app-header',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../brand-identity/brand-band/brand-band.css',
-    'app-header.css', 'app-header.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../brand-identity/brand-band/brand-band.css',
+    'app-header.css',
+    'app-header.host.css',
   ],
   shadow: true,
 })
@@ -76,23 +79,29 @@ export class CfAppHeader {
   };
 
   private readonly handleOutside = (event: PointerEvent): void => {
-    if (this.menuOpen && !event.composedPath().includes(this.host)) this.setMenu(false);
+    if (this.menuOpen && !event.composedPath().includes(this.host)) {
+      this.setMenu(false);
+    }
   };
 
   private readonly handleFocusOut = (event: FocusEvent): void => {
     const next = event.relatedTarget;
-    if (this.menuOpen && next instanceof Node && !this.host.contains(next)) this.setMenu(false);
+    if (this.menuOpen && next instanceof Node && !this.host.contains(next)) {
+      this.setMenu(false);
+    }
   };
 
+  // Every caller asks for the state the element is not in.
   private setMenu(open: boolean): void {
-    if (open === this.menuOpen) return;
     this.menuOpen = open;
     this.cfToggle.emit({ open });
   }
 
   // A click on a link in the panel closes it, for single-page applications that do not reload.
   private readonly handleNavigationClick = (event: MouseEvent): void => {
-    if (this.menuOpen && event.composedPath().some((node) => node instanceof HTMLAnchorElement)) this.setMenu(false);
+    if (this.menuOpen && event.composedPath().some((node) => node instanceof HTMLAnchorElement)) {
+      this.setMenu(false);
+    }
   };
 
   private renderIdentity() {
@@ -100,16 +109,28 @@ export class CfAppHeader {
       <span class="cf-app-header__service">{this.serviceName}</span>,
       this.accountName ? <span class="cf-app-header__account">{this.accountName}</span> : null,
     ];
-    return this.href
-      ? <a part="identity" class="cf-app-header__identity" href={this.href}>{names}</a>
-      : <div part="identity" class="cf-app-header__identity">{names}</div>;
+    return this.href ? (
+      <a part="identity" class="cf-app-header__identity" href={this.href}>
+        {names}
+      </a>
+    ) : (
+      <div part="identity" class="cf-app-header__identity">
+        {names}
+      </div>
+    );
   }
 
   private renderMenuButton() {
     return (
-      <button part="menu-button" class="cf-app-header__menu-button" type="button" aria-controls="navigation"
-        aria-expanded={this.menuOpen ? 'true' : 'false'} aria-label={this.menuLabel ?? textOf(this.host, 'menu')}
-        onClick={() => this.setMenu(!this.menuOpen)}>
+      <button
+        part="menu-button"
+        class="cf-app-header__menu-button"
+        type="button"
+        aria-controls="navigation"
+        aria-expanded={this.menuOpen ? 'true' : 'false'}
+        aria-label={this.menuLabel ?? textOf(this.host, 'menu')}
+        onClick={() => this.setMenu(!this.menuOpen)}
+      >
         <Icon name={this.menuOpen ? 'close' : 'menu'} class="cf-app-header__icon" />
       </button>
     );
@@ -140,8 +161,12 @@ export class CfAppHeader {
                 <slot name="navigation"></slot>
               </div>
             ) : null}
-            <div class="cf-app-header__search" hidden={!this.slots.has('search')}><slot name="search"></slot></div>
-            <div class="cf-app-header__actions" hidden={!this.slots.has('actions')}><slot name="actions"></slot></div>
+            <div class="cf-app-header__search" hidden={!this.slots.has('search')}>
+              <slot name="search"></slot>
+            </div>
+            <div class="cf-app-header__actions" hidden={!this.slots.has('actions')}>
+              <slot name="actions"></slot>
+            </div>
           </div>
         </div>
       </header>

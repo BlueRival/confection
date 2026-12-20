@@ -1,33 +1,48 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './data-table.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './data-table.samples.ts';
 
 const COLUMNS = [
   { key: 'name', label: 'Name', sortable: true, width: '12rem' },
   { key: 'size', label: 'Size', sortable: true, numeric: true },
-  { key: 'kind', label: 'Kind', render: (value: unknown) => `<${String(value)}>` },
+  { key: 'kind', label: 'Kind', render: (value: SettingValue) => `<${String(value)}>` },
 ];
 const ROWS = [
-  { id: 'r1', name: 'beta', size: 10, kind: 'x' }, { id: 'r2', name: 'Alpha', size: 9, kind: 'y' },
-  { id: 'r3', name: 'gamma', kind: 'z' }, { id: 'r4', name: 'delta', size: 100, kind: 'x' },
+  { id: 'r1', name: 'beta', size: 10, kind: 'x' },
+  { id: 'r2', name: 'Alpha', size: 9, kind: 'y' },
+  { id: 'r3', name: 'gamma', kind: 'z' },
+  { id: 'r4', name: 'delta', size: 100, kind: 'x' },
 ];
 
-interface TableHost extends HTMLElement { selectedIds: string[]; rows: typeof ROWS; sortDirection: string; sortKey: string; clearSelection: () => Promise<void> }
+interface TableHost extends HTMLElement {
+  selectedIds: string[];
+  rows: typeof ROWS;
+  sortDirection: string;
+  sortKey: string;
+  clearSelection: () => Promise<void>;
+}
 
 // The table of four rows, the names it shows in order, and the live text that a screen reader hears.
-async function table(settings: Record<string, unknown> = {}): Promise<{ host: TableHost; names: () => string[]; live: () => string }> {
+async function table(settings: Record<string, SettingValue> = {}): Promise<{ host: TableHost; names: () => string[]; live: () => string }> {
   const host = await mountElement<TableHost>('cf-data-table', { columns: COLUMNS, rows: ROWS, caption: 'Files', ...settings });
   return { host, names: () => textsOf(host, 'tbody th[scope="row"]'), live: () => textsOf(host, '[role="status"]')[0] ?? '' };
 }
-const header = (host: HTMLElement, label: string): HTMLElement => allInside(host, 'thead th').find((one) => (one.textContent ?? '').includes(label))!;
+const header = (host: HTMLElement, label: string): HTMLElement =>
+  present(allInside(host, 'thead th').find((one) => (one.textContent ?? '').includes(label)));
+
+const cells = (one: HTMLElement, query: string): number => inside(one, query).children.length;
 
 describe('data-table', () => {
-  afterEach(() => { vi.unstubAllGlobals(); });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
 
   it('renders cf-data-table with its defaults', async () => {
     const host = await mount('<cf-data-table></cf-data-table>');
@@ -38,7 +53,7 @@ describe('data-table', () => {
     const { host, names, live } = await table();
     const sorts = heard(host, 'cf-sort');
     const press = (label: string): Promise<MouseEvent> => click(inside(header(host, label), 'button'));
-    const steps: unknown[] = [];
+    const steps: SettingValue[] = [];
     for (let i = 0; i < 3; i += 1) {
       await press('Name');
       steps.push([names(), header(host, 'Name').getAttribute('aria-sort'), live()]);
@@ -48,7 +63,11 @@ describe('data-table', () => {
       [['gamma', 'delta', 'beta', 'Alpha'], 'descending', 'Sorted by Name, descending'],
       [['beta', 'Alpha', 'gamma', 'delta'], 'none', 'Sort removed from Name'],
     ]);
-    expect(sorts).toEqual([{ key: 'name', direction: 'ascending' }, { key: 'name', direction: 'descending' }, { key: 'name', direction: 'none' }]);
+    expect(sorts).toEqual([
+      { key: 'name', direction: 'ascending' },
+      { key: 'name', direction: 'descending' },
+      { key: 'name', direction: 'none' },
+    ]);
     expect(header(host, 'Kind').hasAttribute('aria-sort')).toBe(false);
   });
 
@@ -76,18 +95,25 @@ describe('data-table', () => {
     const all = (): HTMLInputElement => inside<HTMLInputElement>(host, '.cf-data-table__select-head input');
     const boxes = (): HTMLInputElement[] => allInside(host, 'tbody input[type="checkbox"]') as HTMLInputElement[];
     expect(all().disabled).toBe(false);
-    await click(boxes()[1]!);
+    await click(present(boxes()[1]));
     expect([host.selectedIds, live(), all().indeterminate, all().checked]).toEqual([['r2'], '1 selected', true, false]);
-    expect(boxes()[1]!.getAttribute('aria-label')).toBe('Select Alpha');
+    expect(present(boxes()[1]).getAttribute('aria-label')).toBe('Select Alpha');
     await click(all());
     expect([host.selectedIds, live(), all().indeterminate, all().checked]).toEqual([['r1', 'r2', 'r3', 'r4'], 'All 4 rows selected', false, true]);
-    await click(boxes()[0]!);
-    await click(boxes()[1]!);
+    await click(present(boxes()[0]));
+    await click(present(boxes()[1]));
     expect(host.selectedIds).toEqual(['r3', 'r4']);
     await click(all());
     await click(all());
     expect([host.selectedIds, live()]).toEqual([[], 'Selection cleared']);
-    expect(changes).toEqual([{ ids: ['r2'] }, { ids: ['r1', 'r2', 'r3', 'r4'] }, { ids: ['r2', 'r3', 'r4'] }, { ids: ['r3', 'r4'] }, { ids: ['r1', 'r2', 'r3', 'r4'] }, { ids: [] }]);
+    expect(changes).toEqual([
+      { ids: ['r2'] },
+      { ids: ['r1', 'r2', 'r3', 'r4'] },
+      { ids: ['r2', 'r3', 'r4'] },
+      { ids: ['r3', 'r4'] },
+      { ids: ['r1', 'r2', 'r3', 'r4'] },
+      { ids: [] },
+    ]);
   });
 
   it('shows the bar of actions while rows are selected, and clears the selection from its button and from the method, with the focus on the all checkbox', async () => {
@@ -134,7 +160,11 @@ describe('data-table', () => {
     expect(inside(none.host, '[part="empty"]').getAttribute('colspan')).toBe('4');
     expect(inside<HTMLInputElement>(none.host, '.cf-data-table__select-head input').disabled).toBe(true);
     const busy = await table({ loading: true, selectable: true });
-    expect([inside(busy.host, 'table').getAttribute('aria-busy'), busy.live(), allInside(busy.host, 'tbody tr[data-skeleton-row]').length]).toEqual(['true', 'Loading', 5]);
+    expect([inside(busy.host, 'table').getAttribute('aria-busy'), busy.live(), allInside(busy.host, 'tbody tr[data-skeleton-row]').length]).toEqual([
+      'true',
+      'Loading',
+      5,
+    ]);
   });
 
   it('draws the text of a column that has a render function, names the table, and sets the width of a column', async () => {
@@ -150,8 +180,12 @@ describe('data-table', () => {
     const { host } = await table({ expandable: true, selectable: true });
     host.insertAdjacentHTML('beforeend', '<p slot="detail-r2">More</p>');
     const toggles = heard(host, 'cf-row-toggle');
-    const button = (): HTMLElement => allInside(host, 'tbody button')[1]!;
-    expect([button().getAttribute('aria-label'), button().getAttribute('aria-expanded'), button().hasAttribute('aria-controls')]).toEqual(['Details of Alpha', 'false', false]);
+    const button = (): HTMLElement => present(allInside(host, 'tbody button')[1]);
+    expect([button().getAttribute('aria-label'), button().getAttribute('aria-expanded'), button().hasAttribute('aria-controls')]).toEqual([
+      'Details of Alpha',
+      'false',
+      false,
+    ]);
     await click(button());
     const detail = inside(host, '[part="detail-row"]');
     expect([button().getAttribute('aria-expanded'), button().getAttribute('aria-controls')]).toEqual(['true', detail.id]);
@@ -159,7 +193,10 @@ describe('data-table', () => {
     expect([inside(detail, 'td').getAttribute('colspan'), inside(detail, 'slot').getAttribute('name')]).toEqual(['5', 'detail-r2']);
     await click(button());
     expect([allInside(host, '[part="detail-row"]').length, button().getAttribute('aria-expanded')]).toEqual([0, 'false']);
-    expect(toggles).toEqual([{ id: 'r2', open: true }, { id: 'r2', open: false }]);
+    expect(toggles).toEqual([
+      { id: 'r2', open: true },
+      { id: 'r2', open: false },
+    ]);
   });
 
   it('keeps the detail with its row when the table is sorted, and draws as many cells in every row', async () => {
@@ -167,7 +204,6 @@ describe('data-table', () => {
     const rows = allInside(host, 'tbody tr').map((row) => row.id || (row.querySelector('th')?.textContent ?? ''));
     expect(rows).toEqual(['gamma', 'detail-r3', 'delta', 'beta', 'detail-r1', 'Alpha']);
     const busy = await table({ expandable: true, loading: true });
-    const cells = (one: HTMLElement, query: string): number => inside(one, query).children.length;
     expect([cells(host, 'colgroup'), cells(host, 'thead tr'), cells(host, 'tbody tr'), cells(busy.host, 'tbody tr')]).toEqual([4, 4, 4, 4]);
   });
 
@@ -177,7 +213,9 @@ describe('data-table', () => {
     const scroller = inside(host, '.cf-data-table__scroller');
     const more = (): string[] => [...inside(host, '.cf-data-table__frame').classList].filter((name) => name.includes('more'));
     const size = { scrollWidth: 300, clientWidth: 300, scrollLeft: 0 };
-    for (const name of ['scrollWidth', 'clientWidth', 'scrollLeft'] as const) Object.defineProperty(scroller, name, { get: () => size[name] });
+    for (const name of ['scrollWidth', 'clientWidth', 'scrollLeft'] as const) {
+      Object.defineProperty(scroller, name, { get: () => size[name] });
+    }
     await resized();
     expect(more()).toEqual([]);
     size.clientWidth = 200;
@@ -190,7 +228,8 @@ describe('data-table', () => {
 
   it('gives the toolbar and the footer room only while the page has put something in them', async () => {
     const { host } = await table();
-    const empty = (): boolean[] => ['toolbar', 'footer'].map((part) => inside(host, `.cf-data-table__${part}`).classList.contains(`cf-data-table__${part}--empty`));
+    const empty = (): boolean[] =>
+      ['toolbar', 'footer'].map((part) => inside(host, `.cf-data-table__${part}`).classList.contains(`cf-data-table__${part}--empty`));
     expect(empty()).toEqual([true, true]);
     for (const name of ['toolbar', 'footer']) {
       host.insertAdjacentHTML('beforeend', `<p slot="${name}">Text</p>`);
@@ -198,7 +237,9 @@ describe('data-table', () => {
     }
     expect(empty()).toEqual([false, false]);
     host.replaceChildren();
-    for (const name of ['toolbar', 'footer']) await send(inside(host, `slot[name="${name}"]`), new Event('slotchange'));
+    for (const name of ['toolbar', 'footer']) {
+      await send(inside(host, `slot[name="${name}"]`), new Event('slotchange'));
+    }
     expect(empty()).toEqual([true, true]);
   });
 
@@ -214,7 +255,10 @@ describe('data-table', () => {
 checkContract(import.meta.dirname, samples, {
   slots: ['detail-<id>'],
   classes: [
-    'cf-data-table__cell--end', 'cf-data-table__frame--more-end', 'cf-data-table__frame--more-start', 'cf-data-table__skeleton',
+    'cf-data-table__cell--end',
+    'cf-data-table__frame--more-end',
+    'cf-data-table__frame--more-start',
+    'cf-data-table__skeleton',
     'cf-data-table__skeleton--box',
   ],
 });

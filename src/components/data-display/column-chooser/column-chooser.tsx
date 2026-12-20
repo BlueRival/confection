@@ -36,8 +36,12 @@ const DEFAULTS = {
 @Component({
   tag: 'cf-column-chooser',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css',
-    '../../inputs/checkbox/checkbox.css', 'column-chooser.css', 'column-chooser.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    '../../inputs/checkbox/checkbox.css',
+    'column-chooser.css',
+    'column-chooser.host.css',
   ],
   shadow: true,
 })
@@ -62,13 +66,18 @@ export class CfColumnChooser {
   @State() _end = false;
 
   /** A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order. */
-  @Event({ eventName: 'cf-columns-change', bubbles: true, composed: true, cancelable: false }) cfColumnsChange!: EventEmitter<{ hidden: string[]; visible: string[] }>;
+  @Event({ eventName: 'cf-columns-change', bubbles: true, composed: true, cancelable: false }) cfColumnsChange!: EventEmitter<{
+    hidden: string[];
+    visible: string[];
+  }>;
 
   private readonly uid = `cf-column-chooser-${++nextId}`;
   private placedFor = '';
 
   private readonly outside = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) this.open = false;
+    if (this.open && !event.composedPath().includes(this.host)) {
+      this.open = false;
+    }
   };
 
   connectedCallback(): void {
@@ -86,11 +95,15 @@ export class CfColumnChooser {
   // An open panel is measured once for each opening and each `align`, because a closed panel has no size.
   componentDidRender(): void {
     const wanted = this.open ? this.align : '';
-    if (wanted === this.placedFor) return;
+    if (wanted === this.placedFor) {
+      return;
+    }
     this.placedFor = wanted;
     const panel = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-column-chooser__panel');
     const trigger = this.host.shadowRoot?.querySelector('.cf-button');
-    if (this.open && panel && trigger) this._end = placePopup(panel, trigger, this.align).end;
+    if (this.open && panel && trigger) {
+      this._end = placePopup(panel, trigger, this.align).end;
+    }
   }
 
   private visibleKeys(): string[] {
@@ -112,7 +125,9 @@ export class CfColumnChooser {
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape' || !this.open) return;
+    if (event.key !== 'Escape' || !this.open) {
+      return;
+    }
     event.stopPropagation();
     this.open = false;
     this.host.shadowRoot?.querySelector<HTMLElement>('.cf-button')?.focus();
@@ -120,7 +135,9 @@ export class CfColumnChooser {
 
   private readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
-    if (this.open && next instanceof Node && !this.host.shadowRoot?.contains(next)) this.open = false;
+    if (this.open && next instanceof Node && !this.host.shadowRoot?.contains(next)) {
+      this.open = false;
+    }
   };
 
   private readonly handleTrigger = (): void => {
@@ -133,8 +150,13 @@ export class CfColumnChooser {
     const lastVisible = shown && visibleCount === 1;
     return (
       <label part="option" class="cf-checkbox">
-        <input type="checkbox" class="cf-checkbox__input" checked={shown} disabled={locked || lastVisible}
-          onChange={(e: Event) => this.toggle(column, (e.target as HTMLInputElement).checked)} />
+        <input
+          type="checkbox"
+          class="cf-checkbox__input"
+          checked={shown}
+          disabled={locked || lastVisible}
+          onChange={(e: Event) => this.toggle(column, (e.target as HTMLInputElement).checked)}
+        />
         <span class="cf-checkbox__box"></span>
         <Icon name="check" class="cf-checkbox__icon cf-checkbox__icon--check" />
         <Icon name="minus" class="cf-checkbox__icon cf-checkbox__icon--minus" />
@@ -147,10 +169,22 @@ export class CfColumnChooser {
   private renderTrigger(): VNode {
     const classes = { 'cf-button': true, 'cf-button--secondary': true, 'cf-button--sm': true, 'cf-button--icon-only': this.iconOnly };
     return (
-      <button part="trigger" type="button" class={classes} aria-expanded={this.open ? 'true' : 'false'}
-        aria-controls={`${this.uid}-panel`} aria-label={this.iconOnly ? this.label ?? textOf(this.host, 'columns') : undefined} onClick={this.handleTrigger}>
+      <button
+        part="trigger"
+        type="button"
+        class={classes}
+        aria-expanded={this.open ? 'true' : 'false'}
+        aria-controls={`${this.uid}-panel`}
+        aria-label={this.iconOnly ? (this.label ?? textOf(this.host, 'columns')) : undefined}
+        onClick={this.handleTrigger}
+      >
         <Icon name="eye" class="cf-button__icon" />
-        {this.iconOnly ? null : [<span>{this.label ?? textOf(this.host, 'columns')}</span>, <Icon name="chevron-down" class="cf-button__icon cf-column-chooser__chevron" />]}
+        {this.iconOnly
+          ? null
+          : [
+              <span>{this.label ?? textOf(this.host, 'columns')}</span>,
+              <Icon name="chevron-down" class="cf-button__icon cf-column-chooser__chevron" />,
+            ]}
       </button>
     );
   }
@@ -166,8 +200,12 @@ export class CfColumnChooser {
           <legend class="cf-column-chooser__legend">{textOf(this.host, 'showColumns')}</legend>
           <div class="cf-column-chooser__list">{this.columns.map((c) => this.renderOption(c, visible.length))}</div>
           <div class="cf-column-chooser__footer">
-            <span part="status" class="cf-column-chooser__status" role="status" aria-live="polite">{visible.length} of {this.columns.length} columns shown</span>
-            <button part="reset" type="button" class="cf-button cf-button--tertiary cf-button--sm" disabled={same} onClick={this.reset}>{textOf(this.host, 'resetToDefault')}</button>
+            <span part="status" class="cf-column-chooser__status" role="status" aria-live="polite">
+              {visible.length} of {this.columns.length} columns shown
+            </span>
+            <button part="reset" type="button" class="cf-button cf-button--tertiary cf-button--sm" disabled={same} onClick={this.reset}>
+              {textOf(this.host, 'resetToDefault')}
+            </button>
           </div>
         </fieldset>
       </div>

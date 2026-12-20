@@ -79,7 +79,10 @@ describe('the suites whose tests are counted', () => {
   };
 
   it('list each vitest suite of npm test with the arguments of its script', () => {
-    expect(listedSuites(scripts)).toEqual({ 'test:units': 'list --json', 'test:frameworks': "list --json --config vitest.frameworks.config.ts --project '!match-font'" });
+    expect(listedSuites(scripts)).toEqual({
+      'test:units': 'list --json',
+      'test:frameworks': "list --json --config vitest.frameworks.config.ts --project '!match-font'",
+    });
   });
 
   it('list nothing when there is no test script', () => {

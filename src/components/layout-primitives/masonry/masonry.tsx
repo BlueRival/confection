@@ -44,24 +44,32 @@ export class CfMasonry {
   // not watched: it changes its height when its items are placed, and that would be reported as a change again.
   componentDidRender(): void {
     this.sizes.disconnect();
-    for (const item of this.items()) this.sizes.observe(item);
+    for (const item of this.items()) {
+      this.sizes.observe(item);
+    }
     this.place();
   }
 
   private items(): readonly HTMLElement[] {
-    return [...this.grid?.querySelectorAll<HTMLElement>('.cf-masonry__item') ?? []];
+    return [...(this.grid?.querySelectorAll<HTMLElement>('.cf-masonry__item') ?? [])];
   }
 
   // The number of columns and the gap come from the stylesheet, so the width of a column is stated in one place. They are read from the plain grid, because the
   // browser also counts the columns that the items were put in before, and a grid that became narrower would keep them.
   private place(): void {
     // There is nothing to measure while the element is hidden, and where a page is drawn on a server.
-    if (!this.grid?.offsetWidth) return;
+    if (!this.grid?.offsetWidth) {
+      return;
+    }
     this.grid.classList.remove('cf-masonry--placed');
     const style = getComputedStyle(this.grid);
     const columns = style.gridTemplateColumns.split(' ').length;
     const items = this.items();
-    const places = placeItems(items.map((item) => item.offsetHeight), columns, parseFloat(style.rowGap));
+    const places = placeItems(
+      items.map((item) => item.offsetHeight),
+      columns,
+      parseFloat(style.rowGap),
+    );
     items.forEach((item, index) => {
       item.style.setProperty('--_column', String((places[index]?.column ?? 0) + 1));
       item.style.setProperty('--_top', `${places[index]?.top ?? 0}px`);
@@ -73,9 +81,22 @@ export class CfMasonry {
     const children = [...this.host.children];
     nameSlots(children, (index) => `item-${index}`);
     return (
-      <div part="grid" ref={(grid) => { this.grid = grid; }}
-        class={{ 'cf-masonry': true, [`cf-masonry--column-${this.columnWidth}`]: this.columnWidth !== 'md', [`cf-masonry--gap-${this.gap}`]: this.gap !== 'default' }}>
-        {children.map((_, index) => <div part="item" class="cf-masonry__item cf-slotted-container"><slot name={`item-${index}`}></slot></div>)}
+      <div
+        part="grid"
+        ref={(grid) => {
+          this.grid = grid;
+        }}
+        class={{
+          'cf-masonry': true,
+          [`cf-masonry--column-${this.columnWidth}`]: this.columnWidth !== 'md',
+          [`cf-masonry--gap-${this.gap}`]: this.gap !== 'default',
+        }}
+      >
+        {children.map((_, index) => (
+          <div part="item" class="cf-masonry__item cf-slotted-container">
+            <slot name={`item-${index}`}></slot>
+          </div>
+        ))}
       </div>
     );
   }

@@ -7,12 +7,14 @@ const words = (query: string): string[] => query.toLowerCase().split(/\s+/).filt
 // background, so the match does not rely on color alone.
 export const splitByQuery = (text: string, query: string): QueryPart[] => {
   const terms = words(query).map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  if (!terms.length) return [{ text, match: false }];
+  if (!terms.length) {
+    return [{ text, match: false }];
+  }
   return text.split(new RegExp(`(${terms.join('|')})`, 'gi')).map((part, i) => ({ text: part, match: i % 2 === 1 }));
 };
 
 // The value of the control that sent the event, as a text.
 export const targetValue = (event: Event): string => {
-  const value: unknown = event.target === null ? undefined : Reflect.get(event.target, 'value');
+  const value = event.target === null ? undefined : Reflect.get(event.target, 'value');
   return typeof value === 'string' ? value : '';
 };

@@ -9,7 +9,9 @@ const BASE = fs.realpathSync(os.tmpdir());
 const components = fs.mkdtempSync(path.join(BASE, 'guidance-'));
 afterAll(() => removeWhole(components));
 
-const GOOD = ['When to use', 'When not to use', 'Content rules', 'Accessibility', 'Related items'].map((heading) => `## ${heading}\n\n- A line.\n`).join('\n');
+const GOOD = ['When to use', 'When not to use', 'Content rules', 'Accessibility', 'Related items']
+  .map((heading) => `## ${heading}\n\n- A line.\n`)
+  .join('\n');
 
 function write(id: string, text: string): void {
   fs.mkdirSync(path.join(components, id));

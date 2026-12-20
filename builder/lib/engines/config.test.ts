@@ -52,13 +52,19 @@ describe('normalizeConfig of a full explicit config', () => {
   it('normalizes every section, upper cases hex colors, and keeps the words the config gives', () => {
     const result = run({
       ...withColor({
-        brand: [{ name: 'blue', hex: '#2557d6', label: 'Blue', role: 'Primary' }, { name: 'ink', hex: '#101820' }],
+        brand: [
+          { name: 'blue', hex: '#2557d6', label: 'Blue', role: 'Primary' },
+          { name: 'ink', hex: '#101820' },
+        ],
         official: [{ name: 'gold', hex: '#aa8800', description: 'A record.' }],
       }),
       name: 'Acme',
       theme: { default: 'dark' },
     });
-    expect(result.brand).toEqual([{ name: 'blue', hex: '#2557D6', label: 'Blue', role: 'Primary' }, { name: 'ink', hex: '#101820' }]);
+    expect(result.brand).toEqual([
+      { name: 'blue', hex: '#2557D6', label: 'Blue', role: 'Primary' },
+      { name: 'ink', hex: '#101820' },
+    ]);
     expect(result.official).toEqual([{ name: 'gold', hex: '#AA8800', description: 'A record.' }]);
     expect(result.families.map((family) => [family.tpl, family.name, family.anchor, family.brandHex])).toEqual([
       ['blue', 'blue', undefined, '#2557D6'],
@@ -107,11 +113,27 @@ describe('normalizeConfig color lists', () => {
     ['a missing brand list', withColor({ brand: undefined }), 'config.color.brand: expected at least one brand color'],
     ['an empty brand list', withColor({ brand: [] }), 'config.color.brand: expected at least one brand color'],
     ['an upper case brand name', withColor({ brand: [{ name: 'Blue', hex: '#2557D6' }] }), 'config.color.brand[0].name: expected a lower case name'],
-    ['a brand name that starts with a digit', withColor({ brand: [{ name: '1blue', hex: '#2557D6' }] }), 'config.color.brand[0].name: expected a lower case name'],
-    ['a reserved brand name', withColor({ brand: [{ name: 'spectrum', hex: '#2557D6' }] }), 'config.color.brand[0].name: spectrum is a reserved token group name'],
+    [
+      'a brand name that starts with a digit',
+      withColor({ brand: [{ name: '1blue', hex: '#2557D6' }] }),
+      'config.color.brand[0].name: expected a lower case name',
+    ],
+    [
+      'a reserved brand name',
+      withColor({ brand: [{ name: 'spectrum', hex: '#2557D6' }] }),
+      'config.color.brand[0].name: spectrum is a reserved token group name',
+    ],
     ['a repeated brand name', withColor({ brand: [...BRAND, ...BRAND] }), 'config.color.brand[1].name: duplicate name blue'],
-    ['a short brand hex', withColor({ brand: [{ name: 'blue', hex: '#25D' }] }), 'config.color.brand[0].hex: expected a 6-digit hex color such as #0052D8, got "#25D"'],
-    ['a bad official hex', withColor({ official: [{ name: 'gold', hex: 'gold' }] }), 'config.color.official[0].hex: expected a 6-digit hex color such as #0052D8, got "gold"'],
+    [
+      'a short brand hex',
+      withColor({ brand: [{ name: 'blue', hex: '#25D' }] }),
+      'config.color.brand[0].hex: expected a 6-digit hex color such as #0052D8, got "#25D"',
+    ],
+    [
+      'a bad official hex',
+      withColor({ official: [{ name: 'gold', hex: 'gold' }] }),
+      'config.color.official[0].hex: expected a 6-digit hex color such as #0052D8, got "gold"',
+    ],
   ])('stops on %s with the path of the value', (_what, config, message) => {
     expect(failure(config)).toBe(message);
   });
@@ -122,12 +144,32 @@ describe('normalizeConfig families', () => {
   it.each([
     ['no list', withColor({ families: undefined }), 'config.color.families: expected a list of 8 families, got undefined'],
     ['seven families', withColor({ families: FAMILIES.slice(0, 7) }), 'config.color.families: expected a list of 8 families, got 7'],
-    ['an upper case name', replaceFirst({ name: 'Red', anchor: '#B9473E' }), 'config.color.families[1].name: expected a lower case name of letters and digits'],
-    ['a name that starts with a digit', replaceFirst({ name: '1red', anchor: '#B9473E' }), 'config.color.families[1].name: expected a lower case name of letters and digits'],
-    ['a reserved name', replaceFirst({ name: RESERVED_TOKEN_NAMES[0], anchor: '#B9473E' }), `config.color.families[1].name: ${RESERVED_TOKEN_NAMES[0]} is a reserved token name`],
+    [
+      'an upper case name',
+      replaceFirst({ name: 'Red', anchor: '#B9473E' }),
+      'config.color.families[1].name: expected a lower case name of letters and digits',
+    ],
+    [
+      'a name that starts with a digit',
+      replaceFirst({ name: '1red', anchor: '#B9473E' }),
+      'config.color.families[1].name: expected a lower case name of letters and digits',
+    ],
+    [
+      'a reserved name',
+      replaceFirst({ name: RESERVED_TOKEN_NAMES[0], anchor: '#B9473E' }),
+      `config.color.families[1].name: ${RESERVED_TOKEN_NAMES[0]} is a reserved token name`,
+    ],
     ['a repeated name', replaceFirst({ name: 'blue', anchor: '#B9473E' }), 'config.color.families[1].name: duplicate family blue'],
-    ['a bad anchor', replaceFirst({ name: 'red', anchor: 'red' }), 'config.color.families[1].anchor: expected a 6-digit hex color such as #0052D8, got "red"'],
-    ['a family with no anchor and no brand color', replaceFirst({ name: 'red' }), 'config.color.families: family red has no anchor and no brand color of that name'],
+    [
+      'a bad anchor',
+      replaceFirst({ name: 'red', anchor: 'red' }),
+      'config.color.families[1].anchor: expected a 6-digit hex color such as #0052D8, got "red"',
+    ],
+    [
+      'a family with no anchor and no brand color',
+      replaceFirst({ name: 'red' }),
+      'config.color.families: family red has no anchor and no brand color of that name',
+    ],
   ])('stops on %s', (_what, config, message) => {
     expect(failure(config)).toBe(message);
   });
@@ -145,11 +187,27 @@ describe('normalizeConfig neutral', () => {
 
   it.each([
     ['no neutral', withColor({ neutral: undefined }), 'config.color.neutral: expected a mapping with name, hueFrom, and tint'],
-    ['a name that is not the last family', withColor({ neutral: { ...NEUTRAL, name: 'cyan' } }), 'config.color.neutral.name: must be the last family, slate. Got "cyan"'],
-    ['no hue source', withColor({ neutral: { name: 'slate', tint: 'low' } }), 'config.color.neutral.hueFrom: expected one of the families: blue, red, purple, green, yellow, pink, cyan, slate'],
-    ['a hue from an unknown family', withColor({ neutral: { ...NEUTRAL, hueFrom: 'teal' } }), 'config.color.neutral.hueFrom: expected one of the families: blue, red, purple, green, yellow, pink, cyan, slate'],
+    [
+      'a name that is not the last family',
+      withColor({ neutral: { ...NEUTRAL, name: 'cyan' } }),
+      'config.color.neutral.name: must be the last family, slate. Got "cyan"',
+    ],
+    [
+      'no hue source',
+      withColor({ neutral: { name: 'slate', tint: 'low' } }),
+      'config.color.neutral.hueFrom: expected one of the families: blue, red, purple, green, yellow, pink, cyan, slate',
+    ],
+    [
+      'a hue from an unknown family',
+      withColor({ neutral: { ...NEUTRAL, hueFrom: 'teal' } }),
+      'config.color.neutral.hueFrom: expected one of the families: blue, red, purple, green, yellow, pink, cyan, slate',
+    ],
     ['no tint', withColor({ neutral: { name: 'slate', hueFrom: 'blue' } }), 'config.color.neutral.tint: expected "none", "low", or "medium"'],
-    ['a bad hue hex', withColor({ neutral: { name: 'slate', hueHex: 'x', tint: 'none' } }), 'config.color.neutral.hueHex: expected a 6-digit hex color such as #0052D8, got "x"'],
+    [
+      'a bad hue hex',
+      withColor({ neutral: { name: 'slate', hueHex: 'x', tint: 'none' } }),
+      'config.color.neutral.hueHex: expected a 6-digit hex color such as #0052D8, got "x"',
+    ],
   ])('stops on %s', (_what, config, message) => {
     expect(failure(config)).toBe(message);
   });
@@ -157,18 +215,50 @@ describe('normalizeConfig neutral', () => {
 
 describe('normalizeConfig roles', () => {
   it('takes the family each role names, the options, the accent action, and the end of the gradient', () => {
-    const result = run(withRoles({ primary: 'cyan', error: 'pink', brandSurface: 'ink', darkCanvas: 'ink', primaryAction: 'bright', accentAction: 'solid', gradientEnd: 'green' }));
+    const result = run(
+      withRoles({
+        primary: 'cyan',
+        error: 'pink',
+        brandSurface: 'ink',
+        darkCanvas: 'ink',
+        primaryAction: 'bright',
+        accentAction: 'solid',
+        gradientEnd: 'green',
+      }),
+    );
     expect(result.roles).toEqual({
-      primary: 'cyan', error: 'pink', visited: 'purple', success: 'green', warning: 'yellow', accent: 'pink', info: 'cyan', neutral: 'slate',
-      brandSurface: 'ink', darkCanvas: 'ink', primaryAction: 'bright', accentAction: 'solid', gradientEnd: 'green',
+      primary: 'cyan',
+      error: 'pink',
+      visited: 'purple',
+      success: 'green',
+      warning: 'yellow',
+      accent: 'pink',
+      info: 'cyan',
+      neutral: 'slate',
+      brandSurface: 'ink',
+      darkCanvas: 'ink',
+      primaryAction: 'bright',
+      accentAction: 'solid',
+      gradientEnd: 'green',
     });
     expect(result.notes.filter((note) => note.startsWith('color.roles'))).toEqual([]);
   });
 
   it('gives the info family to the gradient end and turns the accent action off with no note when the config says neither', () => {
     expect(run(base).roles).toEqual({
-      primary: 'blue', error: 'red', visited: 'purple', success: 'green', warning: 'yellow', accent: 'pink', info: 'cyan', neutral: 'slate',
-      brandSurface: 'primary', darkCanvas: 'neutral', primaryAction: 'solid', accentAction: 'none', gradientEnd: 'cyan',
+      primary: 'blue',
+      error: 'red',
+      visited: 'purple',
+      success: 'green',
+      warning: 'yellow',
+      accent: 'pink',
+      info: 'cyan',
+      neutral: 'slate',
+      brandSurface: 'primary',
+      darkCanvas: 'neutral',
+      primaryAction: 'solid',
+      accentAction: 'none',
+      gradientEnd: 'cyan',
     });
   });
 
@@ -177,8 +267,16 @@ describe('normalizeConfig roles', () => {
   });
 
   it.each([
-    ['a role family that does not exist', withRoles({ warning: 'teal' }), 'config.color.roles.warning: expected one of the families: blue, red, purple, green, yellow, pink, cyan, slate'],
-    ['a gradient end that does not exist', withRoles({ gradientEnd: 'teal' }), 'config.color.roles.gradientEnd: expected one of the families: blue, red, purple, green, yellow, pink, cyan, slate'],
+    [
+      'a role family that does not exist',
+      withRoles({ warning: 'teal' }),
+      'config.color.roles.warning: expected one of the families: blue, red, purple, green, yellow, pink, cyan, slate',
+    ],
+    [
+      'a gradient end that does not exist',
+      withRoles({ gradientEnd: 'teal' }),
+      'config.color.roles.gradientEnd: expected one of the families: blue, red, purple, green, yellow, pink, cyan, slate',
+    ],
   ])('stops on %s', (_what, config, message) => {
     expect(failure(config)).toBe(message);
   });
@@ -187,9 +285,17 @@ describe('normalizeConfig roles', () => {
 describe('normalizeConfig ink', () => {
   it.each([
     ['none when the brand has none and the config gives none', base, null],
-    ['the brand color named ink', withColor({ brand: [...BRAND, { name: 'ink', hex: '#0a0b0c' }], ink: '#ffffff' }), { hex: '#0A0B0C', inBrand: true }],
+    [
+      'the brand color named ink',
+      withColor({ brand: [...BRAND, { name: 'ink', hex: '#0a0b0c' }], ink: '#ffffff' }),
+      { hex: '#0A0B0C', inBrand: true },
+    ],
     ['a hex of the config, upper cased', withColor({ ink: '#0a0b0c' }), { hex: '#0A0B0C', inBrand: false }],
-    ['a mapping of the config with its description', withColor({ ink: { hex: '#0a0b0c', description: 'Near black.' } }), { hex: '#0A0B0C', inBrand: false, description: 'Near black.' }],
+    [
+      'a mapping of the config with its description',
+      withColor({ ink: { hex: '#0a0b0c', description: 'Near black.' } }),
+      { hex: '#0A0B0C', inBrand: false, description: 'Near black.' },
+    ],
   ])('gives %s', (_what, config, ink) => {
     expect(run(config).ink).toEqual(ink);
   });
@@ -202,8 +308,16 @@ describe('normalizeConfig ink', () => {
 describe('normalizeConfig ramp and chart', () => {
   it.each([
     ['a chroma other than bell', withColor({ ramp: { chroma: 'vivid', hueDrift: 'none' } }), 'config.color.ramp.chroma: only "bell" is built so far'],
-    ['a hue drift other than none', withColor({ ramp: { chroma: 'bell', hueDrift: 'natural' } }), 'config.color.ramp.hueDrift: only "none" is built so far'],
-    ['the derived form', withColor({ fit: 'snap' }), 'config.color.fit: the derived form must be turned into the explicit form first (deriveExplicit)'],
+    [
+      'a hue drift other than none',
+      withColor({ ramp: { chroma: 'bell', hueDrift: 'natural' } }),
+      'config.color.ramp.hueDrift: only "none" is built so far',
+    ],
+    [
+      'the derived form',
+      withColor({ fit: 'snap' }),
+      'config.color.fit: the derived form must be turned into the explicit form first (deriveExplicit)',
+    ],
   ])('stops on %s', (_what, config, message) => {
     expect(failure(config)).toBe(message);
   });
@@ -211,9 +325,20 @@ describe('normalizeConfig ramp and chart', () => {
 
 describe('normalizeConfig band', () => {
   it('turns each kind of stop into a hex, with the brand color it points to', () => {
-    const result = run(withBand({ name: 'edge', style: 'stripes', description: 'Two bars.', note: 'Keep.', stops: ['brand:blue', '#aabbcc', { hex: '#ddeeff', name: 'pale' }] }));
+    const result = run(
+      withBand({
+        name: 'edge',
+        style: 'stripes',
+        description: 'Two bars.',
+        note: 'Keep.',
+        stops: ['brand:blue', '#aabbcc', { hex: '#ddeeff', name: 'pale' }],
+      }),
+    );
     expect(result.band).toEqual({
-      name: 'edge', style: 'stripes', description: 'Two bars.', note: 'Keep.',
+      name: 'edge',
+      style: 'stripes',
+      description: 'Two bars.',
+      note: 'Keep.',
       stops: [{ ref: 'blue', hex: '#2557D6', name: 'blue' }, { hex: '#AABBCC' }, { hex: '#DDEEFF', name: 'pale' }],
     });
   });
@@ -230,9 +355,21 @@ describe('normalizeConfig band', () => {
     ['no stops', { style: 'gradient' }, 'config.signature.band.stops: expected 1 to 6 stops'],
     ['no stop in the list', { style: 'gradient', stops: [] }, 'config.signature.band.stops: expected 1 to 6 stops'],
     ['seven stops', { style: 'gradient', stops: Array.from({ length: 7 }, () => '#aabbcc') }, 'config.signature.band.stops: expected 1 to 6 stops'],
-    ['a stop of a brand color that does not exist', { style: 'gradient', stops: ['brand:teal'] }, 'config.signature.band.stops[0]: brand:teal does not name a color in color.brand'],
-    ['a stop that is not a hex', { style: 'gradient', stops: ['#aabbcc', 'blue'] }, 'config.signature.band.stops[1]: expected a 6-digit hex color such as #0052D8, got "blue"'],
-    ['a stop mapping with a bad hex', { style: 'gradient', stops: [{ hex: 'z' }] }, 'config.signature.band.stops[0].hex: expected a 6-digit hex color such as #0052D8, got "z"'],
+    [
+      'a stop of a brand color that does not exist',
+      { style: 'gradient', stops: ['brand:teal'] },
+      'config.signature.band.stops[0]: brand:teal does not name a color in color.brand',
+    ],
+    [
+      'a stop that is not a hex',
+      { style: 'gradient', stops: ['#aabbcc', 'blue'] },
+      'config.signature.band.stops[1]: expected a 6-digit hex color such as #0052D8, got "blue"',
+    ],
+    [
+      'a stop mapping with a bad hex',
+      { style: 'gradient', stops: [{ hex: 'z' }] },
+      'config.signature.band.stops[0].hex: expected a 6-digit hex color such as #0052D8, got "z"',
+    ],
   ])('stops on %s', (_what, band, message) => {
     expect(failure(withBand(band))).toBe(message);
   });
@@ -240,8 +377,15 @@ describe('normalizeConfig band', () => {
 
 describe('normalizeConfig type', () => {
   it('reads each role from its family, keeps what the registry says of it, and picks the icon set of the text category', () => {
-    const result = run(withType({ display: { family: 'Cardo' }, text: { family: 'Inter', category: 'sans-grotesque' }, mono: { family: 'Fira Code' } }));
-    expect([result.type.display.family, result.type.display.category, result.type.text.family, result.type.mono.family]).toEqual(['Cardo', 'serif-oldstyle', 'Inter', 'Fira Code']);
+    const result = run(
+      withType({ display: { family: 'Cardo' }, text: { family: 'Inter', category: 'sans-grotesque' }, mono: { family: 'Fira Code' } }),
+    );
+    expect([result.type.display.family, result.type.display.category, result.type.text.family, result.type.mono.family]).toEqual([
+      'Cardo',
+      'serif-oldstyle',
+      'Inter',
+      'Fira Code',
+    ]);
     expect(result.type.display.fallback).toEqual(result.type.registry.families['Cardo']?.fallback);
     expect(result.type.iconStyle).toBe(iconSetOf('sans-grotesque', sets));
     expect(run(withType({ text: { family: 'Cardo' } })).type.iconStyle).toBe(iconSetOf('serif-oldstyle', sets));
@@ -260,10 +404,13 @@ describe('normalizeConfig type', () => {
   });
 
   it('stops on a category that has no tested family in the stock', () => {
-    const untested = { ...registry, json: (file: string) => JSON.parse(JSON.stringify(registry.json(file)).replaceAll('"tested":true', '"tested":false')) };
-    expect(() => normalizeConfig(withType({ display: roleOf('serif-slab'), text: { family: 'Inter' }, mono: { family: 'Fira Code' } }), context, untested)).toThrow(
-      'config.type.display: no tested family has the category "serif-slab"',
-    );
+    const untested = {
+      ...registry,
+      json: (file: string) => JSON.parse(JSON.stringify(registry.json(file)).replaceAll('"tested":true', '"tested":false')),
+    };
+    expect(() =>
+      normalizeConfig(withType({ display: roleOf('serif-slab'), text: { family: 'Inter' }, mono: { family: 'Fira Code' } }), context, untested),
+    ).toThrow('config.type.display: no tested family has the category "serif-slab"');
   });
 
   it('lets a mono family set the headings', () => {
@@ -271,23 +418,51 @@ describe('normalizeConfig type', () => {
   });
 
   it.each([
-    ['a family that is not in the registry', withType({ text: { family: 'Nowhere' } }), 'config.type.text.family: "Nowhere" is not in the font registry. Families: Cardo, Inter, Fira Code, Aleo, Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono, Manrope, Work Sans, Source Serif 4, JetBrains Mono, Montserrat, Poppins, DM Sans, Jost, Bodoni Moda, Archivo Narrow, Courier Prime, System UI, System Mono'],
-    ['a category that is not the one of the family', withType({ display: { family: 'Inter', category: 'mono' } }), 'config.type.display.category: Inter is sans-grotesque, not mono'],
-    ['a mono role with a family that is not mono', withType({ mono: { family: 'Inter' } }), 'config.type.mono: the mono role needs a mono family. Inter is sans-grotesque'],
-    ['a text role with a mono family', withType({ text: { family: 'Fira Code' } }), 'config.type.text: Fira Code is a mono family and cannot serve the text role'],
-    ['an icon set that the stock does not have', withType({ iconStyle: 'nowhere' }), `config.type.iconStyle: expected one of ${sets.names.join(', ')}, got "nowhere"`],
+    [
+      'a family that is not in the registry',
+      withType({ text: { family: 'Nowhere' } }),
+      'config.type.text.family: "Nowhere" is not in the font registry. Families: Cardo, Inter, Fira Code, Aleo, Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono, Manrope, Work Sans, Source Serif 4, JetBrains Mono, Montserrat, Poppins, DM Sans, Jost, Bodoni Moda, Archivo Narrow, Courier Prime, System UI, System Mono',
+    ],
+    [
+      'a category that is not the one of the family',
+      withType({ display: { family: 'Inter', category: 'mono' } }),
+      'config.type.display.category: Inter is sans-grotesque, not mono',
+    ],
+    [
+      'a mono role with a family that is not mono',
+      withType({ mono: { family: 'Inter' } }),
+      'config.type.mono: the mono role needs a mono family. Inter is sans-grotesque',
+    ],
+    [
+      'a text role with a mono family',
+      withType({ text: { family: 'Fira Code' } }),
+      'config.type.text: Fira Code is a mono family and cannot serve the text role',
+    ],
+    [
+      'an icon set that the stock does not have',
+      withType({ iconStyle: 'nowhere' }),
+      `config.type.iconStyle: expected one of ${sets.names.join(', ')}, got "nowhere"`,
+    ],
   ])('stops on %s', (_what, config, message) => {
     expect(failure(config)).toBe(message);
   });
 
   it('stops on a family of the stock that lists no weights', () => {
     const fonts = registry.json('fonts.json') as { families: Record<string, object> };
-    const stock = { ...registry, json: (file: string) => (file === 'fonts.json' ? { ...fonts, families: { ...fonts.families, Inter: { ...fonts.families['Inter'], weights: [] } } } : registry.json(file)) };
+    const stock = {
+      ...registry,
+      json: (file: string) =>
+        file === 'fonts.json'
+          ? { ...fonts, families: { ...fonts.families, Inter: { ...fonts.families['Inter'], weights: [] } } }
+          : registry.json(file),
+    };
     expect(() => normalizeConfig(base, context, stock)).toThrow('families.Inter.weights');
   });
 
   it('stops on the removed size scale order', () => {
-    const type: Config['type'] = { ...base.type, ...{ sizeScaleOrder: 'trailing' } };
+    // A key the type no longer has, as an old config file holds it.
+    const removed = { sizeScaleOrder: 'trailing' };
+    const type: Config['type'] = { ...base.type, ...removed };
     expect(failure({ ...base, type })).toBe('config.type.sizeScaleOrder: moved to compat.fontSizeOrder');
   });
 });

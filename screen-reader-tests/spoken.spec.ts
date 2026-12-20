@@ -3,7 +3,16 @@ import { describe, expect, it } from 'vitest';
 import type { Part, Reading } from './heard.ts';
 import { saysInOrder, unspoken, wrongKind } from './spoken.ts';
 
-const part = (role: string, name: string, more: Partial<Part> = {}): Part => ({ role, name, value: '', inside: [], checked: '', selected: '', invalid: '', ...more });
+const part = (role: string, name: string, more: Partial<Part> = {}): Part => ({
+  role,
+  name,
+  value: '',
+  inside: [],
+  checked: '',
+  selected: '',
+  invalid: '',
+  ...more,
+});
 const reading = (speech: string, ...parts: Part[]): Reading => ({ element: 'sample', sample: 'One', speech, parts });
 
 describe('unspoken', () => {

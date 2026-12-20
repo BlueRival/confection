@@ -2,13 +2,16 @@
 import { describe, expect, it } from 'vitest';
 import { renderTemplate } from './template.ts';
 
+const shown = (value: unknown): string => renderTemplate('{{#if v}}yes{{else}}no{{/if}}{{#unless v}} none{{/unless}}', { v: value });
+
 describe('an email template', () => {
   it('writes a value as text, and as it is inside three braces', () => {
-    expect(renderTemplate('{{ a }} {{{a}}} {{b.c}} {{n}}', { a: `<"R&D's">`, b: { c: 'deep' }, n: 0 })).toBe(`&lt;&quot;R&amp;D&#39;s&quot;&gt; <"R&D's"> deep 0`);
+    expect(renderTemplate('{{ a }} {{{a}}} {{b.c}} {{n}}', { a: `<"R&D's">`, b: { c: 'deep' }, n: 0 })).toBe(
+      `&lt;&quot;R&amp;D&#39;s&quot;&gt; <"R&D's"> deep 0`,
+    );
   });
 
   it('shows a section when its value says something, and the other one when it does not', () => {
-    const shown = (value: unknown): string => renderTemplate('{{#if v}}yes{{else}}no{{/if}}{{#unless v}} none{{/unless}}', { v: value });
     expect(['text', 0, [1], true].map(shown)).toEqual(['yes', 'yes', 'yes', 'yes']);
     expect(['', false, null, undefined, []].map(shown)).toEqual(Array(5).fill('no none'));
   });

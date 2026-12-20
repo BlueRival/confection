@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import { click, inside, rootOf, send } from '../../../../spec-support/user.ts';
 import './code-block.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
-import { ELLIPSIS, dedent, shortenStart } from './code-block.helpers.ts';
+import { ELLIPSIS, dedent, isWritten, shortenStart } from './code-block.helpers.ts';
 import { samples } from './code-block.samples.ts';
 
 describe('code-block', () => {
@@ -23,6 +24,11 @@ const codeOf = (host: HTMLElement): string => inside(host, '[part="code"]').text
 function mockClipboard(writeText: (text: string) => Promise<void>): void {
   vi.stubGlobal('navigator', { clipboard: { writeText } });
 }
+
+const fits = (text: string): boolean => text.length <= 10;
+
+const nameWith = async (settings: Record<string, SettingValue>): Promise<string | null> =>
+  inside(await mountElement('cf-code-block', settings, 'a'), '[part="pre"]').getAttribute('aria-label');
 
 describe('a code block', () => {
   afterEach(() => {
@@ -75,7 +81,11 @@ describe('a code block', () => {
     Object.defineProperty(file, 'clientWidth', { value: 10 });
     Object.defineProperty(file, 'scrollWidth', { get: () => file.textContent.length });
     await resized();
-    expect([file.textContent, file.title, file.getAttribute('aria-label')]).toEqual([`${ELLIPSIS}gs.json`, 'folder/settings.json', 'folder/settings.json']);
+    expect([file.textContent, file.title, file.getAttribute('aria-label')]).toEqual([
+      `${ELLIPSIS}gs.json`,
+      'folder/settings.json',
+      'folder/settings.json',
+    ]);
   });
 
   it('has no button for more lines when every line shows', async () => {
@@ -85,14 +95,12 @@ describe('a code block', () => {
   });
 
   it('names its scroll region by the file, else by the language', async () => {
-    const nameWith = async (settings: Record<string, unknown>): Promise<string | null> => inside(await mountElement('cf-code-block', settings, 'a'), '[part="pre"]').getAttribute('aria-label');
     expect(await nameWith({ fileName: 'a.json', language: 'JSON' })).toBe('Code of a.json');
     expect(await nameWith({ language: 'JSON' })).toBe('JSON code');
     expect(await nameWith({})).toBe('Code');
   });
 
   it('cuts a file name at its start to the longest end that fits', () => {
-    const fits = (text: string): boolean => text.length <= 10;
     expect(shortenStart('short.ts', fits)).toBe('short.ts');
     expect(shortenStart('folder/settings.json', fits)).toBe(`${ELLIPSIS}gs.json`);
     expect(shortenStart('folder/settings.json', () => false)).toBe(`${ELLIPSIS}n`);
@@ -109,7 +117,33 @@ describe('a code block', () => {
       Object.defineProperty(file, 'scrollWidth', { get: () => file.textContent.length });
       await send(fonts, new Event('loadingdone'));
       expect(file.textContent).toBe(`${ELLIPSIS}gs.json`);
-    } finally { Reflect.deleteProperty(document, 'fonts'); }
+    } finally {
+      Reflect.deleteProperty(document, 'fonts');
+    }
+  });
+});
+
+describe('the text of the code in a code block', () => {
+  it('loses the indent that the page gives it, and keeps the indent inside the code', () => {
+    expect(dedent('\n    if (a) {\n      go();\n    }\n  ')).toBe('if (a) {\n  go();\n}');
+  });
+});
+
+const clipboard = (writeText: (text: string) => Promise<void>): void => {
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+};
+
+describe('the write of a code block to the clipboard', () => {
+  it('is written when the browser takes the text, and is not when the browser refuses it', async () => {
+    const taken: string[] = [];
+    clipboard((text) => {
+      taken.push(text);
+      return Promise.resolve();
+    });
+    expect(await isWritten('npm ci')).toBe(true);
+    expect(taken).toEqual(['npm ci']);
+    clipboard(() => Promise.reject(new Error('refused')));
+    expect(await isWritten('npm ci')).toBe(false);
   });
 });
 
@@ -118,7 +152,11 @@ checkContract(import.meta.dirname, samples, {
   slots: [''],
   settings: ['maxLines'],
   classes: [
-    'cf-code-block__more', 'cf-code-block__syntax--comment', 'cf-code-block__syntax--keyword', 'cf-code-block__syntax--number',
-    'cf-code-block__syntax--property', 'cf-code-block__syntax--tag',
+    'cf-code-block__more',
+    'cf-code-block__syntax--comment',
+    'cf-code-block__syntax--keyword',
+    'cf-code-block__syntax--number',
+    'cf-code-block__syntax--property',
+    'cf-code-block__syntax--tag',
   ],
 });

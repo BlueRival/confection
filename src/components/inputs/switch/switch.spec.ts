@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './switch.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './switch.samples.ts';
@@ -14,7 +15,8 @@ describe('switch', () => {
   });
 });
 
-const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown => Reflect.apply(Reflect.get(host, name) as (...all: unknown[]) => unknown, host, values);
+const call = (host: HTMLElement, name: string, ...values: SettingValue[]): SettingValue =>
+  Reflect.apply(Reflect.get(host, name) as (...all: SettingValue[]) => SettingValue, host, values);
 
 describe('how a switch works in a form', () => {
   it('checked by a person, fires input and change once, clears the mixed state, and sends its value only while checked', async () => {

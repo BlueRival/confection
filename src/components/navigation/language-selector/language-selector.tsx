@@ -9,7 +9,12 @@ import type { Language } from './language-selector.types';
 import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
-const DEFAULTS = { languages: [{ code: 'en', label: 'English' }, { code: 'es', label: 'Espanol' }] as Language[] };
+const DEFAULTS = {
+  languages: [
+    { code: 'en', label: 'English' },
+    { code: 'es', label: 'Espanol' },
+  ] as Language[],
+};
 
 /**
  * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
@@ -25,8 +30,11 @@ const DEFAULTS = { languages: [{ code: 'en', label: 'English' }, { code: 'es', l
 @Component({
   tag: 'cf-language-selector',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../inputs/select/select.css',
-    'language-selector.css', 'language-selector.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../inputs/select/select.css',
+    'language-selector.css',
+    'language-selector.host.css',
   ],
   shadow: true,
 })
@@ -44,7 +52,10 @@ export class CfLanguageSelector {
   /** The key under which the choice is kept in the browser. An empty key keeps nothing. */
   @Prop() storageKey = '';
   /** The language changed. `detail.code` is the language code and `detail.label` is its name. */
-  @Event({ eventName: 'cf-language-change', bubbles: true, composed: true, cancelable: false }) cfLanguageChange!: EventEmitter<{ code: string; label: string }>;
+  @Event({ eventName: 'cf-language-change', bubbles: true, composed: true, cancelable: false }) cfLanguageChange!: EventEmitter<{
+    code: string;
+    label: string;
+  }>;
 
   componentWillRender(): void {
     applyDefaults<CfLanguageSelector>(this, DEFAULTS);
@@ -58,7 +69,7 @@ export class CfLanguageSelector {
       document.documentElement.lang = stored;
     } else if (!this.value) {
       const page = document.documentElement.lang;
-      this.value = this.languages.some((l) => l.code === page) ? page : this.languages[0]?.code ?? '';
+      this.value = this.languages.some((l) => l.code === page) ? page : (this.languages[0]?.code ?? '');
     }
   }
 
@@ -67,17 +78,30 @@ export class CfLanguageSelector {
     const language = this.languages.find((l) => l.code === code);
     this.value = code;
     document.documentElement.lang = code;
-    if (this.storageKey) isStored(this.storageKey, code);
+    if (this.storageKey) {
+      isStored(this.storageKey, code);
+    }
     this.cfLanguageChange.emit({ code, label: language?.label ?? code });
   };
 
   render() {
     return (
       <div class="cf-language-selector">
-        <label part="label" htmlFor="control" class={{ 'cf-language-selector__label': !this.compact, 'cf-visually-hidden-text': this.compact }}>{this.label ?? textOf(this.host, 'language')}</label>
+        <label part="label" htmlFor="control" class={{ 'cf-language-selector__label': !this.compact, 'cf-visually-hidden-text': this.compact }}>
+          {this.label ?? textOf(this.host, 'language')}
+        </label>
         <div class="cf-select">
-          <select part="select" id="control" class={{ 'cf-select__control': true, 'cf-select__control--sm': this.compact }} onChange={this.handleChange}>
-            {this.languages.map((l) => <option class="cf-select__option" lang={l.code} value={l.code} selected={l.code === this.value}>{l.label}</option>)}
+          <select
+            part="select"
+            id="control"
+            class={{ 'cf-select__control': true, 'cf-select__control--sm': this.compact }}
+            onChange={this.handleChange}
+          >
+            {this.languages.map((l) => (
+              <option class="cf-select__option" lang={l.code} value={l.code} selected={l.code === this.value}>
+                {l.label}
+              </option>
+            ))}
           </select>
           <Icon name="chevron-down" class="cf-select__icon" />
         </div>

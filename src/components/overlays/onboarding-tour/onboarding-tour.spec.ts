@@ -1,16 +1,25 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './onboarding-tour.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './onboarding-tour.samples.ts';
+import { deepActiveElement } from './onboarding-tour.helpers.ts';
 
 interface TourHost extends HTMLElement {
-  open: boolean; index: number; steps: object[];
-  start: (index?: number) => Promise<void>; next: () => Promise<void>; back: () => Promise<void>; goTo: (index: number) => Promise<void>;
-  finish: () => Promise<void>; skip: (reason?: string) => Promise<void>; end: () => Promise<void>;
+  open: boolean;
+  index: number;
+  steps: object[];
+  start: (index?: number) => Promise<void>;
+  next: () => Promise<void>;
+  back: () => Promise<void>;
+  goTo: (index: number) => Promise<void>;
+  finish: () => Promise<void>;
+  skip: (reason?: string) => Promise<void>;
+  end: () => Promise<void>;
 }
 
 const STEPS = [
@@ -20,18 +29,38 @@ const STEPS = [
 ];
 
 // A tour of three steps beside the button that its first step points at, and what it tells the page.
-async function tour(settings: Record<string, unknown> = {}): Promise<{ host: TourHost; steps: unknown[]; completes: unknown[]; skips: unknown[]; button: (part: string) => HTMLElement }> {
+async function tour(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: TourHost; steps: SettingValue[]; completes: SettingValue[]; skips: SettingValue[]; button: (part: string) => HTMLElement }> {
   const host = await mountElement<TourHost>('cf-onboarding-tour', { steps: STEPS, ...settings });
   document.body.insertAdjacentHTML('beforeend', '<button id="find">Find</button>');
-  return { host, steps: heard(host, 'cf-step-change'), completes: heard(host, 'cf-complete'), skips: heard(host, 'cf-skip'), button: (part) => inside(host, `[part="${part}"]`) };
+  return {
+    host,
+    steps: heard(host, 'cf-step-change'),
+    completes: heard(host, 'cf-complete'),
+    skips: heard(host, 'cf-skip'),
+    button: (part) => inside(host, `[part="${part}"]`),
+  };
 }
 
 afterEach(() => document.querySelector('#find')?.remove());
+
+const box = (top: number, left: number, width: number, height: number): DOMRect => new DOMRect(left, top, width, height);
 
 describe('onboarding-tour', () => {
   it('renders cf-onboarding-tour with its defaults', async () => {
     const host = await mount('<cf-onboarding-tour></cf-onboarding-tour>');
     expect(host.classList.contains('hydrated')).toBe(true);
+  });
+
+  it('draws nothing and does not fail when the window changes after the page removed every step', async () => {
+    const { host } = await tour();
+    await host.start();
+    await rendered();
+    host.steps = [];
+    await rendered();
+    await send(window, new Event('resize'));
+    expect(allInside(host, '[part="panel"]')).toEqual([]);
   });
 
   it('starts at a step, tells the page the step, and puts the focus on the panel', async () => {
@@ -140,12 +169,15 @@ describe('onboarding-tour', () => {
   // A page may hold the tour inside a part that moves or contains what is fixed to the window. The ring is then placed from the corner of
   // that part, not from the corner of the window.
   it('places the ring from the corner of the frame that holds what the tour fixes', async () => {
-    const box = (top: number, left: number, width: number, height: number): DOMRect => new DOMRect(left, top, width, height);
     const measure = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function measured(this: Element) {
-      if (this.classList.contains('cf-onboarding-tour')) return box(500, 40, 800, 600);
+      if (this.classList.contains('cf-onboarding-tour')) {
+        return box(500, 40, 800, 600);
+      }
       return this.id === 'target' ? box(620, 140, 100, 40) : box(0, 0, 0, 0);
     });
-    const host = await mount<HTMLElement & { steps: object[]; open: boolean }>('<cf-onboarding-tour></cf-onboarding-tour><button id="target">Export</button>');
+    const host = await mount<HTMLElement & { steps: object[]; open: boolean }>(
+      '<cf-onboarding-tour></cf-onboarding-tour><button id="target">Export</button>',
+    );
     Object.assign(host, { steps: [{ target: '#target', heading: 'Export', body: 'Download the report.' }], open: true });
     await rendered();
     await rendered();
@@ -160,15 +192,57 @@ describe('onboarding-tour', () => {
     { where: 'above its target', placement: 'top', left: 500, top: 300, direction: 'ltr', at: ['400px', '92px'] },
     { where: 'beside its target, at the end', placement: 'end', left: 500, top: 300, direction: 'ltr', at: ['608px', '220px'] },
     { where: 'beside its target, at the start', placement: 'start', left: 500, top: 300, direction: 'ltr', at: ['192px', '220px'] },
-    { where: 'at the end, which is the left side of a page that reads from the right', placement: 'end', left: 500, top: 300, direction: 'rtl', at: ['192px', '220px'] },
-    { where: 'at the opposite side when the side asked for has no room', placement: 'end', left: 1100, top: 300, direction: 'ltr', at: ['792px', '220px'] },
+    {
+      where: 'at the end, which is the left side of a page that reads from the right',
+      placement: 'end',
+      left: 500,
+      top: 300,
+      direction: 'rtl',
+      at: ['192px', '220px'],
+    },
+    {
+      where: 'at the opposite side when the side asked for has no room',
+      placement: 'end',
+      left: 1100,
+      top: 300,
+      direction: 'ltr',
+      at: ['792px', '220px'],
+    },
     { where: 'above a target at the bottom of the window', placement: 'bottom', left: 500, top: 700, direction: 'ltr', at: ['400px', '492px'] },
     { where: 'inside the window when its target is at the edge', placement: 'bottom', left: 0, top: 300, direction: 'ltr', at: ['8px', '348px'] },
-    { where: 'above a target that leaves no side enough room, when that is the larger part', placement: 'bottom', left: 0, top: 150, width: 1280, height: 600, direction: 'ltr', at: ['490px', '8px'] },
-    { where: 'below such a target when that is the larger part', placement: 'top', left: 0, top: 50, width: 1280, height: 600, direction: 'ltr', at: ['490px', '592px'] },
+    {
+      where: 'above a target that leaves no side enough room, when that is the larger part',
+      placement: 'bottom',
+      left: 0,
+      top: 150,
+      width: 1280,
+      height: 600,
+      direction: 'ltr',
+      at: ['490px', '8px'],
+    },
+    {
+      where: 'below such a target when that is the larger part',
+      placement: 'top',
+      left: 0,
+      top: 50,
+      width: 1280,
+      height: 600,
+      direction: 'ltr',
+      at: ['490px', '592px'],
+    },
   ])('puts the panel $where', async ({ placement, left, top, width = 100, height = 40, direction, at }) => {
-    const layout = placeBoxes({ '.cf-onboarding-tour': [0, 0, 1280, 800], '.cf-onboarding-tour__panel': [0, 0, 300, 200], '#find': [left, top, width, height] });
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, fontSize: '16px', getPropertyValue: () => '8px' } as unknown as CSSStyleDeclaration);
+    const layout = placeBoxes({
+      '.cf-onboarding-tour': [0, 0, 1280, 800],
+      '.cf-onboarding-tour__panel': [0, 0, 300, 200],
+      '#find': [left, top, width, height],
+    });
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(
+      Object.assign(Object.create(null), {
+        direction,
+        fontSize: '16px',
+        getPropertyValue: () => '8px',
+      }),
+    );
     try {
       const { host } = await tour();
       host.steps = [{ target: document.querySelector('#find'), heading: 'Find', body: 'Search the projects.', placement }];
@@ -188,9 +262,34 @@ describe('onboarding-tour', () => {
   });
 });
 
+describe('the focused element of the onboarding tour', () => {
+  it('is found inside shadow roots, down to the element that has the focus', () => {
+    const host = document.createElement('div');
+    const input = document.createElement('input');
+    host.attachShadow({ mode: 'open' }).append(input);
+    document.body.replaceChildren(host);
+    input.focus();
+    // The DOM of the spec run does not give the host the element that is focused in its root, so the root says it.
+    Object.defineProperty(host.shadowRoot, 'activeElement', { value: input });
+    Object.defineProperty(document, 'activeElement', { value: host, configurable: true });
+    try {
+      expect(deepActiveElement()).toBe(input);
+    } finally {
+      Reflect.deleteProperty(document, 'activeElement');
+    }
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   classes: [
-    'cf-onboarding-tour', 'cf-onboarding-tour__actions', 'cf-onboarding-tour__body', 'cf-onboarding-tour__count', 'cf-onboarding-tour__heading',
-    'cf-onboarding-tour__panel', 'cf-onboarding-tour__panel--centered', 'cf-onboarding-tour__ring', 'cf-onboarding-tour__skip',
+    'cf-onboarding-tour',
+    'cf-onboarding-tour__actions',
+    'cf-onboarding-tour__body',
+    'cf-onboarding-tour__count',
+    'cf-onboarding-tour__heading',
+    'cf-onboarding-tour__panel',
+    'cf-onboarding-tour__panel--centered',
+    'cf-onboarding-tour__ring',
+    'cf-onboarding-tour__skip',
   ],
 });

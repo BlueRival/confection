@@ -55,19 +55,28 @@ export class CfStepper {
 
   // The steps: the `steps` property when it is set, otherwise the child tags.
   private levels(): readonly StepperStep[] {
-    if (this.steps?.length) return this.steps;
-    return [...this.host.children].filter((child) => child.localName === 'cf-stepper-step')
+    if (this.steps?.length) {
+      return this.steps;
+    }
+    return [...this.host.children]
+      .filter((child) => child.localName === 'cf-stepper-step')
       .map((child) => ({ label: (child.textContent ?? '').trim(), href: child.getAttribute('href') ?? '' }));
   }
 
   private stateOf(n: number): string {
-    if (n === this.errorStep) return 'error';
-    if (n < this.current) return 'done';
+    if (n === this.errorStep) {
+      return 'error';
+    }
+    if (n < this.current) {
+      return 'done';
+    }
     return n === this.current ? 'current' : 'upcoming';
   }
 
   private marker(state: string, n: number) {
-    if (state === 'done') return <Icon name="check" class="cf-stepper__marker-icon" />;
+    if (state === 'done') {
+      return <Icon name="check" class="cf-stepper__marker-icon" />;
+    }
     return state === 'error' ? <Icon name="error" class="cf-stepper__marker-icon" /> : n;
   }
 
@@ -77,9 +86,21 @@ export class CfStepper {
     const linked = !this.noLinks && href && (state === 'done' || state === 'error');
     return (
       <li part="step" class={`cf-stepper__step cf-stepper__step--${state}`} aria-current={state === 'current' ? 'step' : undefined}>
-        <span part="marker" class="cf-stepper__marker" aria-hidden="true">{this.marker(state, n)}</span>
-        <span part="label" class="cf-stepper__label">{linked ? <a part="link" class="cf-stepper__link" href={href}>{label}</a> : label}</span>
-        <span part="status" class="cf-stepper__status">{textOf(this.host, STATUS[state] ?? 'notStarted')}</span>
+        <span part="marker" class="cf-stepper__marker" aria-hidden="true">
+          {this.marker(state, n)}
+        </span>
+        <span part="label" class="cf-stepper__label">
+          {linked ? (
+            <a part="link" class="cf-stepper__link" href={href}>
+              {label}
+            </a>
+          ) : (
+            label
+          )}
+        </span>
+        <span part="status" class="cf-stepper__status">
+          {textOf(this.host, STATUS[state] ?? 'notStarted')}
+        </span>
       </li>
     );
   }

@@ -4,12 +4,14 @@ import path from 'node:path';
 import { z } from 'zod';
 
 const resultsSchema = z.object({
-  testResults: z.array(z.object({
-    name: z.string(),
-    status: z.string(),
-    message: z.string(),
-    assertionResults: z.array(z.object({ fullName: z.string(), status: z.string(), failureMessages: z.array(z.string()).nullable() })),
-  })),
+  testResults: z.array(
+    z.object({
+      name: z.string(),
+      status: z.string(),
+      message: z.string(),
+      assertionResults: z.array(z.object({ fullName: z.string(), status: z.string(), failureMessages: z.array(z.string()).nullable() })),
+    }),
+  ),
 });
 
 /** What the report says about the run itself. */
@@ -25,13 +27,15 @@ const fileName = (name: string): string => path.join(path.basename(path.dirname(
 
 // A list of at most SHOWN lines under a heading, with how many more there are. No heading for an empty list.
 function section(heading: string, lines: readonly string[]): string[] {
-  if (lines.length === 0) return [];
+  if (lines.length === 0) {
+    return [];
+  }
   const more = lines.length > SHOWN ? ['', `And ${lines.length - SHOWN} more.`] : [];
   return ['', `## ${heading}`, '', ...lines.slice(0, SHOWN).map((line) => `- ${line}`), ...more];
 }
 
 /** The report in Markdown: when, which commit, the result and the counts, then each failed test and each file that could not run. */
-export function writeReport(json: unknown, run: Run): string {
+export function writeReport<Json>(json: Json, run: Run): string {
   const files = resultsSchema.parse(json).testResults;
   const tests = files.flatMap((file) => file.assertionResults);
   const count = (status: string): number => tests.filter((test) => test.status === status).length;
@@ -43,8 +47,14 @@ export function writeReport(json: unknown, run: Run): string {
     `# Screen reader run, ${when}`,
     `Commit ${run.commit}, ${Math.round(run.seconds)} seconds.`,
     `${result}: ${passed} of ${tests.length} tests passed, ${failed} failed, ${tests.length - passed - failed} skipped.`,
-    ...section('Failed tests', tests.filter((test) => test.status === 'failed').map((test) => `${test.fullName}: ${firstLine(test.failureMessages?.[0] ?? '')}`)),
-    ...section('Files that could not run', broken.map((file) => `${fileName(file.name)}: ${firstLine(file.message)}`)),
+    ...section(
+      'Failed tests',
+      tests.filter((test) => test.status === 'failed').map((test) => `${test.fullName}: ${firstLine(test.failureMessages?.[0] ?? '')}`),
+    ),
+    ...section(
+      'Files that could not run',
+      broken.map((file) => `${fileName(file.name)}: ${firstLine(file.message)}`),
+    ),
     '',
   ].join('\n');
 }

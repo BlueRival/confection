@@ -8,12 +8,43 @@ const contact = { text: 'Write to', mailbox: 'help@example.com', phone: '555 010
 
 // The data of one message that holds every name of every layout.
 const message = {
-  subject: 'Planned work', preheader: 'Tonight', account: 'Main account', tone: 'warning', status: 'In progress', timestamp: '9:00', title: 'Planned work tonight',
-  impact: 'Reports are late.', response: 'We move the store.', steps: ['Save your work', 'Sign out'], lead: 'A short note', eyebrow: 'News', detail: ['One', 'Two'], paragraphs: ['One', 'Two'],
-  list: ['First'], facts: [{ label: 'Start', value: '22:00' }], button: link, callout: { tone: 'info', title: 'Note', text: 'Read this', link }, needsAction: { tone: 'info', title: 'Act', text: 'Now' },
-  masthead: 'Weekly', issue: '12', summary: 'What changed', figures: [{ label: 'Orders', value: '40' }], items: [{ category: 'Store', url: link.url, title: 'Moved', summary: 'It moved', date: 'May 1' }],
-  contact, signoff: { team: 'The team', contact: 'Write to', mailbox: 'help@example.com' },
-  footer: { reason: 'You have an account.', reasonLink: link, account: 'Example', address: '1 Main Street', links: [{ label: 'Terms', url: link.url }, { label: 'Help', url: '/help' }], legal: 'All rights reserved.' },
+  subject: 'Planned work',
+  preheader: 'Tonight',
+  account: 'Main account',
+  tone: 'warning',
+  status: 'In progress',
+  timestamp: '9:00',
+  title: 'Planned work tonight',
+  impact: 'Reports are late.',
+  response: 'We move the store.',
+  steps: ['Save your work', 'Sign out'],
+  lead: 'A short note',
+  eyebrow: 'News',
+  detail: ['One', 'Two'],
+  paragraphs: ['One', 'Two'],
+  list: ['First'],
+  facts: [{ label: 'Start', value: '22:00' }],
+  button: link,
+  callout: { tone: 'info', title: 'Note', text: 'Read this', link },
+  needsAction: { tone: 'info', title: 'Act', text: 'Now' },
+  masthead: 'Weekly',
+  issue: '12',
+  summary: 'What changed',
+  figures: [{ label: 'Orders', value: '40' }],
+  items: [{ category: 'Store', url: link.url, title: 'Moved', summary: 'It moved', date: 'May 1' }],
+  contact,
+  signoff: { team: 'The team', contact: 'Write to', mailbox: 'help@example.com' },
+  footer: {
+    reason: 'You have an account.',
+    reasonLink: link,
+    account: 'Example',
+    address: '1 Main Street',
+    links: [
+      { label: 'Terms', url: link.url },
+      { label: 'Help', url: '/help' },
+    ],
+    legal: 'All rights reserved.',
+  },
   unsubscribe: { text: 'Too many?', url: link.url, label: 'Stop', preferencesUrl: '/choose', preferencesLabel: 'Choose' },
 };
 
@@ -55,6 +86,12 @@ describe('the emails', () => {
     expect(problems).toEqual([expect.stringMatching(/^\d+ bytes of HTML is over the 102 KB limit$/), 'the HTML has a non-ASCII character']);
     expect(() => renderEmail('alert-email', { ...message, title: undefined })).toThrow('Template value is missing: title');
     expect(() => renderEmail('alert-email', { ...message, tone: 'loud' })).toThrow('Unknown token: color-status-loud-background');
+  });
+
+  it('refuse a message whose raw value leaves a token reference that has no value', () => {
+    expect(() => renderEmail('alert-email', { ...message, preheaderPad: 'var(--x, 1px)' })).toThrow(
+      'alert-email: 1 var( reference(s) remain, first: var(--x, 1px)',
+    );
   });
 });
 

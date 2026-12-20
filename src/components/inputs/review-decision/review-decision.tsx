@@ -48,10 +48,17 @@ const RESULTS: Record<string, ResultLook> = {
 @Component({
   tag: 'cf-review-decision',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/slotted-container.css', '../../../shared/visually-hidden-text.css',
-    '../../layout-primitives/stack/stack.css', '../../layout-primitives/cluster/cluster.css',
-    '../../text-styles/section-heading/section-heading.css', '../../status/status-pill/status-pill.css',
-    '../../actions/link/link.css', '../../media/icon/icon.css', 'review-decision.css', 'review-decision.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/slotted-container.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../layout-primitives/stack/stack.css',
+    '../../layout-primitives/cluster/cluster.css',
+    '../../text-styles/section-heading/section-heading.css',
+    '../../status/status-pill/status-pill.css',
+    '../../actions/link/link.css',
+    '../../media/icon/icon.css',
+    'review-decision.css',
+    'review-decision.host.css',
   ],
   shadow: true,
 })
@@ -95,7 +102,9 @@ export class CfReviewDecision {
   componentDidRender(): void {
     const wanted = this.focusWanted;
     this.focusWanted = false;
-    if (wanted && this.result) this.host.shadowRoot?.querySelector<HTMLElement>('[part="result-title"]')?.focus();
+    if (wanted && this.result) {
+      this.host.shadowRoot?.querySelector<HTMLElement>('[part="result-title"]')?.focus();
+    }
   }
 
   private renderCheck(check: ReviewCheck) {
@@ -103,8 +112,18 @@ export class CfReviewDecision {
     return (
       <li part="check" class="cf-review-decision__check">
         <span class="cf-review-decision__check-name">{check.name}</span>
-        <p class="cf-review-decision__check-detail">{check.detail}{check.link ? ' ' : null}{check.link ? <a class="cf-link" href={check.href ?? '#'}>{check.link}</a> : null}</p>
-        <span class="cf-review-decision__check-result"><span class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>{stateWord(this.host, check.result)}</span></span>
+        <p class="cf-review-decision__check-detail">
+          {check.detail}
+          {check.link ? ' ' : null}
+          {check.link ? (
+            <a class="cf-link" href={check.href ?? '#'}>
+              {check.link}
+            </a>
+          ) : null}
+        </p>
+        <span class="cf-review-decision__check-result">
+          <span class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>{stateWord(this.host, check.result)}</span>
+        </span>
       </li>
     );
   }
@@ -118,9 +137,19 @@ export class CfReviewDecision {
           <Icon name={iconName} class="cf-icon" />
           <span class={`cf-status-pill cf-status-pill--${tone}`}>{stateWord(this.host, word)}</span>
         </div>
-        <Heading part="result-title" class="cf-review-decision__result-title" id="result-title" tabIndex={-1}>{this.resultHeading}</Heading>
-        {this.resultText ? <p part="result-text" class="cf-review-decision__result-text">{this.resultText}</p> : null}
-        {this.slots.has('result-actions') ? <div part="result-actions"><slot name="result-actions"></slot></div> : null}
+        <Heading part="result-title" class="cf-review-decision__result-title" id="result-title" tabIndex={-1}>
+          {this.resultHeading}
+        </Heading>
+        {this.resultText ? (
+          <p part="result-text" class="cf-review-decision__result-text">
+            {this.resultText}
+          </p>
+        ) : null}
+        {this.slots.has('result-actions') ? (
+          <div part="result-actions">
+            <slot name="result-actions"></slot>
+          </div>
+        ) : null}
       </section>
     );
   }
@@ -131,14 +160,20 @@ export class CfReviewDecision {
       <div part="main" class="cf-review-decision__main">
         {this.slots.has('summary') ? (
           <div part="summary" class="cf-stack cf-slotted-container">
-            <Heading part="summary-heading" class="cf-section-heading">{this.summaryHeading ?? textOf(this.host, 'summary')}</Heading>
+            <Heading part="summary-heading" class="cf-section-heading">
+              {this.summaryHeading ?? textOf(this.host, 'summary')}
+            </Heading>
             <slot name="summary"></slot>
           </div>
         ) : null}
         {checks.length ? (
           <div part="evidence" class="cf-stack">
-            <Heading part="evidence-heading" class="cf-section-heading">{this.evidenceHeading ?? textOf(this.host, 'evidence')}</Heading>
-            <ul part="evidence-list" class="cf-review-decision__evidence">{checks.map((check) => this.renderCheck(check))}</ul>
+            <Heading part="evidence-heading" class="cf-section-heading">
+              {this.evidenceHeading ?? textOf(this.host, 'evidence')}
+            </Heading>
+            <ul part="evidence-list" class="cf-review-decision__evidence">
+              {checks.map((check) => this.renderCheck(check))}
+            </ul>
           </div>
         ) : null}
       </div>
@@ -146,10 +181,14 @@ export class CfReviewDecision {
   }
 
   private renderDecision(Heading: HeadingTag) {
-    if (this.result) return this.renderResult(Heading);
+    if (this.result) {
+      return this.renderResult(Heading);
+    }
     return this.slots.has('decision') ? (
       <div part="decision" class="cf-review-decision__decision">
-        <Heading part="decision-heading" class="cf-section-heading">{this.decisionHeading ?? textOf(this.host, 'decision')}</Heading>
+        <Heading part="decision-heading" class="cf-section-heading">
+          {this.decisionHeading ?? textOf(this.host, 'decision')}
+        </Heading>
         <slot name="decision"></slot>
       </div>
     ) : null;

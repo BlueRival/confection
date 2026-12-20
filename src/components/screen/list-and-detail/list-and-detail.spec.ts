@@ -1,18 +1,27 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './list-and-detail-item.tsx';
 import './list-and-detail.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './list-and-detail.samples.ts';
 
-interface LayoutHost extends HTMLElement { selected: string; view: string }
+interface LayoutHost extends HTMLElement {
+  selected: string;
+  view: string;
+}
 
-const ITEMS = '<cf-list-and-detail-item value="a" heading="Alpha" meta="First"></cf-list-and-detail-item><cf-list-and-detail-item value="b" heading="Beta"></cf-list-and-detail-item><cf-list-and-detail-item value="c" heading="Gamma"></cf-list-and-detail-item>';
+const ITEMS =
+  '<cf-list-and-detail-item value="a" heading="Alpha" meta="First"></cf-list-and-detail-item><cf-list-and-detail-item value="b" heading="Beta"></cf-list-and-detail-item><cf-list-and-detail-item value="c" heading="Gamma"></cf-list-and-detail-item>';
 
 // The layout of three records, its listbox, and the options.
-async function records(settings: Record<string, unknown> = {}, html = ITEMS): Promise<{ host: LayoutHost; list: HTMLElement; options: () => HTMLElement[] }> {
+async function records(
+  settings: Record<string, SettingValue> = {},
+  html = ITEMS,
+): Promise<{ host: LayoutHost; list: HTMLElement; options: () => HTMLElement[] }> {
   const host = await mountElement<LayoutHost>('cf-list-and-detail', { heading: 'Records', selected: 'a', ...settings }, html);
   return { host, list: inside(host, '[role="listbox"]'), options: () => allInside(host, '[role="option"]') };
 }
@@ -56,18 +65,18 @@ describe('list and detail behavior', () => {
   it('chooses the record that is clicked, opens its detail view once, and keeps the choice when it is clicked again', async () => {
     const { host, options } = await records();
     const [picks, views] = [heard(host, 'cf-select'), heard(host, 'cf-view-change')];
-    await click(options()[1]!);
+    await click(present(options()[1]));
     expect([host.selected, host.view, picks, views]).toEqual(['b', 'detail', [{ value: 'b' }], [{ view: 'detail' }]]);
-    await click(options()[1]!);
+    await click(present(options()[1]));
     expect([picks.length, views.length]).toEqual([1, 1]);
   });
 
   it('moves the focus to the title of the detail only when the detail replaces the list', async () => {
     const { host, options } = await records();
-    await click(options()[1]!);
+    await click(present(options()[1]));
     expect(host.shadowRoot?.activeElement).not.toBe(inside(host, '#detail-title'));
     inside(host, '.cf-list-and-detail__list-pane').style.display = 'none';
-    await click(options()[2]!);
+    await click(present(options()[2]));
     expect(host.shadowRoot?.activeElement).toBe(inside(host, '#detail-title'));
   });
 
@@ -89,7 +98,7 @@ describe('list and detail behavior', () => {
     await press(inside(host, 'section'), 'Escape');
     expect([host.view, views]).toEqual(['list', [{ view: 'list' }]]);
     expect(host.shadowRoot?.activeElement).toBe(options()[0]);
-    await click(options()[0]!);
+    await click(present(options()[0]));
     await click(inside(host, '[part="back"]'));
     expect([host.view, views.length, host.shadowRoot?.activeElement === options()[0]]).toEqual(['list', 3, true]);
   });
@@ -113,7 +122,10 @@ describe('list and detail behavior', () => {
     expect(textsOf(host, '[part="empty"]')).toEqual(['Pick one.']);
     expect(host.shadowRoot?.querySelector('[part="back"]')).toBeNull();
     const none = await records({ selected: '' }, '');
-    expect([allInside(none.host, '[role="option"]').length, textsOf(none.host, '[part="empty"]')]).toEqual([0, ['Select an item to see its details.']]);
+    expect([allInside(none.host, '[role="option"]').length, textsOf(none.host, '[part="empty"]')]).toEqual([
+      0,
+      ['Select an item to see its details.'],
+    ]);
     await press(none.list, 'ArrowDown');
     expect(none.host.selected).toBe('');
   });

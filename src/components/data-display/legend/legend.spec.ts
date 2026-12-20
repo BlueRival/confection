@@ -11,4 +11,6 @@ describe('legend', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, { classes: ['cf-legend__swatch--5', 'cf-legend__swatch--6', 'cf-legend__swatch--7', 'cf-legend__swatch--8'] });
+checkContract(import.meta.dirname, samples, {
+  classes: ['cf-legend__swatch--5', 'cf-legend__swatch--6', 'cf-legend__swatch--7', 'cf-legend__swatch--8'],
+});

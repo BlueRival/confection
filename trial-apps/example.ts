@@ -13,7 +13,19 @@ const FILES: Readonly<Record<Exclude<Application, 'html'>, readonly string[]>> =
 };
 
 const stylesSchema = z.object({ styles: z.array(z.string().min(1)).min(1) }).strict();
-const workspaceSchema = z.object({ projects: z.object({ trial: z.object({ architect: z.object({ build: z.object({ configurations: z.object({ example: z.object({}).loose() }).loose() }).loose() }).loose() }).loose() }).loose() }).loose();
+const workspaceSchema = z
+  .object({
+    projects: z
+      .object({
+        trial: z
+          .object({
+            architect: z.object({ build: z.object({ configurations: z.object({ example: z.object({}).loose() }).loose() }).loose() }).loose(),
+          })
+          .loose(),
+      })
+      .loose(),
+  })
+  .loose();
 
 /** The plain HTML example, which is the inside of a page, as a whole document. */
 export function examplePage(example: string): string {
@@ -34,7 +46,9 @@ export function placeExample(name: Application, folder: string): void {
     return;
   }
   fs.mkdirSync(path.join(folder, 'example'), { recursive: true });
-  for (const file of FILES[name]) fs.copyFileSync(path.join(PAGE, file), path.join(folder, 'example', path.basename(file)));
+  for (const file of FILES[name]) {
+    fs.copyFileSync(path.join(PAGE, file), path.join(folder, 'example', path.basename(file)));
+  }
   if (name === 'angular') {
     const file = path.join(folder, 'angular.json');
     const workspace = workspaceSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')));

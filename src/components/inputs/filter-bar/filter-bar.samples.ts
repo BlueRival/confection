@@ -1,9 +1,25 @@
 import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 
-const TEAMS: SampleValue = [{ value: 'records', label: 'Records team' }, { value: 'billing', label: 'Billing team' }, { value: 'platform', label: 'Platform team' }, { value: 'support', label: 'Support team' }];
-const ENVIRONMENTS: SampleValue = [{ value: '', label: 'All environments' }, { value: 'Production', label: 'Production' }, { value: 'Test', label: 'Test' }, { value: 'Development', label: 'Development' }];
-const STATUSES: SampleValue = [{ value: '', label: 'All statuses' }, { value: 'paid', label: 'Paid' }, { value: 'due', label: 'Due' }, { value: 'late', label: 'Late' }];
-const search = (label: string, value = ''): string => `<cf-text-input slot="search" name="q" type="search" label="${label}"${value ? ` value="${value}"` : ''}></cf-text-input>`;
+const TEAMS: SampleValue = [
+  { value: 'records', label: 'Records team' },
+  { value: 'billing', label: 'Billing team' },
+  { value: 'platform', label: 'Platform team' },
+  { value: 'support', label: 'Support team' },
+];
+const ENVIRONMENTS: SampleValue = [
+  { value: '', label: 'All environments' },
+  { value: 'Production', label: 'Production' },
+  { value: 'Test', label: 'Test' },
+  { value: 'Development', label: 'Development' },
+];
+const STATUSES: SampleValue = [
+  { value: '', label: 'All statuses' },
+  { value: 'paid', label: 'Paid' },
+  { value: 'due', label: 'Due' },
+  { value: 'late', label: 'Late' },
+];
+const search = (label: string, value = ''): string =>
+  `<cf-text-input slot="search" name="q" type="search" label="${label}"${value ? ` value="${value}"` : ''}></cf-text-input>`;
 const TEAM = '<cf-multiselect data-inner="team" name="team" label="Team" noun="teams" placeholder="All teams"></cf-multiselect>';
 const ENVIRONMENT = '<cf-select data-inner="environment" name="environment" label="Environment"></cf-select>';
 const STATUS = '<cf-select data-inner="status" name="status" label="Status"></cf-select>';

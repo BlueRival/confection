@@ -7,7 +7,10 @@ import { z } from 'zod';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (...parts: string[]): string => fs.readFileSync(path.join(ROOT, ...parts), 'utf8');
-const oldest = z.object({ engines: z.object({ node: z.string().regex(/^>=\d+\.\d+\.\d+$/) }) }).parse(JSON.parse(read('package.json'))).engines.node.slice(2);
+const oldest = z
+  .object({ engines: z.object({ node: z.string().regex(/^>=\d+\.\d+\.\d+$/) }) })
+  .parse(JSON.parse(read('package.json')))
+  .engines.node.slice(2);
 const [, listed = ''] = /^\s+node: \[([^\]]*)\]$/m.exec(read('.github', 'workflows', 'tests.yml')) ?? [];
 const releases = listed.split(',').map((entry) => entry.trim().replaceAll("'", ''));
 

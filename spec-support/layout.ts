@@ -11,8 +11,11 @@ function define(target: object, name: string, descriptor: PropertyDescriptor): R
   const before = Object.getOwnPropertyDescriptor(target, name);
   Object.defineProperty(target, name, { ...descriptor, configurable: true });
   return () => {
-    if (before) Object.defineProperty(target, name, before);
-    else Reflect.deleteProperty(target, name);
+    if (before) {
+      Object.defineProperty(target, name, before);
+    } else {
+      Reflect.deleteProperty(target, name);
+    }
   };
 }
 
@@ -25,15 +28,27 @@ export function layOut(top: number, surfaceClass: string): Restore {
   const restores = [
     define(window, 'innerHeight', { value: WINDOW.height }),
     define(window, 'innerWidth', { value: WINDOW.width }),
-    define(proto, 'offsetParent', { get(this: HTMLElement) { return this.parentElement; } }),
-    define(proto, 'offsetHeight', { get(this: HTMLElement) { return this.classList.contains(surfaceClass) ? SURFACE_HEIGHT : ANCHOR_HEIGHT; } }),
+    define(proto, 'offsetParent', {
+      get(this: HTMLElement) {
+        return this.parentElement;
+      },
+    }),
+    define(proto, 'offsetHeight', {
+      get(this: HTMLElement) {
+        return this.classList.contains(surfaceClass) ? SURFACE_HEIGHT : ANCHOR_HEIGHT;
+      },
+    }),
     define(proto, 'getBoundingClientRect', { value: () => new DOMRect(16, top, 200, ANCHOR_HEIGHT) }),
   ];
   return () => restores.forEach((restore) => restore());
 }
 
 /** Whether an open menu, mounted with its trigger at the given distance from the top of the window, takes the class that opens it above its trigger. */
-export async function opensAbove(mountOpen: () => Promise<HTMLElement>, top: number, classes: { readonly surface: string; readonly above: string }): Promise<boolean> {
+export async function opensAbove(
+  mountOpen: () => Promise<HTMLElement>,
+  top: number,
+  classes: { readonly surface: string; readonly above: string },
+): Promise<boolean> {
   const restore = layOut(top, classes.surface);
   try {
     const host = await mountOpen();
@@ -58,11 +73,31 @@ export function placeBoxes(places: Record<string, Place>, windowWidth = WINDOW.w
     define(window, 'innerHeight', { value: WINDOW.height }),
     define(window, 'innerWidth', { value: windowWidth }),
     define(document.documentElement, 'clientWidth', { value: windowWidth }),
-    define(proto, 'offsetParent', { get(this: HTMLElement) { return this.parentElement; } }),
-    define(proto, 'offsetTop', { get(this: HTMLElement) { return placeOf(this)[1] - (this.parentElement ? placeOf(this.parentElement)[1] : 0); } }),
-    define(proto, 'offsetWidth', { get(this: HTMLElement) { return placeOf(this)[2]; } }),
-    define(proto, 'offsetHeight', { get(this: HTMLElement) { return placeOf(this)[3]; } }),
-    define(Element.prototype, 'getBoundingClientRect', { value(this: Element) { return new DOMRect(...placeOf(this)); } }),
+    define(proto, 'offsetParent', {
+      get(this: HTMLElement) {
+        return this.parentElement;
+      },
+    }),
+    define(proto, 'offsetTop', {
+      get(this: HTMLElement) {
+        return placeOf(this)[1] - (this.parentElement ? placeOf(this.parentElement)[1] : 0);
+      },
+    }),
+    define(proto, 'offsetWidth', {
+      get(this: HTMLElement) {
+        return placeOf(this)[2];
+      },
+    }),
+    define(proto, 'offsetHeight', {
+      get(this: HTMLElement) {
+        return placeOf(this)[3];
+      },
+    }),
+    define(Element.prototype, 'getBoundingClientRect', {
+      value(this: Element) {
+        return new DOMRect(...placeOf(this));
+      },
+    }),
   ];
   return { places, restore: () => restores.forEach((restore) => restore()) };
 }

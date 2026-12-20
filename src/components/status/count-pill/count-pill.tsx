@@ -29,7 +29,10 @@ export class CfCountPill {
     const tone = TONES.includes(this.tone) ? this.tone : 'neutral';
     const classes = { 'cf-count-pill': true, [`cf-count-pill--${tone}`]: tone !== 'neutral' };
     return (
-      <span part="base" class={classes}>{this.count}{this.counts ? <span part="hidden-text" class="cf-visually-hidden-text">{` ${this.counts}`}</span> : null}</span>
+      <span part="base" class={classes}>
+        {this.count}
+        {this.counts ? <span part="hidden-text" class="cf-visually-hidden-text">{` ${this.counts}`}</span> : null}
+      </span>
     );
   }
 }

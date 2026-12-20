@@ -13,6 +13,9 @@ export const INFO_SCALE_ITEM = 'heatmap';
 /** The nine rules, in the elements layer. */
 export function infoScaleSheet(values: LibraryValues, prefix: string): string {
   const name = values.scales.info;
-  const rules = Array.from({ length: STEPS }, (_, index) => `  .${prefix}-heatmap__cell--${name}-${index + 1} { fill: var(--${prefix}-color-dataviz-sequential-${name}-${index + 1}); }`);
+  const rules = Array.from(
+    { length: STEPS },
+    (_, index) => `  .${prefix}-heatmap__cell--${name}-${index + 1} { fill: var(--${prefix}-color-dataviz-sequential-${name}-${index + 1}); }`,
+  );
   return [`@layer ${prefix}.elements {`, ...rules, '}', ''].join('\n');
 }

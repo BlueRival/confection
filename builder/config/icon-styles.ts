@@ -41,14 +41,18 @@ const iconSetsSchema = z
     /** The set that each type category gets when the config names none, so the icons match the typeface of the text. */
     setOfCategory: z.record(categorySchema, text),
     /** What each token of the group `icon` is for. */
-    tokenDescriptions: z.strictObject({ 'stroke-width': text, 'line-cap': text, 'line-join': text, 'corner-radius': text, 'dot-cap': text }).readonly(),
+    tokenDescriptions: z
+      .strictObject({ 'stroke-width': text, 'line-cap': text, 'line-join': text, 'corner-radius': text, 'dot-cap': text })
+      .readonly(),
     /** The ends and joins as a reader of a page says them. */
     words: z.strictObject({ lineCap: z.record(lineCapSchema, text), lineJoin: z.record(lineJoinSchema, text) }).readonly(),
   })
   .superRefine((file, context) => {
     const names = Object.keys(file.sets);
     for (const [category, name] of Object.entries(file.setOfCategory)) {
-      if (!names.includes(name)) context.addIssue({ code: 'custom', message: `${category} gets "${name}", which is not one of the sets: ${names.join(', ')}` });
+      if (!names.includes(name)) {
+        context.addIssue({ code: 'custom', message: `${category} gets "${name}", which is not one of the sets: ${names.join(', ')}` });
+      }
     }
   }, whenValid);
 
@@ -75,7 +79,9 @@ export const iconSetOf = (category: Category, sets: IconSets): IconSetName => se
 /** The style of a set, in the icon sets given. A name that is not one of the sets is a builder error. */
 export function iconStyleOf(name: IconSetName, sets: IconSets): IconStyle {
   const style = sets.sets[name];
-  if (style === undefined) throw new BuilderError(`${name} is not one of the icon sets: ${sets.names.join(', ')}`);
+  if (style === undefined) {
+    throw new BuilderError(`${name} is not one of the icon sets: ${sets.names.join(', ')}`);
+  }
   return style;
 }
 

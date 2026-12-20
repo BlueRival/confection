@@ -12,8 +12,29 @@ const floors = JSON.parse(fs.readFileSync('metrics.json', 'utf8')).coverage.buil
 // removal then fails here too, not only on Linux.
 export default defineConfig({
   test: {
-    include: ['builder/**/*.test.ts', 'release-tests/**/*.test.mts'],
+    include: ['builder/**/*.test.ts', 'release-tests/**/*.test.mts', 'lint/**/*.test.mts'],
     env: { TMPDIR: '/tmp' },
-    coverage: { provider: 'v8', include: ['builder/**/*.ts', '.github/scripts/*.mts'], exclude: ['builder/**/*.test.ts', 'builder/**/*.spec.ts', 'builder/compiled/**', 'builder/font-match/measure-fonts.ts', 'builder/docs-site/browser/**', '.github/scripts/change-scope.mts', '.github/scripts/publish-tag.mts', '.github/scripts/release-order.mts', '.github/scripts/rerun.mts', '.github/scripts/queue-head.mts', '.github/scripts/release-source.mts', '.github/scripts/test-time.mts', '.github/scripts/release-time.mts'], reporter: ['text-summary', 'json-summary'], thresholds: floors },
+    coverage: {
+      provider: 'v8',
+      include: ['builder/**/*.ts', '.github/scripts/*.mts', 'lint/*.mts'],
+      exclude: [
+        'builder/**/*.test.ts',
+        'lint/**/*.test.mts',
+        'builder/**/*.spec.ts',
+        'builder/compiled/**',
+        'builder/font-match/measure-fonts.ts',
+        'builder/docs-site/browser/**',
+        '.github/scripts/change-scope.mts',
+        '.github/scripts/publish-tag.mts',
+        '.github/scripts/release-order.mts',
+        '.github/scripts/rerun.mts',
+        '.github/scripts/queue-head.mts',
+        '.github/scripts/release-source.mts',
+        '.github/scripts/test-time.mts',
+        '.github/scripts/release-time.mts',
+      ],
+      reporter: ['text-summary', 'json-summary'],
+      thresholds: floors,
+    },
   },
 });

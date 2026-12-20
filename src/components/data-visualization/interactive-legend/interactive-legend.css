@@ -63,9 +63,17 @@
     forced-color-adjust: none;
   }
 
-  .cf-interactive-legend__swatch--dot { border-radius: var(--cf-radius-pill); }
-  .cf-interactive-legend__swatch--triangle { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-  .cf-interactive-legend__swatch--diamond { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .cf-interactive-legend__swatch--dot {
+    border-radius: var(--cf-radius-pill);
+  }
+  .cf-interactive-legend__swatch--triangle {
+    border-radius: 0;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  .cf-interactive-legend__swatch--diamond {
+    border-radius: 0;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
 
   .cf-interactive-legend__swatch--line {
     inline-size: 1.75em;
@@ -79,15 +87,33 @@
     opacity: 0.3;
   }
 
-  .cf-interactive-legend__swatch--1 { color: var(--cf-color-dataviz-categorical-1); }
-  .cf-interactive-legend__swatch--2 { color: var(--cf-color-dataviz-categorical-2); }
-  .cf-interactive-legend__swatch--3 { color: var(--cf-color-dataviz-categorical-3); }
-  .cf-interactive-legend__swatch--4 { color: var(--cf-color-dataviz-categorical-4); }
-  .cf-interactive-legend__swatch--5 { color: var(--cf-color-dataviz-categorical-5); }
-  .cf-interactive-legend__swatch--6 { color: var(--cf-color-dataviz-categorical-6); }
-  .cf-interactive-legend__swatch--7 { color: var(--cf-color-dataviz-categorical-7); }
-  .cf-interactive-legend__swatch--8 { color: var(--cf-color-dataviz-categorical-8); }
-  .cf-interactive-legend__swatch--neutral { color: var(--cf-color-dataviz-status-neutral); }
+  .cf-interactive-legend__swatch--1 {
+    color: var(--cf-color-dataviz-categorical-1);
+  }
+  .cf-interactive-legend__swatch--2 {
+    color: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-interactive-legend__swatch--3 {
+    color: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-interactive-legend__swatch--4 {
+    color: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-interactive-legend__swatch--5 {
+    color: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-interactive-legend__swatch--6 {
+    color: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-interactive-legend__swatch--7 {
+    color: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-interactive-legend__swatch--8 {
+    color: var(--cf-color-dataviz-categorical-8);
+  }
+  .cf-interactive-legend__swatch--neutral {
+    color: var(--cf-color-dataviz-status-neutral);
+  }
 
   .cf-interactive-legend__label {
     min-width: 0;

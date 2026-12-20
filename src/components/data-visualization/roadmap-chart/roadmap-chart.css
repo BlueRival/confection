@@ -37,8 +37,12 @@
     pointer-events: none;
   }
 
-  .cf-roadmap-chart__ring--planned { stroke: var(--cf-color-text-primary); }
-  .cf-roadmap-chart__ring--in-progress { stroke: var(--cf-color-dataviz-categorical-1); }
+  .cf-roadmap-chart__ring--planned {
+    stroke: var(--cf-color-text-primary);
+  }
+  .cf-roadmap-chart__ring--in-progress {
+    stroke: var(--cf-color-dataviz-categorical-1);
+  }
   .cf-roadmap-chart__ring--done {
     fill: var(--cf-color-dataviz-ink-on-strong);
     stroke: none;

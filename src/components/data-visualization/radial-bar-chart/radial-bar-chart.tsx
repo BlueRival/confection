@@ -24,10 +24,17 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-radial-bar-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css', '../../../shared/chart-circle.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../chart-axis/chart-axis.css',
+    '../../../shared/chart-circle.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'radial-bar-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'radial-bar-chart.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'radial-bar-chart.host.css',
   ],
   shadow: true,
 })
@@ -45,13 +52,24 @@ export class CfRadialBarChart extends CfChart {
 
   protected override kind: TextKey = 'radialBarChart';
 
-  override get height(): number { return CIRCLE_HEIGHTS[this.size] ?? CIRCLE_HEIGHTS.md; }
-  private get categories(): RadialBarPoint[] {
-    return (this.data ?? []).map(({ label, value }) => ({ label: label ?? '', value: typeof value === 'number' && Number.isFinite(value) ? value : null }));
+  override get height(): number {
+    return CIRCLE_HEIGHTS[this.size] ?? CIRCLE_HEIGHTS.md;
   }
-  protected override get points(): ChartPoint[] { return this.categories.map(({ label, value }) => ({ label, value })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'category'), this.valueLabel ?? textOf(this.host, 'value')]; }
-  protected override get tableRows(): string[][] { return this.categories.map(({ label, value }) => [label, formatValue(value, this.fmt)]); }
+  private get categories(): RadialBarPoint[] {
+    return (this.data ?? []).map(({ label, value }) => ({
+      label: label ?? '',
+      value: typeof value === 'number' && Number.isFinite(value) ? value : null,
+    }));
+  }
+  protected override get points(): ChartPoint[] {
+    return this.categories.map(({ label, value }) => ({ label, value }));
+  }
+  protected override get tableColumns(): string[] {
+    return [this.categoryLabel ?? textOf(this.host, 'category'), this.valueLabel ?? textOf(this.host, 'value')];
+  }
+  protected override get tableRows(): string[][] {
+    return this.categories.map(({ label, value }) => [label, formatValue(value, this.fmt)]);
+  }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const point = this.categories[i];
@@ -61,19 +79,31 @@ export class CfRadialBarChart extends CfChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const point = this.activeChanged() ? this.categories[this.active] : undefined;
-    if (point) this.cfPointFocus.emit({ index: this.active, label: point.label, value: point.value });
+    if (point) {
+      this.cfPointFocus.emit({ index: this.active, label: point.label, value: point.value });
+    }
   }
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const points = this.categories;
-    if (!points.length) return null;
-    const circle = circleOf({ w, h: plotH, labels: points.map(({ label }) => label), values: points.map(({ value }) => Math.max(0, value ?? 0)), fmt: this.fmt });
+    if (!points.length) {
+      return null;
+    }
+    const circle = circleOf({
+      w,
+      h: plotH,
+      labels: points.map(({ label }) => label),
+      values: points.map(({ value }) => Math.max(0, value ?? 0)),
+      fmt: this.fmt,
+    });
     const active = points[this.active];
     if (active) {
       const [x, y] = circle.at(this.active, circle.radius(Math.max(0, active.value ?? 0)));
       this.anchor = { x, y };
     }
-    const pick = (event: PointerEvent): void => { this.active = spokeUnder(this.host, event, circle); };
+    const pick = (event: PointerEvent): void => {
+      this.active = spokeUnder(this.host, event, circle);
+    };
     return (
       <Fragment>
         {circleRings(circle)}
@@ -85,12 +115,18 @@ export class CfRadialBarChart extends CfChart {
   }
 
   private renderBar(circle: Circle, value: number | null, i: number): VNode | null {
-    if (!hasBar(value)) return null;
+    if (!hasBar(value)) {
+      return null;
+    }
     const { cx, cy, hole, labels, radius } = circle;
     const mark = barWidth(hole, labels.length);
     return (
-      <path class={`cf-radial-bar-chart__bar cf-radial-bar-chart__bar--s${this.color} ${i === this.active ? 'cf-radial-bar-chart__bar--active' : ''}`}
-        d={barPath(cx - mark / 2, cy - radius(value), mark, radius(value) - hole)} transform={turnOf(circle, i)} pointer-events="none"></path>
+      <path
+        class={`cf-radial-bar-chart__bar cf-radial-bar-chart__bar--s${this.color} ${i === this.active ? 'cf-radial-bar-chart__bar--active' : ''}`}
+        d={barPath(cx - mark / 2, cy - radius(value), mark, radius(value) - hole)}
+        transform={turnOf(circle, i)}
+        pointer-events="none"
+      ></path>
     );
   }
 }

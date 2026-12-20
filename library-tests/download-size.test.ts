@@ -21,16 +21,26 @@ describe('the download size, in KB compressed with gzip', () => {
   });
 });
 
+const gzKb = (text: string): number => zlib.gzipSync(text).length / 1024;
+
+// Text that gzip cannot shrink, so each file has a size in KB that is known before it is compressed.
+const noise = (kilobytes: number, seed: number): string =>
+  Array.from({ length: kilobytes * 1024 }, (_, i) => String.fromCharCode(97 + (((i * 7919 + seed * 104729) % 9973) % 26))).join('');
+
 describe('measuring a download', () => {
   const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'download-size-')));
   afterAll(() => removeWhole(base));
-  // Text that gzip cannot shrink, so each file has a size in KB that is known before it is compressed.
-  const noise = (kilobytes: number, seed: number): string => Array.from({ length: kilobytes * 1024 }, (_, i) => String.fromCharCode(97 + ((i * 7919 + seed * 104729) % 9973) % 26)).join('');
-  const write = (files: Record<string, string>): void => Object.entries(files).forEach(([name, text]) => fs.writeFileSync(path.join(base, name), text));
-  const gzKb = (text: string): number => zlib.gzipSync(text).length / 1024;
+  const write = (files: Record<string, string>): void =>
+    Object.entries(files).forEach(([name, text]) => fs.writeFileSync(path.join(base, name), text));
   const a = noise(3, 1);
   const b = noise(2, 2);
-  write({ 'cf-one.js': `import{x}from"./p-a.js";import{y}from"./p-b.js";`, 'cf-two.js': 'import{x}from"./p-a.js";', 'p-a.js': `import{y}from"./p-b.js";${a}`, 'p-b.js': `import{x}from"./p-a.js";${b}`, 'index.js': '' });
+  write({
+    'cf-one.js': `import{x}from"./p-a.js";import{y}from"./p-b.js";`,
+    'cf-two.js': 'import{x}from"./p-a.js";',
+    'p-a.js': `import{y}from"./p-b.js";${a}`,
+    'p-b.js': `import{x}from"./p-a.js";${b}`,
+    'index.js': '',
+  });
 
   it('counts a file that two imports reach once, and follows imports that form a cycle', () => {
     const { components } = measureDownloads(base);

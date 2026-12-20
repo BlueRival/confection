@@ -31,7 +31,16 @@ export class CfDraftMarker {
     const variant = VARIANTS.includes(this.variant) ? this.variant : 'label';
     const classes = { 'cf-draft-marker': true, [`cf-draft-marker--${variant}`]: variant !== 'label' };
     return (
-      <p part="base" class={classes}><span part="label" class="cf-draft-marker__label">{this.label}</span>{this.detail ? <span part="detail" class="cf-draft-marker__detail">{this.detail}</span> : null}</p>
+      <p part="base" class={classes}>
+        <span part="label" class="cf-draft-marker__label">
+          {this.label}
+        </span>
+        {this.detail ? (
+          <span part="detail" class="cf-draft-marker__detail">
+            {this.detail}
+          </span>
+        ) : null}
+      </p>
     );
   }
 }

@@ -13,7 +13,9 @@ function unknownKeyMessage(path: readonly string[], valid: readonly string[], re
   const key = path.at(-1) ?? '';
   // A key is only a removed key when the map says so itself: `constructor` and `toString` are not.
   const reason = Object.hasOwn(removed, key) ? removed[key] : undefined;
-  if (reason !== undefined) return `the key "${key}" is not supported; ${reason}`;
+  if (reason !== undefined) {
+    return `the key "${key}" is not supported; ${reason}`;
+  }
   const parent = path.slice(0, -1).reduce(joinPath, '');
   const close = nearest(key, valid);
   return `unknown key "${key}". ${close ? `Nearest valid key: "${joinPath(parent, close)}".` : `Valid keys: ${valid.join(', ')}.`}`;
@@ -25,7 +27,9 @@ export function problemsOf(issues: readonly z.core.$ZodIssue[]): Problem[] {
     const path = issue.path.map(String);
     const joined = path.reduce(joinPath, '');
     const unknown = unknownKeyParams.safeParse('params' in issue ? issue.params : undefined);
-    if (unknown.success) return { path: joined, message: unknownKeyMessage(path, unknown.data.unknownKey.valid, unknown.data.unknownKey.removed) };
+    if (unknown.success) {
+      return { path: joined, message: unknownKeyMessage(path, unknown.data.unknownKey.valid, unknown.data.unknownKey.removed) };
+    }
     // A key of a map that has no value is a required key that is missing, and it is said at the map, which is where it belongs.
     if (issue.input === undefined && typeof issue.path.at(-1) === 'string') {
       const parent = path.slice(0, -1).reduce(joinPath, '');

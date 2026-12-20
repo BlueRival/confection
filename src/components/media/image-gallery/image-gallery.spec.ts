@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import '../../overlays/modal-dialog/modal-dialog.tsx';
 import './image-gallery.tsx';
 import { samples } from './image-gallery.samples.ts';
@@ -15,11 +17,18 @@ const PICTURES = [
   { src: '/c.jpg', alt: 'A market', caption: 'The market.' },
 ];
 
-interface GalleryHost extends HTMLElement { current: number; pictures: unknown }
-interface DialogHost extends HTMLElement { open: boolean; heading: string; close(reason?: string): Promise<void> }
+interface GalleryHost extends HTMLElement {
+  current: number;
+  pictures: SettingValue;
+}
+interface DialogHost extends HTMLElement {
+  open: boolean;
+  heading: string;
+  close(reason?: string): Promise<void>;
+}
 
 // A gallery, and what a person sees of the dialog.
-async function gallery(settings: Record<string, unknown> = {}) {
+async function gallery(settings: Record<string, SettingValue> = {}) {
   const host = await mountElement<GalleryHost>('cf-image-gallery', { pictures: PICTURES, ...settings });
   const dialog = inside<DialogHost>(host, '[part="dialog"]');
   const large = (): string | null | undefined => host.shadowRoot?.querySelector('[part="picture"]')?.getAttribute('src');
@@ -31,14 +40,18 @@ describe('image-gallery', () => {
   it('names each button after its picture, and lists the smaller file when there is one', async () => {
     const { host } = await gallery();
     const images = allInside(host, '[part="button"] img');
-    expect(images.map((image) => [image.getAttribute('src'), image.getAttribute('alt')])).toEqual([['/a-small.jpg', 'A harbor'], ['/b.jpg', 'A bridge'], ['/c.jpg', 'A market']]);
+    expect(images.map((image) => [image.getAttribute('src'), image.getAttribute('alt')])).toEqual([
+      ['/a-small.jpg', 'A harbor'],
+      ['/b.jpg', 'A bridge'],
+      ['/c.jpg', 'A market'],
+    ]);
   });
 
   it('shows the picture that is pressed large, and gives its position', async () => {
     const { host, dialog, large } = await gallery();
     const changes = heard(host, 'cf-picture-change');
     expect(dialog.open).toBe(false);
-    await click(allInside(host, '[part="button"]')[2]!);
+    await click(present(allInside(host, '[part="button"]')[2]));
     expect([dialog.open, dialog.heading, large(), changes]).toEqual([true, 'Picture 3 of 3', '/c.jpg', [{ current: 3 }]]);
   });
 
@@ -47,11 +60,19 @@ describe('image-gallery', () => {
     const changes = heard(host, 'cf-picture-change');
     await click(button('next'));
     await click(button('next'));
-    expect([large(), button('next').getAttribute('aria-disabled'), button('previous').getAttribute('aria-disabled')]).toEqual(['/c.jpg', 'true', null]);
+    expect([large(), button('next').getAttribute('aria-disabled'), button('previous').getAttribute('aria-disabled')]).toEqual([
+      '/c.jpg',
+      'true',
+      null,
+    ]);
     await click(button('previous'));
     await click(button('previous'));
     await click(button('previous'));
-    expect([large(), button('previous').getAttribute('aria-disabled'), changes]).toEqual(['/a.jpg', 'true', [{ current: 3 }, { current: 2 }, { current: 1 }]]);
+    expect([large(), button('previous').getAttribute('aria-disabled'), changes]).toEqual([
+      '/a.jpg',
+      'true',
+      [{ current: 3 }, { current: 2 }, { current: 1 }],
+    ]);
   });
 
   it('moves with the arrow keys, Home and End', async () => {

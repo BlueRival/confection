@@ -15,17 +15,25 @@ const CODE_FILES = ['*.js', '*.cjs', '*.mjs', '*.jsx', '*.ts', '*.cts', '*.mts',
 const WRITTEN_BY_TOOLS = new Set(['src/components.d.ts']);
 
 /** The numbers of the lines of a text that switch a lint rule or the type check off. The first line is 1. */
-export const suppressionLines = (text: string): readonly number[] => text.split('\n').flatMap((line, index) => (SUPPRESSION.test(line) ? [index + 1] : []));
+export const suppressionLines = (text: string): readonly number[] =>
+  text.split('\n').flatMap((line, index) => (SUPPRESSION.test(line) ? [index + 1] : []));
 
 // The code files of the repository: those git has, and new ones that git does not ignore, less those deleted and not yet staged.
 function codeFiles(root: string): readonly string[] {
-  const listed = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z', '--', ...CODE_FILES], { cwd: root, encoding: 'utf8' });
+  const listed = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z', '--', ...CODE_FILES], {
+    cwd: root,
+    encoding: 'utf8',
+  });
   return listed.split('\0').filter((file) => file !== '' && !WRITTEN_BY_TOOLS.has(file) && fs.existsSync(path.join(root, file)));
 }
 
 if (import.meta.main) {
   const root = path.resolve(import.meta.dirname, '..');
-  const found = codeFiles(root).flatMap((file) => suppressionLines(fs.readFileSync(path.join(root, file), 'utf8')).map((line) => `${file}:${String(line)}`));
-  for (const place of found) console.error(`${place}: ${FOUND}`);
+  const found = codeFiles(root).flatMap((file) =>
+    suppressionLines(fs.readFileSync(path.join(root, file), 'utf8')).map((line) => `${file}:${String(line)}`),
+  );
+  for (const place of found) {
+    console.error(`${place}: ${FOUND}`);
+  }
   process.exitCode = found.length === 0 ? 0 : 1;
 }

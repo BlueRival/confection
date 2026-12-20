@@ -10,10 +10,14 @@ export abstract class CfTextControl extends CfFormControl {
   @Prop() floatingLabel = false;
 
   // Whether the box has room for a label. A field whose box is too narrow for one overrides this.
-  protected get hasRoomForLabel(): boolean { return true; }
+  protected get hasRoomForLabel(): boolean {
+    return true;
+  }
 
   // Whether nothing else is in the box, so the label can rest there. A field that shows more than its value overrides this.
-  protected get isEmpty(): boolean { return !this.value; }
+  protected get isEmpty(): boolean {
+    return !this.value;
+  }
 
   private get floats(): boolean {
     return this.floatingLabel && !this.hideLabel && Boolean(this.label) && this.hasRoomForLabel;
@@ -26,7 +30,9 @@ export abstract class CfTextControl extends CfFormControl {
 
   // The box, with the label inside it when the label floats.
   protected renderBox(box: VNode): VNode {
-    if (!this.floats) return box;
+    if (!this.floats) {
+      return box;
+    }
     return (
       <div class={{ 'cf-floating-label': true, 'cf-floating-label--resting': this.isEmpty }}>
         {this.renderLabel()}

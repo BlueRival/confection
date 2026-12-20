@@ -20,7 +20,13 @@ import type { ChangeDirection, ChangeSentiment } from '../../../shared/setting-t
  */
 @Component({
   tag: 'cf-stat-block',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'stat-block.css', '../drill-down/drill-down.css', 'stat-block.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'stat-block.css',
+    '../drill-down/drill-down.css',
+    'stat-block.host.css',
+  ],
   shadow: true,
 })
 export class CfStatBlock {

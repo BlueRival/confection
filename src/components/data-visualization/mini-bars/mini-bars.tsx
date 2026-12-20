@@ -22,8 +22,12 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-mini-bars',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'mini-bars.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'mini-bars.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'mini-bars.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'mini-bars.host.css',
   ],
   shadow: true,
 })
@@ -55,9 +59,10 @@ export class CfMiniBars extends CfSkeletonElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.resizeObserver = resizeObserver(([entry]) => {
-      if (!entry) return;
-      this.width = Math.floor(entry.contentRect.width);
-      this.height = Math.floor(entry.contentRect.height);
+      if (entry) {
+        this.width = Math.floor(entry.contentRect.width);
+        this.height = Math.floor(entry.contentRect.height);
+      }
     });
     this.resizeObserver.observe(this.host);
   }
@@ -72,7 +77,9 @@ export class CfMiniBars extends CfSkeletonElement {
     const bars = barsOf(this.data);
     const f = (v: number | null): string => formatValue(v, { format: this.format, unit: this.unit });
     const list = bars.map((b) => (b.label ? `${b.label} ${f(b.value)}` : f(b.value))).join(', ');
-    if (!bars.length) return this.label ? textOf(this.host, 'labelNoData', { label: this.label }) : textOf(this.host, 'noData');
+    if (!bars.length) {
+      return this.label ? textOf(this.host, 'labelNoData', { label: this.label }) : textOf(this.host, 'noData');
+    }
     return this.label ? `${this.label}: ${list}` : list;
   }
 
@@ -89,7 +96,12 @@ export class CfMiniBars extends CfSkeletonElement {
     const span = hi - lo || 1;
     const zero = (hi / span) * plotH;
     const layout: BarsLayout = {
-      w, plotH, zero, span, slot: Math.min(8, Math.max(1, this.color)), emphasizeLast: this.emphasizeLast,
+      w,
+      plotH,
+      zero,
+      span,
+      slot: Math.min(8, Math.max(1, this.color)),
+      emphasizeLast: this.emphasizeLast,
       mark: Math.max(1, Math.min(MAX_MARK, (w - (bars.length - 1) * GAP) / bars.length)),
       fmt: { format: this.format, unit: this.unit },
     };
@@ -102,7 +114,9 @@ export class CfMiniBars extends CfSkeletonElement {
   }
 
   renderLoaded(): VNode {
-    const nums = barsOf(this.data).map((b) => b.value).filter((v): v is number => typeof v === 'number');
+    const nums = barsOf(this.data)
+      .map((b) => b.value)
+      .filter((v): v is number => typeof v === 'number');
     if (!this.width || !this.height || !nums.length) {
       return <svg class="cf-mini-bars__svg" part="svg" width={this.width} height={this.height} {...this.svgAttributes()}></svg>;
     }

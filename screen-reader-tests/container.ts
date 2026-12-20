@@ -32,13 +32,35 @@ export interface Folders {
 export async function listen(pages: readonly string[], containers: number, at: Folders): Promise<void> {
   fs.mkdirSync(at.heard, { recursive: true });
   const dealt = Array.from({ length: Math.min(containers, pages.length) }, (_, turn) => pages.filter((_page, index) => index % containers === turn));
-  const mounts = [`${at.pages}:/pages:ro`, `${at.dist}:/dist:ro`, `${at.heard}:/heard`, `${path.join(FOLDER, 'listen.cjs')}:/listen.cjs:ro`].flatMap((mount) => ['--volume', mount]);
+  const mounts = [`${at.pages}:/pages:ro`, `${at.dist}:/dist:ro`, `${at.heard}:/heard`, `${path.join(FOLDER, 'listen.cjs')}:/listen.cjs:ro`].flatMap(
+    (mount) => ['--volume', mount],
+  );
   await Promise.all(
     dealt.map((some) =>
-      run('docker', [
-        'run', '--rm', '--init', '--shm-size', '1g', ...mounts, IMAGE,
-        'timeout', String(HANGS), 'xvfb-run', '-a', '-s', `-screen 0 ${SCREEN}`, 'dbus-run-session', '--', 'node', '/listen.cjs', some.join(','),
-      ], { maxBuffer: 64 * 1024 * 1024 }),
+      run(
+        'docker',
+        [
+          'run',
+          '--rm',
+          '--init',
+          '--shm-size',
+          '1g',
+          ...mounts,
+          IMAGE,
+          'timeout',
+          String(HANGS),
+          'xvfb-run',
+          '-a',
+          '-s',
+          `-screen 0 ${SCREEN}`,
+          'dbus-run-session',
+          '--',
+          'node',
+          '/listen.cjs',
+          some.join(','),
+        ],
+        { maxBuffer: 64 * 1024 * 1024 },
+      ),
     ),
   );
 }

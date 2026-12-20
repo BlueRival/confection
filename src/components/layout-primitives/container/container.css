@@ -10,11 +10,10 @@
     inline-size: 100%;
     max-inline-size: var(--cf-content-max-width);
     margin-inline: auto;
-    padding-inline:
-      max(
-        clamp(var(--cf-grid-margin-compact), (100% - 479px) * 1000, var(--cf-grid-margin-medium)),
-        min((100% - 799px) * 1000, var(--cf-grid-margin-expanded))
-      );
+    padding-inline: max(
+      clamp(var(--cf-grid-margin-compact), (100% - 479px) * 1000, var(--cf-grid-margin-medium)),
+      min((100% - 799px) * 1000, var(--cf-grid-margin-expanded))
+    );
   }
 
   .cf-container--flush {

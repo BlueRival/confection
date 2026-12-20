@@ -63,9 +63,13 @@ export class CfButton {
       return;
     }
     const form = this.internals.form;
-    if (!form || this.href) return;
+    if (!form || this.href) {
+      return;
+    }
     if (this.type === 'submit') {
-      if (this.name) this.internals.setFormValue(this.value ?? '');
+      if (this.name) {
+        this.internals.setFormValue(this.value ?? '');
+      }
       form.requestSubmit();
     } else if (this.type === 'reset') {
       form.reset();
@@ -85,9 +89,11 @@ export class CfButton {
   }
 
   private content() {
-    const start = this.loading
-      ? <span class="cf-button__spinner" aria-hidden="true"></span>
-      : this.iconStart && <Icon name={this.iconStart} class="cf-button__icon" />;
+    const start = this.loading ? (
+      <span class="cf-button__spinner" aria-hidden="true"></span>
+    ) : (
+      this.iconStart && <Icon name={this.iconStart} class="cf-button__icon" />
+    );
     return [
       start,
       <slot></slot>,
@@ -100,16 +106,34 @@ export class CfButton {
     const inert = this.disabled || this.loading;
     if (this.href) {
       return (
-        <a part="button" class={this.classes()} href={inert ? undefined : this.href} target={this.target}
-          role={inert ? 'link' : undefined} aria-disabled={inert ? 'true' : undefined} aria-label={this.label}
-          onClick={this.handleClick}>{this.content()}</a>
+        <a
+          part="button"
+          class={this.classes()}
+          href={inert ? undefined : this.href}
+          target={this.target}
+          role={inert ? 'link' : undefined}
+          aria-disabled={inert ? 'true' : undefined}
+          aria-label={this.label}
+          onClick={this.handleClick}
+        >
+          {this.content()}
+        </a>
       );
     }
     // A loading button stays focusable so focus does not jump; aria-disabled blocks activation.
     return (
-      <button part="button" class={this.classes()} type="button" disabled={this.disabled}
-        aria-disabled={this.loading ? 'true' : undefined} aria-busy={this.loading ? 'true' : undefined}
-        aria-label={this.label} onClick={this.handleClick}>{this.content()}</button>
+      <button
+        part="button"
+        class={this.classes()}
+        type="button"
+        disabled={this.disabled}
+        aria-disabled={this.loading ? 'true' : undefined}
+        aria-busy={this.loading ? 'true' : undefined}
+        aria-label={this.label}
+        onClick={this.handleClick}
+      >
+        {this.content()}
+      </button>
     );
   }
 }

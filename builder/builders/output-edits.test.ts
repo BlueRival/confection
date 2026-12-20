@@ -11,7 +11,8 @@ import { infoScaleSheet } from './values/scale-alias.ts';
 
 describe('namedOutputs', () => {
   it('names each output after its event and drops the list of outputs', () => {
-    const source = "@Component({\n  inputs: ['a'],\n  outputs: ['cf-change', 'cf-open-change'],\n})\nclass A {\n  @Output() cfChange = new EventEmitter();\n  @Output() cfOpenChange = new EventEmitter();\n}\n";
+    const source =
+      "@Component({\n  inputs: ['a'],\n  outputs: ['cf-change', 'cf-open-change'],\n})\nclass A {\n  @Output() cfChange = new EventEmitter();\n  @Output() cfOpenChange = new EventEmitter();\n}\n";
     const made = namedOutputs(source);
     expect(made).toContain("@Output('cf-change') cfChange = ");
     expect(made).toContain("@Output('cf-open-change') cfOpenChange = ");
@@ -52,12 +53,17 @@ describe('htmlElementTypes', () => {
 
 describe('the module that registers every component', () => {
   it('finds each register function once, in the order of the names', () => {
-    expect(defineNames('export { defineCustomElementCfTag, defineCustomElementCfButton };\ndeclare const defineCustomElementCfTag: x;')).toEqual(['defineCustomElementCfButton', 'defineCustomElementCfTag']);
+    expect(defineNames('export { defineCustomElementCfTag, defineCustomElementCfButton };\ndeclare const defineCustomElementCfTag: x;')).toEqual([
+      'defineCustomElementCfButton',
+      'defineCustomElementCfTag',
+    ]);
     expect(defineNames('export {};')).toEqual([]);
   });
 
   it('calls every register function in one function', () => {
-    expect(defineAllModule(['defineA', 'defineB'])).toBe("import { defineA, defineB } from './index.js';\nexport function defineAll() {\n  defineA();\n  defineB();\n}\n");
+    expect(defineAllModule(['defineA', 'defineB'])).toBe(
+      "import { defineA, defineB } from './index.js';\nexport function defineAll() {\n  defineA();\n  defineB();\n}\n",
+    );
     expect(DEFINE_ALL_TYPES).toContain('export declare function defineAll(): void;');
   });
 });
@@ -67,14 +73,20 @@ describe('the values that an element had before it became a component', () => {
   it('refuses a runtime of Stencil that no longer has a place it edits', () => {
     const runtime = readFileSync(new URL('../../node_modules/@stencil/core/internal/client/index.js', import.meta.url), 'utf8');
     expect(() => keepEarlyValues(runtime)).not.toThrow();
-    for (const part of ['var H = win.HTMLElement', 'registerHost(this, cmpMeta);']) expect(() => keepEarlyValues(runtime.replace(part, ''))).toThrow('The runtime of Stencil has changed');
+    for (const part of ['var H = win.HTMLElement', 'registerHost(this, cmpMeta);']) {
+      expect(() => keepEarlyValues(runtime.replace(part, ''))).toThrow('The runtime of Stencil has changed');
+    }
   });
 });
 
 describe('the interface of an element', () => {
   it('puts the settings of the tag after the HTML properties of the same name', () => {
-    expect(elementInterface('interface CfTag extends Components.CfTag, HTMLElement {}')).toBe('interface CfTag extends Omit<Components.CfTag, keyof HTMLElement>, HTMLElement {}');
-    expect(globalElementInterfaces('    interface HTMLCfTagElement extends Components.CfTag, HTMLStencilElement {')).toBe('    interface HTMLCfTagElement extends Omit<Components.CfTag, keyof HTMLStencilElement>, HTMLStencilElement {');
+    expect(elementInterface('interface CfTag extends Components.CfTag, HTMLElement {}')).toBe(
+      'interface CfTag extends Omit<Components.CfTag, keyof HTMLElement>, HTMLElement {}',
+    );
+    expect(globalElementInterfaces('    interface HTMLCfTagElement extends Components.CfTag, HTMLStencilElement {')).toBe(
+      '    interface HTMLCfTagElement extends Omit<Components.CfTag, keyof HTMLStencilElement>, HTMLStencilElement {',
+    );
   });
 });
 

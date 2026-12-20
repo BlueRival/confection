@@ -1,4 +1,5 @@
 // Writes the token file of the color ramps: every grade of every color family.
+import { known } from '../../pipeline/known.ts';
 import { z } from 'zod';
 import { colorToken } from './color.ts';
 import { GRADES, TARGET_Y, colorRamp, neutralRamp } from './ramps.ts';
@@ -16,22 +17,25 @@ const title = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
 // Hex of the brand color of that name, or the anchor of the family of that name when there is none.
 function hueSource(cfg: NormalizedConfig, name: string | undefined): string {
-  const brand = cfg.brand.find((b) => b.name === name);
-  if (brand) return brand.hex;
-  const family = cfg.families.find((f) => f.name === name);
-  if (family?.anchor) return family.anchor;
-  throw new Error(`config.color.neutral.hueFrom: ${name} has no brand color and no anchor`);
+  // The ramps of the other families are made first, and each of those needs a brand color or an anchor, so one is there.
+  const hex = cfg.brand.find((b) => b.name === name)?.hex ?? cfg.families.find((f) => f.name === name)?.anchor;
+  return known(hex, `config.color.neutral.hueFrom: ${name} has no brand color and no anchor`);
 }
 
 function colorFamilyRamp(family: NormalizedConfig['families'][number]): Ramps[string] {
-  const anchor = family.anchor ?? family.brandHex;
-  if (anchor === undefined) throw new Error(`config.color.families: family ${family.name} has no anchor and no brand color of that name`);
-  return colorRamp(anchor);
+  // The config refuses a family other than the neutral one, the last, that has neither, so one is there.
+  return colorRamp(
+    known(family.anchor ?? family.brandHex, `config.color.families: family ${family.name} has no anchor and no brand color of that name`),
+  );
 }
 
 function familyRamp(cfg: NormalizedConfig, family: NormalizedConfig['families'][number]): Ramps[string] {
-  if (family.name !== cfg.neutral.name) return colorFamilyRamp(family);
-  if (cfg.neutral.hueFrom === family.name) throw new Error('config.color.neutral.hueFrom: the neutral family cannot take its hue from itself');
+  if (family.name !== cfg.neutral.name) {
+    return colorFamilyRamp(family);
+  }
+  if (cfg.neutral.hueFrom === family.name) {
+    throw new Error('config.color.neutral.hueFrom: the neutral family cannot take its hue from itself');
+  }
   return neutralRamp(cfg.neutral.hueHex ?? hueSource(cfg, cfg.neutral.hueFrom), cfg.neutral.tint);
 }
 
@@ -42,7 +46,10 @@ export function buildRamps(cfg: NormalizedConfig): Ramps {
 
 function rampTokens(family: NormalizedConfig['families'][number], ramp: Ramps[string], registry: Registry): TokenTree {
   return Object.fromEntries(
-    GRADES.map((g) => [g, colorToken(ramp[g] ?? '', filled(descriptions(registry).rampGrade, { family: title(family.name), grade: g, luminance: TARGET_Y[g] ?? '' }))]),
+    GRADES.map((g) => [
+      g,
+      colorToken(ramp[g] ?? '', filled(descriptions(registry).rampGrade, { family: title(family.name), grade: g, luminance: TARGET_Y[g] ?? '' })),
+    ]),
   );
 }
 

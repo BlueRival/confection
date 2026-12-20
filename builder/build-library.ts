@@ -76,21 +76,32 @@ interface Names {
 }
 
 // The text of a source file or a stylesheet in the names of a config: its words, then its color families, then its prefix.
-const renamed = (text: string, names: Names): string => renamePrefix(renameFamilies(renameTerms(text, names.terms), names.families), SOURCE_PREFIX, names.prefix);
+const renamed = (text: string, names: Names): string =>
+  renamePrefix(renameFamilies(renameTerms(text, names.terms), names.families), SOURCE_PREFIX, names.prefix);
 
 // The source that the Stencil build compiles. A config with the prefix, the color families and the words of the source compiles the
 // source. Any other config, and one that asks for an obfuscated library, compiles a copy of it, in the work folder, in its own names, and with the
 // tsconfig that takes the copy. The generated files are written in the names of the config, so they are copied as they are.
 function prepareSource(at: Folders, names: Names, obfuscate: boolean): void {
-  if (!obfuscate && names.prefix === SOURCE_PREFIX && !hasRenames(names.families) && !hasTermRenames(names.terms)) return;
+  if (!obfuscate && names.prefix === SOURCE_PREFIX && !hasRenames(names.families) && !hasTermRenames(names.terms)) {
+    return;
+  }
   const copy = path.join(at.work, 'src');
-  copySource(at.source, copy, { rename: (text) => (obfuscate ? hideNames(renamed(text, names)) : renamed(text, names)), renamePath: (relative) => renameTermPath(relative, names.terms), asIs: at.generated, isLeftOut: (file) => file === at.tagTypes || BESIDE_THE_SOURCE.some((end) => file.endsWith(end)) });
+  copySource(at.source, copy, {
+    rename: (text) => (obfuscate ? hideNames(renamed(text, names)) : renamed(text, names)),
+    renamePath: (relative) => renameTermPath(relative, names.terms),
+    asIs: at.generated,
+    isLeftOut: (file) => file === at.tagTypes || BESIDE_THE_SOURCE.some((end) => file.endsWith(end)),
+  });
   fs.writeFileSync(at.sourceChoice, `${JSON.stringify({ srcDir: path.relative(at.root, copy), tsconfig: COPY_TSCONFIG })}\n`);
 }
 
 // The email layouts of a config: the templates of the source in its words, each with its shared parts put in.
 function emailLayouts(at: Folders, config: Config, bandCount: number): TemplateFiles {
-  const files = Object.entries(readEmailTemplates(path.join(at.source, 'email', 'templates'))).map(([name, text]) => [name, renameTerms(text, config.terms)]);
+  const files = Object.entries(readEmailTemplates(path.join(at.source, 'email', 'templates'))).map(([name, text]) => [
+    name,
+    renameTerms(text, config.terms),
+  ]);
   return layoutTemplates(Object.fromEntries(files), bandCount);
 }
 
@@ -106,9 +117,29 @@ export async function buildLibrary(root: string, config: Config): Promise<readon
   const sheets = readItemSheets(at.components);
   const names: Names = { prefix: config.prefix, families: renamesOf(data), terms: config.terms };
   const inNames = (text: string): string => renamed(text, names);
-  const elements = (await transform(elementsSheet({ prefix: config.prefix, tokens: css, base: inNames(sheets.base), items: [...sheets.items.map(inNames), infoScale] }), { loader: 'css', minify: true })).code;
+  const elements = (
+    await transform(
+      elementsSheet({ prefix: config.prefix, tokens: css, base: inNames(sheets.base), items: [...sheets.items.map(inNames), infoScale] }),
+      { loader: 'css', minify: true },
+    )
+  ).code;
   const emails = emailLayouts(at, config, values.band.count);
-  writeAll(at.generated, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], [INFO_SCALE_SHEET, infoScale], [ICON_SHEET, icons], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
+  writeAll(
+    at.generated,
+    new Map([
+      ['tokens.css', css],
+      ['elements.css', elements],
+      ['custom-media.css', outputs.customMedia],
+      ['tokens.mjs', outputs.mjs],
+      ['tokens.d.mts', outputs.dts],
+      ['values.ts', valuesModule(values)],
+      ['palette-shadow.css', palette.shadowCss],
+      [INFO_SCALE_SHEET, infoScale],
+      [ICON_SHEET, icons],
+      ['palette.ts', paletteModule(palette.offered)],
+      ['email-templates.ts', emailTemplatesModule(emails)],
+    ]),
+  );
   const written = new Map([[INFO_SCALE_ITEM, infoScale]]);
   const tokenNames = new Map(outputs.described.map(({ name, property }) => [property, name]));
   const described: SourceItems = {
@@ -119,9 +150,23 @@ export async function buildLibrary(root: string, config: Config): Promise<readon
     palette: palette.colors,
     codeColors: describeCodeColors(codeColors),
     ...(bandImage && { bandImage }),
-    items: await readSourceItems(at.components, { prefix: config.prefix, rename: inNames, renamePath: (relative) => renameTermPath(relative, config.terms), written, tokens: tokenNames }),
+    items: await readSourceItems(at.components, {
+      prefix: config.prefix,
+      rename: inNames,
+      renamePath: (relative) => renameTermPath(relative, config.terms),
+      written,
+      tokens: tokenNames,
+    }),
   };
-  writeAll(at.work, new Map([[SOURCE_ITEMS_FILE, JSON.stringify(described)], ['email/index.d.ts', emailModuleTypes(emails)], [SOURCE_MAPS, sourceMapsTsconfig(config.sourceMaps)], [MINIFY, `${JSON.stringify({ minify: config.minify })}\n`]]));
+  writeAll(
+    at.work,
+    new Map([
+      [SOURCE_ITEMS_FILE, JSON.stringify(described)],
+      ['email/index.d.ts', emailModuleTypes(emails)],
+      [SOURCE_MAPS, sourceMapsTsconfig(config.sourceMaps)],
+      [MINIFY, `${JSON.stringify({ minify: config.minify })}\n`],
+    ]),
+  );
   writeFonts(fontFamiliesOf(data), path.join(STOCK_FOLDER, 'fonts'), path.join(at.work, FONTS_FOLDER));
   prepareSource(at, names, config.obfuscate);
   return report;

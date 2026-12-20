@@ -6,6 +6,7 @@ import type { Segment, SegmentOption } from './segmented-control.types';
 import { mutationObserver } from '../../../shared/observers';
 import type { Size } from '../../../shared/setting-types';
 import { savedEntries } from '../../../shared/form-state';
+import type { FormValue } from '../../../shared/form-state';
 
 /**
  * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
@@ -63,7 +64,13 @@ export class CfSegmentedControl {
   private readonly observer = mutationObserver(() => this.collect());
 
   connectedCallback(): void {
-    this.observer.observe(this.host, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['value', 'icon', 'disabled'] });
+    this.observer.observe(this.host, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['value', 'icon', 'disabled'],
+    });
     this.collect();
   }
 
@@ -80,10 +87,13 @@ export class CfSegmentedControl {
     this.values = this.initialValues;
   }
 
-  formStateRestoreCallback(state: unknown): void {
+  formStateRestoreCallback(state: FormValue): void {
     const values = savedEntries(state);
-    if (values) this.values = values;
-    else if (typeof state === 'string') this.value = state;
+    if (values) {
+      this.values = values;
+    } else if (typeof state === 'string') {
+      this.value = state;
+    }
   }
 
   componentWillLoad(): void {
@@ -96,7 +106,9 @@ export class CfSegmentedControl {
   }
 
   componentDidRender(): void {
-    if (this.pendingFocus === null) return;
+    if (this.pendingFocus === null) {
+      return;
+    }
     this.buttons()[this.pendingFocus]?.focus();
     this.pendingFocus = null;
   }
@@ -110,9 +122,13 @@ export class CfSegmentedControl {
 
   // Each chosen value under the same name, as a group of checkboxes sends them.
   private formData(): FormData | null {
-    if (!this.name) return null;
+    if (!this.name) {
+      return null;
+    }
     const data = new FormData();
-    for (const value of this.values) data.append(this.name, value);
+    for (const value of this.values) {
+      data.append(this.name, value);
+    }
     return data;
   }
 
@@ -137,21 +153,32 @@ export class CfSegmentedControl {
     const segments = this.segments();
     const index = segments.findIndex((s) => s.value === value);
     const segment = segments[index];
-    if (!segment || segment.disabled || this.disabled) return;
+    if (!segment || segment.disabled || this.disabled) {
+      return;
+    }
     const changed = value !== this.value;
     this.value = value;
     // A changed value draws again first, so focus moves after that drawing.
-    if (focus && changed) this.pendingFocus = index;
-    else if (focus) this.buttons()[index]?.focus();
-    if (changed) this.tell({ value });
+    if (focus && changed) {
+      this.pendingFocus = index;
+    } else if (focus) {
+      this.buttons()[index]?.focus();
+    }
+    if (changed) {
+      this.tell({ value });
+    }
   }
 
   // Turns one option on or off. The values keep the order of the segments.
   private flip(segment: Segment): void {
-    if (segment.disabled || this.disabled) return;
+    if (segment.disabled || this.disabled) {
+      return;
+    }
     const { value } = segment;
     const on = !this.values.includes(value);
-    this.values = this.segments().map((s) => s.value).filter((v) => (v === value ? on : this.values.includes(v)));
+    this.values = this.segments()
+      .map((s) => s.value)
+      .filter((v) => (v === value ? on : this.values.includes(v)));
     this.tell({ value, values: this.values });
   }
 
@@ -162,7 +189,9 @@ export class CfSegmentedControl {
 
   // The arrow keys belong to the radio group. With `multiple` each segment is a button of its own, reached with Tab.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (this.multiple) return;
+    if (this.multiple) {
+      return;
+    }
     const rtl = getComputedStyle(this.host).direction === 'rtl';
     const hit = (event.target as Element).closest('[role="radio"]');
     const current = hit instanceof HTMLElement ? this.buttons().indexOf(hit) : -1;
@@ -170,14 +199,22 @@ export class CfSegmentedControl {
     const back = [rtl ? 'ArrowRight' : 'ArrowLeft', 'ArrowUp'];
     const segments = this.segments();
     let next = -1;
-    if (forward.includes(event.key)) next = stepIndex(segments, current, 1);
-    else if (back.includes(event.key)) next = stepIndex(segments, current, -1);
-    else if (event.key === 'Home') next = stepIndex(segments, -1, 1);
-    else if (event.key === 'End') next = stepIndex(segments, segments.length, -1);
-    else return;
+    if (forward.includes(event.key)) {
+      next = stepIndex(segments, current, 1);
+    } else if (back.includes(event.key)) {
+      next = stepIndex(segments, current, -1);
+    } else if (event.key === 'Home') {
+      next = stepIndex(segments, -1, 1);
+    } else if (event.key === 'End') {
+      next = stepIndex(segments, segments.length, -1);
+    } else {
+      return;
+    }
     event.preventDefault();
     const target = segments[next];
-    if (next >= 0 && target) this.choose(target.value, true);
+    if (next >= 0 && target) {
+      this.choose(target.value, true);
+    }
   };
 
   // The role and the state of a segment: a toggle button, or a radio button of which one is the Tab stop.
@@ -192,11 +229,23 @@ export class CfSegmentedControl {
     const off = segment.disabled || this.disabled;
     const narrow = Boolean(segment.icon);
     return (
-      <button part="segment" type="button" {...this.semantics(segment, index, selected, tabStop)} class={{ 'cf-segmented-control__segment': true, 'cf-segmented-control__segment--icon-narrow': narrow }}
-        aria-disabled={off ? 'true' : undefined} aria-label={segment.icon ? segment.label : undefined}
-        onClick={() => (this.multiple ? this.flip(segment) : this.choose(segment.value))}>
+      <button
+        part="segment"
+        type="button"
+        {...this.semantics(segment, index, selected, tabStop)}
+        class={{ 'cf-segmented-control__segment': true, 'cf-segmented-control__segment--icon-narrow': narrow }}
+        aria-disabled={off ? 'true' : undefined}
+        aria-label={segment.icon ? segment.label : undefined}
+        onClick={() => (this.multiple ? this.flip(segment) : this.choose(segment.value))}
+      >
         {isIconName(segment.icon) ? <Icon name={segment.icon} class="cf-segmented-control__icon" /> : null}
-        <span part="label" class={{ 'cf-segmented-control__label': true, 'cf-segmented-control__label--icon-narrow': narrow }} data-text={segment.label}>{segment.label}</span>
+        <span
+          part="label"
+          class={{ 'cf-segmented-control__label': true, 'cf-segmented-control__label--icon-narrow': narrow }}
+          data-text={segment.label}
+        >
+          {segment.label}
+        </span>
       </button>
     );
   }
@@ -213,10 +262,18 @@ export class CfSegmentedControl {
       'cf-segmented-control--full-width': this.fullWidth,
     };
     return (
-      <div part="container" class={classes} role={this.multiple ? 'group' : 'radiogroup'} aria-label={this.label || undefined}
-        aria-disabled={this.disabled ? 'true' : undefined} onKeyDown={this.handleKeydown}>
+      <div
+        part="container"
+        class={classes}
+        role={this.multiple ? 'group' : 'radiogroup'}
+        aria-label={this.label || undefined}
+        aria-disabled={this.disabled ? 'true' : undefined}
+        onKeyDown={this.handleKeydown}
+      >
         {segments.map((segment, i) => this.renderSegment(segment, i, selected, tabStop))}
-        <span hidden><slot></slot></span>
+        <span hidden>
+          <slot></slot>
+        </span>
       </div>
     );
   }

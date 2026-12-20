@@ -29,10 +29,18 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-column-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
-    '../reference-line/reference-line.css', '../chart-annotation/chart-annotation.css', 'column-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'column-chart.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
+    '../reference-line/reference-line.css',
+    '../chart-annotation/chart-annotation.css',
+    'column-chart.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'column-chart.host.css',
   ],
   shadow: true,
 })
@@ -51,13 +59,23 @@ export class CfColumnChart extends CfChart {
   @Prop() valueLabel?: string;
 
   /** When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number | null | undefined }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
+    index: number;
+    label: string;
+    value: number | null | undefined;
+  }>;
 
   protected override kind: TextKey = 'columnChart';
 
-  protected override get points(): ColumnPoint[] { return (this.data ?? []).map((d) => ({ label: long(d.label, this.language), axis: short(d.label, this.language), value: d.value })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'date'), this.valueLabel ?? textOf(this.host, 'value')]; }
-  protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value, this.fmt)]); }
+  protected override get points(): ColumnPoint[] {
+    return (this.data ?? []).map((d) => ({ label: long(d.label, this.language), axis: short(d.label, this.language), value: d.value }));
+  }
+  protected override get tableColumns(): string[] {
+    return [this.categoryLabel ?? textOf(this.host, 'date'), this.valueLabel ?? textOf(this.host, 'value')];
+  }
+  protected override get tableRows(): string[][] {
+    return this.points.map((p) => [p.label, formatValue(p.value, this.fmt)]);
+  }
 
   override componentDidRender(): void {
     super.componentDidRender();
@@ -93,23 +111,42 @@ export class CfColumnChart extends CfChart {
     const shown = (i: number): boolean => i === max || (i === last && showLast);
     const valueAt = (i: number): { x: number; y: number; text: string } => {
       const v = nth(values, i);
-      return { x: Math.min(w - valueW(i) / 2, Math.max(left + valueW(i) / 2, x.center(i))), y: v >= 0 ? Math.min(y(v), zero) - 6 : y(v) + 14, text: valueText(v) };
+      return {
+        x: Math.min(w - valueW(i) / 2, Math.max(left + valueW(i) / 2, x.center(i))),
+        y: v >= 0 ? Math.min(y(v), zero) - 6 : y(v) + 14,
+        text: valueText(v),
+      };
     };
     return { h: plotH, w, values, refs, ticks, fmtTick, left, top, bottom, y, zero, x, every, shown, valueAt, valueText };
   }
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const pts = this.points;
-    if (!pts.length) return null;
+    if (!pts.length) {
+      return null;
+    }
     const m = this.measure(w, plotH);
     const referenceText = (r: ChartReference): string => `${r.label}, ${m.valueText(r.value)}`;
     // The label of a reference line keeps clear of the columns and of the value labels that show. An annotation keeps clear of those and of the labels of the reference lines.
-    const marks = [...m.values.map((v, i) => barBox({ center: m.x.center(i), mark: m.x.mark, zero: m.zero, end: m.y(v) })), ...labelBoxes({ values: pts.map((_, i) => i).filter(m.shown).map(m.valueAt) })];
-    const taken = [...marks, ...labelBoxes({ references: m.refs.map((r) => ({ at: m.y(r.value), from: m.left, to: w, text: referenceText(r) })), marks })];
+    const marks = [
+      ...m.values.map((v, i) => barBox({ center: m.x.center(i), mark: m.x.mark, zero: m.zero, end: m.y(v) })),
+      ...labelBoxes({
+        values: pts
+          .map((_, i) => i)
+          .filter(m.shown)
+          .map(m.valueAt),
+      }),
+    ];
+    const taken = [
+      ...marks,
+      ...labelBoxes({ references: m.refs.map((r) => ({ at: m.y(r.value), from: m.left, to: w, text: referenceText(r) })), marks }),
+    ];
     return (
       <Fragment>
         {m.ticks.map((t) => this.renderTick(m, t))}
-        {m.refs.map((r) => referenceLine({ axis: 'y', at: m.y(r.value), from: m.left, to: w, label: referenceText(r), variant: r.variant, taken: marks }))}
+        {m.refs.map((r) =>
+          referenceLine({ axis: 'y', at: m.y(r.value), from: m.left, to: w, label: referenceText(r), variant: r.variant, taken: marks }),
+        )}
         {pts.map((p, i) => this.renderColumn(m, p, i))}
         <g pointer-events="none">{(this.annotations ?? []).map((a) => this.renderAnnotation(m, a, taken))}</g>
       </Fragment>
@@ -119,8 +156,16 @@ export class CfColumnChart extends CfChart {
   private renderTick(m: ColumnPlot, t: number): VNode {
     return (
       <Fragment>
-        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={m.left} x2={m.w} y1={Math.round(m.y(t)) + 0.5} y2={Math.round(m.y(t)) + 0.5}></line>
-        <text class="cf-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">{m.fmtTick(t)}</text>
+        <line
+          class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'}
+          x1={m.left}
+          x2={m.w}
+          y1={Math.round(m.y(t)) + 0.5}
+          y2={Math.round(m.y(t)) + 0.5}
+        ></line>
+        <text class="cf-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">
+          {m.fmtTick(t)}
+        </text>
       </Fragment>
     );
   }
@@ -133,24 +178,60 @@ export class CfColumnChart extends CfChart {
     const height = Math.abs(zero - y(v));
     const active = i === this.active;
     // The tooltip clears the value label above a column.
-    if (active) this.anchor = { x: x.center(i), y: cy - (m.shown(i) && v >= 0 ? 22 : 0) };
+    if (active) {
+      this.anchor = { x: x.center(i), y: cy - (m.shown(i) && v >= 0 ? 22 : 0) };
+    }
     const at = m.valueAt(i);
     return (
       <Fragment>
-        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={x.start(i)} y={m.top - 4} width={x.band} height={m.h - m.bottom - m.top + 8}
-          rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <path class={`cf-column-chart__bar cf-column-chart__bar--s${this.color} ${active ? 'cf-column-chart__bar--active' : ''}`}
-          d={barPath(x.center(i) - x.mark / 2, cy, x.mark, height, { down: v < 0 })} pointer-events="none"></path>
-        {m.shown(i) ? <text class="cf-chart-axis__value cf-column-chart__value" x={at.x} y={at.y} text-anchor="middle" pointer-events="none">{m.valueText(v)}</text> : null}
-        {i % m.every === 0 ? <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x={x.center(i)} y={m.h - m.bottom + 20} text-anchor="middle" pointer-events="none">{p.axis}</text> : null}
+        <rect
+          class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`}
+          x={x.start(i)}
+          y={m.top - 4}
+          width={x.band}
+          height={m.h - m.bottom - m.top + 8}
+          rx="4"
+          onPointerEnter={() => {
+            this.active = i;
+          }}
+        ></rect>
+        <path
+          class={`cf-column-chart__bar cf-column-chart__bar--s${this.color} ${active ? 'cf-column-chart__bar--active' : ''}`}
+          d={barPath(x.center(i) - x.mark / 2, cy, x.mark, height, { down: v < 0 })}
+          pointer-events="none"
+        ></path>
+        {m.shown(i) ? (
+          <text class="cf-chart-axis__value cf-column-chart__value" x={at.x} y={at.y} text-anchor="middle" pointer-events="none">
+            {m.valueText(v)}
+          </text>
+        ) : null}
+        {i % m.every === 0 ? (
+          <text
+            class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`}
+            x={x.center(i)}
+            y={m.h - m.bottom + 20}
+            text-anchor="middle"
+            pointer-events="none"
+          >
+            {p.axis}
+          </text>
+        ) : null}
       </Fragment>
     );
   }
 
   private renderAnnotation(m: ColumnPlot, a: ColumnAnnotation, taken: ReturnType<typeof labelBoxes>): VNode | null {
     const i = (this.data ?? []).findIndex((d) => d.label === a.label);
-    if (i < 0) return null;
+    if (i < 0) {
+      return null;
+    }
     const vy = m.y(nth(m.values, i));
-    return chartAnnotation({ x: m.x.center(i), y: Math.abs(m.zero - vy) > 24 ? vy + Math.sign(m.zero - vy) * 14 : vy, text: a.text, bounds: [m.left, 0, m.w, m.h - m.bottom], taken });
+    return chartAnnotation({
+      x: m.x.center(i),
+      y: Math.abs(m.zero - vy) > 24 ? vy + Math.sign(m.zero - vy) * 14 : vy,
+      text: a.text,
+      bounds: [m.left, 0, m.w, m.h - m.bottom],
+      taken,
+    });
   }
 }

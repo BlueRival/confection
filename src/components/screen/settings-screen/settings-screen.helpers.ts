@@ -21,6 +21,8 @@ export const linkOf = (section: Element, group: string): SideNavigationItem => (
 
 // Moves focus to the heading of a section tag, when the tag is drawn by the library.
 export const focusSectionHeading = (section: Element): void => {
-  const focus: unknown = Reflect.get(section, 'focusHeading');
-  if (typeof focus === 'function') void focus.call(section);
+  const focus = Reflect.get(section, 'focusHeading');
+  if (typeof focus === 'function') {
+    void focus.call(section);
+  }
 };

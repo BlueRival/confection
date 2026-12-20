@@ -1,21 +1,37 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { opensAbove, placeBoxes, type Place } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './popover.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, leave, point, press, send } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './popover.samples.ts';
 
-interface PopoverHost extends HTMLElement { open: boolean; show: () => Promise<void>; close: (reason?: string) => Promise<void> }
+const doNothing = (): void => undefined;
+
+interface PopoverHost extends HTMLElement {
+  open: boolean;
+  show: () => Promise<void>;
+  close: (reason?: string) => Promise<void>;
+}
 
 const CONTENT = '<a href="/owner">Owner page</a><button slot="footer">Copy</button>';
 
 // A closed popover with its default trigger, and the events that it sends.
-async function closed(settings: Record<string, unknown> = {}): Promise<{ host: PopoverHost; trigger: HTMLElement; panel: HTMLElement; opened: unknown[]; closes: unknown[] }> {
+async function closed(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: PopoverHost; trigger: HTMLElement; panel: HTMLElement; opened: SettingValue[]; closes: SettingValue[] }> {
   const host = await mountElement<PopoverHost>('cf-popover', { heading: 'Project owner', ...settings }, CONTENT);
-  return { host, trigger: inside(host, '.cf-popover__default-trigger'), panel: inside(host, '[role="dialog"]'), opened: heard(host, 'cf-open'), closes: heard(host, 'cf-close') };
+  return {
+    host,
+    trigger: inside(host, '.cf-popover__default-trigger'),
+    panel: inside(host, '[role="dialog"]'),
+    opened: heard(host, 'cf-open'),
+    closes: heard(host, 'cf-close'),
+  };
 }
 
 describe('popover', () => {
@@ -24,6 +40,11 @@ describe('popover', () => {
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
+
+const shown = async (one: HTMLElement): Promise<boolean> => {
+  await send(inside(one, 'slot[name="footer"]'), new Event('slotchange'));
+  return !inside(one, '[part="footer"]').hidden;
+};
 
 describe('using a popover', () => {
   it('opens when the trigger is clicked, moves the focus in, and tells the page once', async () => {
@@ -35,6 +56,13 @@ describe('using a popover', () => {
     expect(trigger.getAttribute('aria-controls')).toBe(inside(host, '[role="dialog"]').id);
     expect(opened).toHaveLength(1);
     expect(host.shadowRoot?.activeElement ?? document.activeElement).toBe(host.querySelector('a'));
+  });
+
+  it('stays open when the focus leaves to nothing, as when the window loses it', async () => {
+    const { host, closes } = await closed();
+    await host.show();
+    await leave(inside(host, '[role="dialog"]'), null);
+    expect([host.open, closes]).toEqual([true, []]);
   });
 
   it('closes with Escape and gives the focus back to the trigger, and says why', async () => {
@@ -55,7 +83,7 @@ describe('using a popover', () => {
     await click(trigger);
     await click(inside(host, '[part="close-button"]'));
     await click(trigger);
-    await point(host.querySelector('a')!, 'pointerdown');
+    await point(present(host.querySelector('a')), 'pointerdown');
     expect(host.open).toBe(true);
     await point(document.body, 'pointerdown');
     expect(closes).toEqual([{ reason: 'trigger' }, { reason: 'close-button' }, { reason: 'outside' }]);
@@ -96,7 +124,6 @@ describe('using a popover', () => {
   it('shows the footer only when it has something in it', async () => {
     const { host } = await closed();
     const bare = await mountElement<PopoverHost>('cf-popover', {}, 'Text');
-    const shown = async (one: HTMLElement): Promise<boolean> => { await send(inside(one, 'slot[name="footer"]'), new Event('slotchange')); return !inside(one, '[part="footer"]').hidden; };
     expect([await shown(host), await shown(bare)]).toEqual([true, false]);
   });
 
@@ -107,37 +134,63 @@ describe('using a popover', () => {
     expect(inside(titled.host, '[part="close-button"]').getAttribute('aria-label')).toBe('Close');
     const labelled = await mountElement<PopoverHost>('cf-popover', { label: 'Project details' }, 'Text');
     const panel = inside(labelled, '[role="dialog"]');
-    expect([panel.getAttribute('aria-label'), panel.hasAttribute('aria-labelledby'), labelled.shadowRoot?.querySelector('[part="header"]')]).toEqual(['Project details', false, null]);
+    expect([panel.getAttribute('aria-label'), panel.hasAttribute('aria-labelledby'), labelled.shadowRoot?.querySelector('[part="header"]')]).toEqual([
+      'Project details',
+      false,
+      null,
+    ]);
   });
 });
 
 // The page of a spec file loads no stylesheet, so the lengths that the popover reads from its styles are given here: every length it asks for is 8 pixels.
+const styled = (direction: string): void => {
+  vi.spyOn(window, 'getComputedStyle').mockReturnValue(
+    Object.assign(Object.create(null), {
+      direction,
+      fontSize: '16px',
+      getPropertyValue: () => '8px',
+    }),
+  );
+};
+
 describe('where a popover opens', () => {
-  let restore = (): void => {};
+  let restore = doNothing;
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     restore();
   });
 
-  const styled = (direction: string): void => {
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, fontSize: '16px', getPropertyValue: () => '8px' } as unknown as CSSStyleDeclaration);
-  };
-
   // An open popover with a panel of 300 by 200 pixels, its trigger in the given box, and the call that changes a box while it is open.
-  async function placed(placement: string, trigger: Place, direction = 'ltr'): Promise<{ host: PopoverHost; panel: HTMLElement; place: (selector: string, box: Place) => void }> {
+  async function placed(
+    placement: string,
+    trigger: Place,
+    direction = 'ltr',
+  ): Promise<{ host: PopoverHost; panel: HTMLElement; place: (selector: string, box: Place) => void }> {
     styled(direction);
     const layout = placeBoxes({ '.cf-popover': trigger, '.cf-popover__panel': [0, 0, 300, 200] });
     restore = layout.restore;
     const host = await mountElement<PopoverHost>('cf-popover', { heading: 'Project owner', placement, open: true }, CONTENT);
-    return { host, panel: inside(host, '[role="dialog"]'), place: (selector, box) => { layout.places[selector] = box; } };
+    return {
+      host,
+      panel: inside(host, '[role="dialog"]'),
+      place: (selector, box) => {
+        layout.places[selector] = box;
+      },
+    };
   }
 
   it.each([
     { where: 'a start panel near the right edge moves left', placement: 'start', left: 1200, direction: 'ltr', shift: '-228px' },
     { where: 'an end panel near the left edge moves right', placement: 'end', left: 10, direction: 'ltr', shift: '238px' },
     { where: 'a centered panel with room on both sides stays', placement: 'center', left: 640, direction: 'ltr', shift: '0px' },
-    { where: 'a start panel of a page that reads from the right lines up with the right edge of the trigger', placement: 'start', left: 10, direction: 'rtl', shift: '238px' },
+    {
+      where: 'a start panel of a page that reads from the right lines up with the right edge of the trigger',
+      placement: 'start',
+      left: 10,
+      direction: 'rtl',
+      shift: '238px',
+    },
   ])('keeps the panel in the window: $where', async ({ placement, left, direction, shift }) => {
     const { panel } = await placed(placement, [left, 100, 60, 40], direction);
     expect(panel.style.getPropertyValue('--_shift')).toBe(shift);
@@ -146,7 +199,7 @@ describe('where a popover opens', () => {
   it('is placed again when the page scrolls and when its content grows, for as long as it is open', async () => {
     const resize = mockResizes();
     const { host, place } = await placed('start', [100, 500, 60, 40]);
-    const above = (): boolean => inside(host, '[role="dialog"]').parentElement!.classList.contains('cf-popover--above');
+    const above = (): boolean => present(inside(host, '[role="dialog"]').parentElement).classList.contains('cf-popover--above');
     expect(above()).toBe(false);
     place('.cf-popover__panel', [0, 0, 300, 400]);
     await resize();
@@ -173,7 +226,8 @@ describe('where a popover opens', () => {
     { where: 'below the window, where a person sees neither side', placement: 'start', top: 5000, above: false },
   ])('opens $where: above is $above', async ({ placement, top, above }) => {
     styled('ltr');
-    const open = (): Promise<HTMLElement> => mount(`<cf-popover heading="Project owner" trigger-label="Details" placement="${placement}" open>The team owns the project.</cf-popover>`);
+    const open = (): Promise<HTMLElement> =>
+      mount(`<cf-popover heading="Project owner" trigger-label="Details" placement="${placement}" open>The team owns the project.</cf-popover>`);
     expect(await opensAbove(open, top, { surface: 'cf-popover__panel', above: 'cf-popover--above' })).toBe(above);
   });
 });

@@ -27,7 +27,12 @@ function png({ width, rows, depth = 8, colorType = 6, interlace = 0 }: Picture):
   header.writeUInt32BE(width, 0);
   header.writeUInt32BE(rows.length, 4);
   header.set([depth, colorType, 0, 0, interlace], 8);
-  return Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), chunk('IHDR', header), chunk('IDAT', deflateSync(Buffer.from(rows.flat()))), chunk('IEND', Buffer.alloc(0))]);
+  return Buffer.concat([
+    Buffer.from('89504e470d0a1a0a', 'hex'),
+    chunk('IHDR', header),
+    chunk('IDAT', deflateSync(Buffer.from(rows.flat()))),
+    chunk('IEND', Buffer.alloc(0)),
+  ]);
 }
 
 const GREEN = [45, 106, 79, 255];
@@ -36,7 +41,8 @@ const GRAY = [128, 128, 128, 255];
 
 describe('seedsFromLogo', () => {
   it('reads the colors of an SVG, the one with the most share times strength of color first, and leaves out black, white, and gray', () => {
-    const svg = '<svg><path fill="#2D6A4F"/><path fill="#2D6A4F"/><path stroke="rgb(173, 47, 34)"/><path fill="white"/><path fill="#888"/><stop stop-color="navy"/><path fill="none"/></svg>';
+    const svg =
+      '<svg><path fill="#2D6A4F"/><path fill="#2D6A4F"/><path stroke="rgb(173, 47, 34)"/><path fill="white"/><path fill="#888"/><stop stop-color="navy"/><path fill="none"/></svg>';
     const colors = seedsFromLogo(Buffer.from(svg));
     expect(colors.map((color) => color.hex)).toEqual(['#000080', '#AD2F22', '#2D6A4F']);
     expect(colors.map((color) => color.share)).toEqual([0.25, 0.25, 0.5]);
@@ -44,7 +50,10 @@ describe('seedsFromLogo', () => {
 
   it('takes two close shades for one color, nearer to the one there is more of', () => {
     const paths = ['#2D6A4F', '#2D6A4F', '#2D6A4F', '#3A7D5E', '#AD2F22'].map((color) => `<path fill="${color}"/>`).join('');
-    expect(seedsFromLogo(Buffer.from(`<svg>${paths}</svg>`))).toEqual([{ hex: '#306F53', share: 0.8 }, { hex: '#AD2F22', share: 0.2 }]);
+    expect(seedsFromLogo(Buffer.from(`<svg>${paths}</svg>`))).toEqual([
+      { hex: '#306F53', share: 0.8 },
+      { hex: '#AD2F22', share: 0.2 },
+    ]);
   });
 
   it('reads the colored and solid pixels of a PNG, whatever filter a row has', () => {
@@ -61,7 +70,7 @@ describe('seedsFromLogo', () => {
 
   it('reads a PNG with no opacity', () => {
     const colors = seedsFromLogo(png({ width: 2, colorType: 2, rows: [[0, 45, 106, 79, 173, 47, 34]] }));
-    expect(colors.map((color) => color.hex).sort()).toEqual(['#2D6A4F', '#AD2F22']);
+    expect(colors.map((color) => color.hex).toSorted()).toEqual(['#2D6A4F', '#AD2F22']);
   });
 
   it.each([
@@ -69,17 +78,22 @@ describe('seedsFromLogo', () => {
     ['a PNG with a palette', png({ width: 1, colorType: 3, rows: [[0, 0]] }), 'Logo colors need an SVG or an 8-bit RGB or RGBA PNG'],
     ['a PNG of 16 bits', png({ width: 1, depth: 16, rows: [[0, 0, 0, 0, 0, 0, 0, 0, 0]] }), 'Logo colors need an SVG or an 8-bit RGB or RGBA PNG'],
     ['an interlaced PNG', png({ width: 1, interlace: 1, rows: [[0, ...GREEN]] }), 'Logo colors need an SVG or an 8-bit RGB or RGBA PNG'],
-    ['a logo with no color', Buffer.from('<svg><path fill="black"/><path fill="#FFFFFF"/></svg>'), 'The logo has no colored area that is large enough'],
+    [
+      'a logo with no color',
+      Buffer.from('<svg><path fill="black"/><path fill="#FFFFFF"/></svg>'),
+      'The logo has no colored area that is large enough',
+    ],
   ])('refuses %s', (_what, buffer, message) => {
     expect(() => seedsFromLogo(buffer)).toThrow(message);
   });
 });
 
+const readReference = (): Buffer => Buffer.from('<svg><path fill="#2D6A4F"/></svg>');
+
 describe('a config that takes its key colors from a logo', () => {
   const registry = registryOf(STOCK_FOLDER);
   const context = { templatePrefix: 'cf', registry, tokenRoles: parseTokenRoles(registry.text('token-roles.json')) };
   const config = parseConfig({ color: { seeds: { from: 'logo' } } });
-  const readReference = (): Buffer => Buffer.from('<svg><path fill="#2D6A4F"/></svg>');
 
   it('gets the token files of the colors of the logo, and a line that says which they are', () => {
     const tokens = generateTokens(config, { ...context, seedLogoReference: 'logo/mark.svg', readReference });

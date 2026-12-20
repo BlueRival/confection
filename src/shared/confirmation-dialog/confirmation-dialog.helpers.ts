@@ -6,18 +6,29 @@ export function confirmDialog({ heading, message, confirmLabel, cancelLabel, var
   return new Promise((resolve) => {
     const dialog = document.createElement('cf-confirmation-dialog');
     Object.assign(dialog, { heading, message });
-    if (confirmLabel) Object.assign(dialog, { confirmLabel });
-    if (cancelLabel) Object.assign(dialog, { cancelLabel });
-    if (variant) Object.assign(dialog, { variant });
-    if (requireText) Object.assign(dialog, { requireText });
+    if (confirmLabel) {
+      Object.assign(dialog, { confirmLabel });
+    }
+    if (cancelLabel) {
+      Object.assign(dialog, { cancelLabel });
+    }
+    if (variant) {
+      Object.assign(dialog, { variant });
+    }
+    if (requireText) {
+      Object.assign(dialog, { requireText });
+    }
     let confirmed = false;
-    dialog.addEventListener('cf-confirm', () => { confirmed = true; });
+    dialog.addEventListener('cf-confirm', () => {
+      confirmed = true;
+    });
     dialog.addEventListener('cf-close', () => {
       dialog.remove();
       resolve(confirmed);
     });
     document.body.append(dialog);
-    const show: unknown = Reflect.get(dialog, 'show');
-    if (typeof show === 'function') void show.call(dialog);
+    if ('show' in dialog && typeof dialog.show === 'function') {
+      void dialog.show();
+    }
   });
 }

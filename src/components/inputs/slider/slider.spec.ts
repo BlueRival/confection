@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './slider.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -7,10 +8,13 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { enter, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './slider.samples.ts';
 
-interface SliderHost extends HTMLElement { value: string }
+interface SliderHost extends HTMLElement {
+  formResetCallback(): void;
+  value: string;
+}
 
 // The slider with its range input, and its number field when it has one.
-async function slider(settings: Record<string, unknown> = {}): Promise<{ host: SliderHost; range: HTMLInputElement; shown: () => string }> {
+async function slider(settings: Record<string, SettingValue> = {}): Promise<{ host: SliderHost; range: HTMLInputElement; shown: () => string }> {
   const host = await mountElement<SliderHost>('cf-slider', { label: 'Volume', name: 'volume', ...settings });
   return { host, range: inside<HTMLInputElement>(host, '#control'), shown: () => textsOf(host, '[part="value"]')[0] ?? '' };
 }
@@ -37,7 +41,11 @@ describe('slider', () => {
 
   it('tells a screen reader the value with its unit, and shows the scale unless it is hidden', async () => {
     const { range, shown, host } = await slider({ value: '30', unit: 'days', max: 90 });
-    expect([range.getAttribute('aria-valuetext'), shown(), textsOf(host, '[part="scale"] span')]).toEqual(['30 days', '30 days', ['0 days', '90 days']]);
+    expect([range.getAttribute('aria-valuetext'), shown(), textsOf(host, '[part="scale"] span')]).toEqual([
+      '30 days',
+      '30 days',
+      ['0 days', '90 days'],
+    ]);
     const percent = await slider({ value: '75', unit: '%' });
     expect([percent.range.getAttribute('aria-valuetext'), textsOf(percent.host, '[part="scale"] span')]).toEqual(['75%', ['0%', '100%']]);
     const bare = await slider({ hideScale: true });
@@ -98,11 +106,15 @@ describe('slider', () => {
     host.setAttribute('value', '20');
     await enter(range, '70');
     await enter(typeIn(host), '8');
-    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    host.formResetCallback();
     await send(host, new Event('x'));
     expect([host.value, typeIn(host).value]).toEqual(['', '50']);
     const off = await slider({ showInput: true, disabled: true });
-    expect([off.range.disabled, typeIn(off.host).disabled, off.host.shadowRoot?.querySelector('.cf-slider__rail--disabled') !== null]).toEqual([true, true, true]);
+    expect([off.range.disabled, typeIn(off.host).disabled, off.host.shadowRoot?.querySelector('.cf-slider__rail--disabled') !== null]).toEqual([
+      true,
+      true,
+      true,
+    ]);
   });
 });
 

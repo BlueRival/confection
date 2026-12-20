@@ -1,21 +1,29 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './drawer.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, point, press, send, sendThroughSlot } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './drawer.samples.ts';
 
-interface DrawerHost extends HTMLElement { open: boolean; show(): Promise<void>; close(reason?: string): Promise<void> }
+interface DrawerHost extends HTMLElement {
+  open: boolean;
+  show(): Promise<void>;
+  close(reason?: string): Promise<void>;
+}
 
 const BODY = '<input id="name" /><button slot="footer">Save</button>';
 
 // A drawer with a field in its body, the closes it has told the page about, and its native dialog.
-async function drawer(settings: Record<string, unknown> = {}): Promise<{ host: DrawerHost; closes: unknown[]; dialog: HTMLDialogElement }> {
+async function drawer(settings: Record<string, SettingValue> = {}): Promise<{ host: DrawerHost; closes: SettingValue[]; dialog: HTMLDialogElement }> {
   const host = await mountElement<DrawerHost>('cf-drawer', { heading: 'Filters', ...settings }, BODY);
   return { host, closes: heard(host, 'cf-close'), dialog: inside<HTMLDialogElement>(host, 'dialog') };
 }
+
+const locked = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
 
 describe('drawer', () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -41,7 +49,7 @@ describe('drawer', () => {
 
   it('closes with Escape, the close button, and a click on the backdrop, and says which one it was', async () => {
     const { host, closes, dialog } = await drawer({ open: true });
-    const reasons = async (act: () => Promise<unknown>): Promise<void> => {
+    const reasons = async <Settled>(act: () => Promise<Settled>): Promise<void> => {
       await host.show();
       await vi.waitFor(() => expect(dialog.open).toBe(true));
       await act();
@@ -50,7 +58,10 @@ describe('drawer', () => {
     await reasons(() => Promise.resolve(dialog.dispatchEvent(new Event('cancel', { cancelable: true }))));
     await reasons(() => click(inside(host, '.cf-drawer__close')));
     const frame = inside(host, '.cf-drawer__frame');
-    await reasons(async () => { await point(frame, 'pointerdown'); await click(frame); });
+    await reasons(async () => {
+      await point(frame, 'pointerdown');
+      await click(frame);
+    });
     expect(closes).toEqual([{ reason: 'escape' }, { reason: 'close-button' }, { reason: 'backdrop' }]);
   });
 
@@ -79,7 +90,7 @@ describe('drawer', () => {
     expect(document.activeElement).toBe(before);
     const shiftTab = await press(close, 'Tab', { shiftKey: true });
     expect([shiftTab.defaultPrevented, document.activeElement]).toEqual([true, host.querySelector('button')]);
-    const tab = await sendThroughSlot(host.querySelector('button')!, dialog, new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }));
+    const tab = await sendThroughSlot(present(host.querySelector('button')), dialog, new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }));
     expect([tab.defaultPrevented, host.shadowRoot?.activeElement === close]).toEqual([true, true]);
   });
 
@@ -103,7 +114,6 @@ describe('drawer', () => {
   it('lets the page scroll again when it is taken off the page while it is open', async () => {
     const { host, dialog } = await drawer({ open: true });
     await vi.waitFor(() => expect(dialog.open).toBe(true));
-    const locked = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
     expect(locked()).toBe(true);
     host.remove();
     expect(locked()).toBe(false);

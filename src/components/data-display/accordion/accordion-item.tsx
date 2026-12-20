@@ -43,9 +43,13 @@ export class CfAccordionItem {
   }
 
   private applyOpen(open: boolean, emit: boolean): void {
-    if (this.open === open) return;
+    if (this.open === open) {
+      return;
+    }
     this.open = open;
-    if (emit) this.cfToggle.emit({ open });
+    if (emit) {
+      this.cfToggle.emit({ open });
+    }
   }
 
   // The heading level, read from the parent accordion.
@@ -63,15 +67,31 @@ export class CfAccordionItem {
     return (
       <div class={{ 'cf-accordion__item': true, 'cf-accordion__item--open': this.open }} part="item">
         <div class="cf-accordion__heading" role="heading" aria-level={this.level()} part="heading">
-          <button type="button" class="cf-accordion__trigger" part="trigger" id={triggerId}
-            aria-expanded={this.open ? 'true' : 'false'} aria-controls={panelId} onClick={this.handleClick}>
+          <button
+            type="button"
+            class="cf-accordion__trigger"
+            part="trigger"
+            id={triggerId}
+            aria-expanded={this.open ? 'true' : 'false'}
+            aria-controls={panelId}
+            onClick={this.handleClick}
+          >
             <span class="cf-accordion__title">{this.heading}</span>
             <Icon name="chevron-down" class="cf-accordion__icon" />
           </button>
         </div>
-        <div class={{ 'cf-accordion__panel': true, 'cf-accordion__panel--collapsible': true, 'cf-accordion__panel--open': this.open }}
-          part="panel" id={panelId} role="region" aria-labelledby={triggerId}>
-          <div class="cf-accordion__clip"><div class="cf-accordion__content" part="content"><slot></slot></div></div>
+        <div
+          class={{ 'cf-accordion__panel': true, 'cf-accordion__panel--collapsible': true, 'cf-accordion__panel--open': this.open }}
+          part="panel"
+          id={panelId}
+          role="region"
+          aria-labelledby={triggerId}
+        >
+          <div class="cf-accordion__clip">
+            <div class="cf-accordion__content" part="content">
+              <slot></slot>
+            </div>
+          </div>
         </div>
       </div>
     );

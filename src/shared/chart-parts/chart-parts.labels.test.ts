@@ -1,8 +1,22 @@
 // The rules of every chart label: no label touches another or a line, none leaves the drawing, and a label that does not fit is cut or left out.
 import { describe, expect, it } from 'vitest';
-import { clearSpans, fitLines, fitTicks, keepInside, keepValuesClear, pathTouchesBox, spreadLabels, textWidth, thinEvery, time, wrapOrCut } from './chart-parts.labels.ts';
+import {
+  clearSpans,
+  fitLines,
+  fitTicks,
+  keepInside,
+  keepValuesClear,
+  pathTouchesBox,
+  spreadLabels,
+  textWidth,
+  thinEvery,
+  time,
+  wrapOrCut,
+} from './chart-parts.labels.ts';
 
 const BOX = { x0: 100, y0: 100, x1: 200, y1: 120 };
+
+const at = (x: number, priority: number): { x: number; y: number; text: string; priority: number } => ({ x, y: 50, text: '1,234', priority });
 
 describe('the labels of a chart', () => {
   it('reads a date as a day in UTC, so a label never shifts with the time zone of the reader', () => {
@@ -17,17 +31,72 @@ describe('the labels of a chart', () => {
   });
 
   it('finds a line that crosses a label or passes within the gap, and not one that passes outside it', () => {
-    expect(pathTouchesBox([[0, 110], [300, 110]], BOX)).toBe(true);
-    expect(pathTouchesBox([[0, 0], [300, 220]], BOX)).toBe(true);
-    expect(pathTouchesBox([[0, 125], [300, 125]], BOX)).toBe(true);
-    expect(pathTouchesBox([[0, 127], [300, 127]], BOX)).toBe(false);
-    expect(pathTouchesBox([[150, 0], [150, 90]], BOX)).toBe(false);
-    expect(pathTouchesBox([[0, 0], [50, 110], [90, 300]], BOX)).toBe(false);
+    expect(
+      pathTouchesBox(
+        [
+          [0, 110],
+          [300, 110],
+        ],
+        BOX,
+      ),
+    ).toBe(true);
+    expect(
+      pathTouchesBox(
+        [
+          [0, 0],
+          [300, 220],
+        ],
+        BOX,
+      ),
+    ).toBe(true);
+    expect(
+      pathTouchesBox(
+        [
+          [0, 125],
+          [300, 125],
+        ],
+        BOX,
+      ),
+    ).toBe(true);
+    expect(
+      pathTouchesBox(
+        [
+          [0, 127],
+          [300, 127],
+        ],
+        BOX,
+      ),
+    ).toBe(false);
+    expect(
+      pathTouchesBox(
+        [
+          [150, 0],
+          [150, 90],
+        ],
+        BOX,
+      ),
+    ).toBe(false);
+    expect(
+      pathTouchesBox(
+        [
+          [0, 0],
+          [50, 110],
+          [90, 300],
+        ],
+        BOX,
+      ),
+    ).toBe(false);
   });
 
   it('cuts a vertical line where labels stand on it, and leaves it whole beside them', () => {
-    expect(clearSpans(150, [0, 200], [BOX])).toEqual([[0, 94], [126, 200]]);
-    expect(clearSpans(150, [0, 200], [BOX, { ...BOX, y0: 110, y1: 150 }])).toEqual([[0, 94], [156, 200]]);
+    expect(clearSpans(150, [0, 200], [BOX])).toEqual([
+      [0, 94],
+      [126, 200],
+    ]);
+    expect(clearSpans(150, [0, 200], [BOX, { ...BOX, y0: 110, y1: 150 }])).toEqual([
+      [0, 94],
+      [156, 200],
+    ]);
     expect(clearSpans(50, [0, 200], [BOX])).toEqual([[0, 200]]);
     expect(clearSpans(150, [100, 120], [BOX])).toEqual([]);
   });
@@ -40,7 +109,6 @@ describe('the labels of a chart', () => {
   });
 
   it('keeps the value of the taller bar when two values would touch', () => {
-    const at = (x: number, priority: number): { x: number; y: number; text: string; priority: number } => ({ x, y: 50, text: '1,234', priority });
     expect(keepValuesClear([at(0, 1), at(20, 3), at(200, 2)])).toEqual([false, true, true]);
   });
 

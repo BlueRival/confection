@@ -39,7 +39,11 @@ export const samples: readonly Sample[] = [
       accountName: 'Operations',
       copyright: 'Copyright 2026 Operations.',
       sections: [{ heading: 'Support', links: links(['Status', 'Contact us']) }],
-      metaLinks: [{ label: 'Privacy', href: '#privacy' }, { label: 'Terms', href: '#terms' }, { label: 'Accessibility', href: '#accessibility' }],
+      metaLinks: [
+        { label: 'Privacy', href: '#privacy' },
+        { label: 'Terms', href: '#terms' },
+        { label: 'Accessibility', href: '#accessibility' },
+      ],
     },
     html: '',
   },

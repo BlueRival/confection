@@ -12,6 +12,7 @@ import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../cal
 
 import type { RangeEnd } from './date-range-picker.types';
 import { savedEntries } from '../../../shared/form-state';
+import type { FormValue } from '../../../shared/form-state';
 import { languageOf, textOf } from '../../../shared/language/language';
 
 interface Problems {
@@ -40,9 +41,15 @@ interface Problems {
 @Component({
   tag: 'cf-date-range-picker',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
-    '../../actions/button/button.css', '../date-picker/date-picker.css', 'date-range-picker.css', 'date-range-picker.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../text-input/text-input.css',
+    '../../actions/button/button.css',
+    '../date-picker/date-picker.css',
+    'date-range-picker.css',
+    'date-range-picker.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -99,7 +106,9 @@ export class CfDateRangePicker extends CfField {
   private fieldFocusWanted = '';
 
   private readonly outsidePointer = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) this.closePopup();
+    if (this.open && !event.composedPath().includes(this.host)) {
+      this.closePopup();
+    }
   };
 
   connectedCallback(): void {
@@ -138,8 +147,11 @@ export class CfDateRangePicker extends CfField {
   }
 
   private setText(which: RangeEnd, text: string): void {
-    if (which === 'start') this._startText = text;
-    else this._endText = text;
+    if (which === 'start') {
+      this._startText = text;
+    } else {
+      this._endText = text;
+    }
   }
 
   private date(which: RangeEnd): string {
@@ -147,8 +159,11 @@ export class CfDateRangePicker extends CfField {
   }
 
   private setDate(which: RangeEnd, value: string): void {
-    if (which === 'start') this.start = value;
-    else this.end = value;
+    if (which === 'start') {
+      this.start = value;
+    } else {
+      this.end = value;
+    }
   }
 
   // Dates the consumer sets fill the text. Dates the user typed do not rewrite what was typed.
@@ -165,7 +180,9 @@ export class CfDateRangePicker extends CfField {
   override get formValue(): FormData | null {
     const startName = this.startName || (this.name ? `${this.name}-start` : '');
     const endName = this.endName || (this.name ? `${this.name}-end` : '');
-    if (!startName || !endName) return null;
+    if (!startName || !endName) {
+      return null;
+    }
     const data = new FormData();
     data.append(startName, this.start);
     data.append(endName, this.end);
@@ -174,11 +191,17 @@ export class CfDateRangePicker extends CfField {
 
   // What is wrong with one field. An empty field counts only after the user is done.
   private ownProblem(text: string, which: RangeEnd): string {
-    if (!text.trim()) return this._touched && this.required ? textOf(this.language, which === 'start' ? 'enterStartDateFormat' : 'enterEndDateFormat', this.formatValues) : '';
+    if (!text.trim()) {
+      return this._touched && this.required
+        ? textOf(this.language, which === 'start' ? 'enterStartDateFormat' : 'enterEndDateFormat', this.formatValues)
+        : '';
+    }
     const checked = checkText(text, this.limits);
     if (checked.problem && this.maxMessage && this.max) {
       const ignoringMax = checkText(text, { ...this.limits, max: '' });
-      if (ignoringMax.value && compare(ignoringMax.value, this.max) > 0) return this.maxMessage;
+      if (ignoringMax.value && compare(ignoringMax.value, this.max) > 0) {
+        return this.maxMessage;
+      }
     }
     return checked.problem;
   }
@@ -189,8 +212,9 @@ export class CfDateRangePicker extends CfField {
     let end = this.ownProblem(this._endText, 'end');
     // A start or end that is not a real date has no text in its field (the field is empty), and has no days to compare or count.
     if (!start && !end && isValidISO(this.start) && isValidISO(this.end)) {
-      if (compare(this.start, this.end) > 0) end = textOf(this.language, 'endBeforeStart');
-      else if (this.maxDays && daysBetween(this.start, this.end) + 1 > this.maxDays) {
+      if (compare(this.start, this.end) > 0) {
+        end = textOf(this.language, 'endBeforeStart');
+      } else if (this.maxDays && daysBetween(this.start, this.end) + 1 > this.maxDays) {
         end = textOf(this.language, 'rangeTooLong', { days: this.maxDays });
       }
     }
@@ -242,14 +266,20 @@ export class CfDateRangePicker extends CfField {
 
   override renderHint(): VNode {
     const format = textOf(this.language, 'dateFormatHint', this.formatValues);
-    return <p class="cf-form-field__hint" id="hint">{this.hint ? `${this.hint} ` : ''}{format}</p>;
+    return (
+      <p class="cf-form-field__hint" id="hint">
+        {this.hint ? `${this.hint} ` : ''}
+        {format}
+      </p>
+    );
   }
 
   private message(id: string, text: string): VNode | null {
     return text ? (
       <p role="paragraph" class="cf-inline-validation-message" id={id}>
         <Icon name="error" class="cf-inline-validation-message__icon" />
-        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>{text}
+        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>
+        {text}
       </p>
     ) : null;
   }
@@ -258,14 +288,16 @@ export class CfDateRangePicker extends CfField {
     return this.message('error', this.error);
   }
 
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) return;
+  protected override copyValidity(control: NativeControl): void {
     const { start, end } = this.problems;
     const problem = this.error || start || end;
-    if (problem) this.internals.setValidity({ customError: true }, problem, control);
-    else if (this.required && (!this.start || !this.end)) this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'enterStartAndEndDate'), control);
-    else this.internals.setValidity({});
+    if (problem) {
+      this.internals.setValidity({ customError: true }, problem, control);
+    } else if (this.required && (!this.start || !this.end)) {
+      this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'enterStartAndEndDate'), control);
+    } else {
+      this.internals.setValidity({});
+    }
   }
 
   formResetCallback(): void {
@@ -273,9 +305,11 @@ export class CfDateRangePicker extends CfField {
     this._touched = false;
   }
 
-  formStateRestoreCallback(state: unknown): void {
+  formStateRestoreCallback(state: FormValue): void {
     const [start, end] = savedEntries(state) ?? [];
-    if (start === undefined || end === undefined) return;
+    if (start === undefined || end === undefined) {
+      return;
+    }
     this.showDates(start, end);
     // The render that would send the dates waits for the calendar inside, so they are sent now.
     this.internals.setFormValue(this.formValue);
@@ -284,12 +318,16 @@ export class CfDateRangePicker extends CfField {
   private showDates(start: string, end: string): void {
     this.start = start;
     this.end = end;
-    for (const which of ['start', 'end'] as const) this.setText(which, isValidISO(this.date(which)) ? formatNumeric(this.date(which), this.language) : '');
+    for (const which of ['start', 'end'] as const) {
+      this.setText(which, isValidISO(this.date(which)) ? formatNumeric(this.date(which), this.language) : '');
+    }
   }
 
   @Watch('open')
   onOpenChange(): void {
-    if (this.open) this.placeWanted = true;
+    if (this.open) {
+      this.placeWanted = true;
+    }
   }
 
   override componentDidRender(): void {
@@ -298,7 +336,9 @@ export class CfDateRangePicker extends CfField {
       this.placeWanted = false;
       const popup = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-date-picker__popup');
       const fields = this.host.shadowRoot?.querySelector('.cf-date-range-picker__fields');
-      if (popup && fields) ({ above: this._above, end: this._end } = placePopup(popup, fields));
+      if (popup && fields) {
+        ({ above: this._above, end: this._end } = placePopup(popup, fields));
+      }
     }
     if (this.focusWanted) {
       this.focusWanted = false;
@@ -312,7 +352,9 @@ export class CfDateRangePicker extends CfField {
   }
 
   private async showPopup(which: RangeEnd): Promise<void> {
-    if (this.disabled || this.open) return;
+    if (this.disabled || this.open) {
+      return;
+    }
     this.opener = which;
     this.snapshot = { start: this.start, end: this.end };
     await this.calendar?.reveal(this.start || this.end || undefined);
@@ -322,11 +364,17 @@ export class CfDateRangePicker extends CfField {
 
   // Closing before the user chooses an end date puts the dates back as they were.
   private closePopup({ restoreFocus = false }: { restoreFocus?: boolean } = {}): void {
-    if (!this.open) return;
+    if (!this.open) {
+      return;
+    }
     this.open = false;
-    if (this.start && !this.end && this.snapshot) this.setDates(this.snapshot.start, this.snapshot.end);
+    if (this.start && !this.end && this.snapshot) {
+      this.setDates(this.snapshot.start, this.snapshot.end);
+    }
     this.snapshot = null;
-    if (restoreFocus) this.host.shadowRoot?.querySelector<HTMLElement>(`.cf-date-range-picker__item--${this.opener} .cf-date-picker__button`)?.focus();
+    if (restoreFocus) {
+      this.host.shadowRoot?.querySelector<HTMLElement>(`.cf-date-range-picker__item--${this.opener} .cf-date-picker__button`)?.focus();
+    }
   }
 
   private setDates(start: string, end: string): void {
@@ -375,8 +423,12 @@ export class CfDateRangePicker extends CfField {
   private readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
     const inside = next instanceof Node && Boolean(this.host.shadowRoot?.contains(next));
-    if (this.open && !inside && next instanceof Node) this.closePopup();
-    if (!inside) this._touched = true;
+    if (this.open && !inside && next instanceof Node) {
+      this.closePopup();
+    }
+    if (!inside) {
+      this._touched = true;
+    }
   };
 
   private readonly handleClose = (): void => {
@@ -388,7 +440,9 @@ export class CfDateRangePicker extends CfField {
     const { start = '', end = '' } = event.detail;
     this.setDates(start, end);
     this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    if (!end) return;
+    if (!end) {
+      return;
+    }
     this._touched = true;
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
     this.snapshot = null;
@@ -399,19 +453,51 @@ export class CfDateRangePicker extends CfField {
     const error = this.shown[which];
     return (
       <div part={which} class={`cf-date-range-picker__item cf-date-range-picker__item--${which}`}>
-        <label class="cf-form-field__label" htmlFor={which}>{label}</label>
+        <label class="cf-form-field__label" htmlFor={which}>
+          {label}
+        </label>
         {this.message(`${which}-error`, error)}
         <div class="cf-date-picker__field">
-          <input part="input" id={which} class="cf-text-input cf-date-picker__input" type="text" inputMode="numeric"
-            autocomplete="off" value={this.text(which)} ref={liveValue(this.text(which))} required={this.required}
-            disabled={this.disabled} aria-invalid={error || this.error ? 'true' : undefined}
-            aria-describedby={this.fieldDescribedBy(which)} onInput={(e: Event) => this.typeIn(e, which)}
-            onChange={this.handleFieldChange} onKeyDown={(e: KeyboardEvent) => this.inputKeydown(e, which)} />
-          <button part="button" type="button" class="cf-date-picker__button" disabled={this.disabled}
-            aria-haspopup="dialog" aria-expanded={this.open ? 'true' : 'false'} aria-controls="popup"
-            aria-label={this.date(which) ? textOf(this.host, which === 'start' ? 'chooseStartDateOf' : 'chooseEndDateOf', { date: formatLong(this.date(which), this.language) })
-              : textOf(this.host, which === 'start' ? 'chooseStartDate' : 'chooseEndDate')}
-            onClick={() => { if (this.open) this.closePopup(); else void this.showPopup(which); }}>
+          <input
+            part="input"
+            id={which}
+            class="cf-text-input cf-date-picker__input"
+            type="text"
+            inputMode="numeric"
+            autocomplete="off"
+            value={this.text(which)}
+            ref={liveValue(this.text(which))}
+            required={this.required}
+            disabled={this.disabled}
+            aria-invalid={error || this.error ? 'true' : undefined}
+            aria-describedby={this.fieldDescribedBy(which)}
+            onInput={(e: Event) => this.typeIn(e, which)}
+            onChange={this.handleFieldChange}
+            onKeyDown={(e: KeyboardEvent) => this.inputKeydown(e, which)}
+          />
+          <button
+            part="button"
+            type="button"
+            class="cf-date-picker__button"
+            disabled={this.disabled}
+            aria-haspopup="dialog"
+            aria-expanded={this.open ? 'true' : 'false'}
+            aria-controls="popup"
+            aria-label={
+              this.date(which)
+                ? textOf(this.host, which === 'start' ? 'chooseStartDateOf' : 'chooseEndDateOf', {
+                    date: formatLong(this.date(which), this.language),
+                  })
+                : textOf(this.host, which === 'start' ? 'chooseStartDate' : 'chooseEndDate')
+            }
+            onClick={() => {
+              if (this.open) {
+                this.closePopup();
+              } else {
+                void this.showPopup(which);
+              }
+            }}
+          >
             <Icon name="calendar" class="cf-date-picker__icon" />
           </button>
         </div>
@@ -422,20 +508,39 @@ export class CfDateRangePicker extends CfField {
   // Tells the user what the next click in the calendar sets.
   get calendarStatus(): string {
     const language = this.language;
-    if (this.start && !this.end) return textOf(language, 'rangeStartChosen', { date: formatLong(this.start, language) });
-    if (this.start && this.end) return textOf(language, 'rangeChosen', { start: formatLong(this.start, language), end: formatLong(this.end, language) });
+    if (this.start && !this.end) {
+      return textOf(language, 'rangeStartChosen', { date: formatLong(this.start, language) });
+    }
+    if (this.start && this.end) {
+      return textOf(language, 'rangeChosen', { start: formatLong(this.start, language), end: formatLong(this.end, language) });
+    }
     return textOf(language, 'rangeChooseStart');
   }
 
   private renderPopup(): VNode {
     return (
       <div part="popup" id="popup" class="cf-date-picker__popup" role="dialog" aria-label={textOf(this.host, 'chooseDates')} tabindex="-1">
-        <cf-calendar part="calendar" plain range months={2} start={this.start || undefined} end={this.end || undefined}
-          today={this.today || undefined} timeZone={this.timeZone || undefined} min={this.min || undefined}
-          max={this.max || undefined} isDateDisabled={this.isDateDisabled} onCf-select={this.handleSelect}></cf-calendar>
+        <cf-calendar
+          part="calendar"
+          plain
+          range
+          months={2}
+          start={this.start || undefined}
+          end={this.end || undefined}
+          today={this.today || undefined}
+          timeZone={this.timeZone || undefined}
+          min={this.min || undefined}
+          max={this.max || undefined}
+          isDateDisabled={this.isDateDisabled}
+          onCf-select={this.handleSelect}
+        ></cf-calendar>
         <div class="cf-date-picker__footer">
-          <span class="cf-date-range-picker__status" role="status">{this.open ? this.calendarStatus : ''}</span>
-          <button type="button" class="cf-button cf-button--tertiary cf-button--sm" onClick={this.handleClose}>{textOf(this.host, 'close')}</button>
+          <span class="cf-date-range-picker__status" role="status">
+            {this.open ? this.calendarStatus : ''}
+          </span>
+          <button type="button" class="cf-button cf-button--tertiary cf-button--sm" onClick={this.handleClose}>
+            {textOf(this.host, 'close')}
+          </button>
         </div>
       </div>
     );
@@ -451,8 +556,12 @@ export class CfDateRangePicker extends CfField {
     };
     const invalid = Boolean(this.error || this.shown.start || this.shown.end);
     return (
-      <fieldset part="group" class={{ 'cf-form-field': true, 'cf-date-range-picker': true, 'cf-form-field--error': invalid }}
-        disabled={this.disabled} aria-describedby={this.describedBy}>
+      <fieldset
+        part="group"
+        class={{ 'cf-form-field': true, 'cf-date-range-picker': true, 'cf-form-field--error': invalid }}
+        disabled={this.disabled}
+        aria-describedby={this.describedBy}
+      >
         {this.renderLabel('legend')}
         <div class="cf-date-range-picker__body">
           {this.renderHint()}

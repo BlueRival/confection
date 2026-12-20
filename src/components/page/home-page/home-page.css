@@ -89,7 +89,8 @@
   .cf-home-page__task {
     position: relative;
     block-size: 100%;
-    transition: border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+    transition:
+      border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
       box-shadow var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 

@@ -35,10 +35,7 @@ describe('missingPermissions', () => {
   });
 
   it('passes when the calling job grants it', () => {
-    const caller = CALLER.replace(
-      '    uses:',
-      '    permissions:\n      contents: read\n      actions: read\n    uses:',
-    );
+    const caller = CALLER.replace('    uses:', '    permissions:\n      contents: read\n      actions: read\n    uses:');
 
     assert.deepEqual(missingPermissions({ 'caller.yml': caller, 'called.yml': CALLED }), []);
   });
@@ -64,8 +61,8 @@ describe('missingPermissions', () => {
   });
 
   it('holds for the workflows of this repository', () => {
-    const files = readdirSync(WORKFLOWS).filter(name => name.endsWith('.yml'));
-    const texts = Object.fromEntries(files.map(name => [name, readFileSync(join(WORKFLOWS, name), 'utf8')]));
+    const files = readdirSync(WORKFLOWS).filter((name) => name.endsWith('.yml'));
+    const texts = Object.fromEntries(files.map((name) => [name, readFileSync(join(WORKFLOWS, name), 'utf8')]));
 
     assert.deepEqual(missingPermissions(texts), []);
   });

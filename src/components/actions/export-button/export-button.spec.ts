@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './export-button.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './export-button.samples.ts';
 
 describe('export-button', () => {
@@ -19,20 +21,26 @@ describe('export-button', () => {
   });
 });
 
-interface ExportHost extends HTMLElement { open: boolean }
+interface ExportHost extends HTMLElement {
+  open: boolean;
+}
 
-const exporter = (settings: Record<string, unknown> = {}): Promise<ExportHost> => mountElement<ExportHost>('cf-export-button', settings);
+const exporter = (settings: Record<string, SettingValue> = {}): Promise<ExportHost> => mountElement<ExportHost>('cf-export-button', settings);
 
 describe('what an export button does differently from a split button', () => {
   it('asks for the chosen format once, and sends cf-export in place of cf-select, when it has several formats', async () => {
     const host = await exporter({ formats: ['csv', { value: 'json', label: 'JSON lines' }, 'xls', { value: 'pdf' }] });
     const [asked, selected, clicks] = [heard(host, 'cf-export'), heard(host, 'cf-select'), heard(host, 'click')];
     const trigger = inside(host, '[part="trigger"]');
-    expect([trigger.getAttribute('aria-haspopup'), trigger.getAttribute('aria-expanded'), textsOf(host, '[part="trigger"] span')]).toEqual(['menu', 'false', ['Export']]);
+    expect([trigger.getAttribute('aria-haspopup'), trigger.getAttribute('aria-expanded'), textsOf(host, '[part="trigger"] span')]).toEqual([
+      'menu',
+      'false',
+      ['Export'],
+    ]);
     expect(textsOf(host, '[role="menuitem"]')).toEqual(['CSV (.csv)', 'JSON lines', 'XLS', 'PDF (.pdf)']);
     await press(trigger, 'ArrowUp');
     expect([host.open, host.shadowRoot?.activeElement?.textContent]).toEqual([true, 'PDF (.pdf)']);
-    await click(allInside(host, '[role="menuitem"]')[1]!);
+    await click(present(allInside(host, '[role="menuitem"]')[1]));
     expect([asked, selected, clicks, host.open]).toEqual([[{ format: 'json' }], [], [], false]);
   });
 
@@ -40,7 +48,11 @@ describe('what an export button does differently from a split button', () => {
     const host = await exporter({ formats: ['xlsx'] });
     const asked = heard(host, 'cf-export');
     const trigger = inside(host, '[part="trigger"]');
-    expect([textsOf(host, '[part="trigger"] span'), allInside(host, '[role="menu"]'), trigger.hasAttribute('aria-haspopup')]).toEqual([['Export Spreadsheet'], [], false]);
+    expect([textsOf(host, '[part="trigger"] span'), allInside(host, '[role="menu"]'), trigger.hasAttribute('aria-haspopup')]).toEqual([
+      ['Export Spreadsheet'],
+      [],
+      false,
+    ]);
     await press(trigger, 'ArrowDown');
     expect([host.open, asked]).toEqual([false, []]);
     await click(trigger);
@@ -55,7 +67,12 @@ describe('what an export button does differently from a split button', () => {
     Reflect.set(host, 'loading', true);
     await rendered();
     await click(trigger);
-    expect([asked, trigger.getAttribute('aria-busy'), trigger.getAttribute('aria-disabled'), textsOf(host, '.cf-visually-hidden-text')]).toEqual([[], 'true', 'true', ['Preparing export']]);
+    expect([asked, trigger.getAttribute('aria-busy'), trigger.getAttribute('aria-disabled'), textsOf(host, '.cf-visually-hidden-text')]).toEqual([
+      [],
+      'true',
+      'true',
+      ['Preparing export'],
+    ]);
     expect(document.querySelector('cf-live-region-announcer')).not.toBeNull();
     Reflect.set(host, 'loading', false);
     Reflect.set(host, 'disabled', true);
@@ -71,6 +88,15 @@ describe('what an export button does differently from a split button', () => {
     await rendered();
     await rendered();
     expect(host.open).toBe(false);
+  });
+});
+
+describe('the trigger of an export button with several formats', () => {
+  it('opens the menu of formats when it is clicked, and exports nothing yet', async () => {
+    const host = await exporter({ formats: ['csv', 'pdf'] });
+    const asked = heard(host, 'cf-export');
+    await click(inside(host, '[part="trigger"]'));
+    expect([host.open, asked]).toEqual([true, []]);
   });
 });
 

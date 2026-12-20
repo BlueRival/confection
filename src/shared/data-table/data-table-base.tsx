@@ -63,13 +63,18 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   @Prop({ mutable: true }) sortedRows: DataRow[] = [];
 
   /** The selection changed. `detail.ids` lists the selected row ids. */
-  @Event({ eventName: 'cf-selection-change', bubbles: true, composed: true, cancelable: false }) cfSelectionChange!: EventEmitter<{ ids: SelectedIds }>;
+  @Event({ eventName: 'cf-selection-change', bubbles: true, composed: true, cancelable: false }) cfSelectionChange!: EventEmitter<{
+    ids: SelectedIds;
+  }>;
 
   /** The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`. */
   @Event({ eventName: 'cf-sort', bubbles: true, composed: true, cancelable: false }) cfSort!: EventEmitter<{ key: string; direction: SortDirection }>;
 
   /** The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now. */
-  @Event({ eventName: 'cf-row-toggle', bubbles: true, composed: true, cancelable: false }) cfRowToggle!: EventEmitter<{ id: string | number; open: boolean }>;
+  @Event({ eventName: 'cf-row-toggle', bubbles: true, composed: true, cancelable: false }) cfRowToggle!: EventEmitter<{
+    id: string | number;
+    open: boolean;
+  }>;
 
   @State() hasToolbar = false;
   @State() hasFooter = false;
@@ -97,22 +102,32 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   private watchSize(): void {
     const root = this.host.shadowRoot;
     const scroller = root?.querySelector('.cf-data-table__scroller') ?? null;
-    if (scroller === this.watched) return;
+    if (scroller === this.watched) {
+      return;
+    }
     this.watched = scroller;
     this.resizer?.disconnect();
-    if (!scroller) return;
+    if (!scroller) {
+      return;
+    }
     this.resizer?.observe(scroller);
     const table = root?.querySelector('.cf-data-table__table');
-    if (table) this.resizer?.observe(table);
+    if (table) {
+      this.resizer?.observe(table);
+    }
   }
 
   // A selected id whose row is no longer in `rows` leaves the selection.
   @Watch('rows')
   pruneSelection(): void {
-    if (!this.selectedIds.length) return;
+    if (!this.selectedIds.length) {
+      return;
+    }
     const present = new Set(this.rows.map((row) => row.id));
     const kept = this.selectedIds.filter((id) => present.has(id));
-    if (kept.length === this.selectedIds.length) return;
+    if (kept.length === this.selectedIds.length) {
+      return;
+    }
     this.selectedIds = kept;
     this.selectionChanged = true;
   }
@@ -144,12 +159,18 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
 
   private readonly measure = (): void => {
     const scroller = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-data-table__scroller');
-    if (!scroller) return;
+    if (!scroller) {
+      return;
+    }
     const offset = Math.abs(scroller.scrollLeft);
     const moreStart = offset > 1;
     const moreEnd = offset + scroller.clientWidth < scroller.scrollWidth - 1;
-    if (moreStart !== this.moreStart) this.moreStart = moreStart;
-    if (moreEnd !== this.moreEnd) this.moreEnd = moreEnd;
+    if (moreStart !== this.moreStart) {
+      this.moreStart = moreStart;
+    }
+    if (moreEnd !== this.moreEnd) {
+      this.moreEnd = moreEnd;
+    }
   };
 
   private emitSelection(): void {
@@ -197,13 +218,15 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   }
 
   // Cycles ascending, descending, none.
-  private sort(column: DataColumn): void {
+  private cycleSort(column: DataColumn): void {
     const current = this.sortKey === column.key ? this.sortDirection : 'none';
     const next: Readonly<Record<SortDirection, SortDirection>> = { none: 'ascending', ascending: 'descending', descending: 'none' };
     const direction = next[current] ?? 'ascending';
     this.sortKey = column.key;
     this.sortDirection = direction;
-    this.status = textOf(this.host, direction === 'none' ? 'sortRemoved' : direction === 'ascending' ? 'sortedAscending' : 'sortedDescending', { column: column.label });
+    this.status = textOf(this.host, direction === 'none' ? 'sortRemoved' : direction === 'ascending' ? 'sortedAscending' : 'sortedDescending', {
+      column: column.label,
+    });
     this.cfSort.emit({ key: column.key, direction });
   }
 
@@ -220,14 +243,21 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   };
 
   private renderSelectHead(): VNode | null {
-    if (!this.selectable) return null;
+    if (!this.selectable) {
+      return null;
+    }
     const all = this.rows.length > 0 && this.selectedIds.length === this.rows.length;
     const some = this.selectedIds.length > 0 && !all;
     return (
       <th scope="col" class="cf-table__header-cell cf-data-table__select-head">
         <label class="cf-data-table__select-label">
-          {dataTableCheckbox({ label: textOf(this.host, 'selectAllRows'), checked: all, indeterminate: some,
-            disabled: this.loading || this.rows.length === 0, onChange: (e) => this.toggleAll((e.target as HTMLInputElement).checked) })}
+          {dataTableCheckbox({
+            label: textOf(this.host, 'selectAllRows'),
+            checked: all,
+            indeterminate: some,
+            disabled: this.loading || this.rows.length === 0,
+            onChange: (e) => this.toggleAll((e.target as HTMLInputElement).checked),
+          })}
         </label>
       </th>
     );
@@ -259,22 +289,29 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
     return (
       <th scope="col" part="header-cell" class={classes} aria-sort={ariaSort}>
         {column.sortable ? (
-          <button type="button" class="cf-data-table__sort" part="sort-button" onClick={() => this.sort(column)}>
+          <button type="button" class="cf-data-table__sort" part="sort-button" onClick={() => this.cycleSort(column)}>
             <span>{column.label}</span>
             <Icon name={iconName} class={`cf-data-table__sort-icon${sorted ? ' cf-data-table__sort-icon--active' : ''}`} />
           </button>
-        ) : column.label}
+        ) : (
+          column.label
+        )}
       </th>
     );
   }
 
   private renderSelectCell(row: DataRow, name: string, selected: boolean): VNode | null {
-    if (!this.selectable) return null;
+    if (!this.selectable) {
+      return null;
+    }
     return (
       <td class="cf-table__cell cf-data-table__cell cf-data-table__cell--lead cf-data-table__select-cell">
         <label class="cf-data-table__select-label">
-          {dataTableCheckbox({ label: textOf(this.host, 'selectRow', { name }), checked: selected,
-            onChange: (e) => this.toggleRow(row.id, (e.target as HTMLInputElement).checked) })}
+          {dataTableCheckbox({
+            label: textOf(this.host, 'selectRow', { name }),
+            checked: selected,
+            onChange: (e) => this.toggleRow(row.id, (e.target as HTMLInputElement).checked),
+          })}
         </label>
       </td>
     );
@@ -306,9 +343,15 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
       'cf-data-table__cell--first': index === 0,
       'cf-data-table__cell--lead': index === 0 && !this.selectable,
     });
-    return index === 0
-      ? <th scope="row" part="cell" class={classes} data-label={column.label}>{content}</th>
-      : <td part="cell" class={classes} data-label={column.label}>{content}</td>;
+    return index === 0 ? (
+      <th scope="row" part="cell" class={classes} data-label={column.label}>
+        {content}
+      </th>
+    ) : (
+      <td part="cell" class={classes} data-label={column.label}>
+        {content}
+      </td>
+    );
   }
 
   // The skeleton keeps the frame of the loaded table: its caption, its header row with the labels as plain text, and the rows of the loading state.
@@ -328,16 +371,25 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
           <div>
             <table class={{ 'cf-table': true, 'cf-data-table__table': true, 'cf-table--compact': compact }}>
               {this.caption && !this.hideCaption ? <caption class="cf-table__caption">{this.caption}</caption> : null}
-              <thead class="cf-table__head"><tr class="cf-table__row">
-                {this.selectable ? <th scope="col" class="cf-table__header-cell cf-data-table__select-head"></th> : null}
-                {this.expandable ? toggleHead(this.host) : null}
-                {columns.map((column, index) => <th scope="col" class={{
-                  'cf-table__header-cell': true,
-                  'cf-data-table__head-cell': true,
-                  'cf-data-table__head-cell--first': index === 0,
-                  'cf-numeric-cell': Boolean(column.numeric || column.align === 'end'),
-                }}>{skeletonLabel(column)}</th>)}
-              </tr></thead>
+              <thead class="cf-table__head">
+                <tr class="cf-table__row">
+                  {this.selectable ? <th scope="col" class="cf-table__header-cell cf-data-table__select-head"></th> : null}
+                  {this.expandable ? toggleHead(this.host) : null}
+                  {columns.map((column, index) => (
+                    <th
+                      scope="col"
+                      class={{
+                        'cf-table__header-cell': true,
+                        'cf-data-table__head-cell': true,
+                        'cf-data-table__head-cell--first': index === 0,
+                        'cf-numeric-cell': Boolean(column.numeric || column.align === 'end'),
+                      }}
+                    >
+                      {skeletonLabel(column)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
               <tbody class="cf-table__body">{this.renderSkeletonRows(rows, columns)}</tbody>
             </table>
           </div>
@@ -350,7 +402,11 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   private renderSkeletonRows(count: number, columns: readonly SkeletonColumn[]): VNode[] {
     return Array.from({ length: count }, (_, r) => (
       <tr class="cf-table__row cf-data-table__row" aria-hidden="true" data-skeleton-row>
-        {this.selectable ? <td class="cf-table__cell cf-data-table__cell cf-data-table__cell--lead cf-data-table__select-cell"><span class="cf-data-table__skeleton cf-data-table__skeleton--box"></span></td> : null}
+        {this.selectable ? (
+          <td class="cf-table__cell cf-data-table__cell cf-data-table__cell--lead cf-data-table__select-cell">
+            <span class="cf-data-table__skeleton cf-data-table__skeleton--box"></span>
+          </td>
+        ) : null}
         {this.expandable ? <td class="cf-table__cell cf-data-table__cell cf-data-table__toggle-cell"></td> : null}
         {columns.map((column, c) => this.renderSkeletonCell(column, c, r))}
       </tr>
@@ -364,9 +420,15 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
       'cf-data-table__cell--lead': index === 0 && !this.selectable,
     });
     const shape = lineShape(SKELETON_WIDTHS[(row + index) % SKELETON_WIDTHS.length]);
-    return index === 0
-      ? <th scope="row" class={classes} data-label={column.label}>{shape}</th>
-      : <td class={classes} data-label={column.label}>{shape}</td>;
+    return index === 0 ? (
+      <th scope="row" class={classes} data-label={column.label}>
+        {shape}
+      </th>
+    ) : (
+      <td class={classes} data-label={column.label}>
+        {shape}
+      </td>
+    );
   }
 
   private renderEmpty(): VNode {
@@ -383,34 +445,51 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   }
 
   private renderBody(): VNode[] | VNode {
-    if (this.loading) return this.renderSkeletonRows(DEFAULT_SKELETON_ROWS, this.columns);
-    if (this.sortedRows.length === 0) return this.renderEmpty();
+    if (this.loading) {
+      return this.renderSkeletonRows(DEFAULT_SKELETON_ROWS, this.columns);
+    }
+    if (this.sortedRows.length === 0) {
+      return this.renderEmpty();
+    }
     return this.sortedRows.flatMap((row) => this.renderRows(row));
   }
 
   private renderBulkBar(): VNode | null {
     const count = this.selectedIds.length;
-    if (!this.selectable || count === 0) return null;
+    if (!this.selectable || count === 0) {
+      return null;
+    }
     return (
       <div key="bulk" class="cf-data-table__bulk" part="bulk-bar">
         <span class="cf-data-table__bulk-count">{count} selected</span>
-        <div class="cf-data-table__bulk-actions"><slot name="bulk-actions"></slot></div>
-        <button type="button" class="cf-button cf-button--tertiary cf-button--sm cf-data-table__bulk-clear"
-          onClick={this.handleClear}>{textOf(this.host, 'clearSelection')}</button>
+        <div class="cf-data-table__bulk-actions">
+          <slot name="bulk-actions"></slot>
+        </div>
+        <button type="button" class="cf-button cf-button--tertiary cf-button--sm cf-data-table__bulk-clear" onClick={this.handleClear}>
+          {textOf(this.host, 'clearSelection')}
+        </button>
       </div>
     );
   }
 
   private renderTable(compact: boolean): VNode {
     return (
-      <table class={{ 'cf-table': true, 'cf-data-table__table': true, 'cf-table--compact': compact }} part="table"
-        aria-busy={this.loading ? 'true' : 'false'}>
-        {this.caption ? <caption id={this.captionId} part="caption"
-          class={this.hideCaption ? 'cf-visually-hidden-text' : 'cf-table__caption'}>{this.caption}</caption> : null}
+      <table
+        class={{ 'cf-table': true, 'cf-data-table__table': true, 'cf-table--compact': compact }}
+        part="table"
+        aria-busy={this.loading ? 'true' : 'false'}
+      >
+        {this.caption ? (
+          <caption id={this.captionId} part="caption" class={this.hideCaption ? 'cf-visually-hidden-text' : 'cf-table__caption'}>
+            {this.caption}
+          </caption>
+        ) : null}
         <colgroup>
           {this.selectable ? <col /> : null}
           {this.expandable ? <col /> : null}
-          {this.columns.map((column) => <col data-key={column.key} />)}
+          {this.columns.map((column) => (
+            <col data-key={column.key} />
+          ))}
         </colgroup>
         {this.renderHead()}
         <tbody class="cf-table__body">{this.renderBody()}</tbody>
@@ -440,12 +519,19 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
           <slot name="toolbar" onSlotchange={this.handleToolbarSlot}></slot>
         </div>
         {this.renderBulkBar()}
-        <div key="status" class="cf-visually-hidden-text" role="status" aria-live="polite">{this.loading ? textOf(getElement(this), 'loading') : this.status}</div>
+        <div key="status" class="cf-visually-hidden-text" role="status" aria-live="polite">
+          {this.loading ? textOf(getElement(this), 'loading') : this.status}
+        </div>
         <div key="frame" class={frameClasses} part="frame">
-          <div class="cf-data-table__scroller" part="scroller" role="region" tabindex={0}
+          <div
+            class="cf-data-table__scroller"
+            part="scroller"
+            role="region"
+            tabindex={0}
             aria-labelledby={this.caption ? this.captionId : undefined}
             aria-label={this.caption ? undefined : textOf(this.host, 'dataTable')}
-            onScroll={this.measure}>
+            onScroll={this.measure}
+          >
             {this.renderTable(compact)}
           </div>
         </div>

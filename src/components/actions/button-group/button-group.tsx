@@ -36,12 +36,16 @@ export class CfButtonGroup {
   private seen = '';
   private readonly rovingSet = new WeakSet<Element>();
   private readonly resize = resizeObserver(() => this.fit());
-  private readonly mutations = mutationObserver(() => { void this.syncRoving(); });
+  private readonly mutations = mutationObserver(() => {
+    void this.syncRoving();
+  });
 
   connectedCallback(): void {
     this.resize.observe(this.host);
     this.mutations.observe(this.host, { attributes: true, attributeFilter: ['disabled', 'hidden'], subtree: true });
-    if (this.host.parentElement) this.resize.observe(this.host.parentElement);
+    if (this.host.parentElement) {
+      this.resize.observe(this.host.parentElement);
+    }
   }
 
   disconnectedCallback(): void {
@@ -51,7 +55,9 @@ export class CfButtonGroup {
 
   componentDidRender(): void {
     const now = `${this.toolbar}|${this.orientation}|${this.variant}`;
-    if (now === this.seen) return;
+    if (now === this.seen) {
+      return;
+    }
     this.seen = now;
     void this.syncRoving();
     this.fit();
@@ -75,7 +81,9 @@ export class CfButtonGroup {
       return;
     }
     const group = this.host.shadowRoot?.querySelector('.cf-button-group');
-    if (!group) return;
+    if (!group) {
+      return;
+    }
     if (!this.stacked) {
       if (group.scrollWidth > group.clientWidth + 1) {
         this.naturalWidth = group.scrollWidth;
@@ -86,7 +94,9 @@ export class CfButtonGroup {
     const parent = this.host.parentElement;
     const style = parent && getComputedStyle(parent);
     const available = parent && style ? parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) : 0;
-    if (available >= this.naturalWidth) this.stacked = false;
+    if (available >= this.naturalWidth) {
+      this.stacked = false;
+    }
   }
 
   // Roving focus: the active button has tabindex 0 and the others -1, so the toolbar is 1 Tab stop.
@@ -103,7 +113,9 @@ export class CfButtonGroup {
       return;
     }
     const enabled = this.enabledItems();
-    if (!this.active || !enabled.includes(this.active)) this.active = enabled[0] ?? null;
+    if (!this.active || !enabled.includes(this.active)) {
+      this.active = enabled[0] ?? null;
+    }
     for (const el of items) {
       focusable(el).setAttribute('tabindex', el === this.active ? '0' : '-1');
       this.rovingSet.add(el);
@@ -116,7 +128,9 @@ export class CfButtonGroup {
   }
 
   private readonly handleFocusin = (event: FocusEvent): void => {
-    if (!this.toolbar) return;
+    if (!this.toolbar) {
+      return;
+    }
     const item = this.itemFor(event);
     if (item && item !== this.active) {
       this.active = item;
@@ -125,7 +139,9 @@ export class CfButtonGroup {
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (!this.toolbar) return;
+    if (!this.toolbar) {
+      return;
+    }
     const vertical = this.orientation === 'vertical' || this.stacked;
     const rtl = getComputedStyle(this.host).direction === 'rtl';
     const forward = vertical ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight';
@@ -134,13 +150,21 @@ export class CfButtonGroup {
     const item = this.itemFor(event);
     const current = item ? enabled.indexOf(item) : -1;
     let next: HTMLElement | undefined;
-    if (event.key === forward) next = enabled[(current + 1) % enabled.length];
-    else if (event.key === back) next = enabled[(current - 1 + enabled.length) % enabled.length];
-    else if (event.key === 'Home') next = enabled[0];
-    else if (event.key === 'End') next = enabled[enabled.length - 1];
-    else return;
+    if (event.key === forward) {
+      next = enabled[(current + 1) % enabled.length];
+    } else if (event.key === back) {
+      next = enabled[(current - 1 + enabled.length) % enabled.length];
+    } else if (event.key === 'Home') {
+      next = enabled[0];
+    } else if (event.key === 'End') {
+      next = enabled[enabled.length - 1];
+    } else {
+      return;
+    }
     event.preventDefault();
-    if (!next) return;
+    if (!next) {
+      return;
+    }
     this.active = next;
     void this.syncRoving();
     next.focus();
@@ -160,9 +184,15 @@ export class CfButtonGroup {
       'cf-button-group--stacked': this.stacked && !vertical,
     };
     return (
-      <div part="group" class={classes} role={this.toolbar ? 'toolbar' : 'group'} aria-label={this.label || undefined}
+      <div
+        part="group"
+        class={classes}
+        role={this.toolbar ? 'toolbar' : 'group'}
+        aria-label={this.label || undefined}
         aria-orientation={this.toolbar ? (vertical || this.stacked ? 'vertical' : 'horizontal') : undefined}
-        onFocusin={this.handleFocusin} onKeyDown={this.handleKeydown}>
+        onFocusin={this.handleFocusin}
+        onKeyDown={this.handleKeydown}
+      >
         <slot onSlotchange={this.handleSlotChange}></slot>
       </div>
     );

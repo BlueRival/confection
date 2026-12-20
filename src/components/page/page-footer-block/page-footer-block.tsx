@@ -11,8 +11,11 @@ import type { FooterGroup } from './page-footer-block.types';
 const DEFAULTS = { groups: [] as FooterGroup[] };
 
 // The standard links of the site identifier when the consumer does not put one in the `identifier` slot.
-const slug = (text: string): string => `/${text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
-
+const slug = (text: string): string =>
+  `/${text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')}`;
 
 /**
  * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
@@ -36,8 +39,11 @@ const slug = (text: string): string => `/${text.toLowerCase().replace(/[^a-z0-9]
 @Component({
   tag: 'cf-page-footer-block',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../layout-primitives/container/container.css',
-    'page-footer-block.css', 'page-footer-block.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../layout-primitives/container/container.css',
+    'page-footer-block.css',
+    'page-footer-block.host.css',
   ],
   shadow: true,
 })
@@ -71,20 +77,32 @@ export class CfPageFooterBlock {
     const Heading = headingTag(this.headingLevel, 2);
     return (
       <nav part="column" class="cf-page-footer-block__column" aria-label={group.heading}>
-        <Heading part="heading" class="cf-page-footer-block__heading">{group.heading}</Heading>
+        <Heading part="heading" class="cf-page-footer-block__heading">
+          {group.heading}
+        </Heading>
         <ul part="list" class="cf-page-footer-block__list">
-          {(group.links ?? []).map((link) => <li><a part="link" class="cf-page-footer-block__link" href={link.href}>{link.label}</a></li>)}
+          {(group.links ?? []).map((link) => (
+            <li>
+              <a part="link" class="cf-page-footer-block__link" href={link.href}>
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
     );
   }
 
   private renderColumns() {
-    if (!this.groups.length) return null;
+    if (!this.groups.length) {
+      return null;
+    }
     return (
       <div part="links" class="cf-page-footer-block__links">
         <div class="cf-container">
-          <div part="columns" class="cf-page-footer-block__columns">{this.groups.map((group) => this.renderGroup(group))}</div>
+          <div part="columns" class="cf-page-footer-block__columns">
+            {this.groups.map((group) => this.renderGroup(group))}
+          </div>
         </div>
       </div>
     );
@@ -96,11 +114,18 @@ export class CfPageFooterBlock {
       <footer part="base" class="cf-page-footer-block">
         {this.renderColumns()}
         <slot name="identifier">
-          <cf-site-identifier part="identifier" account={this.account} statement={statement} links={identifierLinks(this.host, slug(values.brand.footerLink))}></cf-site-identifier>
+          <cf-site-identifier
+            part="identifier"
+            account={this.account}
+            statement={statement}
+            links={identifierLinks(this.host, slug(values.brand.footerLink))}
+          ></cf-site-identifier>
         </slot>
         {this.legal || this.slots.has('legal') ? (
           <div part="legal" class="cf-page-footer-block__legal">
-            <div class="cf-container"><slot name="legal">{this.legal}</slot></div>
+            <div class="cf-container">
+              <slot name="legal">{this.legal}</slot>
+            </div>
           </div>
         ) : null}
       </footer>

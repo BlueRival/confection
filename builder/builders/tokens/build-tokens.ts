@@ -11,7 +11,17 @@ import { customMediaCss, flatOf, tokensCss, tokensDts, tokensMjs } from './token
 import type { TokenNames } from './token-css.ts';
 
 /** What the token step gives the library: the custom properties of both themes, the custom media queries, the token values as a module with its types, the values of each theme by token name, and the tokens as the description of the library has them. */
-export const tokenOutputsSchema = z.object({ css: z.string(), customMedia: z.string(), mjs: z.string(), dts: z.string(), light: tokenValuesSchema, dark: tokenValuesSchema, described: z.array(describedTokenSchema).readonly() }).readonly();
+export const tokenOutputsSchema = z
+  .object({
+    css: z.string(),
+    customMedia: z.string(),
+    mjs: z.string(),
+    dts: z.string(),
+    light: tokenValuesSchema,
+    dark: tokenValuesSchema,
+    described: z.array(describedTokenSchema).readonly(),
+  })
+  .readonly();
 export type TokenOutputs = z.infer<typeof tokenOutputsSchema>;
 
 const textsOf = (files: readonly string[]): TokenFile[] => files.map((path) => ({ path, text: fs.readFileSync(path, 'utf8') }));
@@ -20,5 +30,13 @@ const textsOf = (files: readonly string[]): TokenFile[] => files.map((path) => (
 export function buildTokens(files: readonly string[], names: TokenNames): TokenOutputs {
   const light = readTokens(textsOf(filesForMode('light', files)));
   const dark = readTokens(textsOf(filesForMode('dark', files)));
-  return { css: tokensCss(names, light, dark), customMedia: customMediaCss(names.prefix, light), mjs: tokensMjs(names, light, dark), dts: tokensDts(names, light), light: flatOf(names, light), dark: flatOf(names, dark), described: describeTokens(names, light, dark) };
+  return {
+    css: tokensCss(names, light, dark),
+    customMedia: customMediaCss(names.prefix, light),
+    mjs: tokensMjs(names, light, dark),
+    dts: tokensDts(names, light),
+    light: flatOf(names, light),
+    dark: flatOf(names, dark),
+    described: describeTokens(names, light, dark),
+  };
 }

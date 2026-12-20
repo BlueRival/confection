@@ -7,6 +7,7 @@ import type { BarLinePart, BarLineRow } from '../../../shared/combo-chart/combo-
 import { axisText, longText, throughputRows, throughputSeries } from './throughput-chart.helpers';
 import { languageOf, textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
+import type { Printable } from '../../../shared/printable';
 
 /**
  * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
@@ -24,10 +25,17 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-throughput-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'throughput-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'throughput-chart.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'throughput-chart.host.css',
   ],
   shadow: true,
 })
@@ -39,17 +47,31 @@ export class CfThroughputChart extends CfBarLineChartBase {
   /** The name of the item column in the table of the data. Without it, the text `itemsCompleted` of the language of the page: "Items completed" in English. */
   @Prop() itemLabel?: string;
   /** The name of the week column in the table of the data. */
-  protected override get categoryWord(): string { return textOf(this.host, 'week'); }
+  protected override get categoryWord(): string {
+    return textOf(this.host, 'week');
+  }
 
   protected override kind: TextKey = 'throughputChart';
 
-  protected override get prefix(): string { return 'cf-throughput-chart'; }
+  protected override get prefix(): string {
+    return 'cf-throughput-chart';
+  }
 
   // The average can have a decimal place; whole counts stay whole.
-  protected override get fmt(): FormatOptions { return { format: this.format, unit: this.unit, digits: 1 }; }
+  protected override get fmt(): FormatOptions {
+    return { format: this.format, unit: this.unit, digits: 1 };
+  }
 
-  protected override get seriesList(): BarLinePart[] { return throughputSeries(this.itemLabel ?? textOf(this.host, 'itemsCompleted'), this.averageWeeks, languageOf(this.host)); }
-  protected override get rows(): BarLineRow[] { return throughputRows(this.data ?? [], this.averageWeeks); }
-  protected override axisText(label: unknown): string { return axisText(label, languageOf(this.host)); }
-  protected override longText(label: unknown): string { return longText(label, languageOf(this.host)); }
+  protected override get seriesList(): BarLinePart[] {
+    return throughputSeries(this.itemLabel ?? textOf(this.host, 'itemsCompleted'), this.averageWeeks, languageOf(this.host));
+  }
+  protected override get rows(): BarLineRow[] {
+    return throughputRows(this.data ?? [], this.averageWeeks);
+  }
+  protected override axisText(label: Printable): string {
+    return axisText(label, languageOf(this.host));
+  }
+  protected override longText(label: Printable): string {
+    return longText(label, languageOf(this.host));
+  }
 }

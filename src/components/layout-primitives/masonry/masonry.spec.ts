@@ -9,15 +9,22 @@ import { placeItems } from './masonry.helpers.ts';
 import './masonry.tsx';
 import { samples } from './masonry.samples.ts';
 
+const doNothing = (): void => undefined;
+
 describe('placing the items', () => {
   it('puts each item in the shortest column, and in the first one when several are as short', () => {
-    expect(placeItems([100, 50, 80, 20], 3, 10)).toEqual([{ column: 0, top: 0 }, { column: 1, top: 0 }, { column: 2, top: 0 }, { column: 1, top: 60 }]);
+    expect(placeItems([100, 50, 80, 20], 3, 10)).toEqual([
+      { column: 0, top: 0 },
+      { column: 1, top: 0 },
+      { column: 2, top: 0 },
+      { column: 1, top: 60 },
+    ]);
     expect(placeItems([30, 30, 30], 2, 10).map(({ column }) => column)).toEqual([0, 1, 0]);
   });
 
   it('never starts an item above the one before it', () => {
     const tops = placeItems([300, 20, 180, 20, 20, 400, 90, 10, 10, 60], 4, 16).map(({ top }) => top);
-    expect(tops).toEqual([...tops].sort((a, b) => a - b));
+    expect(tops).toEqual([...tops].toSorted((a, b) => a - b));
   });
 
   it('puts the items under each other, with the gap between them, when there is one column', () => {
@@ -25,29 +32,37 @@ describe('placing the items', () => {
   });
 });
 
+const placesOf = (host: HTMLElement): string[] =>
+  allInside(host, '[part=item]').map((item) => `${item.style.getPropertyValue('--_column')} at ${item.style.getPropertyValue('--_top')}`);
+
+// The page of a spec file computes no grid, so the columns and the gap that the stylesheet gives are stated here. Like a browser, this counts the columns that
+// placed items are in as well.
+const columns = (count: number): void => {
+  vi.spyOn(window, 'getComputedStyle').mockImplementation((grid) => {
+    const used = [...grid.querySelectorAll<HTMLElement>('.cf-masonry__item')].map((item) => Number(item.style.getPropertyValue('--_column')));
+    const all = grid.classList.contains('cf-masonry--placed') ? Math.max(count, ...used) : count;
+    return { gridTemplateColumns: Array(all).fill('280px').join(' '), rowGap: '24px' } as CSSStyleDeclaration;
+  });
+};
+
 describe('a masonry on the page', () => {
-  let restore = (): void => {};
+  let restore = doNothing;
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     restore();
   });
 
-  // The page of a spec file computes no grid, so the columns and the gap that the stylesheet gives are stated here. Like a browser, this counts the columns that
-  // placed items are in as well.
-  const columns = (count: number): void => {
-    vi.spyOn(window, 'getComputedStyle').mockImplementation((grid) => {
-      const used = [...grid.querySelectorAll<HTMLElement>('.cf-masonry__item')].map((item) => Number(item.style.getPropertyValue('--_column')));
-      const all = grid.classList.contains('cf-masonry--placed') ? Math.max(count, ...used) : count;
-      return { gridTemplateColumns: Array(all).fill('280px').join(' '), rowGap: '24px' } as unknown as CSSStyleDeclaration;
-    });
-  };
-  const placesOf = (host: HTMLElement): string[] => allInside(host, '[part=item]').map((item) => `${item.style.getPropertyValue('--_column')} at ${item.style.getPropertyValue('--_top')}`);
-
-  async function laidOut(count: number): Promise<{ host: HTMLElement; resized: () => Promise<void>; places: ReturnType<typeof placeBoxes>['places'] }> {
+  async function laidOut(
+    count: number,
+  ): Promise<{ host: HTMLElement; resized: () => Promise<void>; places: ReturnType<typeof placeBoxes>['places'] }> {
     const resized = mockResizes();
     columns(count);
-    const layout = placeBoxes({ '.cf-masonry': [0, 0, 600, 500], '.cf-masonry__item:first-child': [0, 0, 280, 200], '.cf-masonry__item': [0, 0, 280, 100] });
+    const layout = placeBoxes({
+      '.cf-masonry': [0, 0, 600, 500],
+      '.cf-masonry__item:first-child': [0, 0, 280, 200],
+      '.cf-masonry__item': [0, 0, 280, 100],
+    });
     restore = layout.restore;
     return { host: await mountElement('cf-masonry', {}, '<p>One</p><p>Two</p><p>Three</p>'), resized, places: layout.places };
   }

@@ -9,6 +9,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { DEFAULT_PRESET, PRESETS, presetNamed, presetNote, resolvePreset } from './period-picker.helpers';
 import type { PeriodPickerPreset } from './period-picker.helpers';
 import { savedEntries } from '../../../shared/form-state';
+import type { FormValue } from '../../../shared/form-state';
 
 /**
  * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
@@ -34,8 +35,13 @@ import { savedEntries } from '../../../shared/form-state';
 @Component({
   tag: 'cf-period-picker',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css', '../select/select.css',
-    '../../actions/button/button.css', 'period-picker.css', 'period-picker.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../select/select.css',
+    '../../actions/button/button.css',
+    'period-picker.css',
+    'period-picker.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -64,9 +70,16 @@ export class CfPeriodPicker extends CfFormControl {
   @State() custom = false;
   @State() announcement = '';
   /** When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)". */
-  @Event({ eventName: 'cf-period-change', bubbles: true, composed: true, cancelable: false }) cfPeriodChange!: EventEmitter<{ start: string; end: string; label: string; preset: PeriodPickerPreset }>;
+  @Event({ eventName: 'cf-period-change', bubbles: true, composed: true, cancelable: false }) cfPeriodChange!: EventEmitter<{
+    start: string;
+    end: string;
+    label: string;
+    preset: PeriodPickerPreset;
+  }>;
   /** When the user chooses "Apply period" and the custom range has a problem. `detail.errors` lists `{ field, message }`. */
-  @Event({ eventName: 'cf-period-invalid', bubbles: true, composed: true, cancelable: false }) cfPeriodInvalid!: EventEmitter<{ errors: Array<{ field: string; message: string }> }>;
+  @Event({ eventName: 'cf-period-invalid', bubbles: true, composed: true, cancelable: false }) cfPeriodInvalid!: EventEmitter<{
+    errors: Array<{ field: string; message: string }>;
+  }>;
 
   private resolved = false;
   private applied = DEFAULT_PRESET;
@@ -106,7 +119,9 @@ export class CfPeriodPicker extends CfFormControl {
   }
 
   override get formValue(): FormData | null {
-    if (!this.name) return null;
+    if (!this.name) {
+      return null;
+    }
     const data = new FormData();
     data.append(`${this.name}-start`, this.start);
     data.append(`${this.name}-end`, this.end);
@@ -122,9 +137,11 @@ export class CfPeriodPicker extends CfFormControl {
   }
 
   // The preset is saved with the dates, so a period such as "this month" stays that preset when the browser gives it back.
-  override formStateRestoreCallback(state: unknown): void {
+  override formStateRestoreCallback(state: FormValue): void {
     const [preset, start, end] = savedEntries(state) ?? [];
-    if (preset === undefined || start === undefined || end === undefined) return;
+    if (preset === undefined || start === undefined || end === undefined) {
+      return;
+    }
     this.start = start;
     this.end = end;
     this.preset = presetNamed(preset);
@@ -135,7 +152,9 @@ export class CfPeriodPicker extends CfFormControl {
 
   private saveForm(): void {
     const state = new FormData();
-    for (const entry of [this.preset, this.start, this.end]) state.append('period', entry);
+    for (const entry of [this.preset, this.start, this.end]) {
+      state.append('period', entry);
+    }
     this.internals.setFormValue(this.formValue, state);
   }
 
@@ -143,7 +162,9 @@ export class CfPeriodPicker extends CfFormControl {
     super.componentDidRender();
     this.saveForm();
     const select = this.control;
-    if (select && select.value !== this.preset) select.value = this.preset;
+    if (select && select.value !== this.preset) {
+      select.value = this.preset;
+    }
   }
 
   protected override get shownLabel(): string {
@@ -158,7 +179,9 @@ export class CfPeriodPicker extends CfFormControl {
   // is not a real date (a typo, or no date) states no period.
   private statement(): string {
     const { start, end } = this;
-    if (!isValidISO(start) || !isValidISO(end)) return '';
+    if (!isValidISO(start) || !isValidISO(end)) {
+      return '';
+    }
     const language = languageOf(this.host);
     const words = periodWords(start, end, language);
     const note = presetNote(this.applied, fiscalYearOf(end), language);
@@ -179,34 +202,53 @@ export class CfPeriodPicker extends CfFormControl {
     const preset = presetNamed((event.target as HTMLSelectElement).value);
     this.preset = preset;
     this.value = preset;
-    if (preset !== 'custom') this.apply();
+    if (preset !== 'custom') {
+      this.apply();
+    }
   };
 
   private readonly handleApply = async (): Promise<void> => {
     const range = this.host.shadowRoot?.querySelector('cf-date-range-picker');
-    if (!range) return;
-    if (!(await range.validate())) {
-      const { start, end } = await range.getProblems();
-      const errors = [{ field: 'start', message: start }, { field: 'end', message: end }].filter((e) => e.message);
-      this.cfPeriodInvalid.emit({ errors });
-      return;
+    if (range) {
+      if (!(await range.validate())) {
+        const { start, end } = await range.getProblems();
+        const errors = [
+          { field: 'start', message: start },
+          { field: 'end', message: end },
+        ].filter((e) => e.message);
+        this.cfPeriodInvalid.emit({ errors });
+        return;
+      }
+      this.start = range.start;
+      this.end = range.end;
+      this.preset = 'custom';
+      this.apply();
     }
-    this.start = range.start;
-    this.end = range.end;
-    this.preset = 'custom';
-    this.apply();
   };
 
   private renderCustom() {
     const today = this.todayDate();
     return (
       <div class="cf-period-picker__custom">
-        <cf-date-range-picker part="range" label={textOf(this.host, 'customRange')} hideLabel startLabel={textOf(this.host, 'from')} endLabel={textOf(this.host, 'to')} required
-          start={this.start || undefined} end={this.end || undefined} max={today} today={this.today || undefined}
-          timeZone={this.timeZone || undefined} maxDays={366}
-          maxMessage={textOf(this.host, 'endAfterToday', { date: formatLong(today, languageOf(this.host)) })}></cf-date-range-picker>
+        <cf-date-range-picker
+          part="range"
+          label={textOf(this.host, 'customRange')}
+          hideLabel
+          startLabel={textOf(this.host, 'from')}
+          endLabel={textOf(this.host, 'to')}
+          required
+          start={this.start || undefined}
+          end={this.end || undefined}
+          max={today}
+          today={this.today || undefined}
+          timeZone={this.timeZone || undefined}
+          maxDays={366}
+          maxMessage={textOf(this.host, 'endAfterToday', { date: formatLong(today, languageOf(this.host)) })}
+        ></cf-date-range-picker>
         <div>
-          <button part="apply" type="button" class="cf-button cf-button--primary" onClick={this.handleApply}>{textOf(this.host, 'applyPeriod')}</button>
+          <button part="apply" type="button" class="cf-button cf-button--primary" onClick={this.handleApply}>
+            {textOf(this.host, 'applyPeriod')}
+          </button>
         </div>
       </div>
     );
@@ -221,16 +263,32 @@ export class CfPeriodPicker extends CfFormControl {
             {this.renderHint()}
           </div>
           <div class="cf-select cf-period-picker__select">
-            <select part="select" id="control" class="cf-select__control" disabled={this.disabled}
-              aria-describedby={this.describedBy} onChange={this.handleSelect}>
-              {PRESETS.map((p) => <option class="cf-select__option" value={p.id} selected={p.id === this.preset}>{textOf(this.host, p.label)}</option>)}
+            <select
+              part="select"
+              id="control"
+              class="cf-select__control"
+              disabled={this.disabled}
+              aria-describedby={this.describedBy}
+              onChange={this.handleSelect}
+            >
+              {PRESETS.map((p) => (
+                <option class="cf-select__option" value={p.id} selected={p.id === this.preset}>
+                  {textOf(this.host, p.label)}
+                </option>
+              ))}
             </select>
             <Icon name="chevron-down" class="cf-select__icon" />
           </div>
           {this.custom ? this.renderCustom() : null}
         </div>
-        {this.hideStatement ? null : <p part="statement" class="cf-period-picker__statement">{this.statement()}</p>}
-        <p class="cf-visually-hidden-text" role="status">{this.announcement}</p>
+        {this.hideStatement ? null : (
+          <p part="statement" class="cf-period-picker__statement">
+            {this.statement()}
+          </p>
+        )}
+        <p class="cf-visually-hidden-text" role="status">
+          {this.announcement}
+        </p>
       </div>
     );
   }

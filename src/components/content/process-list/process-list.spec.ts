@@ -14,8 +14,11 @@ describe('process-list', () => {
   });
 
   it('draws the steps of the list and then those between the tags, and a detail only for a step that has one', async () => {
-    const host = await mountElement('cf-process-list', { steps: [{ heading: 'Apply', detail: 'Online or by post.' }, { heading: 'Wait' }], headingLevel: 2 },
-      '<cf-process-list-step heading="Reply">By <b>letter</b>.</cf-process-list-step><cf-process-list-step heading="Done"></cf-process-list-step>');
+    const host = await mountElement(
+      'cf-process-list',
+      { steps: [{ heading: 'Apply', detail: 'Online or by post.' }, { heading: 'Wait' }], headingLevel: 2 },
+      '<cf-process-list-step heading="Reply">By <b>letter</b>.</cf-process-list-step><cf-process-list-step heading="Done"></cf-process-list-step>',
+    );
     expect(textsOf(host, 'h2[part="title"]')).toEqual(['Apply', 'Wait', 'Reply', 'Done']);
     const details = allInside(host, '[part="step"]').map((step) => step.querySelector('[part="detail"]'));
     expect(details.map((detail) => detail?.textContent ?? null)).toEqual(['Online or by post.', null, '', null]);

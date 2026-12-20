@@ -19,19 +19,30 @@ export interface ReleaseSource {
 const MAX_TEXT = 1000;
 const MAX_PULLS = 100;
 
-const tagSchema = z.string().max(MAX_TEXT).regex(/^v(\d+)\.\d+\.\d+$/u, 'not a version tag');
+const tagSchema = z
+  .string()
+  .max(MAX_TEXT)
+  .regex(/^v(\d+)\.\d+\.\d+$/u, 'not a version tag');
 const commitSchema = z.object({ sha: commitIdSchema });
-const pullsSchema = z.array(z.object({ number: z.int(), merge_commit_sha: z.string().max(MAX_TEXT).nullable(), base: z.object({ ref: z.string().max(MAX_TEXT) }) })).max(MAX_PULLS);
+const pullsSchema = z
+  .array(z.object({ number: z.int(), merge_commit_sha: z.string().max(MAX_TEXT).nullable(), base: z.object({ ref: z.string().max(MAX_TEXT) }) }))
+  .max(MAX_PULLS);
 const compareSchema = z.object({ status: z.string().max(MAX_TEXT) });
 
 // The number of the pull request into the branch whose merge commit `sha` is, if the branch holds it.
 function mergedInto(base: string, sha: string, ask: (address: string) => Unchecked): number | undefined {
-  if (ask(`branches/${base}`) === undefined) return undefined;
+  if (ask(`branches/${base}`) === undefined) {
+    return undefined;
+  }
   const pulls = parseWith(pullsSchema, ask(`commits/${sha}/pulls`) ?? [], 'The pull requests of the commit are not valid');
-  const pull = pulls.find(one => one.merge_commit_sha === sha && one.base.ref === base);
-  if (pull === undefined) return undefined;
+  const pull = pulls.find((one) => one.merge_commit_sha === sha && one.base.ref === base);
+  if (pull === undefined) {
+    return undefined;
+  }
   const compared = ask(`compare/${base}...${sha}`);
-  if (compared === undefined) return undefined;
+  if (compared === undefined) {
+    return undefined;
+  }
   const { status } = parseWith(compareSchema, compared, 'The comparison with the branch is not valid');
   return status === 'behind' || status === 'identical' ? pull.number : undefined;
 }
@@ -44,7 +55,9 @@ export function releaseSource(tag: string, repo: string, api: Api): ReleaseSourc
   const sha = commit === undefined ? 'unknown' : parseWith(commitSchema, commit, 'The commit of the tag is not valid').sha;
   for (const base of commit === undefined ? [] : ['main', `main_v${major}`]) {
     const pull = mergedInto(base, sha, ask);
-    if (pull !== undefined) return { released: true, line: `${tag} is the merge commit of pull request #${pull} into ${base}.` };
+    if (pull !== undefined) {
+      return { released: true, line: `${tag} is the merge commit of pull request #${pull} into ${base}.` };
+    }
   }
   return { released: false, line: `${tag} (${sha}) is not the merge commit of a pull request into main or main_v${major}. Nothing is released.` };
 }

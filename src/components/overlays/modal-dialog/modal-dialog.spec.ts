@@ -1,22 +1,34 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { lockScroll, unlockScroll } from '../../../shared/scroll-lock.ts';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './modal-dialog.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, point, press, send, sendThroughSlot } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './modal-dialog.samples.ts';
 
-interface DialogHost extends HTMLElement { open: boolean; show(): Promise<void>; close(reason?: string): Promise<void> }
+interface DialogHost extends HTMLElement {
+  open: boolean;
+  show(): Promise<void>;
+  close(reason?: string): Promise<void>;
+}
 
 const BODY = '<input id="name" /><button slot="footer">Save</button>';
 
 // A dialog with a field in its body, the closes it has told the page about, and its native dialog.
-async function dialogWith(settings: Record<string, unknown> = {}): Promise<{ host: DialogHost; closes: unknown[]; dialog: HTMLDialogElement }> {
+async function dialogWith(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: DialogHost; closes: SettingValue[]; dialog: HTMLDialogElement }> {
   const host = await mountElement<DialogHost>('cf-modal-dialog', { heading: 'Budget', ...settings }, BODY);
   return { host, closes: heard(host, 'cf-close'), dialog: inside<HTMLDialogElement>(host, 'dialog') };
 }
+
+const attrs = (one: HTMLElement): Array<string | null> => ['role', 'aria-describedby'].map((name) => inside(one, 'dialog').getAttribute(name));
+
+const hasScrollLockAttribute = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
 
 describe('modal-dialog', () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -42,7 +54,7 @@ describe('modal-dialog', () => {
 
   it('closes with Escape, the close button, and a click on the backdrop, and says which one it was', async () => {
     const { host, closes, dialog } = await dialogWith({ open: true });
-    const reasons = async (act: () => Promise<unknown>): Promise<void> => {
+    const reasons = async <Settled>(act: () => Promise<Settled>): Promise<void> => {
       await host.show();
       await vi.waitFor(() => expect(dialog.open).toBe(true));
       await act();
@@ -51,8 +63,27 @@ describe('modal-dialog', () => {
     await reasons(() => Promise.resolve(dialog.dispatchEvent(new Event('cancel', { cancelable: true }))));
     await reasons(() => click(inside(host, '.cf-modal-dialog__close')));
     const frame = inside(host, '.cf-modal-dialog__frame');
-    await reasons(async () => { await point(frame, 'pointerdown'); await click(frame); });
+    await reasons(async () => {
+      await point(frame, 'pointerdown');
+      await click(frame);
+    });
     expect(closes).toEqual([{ reason: 'escape' }, { reason: 'close-button' }, { reason: 'backdrop' }]);
+  });
+
+  it('opens when it comes back to the page after the page set it open while it was away', async () => {
+    const { host, dialog } = await dialogWith();
+    host.remove();
+    Reflect.set(host, 'open', true);
+    document.body.append(host);
+    await vi.waitFor(() => expect(dialog.open).toBe(true));
+  });
+
+  it('does not open while it is away from the page', async () => {
+    const { host, dialog } = await dialogWith();
+    host.remove();
+    Reflect.set(host, 'open', true);
+    await rendered();
+    expect(dialog.open).toBe(false);
   });
 
   it('stays open on a backdrop click when it is persistent, and when the press began inside the panel', async () => {
@@ -80,7 +111,7 @@ describe('modal-dialog', () => {
     expect(document.activeElement).toBe(before);
     const shiftTab = await press(close, 'Tab', { shiftKey: true });
     expect([shiftTab.defaultPrevented, document.activeElement]).toEqual([true, host.querySelector('button')]);
-    const tab = await sendThroughSlot(host.querySelector('button')!, dialog, new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }));
+    const tab = await sendThroughSlot(present(host.querySelector('button')), dialog, new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }));
     expect([tab.defaultPrevented, host.shadowRoot?.activeElement === close]).toEqual([true, true]);
   });
 
@@ -104,10 +135,9 @@ describe('modal-dialog', () => {
   it('lets the page scroll again when it is taken off the page while it is open', async () => {
     const { host, dialog } = await dialogWith({ open: true });
     await vi.waitFor(() => expect(dialog.open).toBe(true));
-    const locked = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
-    expect(locked()).toBe(true);
+    expect(hasScrollLockAttribute()).toBe(true);
     host.remove();
-    expect(locked()).toBe(false);
+    expect(hasScrollLockAttribute()).toBe(false);
   });
 
   it('tells a screen reader its heading and shows the footer only when it has actions', async () => {
@@ -123,8 +153,10 @@ describe('modal-dialog', () => {
   it('is an alert dialog described by its body only when the alert setting is on', async () => {
     const { host } = await dialogWith({ alert: true });
     const plain = await dialogWith();
-    const attrs = (one: HTMLElement): Array<string | null> => ['role', 'aria-describedby'].map((name) => inside(one, 'dialog').getAttribute(name));
-    expect([attrs(host), attrs(plain.host)]).toEqual([['alertdialog', 'body'], [null, null]]);
+    expect([attrs(host), attrs(plain.host)]).toEqual([
+      ['alertdialog', 'body'],
+      [null, null],
+    ]);
   });
 
   it('puts the focus on the heading when the body has nothing to focus, and a close of a closed drawer leaves no reason behind', async () => {
@@ -143,6 +175,8 @@ describe('modal-dialog', () => {
 });
 
 // A new style sheet in a document makes the browser work out the style of every element of the page again, so a lock must not add one each time.
+const locked = (): boolean => document.documentElement.getAttributeNames().some((name) => name.endsWith('-scroll-locked'));
+
 describe('the scroll lock of the page', () => {
   it('adds its style sheet to the document once, however many times the page is locked', () => {
     lockScroll();
@@ -158,7 +192,6 @@ describe('the scroll lock of the page', () => {
   });
 
   it('locks the page until the last surface that locked it lets go', () => {
-    const locked = (): boolean => document.documentElement.getAttributeNames().some((name) => name.endsWith('-scroll-locked'));
     lockScroll();
     lockScroll();
     unlockScroll();

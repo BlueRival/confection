@@ -26,7 +26,9 @@ describe('policy-document', () => {
   it('keeps each number in the line of its text', () => {
     const numbers = [...sheet.matchAll(/::before \{([^}]*)\}/g)].map((match) => match[1] ?? '');
     expect(numbers).toHaveLength(3);
-    for (const rules of numbers) expect(rules).not.toMatch(/display|position|flex|float/);
+    for (const rules of numbers) {
+      expect(rules).not.toMatch(/display|position|flex|float/);
+    }
     expect(/__heading \{([^}]*)\}/.exec(sheet)?.[1]).not.toContain('display');
   });
 

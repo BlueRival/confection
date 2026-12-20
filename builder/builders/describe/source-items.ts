@@ -3,6 +3,7 @@
 import { sampleSchema } from '../../../spec-support/sample.ts';
 import type { Sample } from '../../../spec-support/sample.ts';
 import type { Classes } from '../../boundaries/library-description.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 /** The titles that are not the words of the id with a capital first letter. */
 const TITLES: Readonly<Record<string, string>> = {
@@ -31,26 +32,35 @@ export function titleOf(id: string): string {
 
 const COMMENT = /\/\*[\s\S]*?\*\//g;
 
+const isVariant = (name: string): boolean => name.includes('--');
+
 /** The classes that the stylesheets of an item define, by what each names. `prefix` is the prefix of the names in the stylesheets. */
 export function classesOf(sheets: readonly string[], prefix: string): Classes {
   const text = sheets.join('\n').replace(COMMENT, '');
-  const names = [...new Set([...text.matchAll(new RegExp(`\\.(${prefix}-[A-Za-z0-9_-]+)`, 'g'))].map((found) => found[1] ?? ''))].sort();
-  const isVariant = (name: string): boolean => name.includes('--');
+  const names = [...new Set([...text.matchAll(new RegExp(`\\.(${prefix}-[A-Za-z0-9_-]+)`, 'g'))].map((found) => found[1] ?? ''))].toSorted();
   const isElement = (name: string): boolean => name.includes('__') && !isVariant(name);
-  return { blocks: names.filter((name) => !isVariant(name) && !isElement(name)), elements: names.filter(isElement), variants: names.filter(isVariant) };
+  return {
+    blocks: names.filter((name) => !isVariant(name) && !isElement(name)),
+    elements: names.filter(isElement),
+    variants: names.filter(isVariant),
+  };
 }
 
 /** The documentation comment of a stylesheet, as one line. */
 export function descriptionIn(sheet: string): string | undefined {
   const comment = /\/\*\*([\s\S]*?)\*\//.exec(sheet)?.[1];
-  return comment?.replace(/^\s*\*/gm, '').replace(/\s+/g, ' ').trim();
+  return comment
+    ?.replace(/^\s*\*/gm, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /** A sample in the names of a config. `rename` gives a text of the source in those names; it knows a setting by the way a component reads it. */
 export function renameSample(sample: Sample, rename: (text: string) => string): Sample {
   const setting = (name: string): string => rename(`this.${name}`).slice('this.'.length);
-  const inNames = <Value>(settings: Readonly<Record<string, Value>>): Record<string, Value> => Object.fromEntries(Object.entries(settings).map(([name, value]) => [setting(name), value]));
-  const texts = sampleSchema.parse(JSON.parse(JSON.stringify(sample), (_, value: unknown) => (typeof value === 'string' ? rename(value) : value)));
+  const inNames = <Value>(settings: Readonly<Record<string, Value>>): Record<string, Value> =>
+    Object.fromEntries(Object.entries(settings).map(([name, value]) => [setting(name), value]));
+  const texts = sampleSchema.parse(JSON.parse(JSON.stringify(sample), (_, value: JsonValue) => (typeof value === 'string' ? rename(value) : value)));
   return {
     ...texts,
     ...(texts.settings && { settings: inNames(texts.settings) }),

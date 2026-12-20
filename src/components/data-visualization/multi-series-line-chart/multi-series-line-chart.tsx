@@ -24,8 +24,12 @@ import type { NumberFormat, Size } from '../../../shared/setting-types';
 @Component({
   tag: 'cf-multi-series-line-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'multi-series-line-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'multi-series-line-chart.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'multi-series-line-chart.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'multi-series-line-chart.host.css',
   ],
   shadow: true,
 })
@@ -63,9 +67,19 @@ export class CfMultiSeriesLineChart extends CfSkeletonElement {
     const Heading = headingTag(this.headingLevel);
     return (
       <div part="panel" class="cf-multi-series-line-chart__panel">
-        <Heading part="title" class="cf-multi-series-line-chart__title">{s.label}</Heading>
-        <cf-line-chart part="panel-chart" label={`${s.label}, ${this.label}`} format={this.format} size={this.size}
-          min={min} max={max} series={[{ key: s.key, label: s.label, slot: s.slot ?? index + 1 }]} data={this.data}></cf-line-chart>
+        <Heading part="title" class="cf-multi-series-line-chart__title">
+          {s.label}
+        </Heading>
+        <cf-line-chart
+          part="panel-chart"
+          label={`${s.label}, ${this.label}`}
+          format={this.format}
+          size={this.size}
+          min={min}
+          max={max}
+          series={[{ key: s.key, label: s.label, slot: s.slot ?? index + 1 }]}
+          data={this.data}
+        ></cf-line-chart>
       </div>
     );
   }
@@ -74,11 +88,24 @@ export class CfMultiSeriesLineChart extends CfSkeletonElement {
     const series = this.series ?? [];
     if (!this.multiples) {
       return (
-        <cf-line-chart part="chart" label={this.label} format={this.format} size={this.size} summary={this.summary || undefined}
-          min={this.min} max={this.max} series={series} data={this.data}></cf-line-chart>
+        <cf-line-chart
+          part="chart"
+          label={this.label}
+          format={this.format}
+          size={this.size}
+          summary={this.summary || undefined}
+          min={this.min}
+          max={this.max}
+          series={series}
+          data={this.data}
+        ></cf-line-chart>
       );
     }
     const [min, max] = sharedRange(this.data ?? [], series, this.min, this.max);
-    return <div part="base" class="cf-multi-series-line-chart">{series.map((s, index) => this.renderPanel(s, index, min, max))}</div>;
+    return (
+      <div part="base" class="cf-multi-series-line-chart">
+        {series.map((s, index) => this.renderPanel(s, index, min, max))}
+      </div>
+    );
   }
 }

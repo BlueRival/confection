@@ -1,0 +1,72 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // The built-in plugins the linter turns on by itself, and "import" for import cycles.
+  "plugins": ["typescript", "unicorn", "oxc", "import"],
+  // The rules of our own, for what the linter has no rule for.
+  "jsPlugins": ["./lint/rules.mts"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "options": { "denyWarnings": true, "reportUnusedDisableDirectives": "error" },
+  // Files that a build writes: the built demos of the site, the proven token builds, and the types Stencil writes.
+  "ignorePatterns": ["site/pages/overview/public/demo/**", "builder/fixtures/proven/**", "src/components.d.ts"],
+  "rules": {
+    "confection/no-recursion": "error",
+    "confection/no-unknown": "error",
+    "curly": "error",
+    "eqeqeq": "error",
+    "no-throw-literal": "error",
+    "no-var": "error",
+    "import/no-cycle": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/ban-ts-comment": "error",
+    // A leading underscore marks the inner state of a component (`@State() _active`), so that it is never taken for one of its public properties.
+    "no-underscore-dangle": "off",
+    // An import for its effect is how a component library works: it defines the custom elements of a module, or loads a style sheet.
+    "import/no-unassigned-import": "off"
+  },
+  "overrides": [
+    {
+      // The files that still use the type unknown, from before the rule. The list only shrinks: lint/rules.test.mts fails when a listed file no
+      // longer needs to be here, and the rule holds for every file not listed. Issue #81 removes the rest.
+      "files": [
+        "builder/config/structure.ts",
+        "src/components/data-display/card-collection/card-collection.types.ts",
+        "src/components/data-visualization/echart/echart.types.ts",
+        "src/components/data-visualization/grouped-bar-chart/grouped-bar-chart.tsx",
+        "src/components/data-visualization/matrix-grid/matrix-grid.tsx",
+        "src/components/data-visualization/status-strip/status-strip.tsx",
+        "src/components/inputs/filter-bar/filter-bar.types.ts",
+        "src/email/index.ts",
+        "src/email/template.test.ts",
+        "src/email/template.ts",
+        "src/shared/bar-chart/bar-chart-base.tsx",
+        "src/shared/chart.helpers.ts",
+        "src/shared/combobox/combobox-base.tsx",
+        "src/shared/scatter-plot/scatter-plot-base.tsx",
+        "src/shared/scatter-plot/scatter-plot.types.ts",
+        "framework-tests/load-page.ts"
+      ],
+      "rules": { "confection/no-unknown": "off" }
+    },
+    {
+      // These files hold functions that Playwright sends into the page, alone. A helper the function uses must be inside it, or the page does not
+      // have it, so a helper inside such a function is right here.
+      "files": [
+        "framework-tests/load-page.ts",
+        "framework-tests/contrast-math.ts",
+        "framework-tests/widths.ts",
+        "framework-tests/container-width.ts",
+        "framework-tests/joined-words.ts",
+        "framework-tests/arrows.ts",
+        "framework-tests/contrast.ts",
+        "framework-tests/broken-sentences.ts",
+        "framework-tests/drawing.ts",
+        "framework-tests/room.ts",
+        "builder/font-match/measure-fonts.ts",
+        "library-tests/open-list.test.ts",
+        "screen-reader-tests/listen.cjs"
+      ],
+      "rules": { "unicorn/consistent-function-scoping": "off" }
+    }
+  ]
+}

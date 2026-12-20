@@ -13,7 +13,15 @@ const filledIn = (slot: string): string => slot.replace(/<\w+>/g, '1');
 
 const componentSchema = z.object({ tag: z.string(), slots: z.array(z.string()).readonly(), labelled: z.boolean(), timed: z.boolean() }).readonly();
 /** What the sheet shows: the custom properties of the tokens, the components with the names of their slots, and the classes of the stylesheet. */
-export const sheetSchema = z.object({ prefix: z.string().min(1), tokens: z.array(z.string()).min(1).readonly(), components: z.array(componentSchema).min(1).readonly(), classes: z.array(z.string()).readonly(), samples: sheetSamplesSchema }).readonly();
+export const sheetSchema = z
+  .object({
+    prefix: z.string().min(1),
+    tokens: z.array(z.string()).min(1).readonly(),
+    components: z.array(componentSchema).min(1).readonly(),
+    classes: z.array(z.string()).readonly(),
+    samples: sheetSamplesSchema,
+  })
+  .readonly();
 export type Sheet = z.infer<typeof sheetSchema>;
 export type SheetComponent = z.infer<typeof componentSchema>;
 
@@ -27,13 +35,14 @@ export const DURATION = 'duration';
 /** The slot of a component that has no name. */
 export const DEFAULT_SLOT = '';
 
-const unique = (names: readonly string[]): string[] => [...new Set(names)].sort();
+const unique = (names: readonly string[]): string[] => [...new Set(names)].toSorted();
 
 // The custom properties that a stylesheet sets on the root of the document, which is where the tokens are. A property that a rule sets on some
 // other element belongs to that element and is no token.
+// A rule is on the root when one of its selectors is the root alone, with or without a condition on the root: no element below it.
+const onRoot = (selectors: string): boolean => selectors.split(',').some((selector) => /^:root\S*$/.test(selector.trim()));
+
 function rootProperties(css: string, prefix: string): string[] {
-  // A rule is on the root when one of its selectors is the root alone, with or without a condition on the root: no element below it.
-  const onRoot = (selectors: string): boolean => selectors.split(',').some((selector) => /^:root\S*$/.test(selector.trim()));
   const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((rule) => onRoot(rule[1] ?? ''));
   const property = new RegExp(`(--${prefix}-[a-z0-9-]+)\\s*:`, 'g');
   return unique(rules.flatMap((rule) => [...(rule[2] ?? '').matchAll(property)].map((found) => found[1] ?? '')));
@@ -43,19 +52,30 @@ function rootProperties(css: string, prefix: string): string[] {
 export function readSheet(dist: string, samples: readonly SheetSample[]): Sheet {
   const read = (file: string): string => fs.readFileSync(path.join(dist, file), 'utf8');
   const { prefix, items } = libraryDescriptionSchema.parse(JSON.parse(read(DESCRIPTION_FILE)));
-  const components = items.flatMap((item) => item.components).sort((one, other) => (one.tag < other.tag ? -1 : 1));
+  const components = items.flatMap((item) => item.components).toSorted((one, other) => (one.tag < other.tag ? -1 : 1));
   const tags = new Set(components.map((component) => component.tag));
   const tokens = rootProperties(read(path.join('components', 'tokens.css')), prefix);
   // A class of the stylesheet that is the class of a whole element: not a part of one, not a variant of one, and not the tag of a component.
-  const blocks = [...read(path.join('components', 'elements.css')).matchAll(new RegExp(`\\.(${prefix}-[a-z0-9]+(?:-[a-z0-9]+)*)(?![a-z0-9_-])`, 'g'))].map((found) => found[1] ?? '');
+  const blocks = [
+    ...read(path.join('components', 'elements.css')).matchAll(new RegExp(`\\.(${prefix}-[a-z0-9]+(?:-[a-z0-9]+)*)(?![a-z0-9_-])`, 'g')),
+  ].map((found) => found[1] ?? '');
   return sheetSchema.parse({
     prefix,
     tokens,
-    components: components.map((component) => ({ tag: component.tag, slots: component.slots.map((slot) => filledIn(slot.name)), labelled: component.properties.some((prop) => prop.name === LABEL), timed: component.properties.some((prop) => prop.name === DURATION && prop.type === 'number') })),
+    components: components.map((component) => ({
+      tag: component.tag,
+      slots: component.slots.map((slot) => filledIn(slot.name)),
+      labelled: component.properties.some((prop) => prop.name === LABEL),
+      timed: component.properties.some((prop) => prop.name === DURATION && prop.type === 'number'),
+    })),
     classes: unique(blocks).filter((name) => !tags.has(name)),
     samples,
   });
 }
 
 /** The name a wrapper gives the component of a tag: cf-data-table is CfDataTable. */
-export const wrapperName = (tag: string): string => tag.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join('');
+export const wrapperName = (tag: string): string =>
+  tag
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join('');

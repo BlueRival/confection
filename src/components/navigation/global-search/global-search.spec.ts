@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './global-search.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, enter, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './global-search.samples.ts';
 
 const FOUND = [
@@ -13,15 +15,20 @@ const FOUND = [
   { label: 'Quarterly budget', type: 'Report', href: '#quarterly' },
 ];
 
-interface SearchHost extends HTMLElement { value: string; open: boolean }
+interface SearchHost extends HTMLElement {
+  value: string;
+  open: boolean;
+}
 
 // The search field with its suggestions, its input, and the option that a screen reader is told is active.
-async function search(settings: Record<string, unknown> = {}): Promise<{ host: SearchHost; input: HTMLInputElement; active: () => string | undefined }> {
+async function search(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: SearchHost; input: HTMLInputElement; active: () => string | undefined }> {
   const host = await mountElement<SearchHost>('cf-global-search', { suggestions: FOUND, ...settings });
   const input = inside<HTMLInputElement>(host, 'input');
   const active = (): string | undefined => {
     const id = input.getAttribute('aria-activedescendant');
-    return id === null ? undefined : inside(host, `#${id}`).textContent ?? undefined;
+    return id === null ? undefined : (inside(host, `#${id}`).textContent ?? undefined);
   };
   return { host, input, active };
 }
@@ -40,7 +47,12 @@ describe('global-search', () => {
     await enter(input, 'budget');
     expect([host.open, input.getAttribute('aria-expanded')]).toEqual([true, 'true']);
     expect(textsOf(host, '.cf-global-search__group-label')).toEqual(['Report', 'Meeting']);
-    expect(textsOf(host, '[role="option"]')).toEqual(['Budget 2026Yearly planning', 'Quarterly budget', 'Budget review', 'See all results for "budget"']);
+    expect(textsOf(host, '[role="option"]')).toEqual([
+      'Budget 2026Yearly planning',
+      'Quarterly budget',
+      'Budget review',
+      'See all results for "budget"',
+    ]);
     expect(textsOf(host, '[role="status"]')).toEqual(['3 suggestions available']);
     expect(typed).toEqual([{ query: 'b' }, { query: 'budget' }]);
     await enter(input, 'budgetx');
@@ -56,8 +68,16 @@ describe('global-search', () => {
       await press(input, key);
       steps.push(active());
     }
-    expect(steps).toEqual(['Budget 2026Yearly planning', 'Quarterly budget', 'Budget review', 'See all results for "budget"', undefined, 'See all results for "budget"', 'Budget review']);
-    expect(inside(input.getRootNode() as unknown as HTMLElement, '[aria-selected="true"]').textContent).toBe('Budget review');
+    expect(steps).toEqual([
+      'Budget 2026Yearly planning',
+      'Quarterly budget',
+      'Budget review',
+      'See all results for "budget"',
+      undefined,
+      'See all results for "budget"',
+      'Budget review',
+    ]);
+    expect(inside(input.getRootNode() as HTMLElement, '[aria-selected="true"]').textContent).toBe('Budget review');
   });
 
   it('chooses the active suggestion with Enter, once, and goes nowhere when the page cancels it', async () => {
@@ -91,7 +111,9 @@ describe('global-search', () => {
     await press(input, 'Enter');
     await press(input, ['ArrowDown', 'ArrowDown', 'Enter']);
     expect(assign.mock.calls.map(([url]) => String(url).replace(window.location.origin, ''))).toEqual(['/find?q=budget', '#quarterly']);
-    for (const name of ['cf-search', 'cf-search-select']) host.addEventListener(name, (event) => event.preventDefault());
+    for (const name of ['cf-search', 'cf-search-select']) {
+      host.addEventListener(name, (event) => event.preventDefault());
+    }
     await press(input, 'Enter');
     await press(input, ['ArrowDown', 'Enter']);
     expect(assign).toHaveBeenCalledTimes(2);
@@ -103,8 +125,8 @@ describe('global-search', () => {
     expect(allInside(few.host, '[role="option"]').filter((option) => option.textContent.startsWith('Budget'))).toEqual([]);
     const { host } = await search({ value: 'plain', open: true, suggestions: [{ label: 'Plain' }, { label: 'Plain report', type: 'Report' }] });
     const [plain, report] = allInside(host, '[role="group"]');
-    expect(plain!.hasAttribute('aria-labelledby')).toBe(false);
-    expect(inside(host, `#${report!.getAttribute('aria-labelledby')}`).textContent).toBe('Report');
+    expect(present(plain).hasAttribute('aria-labelledby')).toBe(false);
+    expect(inside(host, `#${present(report).getAttribute('aria-labelledby')}`).textContent).toBe('Report');
   });
 
   it('closes with Escape, then clears the text with the next Escape, and closes with Tab', async () => {
@@ -135,7 +157,7 @@ describe('global-search', () => {
     // A press on a suggestion leaves the focus in the field, or the list would close before the click.
     const presses = await Promise.all(allInside(host, '[role="option"]').map((option) => point(option, 'pointerdown')));
     expect(presses.map((one) => one.defaultPrevented)).toEqual([true, true, true, true]);
-    await click(allInside(host, '[role="option"]')[2]!);
+    await click(present(allInside(host, '[role="option"]')[2]));
     expect(chosen).toEqual([{ label: 'Budget review', type: 'Meeting', href: '#budget-review' }]);
     expect(host.open).toBe(false);
   });
@@ -151,7 +173,7 @@ describe('global-search', () => {
   it('follows what the page changes while the list is open: the count read aloud, and no option stays active', async () => {
     const { host, input, active } = await search({ value: 'budget', open: true });
     const status = (): string | undefined => textsOf(host, '[role="status"]')[0];
-    const change = async (name: string, value: unknown): Promise<string | undefined> => {
+    const change = async (name: string, value: SettingValue): Promise<string | undefined> => {
       await press(input, 'ArrowDown');
       Reflect.set(host, name, value);
       await rendered();
@@ -172,6 +194,14 @@ describe('global-search', () => {
     await enter(input, 'budget');
     await click(inside(host, '.cf-global-search__all'));
     expect(sent).toEqual([{ query: 'budget' }]);
+  });
+});
+
+describe('global-search keys before the query is long enough', () => {
+  it('keeps the list closed on the arrow keys until the query has enough characters', async () => {
+    const { host, input } = await search({ value: 'b' });
+    await press(input, 'ArrowDown');
+    expect([host.open, input.getAttribute('aria-expanded')]).toEqual([false, 'false']);
   });
 });
 

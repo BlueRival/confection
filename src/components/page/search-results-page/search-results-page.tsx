@@ -51,7 +51,13 @@ const DEFAULTS = {
  */
 @Component({
   tag: 'cf-search-results-page',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../feedback/empty-state/empty-state.css', 'search-results-page.css', 'search-results-page.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../feedback/empty-state/empty-state.css',
+    'search-results-page.css',
+    'search-results-page.host.css',
+  ],
   shadow: true,
 })
 export class CfSearchResultsPage {
@@ -133,15 +139,21 @@ export class CfSearchResultsPage {
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key === 'Enter') this.handleSearch(event);
+    if (event.key === 'Enter') {
+      this.handleSearch(event);
+    }
   };
 
   private renderEmpty(level: number): VNode {
     const Title = headingTag(level, 2);
     return (
       <section part="no-results" class="cf-empty-state cf-empty-state--bordered" aria-labelledby="empty-title">
-        <span class="cf-empty-state__art" aria-hidden="true"><Icon name="search" class="cf-empty-state__icon" /></span>
-        <Title class="cf-empty-state__title" id="empty-title">{this.noResultsHeading}</Title>
+        <span class="cf-empty-state__art" aria-hidden="true">
+          <Icon name="search" class="cf-empty-state__icon" />
+        </span>
+        <Title class="cf-empty-state__title" id="empty-title">
+          {this.noResultsHeading}
+        </Title>
         <div part="guidance" class="cf-search-results-page__guidance">
           {this.noResultsText ? <p class="cf-empty-state__text">{this.noResultsText}</p> : null}
           <slot name="empty"></slot>
@@ -151,16 +163,30 @@ export class CfSearchResultsPage {
   }
 
   private renderMarked(text: string): (string | VNode)[] {
-    return splitByQuery(text, this.query).map((part) => (part.match ? <mark part="match" class="cf-search-results-page__match">{part.text}</mark> : part.text));
+    return splitByQuery(text, this.query).map((part) =>
+      part.match ? (
+        <mark part="match" class="cf-search-results-page__match">
+          {part.text}
+        </mark>
+      ) : (
+        part.text
+      ),
+    );
   }
 
   private renderResult(item: Element, Title: ReturnType<typeof headingTag>): VNode {
     return (
       <li part="result" class="cf-search-results-page__result">
         <cf-tag label={itemText(item, 'type')}></cf-tag>
-        <Title part="title" class="cf-search-results-page__title"><a href={itemText(item, 'href')}>{this.renderMarked(itemText(item, 'heading'))}</a></Title>
-        <p part="path" class="cf-search-results-page__path">{itemText(item, 'path')}</p>
-        <p part="snippet" class="cf-search-results-page__snippet">{this.renderMarked(itemText(item, 'snippet'))}</p>
+        <Title part="title" class="cf-search-results-page__title">
+          <a href={itemText(item, 'href')}>{this.renderMarked(itemText(item, 'heading'))}</a>
+        </Title>
+        <p part="path" class="cf-search-results-page__path">
+          {itemText(item, 'path')}
+        </p>
+        <p part="snippet" class="cf-search-results-page__snippet">
+          {this.renderMarked(itemText(item, 'snippet'))}
+        </p>
       </li>
     );
   }
@@ -168,10 +194,20 @@ export class CfSearchResultsPage {
   private renderFilters(): VNode[] {
     return [
       <div part="filter-select" class="cf-search-results-page__filter-select">
-        <cf-select label={this.selectLabel ?? textOf(this.host, 'show')} options={this.types} value={this.type} onChange={this.handleFilter}></cf-select>
+        <cf-select
+          label={this.selectLabel ?? textOf(this.host, 'show')}
+          options={this.types}
+          value={this.type}
+          onChange={this.handleFilter}
+        ></cf-select>
       </div>,
       <div part="filters" class="cf-search-results-page__filters">
-        <cf-radio-group label={this.filterLabel ?? textOf(this.host, 'filterByType')} options={this.types} value={this.type} onChange={this.handleFilter}></cf-radio-group>
+        <cf-radio-group
+          label={this.filterLabel ?? textOf(this.host, 'filterByType')}
+          options={this.types}
+          value={this.type}
+          onChange={this.handleFilter}
+        ></cf-radio-group>
       </div>,
     ];
   }
@@ -181,10 +217,20 @@ export class CfSearchResultsPage {
     const results = empty ? [] : this.items.elements;
     return (
       <div part="results" class={{ 'cf-search-results-page__results': true, 'cf-search-results-page__results--full': !filtered }}>
-        <p part="count" class="cf-search-results-page__count" role="status">{this.countText}</p>
+        <p part="count" class="cf-search-results-page__count" role="status">
+          {this.countText}
+        </p>
         {empty ? this.renderEmpty(level) : null}
-        {results.length ? <ol part="list" class="cf-search-results-page__list" start={this.start}>{results.map((item) => this.renderResult(item, Title))}</ol> : null}
-        {!empty && this.slots.has('pagination') ? <div part="pagination"><slot name="pagination"></slot></div> : null}
+        {results.length ? (
+          <ol part="list" class="cf-search-results-page__list" start={this.start}>
+            {results.map((item) => this.renderResult(item, Title))}
+          </ol>
+        ) : null}
+        {!empty && this.slots.has('pagination') ? (
+          <div part="pagination">
+            <slot name="pagination"></slot>
+          </div>
+        ) : null}
       </div>
     );
   }
@@ -196,11 +242,25 @@ export class CfSearchResultsPage {
     return (
       <div part="base" class="cf-search-results-page">
         <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel}></cf-page-header>
-        <form part="search" class="cf-search-results-page__search" role="search" aria-label={this.searchLabel ?? textOf(this.host, 'search')} onSubmit={this.handleSearch}>
+        <form
+          part="search"
+          class="cf-search-results-page__search"
+          role="search"
+          aria-label={this.searchLabel ?? textOf(this.host, 'search')}
+          onSubmit={this.handleSearch}
+        >
           <div part="field" class="cf-search-results-page__field">
-            <cf-text-input label={this.searchLabel ?? textOf(this.host, 'search')} type="search" value={this.draft} onInput={this.handleInput} onKeyDown={this.handleKeydown}></cf-text-input>
+            <cf-text-input
+              label={this.searchLabel ?? textOf(this.host, 'search')}
+              type="search"
+              value={this.draft}
+              onInput={this.handleInput}
+              onKeyDown={this.handleKeydown}
+            ></cf-text-input>
           </div>
-          <cf-button iconStart="search" onClick={this.handleSearch}>{textOf(this.host, 'search')}</cf-button>
+          <cf-button iconStart="search" onClick={this.handleSearch}>
+            {textOf(this.host, 'search')}
+          </cf-button>
         </form>
         <div part="layout" class="cf-search-results-page__layout">
           {filtered ? this.renderFilters() : null}

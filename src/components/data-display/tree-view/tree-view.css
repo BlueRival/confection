@@ -36,13 +36,27 @@
     transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .cf-tree-view__row[aria-level="2"] { --_indent: 1; }
-  .cf-tree-view__row[aria-level="3"] { --_indent: 2; }
-  .cf-tree-view__row[aria-level="4"] { --_indent: 3; }
-  .cf-tree-view__row[aria-level="5"] { --_indent: 4; }
-  .cf-tree-view__row[aria-level="6"] { --_indent: 5; }
-  .cf-tree-view__row[aria-level="7"] { --_indent: 6; }
-  .cf-tree-view__row[aria-level="8"] { --_indent: 7; }
+  .cf-tree-view__row[aria-level="2"] {
+    --_indent: 1;
+  }
+  .cf-tree-view__row[aria-level="3"] {
+    --_indent: 2;
+  }
+  .cf-tree-view__row[aria-level="4"] {
+    --_indent: 3;
+  }
+  .cf-tree-view__row[aria-level="5"] {
+    --_indent: 4;
+  }
+  .cf-tree-view__row[aria-level="6"] {
+    --_indent: 5;
+  }
+  .cf-tree-view__row[aria-level="7"] {
+    --_indent: 6;
+  }
+  .cf-tree-view__row[aria-level="8"] {
+    --_indent: 7;
+  }
 
   .cf-tree-view__row:hover {
     background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);

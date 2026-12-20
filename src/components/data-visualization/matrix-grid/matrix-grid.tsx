@@ -31,10 +31,17 @@ const DEFAULT_LIST: MatrixStatus[] = [...DEFAULT_STATUSES];
 @Component({
   tag: 'cf-matrix-grid',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'matrix-grid.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'matrix-grid.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'matrix-grid.host.css',
   ],
   shadow: true,
 })
@@ -54,14 +61,26 @@ export class CfMatrixGrid extends CfChart {
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
   /** When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; row: string | undefined; column: string | undefined; status: unknown; note: unknown }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
+    index: number;
+    row: string | undefined;
+    column: string | undefined;
+    status: unknown;
+    note: unknown;
+  }>;
 
   protected override kind: TextKey = 'matrixGrid';
 
-  private get rowList(): MatrixLine[] { return this.rows ?? []; }
-  private get columnList(): MatrixLine[] { return this.columns ?? []; }
+  private get rowList(): MatrixLine[] {
+    return this.rows ?? [];
+  }
+  private get columnList(): MatrixLine[] {
+    return this.columns ?? [];
+  }
   componentWillLoad(): void {
-    if (this.statuses === DEFAULT_LIST) this.statuses = this.defaults();
+    if (this.statuses === DEFAULT_LIST) {
+      this.statuses = this.defaults();
+    }
   }
 
   // The default statuses in the language of the page.
@@ -69,8 +88,12 @@ export class CfMatrixGrid extends CfChart {
     return DEFAULT_STATUSES.map((s) => ({ ...s, label: textOf(this.host, s.label as TextKey), short: textOf(this.host, s.short as TextKey) }));
   }
 
-  private get statusList(): readonly MatrixStatus[] { return this.statuses?.length ? this.statuses : this.defaults(); }
-  private get hasData(): boolean { return this.rowList.length > 0 && this.columnList.length > 0; }
+  private get statusList(): readonly MatrixStatus[] {
+    return this.statuses?.length ? this.statuses : this.defaults();
+  }
+  private get hasData(): boolean {
+    return this.rowList.length > 0 && this.columnList.length > 0;
+  }
 
   // The heads of the columns when the grid is `w` px wide: wrapped into up to 2 lines when every one fits whole in its column, else turned to read upward.
   // With no width yet (the first drawing) the room is the one of wrapped heads.
@@ -78,12 +101,16 @@ export class CfMatrixGrid extends CfChart {
     const colW = this.layout(w).colW;
     const chars = Math.floor((colW - GAP * 2) / (LABEL_FONT * AXIS_GLYPH));
     const wrapped = this.columnList.map((col) => fitLines(col.label, chars, 2));
-    if (!w || wrapped.every(Boolean)) return { turned: false, lines: wrapped.map((lines, c) => lines ?? [this.columnList[c]?.label ?? '']), height: HEADER, every: 1 };
+    if (!w || wrapped.every(Boolean)) {
+      return { turned: false, lines: wrapped.map((lines, c) => lines ?? [this.columnList[c]?.label ?? '']), height: HEADER, every: 1 };
+    }
     const longest = Math.max(...this.columnList.map((col) => textWidth(col.label, LABEL_FONT, AXIS_GLYPH)));
     return { turned: true, lines: [], height: Math.max(HEADER, longest + 16), every: thinEvery([LABEL_FONT], colW) };
   }
 
-  override get height(): number { return this.headers(this.width).height + this.rowList.length * ROW + 4; }
+  override get height(): number {
+    return this.headers(this.width).height + this.rowList.length * ROW + 4;
+  }
 
   private statusOf(r: number, c: number): MatrixStatus | null {
     const item = this.itemAt(r, c);
@@ -102,29 +129,42 @@ export class CfMatrixGrid extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     const item = this.itemAt(p.r, p.c);
     const s = this.statusOf(p.r, p.c);
     return { value: `${s?.label ?? textOf(this.host, 'noStatus')}${item?.note ? `. ${String(item.note)}` : ''}`, label: `${p.series}, ${p.label}` };
   }
 
-  protected override get tableColumns(): string[] { return [this.rowLabel ?? textOf(this.host, 'row'), ...this.columnList.map((c) => c.label)]; }
-  protected override get tableRows(): string[][] { return this.rowList.map((row, r) => [row.label, ...this.columnList.map((_, c) => this.statusOf(r, c)?.label ?? textOf(this.host, 'noStatus'))]); }
+  protected override get tableColumns(): string[] {
+    return [this.rowLabel ?? textOf(this.host, 'row'), ...this.columnList.map((c) => c.label)];
+  }
+  protected override get tableRows(): string[][] {
+    return this.rowList.map((row, r) => [row.label, ...this.columnList.map((_, c) => this.statusOf(r, c)?.label ?? textOf(this.host, 'noStatus'))]);
+  }
 
   protected override handleKey(event: KeyboardEvent): void {
     const i = gridIndex(event, this.active, this.rowList.length, this.columnList.length);
-    if (i === undefined) return;
+    if (i === undefined) {
+      return;
+    }
     this.active = i;
     event.preventDefault();
   }
 
   override componentDidRender(): void {
     super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      const p = this.points[this.active];
-      if (!p) return;
+    const p = this.activeChanged() ? this.points[this.active] : undefined;
+    if (p) {
       const item = this.itemAt(p.r, p.c);
-      this.cfPointFocus.emit({ index: this.active, row: this.rowList[p.r]?.key, column: this.columnList[p.c]?.key, status: item?.status ?? null, note: item?.note ?? '' });
+      this.cfPointFocus.emit({
+        index: this.active,
+        row: this.rowList[p.r]?.key,
+        column: this.columnList[p.c]?.key,
+        status: item?.status ?? null,
+        note: item?.note ?? '',
+      });
     }
   }
 
@@ -137,31 +177,46 @@ export class CfMatrixGrid extends CfChart {
   // The cell under the pointer, from its place in the grid.
   private pick(event: PointerEvent): void {
     const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
-    if (!svgEl) return;
+    if (!svgEl) {
+      return;
+    }
     const box = svgEl.getBoundingClientRect();
     const { labelW, colW } = this.layout(this.width);
     const col = Math.floor((event.clientX - box.left - labelW) / colW);
     const row = Math.floor((event.clientY - box.top - this.headers(this.width).height) / ROW);
-    if (col < 0 || col >= this.columnList.length || row < 0 || row >= this.rowList.length) { this.active = -1; return; }
+    if (col < 0 || col >= this.columnList.length || row < 0 || row >= this.rowList.length) {
+      this.active = -1;
+      return;
+    }
     this.active = row * this.columnList.length + col;
   }
 
+  // Called only from super.renderLoaded, which renderLoaded reaches only with data.
   protected override renderLegend(): VNode | null {
-    if (!this.hasData) return null;
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'status')}>
         {this.statusList.map((s) => (
           <li class="cf-legend__item">
-            <svg class="cf-matrix-grid__key" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">{symbol(s, 11, 11)}</svg>
+            <svg class="cf-matrix-grid__key" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+              {symbol(s, 11, 11)}
+            </svg>
             <span class="cf-legend__label">{s.label}</span>
-          </li>))}
+          </li>
+        ))}
       </ul>
     );
   }
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading ?? textOf(this.host, 'nothingToCompare')} text={this.emptyText} icon="shield"></cf-chart-empty-state>;
+      return (
+        <cf-chart-empty-state
+          size={this.size}
+          heading={this.emptyHeading ?? textOf(this.host, 'nothingToCompare')}
+          text={this.emptyText}
+          icon="shield"
+        ></cf-chart-empty-state>
+      );
     }
     return super.renderLoaded();
   }
@@ -174,15 +229,32 @@ export class CfMatrixGrid extends CfChart {
     const top = head.height;
     const activeRow = this.active >= 0 ? Math.floor(this.active / cols.length) : -1;
     const activeCol = this.active >= 0 ? this.active % cols.length : -1;
-    if (this.active >= 0) this.anchor = { x: labelW + activeCol * colW + colW / 2, y: top + activeRow * ROW };
+    if (this.active >= 0) {
+      this.anchor = { x: labelW + activeCol * colW + colW / 2, y: top + activeRow * ROW };
+    }
     return (
       <Fragment>
-        <rect class="cf-chart-axis__hit" x="0" y="0" width={w} height={top + rows.length * ROW}
-          onPointerMove={(e: PointerEvent) => this.pick(e)} onPointerDown={(e: PointerEvent) => this.pick(e)}></rect>
+        <rect
+          class="cf-chart-axis__hit"
+          x="0"
+          y="0"
+          width={w}
+          height={top + rows.length * ROW}
+          onPointerMove={(e: PointerEvent) => this.pick(e)}
+          onPointerDown={(e: PointerEvent) => this.pick(e)}
+        ></rect>
         {cols.map((col, c) => this.renderHead(head, col, c, labelW + c * colW + colW / 2, c === activeCol))}
         {rows.map((row, r) => this.renderRow(row, r, { labelW, colW, top, active: r === activeRow }))}
-        {this.active >= 0 ? <rect class="cf-matrix-grid__cell cf-matrix-grid__cell--active" x={labelW + activeCol * colW} y={top + activeRow * ROW}
-          width={colW - GAP} height={ROW - GAP} rx="4"></rect> : null}
+        {this.active >= 0 ? (
+          <rect
+            class="cf-matrix-grid__cell cf-matrix-grid__cell--active"
+            x={labelW + activeCol * colW}
+            y={top + activeRow * ROW}
+            width={colW - GAP}
+            height={ROW - GAP}
+            rx="4"
+          ></rect>
+        ) : null}
       </Fragment>
     );
   }
@@ -192,20 +264,51 @@ export class CfMatrixGrid extends CfChart {
     const active = isActive ? 'cf-chart-axis__category--active' : '';
     const top = head.height;
     if (head.turned) {
-      return c % head.every ? null : <text class={`cf-chart-axis__category ${active}`} x={cx} y={top - 8} dy="0.32em" transform={`rotate(-90 ${cx} ${top - 8})`} pointer-events="none">{col.label}</text>;
+      return c % head.every ? null : (
+        <text
+          class={`cf-chart-axis__category ${active}`}
+          x={cx}
+          y={top - 8}
+          dy="0.32em"
+          transform={`rotate(-90 ${cx} ${top - 8})`}
+          pointer-events="none"
+        >
+          {col.label}
+        </text>
+      );
     }
     const lines = head.lines[c] ?? [];
-    return <text class={`cf-chart-axis__category ${active}`} x={cx} y={top - 10 - (lines.length - 1) * 15}
-      text-anchor="middle" pointer-events="none">{lines.map((l, n) => <tspan x={cx} dy={n ? 15 : 0}>{l}</tspan>)}</text>;
+    return (
+      <text class={`cf-chart-axis__category ${active}`} x={cx} y={top - 10 - (lines.length - 1) * 15} text-anchor="middle" pointer-events="none">
+        {lines.map((l, n) => (
+          <tspan x={cx} dy={n ? 15 : 0}>
+            {l}
+          </tspan>
+        ))}
+      </text>
+    );
   }
 
   // One row: its name and its cells.
-  private renderRow(row: MatrixLine, r: number, { labelW, colW, top, active }: { labelW: number; colW: number; top: number; active: boolean }): VNode {
+  private renderRow(
+    row: MatrixLine,
+    r: number,
+    { labelW, colW, top, active }: { labelW: number; colW: number; top: number; active: boolean },
+  ): VNode {
     const labelChars = Math.max(4, Math.floor((labelW - 12) / (LABEL_FONT * AXIS_GLYPH)));
     return (
       <Fragment>
-        <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x="0" y={top + r * ROW + ROW / 2} pointer-events="none">
-          {wrapOrCut(row.label, labelChars).map((line, n, all) => <tspan x="0" dy={n ? '1.2em' : all.length > 1 ? '-0.2em' : '0.32em'}>{line}</tspan>)}
+        <text
+          class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`}
+          x="0"
+          y={top + r * ROW + ROW / 2}
+          pointer-events="none"
+        >
+          {wrapOrCut(row.label, labelChars).map((line, n, all) => (
+            <tspan x="0" dy={n ? '1.2em' : all.length > 1 ? '-0.2em' : '0.32em'}>
+              {line}
+            </tspan>
+          ))}
         </text>
         {this.columnList.map((_, c) => this.renderCell(r, c, labelW + c * colW, top + r * ROW, colW - GAP))}
       </Fragment>
@@ -221,7 +324,11 @@ export class CfMatrixGrid extends CfChart {
       <Fragment>
         <rect class="cf-matrix-grid__cell" x={x} y={y} width={cw} height={ROW - GAP} rx="4"></rect>
         {s ? symbol(s, cx, y + (ROW - GAP) / 2) : null}
-        {withText ? <text class="cf-matrix-grid__text" x={cx + HALF + 8} y={y + (ROW - GAP) / 2} dy="0.32em">{text}</text> : null}
+        {withText ? (
+          <text class="cf-matrix-grid__text" x={cx + HALF + 8} y={y + (ROW - GAP) / 2} dy="0.32em">
+            {text}
+          </text>
+        ) : null}
       </Fragment>
     );
   }

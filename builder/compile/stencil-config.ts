@@ -14,12 +14,24 @@ const HELPERS_FOLDER: readonly [string, string] = [`path.join(__dirname, '..', '
 const helpersOfTheBuild: Plugin = {
   name: 'helpers-of-the-build',
   setup: ({ onLoad }) => {
-    onLoad({ filter: /angular-output-target[\\/]dist[\\/]index\.js$/ }, ({ path: file }) => ({ contents: replaceAll(fs.readFileSync(file, 'utf8'), [HELPERS_FOLDER], file), loader: 'js' }));
+    onLoad({ filter: /angular-output-target[\\/]dist[\\/]index\.js$/ }, ({ path: file }) => ({
+      contents: replaceAll(fs.readFileSync(file, 'utf8'), [HELPERS_FOLDER], file),
+      loader: 'js',
+    }));
   },
 };
 
 /** Writes the config and the helpers into `output`. `packages` is the node_modules folder with the generators. */
 export async function writeStencilConfig(config: string, packages: string, output: string): Promise<void> {
-  await build({ entryPoints: [config], bundle: true, format: 'esm', platform: 'node', external: ['esbuild', '@stencil/core'], plugins: [helpersOfTheBuild], outfile: path.join(output, 'stencil.config.js'), logLevel: 'warning' });
+  await build({
+    entryPoints: [config],
+    bundle: true,
+    format: 'esm',
+    platform: 'node',
+    external: ['esbuild', '@stencil/core'],
+    plugins: [helpersOfTheBuild],
+    outfile: path.join(output, 'stencil.config.js'),
+    logLevel: 'warning',
+  });
   fs.cpSync(path.join(packages, '@stencil', 'angular-output-target', ANGULAR_HELPERS), path.join(output, ANGULAR_HELPERS), { recursive: true });
 }

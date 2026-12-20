@@ -32,8 +32,12 @@ const DEFAULTS = { formats: ['csv', 'xlsx', 'pdf'] as ExportFormat[] };
 @Component({
   tag: 'cf-export-button',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../button/button.css',
-    '../split-button/split-button.css', 'export-button.css', 'export-button.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../button/button.css',
+    '../split-button/split-button.css',
+    'export-button.css',
+    'export-button.host.css',
   ],
   shadow: true,
 })
@@ -62,7 +66,9 @@ export class CfExportButton extends CfMenuButtonBase {
     super.componentDidRender();
     const before = this.wasLoading;
     this.wasLoading = this.loading;
-    if (this.loading && before === false) announce(textOf(this.host, 'preparingExport'));
+    if (this.loading && before === false) {
+      announce(textOf(this.host, 'preparingExport'));
+    }
   }
 
   protected override entries(): MenuItem[] {
@@ -82,7 +88,9 @@ export class CfExportButton extends CfMenuButtonBase {
       return;
     }
     event.stopPropagation();
-    if (!this.disabled && !this.loading && only) this.select(only);
+    if (!this.disabled && !this.loading && only) {
+      this.select(only);
+    }
   }
 
   render() {
@@ -105,14 +113,26 @@ export class CfExportButton extends CfMenuButtonBase {
       'cf-split-button--above': this._above,
       'cf-split-button--end': this._end,
     };
-    const text = multiple || !single ? this.label ?? textOf(this.host, 'export') : `${this.label ?? textOf(this.host, 'export')} ${labelOf(single.value).replace(/ \(.*\)$/, '')}`;
+    const text =
+      multiple || !single
+        ? (this.label ?? textOf(this.host, 'export'))
+        : `${this.label ?? textOf(this.host, 'export')} ${labelOf(single.value).replace(/ \(.*\)$/, '')}`;
     return (
       <div part="container" class={wrapper} onFocusout={this.handleFocusout}>
-        <button part="trigger" id="toggle" type="button" class={classes} disabled={this.disabled}
-          aria-disabled={this.loading ? 'true' : undefined} aria-busy={this.loading ? 'true' : undefined}
-          aria-haspopup={multiple ? 'menu' : undefined} aria-expanded={multiple ? (this.open ? 'true' : 'false') : undefined}
+        <button
+          part="trigger"
+          id="toggle"
+          type="button"
+          class={classes}
+          disabled={this.disabled}
+          aria-disabled={this.loading ? 'true' : undefined}
+          aria-busy={this.loading ? 'true' : undefined}
+          aria-haspopup={multiple ? 'menu' : undefined}
+          aria-expanded={multiple ? (this.open ? 'true' : 'false') : undefined}
           aria-controls={multiple ? this.menuId() : undefined}
-          onClick={this.onTriggerClick} onKeyDown={multiple ? this.onTriggerKeydown : undefined}>
+          onClick={this.onTriggerClick}
+          onKeyDown={multiple ? this.onTriggerKeydown : undefined}
+        >
           {this.loading ? <span class="cf-button__spinner" aria-hidden="true"></span> : <Icon name="download" class="cf-button__icon" />}
           <span>{text}</span>
           {multiple ? <Icon name="chevron-down" class="cf-button__icon cf-export-button__chevron" /> : null}

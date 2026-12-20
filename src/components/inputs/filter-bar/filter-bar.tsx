@@ -6,6 +6,7 @@ import type { ActiveFilter, FilterDetail } from './filter-bar.types';
 import { FIELD_DRAWN } from '../../../shared/drawn';
 import { resizeObserver } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
+import type { Printable } from '../../../shared/printable';
 
 // The container width, in pixels, from which the filters sit in the bar. This is the `container.wide` token value.
 const WIDE = 800;
@@ -15,42 +16,54 @@ const SEARCH_SLOT = { part: 'search', class: 'cf-filter-bar__search' };
 const FILTERS_SLOT = { part: 'filters', class: 'cf-filter-bar__filters' };
 const STACKED_SLOT = { class: 'cf-filter-bar__filters cf-filter-bar__filters--stacked' };
 
-interface OptionEntry { value?: unknown; label?: unknown; options?: unknown }
+interface OptionEntry {
+  value?: Printable;
+  label?: Printable;
+  options?: Printable | readonly OptionEntry[];
+}
 
-const entries = (list: unknown): OptionEntry[] => {
-  if (!Array.isArray(list)) return [];
-  const items: unknown[] = list;
-  return items.filter((item): item is OptionEntry => typeof item === 'object' && item !== null);
-};
+const entries = (list: Printable | readonly OptionEntry[]): readonly OptionEntry[] =>
+  Array.isArray(list) ? list.filter((item): item is OptionEntry => typeof item === 'object' && item !== null) : [];
 
-const flatOptions = (options: unknown): OptionEntry[] => entries(options).flatMap((entry) => (entry.options ? entries(entry.options) : [entry]));
+const flatOptions = (options: Printable | readonly OptionEntry[]): readonly OptionEntry[] =>
+  entries(options).flatMap((entry) => (entry.options ? entries(entry.options) : [entry]));
 
 // The text of the option of a native select that has this value. Its options are a collection of elements, not a list of entries.
-const nativeWords = (select: HTMLSelectElement, value: unknown): string | undefined =>
-  Array.from(select.options).find((option) => option.value === value)?.textContent?.trim();
+const nativeWords = (select: HTMLSelectElement, value: Printable): string | undefined =>
+  Array.from(select.options)
+    .find((option) => option.value === value)
+    ?.textContent?.trim();
 
 // The text a control's own method gives for a value, such as `labelFor`, or undefined when it has no such method.
-const asked = (control: Element, method: string, value: unknown): string | undefined => {
-  const fn: unknown = Reflect.get(control, method);
-  const text: unknown = typeof fn === 'function' ? fn.call(control, value) : undefined;
+const asked = (control: Element, method: string, value: Printable): string | undefined => {
+  const fn = Reflect.get(control, method);
+  const text = typeof fn === 'function' ? fn.call(control, value) : undefined;
   return typeof text === 'string' && text ? text : undefined;
 };
 
 // The words for a value of a control: the label of its option when it has options, else the value.
-const wordsFor = (control: Element, value: unknown): string => {
-  if (control instanceof HTMLSelectElement) return nativeWords(control, value) ?? String(value);
+const wordsFor = (control: Element, value: Printable): string => {
+  if (control instanceof HTMLSelectElement) {
+    return nativeWords(control, value) ?? String(value);
+  }
   const named = asked(control, 'labelFor', value);
-  if (named) return named;
+  if (named) {
+    return named;
+  }
   const option = flatOptions(Reflect.get(control, 'options')).find((o) => o.value === value);
-  if (option) return String(option.label);
+  if (option) {
+    return String(option.label);
+  }
   return asked(control, 'labelOf', value) ?? String(value);
 };
 
 // The text of a setting of a control, or an empty string when it has none.
 const attributeOf = (control: Element, name: string): string => {
-  const value: unknown = Reflect.get(control, name);
+  const value = Reflect.get(control, name);
   return typeof value === 'string' ? value : '';
 };
+
+const named = (el: Element): Element[] => (el.matches('[name]') ? [el] : Array.from(el.querySelectorAll('[name]')));
 
 /**
  * The row of filter controls above a data list. The controls go in the default slot and the search field in the
@@ -79,7 +92,13 @@ const attributeOf = (control: Element, name: string): string => {
  */
 @Component({
   tag: 'cf-filter-bar',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'filter-bar.css', 'filter-bar.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    'filter-bar.css',
+    'filter-bar.host.css',
+  ],
   shadow: true,
 })
 export class CfFilterBar {
@@ -98,7 +117,9 @@ export class CfFilterBar {
   @State() _open = false;
   @State() _filters: ActiveFilter[] = [];
   /** When a control changes, or the user removes a tag or chooses Clear all. `detail.filters` lists the active filters as `{ name, label, value, text, search }`. */
-  @Event({ eventName: 'cf-filters-change', bubbles: true, composed: true, cancelable: false }) cfFiltersChange!: EventEmitter<{ filters: FilterDetail[] }>;
+  @Event({ eventName: 'cf-filters-change', bubbles: true, composed: true, cancelable: false }) cfFiltersChange!: EventEmitter<{
+    filters: FilterDetail[];
+  }>;
 
   private timer = 0;
   private resizeObserver?: ResizeObserver;
@@ -115,7 +136,11 @@ export class CfFilterBar {
     this.host.addEventListener('input', this.handleControl);
     this.host.addEventListener('change', this.handleControl);
     this.host.addEventListener(FIELD_DRAWN, this.refresh);
-    this.resizeObserver = resizeObserver(([entry]) => { if (entry) this._wide = entry.contentRect.width >= WIDE; });
+    this.resizeObserver = resizeObserver(([entry]) => {
+      if (entry) {
+        this._wide = entry.contentRect.width >= WIDE;
+      }
+    });
     this.resizeObserver.observe(this.host);
   }
 
@@ -129,15 +154,19 @@ export class CfFilterBar {
 
   // The controls in the search slot, then the filter slot, in the order they show on screen.
   get controls(): Array<{ control: Element; search: boolean }> {
-    const slotted = (selector: string): Element[] => this.host.shadowRoot?.querySelector<HTMLSlotElement>(selector)?.assignedElements({ flatten: true }) ?? [];
-    const named = (el: Element): Element[] => (el.matches('[name]') ? [el] : Array.from(el.querySelectorAll('[name]')));
+    const slotted = (selector: string): Element[] =>
+      this.host.shadowRoot?.querySelector<HTMLSlotElement>(selector)?.assignedElements({ flatten: true }) ?? [];
     return [
-      ...slotted('slot[name="search"]').flatMap(named).map((control) => ({ control, search: true })),
-      ...slotted('slot:not([name])').flatMap(named).map((control) => ({ control, search: false })),
+      ...slotted('slot[name="search"]')
+        .flatMap(named)
+        .map((control) => ({ control, search: true })),
+      ...slotted('slot:not([name])')
+        .flatMap(named)
+        .map((control) => ({ control, search: false })),
     ];
   }
 
-  private entryFor(control: Element, search: boolean, value: unknown, text: string, key: string): ActiveFilter {
+  private entryFor(control: Element, search: boolean, value: ActiveFilter['value'], text: string, key: string): ActiveFilter {
     const name = attributeOf(control, 'name') || (control.getAttribute('name') ?? '');
     const label = search ? textOf(this.host, 'search') : attributeOf(control, 'label') || control.getAttribute('aria-label') || name;
     return { name, label, value, text: `${label}: ${text}`, search, control, key };
@@ -147,12 +176,13 @@ export class CfFilterBar {
   private readonly refresh = (): void => {
     const filters: ActiveFilter[] = [];
     for (const { control, search } of this.controls) {
-      const values: unknown = Reflect.get(control, 'values');
-      const value: unknown = Reflect.get(control, 'value');
+      const values = Reflect.get(control, 'values');
+      const value = Reflect.get(control, 'value');
       const name = attributeOf(control, 'name') || (control.getAttribute('name') ?? '');
       if (Array.isArray(values)) {
-        const list: unknown[] = values;
-        for (const v of list) filters.push(this.entryFor(control, search, v, wordsFor(control, v), `${name}:${String(v)}`));
+        for (const v of values) {
+          filters.push(this.entryFor(control, search, v, wordsFor(control, v), `${name}:${String(v)}`));
+        }
       } else if (value !== undefined && value !== '' && value !== null) {
         filters.push(this.entryFor(control, search, value, search ? String(value) : wordsFor(control, value), name));
       }
@@ -168,29 +198,42 @@ export class CfFilterBar {
   // Sets a control back to no filter and tells the page through the control's own events.
   private reset(filter: ActiveFilter): void {
     const { control, value } = filter;
-    const values: unknown = Reflect.get(control, 'values');
-    if (Array.isArray(values)) Reflect.set(control, 'values', values.filter((v) => v !== value));
-    else Reflect.set(control, 'value', '');
+    const values = Reflect.get(control, 'values');
+    if (Array.isArray(values)) {
+      Reflect.set(
+        control,
+        'values',
+        values.filter((v) => v !== value),
+      );
+    } else {
+      Reflect.set(control, 'value', '');
+    }
     control.dispatchEvent(new globalThis.Event('input', { bubbles: true, composed: true }));
     control.dispatchEvent(new globalThis.Event('change', { bubbles: true }));
   }
 
   private focusSearch(): void {
     const first = this.controls[0]?.control;
-    if (first instanceof HTMLElement) first.focus();
+    if (first instanceof HTMLElement) {
+      first.focus();
+    }
   }
 
   // Focus moves once the bar has drawn the new list of tags, which the forced render guarantees.
   private removeFilter(index: number): void {
     const filter = this._filters[index];
-    if (!filter) return;
+    if (!filter) {
+      return;
+    }
     this.reset(filter);
     this.focusAfter = index;
     forceUpdate(this.host);
   }
 
   private clearAll(): void {
-    for (const filter of [...this._filters]) this.reset(filter);
+    for (const filter of this._filters) {
+      this.reset(filter);
+    }
     this.focusAfter = 'search';
     forceUpdate(this.host);
   }
@@ -198,20 +241,31 @@ export class CfFilterBar {
   componentDidRender(): void {
     const target = this.focusAfter;
     this.focusAfter = null;
-    if (target === null) return;
+    if (target === null) {
+      return;
+    }
     const tags = Array.from(this.host.shadowRoot?.querySelectorAll<HTMLElement>('.cf-filter-bar__tag') ?? []);
     const tag = typeof target === 'number' ? tags[Math.min(target, tags.length - 1)] : undefined;
-    if (tag) tag.focus();
-    else this.focusSearch();
+    if (tag) {
+      tag.focus();
+    } else {
+      this.focusSearch();
+    }
   }
 
   // "12 of 36 projects", "36 projects", or "No projects match".
   get countText(): string {
     const { count, total } = this;
     const noun = this.noun ?? textOf(this.host, 'results');
-    if (total === undefined && count === undefined) return '';
-    if (count === 0 && this._filters.length) return textOf(this.host, 'noneMatch', { noun });
-    if (count === undefined || total === undefined || count === total) return textOf(this.host, 'countOfNoun', { count: count ?? total ?? 0, noun });
+    if (total === undefined && count === undefined) {
+      return '';
+    }
+    if (count === 0 && this._filters.length) {
+      return textOf(this.host, 'noneMatch', { noun });
+    }
+    if (count === undefined || total === undefined || count === total) {
+      return textOf(this.host, 'countOfNoun', { count: count ?? total ?? 0, noun });
+    }
     return textOf(this.host, 'countOfTotal', { count: count ?? 0, total, noun });
   }
 
@@ -221,47 +275,84 @@ export class CfFilterBar {
   }
 
   private renderTags() {
-    if (!this._filters.length) return null;
+    if (!this._filters.length) {
+      return null;
+    }
     const showClear = this._filters.length >= 2 || this._filters.some((f) => f.search);
     return (
       <div class="cf-filter-bar__summary">
         <ul part="applied" class="cf-filter-bar__applied" aria-label={textOf(this.host, 'appliedFilters')}>
           {this._filters.map((f, i) => (
             <li>
-              <button part="tag" type="button" class="cf-filter-bar__tag" aria-label={textOf(this.host, 'removeFilter', { filter: f.text })}
-                onClick={() => this.removeFilter(i)}>
+              <button
+                part="tag"
+                type="button"
+                class="cf-filter-bar__tag"
+                aria-label={textOf(this.host, 'removeFilter', { filter: f.text })}
+                onClick={() => this.removeFilter(i)}
+              >
                 <span class="cf-filter-bar__tag-text">{f.text}</span>
                 <Icon name="close" class="cf-filter-bar__tag-icon" />
               </button>
             </li>
           ))}
         </ul>
-        {showClear ? <button part="clear-all" type="button" class="cf-button cf-button--tertiary cf-button--sm"
-          onClick={() => this.clearAll()}>{textOf(this.host, 'clearAll')}</button> : null}
+        {showClear ? (
+          <button part="clear-all" type="button" class="cf-button cf-button--tertiary cf-button--sm" onClick={() => this.clearAll()}>
+            {textOf(this.host, 'clearAll')}
+          </button>
+        ) : null}
       </div>
     );
   }
 
   private renderFilters() {
     const n = this.filterCount;
-    return this._wide
-      ? <slot {...FILTERS_SLOT} onSlotchange={this.refresh}></slot>
-      : (
-        <button part="filters-button" type="button" class="cf-button cf-button--secondary" aria-haspopup="dialog"
-          aria-expanded={this._open ? 'true' : 'false'} onClick={() => { this._open = true; }}>
-          <Icon name="filter" class="cf-button__icon" /><span>{n ? textOf(this.host, 'filtersCount', { count: n }) : textOf(this.host, 'filters')}</span>
-        </button>
-      );
+    return this._wide ? (
+      <slot {...FILTERS_SLOT} onSlotchange={this.refresh}></slot>
+    ) : (
+      <button
+        part="filters-button"
+        type="button"
+        class="cf-button cf-button--secondary"
+        aria-haspopup="dialog"
+        aria-expanded={this._open ? 'true' : 'false'}
+        onClick={() => {
+          this._open = true;
+        }}
+      >
+        <Icon name="filter" class="cf-button__icon" />
+        <span>{n ? textOf(this.host, 'filtersCount', { count: n }) : textOf(this.host, 'filters')}</span>
+      </button>
+    );
   }
 
   private renderDrawer() {
-    if (this._wide) return null;
+    if (this._wide) {
+      return null;
+    }
     const count = this.count;
     const results = count === undefined ? textOf(this.host, 'showResults') : textOf(this.host, 'showCountResults', { count });
     return (
-      <cf-drawer part="drawer" heading={textOf(this.host, 'filters')} open={this._open} onCf-close={() => { this._open = false; }}>
+      <cf-drawer
+        part="drawer"
+        heading={textOf(this.host, 'filters')}
+        open={this._open}
+        onCf-close={() => {
+          this._open = false;
+        }}
+      >
         <slot {...STACKED_SLOT} onSlotchange={this.refresh}></slot>
-        <button slot="footer" type="button" class="cf-button cf-button--primary" onClick={() => { this._open = false; }}>{results}</button>
+        <button
+          slot="footer"
+          type="button"
+          class="cf-button cf-button--primary"
+          onClick={() => {
+            this._open = false;
+          }}
+        >
+          {results}
+        </button>
       </cf-drawer>
     );
   }
@@ -276,7 +367,11 @@ export class CfFilterBar {
         </div>
         {this.renderDrawer()}
         {this.renderTags()}
-        {countText ? <p part="count" class="cf-filter-bar__count" role="status">{countText}</p> : null}
+        {countText ? (
+          <p part="count" class="cf-filter-bar__count" role="status">
+            {countText}
+          </p>
+        ) : null}
       </div>
     );
   }

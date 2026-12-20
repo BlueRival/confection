@@ -1,5 +1,6 @@
 // An item that opens a submenu, in every menu that has them: which items do, where the submenu opens, and how both look.
 import { h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
 import { Icon } from '../icon/icon';
 import type { DropdownMenuEntry, DropdownMenuItem } from './dropdown-menu.types';
 import { itemClasses, itemContent, menuItems } from './menu-item';
@@ -24,8 +25,12 @@ export function placeSubmenu(item: DOMRect, submenu: HTMLElement): SubmenuPlace 
   const up = item.top + height > window.innerHeight && item.bottom - height >= 0;
   const [right, left] = [item.right + width <= window.innerWidth, item.left - width >= 0];
   const [after, before] = getComputedStyle(submenu).direction === 'rtl' ? [left, right] : [right, left];
-  if (after) return { side: 'after', up };
-  if (before) return { side: 'before', up };
+  if (after) {
+    return { side: 'after', up };
+  }
+  if (before) {
+    return { side: 'before', up };
+  }
   return { side: 'inside', up: false };
 }
 
@@ -40,7 +45,7 @@ export interface SubmenuView {
   readonly enterItem: (event: PointerEvent) => void;
   /** The pointer comes into the submenu. */
   readonly enterSubmenu: () => void;
-  readonly renderEntry: (item: DropdownMenuEntry, id: string) => unknown;
+  readonly renderEntry: (item: DropdownMenuEntry, id: string) => VNode;
 }
 
 const submenuClasses = (place: SubmenuPlace | null): Record<string, boolean> => ({
@@ -54,8 +59,18 @@ const submenuClasses = (place: SubmenuPlace | null): Record<string, boolean> => 
 /** An item with its submenu. */
 export const submenuItem = ({ item, id, place, open, enterItem, enterSubmenu, renderEntry }: SubmenuView) => (
   <div role="none" class="cf-dropdown-menu__entry">
-    <button part="item" id={`item-${id}`} type="button" role="menuitem" class={itemClasses(item)} tabindex="-1" aria-haspopup="menu"
-      aria-expanded={place ? 'true' : 'false'} onClick={open} onPointerEnter={enterItem}>
+    <button
+      part="item"
+      id={`item-${id}`}
+      type="button"
+      role="menuitem"
+      class={itemClasses(item)}
+      tabindex="-1"
+      aria-haspopup="menu"
+      aria-expanded={place ? 'true' : 'false'}
+      onClick={open}
+      onPointerEnter={enterItem}
+    >
       {itemContent(item)}
       <Icon name="chevron-right" class="cf-dropdown-menu__more" />
     </button>

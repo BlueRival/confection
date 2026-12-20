@@ -1,11 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './dropdown-menu.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './dropdown-menu.samples.ts';
 
 describe('dropdown-menu', () => {
@@ -16,20 +18,29 @@ describe('dropdown-menu', () => {
 });
 
 const ITEMS = [
-  { label: 'Rename', value: 'rename' }, { label: 'Remove', disabled: true }, { label: 'Open docs', value: 'docs', href: '#docs' },
+  { label: 'Rename', value: 'rename' },
+  { label: 'Remove', disabled: true },
+  { label: 'Open docs', value: 'docs', href: '#docs' },
   { label: 'Delete', value: 'delete', warning: true, divider: true },
 ];
 
-interface MenuHost extends HTMLElement { open: boolean; items: unknown[] }
+interface MenuHost extends HTMLElement {
+  open: boolean;
+  items: SettingValue[];
+}
 
 // The menu with its trigger, and the text of the item that has the focus.
-async function menu(settings: Record<string, unknown> = {}): Promise<{ host: MenuHost; trigger: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
+async function menu(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: MenuHost; trigger: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
   const host = await mountElement<MenuHost>('cf-dropdown-menu', { label: 'Actions', items: ITEMS, ...settings });
   const focused = (): string | undefined => host.shadowRoot?.activeElement?.textContent?.trim();
   return { host, trigger: inside(host, '[part="trigger"]'), list: inside(host, '[role="menu"]'), focused };
 }
 
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('how a person uses a dropdown menu', () => {
   it('opens from the trigger with the arrow keys and puts the focus on the first or last item', async () => {
@@ -109,7 +120,7 @@ describe('what a dropdown menu tells the page', () => {
     const { host, trigger, list } = await menu();
     const chosen = heard(host, 'cf-select');
     await click(trigger);
-    await click(allInside(list, '[role="menuitem"]')[0]!);
+    await click(present(allInside(list, '[role="menuitem"]')[0]));
     expect([chosen, host.open, host.shadowRoot?.activeElement === trigger]).toEqual([[{ value: 'rename' }], false, true]);
     host.items = [{ label: 'Archive' }];
     await click(trigger);
@@ -121,7 +132,7 @@ describe('what a dropdown menu tells the page', () => {
     const { host, trigger, list } = await menu();
     const chosen = heard(host, 'cf-select');
     await click(trigger);
-    const disabled = allInside(list, '[role="menuitem"]')[1]!;
+    const disabled = present(allInside(list, '[role="menuitem"]')[1]);
     expect(disabled.getAttribute('aria-disabled')).toBe('true');
     expect((await click(disabled)).defaultPrevented).toBe(true);
     expect([chosen, host.open]).toEqual([[], true]);
@@ -142,8 +153,10 @@ describe('what a dropdown menu tells the page', () => {
 
 const VIEW = [
   { label: 'Print', shortcut: 'Ctrl+P' },
-  { label: 'Totals', value: 'totals', type: 'checkbox', heading: 'Columns' }, { label: 'Notes', value: 'notes', type: 'checkbox', checked: true },
-  { label: 'Newest', value: 'newest', type: 'radio', checked: true, heading: 'Order', divider: true }, { label: 'Oldest', value: 'oldest', type: 'radio' },
+  { label: 'Totals', value: 'totals', type: 'checkbox', heading: 'Columns' },
+  { label: 'Notes', value: 'notes', type: 'checkbox', checked: true },
+  { label: 'Newest', value: 'newest', type: 'radio', checked: true, heading: 'Order', divider: true },
+  { label: 'Oldest', value: 'oldest', type: 'radio' },
   { label: 'Small', value: 'small', type: 'radio', checked: true, divider: true },
 ];
 const checked = (host: HTMLElement): string[] => textsOf(host, '[role^="menuitem"][aria-checked="true"]');
@@ -151,8 +164,14 @@ const checked = (host: HTMLElement): string[] => textsOf(host, '[role^="menuitem
 describe('the groups and the checked items of a dropdown menu', () => {
   it('puts the items from a heading to the next heading or line in a group with that name', async () => {
     const { host } = await menu({ items: VIEW });
-    const groups = allInside(host, '[role="group"]').map((group) => [group.getAttribute('aria-label'), [...group.querySelectorAll('[role^="menuitem"]')].map((item) => item.textContent)]);
-    expect(groups).toEqual([['Columns', ['Totals', 'Notes']], ['Order', ['Newest', 'Oldest']]]);
+    const groups = allInside(host, '[role="group"]').map((group) => [
+      group.getAttribute('aria-label'),
+      [...group.querySelectorAll('[role^="menuitem"]')].map((item) => item.textContent),
+    ]);
+    expect(groups).toEqual([
+      ['Columns', ['Totals', 'Notes']],
+      ['Order', ['Newest', 'Oldest']],
+    ]);
     expect(allInside(host, '[role="separator"]')).toHaveLength(2);
     expect(inside(host, '[role="menuitem"]').textContent).toBe('Print Ctrl+P');
   });
@@ -161,8 +180,17 @@ describe('the groups and the checked items of a dropdown menu', () => {
     const { host, trigger } = await menu({ items: VIEW });
     const chosen = heard(host, 'cf-select');
     await click(trigger);
-    for (const item of allInside(host, '[role="menuitemcheckbox"]')) await click(item);
-    expect([chosen, checked(host), host.open]).toEqual([[{ value: 'totals', checked: true }, { value: 'notes', checked: false }], ['Totals', 'Newest', 'Small'], true]);
+    for (const item of allInside(host, '[role="menuitemcheckbox"]')) {
+      await click(item);
+    }
+    expect([chosen, checked(host), host.open]).toEqual([
+      [
+        { value: 'totals', checked: true },
+        { value: 'notes', checked: false },
+      ],
+      ['Totals', 'Newest', 'Small'],
+      true,
+    ]);
     expect(VIEW[1]).not.toHaveProperty('checked');
   });
 
@@ -170,7 +198,7 @@ describe('the groups and the checked items of a dropdown menu', () => {
     const { host, trigger } = await menu({ items: VIEW });
     const chosen = heard(host, 'cf-select');
     await click(trigger);
-    await click(allInside(host, '[role="menuitemradio"]')[1]!);
+    await click(present(allInside(host, '[role="menuitemradio"]')[1]));
     expect([chosen, checked(host), host.open]).toEqual([[{ value: 'oldest', checked: true }], ['Notes', 'Oldest', 'Small'], false]);
   });
 
@@ -185,8 +213,16 @@ describe('the groups and the checked items of a dropdown menu', () => {
 });
 
 const NESTED = [
-  { label: 'Open', value: 'open' }, { label: 'Export as', items: [{ label: 'PDF', value: 'pdf' }, { label: 'Word', value: 'word' }] },
-  { label: 'Move to', items: [{ label: 'Archive' }] }, { label: 'Share', disabled: true, items: [{ label: 'Mail' }] },
+  { label: 'Open', value: 'open' },
+  {
+    label: 'Export as',
+    items: [
+      { label: 'PDF', value: 'pdf' },
+      { label: 'Word', value: 'word' },
+    ],
+  },
+  { label: 'Move to', items: [{ label: 'Archive' }] },
+  { label: 'Share', disabled: true, items: [{ label: 'Mail' }] },
 ];
 const openSubmenus = (host: HTMLElement): string[] => textsOf(host, '[aria-expanded="true"]:not([part="trigger"])');
 
@@ -201,8 +237,15 @@ describe('the submenus of a dropdown menu', () => {
     }
     const closed: string[] = [];
     expect(steps).toEqual([
-      ['Open', closed], ['Export as', closed], ['PDF', ['Export as']], ['Word', ['Export as']], ['PDF', ['Export as']], ['Export as', closed],
-      ['PDF', ['Export as']], ['Export as', closed], ['Move to', closed],
+      ['Open', closed],
+      ['Export as', closed],
+      ['PDF', ['Export as']],
+      ['Word', ['Export as']],
+      ['PDF', ['Export as']],
+      ['Export as', closed],
+      ['PDF', ['Export as']],
+      ['Export as', closed],
+      ['Move to', closed],
     ]);
     expect(host.open).toBe(true);
   });
@@ -227,6 +270,30 @@ describe('the submenus of a dropdown menu', () => {
     vi.advanceTimersByTime(250);
     await rendered();
     expect([openSubmenus(host), focused()]).toEqual([['Move to'], 'Export as']);
+  });
+
+  it('keeps a submenu open when the mouse rests on the item that already opened it', async () => {
+    const { host, trigger } = await menu({ items: NESTED });
+    await click(trigger);
+    await click(inside(host, '#item-1'));
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await point(inside(host, '#item-1'), 'pointerenter', { pointerType: 'mouse' });
+    vi.advanceTimersByTime(250);
+    await rendered();
+    expect(openSubmenus(host)).toEqual(['Export as']);
+  });
+
+  it('moves the focus into a submenu that the mouse opened when Right is pressed on its item', async () => {
+    const { host, trigger, list, focused } = await menu({ items: NESTED });
+    await press(trigger, 'ArrowDown');
+    await press(list, 'ArrowDown');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await point(inside(host, '#item-1'), 'pointerenter', { pointerType: 'mouse' });
+    vi.advanceTimersByTime(250);
+    await rendered();
+    expect([openSubmenus(host), focused()]).toEqual([['Export as'], 'Export as']);
+    await press(list, 'ArrowRight');
+    expect(focused()).toBe('PDF');
   });
 
   it('does not open because a finger passes over its item', async () => {
@@ -260,7 +327,9 @@ describe('the submenus of a dropdown menu', () => {
       await press(list, 'ArrowRight');
       await rendered();
       expect(inside(host, '#submenu-1').classList.contains('cf-dropdown-menu__submenu--before')).toBe(true);
-    } finally { restore(); }
+    } finally {
+      restore();
+    }
   });
 
   it('does not open the submenu of a disabled item', async () => {
@@ -318,7 +387,11 @@ describe('where a dropdown menu opens', () => {
   });
 
   // A menu near the bottom of the window, drawn below its trigger as it is before the page has moved it. There is room for the menu, but not for the gap too.
-  const AT_THE_BOTTOM = { '.cf-button': [16, 638, 100, 40], '.cf-dropdown-menu__menu': [16, 682, 249, 120], '.cf-dropdown-menu': [16, 638, 100, 40] } as const;
+  const AT_THE_BOTTOM = {
+    '.cf-button': [16, 638, 100, 40],
+    '.cf-dropdown-menu__menu': [16, 682, 249, 120],
+    '.cf-dropdown-menu': [16, 638, 100, 40],
+  } as const;
 
   it('stays above when the window changes size again, before and after the page has drawn it there', async () => {
     const { places, restore } = placeBoxes({ '.cf-button': [16, 0, 100, 40], '.cf-dropdown-menu__menu': [16, 44, 249, 120] });
@@ -343,7 +416,9 @@ describe('where a dropdown menu opens', () => {
       const host = await mountElement('cf-dropdown-menu', { items: ITEMS });
       const sides: number[] = [];
       host.shadowRoot?.addEventListener('focusin', (event) => {
-        if (event.target !== inside(host, '[part="trigger"]')) sides.push(allInside(host, '.cf-dropdown-menu--above').length);
+        if (event.target !== inside(host, '[part="trigger"]')) {
+          sides.push(allInside(host, '.cf-dropdown-menu--above').length);
+        }
       });
       await click(inside(host, '[part="trigger"]'));
       await rendered();
@@ -382,5 +457,11 @@ describe('where a dropdown menu opens', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['cf-dropdown-menu--above', 'cf-dropdown-menu__submenu--open', 'cf-dropdown-menu__submenu--before', 'cf-dropdown-menu__submenu--inside', 'cf-dropdown-menu__submenu--up'],
+  classes: [
+    'cf-dropdown-menu--above',
+    'cf-dropdown-menu__submenu--open',
+    'cf-dropdown-menu__submenu--before',
+    'cf-dropdown-menu__submenu--inside',
+    'cf-dropdown-menu__submenu--up',
+  ],
 });

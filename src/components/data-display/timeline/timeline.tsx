@@ -12,7 +12,12 @@ import type { TimelineEvent } from './timeline.types';
 const DEFAULTS = { events: [] as TimelineEvent[] };
 
 // The mark of each kind of event. A kind that is not here has a plain dot, and an upcoming event has an empty ring.
-const GLYPHS: ReadonlyMap<string, IconName> = new Map([['info', 'info'], ['success', 'success'], ['warning', 'warning'], ['error', 'error']]);
+const GLYPHS: ReadonlyMap<string, IconName> = new Map([
+  ['info', 'info'],
+  ['success', 'success'],
+  ['warning', 'warning'],
+  ['error', 'error'],
+]);
 
 interface DrawnEvent {
   readonly heading: string;
@@ -82,7 +87,9 @@ export class CfTimeline {
     const kind = glyph || status === 'upcoming' ? status : 'neutral';
     return (
       <span class="cf-timeline__rail" aria-hidden="true">
-        <span part="marker" class={`cf-timeline__marker cf-timeline__marker--${kind}`}>{glyph ? <Icon name={glyph} class="cf-timeline__icon" /> : null}</span>
+        <span part="marker" class={`cf-timeline__marker cf-timeline__marker--${kind}`}>
+          {glyph ? <Icon name={glyph} class="cf-timeline__icon" /> : null}
+        </span>
       </span>
     );
   }
@@ -92,10 +99,20 @@ export class CfTimeline {
     return (
       <li part="event" class="cf-timeline__event">
         {this.renderMarker(status)}
-        {time ? <time part="time" class="cf-timeline__time" dateTime={datetime || undefined}>{time}</time> : null}
+        {time ? (
+          <time part="time" class="cf-timeline__time" dateTime={datetime || undefined}>
+            {time}
+          </time>
+        ) : null}
         <div class="cf-timeline__content">
-          <Heading part="title" class="cf-timeline__title">{heading}</Heading>
-          {detail ? <div part="detail" class="cf-timeline__detail">{detail}</div> : null}
+          <Heading part="title" class="cf-timeline__title">
+            {heading}
+          </Heading>
+          {detail ? (
+            <div part="detail" class="cf-timeline__detail">
+              {detail}
+            </div>
+          ) : null}
         </div>
       </li>
     );

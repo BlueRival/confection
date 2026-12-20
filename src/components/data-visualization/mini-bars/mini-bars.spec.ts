@@ -36,14 +36,32 @@ describe('the drawing of mini-bars', () => {
     expect((await drawn('cf-mini-bars', { data: [1, 2] }, [0, 0])).querySelectorAll('.cf-mini-bars__bar')).toHaveLength(0);
     expect((await drawn('cf-mini-bars', { data: [null, null] })).querySelectorAll('.cf-mini-bars__bar')).toHaveLength(0);
     const same = await drawn('cf-mini-bars', { data: [5, 5, 5], emphasizeLast: true, color: 20 });
-    expect([...same.querySelectorAll('.cf-mini-bars__bar')].map((b) => [b.classList.contains('cf-mini-bars__bar--muted'), b.classList.contains('cf-mini-bars__bar--s8')])).toEqual([[true, true], [true, true], [false, true]]);
+    expect(
+      [...same.querySelectorAll('.cf-mini-bars__bar')].map((b) => [
+        b.classList.contains('cf-mini-bars__bar--muted'),
+        b.classList.contains('cf-mini-bars__bar--s8'),
+      ]),
+    ).toEqual([
+      [true, true],
+      [true, true],
+      [false, true],
+    ]);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   settings: ['color', 'emphasizeLast'],
   classes: [
-    'cf-mini-bars', 'cf-mini-bars__bar', 'cf-mini-bars__bar--muted', 'cf-mini-bars__bar--s2', 'cf-mini-bars__bar--s3', 'cf-mini-bars__bar--s4',
-    'cf-mini-bars__bar--s5', 'cf-mini-bars__bar--s6', 'cf-mini-bars__bar--s7', 'cf-mini-bars__bar--s8', 'cf-mini-bars__baseline',
+    'cf-mini-bars',
+    'cf-mini-bars__bar',
+    'cf-mini-bars__bar--muted',
+    'cf-mini-bars__bar--s2',
+    'cf-mini-bars__bar--s3',
+    'cf-mini-bars__bar--s4',
+    'cf-mini-bars__bar--s5',
+    'cf-mini-bars__bar--s6',
+    'cf-mini-bars__bar--s7',
+    'cf-mini-bars__bar--s8',
+    'cf-mini-bars__baseline',
   ],
 });

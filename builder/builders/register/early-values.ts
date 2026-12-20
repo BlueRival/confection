@@ -21,7 +21,9 @@ const GIVE_BACK = `
         earlyValues.delete(this);`;
 
 function replaceOnce(text: string, part: string, by: string): string {
-  if (text.split(part).length !== 2) throw new Error(`The runtime of Stencil has changed. This part is expected in it once:\n${part}`);
+  if (text.split(part).length !== 2) {
+    throw new Error(`The runtime of Stencil has changed. This part is expected in it once:\n${part}`);
+  }
   return text.replace(part, () => by);
 }
 

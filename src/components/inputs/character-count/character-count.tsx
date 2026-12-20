@@ -33,7 +33,10 @@ export class CfCharacterCount {
   @State() fieldLimit: number | null = null;
   @State() announcement = '';
 
-  private readonly field = new FollowedField(() => this.host, (typed) => this.measure(typed));
+  private readonly field = new FollowedField(
+    () => this.host,
+    (typed) => this.measure(typed),
+  );
   private timer = 0;
 
   connectedCallback(): void {
@@ -54,8 +57,10 @@ export class CfCharacterCount {
   // The limit the field names itself: its maxlength attribute, or else its maxlength property.
   private limitOf(field: Element): number | null {
     const attr = field.getAttribute('maxlength');
-    if (attr) return Number(attr);
-    const property: unknown = Reflect.get(field, 'maxlength');
+    if (attr) {
+      return Number(attr);
+    }
+    const property = Reflect.get(field, 'maxlength');
     return typeof property === 'number' && property ? property : null;
   }
 
@@ -63,7 +68,9 @@ export class CfCharacterCount {
   private measure(typing: boolean): void {
     this.length = this.field.value.length;
     this.fieldLimit = this.field.element ? this.limitOf(this.field.element) : null;
-    if (!typing) return;
+    if (!typing) {
+      return;
+    }
     clearTimeout(this.timer);
     this.timer = window.setTimeout(() => {
       const left = this.remaining;
@@ -81,7 +88,9 @@ export class CfCharacterCount {
 
   private get countText(): string {
     const left = this.remaining;
-    if (left === null) return '';
+    if (left === null) {
+      return '';
+    }
     const n = Math.abs(left);
     return textOf(this.host, left >= 0 ? 'charactersRemaining' : 'charactersTooMany', { count: n });
   }
@@ -95,8 +104,12 @@ export class CfCharacterCount {
     return (
       <div part="wrapper" class="cf-character-count__wrapper">
         <slot onSlotchange={this.handleSlotChange}></slot>
-        <p part="count" class={{ 'cf-character-count': true, 'cf-character-count--over': over }} aria-hidden="true">{this.countText}</p>
-        <p class="cf-visually-hidden-text" aria-live="polite">{this.announcement}</p>
+        <p part="count" class={{ 'cf-character-count': true, 'cf-character-count--over': over }} aria-hidden="true">
+          {this.countText}
+        </p>
+        <p class="cf-visually-hidden-text" aria-live="polite">
+          {this.announcement}
+        </p>
       </div>
     );
   }

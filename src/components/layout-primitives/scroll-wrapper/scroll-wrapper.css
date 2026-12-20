@@ -80,9 +80,17 @@
         linear-gradient(to left, var(--cf-color-background-surface), transparent),
         linear-gradient(to right, color-mix(in srgb, var(--cf-color-text-primary) 18%, transparent), transparent),
         linear-gradient(to left, color-mix(in srgb, var(--cf-color-text-primary) 18%, transparent), transparent);
-      background-position: 0 0, 100% 0, 0 0, 100% 0;
+      background-position:
+        0 0,
+        100% 0,
+        0 0,
+        100% 0;
       background-repeat: no-repeat;
-      background-size: var(--cf-space-400) 100%, var(--cf-space-400) 100%, var(--cf-space-200) 100%, var(--cf-space-200) 100%;
+      background-size:
+        var(--cf-space-400) 100%,
+        var(--cf-space-400) 100%,
+        var(--cf-space-200) 100%,
+        var(--cf-space-200) 100%;
       background-attachment: local, local, scroll, scroll;
     }
   }

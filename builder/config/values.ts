@@ -1,16 +1,22 @@
 // Small functions on plain values that the config modules share.
 
 /** True for a map of keys: not null and not a list. */
-export const isMap = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
+export const isMap = <Value>(value: Value): boolean => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 /** The key path of a child as text: `identity.name`, `family.products.0.id`. */
 export const joinPath = (parent: string, key: string | number): string => (parent === '' ? String(key) : `${parent}.${key}`);
 
 /** What a value is, in the words a message uses. */
-export function describe(value: unknown): string {
-  if (value === null) return 'an empty value';
-  if (value === undefined) return 'nothing';
-  if (Array.isArray(value)) return 'a list';
+export function describe<Value>(value: Value): string {
+  if (value === null) {
+    return 'an empty value';
+  }
+  if (value === undefined) {
+    return 'nothing';
+  }
+  if (Array.isArray(value)) {
+    return 'a list';
+  }
   switch (typeof value) {
     case 'object':
       return 'a map';
@@ -27,9 +33,13 @@ export function describe(value: unknown): string {
 }
 
 /** A value as a message shows it: text in quotes, a number or true or false as it is, anything else by its kind. */
-export function show(value: unknown): string {
-  if (typeof value === 'string') return JSON.stringify(value);
-  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+export function show<Value>(value: Value): string {
+  if (typeof value === 'string') {
+    return JSON.stringify(value);
+  }
+  if (typeof value === 'number' || typeof value === 'boolean') {
+    return String(value);
+  }
   return describe(value);
 }
 
@@ -60,7 +70,9 @@ export function nearest(word: string, candidates: readonly string[]): string | n
   for (const candidate of candidates) {
     const lengthGap = Math.abs(candidate.length - word.length);
     // Two words differ by at least the difference of their lengths: a candidate this far is never close enough, and is not compared.
-    if (lengthGap > limit) continue;
+    if (lengthGap > limit) {
+      continue;
+    }
     const distance = editDistance(word, candidate);
     if (distance < bestDistance || (distance === bestDistance && lengthGap < bestLengthGap)) {
       best = candidate;

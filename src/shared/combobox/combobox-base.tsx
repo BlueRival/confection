@@ -10,6 +10,7 @@ import { placePopup } from '../popup';
 import { flatten, gather } from './combobox.helpers';
 import type { ActiveStart, ComboEntry, ComboFilter, ComboOption } from './combobox.types';
 import { textOf } from '../language/language';
+import type { NativeControl } from '../field';
 
 export abstract class CfComboboxBase extends CfTextControl {
   /** The choices, as a list. */
@@ -41,7 +42,10 @@ export abstract class CfComboboxBase extends CfTextControl {
   @State() _end = false;
   @State() _announce = '';
   /** When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error. */
-  @Event({ eventName: 'cf-filter-error', bubbles: true, composed: true, cancelable: false }) cfFilterError!: EventEmitter<{ text: string; error: unknown }>;
+  @Event({ eventName: 'cf-filter-error', bubbles: true, composed: true, cancelable: false }) cfFilterError!: EventEmitter<{
+    text: string;
+    error: unknown;
+  }>;
 
   protected editing = false;
   protected chosen: ComboOption | null = null;
@@ -55,7 +59,9 @@ export abstract class CfComboboxBase extends CfTextControl {
   private timer = 0;
 
   private readonly outsidePointer = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) this.dismiss();
+    if (this.open && !event.composedPath().includes(this.host)) {
+      this.dismiss();
+    }
   };
 
   override connectedCallback(): void {
@@ -69,19 +75,43 @@ export abstract class CfComboboxBase extends CfTextControl {
   }
 
   // Overridden by subclasses that choose many values.
-  protected get multiple(): boolean { return false; }
-  protected get inputClasses(): Record<string, boolean> { return { 'cf-text-input': true, 'cf-combobox__input': true }; }
-  protected get fieldClass(): string { return ''; }
-  protected get wrapperClass(): string { return ''; }
-  protected get hasValue(): boolean { return this.value !== '' && this.value != null; }
-  protected override get isEmpty(): boolean { return !this.hasValue && !this._text; }
-  protected isSelected(option: ComboOption): boolean { return this.hasValue && option.value === this.value; }
+  protected get multiple(): boolean {
+    return false;
+  }
+  protected get inputClasses(): Record<string, boolean> {
+    return { 'cf-text-input': true, 'cf-combobox__input': true };
+  }
+  protected get fieldClass(): string {
+    return '';
+  }
+  protected get wrapperClass(): string {
+    return '';
+  }
+  protected get hasValue(): boolean {
+    return this.value !== '' && this.value !== null && this.value !== undefined;
+  }
+  protected override get isEmpty(): boolean {
+    return !this.hasValue && !this._text;
+  }
+  protected isSelected(option: ComboOption): boolean {
+    return this.hasValue && option.value === this.value;
+  }
   // Overridden by the combobox: an option that is the typed text itself and not one of the options.
-  protected isCustom(_option: ComboOption): boolean { return false; }
-  protected renderTags(): VNode | null { return null; }
-  protected renderSuffix(): VNode | null { return null; }
-  protected renderCount(): VNode | null { return null; }
-  protected renderToggleIcon(): VNode { return <Icon name="chevron-down" class="cf-combobox__toggle-icon" />; }
+  protected isCustom(_option: ComboOption): boolean {
+    return false;
+  }
+  protected renderTags(): VNode | null {
+    return null;
+  }
+  protected renderSuffix(): VNode | null {
+    return null;
+  }
+  protected renderCount(): VNode | null {
+    return null;
+  }
+  protected renderToggleIcon(): VNode {
+    return <Icon name="chevron-down" class="cf-combobox__toggle-icon" />;
+  }
 
   protected get popup(): HTMLElement | null {
     return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-combobox__popup') ?? null;
@@ -96,7 +126,9 @@ export abstract class CfComboboxBase extends CfTextControl {
   protected get listed(): ComboOption[] {
     let list = this.filter ? flatten(this._results) : flatten(this.options);
     const query = this._query.trim().toLowerCase();
-    if (!this.filter && query) list = list.filter((o) => `${o.label} ${o.hint ?? ''}`.toLowerCase().includes(query));
+    if (!this.filter && query) {
+      list = list.filter((o) => `${o.label} ${o.hint ?? ''}`.toLowerCase().includes(query));
+    }
     return gather(list);
   }
 
@@ -111,18 +143,22 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   componentWillRender(): void {
     const changed = this.value !== this.seenValue || this.options !== this.seenOptions || this.valueLabel !== this.seenValueLabel;
-    if (!this.editing && changed) this._text = this.textFor(this.value);
+    if (!this.editing && changed) {
+      this._text = this.textFor(this.value);
+    }
     this.seenValue = this.value;
     this.seenOptions = this.options;
     this.seenValueLabel = this.valueLabel;
   }
 
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) return;
-    if (this.error) this.internals.setValidity({ customError: true }, this.error, control);
-    else if (this.required && !this.hasValue) this.internals.setValidity({ valueMissing: true }, textOf(getElement(this), 'chooseOption'), control);
-    else this.internals.setValidity({});
+  protected override copyValidity(control: NativeControl): void {
+    if (this.error) {
+      this.internals.setValidity({ customError: true }, this.error, control);
+    } else if (this.required && !this.hasValue) {
+      this.internals.setValidity({ valueMissing: true }, textOf(getElement(this), 'chooseOption'), control);
+    } else {
+      this.internals.setValidity({});
+    }
   }
 
   override componentDidRender(): void {
@@ -131,15 +167,20 @@ export abstract class CfComboboxBase extends CfTextControl {
     const moved = this._active !== this.seenActive;
     this.seenOpen = this.open;
     this.seenActive = this._active;
-    if (opened && this.open) this.placeList();
-    if ((opened || moved) && this.open && this._active >= 0) this.scrollToActive(opened);
+    if (opened && this.open) {
+      this.placeList();
+    }
+    if ((opened || moved) && this.open && this._active >= 0) {
+      this.scrollToActive(opened);
+    }
   }
 
   private placeList(): void {
     const popup = this.popup;
     const anchor = this.host.shadowRoot?.querySelector('.cf-combobox__control');
-    if (!popup || !anchor) return;
-    ({ above: this._above, end: this._end } = placePopup(popup, anchor));
+    if (popup && anchor) {
+      ({ above: this._above, end: this._end } = placePopup(popup, anchor));
+    }
   }
 
   // The list is the part that scrolls. An option's place is counted from the popup, as the place of the list is. A list that
@@ -148,8 +189,11 @@ export abstract class CfComboboxBase extends CfTextControl {
     const root = this.host.shadowRoot;
     const option = root?.getElementById(`option-${this._active}`);
     const list = root?.getElementById('listbox');
-    if (option && list && centered) list.scrollTop = option.offsetTop - list.offsetTop - (list.clientHeight - option.offsetHeight) / 2;
-    else option?.scrollIntoView({ block: 'nearest' });
+    if (option && list && centered) {
+      list.scrollTop = option.offsetTop - list.offsetTop - (list.clientHeight - option.offsetHeight) / 2;
+    } else {
+      option?.scrollIntoView({ block: 'nearest' });
+    }
   }
 
   protected firstEnabled(): number {
@@ -159,7 +203,9 @@ export abstract class CfComboboxBase extends CfTextControl {
   // Loads the options for the typed text from the consumer's `filter` function. A newer request replaces an older one.
   protected async load(query: string): Promise<void> {
     const filter = this.filter;
-    if (!filter) return;
+    if (!filter) {
+      return;
+    }
     const request = ++this.request;
     this._loading = true;
     this._failed = false;
@@ -171,11 +217,16 @@ export abstract class CfComboboxBase extends CfTextControl {
       console.error('cf-combobox: the filter function failed.', error);
       failure = { error };
     }
-    if (request !== this.request) return;
+    if (request !== this.request) {
+      return;
+    }
     this._results = failure ? [] : results;
     this._loading = false;
-    if (failure) this.fail(failure.error);
-    else this.listUpdated();
+    if (failure) {
+      this.fail(failure.error);
+    } else {
+      this.listUpdated();
+    }
   }
 
   // The filter function failed: the popup says so, the status region announces it, and the page is told.
@@ -188,25 +239,37 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   // Runs after the list changed: highlights the first match while the user types, and announces the count.
   protected listUpdated(): void {
-    if (this.editing) this._active = this.firstEnabled();
+    if (this.editing) {
+      this._active = this.firstEnabled();
+    }
     if (this.open && this.editing) {
       const count = this.listed.length;
-      this._announce = count ? textOf(getElement(this), 'resultsAvailable', { count }) : this.noResultsText ?? textOf(getElement(this), 'noResults');
+      this._announce = count
+        ? textOf(getElement(this), 'resultsAvailable', { count })
+        : (this.noResultsText ?? textOf(getElement(this), 'noResults'));
     }
   }
 
-  // Opens the list. `active` is the option to highlight: 'selected', 'first', 'last', or nothing.
+  // Opens the list. `active` is the option to highlight: 'selected', 'last', or nothing.
   protected show(active: ActiveStart = 'selected'): void {
-    if (this.disabled) return;
+    if (this.disabled) {
+      return;
+    }
     if (!this.open) {
-      if (!this.editing) this._query = '';
+      if (!this.editing) {
+        this._query = '';
+      }
       this.open = true;
-      if (this.filter) void this.load(this._query);
+      if (this.filter) {
+        void this.load(this._query);
+      }
     }
     const list = this.listed;
-    if (active === 'first') this._active = this.firstEnabled();
-    else if (active === 'last') this._active = list.findLastIndex((o) => !o.disabled);
-    else if (active === 'selected') this._active = list.findIndex((o) => this.isSelected(o));
+    if (active === 'last') {
+      this._active = list.findLastIndex((o) => !o.disabled);
+    } else if (active === 'selected') {
+      this._active = list.findIndex((o) => this.isSelected(o));
+    }
   }
 
   protected close(): void {
@@ -222,11 +285,15 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   private move(step: number): void {
     const list = this.listed;
-    if (!list.some((o) => !o.disabled)) return;
+    if (!list.some((o) => !o.disabled)) {
+      return;
+    }
     let next = this._active;
     do {
       next = (next + step + list.length) % list.length;
-      if (next === this._active) break;
+      if (next === this._active) {
+        break;
+      }
     } while (list[next]?.disabled);
     this._active = next;
   }
@@ -237,7 +304,9 @@ export abstract class CfComboboxBase extends CfTextControl {
   }
 
   private setValue(value: string): void {
-    if (value === this.value) return;
+    if (value === this.value) {
+      return;
+    }
     this.value = value;
     this.internals.setFormValue(this.formValue);
     this.host.dispatchEvent(new globalThis.Event('input', { bubbles: true, composed: true }));
@@ -255,19 +324,28 @@ export abstract class CfComboboxBase extends CfTextControl {
   }
 
   private choose(option: ComboOption): void {
-    if (!option.disabled) this.pick(option);
+    if (!option.disabled) {
+      this.pick(option);
+    }
   }
 
   // Focus leaves the field: text that names an option chooses it, empty text clears the value, and any other text goes
   // back to the chosen option's name.
   protected commit(): void {
-    if (!this.editing) return;
+    if (!this.editing) {
+      return;
+    }
     this.editing = false;
     const text = this._text.trim();
     const exact = text ? this.optionFor(text) : undefined;
-    if (exact) this.pick(exact);
-    else if (!text) { this.setValue(''); this._text = ''; }
-    else this._text = this.textFor(this.value);
+    if (exact) {
+      this.pick(exact);
+    } else if (!text) {
+      this.setValue('');
+      this._text = '';
+    } else {
+      this._text = this.textFor(this.value);
+    }
     this._query = '';
   }
 
@@ -280,7 +358,9 @@ export abstract class CfComboboxBase extends CfTextControl {
     if (this.filter) {
       this._loading = true;
       clearTimeout(this.timer);
-      this.timer = window.setTimeout(() => { void this.load(this._query); }, this.debounce);
+      this.timer = window.setTimeout(() => {
+        void this.load(this._query);
+      }, this.debounce);
     } else {
       this.listUpdated();
     }
@@ -288,25 +368,36 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   private keyArrowDown(event: KeyboardEvent): void {
     event.preventDefault();
-    if (event.altKey) this.show('none');
-    else if (!this.open) {
+    if (event.altKey) {
+      this.show('none');
+    } else if (!this.open) {
       this.show('selected');
-      if (this._active < 0) this._active = this.firstEnabled();
-    } else this.move(1);
+      if (this._active < 0) {
+        this._active = this.firstEnabled();
+      }
+    } else {
+      this.move(1);
+    }
   }
 
   private keyArrowUp(event: KeyboardEvent): void {
     event.preventDefault();
-    if (event.altKey) this.dismiss();
-    else if (!this.open) this.show('last');
-    else this.move(-1);
+    if (event.altKey) {
+      this.dismiss();
+    } else if (!this.open) {
+      this.show('last');
+    } else {
+      this.move(-1);
+    }
   }
 
   private keyEnter(event: KeyboardEvent): void {
     if (this.open && this._active >= 0) {
       event.preventDefault();
       const option = this.listed[this._active];
-      if (option) this.choose(option);
+      if (option) {
+        this.choose(option);
+      }
     } else if (!event.isComposing && this.form) {
       event.preventDefault();
       this.commit();
@@ -336,22 +427,33 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   protected handleKeydown(event: KeyboardEvent): void {
     const { key } = event;
-    if (key === 'ArrowDown') this.keyArrowDown(event);
-    else if (key === 'ArrowUp') this.keyArrowUp(event);
-    else if (key === 'Enter') this.keyEnter(event);
-    else if (key === 'Escape') this.keyEscape(event);
-    else if (key === 'Tab') this.dismiss();
+    if (key === 'ArrowDown') {
+      this.keyArrowDown(event);
+    } else if (key === 'ArrowUp') {
+      this.keyArrowUp(event);
+    } else if (key === 'Enter') {
+      this.keyEnter(event);
+    } else if (key === 'Escape') {
+      this.keyEscape(event);
+    } else if (key === 'Tab') {
+      this.dismiss();
+    }
   }
 
   private handleFocusout(event: FocusEvent): void {
     const next = event.relatedTarget;
-    if (next instanceof Node && this.host.shadowRoot?.contains(next)) return;
+    if (next instanceof Node && this.host.shadowRoot?.contains(next)) {
+      return;
+    }
     this.dismiss();
   }
 
   private toggle(): void {
-    if (this.open) this.close();
-    else this.show('selected');
+    if (this.open) {
+      this.close();
+    } else {
+      this.show('selected');
+    }
     this.control?.focus();
   }
 
@@ -359,7 +461,11 @@ export abstract class CfComboboxBase extends CfTextControl {
     const selected = this.isSelected(option);
     const mark = selected ? <Icon name="check" class="cf-combobox__mark-icon" /> : null;
     return (
-      <div part="option" role="option" id={`option-${index}`} aria-selected={selected ? 'true' : 'false'}
+      <div
+        part="option"
+        role="option"
+        id={`option-${index}`}
+        aria-selected={selected ? 'true' : 'false'}
         aria-disabled={option.disabled ? 'true' : undefined}
         class={{
           'cf-combobox__option': true,
@@ -368,14 +474,28 @@ export abstract class CfComboboxBase extends CfTextControl {
           'cf-combobox__option--multiple': this.multiple,
           'cf-combobox__option--custom': this.isCustom(option),
         }}
-        onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => this.choose(option)}
-        onMouseMove={() => { if (this._active !== index) this._active = index; }}>
-        {this.multiple ? <span class="cf-combobox__checkbox" aria-hidden="true">{mark}</span> : null}
+        onMouseDown={(e: MouseEvent) => e.preventDefault()}
+        onClick={() => this.choose(option)}
+        onMouseMove={() => {
+          if (this._active !== index) {
+            this._active = index;
+          }
+        }}
+      >
+        {this.multiple ? (
+          <span class="cf-combobox__checkbox" aria-hidden="true">
+            {mark}
+          </span>
+        ) : null}
         <span class="cf-combobox__option-text">
           <span class="cf-combobox__option-label">{option.label}</span>
           {option.hint ? <span class="cf-combobox__option-hint">{option.hint}</span> : null}
         </span>
-        {this.multiple ? null : <span class="cf-combobox__check" aria-hidden="true">{mark}</span>}
+        {this.multiple ? null : (
+          <span class="cf-combobox__check" aria-hidden="true">
+            {mark}
+          </span>
+        )}
       </div>
     );
   }
@@ -385,7 +505,11 @@ export abstract class CfComboboxBase extends CfTextControl {
     let group: string | undefined;
     this.listed.forEach((option, index) => {
       if (option.group && option.group !== group) {
-        nodes.push(<div part="group" class="cf-combobox__group" role="presentation">{option.group}</div>);
+        nodes.push(
+          <div part="group" class="cf-combobox__group" role="presentation">
+            {option.group}
+          </div>,
+        );
       }
       group = option.group;
       nodes.push(this.renderOption(option, index));
@@ -395,20 +519,38 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   // Loading comes first, then a failure, then an empty list.
   private messageText(list: readonly ComboOption[]): string {
-    if (this._loading) return this.loadingText ?? textOf(getElement(this), 'loadingResults');
-    if (this._failed) return this.filterErrorText ?? textOf(getElement(this), 'resultsFailed');
-    return list.length === 0 ? this.noResultsText ?? textOf(getElement(this), 'noResults') : '';
+    if (this._loading) {
+      return this.loadingText ?? textOf(getElement(this), 'loadingResults');
+    }
+    if (this._failed) {
+      return this.filterErrorText ?? textOf(getElement(this), 'resultsFailed');
+    }
+    return list.length === 0 ? (this.noResultsText ?? textOf(getElement(this), 'noResults')) : '';
   }
 
   private renderInput(): VNode {
     return (
-      <input part="input" id="control" class={this.inputClasses} type="text" role="combobox" autocomplete="off"
-        aria-autocomplete="list" aria-expanded={this.open ? 'true' : 'false'} aria-controls="listbox"
+      <input
+        part="input"
+        id="control"
+        class={this.inputClasses}
+        type="text"
+        role="combobox"
+        autocomplete="off"
+        aria-autocomplete="list"
+        aria-expanded={this.open ? 'true' : 'false'}
+        aria-controls="listbox"
         aria-activedescendant={this.open && this._active >= 0 ? `option-${this._active}` : undefined}
-        value={this._text} ref={liveValue(this._text)} placeholder={this.placeholder || undefined}
-        aria-required={this.required ? 'true' : undefined} disabled={this.disabled}
-        aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
-        onInput={(e: Event) => this.handleTextInput(e)} onKeyDown={(e: KeyboardEvent) => this.handleKeydown(e)} />
+        value={this._text}
+        ref={liveValue(this._text)}
+        placeholder={this.placeholder || undefined}
+        aria-required={this.required ? 'true' : undefined}
+        disabled={this.disabled}
+        aria-invalid={this.shownError ? 'true' : undefined}
+        aria-describedby={this.describedBy}
+        onInput={(e: Event) => this.handleTextInput(e)}
+        onKeyDown={(e: KeyboardEvent) => this.handleKeydown(e)}
+      />
     );
   }
 
@@ -417,11 +559,22 @@ export abstract class CfComboboxBase extends CfTextControl {
     const message = this.messageText(list);
     return (
       <div part="popup" class="cf-combobox__popup">
-        <div part="listbox" id="listbox" role="listbox" aria-label={this.label}
-          aria-multiselectable={this.multiple ? 'true' : undefined} class="cf-combobox__listbox" hidden={list.length === 0}>
+        <div
+          part="listbox"
+          id="listbox"
+          role="listbox"
+          aria-label={this.label}
+          aria-multiselectable={this.multiple ? 'true' : undefined}
+          class="cf-combobox__listbox"
+          hidden={list.length === 0}
+        >
           {this.renderList()}
         </div>
-        {message ? <p part="message" class="cf-combobox__message" aria-live="off">{message}</p> : null}
+        {message ? (
+          <p part="message" class="cf-combobox__message" aria-live="off">
+            {message}
+          </p>
+        ) : null}
       </div>
     );
   }
@@ -443,9 +596,18 @@ export abstract class CfComboboxBase extends CfTextControl {
               {this.renderTags()}
               {this.renderInput()}
               {this.renderSuffix()}
-              <button part="toggle" type="button" tabindex="-1" class="cf-combobox__toggle" disabled={this.disabled}
-                aria-label={textOf(getElement(this), 'showOptions')} aria-expanded={this.open ? 'true' : 'false'} aria-controls="listbox"
-                onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => this.toggle()}>
+              <button
+                part="toggle"
+                type="button"
+                tabindex="-1"
+                class="cf-combobox__toggle"
+                disabled={this.disabled}
+                aria-label={textOf(getElement(this), 'showOptions')}
+                aria-expanded={this.open ? 'true' : 'false'}
+                aria-controls="listbox"
+                onMouseDown={(e: MouseEvent) => e.preventDefault()}
+                onClick={() => this.toggle()}
+              >
                 {this.renderToggleIcon()}
               </button>
             </div>,
@@ -453,7 +615,9 @@ export abstract class CfComboboxBase extends CfTextControl {
           {this.renderPopup()}
         </div>
         {this.renderCount()}
-        <p class="cf-visually-hidden-text" role="status">{this._announce}</p>
+        <p class="cf-visually-hidden-text" role="status">
+          {this._announce}
+        </p>
       </div>
     );
   }

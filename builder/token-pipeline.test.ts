@@ -22,7 +22,13 @@ import { STOCK_FOLDER } from './pipeline/stock-folder.ts';
 const CASES = [
   { name: 'no config', fixture: undefined, prefix: 'cf', fontFolders: ['atkinson-hyperlegible-next', 'fira-code'], primary: 'blue' },
   { name: 'one color and system fonts', fixture: 'lean', prefix: 'lnx', fontFolders: [], primary: 'green' },
-  { name: 'brand colors and web fonts', fixture: 'public', prefix: 'ec', fontFolders: ['aleo', 'atkinson-hyperlegible-next', 'atkinson-hyperlegible-mono'], primary: 'blue' },
+  {
+    name: 'brand colors and web fonts',
+    fixture: 'public',
+    prefix: 'ec',
+    fontFolders: ['aleo', 'atkinson-hyperlegible-next', 'atkinson-hyperlegible-mono'],
+    primary: 'blue',
+  },
 ] as const;
 
 const registry = registryOf(STOCK_FOLDER);
@@ -30,17 +36,24 @@ let base = '';
 const runs = new Map<string, TokenRun>();
 const runOf = (name: string): TokenRun => {
   const run = runs.get(name);
-  if (run === undefined) throw new Error(`no run for ${name}`);
+  if (run === undefined) {
+    throw new Error(`no run for ${name}`);
+  }
   return run;
 };
 
 beforeAll(() => {
   base = fs.mkdtempSync(path.join(os.tmpdir(), 'token-pipeline-'));
-  for (const one of CASES) runs.set(one.name, runTokens(fixtureConfig(one.fixture), path.join(base, one.prefix)));
+  for (const one of CASES) {
+    runs.set(one.name, runTokens(fixtureConfig(one.fixture), path.join(base, one.prefix)));
+  }
 });
 afterAll(() => {
   fs.rmSync(base, { recursive: true });
 });
+
+// A space is written in rem, and a token that points at one in px. The default text size of a page makes them the same length.
+const inPx = (value = ''): string => value.replace(/^([\d.]+)rem$/, (_, size: string) => `${Number(size) * 16}px`);
 
 describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primary }) => {
   it('gives token values of both themes under the same names', () => {
@@ -76,7 +89,8 @@ describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primar
     expect(palette.css).toContain(`--${prefix}-palette-background:`);
     expect(palette.colors.map((color) => color.name)).toEqual(palette.offered);
     // The stylesheet sets the light colors first, then the dark ones.
-    const inCss = (name: string, part: string): (string | undefined)[] => [...palette.css.matchAll(new RegExp(`--${prefix}-palette-${name}-${part}: ([^;]+);`, 'g'))].map((found) => found[1]).slice(0, 2);
+    const inCss = (colorName: string, part: string): (string | undefined)[] =>
+      [...palette.css.matchAll(new RegExp(`--${prefix}-palette-${colorName}-${part}: ([^;]+);`, 'g'))].map((found) => found[1]).slice(0, 2);
     for (const { name: color, light, dark } of palette.colors) {
       expect([light.background, dark.background]).toEqual(inCss(color, 'background'));
       expect([light.foreground, dark.foreground]).toEqual(inCss(color, 'foreground'));
@@ -89,8 +103,6 @@ describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primar
     expect(Object.fromEntries(described.map((token) => [token.name, token.dark.value]))).toEqual(dark);
     const pointing = described.filter((token) => token.light.alias !== undefined);
     expect(pointing.length).toBeGreaterThan(100);
-    // A space is written in rem, and a token that points at one in px. The default text size of a page makes them the same length.
-    const inPx = (value = ''): string => value.replace(/^([\d.]+)rem$/, (_, size: string) => `${Number(size) * 16}px`);
     expect(pointing.filter((token) => inPx(light[token.light.alias ?? '']) !== inPx(token.light.value)).map((token) => token.name)).toEqual([]);
   });
 
@@ -128,7 +140,11 @@ describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primar
   });
 
   it('gives the style that the icon sheet is drawn in', () => {
-    const sheet = iconSheet(prefix, [['dot', '<circle cx="12" cy="12" r="1" style="r:var(--cf-icon-dot-cap)"/>']], readIconStyle(runOf(name).outputs.light));
+    const sheet = iconSheet(
+      prefix,
+      [['dot', '<circle cx="12" cy="12" r="1" style="r:var(--cf-icon-dot-cap)"/>']],
+      readIconStyle(runOf(name).outputs.light),
+    );
     expect(ICON_SHEET).toBe('icons.css');
     expect(sheet).toContain(`.${prefix}-icon-dot {`);
   });

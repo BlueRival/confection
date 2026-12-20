@@ -5,13 +5,27 @@
     transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .cf-column-chart__bar--s2 { fill: var(--cf-color-dataviz-categorical-2); }
-  .cf-column-chart__bar--s3 { fill: var(--cf-color-dataviz-categorical-3); }
-  .cf-column-chart__bar--s4 { fill: var(--cf-color-dataviz-categorical-4); }
-  .cf-column-chart__bar--s5 { fill: var(--cf-color-dataviz-categorical-5); }
-  .cf-column-chart__bar--s6 { fill: var(--cf-color-dataviz-categorical-6); }
-  .cf-column-chart__bar--s7 { fill: var(--cf-color-dataviz-categorical-7); }
-  .cf-column-chart__bar--s8 { fill: var(--cf-color-dataviz-categorical-8); }
+  .cf-column-chart__bar--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-column-chart__bar--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-column-chart__bar--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-column-chart__bar--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-column-chart__bar--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-column-chart__bar--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-column-chart__bar--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
 
   /* A value label that sits across a gridline keeps a halo in the surface color so the line does not strike it. */
   .cf-column-chart__value {

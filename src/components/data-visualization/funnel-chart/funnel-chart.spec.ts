@@ -6,17 +6,24 @@ import { drawn } from '../../../../spec-support/drawn.ts';
 import { boxesOf } from '../../../../spec-support/mark-box.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './funnel-chart.samples.ts';
 
 const TAG = 'cf-funnel-chart';
-const stages = (...values: unknown[]): object[] => values.map((value, i) => ({ label: `Stage ${i + 1}`, value }));
+const stages = (...values: SettingValue[]): Record<string, SettingValue>[] => values.map((value, i) => ({ label: `Stage ${i + 1}`, value }));
 
-interface Bar { readonly middle: number; readonly width: number; readonly y: number; readonly height: number }
-const barsOf = (root: ParentNode): Bar[] => [...root.querySelectorAll('.cf-funnel-chart__bar')].map((bar) => {
-  const [x = 0, y = 0, width = 0, height = 0] = ['x', 'y', 'width', 'height'].map((name) => Number(bar.getAttribute(name)));
-  return { middle: x + width / 2, width, y, height };
-});
+interface Bar {
+  readonly middle: number;
+  readonly width: number;
+  readonly y: number;
+  readonly height: number;
+}
+const barsOf = (root: ParentNode): Bar[] =>
+  [...root.querySelectorAll('.cf-funnel-chart__bar')].map((bar) => {
+    const [x = 0, y = 0, width = 0, height = 0] = ['x', 'y', 'width', 'height'].map((name) => Number(bar.getAttribute(name)));
+    return { middle: x + width / 2, width, y, height };
+  });
 
 describe('funnel-chart', () => {
   checkReading(samples);
@@ -27,7 +34,11 @@ describe('funnel-chart', () => {
     expect(texts).toEqual(['Stage 1: 200', 'Stage 2: 100, 50% of the first stage', 'Stage 3: 20, 10% of the first stage, 20% of the stage before']);
     Reflect.set(host, 'color', 2);
     await rendered();
-    expect(told).toEqual([{ index: 0, label: 'Stage 1', value: 200 }, { index: 1, label: 'Stage 2', value: 100 }, { index: 2, label: 'Stage 3', value: 20 }]);
+    expect(told).toEqual([
+      { index: 0, label: 'Stage 1', value: 200 },
+      { index: 1, label: 'Stage 2', value: 100 },
+      { index: 2, label: 'Stage 3', value: 20 },
+    ]);
   });
 
   it('draws centered bars whose widths follow the values', async () => {
@@ -86,8 +97,24 @@ describe('funnel-chart', () => {
     const host = await mountElement(TAG, { data: stages(200, 100, 20), categoryLabel: 'Step', valueLabel: 'People' });
     await readKeys(host, ['End']);
     expect(textsOf(host, '[part="tooltip"] span')).toEqual(['20', 'Stage 3', '10% of the first stage, 20% of the stage before']);
-    expect(textsOf(host, 'th, td')).toEqual(['Step', 'People', 'Share of the first stage', 'Share of the stage before',
-      'Stage 1', '200', '', '', 'Stage 2', '100', '50%', '50%', 'Stage 3', '20', '10%', '20%']);
+    expect(textsOf(host, 'th, td')).toEqual([
+      'Step',
+      'People',
+      'Share of the first stage',
+      'Share of the stage before',
+      'Stage 1',
+      '200',
+      '',
+      '',
+      'Stage 2',
+      '100',
+      '50%',
+      '50%',
+      'Stage 3',
+      '20',
+      '10%',
+      '20%',
+    ]);
   });
 });
 

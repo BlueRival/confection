@@ -14,7 +14,12 @@ describe('document-page', () => {
 
 checkContract(import.meta.dirname, samples, {
   classes: [
-    'cf-document-page--compact-margins', 'cf-document-page--inset-band', 'cf-document-page__band', 'cf-document-page__figure',
-    'cf-document-page__figure-list', 'cf-document-page__figures', 'cf-document-page__figures-period',
+    'cf-document-page--compact-margins',
+    'cf-document-page--inset-band',
+    'cf-document-page__band',
+    'cf-document-page__figure',
+    'cf-document-page__figure-list',
+    'cf-document-page__figures',
+    'cf-document-page__figures-period',
   ],
 });

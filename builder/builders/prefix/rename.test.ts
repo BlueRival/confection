@@ -21,7 +21,13 @@ describe('renamePrefix', () => {
 });
 
 describe('isRenamed', () => {
-  it.each([['a.ts', true], ['a.tsx', true], ['a.css', true], ['a.html', false], ['a.woff2', false]])('%s: %s', (file, expected) => {
+  it.each([
+    ['a.ts', true],
+    ['a.tsx', true],
+    ['a.css', true],
+    ['a.html', false],
+    ['a.woff2', false],
+  ])('%s: %s', (file, expected) => {
     expect(isRenamed(file)).toBe(expected);
   });
 });

@@ -45,7 +45,9 @@ export class CfAvatarGroup {
     return (
       <ul part="base" class={classes} role="list" aria-label={this.label || undefined}>
         {shown.map(({ name, src = '', color = '' }) => (
-          <li part="person" class="cf-avatar-group__person"><cf-avatar name={name} src={src} color={color} size={this.size}></cf-avatar></li>
+          <li part="person" class="cf-avatar-group__person">
+            <cf-avatar name={name} src={src} color={color} size={this.size}></cf-avatar>
+          </li>
         ))}
         {rest > 0 ? this.renderMore(rest) : null}
       </ul>

@@ -10,10 +10,25 @@ const page = (id: string): string =>
   '</div><cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>';
 
 const steps = (id: string): SampleValue => [
-  { target: `#tour-${id}-search`, placement: 'end', heading: 'Search projects', body: 'Type a project name or ID to find a project in your team. Results update as you type.' },
-  { target: `#tour-${id}-budget`, placement: 'end', heading: 'Budget alerts', body: 'Set the amount that emails the project owners. Alerts apply from the next billing day.' },
+  {
+    target: `#tour-${id}-search`,
+    placement: 'end',
+    heading: 'Search projects',
+    body: 'Type a project name or ID to find a project in your team. Results update as you type.',
+  },
+  {
+    target: `#tour-${id}-budget`,
+    placement: 'end',
+    heading: 'Budget alerts',
+    body: 'Set the amount that emails the project owners. Alerts apply from the next billing day.',
+  },
   { target: `#tour-${id}-findings`, placement: 'end', heading: 'Open findings', body: 'This figure counts the security findings that need action.' },
-  { target: `#tour-${id}-export`, placement: 'end', heading: 'Export a report', body: 'Download the October findings as a CSV file for your records.' },
+  {
+    target: `#tour-${id}-export`,
+    placement: 'end',
+    heading: 'Export a report',
+    body: 'Download the October findings as a CSV file for your records.',
+  },
 ];
 
 export const samples: readonly Sample[] = [

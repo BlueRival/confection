@@ -26,9 +26,13 @@ const DEFAULTS = {
 @Component({
   tag: 'cf-app-footer',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../brand-identity/brand-band/brand-band.css',
-    '../../layout-primitives/container/container.css', '../../brand-identity/site-identifier/site-identifier.css',
-    'app-footer.css', 'app-footer.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../brand-identity/brand-band/brand-band.css',
+    '../../layout-primitives/container/container.css',
+    '../../brand-identity/site-identifier/site-identifier.css',
+    'app-footer.css',
+    'app-footer.host.css',
   ],
   shadow: true,
 })
@@ -63,16 +67,26 @@ export class CfAppFooter {
   }
 
   private renderSections() {
-    if (!this.sections.length) return null;
+    if (!this.sections.length) {
+      return null;
+    }
     return (
       <div part="sections" class="cf-app-footer__sections">
         <div class="cf-app-footer__inner">
           <ul class="cf-app-footer__grid">
             {this.sections.map((section, index) => (
               <li class="cf-app-footer__section">
-                <h2 class="cf-app-footer__heading" id={`section-${index}`}>{section.heading}</h2>
+                <h2 class="cf-app-footer__heading" id={`section-${index}`}>
+                  {section.heading}
+                </h2>
                 <ul class="cf-app-footer__list" aria-labelledby={`section-${index}`}>
-                  {section.links.map((link) => <li><a class="cf-app-footer__link" href={link.href}>{link.label}</a></li>)}
+                  {section.links.map((link) => (
+                    <li>
+                      <a class="cf-app-footer__link" href={link.href}>
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </li>
             ))}
@@ -93,7 +107,13 @@ export class CfAppFooter {
                 <p class="cf-site-identifier__account">{this.accountName}</p>
               </div>
               <ul class="cf-site-identifier__links">
-                {(this.metaLinks ?? identifierLinks(this.host, '/terms')).map((link) => <li><a class="cf-site-identifier__link" href={link.href}>{link.label}</a></li>)}
+                {(this.metaLinks ?? identifierLinks(this.host, '/terms')).map((link) => (
+                  <li>
+                    <a class="cf-site-identifier__link" href={link.href}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
               {officialStatement(this.host) ? <p class="cf-site-identifier__statement">{officialStatement(this.host)}</p> : null}
             </div>
@@ -116,7 +136,9 @@ export class CfAppFooter {
         {this.renderIdentifier()}
         {this.copyright ? (
           <div part="legal" class="cf-app-footer__legal">
-            <div class="cf-app-footer__inner"><p>{this.copyright}</p></div>
+            <div class="cf-app-footer__inner">
+              <p>{this.copyright}</p>
+            </div>
           </div>
         ) : null}
       </footer>

@@ -6,9 +6,15 @@
 
   /* Totals use a neutral color. Increases and decreases use the two ends of the diverging palette, which show
      direction and not good or bad. */
-  .cf-waterfall-chart__bar--total { fill: var(--cf-color-status-neutral-solid); }
-  .cf-waterfall-chart__bar--increase { fill: var(--cf-color-dataviz-diverging-red-blue-8); }
-  .cf-waterfall-chart__bar--decrease { fill: var(--cf-color-dataviz-diverging-red-blue-2); }
+  .cf-waterfall-chart__bar--total {
+    fill: var(--cf-color-status-neutral-solid);
+  }
+  .cf-waterfall-chart__bar--increase {
+    fill: var(--cf-color-dataviz-diverging-red-blue-8);
+  }
+  .cf-waterfall-chart__bar--decrease {
+    fill: var(--cf-color-dataviz-diverging-red-blue-2);
+  }
 
   .cf-waterfall-chart__bar--active {
     opacity: 0.8;
@@ -27,9 +33,15 @@
     paint-order: stroke;
   }
 
-  .cf-waterfall-chart__key--total { color: var(--cf-color-status-neutral-solid); }
-  .cf-waterfall-chart__key--increase { color: var(--cf-color-dataviz-diverging-red-blue-8); }
-  .cf-waterfall-chart__key--decrease { color: var(--cf-color-dataviz-diverging-red-blue-2); }
+  .cf-waterfall-chart__key--total {
+    color: var(--cf-color-status-neutral-solid);
+  }
+  .cf-waterfall-chart__key--increase {
+    color: var(--cf-color-dataviz-diverging-red-blue-8);
+  }
+  .cf-waterfall-chart__key--decrease {
+    color: var(--cf-color-dataviz-diverging-red-blue-2);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .cf-waterfall-chart__bar {

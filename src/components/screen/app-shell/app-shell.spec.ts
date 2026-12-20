@@ -23,7 +23,12 @@ describe('app shell behavior', () => {
     main.scrollIntoView = vi.fn();
     const link = inside(host, '[part="skip-link"]');
     const click = await send(link, new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }));
-    expect([link.textContent, click.defaultPrevented, host.shadowRoot?.activeElement === main, vi.mocked(main.scrollIntoView).mock.calls]).toEqual(['Skip it', true, true, [[{ block: 'start' }]]]);
+    expect([link.textContent, click.defaultPrevented, host.shadowRoot?.activeElement === main, vi.mocked(main.scrollIntoView).mock.calls]).toEqual([
+      'Skip it',
+      true,
+      true,
+      [[{ block: 'start' }]],
+    ]);
   });
 
   it('keeps the navigation below the header, whatever the height of the header is', async () => {
@@ -48,9 +53,22 @@ describe('app shell behavior', () => {
 
   it('draws the navigation, banner and pane only when they have content, and sets compact density on the host', async () => {
     const bare = await mountElement('cf-app-shell');
-    expect([bare.shadowRoot?.querySelector('[part="nav"]'), bare.shadowRoot?.querySelector('[part="banner"]'), bare.shadowRoot?.querySelector('[part="pane"]'), inside(bare, '[part="base"]').classList.contains('cf-app-shell--no-nav')]).toEqual([null, null, null, true]);
-    const full = await mountElement('cf-app-shell', { paneLabel: 'Details', density: 'compact' }, '<nav slot="nav">Menu</nav><div slot="pane">Side</div>');
-    expect([full.shadowRoot?.querySelector('[part="nav"]') !== null, inside(full, '[part="pane"]').getAttribute('aria-label'), full.getAttribute('data-density')]).toEqual([true, 'Details', 'compact']);
+    expect([
+      bare.shadowRoot?.querySelector('[part="nav"]'),
+      bare.shadowRoot?.querySelector('[part="banner"]'),
+      bare.shadowRoot?.querySelector('[part="pane"]'),
+      inside(bare, '[part="base"]').classList.contains('cf-app-shell--no-nav'),
+    ]).toEqual([null, null, null, true]);
+    const full = await mountElement(
+      'cf-app-shell',
+      { paneLabel: 'Details', density: 'compact' },
+      '<nav slot="nav">Menu</nav><div slot="pane">Side</div>',
+    );
+    expect([
+      full.shadowRoot?.querySelector('[part="nav"]') !== null,
+      inside(full, '[part="pane"]').getAttribute('aria-label'),
+      full.getAttribute('data-density'),
+    ]).toEqual([true, 'Details', 'compact']);
     Reflect.set(full, 'density', 'default');
     await send(full, new Event('x'));
     expect(full.hasAttribute('data-density')).toBe(false);

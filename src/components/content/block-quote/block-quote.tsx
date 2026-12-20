@@ -29,12 +29,24 @@ export class CfBlockQuote {
   @Prop() sourceLabel = '';
 
   private renderSource(): VNode | null {
-    if (!this.name) return null;
+    if (!this.name) {
+      return null;
+    }
     return (
       <figcaption part="source" class="cf-block-quote__source">
-        <cite part="cite" class="cf-block-quote__cite">{this.name}</cite>
-        {this.detail ? <span part="detail" class="cf-block-quote__detail">{this.detail}</span> : null}
-        {this.sourceLabel ? <span part="detail" class="cf-block-quote__detail">{this.sourceLabel}</span> : null}
+        <cite part="cite" class="cf-block-quote__cite">
+          {this.name}
+        </cite>
+        {this.detail ? (
+          <span part="detail" class="cf-block-quote__detail">
+            {this.detail}
+          </span>
+        ) : null}
+        {this.sourceLabel ? (
+          <span part="detail" class="cf-block-quote__detail">
+            {this.sourceLabel}
+          </span>
+        ) : null}
       </figcaption>
     );
   }
@@ -42,7 +54,9 @@ export class CfBlockQuote {
   render() {
     return (
       <figure part="base" class="cf-block-quote">
-        <blockquote part="quote" class="cf-block-quote__text"><slot></slot></blockquote>
+        <blockquote part="quote" class="cf-block-quote__text">
+          <slot></slot>
+        </blockquote>
         {this.renderSource()}
       </figure>
     );

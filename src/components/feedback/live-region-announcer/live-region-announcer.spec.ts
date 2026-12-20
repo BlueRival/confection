@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { announce } from '../../../shared/live-region-announcer/live-region-announcer.helpers.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import './live-region-announcer.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -12,17 +13,25 @@ describe('live-region-announcer', () => {
   });
 });
 
-interface AnnouncerHost extends HTMLElement { announce(message: string, politeness?: string): Promise<void> }
+interface AnnouncerHost extends HTMLElement {
+  announce(message: string, politeness?: string): Promise<void>;
+}
 
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+async function announcer(): Promise<{
+  host: AnnouncerHost;
+  pass: (ms: number) => ReturnType<typeof vi.advanceTimersByTimeAsync>;
+  regions: () => string[];
+}> {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const host = await mount<AnnouncerHost>('<cf-live-region-announcer></cf-live-region-announcer>');
+  return { host, pass: (ms) => vi.advanceTimersByTimeAsync(ms), regions: () => textsOf(host, '[part]') };
+}
 
 describe('how messages reach a screen reader', () => {
-  async function announcer(): Promise<{ host: AnnouncerHost; pass: (ms: number) => Promise<unknown>; regions: () => string[] }> {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    const host = await mount<AnnouncerHost>('<cf-live-region-announcer></cf-live-region-announcer>');
-    return { host, pass: (ms) => vi.advanceTimersByTimeAsync(ms), regions: () => textsOf(host, '[part]') };
-  }
-
   it('waits until the region is known, writes the queued messages one at a time, and then empties the region', async () => {
     const { host, pass, regions } = await announcer();
     const said = heard(host, 'cf-announce');
@@ -51,6 +60,14 @@ describe('how messages reach a screen reader', () => {
     await host.announce('Back online', 'loud');
     await pass(400);
     expect(regions()).toEqual(['Back online', 'Connection lost']);
+  });
+
+  it('places no announcer on the page for a message with no words', async () => {
+    const { host } = await announcer();
+    host.remove();
+    announce('   ');
+    announce(null);
+    expect(document.querySelector('cf-live-region-announcer')).toBeNull();
   });
 });
 

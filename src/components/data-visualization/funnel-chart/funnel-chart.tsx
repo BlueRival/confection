@@ -9,6 +9,8 @@ import type { FunnelPlot, FunnelPointFocus, FunnelStage } from './funnel-chart.t
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
+const shareCell = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'): string => (i ? shareText(stage[part]) : '');
+
 /**
  * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
  * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
@@ -23,10 +25,16 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-funnel-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'funnel-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'funnel-chart.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'funnel-chart.host.css',
   ],
   shadow: true,
 })
@@ -44,28 +52,51 @@ export class CfFunnelChart extends CfChart {
 
   protected override kind: TextKey = 'funnelChart';
 
-  private get stages(): FunnelStage[] { return funnelStages(this.data); }
-  protected override get readUnit(): TextKey { return 'unitStage'; }
-  protected override get points(): ChartPoint[] { return this.stages.map(({ label, value }) => ({ label, value })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'stage'), this.valueLabel ?? textOf(this.host, 'value'), textOf(this.host, 'shareOfFirstStage'), textOf(this.host, 'shareOfStageBefore')]; }
+  private get stages(): FunnelStage[] {
+    return funnelStages(this.data);
+  }
+  protected override get readUnit(): TextKey {
+    return 'unitStage';
+  }
+  protected override get points(): ChartPoint[] {
+    return this.stages.map(({ label, value }) => ({ label, value }));
+  }
+  protected override get tableColumns(): string[] {
+    return [
+      this.categoryLabel ?? textOf(this.host, 'stage'),
+      this.valueLabel ?? textOf(this.host, 'value'),
+      textOf(this.host, 'shareOfFirstStage'),
+      textOf(this.host, 'shareOfStageBefore'),
+    ];
+  }
   protected override get tableRows(): string[][] {
-    const share = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'): string => (i ? shareText(stage[part]) : '');
-    return this.stages.map((stage, i) => [stage.label, formatValue(stage.value, this.fmt), share(stage, i, 'ofFirst'), share(stage, i, 'ofBefore')]);
+    return this.stages.map((stage, i) => [
+      stage.label,
+      formatValue(stage.value, this.fmt),
+      shareCell(stage, i, 'ofFirst'),
+      shareCell(stage, i, 'ofBefore'),
+    ]);
   }
 
   // One row for each stage, so the height follows the number of stages.
-  override get height(): number { return TOP * 2 + this.stages.length * (ROW[this.size] ?? ROW.md); }
+  override get height(): number {
+    return TOP * 2 + this.stages.length * (ROW[this.size] ?? ROW.md);
+  }
 
   // The shares of a stage in words, or null when it has none. The second stage has only one, because the stage before it is the first.
   private shares({ ofFirst, ofBefore }: FunnelStage, i: number): string | null {
-    if (ofFirst === null) return null;
+    if (ofFirst === null) {
+      return null;
+    }
     const first = textOf(this.host, 'ofFirstStage', { share: shareText(ofFirst) });
     return i > 1 && ofBefore !== null ? textOf(this.host, 'ofStageBefore', { first, share: shareText(ofBefore) }) : first;
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const stage = this.stages[i];
-    if (!stage) return null;
+    if (!stage) {
+      return null;
+    }
     const value = formatValue(stage.value, this.fmt);
     const shares = this.shares(stage, i);
     return { label: stage.label, value: shares ? `${value}, ${shares}` : value };
@@ -73,7 +104,9 @@ export class CfFunnelChart extends CfChart {
 
   protected override renderTooltip(): VNode | null {
     const stage = this.stages[this.active];
-    if (!stage) return null;
+    if (!stage) {
+      return null;
+    }
     const shares = this.shares(stage, this.active);
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
@@ -87,7 +120,9 @@ export class CfFunnelChart extends CfChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const stage = this.activeChanged() ? this.stages[this.active] : undefined;
-    if (stage) this.cfPointFocus.emit({ index: this.active, label: stage.label, value: stage.value });
+    if (stage) {
+      this.cfPointFocus.emit({ index: this.active, label: stage.label, value: stage.value });
+    }
   }
 
   private measure(w: number): FunnelPlot {
@@ -96,26 +131,39 @@ export class CfFunnelChart extends CfChart {
     const largest = Math.max(0, ...values.map((v) => v ?? 0));
     const text = (v: number | null): string => formatValue(v, { ...this.fmt, compact: largest >= 100000 });
     const { lines, left, right } = sideColumns(w, {
-      names: stages.map(({ label }) => label), values: values.map(text), shares: stages.map(({ ofFirst }) => this.ofFirstText(ofFirst)),
+      names: stages.map(({ label }) => label),
+      values: values.map(text),
+      shares: stages.map(({ ofFirst }) => this.ofFirstText(ofFirst)),
     });
     const width = (i: number): number | null => {
       const value = values[i] ?? null;
-      if (value === null) return null;
+      if (value === null) {
+        return null;
+      }
       return value > 0 ? Math.max(SMALLEST_BAR, (value / largest) * Math.max(0, right - left)) : 0;
     };
-    return { stages, lines, left, right, text, width, center: (left + right) / 2, band: bandScale(stages.length, [TOP, this.height - TOP], { padding: 0.36, maxMark: 48 }) };
+    return {
+      stages,
+      lines,
+      left,
+      right,
+      text,
+      width,
+      center: (left + right) / 2,
+      band: bandScale(stages.length, [TOP, this.height - TOP], { padding: 0.36, maxMark: 48 }),
+    };
   }
 
-  private ofFirstText(share: number | null): string { return share === null ? '' : textOf(this.host, 'shareOfFirst', { share: shareText(share) }); }
+  private ofFirstText(share: number | null): string {
+    return share === null ? '' : textOf(this.host, 'shareOfFirst', { share: shareText(share) });
+  }
 
   protected override renderPlot(w: number): VNode | null {
-    if (!this.stages.length) return null;
+    if (!this.stages.length) {
+      return null;
+    }
     const m = this.measure(w);
-    return (
-      <Fragment>
-        {m.stages.map((stage, i) => this.renderStage(m, stage, i))}
-      </Fragment>
-    );
+    return <Fragment>{m.stages.map((stage, i) => this.renderStage(m, stage, i))}</Fragment>;
   }
 
   // One stage: its hit area, its name, its bar, the slope down to the next stage, and its value with its share.
@@ -126,15 +174,35 @@ export class CfFunnelChart extends CfChart {
     const middle = band.center(i);
     const top = middle - band.mark / 2;
     const share = this.ofFirstText(stage.ofFirst);
-    if (active) this.anchor = { x: m.center, y: top, below: top + band.mark, half: (width ?? 0) / 2 };
+    if (active) {
+      this.anchor = { x: m.center, y: top, below: top + band.mark, half: (width ?? 0) / 2 };
+    }
     return (
       <Fragment>
-        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x="0" y={band.start(i)} width={this.width} height={band.band}
-          rx="4" onPointerEnter={() => { this.active = i; }}></rect>
+        <rect
+          class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`}
+          x="0"
+          y={band.start(i)}
+          width={this.width}
+          height={band.band}
+          rx="4"
+          onPointerEnter={() => {
+            this.active = i;
+          }}
+        ></rect>
         {sideName(m.lines[i] ?? [], middle, active)}
         {this.renderSlope(m, i)}
-        {width ? <rect class={`cf-funnel-chart__bar cf-funnel-chart__bar--s${this.color}`} x={m.center - width / 2} y={top} width={width} height={band.mark}
-          rx="2" pointer-events="none"></rect> : null}
+        {width ? (
+          <rect
+            class={`cf-funnel-chart__bar cf-funnel-chart__bar--s${this.color}`}
+            x={m.center - width / 2}
+            y={top}
+            width={width}
+            height={band.mark}
+            rx="2"
+            pointer-events="none"
+          ></rect>
+        ) : null}
         {sideValue({ value: m.text(stage.value), share }, m.right + SIDE_GAP, middle)}
       </Fragment>
     );
@@ -143,11 +211,16 @@ export class CfFunnelChart extends CfChart {
   // The slope joins a bar to the bar of the next stage, so the eye follows the loss between them.
   private renderSlope({ band, center, width }: FunnelPlot, i: number): VNode | null {
     const [upper, lower] = [width(i), width(i + 1)];
-    if (upper === null || lower === null || i + 1 >= this.stages.length) return null;
+    if (upper === null || lower === null || i + 1 >= this.stages.length) {
+      return null;
+    }
     const [y0, y1] = [band.center(i) + band.mark / 2, band.center(i + 1) - band.mark / 2];
     return (
-      <path class={`cf-funnel-chart__slope cf-funnel-chart__bar--s${this.color}`} pointer-events="none"
-        d={`M${center - upper / 2},${y0} L${center + upper / 2},${y0} L${center + lower / 2},${y1} L${center - lower / 2},${y1} Z`}></path>
+      <path
+        class={`cf-funnel-chart__slope cf-funnel-chart__bar--s${this.color}`}
+        pointer-events="none"
+        d={`M${center - upper / 2},${y0} L${center + upper / 2},${y0} L${center + lower / 2},${y1} L${center - lower / 2},${y1} Z`}
+      ></path>
     );
   }
 }

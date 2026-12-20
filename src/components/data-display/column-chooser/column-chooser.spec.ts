@@ -1,23 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './column-chooser.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './column-chooser.samples.ts';
 
 const COLUMNS = [
-  { key: 'name', label: 'Name', locked: true }, { key: 'owner', label: 'Owner' }, { key: 'region', label: 'Region' }, { key: 'cost', label: 'Cost' },
+  { key: 'name', label: 'Name', locked: true },
+  { key: 'owner', label: 'Owner' },
+  { key: 'region', label: 'Region' },
+  { key: 'cost', label: 'Cost' },
 ];
 
-interface ChooserHost extends HTMLElement { open: boolean }
+interface ChooserHost extends HTMLElement {
+  open: boolean;
+}
 
 // The hidden keys. The setting is named like the hidden attribute of every element, so it is read by name.
-const hiddenOf = (host: HTMLElement): unknown => Reflect.get(host, 'hidden');
+const hiddenOf = (host: HTMLElement): SettingValue => Reflect.get(host, 'hidden');
 
 // The chooser of four columns, its trigger button, and its checkboxes.
-async function chooser(settings: Record<string, unknown> = {}): Promise<{ host: ChooserHost; trigger: HTMLElement; boxes: () => HTMLInputElement[] }> {
+async function chooser(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: ChooserHost; trigger: HTMLElement; boxes: () => HTMLInputElement[] }> {
   const host = await mountElement<ChooserHost>('cf-column-chooser', { columns: COLUMNS, ...settings });
   return { host, trigger: inside(host, '[part="trigger"]'), boxes: () => allInside(host, 'input[type="checkbox"]') as HTMLInputElement[] };
 }
@@ -58,18 +67,28 @@ describe('column-chooser', () => {
     const { host, boxes } = await chooser({ open: true, hidden: ['cost'] });
     const changes = heard(host, 'cf-columns-change');
     expect(boxes().map((box) => box.checked)).toEqual([true, true, true, false]);
-    await click(boxes()[1]!);
+    await click(present(boxes()[1]));
     expect(hiddenOf(host)).toEqual(['cost', 'owner']);
     expect(changes).toEqual([{ hidden: ['cost', 'owner'], visible: ['name', 'region'] }]);
-    await click(boxes()[3]!);
-    expect(changes).toEqual([{ hidden: ['cost', 'owner'], visible: ['name', 'region'] }, { hidden: ['owner'], visible: ['name', 'region', 'cost'] }]);
+    await click(present(boxes()[3]));
+    expect(changes).toEqual([
+      { hidden: ['cost', 'owner'], visible: ['name', 'region'] },
+      { hidden: ['owner'], visible: ['name', 'region', 'cost'] },
+    ]);
   });
 
   it('keeps a locked column and the last shown column from being hidden', async () => {
     const { host, boxes } = await chooser({ open: true, hidden: ['owner', 'region'], columns: COLUMNS.slice(0, 3) });
     expect(boxes().map((box) => box.disabled)).toEqual([true, false, false]);
     expect(textsOf(host, '.cf-checkbox__hint')).toEqual(['Always shown']);
-    const last = await chooser({ open: true, columns: [{ key: 'a', label: 'A' }, { key: 'b', label: 'B' }], hidden: ['b'] });
+    const last = await chooser({
+      open: true,
+      columns: [
+        { key: 'a', label: 'A' },
+        { key: 'b', label: 'B' },
+      ],
+      hidden: ['b'],
+    });
     expect(last.boxes().map((box) => box.disabled)).toEqual([true, false]);
   });
 
@@ -77,7 +96,7 @@ describe('column-chooser', () => {
     const { host, boxes } = await chooser({ open: true, hidden: ['cost'], defaultHidden: ['region'] });
     const changes = heard(host, 'cf-columns-change');
     expect(textsOf(host, '[role="status"]')).toEqual(['3 of 4 columns shown']);
-    await click(boxes()[1]!);
+    await click(present(boxes()[1]));
     expect(textsOf(host, '[role="status"]')).toEqual(['2 of 4 columns shown']);
     const reset = inside<HTMLButtonElement>(host, '[part="reset"]');
     expect(reset.disabled).toBe(false);

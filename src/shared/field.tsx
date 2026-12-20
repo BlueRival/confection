@@ -52,11 +52,21 @@ export abstract class CfField {
     this.host.dispatchEvent(new Event(FIELD_DRAWN, { bubbles: true }));
   }
 
-  // Copies the native control's validity to the host. A consumer error message makes the control invalid.
+  // Copies the validity of the native control to the host, once the control is drawn. A control whose validity has
+  // its own rules overrides copyValidity; one with no native control, such as a pair of pickers, overrides this.
   syncValidity(): void {
     const control = this.control;
+    if (control) {
+      this.copyValidity(control);
+    }
+  }
+
+  // A consumer error message makes the control invalid.
+  protected copyValidity(control: NativeControl): void {
     // The control of a page drawn on a server has no validity to copy.
-    if (!control?.validity) return;
+    if (!control.validity) {
+      return;
+    }
     if (this.error) {
       this.internals.setValidity({ customError: true }, this.error, control);
     } else if (!control.validity.valid) {
@@ -94,13 +104,25 @@ export abstract class CfField {
   renderLabel(tag: 'label' | 'legend' = 'label'): VNode {
     const optional = this.optional && !this.required ? [' ', <span class="cf-form-field__optional">{textOf(this.host, 'optionalMark')}</span>] : null;
     const classes = `cf-form-field__label${this.hideLabel ? ' cf-visually-hidden-text' : ''}`;
-    return tag === 'legend'
-      ? <legend class={classes}>{this.shownLabel}{optional}</legend>
-      : <label class={classes} id="label" htmlFor="control">{this.shownLabel}{optional}</label>;
+    return tag === 'legend' ? (
+      <legend class={classes}>
+        {this.shownLabel}
+        {optional}
+      </legend>
+    ) : (
+      <label class={classes} id="label" htmlFor="control">
+        {this.shownLabel}
+        {optional}
+      </label>
+    );
   }
 
   renderHint(): VNode | null {
-    return this.shownHint ? <p class="cf-form-field__hint" id="hint">{this.shownHint}</p> : null;
+    return this.shownHint ? (
+      <p class="cf-form-field__hint" id="hint">
+        {this.shownHint}
+      </p>
+    ) : null;
   }
 
   // Chromium takes the role of paragraph away from a `p` that is a flex box. Without the role a screen reader leaves the error out when it reads the group.
@@ -108,7 +130,8 @@ export abstract class CfField {
     return this.shownError ? (
       <p role="paragraph" class="cf-inline-validation-message" id="error">
         <Icon name="error" class="cf-inline-validation-message__icon" />
-        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>{this.shownError}
+        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>
+        {this.shownError}
       </p>
     ) : null;
   }

@@ -44,7 +44,8 @@ export const PASSED_OVER: Readonly<Record<string, string>> = {
   'comparison-slide: Three options: region "Comparison of the options"': REGION,
   'comparison-slide: Two options, no recommendation line: region "Comparison of the options"': REGION,
   'comparison-slide: Two options: region "Comparison of the options"': REGION,
-  'list-and-detail: No request selected: StaticText "Select a request to see its details."': 'Orca leaves out an article of which the only text is also its name',
+  'list-and-detail: No request selected: StaticText "Select a request to see its details."':
+    'Orca leaves out an article of which the only text is also its name',
   'page-footer-block: Four link groups with a legal line: region "Site identifier"': REGION,
   'page-footer-block: Two link groups: region "Site identifier"': REGION,
   'period-selection: Custom range: form "Reporting period"': FORM,

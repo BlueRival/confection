@@ -34,7 +34,13 @@ let nextId = 0;
  */
 @Component({
   tag: 'cf-popover',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'popover.css', 'popover.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    'popover.css',
+    'popover.host.css',
+  ],
   shadow: true,
 })
 export class CfPopover {
@@ -70,11 +76,15 @@ export class CfPopover {
   private seen: { open: boolean; placement: string } | null = null;
 
   private readonly outsidePointer = (event: PointerEvent): void => {
-    if (this.open && !event.composedPath().includes(this.host)) this.closeFor('outside');
+    if (this.open && !event.composedPath().includes(this.host)) {
+      this.closeFor('outside');
+    }
   };
 
   private readonly reposition = (): void => {
-    if (this.open) this.place();
+    if (this.open) {
+      this.place();
+    }
   };
 
   connectedCallback(): void {
@@ -113,7 +123,9 @@ export class CfPopover {
   }
 
   private closeFor(reason: string): void {
-    if (!this.open) return;
+    if (!this.open) {
+      return;
+    }
     this.reason = reason;
     this.open = false;
   }
@@ -123,7 +135,9 @@ export class CfPopover {
     this.syncTrigger();
     const before = this.seen;
     this.seen = { open: this.open, placement: this.placement };
-    if (before && before.open === this.open && before.placement === this.placement) return;
+    if (before && before.open === this.open && before.placement === this.placement) {
+      return;
+    }
     if (this.open && !this.wasOpen) {
       this.wasOpen = true;
       this.place();
@@ -139,21 +153,28 @@ export class CfPopover {
   // focus when it is.
   private observePanel(): void {
     const panel = this.panel();
-    if (this.resizeObserver || !panel) return;
+    if (this.resizeObserver || !panel) {
+      return;
+    }
     this.resizeObserver = resizeObserver(() => {
       const size = `${panel.offsetWidth}x${panel.offsetHeight}`;
-      if (this.open && size !== this.lastSize) this.place();
-      if (this.open && this.focusWaits && hasBox(panel)) void this.moveFocusIn();
+      if (this.open && size !== this.lastSize) {
+        this.place();
+      }
+      if (this.open && this.focusWaits && hasBox(panel)) {
+        void this.moveFocusIn();
+      }
     });
     this.resizeObserver.observe(panel);
   }
 
   private syncTrigger(): void {
     const trigger = this.trigger();
-    if (!trigger) return;
-    trigger.setAttribute('aria-expanded', this.open ? 'true' : 'false');
-    trigger.setAttribute('aria-controls', `${this.uid}-panel`);
-    trigger.setAttribute('aria-haspopup', 'dialog');
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', this.open ? 'true' : 'false');
+      trigger.setAttribute('aria-controls', `${this.uid}-panel`);
+      trigger.setAttribute('aria-haspopup', 'dialog');
+    }
   }
 
   private finishClose(): void {
@@ -162,7 +183,9 @@ export class CfPopover {
     const reason = this.reason || 'method';
     this.reason = '';
     const trigger = this.trigger();
-    if (this.restoreFocus && trigger instanceof HTMLElement) trigger.focus();
+    if (this.restoreFocus && trigger instanceof HTMLElement) {
+      trigger.focus();
+    }
     this.restoreFocus = false;
     this.cfClose.emit({ reason });
   }
@@ -171,25 +194,26 @@ export class CfPopover {
   private place(): void {
     const panel = this.panel();
     const wrapper = this.host.shadowRoot?.querySelector('.cf-popover');
-    if (!panel || !wrapper) return;
-    const style = getComputedStyle(wrapper);
-    const edge = toPixels(style.getPropertyValue('--_edge'));
-    const gap = toPixels(style.getPropertyValue('--_gap'));
-    panel.style.setProperty('--_max-inline', `${window.innerWidth - 2 * edge}px`);
-    panel.style.removeProperty('--_shift');
-    panel.style.removeProperty('--_max-block');
-    const box = wrapper.getBoundingClientRect();
-    const width = panel.offsetWidth;
-    const height = panel.offsetHeight;
-    this.lastSize = `${width}x${height}`;
-    const rtl = style.direction === 'rtl';
-    const alignLeft = (this.placement === 'start') !== rtl;
-    const ideal = this.placement === 'center' ? box.left + (box.width - width) / 2 : alignLeft ? box.left : box.right - width;
-    panel.style.setProperty('--_shift', `${Math.round(leftInWindow(ideal, width, edge) - ideal)}px`);
-    const below = window.innerHeight - box.bottom - gap - edge;
-    const above = box.top - gap - edge;
-    this._above = opensAbove(box, height + gap + edge);
-    panel.style.setProperty('--_max-block', `${Math.max(MIN_BLOCK, this._above ? above : below)}px`);
+    if (panel && wrapper) {
+      const style = getComputedStyle(wrapper);
+      const edge = toPixels(style.getPropertyValue('--_edge'));
+      const gap = toPixels(style.getPropertyValue('--_gap'));
+      panel.style.setProperty('--_max-inline', `${window.innerWidth - 2 * edge}px`);
+      panel.style.removeProperty('--_shift');
+      panel.style.removeProperty('--_max-block');
+      const box = wrapper.getBoundingClientRect();
+      const width = panel.offsetWidth;
+      const height = panel.offsetHeight;
+      this.lastSize = `${width}x${height}`;
+      const rtl = style.direction === 'rtl';
+      const alignLeft = (this.placement === 'start') !== rtl;
+      const ideal = this.placement === 'center' ? box.left + (box.width - width) / 2 : alignLeft ? box.left : box.right - width;
+      panel.style.setProperty('--_shift', `${Math.round(leftInWindow(ideal, width, edge) - ideal)}px`);
+      const below = window.innerHeight - box.bottom - gap - edge;
+      const above = box.top - gap - edge;
+      this._above = opensAbove(box, height + gap + edge);
+      panel.style.setProperty('--_max-block', `${Math.max(MIN_BLOCK, this._above ? above : below)}px`);
+    }
   }
 
   // Focus moves in when the panel is drawn. A panel that is opened again in the frame in which its close transition ended is drawn one frame later,
@@ -197,14 +221,15 @@ export class CfPopover {
   // size was reported last.
   private async moveFocusIn(): Promise<void> {
     const panel = this.panel();
-    if (!panel) return;
-    this.focusWaits = !hasBox(panel);
-    if (!this.focusWaits) {
-      await this.focusFirst(panel);
-      return;
+    if (panel) {
+      this.focusWaits = !hasBox(panel);
+      if (!this.focusWaits) {
+        await this.focusFirst(panel);
+        return;
+      }
+      this.resizeObserver?.unobserve(panel);
+      this.resizeObserver?.observe(panel);
     }
-    this.resizeObserver?.unobserve(panel);
-    this.resizeObserver?.observe(panel);
   }
 
   // Focus goes to the first focusable control in the content or footer, or to the panel itself.
@@ -214,14 +239,18 @@ export class CfPopover {
       return (slot?.assignedElements({ flatten: true }) ?? []).flatMap((node) => [node, ...node.querySelectorAll('*')]);
     });
     const target = candidates.find(canFocus);
-    if (target) await whenDrawn(target);
+    if (target) {
+      await whenDrawn(target);
+    }
     (target ?? panel).focus();
     this.cfOpen.emit();
   }
 
   @Listen('keydown')
   handleKeydown(event: KeyboardEvent): void {
-    if (event.key !== 'Escape' || !this.open || event.defaultPrevented) return;
+    if (event.key !== 'Escape' || !this.open || event.defaultPrevented) {
+      return;
+    }
     event.preventDefault();
     event.stopPropagation();
     this.restoreFocus = true;
@@ -244,8 +273,12 @@ export class CfPopover {
 
   private readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
-    if (!this.open || !(next instanceof Node)) return;
-    if (!this.host.shadowRoot?.contains(next) && !this.host.contains(next)) this.closeFor('focus-out');
+    if (!this.open || !(next instanceof Node)) {
+      return;
+    }
+    if (!this.host.shadowRoot?.contains(next) && !this.host.contains(next)) {
+      this.closeFor('focus-out');
+    }
   };
 
   private readonly handleFooterSlot = (event: Event): void => {
@@ -256,7 +289,9 @@ export class CfPopover {
   private renderHeader() {
     return (
       <div part="header" class="cf-popover__header">
-        <h2 part="heading" class="cf-popover__heading" id={`${this.uid}-heading`}>{this.heading}</h2>
+        <h2 part="heading" class="cf-popover__heading" id={`${this.uid}-heading`}>
+          {this.heading}
+        </h2>
         {this.closable ? (
           <button part="close-button" class="cf-popover__close" type="button" aria-label={textOf(this.host, 'close')} onClick={this.handleCloseClick}>
             <Icon name="close" class="cf-popover__close-icon" />
@@ -279,13 +314,24 @@ export class CfPopover {
       <div class={classes} onFocusout={this.handleFocusout}>
         <div class="cf-popover__trigger" onClick={this.handleTriggerClick}>
           <slot name="trigger">
-            <button part="trigger" type="button" class="cf-button cf-button--secondary cf-popover__default-trigger">{this.triggerLabel ?? textOf(this.host, 'open')}</button>
+            <button part="trigger" type="button" class="cf-button cf-button--secondary cf-popover__default-trigger">
+              {this.triggerLabel ?? textOf(this.host, 'open')}
+            </button>
           </slot>
         </div>
-        <div part="panel" id={`${this.uid}-panel`} class="cf-popover__panel" role="dialog" tabindex="-1"
-          aria-labelledby={this.heading ? `${this.uid}-heading` : undefined} aria-label={!this.heading && this.label ? this.label : undefined}>
+        <div
+          part="panel"
+          id={`${this.uid}-panel`}
+          class="cf-popover__panel"
+          role="dialog"
+          tabindex="-1"
+          aria-labelledby={this.heading ? `${this.uid}-heading` : undefined}
+          aria-label={!this.heading && this.label ? this.label : undefined}
+        >
           {hasHeader ? this.renderHeader() : null}
-          <div part="body" class="cf-popover__body"><slot></slot></div>
+          <div part="body" class="cf-popover__body">
+            <slot></slot>
+          </div>
           <div part="footer" class="cf-popover__footer" hidden={!this._hasFooter}>
             <slot name="footer" onSlotchange={this.handleFooterSlot}></slot>
           </div>

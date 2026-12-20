@@ -13,22 +13,28 @@ const ENGLISH: Texts = english;
 const GRAMMAR_ONLY = new Set(['article']);
 
 const formsOf = (text: Text): string[] => (typeof text === 'string' ? [text] : Object.values(text).filter((words) => words !== undefined));
-const namesOf = (words: string): string[] => [...words.matchAll(/\{(\w+)\}/g)].flatMap((match) => (match[1] ? [match[1]] : [])).sort();
+const namesOf = (words: string): string[] => [...words.matchAll(/\{(\w+)\}/g)].flatMap((match) => (match[1] ? [match[1]] : [])).toSorted();
 const otherOf = (text: Text): string => (typeof text === 'string' ? text : text.other);
 const kept = (names: string[]): string[] => [...new Set(names.filter((name) => !GRAMMAR_ONLY.has(name)))];
 
+const edges = (words: string): string => `${words.startsWith(' ') ? 'start' : ''}${words.endsWith(' ') ? 'end' : ''}`;
+
 describe.each(Object.entries(LANGUAGES))('the texts in %s', (code, texts) => {
   it('have every key of English, and no other', () => {
-    expect(Object.keys(texts).sort()).toEqual(Object.keys(ENGLISH).sort());
+    expect(Object.keys(texts).toSorted()).toEqual(Object.keys(ENGLISH).toSorted());
   });
 
   it('put in the values English puts in, and no other', () => {
     const wrong = Object.entries(ENGLISH).filter(([key, text]) => {
       const own = texts[key];
-      if (own === undefined) return true;
+      if (own === undefined) {
+        return true;
+      }
       const names = new Set(formsOf(text).flatMap(namesOf));
       const others = formsOf(own).flatMap(namesOf);
-      return others.some((name) => !names.has(name) && name !== 'count') || kept(namesOf(otherOf(own))).join() !== kept(namesOf(otherOf(text))).join();
+      return (
+        others.some((name) => !names.has(name) && name !== 'count') || kept(namesOf(otherOf(own))).join() !== kept(namesOf(otherOf(text))).join()
+      );
     });
     expect(wrong.map(([key]) => key)).toEqual([]);
   });
@@ -40,7 +46,6 @@ describe.each(Object.entries(LANGUAGES))('the texts in %s', (code, texts) => {
   });
 
   it('keep the spaces that English keeps at the start and the end, and have no empty text', () => {
-    const edges = (words: string): string => `${words.startsWith(' ') ? 'start' : ''}${words.endsWith(' ') ? 'end' : ''}`;
     const wrong = Object.entries(ENGLISH).filter(([key, text]) => {
       const own = texts[key];
       return own === undefined || formsOf(own).some((words) => words.trim() === '' || edges(words) !== edges(otherOf(text)));

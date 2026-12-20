@@ -10,7 +10,8 @@ const DIGIT_SPREAD = 0.001;
 
 const ARTICLES: Readonly<Record<Kind, string>> = { serif: 'a serif font', 'sans serif': 'a sans serif font', monospace: 'a monospace font' };
 
-const matchLine = ({ family, difference, likeness }: Match, index: number): string => `${index + 1}. ${family}: ${likeness}, difference ${difference.toFixed(2)}`;
+const matchLine = ({ family, difference, likeness }: Match, index: number): string =>
+  `${index + 1}. ${family}: ${likeness}, difference ${difference.toFixed(2)}`;
 
 const settingFor = (kind: Kind, family: string): string => {
   const role = { family };
@@ -18,7 +19,9 @@ const settingFor = (kind: Kind, family: string): string => {
 };
 
 function adviceLines(kind: Kind, best: Match | undefined): readonly string[] {
-  if (best === undefined) return [`The stock has no ${kind} font.`];
+  if (best === undefined) {
+    return [`The stock has no ${kind} font.`];
+  }
   const setting = `Config for ${best.family}: ${settingFor(kind, best.family)}`;
   return best.likeness === 'different' ? [`No font of the stock is close to this one. ${best.family} is the nearest.`, setting] : [setting];
 }
@@ -26,7 +29,11 @@ function adviceLines(kind: Kind, best: Match | undefined): readonly string[] {
 function layoutLines({ offCenter, digitSpread }: Measurement): readonly string[] {
   const place = offCenter > 0 ? 'high' : 'low';
   return [
-    ...(Math.abs(offCenter) >= OFF_CENTER ? [`The brand font itself sits ${Math.abs(offCenter).toFixed(2)} em too ${place} in its line, so its text looks off center in buttons and fields.`] : []),
+    ...(Math.abs(offCenter) >= OFF_CENTER
+      ? [
+          `The brand font itself sits ${Math.abs(offCenter).toFixed(2)} em too ${place} in its line, so its text looks off center in buttons and fields.`,
+        ]
+      : []),
     ...(digitSpread >= DIGIT_SPREAD ? ['The digits of the brand font have different widths, so numbers in a column do not line up.'] : []),
   ];
 }
@@ -35,5 +42,10 @@ function layoutLines({ offCenter, digitSpread }: Measurement): readonly string[]
 export function reportLines(name: string, brand: Measurement, stock: readonly MeasuredFont[]): readonly string[] {
   const kind = kindOf(brand);
   const matches = rankFonts(brand, stock);
-  return [`${name} is ${ARTICLES[kind]}. The closest fonts of the stock:`, ...matches.slice(0, SHOWN).map(matchLine), ...adviceLines(kind, matches[0]), ...layoutLines(brand)];
+  return [
+    `${name} is ${ARTICLES[kind]}. The closest fonts of the stock:`,
+    ...matches.slice(0, SHOWN).map(matchLine),
+    ...adviceLines(kind, matches[0]),
+    ...layoutLines(brand),
+  ];
 }

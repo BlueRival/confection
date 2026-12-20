@@ -26,9 +26,19 @@ function store(value: string): void {
 }
 
 async function register(): Promise<readonly string[]> {
-  const tags = [...new Set(all('body *').map((one) => one.localName).filter((name) => name.startsWith('cf-')))];
-  const modules: readonly { defineCustomElement: () => void }[] = await Promise.all(tags.map((tag) => import(new URL(`library/components/${tag}.js`, document.baseURI).href)));
-  for (const one of modules) one.defineCustomElement();
+  const tags = [
+    ...new Set(
+      all('body *')
+        .map((one) => one.localName)
+        .filter((name) => name.startsWith('cf-')),
+    ),
+  ];
+  const modules: readonly { defineCustomElement: () => void }[] = await Promise.all(
+    tags.map((tag) => import(new URL(`library/components/${tag}.js`, document.baseURI).href)),
+  );
+  for (const one of modules) {
+    one.defineCustomElement();
+  }
   return tags;
 }
 
@@ -38,20 +48,27 @@ function setSamples(): void {
   all('.docs-room').forEach((room, index) => {
     const { settings = {}, inner = {} } = data[index] ?? {};
     Object.assign(room.firstElementChild ?? {}, settings);
-    for (const [name, values] of Object.entries(inner)) Object.assign(room.querySelector(`[data-inner="${name}"]`) ?? {}, values);
+    for (const [name, values] of Object.entries(inner)) {
+      Object.assign(room.querySelector(`[data-inner="${name}"]`) ?? {}, values);
+    }
   });
 }
 
 async function fillMenu(): Promise<void> {
   const entries: readonly MenuEntry[] = await (await fetch('menu.json')).json();
   const here = document.body.dataset['page'];
-  const groups = [...new Set(entries.map((entry) => entry.category))].map((category) => ({ category, members: entries.filter((entry) => entry.category === category) }));
+  const groups = [...new Set(entries.map((entry) => entry.category))].map((category) => ({
+    category,
+    members: entries.filter((entry) => entry.category === category),
+  }));
   const items = groups.flatMap(({ category, members }, index): object[] => {
     const links = members.map(({ title, file }) => ({ label: title, href: file, current: file === here }));
     return index === 0 ? links : [{ label: category, href: `components.html#${members[0]?.anchor ?? ''}`, children: links }];
   });
   Object.assign(document.getElementById('menu') ?? {}, { items });
-  Object.assign(document.getElementById('search') ?? {}, { suggestions: entries.map(({ title, file, category }) => ({ label: title, type: category, href: file })) });
+  Object.assign(document.getElementById('search') ?? {}, {
+    suggestions: entries.map(({ title, file, category }) => ({ label: title, type: category, href: file })),
+  });
 }
 
 // One choice of framework holds for every sample, on this page and on the next.
@@ -59,10 +76,14 @@ function followFramework(): void {
   const groups = all('.docs-code');
   const show = (index: number): void => groups.forEach((group) => Object.assign(group, { selected: index }));
   const chosen = Number(stored() ?? 0);
-  if (chosen > 0) show(chosen);
+  if (chosen > 0) {
+    show(chosen);
+  }
   for (const group of groups) {
     group.addEventListener('cf-tab-change', (event) => {
-      if (event.target !== group || !(event instanceof CustomEvent)) return;
+      if (event.target !== group || !(event instanceof CustomEvent)) {
+        return;
+      }
       // The code above the one that was pressed changes its height, and the pressed one stays where it is in the window.
       const before = group.getBoundingClientRect().top;
       show(event.detail.index);
@@ -76,7 +97,9 @@ function followFramework(): void {
 function keepOnPage(): void {
   for (const room of all('.docs-room')) {
     room.addEventListener('click', (event) => {
-      if (event.composedPath().some((one) => one instanceof HTMLAnchorElement)) event.preventDefault();
+      if (event.composedPath().some((one) => one instanceof HTMLAnchorElement)) {
+        event.preventDefault();
+      }
     });
     room.addEventListener('submit', (event) => event.preventDefault());
   }
@@ -85,14 +108,20 @@ function keepOnPage(): void {
   }
 }
 
-const frame = (): Promise<unknown> => new Promise((resolve) => requestAnimationFrame(resolve));
+const frame = (): Promise<number> => new Promise<number>((resolve) => requestAnimationFrame(resolve));
+// Whether a component of the samples has not drawn itself yet, which it marks with a class.
+const left = (): boolean => all('.docs-room *').some((one) => one.localName.startsWith('cf-') && !one.classList.contains('hydrated'));
+
 // Resolves when each of these components has drawn itself, which it marks with a class.
 function drawn(): Promise<void> {
-  const left = (): boolean => all('.docs-room *').some((one) => one.localName.startsWith('cf-') && !one.classList.contains('hydrated'));
   return new Promise((resolve) => {
-    if (!left()) return resolve();
+    if (!left()) {
+      return resolve();
+    }
     const observer = new MutationObserver(() => {
-      if (left()) return;
+      if (left()) {
+        return;
+      }
       observer.disconnect();
       resolve();
     });
@@ -103,14 +132,20 @@ function drawn(): Promise<void> {
 // A sample that shows an open list is as tall as the list, so the list does not cover the code below it. What changed its height may move what it
 // draws, so it is measured again.
 async function makeRoom(): Promise<void> {
-  for (let left = FRAMES_TO_FIT; left > 0; left -= 1) {
+  for (let framesLeft = FRAMES_TO_FIT; framesLeft > 0; framesLeft -= 1) {
     await frame();
     const rooms = all('.docs-room').map((room) => ({ room, need: roomNeeded(room), height: room.getBoundingClientRect().height }));
     const small = rooms.filter(({ need }) => need.top > 0 || need.bottom > 0);
-    if (small.length === 0) return;
+    if (small.length === 0) {
+      return;
+    }
     for (const { room, need, height } of small) {
-      if (need.top > 0) room.style.marginBlockStart = `${Math.ceil(parseFloat(getComputedStyle(room).marginBlockStart) + need.top)}px`;
-      if (need.bottom > 0) room.style.minBlockSize = `${Math.ceil(height + need.bottom)}px`;
+      if (need.top > 0) {
+        room.style.marginBlockStart = `${Math.ceil(parseFloat(getComputedStyle(room).marginBlockStart) + need.top)}px`;
+      }
+      if (need.bottom > 0) {
+        room.style.minBlockSize = `${Math.ceil(height + need.bottom)}px`;
+      }
     }
     window.dispatchEvent(new Event('resize'));
   }
@@ -122,11 +157,18 @@ function returnToStart(top: number): void {
   // The focus is inside the component, so each shadow root is asked in turn.
   let focused = document.activeElement;
   const inSample = focused?.closest('.docs-room') !== null;
-  while (focused?.shadowRoot?.activeElement) focused = focused.shadowRoot.activeElement;
-  if (inSample && focused instanceof HTMLElement) focused.blur();
+  while (focused?.shadowRoot?.activeElement) {
+    focused = focused.shadowRoot.activeElement;
+  }
+  if (inSample && focused instanceof HTMLElement) {
+    focused.blur();
+  }
   const named = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-  if (named === null) scrollTo(0, top);
-  else named.scrollIntoView();
+  if (named === null) {
+    scrollTo(0, top);
+  } else {
+    named.scrollIntoView();
+  }
 }
 
 keepOnPage();

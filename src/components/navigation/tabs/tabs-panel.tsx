@@ -30,7 +30,9 @@ export class CfTabsPanel {
 
   connectedCallback(): void {
     this.host.setAttribute('role', 'tabpanel');
-    if (!this.host.hasAttribute('tabindex')) this.host.setAttribute('tabindex', '0');
+    if (!this.host.hasAttribute('tabindex')) {
+      this.host.setAttribute('tabindex', '0');
+    }
   }
 
   componentDidLoad(): void {
@@ -52,8 +54,11 @@ export class CfTabsPanel {
   }
 
   private syncLabel(): void {
-    if (this.label) this.host.setAttribute('aria-label', this.label);
-    else this.host.removeAttribute('aria-label');
+    if (this.label) {
+      this.host.setAttribute('aria-label', this.label);
+    } else {
+      this.host.removeAttribute('aria-label');
+    }
   }
 
   // The tabs element draws the tab from these settings, so it redraws when one changes.
@@ -62,6 +67,10 @@ export class CfTabsPanel {
   }
 
   render() {
-    return <div part="panel" class={{ 'cf-tabs__panel': true, 'cf-tabs__panel--contained': this.variant === 'contained' }}><slot></slot></div>;
+    return (
+      <div part="panel" class={{ 'cf-tabs__panel': true, 'cf-tabs__panel--contained': this.variant === 'contained' }}>
+        <slot></slot>
+      </div>
+    );
   }
 }

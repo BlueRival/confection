@@ -58,7 +58,10 @@ export class CfPagination {
   /** When the user selects a page in button mode. `detail.page` is the new page, starting at 1. */
   @Event({ eventName: 'cf-page-change', bubbles: true, composed: true, cancelable: false }) cfPageChange!: EventEmitter<{ page: number }>;
   /** When the user picks a page size. `detail.pageSize` is the new size and `detail.page` is the page that keeps the first visible item in view. */
-  @Event({ eventName: 'cf-page-size-change', bubbles: true, composed: true, cancelable: false }) cfPageSizeChange!: EventEmitter<{ pageSize: number; page: number }>;
+  @Event({ eventName: 'cf-page-size-change', bubbles: true, composed: true, cancelable: false }) cfPageSizeChange!: EventEmitter<{
+    pageSize: number;
+    page: number;
+  }>;
 
   private readonly uid = `cf-pagination-${++nextId}`;
   private restoreKey = '';
@@ -71,10 +74,14 @@ export class CfPagination {
   // The keyed list moves page controls when the numbers change, which drops focus. Focus returns to the control the
   // user used.
   componentDidRender(): void {
-    if (!this.restoreKey) return;
+    if (!this.restoreKey) {
+      return;
+    }
     const root = this.host.shadowRoot;
     const target = root?.querySelector<HTMLElement>(`[data-key="${this.restoreKey}"]`);
-    if (target && root?.activeElement !== target) target.focus();
+    if (target && root?.activeElement !== target) {
+      target.focus();
+    }
     this.restoreKey = '';
   }
 
@@ -83,7 +90,9 @@ export class CfPagination {
   }
 
   private pageCount(): number {
-    if (this.hasTotal()) return Math.max(1, Math.ceil((this.totalItems ?? 0) / (this.pageSize ?? 1)));
+    if (this.hasTotal()) {
+      return Math.max(1, Math.ceil((this.totalItems ?? 0) / (this.pageSize ?? 1)));
+    }
     return Math.max(1, this.totalPages || 1);
   }
 
@@ -96,7 +105,9 @@ export class CfPagination {
   }
 
   private go(page: number, key: string): void {
-    if (page < 1 || page > this.pageCount() || page === this.currentPage()) return;
+    if (page < 1 || page > this.pageCount() || page === this.currentPage()) {
+      return;
+    }
     this.restoreKey = key;
     this.page = page;
     this.cfPageChange.emit({ page });
@@ -122,15 +133,31 @@ export class CfPagination {
     const name = textOf(this.host, isPrevious ? 'previousPage' : 'nextPage');
     if (this.hrefTemplate) {
       return (
-        <a part={kind} class="cf-pagination__control" data-key={kind} aria-label={name}
-          href={disabled ? undefined : this.href(targetPage)} role={disabled ? 'link' : undefined}
-          aria-disabled={disabled ? 'true' : undefined}>{content}</a>
+        <a
+          part={kind}
+          class="cf-pagination__control"
+          data-key={kind}
+          aria-label={name}
+          href={disabled ? undefined : this.href(targetPage)}
+          role={disabled ? 'link' : undefined}
+          aria-disabled={disabled ? 'true' : undefined}
+        >
+          {content}
+        </a>
       );
     }
     return (
-      <button part={kind} type="button" class="cf-pagination__control" data-key={kind}
-        aria-label={name} aria-disabled={disabled ? 'true' : undefined}
-        onClick={() => this.go(targetPage, kind)}>{content}</button>
+      <button
+        part={kind}
+        type="button"
+        class="cf-pagination__control"
+        data-key={kind}
+        aria-label={name}
+        aria-disabled={disabled ? 'true' : undefined}
+        onClick={() => this.go(targetPage, kind)}
+      >
+        {content}
+      </button>
     );
   }
 
@@ -139,43 +166,91 @@ export class CfPagination {
     const label = textOf(this.host, isCurrent ? 'currentPage' : 'page', { page: n });
     if (this.hrefTemplate) {
       return (
-        <a part={isCurrent ? 'page current' : 'page'} class="cf-pagination__page" data-key={`p${n}`} href={this.href(n)}
-          aria-label={label} aria-current={isCurrent ? 'page' : undefined}>{n}</a>
+        <a
+          part={isCurrent ? 'page current' : 'page'}
+          class="cf-pagination__page"
+          data-key={`p${n}`}
+          href={this.href(n)}
+          aria-label={label}
+          aria-current={isCurrent ? 'page' : undefined}
+        >
+          {n}
+        </a>
       );
     }
     return (
-      <button part={isCurrent ? 'page current' : 'page'} type="button" class="cf-pagination__page" data-key={`p${n}`}
-        aria-label={label} aria-current={isCurrent ? 'page' : undefined} onClick={() => this.go(n, `p${n}`)}>{n}</button>
+      <button
+        part={isCurrent ? 'page current' : 'page'}
+        type="button"
+        class="cf-pagination__page"
+        data-key={`p${n}`}
+        aria-label={label}
+        aria-current={isCurrent ? 'page' : undefined}
+        onClick={() => this.go(n, `p${n}`)}
+      >
+        {n}
+      </button>
     );
   }
 
   private renderEntry(entry: PageEntry) {
-    if (entry.type === 'page') return <li key={`p${entry.n}`} class="cf-pagination__item cf-pagination__item--page">{this.renderPage(entry.n)}</li>;
-    return <li key={entry.key} class="cf-pagination__item cf-pagination__item--ellipsis" aria-hidden="true"><span part="ellipsis" class="cf-pagination__ellipsis">...</span></li>;
+    if (entry.type === 'page') {
+      return (
+        <li key={`p${entry.n}`} class="cf-pagination__item cf-pagination__item--page">
+          {this.renderPage(entry.n)}
+        </li>
+      );
+    }
+    return (
+      <li key={entry.key} class="cf-pagination__item cf-pagination__item--ellipsis" aria-hidden="true">
+        <span part="ellipsis" class="cf-pagination__ellipsis">
+          ...
+        </span>
+      </li>
+    );
   }
 
   private renderSummary() {
-    if (!this.hasTotal()) return null;
+    if (!this.hasTotal()) {
+      return null;
+    }
     const total = this.totalItems ?? 0;
     const size = this.pageSize ?? 0;
     const current = this.currentPage();
     const from = total === 0 ? 0 : (current - 1) * size + 1;
     const to = Math.min(current * size, total);
-    const text = textOf(this.host, total === 0 ? 'noneOf' : 'showingRange', { from, to, count: total, noun: this.noun ?? textOf(this.host, 'results') });
-    return <p part="summary" class="cf-pagination__summary" aria-live={this.hrefTemplate ? undefined : 'polite'}>{text}</p>;
+    const text = textOf(this.host, total === 0 ? 'noneOf' : 'showingRange', {
+      from,
+      to,
+      count: total,
+      noun: this.noun ?? textOf(this.host, 'results'),
+    });
+    return (
+      <p part="summary" class="cf-pagination__summary" aria-live={this.hrefTemplate ? undefined : 'polite'}>
+        {text}
+      </p>
+    );
   }
 
   private renderPageSize() {
     const options = pageSizeList(this.pageSizeOptions);
     const size = this.pageSize ?? 0;
-    if (!options.length || !(size > 0)) return null;
-    const sizes = options.includes(size) ? options : [...options, size].sort((a, b) => a - b);
+    if (!options.length || !(size > 0)) {
+      return null;
+    }
+    const sizes = options.includes(size) ? options : [...options, size].toSorted((a, b) => a - b);
     return (
       <div class="cf-pagination__page-size">
-        <label class="cf-pagination__page-size-label" htmlFor={`${this.uid}-size`}>{textOf(this.host, 'rowsPerPage')}</label>
+        <label class="cf-pagination__page-size-label" htmlFor={`${this.uid}-size`}>
+          {textOf(this.host, 'rowsPerPage')}
+        </label>
         <div class="cf-pagination__select-wrapper">
           <select part="page-size" id={`${this.uid}-size`} class="cf-pagination__select" onChange={this.handleSize}>
-            {sizes.map((option) => <option value={option} selected={option === size}>{option}</option>)}
+            {sizes.map((option) => (
+              <option value={option} selected={option === size}>
+                {option}
+              </option>
+            ))}
           </select>
         </div>
       </div>
@@ -190,12 +265,19 @@ export class CfPagination {
     return (
       <div class="cf-pagination">
         <div class="cf-pagination__bar">
-          {summary === null && pageSize === null ? null : <div class="cf-pagination__info">{summary}{pageSize}</div>}
+          {summary === null && pageSize === null ? null : (
+            <div class="cf-pagination__info">
+              {summary}
+              {pageSize}
+            </div>
+          )}
           <nav part="nav" class="cf-pagination__nav" aria-label={this.label ?? textOf(this.host, 'pagination')}>
             <ul class="cf-pagination__list">
               <li class="cf-pagination__item">{this.renderControl('previous', current - 1)}</li>
               {pageEntries(pages, current).map((entry) => this.renderEntry(entry))}
-              <li part="status" class="cf-pagination__item cf-pagination__item--status">{textOf(this.host, 'pageOfPages', { page: current, pages })}</li>
+              <li part="status" class="cf-pagination__item cf-pagination__item--status">
+                {textOf(this.host, 'pageOfPages', { page: current, pages })}
+              </li>
               <li class="cf-pagination__item">{this.renderControl('next', current + 1)}</li>
             </ul>
           </nav>

@@ -5,7 +5,8 @@ const LINKS = [
   { label: 'Request another project', href: '#new' },
   { label: 'Read the landing zone guide', href: '#guide' },
 ];
-const steps = (items: readonly string[]): string => `<cf-ordered-list variant="spaced">${items.map((s) => `<li>${s}</li>`).join('')}</cf-ordered-list>`;
+const steps = (items: readonly string[]): string =>
+  `<cf-ordered-list variant="spaced">${items.map((s) => `<li>${s}</li>`).join('')}</cf-ordered-list>`;
 
 export const samples: readonly Sample[] = [
   {
@@ -23,12 +24,22 @@ export const samples: readonly Sample[] = [
     name: 'No reference number',
     tag: 'cf-confirmation-page',
     settings: { heading: 'Contact details updated', nextHeading: 'What changes now', links: [{ label: 'Back to the project', href: '#project' }] },
-    html: steps(['The new technical contact receives approval notices from October 31, 2026.', 'The previous contact receives one last email that lists the change.']),
+    html: steps([
+      'The new technical contact receives approval notices from October 31, 2026.',
+      'The previous contact receives one last email that lists the change.',
+    ]),
   },
   {
     name: 'Custom reference label, heading level 2',
     tag: 'cf-confirmation-page',
-    settings: { heading: 'Request received', headingLevel: 2, reference: 'REQ-2026-04818', referenceLabel: 'Access request', email: 'dana.ortiz@example.test', links: LINKS.slice(0, 2) },
+    settings: {
+      heading: 'Request received',
+      headingLevel: 2,
+      reference: 'REQ-2026-04818',
+      referenceLabel: 'Access request',
+      email: 'dana.ortiz@example.test',
+      links: LINKS.slice(0, 2),
+    },
     html: steps(['A person on the support team reviews your request within 2 business days.', 'The team emails you the decision.']),
   },
 ];

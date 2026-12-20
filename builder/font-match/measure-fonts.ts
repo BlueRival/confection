@@ -15,7 +15,10 @@ export interface FontSource {
 const LETTERS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const TEXT = 'The quick brown fox jumps over the lazy dog. Account settings, monthly invoices and team reports';
 
-const metricsSchema = measurementSchema.unwrap().omit({ foot: true, contrast: true, pictures: true }).extend({ xHeight: z.number().positive(), missing: z.string() });
+const metricsSchema = measurementSchema
+  .unwrap()
+  .omit({ foot: true, contrast: true, pictures: true })
+  .extend({ xHeight: z.number().positive(), missing: z.string() });
 const drawingSchema = measurementSchema.unwrap().pick({ foot: true, contrast: true, pictures: true });
 
 // The functions below run in the page, so each carries all it needs.
@@ -23,14 +26,21 @@ const drawingSchema = measurementSchema.unwrap().pick({ foot: true, contrast: tr
 const loadInPage = async ({ id, data }: { readonly id: string; readonly data: string }): Promise<boolean> => {
   // A font with several weights in one file is drawn at 400. A font with one weight is drawn as it is.
   const face = new FontFace(id, `url(data:font/woff2;base64,${data})`, { weight: '1 1000' });
-  const loaded = await face.load().then(() => true, () => false);
-  if (loaded) document.fonts.add(face);
+  const loaded = await face.load().then(
+    () => true,
+    () => false,
+  );
+  if (loaded) {
+    document.fonts.add(face);
+  }
   return loaded;
 };
 
 const metricsInPage = ({ id, letters, text }: { readonly id: string; readonly letters: string; readonly text: string }) => {
   const pen = document.createElement('canvas').getContext('2d');
-  if (pen === null) throw new Error('the browser has no canvas');
+  if (pen === null) {
+    throw new Error('the browser has no canvas');
+  }
   const widthWith = (fallback: string, letter: string): number => {
     pen.font = `400 1000px "${id}", ${fallback}`;
     return pen.measureText(letter).width;
@@ -43,7 +53,15 @@ const metricsInPage = ({ id, letters, text }: { readonly id: string; readonly le
   const capHeight = pen.measureText('H').actualBoundingBoxAscent / 1000;
   const digits = [...'0123456789'].map(widthOf);
   const offCenter = capHeight / 2 - (small.fontBoundingBoxAscent - small.fontBoundingBoxDescent) / 2000;
-  return { missing, xHeight, offCenter, width: widthOf(text) / text.length / xHeight, digitSpread: Math.max(...digits) - Math.min(...digits), narrow: widthOf('i'), wide: widthOf('m') };
+  return {
+    missing,
+    xHeight,
+    offCenter,
+    width: widthOf(text) / text.length / xHeight,
+    digitSpread: Math.max(...digits) - Math.min(...digits),
+    narrow: widthOf('i'),
+    wide: widthOf('m'),
+  };
 };
 
 const drawInPage = ({ id, letters, size }: { readonly id: string; readonly letters: string; readonly size: number }) => {
@@ -52,7 +70,9 @@ const drawInPage = ({ id, letters, size }: { readonly id: string; readonly lette
   const STEP = 4;
   const canvas = Object.assign(document.createElement('canvas'), { width: SIDE, height: SIDE });
   const pen = canvas.getContext('2d', { willReadFrequently: true });
-  if (pen === null) throw new Error('the browser has no canvas');
+  if (pen === null) {
+    throw new Error('the browser has no canvas');
+  }
   pen.font = `400 ${size}px "${id}"`;
   const inkOf = (letter: string): ((row: number, column: number) => number) => {
     pen.clearRect(0, 0, SIDE, SIDE);
@@ -77,9 +97,13 @@ const drawInPage = ({ id, letters, size }: { readonly id: string; readonly lette
 };
 
 async function measureOne(page: Page, { name, bytes }: FontSource, id: string): Promise<Measurement> {
-  if (!(await page.evaluate(loadInPage, { id, data: bytes.toString('base64') }))) throw new BuilderError(`${name} is not a font file that a browser reads (TTF, OTF, WOFF or WOFF2)`);
+  if (!(await page.evaluate(loadInPage, { id, data: bytes.toString('base64') }))) {
+    throw new BuilderError(`${name} is not a font file that a browser reads (TTF, OTF, WOFF or WOFF2)`);
+  }
   const { xHeight, missing, ...metrics } = metricsSchema.parse(await page.evaluate(metricsInPage, { id, letters: LETTERS, text: TEXT }));
-  if (missing !== '') throw new BuilderError(`${name} lacks these characters, so it cannot be compared: ${missing}`);
+  if (missing !== '') {
+    throw new BuilderError(`${name} lacks these characters, so it cannot be compared: ${missing}`);
+  }
   return { ...metrics, ...drawingSchema.parse(JSON.parse(await page.evaluate(drawInPage, { id, letters: LETTERS, size: 100 / xHeight }))) };
 }
 
@@ -89,7 +113,9 @@ export async function measureFonts(fonts: readonly FontSource[]): Promise<readon
   try {
     const page = await browser.newPage();
     const measurements: Measurement[] = [];
-    for (const [index, font] of fonts.entries()) measurements.push(await measureOne(page, font, `font-${index}`));
+    for (const [index, font] of fonts.entries()) {
+      measurements.push(await measureOne(page, font, `font-${index}`));
+    }
     return measurements;
   } finally {
     await browser.close();

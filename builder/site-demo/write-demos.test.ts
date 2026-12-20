@@ -12,10 +12,11 @@ const write = (file: string, text: string): void => {
   fs.mkdirSync(path.dirname(path.join(folder, file)), { recursive: true });
   fs.writeFileSync(path.join(folder, file), text);
 };
-const filesIn = (sub: string): string[] => (fs.readdirSync(path.join(folder, sub), { recursive: true, withFileTypes: true }) as fs.Dirent[])
-  .filter((entry) => entry.isFile())
-  .map((entry) => path.relative(path.join(folder, sub), path.join(entry.parentPath, entry.name)))
-  .sort();
+const filesIn = (sub: string): string[] =>
+  (fs.readdirSync(path.join(folder, sub), { recursive: true, withFileTypes: true }) as fs.Dirent[])
+    .filter((entry) => entry.isFile())
+    .map((entry) => path.relative(path.join(folder, sub), path.join(entry.parentPath, entry.name)))
+    .toSorted();
 
 // A mock of the command: it writes a small library whose elements start with the prefix of the brand file, and notes each brand file it was given.
 const built: string[] = [];
@@ -38,7 +39,9 @@ const build: BuildLibrary = async (brandFile, out) => {
     LICENSE: '',
   };
   await Promise.resolve();
-  for (const [file, text] of Object.entries(files)) write(path.relative(folder, path.join(out, file)), text);
+  for (const [file, text] of Object.entries(files)) {
+    write(path.relative(folder, path.join(out, file)), text);
+  }
 };
 
 beforeEach(() => {
@@ -57,8 +60,8 @@ const run = (): Promise<string[]> => writeDemos(path.join(folder, 'public'), bui
 
 describe('the demo of each brand', () => {
   it('builds each brand file once, and says how many scripts each demo has', async () => {
-    expect((await run()).sort()).toEqual(['Wrote the demo of acme: 2 scripts.', 'Wrote the demo of harbor: 2 scripts.']);
-    expect(built.sort()).toEqual(['acme.json', 'harbor.json']);
+    expect((await run()).toSorted()).toEqual(['Wrote the demo of acme: 2 scripts.', 'Wrote the demo of harbor: 2 scripts.']);
+    expect(built.toSorted()).toEqual(['acme.json', 'harbor.json']);
   });
 
   it('has the scripts its page loads, the styles, the fonts and the licenses, and nothing else of the library', async () => {

@@ -15,7 +15,13 @@ import { Component, Element, Prop, h } from '@stencil/core';
  */
 @Component({
   tag: 'cf-scroll-wrapper',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../text-styles/caption-text/caption-text.css', 'scroll-wrapper.css', 'scroll-wrapper.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../text-styles/caption-text/caption-text.css',
+    'scroll-wrapper.css',
+    'scroll-wrapper.host.css',
+  ],
   shadow: true,
 })
 export class CfScrollWrapper {
@@ -31,10 +37,22 @@ export class CfScrollWrapper {
   render() {
     return (
       <div part="base" class={{ 'cf-scroll-wrapper': true, 'cf-scroll-wrapper--framed': this.framed }}>
-        {this.label ? <p part="label" class="cf-scroll-wrapper__label cf-caption-text" id="label">{this.label}</p> : null}
+        {this.label ? (
+          <p part="label" class="cf-scroll-wrapper__label cf-caption-text" id="label">
+            {this.label}
+          </p>
+        ) : null}
         <div part="frame" class="cf-scroll-wrapper__frame">
-          <div part="scroller" class="cf-scroll-wrapper__scroller" role="region" tabindex="0"
-            aria-labelledby={this.label ? 'label' : undefined} aria-label={this.label ? undefined : this.hiddenLabel || undefined}><slot></slot></div>
+          <div
+            part="scroller"
+            class="cf-scroll-wrapper__scroller"
+            role="region"
+            tabindex="0"
+            aria-labelledby={this.label ? 'label' : undefined}
+            aria-label={this.label ? undefined : this.hiddenLabel || undefined}
+          >
+            <slot></slot>
+          </div>
         </div>
       </div>
     );

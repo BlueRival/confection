@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { facesFileSchema, fontFaceCss } from '../../lib/font-faces.ts';
 import type { StoredFace } from '../../lib/font-faces.ts';
 import { BuilderError } from '../../pipeline/builder-error.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 /** The folder of the fonts in the output, and the stylesheet in it that declares every font face. */
 export const FONTS_FOLDER = 'fonts';
@@ -33,7 +34,7 @@ export interface FamilyFaces extends FontFamily {
 }
 
 /** The families that a build needs, in the order display, text, mono, each once. `data` is what the token engines give back. */
-export function fontFamiliesOf(data: unknown): readonly FontFamily[] {
+export function fontFamiliesOf(data: JsonValue): readonly FontFamily[] {
   const { display, text, mono } = engineDataSchema.parse(data).fonts;
   const named = [display, text, mono].flatMap(({ family, folder }) => (folder === undefined ? [] : [{ family, folder }]));
   return named.filter((font, index) => named.findIndex((other) => other.folder === font.folder) === index);
@@ -47,13 +48,17 @@ export const fontsCssOf = (families: readonly FamilyFaces[]): string =>
 function folderIn(base: string, folder: string): string {
   const real = fs.realpathSync(base);
   const target = path.resolve(real, folder);
-  if (folder === '' || !target.startsWith(real + path.sep)) throw new BuilderError(`the font folder "${folder}" is not inside ${real}`);
+  if (folder === '' || !target.startsWith(real + path.sep)) {
+    throw new BuilderError(`the font folder "${folder}" is not inside ${real}`);
+  }
   return target;
 }
 
 function facesOf(font: FontFamily, stockFonts: string): FamilyFaces {
   const file = path.join(folderIn(stockFonts, font.folder), FACES_FILE);
-  if (!fs.existsSync(file)) throw new BuilderError(`The font family "${font.family}" has no folder with font files in the stock (${file})`);
+  if (!fs.existsSync(file)) {
+    throw new BuilderError(`The font family "${font.family}" has no folder with font files in the stock (${file})`);
+  }
   return { ...font, faces: facesFileSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8'))).faces };
 }
 
@@ -65,6 +70,8 @@ export function writeFonts(families: readonly FontFamily[], stockFonts: string, 
   const withFaces = families.map((font) => facesOf(font, stockFonts));
   fs.mkdirSync(to, { recursive: true });
   fs.writeFileSync(path.join(to, FONTS_SHEET), fontsCssOf(withFaces));
-  for (const font of families) fs.cpSync(folderIn(stockFonts, font.folder), folderIn(to, font.folder), { recursive: true, filter: (from) => !from.endsWith(SPEC_FILE_END) });
+  for (const font of families) {
+    fs.cpSync(folderIn(stockFonts, font.folder), folderIn(to, font.folder), { recursive: true, filter: (from) => !from.endsWith(SPEC_FILE_END) });
+  }
   return families;
 }

@@ -13,6 +13,8 @@ export const signed = (value: number | null | undefined, opts: FormatOptions): s
 // A horizontal bar that grows left from the zero line at x, with the 4 px rounded end on the left.
 export const leftBarPath = (x: number, y: number, w: number, h: number, radius = 4): string => {
   const r = Math.min(radius, h / 2, w);
-  if (w <= 0) return '';
+  if (w <= 0) {
+    return '';
+  }
   return `M${x},${y}H${x - w + r}Q${x - w},${y} ${x - w},${y + r}V${y + h - r}Q${x - w},${y + h} ${x - w + r},${y + h}H${x}Z`;
 };

@@ -11,7 +11,11 @@ export function bandName({ x, y, labelY, lines }: { x: number; y: number; labelY
   return [
     moved ? <path class="cf-chart-axis__leader" d={`M${x + 6},${y}L${x + 9},${labelY}`}></path> : null,
     <text class="cf-chart-axis__tick" x={x + 12} y={labelY} dy="0.32em" pointer-events="none">
-      {lines.map((line, n) => <tspan x={x + 12} dy={n ? NAME_LINE : 0}>{line}</tspan>)}
+      {lines.map((line, n) => (
+        <tspan x={x + 12} dy={n ? NAME_LINE : 0}>
+          {line}
+        </tspan>
+      ))}
     </text>,
   ].filter((node): node is VNode => node !== null);
 }

@@ -2,18 +2,18 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: "Letter signature",
+    name: 'Letter signature',
     html: `<div class="cf-letterhead cf-letterhead--preview"><div class="cf-letterhead__page">
   <header class="cf-letterhead__header"><div class="cf-letterhead__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><div class="cf-letterhead__sender"><address class="cf-address-block cf-address-block--compact"><p class="cf-address-block__name">Records office</p><p class="cf-address-block__line">100 Example Avenue</p><p class="cf-address-block__line">Exampleville, CO 80000</p><p class="cf-address-block__line">records.example</p></address></div></header>
   <div class="cf-letterhead__body"><p class="cf-paragraph">Dear Ms. Raman:</p><p class="cf-paragraph">The Records office approved your request for the project parks-portal-prod on November 2, 2026.</p><div class="cf-signature-block"><p class="cf-signature-block__closing">Sincerely,</p><div class="cf-signature-block__signers"><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Maria Torres</p><p class="cf-signature-block__title">Chief Technology Officer</p><p class="cf-signature-block__office">Records office</p></div></div></div></div>
 </div></div>`,
   },
   {
-    name: "Approval with four signers",
+    name: 'Approval with four signers',
     html: `<div class="cf-signature-block cf-signature-block--approval"><div class="cf-signature-block__signers"><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Maria Torres</p><p class="cf-signature-block__title">Chief Technology Officer</p><p class="cf-signature-block__office">Records office</p><p class="cf-signature-block__date">Date</p></div><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">James Whitfield</p><p class="cf-signature-block__title">Chief Information Security Officer</p><p class="cf-signature-block__office">Records office</p><p class="cf-signature-block__date">Date</p></div><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Priya Raman</p><p class="cf-signature-block__title">Director</p><p class="cf-signature-block__office">Parks department</p><p class="cf-signature-block__date">Date</p></div><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Daniel Ortiz</p><p class="cf-signature-block__title">Executive Director</p><p class="cf-signature-block__office">Library district</p><p class="cf-signature-block__date">Date</p></div></div></div>`,
   },
   {
-    name: "Approval with two signers",
+    name: 'Approval with two signers',
     html: `<div class="cf-signature-block cf-signature-block--approval"><div class="cf-signature-block__signers"><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Maria Torres</p><p class="cf-signature-block__title">Chief Technology Officer</p><p class="cf-signature-block__office">Records office</p><p class="cf-signature-block__date">Date</p></div><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">James Whitfield</p><p class="cf-signature-block__title">Chief Information Security Officer</p><p class="cf-signature-block__office">Records office</p><p class="cf-signature-block__date">Date</p></div></div></div>`,
   },
 ];

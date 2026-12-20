@@ -15,7 +15,10 @@ const PRIME_DELAY = 150;
 // Milliseconds after the last message before a region is emptied, so old text is not left for a reading cursor.
 const CLEAR_AFTER = 5000;
 
-const sleep = (ms: number): Promise<void> => new Promise((resolve) => { setTimeout(resolve, ms); });
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 
 /**
  * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
@@ -28,22 +31,29 @@ const sleep = (ms: number): Promise<void> => new Promise((resolve) => { setTimeo
 @Component({
   tag: 'cf-live-region-announcer',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css',
-    'live-region-announcer.css', 'live-region-announcer.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'live-region-announcer.css',
+    'live-region-announcer.host.css',
   ],
   shadow: true,
 })
 export class CfLiveRegionAnnouncer {
   @Element() host!: HTMLElement;
   /** When a message is written to a region. `detail.message` and `detail.politeness`. */
-  @Event({ eventName: 'cf-announce', bubbles: true, composed: true, cancelable: false }) cfAnnounce!: EventEmitter<{ message: string; politeness: Politeness }>;
+  @Event({ eventName: 'cf-announce', bubbles: true, composed: true, cancelable: false }) cfAnnounce!: EventEmitter<{
+    message: string;
+    politeness: Politeness;
+  }>;
 
   private readonly queues: Record<Politeness, string[]> = { polite: [], assertive: [] };
   private readonly draining: Record<Politeness, boolean> = { polite: false, assertive: false };
   private readonly clearTimers: Record<Politeness, number> = { polite: 0, assertive: 0 };
   // Resolved by componentDidLoad: the regions exist from then on.
   private markLoaded!: () => void;
-  private readonly loaded = new Promise<void>((resolve) => { this.markLoaded = resolve; });
+  private readonly loaded = new Promise<void>((resolve) => {
+    this.markLoaded = resolve;
+  });
   private ready: Promise<void> = this.loaded.then(() => sleep(PRIME_DELAY));
 
   connectedCallback(): void {
@@ -65,7 +75,9 @@ export class CfLiveRegionAnnouncer {
 
   private write(level: Politeness, text: string): void {
     const region = this.region(level);
-    if (region) region.textContent = text;
+    if (region) {
+      region.textContent = text;
+    }
   }
 
   /**
@@ -76,7 +88,9 @@ export class CfLiveRegionAnnouncer {
   async announce(message: string, politeness = 'polite'): Promise<void> {
     const level: Politeness = politeness === 'assertive' ? 'assertive' : 'polite';
     this.queues[level].push(message);
-    if (!this.draining[level]) void this.drain(level);
+    if (!this.draining[level]) {
+      void this.drain(level);
+    }
   }
 
   private async drain(level: Politeness): Promise<void> {

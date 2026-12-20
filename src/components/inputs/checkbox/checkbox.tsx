@@ -21,8 +21,12 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-checkbox',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'checkbox.css', 'checkbox.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    'checkbox.css',
+    'checkbox.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -76,7 +80,9 @@ export class CfCheckbox extends CfFormControl {
   // The native indeterminate state is a property only, so it is set after each render.
   override componentDidRender(): void {
     const control = this.control;
-    if (control instanceof HTMLInputElement) control.indeterminate = this.indeterminate;
+    if (control instanceof HTMLInputElement) {
+      control.indeterminate = this.indeterminate;
+    }
     super.componentDidRender();
   }
 
@@ -90,15 +96,31 @@ export class CfCheckbox extends CfFormControl {
       <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderError()}
         <div part="row" class="cf-checkbox">
-          <input part="input" id="control" class="cf-checkbox__input" type="checkbox"
-            checked={this.checked} required={this.required} disabled={this.disabled}
-            aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedByIds()}
-            onInput={this.handleCheckInput} onChange={this.handleCheckChange} />
+          <input
+            part="input"
+            id="control"
+            class="cf-checkbox__input"
+            type="checkbox"
+            checked={this.checked}
+            required={this.required}
+            disabled={this.disabled}
+            aria-invalid={this.shownError ? 'true' : undefined}
+            aria-describedby={this.describedByIds()}
+            onInput={this.handleCheckInput}
+            onChange={this.handleCheckChange}
+          />
           <span part="box" class="cf-checkbox__box" aria-hidden="true"></span>
           <Icon name="check" class="cf-checkbox__icon cf-checkbox__icon--check" />
           <Icon name="minus" class="cf-checkbox__icon cf-checkbox__icon--minus" />
-          <label part="label" class={{ 'cf-checkbox__label': true, 'cf-visually-hidden-text': this.hideLabel }} htmlFor="control">{this.label}{optional}</label>
-          {this.hint ? <p part="hint" class="cf-checkbox__hint" id="hint">{this.hint}</p> : null}
+          <label part="label" class={{ 'cf-checkbox__label': true, 'cf-visually-hidden-text': this.hideLabel }} htmlFor="control">
+            {this.label}
+            {optional}
+          </label>
+          {this.hint ? (
+            <p part="hint" class="cf-checkbox__hint" id="hint">
+              {this.hint}
+            </p>
+          ) : null}
         </div>
       </div>
     );

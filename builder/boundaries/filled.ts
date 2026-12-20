@@ -6,6 +6,8 @@ import { BuilderError } from '../pipeline/builder-error.ts';
 export const filled = (text: string, values: Readonly<Record<string, string | number>>): string =>
   text.replace(/\{\{([A-Za-z]+)\}\}/g, (_whole, name: string) => {
     const value = values[name];
-    if (value === undefined) throw new BuilderError(`the words name {{${name}}}, which has no value here: ${text}`);
+    if (value === undefined) {
+      throw new BuilderError(`the words name {{${name}}}, which has no value here: ${text}`);
+    }
     return String(value);
   });

@@ -23,8 +23,12 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-dashboard-card',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css',
-    '../../cards/card/card.css', '../../cards/summary-card/summary-card.css', 'dashboard.css', 'dashboard-card.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../cards/card/card.css',
+    '../../cards/summary-card/summary-card.css',
+    'dashboard.css',
+    'dashboard-card.host.css',
   ],
   shadow: true,
 })
@@ -49,10 +53,16 @@ export class CfDashboardCard {
   @Prop() linkHref = '#';
 
   private renderFooter(): VNode | null {
-    if (!this.linkLabel) return null;
+    if (!this.linkLabel) {
+      return null;
+    }
     return (
       <div part="footer" class="cf-dashboard__card-footer">
-        <a part="link" class="cf-summary-card__link" href={this.linkHref}>{this.linkLabel}<span class="cf-visually-hidden-text">{' '}{textOf(this.host, 'forItem', { name: this.heading })}</span><Icon name="arrow-right" class="cf-summary-card__icon" /></a>
+        <a part="link" class="cf-summary-card__link" href={this.linkHref}>
+          {this.linkLabel}
+          <span class="cf-visually-hidden-text"> {textOf(this.host, 'forItem', { name: this.heading })}</span>
+          <Icon name="arrow-right" class="cf-summary-card__icon" />
+        </a>
       </div>
     );
   }
@@ -63,11 +73,23 @@ export class CfDashboardCard {
       <article part="base" class="cf-card cf-dashboard__card" aria-labelledby="title">
         <div class="cf-dashboard__content">
           <header part="header" class="cf-dashboard__card-header">
-            <Title part="title" class="cf-card__title" id="title">{this.heading}</Title>
-            {this.freshness ? <p part="freshness" class="cf-card__meta">{this.freshness}</p> : null}
+            <Title part="title" class="cf-card__title" id="title">
+              {this.heading}
+            </Title>
+            {this.freshness ? (
+              <p part="freshness" class="cf-card__meta">
+                {this.freshness}
+              </p>
+            ) : null}
           </header>
-          {this.message ? <p part="message" class="cf-dashboard__message">{this.message}</p> : null}
-          <div part="body" class="cf-dashboard__body" data-columns={this.columns > 1 ? String(this.columns) : undefined}><slot></slot></div>
+          {this.message ? (
+            <p part="message" class="cf-dashboard__message">
+              {this.message}
+            </p>
+          ) : null}
+          <div part="body" class="cf-dashboard__body" data-columns={this.columns > 1 ? String(this.columns) : undefined}>
+            <slot></slot>
+          </div>
           {this.renderFooter()}
         </div>
       </article>

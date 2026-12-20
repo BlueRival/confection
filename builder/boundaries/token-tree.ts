@@ -4,19 +4,42 @@ import { BuilderError } from '../pipeline/builder-error.ts';
 import { jsonValue } from '../pipeline/schemas.ts';
 
 /** The kinds of value that a token has. */
-export const tokenTypeSchema = z.enum(['color', 'dimension', 'number', 'string', 'fontWeight', 'fontFamily', 'cubicBezier', 'duration', 'shadow', 'typography']);
+export const tokenTypeSchema = z.enum([
+  'color',
+  'dimension',
+  'number',
+  'string',
+  'fontWeight',
+  'fontFamily',
+  'cubicBezier',
+  'duration',
+  'shadow',
+  'typography',
+]);
 export type TokenType = z.infer<typeof tokenTypeSchema>;
 
 /** The value of a color token: the color space, its components, and the hex, with an opacity when it is not full. */
-export const colorValueSchema = z.strictObject({ colorSpace: z.string(), components: z.array(z.number()).readonly(), hex: z.string(), alpha: z.number().optional() }).readonly();
+export const colorValueSchema = z
+  .strictObject({ colorSpace: z.string(), components: z.array(z.number()).readonly(), hex: z.string(), alpha: z.number().optional() })
+  .readonly();
 
 /** A length or a time: a number and its unit. */
 const dimensionValueSchema = z.strictObject({ value: z.number(), unit: z.string() }).readonly();
 
-const shadowLayerSchema = z.strictObject({ offsetX: dimensionValueSchema, offsetY: dimensionValueSchema, blur: dimensionValueSchema, spread: dimensionValueSchema, color: colorValueSchema }).readonly();
+const shadowLayerSchema = z
+  .strictObject({
+    offsetX: dimensionValueSchema,
+    offsetY: dimensionValueSchema,
+    blur: dimensionValueSchema,
+    spread: dimensionValueSchema,
+    color: colorValueSchema,
+  })
+  .readonly();
 
 /** The parts of a typography: each is the token path of a part, in braces. */
-export const typographyValueSchema = z.strictObject({ fontFamily: z.string(), fontSize: z.string(), fontWeight: z.string(), letterSpacing: z.string(), lineHeight: z.string() }).readonly();
+export const typographyValueSchema = z
+  .strictObject({ fontFamily: z.string(), fontSize: z.string(), fontWeight: z.string(), letterSpacing: z.string(), lineHeight: z.string() })
+  .readonly();
 export type TypographyValue = z.infer<typeof typographyValueSchema>;
 
 /** The value of a token: text (a literal, or an alias in braces), a number, a list of text (a font stack) or of numbers (a curve), a color, a dimension, a shadow or a list of shadow layers, or a typography. */
@@ -73,7 +96,9 @@ export type TokenTree = { readonly [name: string]: Token | TokenTree };
 const memberSchema: z.ZodType<Token | TokenTree> = z.lazy(() => z.union([tokenSchema, tokenTreeSchema]));
 
 /** The schema of a token tree. The type is recursive, so the schema is; the readers walk a tree with a loop. */
-export const tokenTreeSchema: z.ZodType<TokenTree> = z.record(z.string().regex(/^[^$]/, 'the name of a member of a group does not start with $'), memberSchema).readonly();
+export const tokenTreeSchema: z.ZodType<TokenTree> = z
+  .record(z.string().regex(/^[^$]/, 'the name of a member of a group does not start with $'), memberSchema)
+  .readonly();
 
 /** True for a member that is a token, which has a `$value`, and false for a group. */
 export const isToken = (member: Token | TokenTree): member is Token => '$value' in member;
@@ -89,8 +114,12 @@ type Place = z.infer<typeof placeSchema>;
 function inspect({ place, member }: Place): { readonly problem?: string; readonly inside: Place[] } {
   const name = place.length === 0 ? 'the file' : place.join('.');
   const object = objectSchema.safeParse(member);
-  if (!object.success) return { problem: `${name}: this is neither a token nor a group`, inside: [] };
-  if (!('$value' in object.data)) return { inside: Object.entries(object.data).map(([key, child]) => ({ place: [...place, key], member: child })) };
+  if (!object.success) {
+    return { problem: `${name}: this is neither a token nor a group`, inside: [] };
+  }
+  if (!('$value' in object.data)) {
+    return { inside: Object.entries(object.data).map(([key, child]) => ({ place: [...place, key], member: child })) };
+  }
   const token = tokenSchema.safeParse(object.data);
   return token.success ? { inside: [] } : { problem: `${name}: ${z.prettifyError(token.error)}`, inside: [] };
 }
@@ -101,9 +130,11 @@ function firstProblem(root: Json): string | undefined {
   const pending: Place[] = [{ place: [], member: root }];
   for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
     const { problem, inside } = inspect(next);
-    if (problem !== undefined) return problem;
+    if (problem !== undefined) {
+      return problem;
+    }
     // The stack gives the last one pushed first, so the members go on it from the end.
-    pending.push(...inside.reverse());
+    pending.push(...inside.toReversed());
   }
   return undefined;
 }
@@ -113,7 +144,9 @@ function safeParsed(data: ReturnType<typeof jsonValue>, file: string) {
   try {
     return tokenTreeSchema.safeParse(data);
   } catch (error) {
-    if (error instanceof RangeError) throw new BuilderError(`${file}: the groups are nested too deep to read`);
+    if (error instanceof RangeError) {
+      throw new BuilderError(`${file}: the groups are nested too deep to read`);
+    }
     throw error;
   }
 }
@@ -122,6 +155,8 @@ function safeParsed(data: ReturnType<typeof jsonValue>, file: string) {
 export function parseTokenTree(text: string, file: string): TokenTree {
   const data = jsonValue(text, file);
   const result = safeParsed(data, file);
-  if (result.success) return result.data;
+  if (result.success) {
+    return result.data;
+  }
   throw new BuilderError(`${file}: ${firstProblem(jsonSchema.parse(data)) ?? z.prettifyError(result.error)}`);
 }

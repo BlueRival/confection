@@ -10,6 +10,7 @@ import { parseTokenRoles, tokenOf } from '../pipeline/token-roles.ts';
 import { STOCK_FOLDER } from '../pipeline/stock-folder.ts';
 import { buildTokens } from '../builders/tokens/build-tokens.ts';
 import type { TokenOutputs } from '../builders/tokens/build-tokens.ts';
+import type { JsonValue } from '../pipeline/schemas.ts';
 
 /** The config of the fixture file `name`, or of no file at all. */
 export function fixtureConfig(name?: string): Config {
@@ -18,7 +19,7 @@ export function fixtureConfig(name?: string): Config {
 
 export interface TokenRun {
   readonly config: Config;
-  readonly data: unknown;
+  readonly data: JsonValue;
   readonly report: readonly string[];
   readonly outputs: TokenOutputs;
 }
@@ -34,6 +35,9 @@ export function runTokens(config: Config, folder: string): TokenRun {
     fs.writeFileSync(file, text);
     return file;
   });
-  const outputs = buildTokens(files.filter((file) => file.endsWith('.tokens.json')), { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space') });
+  const outputs = buildTokens(
+    files.filter((file) => file.endsWith('.tokens.json')),
+    { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space') },
+  );
   return { config, data: tokens.data, report: tokens.report, outputs };
 }

@@ -34,7 +34,11 @@ describe('how a status indicator tells a change', () => {
 
   it('shows the word and the detail, and Unknown for a status it does not know', async () => {
     const host = await mountElement('cf-status-indicator', { status: 'bogus', label: 'Checking', detail: 'Since 9:00' });
-    expect([textsOf(host, '[part="label"]'), textsOf(host, '[part="detail"]'), inside(host, '[part="container"]').classList.contains('cf-status-indicator--unknown')]).toEqual([['Checking'], ['Since 9:00'], true]);
+    expect([
+      textsOf(host, '[part="label"]'),
+      textsOf(host, '[part="detail"]'),
+      inside(host, '[part="container"]').classList.contains('cf-status-indicator--unknown'),
+    ]).toEqual([['Checking'], ['Since 9:00'], true]);
     Reflect.set(host, 'label', '');
     await rendered();
     expect([textsOf(host, '[part="label"]'), allInside(host, '[part="name"]').length]).toEqual([['Unknown'], 0]);

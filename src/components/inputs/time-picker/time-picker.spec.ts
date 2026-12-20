@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './time-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -7,10 +8,17 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { click, enter, heard, inside, leave, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './time-picker.samples.ts';
 
-interface TimeHost extends HTMLElement { value: string; open: boolean }
+interface TimeHost extends HTMLElement {
+  getProblem(): Promise<string>;
+  formResetCallback(): void;
+  value: string;
+  open: boolean;
+}
 
 // The time picker, its input, and the time that a screen reader is told is active.
-async function picker(settings: Record<string, unknown> = {}): Promise<{ host: TimeHost; input: HTMLInputElement; active: () => string | undefined }> {
+async function picker(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: TimeHost; input: HTMLInputElement; active: () => string | undefined }> {
   const host = await mountElement<TimeHost>('cf-time-picker', { label: 'Start', ...settings });
   const input = inside<HTMLInputElement>(host, 'input');
   const active = (): string | undefined => {
@@ -28,13 +36,13 @@ describe('time-picker', () => {
 
   it('tells another element what is wrong before it shows it, and a form reset clears text that is not a time', async () => {
     const { host, input } = await picker();
-    const problem = async (): Promise<string> => (host as unknown as { getProblem(): Promise<string> }).getProblem();
+    const problem = async (): Promise<string> => host.getProblem();
     await enter(input, 'noonish');
     expect(await problem()).not.toBe('');
     expect(textsOf(host, '.cf-inline-validation-message')).toEqual([]);
     await leave(input);
     expect(textsOf(host, '.cf-inline-validation-message')).toHaveLength(1);
-    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    host.formResetCallback();
     await rendered();
     expect([input.value, await problem(), textsOf(host, '.cf-inline-validation-message')]).toEqual(['', '', []]);
   });
@@ -86,6 +94,15 @@ describe('time-picker', () => {
     expect(changes).toHaveLength(1);
   });
 
+  it('closes on Alt and ArrowUp without a change when the user has typed nothing', async () => {
+    const { host, input } = await picker({ value: '09:00' });
+    const changes = heard(host, 'change');
+    await press(input, 'ArrowDown');
+    expect(host.open).toBe(true);
+    await press(input, 'ArrowUp', { altKey: true });
+    expect([host.open, host.value, input.value, changes.length]).toEqual([false, '09:00', '9:00 a.m.', 0]);
+  });
+
   it.each([
     { typed: '9:30 a.m.', value: '09:30', shown: '9:30 a.m.' },
     { typed: '930p', value: '21:30', shown: '9:30 p.m.' },
@@ -119,19 +136,22 @@ describe('time-picker', () => {
 
   it('says the time zone in the hint and the field, and is not valid without a time when it is required', async () => {
     const { host } = await picker({ zone: 'CET', zoneName: 'Central European Time', hint: 'Backups run daily.', required: true });
-    expect(textsOf(host, '.cf-form-field__hint')).toEqual(['Backups run daily. Enter a time such as 9:30 a.m. All times are Central European Time (CET).']);
+    expect(textsOf(host, '.cf-form-field__hint')).toEqual([
+      'Backups run daily. Enter a time such as 9:30 a.m. All times are Central European Time (CET).',
+    ]);
     expect(textsOf(host, '.cf-time-picker__zone')).toEqual(['CET']);
     expect(internalsOf(host).validationMessage).toBe('Enter a time');
   });
 });
 
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
+const rests = async (settings: Record<string, SettingValue>): Promise<boolean> => {
+  const box = inside(await mountElement('cf-time-picker', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
+  expect(box.querySelector('#control')).not.toBeNull();
+  return box.classList.contains('cf-floating-label--resting');
+};
+
 it('rests a floating label in the box only while the field is empty', async () => {
-  const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('cf-time-picker', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
-    expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('cf-floating-label--resting');
-  };
   expect([await rests({}), await rests({ value: '09:30' })]).toEqual([true, false]);
 });
 

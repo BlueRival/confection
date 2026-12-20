@@ -30,7 +30,9 @@ describe('the ranking of the stock for any font', () => {
         expect(ranked).toHaveLength(fonts.filter((font) => kindOf(font.measurement) === kindOf(brand)).length);
         for (const [index, match] of ranked.entries()) {
           expect(Number.isFinite(match.difference) && match.difference >= 0).toBe(true);
-          if (index > 0) expect(match.difference).toBeGreaterThanOrEqual(ranked[index - 1]?.difference ?? 0);
+          if (index > 0) {
+            expect(match.difference).toBeGreaterThanOrEqual(ranked[index - 1]?.difference ?? 0);
+          }
         }
       }),
       RUNS,

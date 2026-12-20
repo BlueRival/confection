@@ -6,6 +6,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './button.samples.ts';
 
 describe('button', () => {
@@ -15,16 +16,21 @@ describe('button', () => {
   });
 
   it('submits and resets the form it is in, and sends its name and value with a submit', async () => {
-    const form = await mount('<form><input name="q" value="start"><cf-button type="submit" name="act" value="go">Send</cf-button><cf-button type="reset">Clear</cf-button><cf-button>Plain</cf-button></form>');
+    const form = await mount(
+      '<form><input name="q" value="start"><cf-button type="submit" name="act" value="go">Send</cf-button><cf-button type="reset">Clear</cf-button><cf-button>Plain</cf-button></form>',
+    );
     const [submit, reset, plain] = [...form.querySelectorAll<HTMLElement>('cf-button')] as [HTMLElement, HTMLElement, HTMLElement];
     const submits: number[] = [];
-    form.addEventListener('submit', (event) => { event.preventDefault(); submits.push(1); });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      submits.push(1);
+    });
     await click(inside(plain, 'button'));
     expect(submits).toHaveLength(0);
     await click(inside(submit, 'button'));
     expect(submits).toHaveLength(1);
     expect(internalsOf(submit).value).toBe('go');
-    const field = form.querySelector('input')!;
+    const field = present(form.querySelector('input'));
     field.value = 'changed';
     await click(inside(reset, 'button'));
     expect(field.value).toBe('start');
@@ -33,11 +39,16 @@ describe('button', () => {
   it('does nothing when it is disabled or loading, and says that it is busy', async () => {
     for (const settings of [{ disabled: true }, { loading: true }]) {
       const form = await mount('<form><cf-button type="submit">Send</cf-button></form>', (holder) => {
-        for (const [name, value] of Object.entries(settings)) Reflect.set(holder.querySelector('cf-button')!, name, value);
+        for (const [name, value] of Object.entries(settings)) {
+          Reflect.set(present(holder.querySelector('cf-button')), name, value);
+        }
       });
       const submits: number[] = [];
-      form.addEventListener('submit', (event) => { event.preventDefault(); submits.push(1); });
-      const host = form.querySelector('cf-button')!;
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submits.push(1);
+      });
+      const host = present(form.querySelector('cf-button'));
       const heardClicks = heard(host, 'click');
       await click(inside(host, 'button'));
       expect([submits.length, heardClicks.length]).toEqual([0, 0]);
@@ -72,6 +83,20 @@ describe('button', () => {
     Reflect.apply(Reflect.get(host, 'formDisabledCallback') as (disabled: boolean) => void, host, [true]);
     await rendered();
     expect([Reflect.get(host, 'disabled'), inside(host, 'button').hasAttribute('disabled')]).toEqual([true, true]);
+  });
+});
+
+describe('a submit button that has no form to submit', () => {
+  it('does nothing outside a form, and does not submit the form when it is a link', async () => {
+    const lone = await mountElement('cf-button', { type: 'submit' }, 'Send');
+    const submits: Event[] = [];
+    const onSubmit = (event: Event): number => submits.push(event);
+    document.addEventListener('submit', onSubmit);
+    await click(inside(lone, 'button'));
+    const form = await mount('<form><cf-button type="submit" href="/next">Next</cf-button></form>');
+    await click(inside(present(form.querySelector('cf-button')), 'a'));
+    document.removeEventListener('submit', onSubmit);
+    expect(submits).toHaveLength(0);
   });
 });
 

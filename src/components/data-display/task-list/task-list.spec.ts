@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './task-list.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
@@ -14,7 +15,13 @@ describe('task-list', () => {
   });
 
   const SECTIONS = [
-    { heading: 'One', tasks: [{ id: 'a', name: 'Task A', status: 'Completed' }, { id: 'b', name: 'Task B', status: 'Not started', needs: ['a', 'c'], needsText: 'Do A and C first.' }] },
+    {
+      heading: 'One',
+      tasks: [
+        { id: 'a', name: 'Task A', status: 'Completed' },
+        { id: 'b', name: 'Task B', status: 'Not started', needs: ['a', 'c'], needsText: 'Do A and C first.' },
+      ],
+    },
     { heading: 'Two', tasks: [{ id: 'c', name: 'Task C', status: 'In progress' }] },
   ];
 
@@ -27,23 +34,42 @@ describe('task-list', () => {
   });
 
   it('shows a task that waits on others as Cannot start yet with its text and no link, until they are completed', async () => {
-    const host = await mountElement<HTMLElement & { sections: unknown }>('cf-task-list', { sections: SECTIONS });
+    const host = await mountElement<HTMLElement & { sections: SettingValue }>('cf-task-list', { sections: SECTIONS });
     expect(allInside(host, 'a[data-task="b"]')).toHaveLength(0);
     expect(textsOf(host, '[part="hint"]')[1]).toBe('Do A and C first.');
     expect(textsOf(host, '[part="status"]')[1]).toBe('Cannot start yet');
-    host.sections = [{ heading: 'One', tasks: [{ id: 'a', name: 'Task A', status: 'Completed' }, { id: 'b', name: 'Task B', status: 'Not started', needs: ['a'] }] }];
+    host.sections = [
+      {
+        heading: 'One',
+        tasks: [
+          { id: 'a', name: 'Task A', status: 'Completed' },
+          { id: 'b', name: 'Task B', status: 'Not started', needs: ['a'] },
+        ],
+      },
+    ];
     await rendered();
     expect(allInside(host, 'a[data-task="b"]')).toHaveLength(1);
   });
 
   it('states what remains before submit, enables submit when all are complete, and moves focus to a task', async () => {
-    const host = await mountElement<HTMLElement & { sections: unknown; focusTask(id: string): Promise<void> }>('cf-task-list', { sections: SECTIONS, submitLabel: 'Send' });
+    const host = await mountElement<HTMLElement & { sections: SettingValue; focusTask(id: string): Promise<void> }>('cf-task-list', {
+      sections: SECTIONS,
+      submitLabel: 'Send',
+    });
     const submits = heard(host, 'cf-task-submit');
     expect(textsOf(host, '[part="submit-text"]')).toEqual(['Complete all 3 tasks to submit. 2 remain.']);
     expect(inside(host, 'cf-button').hasAttribute('disabled')).toBe(true);
     await host.focusTask('c');
     expect(host.shadowRoot?.activeElement).toBe(inside(host, 'a[data-task="c"]'));
-    host.sections = [{ heading: 'One', tasks: [{ id: 'a', name: 'A', status: 'Completed' }, { id: 'b', name: 'B', status: 'Not started' }] }];
+    host.sections = [
+      {
+        heading: 'One',
+        tasks: [
+          { id: 'a', name: 'A', status: 'Completed' },
+          { id: 'b', name: 'B', status: 'Not started' },
+        ],
+      },
+    ];
     await rendered();
     expect(textsOf(host, '[part="submit-text"]')).toEqual(['Complete all 2 tasks to submit. 1 remains.']);
     host.sections = [{ heading: 'One', tasks: [{ id: 'a', name: 'A', status: 'Not started' }] }];
@@ -57,7 +83,6 @@ describe('task-list', () => {
     await click(inside(host, 'cf-button'));
     expect(submits).toHaveLength(1);
   });
-
 });
 
 checkContract(import.meta.dirname, samples, {

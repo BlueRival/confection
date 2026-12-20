@@ -6,6 +6,7 @@ import { drawn } from '../../../../spec-support/drawn.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './candlestick-chart.samples.ts';
 
@@ -15,8 +16,12 @@ const FALL = { label: 'B', open: 30, high: 40, low: 10, close: 20 };
 const SAME = { label: 'C', open: 20, high: 40, low: 10, close: 20 };
 
 const numbers = (mark: Element | null, ...names: string[]): number[] => names.map((name) => Number(mark?.getAttribute(name)));
-const bodies = (root: ParentNode): number[][] => [...root.querySelectorAll('.cf-candlestick-chart__body')].map((body) => numbers(body, 'y', 'height'));
-const kinds = (root: ParentNode): string[] => [...root.querySelectorAll('.cf-candlestick-chart__candle')].map((candle) => /candle--(\w+)/.exec(candle.getAttribute('class') ?? '')?.[1] ?? '');
+const bodies = (root: ParentNode): number[][] =>
+  [...root.querySelectorAll('.cf-candlestick-chart__body')].map((body) => numbers(body, 'y', 'height'));
+const kinds = (root: ParentNode): string[] =>
+  [...root.querySelectorAll('.cf-candlestick-chart__candle')].map((candle) => /candle--(\w+)/.exec(candle.getAttribute('class') ?? '')?.[1] ?? '');
+
+const names = async (data: Record<string, SettingValue>[]): Promise<string[]> => textsOf(await mountElement(TAG, { data }), '.cf-legend__label');
 
 describe('candlestick-chart', () => {
   checkReading(samples);
@@ -24,10 +29,20 @@ describe('candlestick-chart', () => {
   it('reads the direction and the four values of a period, and tells the page once for each move', async () => {
     const host = await mountElement(TAG, { data: [RISE, FALL, SAME, { label: 'D', open: 1 }] });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight']);
-    expect(texts).toEqual(['A, Rise: Open 20, High 40, Low 10, Close 30', 'B, Fall: Open 30, High 40, Low 10, Close 20', 'C, Unchanged: Open 20, High 40, Low 10, Close 20', 'D: No data']);
+    expect(texts).toEqual([
+      'A, Rise: Open 20, High 40, Low 10, Close 30',
+      'B, Fall: Open 30, High 40, Low 10, Close 20',
+      'C, Unchanged: Open 20, High 40, Low 10, Close 20',
+      'D: No data',
+    ]);
     Reflect.set(host, 'size', 'lg');
     await rendered();
-    expect(told).toEqual([{ index: 0, ...RISE }, { index: 1, ...FALL }, { index: 2, ...SAME }, { index: 3, label: 'D', open: null, high: null, low: null, close: null }]);
+    expect(told).toEqual([
+      { index: 0, ...RISE },
+      { index: 1, ...FALL },
+      { index: 2, ...SAME },
+      { index: 3, label: 'D', open: null, high: null, low: null, close: null },
+    ]);
   });
 
   it('draws the line from the highest to the lowest value and the body from the first to the last', async () => {
@@ -50,7 +65,6 @@ describe('candlestick-chart', () => {
   });
 
   it('names in the key only the kinds of candles it has', async () => {
-    const names = async (data: object[]): Promise<string[]> => textsOf(await mountElement(TAG, { data }), '.cf-legend__label');
     expect(await names([RISE, RISE])).toEqual(['Rise']);
     expect(await names([SAME, FALL, RISE])).toEqual(['Rise', 'Fall', 'Unchanged']);
     expect(await names([{ label: 'D' }])).toEqual([]);
@@ -62,7 +76,12 @@ describe('candlestick-chart', () => {
   });
 
   it('leaves the place of a period empty when one of its values is missing or is not a number, also when no period has values', async () => {
-    const broken = [{ ...RISE, open: null }, { ...RISE, high: 'high' }, { ...RISE, low: Number.NaN }, { label: 'D', open: 1, high: 2, low: 1 }];
+    const broken = [
+      { ...RISE, open: null },
+      { ...RISE, high: 'high' },
+      { ...RISE, low: Number.NaN },
+      { label: 'D', open: 1, high: 2, low: 1 },
+    ];
     const root = await drawn(TAG, { data: broken }, [600, 300]);
     expect(kinds(root)).toEqual([]);
     expect(root.querySelectorAll('.cf-chart-axis__hit')).toHaveLength(4);
@@ -92,8 +111,31 @@ describe('candlestick-chart', () => {
   });
 
   it('shows the four values by name in the tooltip and in the table, under the names the page gives', async () => {
-    const host = await mountElement(TAG, { data: [RISE, { label: 'B' }], categoryLabel: 'Week', openLabel: 'First', highLabel: 'Top', lowLabel: 'Bottom', closeLabel: 'Last' });
-    expect(textsOf(host, 'th, td')).toEqual(['Week', 'First', 'Top', 'Bottom', 'Last', 'A', '20', '40', '10', '30', 'B', 'No data', 'No data', 'No data', 'No data']);
+    const host = await mountElement(TAG, {
+      data: [RISE, { label: 'B' }],
+      categoryLabel: 'Week',
+      openLabel: 'First',
+      highLabel: 'Top',
+      lowLabel: 'Bottom',
+      closeLabel: 'Last',
+    });
+    expect(textsOf(host, 'th, td')).toEqual([
+      'Week',
+      'First',
+      'Top',
+      'Bottom',
+      'Last',
+      'A',
+      '20',
+      '40',
+      '10',
+      '30',
+      'B',
+      'No data',
+      'No data',
+      'No data',
+      'No data',
+    ]);
     await readKeys(host, ['ArrowRight']);
     expect(textsOf(host, '[part="tooltip"] dt, [part="tooltip"] dd')).toEqual(['First', '20', 'Top', '40', 'Bottom', '10', 'Last', '30']);
   });

@@ -10,9 +10,22 @@ const items: SampleValue[] = [
 
 const groups: SampleValue[] = [
   { href: '#home', label: 'Home' },
-  { label: 'Records', children: [{ href: '#search', label: 'Search records' }, { href: '#requests', label: 'Requests', current: true }, { href: '#archive', label: 'Archive' }] },
+  {
+    label: 'Records',
+    children: [
+      { href: '#search', label: 'Search records' },
+      { href: '#requests', label: 'Requests', current: true },
+      { href: '#archive', label: 'Archive' },
+    ],
+  },
   { href: '#reports', label: 'Reports' },
-  { label: 'Help', children: [{ href: '#guides', label: 'Guides' }, { href: '#contact', label: 'Contact the support team' }] },
+  {
+    label: 'Help',
+    children: [
+      { href: '#guides', label: 'Guides' },
+      { href: '#contact', label: 'Contact the support team' },
+    ],
+  },
 ];
 
 const many: SampleValue[] = [
@@ -20,7 +33,13 @@ const many: SampleValue[] = [
   { href: '#records', label: 'Records and requests', current: true },
   { href: '#reports', label: 'Reports and statistics' },
   { href: '#funding', label: 'Grants and funding' },
-  { label: 'Community programs', children: [{ href: '#events', label: 'Events' }, { href: '#volunteers', label: 'Volunteers' }] },
+  {
+    label: 'Community programs',
+    children: [
+      { href: '#events', label: 'Events' },
+      { href: '#volunteers', label: 'Volunteers' },
+    ],
+  },
   { href: '#help', label: 'Help and support' },
 ];
 

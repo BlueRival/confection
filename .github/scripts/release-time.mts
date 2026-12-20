@@ -41,7 +41,9 @@ function report(): RatchetReport {
   const times = parseWith(timesSchema, JSON.parse(input.TIMES), 'TIMES is not the times npm gives');
   const { limitMinutes } = parseWith(limitSchema, JSON.parse(readFileSync(LIMIT_FILE, 'utf8')), `${LIMIT_FILE} is not valid`);
   const seconds = releaseSeconds({ version: input.VERSION, mergedAt: input.MERGED_AT, times });
-  if (seconds === null) return { level: 'warning', text: `npm does not list a time for ${input.VERSION}, so the release time was not measured.` };
+  if (seconds === null) {
+    return { level: 'warning', text: `npm does not list a time for ${input.VERSION}, so the release time was not measured.` };
+  }
   return ratchetReport({ what: 'The release, from the merge to npm,', seconds, limitMinutes, file: LIMIT_FILE });
 }
 
@@ -49,9 +51,13 @@ try {
   const { level, text } = report();
   console.log(`::${level}::${text}`);
   const summary = process.env['GITHUB_STEP_SUMMARY'];
-  if (summary !== undefined) appendFileSync(summary, `### Release time\n\n${text}\n`);
+  if (summary !== undefined) {
+    appendFileSync(summary, `### Release time\n\n${text}\n`);
+  }
 } catch (caught) {
-  if (!(caught instanceof Error)) throw caught;
+  if (!(caught instanceof Error)) {
+    throw caught;
+  }
   // A fault here never fails the release: the package is already published.
   console.log(`::warning::The release time was not measured: ${caught.message}`);
 }

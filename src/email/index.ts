@@ -30,7 +30,7 @@ function problemsOf(html: string): string[] {
   const bytes = new TextEncoder().encode(html).length;
   return [
     ...(bytes > MAX_HTML_BYTES ? [`${bytes} bytes of HTML is over the ${MAX_HTML_BYTES / 1024} KB limit`] : []),
-    ...(/[^\x00-\x7F]/.test(html) ? ['the HTML has a non-ASCII character'] : []),
+    ...(/[\u0080-\uFFFF]/.test(html) ? ['the HTML has a non-ASCII character'] : []),
   ];
 }
 
@@ -41,6 +41,8 @@ function problemsOf(html: string): string[] {
 export function renderEmail(layout: EmailLayout, data: Readonly<Record<string, unknown>>): RenderedEmail {
   const html = resolveTokens(renderTemplate(EMAIL_TEMPLATES[layout], data), TOKENS);
   const left = findUnresolved(html);
-  if (left.length > 0) throw new Error(`${layout}: ${left.length} var( reference(s) remain, first: ${left[0] ?? ''}`);
+  if (left.length > 0) {
+    throw new Error(`${layout}: ${left.length} var( reference(s) remain, first: ${left[0] ?? ''}`);
+  }
   return { html, text: toPlainText(html), problems: problemsOf(html) };
 }

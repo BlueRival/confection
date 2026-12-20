@@ -47,8 +47,12 @@ const ERRORS_SLOT = { class: 'cf-create-resource-flow__errors' };
 @Component({
   tag: 'cf-create-resource-flow',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/slotted-container.css', '../../../shared/visually-hidden-text.css', 'create-resource-flow.css',
-    '../../text-styles/section-heading/section-heading.css', 'create-resource-flow.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/slotted-container.css',
+    '../../../shared/visually-hidden-text.css',
+    'create-resource-flow.css',
+    '../../text-styles/section-heading/section-heading.css',
+    'create-resource-flow.host.css',
   ],
   shadow: true,
 })
@@ -130,27 +134,39 @@ export class CfCreateResourceFlow {
   }
 
   private openForm(): void {
-    if (this.view === 'form') return;
+    if (this.view === 'form') {
+      return;
+    }
     this.view = 'form';
     this.cfOpen.emit();
-    if (this.form === 'page') void this.focusFormHeading();
+    if (this.form === 'page') {
+      void this.focusFormHeading();
+    }
   }
 
   private async closeForm(): Promise<void> {
-    if (this.view !== 'form') return;
+    if (this.view !== 'form') {
+      return;
+    }
     this.view = 'list';
     this.cfClose.emit();
     await this.nextDraw();
     const button = this.host.shadowRoot?.querySelector('[part="primary-button"]');
-    if (button instanceof HTMLElement) button.focus();
+    if (button instanceof HTMLElement) {
+      button.focus();
+    }
   }
 
   private async focusFormHeading(): Promise<void> {
     await this.nextDraw();
     const header = this.host.shadowRoot?.querySelector('[part="form-header"]');
-    if (header) await whenDrawn(header);
+    if (header) {
+      await whenDrawn(header);
+    }
     const title = header?.shadowRoot?.querySelector('[part="title"]');
-    if (!(title instanceof HTMLElement)) return;
+    if (!(title instanceof HTMLElement)) {
+      return;
+    }
     title.tabIndex = -1;
     title.focus();
   }
@@ -158,12 +174,17 @@ export class CfCreateResourceFlow {
   // The page may cancel this event to keep the form open. A modal that the reader already closed opens again.
   private requestCancel(fromDialog = false): void {
     const proceed = !this.cfCancel.emit().defaultPrevented;
-    if (proceed) void this.closeForm();
-    else if (fromDialog) callMethod(this.host.shadowRoot?.querySelector('[part="dialog"]'), 'show');
+    if (proceed) {
+      void this.closeForm();
+    } else if (fromDialog) {
+      callMethod(this.host.shadowRoot?.querySelector('[part="dialog"]'), 'show');
+    }
   }
 
   private submit(): void {
-    if (this.busy) return;
+    if (this.busy) {
+      return;
+    }
     this.cfSubmit.emit();
   }
 
@@ -178,7 +199,9 @@ export class CfCreateResourceFlow {
 
   // The fields are slotted, so the form does not own them and does not submit on Enter by itself.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (!submitsOnEnter(event)) return;
+    if (!submitsOnEnter(event)) {
+      return;
+    }
     event.preventDefault();
     this.submit();
   };
@@ -192,11 +215,15 @@ export class CfCreateResourceFlow {
   // view already on the list.
   private readonly handleDialogClose = (event: Event): void => {
     event.stopPropagation();
-    if (this.view === 'form') this.requestCancel(true);
+    if (this.view === 'form') {
+      this.requestCancel(true);
+    }
   };
 
   private readonly handleBreadcrumbClick = (event: Event): void => {
-    if (!isListLink(event)) return;
+    if (!isListLink(event)) {
+      return;
+    }
     event.preventDefault();
     this.requestCancel();
   };
@@ -204,26 +231,55 @@ export class CfCreateResourceFlow {
   private renderList(): VNode[] {
     const CountTitle = headingTag(Math.min(6, Number(this.headingLevel) + 1), 2);
     return [
-      <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel} lead={this.lead || undefined}>
-        <cf-button slot="actions" part="primary-button" iconStart="plus" onClick={this.handleOpen}>{this.createLabel ?? textOf(this.host, 'create')}</cf-button>
+      <cf-page-header
+        part="header"
+        eyebrow={this.eyebrow || undefined}
+        heading={this.heading}
+        heading-level={this.headingLevel}
+        lead={this.lead || undefined}
+      >
+        <cf-button slot="actions" part="primary-button" iconStart="plus" onClick={this.handleOpen}>
+          {this.createLabel ?? textOf(this.host, 'create')}
+        </cf-button>
       </cf-page-header>,
-      this.countText ? <CountTitle part="count" class="cf-section-heading">{this.countText}</CountTitle> : null,
-      this.slots.has() ? <div part="list" class="cf-create-resource-flow__list"><slot></slot></div> : null,
+      this.countText ? (
+        <CountTitle part="count" class="cf-section-heading">
+          {this.countText}
+        </CountTitle>
+      ) : null,
+      this.slots.has() ? (
+        <div part="list" class="cf-create-resource-flow__list">
+          <slot></slot>
+        </div>
+      ) : null,
     ];
   }
 
   private renderPageForm(): VNode[] {
     // The last level has no address. The breadcrumb takes an empty one for none.
-    const trail: BreadcrumbLevel[] = [...(this.trail ?? []), { text: this.listLabel || this.heading, href: LIST_HREF }, { text: (this.createLabel ?? textOf(this.host, 'create')) }];
+    const trail: BreadcrumbLevel[] = [
+      ...(this.trail ?? []),
+      { text: this.listLabel || this.heading, href: LIST_HREF },
+      { text: this.createLabel ?? textOf(this.host, 'create') },
+    ];
     return [
       <cf-breadcrumb part="breadcrumb" trail={trail} onClick={this.handleBreadcrumbClick}></cf-breadcrumb>,
-      <cf-page-header part="form-header" eyebrow={this.eyebrow || undefined} heading={this.createLabel ?? textOf(this.host, 'create')} heading-level={this.headingLevel}></cf-page-header>,
+      <cf-page-header
+        part="form-header"
+        eyebrow={this.eyebrow || undefined}
+        heading={this.createLabel ?? textOf(this.host, 'create')}
+        heading-level={this.headingLevel}
+      ></cf-page-header>,
       <form part="form" class="cf-create-resource-flow__form" noValidate onSubmit={this.handleSubmit} onKeyDown={this.handleKeydown}>
         <slot name="errors"></slot>
         <slot name="fields" {...FIELDS_SLOT}></slot>
         <div part="actions" class="cf-create-resource-flow__actions">
-          <cf-button part="cancel-button" variant="tertiary" onClick={this.handleCancel}>{this.cancelLabel ?? textOf(this.host, 'cancel')}</cf-button>
-          <cf-button part="submit-button" type="submit" loading={this.busy}>{this.createLabel ?? textOf(this.host, 'create')}</cf-button>
+          <cf-button part="cancel-button" variant="tertiary" onClick={this.handleCancel}>
+            {this.cancelLabel ?? textOf(this.host, 'cancel')}
+          </cf-button>
+          <cf-button part="submit-button" type="submit" loading={this.busy}>
+            {this.createLabel ?? textOf(this.host, 'create')}
+          </cf-button>
         </div>
       </form>,
     ];
@@ -233,12 +289,24 @@ export class CfCreateResourceFlow {
   // and to keep focus inside. The footer button submits for the dialog.
   private renderModal(): VNode {
     return (
-      <cf-modal-dialog part="dialog" class="cf-slotted-container" heading={this.createLabel ?? textOf(this.host, 'create')} size="md" open={this.view === 'form'}
-        onCf-open={this.handleDialogOpen} onCf-close={this.handleDialogClose} onKeyDown={this.handleKeydown}>
+      <cf-modal-dialog
+        part="dialog"
+        class="cf-slotted-container"
+        heading={this.createLabel ?? textOf(this.host, 'create')}
+        size="md"
+        open={this.view === 'form'}
+        onCf-open={this.handleDialogOpen}
+        onCf-close={this.handleDialogClose}
+        onKeyDown={this.handleKeydown}
+      >
         <slot name="errors" {...ERRORS_SLOT}></slot>
         <slot name="fields" {...FIELDS_SLOT}></slot>
-        <cf-button slot="footer" part="cancel-button" variant="tertiary" onClick={this.handleCancel}>{this.cancelLabel ?? textOf(this.host, 'cancel')}</cf-button>
-        <cf-button slot="footer" part="submit-button" loading={this.busy} onClick={this.handleSubmitClick}>{this.createLabel ?? textOf(this.host, 'create')}</cf-button>
+        <cf-button slot="footer" part="cancel-button" variant="tertiary" onClick={this.handleCancel}>
+          {this.cancelLabel ?? textOf(this.host, 'cancel')}
+        </cf-button>
+        <cf-button slot="footer" part="submit-button" loading={this.busy} onClick={this.handleSubmitClick}>
+          {this.createLabel ?? textOf(this.host, 'create')}
+        </cf-button>
       </cf-modal-dialog>
     );
   }
@@ -249,7 +317,9 @@ export class CfCreateResourceFlow {
       <div part="base" class="cf-create-resource-flow">
         {pageForm ? this.renderPageForm() : this.renderList()}
         {this.form === 'page' ? null : this.renderModal()}
-        <p part="status" class="cf-visually-hidden-text" role="status" aria-live="polite">{this.status}</p>
+        <p part="status" class="cf-visually-hidden-text" role="status" aria-live="polite">
+          {this.status}
+        </p>
       </div>
     );
   }

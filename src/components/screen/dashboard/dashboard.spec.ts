@@ -15,7 +15,11 @@ describe('dashboard', () => {
 checkContract(import.meta.dirname, samples, {
   settings: ['eyebrow', 'heading'],
   classes: [
-    'cf-dashboard__body', 'cf-dashboard__card', 'cf-dashboard__card-footer', 'cf-dashboard__card-header', 'cf-dashboard__content',
+    'cf-dashboard__body',
+    'cf-dashboard__card',
+    'cf-dashboard__card-footer',
+    'cf-dashboard__card-header',
+    'cf-dashboard__content',
     'cf-dashboard__message',
   ],
 });

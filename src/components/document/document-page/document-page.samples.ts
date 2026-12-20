@@ -2,7 +2,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: "Letter page with header and footer",
+    name: 'Letter page with header and footer',
     html: `<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Page 5 of 26">
   <div class="cf-document-page__header"><div class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Quarterly platform report</p><p class="cf-running-header-and-footer__end">Network settings</p></div></div>
   <div class="cf-document-page__body"><h2 class="cf-heading cf-heading--headline-sm">Network settings</h2><p class="cf-paragraph">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p></div>
@@ -10,7 +10,7 @@ export const samples: readonly Sample[] = [
 </section></div>`,
   },
   {
-    name: "Narrow margins page",
+    name: 'Narrow margins page',
     html: `<div class="cf-document-page__canvas"><section class="cf-document-page cf-document-page--narrow-margins" aria-label="Page 6 of 26">
   <div class="cf-document-page__header"><div class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Quarterly platform report</p><p class="cf-running-header-and-footer__end">Network settings</p></div></div>
   <div class="cf-document-page__body"><h2 class="cf-heading cf-heading--headline-sm">Network settings</h2><p class="cf-paragraph">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p></div>
@@ -18,7 +18,7 @@ export const samples: readonly Sample[] = [
 </section></div>`,
   },
   {
-    name: "Tabloid page with a table",
+    name: 'Tabloid page with a table',
     html: `<div class="cf-document-page__canvas"><section class="cf-document-page cf-document-page--tabloid" aria-label="Network architecture, tabloid sheet">
   <div class="cf-document-page__header"><div class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Network architecture</p><p class="cf-running-header-and-footer__end">Networking hub</p></div></div>
   <div class="cf-document-page__body"><h1 class="cf-heading cf-heading--headline-md">Networking hub</h1><div class="cf-table__wrapper">

@@ -12,8 +12,12 @@ type FieldName = 'month' | 'day' | 'year';
 const FIELD_NAMES: FieldName[] = ['month', 'day', 'year'];
 // The sentence for the fields left empty, named in the order of FIELD_NAMES.
 const NEEDS: Readonly<Record<string, TextKey>> = {
-  month: 'dateNeedsMonth', day: 'dateNeedsDay', year: 'dateNeedsYear',
-  'month day': 'dateNeedsMonthAndDay', 'month year': 'dateNeedsMonthAndYear', 'day year': 'dateNeedsDayAndYear',
+  month: 'dateNeedsMonth',
+  day: 'dateNeedsDay',
+  year: 'dateNeedsYear',
+  'month day': 'dateNeedsMonthAndDay',
+  'month year': 'dateNeedsMonthAndYear',
+  'day year': 'dateNeedsDayAndYear',
 };
 // An example of the 3 fields filled in.
 const EXAMPLE: Readonly<Record<FieldName, string>> = { month: '4', day: '27', year: '1984' };
@@ -39,8 +43,13 @@ const digits = (text: string | null | undefined): string => String(text ?? '').r
 @Component({
   tag: 'cf-date-input',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'date-input.css', 'date-input.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../text-input/text-input.css',
+    'date-input.css',
+    'date-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -70,14 +79,18 @@ export class CfDateInput extends CfFormControl {
 
   // A date the consumer sets fills the fields. A date the fields produce does not rewrite what the user typed.
   componentWillRender(): void {
-    if (this.value === this.emitted) return;
+    if (this.value === this.emitted) {
+      return;
+    }
     const p = parts(this.value);
     [this._year, this._month, this._day] = p ? [String(p[0]), String(p[1]), String(p[2])] : ['', '', ''];
     this.emitted = this.value;
   }
 
   private fieldText(name: FieldName): string {
-    if (name === 'month') return this._month;
+    if (name === 'month') {
+      return this._month;
+    }
     return name === 'day' ? this._day : this._year;
   }
 
@@ -90,15 +103,28 @@ export class CfDateInput extends CfFormControl {
   // What is wrong with the fields now, in words that state the fix. '' when nothing is wrong.
   get problem(): string {
     const missing = FIELD_NAMES.filter((name) => !this.fieldText(name));
-    if (missing.length === 3) return '';
-    const language = languageOf(this.host);
-    if (missing.length) return textOf(language, NEEDS[missing.join(' ')] ?? 'enterDate');
-    if (!this.fieldDate) {
-      return this._year.length !== 4 ? textOf(language, 'yearNeedsFourDigits', { year: EXAMPLE.year })
-        : textOf(language, 'dateNotRealFields', { example: dateOrder(language).order.map((part) => EXAMPLE[part]).join(' ') });
+    if (missing.length === 3) {
+      return '';
     }
-    if (this.min && compare(this.fieldDate, this.min) < 0) return textOf(language, 'dateTooEarly', { date: formatNumeric(this.min, language) });
-    if (this.max && compare(this.fieldDate, this.max) > 0) return textOf(language, 'dateTooLate', { date: formatNumeric(this.max, language) });
+    const language = languageOf(this.host);
+    if (missing.length) {
+      return textOf(language, NEEDS[missing.join(' ')] ?? 'enterDate');
+    }
+    if (!this.fieldDate) {
+      return this._year.length !== 4
+        ? textOf(language, 'yearNeedsFourDigits', { year: EXAMPLE.year })
+        : textOf(language, 'dateNotRealFields', {
+            example: dateOrder(language)
+              .order.map((part) => EXAMPLE[part])
+              .join(' '),
+          });
+    }
+    if (this.min && compare(this.fieldDate, this.min) < 0) {
+      return textOf(language, 'dateTooEarly', { date: formatNumeric(this.min, language) });
+    }
+    if (this.max && compare(this.fieldDate, this.max) > 0) {
+      return textOf(language, 'dateTooLate', { date: formatNumeric(this.max, language) });
+    }
     return '';
   }
 
@@ -107,20 +133,26 @@ export class CfDateInput extends CfFormControl {
     return this.error || (this._touched ? this.problem : '');
   }
 
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) return;
+  protected override copyValidity(control: NativeControl): void {
     const problem = this.error || this.problem;
-    if (problem) this.internals.setValidity({ customError: true }, problem, control);
-    else if (this.required && !this.fieldDate) this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'enterDate'), control);
-    else this.internals.setValidity({});
+    if (problem) {
+      this.internals.setValidity({ customError: true }, problem, control);
+    } else if (this.required && !this.fieldDate) {
+      this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'enterDate'), control);
+    } else {
+      this.internals.setValidity({});
+    }
   }
 
   private setField(name: FieldName, text: string): void {
     const clean = digits(text);
-    if (name === 'month') this._month = clean;
-    else if (name === 'day') this._day = clean;
-    else this._year = clean;
+    if (name === 'month') {
+      this._month = clean;
+    } else if (name === 'day') {
+      this._day = clean;
+    } else {
+      this._year = clean;
+    }
     this.value = this.fieldDate;
     this.emitted = this.value;
     this.internals.setFormValue(this.formValue);
@@ -139,11 +171,15 @@ export class CfDateInput extends CfFormControl {
   // The group is finished when focus leaves all 3 fields. Problems show only then.
   private readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
-    if (!(next instanceof Node) || !this.host.shadowRoot?.contains(next)) this._touched = true;
+    if (!(next instanceof Node) || !this.host.shadowRoot?.contains(next)) {
+      this._touched = true;
+    }
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Enter' || event.isComposing || !this.form) return;
+    if (event.key !== 'Enter' || event.isComposing || !this.form) {
+      return;
+    }
     event.preventDefault();
     this._touched = true;
     this.internals.setFormValue(this.formValue);
@@ -154,19 +190,39 @@ export class CfDateInput extends CfFormControl {
     const autocomplete = this.autocomplete === 'bday' ? `bday-${name}` : undefined;
     return (
       <div part={name} class={`cf-date-input__item cf-date-input__item--${name}`}>
-        <label class="cf-date-input__label" htmlFor={name}>{label}</label>
-        <input part="input" id={name} class="cf-text-input cf-date-input__input"
-          type="text" inputMode="numeric" pattern="[0-9]*" maxLength={width} autocomplete={autocomplete ?? 'off'}
-          value={this.fieldText(name)} ref={liveValue(this.fieldText(name))} disabled={this.disabled} aria-invalid={this.shownError ? 'true' : undefined}
-          onInput={(event: Event) => this.handleFieldInput(event, name)} onChange={this.handleFieldChange} />
+        <label class="cf-date-input__label" htmlFor={name}>
+          {label}
+        </label>
+        <input
+          part="input"
+          id={name}
+          class="cf-text-input cf-date-input__input"
+          type="text"
+          inputMode="numeric"
+          pattern="[0-9]*"
+          maxLength={width}
+          autocomplete={autocomplete ?? 'off'}
+          value={this.fieldText(name)}
+          ref={liveValue(this.fieldText(name))}
+          disabled={this.disabled}
+          aria-invalid={this.shownError ? 'true' : undefined}
+          onInput={(event: Event) => this.handleFieldInput(event, name)}
+          onChange={this.handleFieldChange}
+        />
       </div>
     );
   }
 
   render() {
     return (
-      <fieldset part="group" class={{ 'cf-form-field': true, 'cf-date-input': true, 'cf-form-field--error': Boolean(this.shownError) }}
-        disabled={this.disabled} aria-describedby={this.describedBy} onFocusout={this.handleFocusout} onKeyDown={this.handleKeydown}>
+      <fieldset
+        part="group"
+        class={{ 'cf-form-field': true, 'cf-date-input': true, 'cf-form-field--error': Boolean(this.shownError) }}
+        disabled={this.disabled}
+        aria-describedby={this.describedBy}
+        onFocusout={this.handleFocusout}
+        onKeyDown={this.handleKeydown}
+      >
         {this.renderLabel('legend')}
         <div class="cf-date-input__body">
           {this.renderHint()}

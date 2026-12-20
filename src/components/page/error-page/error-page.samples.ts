@@ -1,6 +1,7 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
-const help = '<cf-error-page-help-item icon-name="mail"><cf-link href="#email">support@example.test</cf-link></cf-error-page-help-item><cf-error-page-help-item icon-name="phone">303-555-0142</cf-error-page-help-item><cf-error-page-help-item icon-name="clock">Weekdays, 7:00 a.m. to 5:00 p.m. UTC</cf-error-page-help-item>';
+const help =
+  '<cf-error-page-help-item icon-name="mail"><cf-link href="#email">support@example.test</cf-link></cf-error-page-help-item><cf-error-page-help-item icon-name="phone">303-555-0142</cf-error-page-help-item><cf-error-page-help-item icon-name="clock">Weekdays, 7:00 a.m. to 5:00 p.m. UTC</cf-error-page-help-item>';
 const HELP_TEXT = 'The platform support team answers questions about the service.';
 
 export const samples: readonly Sample[] = [
@@ -13,7 +14,14 @@ export const samples: readonly Sample[] = [
   {
     name: 'Server error with a reference',
     tag: 'cf-error-page',
-    settings: { code: 'Error 500', heading: 'We could not show this page', reference: '7F3K-92QD', time: '14:32 UTC', helpHeading: 'Need help?', helpText: HELP_TEXT },
+    settings: {
+      code: 'Error 500',
+      heading: 'We could not show this page',
+      reference: '7F3K-92QD',
+      time: '14:32 UTC',
+      helpHeading: 'Need help?',
+      helpText: HELP_TEXT,
+    },
     html: `This is a problem on our side. Your data is safe and nothing was changed. Try again in a few minutes.<cf-button slot="actions">Try again</cf-button><cf-link slot="actions" href="#status">Check service status</cf-link>${help}`,
   },
   {

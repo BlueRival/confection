@@ -17,8 +17,12 @@ describe('bubble-chart', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['emptyHeading', 'emptyText'],
-  classes: ['cf-bubble-chart__bubble--other',
-    'cf-bubble-chart__bubble--s4', 'cf-bubble-chart__bubble--s5', 'cf-bubble-chart__bubble--s6', 'cf-bubble-chart__bubble--s7',
+  classes: [
+    'cf-bubble-chart__bubble--other',
+    'cf-bubble-chart__bubble--s4',
+    'cf-bubble-chart__bubble--s5',
+    'cf-bubble-chart__bubble--s6',
+    'cf-bubble-chart__bubble--s7',
     'cf-bubble-chart__bubble--s8',
   ],
 });

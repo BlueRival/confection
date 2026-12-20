@@ -44,17 +44,26 @@ export class CfBreadcrumb {
 
   // The trail: the `trail` property when it is set, otherwise the child tags.
   private levels(): readonly BreadcrumbLevel[] {
-    if (this.trail?.length) return this.trail;
-    return [...this.host.children].filter((child) => child.localName === 'cf-breadcrumb-item')
+    if (this.trail?.length) {
+      return this.trail;
+    }
+    return [...this.host.children]
+      .filter((child) => child.localName === 'cf-breadcrumb-item')
       .map((child) => ({ text: (child.textContent ?? '').trim(), href: child.getAttribute('href') ?? '' }));
   }
 
   private renderLevel({ text, href }: BreadcrumbLevel) {
     return (
       <li part="item" class="cf-breadcrumb__item">
-        {href
-          ? <a part="link" class="cf-breadcrumb__link" href={href}>{text}</a>
-          : <span part="current" class="cf-breadcrumb__current" aria-current="page">{text}</span>}
+        {href ? (
+          <a part="link" class="cf-breadcrumb__link" href={href}>
+            {text}
+          </a>
+        ) : (
+          <span part="current" class="cf-breadcrumb__current" aria-current="page">
+            {text}
+          </span>
+        )}
       </li>
     );
   }
@@ -64,7 +73,12 @@ export class CfBreadcrumb {
     const parent = levels.length > 1 ? levels[levels.length - 2] : null;
     return (
       <nav part="base" class="cf-breadcrumb" aria-label={this.label || textOf(this.host, 'breadcrumb')}>
-        {parent ? <a part="back" class="cf-breadcrumb__back" href={parent.href || '#'}><Icon name="arrow-left" class="cf-breadcrumb__icon" />{textOf(this.host, 'backTo', { page: parent.text })}</a> : null}
+        {parent ? (
+          <a part="back" class="cf-breadcrumb__back" href={parent.href || '#'}>
+            <Icon name="arrow-left" class="cf-breadcrumb__icon" />
+            {textOf(this.host, 'backTo', { page: parent.text })}
+          </a>
+        ) : null}
         <ol part="list" class="cf-breadcrumb__list">
           {levels.map((level) => this.renderLevel(level))}
         </ol>

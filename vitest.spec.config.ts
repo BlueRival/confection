@@ -26,8 +26,25 @@ export default defineConfig({
       thresholds: JSON.parse(fs.readFileSync('metrics.json', 'utf8')).coverage.elements,
     },
     projects: [
-      { plugins: [stencilSource()], test: { name: 'source', include: ['src/**/*.spec.ts'], environment: 'happy-dom', setupFiles: ['spec-support/setup.ts'] } },
-      { plugins: [generatedSource()], test: { name: 'builder', include: ['src/**/*.test.ts', 'builder/**/*.spec.ts', 'spec-support/**/*.test.ts', 'framework-tests/**/*.spec.ts', 'screen-reader-tests/**/*.spec.ts', 'trial-apps/*.spec.ts'], environment: 'node' } },
+      {
+        plugins: [stencilSource()],
+        test: { name: 'source', include: ['src/**/*.spec.ts'], environment: 'happy-dom', setupFiles: ['spec-support/setup.ts'] },
+      },
+      {
+        plugins: [generatedSource()],
+        test: {
+          name: 'builder',
+          include: [
+            'src/**/*.test.ts',
+            'builder/**/*.spec.ts',
+            'spec-support/**/*.test.ts',
+            'framework-tests/**/*.spec.ts',
+            'screen-reader-tests/**/*.spec.ts',
+            'trial-apps/*.spec.ts',
+          ],
+          environment: 'node',
+        },
+      },
     ],
   },
 });

@@ -25,7 +25,13 @@ import { CfDropdownMenuBase } from '../../../shared/dropdown-menu/dropdown-menu-
  */
 @Component({
   tag: 'cf-dropdown-menu',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'dropdown-menu.css', 'dropdown-menu.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    'dropdown-menu.css',
+    'dropdown-menu.host.css',
+  ],
   shadow: true,
 })
 export class CfDropdownMenu extends CfDropdownMenuBase {

@@ -9,9 +9,12 @@ const RELEASE = readFileSync(join(import.meta.dirname, '..', '.github', 'workflo
 
 /** The jobs a job of release.yml waits for, from its `needs:` line. */
 function needsOf(job: string): string[] {
-  const block = RELEASE.split(/^ {2}(?=[\w-]+:\s*$)/mu).find(part => part.startsWith(`${job}:`)) ?? '';
+  const block = RELEASE.split(/^ {2}(?=[\w-]+:\s*$)/mu).find((part) => part.startsWith(`${job}:`)) ?? '';
   const needs = /^ {4}needs: (.+)$/mu.exec(block)?.[1] ?? '';
-  return needs.replaceAll(/[[\]\s]/gu, '').split(',').filter(name => name !== '');
+  return needs
+    .replaceAll(/[[\]\s]/gu, '')
+    .split(',')
+    .filter((name) => name !== '');
 }
 
 describe('release.yml', () => {

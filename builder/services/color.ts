@@ -9,7 +9,9 @@ export type Rgb = readonly [number, number, number];
 /** The red, green, and blue of a `#RRGGBB` color, each 0 to 255. */
 export function hexToRgb(hex: string): Rgb {
   const match = /^#([0-9a-fA-F]{6})$/.exec(hex);
-  if (match?.[1] === undefined) throw new BuilderError(`Not a 6-digit hex color: ${hex}`);
+  if (match?.[1] === undefined) {
+    throw new BuilderError(`Not a 6-digit hex color: ${hex}`);
+  }
   const value = parseInt(match[1], 16);
   return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
 }

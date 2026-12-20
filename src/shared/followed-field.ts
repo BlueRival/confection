@@ -11,11 +11,14 @@ export class FollowedField {
 
   // `host` is a function because the host does not exist yet when a server draws the element. `onChange` is told whether
   // the user typed, or the field was found or drew itself.
-  constructor(private readonly host: () => HTMLElement, private readonly onChange: (typed: boolean) => void) {}
+  constructor(
+    private readonly host: () => HTMLElement,
+    private readonly onChange: (typed: boolean) => void,
+  ) {}
 
   get value(): string {
-    const value: unknown = this.element ? Reflect.get(this.element, 'value') : undefined;
-    return typeof value === 'string' ? value : '';
+    const field = this.element;
+    return field && 'value' in field && typeof field.value === 'string' ? field.value : '';
   }
 
   attach(id?: string): void {
@@ -44,9 +47,13 @@ export class FollowedField {
       return host.isConnected ? (host.getRootNode() as Document | ShadowRoot).getElementById(id) : null;
     }
     for (const el of host.shadowRoot?.querySelector('slot')?.assignedElements({ flatten: true }) ?? []) {
-      if (el.matches(`${FIELDS}, [name]`)) return el;
+      if (el.matches(`${FIELDS}, [name]`)) {
+        return el;
+      }
       const inner = el.querySelector(FIELDS);
-      if (inner) return inner;
+      if (inner) {
+        return inner;
+      }
     }
     return null;
   }

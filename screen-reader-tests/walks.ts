@@ -22,15 +22,26 @@ const walk = (name: string, tag: string, settings: Settings, html: string, steps
   steps,
 });
 
-const TEAMS = [{ value: 'records', label: 'Records team' }, { value: 'storefront', label: 'Storefront team' }];
-const PLACES = [{ value: 'test', label: 'Test' }, { value: 'production', label: 'Production' }];
-const TREE = [{ id: 'data', label: 'Data team', children: [{ id: 'reports', label: 'Reports' }] }, { id: 'web', label: 'Web team' }];
+const TEAMS = [
+  { value: 'records', label: 'Records team' },
+  { value: 'storefront', label: 'Storefront team' },
+];
+const PLACES = [
+  { value: 'test', label: 'Test' },
+  { value: 'production', label: 'Production' },
+];
+const TREE = [
+  { id: 'data', label: 'Data team', children: [{ id: 'reports', label: 'Reports' }] },
+  { id: 'web', label: 'Web team' },
+];
 const TABS = '<cf-tabs-panel label="Overview">A summary.</cf-tabs-panel><cf-tabs-panel label="Activity">Recent changes.</cf-tabs-panel>';
 const DIALOG = '<cf-text-input label="Amount"></cf-text-input><cf-button slot="footer">Save alert</cf-button>';
 
 export const WALKS: readonly Walk[] = [
   walk('a button', 'button', { variant: 'primary' }, 'Submit request', [{ does: 'Tab', says: ['Submit request', 'button'] }]),
-  walk('a button that is running', 'button', { loading: true }, 'Delete project', [{ does: 'Tab', says: ['Delete project', 'Loading', 'button', 'grayed'] }]),
+  walk('a button that is running', 'button', { loading: true }, 'Delete project', [
+    { does: 'Tab', says: ['Delete project', 'Loading', 'button', 'grayed'] },
+  ]),
   walk('a checkbox with a hint', 'checkbox', { label: 'Send me alerts', hint: 'One email for each budget.' }, '', [
     { does: 'Tab', says: ['Send me alerts', 'check box not checked', 'One email for each budget'] },
     { does: 'Space', says: ['checked'] },
@@ -39,7 +50,9 @@ export const WALKS: readonly Walk[] = [
   walk('a checkbox with an error', 'checkbox', { label: 'I agree', required: true, error: 'Tick the box to continue' }, '', [
     { does: 'Tab', says: ['I agree', 'check box not checked', 'required', 'invalid entry', 'Error: Tick the box to continue'] },
   ]),
-  walk('a checkbox that is partly checked', 'checkbox', { label: 'All alerts', checked: true, indeterminate: true }, '', [{ does: 'Tab', says: ['All alerts', 'check box partially checked'] }]),
+  walk('a checkbox that is partly checked', 'checkbox', { label: 'All alerts', checked: true, indeterminate: true }, '', [
+    { does: 'Tab', says: ['All alerts', 'check box partially checked'] },
+  ]),
   walk('a select', 'select', { label: 'Team', hint: 'The team that pays.', placeholder: 'Select a team', options: TEAMS, required: true }, '', [
     { does: 'Tab', says: ['Team', 'combo box', 'Select a team', 'required', 'The team that pays'] },
     { does: 'Enter', says: ['Team', 'List with 3 items'] },

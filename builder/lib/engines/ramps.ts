@@ -13,13 +13,26 @@ type Bytes = readonly [number, number, number];
 export const GRADES: readonly Grade[] = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95];
 /** The relative luminance that each grade is solved to, by grade. */
 export const TARGET_Y: Readonly<Record<Grade, number>> = {
-  5: 0.88, 10: 0.78, 20: 0.56, 30: 0.4, 40: 0.27, 50: 0.18,
-  60: 0.11, 70: 0.06, 80: 0.03, 90: 0.012, 95: 0.006,
+  5: 0.88,
+  10: 0.78,
+  20: 0.56,
+  30: 0.4,
+  40: 0.27,
+  50: 0.18,
+  60: 0.11,
+  70: 0.06,
+  80: 0.03,
+  90: 0.012,
+  95: 0.006,
 };
 export const TOLERANCE = 0.03;
 
 // Neutral chroma for grades up to 30 and for darker grades. A low tint stays close to a plain gray.
-const NEUTRAL_CHROMA: Readonly<Record<'none' | 'low' | 'medium', readonly [number, number]>> = { none: [0, 0], low: [0.006, 0.01], medium: [0.012, 0.018] };
+const NEUTRAL_CHROMA: Readonly<Record<'none' | 'low' | 'medium', readonly [number, number]>> = {
+  none: [0, 0],
+  low: [0.006, 0.01],
+  medium: [0.012, 0.018],
+};
 
 const toOklch = converter('oklch');
 const toRgb = converter('rgb');
@@ -52,24 +65,32 @@ function solveLightness(targetY: number, c: number, h: number | undefined): numb
   for (let i = 0; i < 80; i++) {
     const mid = (lo + hi) / 2;
     const settled = mid === lo || mid === hi;
-    if (exactY({ mode: 'oklch', l: mid, c, h }) < targetY) lo = mid;
-    else hi = mid;
-    if (settled) break;
+    if (exactY({ mode: 'oklch', l: mid, c, h }) < targetY) {
+      lo = mid;
+    } else {
+      hi = mid;
+    }
+    if (settled) {
+      break;
+    }
   }
   return (lo + hi) / 2;
 }
 
 // Rounding to 8-bit hex can move luminance outside tolerance at the dark end.
 // Search the 27 neighbouring byte triples for the closest luminance, in a fixed order.
+const clamp = (v: number): number => Math.min(255, Math.max(0, v));
+
 function fitBytes(bytes: Bytes, targetY: number): Bytes {
   const within = (b: Bytes): boolean => Math.abs(luminanceRgb(b) - targetY) <= TOLERANCE * targetY;
-  if (within(bytes)) return bytes;
+  if (within(bytes)) {
+    return bytes;
+  }
   let best: Bytes = bytes;
   let bestErr = Infinity;
   for (let dr = -1; dr <= 1; dr++) {
     for (let dg = -1; dg <= 1; dg++) {
       for (let db = -1; db <= 1; db++) {
-        const clamp = (v: number): number => Math.min(255, Math.max(0, v));
         const cand: Bytes = [clamp(bytes[0] + dr), clamp(bytes[1] + dg), clamp(bytes[2] + db)];
         const err = Math.abs(luminanceRgb(cand) - targetY);
         if (err < bestErr) {
@@ -98,7 +119,9 @@ function anchorGradeIndex(anchorHex: string): number {
 
 // 1 at the anchor's grade, 0.25 at grades 5 and 95, smooth cosine in between.
 function bell(i: number, peak: number): number {
-  if (i === peak) return 1;
+  if (i === peak) {
+    return 1;
+  }
   const t = i < peak ? (peak - i) / peak : (i - peak) / (GRADES.length - 1 - peak);
   return 0.25 + 0.75 * Math.cos((Math.PI * t) / 2) ** 2;
 }

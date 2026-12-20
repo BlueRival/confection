@@ -48,12 +48,29 @@ export class CfEmptyState {
   render() {
     const Heading = headingTag(this.headingLevel, 2);
     return (
-      <section part="base" class={{ 'cf-empty-state': true, 'cf-empty-state--bordered': this.bordered }}
-        aria-labelledby={this.heading ? 'title' : undefined}>
-        <span part="art" class="cf-empty-state__art" aria-hidden="true"><Icon name={this.iconName} class="cf-empty-state__icon" /></span>
-        {this.heading ? <Heading part="title" class="cf-empty-state__title" id="title">{this.heading}</Heading> : null}
-        {this.slots.has() ? <p part="text" class="cf-empty-state__text"><slot></slot></p> : null}
-        {this.slots.has('actions') ? <div part="actions" class="cf-empty-state__actions"><slot name="actions"></slot></div> : null}
+      <section
+        part="base"
+        class={{ 'cf-empty-state': true, 'cf-empty-state--bordered': this.bordered }}
+        aria-labelledby={this.heading ? 'title' : undefined}
+      >
+        <span part="art" class="cf-empty-state__art" aria-hidden="true">
+          <Icon name={this.iconName} class="cf-empty-state__icon" />
+        </span>
+        {this.heading ? (
+          <Heading part="title" class="cf-empty-state__title" id="title">
+            {this.heading}
+          </Heading>
+        ) : null}
+        {this.slots.has() ? (
+          <p part="text" class="cf-empty-state__text">
+            <slot></slot>
+          </p>
+        ) : null}
+        {this.slots.has('actions') ? (
+          <div part="actions" class="cf-empty-state__actions">
+            <slot name="actions"></slot>
+          </div>
+        ) : null}
       </section>
     );
   }

@@ -46,7 +46,9 @@ export class CfDisclosure {
   // Fires `toggle` with `detail.open` as the new state.
   private readonly handleToggle = (event: Event): void => {
     const open = (event.target as HTMLDetailsElement).open;
-    if (open === this.open) return;
+    if (open === this.open) {
+      return;
+    }
     this.open = open;
     this.host.dispatchEvent(new CustomEvent('toggle', { detail: { open }, bubbles: true, composed: true }));
   };
@@ -56,9 +58,12 @@ export class CfDisclosure {
     return (
       <details part="base" class={classes} name={this.name || undefined} open={this.open} onToggle={this.handleToggle}>
         <summary part="summary" class="cf-disclosure__summary">
-          <span>{this.summary}</span><Icon name="chevron-down" class="cf-disclosure__icon" />
+          <span>{this.summary}</span>
+          <Icon name="chevron-down" class="cf-disclosure__icon" />
         </summary>
-        <div part="content" class={{ 'cf-disclosure__content': true, 'cf-disclosure__content--text': this.slots.hasText() }}><slot></slot></div>
+        <div part="content" class={{ 'cf-disclosure__content': true, 'cf-disclosure__content--text': this.slots.hasText() }}>
+          <slot></slot>
+        </div>
       </details>
     );
   }

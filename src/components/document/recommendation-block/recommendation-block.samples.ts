@@ -2,7 +2,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: "One recommendation",
+    name: 'One recommendation',
     html: `<div class="cf-container"><article class="cf-recommendation-block cf-recommendation-block--single">
   <p class="cf-recommendation-block__eyebrow">Recommendation 1, do first</p>
   <p class="cf-recommendation-block__action">Remove public access from the object storage bucket parks-portal-exports.</p>
@@ -16,7 +16,7 @@ export const samples: readonly Sample[] = [
 </article></div>`,
   },
   {
-    name: "List of recommendations",
+    name: 'List of recommendations',
     html: `<div class="cf-container"><ol class="cf-recommendation-block__list"><li><article class="cf-recommendation-block cf-recommendation-block--list">
   <p class="cf-recommendation-block__eyebrow">Recommendation 2, do first</p>
   <p class="cf-recommendation-block__action">Restrict remote desktop access on the firewall rules of the project water-billing-prod to the office network ranges.</p>
@@ -50,7 +50,7 @@ export const samples: readonly Sample[] = [
 </article></li></ol></div>`,
   },
   {
-    name: "Recommendations in a table",
+    name: 'Recommendations in a table',
     html: `<div class="cf-container"><div class="cf-table__wrapper">
   <table class="cf-table cf-table--compact">
     <caption class="cf-table__caption">Recommendations, by priority</caption>

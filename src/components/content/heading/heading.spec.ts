@@ -14,7 +14,12 @@ describe('heading', () => {
 
 checkContract(import.meta.dirname, samples, {
   classes: [
-    'cf-heading--display-md', 'cf-heading--display-sm', 'cf-heading--headline-lg', 'cf-heading--headline-md', 'cf-heading--headline-sm',
-    'cf-heading--title-lg', 'cf-heading--title-md',
+    'cf-heading--display-md',
+    'cf-heading--display-sm',
+    'cf-heading--headline-lg',
+    'cf-heading--headline-md',
+    'cf-heading--headline-sm',
+    'cf-heading--title-lg',
+    'cf-heading--title-md',
   ],
 });

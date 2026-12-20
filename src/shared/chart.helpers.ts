@@ -5,6 +5,7 @@ import { numberFormat } from './language/formats';
 import { textOf } from './language/language';
 import type { Box } from './label-boxes';
 import type { NumberFormat } from './setting-types';
+import type { Printable } from './printable';
 
 // ---- scales and ticks ----------------------------------------------------------------------------------------------
 
@@ -26,7 +27,9 @@ export function niceTicks(min: number, max: number, count = 5): number[] {
   const start = Math.floor(min / step) * step;
   const end = Math.ceil(top / step) * step;
   const ticks: number[] = [];
-  for (let v = start; v <= end + step / 2; v += step) ticks.push(Math.round(v / step) * step + 0); // + 0 turns the -0 of a rounded step into 0
+  for (let v = start; v <= end + step / 2; v += step) {
+    ticks.push(Math.round(v / step) * step + 0);
+  } // + 0 turns the -0 of a rounded step into 0
   return ticks;
 }
 
@@ -77,18 +80,31 @@ const VALUE_DIGITS = 6;
 // reads 1. Dollars show their cents or none.
 function valueDigits(value: number, format: NumberFormat): number {
   const size = Math.abs(value);
-  if (size >= 100 || Number.isInteger(value)) return 0;
-  if (format === 'currency') return CURRENCY_DIGITS;
+  if (size >= 100 || Number.isInteger(value)) {
+    return 0;
+  }
+  if (format === 'currency') {
+    return CURRENCY_DIGITS;
+  }
   return Math.min(VALUE_DIGITS, SMALL_NUMBER_DIGITS - 1 - Math.floor(Math.log10(size)));
 }
 
 // The style of each format. A percent is written the way the language writes one: 87% in English, 87 % in French.
-const STYLE: Readonly<Record<NumberFormat, Intl.NumberFormatOptions>> = { number: {}, currency: { style: 'currency', currency: 'USD' }, percent: { style: 'percent' } };
+const STYLE: Readonly<Record<NumberFormat, Intl.NumberFormatOptions>> = {
+  number: {},
+  currency: { style: 'currency', currency: 'USD' },
+  percent: { style: 'percent' },
+};
 
 // Formats a value for labels, tooltips, and tables. format: number, currency (US dollars), or percent (the value is
 // already in percent). compact uses 12.4K and $4.2M. unit is appended with a space.
-export function formatValue(value: number | null | undefined, { format = 'number', compact = false, unit = '', digits, language = 'en' }: FormatOptions = {}): string {
-  if (value === null || value === undefined || Number.isNaN(value)) return textOf(language, 'noData');
+export function formatValue(
+  value: number | null | undefined,
+  { format = 'number', compact = false, unit = '', digits, language = 'en' }: FormatOptions = {},
+): string {
+  if (value === null || value === undefined || Number.isNaN(value)) {
+    return textOf(language, 'noData');
+  }
   const max = digits ?? (compact || format === 'percent' ? 1 : valueDigits(value, format));
   // The minimum fraction digits are always given. Left out, the engine takes them from the style and the notation, and engines of different
   // ages differ for a compact currency ($20.0K or $20K). Dollars in standard notation show their cents up to `max` ($5.0 with 1 digit, $5.00
@@ -109,7 +125,9 @@ const TICK_DIGITS = 6;
 function tickDigits(ticks: readonly number[], compact: boolean): number {
   const shown = ticks.map((t) => (compact ? t / compactUnit(t) : t));
   let digits = 0;
-  while (digits < TICK_DIGITS && shown.some((v) => Math.abs(v - Number(v.toFixed(digits))) > 1e-9)) digits += 1;
+  while (digits < TICK_DIGITS && shown.some((v) => Math.abs(v - Number(v.toFixed(digits))) > 1e-9)) {
+    digits += 1;
+  }
   return digits;
 }
 
@@ -122,15 +140,21 @@ export const tickFormat = (ticks: readonly number[], opts: FormatOptions = {}): 
 };
 
 // Splits a category label into at most 2 lines that fit `chars` characters each, with an ellipsis when it is longer.
-export function wrapLabel(text: unknown, chars: number, maxLines = 2): string[] {
+export function wrapLabel(text: Printable, chars: number, maxLines = 2): string[] {
   const words = String(text).split(/\s+/);
   const lines = [''];
   for (const w of words) {
     const line = lines[lines.length - 1] ?? '';
-    if (!line) lines[lines.length - 1] = w;
-    else if (`${line} ${w}`.length <= chars) lines[lines.length - 1] = `${line} ${w}`;
-    else if (lines.length < maxLines) lines.push(w);
-    else { lines[maxLines - 1] = `${lines[maxLines - 1]}...`; break; }
+    if (!line) {
+      lines[lines.length - 1] = w;
+    } else if (`${line} ${w}`.length <= chars) {
+      lines[lines.length - 1] = `${line} ${w}`;
+    } else if (lines.length < maxLines) {
+      lines.push(w);
+    } else {
+      lines[maxLines - 1] = `${lines[maxLines - 1]}...`;
+      break;
+    }
   }
   return lines.map((l) => (l.length > chars + 3 ? `${l.slice(0, chars - 1)}...` : l));
 }
@@ -154,12 +178,18 @@ export interface BarPathOptions {
 export function barPath(x: number, y: number, w: number, h: number, { horizontal = false, down = false, radius = 4 }: BarPathOptions = {}): string {
   if (horizontal) {
     const r = Math.min(radius, h / 2, Math.abs(w));
-    if (w <= 0) return '';
+    if (w <= 0) {
+      return '';
+    }
     return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
   }
   const r = Math.min(radius, w / 2, Math.abs(h));
-  if (h <= 0) return '';
-  if (down) return `M${x},${y}V${y + h - r}Q${x},${y + h} ${x + r},${y + h}H${x + w - r}Q${x + w},${y + h} ${x + w},${y + h - r}V${y}Z`;
+  if (h <= 0) {
+    return '';
+  }
+  if (down) {
+    return `M${x},${y}V${y + h - r}Q${x},${y + h} ${x + r},${y + h}H${x + w - r}Q${x + w},${y + h} ${x + w},${y + h - r}V${y}Z`;
+  }
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
 }
 

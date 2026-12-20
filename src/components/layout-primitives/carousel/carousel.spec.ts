@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
@@ -10,6 +11,8 @@ import './carousel.tsx';
 import '../../cards/link-card/link-card.tsx';
 import '../../media/image/image.tsx';
 import { samples } from './carousel.samples.ts';
+
+const doNothing = (): void => undefined;
 
 // Items of 100 pixels with a gap of 10, in a row that shows three of them and a half.
 const measures = { view: 370, item: 100, step: 110, count: 8 };
@@ -39,18 +42,37 @@ describe('where a button goes', () => {
   });
 });
 
+const stopped = (host: HTMLElement): (string | null)[] =>
+  ['previous', 'next'].map((name) => inside(host, `[part=${name}-button]`).getAttribute('aria-disabled'));
+
+const position = (host: HTMLElement): string | null | undefined => host.shadowRoot?.querySelector('[part=position]')?.textContent;
+
+// The page of a spec file does not scroll, so the test puts the row where the browser would.
+async function scrolledTo(host: HTMLElement, left: number): Promise<void> {
+  const row = inside(host, '[part=row]');
+  row.scrollLeft = left;
+  row.dispatchEvent(new Event('scroll'));
+  await rendered();
+}
+
+const items = (count: number): string => Array.from({ length: count }, (_, index) => `<p>Item ${index + 1}</p>`).join('');
+
 describe('cf-carousel', () => {
-  let restore = (): void => {};
+  let restore = doNothing;
   let resized: () => Promise<void>;
   let places: ReturnType<typeof placeBoxes>['places'];
   let scrolls: ReturnType<typeof vi.fn<(to: ScrollToOptions) => void>>;
 
   beforeEach(() => {
     resized = mockResizes();
-    const layout = placeBoxes({ '.cf-carousel__row': [0, 0, 370, 100], '.cf-carousel__item:nth-child(2)': [110, 0, 100, 100], '.cf-carousel__item': [0, 0, 100, 100] });
+    const layout = placeBoxes({
+      '.cf-carousel__row': [0, 0, 370, 100],
+      '.cf-carousel__item:nth-child(2)': [110, 0, 100, 100],
+      '.cf-carousel__item': [0, 0, 100, 100],
+    });
     ({ places, restore } = layout);
     scrolls = vi.fn<(to: ScrollToOptions) => void>();
-    vi.spyOn(Element.prototype, 'scrollTo').mockImplementation(scrolls as unknown as typeof Element.prototype.scrollTo);
+    vi.spyOn(Element.prototype, 'scrollTo').mockImplementation(scrolls as typeof Element.prototype.scrollTo);
   });
 
   afterEach(() => {
@@ -59,28 +81,19 @@ describe('cf-carousel', () => {
     vi.unstubAllGlobals();
   });
 
-  const items = (count: number): string => Array.from({ length: count }, (_, index) => `<p>Item ${index + 1}</p>`).join('');
-
-  async function withItems(count: number, settings: Record<string, unknown> = { heading: 'Guides' }): Promise<HTMLElement> {
+  async function withItems(count: number, settings: Record<string, SettingValue> = { heading: 'Guides' }): Promise<HTMLElement> {
     const host = await mountElement('cf-carousel', settings, items(count));
     await resized();
     return host;
   }
 
-  // The page of a spec file does not scroll, so the test puts the row where the browser would.
-  async function scrolledTo(host: HTMLElement, left: number): Promise<void> {
-    const row = inside(host, '[part=row]');
-    row.scrollLeft = left;
-    row.dispatchEvent(new Event('scroll'));
-    await rendered();
-  }
-
-  const position = (host: HTMLElement): string | null | undefined => host.shadowRoot?.querySelector('[part=position]')?.textContent;
-  const stopped = (host: HTMLElement): (string | null)[] => ['previous', 'next'].map((name) => inside(host, `[part=${name}-button]`).getAttribute('aria-disabled'));
-
   it('draws each item in a list, in the order of the page, under a name', async () => {
     const host = await withItems(3);
-    expect(allInside(host, 'li slot').map((slot) => (slot as HTMLSlotElement).assignedElements()[0]?.textContent)).toEqual(['Item 1', 'Item 2', 'Item 3']);
+    expect(allInside(host, 'li slot').map((slot) => (slot as HTMLSlotElement).assignedElements()[0]?.textContent)).toEqual([
+      'Item 1',
+      'Item 2',
+      'Item 3',
+    ]);
     expect(inside(host, '[role=group]').getAttribute('aria-label')).toBe('Guides');
     expect(inside(host, 'h2').textContent).toBe('Guides');
     expect(inside(await withItems(3, { label: 'Pictures' }), '[role=group]').getAttribute('aria-label')).toBe('Pictures');
@@ -118,7 +131,10 @@ describe('cf-carousel', () => {
     expect(stopped(host)).toEqual([null, null]);
     await scrolledTo(host, 500);
     expect(stopped(host)).toEqual([null, 'true']);
-    expect(changes).toEqual([{ first: 2, last: 4 }, { first: 6, last: 8 }]);
+    expect(changes).toEqual([
+      { first: 2, last: 4 },
+      { first: 6, last: 8 },
+    ]);
   });
 
   it('scrolls and says what shows after a press, and does nothing at the end', async () => {
@@ -152,6 +168,14 @@ describe('cf-carousel', () => {
     expect(scrolls).toHaveBeenLastCalledWith({ left: 440 });
   });
 
+  it('does nothing on a press when the row has lost its size since it was drawn', async () => {
+    const host = await withItems(8);
+    places['.cf-carousel__row'] = [0, 0, 0, 100];
+    await click(inside(host, '[part=next-button]'));
+    expect(scrolls).not.toHaveBeenCalled();
+    expect(inside(host, '[role=status]').textContent).toBe('');
+  });
+
   it('scrolls the other way in a page that reads from right to left', async () => {
     const host = await withItems(8);
     inside(host, '[part=row]').style.direction = 'rtl';
@@ -171,6 +195,8 @@ describe('cf-carousel', () => {
 
 checkContract(import.meta.dirname, samples, {
   // The buttons show only where there is a layout to measure, and the label is used only without a heading. Both have tests above.
-  slots: [''], parts: ['icon', 'next-button', 'position', 'previous-button'], settings: ['label'],
+  slots: [''],
+  parts: ['icon', 'next-button', 'position', 'previous-button'],
+  settings: ['label'],
   classes: ['cf-carousel__controls', 'cf-carousel__position'],
 });

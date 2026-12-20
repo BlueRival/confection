@@ -1,16 +1,25 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './date-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { allInside, click, enter, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './date-picker.samples.ts';
 
-interface PickerHost extends HTMLElement { value: string; open: boolean; show(): Promise<void>; close(options?: { restoreFocus?: boolean }): Promise<void> }
+interface PickerHost extends HTMLElement {
+  getProblem(): Promise<string>;
+  formResetCallback(): void;
+  value: string;
+  open: boolean;
+  show(): Promise<void>;
+  close(options?: { restoreFocus?: boolean }): Promise<void>;
+}
 
 // A date picker with a fixed today, and the parts of it that a person uses.
-async function picker(settings: Record<string, unknown> = {}): Promise<{ host: PickerHost; field: HTMLInputElement; button: HTMLElement }> {
+async function picker(settings: Record<string, SettingValue> = {}): Promise<{ host: PickerHost; field: HTMLInputElement; button: HTMLElement }> {
   const host = await mountElement<PickerHost>('cf-date-picker', { label: 'Due', today: '2026-10-14', ...settings });
   return { host, field: inside<HTMLInputElement>(host, 'input'), button: inside(host, '.cf-date-picker__button') };
 }
@@ -26,13 +35,13 @@ describe('date-picker', () => {
 
   it('tells another element what is wrong before it shows it, and a form reset clears text that is not a date', async () => {
     const { host, field } = await picker();
-    const problem = async (): Promise<string> => (host as unknown as { getProblem(): Promise<string> }).getProblem();
+    const problem = async (): Promise<string> => host.getProblem();
     await enter(field, '13/45/2026');
     expect(await problem()).toBe('Enter a real date in the format MM/DD/YYYY, for example 07/01/2026');
     expect(textsOf(host, '.cf-inline-validation-message')).toEqual([]);
     await send(field, new Event('change', { bubbles: true }));
     expect(textsOf(host, '.cf-inline-validation-message')).toHaveLength(1);
-    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    host.formResetCallback();
     await rendered();
     expect([field.value, await problem(), textsOf(host, '.cf-inline-validation-message')]).toEqual(['', '', []]);
   });
@@ -62,7 +71,7 @@ describe('date-picker', () => {
       ['10/31/2026', 'Enter a date on or before 10/30/2026'],
       ['10/20/2026', 'October 20, 2026 is not available. Enter a different date.'],
     ];
-    await enter(field, cases[0]![0]);
+    await enter(field, present(cases[0])[0]);
     expect(errorOf(host)).toBe('');
     for (const [text, message] of cases) {
       await enter(field, text);
@@ -94,7 +103,11 @@ describe('date-picker', () => {
 
   it('opens with Alt+Arrow Down but not with Arrow Down, moves the focus into the calendar, and closes with Escape and focus back on the button', async () => {
     const { host, field, button } = await picker({ value: '2026-10-20' });
-    expect([host.open, button.getAttribute('aria-expanded'), button.getAttribute('aria-label')]).toEqual([false, 'false', 'Change date, October 20, 2026']);
+    expect([host.open, button.getAttribute('aria-expanded'), button.getAttribute('aria-label')]).toEqual([
+      false,
+      'false',
+      'Change date, October 20, 2026',
+    ]);
     await press(field, 'ArrowDown');
     expect(host.open).toBe(false);
     await press(field, 'ArrowDown', { altKey: true });
@@ -157,19 +170,20 @@ describe('date-picker', () => {
 });
 
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
+const rests = async (settings: Record<string, SettingValue>): Promise<boolean> => {
+  const box = inside(await mountElement('cf-date-picker', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
+  expect(box.querySelector('#control')).not.toBeNull();
+  return box.classList.contains('cf-floating-label--resting');
+};
+
 it('rests a floating label in the box only while the field is empty', async () => {
-  const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('cf-date-picker', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
-    expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('cf-floating-label--resting');
-  };
   expect([await rests({}), await rests({ value: '2026-03-09' })]).toEqual([true, false]);
 });
 
 it('closes with the Close button, which puts the focus back on the calendar button and changes nothing', async () => {
   const { host, button } = await picker();
   await click(button);
-  await click(allInside(host, '.cf-date-picker__footer button').at(-1)!);
+  await click(present(allInside(host, '.cf-date-picker__footer button').at(-1)));
   expect([host.open, host.value, host.shadowRoot?.activeElement]).toEqual([false, '', button]);
 });
 

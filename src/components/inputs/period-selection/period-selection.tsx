@@ -35,8 +35,11 @@ const DEFAULT_PERIOD = 'last30';
 @Component({
   tag: 'cf-period-selection',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../layout-primitives/stack/stack.css',
-    'period-selection.css', 'period-selection.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../layout-primitives/stack/stack.css',
+    'period-selection.css',
+    'period-selection.host.css',
   ],
   shadow: true,
 })
@@ -64,7 +67,12 @@ export class CfPeriodSelection {
   @State() errors: RangeError[] = [];
   @State() announcement = '';
   /** When the shown period changes, and once when the element first shows a period. Detail: `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is the preset or `custom`. */
-  @Event({ eventName: 'cf-period-change', bubbles: true, composed: true, cancelable: false }) cfPeriodChange!: EventEmitter<{ start: string; end: string; label: string; period: string }>;
+  @Event({ eventName: 'cf-period-change', bubbles: true, composed: true, cancelable: false }) cfPeriodChange!: EventEmitter<{
+    start: string;
+    end: string;
+    label: string;
+    period: string;
+  }>;
 
   private fired = '';
   private readonly slots = new SlotWatcher(() => this.host);
@@ -94,7 +102,9 @@ export class CfPeriodSelection {
   componentWillLoad(): void {
     this.applied = appliedFor(DEFAULT_PERIOD, this.todayDate(), this.language);
     // A custom range that is set in the markup is checked at once, so an invalid one shows its errors.
-    if (this.period === 'custom' && (this.from || this.to)) this.submit();
+    if (this.period === 'custom' && (this.from || this.to)) {
+      this.submit();
+    }
     this.recompute();
   }
 
@@ -102,7 +112,9 @@ export class CfPeriodSelection {
   @Watch('today')
   @Watch('timeZone')
   recompute(): void {
-    if (this.period === 'custom') return;
+    if (this.period === 'custom') {
+      return;
+    }
     this.applied = appliedFor(this.period, this.todayDate(), this.language);
     this.errors = [];
   }
@@ -110,7 +122,9 @@ export class CfPeriodSelection {
   // Tells the page about a new range, once for each range.
   componentDidRender(): void {
     const { start, end, preset } = this.applied;
-    if (this.fired === `${start}|${end}`) return;
+    if (this.fired === `${start}|${end}`) {
+      return;
+    }
     this.fired = `${start}|${end}`;
     this.cfPeriodChange.emit({ start, end, label: this.statement(), period: preset });
   }
@@ -119,21 +133,27 @@ export class CfPeriodSelection {
   private submit(): boolean {
     const { errors, start, end } = checkRange({ from: this.from, to: this.to }, this.todayDate(), this.language);
     this.errors = errors;
-    if (errors.length) return false;
+    if (errors.length) {
+      return false;
+    }
     this.applied = { start, end, note: '', preset: 'custom' };
     return true;
   }
 
   private readonly handleSubmit = (event: Event): void => {
     event.preventDefault();
-    if (this.submit()) this.announcement = textOf(this.host, 'showingPeriod', { period: this.statement() });
+    if (this.submit()) {
+      this.announcement = textOf(this.host, 'showingPeriod', { period: this.statement() });
+    }
   };
 
   // A preset applies at once and clears the custom dates. "Custom range" keeps the previous period until Apply.
   private readonly handlePeriod = (event: Event): void => {
     this.period = (event.target as HTMLInputElement).value;
     this.errors = [];
-    if (this.period === 'custom') return;
+    if (this.period === 'custom') {
+      return;
+    }
     this.from = '';
     this.to = '';
     this.announcement = textOf(this.host, 'showingPeriod', { period: this.statement() });
@@ -147,16 +167,40 @@ export class CfPeriodSelection {
     return (
       <div part="range-fields" class="cf-period-selection__range">
         <div class="cf-period-selection__field">
-          <cf-text-input id="period-from" label={textOf(this.host, 'from')} hint={textOf(this.host, 'forExample', { example: formatNumeric(EXAMPLES.from, this.language) })} width="20" inputmode="numeric"
-            autocomplete="off" value={this.from} error={this.fieldError('from')}
-            onInput={(event: Event) => { this.from = (event.target as HTMLInputElement).value; }}></cf-text-input>
+          <cf-text-input
+            id="period-from"
+            label={textOf(this.host, 'from')}
+            hint={textOf(this.host, 'forExample', { example: formatNumeric(EXAMPLES.from, this.language) })}
+            width="20"
+            inputmode="numeric"
+            autocomplete="off"
+            value={this.from}
+            error={this.fieldError('from')}
+            onInput={(event: Event) => {
+              this.from = (event.target as HTMLInputElement).value;
+            }}
+          ></cf-text-input>
         </div>
         <div class="cf-period-selection__field">
-          <cf-text-input id="period-to" label={textOf(this.host, 'to')} hint={textOf(this.host, 'forExample', { example: formatNumeric(EXAMPLES.to, this.language) })} width="20" inputmode="numeric"
-            autocomplete="off" value={this.to} error={this.fieldError('to')}
-            onInput={(event: Event) => { this.to = (event.target as HTMLInputElement).value; }}></cf-text-input>
+          <cf-text-input
+            id="period-to"
+            label={textOf(this.host, 'to')}
+            hint={textOf(this.host, 'forExample', { example: formatNumeric(EXAMPLES.to, this.language) })}
+            width="20"
+            inputmode="numeric"
+            autocomplete="off"
+            value={this.to}
+            error={this.fieldError('to')}
+            onInput={(event: Event) => {
+              this.to = (event.target as HTMLInputElement).value;
+            }}
+          ></cf-text-input>
         </div>
-        <div class="cf-period-selection__actions"><cf-button part="apply" type="submit">{textOf(this.host, 'applyPeriod')}</cf-button></div>
+        <div class="cf-period-selection__actions">
+          <cf-button part="apply" type="submit">
+            {textOf(this.host, 'applyPeriod')}
+          </cf-button>
+        </div>
       </div>
     );
   }
@@ -165,14 +209,31 @@ export class CfPeriodSelection {
     const problems = this.errors.length;
     const hint = fiscalStartHint(this.language);
     return (
-      <form part="controls" class="cf-period-selection" noValidate aria-label={this.label ?? textOf(this.host, 'reportingPeriod')} onSubmit={this.handleSubmit}>
-        {problems ? <cf-error-summary part="error-summary"
-          heading={textOf(this.host, 'fixProblemsBeforePeriod', { count: problems })}
-          errors={this.errors}></cf-error-summary> : null}
+      <form
+        part="controls"
+        class="cf-period-selection"
+        noValidate
+        aria-label={this.label ?? textOf(this.host, 'reportingPeriod')}
+        onSubmit={this.handleSubmit}
+      >
+        {problems ? (
+          <cf-error-summary
+            part="error-summary"
+            heading={textOf(this.host, 'fixProblemsBeforePeriod', { count: problems })}
+            errors={this.errors}
+          ></cf-error-summary>
+        ) : null}
         <div class="cf-period-selection__controls">
           <div class="cf-period-selection__field cf-period-selection__field--select">
-            <cf-select part="select" id="period-select" label={textOf(this.host, 'period')} hint={hint}
-              options={this.presets ?? presetsIn(this.language)} value={this.period} onChange={this.handlePeriod}></cf-select>
+            <cf-select
+              part="select"
+              id="period-select"
+              label={textOf(this.host, 'period')}
+              hint={hint}
+              options={this.presets ?? presetsIn(this.language)}
+              value={this.period}
+              onChange={this.handlePeriod}
+            ></cf-select>
           </div>
           {this.period === 'custom' ? this.renderRange() : null}
         </div>
@@ -187,11 +248,19 @@ export class CfPeriodSelection {
       <div part="base" class="cf-stack">
         {this.renderControls()}
         <div class="cf-stack cf-stack--tight">
-          <Heading part="statement" class="cf-period-selection__statement" id="statement">{periodWords(start, end, this.language)}{note
-            ? [' ', <span class="cf-period-selection__detail">({note})</span>] : null}</Heading>
-          {this.slots.has() ? <div part="data" class="cf-period-selection__data"><slot></slot></div> : null}
+          <Heading part="statement" class="cf-period-selection__statement" id="statement">
+            {periodWords(start, end, this.language)}
+            {note ? [' ', <span class="cf-period-selection__detail">({note})</span>] : null}
+          </Heading>
+          {this.slots.has() ? (
+            <div part="data" class="cf-period-selection__data">
+              <slot></slot>
+            </div>
+          ) : null}
         </div>
-        <p part="status" class="cf-visually-hidden-text" role="status">{this.announcement}</p>
+        <p part="status" class="cf-visually-hidden-text" role="status">
+          {this.announcement}
+        </p>
       </div>
     );
   }

@@ -2,7 +2,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: "Appendix with a data table",
+    name: 'Appendix with a data table',
     html: `<section class="cf-appendix-section" aria-label="Appendix A, Cost by project"><p class="cf-appendix-section__eyebrow">Appendix A</p><h1 class="cf-appendix-section__heading">Cost by project</h1><p class="cf-appendix-section__purpose">This appendix lists the quarterly cost of the projects that support Section 3.</p><div class="cf-appendix-section__content"><div class="cf-table__wrapper">
   <table class="cf-table cf-table--compact">
     <caption class="cf-table__caption">Cost by project, third quarter of 2026</caption>
@@ -22,11 +22,11 @@ export const samples: readonly Sample[] = [
 </div></div><p class="cf-appendix-section__notes">Sorted by Q3 2026 cost, highest first.</p><p class="cf-appendix-section__source">Source: Billing export, dataset billing_export, read 2026-10-02.</p></section>`,
   },
   {
-    name: "Appendix with a method",
+    name: 'Appendix with a method',
     html: `<section class="cf-appendix-section" aria-label="Appendix B, How shared costs are split"><p class="cf-appendix-section__eyebrow">Appendix B</p><h1 class="cf-appendix-section__heading">How shared costs are split</h1><p class="cf-appendix-section__purpose">This appendix states how the office divided the shared networking cost that Section 3 reports.</p><div class="cf-appendix-section__content"><ol class="cf-ordered-list cf-ordered-list--spaced"><li class="cf-ordered-list__item">Add the monthly cost of the networking project for the quarter.</li><li class="cf-ordered-list__item">Read the gigabytes that each department sent through the project from the flow logs.</li><li class="cf-ordered-list__item">Divide each department's gigabytes by the total, and multiply the share by the cost.</li></ol><dl class="cf-key-value-list cf-key-value-list--bordered"><div class="cf-key-value-list__row"><dt class="cf-key-value-list__key">Shared cost pool</dt><dd class="cf-key-value-list__value">$76,900 for the third quarter of 2026</dd></div><div class="cf-key-value-list__row"><dt class="cf-key-value-list__key">Basis of the split</dt><dd class="cf-key-value-list__value">Gigabytes sent through the networking project</dd></div><div class="cf-key-value-list__row"><dt class="cf-key-value-list__key">Traffic measured</dt><dd class="cf-key-value-list__value">2026-07-01 to 2026-09-30</dd></div></dl></div><p class="cf-appendix-section__source">Source: Flow logs, project shared-network, read 2026-10-02.</p></section>`,
   },
   {
-    name: "Appendix with a glossary",
+    name: 'Appendix with a glossary',
     html: `<section class="cf-appendix-section" aria-label="Appendix D, Glossary"><p class="cf-appendix-section__eyebrow">Appendix D</p><h1 class="cf-appendix-section__heading">Glossary</h1><p class="cf-appendix-section__purpose">This appendix defines the terms in the executive summary.</p><div class="cf-appendix-section__content"><dl class="cf-key-value-list cf-key-value-list--bordered"><div class="cf-key-value-list__row"><dt class="cf-key-value-list__key">Committed use discount</dt><dd class="cf-key-value-list__value">A lower hourly price given in return for a commitment to pay for 1 or 3 years.</dd></div><div class="cf-key-value-list__row"><dt class="cf-key-value-list__key">Fix target</dt><dd class="cf-key-value-list__value">The number of days within which a finding of a given severity must be closed.</dd></div><div class="cf-key-value-list__row"><dt class="cf-key-value-list__key">Project</dt><dd class="cf-key-value-list__value">The unit in which a department workload runs, with its own budget, access, and bill.</dd></div><div class="cf-key-value-list__row"><dt class="cf-key-value-list__key">Shared cost</dt><dd class="cf-key-value-list__value">A cost of the networking or logging project that the office divides among departments.</dd></div></dl></div></section>`,
   },
 ];

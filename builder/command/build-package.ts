@@ -10,6 +10,7 @@ import { compileComponents, compileWrappers } from './compile-library.ts';
 import { libraryPackage, packageName } from './library-package.ts';
 import { previousLibrary, replaceLibrary } from './out-folder.ts';
 import { makeWorkFolder, packageFolder } from './work-folder.ts';
+import type { JsonValue } from '../pipeline/schemas.ts';
 
 /** What the build of Confection itself reads, and no application does. */
 const NOT_DELIVERED = ['dist/docs.json', 'dist/docs.d.ts'];
@@ -37,7 +38,7 @@ export interface BuiltPackage {
   readonly angular: boolean;
 }
 
-function readConfig(file: string): unknown {
+function readConfig(file: string): JsonValue {
   try {
     return JSON.parse(fs.readFileSync(file, 'utf8'));
   } catch (error) {
@@ -52,14 +53,21 @@ export async function buildPackage({ confection, application }: Places, request:
   const name = packageName(request.name ?? path.basename(out));
   const previous = previousLibrary(out);
   const angularCompiler = packageFolder('@angular/compiler-cli', path.join(application, 'package.json'));
-  const packageJson = libraryPackage({ name, confection: JSON.parse(fs.readFileSync(path.join(confection, 'package.json'), 'utf8')), previous, angular: angularCompiler !== undefined });
+  const packageJson = libraryPackage({
+    name,
+    confection: JSON.parse(fs.readFileSync(path.join(confection, 'package.json'), 'utf8')),
+    previous,
+    angular: angularCompiler !== undefined,
+  });
   const work = makeWorkFolder({ confection, packageJson, angularCompiler, isPart: request.isPart ?? (() => true) });
   try {
     await buildLibrary(work, config);
     await compileComponents(confection, work);
     await finishLibrary(work);
     await compileWrappers(confection, work, angularCompiler);
-    for (const file of NOT_DELIVERED) removeInside(work, path.join(work, file));
+    for (const file of NOT_DELIVERED) {
+      removeInside(work, path.join(work, file));
+    }
     replaceLibrary(work, out);
   } finally {
     removeWhole(work);

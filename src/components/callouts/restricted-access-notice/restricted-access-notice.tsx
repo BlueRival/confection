@@ -26,8 +26,12 @@ const VARIANTS = ['page', 'section', 'export', 'document', 'marker'];
 @Component({
   tag: 'cf-restricted-access-notice',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/link/link.css',
-    '../../text-styles/eyebrow-label/eyebrow-label.css', 'restricted-access-notice.css', 'restricted-access-notice.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/link/link.css',
+    '../../text-styles/eyebrow-label/eyebrow-label.css',
+    'restricted-access-notice.css',
+    'restricted-access-notice.host.css',
   ],
   shadow: true,
 })
@@ -62,20 +66,31 @@ export class CfRestrictedAccessNotice {
   private renderDocument() {
     return (
       <p part="base" class="cf-restricted-access-notice cf-restricted-access-notice--document">
-        <span class="cf-restricted-access-notice__document-label">{this.label}</span>{this.statement}</p>
+        <span class="cf-restricted-access-notice__document-label">{this.label}</span>
+        {this.statement}
+      </p>
     );
   }
 
   private renderMarker() {
     return (
-      <span part="marker" class="cf-restricted-access-notice__marker"><Icon name="lock" class="cf-restricted-access-notice__marker-icon" />{textOf(this.host, 'restricted')}</span>
+      <span part="marker" class="cf-restricted-access-notice__marker">
+        <Icon name="lock" class="cf-restricted-access-notice__marker-icon" />
+        {textOf(this.host, 'restricted')}
+      </span>
     );
   }
 
   private renderSource() {
     return (
       <p part="source" class="cf-restricted-access-notice__source">
-        {this.sourceHref ? <a class="cf-link" href={this.sourceHref}>{this.sourceText}</a> : this.sourceText}
+        {this.sourceHref ? (
+          <a class="cf-link" href={this.sourceHref}>
+            {this.sourceText}
+          </a>
+        ) : (
+          this.sourceText
+        )}
       </p>
     );
   }
@@ -83,7 +98,17 @@ export class CfRestrictedAccessNotice {
   private renderContact() {
     return (
       <p part="contact" class="cf-restricted-access-notice__contact">
-        {this.request ? <Fragment>{textAround(this.host, 'toAskForAccess', { link: <a class="cf-link" href="#access">{textOf(this.host, 'readWhoCanGetAccess')}</a> })}{' '}</Fragment> : null}
+        {this.request ? (
+          <Fragment>
+            {textAround(this.host, 'toAskForAccess', {
+              link: (
+                <a class="cf-link" href="#access">
+                  {textOf(this.host, 'readWhoCanGetAccess')}
+                </a>
+              ),
+            })}{' '}
+          </Fragment>
+        ) : null}
         {this.contact ? textOf(this.host, 'questionsTo', { contact: this.contact }) : null}
       </p>
     );
@@ -94,11 +119,19 @@ export class CfRestrictedAccessNotice {
       <section part="base" class={`cf-restricted-access-notice cf-restricted-access-notice--${variant}`} aria-labelledby="label">
         <Icon name="lock" class="cf-restricted-access-notice__icon" />
         <div part="content" class="cf-restricted-access-notice__content">
-          <p part="label" class="cf-eyebrow-label cf-restricted-access-notice__label" id="label">{this.label}</p>
-          <p part="statement" class="cf-restricted-access-notice__statement">{this.statement}</p>
+          <p part="label" class="cf-eyebrow-label cf-restricted-access-notice__label" id="label">
+            {this.label}
+          </p>
+          <p part="statement" class="cf-restricted-access-notice__statement">
+            {this.statement}
+          </p>
           {this.sourceText ? this.renderSource() : null}
           {this.request || this.contact ? this.renderContact() : null}
-          {this.slots.has() ? <div part="extra" class="cf-restricted-access-notice__acknowledge"><slot></slot></div> : null}
+          {this.slots.has() ? (
+            <div part="extra" class="cf-restricted-access-notice__acknowledge">
+              <slot></slot>
+            </div>
+          ) : null}
         </div>
       </section>
     );
@@ -106,8 +139,12 @@ export class CfRestrictedAccessNotice {
 
   render() {
     const variant = VARIANTS.includes(this.variant) ? this.variant : 'page';
-    if (variant === 'document') return this.renderDocument();
-    if (variant === 'marker') return this.renderMarker();
+    if (variant === 'document') {
+      return this.renderDocument();
+    }
+    if (variant === 'marker') {
+      return this.renderMarker();
+    }
     return this.renderNotice(variant === 'export' ? 'section' : variant);
   }
 }

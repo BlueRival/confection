@@ -7,12 +7,26 @@ import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import { allInside, click, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
 import './menubar.tsx';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './menubar.samples.ts';
 
 const MENUS = [
-  { label: 'File', items: [{ label: 'New', value: 'new' }, { label: 'Export as', items: [{ label: 'PDF', value: 'pdf' }, { label: 'Word' }] }, { label: 'Delete', disabled: true }] },
+  {
+    label: 'File',
+    items: [
+      { label: 'New', value: 'new' },
+      { label: 'Export as', items: [{ label: 'PDF', value: 'pdf' }, { label: 'Word' }] },
+      { label: 'Delete', disabled: true },
+    ],
+  },
   { label: 'Edit', items: [{ label: 'Undo' }, { label: 'Find' }] },
-  { label: 'Help', items: [{ label: 'Guide', href: '#guide' }, { label: 'Share', disabled: true, items: [{ label: 'Mail' }] }] },
+  {
+    label: 'Help',
+    items: [
+      { label: 'Guide', href: '#guide' },
+      { label: 'Share', disabled: true, items: [{ label: 'Mail' }] },
+    ],
+  },
 ];
 
 // A bar, and what a person sees and does: the entry that has the focus, the names of the open menus, and a key pressed where the focus is.
@@ -20,22 +34,42 @@ async function bar() {
   const host = await mountElement('cf-menubar', { menus: MENUS, label: 'Document' }, '');
   const active = (): HTMLElement => {
     const found = host.shadowRoot?.activeElement;
-    if (!(found instanceof HTMLElement)) throw new Error('Nothing in the bar has the focus');
+    if (!(found instanceof HTMLElement)) {
+      throw new Error('Nothing in the bar has the focus');
+    }
     return found;
   };
-  const focused = (): string | undefined => active().textContent?.trim().replace(/(Export as).*/, '$1');
+  const focused = (): string | undefined =>
+    active()
+      .textContent?.trim()
+      .replace(/(Export as).*/, '$1');
   const opened = (): string[] => textsOf(host, '[aria-expanded="true"]');
-  const keys = async (...list: string[]): Promise<void> => { for (const key of list) await press(active(), key); };
+  const keys = async (...list: string[]): Promise<void> => {
+    for (const key of list) {
+      await press(active(), key);
+    }
+  };
   const name = (label: string): HTMLElement => {
     const found = allInside(host, '[role="menuitem"]').find((one) => one.textContent?.trim() === label);
-    if (!found) throw new Error(`The bar has no ${label}`);
+    if (!found) {
+      throw new Error(`The bar has no ${label}`);
+    }
     return found;
   };
   name('File').focus();
   return { host, focused, opened, keys, name };
 }
 
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+const over = (target: HTMLElement) => point(target, 'pointerenter', { pointerType: 'mouse' });
+
+const rest = async (): Promise<void> => {
+  vi.advanceTimersByTime(200);
+  await rendered();
+};
 
 describe('menubar', () => {
   it('renders cf-menubar with its defaults', async () => {
@@ -123,8 +157,19 @@ describe('menubar', () => {
   });
 
   it('checks an item of a menu and a radio of a submenu', async () => {
-    const zoom = [{ label: 'Full size', value: 'full', type: 'radio', checked: true }, { label: 'Half size', value: 'half', type: 'radio' }];
-    const menus = [{ label: 'View', items: [{ label: 'Ruler', value: 'ruler', type: 'checkbox' }, { label: 'Zoom', items: zoom }] }];
+    const zoom = [
+      { label: 'Full size', value: 'full', type: 'radio', checked: true },
+      { label: 'Half size', value: 'half', type: 'radio' },
+    ];
+    const menus = [
+      {
+        label: 'View',
+        items: [
+          { label: 'Ruler', value: 'ruler', type: 'checkbox' },
+          { label: 'Zoom', items: zoom },
+        ],
+      },
+    ];
     const host = await mountElement('cf-menubar', { menus }, '');
     const chosen = heard(host, 'cf-select');
     const checked = (): string[] => textsOf(host, '[aria-checked="true"]');
@@ -133,7 +178,10 @@ describe('menubar', () => {
     expect([checked(), textsOf(host, '[aria-expanded="true"]')]).toEqual([['Ruler', 'Full size'], ['View']]);
     await click(inside(host, '#item-0-1-1'));
     expect([checked(), textsOf(host, '[aria-expanded="true"]')]).toEqual([['Ruler', 'Half size'], []]);
-    expect(chosen).toEqual([{ value: 'ruler', checked: true }, { value: 'half', checked: true }]);
+    expect(chosen).toEqual([
+      { value: 'ruler', checked: true },
+      { value: 'half', checked: true },
+    ]);
   });
 
   it('opens and closes a menu by a click, and then follows a mouse along the bar but not a finger', async () => {
@@ -154,8 +202,6 @@ describe('menubar', () => {
     const { host, opened, focused, name, keys } = await bar();
     await click(name('File'));
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    const rest = async (): Promise<void> => { vi.advanceTimersByTime(200); await rendered(); };
-    const over = (target: HTMLElement) => point(target, 'pointerenter', { pointerType: 'mouse' });
     const item = inside(host, '#item-0-1');
     const plain = name('New').parentElement ?? name('New');
     await over(item);
@@ -170,6 +216,37 @@ describe('menubar', () => {
     await over(plain);
     await rest();
     expect([opened(), focused()]).toEqual([['File'], 'Export as']);
+  });
+
+  it('ignores a key that no entry of the bar has the focus for', async () => {
+    const host = await mountElement('cf-menubar', { menus: MENUS, label: 'Document' }, '');
+    const event = await press(inside(host, '[role="menubar"]'), 'ArrowDown');
+    expect([event.defaultPrevented, textsOf(host, '[aria-expanded="true"]')]).toEqual([false, []]);
+  });
+
+  it('keeps the focus where it is when no entry starts with the letter typed', async () => {
+    const { focused, keys } = await bar();
+    await keys('z');
+    expect(focused()).toBe('File');
+  });
+
+  it('does not open a submenu when a finger touches an item', async () => {
+    const { host, opened, name } = await bar();
+    await click(name('File'));
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await point(inside(host, '#item-0-1'), 'pointerenter', { pointerType: 'touch' });
+    await rest();
+    expect(opened()).toEqual(['File']);
+  });
+
+  it('changes nothing when a mouse rests on an item that has no submenu and none is open', async () => {
+    const { host, opened, focused, name } = await bar();
+    await click(name('File'));
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await over(present(name('New').parentElement));
+    await rest();
+    expect([opened(), focused()]).toEqual([['File'], 'New']);
+    expect(inside(host, '#submenu-0-1').classList.contains('cf-menubar__menu--open')).toBe(false);
   });
 
   it('closes when the focus or a pointer goes elsewhere, and by Tab', async () => {
@@ -193,8 +270,11 @@ describe('menubar', () => {
     ['after its item, to the left, in a page written right to left', [], 1280, [1000, 100, 200, 40], 'rtl'],
     ['before its item when the window ends on the left, in a page written right to left', ['before'], 1280, [100, 100, 200, 40], 'rtl'],
   ];
-  it.for(sides)('opens a submenu %s', async ([_, classes, width, item, direction = '']) => {
-    const { restore } = placeBoxes({ '#item-0-1': item, '#submenu-0-1': [0, 0, 200, 120], '#menu-0': [0, 0, 200, 120], '#name-0': [100, 60, 60, 40] }, width);
+  it.for(sides)('opens a submenu %s', async ([, classes, width, item, direction = '']) => {
+    const { restore } = placeBoxes(
+      { '#item-0-1': item, '#submenu-0-1': [0, 0, 200, 120], '#menu-0': [0, 0, 200, 120], '#name-0': [100, 60, 60, 40] },
+      width,
+    );
     document.documentElement.style.direction = direction;
     try {
       const { host, keys } = await bar();
@@ -211,14 +291,19 @@ describe('menubar', () => {
   // A submenu inside its menu is narrower than one at the side. Placed again by that size, it would go back and forth.
   it('keeps a submenu inside the menu when its size changes there', async () => {
     const resize = mockResizes();
-    const { places, restore } = placeBoxes({ '#item-0-1': [100, 100, 200, 40], '#submenu-0-1': [0, 0, 200, 120], '#menu-0': [0, 0, 200, 120], '#name-0': [100, 60, 60, 40] }, 400);
+    const { places, restore } = placeBoxes(
+      { '#item-0-1': [100, 100, 200, 40], '#submenu-0-1': [0, 0, 200, 120], '#menu-0': [0, 0, 200, 120], '#name-0': [100, 60, 60, 40] },
+      400,
+    );
     try {
       const { host, keys } = await bar();
       await keys('ArrowDown', 'ArrowDown', 'ArrowRight');
       places['#submenu-0-1'] = [0, 0, 80, 120];
       await resize(80);
       expect(inside(host, '#submenu-0-1').classList.contains('cf-dropdown-menu__submenu--inside')).toBe(true);
-    } finally { restore(); }
+    } finally {
+      restore();
+    }
   });
 
   it('opens a menu above its name and from its end edge when there is no room', async () => {
@@ -228,7 +313,9 @@ describe('menubar', () => {
       await keys('ArrowDown');
       await rendered();
       expect([...inside(host, '#menu-0').classList]).toEqual(expect.arrayContaining(['cf-menubar__menu--above', 'cf-menubar__menu--end']));
-    } finally { restore(); }
+    } finally {
+      restore();
+    }
   });
 
   it('opens a submenu by a click on its item, with the focus on the first entry', async () => {

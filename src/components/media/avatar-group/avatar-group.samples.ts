@@ -9,7 +9,17 @@ const PRIYA = { name: 'Priya Nair', src: portrait('#dfe9d4', '#5f7f52') };
 const LENA = { name: 'Lena Fischer' };
 
 export const samples: readonly Sample[] = [
-  { name: 'More people than fit', tag: 'cf-avatar-group', settings: { label: 'Members of the project', people: [MARIA, JAMES, AIKO, OMAR, PRIYA, LENA] }, html: '' },
+  {
+    name: 'More people than fit',
+    tag: 'cf-avatar-group',
+    settings: { label: 'Members of the project', people: [MARIA, JAMES, AIKO, OMAR, PRIYA, LENA] },
+    html: '',
+  },
   { name: 'Everyone shown, small', tag: 'cf-avatar-group', settings: { label: 'Reviewers', size: 'sm', people: [OMAR, PRIYA, JAMES] }, html: '' },
-  { name: 'Large, two shown', tag: 'cf-avatar-group', settings: { label: 'Owners of the account', size: 'lg', max: 2, people: [AIKO, LENA, MARIA, OMAR] }, html: '' },
+  {
+    name: 'Large, two shown',
+    tag: 'cf-avatar-group',
+    settings: { label: 'Owners of the account', size: 'lg', max: 2, people: [AIKO, LENA, MARIA, OMAR] },
+    html: '',
+  },
 ];

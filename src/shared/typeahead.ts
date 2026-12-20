@@ -25,7 +25,6 @@ export function typeahead({ labels, current, key, typed }: TypeaheadState): Type
   const letters = typed + key.toLowerCase();
   const search = letters.length > 1 && [...letters].every((c) => c === letters.charAt(0)) ? letters.charAt(0) : letters;
   const from = Math.max(0, search.length > 1 ? current : current + 1);
-  const index = [...labels.keys()].map((n) => (from + n) % labels.length)
-    .find((n) => (labels[n] ?? '').trim().toLowerCase().startsWith(search));
+  const index = [...labels.keys()].map((n) => (from + n) % labels.length).find((n) => (labels[n] ?? '').trim().toLowerCase().startsWith(search));
   return { typed: letters, index: index ?? -1 };
 }

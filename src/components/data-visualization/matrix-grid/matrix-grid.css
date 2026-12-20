@@ -24,10 +24,18 @@
     pointer-events: none;
   }
 
-  .cf-matrix-grid__shape--good { fill: var(--cf-color-dataviz-status-good); }
-  .cf-matrix-grid__shape--caution { fill: var(--cf-color-dataviz-status-caution); }
-  .cf-matrix-grid__shape--bad { fill: var(--cf-color-dataviz-status-bad); }
-  .cf-matrix-grid__shape--neutral { fill: var(--cf-color-dataviz-status-neutral); }
+  .cf-matrix-grid__shape--good {
+    fill: var(--cf-color-dataviz-status-good);
+  }
+  .cf-matrix-grid__shape--caution {
+    fill: var(--cf-color-dataviz-status-caution);
+  }
+  .cf-matrix-grid__shape--bad {
+    fill: var(--cf-color-dataviz-status-bad);
+  }
+  .cf-matrix-grid__shape--neutral {
+    fill: var(--cf-color-dataviz-status-neutral);
+  }
 
   .cf-matrix-grid__mark {
     fill: none;
@@ -37,16 +45,26 @@
     pointer-events: none;
   }
 
-  .cf-matrix-grid__mark--good { stroke: var(--cf-color-status-success-on-solid); }
-  .cf-matrix-grid__mark--caution { stroke: var(--cf-color-status-warning-on-solid); }
-  .cf-matrix-grid__mark--bad { stroke: var(--cf-color-status-error-on-solid); }
-  .cf-matrix-grid__mark--neutral { stroke: var(--cf-color-dataviz-status-neutral); }
+  .cf-matrix-grid__mark--good {
+    stroke: var(--cf-color-status-success-on-solid);
+  }
+  .cf-matrix-grid__mark--caution {
+    stroke: var(--cf-color-status-warning-on-solid);
+  }
+  .cf-matrix-grid__mark--bad {
+    stroke: var(--cf-color-status-error-on-solid);
+  }
+  .cf-matrix-grid__mark--neutral {
+    stroke: var(--cf-color-dataviz-status-neutral);
+  }
 
   .cf-matrix-grid__dot {
     stroke: none;
   }
 
-  .cf-matrix-grid__dot--caution { fill: var(--cf-color-status-warning-on-solid); }
+  .cf-matrix-grid__dot--caution {
+    fill: var(--cf-color-status-warning-on-solid);
+  }
 
   .cf-matrix-grid__text {
     fill: var(--cf-color-text-primary);

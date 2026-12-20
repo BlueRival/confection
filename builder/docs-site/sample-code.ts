@@ -25,22 +25,30 @@ export const isComponent = (token: Token): token is ComponentTag => 'settings' i
 const OF_ANY_ELEMENT = /^(id|class|style|slot|role|tabindex|hidden|skeleton|(aria|data)-.+)$/;
 
 function valueOf(text: string | null, type: string): SampleValue {
-  if (type === 'boolean') return text !== 'false';
+  if (type === 'boolean') {
+    return text !== 'false';
+  }
   return /^number\b(?! \| string)/.test(type) ? Number(text) : (text ?? '');
 }
 
 function settingsOf(values: Readonly<Record<string, SampleValue>>, component: Component): Setting[] {
   return Object.entries(values).map(([name, value]) => {
     const property = component.properties.find((one) => one.name === name);
-    if (property === undefined) throw new Error(`${component.tag} has no setting ${name}`);
+    if (property === undefined) {
+      throw new Error(`${component.tag} has no setting ${name}`);
+    }
     return { property, value };
   });
 }
 
 function settingOf({ name, value }: Attribute, component: Component): Setting | null {
   const property = component.properties.find((one) => one.attribute === name);
-  if (property !== undefined) return { property, value: valueOf(value, property.type) };
-  if (OF_ANY_ELEMENT.test(name)) return null;
+  if (property !== undefined) {
+    return { property, value: valueOf(value, property.type) };
+  }
+  if (OF_ANY_ELEMENT.test(name)) {
+    return null;
+  }
   throw new Error(`${component.tag} has no attribute ${name}`);
 }
 
@@ -60,9 +68,13 @@ export function readSample(sample: Sample, components: Components): SampleToken[
     const component = token.kind === 'open' ? components.get(token.tag) : undefined;
     return token.kind === 'open' && component !== undefined ? componentTag(token, component, sample.inner) : token;
   });
-  if (sample.tag === undefined) return inside;
+  if (sample.tag === undefined) {
+    return inside;
+  }
   const component = components.get(sample.tag);
-  if (component === undefined) throw new Error(`the library has no component ${sample.tag}`);
+  if (component === undefined) {
+    throw new Error(`the library has no component ${sample.tag}`);
+  }
   const tag: ComponentTag = { kind: 'open', tag: sample.tag, attributes: [], alone: false, settings: settingsOf(sample.settings ?? {}, component) };
   return [tag, ...inside, { kind: 'close', tag: sample.tag }];
 }

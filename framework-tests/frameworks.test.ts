@@ -39,7 +39,9 @@ let sheet: Sheet;
 const reports = new Map<Target, PageReport>();
 const reportOf = (target: Target): PageReport => {
   const report = reports.get(target);
-  if (report === undefined) throw new Error(`The ${target} page was not loaded`);
+  if (report === undefined) {
+    throw new Error(`The ${target} page was not loaded`);
+  }
   return report;
 };
 
@@ -48,7 +50,10 @@ beforeAll(async () => {
   sheet = readSheet(DIST, await readSamples(source));
   const roots = { root: ROOT, angularPackages: ANGULAR_PACKAGES };
   const narrow = path.join(PAGES, 'widths');
-  await Promise.all([...TARGETS.map((target) => writePage(target, sheet, path.join(PAGES, target), roots)), writeNarrowPage(samplesWithFaults(sheet.samples), narrow, roots)]);
+  await Promise.all([
+    ...TARGETS.map((target) => writePage(target, sheet, path.join(PAGES, target), roots)),
+    writeNarrowPage(samplesWithFaults(sheet.samples), narrow, roots),
+  ]);
   const show = readShow(process.env);
   const browser = await launch(inject('engine'), { headless: !show.watched, slowMo: show.pause });
   try {
@@ -56,11 +61,17 @@ beforeAll(async () => {
     const load = (target: Target, scheme: 'light' | 'dark' = 'light'): Promise<PageReport> =>
       loadPage(browser, { page: path.join(PAGES, target), dist: DIST, samples, watched: show.watched, alone: target === ALONE, scheme });
     if (show.watched) {
-      for (const target of TARGETS) reports.set(target, await load(target));
+      for (const target of TARGETS) {
+        reports.set(target, await load(target));
+      }
       dark = await load(ALONE, 'dark');
       widths = await loadNarrowPage(browser, { page: narrow, dist: DIST });
     } else {
-      const [light, darkPage, narrowPage] = await Promise.all([Promise.all(TARGETS.map((target) => load(target))), load(ALONE, 'dark'), loadNarrowPage(browser, { page: narrow, dist: DIST })]);
+      const [light, darkPage, narrowPage] = await Promise.all([
+        Promise.all(TARGETS.map((target) => load(target))),
+        load(ALONE, 'dark'),
+        loadNarrowPage(browser, { page: narrow, dist: DIST }),
+      ]);
       light.forEach((report, index) => reports.set(given(TARGETS[index]), report));
       dark = darkPage;
       widths = narrowPage;
@@ -72,7 +83,9 @@ beforeAll(async () => {
 });
 
 const given = (target: Target | undefined): Target => {
-  if (target === undefined) throw new Error('A report has no page');
+  if (target === undefined) {
+    throw new Error('A report has no page');
+  }
   return target;
 };
 
@@ -82,7 +95,12 @@ describe.each(TARGETS)('the contact sheet loaded with %s', (target) => {
   });
 
   it('holds every token, every component, every class, and every sample of the sheet', () => {
-    expect(reportOf(target).counts).toEqual({ token: sheet.tokens.length, component: sheet.components.length, class: sheet.classes.length, sample: sheet.samples.length });
+    expect(reportOf(target).counts).toEqual({
+      token: sheet.tokens.length,
+      component: sheet.components.length,
+      class: sheet.classes.length,
+      sample: sheet.samples.length,
+    });
   });
 
   it('gives every token a value', () => {

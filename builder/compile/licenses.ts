@@ -24,14 +24,21 @@ const HEADER = 'This library contains code of the software below. The license of
 // The folder of a package under `packages`, or where the package that it is installed for finds it.
 function folderOf(packages: string, name: string): string {
   const user = INSTALLED_FOR.get(name);
-  if (user === undefined) return path.join(packages, name);
+  if (user === undefined) {
+    return path.join(packages, name);
+  }
   const file = findPackageJSON(name, pathToFileURL(path.join(packages, user, 'package.json')));
-  if (file === undefined) throw new Error(`${user} does not find its package ${name}`);
+  if (file === undefined) {
+    throw new Error(`${user} does not find its package ${name}`);
+  }
   return path.dirname(file);
 }
 
 /** The text with the license of every package. `packages` is the node_modules folder with the packages. */
 export function licensesText(packages: string): string {
-  const parts = [...PACKAGES].flatMap(([name, files]) => [`\n${'='.repeat(80)}\n${name}\n${'='.repeat(80)}\n`, ...files.map((file) => fs.readFileSync(path.join(folderOf(packages, name), file), 'utf8').trimEnd() + '\n')]);
+  const parts = [...PACKAGES].flatMap(([name, files]) => [
+    `\n${'='.repeat(80)}\n${name}\n${'='.repeat(80)}\n`,
+    ...files.map((file) => fs.readFileSync(path.join(folderOf(packages, name), file), 'utf8').trimEnd() + '\n'),
+  ]);
   return [HEADER, ...parts].join('\n');
 }

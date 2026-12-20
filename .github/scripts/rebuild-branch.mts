@@ -6,13 +6,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { removeWhole } from '../../builder/pipeline/remove-tree.ts';
-import {
-  committer,
-  git,
-  gitSucceeds,
-  type Bot,
-  type GitEnvironment,
-} from './git.mts';
+import { committer, git, gitSucceeds, type Bot, type GitEnvironment } from './git.mts';
 
 /** What rebuildBranch works on: a branch of a repository, and the commit to put it on. */
 export interface Rebuild {
@@ -54,11 +48,7 @@ function list(text: string): readonly string[] {
 }
 
 // Applies each commit in the working tree, keeping its author, date and message.
-function pick(
-  tree: string,
-  commits: readonly string[],
-  environment: GitEnvironment,
-): Picked {
+function pick(tree: string, commits: readonly string[], environment: GitEnvironment): Picked {
   let made = 0;
   for (const commit of commits) {
     if (!gitSucceeds(tree, ['cherry-pick', '-n', commit])) {
@@ -66,19 +56,7 @@ function pick(
     }
     // A change the new base already has leaves nothing staged.
     if (!gitSucceeds(tree, ['diff', '--cached', '--quiet'])) {
-      git(
-        tree,
-        [
-          '-c',
-          'commit.gpgsign=false',
-          'commit',
-          '-q',
-          '--no-verify',
-          '-C',
-          commit,
-        ],
-        environment,
-      );
+      git(tree, ['-c', 'commit.gpgsign=false', 'commit', '-q', '--no-verify', '-C', commit], environment);
       made += 1;
     }
   }
@@ -86,14 +64,7 @@ function pick(
 }
 
 // Applies the commits in a throwaway working tree on the base, then moves the branch there.
-function rebuildInTree({
-  repo,
-  branch,
-  bot,
-  old,
-  base,
-  picks,
-}: Plan): RebuildResult {
+function rebuildInTree({ repo, branch, bot, old, base, picks }: Plan): RebuildResult {
   const tree = mkdtempSync(join(tmpdir(), 'release-tree-'));
   try {
     git(repo, ['worktree', 'add', '-q', '--detach', tree, base]);
@@ -116,25 +87,13 @@ function rebuildInTree({
 }
 
 /** Rebuilds the branch on `onto`, without its version commits. */
-export function rebuildBranch({
-  repo,
-  branch,
-  onto,
-  bot,
-}: Rebuild): RebuildResult {
-  const old = git(repo, [
-    'rev-parse',
-    '--verify',
-    `refs/heads/${branch}^{commit}`,
-  ]);
+export function rebuildBranch({ repo, branch, onto, bot }: Rebuild): RebuildResult {
+  const old = git(repo, ['rev-parse', '--verify', `refs/heads/${branch}^{commit}`]);
   const base = git(repo, ['rev-parse', '--verify', `${onto}^{commit}`]);
   const range = `${base}..${old}`;
   const commits = list(git(repo, ['rev-list', '--reverse', range]));
-  const picks = commits.filter(commit => !isVersionCommit(repo, commit));
-  if (
-    picks.length === commits.length &&
-    git(repo, ['merge-base', base, old]) === base
-  ) {
+  const picks = commits.filter((commit) => !isVersionCommit(repo, commit));
+  if (picks.length === commits.length && git(repo, ['merge-base', base, old]) === base) {
     return { status: 'up to date' };
   }
   if (git(repo, ['rev-list', '--merges', range]) !== '') {

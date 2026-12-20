@@ -1,11 +1,7 @@
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import {
-  git,
-  type Bot,
-  type GitEnvironment,
-} from '../.github/scripts/git.mts';
+import { git, type Bot, type GitEnvironment } from '../.github/scripts/git.mts';
 import { removeWhole } from '../builder/pipeline/remove-tree.ts';
 
 const AUTHOR: GitEnvironment = {

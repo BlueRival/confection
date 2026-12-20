@@ -93,7 +93,9 @@ export class CfToast {
   }
 
   componentDidRender(): void {
-    if (!this.leaving || !this.leavingDrawn) return;
+    if (!this.leaving || !this.leavingDrawn) {
+      return;
+    }
     const done = this.leavingDrawn;
     this.leavingDrawn = null;
     done();
@@ -113,26 +115,43 @@ export class CfToast {
 
   private arm(): void {
     clearTimeout(this.timer);
-    if (!this.autoDismiss || this.hovered || this.focused || this.leaving) return;
+    if (!this.autoDismiss || this.hovered || this.focused || this.leaving) {
+      return;
+    }
     this.startedAt = Date.now();
-    this.timer = window.setTimeout(() => { void this.leave('timeout'); }, this.remaining);
+    this.timer = window.setTimeout(() => {
+      void this.leave('timeout');
+    }, this.remaining);
   }
 
   private pause(): void {
-    if (!this.timer) return;
+    if (!this.timer) {
+      return;
+    }
     clearTimeout(this.timer);
     this.timer = 0;
     this.remaining = Math.max(0, this.remaining - (Date.now() - this.startedAt));
   }
 
-  private readonly handleEnter = (): void => { this.hovered = true; this.pause(); };
-  private readonly handleLeave = (): void => { this.hovered = false; this.arm(); };
-  private readonly handleFocusIn = (): void => { this.focused = true; this.pause(); };
+  private readonly handleEnter = (): void => {
+    this.hovered = true;
+    this.pause();
+  };
+  private readonly handleLeave = (): void => {
+    this.hovered = false;
+    this.arm();
+  };
+  private readonly handleFocusIn = (): void => {
+    this.focused = true;
+    this.pause();
+  };
   private readonly handleFocusOut = (): void => {
     // The focused element has not changed yet when focusout fires, so check on the next turn.
     setTimeout(() => {
       this.focused = this.host.matches(':focus-within');
-      if (!this.focused) this.arm();
+      if (!this.focused) {
+        this.arm();
+      }
     });
   };
 
@@ -143,13 +162,19 @@ export class CfToast {
   }
 
   private async leave(reason: string): Promise<void> {
-    if (this.leaving) return;
-    const drawn = new Promise<void>((resolve) => { this.leavingDrawn = resolve; });
+    if (this.leaving) {
+      return;
+    }
+    const drawn = new Promise<void>((resolve) => {
+      this.leavingDrawn = resolve;
+    });
     this.leaving = true;
     clearTimeout(this.timer);
     this.cfClose.emit({ reason });
     await drawn;
-    await Promise.allSettled((this.host.shadowRoot?.querySelector('[part="container"]')?.getAnimations({ subtree: true }) ?? []).map((a) => a.finished));
+    await Promise.allSettled(
+      (this.host.shadowRoot?.querySelector('[part="container"]')?.getAnimations({ subtree: true }) ?? []).map((a) => a.finished),
+    );
     this.host.remove();
   }
 
@@ -168,8 +193,15 @@ export class CfToast {
       <div part="container" class={{ 'cf-toast': true, [`cf-toast--${variant}`]: variant !== 'info', 'cf-toast--leaving': this.leaving }}>
         <Icon name={ICONS[variant] ?? 'info'} class="cf-toast__icon" />
         <div class="cf-toast__body">
-          <p part="message" class="cf-toast__message"><span class="cf-visually-hidden-text">{`${textOf(this.host, LABELS[variant] ?? 'information')}: `}</span><slot></slot></p>
-          {this.actionLabel ? <button part="action" class="cf-toast__action" type="button" onClick={this.handleAction}>{this.actionLabel}</button> : null}
+          <p part="message" class="cf-toast__message">
+            <span class="cf-visually-hidden-text">{`${textOf(this.host, LABELS[variant] ?? 'information')}: `}</span>
+            <slot></slot>
+          </p>
+          {this.actionLabel ? (
+            <button part="action" class="cf-toast__action" type="button" onClick={this.handleAction}>
+              {this.actionLabel}
+            </button>
+          ) : null}
         </div>
         <button part="close" class="cf-toast__close" type="button" aria-label={textOf(this.host, 'close')} onClick={this.handleClose}>
           <Icon name="close" class="cf-toast__close-icon" />

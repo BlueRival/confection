@@ -26,8 +26,11 @@ function readErrors(output: string): { readonly misuse: readonly number[]; reado
   const elsewhere: string[] = [];
   for (const line of output.split('\n').filter((one) => / error TS\d+:/u.test(one))) {
     const at = ERROR.exec(line)?.groups;
-    if (at?.['file']?.endsWith(MISUSE) === true) misuse.add(Number(at['line']));
-    else elsewhere.push(line);
+    if (at?.['file']?.endsWith(MISUSE) === true) {
+      misuse.add(Number(at['line']));
+    } else {
+      elsewhere.push(line);
+    }
   }
   return { misuse: [...misuse].toSorted((a, b) => a - b), elsewhere };
 }
@@ -37,8 +40,15 @@ let application = '';
 beforeAll(() => {
   application = fs.mkdtempSync(path.join(os.tmpdir(), 'types-'));
   const compilerOptions = {
-    noEmit: true, strict: true, skipLibCheck: false, target: 'es2022', lib: ['es2023', 'dom', 'dom.iterable'], module: 'esnext', moduleResolution: 'bundler',
-    types: ['node'], typeRoots: [path.join(ROOT, 'node_modules', '@types')],
+    noEmit: true,
+    strict: true,
+    skipLibCheck: false,
+    target: 'es2022',
+    lib: ['es2023', 'dom', 'dom.iterable'],
+    module: 'esnext',
+    moduleResolution: 'bundler',
+    types: ['node'],
+    typeRoots: [path.join(ROOT, 'node_modules', '@types')],
     paths: { '@angular/*': [path.join(ANGULAR, '@angular', '*')], rxjs: [path.join(ANGULAR, 'rxjs')] },
   };
   fs.writeFileSync(path.join(application, 'tsconfig.json'), JSON.stringify({ compilerOptions, files: ['application.ts', MISUSE] }));

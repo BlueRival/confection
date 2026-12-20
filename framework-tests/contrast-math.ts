@@ -28,14 +28,19 @@ export function contrastMath() {
     let [low, high] = [0, 1];
     for (let step = 0; step < 60; step += 1) {
       const [left, right] = [low + (high - low) / 3, high - (high - low) / 3];
-      if (luminance(between(from, to, left)) < luminance(between(from, to, right))) high = right;
-      else low = left;
+      if (luminance(between(from, to, left)) < luminance(between(from, to, right))) {
+        high = right;
+      } else {
+        low = left;
+      }
     }
     return Math.min(luminance(between(from, to, low)), luminance(from), luminance(to));
   };
   // The ratio against the color of the part nearest the text in luminance. Null when a text that lets its backdrop show through lies on a gradient.
   const worstOn = (ink: Color, part: Segment): number | null => {
-    if (ink[3] < 1) return isPlain(part) ? ratio(luminance(over(ink, part[0])), luminance(part[0])) : null;
+    if (ink[3] < 1) {
+      return isPlain(part) ? ratio(luminance(over(ink, part[0])), luminance(part[0])) : null;
+    }
     const text = luminance(ink);
     return ratio(text, Math.min(Math.max(text, darkest(part)), Math.max(luminance(part[0]), luminance(part[1]))));
   };
@@ -47,21 +52,28 @@ export function contrastMath() {
   /** Every way a layer can lie over the opaque backdrop below it. Null for a gradient over a gradient, whose colors are not on one path. */
   const compose = (top: readonly Segment[], below: readonly Segment[]): Segment[] | null => {
     const pairs = top.flatMap((upper) => below.map((lower): [Segment, Segment] => [upper, lower]));
-    if (pairs.some(([upper, lower]) => !isPlain(upper) && !isPlain(lower))) return null;
+    if (pairs.some(([upper, lower]) => !isPlain(upper) && !isPlain(lower))) {
+      return null;
+    }
     return pairs.map(([upper, lower]): Segment => [over(upper[0], lower[0]), over(upper[1], lower[1])]);
   };
   /** The parts of a gradient: one for each two neighboring stops, or one plain part for a single color. */
-  const segmentsOf = (stops: readonly Color[]): Segment[] => stops.flatMap((stop, index): Segment[] => {
-    const next = stops[index + 1];
-    if (next !== undefined) return [[stop, next]];
-    return stops.length === 1 ? [[stop, stop]] : [];
-  });
+  const segmentsOf = (stops: readonly Color[]): Segment[] =>
+    stops.flatMap((stop, index): Segment[] => {
+      const next = stops[index + 1];
+      if (next !== undefined) {
+        return [[stop, next]];
+      }
+      return stops.length === 1 ? [[stop, stop]] : [];
+    });
   /** The stop colors of a computed background image, in order. Null for anything but one gradient of sRGB colors blended in sRGB. */
   const stopsOf = (image: string): string[] | null => {
     const calls = [...image.matchAll(/([a-z-]+)\(/g)].map((call) => call[1] ?? '');
     const gradients = calls.filter((call) => /^(repeating-)?(linear|radial|conic)-gradient$/.test(call));
     const others = calls.filter((call) => !gradients.includes(call) && call !== 'rgb' && call !== 'rgba');
-    if (gradients.length !== 1 || others.length > 0 || /[\s(,]in\s/.test(image)) return null;
+    if (gradients.length !== 1 || others.length > 0 || /[\s(,]in\s/.test(image)) {
+      return null;
+    }
     return [...image.matchAll(/rgba?\([^)]*\)/g)].map((stop) => stop[0]);
   };
   return { over, luminance, worstRatio, compose, segmentsOf, stopsOf };

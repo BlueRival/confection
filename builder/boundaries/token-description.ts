@@ -10,7 +10,16 @@ const textSchema = z.string().min(1);
 const themeValueSchema = z.object({ value: textSchema, alias: textSchema.optional() }).strict().readonly();
 
 /** The parts of a text style, each of which is a token of its own. */
-export const textStylePartSchema = z.enum(['font-family', 'font-weight', 'font-size', 'letter-spacing', 'line-height', 'text-transform', 'font-variant-numeric', 'size-fluid']);
+export const textStylePartSchema = z.enum([
+  'font-family',
+  'font-weight',
+  'font-size',
+  'letter-spacing',
+  'line-height',
+  'text-transform',
+  'font-variant-numeric',
+  'size-fluid',
+]);
 
 /** One token: a name of the `tokens` module and its custom property. */
 export const describedTokenSchema = z
@@ -39,7 +48,10 @@ export const paletteColorSchema = z.object({ name: textSchema, light: palettePar
 export type PaletteColor = z.infer<typeof paletteColorSchema>;
 
 /** The color of one kind of code in the code block. */
-export const codeColorSchema = z.object({ kind: syntaxKindSchema, property: textSchema, light: themeValueSchema, dark: themeValueSchema }).strict().readonly();
+export const codeColorSchema = z
+  .object({ kind: syntaxKindSchema, property: textSchema, light: themeValueSchema, dark: themeValueSchema })
+  .strict()
+  .readonly();
 export type CodeColor = z.infer<typeof codeColorSchema>;
 
 /** The picture of the brand band, which is the same in both themes. */
@@ -58,5 +70,8 @@ export const customPropertyFields = {
  * A token that the stylesheets of an item read: how many times, and the CSS properties they use it for, the most frequent first. A token has no CSS property when
  * it is only the value of a custom property that another stylesheet reads.
  */
-export const tokenUseSchema = z.object({ name: textSchema, uses: z.int().min(1), properties: z.array(textSchema).readonly() }).strict().readonly();
+export const tokenUseSchema = z
+  .object({ name: textSchema, uses: z.int().min(1), properties: z.array(textSchema).readonly() })
+  .strict()
+  .readonly();
 export type TokenUse = z.infer<typeof tokenUseSchema>;

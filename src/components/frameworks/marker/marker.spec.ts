@@ -20,8 +20,22 @@ describe('marker', () => {
 
 checkContract(import.meta.dirname, samples, {
   classes: [
-    'cf-marker', 'cf-marker--dashed', 'cf-marker--entering', 'cf-marker--glyph', 'cf-marker--inline', 'cf-marker--outlined',
-    'cf-marker--participant-1', 'cf-marker--participant-2', 'cf-marker--participant-3', 'cf-marker--participant-4', 'cf-marker--participant-5',
-    'cf-marker--participant-6', 'cf-marker--participant-7', 'cf-marker--participant-8', 'cf-marker--preview', 'cf-marker--ring', 'cf-marker--square',
+    'cf-marker',
+    'cf-marker--dashed',
+    'cf-marker--entering',
+    'cf-marker--glyph',
+    'cf-marker--inline',
+    'cf-marker--outlined',
+    'cf-marker--participant-1',
+    'cf-marker--participant-2',
+    'cf-marker--participant-3',
+    'cf-marker--participant-4',
+    'cf-marker--participant-5',
+    'cf-marker--participant-6',
+    'cf-marker--participant-7',
+    'cf-marker--participant-8',
+    'cf-marker--preview',
+    'cf-marker--ring',
+    'cf-marker--square',
   ],
 });

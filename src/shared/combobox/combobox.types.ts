@@ -25,4 +25,4 @@ export type ComboResults = ComboEntry[] | null | undefined;
 export type ComboFilter = (query: string) => ComboResults | Promise<ComboResults>;
 
 /** The option to highlight when the list opens. */
-export type ActiveStart = 'selected' | 'first' | 'last' | 'none';
+export type ActiveStart = 'selected' | 'last' | 'none';

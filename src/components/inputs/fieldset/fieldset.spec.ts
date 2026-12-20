@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './fieldset.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { inside, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 
 describe('fieldset', () => {
   it('renders cf-fieldset with its defaults', async () => {
@@ -16,7 +17,7 @@ describe('fieldset', () => {
 describe('how a fieldset acts on its fields', () => {
   it('disables the fields inside, and enables again only those it disabled', async () => {
     const host = await mountElement('cf-fieldset', { legend: 'Contact' }, '<input id="a"><input id="b" disabled>');
-    const [a, b] = [host.querySelector<HTMLInputElement>('#a')!, host.querySelector<HTMLInputElement>('#b')!];
+    const [a, b] = [present(host.querySelector<HTMLInputElement>('#a')), present(host.querySelector<HTMLInputElement>('#b'))];
     Reflect.set(host, 'disabled', true);
     await rendered();
     expect([a.disabled, b.disabled]).toEqual([true, true]);
@@ -28,7 +29,11 @@ describe('how a fieldset acts on its fields', () => {
   it('names the group by its legend, and describes it with the hint and the error', async () => {
     const host = await mountElement('cf-fieldset', { legend: 'Contact', hint: 'Pick one', error: 'Choose how' });
     const group = inside(host, '[part="base"]');
-    expect([group.getAttribute('role'), group.getAttribute('aria-describedby'), textsOf(host, '[part="error"]')]).toEqual(['group', 'hint error', ['Error: Choose how']]);
+    expect([group.getAttribute('role'), group.getAttribute('aria-describedby'), textsOf(host, '[part="error"]')]).toEqual([
+      'group',
+      'hint error',
+      ['Error: Choose how'],
+    ]);
     Reflect.set(host, 'error', '');
     await rendered();
     expect([group.getAttribute('aria-describedby'), host.shadowRoot?.querySelector('[part="error"]')]).toEqual(['hint', null]);

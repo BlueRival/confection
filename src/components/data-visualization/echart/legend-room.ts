@@ -36,16 +36,22 @@ export interface LegendHeightOptions {
  * legend type, `markWidth` the width of the mark of an item, `gap` the item gap, and `lineHeight` the height of a row. 0 when there are no items.
  */
 export function legendHeight({ names, width, measure, markWidth, gap, lineHeight }: LegendHeightOptions): number {
-  const rows = legendRows(names.map((name) => markWidth + MARK_TEXT_GAP + measure(name)), width, gap);
+  const rows = legendRows(
+    names.map((name) => markWidth + MARK_TEXT_GAP + measure(name)),
+    width,
+    gap,
+  );
   return rows ? 2 * LEGEND_PADDING + rows * lineHeight + (rows - 1) * gap : 0;
 }
+
+const nameOf = <Item>(item: Item) =>
+  typeof item === 'string' ? item : typeof item === 'object' && item !== null && 'name' in item ? item.name : undefined;
 
 /**
  * The names of the items of the legend of an option: the names the legend lists (a name or an object with a name), or the names of the series when it lists none.
  */
-export function legendNames(legend: unknown, series: readonly unknown[]): string[] {
+export function legendNames<Legend, Series>(legend: Legend, series: readonly Series[]): string[] {
   const listed = typeof legend === 'object' && legend !== null && 'data' in legend ? legend.data : undefined;
-  const nameOf = (item: unknown): unknown => (typeof item === 'string' ? item : typeof item === 'object' && item !== null && 'name' in item ? item.name : undefined);
   const names = (Array.isArray(listed) ? listed : series.map((s) => nameOf(s))).map(nameOf);
   return names.filter((name): name is string => typeof name === 'string' && name !== '');
 }

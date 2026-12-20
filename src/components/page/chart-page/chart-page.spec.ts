@@ -30,7 +30,11 @@ describe('chart page behavior', () => {
     const host = await mountElement('cf-chart-page', { heading: 'Charts', filterLabel: 'Pick' }, '<select slot="filters"></select>');
     const form = inside(host, '[part="filters"]');
     const submit = await send(form, new Event('submit', { bubbles: true, cancelable: true }));
-    expect([submit.defaultPrevented, form.getAttribute('aria-label'), (await mountElement('cf-chart-page', { heading: 'Charts' })).shadowRoot?.querySelector('[part="filters"]')]).toEqual([true, 'Pick', null]);
+    expect([
+      submit.defaultPrevented,
+      form.getAttribute('aria-label'),
+      (await mountElement('cf-chart-page', { heading: 'Charts' })).shadowRoot?.querySelector('[part="filters"]'),
+    ]).toEqual([true, 'Pick', null]);
   });
 });
 

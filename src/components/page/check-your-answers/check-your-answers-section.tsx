@@ -20,8 +20,12 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-check-your-answers-section',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'check-your-answers.css',
-    '../../content/key-value-list/key-value-list.css', '../../text-styles/section-heading/section-heading.css', 'check-your-answers-section.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'check-your-answers.css',
+    '../../content/key-value-list/key-value-list.css',
+    '../../text-styles/section-heading/section-heading.css',
+    'check-your-answers-section.host.css',
   ],
   shadow: true,
 })
@@ -58,9 +62,19 @@ export class CfCheckYourAnswersSection {
     return (
       <div part="row" class="cf-key-value-list__row cf-check-your-answers__row">
         <dt class="cf-key-value-list__key">{label}</dt>
-        <dd class="cf-key-value-list__value">{value || <span class="cf-check-your-answers__empty">{itemText(row, 'empty-text') || textOf(this.host, 'notProvided')}</span>}</dd>
+        <dd class="cf-key-value-list__value">
+          {value || <span class="cf-check-your-answers__empty">{itemText(row, 'empty-text') || textOf(this.host, 'notProvided')}</span>}
+        </dd>
         <dd part="action" class="cf-check-your-answers__action">
-          <a part="link" class="cf-check-your-answers__link" href={itemText(row, 'change-href') || '#'} onClick={(event: Event) => this.change(event, row)}>{text}<span class="cf-visually-hidden-text"> {label.toLowerCase()}</span></a>
+          <a
+            part="link"
+            class="cf-check-your-answers__link"
+            href={itemText(row, 'change-href') || '#'}
+            onClick={(event: Event) => this.change(event, row)}
+          >
+            {text}
+            <span class="cf-visually-hidden-text"> {label.toLowerCase()}</span>
+          </a>
         </dd>
       </div>
     );
@@ -70,7 +84,9 @@ export class CfCheckYourAnswersSection {
     const Title = headingTag(this.headingLevel, 2);
     return (
       <section part="base" class="cf-check-your-answers__section" aria-labelledby="title">
-        <Title part="title" class="cf-section-heading" id="title">{this.heading}</Title>
+        <Title part="title" class="cf-section-heading" id="title">
+          {this.heading}
+        </Title>
         <dl part="list" class="cf-key-value-list cf-key-value-list--bordered cf-check-your-answers__list">
           {this.items.elements.map((row) => this.renderRow(row))}
         </dl>

@@ -20,7 +20,13 @@ import { slotsWithWrongWidth } from './container-width.ts';
 import { drawingSchema, readDrawings } from './drawing.ts';
 
 const ORIGIN = 'http://localhost';
-const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
+const TYPES: Readonly<Record<string, string>> = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.woff2': 'font/woff2',
+  '.json': 'application/json',
+};
 
 /** The settings of one sample: of its own component, and of the components inside it by name. */
 export interface SampleSettings {
@@ -77,34 +83,44 @@ function fileIn(folder: string, name: string): string | null {
 // The file that an address names, or null when there is none.
 function fileOrNull(address: string, at: PageFolders): string | null {
   const name = decodeURIComponent(new URL(address).pathname);
-  if (!name.startsWith(`${PACKAGE_PATH}/`)) return fileIn(at.page, name === '/' ? 'index.html' : name.slice(1));
+  if (!name.startsWith(`${PACKAGE_PATH}/`)) {
+    return fileIn(at.page, name === '/' ? 'index.html' : name.slice(1));
+  }
   const inLibrary = name.slice(PACKAGE_PATH.length + 1);
   return (at.brand === undefined ? null : fileIn(at.brand, inLibrary)) ?? fileIn(at.dist, inLibrary);
 }
 
 // A request that this handler leaves unanswered would hold the page's load event forever, so a fault in reading the file is answered too, and
 // goes on the list of errors of the page.
-const answer = (at: PageFolders, errors: string[]) => async (route: Route): Promise<void> => {
-  const address = route.request().url();
-  try {
-    const file = fileOrNull(address, at);
-    if (file === null) return await route.fulfill({ status: 404, body: 'Not found' });
-    return await route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
-  } catch (error) {
-    errors.push(`no answer for ${address}: ${error instanceof Error ? error.message : String(error)}`);
-    return route.fulfill({ status: 500, body: 'The test could not answer this request' });
-  }
-};
+const answer =
+  (at: PageFolders, errors: string[]) =>
+  async (route: Route): Promise<void> => {
+    const address = route.request().url();
+    try {
+      const file = fileOrNull(address, at);
+      if (file === null) {
+        return await route.fulfill({ status: 404, body: 'Not found' });
+      }
+      return await route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
+    } catch (error) {
+      errors.push(`no answer for ${address}: ${error instanceof Error ? error.message : String(error)}`);
+      return route.fulfill({ status: 500, body: 'The test could not answer this request' });
+    }
+  };
 
 // Every error a page can have: an exception, a message of the console that is an error or a warning, a request that failed, an answer that is an error.
 function collectErrors(page: Page, errors: string[]): void {
   page.on('pageerror', (error) => errors.push(`exception: ${error.message}`));
   page.on('console', (message) => {
-    if (message.type() === 'error' || message.type() === 'warning') errors.push(`console ${message.type()}: ${message.text()}`);
+    if (message.type() === 'error' || message.type() === 'warning') {
+      errors.push(`console ${message.type()}: ${message.text()}`);
+    }
   });
   page.on('requestfailed', (request) => errors.push(`request failed: ${request.url()}`));
   page.on('response', (response) => {
-    if (response.status() >= 400) errors.push(`status ${response.status()}: ${response.url()}`);
+    if (response.status() >= 400) {
+      errors.push(`status ${response.status()}: ${response.url()}`);
+    }
   });
 }
 
@@ -120,12 +136,16 @@ function openRequests(page: Page): ReadonlySet<string> {
 // Runs in the page, after its script has run. Resolves when every component on the sheet that is defined has rendered, which each marks with a
 // class on itself, and the fonts are there.
 async function drawn(): Promise<void> {
-  const components = [...document.querySelectorAll<HTMLElement>('[data-sheet="component"], [data-sheet="sample"] *')].filter((one) => customElements.get(one.localName) !== undefined);
+  const components = [...document.querySelectorAll<HTMLElement>('[data-sheet="component"], [data-sheet="sample"] *')].filter(
+    (one) => customElements.get(one.localName) !== undefined,
+  );
   const pending = (): boolean => components.some((one) => !one.classList.contains('hydrated'));
   if (pending()) {
     await new Promise<void>((resolve) => {
       const observer = new MutationObserver(() => {
-        if (pending()) return;
+        if (pending()) {
+          return;
+        }
         observer.disconnect();
         resolve();
       });
@@ -140,7 +160,8 @@ function readPage(samples: readonly SampleSettings[]): unknown {
   const all = (kind: string): HTMLElement[] => [...document.querySelectorAll<HTMLElement>(`[data-sheet="${kind}"]`)];
   const defined = (one: HTMLElement): boolean => customElements.get(one.localName) !== undefined;
   // Every component on the page: the ones of the sheet, and the ones in the samples, which may be inside one another.
-  const components = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>('[data-sheet="component"], [data-sheet="sample"] *')].filter((one) => one.localName.includes('-'));
+  const components = (): HTMLElement[] =>
+    [...document.querySelectorAll<HTMLElement>('[data-sheet="component"], [data-sheet="sample"] *')].filter((one) => one.localName.includes('-'));
   // An element that takes room, wherever it is: one that is kept off the page until it has the focus still counts.
   const hasSize = (one: Element): boolean => one.getBoundingClientRect().width > 0 && one.getBoundingClientRect().height > 0;
   // Every element inside one, with what each component draws inside itself.
@@ -154,13 +175,22 @@ function readPage(samples: readonly SampleSettings[]): unknown {
     }
     return found;
   };
-  const hasBox = (one: HTMLElement): boolean => one.getClientRects().length > 0 || getComputedStyle(one).display === 'none' || getComputedStyle(one).display === 'contents';
+  const hasBox = (one: HTMLElement): boolean =>
+    one.getClientRects().length > 0 || getComputedStyle(one).display === 'none' || getComputedStyle(one).display === 'contents';
   return {
     counts: { token: all('token').length, component: all('component').length, class: all('class').length, sample: all('sample').length },
-    tokensWithNoValue: all('token').filter((one) => getComputedStyle(one).getPropertyValue('--applied').trim() === '').map((one) => one.textContent ?? ''),
-    componentsNotDefined: components().filter((one) => !defined(one)).map((one) => one.localName),
-    componentsNotRendered: components().filter((one) => defined(one) && !one.classList.contains('hydrated')).map((one) => one.localName),
-    classesWithNoBox: all('class').filter((one) => !hasBox(one)).map((one) => one.className),
+    tokensWithNoValue: all('token')
+      .filter((one) => getComputedStyle(one).getPropertyValue('--applied').trim() === '')
+      .map((one) => one.textContent ?? ''),
+    componentsNotDefined: components()
+      .filter((one) => !defined(one))
+      .map((one) => one.localName),
+    componentsNotRendered: components()
+      .filter((one) => defined(one) && !one.classList.contains('hydrated'))
+      .map((one) => one.localName),
+    classesWithNoBox: all('class')
+      .filter((one) => !hasBox(one))
+      .map((one) => one.className),
     // The settings of each sample that its component does not hold: the section of a sample holds its component first, and a component inside is
     // found by its attribute data-inner.
     settingsNotSet: all('sample').flatMap((section, index) =>
@@ -171,7 +201,9 @@ function readPage(samples: readonly SampleSettings[]): unknown {
           .map(([name]) => `${section.title}: ${inner === '' ? '' : `${inner}: `}${name}`);
       }),
     ),
-    samplesThatDrawNothing: all('sample').filter((one) => !within(one).some(hasSize)).map((one) => one.title),
+    samplesThatDrawNothing: all('sample')
+      .filter((one) => !within(one).some(hasSize))
+      .map((one) => one.title),
   };
 }
 
@@ -207,7 +239,9 @@ function modalStep(to: ModalStep): ModalState | null {
     const left: (ShadowRoot | null)[] = [host?.shadowRoot ?? null];
     for (let at = left.pop(); at !== undefined; at = left.pop()) {
       const modal = at?.querySelector<HTMLDialogElement>('dialog:modal') ?? null;
-      if (modal !== null) return modal;
+      if (modal !== null) {
+        return modal;
+      }
       left.push(...[...(at?.querySelectorAll('*') ?? [])].flatMap((one) => (one.shadowRoot === null ? [] : [one.shadowRoot])));
     }
     return null;
@@ -215,7 +249,9 @@ function modalStep(to: ModalStep): ModalState | null {
   // The whole page is searched once, for the first answer, which marks each component that shows a modal window. Later steps read the marks.
   const MARK = 'data-sheet-modal';
   if (to.hosts.length === 0) {
-    const open = [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"] *')].filter((one) => one.shadowRoot !== null && modalIn(one) !== null);
+    const open = [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"] *')].filter(
+      (one) => one.shadowRoot !== null && modalIn(one) !== null,
+    );
     open.forEach((one) => one.setAttribute(MARK, ''));
   }
   const holders = [...document.querySelectorAll<HTMLElement>(`[${MARK}]`)];
@@ -224,17 +260,29 @@ function modalStep(to: ModalStep): ModalState | null {
   const settingsOf = (holder: HTMLElement): Readonly<Record<string, unknown>> => {
     const section = sectionOf(holder);
     const sample = to.samples[[...document.querySelectorAll('[data-sheet="sample"]')].indexOf(Object(section))];
-    if (section?.firstElementChild === holder && Object.keys(sample?.settings ?? {}).length > 0) return sample?.settings ?? {};
+    if (section?.firstElementChild === holder && Object.keys(sample?.settings ?? {}).length > 0) {
+      return sample?.settings ?? {};
+    }
     return sample?.inner[holder.dataset['inner'] ?? ''] ?? { open: true };
   };
   const cancel = (modal: HTMLDialogElement | null): void => {
-    if (modal?.dispatchEvent(new Event('cancel', { cancelable: true })) === true) modal.close();
+    if (modal?.dispatchEvent(new Event('cancel', { cancelable: true })) === true) {
+      modal.close();
+    }
   };
   const others = to.hosts.filter((place) => place !== to.shown);
-  if (to.act === 'open' && to.shown !== null) Object.assign(holders[to.shown] ?? {}, to.opens);
-  if (to.act === 'close') others.forEach((place) => cancel(modalIn(holders[place])));
-  if (to.shown !== null && modalIn(holders[to.shown]) === null) return null;
-  if (to.act !== 'opened' && others.some((place) => modalIn(holders[place]) !== null)) return null;
+  if (to.act === 'open' && to.shown !== null) {
+    Object.assign(holders[to.shown] ?? {}, to.opens);
+  }
+  if (to.act === 'close') {
+    others.forEach((place) => cancel(modalIn(holders[place])));
+  }
+  if (to.shown !== null && modalIn(holders[to.shown]) === null) {
+    return null;
+  }
+  if (to.act !== 'opened' && others.some((place) => modalIn(holders[place]) !== null)) {
+    return null;
+  }
   const box = to.shown === null ? null : (modalIn(holders[to.shown])?.getBoundingClientRect() ?? null);
   return {
     places: holders.map((_holder, place) => place),
@@ -256,14 +304,18 @@ async function showModals(page: Page, at: PageToLoad): Promise<Pick<PageReport, 
       await page.evaluate(modalStep, doing('open'));
       await page.waitForFunction(modalStep, doing('opened'));
     }
-    if (step.hosts.length > 0) await page.evaluate(modalStep, doing('close'));
+    if (step.hosts.length > 0) {
+      await page.evaluate(modalStep, doing('close'));
+    }
     return Object(await (await page.waitForFunction(modalStep, doing('read'))).jsonValue());
   };
   const { places, opens, titles } = await set({ samples: at.samples, hosts: [], shown: null, opens: {} });
   const modalsNotShown: string[] = [];
   for (const place of at.alone ? places : []) {
     const state = await set({ samples: [], hosts: places, shown: place, opens: opens[place] ?? {} });
-    if (!state.shown) modalsNotShown.push(titles[place] ?? '');
+    if (!state.shown) {
+      modalsNotShown.push(titles[place] ?? '');
+    }
   }
   await set({ samples: [], hosts: places, shown: null, opens: {} });
   return { modals: titles, modalsNotShown };
@@ -276,7 +328,9 @@ async function hasRooms(page: Page): Promise<boolean> {
     await page.waitForFunction(`${SAMPLES_OUT_OF_ROOM}.length === 0`);
     return true;
   } catch (error) {
-    if (error instanceof playwrightErrors.TimeoutError) return false;
+    if (error instanceof playwrightErrors.TimeoutError) {
+      return false;
+    }
     throw error;
   }
 }
@@ -285,7 +339,9 @@ async function hasRooms(page: Page): Promise<boolean> {
 async function walk(page: Page): Promise<void> {
   const samples = page.locator('[data-sheet="sample"]');
   const count = await samples.count();
-  for (let index = 0; index < count; index += 1) await samples.nth(index).scrollIntoViewIfNeeded();
+  for (let index = 0; index < count; index += 1) {
+    await samples.nth(index).scrollIntoViewIfNeeded();
+  }
 }
 
 /** One page to load: its folders, the settings of each sample of the sheet in its order, and whether a person watches. */
@@ -317,9 +373,14 @@ async function openPage(context: BrowserContext, at: PageFolders): Promise<{ rea
   try {
     await page.goto(`${ORIGIN}/`, { waitUntil: 'load', timeout: PAGE_LIMIT_MS });
   } catch (error) {
-    if (!(error instanceof playwrightErrors.TimeoutError)) throw error;
+    if (!(error instanceof playwrightErrors.TimeoutError)) {
+      throw error;
+    }
     const state = await page.evaluate(() => `${document.readyState} at ${location.href}`).catch((reason: unknown) => String(reason));
-    throw new Error(`The page ${path.basename(at.page)} did not load (${state}). Requests not finished: ${[...open].join(', ') || 'none'}. Errors: ${errors.join('; ') || 'none'}`, { cause: error });
+    throw new Error(
+      `The page ${path.basename(at.page)} did not load (${state}). Requests not finished: ${[...open].join(', ') || 'none'}. Errors: ${errors.join('; ') || 'none'}`,
+      { cause: error },
+    );
   }
   await page.evaluate(drawn);
   return { page, errors };
@@ -341,7 +402,10 @@ export async function inTab<T>(browser: Browser, { folders, tab }: PageInTab, re
     try {
       const work = (step: (name: string) => void): Promise<T> => {
         step('opening the page');
-        return openPage(context, folders).then(({ page, errors }) => { step('reading the page'); return read(page, errors, step); });
+        return openPage(context, folders).then(({ page, errors }) => {
+          step('reading the page');
+          return read(page, errors, step);
+        });
       };
       return await inTime(work, { limitMs: PAGE_LIMIT_MS, name: path.basename(folders.page) });
     } finally {
@@ -362,14 +426,19 @@ export interface BrandReport {
 }
 
 // Runs in the page: the families of which a face loaded. The browser loads a face only for text that is drawn in it.
-const loadedFamilies = (): string[] => [...new Set([...document.fonts].filter((face) => face.status === 'loaded').map((face) => face.family.replace(/^"|"$/g, '')))].sort();
+const loadedFamilies = (): string[] =>
+  [...new Set([...document.fonts].filter((face) => face.status === 'loaded').map((face) => face.family.replace(/^"|"$/g, '')))].toSorted();
 
 /** The font families that the page drew text in. */
 export const readFonts = async (page: Page): Promise<readonly string[]> => z.array(z.string()).parse(await page.evaluate(loadedFamilies));
 
 /** Loads the page in the look of its brand, in a tab of its own, and reads the contrast of its texts. */
 export const loadBrandPage = (browser: Browser, at: PageFolders, scheme: 'light' | 'dark'): Promise<BrandReport> =>
-  inTab(browser, { folders: at, tab: { colorScheme: scheme } }, async (page, errors) => ({ ...(await readContrast(page)), errors, fonts: await readFonts(page) }));
+  inTab(browser, { folders: at, tab: { colorScheme: scheme } }, async (page, errors) => ({
+    ...(await readContrast(page)),
+    errors,
+    fonts: await readFonts(page),
+  }));
 
 /** Loads the page in a tab of its own and reports what it came to. */
 export function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> {
@@ -382,7 +451,9 @@ export function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> 
     step('reading the rooms and the drawings');
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
     const drawings: unknown = at.scheme === 'light' ? JSON.parse(await page.evaluate(readDrawings)) : [];
-    if (at.watched) await walk(page);
+    if (at.watched) {
+      await walk(page);
+    }
     step('reading the texts');
     const contrast = at.alone ? await readContrast(page) : { checked: 0, below: [] };
     const joined: unknown = at.alone ? await page.evaluate(wordsReadAsOne) : [];
@@ -394,6 +465,19 @@ export function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> 
     step('turning the page right to left');
     // After the rest, because it turns the page right to left for a moment.
     const arrows = at.alone && at.scheme === 'light' ? await page.evaluate(arrowsNotTurned) : { checked: 0, notTurned: [] };
-    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, wordsReadAsOne: joined, brokenSentences: broken, slotWidths, arrows, drawings, background, errors });
+    return pageReportSchema.parse({
+      ...Object(read),
+      ...modals,
+      samplesThatLeaveTheirRoom,
+      textsChecked: contrast.checked,
+      textsBelowContrast: contrast.below,
+      wordsReadAsOne: joined,
+      brokenSentences: broken,
+      slotWidths,
+      arrows,
+      drawings,
+      background,
+      errors,
+    });
   });
 }

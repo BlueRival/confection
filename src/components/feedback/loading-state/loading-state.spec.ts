@@ -17,11 +17,19 @@ describe('loading-state', () => {
 describe('how a loading state shows loading', () => {
   it('hides the content and the shapes from a screen reader while it loads, and names what loads', async () => {
     const host = await mountElement('cf-loading-state', { loading: true, shape: 'table', label: 'Loading orders' }, '<p>Orders</p>');
-    expect([inside(host, '[part="base"]').getAttribute('aria-busy'), inside(host, '[part="skeleton"]').getAttribute('aria-hidden'), textsOf(host, '[part="status"]')]).toEqual(['true', 'true', ['Loading orders']]);
+    expect([
+      inside(host, '[part="base"]').getAttribute('aria-busy'),
+      inside(host, '[part="skeleton"]').getAttribute('aria-hidden'),
+      textsOf(host, '[part="status"]'),
+    ]).toEqual(['true', 'true', ['Loading orders']]);
     expect(allInside(host, '.cf-loading-state__row')).toHaveLength(5);
     Reflect.set(host, 'loading', false);
     await rendered();
-    expect([inside(host, '[part="base"]').getAttribute('aria-busy'), host.shadowRoot?.querySelector('[part="skeleton"]'), textsOf(host, '[part="status"]')]).toEqual(['false', null, ['']]);
+    expect([
+      inside(host, '[part="base"]').getAttribute('aria-busy'),
+      host.shadowRoot?.querySelector('[part="skeleton"]'),
+      textsOf(host, '[part="status"]'),
+    ]).toEqual(['false', null, ['']]);
   });
 
   it('names what loads in the language of the page, without its label', async () => {

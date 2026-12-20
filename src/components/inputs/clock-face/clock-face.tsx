@@ -72,7 +72,9 @@ export class CfClockFace {
 
   // Whether the dial shows the afternoon. With nothing chosen it shows the first half of the day that has a free time.
   private get late(): boolean {
-    if (this.hour !== null) return this.hour >= 12;
+    if (this.hour !== null) {
+      return this.hour >= 12;
+    }
     return this.draftLate ?? !this.hasTimes(false);
   }
 
@@ -100,7 +102,9 @@ export class CfClockFace {
   }
 
   componentDidRender(): void {
-    if (!this.pendingFocus) return;
+    if (!this.pendingFocus) {
+      return;
+    }
     this.pendingFocus = false;
     this.host.shadowRoot?.querySelector<HTMLElement>('[role="option"][tabindex="0"]')?.focus();
   }
@@ -111,20 +115,26 @@ export class CfClockFace {
   }
 
   private setTime(time: number | null): void {
-    if (time === null) return;
-    this.value = textOf(time);
-    this.cfSelect.emit({ value: this.value });
+    if (time !== null) {
+      this.value = textOf(time);
+      this.cfSelect.emit({ value: this.value });
+    }
   }
 
   private choose(option: ClockOption | undefined): void {
-    if (!option || option.blocked) return;
+    if (!option || option.blocked) {
+      return;
+    }
     if (this.view === 'minute') {
       this.setTime((this.hour ?? (this.late ? 12 : 0)) * 60 + option.value);
       return;
     }
     const from = option.value * 60;
-    if (this.time === null) this.draftHour = option.value;
-    else this.setTime(nearest(from + (this.time % 60), from, 60, this.limits));
+    if (this.time === null) {
+      this.draftHour = option.value;
+    } else {
+      this.setTime(nearest(from + (this.time % 60), from, 60, this.limits));
+    }
     this.show('minute');
     this.pendingFocus = true;
   }
@@ -133,10 +143,13 @@ export class CfClockFace {
   private chooseHalf(late: boolean): void {
     const from = late ? HALF_DAY : 0;
     this.focusIndex = null;
-    if (this.time !== null) this.setTime(nearest((this.time % HALF_DAY) + from, from, HALF_DAY, this.limits));
-    else {
+    if (this.time !== null) {
+      this.setTime(nearest((this.time % HALF_DAY) + from, from, HALF_DAY, this.limits));
+    } else {
       this.draftLate = late;
-      if (this.draftHour !== null) this.draftHour = (this.draftHour % 12) + (late ? 12 : 0);
+      if (this.draftHour !== null) {
+        this.draftHour = (this.draftHour % 12) + (late ? 12 : 0);
+      }
     }
   }
 
@@ -154,7 +167,9 @@ export class CfClockFace {
   // The second click of a double click on an hour would land on the minute that took its place.
   private readonly handleClick = (event: MouseEvent): void => {
     const index = this.indexOf(event);
-    if (index < 0 || event.detail > 1) return;
+    if (index < 0 || event.detail > 1) {
+      return;
+    }
     this.moveFocus(index);
     this.choose(this.options[index]);
   };
@@ -165,26 +180,45 @@ export class CfClockFace {
   }
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (this.indexOf(event) < 0) return;
+    if (this.indexOf(event) < 0) {
+      return;
+    }
     const { options } = this;
     // Until the next drawing the focus still sits on the old number, so the key counts for the number it moves to.
     const index = this.pendingFocus ? this.tabStop : this.indexOf(event);
     const count = options.length;
     const moves = new Map([
-      ['ArrowRight', index + 1], ['ArrowDown', index + 1], ['ArrowLeft', index - 1], ['ArrowUp', index - 1], ['Home', 0], ['End', count - 1],
+      ['ArrowRight', index + 1],
+      ['ArrowDown', index + 1],
+      ['ArrowLeft', index - 1],
+      ['ArrowUp', index - 1],
+      ['Home', 0],
+      ['End', count - 1],
     ]);
     const target = moves.get(event.key);
-    if (target !== undefined) this.moveFocus((target + count) % count);
-    else if (event.key !== 'Enter' && event.key !== ' ') return;
-    else if (!event.repeat) this.choose(options[index]);
+    if (target !== undefined) {
+      this.moveFocus((target + count) % count);
+    } else if (event.key !== 'Enter' && event.key !== ' ') {
+      return;
+    } else if (!event.repeat) {
+      this.choose(options[index]);
+    }
     event.preventDefault();
   };
 
   private renderUnit(view: ClockView, text: string): VNode {
     const name = textIn(this.host, view);
     return (
-      <button part="unit" type="button" class="cf-clock-face__unit" aria-pressed={this.view === view ? 'true' : 'false'}
-        aria-label={`${name}, ${text || textIn(this.host, 'notChosen')}`} onClick={() => this.show(view)}>{text || '--'}</button>
+      <button
+        part="unit"
+        type="button"
+        class="cf-clock-face__unit"
+        aria-pressed={this.view === view ? 'true' : 'false'}
+        aria-label={`${name}, ${text || textIn(this.host, 'notChosen')}`}
+        onClick={() => this.show(view)}
+      >
+        {text || '--'}
+      </button>
     );
   }
 
@@ -197,11 +231,23 @@ export class CfClockFace {
     return (
       <div part="time" class="cf-clock-face__time">
         {this.renderUnit('hour', hour === null ? '' : String(halfDays ? hour % 12 || 12 : hour))}
-        <span class="cf-clock-face__colon" aria-hidden="true">:</span>
+        <span class="cf-clock-face__colon" aria-hidden="true">
+          :
+        </span>
         {this.renderUnit('minute', time === null ? '' : pad(time % 60))}
-        {halfDays && <cf-segmented-control part="half" class="cf-clock-face__half" label={textIn(this.host, 'amOrPm')} value={this.late ? 'pm' : 'am'}
-          options={[{ value: 'am', label: textIn(this.host, 'am'), disabled: !this.hasTimes(false) }, { value: 'pm', label: textIn(this.host, 'pm'), disabled: !this.hasTimes(true) }]}
-          onInput={this.handleHalf}></cf-segmented-control>}
+        {halfDays && (
+          <cf-segmented-control
+            part="half"
+            class="cf-clock-face__half"
+            label={textIn(this.host, 'amOrPm')}
+            value={this.late ? 'pm' : 'am'}
+            options={[
+              { value: 'am', label: textIn(this.host, 'am'), disabled: !this.hasTimes(false) },
+              { value: 'pm', label: textIn(this.host, 'pm'), disabled: !this.hasTimes(true) },
+            ]}
+            onInput={this.handleHalf}
+          ></cf-segmented-control>
+        )}
       </div>
     );
   }
@@ -209,7 +255,9 @@ export class CfClockFace {
   // The hand points at the chosen hour or minute, also at a minute between two numbers.
   private renderHand(): VNode | null {
     const at = this.view === 'hour' ? this.hour : this.time;
-    if (at === null) return null;
+    if (at === null) {
+      return null;
+    }
     const angle = (this.view === 'hour' ? (at % 12) / 12 : (at % 60) / 60) * 2 * Math.PI;
     // The rings sit at 40% and 25% of the width of the dial, as in the styles; the box of the hand is 100 wide.
     const length = this.view === 'hour' && !this.halfDays && at >= 12 ? 25 : 40;
@@ -227,13 +275,29 @@ export class CfClockFace {
     const { options } = this;
     const { tabStop } = this;
     return (
-      <div part="dial" class="cf-clock-face__dial" role="listbox" aria-label={textIn(this.host, this.view === 'hour' ? 'hours' : 'minutes')}
-        onClick={this.handleClick} onKeyDown={this.handleKeydown}>
+      <div
+        part="dial"
+        class="cf-clock-face__dial"
+        role="listbox"
+        aria-label={textIn(this.host, this.view === 'hour' ? 'hours' : 'minutes')}
+        onClick={this.handleClick}
+        onKeyDown={this.handleKeydown}
+      >
         {this.renderHand()}
         {options.map((option, i) => (
-          <div part="option" role="option" class={{ 'cf-clock-face__option': true, 'cf-clock-face__option--inner': option.inner }} style={{ '--_turn': `${option.turn}deg` }} data-index={String(i)}
-            tabindex={i === tabStop ? '0' : '-1'} aria-label={option.name} aria-selected={option.selected ? 'true' : 'false'}
-            aria-disabled={option.blocked ? 'true' : undefined}>{option.text}</div>
+          <div
+            part="option"
+            role="option"
+            class={{ 'cf-clock-face__option': true, 'cf-clock-face__option--inner': option.inner }}
+            style={{ '--_turn': `${option.turn}deg` }}
+            data-index={String(i)}
+            tabindex={i === tabStop ? '0' : '-1'}
+            aria-label={option.name}
+            aria-selected={option.selected ? 'true' : 'false'}
+            aria-disabled={option.blocked ? 'true' : undefined}
+          >
+            {option.text}
+          </div>
         ))}
       </div>
     );
@@ -242,8 +306,12 @@ export class CfClockFace {
   render(): VNode {
     const chosen = formatTime(this.time === null ? '' : this.value, languageOf(this.host));
     return (
-      <div part="clock" class={{ 'cf-clock-face': true, 'cf-clock-face--plain': this.plain }} role="group"
-        aria-label={chosen ? `${this.label ?? textIn(this.host, 'time')}, ${chosen}` : this.label ?? textIn(this.host, 'time')}>
+      <div
+        part="clock"
+        class={{ 'cf-clock-face': true, 'cf-clock-face--plain': this.plain }}
+        role="group"
+        aria-label={chosen ? `${this.label ?? textIn(this.host, 'time')}, ${chosen}` : (this.label ?? textIn(this.host, 'time'))}
+      >
         {this.renderTime()}
         {this.renderDial()}
       </div>

@@ -54,10 +54,21 @@ export class CfFreshnessBanner {
       <div part="base" class={{ 'cf-freshness-banner': true, 'cf-freshness-banner--stale': this.stale }} role={this.stale ? 'status' : undefined}>
         <Icon name={this.stale ? 'warning' : 'clock'} class="cf-freshness-banner__icon" />
         <div part="content" class="cf-freshness-banner__content">
-          <p part="message" class="cf-freshness-banner__message">{textAround(this.host, 'dataAsOf', { time: <time dateTime={this.datetime || undefined}>{this.label}</time> })} {this.stale ? this.late ?? textOf(this.host, 'updateLate') : this.interval}</p>
-          {this.stale && this.detail ? <p part="detail" class="cf-freshness-banner__detail">{this.detail}</p> : null}
+          <p part="message" class="cf-freshness-banner__message">
+            {textAround(this.host, 'dataAsOf', { time: <time dateTime={this.datetime || undefined}>{this.label}</time> })}{' '}
+            {this.stale ? (this.late ?? textOf(this.host, 'updateLate')) : this.interval}
+          </p>
+          {this.stale && this.detail ? (
+            <p part="detail" class="cf-freshness-banner__detail">
+              {this.detail}
+            </p>
+          ) : null}
         </div>
-        {this.slots.has('action') ? <div part="action" class="cf-freshness-banner__action"><slot name="action"></slot></div> : null}
+        {this.slots.has('action') ? (
+          <div part="action" class="cf-freshness-banner__action">
+            <slot name="action"></slot>
+          </div>
+        ) : null}
       </div>
     );
   }

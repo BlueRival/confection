@@ -21,9 +21,15 @@ const cardsOf = (parent: Element): LandingCard[] => [...parent.children].filter(
 
 // The sets of cards: the `groups` setting, the `cards` setting, or the child tags, in that order.
 export function setsOf(host: Element, groups: readonly LandingGroup[], cards: readonly LandingCard[]): LandingSets {
-  if (groups.length) return { grouped: true, list: groups };
-  if (cards.length) return { grouped: false, list: [{ heading: '', cards: [...cards] }] };
+  if (groups.length) {
+    return { grouped: true, list: groups };
+  }
+  if (cards.length) {
+    return { grouped: false, list: [{ heading: '', cards: [...cards] }] };
+  }
   const tags = [...host.children].filter((child) => child.localName === GROUP);
-  if (tags.length) return { grouped: true, list: tags.map((group) => ({ heading: itemText(group, 'heading'), cards: cardsOf(group) })) };
+  if (tags.length) {
+    return { grouped: true, list: tags.map((group) => ({ heading: itemText(group, 'heading'), cards: cardsOf(group) })) };
+  }
   return { grouped: false, list: [{ heading: '', cards: cardsOf(host) }] };
 }

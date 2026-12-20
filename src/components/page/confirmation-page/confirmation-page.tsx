@@ -43,8 +43,12 @@ const DEFAULTS = { links: [] as ConfirmationLink[] };
 @Component({
   tag: 'cf-confirmation-page',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'confirmation-page.css',
-    '../../text-styles/section-heading/section-heading.css', '../../actions/skip-link/skip-link.css', 'confirmation-page.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'confirmation-page.css',
+    '../../text-styles/section-heading/section-heading.css',
+    '../../actions/skip-link/skip-link.css',
+    'confirmation-page.host.css',
   ],
   shadow: true,
 })
@@ -84,9 +88,10 @@ export class CfConfirmationPage {
   private readonly skip = (event: MouseEvent): void => {
     event.preventDefault();
     const main = this.host.shadowRoot?.querySelector('main');
-    if (!main) return;
-    main.focus();
-    main.scrollIntoView({ block: 'start' });
+    if (main) {
+      main.focus();
+      main.scrollIntoView({ block: 'start' });
+    }
   };
 
   private panel(): VNode {
@@ -94,8 +99,17 @@ export class CfConfirmationPage {
     return (
       <div part="panel" class="cf-confirmation-page__panel">
         <Icon name="success" class="cf-confirmation-page__icon" />
-        <Title part="title" class="cf-confirmation-page__title">{this.heading}</Title>
-        {this.reference ? <p part="reference" class="cf-confirmation-page__reference">{this.referenceLabel ?? textOf(this.host, 'request')} <span part="reference-number" class="cf-confirmation-page__reference-number">{this.reference}</span></p> : null}
+        <Title part="title" class="cf-confirmation-page__title">
+          {this.heading}
+        </Title>
+        {this.reference ? (
+          <p part="reference" class="cf-confirmation-page__reference">
+            {this.referenceLabel ?? textOf(this.host, 'request')}{' '}
+            <span part="reference-number" class="cf-confirmation-page__reference-number">
+              {this.reference}
+            </span>
+          </p>
+        ) : null}
       </div>
     );
   }
@@ -104,7 +118,9 @@ export class CfConfirmationPage {
     const NextTitle = headingTag(Math.min(6, (Number(this.headingLevel) || 1) + 1), 2);
     return (
       <section part="next" class="cf-confirmation-page__next" aria-labelledby="next-title">
-        <NextTitle part="next-title" class="cf-section-heading" id="next-title">{this.nextHeading ?? textOf(this.host, 'whatHappensNext')}</NextTitle>
+        <NextTitle part="next-title" class="cf-section-heading" id="next-title">
+          {this.nextHeading ?? textOf(this.host, 'whatHappensNext')}
+        </NextTitle>
         <slot></slot>
       </section>
     );
@@ -113,7 +129,13 @@ export class CfConfirmationPage {
   private linkList(): VNode {
     return (
       <ul part="links" class="cf-confirmation-page__links">
-        {this.links.map(({ label, href }) => <li part="link"><cf-link variant="standalone" href={href}>{label}</cf-link></li>)}
+        {this.links.map(({ label, href }) => (
+          <li part="link">
+            <cf-link variant="standalone" href={href}>
+              {label}
+            </cf-link>
+          </li>
+        ))}
       </ul>
     );
   }
@@ -122,20 +144,40 @@ export class CfConfirmationPage {
     const hasBanner = this.slots.has('banner');
     const hasHeader = this.slots.has('header');
     return [
-      hasBanner || hasHeader ? <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>{textOf(this.host, 'skipToContent')}</a> : null,
-      hasBanner ? <div part="banner"><slot name="banner"></slot></div> : null,
-      hasHeader ? <div part="header"><slot name="header"></slot></div> : null,
+      hasBanner || hasHeader ? (
+        <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>
+          {textOf(this.host, 'skipToContent')}
+        </a>
+      ) : null,
+      hasBanner ? (
+        <div part="banner">
+          <slot name="banner"></slot>
+        </div>
+      ) : null,
+      hasHeader ? (
+        <div part="header">
+          <slot name="header"></slot>
+        </div>
+      ) : null,
       <main part="base" class="cf-confirmation-page" id="main-content" tabindex={-1}>
         <div class="cf-confirmation-page__body">
           <div part="column" class="cf-confirmation-page__column">
             {this.panel()}
-            {this.email ? <p part="receipt" class="cf-confirmation-page__receipt">{textOf(this.host, 'sentConfirmationTo', { email: this.email })}</p> : null}
+            {this.email ? (
+              <p part="receipt" class="cf-confirmation-page__receipt">
+                {textOf(this.host, 'sentConfirmationTo', { email: this.email })}
+              </p>
+            ) : null}
             {this.slots.has() ? this.next() : null}
             {this.links.length ? this.linkList() : null}
           </div>
         </div>
       </main>,
-      this.slots.has('footer') ? <div part="footer"><slot name="footer"></slot></div> : null,
+      this.slots.has('footer') ? (
+        <div part="footer">
+          <slot name="footer"></slot>
+        </div>
+      ) : null,
     ];
   }
 }

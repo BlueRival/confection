@@ -30,10 +30,14 @@ export class CfPullQuote {
   @Prop() detail = '';
 
   private renderSource(): VNode | null {
-    if (!this.name) return null;
+    if (!this.name) {
+      return null;
+    }
     return (
       <figcaption part="source" class="cf-pull-quote__source">
-        <cite part="cite" class="cf-pull-quote__cite">{this.name}</cite>
+        <cite part="cite" class="cf-pull-quote__cite">
+          {this.name}
+        </cite>
         {this.detail ? <span part="detail">{this.detail}</span> : null}
       </figcaption>
     );
@@ -42,7 +46,9 @@ export class CfPullQuote {
   render() {
     return (
       <figure part="base" class={{ 'cf-pull-quote': true, 'cf-pull-quote--centered': this.centered }} aria-hidden="true">
-        <blockquote part="quote" class="cf-pull-quote__text"><slot></slot></blockquote>
+        <blockquote part="quote" class="cf-pull-quote__text">
+          <slot></slot>
+        </blockquote>
         {this.renderSource()}
       </figure>
     );

@@ -33,7 +33,11 @@ export interface SampleData {
 
 type Row = readonly string[];
 /** A table. The cells are HTML, and the first one names the row. */
-export const table = (label: string, heads: readonly string[], rows: readonly Row[]): string => `<div class="docs-table" role="region" aria-label="${escaped(label)}" tabindex="0"><table>
+export const table = (
+  label: string,
+  heads: readonly string[],
+  rows: readonly Row[],
+): string => `<div class="docs-table" role="region" aria-label="${escaped(label)}" tabindex="0"><table>
 <thead><tr>${heads.map((head) => `<th scope="col">${head}</th>`).join('')}</tr></thead>
 <tbody>
 ${rows.map(([first = '', ...rest]) => `<tr><th scope="row">${first}</th>${rest.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('\n')}
@@ -62,28 +66,56 @@ ${FRAMEWORKS.map((framework) => codePanel(framework, code)).join('\n')}
 const sampleData = (item: Item): readonly SampleData[] =>
   item.samples.map(({ settings = {}, inner = {} }) => ({ settings: WINDOWS.has(item.id) ? { ...settings, open: false } : settings, inner }));
 // Between the tags of a script, only `<` could end it.
-const dataScript = (data: readonly SampleData[]): string => `<script type="application/json" id="sample-data">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
+const dataScript = (data: readonly SampleData[]): string =>
+  `<script type="application/json" id="sample-data">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
 
 const typeHtml = (type: string): string => (type === ICON_NAME ? `<a href="icons.html">${inlineCode(ICON_NAME)}</a>` : inlineCode(type));
 const defaultHtml = ({ default: value }: Property): string => (value === undefined ? '' : inlineCode(JSON.stringify(value)));
-const nameHtml = ({ name, attribute }: Property): string => inlineCode(name) + (attribute === undefined || attribute === name ? '' : `<br>${inlineCode(attribute)} in HTML`);
+const nameHtml = ({ name, attribute }: Property): string =>
+  inlineCode(name) + (attribute === undefined || attribute === name ? '' : `<br>${inlineCode(attribute)} in HTML`);
+
+const detail = (one: string): string => (one === 'void' ? 'Nothing' : inlineCode(one));
+
+const slotName = (name: string): string => (name === '' ? 'The content between the tags' : inlineCode(name));
 
 /** What a component takes and gives, under its tag when the item has more than one. */
 function componentHtml(component: Component, addressOf: AddressOf): string {
   const text = (one: string): string => inlineHtml(one, addressOf);
   const part = (title: string, heads: readonly string[], rows: readonly Row[]): string =>
     rows.length === 0 ? '' : `${heading(3, title, `${component.tag}-${title.toLowerCase()}`)}\n${table(`${title} of ${component.tag}`, heads, rows)}`;
-  const slotName = (name: string): string => (name === '' ? 'The content between the tags' : inlineCode(name));
-  const detail = (one: string): string => (one === 'void' ? 'Nothing' : inlineCode(one));
-  const types = component.types.filter((one) => one.name !== ICON_NAME).map((one) => (one.declaration.startsWith('export') ? one.declaration : `export type ${one.name} = ${one.declaration};`));
+  const types = component.types
+    .filter((one) => one.name !== ICON_NAME)
+    .map((one) => (one.declaration.startsWith('export') ? one.declaration : `export type ${one.name} = ${one.declaration};`));
   return [
-    part('Settings', ['Name', 'Type', 'Default', 'What it does'], component.properties.map((one) => [nameHtml(one), typeHtml(one.type), defaultHtml(one), text(one.description)])),
-    part('Slots', ['Name', 'What goes in it'], component.slots.map((one) => [slotName(one.name), text(one.description)])),
-    part('Events', ['Name', 'Detail', 'When'], component.events.map((one) => [inlineCode(one.name), detail(one.detail), text(one.description)])),
-    part('Methods', ['Name', 'What it does'], component.methods.map((one) => [inlineCode(one.signature), text(one.description)])),
-    part('Parts', ['Name', 'What it is'], component.parts.map((one) => [inlineCode(one.name), text(one.description)])),
+    part(
+      'Settings',
+      ['Name', 'Type', 'Default', 'What it does'],
+      component.properties.map((one) => [nameHtml(one), typeHtml(one.type), defaultHtml(one), text(one.description)]),
+    ),
+    part(
+      'Slots',
+      ['Name', 'What goes in it'],
+      component.slots.map((one) => [slotName(one.name), text(one.description)]),
+    ),
+    part(
+      'Events',
+      ['Name', 'Detail', 'When'],
+      component.events.map((one) => [inlineCode(one.name), detail(one.detail), text(one.description)]),
+    ),
+    part(
+      'Methods',
+      ['Name', 'What it does'],
+      component.methods.map((one) => [inlineCode(one.signature), text(one.description)]),
+    ),
+    part(
+      'Parts',
+      ['Name', 'What it is'],
+      component.parts.map((one) => [inlineCode(one.name), text(one.description)]),
+    ),
     types.length === 0 ? '' : `${heading(3, 'Types', `${component.tag}-types`)}\n${codeBlock(types.join('\n\n'), 'ts')}`,
-  ].filter((one) => one !== '').join('\n');
+  ]
+    .filter((one) => one !== '')
+    .join('\n');
 }
 
 const classesHtml = ({ classes, components }: Item): string => {
@@ -100,9 +132,17 @@ const tokensHtml = (item: Item, tokens: Library['tokens']): string => {
 };
 
 const guidanceHtml = ({ guidance }: Item, addressOf: AddressOf): string => {
-  if (guidance === undefined) return '';
+  if (guidance === undefined) {
+    return '';
+  }
   const { whenToUse, whenNotToUse, contentRules, accessibility, relatedItems } = guidance;
-  const parts = [['When to use it', whenToUse], ['When not to use it', whenNotToUse], ['Writing the text', contentRules], ['Accessibility', accessibility], ['Related', relatedItems]] as const;
+  const parts = [
+    ['When to use it', whenToUse],
+    ['When not to use it', whenNotToUse],
+    ['Writing the text', contentRules],
+    ['Accessibility', accessibility],
+    ['Related', relatedItems],
+  ] as const;
   return parts.map(([title, text]) => section(title, textHtml(text, addressOf))).join('\n');
 };
 
@@ -116,7 +156,11 @@ export function itemPage(item: Item, library: Library): Page {
   const several = item.components.length > 1;
   const tags = item.components.map((component) => inlineCode(`<${component.tag}>`)).join(' ');
   const reference = item.components.map((component) =>
-    section(several ? `Reference: ${component.tag}` : 'Reference', `${several ? `<p>${inlineHtml(component.description, addressOf)}</p>\n` : ''}${componentHtml(component, addressOf)}`));
+    section(
+      several ? `Reference: ${component.tag}` : 'Reference',
+      `${several ? `<p>${inlineHtml(component.description, addressOf)}</p>\n` : ''}${componentHtml(component, addressOf)}`,
+    ),
+  );
   const content = [
     `<header class="docs-head">
 <p class="cf-eyebrow-label"><a href="components.html#${item.category}">${categoryName(item.category)}</a></p>
@@ -131,5 +175,10 @@ ${tags === '' ? '' : `<p>${tags}</p>`}
     section('Tokens', tokensHtml(item, library.tokens)),
     dataScript(sampleData(item)),
   ];
-  return { file: `${item.id}.html`, title: item.title, description: item.description.replaceAll('`', ''), content: content.filter((one) => one !== '').join('\n') };
+  return {
+    file: `${item.id}.html`,
+    title: item.title,
+    description: item.description.replaceAll('`', ''),
+    content: content.filter((one) => one !== '').join('\n'),
+  };
 }

@@ -34,14 +34,18 @@ export class CfPrintThisPage {
 
   private readonly handleClick = (): void => {
     const proceed = !this.cfPrint.emit().defaultPrevented;
-    if (proceed) this.print();
+    if (proceed) {
+      this.print();
+    }
   };
 
   render() {
     return (
       <button part="button" class="cf-print-this-page" type="button" onClick={this.handleClick}>
         <Icon name="printer" class="cf-print-this-page__icon" />
-        <span part="label" class="cf-print-this-page__label">{this.label ?? textOf(this.host, 'printPage')}</span>
+        <span part="label" class="cf-print-this-page__label">
+          {this.label ?? textOf(this.host, 'printPage')}
+        </span>
       </button>
     );
   }

@@ -1,25 +1,38 @@
 import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './check-your-answers-row.tsx';
 import './check-your-answers-section.tsx';
 import './check-your-answers.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './check-your-answers.samples.ts';
 
-interface PageHost extends HTMLElement { declared: boolean; showError: boolean }
+interface PageHost extends HTMLElement {
+  declared: boolean;
+  showError: boolean;
+}
 
-const ROWS = '<cf-check-your-answers-section heading="Project"><cf-check-your-answers-row name="n" label="Project name" value="Storefront" change-href="#n"></cf-check-your-answers-row><cf-check-your-answers-row name="b" label="Budget" add-label="Add"></cf-check-your-answers-row></cf-check-your-answers-section>';
+const ROWS =
+  '<cf-check-your-answers-section heading="Project"><cf-check-your-answers-row name="n" label="Project name" value="Storefront" change-href="#n"></cf-check-your-answers-row><cf-check-your-answers-row name="b" label="Budget" add-label="Add"></cf-check-your-answers-row></cf-check-your-answers-section>';
 
 // The page with one section of two answers, one of them empty.
-async function answers(settings: Record<string, unknown> = {}, html = ROWS): Promise<{ host: PageHost; submit: () => Promise<Event>; box: () => HTMLElement }> {
+async function answers(
+  settings: Record<string, SettingValue> = {},
+  html = ROWS,
+): Promise<{ host: PageHost; submit: () => Promise<Event>; box: () => HTMLElement }> {
   const host = await mountElement<PageHost>('cf-check-your-answers', { heading: 'Check', ...settings }, html);
-  return { host, submit: () => send(inside(host, 'form'), new Event('submit', { bubbles: true, cancelable: true })), box: () => inside(host, 'cf-checkbox') };
+  return {
+    host,
+    submit: () => send(inside(host, 'form'), new Event('submit', { bubbles: true, cancelable: true })),
+    box: () => inside(host, 'cf-checkbox'),
+  };
 }
 
 // The section and its rows, which draw in their own shadow root.
-const section = (host: HTMLElement): HTMLElement => host.querySelector<HTMLElement>('cf-check-your-answers-section')!;
+const section = (host: HTMLElement): HTMLElement => present(host.querySelector<HTMLElement>('cf-check-your-answers-section'));
 
 describe('check-your-answers', () => {
   it('renders cf-check-your-answers with its defaults', async () => {
@@ -34,7 +47,9 @@ describe('check your answers behavior', () => {
     const submits = heard(host, 'cf-submit');
     expect((await submit()).defaultPrevented).toBe(true);
     expect([submits.length, host.showError, Reflect.get(box(), 'error')]).toEqual([0, true, 'Select the box to confirm your request']);
-    expect(Reflect.get(inside(host, 'cf-error-summary'), 'errors')).toEqual([{ href: '#f-declaration', message: 'Select the box to confirm your request' }]);
+    expect(Reflect.get(inside(host, 'cf-error-summary'), 'errors')).toEqual([
+      { href: '#f-declaration', message: 'Select the box to confirm your request' },
+    ]);
     Reflect.set(box(), 'checked', true);
     await send(box(), new Event('change', { bubbles: true }));
     expect([host.declared, host.showError, Reflect.get(box(), 'error')]).toEqual([true, false, '']);
@@ -76,10 +91,13 @@ describe('check your answers behavior', () => {
     expect(textsOf(section(host), 'dt')).toEqual(['Project name', 'Budget']);
     expect(textsOf(section(host), 'dd')).toEqual(['Storefront', 'Change project name', 'Not provided', 'Add budget']);
     const [change, add] = allInside(section(host), 'a');
-    expect((await click(change!)).defaultPrevented).toBe(true);
-    await click(add!);
-    expect(changes).toEqual([{ name: 'n', href: '#n' }, { name: 'b', href: '' }]);
-    expect(add!.getAttribute('href')).toBe('#');
+    expect((await click(present(change))).defaultPrevented).toBe(true);
+    await click(present(add));
+    expect(changes).toEqual([
+      { name: 'n', href: '#n' },
+      { name: 'b', href: '' },
+    ]);
+    expect(present(add).getAttribute('href')).toBe('#');
   });
 
   it('shows the progress bar only above 0, and the status message when one is given', async () => {
@@ -95,9 +113,36 @@ describe('check your answers behavior', () => {
   it('moves the focus to the heading with focusHeading()', async () => {
     const { host } = await answers();
     let focused = 0;
-    Reflect.set(inside(host, 'cf-form-page'), 'focusHeading', () => { focused += 1; });
+    Reflect.set(inside(host, 'cf-form-page'), 'focusHeading', () => {
+      focused += 1;
+    });
     await Reflect.get(host, 'focusHeading').call(host);
     expect(focused).toBe(1);
+  });
+});
+
+describe('the focus of check your answers', () => {
+  it('does nothing when the focus is asked for before the page has drawn its form', async () => {
+    const host = document.createElement('cf-check-your-answers');
+    document.body.replaceChildren(host);
+    await expect(Reflect.get(host, 'focusHeading').call(host)).resolves.toBeUndefined();
+  });
+
+  it('waits until the page inside has drawn before it moves to the heading', async () => {
+    const { host } = await answers();
+    const page = inside(host, 'cf-form-page');
+    const { promise: gate, resolve: drawn } = Promise.withResolvers<void>();
+    const order: string[] = [];
+    Reflect.set(page, 'componentOnReady', () => gate);
+    Reflect.set(page, 'focusHeading', () => {
+      order.push('focus');
+    });
+    const moving = Reflect.get(host, 'focusHeading').call(host);
+    await rendered();
+    expect(order).toEqual([]);
+    drawn();
+    await moving;
+    expect(order).toEqual(['focus']);
   });
 });
 
@@ -105,7 +150,11 @@ checkContract(import.meta.dirname, samples, {
   slots: ['status'],
   settings: ['declarationError', 'declarationLabel', 'eyebrow', 'heading', 'progress', 'progressLabel'],
   classes: [
-    'cf-check-your-answers__action', 'cf-check-your-answers__empty', 'cf-check-your-answers__link', 'cf-check-your-answers__list',
-    'cf-check-your-answers__row', 'cf-check-your-answers__section',
+    'cf-check-your-answers__action',
+    'cf-check-your-answers__empty',
+    'cf-check-your-answers__link',
+    'cf-check-your-answers__list',
+    'cf-check-your-answers__row',
+    'cf-check-your-answers__section',
   ],
 });

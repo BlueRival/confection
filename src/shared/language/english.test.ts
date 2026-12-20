@@ -15,13 +15,16 @@ const KEY = /(?<![=!]==\s)'(\w+)'/g;
 
 // A text written straight into the markup, where no language can reach it: an attribute a person or a screen reader reads, the words beside a
 // tag, or a quoted sentence or choice of words inside braces of the markup.
-const WRITTEN = new RegExp([
-  /\b(?:aria-label|aria-description|aria-roledescription|label|heading|title|placeholder|alt)="([A-Za-z][^"{]*)"/.source,
-  /(?<!=)>\s*(\(?[A-Za-z][A-Za-z ,.!?':]*[A-Za-z.!?:)])\s*</.source,
-  /\{'([A-Za-z][^']*)'\}/.source,
-  /\? '([A-Z][a-z][^']*)' : '([A-Z][a-z][^']*)'\}/.source,
-  /(?<!=)>\s*([A-Za-z][A-Za-z ,.!?':]*[A-Za-z])\s+\{/.source,
-].join('|'), 'g');
+const WRITTEN = new RegExp(
+  [
+    /\b(?:aria-label|aria-description|aria-roledescription|label|heading|title|placeholder|alt)="([A-Za-z][^"{]*)"/.source,
+    /(?<!=)>\s*(\(?[A-Za-z][A-Za-z ,.!?':]*[A-Za-z.!?:)])\s*</.source,
+    /\{'([A-Za-z][^']*)'\}/.source,
+    /\? '([A-Z][a-z][^']*)' : '([A-Z][a-z][^']*)'\}/.source,
+    /(?<!=)>\s*([A-Za-z][A-Za-z ,.!?':]*[A-Za-z])\s+\{/.source,
+  ].join('|'),
+  'g',
+);
 // A capitalized word or phrase in quotes anywhere in the code, which reaches a page however it travels: a column name, a fallback, a word of a state.
 // A sentence that starts a template, such as `Showing ${name}`, is caught the same way.
 const PHRASE = /'([A-Z][a-z]+(?: [A-Za-z]+)*\.?)'|`([A-Z][a-z]+ [^`$]*)/g;
@@ -39,13 +42,16 @@ const OWN_NAME_FILES = /((address-entry|choropleth-map)\.helpers|language-select
 const COMMENT = /\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm;
 
 const files = (): string[] =>
-  fs.readdirSync(SOURCE, { recursive: true, encoding: 'utf8' })
+  fs
+    .readdirSync(SOURCE, { recursive: true, encoding: 'utf8' })
     .filter((file) => /\.tsx?$/.test(file) && !/\.(spec|test|samples)\.ts$/.test(file) && !TABLE.test(file));
 const sources = (): string[] => files().map((file) => fs.readFileSync(path.join(SOURCE, file), 'utf8'));
 
 describe('the English texts', () => {
   const texts = sources();
-  const asked = new Set(texts.flatMap((text) => [...text.matchAll(ASKED)].flatMap((found) => [...(found[1] ?? '').matchAll(KEY)].map((key) => key[1] ?? ''))));
+  const asked = new Set(
+    texts.flatMap((text) => [...text.matchAll(ASKED)].flatMap((found) => [...(found[1] ?? '').matchAll(KEY)].map((key) => key[1] ?? ''))),
+  );
   // A key may also be held in a value of the type TextKey, such as the kind of a chart, and read with textOf later.
   const quoted = new Set(texts.flatMap((text) => [...text.matchAll(/'(\w+)'/g)].map((found) => found[1] ?? '')));
 
@@ -58,21 +64,36 @@ describe('the English texts', () => {
   });
 
   it('are the only words a component writes, so none is left in English on a page of another language', () => {
-    const written = files().filter((file) => file.endsWith('.tsx')).flatMap((file) =>
-      [...fs.readFileSync(path.join(SOURCE, file), 'utf8').replace(COMMENT, '').matchAll(WRITTEN)].map((found) => `${file}: ${found.slice(1).filter(Boolean).join(' | ')}`));
+    const written = files()
+      .filter((file) => file.endsWith('.tsx'))
+      .flatMap((file) =>
+        [...fs.readFileSync(path.join(SOURCE, file), 'utf8').replace(COMMENT, '').matchAll(WRITTEN)].map(
+          (found) => `${file}: ${found.slice(1).filter(Boolean).join(' | ')}`,
+        ),
+      );
     expect(written).toEqual([]);
   });
 
   it('leave no capitalized phrase in the code but the state words a setting takes as its value', () => {
-    const stray = files().filter((file) => !OWN_NAME_FILES.test(file) && !file.endsWith(`language${path.sep}state-words.ts`)).flatMap((file) =>
-      [...fs.readFileSync(path.join(SOURCE, file), 'utf8').replace(COMMENT, '').replace(THROWN, '').matchAll(PHRASE)].map((found) => found[1] ?? found[2] ?? '')
-        .filter((phrase) => !NOT_TEXT.has(phrase) && !phrase.startsWith('Arrow') && !(phrase.toLowerCase() in STATE_WORDS)).map((phrase) => `${file}: ${phrase}`));
+    const stray = files()
+      .filter((file) => !OWN_NAME_FILES.test(file) && !file.endsWith(`language${path.sep}state-words.ts`))
+      .flatMap((file) =>
+        [...fs.readFileSync(path.join(SOURCE, file), 'utf8').replace(COMMENT, '').replace(THROWN, '').matchAll(PHRASE)]
+          .map((found) => found[1] ?? found[2] ?? '')
+          .filter((phrase) => !NOT_TEXT.has(phrase) && !phrase.startsWith('Arrow') && !(phrase.toLowerCase() in STATE_WORDS))
+          .map((phrase) => `${file}: ${phrase}`),
+      );
     expect(stray).toEqual([]);
   });
 
   it('leave no sentence built of values and English words in a template', () => {
-    const built = files().filter((file) => !file.endsWith('components.d.ts')).flatMap((file) =>
-      [...fs.readFileSync(path.join(SOURCE, file), 'utf8').replace(COMMENT, '').replace(THROWN, '').matchAll(BETWEEN)].map((found) => `${file}: ${found[1] ?? found[2] ?? ''}`));
+    const built = files()
+      .filter((file) => !file.endsWith('components.d.ts'))
+      .flatMap((file) =>
+        [...fs.readFileSync(path.join(SOURCE, file), 'utf8').replace(COMMENT, '').replace(THROWN, '').matchAll(BETWEEN)].map(
+          (found) => `${file}: ${found[1] ?? found[2] ?? ''}`,
+        ),
+      );
     expect(built).toEqual([]);
   });
 });

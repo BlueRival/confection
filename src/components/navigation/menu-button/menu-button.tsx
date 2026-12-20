@@ -30,8 +30,12 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-menu-button',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css',
-    '../dropdown-menu/dropdown-menu.css', 'menu-button.css', 'menu-button.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    '../dropdown-menu/dropdown-menu.css',
+    'menu-button.css',
+    'menu-button.host.css',
   ],
   shadow: true,
 })
@@ -41,13 +45,12 @@ export class CfMenuButton extends CfDropdownMenuBase {
   /** The icon before the label. */
   @Prop() leadingIcon: IconName = 'menu';
 
-  protected override get labelWord(): string { return textOf(this.host, 'menu'); }
+  protected override get labelWord(): string {
+    return textOf(this.host, 'menu');
+  }
 
   protected override renderTriggerContent(): VNode[] {
     const glyph: IconName = this.open && this.leadingIcon === 'menu' ? 'close' : this.leadingIcon;
-    return [
-      <Icon name={glyph} class="cf-button__icon cf-menu-button__icon" />,
-      this.iconOnly ? null : <span>{this.label ?? this.labelWord}</span>,
-    ];
+    return [<Icon name={glyph} class="cf-button__icon cf-menu-button__icon" />, this.iconOnly ? null : <span>{this.label ?? this.labelWord}</span>];
   }
 }

@@ -37,12 +37,22 @@ export class CfLegend {
   @Prop() items: LegendItem[] = [];
 
   private renderItem(item: LegendItem, index: number, shape: string) {
-    const swatch = { 'cf-legend__swatch': true, [`cf-legend__swatch--${item.slot ?? Math.min(index + 1, LAST_SLOT)}`]: true, [`cf-legend__swatch--${shape}`]: shape !== 'square' };
+    const swatch = {
+      'cf-legend__swatch': true,
+      [`cf-legend__swatch--${item.slot ?? Math.min(index + 1, LAST_SLOT)}`]: true,
+      [`cf-legend__swatch--${shape}`]: shape !== 'square',
+    };
     return (
       <li part="item" class="cf-legend__item">
         <span part="swatch" class={swatch} aria-hidden="true" data-color={item.color || undefined}></span>
-        <span part="label" class="cf-legend__label">{item.label}</span>
-        {this.showValues && item.value ? <span part="value" class="cf-legend__value">{item.value}</span> : null}
+        <span part="label" class="cf-legend__label">
+          {item.label}
+        </span>
+        {this.showValues && item.value ? (
+          <span part="value" class="cf-legend__value">
+            {item.value}
+          </span>
+        ) : null}
       </li>
     );
   }
@@ -50,7 +60,12 @@ export class CfLegend {
   render() {
     const shape = this.shape === 'line' || this.shape === 'dot' ? this.shape : 'square';
     return (
-      <ul part="base" class={{ 'cf-legend': true, 'cf-legend--vertical': this.layout === 'vertical' }} role="list" aria-label={this.label || textOf(this.host, 'chartLegend')}>
+      <ul
+        part="base"
+        class={{ 'cf-legend': true, 'cf-legend--vertical': this.layout === 'vertical' }}
+        role="list"
+        aria-label={this.label || textOf(this.host, 'chartLegend')}
+      >
         {(this.items ?? []).map((item, index) => this.renderItem(item, index, shape))}
       </ul>
     );

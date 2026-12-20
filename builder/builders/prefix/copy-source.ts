@@ -19,7 +19,10 @@ export function copySource(from: string, to: string, { rename, renamePath, asIs,
   for (const file of listFiles(from, (one) => !isLeftOut(one))) {
     const target = path.join(to, renamePath(path.relative(from, file)));
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    if (isRenamed(file) && !file.startsWith(asIs + path.sep)) fs.writeFileSync(target, rename(fs.readFileSync(file, 'utf8')));
-    else fs.copyFileSync(file, target);
+    if (isRenamed(file) && !file.startsWith(asIs + path.sep)) {
+      fs.writeFileSync(target, rename(fs.readFileSync(file, 'utf8')));
+    } else {
+      fs.copyFileSync(file, target);
+    }
   }
 }

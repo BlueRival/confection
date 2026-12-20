@@ -17,7 +17,13 @@ import { SlotWatcher } from '../../../shared/slots';
  */
 @Component({
   tag: 'cf-figure-and-caption',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../text-styles/caption-text/caption-text.css', 'figure-and-caption.css', 'figure-and-caption.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../text-styles/caption-text/caption-text.css',
+    'figure-and-caption.css',
+    'figure-and-caption.host.css',
+  ],
   shadow: true,
 })
 export class CfFigureAndCaption {
@@ -42,11 +48,22 @@ export class CfFigureAndCaption {
     const hasCaption = Boolean(this.label || this.source || this.slots.has('caption'));
     return (
       <figure part="base" class="cf-figure-and-caption">
-        <div part="media" class="cf-figure-and-caption__media"><slot></slot></div>
+        <div part="media" class="cf-figure-and-caption__media">
+          <slot></slot>
+        </div>
         {hasCaption ? (
           <figcaption part="caption" class="cf-figure-and-caption__caption cf-caption-text">
-            {this.label ? <strong part="label" class="cf-figure-and-caption__label">{this.label}</strong> : null}{' '}<slot name="caption"></slot>
-            {this.source ? <span part="source" class="cf-figure-and-caption__source">{this.source}</span> : null}
+            {this.label ? (
+              <strong part="label" class="cf-figure-and-caption__label">
+                {this.label}
+              </strong>
+            ) : null}{' '}
+            <slot name="caption"></slot>
+            {this.source ? (
+              <span part="source" class="cf-figure-and-caption__source">
+                {this.source}
+              </span>
+            ) : null}
           </figcaption>
         ) : null}
       </figure>

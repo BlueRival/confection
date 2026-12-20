@@ -13,9 +13,13 @@ describe('timeline', () => {
   let host: HTMLElement;
 
   beforeAll(async () => {
-    host = await mountElement('cf-timeline', {}, `
+    host = await mountElement(
+      'cf-timeline',
+      {},
+      `
       <cf-timeline-event heading="Approved" time="May 3" datetime="2026-05-03" status="success">By <b>Dana</b></cf-timeline-event>
-      <cf-timeline-event heading="Sent" time="May 1"></cf-timeline-event>`);
+      <cf-timeline-event heading="Sent" time="May 1"></cf-timeline-event>`,
+    );
   });
 
   it('draws each event in the order given', () => {
@@ -36,7 +40,11 @@ describe('timeline', () => {
   });
 
   it('draws a detail that is only a picture', async () => {
-    const pictured = await mountElement('cf-timeline', {}, '<cf-timeline-event heading="Opened"><img src="/a.jpg" alt="The new office"></cf-timeline-event>');
+    const pictured = await mountElement(
+      'cf-timeline',
+      {},
+      '<cf-timeline-event heading="Opened"><img src="/a.jpg" alt="The new office"></cf-timeline-event>',
+    );
     expect(allInside(pictured, '[part=detail]')).toHaveLength(1);
   });
 
@@ -60,7 +68,11 @@ describe('timeline', () => {
   });
 
   it('draws the events of the list before the events between the tags', async () => {
-    const both = await mountElement('cf-timeline', { events: [{ heading: 'First' }], headingLevel: 2 }, '<cf-timeline-event heading="Second"></cf-timeline-event>');
+    const both = await mountElement(
+      'cf-timeline',
+      { events: [{ heading: 'First' }], headingLevel: 2 },
+      '<cf-timeline-event heading="Second"></cf-timeline-event>',
+    );
     expect(textsOf(both, 'h2')).toEqual(['First', 'Second']);
   });
 

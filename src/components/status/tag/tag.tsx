@@ -54,10 +54,24 @@ export class CfTag {
   private renderContent(): VNode | VNode[] {
     const content = [
       this.iconName ? <Icon name={this.iconName} class="cf-tag__icon" /> : null,
-      <span part="label" class="cf-tag__label">{this.label}</span>,
+      <span part="label" class="cf-tag__label">
+        {this.label}
+      </span>,
     ];
-    if (this.href) return <a part="control" class="cf-tag__control" href={this.href}>{content}</a>;
-    if (this.clickable) return <button part="control" type="button" class="cf-tag__control">{content}</button>;
+    if (this.href) {
+      return (
+        <a part="control" class="cf-tag__control" href={this.href}>
+          {content}
+        </a>
+      );
+    }
+    if (this.clickable) {
+      return (
+        <button part="control" type="button" class="cf-tag__control">
+          {content}
+        </button>
+      );
+    }
     return content;
   }
 
@@ -72,7 +86,13 @@ export class CfTag {
       <span part="base" class={classes} data-color={this.color || undefined}>
         {this.renderContent()}
         {this.removable ? (
-          <button part="remove" type="button" class="cf-tag__remove" aria-label={textOf(this.host, 'removeItem', { name: this.label })} onClick={this.remove}>
+          <button
+            part="remove"
+            type="button"
+            class="cf-tag__remove"
+            aria-label={textOf(this.host, 'removeItem', { name: this.label })}
+            onClick={this.remove}
+          >
             <Icon name="close" class="cf-tag__remove-icon" />
           </button>
         ) : null}

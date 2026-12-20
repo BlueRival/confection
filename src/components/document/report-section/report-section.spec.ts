@@ -14,6 +14,9 @@ describe('report-section', () => {
 
 checkContract(import.meta.dirname, samples, {
   classes: [
-    'cf-report-section__heading--level-2', 'cf-report-section__heading--level-3', 'cf-report-section__subsection', 'cf-report-section__subsections',
+    'cf-report-section__heading--level-2',
+    'cf-report-section__heading--level-3',
+    'cf-report-section__subsection',
+    'cf-report-section__subsections',
   ],
 });

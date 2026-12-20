@@ -6,6 +6,11 @@ import type { TemplateFiles } from './email-templates.ts';
 
 /** The email template files of the folder `folder`, by name without `.html`. */
 export function readEmailTemplates(folder: string): TemplateFiles {
-  const names = fs.readdirSync(folder).filter((file) => file.endsWith('.html')).sort();
-  return templateFilesSchema.parse(Object.fromEntries(names.map((file) => [path.basename(file, '.html'), fs.readFileSync(path.join(folder, file), 'utf8')])));
+  const names = fs
+    .readdirSync(folder)
+    .filter((file) => file.endsWith('.html'))
+    .toSorted();
+  return templateFilesSchema.parse(
+    Object.fromEntries(names.map((file) => [path.basename(file, '.html'), fs.readFileSync(path.join(folder, file), 'utf8')])),
+  );
 }

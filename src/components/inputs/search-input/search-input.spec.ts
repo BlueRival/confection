@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './search-input.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -7,12 +8,20 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { click, enter, heard, inside, press } from '../../../../spec-support/user.ts';
 import { samples } from './search-input.samples.ts';
 
-interface SearchHost extends HTMLElement { value: string }
+interface SearchHost extends HTMLElement {
+  value: string;
+}
 
 // A search field with this setting, its native input, and the clear button when there is one.
-async function field(settings: Record<string, unknown> = {}): Promise<{ host: SearchHost; input: HTMLInputElement; clearButton: () => HTMLElement | null }> {
+async function field(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: SearchHost; input: HTMLInputElement; clearButton: () => HTMLElement | null }> {
   const host = await mountElement<SearchHost>('cf-search-input', { label: 'Search', ...settings });
-  return { host, input: inside<HTMLInputElement>(host, 'input'), clearButton: () => host.shadowRoot?.querySelector<HTMLElement>('[part="clear"]') ?? null };
+  return {
+    host,
+    input: inside<HTMLInputElement>(host, 'input'),
+    clearButton: () => host.shadowRoot?.querySelector<HTMLElement>('[part="clear"]') ?? null,
+  };
 }
 
 describe('search-input', () => {
@@ -87,7 +96,12 @@ describe('search-input', () => {
 
   it('gives the input its size, placeholder, search type, and search key hint', async () => {
     const { input } = await field({ size: 'sm', placeholder: 'Project name', required: true });
-    expect([input.classList.contains('cf-text-input--sm'), input.placeholder, input.type, input.getAttribute('enterkeyhint')]).toEqual([true, 'Project name', 'search', 'search']);
+    expect([input.classList.contains('cf-text-input--sm'), input.placeholder, input.type, input.getAttribute('enterkeyhint')]).toEqual([
+      true,
+      'Project name',
+      'search',
+      'search',
+    ]);
   });
 });
 

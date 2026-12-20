@@ -1,19 +1,27 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './tooltip.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { inside, point, press, sendThroughSlot } from '../../../../spec-support/user.ts';
+import { inside, point, press, send, sendThroughSlot } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './tooltip.samples.ts';
+import { resolveTarget } from './tooltip.helpers.ts';
 
-interface TooltipHost extends HTMLElement { open: boolean; text: string; show: () => Promise<void>; hide: () => Promise<void> }
+interface TooltipHost extends HTMLElement {
+  open: boolean;
+  text: string;
+  show: () => Promise<void>;
+  hide: () => Promise<void>;
+}
 
 // A tooltip around a button, and its container, which hears the pointer.
-async function around(settings: Record<string, unknown> = {}): Promise<{ host: TooltipHost; container: HTMLElement; button: HTMLElement }> {
+async function around(settings: Record<string, SettingValue> = {}): Promise<{ host: TooltipHost; container: HTMLElement; button: HTMLElement }> {
   const host = await mountElement<TooltipHost>('cf-tooltip', { text: 'Exports the findings', delay: 300, ...settings }, '<button>Export</button>');
-  return { host, container: inside(host, '.cf-tooltip'), button: host.querySelector('button')! };
+  return { host, container: inside(host, '.cf-tooltip'), button: present(host.querySelector('button')) };
 }
 
 // Moves the fake clock on, with a little more so that the renders that follow are drawn, then puts the real clock back.
@@ -118,8 +126,22 @@ describe('using a tooltip', () => {
     expect(button.hasAttribute('aria-description')).toBe(false);
   });
 
+  it('moves the description to a new trigger when the page replaces the old one', async () => {
+    const { host, button } = await around();
+    await rendered();
+    const replacement = document.createElement('button');
+    button.replaceWith(replacement);
+    await send(inside(host, 'slot'), new Event('slotchange'));
+    await vi.waitFor(() => expect(replacement.getAttribute('aria-description')).toBe('Exports the findings'));
+    expect(button.hasAttribute('aria-description')).toBe(false);
+  });
+
   it('keeps a description that the trigger already has', async () => {
-    const host = await mountElement<TooltipHost>('cf-tooltip', { text: 'Exports the findings' }, '<button aria-description="Own text">Export</button>');
+    const host = await mountElement<TooltipHost>(
+      'cf-tooltip',
+      { text: 'Exports the findings' },
+      '<button aria-description="Own text">Export</button>',
+    );
     await rendered();
     expect(host.querySelector('button')?.getAttribute('aria-description')).toBe('Own text');
   });
@@ -130,12 +152,26 @@ describe('where a tooltip opens', () => {
     { where: 'centered on a trigger with room on both sides', left: 600, width: 80, page: 1280, direction: 'ltr', align: 'center' },
     { where: 'from the left edge of a trigger at the left edge', left: 10, width: 40, page: 1280, direction: 'ltr', align: 'start' },
     { where: 'from the right edge of a trigger at the right edge', left: 1240, width: 30, page: 1280, direction: 'ltr', align: 'end' },
-    { where: 'from the left edge, which is the end of a page that reads from the right', left: 10, width: 40, page: 1280, direction: 'rtl', align: 'end' },
-    { where: 'in a window narrower than the bubble, from the side nearer to the trigger', left: 120, width: 20, page: 150, direction: 'ltr', align: 'end' },
+    {
+      where: 'from the left edge, which is the end of a page that reads from the right',
+      left: 10,
+      width: 40,
+      page: 1280,
+      direction: 'rtl',
+      align: 'end',
+    },
+    {
+      where: 'in a window narrower than the bubble, from the side nearer to the trigger',
+      left: 120,
+      width: 20,
+      page: 150,
+      direction: 'ltr',
+      align: 'end',
+    },
     { where: 'in that window from the left edge of a trigger at the left', left: 20, width: 20, page: 150, direction: 'ltr', align: 'start' },
   ])('opens $where', async ({ left, width, page, direction, align }) => {
     const { restore } = placeBoxes({ '.cf-tooltip': [left, 100, width, 40], '.cf-tooltip__bubble': [0, 0, 200, 30] }, page);
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, getPropertyValue: () => '' } as unknown as CSSStyleDeclaration);
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(Object.assign(Object.create(null), { direction, getPropertyValue: () => '' }));
     try {
       const { host } = await around({ open: true });
       await rendered();
@@ -181,8 +217,30 @@ describe('where a tooltip opens', () => {
     { where: 'near the top of the window, set to open above where it just fits', placement: 'top', top: 310, above: true },
     { where: 'at the top of the window, set to open above where there is no room', placement: 'top', top: 20, above: false },
   ])('opens $where: above is $above', async ({ placement, top, above }) => {
-    const open = (): Promise<HTMLElement> => mount(`<cf-tooltip text="Exports the findings" placement="${placement}" open><button>Export</button></cf-tooltip>`);
+    const open = (): Promise<HTMLElement> =>
+      mount(`<cf-tooltip text="Exports the findings" placement="${placement}" open><button>Export</button></cf-tooltip>`);
     expect(await opensAbove(open, top, { surface: 'cf-tooltip__bubble', above: 'cf-tooltip--above' })).toBe(above);
+  });
+});
+
+// The DOM of the spec run does not report delegatesFocus of a shadow root, so the roots say it themselves.
+const delegating = (host: Element, ...children: Element[]): void => {
+  const root = host.attachShadow({ mode: 'open', delegatesFocus: true });
+  Object.defineProperty(root, 'delegatesFocus', { value: true });
+  root.append(...children);
+};
+
+describe('the element that carries the description of a tooltip', () => {
+  it('is the focusable element inside a component that delegates focus, however deep, and the element itself otherwise', () => {
+    const outer = document.createElement('div');
+    const middle = document.createElement('div');
+    const button = document.createElement('button');
+    middle.setAttribute('tabindex', '0');
+    delegating(outer, middle);
+    delegating(middle, button);
+    expect(resolveTarget(outer)).toBe(button);
+    expect(resolveTarget(button)).toBe(button);
+    expect(resolveTarget(null)).toBeNull();
   });
 });
 

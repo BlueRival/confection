@@ -9,7 +9,6 @@ import { compat, shape, theme } from './theme.ts';
 import { type } from './type.ts';
 import { brand, fiscal, place, terms } from './words.ts';
 
-
 const keys = {
   schema: choice([1]).optional(),
   // The first part of every tag and token name: `<prefix>-button`, `--<prefix>-color-...`.
@@ -44,11 +43,23 @@ export const configSchema = section(keys, { notAMap: 'the config must be a map o
   config.signature?.band?.stops?.forEach((stop, index) => {
     const name = typeof stop === 'string' && stop.startsWith(BRAND_STOP) ? stop.slice(BRAND_STOP.length) : undefined;
     if (name !== undefined && brandNames && !brandNames.includes(name)) {
-      context.addIssue({ code: 'custom', path: ['signature', 'band', 'stops', index], message: `"${name}" is not in color.brand (${brandNames.join(', ')})` });
+      context.addIssue({
+        code: 'custom',
+        path: ['signature', 'band', 'stops', index],
+        message: `"${name}" is not in color.brand (${brandNames.join(', ')})`,
+      });
     }
   });
-  if (config.obfuscate && config.sourceMaps) context.addIssue({ code: 'custom', path: ['obfuscate'], message: 'obfuscate needs sourceMaps: false, because a source map holds the source' });
-  if (config.obfuscate && !config.minify) context.addIssue({ code: 'custom', path: ['obfuscate'], message: 'obfuscate needs minify: true, because a script that is not minified keeps its names' });
+  if (config.obfuscate && config.sourceMaps) {
+    context.addIssue({ code: 'custom', path: ['obfuscate'], message: 'obfuscate needs sourceMaps: false, because a source map holds the source' });
+  }
+  if (config.obfuscate && !config.minify) {
+    context.addIssue({
+      code: 'custom',
+      path: ['obfuscate'],
+      message: 'obfuscate needs minify: true, because a script that is not minified keeps its names',
+    });
+  }
 }, whenValid);
 
 /** A config, after its defaults are filled in. */

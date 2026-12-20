@@ -11,12 +11,19 @@ import { buildData } from './data.ts';
 import { toJson } from './json.ts';
 import { makePalette } from './palette.ts';
 import { registryOf } from './registry.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const registry = registryOf(STOCK_FOLDER);
 const tokenRoles = parseTokenRoles(registry.text('token-roles.json'));
 const FAMILIES = (first: string, anchor?: string) => [
-  { name: first, ...(anchor === undefined ? {} : { anchor }) }, { name: 'red', anchor: '#B9473E' }, { name: 'purple', anchor: '#984FA6' }, { name: 'green', anchor: '#05893E' },
-  { name: 'yellow', anchor: '#E6C13B' }, { name: 'pink', anchor: '#D2557F' }, { name: 'cyan', anchor: '#007E9A' }, { name: 'slate' },
+  { name: first, ...(anchor === undefined ? {} : { anchor }) },
+  { name: 'red', anchor: '#B9473E' },
+  { name: 'purple', anchor: '#984FA6' },
+  { name: 'green', anchor: '#05893E' },
+  { name: 'yellow', anchor: '#E6C13B' },
+  { name: 'pink', anchor: '#D2557F' },
+  { name: 'cyan', anchor: '#007E9A' },
+  { name: 'slate' },
 ];
 const BAND = { style: 'gradient', stops: ['#112233', '#445566'] };
 
@@ -25,16 +32,32 @@ interface Options {
   readonly anchor?: string;
   readonly brand?: readonly { name: string; hex: string }[];
   readonly ink?: string;
-  readonly band?: Record<string, unknown>;
+  readonly band?: Record<string, JsonValue>;
   readonly shadowColor?: 'ink' | 'neutral';
   readonly official?: readonly { name: string; hex: string }[];
-  readonly roles?: Record<string, unknown>;
+  readonly roles?: Record<string, JsonValue>;
 }
 
 /** The inputs of buildData for a config, made the way the engines make them. */
-const inputsOf = ({ first = 'blue', anchor, brand = [{ name: first, hex: '#2557d6' }], ink, band = BAND, shadowColor, official, roles }: Options = {}) => {
+const inputsOf = ({
+  first = 'blue',
+  anchor,
+  brand = [{ name: first, hex: '#2557d6' }],
+  ink,
+  band = BAND,
+  shadowColor,
+  official,
+  roles,
+}: Options = {}) => {
   const config = parseConfig({
-    color: { brand, families: FAMILIES(first, anchor), neutral: { name: 'slate', hueFrom: first, tint: 'low' }, ...(ink === undefined ? {} : { ink }), ...(official === undefined ? {} : { official }), ...(roles === undefined ? {} : { roles }) },
+    color: {
+      brand,
+      families: FAMILIES(first, anchor),
+      neutral: { name: 'slate', hueFrom: first, tint: 'low' },
+      ...(ink === undefined ? {} : { ink }),
+      ...(official === undefined ? {} : { official }),
+      ...(roles === undefined ? {} : { roles }),
+    },
     signature: { band },
     ...(shadowColor === undefined ? {} : { shape: { shadowColor } }),
   });
@@ -45,8 +68,11 @@ const inputsOf = ({ first = 'blue', anchor, brand = [{ name: first, hex: '#2557d
   const semantic = buildSemanticColor(cfg, palette, { stock: registry, roles: tokenRoles });
   const chart = registry.text('tokens/primitive/color-chart.tokens.json');
   const files = new Map([
-    ['primitive/color-ramps.tokens.json', toJson(rampsObj)], ['primitive/color-brand.tokens.json', toJson(brandObj)], ['primitive/color-chart.tokens.json', chart],
-    ['semantic/color.light.tokens.json', toJson(semantic.light)], ['semantic/color.dark.tokens.json', toJson(semantic.dark)],
+    ['primitive/color-ramps.tokens.json', toJson(rampsObj)],
+    ['primitive/color-brand.tokens.json', toJson(brandObj)],
+    ['primitive/color-chart.tokens.json', chart],
+    ['semantic/color.light.tokens.json', toJson(semantic.light)],
+    ['semantic/color.dark.tokens.json', toJson(semantic.dark)],
   ]);
   return { cfg, parts: { files, palette, semantic, registry, tokenRoles } };
 };
@@ -58,16 +84,24 @@ type Inputs = ReturnType<typeof inputsOf>;
 const build = (inputs: Inputs, cfg: NormalizedConfig = inputs.cfg) => buildData(cfg, inputs.parts);
 
 /** The members of a data object by these names. */
-const members = (data: unknown, names: readonly string[]): unknown => {
-  const found: Record<string, unknown> = {};
-  if (typeof data === 'object' && data !== null) for (const [key, value] of Object.entries(data)) if (names.includes(key)) found[key] = value;
+const members = (data: JsonValue, names: readonly string[]): JsonValue => {
+  const found: Record<string, JsonValue> = {};
+  if (typeof data === 'object' && data !== null) {
+    for (const [key, value] of Object.entries(data)) {
+      if (names.includes(key)) {
+        found[key] = value;
+      }
+    }
+  }
   return found;
 };
 /** The value at a dotted path of a data tree, or undefined. */
-const at = (data: unknown, path: string): unknown => {
+const at = (data: JsonValue | undefined, path: string): JsonValue | undefined => {
   let node = data;
   for (const name of path.split('.')) {
-    if (typeof node !== 'object' || node === null) return undefined;
+    if (typeof node !== 'object' || node === null) {
+      return undefined;
+    }
     node = Object.entries(node).find(([key]) => key === name)?.[1];
   }
   return node;
@@ -78,8 +112,14 @@ describe('buildData of a config with the template names', () => {
 
   it('gives the families by role with the name and its capitalized form', () => {
     expect(at(data, 'fam')).toEqual({
-      primary: { name: 'blue', nameCap: 'Blue' }, error: { name: 'red', nameCap: 'Red' }, visited: { name: 'purple', nameCap: 'Purple' }, success: { name: 'green', nameCap: 'Green' },
-      warning: { name: 'yellow', nameCap: 'Yellow' }, accent: { name: 'pink', nameCap: 'Pink' }, info: { name: 'cyan', nameCap: 'Cyan' }, neutral: { name: 'slate', nameCap: 'Slate' },
+      primary: { name: 'blue', nameCap: 'Blue' },
+      error: { name: 'red', nameCap: 'Red' },
+      visited: { name: 'purple', nameCap: 'Purple' },
+      success: { name: 'green', nameCap: 'Green' },
+      warning: { name: 'yellow', nameCap: 'Yellow' },
+      accent: { name: 'pink', nameCap: 'Pink' },
+      info: { name: 'cyan', nameCap: 'Cyan' },
+      neutral: { name: 'slate', nameCap: 'Slate' },
     });
     expect(at(data, 'families')).toEqual({});
   });
@@ -96,18 +136,30 @@ describe('buildData of a config with the template names', () => {
   it('gives the description of a token in the words of its token file', () => {
     expect(at(data, 'tokenNote.color.white')).toBe('Pure white, used for canvas and for text on dark fills.');
   });
-
 });
 
 describe('buildData of a config with the template names, for the icons, the band, and the facts', () => {
   const data = dataOf();
 
   it('gives the icon set, its name, whether it follows the text family, and the words of its style', () => {
-    expect(at(data, 'icons')).toEqual({ style: 'soft', name: 'Soft', followsText: true, strokeWidth: '2', lineCap: 'round', lineJoin: 'round', cornerRadius: '1.5', lineCapValue: 'round', lineJoinValue: 'round' });
+    expect(at(data, 'icons')).toEqual({
+      style: 'soft',
+      name: 'Soft',
+      followsText: true,
+      strokeWidth: '2',
+      lineCap: 'round',
+      lineJoin: 'round',
+      cornerRadius: '1.5',
+      lineCapValue: 'round',
+      lineJoinValue: 'round',
+    });
   });
 
   it('gives the band with its stops and the share of each stop', () => {
-    expect(members(data, ['band', 'theme'])).toEqual({ band: { name: 'brand band', style: 'gradient', count: 2, stops: ['#112233', '#445566'], percent: 50 }, theme: { default: 'light' } });
+    expect(members(data, ['band', 'theme'])).toEqual({
+      band: { name: 'brand band', style: 'gradient', count: 2, stops: ['#112233', '#445566'], percent: 50 },
+      theme: { default: 'light' },
+    });
   });
 
   it('gives the facts of the brand colors, the named tokens, and the actions', () => {
@@ -135,13 +187,25 @@ describe('buildData of a config that names its first family in its own words', (
   });
 
   it('gives the colors by the template names, the brand color under both names, and the dataviz names in the template words', () => {
-    expect([at(data, 'hex.color.blue.5'), at(data, 'hex.color.brand.ocean'), at(data, 'hex.color.brand.blue'), at(data, 'hexLight.color.dataviz.sequential.blue.1')]).toEqual(['#EBF1FF', '#2557D6', '#2557D6', '#EBF1FF']);
+    expect([
+      at(data, 'hex.color.blue.5'),
+      at(data, 'hex.color.brand.ocean'),
+      at(data, 'hex.color.brand.blue'),
+      at(data, 'hexLight.color.dataviz.sequential.blue.1'),
+    ]).toEqual(['#EBF1FF', '#2557D6', '#2557D6', '#EBF1FF']);
     expect(Object.keys(at(data, 'hexLight.color.dataviz.diverging') ?? {})).toEqual(['red-blue']);
   });
 });
 
 describe('buildData of a config with brand colors of both names of a renamed family', () => {
-  const data = dataOf({ first: 'ocean', brand: [{ name: 'ocean', hex: '#2557d6' }, { name: 'blue', hex: '#112233' }], official: [{ name: 'ocean', hex: '#336699' }] });
+  const data = dataOf({
+    first: 'ocean',
+    brand: [
+      { name: 'ocean', hex: '#2557d6' },
+      { name: 'blue', hex: '#112233' },
+    ],
+    official: [{ name: 'ocean', hex: '#336699' }],
+  });
 
   it('keeps the value of a brand color that already has the template name', () => {
     expect([at(data, 'hex.color.brand.ocean'), at(data, 'hex.color.brand.blue')]).toEqual(['#2557D6', '#112233']);
@@ -197,7 +261,10 @@ describe('buildData of a dark theme with fewer tokens than the light theme', () 
 describe('buildData of token roles that name tokens the theme does not have', () => {
   it('says the brand text is not a brand color and the accent action is not filled with the brand color', () => {
     const inputs = inputsOf({ roles: { accentAction: 'solid' } });
-    const missing = { ...tokenRoles, roles: { ...tokenRoles.roles, 'engines.brand-text': 'color.text.nowhere', 'engines.accent-action': 'color.action.nowhere' } };
+    const missing = {
+      ...tokenRoles,
+      roles: { ...tokenRoles.roles, 'engines.brand-text': 'color.text.nowhere', 'engines.accent-action': 'color.action.nowhere' },
+    };
     const data = buildData(inputs.cfg, { ...inputs.parts, tokenRoles: missing });
     expect([at(data, 'brandColor.text'), at(data, 'actions.accentBrand')]).toEqual([false, false]);
   });
@@ -206,7 +273,9 @@ describe('buildData of token roles that name tokens the theme does not have', ()
 describe('buildData of inputs that are not complete', () => {
   it('fails when the primitive colors have no brand group', () => {
     const inputs = inputsOf();
-    expect(() => build({ ...inputs, parts: { ...inputs.parts, palette: { ...inputs.parts.palette, primitives: new Map() } } })).toThrow(new TypeError('The primitive colors have no color.brand group'));
+    expect(() => build({ ...inputs, parts: { ...inputs.parts, palette: { ...inputs.parts.palette, primitives: new Map() } } })).toThrow(
+      new TypeError('The primitive colors have no color.brand group'),
+    );
   });
 
   it('fails when the config has no color family', () => {

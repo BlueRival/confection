@@ -35,23 +35,39 @@ const badTime = (language: string): TimeReading => {
 // a.m. or p.m. is ambiguous and is a problem.
 export const parseTime = (text: string | null | undefined, language: string): TimeReading => {
   let t = plain(language, String(text ?? ''));
-  if (!t) return { value: '', problem: '' };
+  if (!t) {
+    return { value: '', problem: '' };
+  }
   // Longest word first, so a short word inside a longer one (the Arabic a.m. inside its midnight) does not break the longer one.
-  const words = WORDS.map((key) => ({ key, word: plain(language, textOf(language, key)) })).sort((a, b) => b.word.length - a.word.length);
-  for (const { key, word } of words) if (word) t = t.replace(word, key);
-  if (t === 'noon') return { value: '12:00', problem: '' };
-  if (t === 'midnight') return { value: '00:00', problem: '' };
+  const words = WORDS.map((key) => ({ key, word: plain(language, textOf(language, key)) })).toSorted((a, b) => b.word.length - a.word.length);
+  for (const { key, word } of words) {
+    if (word) {
+      t = t.replace(word, key);
+    }
+  }
+  if (t === 'noon') {
+    return { value: '12:00', problem: '' };
+  }
+  if (t === 'midnight') {
+    return { value: '00:00', problem: '' };
+  }
   const m = /^(am|pm)?(\d{1,2})(?::?(\d{2}))?(a|p|am|pm)?$/.exec(t);
-  if (!m) return badTime(language);
+  if (!m) {
+    return badTime(language);
+  }
   return readHour(language, Number(m[2]), m[3] ? Number(m[3]) : 0, m[1] ?? m[4]);
 };
 
 // The time of an hour and minute, with the half of the day when one was typed.
 const readHour = (language: string, typed: number, minute: number, meridiem: string | undefined): TimeReading => {
-  if (minute > 59) return badTime(language);
+  if (minute > 59) {
+    return badTime(language);
+  }
   let hour = typed;
   if (meridiem) {
-    if (hour < 1 || hour > 12) return badTime(language);
+    if (hour < 1 || hour > 12) {
+      return badTime(language);
+    }
     hour = (hour % 12) + (meridiem.startsWith('p') ? 12 : 0);
   } else if (hour > 23) {
     return badTime(language);

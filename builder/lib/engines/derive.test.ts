@@ -5,13 +5,15 @@ import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { deriveExplicit, fillFamilies } from './derive.ts';
 import { contrast } from './color.ts';
 import { registryOf } from './registry.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const registry = registryOf(STOCK_FOLDER);
 type Key = { hex: string; name?: string };
-type Extra = Record<string, unknown>;
+type Extra = Record<string, JsonValue>;
 
 // The color section that a person writes in the derived form, checked by the config definition.
-const section = (keys: readonly Key[], extra: Extra = {}): Config['color'] => parseConfig({ color: { seeds: { from: 'keys', keys }, ...extra } }).color;
+const section = (keys: readonly Key[], extra: Extra = {}): Config['color'] =>
+  parseConfig({ color: { seeds: { from: 'keys', keys }, ...extra } }).color;
 const derive = (keys: readonly Key[], extra: Extra = {}, context = {}) => deriveExplicit(section(keys, extra), context, registry);
 const names = (result: ReturnType<typeof derive>): string[] => (result.color.families ?? []).map((family) => family.name);
 const BLUE = { hex: '#2557D6', name: 'blue' };
@@ -21,14 +23,29 @@ describe('deriveExplicit from one key color', () => {
 
   it('makes the seven families and a neutral, in the order of the template, from the one key color', () => {
     expect(names(result)).toEqual(['blue', 'red', 'purple', 'green', 'yellow', 'violet', 'cyan', 'slate']);
-    expect(result.color.families?.map((family) => family.anchor)).toEqual(['#2557D6', '#B9473E', '#984FA6', '#05893E', '#E6C13B', '#703FCA', '#007E9A', undefined]);
+    expect(result.color.families?.map((family) => family.anchor)).toEqual([
+      '#2557D6',
+      '#B9473E',
+      '#984FA6',
+      '#05893E',
+      '#E6C13B',
+      '#703FCA',
+      '#007E9A',
+      undefined,
+    ]);
     expect(result.color.neutral).toEqual({ name: 'slate', tint: 'low', hueFrom: 'blue' });
   });
 
   it('describes the key color as an anchor and each made color as a functional color', () => {
-    expect(result.color.brand?.[0]).toEqual({ name: 'blue', hex: '#2557D6', description: 'Blue, key color 1 of the brand, the anchor of the primary ramp.' });
+    expect(result.color.brand?.[0]).toEqual({
+      name: 'blue',
+      hex: '#2557D6',
+      description: 'Blue, key color 1 of the brand, the anchor of the primary ramp.',
+    });
     expect(result.color.brand?.[1]?.description).toBe('Functional red, generated for the error role because no key color serves it.');
-    expect(result.color.brand?.[5]?.description).toBe('Functional violet, generated for the accent role by the analogous harmony because no key color serves it.');
+    expect(result.color.brand?.[5]?.description).toBe(
+      'Functional violet, generated for the accent role by the analogous harmony because no key color serves it.',
+    );
   });
 
   it('reports every family, then the neutral, and takes four band stops starting with the key color, then the other families by hue', () => {
@@ -52,22 +69,42 @@ it('numbers the key colors that have the same name', () => {
 });
 
 const SEVERAL_KEYS = [{ hex: '#E8E060', name: 'lemon' }, { hex: '#AA2222' }, { hex: '#222222', name: 'ink' }, { hex: '#7E6BD0' }];
-const several = derive(SEVERAL_KEYS, { fit: 'snap', harmony: 'triadic', neutral: { hue: 'warm', tint: 'medium' }, roles: { error: 'seed:2', accent: 'seed:4' } });
+const several = derive(SEVERAL_KEYS, {
+  fit: 'snap',
+  harmony: 'triadic',
+  neutral: { hue: 'warm', tint: 'medium' },
+  roles: { error: 'seed:2', accent: 'seed:4' },
+});
 
 describe('deriveExplicit with several key colors', () => {
-
   it('gives a key color named in the roles its role, and leaves a color with no hue as a brand color only', () => {
     expect(names(several)).toEqual(['lemon', 'red', 'purple', 'green', 'amber', 'indigo', 'cyan', 'stone']);
-    expect(several.color.brand?.[2]).toEqual({ name: 'ink', hex: '#222222', description: 'Ink, key color 3 of the brand, kept as a brand color without a ramp.' });
+    expect(several.color.brand?.[2]).toEqual({
+      name: 'ink',
+      hex: '#222222',
+      description: 'Ink, key color 3 of the brand, kept as a brand color without a ramp.',
+    });
     expect(several.color.roles).toEqual({});
     expect(several.bandStops).toEqual(['brand:lemon', 'brand:red', 'brand:ink', 'brand:indigo']);
   });
 
   it('snaps a key color that cannot do its job to a grade of its ramp, keeps the source under official, and reports each', () => {
-    expect(several.color.brand?.[0]).toEqual({ name: 'lemon', hex: '#635F21', description: 'Lemon, key color 1 of the brand, the anchor of the primary ramp. Moved to ramp grade 60 of its own ramp.' });
+    expect(several.color.brand?.[0]).toEqual({
+      name: 'lemon',
+      hex: '#635F21',
+      description: 'Lemon, key color 1 of the brand, the anchor of the primary ramp. Moved to ramp grade 60 of its own ramp.',
+    });
     expect(several.color.official).toEqual([
-      { name: 'lemon', hex: '#E8E060', description: 'Source value of lemon from the brand input, kept as a record. The brand color is moved to ramp grade 60.' },
-      { name: 'indigo', hex: '#7E6BD0', description: 'Source value of indigo from the brand input, kept as a record. The brand color is moved to ramp grade 50.' },
+      {
+        name: 'lemon',
+        hex: '#E8E060',
+        description: 'Source value of lemon from the brand input, kept as a record. The brand color is moved to ramp grade 60.',
+      },
+      {
+        name: 'indigo',
+        hex: '#7E6BD0',
+        description: 'Source value of indigo from the brand input, kept as a record. The brand color is moved to ramp grade 50.',
+      },
     ]);
     expect(several.report.slice(0, 2)).toEqual([
       'Key color 1 (#E8E060) cannot do its job: 1.38:1 on white and 1.22:1 on the lightest neutral, needs 4.5:1 on both. It snapped to ramp grade 60, #635F21, an OKLab distance of 0.418. The source value is kept under color.brand.official.',
@@ -76,7 +113,9 @@ describe('deriveExplicit with several key colors', () => {
   });
 
   it('moves a made color away from the primary that lies in its zone, and reports the collision', () => {
-    expect(several.report).toContain('Collision to review: the primary (#E8E060) lies in the yellow zone, which the warning family uses. The warning family is amber, a functional color at hue 88, 18 degrees from the primary.');
+    expect(several.report).toContain(
+      'Collision to review: the primary (#E8E060) lies in the yellow zone, which the warning family uses. The warning family is amber, a functional color at hue 88, 18 degrees from the primary.',
+    );
   });
 
   it('tints the neutral from a warm hue, and says where the hue came from', () => {
@@ -87,7 +126,11 @@ describe('deriveExplicit with several key colors', () => {
 
 describe('deriveExplicit key colors that serve roles by their zone', () => {
   it('gives a key color in the green zone to success and one in the red zone to the error, takes the middle of the two chromas for the made colors, and names each key color by its zone when its own name is taken', () => {
-    const result = derive([{ hex: '#2557D6', name: 'tone' }, { hex: '#2E8B4A', name: 'tone' }, { hex: '#C0392B', name: 'tone' }]);
+    const result = derive([
+      { hex: '#2557D6', name: 'tone' },
+      { hex: '#2E8B4A', name: 'tone' },
+      { hex: '#C0392B', name: 'tone' },
+    ]);
     expect(names(result).slice(0, 4)).toEqual(['tone', 'red', 'purple', 'green']);
     expect(result.report.slice(1, 5)).toEqual([
       'Primary: seed 1 (#2557D6), in the blue zone.',
@@ -96,13 +139,17 @@ describe('deriveExplicit key colors that serve roles by their zone', () => {
       'Success: seed 2 (#2E8B4A), in the green zone.',
     ]);
   });
-
 });
 
 describe('deriveExplicit key colors that cannot do their job when the fit is keep', () => {
   it('keeps a key color that cannot do its job when the fit is keep, and says so', () => {
-    const result = derive([{ hex: '#2557D6', name: 'tone' }, { hex: '#2E8B4A', name: 'tone' }]);
-    expect(result.report[0]).toBe('Key color 2 (#2E8B4A) cannot do its job: 4.28:1 with white or the dark neutral, needs 4.5:1. It is kept. The token pipeline substitutes a ramp grade where the color is used as text.');
+    const result = derive([
+      { hex: '#2557D6', name: 'tone' },
+      { hex: '#2E8B4A', name: 'tone' },
+    ]);
+    expect(result.report[0]).toBe(
+      'Key color 2 (#2E8B4A) cannot do its job: 4.28:1 with white or the dark neutral, needs 4.5:1. It is kept. The token pipeline substitutes a ramp grade where the color is used as text.',
+    );
     expect(result.color.brand?.[1]?.hex).toBe('#2E8B4A');
   });
 
@@ -121,28 +168,54 @@ describe('deriveExplicit key colors that cannot do their job when the fit is kee
   });
 
   it('names a key color with a number when its name and the names of its zone are all taken, and lists every key color as a band stop', () => {
-    const result = derive([{ hex: '#2557D6', name: 'blue' }, { hex: '#2A5AD9', name: 'blue' }, { hex: '#2B5BDA', name: 'blue' }]);
+    const result = derive([
+      { hex: '#2557D6', name: 'blue' },
+      { hex: '#2A5AD9', name: 'blue' },
+      { hex: '#2B5BDA', name: 'blue' },
+    ]);
     expect(result.color.brand?.slice(0, 3).map((entry) => entry.name)).toEqual(['blue', 'azure', 'blue2']);
     expect(result.bandStops).toEqual(['brand:blue', 'brand:azure', 'brand:blue2']);
   });
-
 });
 
 describe('deriveExplicit collisions of a made color with key colors', () => {
   it('does not give a key color the role of a zone it shares with a color closer than 18 degrees, and makes the role a color of its own', () => {
-    const result = derive([{ hex: '#B03020', name: 'rust' }, { hex: '#C04030', name: 'brick' }]);
+    const result = derive([
+      { hex: '#B03020', name: 'rust' },
+      { hex: '#C04030', name: 'brick' },
+    ]);
     expect(result.color.families?.[1]).toEqual({ name: 'crimson', anchor: '#BE3B56' });
-    expect(result.color.brand?.[1]).toEqual({ name: 'brick', hex: '#C04030', description: 'Brick, key color 2 of the brand, kept as a brand color without a ramp.' });
+    expect(result.color.brand?.[1]).toEqual({
+      name: 'brick',
+      hex: '#C04030',
+      description: 'Brick, key color 2 of the brand, kept as a brand color without a ramp.',
+    });
   });
 
   it('moves a made color away from every key color that lies in its zone, and reports each', () => {
-    const result = derive([{ hex: '#B03020', name: 'rust' }, { hex: '#2ABC70', name: 'leaf' }], { roles: { info: 'seed:2' } });
-    expect(result.report).toContain('Collision to review: the primary (#B03020) lies in the red zone, which the error family uses. The error family is crimson, a functional color at hue 13, 18 degrees from the primary.');
-    expect(result.report).toContain('Collision to review: the info (#2ABC70) lies in the green zone, so the success family was moved to emerald, a functional color at hue 137, 18 degrees from the info.');
+    const result = derive(
+      [
+        { hex: '#B03020', name: 'rust' },
+        { hex: '#2ABC70', name: 'leaf' },
+      ],
+      { roles: { info: 'seed:2' } },
+    );
+    expect(result.report).toContain(
+      'Collision to review: the primary (#B03020) lies in the red zone, which the error family uses. The error family is crimson, a functional color at hue 13, 18 degrees from the primary.',
+    );
+    expect(result.report).toContain(
+      'Collision to review: the info (#2ABC70) lies in the green zone, so the success family was moved to emerald, a functional color at hue 137, 18 degrees from the info.',
+    );
   });
 
   it('moves a made color away from the primary and a named key color together, when both lie in its zone', () => {
-    const result = derive([{ hex: '#B03020', name: 'rust' }, { hex: '#C04030', name: 'brick' }], { roles: { warning: 'seed:2' } });
+    const result = derive(
+      [
+        { hex: '#B03020', name: 'rust' },
+        { hex: '#C04030', name: 'brick' },
+      ],
+      { roles: { warning: 'seed:2' } },
+    );
     expect(result.color.families?.[1]).toEqual({ name: 'crimson', anchor: '#BE3B57' });
     expect(result.report.filter((line) => line.startsWith('Collision'))).toEqual([
       'Collision to review: the primary (#B03020) and the warning (#C04030) lie in the red zone, so the error family was moved to crimson, a functional color at hue 12, 18 degrees from the primary and 18 degrees from the warning.',
@@ -166,7 +239,9 @@ describe('deriveExplicit harmony of the made accent', () => {
   });
 
   it('turns the other way in the analogous harmony when the first way lands in a zone that a role uses', () => {
-    expect(derive([{ hex: '#65389F', name: 'plum' }]).report).toContain('Accent: blue, a color derived from the primary by the analogous harmony, at hue 270, #3549AD.');
+    expect(derive([{ hex: '#65389F', name: 'plum' }]).report).toContain(
+      'Accent: blue, a color derived from the primary by the analogous harmony, at hue 270, #3549AD.',
+    );
   });
 });
 
@@ -192,7 +267,9 @@ describe('deriveExplicit neutral', () => {
 
 describe('deriveExplicit fit', () => {
   it('refuses a key color that cannot do its job when the fit is strict, and names it', () => {
-    expect(() => derive([{ hex: '#C06020' }], { fit: 'strict' })).toThrow('config.color.fit: strict: 1 key color cannot do the job: seed 1 (#C06020) as the primary: 4.26:1 on white and 3.76:1 on the lightest neutral, needs 4.5:1 on both');
+    expect(() => derive([{ hex: '#C06020' }], { fit: 'strict' })).toThrow(
+      'config.color.fit: strict: 1 key color cannot do the job: seed 1 (#C06020) as the primary: 4.26:1 on white and 3.76:1 on the lightest neutral, needs 4.5:1 on both',
+    );
   });
 
   it('accepts key colors that can do their job when the fit is strict, and reports no fit line', () => {
@@ -201,28 +278,65 @@ describe('deriveExplicit fit', () => {
 });
 
 // A color section whose seeds are given as they are, to reach what the config definition would refuse.
-const withSeeds = (seeds: Config['color']['seeds'], extra: Partial<Config['color']> = {}): Config['color'] => ({ ...section([BLUE]), seeds, ...extra });
+const withSeeds = (seeds: Config['color']['seeds'], extra: Partial<Config['color']> = {}): Config['color'] => ({
+  ...section([BLUE]),
+  seeds,
+  ...extra,
+});
 const run = (color: Config['color'], context = {}) => deriveExplicit(color, context, registry);
 
 describe('deriveExplicit refuses a color section it cannot derive from', () => {
   it.each([
-    ['both forms', { ...section([BLUE]), brand: [{ name: 'blue', hex: '#2557D6' }] }, 'config.color.seeds: the config has both the derived form (seeds) and the explicit form (brand, families). Use one'],
-    ['a key of the explicit form', { ...section([BLUE]), officialCell: 'hex' as const }, 'config.color.officialCell: this key is not part of the derived form'],
+    [
+      'both forms',
+      { ...section([BLUE]), brand: [{ name: 'blue', hex: '#2557D6' }] },
+      'config.color.seeds: the config has both the derived form (seeds) and the explicit form (brand, families). Use one',
+    ],
+    [
+      'a key of the explicit form',
+      { ...section([BLUE]), officialCell: 'hex' as const },
+      'config.color.officialCell: this key is not part of the derived form',
+    ],
     ['no seeds', withSeeds(undefined), 'config.color.seeds: expected a mapping with from and keys'],
     ['seeds with no keys', withSeeds({ from: 'keys' }), 'config.color.seeds.keys: expected 1 to 8 key colors'],
-    ['a key color that is not a hex color', withSeeds({ from: 'keys', keys: [{ hex: 'blue' }] }), 'config.color.seeds.keys[0].hex: expected a 6-digit hex color, got "blue"'],
-    ['a role that names a key color that is not there', withSeeds({ from: 'keys', keys: [{ hex: '#2557D6' }] }, { roles: { error: 'seed:3' } }), 'config.color.roles.error: seed:3 is not a key color: expected seed:1 to seed:1'],
-    ['a role that names a seed that is no number', withSeeds({ from: 'keys', keys: [{ hex: '#2557D6' }] }, { roles: { error: 'seed:x' } }), 'config.color.roles.error: seed:x is not a key color: expected seed:1 to seed:1'],
-    ['the primary named for a role', withSeeds({ from: 'keys', keys: [{ hex: '#2557D6', name: 'main' }] }, { roles: { accent: 'main' } }), 'config.color.roles.accent: main is the primary key color, which cannot also be the accent'],
-    ['a key color with no hue named for a role', withSeeds({ from: 'keys', keys: [{ hex: '#2557D6' }, { hex: '#808080', name: 'mist' }] }, { roles: { accent: 'mist' } }), 'config.color.roles.accent: mist has no hue to anchor a family (chroma below 0.04, or named ink)'],
-    ['one key color named for two roles', withSeeds({ from: 'keys', keys: [{ hex: '#2557D6' }, { hex: '#C0392B' }] }, { roles: { accent: 'seed:2', error: 'seed:2' } }), 'config.color.roles.error: seed:2 is already the accent color'],
+    [
+      'a key color that is not a hex color',
+      withSeeds({ from: 'keys', keys: [{ hex: 'blue' }] }),
+      'config.color.seeds.keys[0].hex: expected a 6-digit hex color, got "blue"',
+    ],
+    [
+      'a role that names a key color that is not there',
+      withSeeds({ from: 'keys', keys: [{ hex: '#2557D6' }] }, { roles: { error: 'seed:3' } }),
+      'config.color.roles.error: seed:3 is not a key color: expected seed:1 to seed:1',
+    ],
+    [
+      'a role that names a seed that is no number',
+      withSeeds({ from: 'keys', keys: [{ hex: '#2557D6' }] }, { roles: { error: 'seed:x' } }),
+      'config.color.roles.error: seed:x is not a key color: expected seed:1 to seed:1',
+    ],
+    [
+      'the primary named for a role',
+      withSeeds({ from: 'keys', keys: [{ hex: '#2557D6', name: 'main' }] }, { roles: { accent: 'main' } }),
+      'config.color.roles.accent: main is the primary key color, which cannot also be the accent',
+    ],
+    [
+      'a key color with no hue named for a role',
+      withSeeds({ from: 'keys', keys: [{ hex: '#2557D6' }, { hex: '#808080', name: 'mist' }] }, { roles: { accent: 'mist' } }),
+      'config.color.roles.accent: mist has no hue to anchor a family (chroma below 0.04, or named ink)',
+    ],
+    [
+      'one key color named for two roles',
+      withSeeds({ from: 'keys', keys: [{ hex: '#2557D6' }, { hex: '#C0392B' }] }, { roles: { accent: 'seed:2', error: 'seed:2' } }),
+      'config.color.roles.error: seed:2 is already the accent color',
+    ],
   ])('with %s', (_what, color, message) => {
     expect(() => run(color)).toThrow(message);
   });
 });
 
+const logo = (): Buffer => Buffer.from('<svg><path fill="#2D6A4F"/></svg>');
+
 describe('deriveExplicit key colors read from a logo', () => {
-  const logo = (): Buffer => Buffer.from('<svg><path fill="#2D6A4F"/></svg>');
   const fromLogo = withSeeds({ from: 'logo' });
 
   it('reads the colors of the logo that the context names, and reports them', () => {
@@ -233,12 +347,19 @@ describe('deriveExplicit key colors read from a logo', () => {
 
   it('prefers the logo that the section names over the one of the context', () => {
     const reads: string[] = [];
-    run(withSeeds({ from: 'logo', logo: 'own.svg' }), { logoReference: 'logo/mark.svg', readReference: (reference: string) => (reads.push(reference), logo()) });
+    run(withSeeds({ from: 'logo', logo: 'own.svg' }), {
+      logoReference: 'logo/mark.svg',
+      readReference: (reference: string) => (reads.push(reference), logo()),
+    });
     expect(reads).toEqual(['own.svg']);
   });
 
   it.each([
-    ['no logo file', { readReference: logo }, 'config.color.seeds.logo: no logo file. Supply logo/mark in the images folder (the key images), or set seeds.logo'],
+    [
+      'no logo file',
+      { readReference: logo },
+      'config.color.seeds.logo: no logo file. Supply logo/mark in the images folder (the key images), or set seeds.logo',
+    ],
     ['no reader', { logoReference: 'logo/mark.svg' }, 'config.color.seeds.logo: the logo cannot be read because no reader was given'],
   ])('is refused with %s', (_what, context, message) => {
     expect(() => run(fromLogo, context)).toThrow(message);
@@ -247,20 +368,39 @@ describe('deriveExplicit key colors read from a logo', () => {
 
 describe('deriveExplicit roles that stay in the color section', () => {
   it('keeps a role that names a family, drops the roles that name a key color, and ignores a name no key color has', () => {
-    const color = withSeeds({ from: 'keys', keys: [{ hex: '#2557D6' }, { hex: '#C0392B', name: 'brick' }] }, { roles: { error: 'brick', success: 'family-name', primaryAction: 'solid' } });
+    const color = withSeeds(
+      { from: 'keys', keys: [{ hex: '#2557D6' }, { hex: '#C0392B', name: 'brick' }] },
+      { roles: { error: 'brick', success: 'family-name', primaryAction: 'solid' } },
+    );
     expect(run(color).color.roles).toEqual({ success: 'family-name', primaryAction: 'solid' });
   });
 });
 
 type Explicit = NonNullable<Parameters<typeof fillFamilies>[0]>;
 const explicit = (families: NonNullable<Explicit['families']>, brand: NonNullable<Explicit['brand']> = []): Explicit => ({ brand, families });
-const given = explicit([{ name: 'main', anchor: '#2557D6' }, { name: 'danger' }, { name: 'seen', anchor: '#984FA6' }, { name: 'good', anchor: 'nothex' }, { name: 'caution', anchor: '#E6C13B' }, { name: 'extra' }], [{ name: 'danger', hex: '#B9473E' }]);
+const given = explicit(
+  [
+    { name: 'main', anchor: '#2557D6' },
+    { name: 'danger' },
+    { name: 'seen', anchor: '#984FA6' },
+    { name: 'good', anchor: 'nothex' },
+    { name: 'caution', anchor: '#E6C13B' },
+    { name: 'extra' },
+  ],
+  [{ name: 'danger', hex: '#B9473E' }],
+);
 
 describe('fillFamilies', () => {
   it.each([
     ['not of the explicit form', {}],
     ['one whose first family has no color', explicit([{ name: 'main' }, { name: 'danger' }])],
-    ['one that has a color for every family', explicit([{ name: 'main', anchor: '#2557D6' }, { name: 'danger', anchor: '#B9473E' }])],
+    [
+      'one that has a color for every family',
+      explicit([
+        { name: 'main', anchor: '#2557D6' },
+        { name: 'danger', anchor: '#B9473E' },
+      ]),
+    ],
   ])('gives back a section that is %s as it is, with no report', (_what, color) => {
     expect(fillFamilies(color, registry)).toEqual({ color, report: [] });
     expect(fillFamilies(color, registry).color).toBe(color);
@@ -275,19 +415,52 @@ describe('fillFamilies', () => {
     expect(filled.color).toEqual({
       brand: [
         { name: 'danger', hex: '#B9473E' },
-        { name: 'good', hex: '#05893E', description: 'Functional good, generated for the success role because the config gives no brand color and no anchor for it.' },
-        { name: 'extra', hex: '#703FCA', description: 'Functional extra, generated for the accent role by the analogous harmony because the config gives no brand color and no anchor for it.' },
+        {
+          name: 'good',
+          hex: '#05893E',
+          description: 'Functional good, generated for the success role because the config gives no brand color and no anchor for it.',
+        },
+        {
+          name: 'extra',
+          hex: '#703FCA',
+          description:
+            'Functional extra, generated for the accent role by the analogous harmony because the config gives no brand color and no anchor for it.',
+        },
       ],
-      families: [{ name: 'main', anchor: '#2557D6' }, { name: 'danger' }, { name: 'seen', anchor: '#984FA6' }, { name: 'good', anchor: '#05893E' }, { name: 'caution', anchor: '#E6C13B' }, { name: 'extra', anchor: '#703FCA' }],
+      families: [
+        { name: 'main', anchor: '#2557D6' },
+        { name: 'danger' },
+        { name: 'seen', anchor: '#984FA6' },
+        { name: 'good', anchor: '#05893E' },
+        { name: 'caution', anchor: '#E6C13B' },
+        { name: 'extra', anchor: '#703FCA' },
+      ],
     });
   });
-
 });
 
 describe('fillFamilies of a role that has a color in its zone', () => {
   it('makes a color for a role away from the colors that the config gives in the zone of that role', () => {
     const filled = fillFamilies({ brand: [], families: [{ name: 'main', anchor: '#B03020' }, { name: 'danger' }] }, registry);
-    expect(filled.report).toEqual(['Error: danger, a functional color at hue 13, in the red zone, #BE3B56, because the config gives no brand color and no anchor for it.']);
+    expect(filled.report).toEqual([
+      'Error: danger, a functional color at hue 13, in the red zone, #BE3B56, because the config gives no brand color and no anchor for it.',
+    ]);
+  });
+
+  it('darkens a made color until white text reaches 4.5:1 on it, as a vivid green does at mid lightness', () => {
+    const families = [
+      { name: 'blue', anchor: '#0051E3' },
+      { name: 'red', anchor: '#F00012' },
+      { name: 'purple', anchor: '#952EE2' },
+      { name: 'green' },
+      { name: 'yellow', anchor: '#F2CB00' },
+      { name: 'mint', anchor: '#00DF9A' },
+      { name: 'cyan', anchor: '#009FC1' },
+      { name: 'slate' },
+    ];
+    const filled = fillFamilies({ brand: [], families }, registry);
+    expect(filled.report[0]).toContain('a functional color at hue 144, in the green zone, #008318');
+    expect(contrast('#008318', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
   });
 
   it('leaves the section it was given as it was', () => {
@@ -312,13 +485,19 @@ describe('deriveExplicit ink', () => {
 });
 
 describe('a registry whose file of hue zones lacks a zone that a role needs', () => {
-  const lacking = { ...registry, json: (relative: string) => (relative === 'hue-zones.json' ? { note: 'a file', zones: [{ name: 'blue', alt: 'azure', from: 0, to: 360 }] } : registry.json(relative)) };
+  const lacking = {
+    ...registry,
+    json: (relative: string) =>
+      relative === 'hue-zones.json' ? { note: 'a file', zones: [{ name: 'blue', alt: 'azure', from: 0, to: 360 }] } : registry.json(relative),
+  };
 
   it('is refused by deriveExplicit with a message that names the zone', () => {
     expect(() => deriveExplicit(section([BLUE]), {}, lacking)).toThrow('The file of the hue zones has no zone for zone red');
   });
 
   it('is refused by fillFamilies with a message that names the zone', () => {
-    expect(() => fillFamilies({ brand: [], families: [{ name: 'main', anchor: '#2557D6' }, { name: 'danger' }] }, lacking)).toThrow('The file of the hue zones has no zone for zone red');
+    expect(() => fillFamilies({ brand: [], families: [{ name: 'main', anchor: '#2557D6' }, { name: 'danger' }] }, lacking)).toThrow(
+      'The file of the hue zones has no zone for zone red',
+    );
   });
 });

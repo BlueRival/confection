@@ -1,19 +1,29 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './form-step.tsx';
 import './multi-step-form.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, send } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './multi-step-form.samples.ts';
 
-interface FormHost extends HTMLElement { step: number; view: string; returning: boolean; errors: Array<{ href: string; message: string }> }
+interface FormHost extends HTMLElement {
+  step: number;
+  view: string;
+  returning: boolean;
+  errors: Array<{ href: string; message: string }>;
+}
 
-const STEPS = '<cf-form-step heading="One"><input name="a" type="text"><input name="b" type="checkbox"></cf-form-step><cf-form-step heading="Two"><input name="c" type="text"></cf-form-step><cf-form-step heading="Three"><input name="d" type="text"></cf-form-step>';
+const STEPS =
+  '<cf-form-step heading="One"><input name="a" type="text"><input name="b" type="checkbox"></cf-form-step><cf-form-step heading="Two"><input name="c" type="text"></cf-form-step><cf-form-step heading="Three"><input name="d" type="text"></cf-form-step>';
 const EXTRA = '<div slot="review">Review</div><p slot="saved">Saved text</p><p slot="done">Done text</p>';
 
 // The form of three steps.
-async function steps(settings: Record<string, unknown> = {}): Promise<{ host: FormHost; submit: () => Promise<Event>; back: () => HTMLElement; page: () => HTMLElement }> {
+async function steps(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: FormHost; submit: () => Promise<Event>; back: () => HTMLElement; page: () => HTMLElement }> {
   const host = await mountElement<FormHost>('cf-multi-step-form', { heading: 'Request', ...settings }, STEPS + EXTRA);
   return {
     host,
@@ -49,7 +59,11 @@ describe('multi-step form behavior', () => {
     await submit();
     expect([host.step, host.view]).toEqual([2, 'review']);
     expect(continues).toEqual([{ step: 0 }, { step: 1 }, { step: 2 }]);
-    expect(changes).toEqual([{ step: 1, view: 'step', returning: false }, { step: 2, view: 'step', returning: false }, { step: 2, view: 'review', returning: false }]);
+    expect(changes).toEqual([
+      { step: 1, view: 'step', returning: false },
+      { step: 2, view: 'step', returning: false },
+      { step: 2, view: 'review', returning: false },
+    ]);
   });
 
   it('stays on the step when the page cancels Continue, and clears the errors when the step changes', async () => {
@@ -79,7 +93,10 @@ describe('multi-step form behavior', () => {
 
   it('shows the progress of the steps, and full progress to a reader who came to change one answer', async () => {
     const { host, submit } = await steps();
-    const progress = (): unknown[] => [Reflect.get(inside(host, 'cf-progress-bar'), 'value'), Reflect.get(inside(host, 'cf-progress-bar'), 'valueText')];
+    const progress = (): SettingValue[] => [
+      Reflect.get(inside(host, 'cf-progress-bar'), 'value'),
+      Reflect.get(inside(host, 'cf-progress-bar'), 'valueText'),
+    ];
     expect(progress()).toEqual([0, '0 percent complete']);
     await submit();
     expect(progress()).toEqual([33, '33 percent complete']);
@@ -91,7 +108,7 @@ describe('multi-step form behavior', () => {
   it('submits with Enter in a text field only, and not in a checkbox or while a letter is typed', async () => {
     const { host } = await steps();
     const continues = heard(host, 'cf-continue');
-    const [text, box] = [host.querySelector<HTMLInputElement>('[name="a"]')!, host.querySelector<HTMLInputElement>('[name="b"]')!];
+    const [text, box] = [present(host.querySelector<HTMLInputElement>('[name="a"]')), present(host.querySelector<HTMLInputElement>('[name="b"]'))];
     await keyIn(host, box, 'Enter');
     await keyIn(host, text, 'a');
     expect(continues).toEqual([]);
@@ -108,15 +125,21 @@ describe('multi-step form behavior', () => {
     expect([host.view, saves]).toEqual(['step', [{ step: 0 }]]);
     await click(save());
     expect([host.view, changes]).toEqual(['saved', [{ step: 0, view: 'saved', returning: false }]]);
-    expect([Reflect.get(inside(host, '[part="page"]'), 'heading'), inside(host, 'slot[name="saved"]').localName]).toEqual(['Your request is saved', 'slot']);
+    expect([Reflect.get(inside(host, '[part="page"]'), 'heading'), inside(host, 'slot[name="saved"]').localName]).toEqual([
+      'Your request is saved',
+      'slot',
+    ]);
     await click(inside(host, 'cf-button'));
     expect(host.view).toBe('step');
   });
 
   it('sends the reader to the step of a changed answer, and returns to the review with Continue or Back', async () => {
     const { host, submit, back } = await steps();
-    for (let step = 0; step < 3; step += 1) await submit();
-    const change = (name: string): Promise<Event> => send(inside(host, 'slot[name="review"]'), new CustomEvent('cf-change', { bubbles: true, detail: { name } }));
+    for (let step = 0; step < 3; step += 1) {
+      await submit();
+    }
+    const change = (name: string): Promise<Event> =>
+      send(inside(host, 'slot[name="review"]'), new CustomEvent('cf-change', { bubbles: true, detail: { name } }));
     await change('nothing');
     expect([host.view, host.returning]).toEqual(['review', false]);
     await change('c');

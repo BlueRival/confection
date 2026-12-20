@@ -39,7 +39,10 @@ export class CfThemeToggle {
   /** The key under which the choice is kept in the browser. */
   @Prop() storageKey = 'cf-theme';
   /** The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is `light` or `dark`, the theme in effect. */
-  @Event({ eventName: 'cf-theme-change', bubbles: true, composed: true, cancelable: false }) cfThemeChange!: EventEmitter<{ value: ThemeChoice; resolved: 'light' | 'dark' }>;
+  @Event({ eventName: 'cf-theme-change', bubbles: true, composed: true, cancelable: false }) cfThemeChange!: EventEmitter<{
+    value: ThemeChoice;
+    resolved: 'light' | 'dark';
+  }>;
 
   private readonly uid = `cf-theme-toggle-${++toggles}`;
 
@@ -55,12 +58,16 @@ export class CfThemeToggle {
   }
 
   private resolved(): 'light' | 'dark' {
-    if (this.value === 'light' || this.value === 'dark') return this.value;
+    if (this.value === 'light' || this.value === 'dark') {
+      return this.value;
+    }
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
   private choose(value: ThemeChoice): void {
-    if (value === this.value) return;
+    if (value === this.value) {
+      return;
+    }
     this.value = value;
     applyTheme(value);
     isStored(this.storageKey, value);
@@ -70,9 +77,19 @@ export class CfThemeToggle {
   private renderOption(value: ThemeChoice) {
     return (
       <label part="option" class={{ 'cf-theme-toggle__option': true, 'cf-theme-toggle__option--selected': this.value === value }}>
-        <input part="input" class="cf-theme-toggle__input" type="radio" name={this.uid} value={value}
-          checked={this.value === value} onChange={() => this.choose(value)} />
-        <span class="cf-theme-toggle__face"><Icon name="check" class="cf-theme-toggle__check" />{textOf(this.host, value)}</span>
+        <input
+          part="input"
+          class="cf-theme-toggle__input"
+          type="radio"
+          name={this.uid}
+          value={value}
+          checked={this.value === value}
+          onChange={() => this.choose(value)}
+        />
+        <span class="cf-theme-toggle__face">
+          <Icon name="check" class="cf-theme-toggle__check" />
+          {textOf(this.host, value)}
+        </span>
       </label>
     );
   }
@@ -80,10 +97,10 @@ export class CfThemeToggle {
   render() {
     return (
       <fieldset part="group" class={{ 'cf-theme-toggle': true, 'cf-theme-toggle--compact': this.compact }}>
-        <legend part="legend" class={this.compact ? 'cf-visually-hidden-text' : 'cf-theme-toggle__legend'}>{this.label ?? textOf(this.host, 'theme')}</legend>
-        <div class="cf-theme-toggle__options">
-          {THEME_OPTIONS.map((option) => this.renderOption(option))}
-        </div>
+        <legend part="legend" class={this.compact ? 'cf-visually-hidden-text' : 'cf-theme-toggle__legend'}>
+          {this.label ?? textOf(this.host, 'theme')}
+        </legend>
+        <div class="cf-theme-toggle__options">{THEME_OPTIONS.map((option) => this.renderOption(option))}</div>
       </fieldset>
     );
   }

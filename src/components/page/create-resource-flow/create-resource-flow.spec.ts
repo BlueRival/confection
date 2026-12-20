@@ -1,12 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './create-resource-flow.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, send } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './create-resource-flow.samples.ts';
 
-interface FlowHost extends HTMLElement { view: string; close: () => Promise<void>; open: () => Promise<void> }
+interface FlowHost extends HTMLElement {
+  view: string;
+  close: () => Promise<void>;
+  open: () => Promise<void>;
+}
 
 const LIST = '<p id="list">Existing</p><input slot="fields" name="n" type="text"><textarea slot="fields" name="t"></textarea>';
 
@@ -18,7 +24,7 @@ function enterIn(holder: HTMLElement, field: HTMLElement, more: KeyboardEventIni
 }
 
 // The flow with its list and two fields, and the part of it that a person uses.
-async function flow(settings: Record<string, unknown> = {}): Promise<{ host: FlowHost; part: (name: string) => HTMLElement }> {
+async function flow(settings: Record<string, SettingValue> = {}): Promise<{ host: FlowHost; part: (name: string) => HTMLElement }> {
   const host = await mountElement<FlowHost>('cf-create-resource-flow', { heading: 'Alerts', createLabel: 'Create alert', ...settings }, LIST);
   return { host, part: (name) => inside(host, `[part="${name}"]`) };
 }
@@ -42,11 +48,23 @@ describe('create resource flow behavior', () => {
     await page.host.open();
     await click(page.host);
     expect(page.host.shadowRoot?.querySelector('[part="dialog"]')).toBeNull();
-    expect([page.host.shadowRoot?.querySelector('[part="list"]'), page.host.shadowRoot?.querySelector('[part="primary-button"]')]).toEqual([null, null]);
+    expect([page.host.shadowRoot?.querySelector('[part="list"]'), page.host.shadowRoot?.querySelector('[part="primary-button"]')]).toEqual([
+      null,
+      null,
+    ]);
     expect(Reflect.get(inside(page.host, '[part="breadcrumb"]'), 'trail')).toEqual([
-      { text: 'Home', href: '/' }, { text: 'Alerts', href: '#list' }, { text: 'Create alert' },
+      { text: 'Home', href: '/' },
+      { text: 'Alerts', href: '#list' },
+      { text: 'Create alert' },
     ]);
     expect(Reflect.get(inside(page.host, '[part="form-header"]'), 'heading')).toBe('Create alert');
+  });
+
+  it('closes the form page again before its heading is drawn, and shows the list', async () => {
+    const { host, part } = await flow({ form: 'page' });
+    await host.open();
+    await host.close();
+    expect([host.view, part('primary-button') === host.shadowRoot?.activeElement]).toEqual(['list', true]);
   });
 
   it('closes with close(), tells the page once, shows the list again, and moves the focus to the create button', async () => {
@@ -81,11 +99,11 @@ describe('create resource flow behavior', () => {
     await click(host);
     const submit = await send(part('form'), new Event('submit', { bubbles: true, cancelable: true }));
     expect([submit.defaultPrevented, submits.length]).toEqual([true, 1]);
-    const field = host.querySelector<HTMLInputElement>('input')!;
+    const field = present(host.querySelector<HTMLInputElement>('input'));
     await enterIn(part('form'), field);
     expect(submits).toHaveLength(2);
     await enterIn(part('form'), field, { isComposing: true });
-    await enterIn(part('form'), host.querySelector('textarea')!);
+    await enterIn(part('form'), present(host.querySelector('textarea')));
     await enterIn(part('form'), field, { key: 'a' });
     expect(submits).toHaveLength(2);
     Reflect.set(host, 'busy', true);
@@ -102,7 +120,7 @@ describe('create resource flow behavior', () => {
     await host.open();
     await click(host);
     await click(part('submit-button'));
-    await enterIn(part('dialog'), host.querySelector('input')!);
+    await enterIn(part('dialog'), present(host.querySelector('input')));
     expect(submits).toHaveLength(2);
     expect(part('submit-button').textContent).toBe('Create alert');
     Reflect.set(host, 'busy', true);
@@ -117,7 +135,9 @@ describe('create resource flow behavior', () => {
     await host.open();
     await click(host);
     let shown = 0;
-    Reflect.set(part('dialog'), 'show', () => { shown += 1; });
+    Reflect.set(part('dialog'), 'show', () => {
+      shown += 1;
+    });
     host.addEventListener('cf-cancel', (event) => event.preventDefault(), { once: true });
     await send(part('dialog'), new CustomEvent('cf-close', { bubbles: true, composed: true }));
     expect([host.view, cancels.length, shown]).toEqual(['form', 1, 1]);

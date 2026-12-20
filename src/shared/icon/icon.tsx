@@ -17,10 +17,14 @@ const STROKE = { strokeWidth: 'var(--cf-icon-stroke-width)', strokeLinecap: 'var
 // Stencil hands it over. An element is drawn once for each name, because a change of name sets the markup again. An attribute can hold a name that
 // is no icon; that one draws nothing.
 const MARKUP: Readonly<Record<string, string | undefined>> = ICON_PATHS;
-const shapes = (name: IconName) => (element?: SVGElement): void => {
-  const markup = MARKUP[name] ?? '';
-  if (element && element.innerHTML !== markup) element.innerHTML = markup;
-};
+const shapes =
+  (name: IconName) =>
+  (element?: SVGElement): void => {
+    const markup = MARKUP[name] ?? '';
+    if (element && element.innerHTML !== markup) {
+      element.innerHTML = markup;
+    }
+  };
 
 /** Keeps an icon on the line of the last word before it. It has no width, so a line under the text ends with the text; the distance is the margin of the icon. */
 export const ICON_JOINER = '\u2060';
@@ -29,7 +33,19 @@ export const ICON_JOINER = '\u2060';
 const MIRRORED: ReadonlySet<string> = new Set(['arrow-left', 'arrow-right', 'chevron-left', 'chevron-right']);
 
 export const Icon: FunctionalComponent<IconProps> = ({ name, class: className = 'cf-icon', label = '' }) => (
-  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" style={STROKE}
-    role={label ? 'img' : 'presentation'} aria-label={label || undefined} aria-hidden={label ? 'false' : 'true'}
-    focusable="false" part="icon" data-icon={name} data-mirror={MIRRORED.has(name) ? '' : undefined} ref={shapes(name)} />
+  <svg
+    class={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    style={STROKE}
+    role={label ? 'img' : 'presentation'}
+    aria-label={label || undefined}
+    aria-hidden={label ? 'false' : 'true'}
+    focusable="false"
+    part="icon"
+    data-icon={name}
+    data-mirror={MIRRORED.has(name) ? '' : undefined}
+    ref={shapes(name)}
+  />
 );

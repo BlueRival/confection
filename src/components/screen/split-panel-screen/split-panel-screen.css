@@ -226,7 +226,8 @@
       inline-size: var(--cf-border-width-thin);
       translate: -50% 0;
       background: var(--cf-color-border-default);
-      transition: inline-size var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      transition:
+        inline-size var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
         background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
     }
 
@@ -263,7 +264,8 @@
       inline-size: auto;
       block-size: var(--cf-border-width-thin);
       translate: 0 -50%;
-      transition: block-size var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      transition:
+        block-size var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
         background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
     }
 

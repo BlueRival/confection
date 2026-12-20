@@ -21,13 +21,27 @@
     stroke-linecap: round;
   }
 
-  .cf-sparkline__line--s2 { stroke: var(--cf-color-dataviz-categorical-2); }
-  .cf-sparkline__line--s3 { stroke: var(--cf-color-dataviz-categorical-3); }
-  .cf-sparkline__line--s4 { stroke: var(--cf-color-dataviz-categorical-4); }
-  .cf-sparkline__line--s5 { stroke: var(--cf-color-dataviz-categorical-5); }
-  .cf-sparkline__line--s6 { stroke: var(--cf-color-dataviz-categorical-6); }
-  .cf-sparkline__line--s7 { stroke: var(--cf-color-dataviz-categorical-7); }
-  .cf-sparkline__line--s8 { stroke: var(--cf-color-dataviz-categorical-8); }
+  .cf-sparkline__line--s2 {
+    stroke: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-sparkline__line--s3 {
+    stroke: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-sparkline__line--s4 {
+    stroke: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-sparkline__line--s5 {
+    stroke: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-sparkline__line--s6 {
+    stroke: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-sparkline__line--s7 {
+    stroke: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-sparkline__line--s8 {
+    stroke: var(--cf-color-dataviz-categorical-8);
+  }
 
   .cf-sparkline__area {
     fill: var(--cf-color-dataviz-categorical-1);
@@ -35,13 +49,27 @@
     stroke: none;
   }
 
-  .cf-sparkline__area--s2 { fill: var(--cf-color-dataviz-categorical-2); }
-  .cf-sparkline__area--s3 { fill: var(--cf-color-dataviz-categorical-3); }
-  .cf-sparkline__area--s4 { fill: var(--cf-color-dataviz-categorical-4); }
-  .cf-sparkline__area--s5 { fill: var(--cf-color-dataviz-categorical-5); }
-  .cf-sparkline__area--s6 { fill: var(--cf-color-dataviz-categorical-6); }
-  .cf-sparkline__area--s7 { fill: var(--cf-color-dataviz-categorical-7); }
-  .cf-sparkline__area--s8 { fill: var(--cf-color-dataviz-categorical-8); }
+  .cf-sparkline__area--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-sparkline__area--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-sparkline__area--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-sparkline__area--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-sparkline__area--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-sparkline__area--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-sparkline__area--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
 
   .cf-sparkline__ring {
     fill: var(--cf-color-background-surface);
@@ -51,13 +79,27 @@
     fill: var(--cf-color-dataviz-categorical-1);
   }
 
-  .cf-sparkline__dot--s2 { fill: var(--cf-color-dataviz-categorical-2); }
-  .cf-sparkline__dot--s3 { fill: var(--cf-color-dataviz-categorical-3); }
-  .cf-sparkline__dot--s4 { fill: var(--cf-color-dataviz-categorical-4); }
-  .cf-sparkline__dot--s5 { fill: var(--cf-color-dataviz-categorical-5); }
-  .cf-sparkline__dot--s6 { fill: var(--cf-color-dataviz-categorical-6); }
-  .cf-sparkline__dot--s7 { fill: var(--cf-color-dataviz-categorical-7); }
-  .cf-sparkline__dot--s8 { fill: var(--cf-color-dataviz-categorical-8); }
+  .cf-sparkline__dot--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-sparkline__dot--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-sparkline__dot--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-sparkline__dot--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-sparkline__dot--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-sparkline__dot--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-sparkline__dot--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
 
   @media (forced-colors: active) {
     .cf-sparkline__line {

@@ -27,6 +27,9 @@ export const isStored = (key: string, value: string): boolean => {
 
 // Sets the theme on the html element, and removes it for "system".
 export const applyTheme = (value: string): void => {
-  if (value === 'system') document.documentElement.removeAttribute('data-theme');
-  else document.documentElement.dataset.theme = value;
+  if (value === 'system') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.dataset.theme = value;
+  }
 };

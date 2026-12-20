@@ -40,8 +40,14 @@ export class CfConfidentialLabel {
     return (
       <p part="base" class={classes}>
         <Icon name="lock" class="cf-confidential-label__icon" />
-        <span part="level" class="cf-confidential-label__level">{textOf(this.host, level)}</span>
-        {this.note ? <span part="note" class="cf-confidential-label__note">{this.note}</span> : null}
+        <span part="level" class="cf-confidential-label__level">
+          {textOf(this.host, level)}
+        </span>
+        {this.note ? (
+          <span part="note" class="cf-confidential-label__note">
+            {this.note}
+          </span>
+        ) : null}
       </p>
     );
   }

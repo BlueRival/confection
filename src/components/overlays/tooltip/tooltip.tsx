@@ -48,7 +48,9 @@ export class CfTooltip {
   private seen: { open: boolean; text: string; decorative: boolean } | null = null;
 
   private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    if (event.key === 'Escape' && this.open) this.hideNow();
+    if (event.key === 'Escape' && this.open) {
+      this.hideNow();
+    }
   };
 
   connectedCallback(): void {
@@ -65,8 +67,12 @@ export class CfTooltip {
   componentDidRender(): void {
     const before = this.seen;
     this.seen = { open: this.open, text: this.text, decorative: this.decorative };
-    if (!before || before.text !== this.text || before.decorative !== this.decorative) void this.syncDescription();
-    if (this.open !== (before?.open ?? false)) this.followPlace();
+    if (!before || before.text !== this.text || before.decorative !== this.decorative) {
+      void this.syncDescription();
+    }
+    if (this.open !== (before?.open ?? false)) {
+      this.followPlace();
+    }
   }
 
   // Places the bubble when it opens, and again each time the trigger, the bubble or the window changes size while it is open.
@@ -92,22 +98,30 @@ export class CfTooltip {
   private clearDescription(): void {
     const el = this.described;
     this.described = null;
-    if (el && this.describedText && el.getAttribute('aria-description') === this.describedText) el.removeAttribute('aria-description');
+    if (el && this.describedText && el.getAttribute('aria-description') === this.describedText) {
+      el.removeAttribute('aria-description');
+    }
   }
 
   // Chrome does not allow aria-describedby to point from a slotted element into this shadow root, so the text goes on
   // the trigger as aria-description.
   private async syncDescription(): Promise<void> {
     const trigger = this.trigger();
-    if (trigger) await whenDrawn(trigger);
+    if (trigger) {
+      await whenDrawn(trigger);
+    }
     const target = resolveTarget(trigger);
-    if (this.described && this.described !== target) this.clearDescription();
+    if (this.described && this.described !== target) {
+      this.clearDescription();
+    }
     if (!target || this.decorative || !this.text) {
       this.clearDescription();
       return;
     }
     const existing = target.getAttribute('aria-description');
-    if (existing && existing !== this.describedText) return;
+    if (existing && existing !== this.describedText) {
+      return;
+    }
     target.setAttribute('aria-description', this.text);
     this.described = target;
     this.describedText = this.text;
@@ -119,35 +133,47 @@ export class CfTooltip {
   private place(): void {
     const bubble = this.bubble();
     const container = this.host.shadowRoot?.querySelector('.cf-tooltip');
-    if (!bubble || !container) return;
-    const box = container.getBoundingClientRect();
-    const height = bubble.offsetHeight;
-    const width = bubble.offsetWidth;
-    const room = { below: window.innerHeight - box.bottom, above: box.top };
-    // A tooltip whose trigger is outside the window keeps the side that `placement` names.
-    this._above = this.placement === 'top' ? !inWindow(box) || room.above >= height || room.above > room.below : opensAbove(box, height);
-    const viewport = document.documentElement.clientWidth;
-    const centered = box.left + box.width / 2 - width / 2;
-    let align: string;
-    if (centered >= 0 && centered + width <= viewport) align = 'center';
-    else if (box.left + width <= viewport) align = 'start';
-    else if (box.right - width >= 0) align = 'end';
-    else align = centered < 0 ? 'start' : 'end';
-    const left = { center: centered, start: box.left, end: box.right - width }[align] ?? centered;
-    this._shift = leftInWindow(left, width, 0) - left;
-    // Physical left and right differ from start and end in a right-to-left page.
-    if (getComputedStyle(this.host).direction === 'rtl' && align !== 'center') align = align === 'start' ? 'end' : 'start';
-    this._align = align;
+    if (bubble && container) {
+      const box = container.getBoundingClientRect();
+      const height = bubble.offsetHeight;
+      const width = bubble.offsetWidth;
+      const room = { below: window.innerHeight - box.bottom, above: box.top };
+      // A tooltip whose trigger is outside the window keeps the side that `placement` names.
+      this._above = this.placement === 'top' ? !inWindow(box) || room.above >= height || room.above > room.below : opensAbove(box, height);
+      const viewport = document.documentElement.clientWidth;
+      const centered = box.left + box.width / 2 - width / 2;
+      let align: string;
+      if (centered >= 0 && centered + width <= viewport) {
+        align = 'center';
+      } else if (box.left + width <= viewport) {
+        align = 'start';
+      } else if (box.right - width >= 0) {
+        align = 'end';
+      } else {
+        align = centered < 0 ? 'start' : 'end';
+      }
+      const left = { center: centered, start: box.left, end: box.right - width }[align] ?? centered;
+      this._shift = leftInWindow(left, width, 0) - left;
+      // Physical left and right differ from start and end in a right-to-left page.
+      if (getComputedStyle(this.host).direction === 'rtl' && align !== 'center') {
+        align = align === 'start' ? 'end' : 'start';
+      }
+      this._align = align;
+    }
   }
 
   private schedule(): void {
     clearTimeout(this.timer);
-    if (this.disabled || this.open || !this.text) return;
+    if (this.disabled || this.open || !this.text) {
+      return;
+    }
     this.timer = window.setTimeout(() => this.showNow(), this.delay);
   }
 
   private showNow(): void {
-    if (this.disabled || !this.text) return;
+    if (this.disabled || !this.text) {
+      return;
+    }
     clearTimeout(this.timer);
     void this.syncDescription();
     this.open = true;
@@ -172,12 +198,16 @@ export class CfTooltip {
 
   private readonly handleEnter = (): void => this.schedule();
   private readonly handleLeave = (): void => this.hideNow();
-  private readonly handleSlotChange = (): void => { void this.syncDescription(); };
+  private readonly handleSlotChange = (): void => {
+    void this.syncDescription();
+  };
 
   // Keyboard focus shows the tooltip. Focus from a mouse click does not.
   private readonly handleFocusin = (event: FocusEvent): void => {
     const origin = event.composedPath()[0];
-    if (origin instanceof globalThis.Element && origin.matches(':focus-visible')) this.schedule();
+    if (origin instanceof globalThis.Element && origin.matches(':focus-visible')) {
+      this.schedule();
+    }
   };
 
   render() {
@@ -189,10 +219,19 @@ export class CfTooltip {
       'cf-tooltip--align-end': this._align === 'end',
     };
     return (
-      <div part="container" class={classes} onMouseEnter={this.handleEnter} onMouseLeave={this.handleLeave}
-        onFocusin={this.handleFocusin} onFocusout={this.handleLeave} onPointerDown={this.handleLeave}>
+      <div
+        part="container"
+        class={classes}
+        onMouseEnter={this.handleEnter}
+        onMouseLeave={this.handleLeave}
+        onFocusin={this.handleFocusin}
+        onFocusout={this.handleLeave}
+        onPointerDown={this.handleLeave}
+      >
         <slot onSlotchange={this.handleSlotChange}></slot>
-        <div part="bubble" class="cf-tooltip__bubble" role="tooltip" aria-hidden="true" style={{ '--_tooltip-shift': `${this._shift}px` }}>{this.text}</div>
+        <div part="bubble" class="cf-tooltip__bubble" role="tooltip" aria-hidden="true" style={{ '--_tooltip-shift': `${this._shift}px` }}>
+          {this.text}
+        </div>
       </div>
     );
   }

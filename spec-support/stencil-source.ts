@@ -10,7 +10,9 @@ const TAG = /@Component\(\{\s*tag:\s*'([a-z0-9-]+)'/;
 
 function compiledOf(file: string): string {
   const tag = TAG.exec(fs.readFileSync(file, 'utf8'))?.[1];
-  if (tag === undefined) throw new Error(`${file} declares no component, so a spec file cannot import it as one`);
+  if (tag === undefined) {
+    throw new Error(`${file} declares no component, so a spec file cannot import it as one`);
+  }
   return path.join(SPEC_COMPILED, `${tag}.js`);
 }
 
@@ -20,7 +22,9 @@ export function stencilSource(): Plugin {
     name: 'stencil-source',
     enforce: 'pre',
     resolveId(source, importer) {
-      if (importer === undefined || !importer.endsWith(SPEC_END) || !source.startsWith('.') || !source.endsWith('.tsx')) return null;
+      if (importer === undefined || !importer.endsWith(SPEC_END) || !source.startsWith('.') || !source.endsWith('.tsx')) {
+        return null;
+      }
       const file = path.resolve(path.dirname(importer), source);
       return file.startsWith(SOURCE + path.sep) ? compiledOf(file) : null;
     },
@@ -34,7 +38,9 @@ export function generatedSource(): Plugin {
     name: 'generated-source',
     enforce: 'pre',
     async resolveId(source, importer) {
-      if (importer === undefined || !source.startsWith('.')) return null;
+      if (importer === undefined || !source.startsWith('.')) {
+        return null;
+      }
       const file = path.resolve(path.dirname(importer), source);
       return file.startsWith(generated) ? this.resolve(path.join(SPEC_GENERATED, file.slice(generated.length)), importer, { skipSelf: true }) : null;
     },

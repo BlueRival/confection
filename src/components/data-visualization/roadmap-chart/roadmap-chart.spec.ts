@@ -1,11 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './roadmap-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading, readKeys } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './roadmap-chart.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { textsOf } from '../../../../spec-support/user.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
+import { allInside, inside, point, textsOf } from '../../../../spec-support/user.ts';
 import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 
 describe('roadmap-chart', () => {
@@ -19,7 +20,10 @@ describe('roadmap-chart', () => {
 
 describe('roadmap-chart by a person', () => {
   const LANES = [{ key: 'l', label: 'Lane' }];
-  const ITEMS = [{ id: 'i1', label: 'First', lane: 'l', start: '2026-Q3', end: '2026-Q4', status: 'done' }, { id: 'i2', label: 'Second', lane: 'l', start: '2027-Q1', end: '2027-Q1' }];
+  const ITEMS = [
+    { id: 'i1', label: 'First', lane: 'l', start: '2026-Q3', end: '2026-Q4', status: 'done' },
+    { id: 'i2', label: 'Second', lane: 'l', start: '2027-Q1', end: '2027-Q1' },
+  ];
 
   it('reads each initiative with its lane, status and quarters, a missing status as Planned, and tells the page once for each move', async () => {
     const host = await mountElement('cf-roadmap-chart', { lanes: LANES, initiatives: ITEMS });
@@ -36,15 +40,19 @@ describe('roadmap-chart by a person', () => {
   });
 });
 
+const numbers = (el: Element, ...names: string[]): number[] => names.map((n) => Number(el.getAttribute(n)));
+
 describe('roadmap-chart compact layout', () => {
-  const LANES = [{ key: 'a', label: 'Alpha' }, { key: 'b', label: 'Beta' }];
+  const LANES = [
+    { key: 'a', label: 'Alpha' },
+    { key: 'b', label: 'Beta' },
+  ];
   const ITEMS = [
     { id: 'i1', label: 'Build', lane: 'a', start: '2026-Q1', end: '2026-Q3', status: 'done' },
     { id: 'i2', label: 'Test', lane: 'a', start: '2026-Q2', end: '2026-Q4', status: 'in-progress' },
     { id: 'i3', label: 'Ship', lane: 'b', start: '2026-Q4', end: '2026-Q4' },
   ];
   const WIDTH = 400;
-  const numbers = (el: Element, ...names: string[]): number[] => names.map((n) => Number(el.getAttribute(n)));
 
   it('under 560 px draws every lane and initiative with its name and status, inside the drawing, one under the other', async () => {
     const root = await drawChart('cf-roadmap-chart', { lanes: LANES, initiatives: ITEMS }, WIDTH);
@@ -61,13 +69,17 @@ describe('roadmap-chart compact layout', () => {
     }
     // Items that overlap in time are in separate rows: a one-line initiative has a row of 56 px, so the names are at least that far apart.
     const nameYs = [...plot.querySelectorAll('.cf-roadmap-chart__name--outside')].map((t) => Number(t.getAttribute('y')));
-    for (let i = 1; i < nameYs.length; i += 1) expect((nameYs[i] ?? 0) - (nameYs[i - 1] ?? 0)).toBeGreaterThanOrEqual(56);
+    for (let i = 1; i < nameYs.length; i += 1) {
+      expect((nameYs[i] ?? 0) - (nameYs[i - 1] ?? 0)).toBeGreaterThanOrEqual(56);
+    }
   });
 
   it('puts each name at the left and each status word at the right edge, and sets bars by quarter', async () => {
     const root = await drawChart('cf-roadmap-chart', { lanes: LANES, initiatives: ITEMS, from: '2026-Q1', to: '2026-Q4' }, WIDTH);
     const plot = root.querySelector('[part="plot"] svg') as Element;
-    for (const name of plot.querySelectorAll('.cf-roadmap-chart__name--outside')) expect(name.getAttribute('x')).toBe('8');
+    for (const name of plot.querySelectorAll('.cf-roadmap-chart__name--outside')) {
+      expect(name.getAttribute('x')).toBe('8');
+    }
     for (const word of plot.querySelectorAll('.cf-roadmap-chart__status--outside')) {
       expect(word.getAttribute('x')).toBe(String(WIDTH - 8));
       expect(word.getAttribute('text-anchor')).toBe('end');
@@ -91,11 +103,35 @@ describe('roadmap-chart compact layout', () => {
   });
 });
 
+describe('a roadmap chart that loses its width', () => {
+  const LANES = [{ key: 'l', label: 'Lane' }];
+  const ITEMS = [{ id: 'i1', label: 'First', lane: 'l', start: '2026-Q3', end: '2026-Q4' }];
+
+  it('ignores a pointer move that arrives after the drawing was taken away because the chart has no width', async () => {
+    const resize = mockResizes();
+    try {
+      const host = await mountElement('cf-roadmap-chart', { lanes: LANES, initiatives: ITEMS });
+      await resize(600);
+      const area = inside(host, '.cf-chart-axis__hit');
+      await resize(0);
+      expect(allInside(host, '.cf-chart-axis__svg')).toHaveLength(0);
+      await point(area, 'pointermove', { clientX: 300, clientY: 80 });
+      expect(textsOf(host, '[aria-live="polite"]').join('')).toBe('');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['emptyHeading', 'emptyText', 'format', 'size', 'unit'],
   classes: [
-    'cf-roadmap-chart', 'cf-roadmap-chart__bar--active', 'cf-roadmap-chart__lane-band',
-    'cf-roadmap-chart__lane-label--band', 'cf-roadmap-chart__name--outside', 'cf-roadmap-chart__status--outside',
+    'cf-roadmap-chart',
+    'cf-roadmap-chart__bar--active',
+    'cf-roadmap-chart__lane-band',
+    'cf-roadmap-chart__lane-label--band',
+    'cf-roadmap-chart__name--outside',
+    'cf-roadmap-chart__status--outside',
   ],
 });

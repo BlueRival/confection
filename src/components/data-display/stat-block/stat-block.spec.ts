@@ -11,5 +11,4 @@ describe('stat-block', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-});
+checkContract(import.meta.dirname, samples, {});

@@ -141,7 +141,8 @@
     border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     border-radius: var(--cf-radius-container);
     background: var(--cf-color-background-surface);
-    transition: border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+    transition:
+      border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
       box-shadow var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 

@@ -5,7 +5,10 @@ import { stateWord } from '../../../shared/language/state-words';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 
-interface StatusEntry { readonly word: string; readonly glyph: IconName }
+interface StatusEntry {
+  readonly word: string;
+  readonly glyph: IconName;
+}
 
 // Each status has its own word and its own glyph shape, so the status never depends on color.
 const STATUSES: Readonly<Record<string, StatusEntry>> = {
@@ -33,9 +36,7 @@ const PULSE_MS = 1100;
  */
 @Component({
   tag: 'cf-status-indicator',
-  styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'status-indicator.css', 'status-indicator.host.css',
-  ],
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'status-indicator.css', 'status-indicator.host.css'],
   shadow: true,
 })
 export class CfStatusIndicator {
@@ -71,11 +72,14 @@ export class CfStatusIndicator {
 
   @Watch('status')
   onStatusChange(): void {
-    if (!this.ready) return;
-    this.announcement = `${this.name ? `${this.name}: ` : ''}${this.word()}`;
-    this.changed = true;
-    clearTimeout(this.pulseTimer);
-    this.pulseTimer = window.setTimeout(() => { this.changed = false; }, PULSE_MS);
+    if (this.ready) {
+      this.announcement = `${this.name ? `${this.name}: ` : ''}${this.word()}`;
+      this.changed = true;
+      clearTimeout(this.pulseTimer);
+      this.pulseTimer = window.setTimeout(() => {
+        this.changed = false;
+      }, PULSE_MS);
+    }
   }
 
   disconnectedCallback(): void {
@@ -85,13 +89,29 @@ export class CfStatusIndicator {
   render() {
     const status = STATUSES[this.status] ? this.status : 'unknown';
     return (
-      <span part="container" class={{ 'cf-status-indicator': true, [`cf-status-indicator--${status}`]: true, 'cf-status-indicator--changed': this.changed }}>
-        <span part="mark" class="cf-status-indicator__mark"><Icon name={this.entry().glyph} class="cf-status-indicator__glyph" /></span>
-        <span class="cf-status-indicator__text">
-          <span>{this.name ? <span part="name" class="cf-status-indicator__name">{`${this.name}: `}</span> : null}<span part="label" class="cf-status-indicator__label">{this.word()}</span></span>
-          {this.detail ? <span part="detail" class="cf-status-indicator__detail">{this.detail}</span> : null}
+      <span
+        part="container"
+        class={{ 'cf-status-indicator': true, [`cf-status-indicator--${status}`]: true, 'cf-status-indicator--changed': this.changed }}
+      >
+        <span part="mark" class="cf-status-indicator__mark">
+          <Icon name={this.entry().glyph} class="cf-status-indicator__glyph" />
         </span>
-        <span part="announcer" class="cf-visually-hidden-text" role="status">{this.announcement}</span>
+        <span class="cf-status-indicator__text">
+          <span>
+            {this.name ? <span part="name" class="cf-status-indicator__name">{`${this.name}: `}</span> : null}
+            <span part="label" class="cf-status-indicator__label">
+              {this.word()}
+            </span>
+          </span>
+          {this.detail ? (
+            <span part="detail" class="cf-status-indicator__detail">
+              {this.detail}
+            </span>
+          ) : null}
+        </span>
+        <span part="announcer" class="cf-visually-hidden-text" role="status">
+          {this.announcement}
+        </span>
       </span>
     );
   }

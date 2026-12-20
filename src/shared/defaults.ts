@@ -9,8 +9,10 @@
 // the platform makes (structuredClone), so this code has no loop over nested values.
 export function applyDefaults<T extends object>(element: T, defaults: Readonly<Partial<T>>): void {
   for (const name of Object.keys(defaults)) {
-    if (Reflect.get(element, name) !== null && Reflect.get(element, name) !== undefined) continue;
-    const value: unknown = Reflect.get(defaults, name);
+    if (Reflect.get(element, name) !== null && Reflect.get(element, name) !== undefined) {
+      continue;
+    }
+    const value: Partial<T>[keyof T] = Reflect.get(defaults, name);
     Reflect.set(element, name, typeof value === 'object' && value !== null ? structuredClone(value) : value);
   }
 }

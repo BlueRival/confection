@@ -9,7 +9,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { rendered } from './mount.ts';
 import { mountSample } from './mount-sample.ts';
-import type { Sample } from './sample.ts';
+import type { Sample, SettingValue } from './sample.ts';
 import { undefinedProperties } from './sheets.ts';
 import { SPEC_ROOT } from './spec-root.ts';
 
@@ -42,7 +42,9 @@ let docs: ReadonlyMap<string, Component> | undefined;
 function componentOf(tag: string): Component {
   docs ??= new Map(docsSchema.parse(JSON.parse(fs.readFileSync(path.join(SPEC_ROOT, 'docs.json'), 'utf8'))).components.map((one) => [one.tag, one]));
   const found = docs.get(tag);
-  if (found === undefined) throw new Error(`The docs declare no component <${tag}>`);
+  if (found === undefined) {
+    throw new Error(`The docs declare no component <${tag}>`);
+  }
   return found;
 }
 
@@ -53,14 +55,18 @@ const words = (value: string | null): string[] => (value ?? '').split(/\s+/).fil
 function ownerOf(node: Element, host: Element): Element | null {
   const renders = (one: Element): boolean => one === host || (one.localName.includes('-') && one.shadowRoot === null);
   let at = node.parentElement;
-  while (at !== null && !renders(at)) at = at.parentElement;
+  while (at !== null && !renders(at)) {
+    at = at.parentElement;
+  }
   return at;
 }
 
 // The names the attribute holds on the elements the host renders itself, not on those that a component inside it renders without a shadow root.
 function namesIn(host: Element, roots: readonly ParentNode[], attribute: string): Set<string> {
   const own = (one: Element): boolean => [null, host].includes(ownerOf(one, host));
-  return new Set(roots.flatMap((root) => [...root.querySelectorAll(`[${attribute}]`)].filter(own).flatMap((one) => words(one.getAttribute(attribute)))));
+  return new Set(
+    roots.flatMap((root) => [...root.querySelectorAll(`[${attribute}]`)].filter(own).flatMap((one) => words(one.getAttribute(attribute)))),
+  );
 }
 
 function shown(host: HTMLElement, without = ''): Shown {
@@ -68,28 +74,41 @@ function shown(host: HTMLElement, without = ''): Shown {
   const roots = shadow === null ? [host] : [host, shadow];
   const slots = new Set(shadow === null ? [] : [...shadow.querySelectorAll('slot')].map((slot) => slot.getAttribute('name') ?? ''));
   const attributes = [...host.attributes].filter((one) => one.name !== without).map((one) => `${one.name}=${one.value}`);
-  return { parts: namesIn(host, roots, 'part'), slots, classes: new Set([...host.classList, ...namesIn(host, roots, 'class')]), text: `${attributes.join(' ')}|${shadow?.innerHTML ?? ''}|${host.innerHTML}` };
+  return {
+    parts: namesIn(host, roots, 'part'),
+    slots,
+    classes: new Set([...host.classList, ...namesIn(host, roots, 'class')]),
+    text: `${attributes.join(' ')}|${shadow?.innerHTML ?? ''}|${host.innerHTML}`,
+  };
 }
 
 /** The values a setting can be changed to that are not its value now: each value it lists, the other of a yes or no, or a changed number or text. */
-export function otherValues(setting: Setting, now: unknown): unknown[] {
+export function otherValues(setting: Setting, now: SettingValue): SettingValue[] {
   const types = new Set(setting.values.map((one) => one.type));
   const listed = setting.values.flatMap((one) => (one.value === undefined ? [] : [one.value]));
-  if (listed.length > 0) return listed.filter((value) => value !== now);
-  if (types.has('boolean')) return [now !== true];
-  if (types.has('number')) return [typeof now === 'number' ? now + 1 : 1];
-  if (types.has('string')) return [`${typeof now === 'string' ? now : ''} changed`];
+  if (listed.length > 0) {
+    return listed.filter((value) => value !== now);
+  }
+  if (types.has('boolean')) {
+    return [now !== true];
+  }
+  if (types.has('number')) {
+    return [typeof now === 'number' ? now + 1 : 1];
+  }
+  if (types.has('string')) {
+    return [`${typeof now === 'string' ? now : ''} changed`];
+  }
   return [];
 }
 
-async function changedBy(sample: Sample, setting: Setting, value: unknown): Promise<Shown> {
+async function changedBy(sample: Sample, setting: Setting, value: SettingValue): Promise<Shown> {
   const host = await mountSample(sample);
   Reflect.set(host, setting.name, value);
   await rendered();
   return shown(host, setting.attr);
 }
 
-const missing = (wanted: Iterable<string>, have: ReadonlySet<string>): string[] => [...wanted].filter((name) => !have.has(name)).sort();
+const missing = (wanted: Iterable<string>, have: ReadonlySet<string>): string[] => [...wanted].filter((name) => !have.has(name)).toSorted();
 const union = (sets: readonly ReadonlySet<string>[]): Set<string> => new Set(sets.flatMap((one) => [...one]));
 
 /** What one setting does to the first sample of its component: what it renders after each other value. */
@@ -103,15 +122,19 @@ async function settingResult(sample: Sample, setting: Setting): Promise<SettingR
   const before = shown(host, setting.attr);
   const values = otherValues(setting, Reflect.get(host, setting.name));
   const after: Shown[] = [];
-  for (const value of values) after.push(await changedBy(sample, setting, value));
+  for (const value of values) {
+    after.push(await changedBy(sample, setting, value));
+  }
   return { before, after };
 }
 
 const holdsData = (setting: Setting): boolean => setting.values.every((one) => !['string', 'number', 'boolean'].includes(one.type));
 
 // The values a page can give a setting that the setting does not list: no data before the data has come, and a word outside the fixed set, which an attribute can hold.
-function unlistedValues(setting: Setting): unknown[] {
-  if (holdsData(setting)) return [undefined, null];
+function unlistedValues(setting: Setting): SettingValue[] {
+  if (holdsData(setting)) {
+    return [undefined, null];
+  }
   return setting.values.some((one) => one.value !== undefined) ? ['unlisted'] : [];
 }
 
@@ -127,7 +150,9 @@ async function failuresWithUnlistedValues(sample: Sample, settings: readonly Set
       await rendered();
       const [error] = errors.mock.calls;
       const [broken] = shown(host).text.match(BROKEN) ?? [];
-      if (error !== undefined || broken !== undefined) failed.push(`${setting.name} as ${String(value)}: ${broken ?? String(error)}`);
+      if (error !== undefined || broken !== undefined) {
+        failed.push(`${setting.name} as ${String(value)}: ${broken ?? String(error)}`);
+      }
     }
   }
   errors.mockRestore();
@@ -148,7 +173,9 @@ async function see(samples: readonly Sample[]): Promise<Seen> {
     seen.byTag.set(tag, [...(seen.byTag.get(tag) ?? []), shown(await mountSample(sample))]);
   }
   for (const sample of firstOfEachTag(samples)) {
-    for (const setting of componentOf(sample.tag ?? '').props) seen.settings.set(`${sample.tag ?? ''} ${setting.name}`, await settingResult(sample, setting));
+    for (const setting of componentOf(sample.tag ?? '').props) {
+      seen.settings.set(`${sample.tag ?? ''} ${setting.name}`, await settingResult(sample, setting));
+    }
     seen.failures.set(sample.tag ?? '', await failuresWithUnlistedValues(sample, componentOf(sample.tag ?? '').props));
   }
   return seen;
@@ -164,14 +191,15 @@ const SHEET_CLASS = /\.(cf-[a-z0-9_-]+)/g;
 export function sheetClasses(folder: string): string[] {
   const sheets = fs.readdirSync(folder).filter((name) => name.endsWith('.css') && !name.endsWith('.host.css'));
   const text = sheets.map((name) => fs.readFileSync(path.join(folder, name), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')).join('\n');
-  return [...new Set([...text.matchAll(SHEET_CLASS)].map((found) => found[1] ?? ''))].sort();
+  return [...new Set([...text.matchAll(SHEET_CLASS)].map((found) => found[1] ?? ''))].toSorted();
 }
 
 function allShown(seen: Seen): Shown[] {
   return [...[...seen.byTag.values()].flat(), ...[...seen.settings.values()].flatMap((result) => result.after)];
 }
 
-const declaredOnly = (names: readonly string[] | undefined, declared: readonly string[]): string[] => (names ?? []).filter((name) => declared.includes(name)).sort();
+const declaredOnly = (names: readonly string[] | undefined, declared: readonly string[]): string[] =>
+  (names ?? []).filter((name) => declared.includes(name)).toSorted();
 
 // What a missing value looks like once it is written into the page.
 const BROKEN = /.{0,30}(?:\bNaN\b|\bundefined\b|\[object Object\]|\bInfinity\b|\bInvalid Date\b).{0,10}/g;
@@ -187,14 +215,19 @@ function checkNames(component: Component, seen: readonly Shown[], exceptions: Ex
     partsNotDeclared: missing(shownParts, new Set(parts)),
     brokenValues: [...new Set(seen.flatMap((one) => one.text.match(BROKEN) ?? []))],
     slotsNotShown: missing(slots, union(seen.map((one) => one.slots))),
-  }).toEqual({ partsNotShown: declaredOnly(exceptions.parts, parts), partsNotDeclared: [], brokenValues: [], slotsNotShown: declaredOnly(exceptions.slots, slots) });
+  }).toEqual({
+    partsNotShown: declaredOnly(exceptions.parts, parts),
+    partsNotDeclared: [],
+    brokenValues: [],
+    slotsNotShown: declaredOnly(exceptions.slots, slots),
+  });
 }
 
 // The settings with a value that changes nothing in the first sample of the component.
 function checkSettings(component: Component, resultOf: (name: string) => SettingResult, exceptions: Exceptions): void {
   const names = component.props.map((setting) => setting.name);
   const changesNothing = names.filter((name) => resultOf(name).after.some((one) => one.text === resultOf(name).before.text));
-  expect({ changesNothing: changesNothing.sort() }).toEqual({ changesNothing: declaredOnly(exceptions.settings, names) });
+  expect({ changesNothing: changesNothing.toSorted() }).toEqual({ changesNothing: declaredOnly(exceptions.settings, names) });
 }
 
 /**
@@ -219,7 +252,9 @@ export function checkContract(folder: string, samples: readonly Sample[], except
       it(`<${tag}> renders the parts and the slots it declares, and no other part`, () => {
         checkNames(component, seen.byTag.get(tag) ?? [], exceptions);
       });
-      if (component.props.length === 0) continue;
+      if (component.props.length === 0) {
+        continue;
+      }
       it(`<${tag}> renders each value of each setting differently, and draws with no data or an unknown value`, () => {
         expect(seen.failures.get(tag)).toEqual([]);
         checkSettings(component, (name) => seen.settings.get(`${tag} ${name}`) ?? emptyResult(), exceptions);
@@ -227,7 +262,10 @@ export function checkContract(folder: string, samples: readonly Sample[], except
     }
     it('has stylesheets whose classes are all used and whose custom properties all exist', () => {
       const classesNotUsed = missing(sheetClasses(folder), union(allShown(seen).map((one) => one.classes)));
-      expect({ classesNotUsed, propertiesNotDefined: undefinedProperties(folder) }).toEqual({ classesNotUsed: [...(exceptions.classes ?? [])].sort(), propertiesNotDefined: [] });
+      expect({ classesNotUsed, propertiesNotDefined: undefinedProperties(folder) }).toEqual({
+        classesNotUsed: [...(exceptions.classes ?? [])].toSorted(),
+        propertiesNotDefined: [],
+      });
     });
   });
 }

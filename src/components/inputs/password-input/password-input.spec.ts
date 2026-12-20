@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './password-input.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './password-input.samples.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, enter, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 
 describe('password-input', () => {
   it('renders cf-password-input with its defaults', async () => {
@@ -28,7 +30,7 @@ describe('how a person shows and hides a password', () => {
 
   it('hides the password and sends the typed text when Enter submits the form', async () => {
     const form = await mount<HTMLFormElement>('<form><cf-password-input shown></cf-password-input></form>');
-    const host = form.querySelector('cf-password-input')! as HTMLElement;
+    const host = present(form.querySelector('cf-password-input')) as HTMLElement;
     await vi.waitFor(() => expect(host.classList.contains('hydrated')).toBe(true));
     const submit = vi.spyOn(form, 'requestSubmit').mockReturnValue(undefined);
     const field = inside<HTMLInputElement>(host, 'input');
@@ -42,12 +44,13 @@ describe('how a person shows and hides a password', () => {
 });
 
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
+const rests = async (settings: Record<string, SettingValue>): Promise<boolean> => {
+  const box = inside(await mountElement('cf-password-input', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
+  expect(box.querySelector('#control')).not.toBeNull();
+  return box.classList.contains('cf-floating-label--resting');
+};
+
 it('rests a floating label in the box only while the field is empty', async () => {
-  const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('cf-password-input', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
-    expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('cf-floating-label--resting');
-  };
   expect([await rests({}), await rests({ value: 'secret' })]).toEqual([true, false]);
 });
 

@@ -12,7 +12,11 @@ const registry = registryOf(STOCK_FOLDER);
 const BASE = parseConfig({
   color: {
     brand: [{ name: 'blue', hex: '#2557d6' }],
-    families: [{ name: 'blue' }, ...['red', 'purple', 'green', 'yellow', 'pink', 'cyan'].map((name) => ({ name, anchor: '#984FA6' })), { name: 'slate' }],
+    families: [
+      { name: 'blue' },
+      ...['red', 'purple', 'green', 'yellow', 'pink', 'cyan'].map((name) => ({ name, anchor: '#984FA6' })),
+      { name: 'slate' },
+    ],
     neutral: { name: 'slate', hueFrom: 'blue', tint: 'low' },
   },
   signature: { band: { style: 'gradient', stops: ['#112233', 'brand:blue'] } },
@@ -34,6 +38,14 @@ describe('shapeFile', () => {
       '{radius.md}',
       '{radius.md}',
     ]);
+  });
+
+  it('keeps containers at the largest radius, with a note, when they should be rounder than corners that are already the largest', () => {
+    const notes: string[] = [];
+    const config = normalizeConfig({ ...BASE, shape: { corners: 24, containers: 'rounder' } }, { templatePrefix: 'tp' }, registry);
+    const tokens = flatten(tokenTreeSchema.parse(shapeFile(config, notes, registry)));
+    expect(tokens.get('radius.container')?.$value).toBe(tokens.get('radius.control')?.$value);
+    expect(notes).toEqual([expect.stringContaining('shape.containers is "rounder", but corners 24 is the largest radius step')]);
   });
 });
 

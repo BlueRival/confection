@@ -18,13 +18,17 @@ export interface BarsLayout {
 
 // One bar with its title. A gap in the data draws nothing.
 export function barMark(b: MiniBar, i: number, last: number, g: BarsLayout): VNode | null {
-  if (typeof b.value !== 'number') return null;
+  if (typeof b.value !== 'number') {
+    return null;
+  }
   const bh = (Math.abs(b.value) / g.span) * g.plotH;
   const by = b.value >= 0 ? g.zero - bh : g.zero;
   const muted = g.emphasizeLast && i !== last;
   return (
-    <path class={`cf-mini-bars__bar cf-mini-bars__bar--s${g.slot} ${muted ? 'cf-mini-bars__bar--muted' : ''}`}
-      d={barPath(i * (g.mark + GAP), by, g.mark, bh, { down: b.value < 0, radius: Math.min(4, g.mark / 2) })}>
+    <path
+      class={`cf-mini-bars__bar cf-mini-bars__bar--s${g.slot} ${muted ? 'cf-mini-bars__bar--muted' : ''}`}
+      d={barPath(i * (g.mark + GAP), by, g.mark, bh, { down: b.value < 0, radius: Math.min(4, g.mark / 2) })}
+    >
       <title>{`${b.label ? `${b.label}: ` : ''}${formatValue(b.value, g.fmt)}`}</title>
     </path>
   );

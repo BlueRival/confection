@@ -15,8 +15,23 @@ describe('page-header-block', () => {
 
 describe('page header block behavior', () => {
   it('marks the link of the current page, and the links come from the setting before the content', async () => {
-    const host = await mountElement('cf-page-header-block', { site: 'Site', account: 'Ann', current: 'Reports', links: [{ label: 'Home', href: '#h' }, { label: 'Reports', href: '#r' }] }, '<a href="#ignored">Ignored</a>');
-    expect([textsOf(host, '[part="link"]'), allInside(host, '[part="link"]').map((link) => link.getAttribute('aria-current'))]).toEqual([['Home', 'Reports'], [null, 'page']]);
+    const host = await mountElement(
+      'cf-page-header-block',
+      {
+        site: 'Site',
+        account: 'Ann',
+        current: 'Reports',
+        links: [
+          { label: 'Home', href: '#h' },
+          { label: 'Reports', href: '#r' },
+        ],
+      },
+      '<a href="#ignored">Ignored</a>',
+    );
+    expect([textsOf(host, '[part="link"]'), allInside(host, '[part="link"]').map((link) => link.getAttribute('aria-current'))]).toEqual([
+      ['Home', 'Reports'],
+      [null, 'page'],
+    ]);
   });
 
   it('draws the navigation only when there are links or content', async () => {

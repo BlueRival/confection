@@ -49,7 +49,9 @@ interface Frame {
 }
 
 // What a rule answers: the kind of the text, null for no kind, or undefined when the rule does not apply here.
-type Apply = (match: RegExpExecArray, frame: Frame, stack: Frame[], position: number) => Kind | null | undefined;
+// The frames open at a point of the code. The first is the frame of the whole code, which is never taken off.
+type Stack = [Frame, ...Frame[]];
+type Apply = (match: RegExpExecArray, frame: Frame, stack: Stack, position: number) => Kind | null | undefined;
 type Rule = [expression: RegExp, apply: Apply, zero?: boolean];
 
 // The names of the languages, and the way each is scanned. A name no one lists is plain.
@@ -81,24 +83,40 @@ const ANY = sticky('[\\s\\S]');
 
 // A rule is [expression, what to do, zero]. `what` gets (match, frame, stack, position) and answers the kind of the text, or undefined when the rule does not apply here.
 // A rule with `zero` set may match no text (a lookahead that changes the frames); every other rule that matches no text is skipped.
-const kindIs = (kind: Kind | null): Apply => () => kind;
+const kindIs =
+  (kind: Kind | null): Apply =>
+  () =>
+    kind;
 const plain = kindIs(null);
 
 const frame = (mode: FrameMode, view: string, state: Partial<Frame> = {}): Frame => ({
-  mode, view, depth: 0, braced: false, value: false, dot: false, atRule: false, inValue: false, expectProp: false, jsx: false,
-  noInterpolation: false, fragment: 0, closing: false, name: null, prompted: false, command: false, bol: false, continued: false, ...state,
+  mode,
+  view,
+  depth: 0,
+  braced: false,
+  value: false,
+  dot: false,
+  atRule: false,
+  inValue: false,
+  expectProp: false,
+  jsx: false,
+  noInterpolation: false,
+  fragment: 0,
+  closing: false,
+  name: null,
+  prompted: false,
+  command: false,
+  bol: false,
+  continued: false,
+  ...state,
 });
 const scriptFrame = (view: string, braced: boolean): Frame => frame('script', view, { depth: 0, braced, value: true, dot: false });
 const cssFrame = (view: string): Frame => frame('css', view, { atRule: false, inValue: false, expectProp: true });
 const textFrame = (view: string, jsx: boolean): Frame => frame('text', view, { jsx, depth: 0, noInterpolation: false, fragment: 0 });
 const tagFrame = (view: string, jsx: boolean, closing: boolean): Frame => frame('tag', view, { jsx, closing, name: null });
 
-// The frame on top of the stack. A stack is never empty while the code is scanned.
-const topOf = (stack: readonly Frame[]): Frame => {
-  const top = stack.at(-1);
-  if (top === undefined) throw new TypeError('The stack of frames is empty');
-  return top;
-};
+// The frame on top of the stack.
+const topOf = (stack: Readonly<Stack>): Frame => stack.at(-1) ?? stack[0];
 
 // ---- script
 const WORD = '[\\p{ID_Start}$_][\\p{ID_Continue}$\\u200c\\u200d]*';
@@ -127,7 +145,9 @@ const SCRIPT: Rule[] = [
   [
     sticky('(?=<(?:[A-Za-z>]|/(?=[A-Za-z>])))'),
     (m, f, stack) => {
-      if (!f.value) return undefined;
+      if (!f.value) {
+        return undefined;
+      }
       stack.push(textFrame(f.view, true));
       return null;
     },
@@ -157,8 +177,11 @@ const SCRIPT: Rule[] = [
   [
     sticky('\\}'),
     (m, f, stack) => {
-      if (f.depth > 0) f.depth -= 1;
-      else if (f.braced) stack.pop();
+      if (f.depth > 0) {
+        f.depth -= 1;
+      } else if (f.braced) {
+        stack.pop();
+      }
       scriptValue(f, false);
       return 'punctuation';
     },
@@ -198,7 +221,7 @@ const endOf = (name: 'script' | 'style', view: string, from: number): number => 
 };
 
 // The end of a tag: the frame of the tag goes, and its parent learns what the tag was. In JSX the element ends when its tags are balanced.
-function endTag(m: RegExpExecArray, f: Frame, stack: Frame[], at: number): Kind {
+function endTag(m: RegExpExecArray, f: Frame, stack: Stack, at: number): Kind {
   stack.pop();
   const parent = topOf(stack);
   const selfClosing = m[0] !== '>';
@@ -236,17 +259,24 @@ const TEXT: Rule[] = [
   [
     sticky('\\{\\{'),
     (m, f, stack, at) => {
-      if (f.jsx || f.noInterpolation) return undefined;
+      if (f.jsx || f.noInterpolation) {
+        return undefined;
+      }
       const end = f.view.indexOf('}}', at + 2);
       f.noInterpolation = end < 0;
-      if (end < 0) return undefined;
+      if (end < 0) {
+        return undefined;
+      }
       stack.push(scriptFrame(f.view.slice(0, end), false));
       return 'punctuation';
     },
   ],
   [sticky('\\}\\}'), (m, f) => (f.jsx ? undefined : 'punctuation')],
   // A line of attributes with no tag (a fence of a written page shows one, such as class="cf-icon"): the name, the equal sign, and the value, at the start of a run of text.
-  [sticky('[A-Za-z_:@#*][\\w:.@#*-]*(?==["\'])'), (m, f, stack, at) => (f.jsx || (at > 0 && !/\s/.test(f.view.charAt(at - 1))) ? undefined : ((f.fragment = 1), 'attribute'))],
+  [
+    sticky('[A-Za-z_:@#*][\\w:.@#*-]*(?==["\'])'),
+    (m, f, stack, at) => (f.jsx || (at > 0 && !/\s/.test(f.view.charAt(at - 1))) ? undefined : ((f.fragment = 1), 'attribute')),
+  ],
   [sticky('=(?=["\'])'), (m, f) => (f.fragment === 1 ? ((f.fragment = 2), 'punctuation') : undefined)],
   [sticky('"[^"\\n]*"?|\'[^\'\\n]*\'?'), (m, f) => (f.fragment === 2 ? ((f.fragment = 0), 'string') : undefined)],
   [sticky('[^<{}]+'), plain],
@@ -265,7 +295,9 @@ const TAG: Rule[] = [
   [
     sticky('\\{'),
     (m, f, stack) => {
-      if (!f.jsx) return undefined;
+      if (!f.jsx) {
+        return undefined;
+      }
       stack.push(scriptFrame(f.view, true));
       return 'punctuation';
     },
@@ -374,7 +406,9 @@ const SHELL: Rule[] = [
   [
     sticky('\\$ '),
     (m, f) => {
-      if (!f.bol) return undefined;
+      if (!f.bol) {
+        return undefined;
+      }
       shellEnds(f, true);
       return 'punctuation';
     },
@@ -416,7 +450,16 @@ const YAML: Rule[] = [
   [ANY, plain],
 ];
 
-const RULES: Record<FrameMode, Rule[]> = { script: SCRIPT, template: TEMPLATE, text: TEXT, tag: TAG, json: JSON_RULES, shell: SHELL, yaml: YAML, css: CSS };
+const RULES: Record<FrameMode, Rule[]> = {
+  script: SCRIPT,
+  template: TEMPLATE,
+  text: TEXT,
+  tag: TAG,
+  json: JSON_RULES,
+  shell: SHELL,
+  yaml: YAML,
+  css: CSS,
+};
 const rulesOf = (f: Frame): Rule[] => (f.mode === 'css' && f.expectProp ? CSS_START : RULES[f.mode]);
 
 const START: Record<ScanMode, (view: string) => Frame> = {
@@ -438,10 +481,13 @@ function scan(code: string, mode: ScanMode): Range[] {
   const ranges: Range[] = [];
   const paint = (start: number, end: number, kind: Kind | null): void => {
     const last = ranges.at(-1);
-    if (last && last[2] === kind) last[1] = end;
-    else ranges.push([start, end, kind]);
+    if (last && last[2] === kind) {
+      last[1] = end;
+    } else {
+      ranges.push([start, end, kind]);
+    }
   };
-  const stack = [START[mode](code)];
+  const stack: Stack = [START[mode](code)];
   // Every step either moves on or changes the stack, and a frame that opens another one without moving on ends with a step that moves. This limit is the net under that
   // argument: input that would still stall is cut off as plain text, so nothing loops.
   let steps = 0;
@@ -460,10 +506,16 @@ function scan(code: string, mode: ScanMode): Range[] {
     for (const [expression, apply, zero] of rulesOf(top)) {
       expression.lastIndex = pos;
       const m = expression.exec(top.view);
-      if (!m || (m[0].length === 0 && !zero)) continue;
+      if (!m || (m[0].length === 0 && !zero)) {
+        continue;
+      }
       const kind = apply(m, top, stack, pos);
-      if (kind === undefined) continue;
-      if (m[0].length > 0) paint(pos, pos + m[0].length, kind);
+      if (kind === undefined) {
+        continue;
+      }
+      if (m[0].length > 0) {
+        paint(pos, pos + m[0].length, kind);
+      }
       pos += m[0].length;
       break;
     }
@@ -473,7 +525,13 @@ function scan(code: string, mode: ScanMode): Range[] {
 
 export function syntaxPieces(code: string | null | undefined, language: string | null | undefined): SyntaxPiece[] {
   const text = typeof code === 'string' ? code : String(code ?? '');
-  const mode = MODE_OF.get(String(language ?? '').trim().toLowerCase());
-  if (mode === undefined) return [{ text, kind: null }];
+  const mode = MODE_OF.get(
+    String(language ?? '')
+      .trim()
+      .toLowerCase(),
+  );
+  if (mode === undefined) {
+    return [{ text, kind: null }];
+  }
   return scan(text, mode).map(([start, end, kind]) => ({ text: text.slice(start, end), kind }));
 }

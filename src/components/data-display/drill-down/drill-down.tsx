@@ -39,8 +39,12 @@ const DEFAULTS = {
 @Component({
   tag: 'cf-drill-down',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'drill-down.css',
-    '../../text-styles/page-title/page-title.css', '../../text-styles/eyebrow-label/eyebrow-label.css', 'drill-down.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'drill-down.css',
+    '../../text-styles/page-title/page-title.css',
+    '../../text-styles/eyebrow-label/eyebrow-label.css',
+    'drill-down.host.css',
   ],
   shadow: true,
 })
@@ -80,7 +84,9 @@ export class CfDrillDown {
 
   private readonly handleClick = (event: Event): void => this.figureClick(event);
   private readonly handlePop = (): void => {
-    if (this.trail.length) this.back(this.trail.length - 1, false);
+    if (this.trail.length) {
+      this.back(this.trail.length - 1, false);
+    }
   };
 
   connectedCallback(): void {
@@ -113,9 +119,16 @@ export class CfDrillDown {
   // A link in the figures whose address is an id after # opens that level.
   private figureClick(event: Event): void {
     const path = event.composedPath();
-    if (!path.some((node) => node instanceof Node && node.parentNode === this.host)) return;
-    const link = path.find((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement && (node.getAttribute('href') ?? '').length > 1 && (node.getAttribute('href') ?? '').startsWith('#'));
-    if (!link) return;
+    if (!path.some((node) => node instanceof Node && node.parentNode === this.host)) {
+      return;
+    }
+    const link = path.find(
+      (node): node is HTMLAnchorElement =>
+        node instanceof HTMLAnchorElement && (node.getAttribute('href') ?? '').length > 1 && (node.getAttribute('href') ?? '').startsWith('#'),
+    );
+    if (!link) {
+      return;
+    }
     event.preventDefault();
     this.open((link.getAttribute('href') ?? '').slice(1), (link.textContent ?? '').trim());
   }
@@ -136,21 +149,27 @@ export class CfDrillDown {
 
   private back(index: number, push = true): void {
     const target = this.trail[index];
-    if (!target) return;
+    if (!target) {
+      return;
+    }
     this.trail = this.trail.slice(0, index);
     this.level = target.id;
     this.heading = target.title;
     this.filter = target.filter ?? '';
     this.focusTitle = true;
     this.scrollTo = target.scroll ?? 0;
-    if (push) history.pushState({ depth: this.trail.length }, '');
+    if (push) {
+      history.pushState({ depth: this.trail.length }, '');
+    }
     this.cfDrillBack.emit(this.levelDetail);
   }
 
   private readonly handleCrumbClick = (event: Event): void => {
     const link = event.composedPath().find((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement);
     const index = Number(/^#level-(\d+)$/.exec(link?.getAttribute('href') ?? '')?.[1]);
-    if (!link || Number.isNaN(index)) return;
+    if (!link || Number.isNaN(index)) {
+      return;
+    }
     event.preventDefault();
     this.back(index);
   };
@@ -161,13 +180,23 @@ export class CfDrillDown {
   };
 
   private renderContext(chosen: DrillFilter | undefined): VNode | null {
-    if (!(this.period || chosen)) return null;
+    if (!(this.period || chosen)) {
+      return null;
+    }
     return (
       <div part="context" class="cf-drill-down__context">
-        <p class="cf-drill-down__context-text"><strong>{this.period}</strong>{chosen ? `, ${chosen.text ?? chosen.label}` : null}</p>
+        <p class="cf-drill-down__context-text">
+          <strong>{this.period}</strong>
+          {chosen ? `, ${chosen.text ?? chosen.label}` : null}
+        </p>
         {this.filters.length && !this.fixedFilter ? (
           <div part="filter" class="cf-drill-down__filter">
-            <cf-select label={this.filterLabel ?? textOf(this.host, 'filter')} options={this.filters} value={this.filter} onChange={this.handleFilterChange}></cf-select>
+            <cf-select
+              label={this.filterLabel ?? textOf(this.host, 'filter')}
+              options={this.filters}
+              value={this.filter}
+              onChange={this.handleFilterChange}
+            ></cf-select>
           </div>
         ) : null}
       </div>
@@ -181,11 +210,19 @@ export class CfDrillDown {
     return [
       this.trail.length ? <cf-breadcrumb part="breadcrumb" trail={crumbs} onClick={this.handleCrumbClick}></cf-breadcrumb> : null,
       <div part="header" class="cf-drill-down__header">
-        {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
-        <Heading part="title" class="cf-page-title" tabindex={-1}>{this.heading}</Heading>
+        {this.eyebrow ? (
+          <p part="eyebrow" class="cf-eyebrow-label">
+            {this.eyebrow}
+          </p>
+        ) : null}
+        <Heading part="title" class="cf-page-title" tabindex={-1}>
+          {this.heading}
+        </Heading>
       </div>,
       this.renderContext(chosen),
-      <div part="figures" class="cf-drill-down__figures"><slot></slot></div>,
+      <div part="figures" class="cf-drill-down__figures">
+        <slot></slot>
+      </div>,
     ];
   }
 }

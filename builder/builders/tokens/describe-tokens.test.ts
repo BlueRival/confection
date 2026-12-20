@@ -2,17 +2,37 @@ import { describe, expect, it } from 'vitest';
 import { describeTokens } from './describe-tokens.ts';
 import { tokenSchema } from './token-css.ts';
 import type { Token } from './token-css.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const NAMES = { prefix: 'zz', space: 'space' };
-const tokenOf = (path: string, type: string, value: unknown, changes: { readonly written?: unknown; readonly description?: string } = {}): Token =>
-  tokenSchema.parse({ path: path.split('.'), $type: type, $value: value, $description: changes.description ?? `About ${path}.`, original: { $value: changes.written ?? value }, filePath: 'a.tokens.json' });
+const tokenOf = (
+  path: string,
+  type: string,
+  value: JsonValue,
+  changes: { readonly written?: JsonValue; readonly description?: string } = {},
+): Token =>
+  tokenSchema.parse({
+    path: path.split('.'),
+    $type: type,
+    $value: value,
+    $description: changes.description ?? `About ${path}.`,
+    original: { $value: changes.written ?? value },
+    filePath: 'a.tokens.json',
+  });
 const ink = tokenOf('color.ink', 'color', { hex: '#111111' });
 const text = (value: string): Token => tokenOf('color.text', 'color', { hex: value }, { written: '{color.ink}' });
 
 describe('describeTokens', () => {
   it('gives a token its name, its custom property, its type, what it is for, and its value in each theme', () => {
     expect(describeTokens(NAMES, [ink], [tokenOf('color.ink', 'color', { hex: '#EEEEEE' })])).toEqual([
-      { name: 'color.ink', property: '--zz-color-ink', type: 'color', description: 'About color.ink.', light: { value: '#111111' }, dark: { value: '#EEEEEE' } },
+      {
+        name: 'color.ink',
+        property: '--zz-color-ink',
+        type: 'color',
+        description: 'About color.ink.',
+        light: { value: '#111111' },
+        dark: { value: '#EEEEEE' },
+      },
     ]);
   });
 

@@ -5,17 +5,12 @@
 const DEFINE_EXPORT = /\bdefineCustomElement[A-Z]\w*/g;
 
 /** The names of the registering functions that the type declarations of the built library export, each once, in order of name. */
-export const defineNames = (declarations: string): string[] => [...new Set(declarations.match(DEFINE_EXPORT) ?? [])].sort();
+export const defineNames = (declarations: string): string[] => [...new Set(declarations.match(DEFINE_EXPORT) ?? [])].toSorted();
 
 /** The text of define-all.js: one function that calls every registering function. */
 export const defineAllModule = (names: readonly string[]): string =>
-  [
-    `import { ${names.join(', ')} } from './index.js';`,
-    'export function defineAll() {',
-    ...names.map((name) => `  ${name}();`),
-    '}',
-    '',
-  ].join('\n');
+  [`import { ${names.join(', ')} } from './index.js';`, 'export function defineAll() {', ...names.map((name) => `  ${name}();`), '}', ''].join('\n');
 
 /** The text of define-all.d.ts. */
-export const DEFINE_ALL_TYPES = '/** Registers every component of the library. A component that is registered already is left as it is. */\nexport declare function defineAll(): void;\n';
+export const DEFINE_ALL_TYPES =
+  '/** Registers every component of the library. A component that is registered already is left as it is. */\nexport declare function defineAll(): void;\n';

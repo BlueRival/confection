@@ -26,7 +26,11 @@ const RUNTIMES: readonly Runtime[] = [
     calls: 'createComponent',
     types: [
       { from: '@stencil/react-output-target/dist/runtime/index.d.ts', to: 'runtime.d.ts', replace: [["'@lit/react'", "'./lit-react.js'"]] },
-      { from: '@stencil/react-output-target/dist/runtime/create-component.d.ts', to: 'create-component.d.ts', replace: [["'@lit/react'", "'./lit-react.js'"]] },
+      {
+        from: '@stencil/react-output-target/dist/runtime/create-component.d.ts',
+        to: 'create-component.d.ts',
+        replace: [["'@lit/react'", "'./lit-react.js'"]],
+      },
       { from: '@lit/react/create-component.d.ts', to: 'lit-react.d.ts', replace: [['//# sourceMappingURL=create-component.d.ts.map', '']] },
     ],
   },
@@ -35,9 +39,23 @@ const RUNTIMES: readonly Runtime[] = [
     module: '@stencil/vue-output-target/runtime',
     calls: 'defineContainer',
     types: [
-      { from: '@stencil/vue-output-target/dist/runtime.d.ts', to: 'runtime.d.ts', replace: [["'./types'", "'./runtime-types.js'"], ["export { defineStencilSSRComponent } from './ssr';\n", '']] },
+      {
+        from: '@stencil/vue-output-target/dist/runtime.d.ts',
+        to: 'runtime.d.ts',
+        replace: [
+          ["'./types'", "'./runtime-types.js'"],
+          ["export { defineStencilSSRComponent } from './ssr';\n", ''],
+        ],
+      },
       // The type of a link of the router of Vue is any object here, so the types do not need the router.
-      { from: '@stencil/vue-output-target/dist/types.d.ts', to: 'runtime-types.d.ts', replace: [["import type { RouteLocationAsPathGeneric, RouteLocationAsRelativeGeneric } from 'vue-router';\n", ''], ['RouteLocationAsRelativeGeneric | RouteLocationAsPathGeneric', 'object']] },
+      {
+        from: '@stencil/vue-output-target/dist/types.d.ts',
+        to: 'runtime-types.d.ts',
+        replace: [
+          ["import type { RouteLocationAsPathGeneric, RouteLocationAsRelativeGeneric } from 'vue-router';\n", ''],
+          ['RouteLocationAsRelativeGeneric | RouteLocationAsPathGeneric', 'object'],
+        ],
+      },
     ],
   },
 ];
@@ -45,7 +63,9 @@ const RUNTIMES: readonly Runtime[] = [
 /** The text with every replacement made. Stops when one finds nothing, which means that the package changed. */
 export function replaceAll(text: string, replacements: TypesFile['replace'], file: string): string {
   return replacements.reduce((current, [from, to]) => {
-    if (!current.includes(from)) throw new Error(`${file} does not contain ${from}`);
+    if (!current.includes(from)) {
+      throw new Error(`${file} does not contain ${from}`);
+    }
     return current.replaceAll(from, to);
   }, text);
 }
@@ -54,7 +74,17 @@ export function replaceAll(text: string, replacements: TypesFile['replace'], fil
 export async function writeRuntimes(packages: string, output: string): Promise<void> {
   for (const { framework, module, calls, types } of RUNTIMES) {
     const folder = path.join(output, framework);
-    await build({ stdin: { contents: `export { ${calls} } from '${module}';`, resolveDir: path.dirname(packages) }, bundle: true, format: 'esm', platform: 'neutral', external: [framework], outfile: path.join(folder, 'runtime.js'), logLevel: 'warning' });
-    for (const { from, to, replace } of types) fs.writeFileSync(path.join(folder, to), replaceAll(fs.readFileSync(path.join(packages, from), 'utf8'), replace, from));
+    await build({
+      stdin: { contents: `export { ${calls} } from '${module}';`, resolveDir: path.dirname(packages) },
+      bundle: true,
+      format: 'esm',
+      platform: 'neutral',
+      external: [framework],
+      outfile: path.join(folder, 'runtime.js'),
+      logLevel: 'warning',
+    });
+    for (const { from, to, replace } of types) {
+      fs.writeFileSync(path.join(folder, to), replaceAll(fs.readFileSync(path.join(packages, from), 'utf8'), replace, from));
+    }
   }
 }

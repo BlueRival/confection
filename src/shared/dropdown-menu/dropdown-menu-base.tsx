@@ -28,11 +28,15 @@ export abstract class CfDropdownMenuBase extends CfMenuBase {
   }
 
   /** The name of the button when `label` is not set. */
-  protected get labelWord(): string { return textOf(getElement(this), 'actions'); }
+  protected get labelWord(): string {
+    return textOf(getElement(this), 'actions');
+  }
 
   // What the trigger button holds. The menu button replaces it.
   protected renderTriggerContent(): VNode | VNode[] {
-    if (this.iconOnly) return <Icon name="more-horizontal" class="cf-button__icon cf-dropdown-menu__dots" />;
+    if (this.iconOnly) {
+      return <Icon name="more-horizontal" class="cf-button__icon cf-dropdown-menu__dots" />;
+    }
     return [<span>{this.label ?? this.labelWord}</span>, <Icon name="chevron-down" class="cf-button__icon cf-dropdown-menu__chevron" />];
   }
 
@@ -46,10 +50,19 @@ export abstract class CfDropdownMenuBase extends CfMenuBase {
     };
     return (
       <div class={this.wrapperClasses()} onFocusout={this.handleFocusout}>
-        <button part="trigger" id="trigger" type="button" class={buttonClasses} disabled={this.disabled}
-          aria-haspopup="menu" aria-expanded={this.open ? 'true' : 'false'} aria-controls={`${this.uid}-menu`}
-          aria-label={this.iconOnly ? this.label ?? this.labelWord : undefined}
-          onClick={this.handleTriggerClick} onKeyDown={this.handleTriggerKeydown}>
+        <button
+          part="trigger"
+          id="trigger"
+          type="button"
+          class={buttonClasses}
+          disabled={this.disabled}
+          aria-haspopup="menu"
+          aria-expanded={this.open ? 'true' : 'false'}
+          aria-controls={`${this.uid}-menu`}
+          aria-label={this.iconOnly ? (this.label ?? this.labelWord) : undefined}
+          onClick={this.handleTriggerClick}
+          onKeyDown={this.handleTriggerKeydown}
+        >
           {this.renderTriggerContent()}
         </button>
         {this.renderMenu()}

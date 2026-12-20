@@ -49,11 +49,21 @@ interface Stack {
 @Component({
   tag: 'cf-stacked-area-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
-    '../reference-line/reference-line.css', '../chart-annotation/chart-annotation.css', '../line-chart/line-chart.css',
-    '../../data-display/legend/legend.css', 'stacked-area-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'stacked-area-chart.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
+    '../reference-line/reference-line.css',
+    '../chart-annotation/chart-annotation.css',
+    '../line-chart/line-chart.css',
+    '../../data-display/legend/legend.css',
+    'stacked-area-chart.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'stacked-area-chart.host.css',
   ],
   shadow: true,
 })
@@ -67,21 +77,33 @@ export class CfStackedAreaChart extends CfLineChartBase {
     return Math.max(0, typeof v === 'number' ? v : 0);
   }
 
-  private total(row: ChartRow): number { return this.series.reduce((sum, s) => sum + this.num(row, s), 0); }
+  private total(row: ChartRow): number {
+    return this.series.reduce((sum, s) => sum + this.num(row, s), 0);
+  }
 
-  protected override get tableColumns(): string[] { return [...super.tableColumns, textOf(this.host, 'total')]; }
-  protected override get tableRows(): string[][] { return super.tableRows.map((row, i) => [...row, formatValue(this.total(this.dates[i] ?? {}), this.fmt)]); }
+  protected override get tableColumns(): string[] {
+    return [...super.tableColumns, textOf(this.host, 'total')];
+  }
+  protected override get tableRows(): string[][] {
+    return super.tableRows.map((row, i) => [...row, formatValue(this.total(this.dates[i] ?? {}), this.fmt)]);
+  }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const r = super.reading(i);
     return r ? { ...r, value: `${r.value}. Total ${formatValue(this.total(this.dates[i] ?? {}), this.fmt)}` } : r;
   }
 
-  protected override get figureClass(): string { return 'cf-chart-axis'; }
-  protected override get readUnit(): TextKey { return 'unitValue'; }
+  protected override get figureClass(): string {
+    return 'cf-chart-axis';
+  }
+  protected override get readUnit(): TextKey {
+    return 'unitValue';
+  }
 
   protected override renderLegend(): VNode | null {
-    if (this.series.length < 2 || this.hideLegend) return null;
+    if (this.series.length < 2 || this.hideLegend) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.series.map((s, i) => (
@@ -97,8 +119,10 @@ export class CfStackedAreaChart extends CfLineChartBase {
   // The tooltip lists the series in the order of the stack, top band first, then the total.
   protected override renderTooltip(): VNode | null {
     const d = this.dates[this.active];
-    if (!d) return null;
-    const rows = this.series.map((s, i) => ({ s, i })).reverse();
+    if (!d) {
+      return null;
+    }
+    const rows = this.series.map((s, i) => ({ s, i })).toReversed();
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__label">{dateFormat(this.language, 'long').format(time(d.date))}</span>
@@ -123,13 +147,18 @@ export class CfStackedAreaChart extends CfLineChartBase {
   private measureStack(w: number, plotH: number): Stack | null {
     const dates = this.dates;
     const series = this.series;
-    if (!dates.length || !series.length) return null;
+    if (!dates.length || !series.length) {
+      return null;
+    }
     const ts = dates.map((d) => time(d.date));
     // tops[s][d] is the upper edge of band s at date d.
     const tops: number[][] = series.map(() => []);
     dates.forEach((row) => {
       let cum = 0;
-      series.forEach((s, i) => { cum += this.num(row, s); tops[i]?.push(cum); });
+      series.forEach((s, i) => {
+        cum += this.num(row, s);
+        tops[i]?.push(cum);
+      });
     });
     const ticks = niceTicks(0, Math.max(...dates.map((row) => this.total(row))), Math.max(2, Math.round(plotH / 64)));
     const fmtTick = tickFormat(ticks, this.fmt);
@@ -149,38 +178,71 @@ export class CfStackedAreaChart extends CfLineChartBase {
     const base = y(0);
     // The middles of the first lines of the names.
     const lastRow = dates[last] ?? {};
-    const firsts = series.map((s, i) => (y(nth(tops[i] ?? [], last)) + y(nth(tops[i] ?? [], last) - this.num(lastRow, s))) / 2 - (((names[i] ?? []).length - 1) * NAME_LINE) / 2);
+    const firsts = series.map(
+      (s, i) =>
+        (y(nth(tops[i] ?? [], last)) + y(nth(tops[i] ?? [], last) - this.num(lastRow, s))) / 2 - (((names[i] ?? []).length - 1) * NAME_LINE) / 2,
+    );
     return { w, left, right, top, bottom, base, last, xs: ts.map(x), y, ticks, fmtTick, tops, names, firsts, ts, x };
   }
 
   private renderStackTicks(p: Stack): VNode[] {
     return p.ticks.map((t) => (
       <Fragment>
-        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={p.left} x2={p.w - p.right + 8} y1={Math.round(p.y(t)) + 0.5} y2={Math.round(p.y(t)) + 0.5}></line>
-        <text class="cf-chart-axis__tick" x={p.left - 8} y={p.y(t)} dy="0.32em" text-anchor="end">{p.fmtTick(t)}</text>
+        <line
+          class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'}
+          x1={p.left}
+          x2={p.w - p.right + 8}
+          y1={Math.round(p.y(t)) + 0.5}
+          y2={Math.round(p.y(t)) + 0.5}
+        ></line>
+        <text class="cf-chart-axis__tick" x={p.left - 8} y={p.y(t)} dy="0.32em" text-anchor="end">
+          {p.fmtTick(t)}
+        </text>
       </Fragment>
     ));
   }
 
   private renderStackDates(p: Stack, plotH: number): VNode[] {
-    const labels = dateAxisLabels({ ts: p.ts, room: p.w - p.right - p.left, x: p.x, text: (t) => dateFormat(this.language, 'short').format(t), start: p.left, y: plotH - p.bottom + 20 });
-    return labels.map(({ text, x: lx, anchor }) => <text class="cf-chart-axis__category" x={lx} y={plotH - p.bottom + 20} text-anchor={anchor}>{text}</text>);
+    const labels = dateAxisLabels({
+      ts: p.ts,
+      room: p.w - p.right - p.left,
+      x: p.x,
+      text: (t) => dateFormat(this.language, 'short').format(t),
+      start: p.left,
+      y: plotH - p.bottom + 20,
+    });
+    return labels.map(({ text, x: lx, anchor }) => (
+      <text class="cf-chart-axis__category" x={lx} y={plotH - p.bottom + 20} text-anchor={anchor}>
+        {text}
+      </text>
+    ));
   }
 
   // The path of the upper edge of band i, and of the lower edge (the base for the first band).
-  private edge(p: Stack, i: number): string[] { return (p.tops[i] ?? []).map((v, d) => `${nth(p.xs, d).toFixed(1)},${p.y(v).toFixed(1)}`); }
-  private lower(p: Stack, i: number): string[] { return i === 0 ? p.xs.map((px) => `${px.toFixed(1)},${p.base.toFixed(1)}`) : this.edge(p, i - 1); }
+  private edge(p: Stack, i: number): string[] {
+    return (p.tops[i] ?? []).map((v, d) => `${nth(p.xs, d).toFixed(1)},${p.y(v).toFixed(1)}`);
+  }
+  private lower(p: Stack, i: number): string[] {
+    return i === 0 ? p.xs.map((px) => `${px.toFixed(1)},${p.base.toFixed(1)}`) : this.edge(p, i - 1);
+  }
 
   private renderBands(p: Stack): VNode[] {
     return this.series.map((s, i) => (
-      <path class={`cf-stacked-area-chart__band cf-stacked-area-chart__band--s${this.slotOf(s, i)}`} d={`M${this.edge(p, i).join('L')}L${this.lower(p, i).reverse().join('L')}Z`}></path>
+      <path
+        class={`cf-stacked-area-chart__band cf-stacked-area-chart__band--s${this.slotOf(s, i)}`}
+        d={`M${this.edge(p, i).join('L')}L${this.lower(p, i).toReversed().join('L')}Z`}
+      ></path>
     ));
   }
 
   // The name of a band is centered on the end of the band. Names that would touch are spread apart, each at least a row from the next, and a name moved off its band
   // is joined to it by a leader.
   private renderNames(p: Stack): VNode[] {
-    const nameYs = spreadNames(p.firsts, p.names.map((lines) => lines.length), { lo: p.top, hi: p.base });
+    const nameYs = spreadNames(
+      p.firsts,
+      p.names.map((lines) => lines.length),
+      { lo: p.top, hi: p.base },
+    );
     return this.series.flatMap((_, i) => bandName({ x: nth(p.xs, p.last), y: nth(p.firsts, i), labelY: nth(nameYs, i), lines: p.names[i] ?? [] }));
   }
 
@@ -188,15 +250,24 @@ export class CfStackedAreaChart extends CfLineChartBase {
     const cx = nth(p.xs, this.active);
     return this.series.flatMap((s, i) => [
       <circle class="cf-line-chart__ring" cx={cx} cy={p.y(nth(p.tops[i] ?? [], this.active))} r="6"></circle>,
-      <circle class={`cf-line-chart__dot cf-line-chart__dot--s${this.slotOf(s, i)}`} cx={cx} cy={p.y(nth(p.tops[i] ?? [], this.active))} r="4"></circle>,
+      <circle
+        class={`cf-line-chart__dot cf-line-chart__dot--s${this.slotOf(s, i)}`}
+        cx={cx}
+        cy={p.y(nth(p.tops[i] ?? [], this.active))}
+        r="4"
+      ></circle>,
     ]);
   }
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const p = this.measureStack(w, plotH);
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     const activeRow = this.active >= 0 ? this.dates[this.active] : undefined;
-    if (activeRow) this.anchor = { x: nth(p.xs, this.active), y: p.top };
+    if (activeRow) {
+      this.anchor = { x: nth(p.xs, this.active), y: p.top };
+    }
     const hit = Math.round(nth(p.xs, this.active)) + 0.5;
     return (
       <Fragment>
@@ -204,11 +275,20 @@ export class CfStackedAreaChart extends CfLineChartBase {
         {this.renderStackDates(p, plotH)}
         {this.renderBands(p)}
         {activeRow ? <line class="cf-line-chart__crosshair" x1={hit} x2={hit} y1={p.top} y2={p.base}></line> : null}
-        {this.series.map((s, i) => <path class={`cf-line-chart__line cf-line-chart__line--s${this.slotOf(s, i)}`} d={`M${this.edge(p, i).join('L')}`}></path>)}
+        {this.series.map((s, i) => (
+          <path class={`cf-line-chart__line cf-line-chart__line--s${this.slotOf(s, i)}`} d={`M${this.edge(p, i).join('L')}`}></path>
+        ))}
         {this.renderNames(p)}
         {activeRow ? this.renderStackActive(p) : null}
-        <rect class="cf-chart-axis__hit" x={p.left} y={p.top} width={Math.max(0, p.w - p.right - p.left + 8)} height={p.base - p.top}
-          onPointerMove={(e: PointerEvent) => this.pick(e, p.xs)} onPointerDown={(e: PointerEvent) => this.pick(e, p.xs)}></rect>
+        <rect
+          class="cf-chart-axis__hit"
+          x={p.left}
+          y={p.top}
+          width={Math.max(0, p.w - p.right - p.left + 8)}
+          height={p.base - p.top}
+          onPointerMove={(e: PointerEvent) => this.pick(e, p.xs)}
+          onPointerDown={(e: PointerEvent) => this.pick(e, p.xs)}
+        ></rect>
       </Fragment>
     );
   }

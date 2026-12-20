@@ -12,9 +12,7 @@ import { z } from 'zod';
 import { type GitEnvironment } from '../.github/scripts/git.mts';
 import { makeRepo, removeRepo } from './repo.mts';
 
-const SCRIPTS = fileURLToPath(
-  new URL('../.github/scripts/', import.meta.url),
-);
+const SCRIPTS = fileURLToPath(new URL('../.github/scripts/', import.meta.url));
 
 // What a command left behind.
 interface Ran {
@@ -52,9 +50,7 @@ describe('a release script that reads no repository, run as a command', () => {
         JOBS: JSON.stringify([
           {
             name: 'Real run / macOS arm64, Node 22',
-            annotations: [
-              'The job was not acquired by Runner of type hosted even after multiple attempts',
-            ],
+            annotations: ['The job was not acquired by Runner of type hosted even after multiple attempts'],
           },
         ]),
       },
@@ -62,8 +58,7 @@ describe('a release script that reads no repository, run as a command', () => {
 
     assert.deepEqual(ran, {
       status: 0,
-      stdout:
-        'rerun: GitHub found no runner for: Real run / macOS arm64, Node 22\n',
+      stdout: 'rerun: GitHub found no runner for: Real run / macOS arm64, Node 22\n',
       stderr: '',
     });
   });
@@ -180,9 +175,7 @@ describe('a release script that reads no repository, run as a command', () => {
     assert.deepEqual(ran, {
       status: 1,
       stdout: '',
-      stderr:
-        '4.1.12 is not on npm yet. Releases are published in order: run the release of ' +
-        'v4.1.12 first, then run this one again.\n',
+      stderr: '4.1.12 is not on npm yet. Releases are published in order: run the release of v4.1.12 first, then run this one again.\n',
     });
   });
 
@@ -240,9 +233,7 @@ describe('a release script that reads no repository, run as a command', () => {
     assert.deepEqual(ran, {
       status: 1,
       stdout: '',
-      stderr:
-        'change_scope: missing. Add one line to the description: ' +
-        '"change_scope: revision", "change_scope: minor" or "change_scope: major".\n',
+      stderr: 'change_scope: missing. Add one line to the description: "change_scope: revision", "change_scope: minor" or "change_scope: major".\n',
     });
   });
 
@@ -255,9 +246,7 @@ describe('a release script that reads no repository, run as a command', () => {
     assert.deepEqual(ran, {
       status: 1,
       stdout: '',
-      stderr:
-        'BODY or DEFAULT_SCOPE is not valid:\n' +
-        '  BODY: Too big: expected string to have <=100000 characters\n',
+      stderr: 'BODY or DEFAULT_SCOPE is not valid:\n  BODY: Too big: expected string to have <=100000 characters\n',
     });
   });
 
@@ -267,17 +256,14 @@ describe('a release script that reads no repository, run as a command', () => {
     assert.deepEqual(ran, {
       status: 1,
       stdout: '',
-      stderr:
-        'set-version: usage: set-version.mts [--preview] <revision|minor|major>\n',
+      stderr: 'set-version: usage: set-version.mts [--preview] <revision|minor|major>\n',
     });
   });
 });
 
 describe('release-time, run as a command at the root of the repository', () => {
   const ROOT = fileURLToPath(new URL('../', import.meta.url));
-  const { limitMinutes } = z
-    .object({ limitMinutes: z.number() })
-    .parse(JSON.parse(readFileSync(`${ROOT}.github/release-time.json`, 'utf8')));
+  const { limitMinutes } = z.object({ limitMinutes: z.number() }).parse(JSON.parse(readFileSync(`${ROOT}.github/release-time.json`, 'utf8')));
 
   it('warns when the release took longer than the limit, and exits 0', () => {
     const ran = run('release-time.mts', [], {
@@ -304,9 +290,7 @@ describe('release-time, run as a command at the root of the repository', () => {
 
     assert.deepEqual(ran, {
       status: 0,
-      stdout:
-        '::warning::The release time was not measured: VERSION, MERGED_AT or TIMES is not valid:\n' +
-        '  MERGED_AT: Invalid ISO datetime\n',
+      stdout: '::warning::The release time was not measured: VERSION, MERGED_AT or TIMES is not valid:\n  MERGED_AT: Invalid ISO datetime\n',
       stderr: '',
     });
   });

@@ -17,7 +17,9 @@ const PREFIXES: Readonly<Record<string, string>> = { error: 'Error: ', success: 
 @Component({
   tag: 'cf-inline-validation-message',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'inline-validation-message.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'inline-validation-message.css',
     'inline-validation-message.host.css',
   ],
   shadow: true,
@@ -29,9 +31,18 @@ export class CfInlineValidationMessage {
   render() {
     const variant = this.variant === 'success' ? 'success' : 'error';
     return (
-      <p part="base" role="paragraph" class={{ 'cf-inline-validation-message': true, 'cf-inline-validation-message--success': variant === 'success' }}>
+      <p
+        part="base"
+        role="paragraph"
+        class={{ 'cf-inline-validation-message': true, 'cf-inline-validation-message--success': variant === 'success' }}
+      >
         <Icon name={variant} class="cf-inline-validation-message__icon" />
-        <span part="text"><span part="prefix" class="cf-visually-hidden-text">{PREFIXES[variant]}</span><slot></slot></span>
+        <span part="text">
+          <span part="prefix" class="cf-visually-hidden-text">
+            {PREFIXES[variant]}
+          </span>
+          <slot></slot>
+        </span>
       </p>
     );
   }

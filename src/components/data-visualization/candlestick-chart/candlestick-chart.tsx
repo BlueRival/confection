@@ -25,10 +25,17 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-candlestick-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'candlestick-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'candlestick-chart.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'candlestick-chart.host.css',
   ],
   shadow: true,
 })
@@ -50,10 +57,24 @@ export class CfCandlestickChart extends CfChart {
 
   protected override kind: TextKey = 'candlestickChart';
 
-  private get candles(): Candle[] { return candlesOf(this.data); }
-  protected override get readUnit(): TextKey { return 'unitPeriod'; }
-  protected override get points(): ChartPoint[] { return this.candles.map(({ label, prices }) => ({ label, value: prices?.close ?? null })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'period'), this.openLabel ?? textOf(this.host, 'openingPrice'), this.highLabel ?? textOf(this.host, 'high'), this.lowLabel ?? textOf(this.host, 'low'), this.closeLabel ?? textOf(this.host, 'closingPrice')]; }
+  private get candles(): Candle[] {
+    return candlesOf(this.data);
+  }
+  protected override get readUnit(): TextKey {
+    return 'unitPeriod';
+  }
+  protected override get points(): ChartPoint[] {
+    return this.candles.map(({ label, prices }) => ({ label, value: prices?.close ?? null }));
+  }
+  protected override get tableColumns(): string[] {
+    return [
+      this.categoryLabel ?? textOf(this.host, 'period'),
+      this.openLabel ?? textOf(this.host, 'openingPrice'),
+      this.highLabel ?? textOf(this.host, 'high'),
+      this.lowLabel ?? textOf(this.host, 'low'),
+      this.closeLabel ?? textOf(this.host, 'closingPrice'),
+    ];
+  }
   protected override get tableRows(): string[][] {
     return this.candles.map(({ label, prices }) => [label, ...this.named(prices).map(([, text]) => text)]);
   }
@@ -61,21 +82,37 @@ export class CfCandlestickChart extends CfChart {
   // The four values of a period in reading order, each with its name.
   private named(prices: Prices | null): Array<[string, string]> {
     const text = (v: number | undefined): string => formatValue(v, this.fmt);
-    return [[this.openLabel ?? textOf(this.host, 'openingPrice'), text(prices?.open)], [this.highLabel ?? textOf(this.host, 'high'), text(prices?.high)], [this.lowLabel ?? textOf(this.host, 'low'), text(prices?.low)], [this.closeLabel ?? textOf(this.host, 'closingPrice'), text(prices?.close)]];
+    return [
+      [this.openLabel ?? textOf(this.host, 'openingPrice'), text(prices?.open)],
+      [this.highLabel ?? textOf(this.host, 'high'), text(prices?.high)],
+      [this.lowLabel ?? textOf(this.host, 'low'), text(prices?.low)],
+      [this.closeLabel ?? textOf(this.host, 'closingPrice'), text(prices?.close)],
+    ];
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const candle = this.candles[i];
-    if (!candle) return null;
+    if (!candle) {
+      return null;
+    }
     const { label, prices } = candle;
-    if (!prices) return { label, value: formatValue(null) };
-    return { label: `${label}, ${textOf(this.host, moveOf(prices))}`, value: this.named(prices).map(([name, text]) => `${name} ${text}`).join(', ') };
+    if (!prices) {
+      return { label, value: formatValue(null) };
+    }
+    return {
+      label: `${label}, ${textOf(this.host, moveOf(prices))}`,
+      value: this.named(prices)
+        .map(([name, text]) => `${name} ${text}`)
+        .join(', '),
+    };
   }
 
   override componentDidRender(): void {
     super.componentDidRender();
     const candle = this.activeChanged() ? this.candles[this.active] : undefined;
-    if (!candle) return;
+    if (!candle) {
+      return;
+    }
     const { open = null, high = null, low = null, close = null } = candle.prices ?? {};
     this.cfPointFocus.emit({ index: this.active, label: candle.label, open, high, low, close });
   }
@@ -84,14 +121,17 @@ export class CfCandlestickChart extends CfChart {
   protected override renderLegend(): VNode | null {
     const has = new Set(this.candles.map(({ prices }) => prices && moveOf(prices)));
     const shown = MOVES.filter((move) => has.has(move));
-    if (!shown.length) return null;
+    if (!shown.length) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'legendKey')}>
         {shown.map((move) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch cf-candlestick-chart__key cf-candlestick-chart__key--${move}`} aria-hidden="true"></span>
             <span class="cf-legend__label">{textOf(this.host, move)}</span>
-          </li>))}
+          </li>
+        ))}
       </ul>
     );
   }
@@ -99,12 +139,19 @@ export class CfCandlestickChart extends CfChart {
   protected override renderTooltip(): VNode | null {
     const prices = this.candles[this.active]?.prices;
     const reading = this.reading();
-    if (!prices || !reading) return super.renderTooltip();
+    if (!prices || !reading) {
+      return super.renderTooltip();
+    }
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__label">{reading.label}</span>
         <dl class="cf-candlestick-chart__tip">
-          {this.named(prices).map(([name, text]) => <Fragment><dt>{name}</dt><dd class="cf-candlestick-chart__tip-value">{text}</dd></Fragment>)}
+          {this.named(prices).map(([name, text]) => (
+            <Fragment>
+              <dt>{name}</dt>
+              <dd class="cf-candlestick-chart__tip-value">{text}</dd>
+            </Fragment>
+          ))}
         </dl>
       </div>
     );
@@ -117,13 +164,18 @@ export class CfCandlestickChart extends CfChart {
     const ticks = niceTicks(min, max, Math.max(2, Math.round(plotH / 64)));
     const fmtTick = tickFormat(ticks, this.fmt);
     const right = w - 4;
-    const { left, x, names } = categoryAxis(candles.map(({ label }) => label), { left: tickColumn(ticks, fmtTick), right, w, padding: 0.3 });
+    const { left, x, names } = categoryAxis(
+      candles.map(({ label }) => label),
+      { left: tickColumn(ticks, fmtTick), right, w, padding: 0.3 },
+    );
     const bottom = plotH - Math.max(Math.max(...names.lines.map((l) => l?.length ?? 0)) * LABEL_LINE + 18, names.depth + 10);
     return { candles, ticks, fmtTick, left, right, bottom, x, names, y: linearScale([nth(ticks, 0), nth(ticks, -1)], [bottom, TOP]) };
   }
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
-    if (!this.candles.length) return null;
+    if (!this.candles.length) {
+      return null;
+    }
     const m = this.measure(w, plotH);
     return (
       <Fragment>
@@ -138,7 +190,9 @@ export class CfCandlestickChart extends CfChart {
     return (
       <Fragment>
         <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={m.left} x2={m.right} y1={y} y2={y}></line>
-        <text class="cf-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">{m.fmtTick(t)}</text>
+        <text class="cf-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">
+          {m.fmtTick(t)}
+        </text>
       </Fragment>
     );
   }
@@ -147,11 +201,22 @@ export class CfCandlestickChart extends CfChart {
   private renderPeriod(m: CandlestickPlot, { prices }: Candle, i: number): VNode {
     const { x, names } = m;
     const active = i === this.active;
-    if (active) this.anchor = prices ? { x: x.center(i), y: m.y(prices.high), below: m.y(prices.low), half: x.mark / 2 } : { x: x.center(i), y: TOP };
+    if (active) {
+      this.anchor = prices ? { x: x.center(i), y: m.y(prices.high), below: m.y(prices.low), half: x.mark / 2 } : { x: x.center(i), y: TOP };
+    }
     return (
       <Fragment>
-        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={x.start(i)} y={TOP - 4} width={x.band} height={m.bottom - TOP + 8}
-          rx="4" onPointerEnter={() => { this.active = i; }}></rect>
+        <rect
+          class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`}
+          x={x.start(i)}
+          y={TOP - 4}
+          width={x.band}
+          height={m.bottom - TOP + 8}
+          rx="4"
+          onPointerEnter={() => {
+            this.active = i;
+          }}
+        ></rect>
         {prices ? this.renderCandle(m, prices, i) : null}
         {categoryText({ lines: names.lines[i] ?? null, x: nth(names.xs, i), y: m.bottom + 24, active, lineHeight: LABEL_LINE, turned: names.turned })}
       </Fragment>
@@ -166,8 +231,14 @@ export class CfCandlestickChart extends CfChart {
     return (
       <g class={`cf-candlestick-chart__candle cf-candlestick-chart__candle--${moveOf(prices)}`} pointer-events="none">
         <line class="cf-candlestick-chart__line" x1={x.center(i)} x2={x.center(i)} y1={y(high)} y2={y(low)}></line>
-        <rect class="cf-candlestick-chart__body" x={x.center(i) - x.mark / 2 + LINE / 2} y={middle - height / 2 + LINE / 2}
-          width={Math.max(1, x.mark - LINE)} height={height - LINE} rx="1"></rect>
+        <rect
+          class="cf-candlestick-chart__body"
+          x={x.center(i) - x.mark / 2 + LINE / 2}
+          y={middle - height / 2 + LINE / 2}
+          width={Math.max(1, x.mark - LINE)}
+          height={height - LINE}
+          rx="1"
+        ></rect>
       </g>
     );
   }

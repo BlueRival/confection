@@ -13,13 +13,27 @@
     --series: var(--cf-color-dataviz-categorical-1);
   }
 
-  .cf-gantt-chart__task--s2 { --series: var(--cf-color-dataviz-categorical-2); }
-  .cf-gantt-chart__task--s3 { --series: var(--cf-color-dataviz-categorical-3); }
-  .cf-gantt-chart__task--s4 { --series: var(--cf-color-dataviz-categorical-4); }
-  .cf-gantt-chart__task--s5 { --series: var(--cf-color-dataviz-categorical-5); }
-  .cf-gantt-chart__task--s6 { --series: var(--cf-color-dataviz-categorical-6); }
-  .cf-gantt-chart__task--s7 { --series: var(--cf-color-dataviz-categorical-7); }
-  .cf-gantt-chart__task--s8 { --series: var(--cf-color-dataviz-categorical-8); }
+  .cf-gantt-chart__task--s2 {
+    --series: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-gantt-chart__task--s3 {
+    --series: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-gantt-chart__task--s4 {
+    --series: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-gantt-chart__task--s5 {
+    --series: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-gantt-chart__task--s6 {
+    --series: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-gantt-chart__task--s7 {
+    --series: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-gantt-chart__task--s8 {
+    --series: var(--cf-color-dataviz-categorical-8);
+  }
 
   .cf-gantt-chart__bar {
     fill: color-mix(in srgb, var(--series) 28%, var(--cf-color-background-surface));

@@ -1,6 +1,8 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+const doNothing = (): void => undefined;
+
 type Library = typeof import('./language.ts') & typeof import('./define-language.ts');
 
 // Another copy of the library on the same page, as a part of an application built apart would load.
@@ -11,14 +13,16 @@ const copy = async (): Promise<Library> => {
 
 // Each test starts from a fresh page and a fresh module, so no language one test defines is seen by another.
 const fresh = async (): Promise<Library> => {
-  delete (globalThis as Record<symbol, unknown>)[Symbol.for('confection.languages')];
+  Reflect.deleteProperty(globalThis, Symbol.for('confection.languages'));
   return copy();
 };
 
 const put = (html: string): HTMLElement => {
   document.body.innerHTML = html;
   const found = document.querySelector<HTMLElement>('[data-it]');
-  if (found === null) throw new Error('The markup has no element marked data-it');
+  if (found === null) {
+    throw new Error('The markup has no element marked data-it');
+  }
   return found;
 };
 
@@ -52,6 +56,9 @@ describe('the language of an element', () => {
     expect(languageOf(put('<b lang="not a language" data-it></b>'))).toBe('en');
   });
 });
+
+// Which digits Arabic is written in depends on the version of the language data of the engine, so the numbers are written by the engine.
+const n = (count: number): string => new Intl.NumberFormat('ar').format(count);
 
 describe('a text', () => {
   it('is English when the language has no text for the key', async () => {
@@ -98,9 +105,14 @@ describe('a text', () => {
     defineLanguage('en', { rows: { one: '{count} row', other: '{count} rows' } });
     defineLanguage('ar', { rows: { zero: 'لا صفوف', one: 'صف واحد', two: 'صفان', few: '{count} صفوف', many: '{count} صفًا', other: '{count} صف' } });
     expect([textOf('en', 'rows', { count: 1 }), textOf('en', 'rows', { count: 3 })]).toEqual(['1 row', '3 rows']);
-    // Which digits Arabic is written in depends on the version of the language data of the engine, so the numbers are written by the engine.
-    const n = (count: number): string => new Intl.NumberFormat('ar').format(count);
-    expect([0, 1, 2, 3, 11, 100].map((count) => textOf('ar', 'rows', { count }))).toEqual(['لا صفوف', 'صف واحد', 'صفان', `${n(3)} صفوف`, `${n(11)} صفًا`, `${n(100)} صف`]);
+    expect([0, 1, 2, 3, 11, 100].map((count) => textOf('ar', 'rows', { count }))).toEqual([
+      'لا صفوف',
+      'صف واحد',
+      'صفان',
+      `${n(3)} صفوف`,
+      `${n(11)} صفًا`,
+      `${n(100)} صف`,
+    ]);
   });
 
   it('leaves a part with no value as it is written', async () => {
@@ -135,9 +147,15 @@ describe('defining a language', () => {
 
   it('draws again every component that shows a text, and does so when a lang changes', async () => {
     // The second drawing comes from an observer of the page, so the test waits for that call itself, not for time to pass.
-    let drawnAgain = (): void => undefined;
-    const second = new Promise<void>((resolve) => { drawnAgain = resolve; });
-    const draw = vi.fn(() => { if (draw.mock.calls.length === 2) drawnAgain(); });
+    let drawnAgain = doNothing;
+    const second = new Promise<void>((resolve) => {
+      drawnAgain = resolve;
+    });
+    const draw = vi.fn(() => {
+      if (draw.mock.calls.length === 2) {
+        drawnAgain();
+      }
+    });
     vi.doMock('@stencil/core', () => ({ forceUpdate: draw }));
     const { defineLanguage, textOf } = await fresh();
     const shown = put('<b data-it></b>');
@@ -149,6 +167,29 @@ describe('defining a language', () => {
     await second;
     expect(draw.mock.calls).toEqual([[shown], [shown]]);
     vi.doUnmock('@stencil/core');
+  });
+
+  it('forgets a component that the page has let go, and draws the others', async () => {
+    const draw = vi.fn();
+    vi.doMock('@stencil/core', () => ({ forceUpdate: draw }));
+    vi.stubGlobal(
+      'WeakRef',
+      class {
+        deref(): undefined {
+          return undefined;
+        }
+      },
+    );
+    try {
+      const { defineLanguage, textOf } = await fresh();
+      textOf(put('<b data-it></b>'), 'close');
+      defineLanguage('es', { close: 'Cerrar' });
+      defineLanguage('es', { close: 'Cerrar de nuevo' });
+      expect(draw).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+      vi.doUnmock('@stencil/core');
+    }
   });
 
   it('are shared by every copy of the library on the page, and each copy draws its own components again', async () => {

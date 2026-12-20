@@ -1,5 +1,16 @@
 import {
-  addDays, addMonths, compare, daysBetween, endOfMonth, fiscalYearOf, fiscalYearStart, formatLong, formatNumeric, parseTyped, startOfMonth, typedFormat,
+  addDays,
+  addMonths,
+  compare,
+  daysBetween,
+  endOfMonth,
+  fiscalYearOf,
+  fiscalYearStart,
+  formatLong,
+  formatNumeric,
+  parseTyped,
+  startOfMonth,
+  typedFormat,
 } from '../../../shared/dates';
 import type { TextKey } from '../../../shared/language/english';
 import { textOf } from '../../../shared/language/language';
@@ -46,23 +57,36 @@ const problem = (id: 'from' | 'to', message: string): RangeError => ({ id, href:
 export const EXAMPLES = { from: '2026-07-01', to: '2026-10-30' } as const;
 
 // Content rule messages, in order for each field. `start` and `end` are the typed dates as ISO dates, or empty.
-export function checkRange({ from, to }: { from: string; to: string }, today: string, language: string): { errors: RangeError[]; start: string; end: string } {
+export function checkRange(
+  { from, to }: { from: string; to: string },
+  today: string,
+  language: string,
+): { errors: RangeError[]; start: string; end: string } {
   const errors: RangeError[] = [];
   const format = typedFormat(language);
   const one = (text: string, id: 'from' | 'to', empty: TextKey): string => {
     const example = formatNumeric(EXAMPLES[id], language);
-    if (!String(text ?? '').trim()) { errors.push(problem(id, textOf(language, empty, { format, example }))); return ''; }
+    if (!String(text ?? '').trim()) {
+      errors.push(problem(id, textOf(language, empty, { format, example })));
+      return '';
+    }
     const date = parseTyped(text, language);
-    if (!date) errors.push(problem(id, textOf(language, 'dateNotReal', { format, example })));
+    if (!date) {
+      errors.push(problem(id, textOf(language, 'dateNotReal', { format, example })));
+    }
     return date;
   };
   const start = one(from, 'from', 'enterStartDateFormat');
   const end = one(to, 'to', 'enterEndDateFormat');
   const afterToday = textOf(language, 'endAfterToday', { date: formatLong(today, language) });
   if (start && end) {
-    if (compare(start, end) > 0) errors.push(problem('from', textOf(language, 'startAfterEnd')));
-    else if (compare(end, today) > 0) errors.push(problem('to', afterToday));
-    else if (daysBetween(start, end) + 1 > 366) errors.push(problem('to', textOf(language, 'rangeTooLong', { days: 366 })));
+    if (compare(start, end) > 0) {
+      errors.push(problem('from', textOf(language, 'startAfterEnd')));
+    } else if (compare(end, today) > 0) {
+      errors.push(problem('to', afterToday));
+    } else if (daysBetween(start, end) + 1 > 366) {
+      errors.push(problem('to', textOf(language, 'rangeTooLong', { days: 366 })));
+    }
   } else if (end && compare(end, today) > 0) {
     errors.push(problem('to', afterToday));
   }

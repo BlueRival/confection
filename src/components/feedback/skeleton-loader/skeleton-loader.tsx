@@ -17,20 +17,33 @@ const shape = (kind: string, modifier = ''): VNode => {
 
 const textLayout = (): VNode => (
   <div class="cf-skeleton-loader__layout">
-    {shape('heading')}{shape('text')}{shape('text')}{shape('text')}{shape('text', MEDIUM)}
+    {shape('heading')}
+    {shape('text')}
+    {shape('text')}
+    {shape('text')}
+    {shape('text', MEDIUM)}
   </div>
 );
 
 const cardLayout = (): VNode => (
   <div class="cf-skeleton-loader__card">
-    <div class="cf-skeleton-loader__row">{shape('circle')}<div class="cf-skeleton-loader__cell">{shape('heading')}</div></div>
-    {shape('text')}{shape('text', MEDIUM)}{shape('block')}
+    <div class="cf-skeleton-loader__row">
+      {shape('circle')}
+      <div class="cf-skeleton-loader__cell">{shape('heading')}</div>
+    </div>
+    {shape('text')}
+    {shape('text', MEDIUM)}
+    {shape('block')}
   </div>
 );
 
 const listRow = (): VNode => (
-  <div class="cf-skeleton-loader__row">{shape('circle')}
-    <div class="cf-skeleton-loader__lines">{shape('text')}{shape('text', SHORT)}</div>
+  <div class="cf-skeleton-loader__row">
+    {shape('circle')}
+    <div class="cf-skeleton-loader__lines">
+      {shape('text')}
+      {shape('text', SHORT)}
+    </div>
   </div>
 );
 
@@ -68,8 +81,11 @@ const PRESETS: Readonly<Record<string, () => VNode>> = {
 @Component({
   tag: 'cf-skeleton-loader',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../media/skeleton-shape/skeleton-shape.css',
-    'skeleton-loader.css', 'skeleton-loader.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    'skeleton-loader.css',
+    'skeleton-loader.host.css',
   ],
   shadow: true,
 })
@@ -97,10 +113,13 @@ export class CfSkeletonLoader {
   // The status speaks only when `loading` changes after the first render.
   @Watch('loading')
   onLoadingChange(): void {
-    if (!this.ready) return;
-    this.announcement = this.loading ? this.label ?? textOf(this.host, 'loading') : this.loadedLabel ?? textOf(this.host, 'loaded');
-    clearTimeout(this.clearTimer);
-    this.clearTimer = window.setTimeout(() => { this.announcement = ''; }, CLEAR_MS);
+    if (this.ready) {
+      this.announcement = this.loading ? (this.label ?? textOf(this.host, 'loading')) : (this.loadedLabel ?? textOf(this.host, 'loaded'));
+      clearTimeout(this.clearTimer);
+      this.clearTimer = window.setTimeout(() => {
+        this.announcement = '';
+      }, CLEAR_MS);
+    }
   }
 
   disconnectedCallback(): void {
@@ -113,11 +132,19 @@ export class CfSkeletonLoader {
     // aria-busy sits on the container. The status is outside it, because a busy region can hold back announcements.
     return [
       <div part="container" class="cf-skeleton-loader" aria-busy={this.loading ? 'true' : 'false'}>
-        {this.loading
-          ? <div part="skeleton" aria-hidden="true">{custom ? <slot name="skeleton"></slot> : layout()}</div>
-          : <div part="content"><slot></slot></div>}
+        {this.loading ? (
+          <div part="skeleton" aria-hidden="true">
+            {custom ? <slot name="skeleton"></slot> : layout()}
+          </div>
+        ) : (
+          <div part="content">
+            <slot></slot>
+          </div>
+        )}
       </div>,
-      <p part="status" class="cf-skeleton-loader__status" role="status">{this.announcement}</p>,
+      <p part="status" class="cf-skeleton-loader__status" role="status">
+        {this.announcement}
+      </p>,
     ];
   }
 }

@@ -13,9 +13,15 @@
     pointer-events: none;
   }
 
-  .cf-status-strip__block--operational { fill: var(--cf-color-dataviz-status-good); }
-  .cf-status-strip__block--degraded { fill: var(--cf-color-dataviz-status-caution); }
-  .cf-status-strip__block--outage { fill: var(--cf-color-dataviz-status-bad); }
+  .cf-status-strip__block--operational {
+    fill: var(--cf-color-dataviz-status-good);
+  }
+  .cf-status-strip__block--degraded {
+    fill: var(--cf-color-dataviz-status-caution);
+  }
+  .cf-status-strip__block--outage {
+    fill: var(--cf-color-dataviz-status-bad);
+  }
 
   .cf-status-strip__block--nodata {
     fill: none;

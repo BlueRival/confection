@@ -34,9 +34,14 @@ const STATUS_VARIANTS = ['success', 'warning', 'error', 'info'];
 @Component({
   tag: 'cf-detail-page',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'detail-page.css',
-    '../../screen/app-shell/app-shell.css', '../../text-styles/eyebrow-label/eyebrow-label.css',
-    '../../text-styles/page-title/page-title.css', '../../status/status-pill/status-pill.css', 'detail-page.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'detail-page.css',
+    '../../screen/app-shell/app-shell.css',
+    '../../text-styles/eyebrow-label/eyebrow-label.css',
+    '../../text-styles/page-title/page-title.css',
+    '../../status/status-pill/status-pill.css',
+    'detail-page.host.css',
   ],
   shadow: true,
 })
@@ -80,7 +85,9 @@ export class CfDetailPage {
   @Watch('tab')
   syncTabs(): void {
     const tabs = this.tabs();
-    if (tabs && Reflect.get(tabs, 'selected') !== this.tab) Reflect.set(tabs, 'selected', this.tab);
+    if (tabs && Reflect.get(tabs, 'selected') !== this.tab) {
+      Reflect.set(tabs, 'selected', this.tab);
+    }
   }
 
   private readonly handleSlotChange = (): void => {
@@ -89,7 +96,9 @@ export class CfDetailPage {
 
   // Only the tabs of this page set `tab`, not tabs that sit inside one of its panels.
   private readonly onTabChange = (event: CustomEvent<{ index: number }>): void => {
-    if (event.target === this.tabs()) this.tab = event.detail.index;
+    if (event.target === this.tabs()) {
+      this.tab = event.detail.index;
+    }
   };
 
   private header() {
@@ -99,13 +108,27 @@ export class CfDetailPage {
     return (
       <div part="header" class="cf-app-shell__page-header">
         <div part="titles" class="cf-app-shell__titles">
-          {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
+          {this.eyebrow ? (
+            <p part="eyebrow" class="cf-eyebrow-label">
+              {this.eyebrow}
+            </p>
+          ) : null}
           <div part="title-row" class="cf-detail-page__title-row">
-            <Title part="title" class="cf-page-title">{this.heading}</Title>
-            {this.status ? <span part="status" class={statusClasses}>{this.status}</span> : null}
+            <Title part="title" class="cf-page-title">
+              {this.heading}
+            </Title>
+            {this.status ? (
+              <span part="status" class={statusClasses}>
+                {this.status}
+              </span>
+            ) : null}
           </div>
         </div>
-        {this.slots.has('actions') ? <div part="actions" class="cf-app-shell__actions"><slot name="actions"></slot></div> : null}
+        {this.slots.has('actions') ? (
+          <div part="actions" class="cf-app-shell__actions">
+            <slot name="actions"></slot>
+          </div>
+        ) : null}
       </div>
     );
   }
@@ -113,11 +136,25 @@ export class CfDetailPage {
   render() {
     return (
       <div part="base" class="cf-detail-page">
-        {this.slots.has('breadcrumb') ? <div part="breadcrumb"><slot name="breadcrumb"></slot></div> : null}
+        {this.slots.has('breadcrumb') ? (
+          <div part="breadcrumb">
+            <slot name="breadcrumb"></slot>
+          </div>
+        ) : null}
         {this.header()}
-        {this.slots.has('summary') ? <div part="summary"><slot name="summary"></slot></div> : null}
-        {this.slots.has('message') ? <div part="message"><slot name="message"></slot></div> : null}
-        <div part="content" class="cf-detail-page__sections" onCf-tab-change={this.onTabChange}><slot onSlotchange={this.handleSlotChange}></slot></div>
+        {this.slots.has('summary') ? (
+          <div part="summary">
+            <slot name="summary"></slot>
+          </div>
+        ) : null}
+        {this.slots.has('message') ? (
+          <div part="message">
+            <slot name="message"></slot>
+          </div>
+        ) : null}
+        <div part="content" class="cf-detail-page__sections" onCf-tab-change={this.onTabChange}>
+          <slot onSlotchange={this.handleSlotChange}></slot>
+        </div>
       </div>
     );
   }

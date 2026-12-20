@@ -6,15 +6,20 @@
 export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
   // The borders and the padding between a component and its inner container may differ. A difference above this part of the width is a fault.
   const TOLERANCE = 0.1;
-  const flatParent = (one: Element): Element | null => one.assignedSlot ?? one.parentElement ?? (one.parentNode instanceof ShadowRoot ? one.parentNode.host : null);
+  const flatParent = (one: Element): Element | null =>
+    one.assignedSlot ?? one.parentElement ?? (one.parentNode instanceof ShadowRoot ? one.parentNode.host : null);
   const isContainer = (one: Element): boolean => {
     const { containerType, display } = getComputedStyle(one);
     return containerType === 'inline-size' && display !== 'contents';
   };
   const widthAround = (one: Element): number | null => {
     let at: Element | null = one;
-    while (at !== null && !isContainer(at)) at = flatParent(at);
-    if (at === null) return null;
+    while (at !== null && !isContainer(at)) {
+      at = flatParent(at);
+    }
+    if (at === null) {
+      return null;
+    }
     const style = getComputedStyle(at);
     const edges = [style.paddingLeft, style.paddingRight, style.borderLeftWidth, style.borderRightWidth].map(Number.parseFloat);
     return Number.parseFloat(style.width) - (style.boxSizing === 'border-box' ? edges.reduce((sum, edge) => sum + edge, 0) : 0);
@@ -23,7 +28,9 @@ export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
     const found: HTMLSlotElement[] = [];
     const left = [top];
     for (let at = left.pop(); at !== undefined; at = left.pop()) {
-      if (at instanceof HTMLSlotElement && at.getRootNode() instanceof ShadowRoot) found.push(at);
+      if (at instanceof HTMLSlotElement && at.getRootNode() instanceof ShadowRoot) {
+        found.push(at);
+      }
       left.push(...at.children, ...(at.shadowRoot?.children ?? []));
     }
     return found;
@@ -37,7 +44,8 @@ export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
     host.append(probe);
     return probe;
   };
-  const partsOf = (probe: HTMLDivElement): [HTMLStyleElement, HTMLElement] => [...(probe.shadowRoot?.children ?? [])] as [HTMLStyleElement, HTMLElement];
+  const partsOf = (probe: HTMLDivElement): [HTMLStyleElement, HTMLElement] =>
+    [...(probe.shadowRoot?.children ?? [])] as [HTMLStyleElement, HTMLElement];
   const slots = [...document.querySelectorAll('[data-sheet="sample"]')].flatMap(slotsOf);
   // Every slot gets its probe before any is measured, so the page is laid out once for all of them, not twice for each. A probe takes no room, so it
   // does not change the width around another.
@@ -45,14 +53,24 @@ export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
     const root = slot.getRootNode();
     return root instanceof ShadowRoot ? [{ slot, name: `${root.host.localName} [${slot.name}]`, probe: probeIn(slot, root.host) }] : [];
   });
-  const measured = asked.map((one) => ({ ...one, width: one.probe.assignedSlot === one.slot && partsOf(one.probe)[1].getClientRects().length > 0 ? widthAround(one.probe) : null }));
+  const measured = asked.map((one) => ({
+    ...one,
+    width: one.probe.assignedSlot === one.slot && partsOf(one.probe)[1].getClientRects().length > 0 ? widthAround(one.probe) : null,
+  }));
   for (const { probe, width } of measured) {
-    partsOf(probe)[0].textContent = `@container (min-width: ${(width ?? 0) * (1 - TOLERANCE)}px) and (max-width: ${(width ?? 0) * (1 + TOLERANCE)}px) { b { order: 1; } }`;
+    partsOf(probe)[0].textContent =
+      `@container (min-width: ${(width ?? 0) * (1 - TOLERANCE)}px) and (max-width: ${(width ?? 0) * (1 + TOLERANCE)}px) { b { order: 1; } }`;
   }
   const seen = measured.map(({ name, probe, width }) => ({ name, sees: width === null ? null : getComputedStyle(partsOf(probe)[1]).order === '1' }));
-  for (const { probe } of asked) probe.remove();
+  for (const { probe } of asked) {
+    probe.remove();
+  }
   // One answer for each name of a slot in each component: that of its first slot that could be asked.
   const answers = new Map<string, boolean>();
-  for (const { name, sees } of seen) if (sees !== null && !answers.has(name)) answers.set(name, sees);
+  for (const { name, sees } of seen) {
+    if (sees !== null && !answers.has(name)) {
+      answers.set(name, sees);
+    }
+  }
   return { asked: answers.size, wrong: [...answers].filter(([, sees]) => !sees).map(([name]) => name) };
 }

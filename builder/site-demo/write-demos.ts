@@ -34,7 +34,9 @@ export function writeDemo(demoFolder: string, brandFile: string, library: string
   const target = path.join(demoFolder, brand);
   removeInside(demoFolder, target);
   fs.mkdirSync(path.join(target, 'components'), { recursive: true });
-  for (const name of [...scripts, ...STYLES]) fs.copyFileSync(path.join(components, name), path.join(target, 'components', name));
+  for (const name of [...scripts, ...STYLES]) {
+    fs.copyFileSync(path.join(components, name), path.join(target, 'components', name));
+  }
   fs.cpSync(path.join(dist, 'fonts'), path.join(target, 'fonts'), { recursive: true });
   fs.copyFileSync(path.join(dist, 'THIRD-PARTY-LICENSES.txt'), path.join(target, 'THIRD-PARTY-LICENSES.txt'));
   fs.copyFileSync(path.join(library, 'LICENSE'), path.join(target, 'LICENSE'));
@@ -44,7 +46,10 @@ export function writeDemo(demoFolder: string, brandFile: string, library: string
 /** Builds and writes the demo of every brand of the folder public, all at once, and returns one line for each brand that says what was written. The
  * libraries are built in a temporary folder, which is removed at the end. */
 export async function writeDemos(publicFolder: string, build: BuildLibrary): Promise<string[]> {
-  const brands = fs.readdirSync(path.join(publicFolder, 'brands')).filter((name) => name.endsWith('.json')).map((name) => path.basename(name, '.json'));
+  const brands = fs
+    .readdirSync(path.join(publicFolder, 'brands'))
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => path.basename(name, '.json'));
   const work = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'site-demo-')));
   try {
     return await Promise.all(

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './language-selector.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './language-selector.samples.ts';
@@ -13,7 +14,10 @@ describe('language-selector', () => {
   });
 });
 
-const LANGUAGES = [{ code: 'en', label: 'English' }, { code: 'fr', label: 'Francais' }];
+const LANGUAGES = [
+  { code: 'en', label: 'English' },
+  { code: 'fr', label: 'Francais' },
+];
 const root = document.documentElement;
 const before = root.lang;
 
@@ -21,6 +25,9 @@ afterEach(() => {
   localStorage.clear();
   root.lang = before;
 });
+
+const start = async (settings: Record<string, SettingValue> = {}): Promise<SettingValue> =>
+  Reflect.get(await mountElement('cf-language-selector', { languages: LANGUAGES, storageKey: 'my-language', ...settings }), 'value');
 
 describe('how a person chooses a language', () => {
   it('sets the language of the page, keeps the choice under the key, and tells the page the code and the name', async () => {
@@ -33,8 +40,6 @@ describe('how a person chooses a language', () => {
   });
 
   it('starts with the kept language, then with the language of the page, then with the first one', async () => {
-    const start = async (settings: Record<string, unknown> = {}): Promise<unknown> =>
-      Reflect.get(await mountElement('cf-language-selector', { languages: LANGUAGES, storageKey: 'my-language', ...settings }), 'value');
     root.lang = 'de';
     expect(await start()).toBe('en');
     root.lang = 'fr';

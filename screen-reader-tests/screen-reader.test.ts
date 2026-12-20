@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
+import type { z } from 'zod';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
 import { writePage } from '../framework-tests/pages.ts';
 import { readSamples } from '../framework-tests/samples.ts';
@@ -26,7 +27,8 @@ const CONTAINERS = 8;
 // A page has to fit on the screen of the container, the longest samples included.
 const SAMPLES_ON_A_PAGE = 25;
 
-const heard = (page: string): unknown => JSON.parse(fs.readFileSync(path.join(HEARD, `${page}.json`), 'utf8'));
+const heard = <Schema extends z.ZodType>(page: string, schema: Schema): z.infer<Schema> =>
+  schema.parse(JSON.parse(fs.readFileSync(path.join(HEARD, `${page}.json`), 'utf8')));
 const keyOf = ({ element, sample }: Reading): string => `${element}: ${sample}`;
 
 let samples: readonly SheetSample[];
@@ -39,10 +41,16 @@ beforeAll(async () => {
   samples = await readSamples(source);
   const sheet = readSheet(DIST, samples);
   const write = (name: string, some: readonly SheetSample[]): Promise<void> =>
-    writePage('plain', { ...sheet, samples: some, tokens: [], components: [], classes: [] }, path.join(PAGES, name), { root: ROOT, angularPackages: '' });
+    writePage('plain', { ...sheet, samples: some, tokens: [], components: [], classes: [] }, path.join(PAGES, name), {
+      root: ROOT,
+      angularPackages: '',
+    });
   // The samples are dealt out one by one, so the slow ones of one component come to different pages.
   const count = Math.ceil(samples.length / SAMPLES_ON_A_PAGE);
-  const parts = Array.from({ length: count }, (_, page) => ({ name: `sheet-${page}`, some: samples.filter((_sample, index) => index % count === page) }));
+  const parts = Array.from({ length: count }, (_, page) => ({
+    name: `sheet-${page}`,
+    some: samples.filter((_sample, index) => index % count === page),
+  }));
   // One walk on a page: a key press is heard only in the component under test.
   const walks = WALKS.map((walk, index) => ({ name: `walk-${index}`, walk }));
   try {
@@ -54,12 +62,18 @@ beforeAll(async () => {
         fs.writeFileSync(path.join(PAGES, name, 'keys.json'), JSON.stringify([{ index: 0, keys: walk.steps.map((step) => step.does) }]));
       }),
     ]);
-    await listen([...parts, ...walks].map(({ name }) => name), CONTAINERS, { pages: PAGES, dist: DIST, heard: HEARD });
-    const read = parts.map(({ name, some }) => ({ some, page: readPageSchema.parse(heard(name)) }));
-    readings = read.flatMap(({ some, page }) =>
-      page.samples.flatMap(({ index, speech, parts: given }) => some.slice(index, index + 1).map(({ element, name }) => ({ element, sample: name, speech, parts: given }))),
+    await listen(
+      [...parts, ...walks].map(({ name }) => name),
+      CONTAINERS,
+      { pages: PAGES, dist: DIST, heard: HEARD },
     );
-    const steps = walks.map(({ name, walk }) => ({ walk, page: walkedPageSchema.parse(heard(name)) }));
+    const read = parts.map(({ name, some }) => ({ some, page: heard(name, readPageSchema) }));
+    readings = read.flatMap(({ some, page }) =>
+      page.samples.flatMap(({ index, speech, parts: given }) =>
+        some.slice(index, index + 1).map(({ element, name }) => ({ element, sample: name, speech, parts: given })),
+      ),
+    );
+    const steps = walks.map(({ name, walk }) => ({ walk, page: heard(name, walkedPageSchema) }));
     walked = new Map(steps.map(({ walk, page }) => [walk.name, page.flatMap(({ said }) => said)]));
     errors = [...read.flatMap(({ page }) => page.errors), ...steps.flatMap(({ page }) => page.flatMap((one) => one.errors))];
   } finally {
@@ -70,11 +84,16 @@ beforeAll(async () => {
 describe('the contact sheet read aloud', () => {
   it('has every sample read, with no error on the page', () => {
     expect(errors).toEqual([]);
-    expect(readings.map(keyOf).sort()).toEqual(samples.map(({ element, name }) => `${element}: ${name}`).sort());
+    expect(readings.map(keyOf).toSorted()).toEqual(samples.map(({ element, name }) => `${element}: ${name}`).toSorted());
   });
 
   it('has no silent sample but the ones that have nothing to say', () => {
-    expect(readings.filter(({ speech }) => speech === '').map(keyOf).sort()).toEqual(Object.keys(SAYS_NOTHING).sort());
+    expect(
+      readings
+        .filter(({ speech }) => speech === '')
+        .map(keyOf)
+        .toSorted(),
+    ).toEqual(Object.keys(SAYS_NOTHING).toSorted());
   });
 
   it('has every name and every text said', () => {

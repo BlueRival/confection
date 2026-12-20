@@ -37,11 +37,20 @@ interface GroupFrame extends BarFrame {
 @Component({
   tag: 'cf-grouped-bar-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
-    '../reference-line/reference-line.css', '../chart-annotation/chart-annotation.css', '../bar-chart/bar-chart.css',
-    '../../data-display/legend/legend.css', 'grouped-bar-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'grouped-bar-chart.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
+    '../reference-line/reference-line.css',
+    '../chart-annotation/chart-annotation.css',
+    '../bar-chart/bar-chart.css',
+    '../../data-display/legend/legend.css',
+    'grouped-bar-chart.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'grouped-bar-chart.host.css',
   ],
   shadow: true,
 })
@@ -64,15 +73,21 @@ export class CfGroupedBarChart extends CfBarChartBase {
   }
 
   // One reading for each group. The reading text lists every series of the group.
-  protected override get points(): GroupPoint[] { return (this.data ?? []).map((d) => ({ label: d.label ?? '', value: null, values: d.values ?? {} })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'category'), ...this.parts.map((p) => p.label)]; }
+  protected override get points(): GroupPoint[] {
+    return (this.data ?? []).map((d) => ({ label: d.label ?? '', value: null, values: d.values ?? {} }));
+  }
+  protected override get tableColumns(): string[] {
+    return [this.categoryLabel ?? textOf(this.host, 'category'), ...this.parts.map((p) => p.label)];
+  }
   protected override get tableRows(): string[][] {
     return this.points.map((p) => [p.label, ...this.parts.map((s) => formatValue(p.values[s.key] ?? null, this.fmt))]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     return { value: this.parts.map((s) => `${s.label} ${formatValue(p.values[s.key] ?? null, this.fmt)}`).join(', '), label: p.label };
   }
 
@@ -83,7 +98,9 @@ export class CfGroupedBarChart extends CfBarChartBase {
 
   protected override renderLegend(): VNode | null {
     const parts = this.parts;
-    if (parts.length < 2) return null;
+    if (parts.length < 2) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {parts.map((p) => (
@@ -98,7 +115,9 @@ export class CfGroupedBarChart extends CfBarChartBase {
 
   protected override renderTooltip(): VNode | null {
     const p = this.points[this.active];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__label">{p.label}</span>
@@ -118,13 +137,18 @@ export class CfGroupedBarChart extends CfBarChartBase {
   // What the drawing holds around its plot when it is `w` wide (barFrame), with every value of every series.
   private groupFrame(w: number): GroupFrame {
     const all = this.points.flatMap((p) => this.parts.map((s) => p.values[s.key])).filter((v): v is number => typeof v === 'number');
-    return { ...barFrame({ labels: this.points.map((p) => p.label), values: all, w, height: this.height, fmt: this.fmt, padding: 0.3 }), values: all };
+    return {
+      ...barFrame({ labels: this.points.map((p) => p.label), values: all, w, height: this.height, fmt: this.fmt, padding: 0.3 }),
+      values: all,
+    };
   }
 
   // The drawing is taller by what the names of the categories need beyond the usual room.
   protected override get plotSize(): [number, number] {
     const [w, plotH] = [this.width, this.height];
-    if (!w || !this.points.length) return [w, plotH];
+    if (!w || !this.points.length) {
+      return [w, plotH];
+    }
     const { bottom, usual } = this.groupFrame(w);
     return [w, plotH + bottom - usual];
   }
@@ -150,7 +174,9 @@ export class CfGroupedBarChart extends CfBarChartBase {
     let tip = zero;
     const bars = parts.map((s, j) => {
       const v = this.num(p, s);
-      if (v === null) return null;
+      if (v === null) {
+        return null;
+      }
       const by = Math.min(y(v), zero);
       const bh = Math.abs(zero - y(v));
       const boxX = gx + j * (mark + GAP);
@@ -158,16 +184,41 @@ export class CfGroupedBarChart extends CfBarChartBase {
       tip = Math.min(tip, by - (shows && v >= 0 ? 22 : 0));
       return (
         <Fragment>
-          <path class={`cf-bar-chart__bar cf-bar-chart__bar--s${s.color} ${active ? 'cf-bar-chart__bar--active' : ''}`} d={barPath(boxX, by, mark, bh, { down: v < 0 })} pointer-events="none"></path>
-          {shows ? <text class="cf-chart-axis__value cf-grouped-bar-chart__value" x={Math.min(w - 12, boxX + mark / 2)} y={v >= 0 ? by - 6 : by + bh + 14} text-anchor="middle" pointer-events="none">{formatValue(v, { ...this.fmt, compact: true })}</text> : null}
+          <path
+            class={`cf-bar-chart__bar cf-bar-chart__bar--s${s.color} ${active ? 'cf-bar-chart__bar--active' : ''}`}
+            d={barPath(boxX, by, mark, bh, { down: v < 0 })}
+            pointer-events="none"
+          ></path>
+          {shows ? (
+            <text
+              class="cf-chart-axis__value cf-grouped-bar-chart__value"
+              x={Math.min(w - 12, boxX + mark / 2)}
+              y={v >= 0 ? by - 6 : by + bh + 14}
+              text-anchor="middle"
+              pointer-events="none"
+            >
+              {formatValue(v, { ...this.fmt, compact: true })}
+            </text>
+          ) : null}
         </Fragment>
       );
     });
-    if (active) this.anchor = { x: x.center(i), y: tip };
+    if (active) {
+      this.anchor = { x: x.center(i), y: tip };
+    }
     return (
       <Fragment>
-        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={x.start(i)} y={top - 4} width={x.band} height={plotH - bottom - top + 8}
-          rx="4" onPointerEnter={() => { this.active = i; }}></rect>
+        <rect
+          class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`}
+          x={x.start(i)}
+          y={top - 4}
+          width={x.band}
+          height={plotH - bottom - top + 8}
+          rx="4"
+          onPointerEnter={() => {
+            this.active = i;
+          }}
+        ></rect>
         {bars}
         {categoryText({ lines: names.lines[i] ?? [], x: nth(names.xs, i), y: plotH - bottom + (negative ? 38 : 22), active, turned: names.turned })}
       </Fragment>
@@ -176,7 +227,9 @@ export class CfGroupedBarChart extends CfBarChartBase {
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const pts = this.points;
-    if (!pts.length || !this.parts.length) return null;
+    if (!pts.length || !this.parts.length) {
+      return null;
+    }
     const f = this.groupFrame(w);
     const { values, ticks, fmtTick, left, bottom } = f;
     const y = linearScale([nth(ticks, 0), nth(ticks, -1)], [plotH - bottom, 24]);
@@ -185,8 +238,16 @@ export class CfGroupedBarChart extends CfBarChartBase {
       <Fragment>
         {ticks.map((t) => (
           <Fragment>
-            <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={left} x2={w} y1={Math.round(y(t)) + 0.5} y2={Math.round(y(t)) + 0.5}></line>
-            <text class="cf-chart-axis__tick" x={left - 8} y={y(t)} dy="0.32em" text-anchor="end">{fmtTick(t)}</text>
+            <line
+              class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'}
+              x1={left}
+              x2={w}
+              y1={Math.round(y(t)) + 0.5}
+              y2={Math.round(y(t)) + 0.5}
+            ></line>
+            <text class="cf-chart-axis__tick" x={left - 8} y={y(t)} dy="0.32em" text-anchor="end">
+              {fmtTick(t)}
+            </text>
           </Fragment>
         ))}
         {pts.map((p, i) => this.renderGroup(p, i, f, w, plotH, y, max))}

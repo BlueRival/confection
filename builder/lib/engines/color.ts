@@ -5,13 +5,21 @@ import type { Token, colorValueSchema } from '../../boundaries/token-tree.ts';
 /** The red, green, and blue values (0 to 255) of a 6-digit hex such as #0052D8. A text that is not such a hex throws. */
 export function hexToRgb(hex: string): readonly [number, number, number] {
   const m = /^#([0-9a-fA-F]{6})$/.exec(hex);
-  if (!m) throw new Error(`Not a 6-digit hex color: ${hex}`);
+  if (!m) {
+    throw new Error(`Not a 6-digit hex color: ${hex}`);
+  }
   const n = parseInt(String(m[1]), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
 export function rgbToHex([r, g, b]: readonly [number, number, number]): string {
-  return '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+  return (
+    '#' +
+    [r, g, b]
+      .map((v) => v.toString(16).padStart(2, '0'))
+      .join('')
+      .toUpperCase()
+  );
 }
 
 function channel(v8: number): number {
@@ -51,7 +59,9 @@ export function dtcgColor(hex: string, alpha?: number): z.infer<typeof colorValu
     components: rgb.map((v) => Number((v / 255).toFixed(5))),
     hex: hex.toUpperCase(),
   };
-  if (alpha !== undefined && alpha !== 1) value.alpha = alpha;
+  if (alpha !== undefined && alpha !== 1) {
+    value.alpha = alpha;
+  }
   return value;
 }
 
@@ -59,4 +69,3 @@ export function dtcgColor(hex: string, alpha?: number): z.infer<typeof colorValu
 export function colorToken(hex: string, description: string, extensions?: Token['$extensions']): Token {
   return { $type: 'color', $value: dtcgColor(hex), $description: description, ...(extensions ? { $extensions: extensions } : {}) };
 }
-

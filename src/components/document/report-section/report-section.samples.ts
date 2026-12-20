@@ -2,7 +2,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: "Section with text evidence",
+    name: 'Section with text evidence',
     html: `<section class="cf-report-section cf-report-section--opening" aria-labelledby="rs-text">
   <p class="cf-report-section__eyebrow">Section 3</p>
   <h1 class="cf-report-section__heading" id="rs-text">Shared network costs follow each department's traffic</h1>
@@ -13,7 +13,7 @@ export const samples: readonly Sample[] = [
 </section>`,
   },
   {
-    name: "Section with a table and key figures",
+    name: 'Section with a table and key figures',
     html: `<section class="cf-report-section cf-report-section--opening" aria-labelledby="rs-data">
   <p class="cf-report-section__eyebrow">Section 2</p>
   <h1 class="cf-report-section__heading" id="rs-data">Cloud spend rose 8.0 percent in the third quarter of 2026</h1>
@@ -42,7 +42,7 @@ export const samples: readonly Sample[] = [
 </section>`,
   },
   {
-    name: "Section with a chart",
+    name: 'Section with a chart',
     html: `<section class="cf-report-section cf-report-section--opening" aria-labelledby="rs-chart">
   <p class="cf-report-section__eyebrow">Section 2</p>
   <h1 class="cf-report-section__heading" id="rs-chart">Monthly spend rose each month of the third quarter</h1>

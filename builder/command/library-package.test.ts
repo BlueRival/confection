@@ -1,11 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { jsonValue } from '../pipeline/schemas.ts';
 import { isLibrary, libraryPackage, packageName } from './library-package.ts';
 
 // The real package.json: what a library takes from it has to be there.
-const confection: unknown = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '..', '..', 'package.json'), 'utf8'));
-const library = (change: Partial<Parameters<typeof libraryPackage>[0]> = {}) => libraryPackage({ name: 'acme-ui', confection, previous: undefined, angular: true, ...change });
+const confection = jsonValue(fs.readFileSync(path.resolve(import.meta.dirname, '..', '..', 'package.json'), 'utf8'), 'package.json');
+const library = (change: Partial<Parameters<typeof libraryPackage>[0]> = {}) =>
+  libraryPackage({ name: 'acme-ui', confection, previous: undefined, angular: true, ...change });
 
 describe('the package.json of a library', () => {
   it('offers the files of Confection under the name of the user, and is private until the user changes that', () => {
@@ -15,7 +17,7 @@ describe('the package.json of a library', () => {
 
   it('asks for a framework only where the application uses it', () => {
     const { peerDependencies, peerDependenciesMeta } = library();
-    expect(Object.keys(Object(peerDependencies)).sort()).toEqual(['@angular/core', 'react', 'rxjs', 'vue']);
+    expect(Object.keys(Object(peerDependencies)).toSorted()).toEqual(['@angular/core', 'react', 'rxjs', 'vue']);
     expect(peerDependenciesMeta).toEqual(Object.fromEntries(Object.keys(Object(peerDependencies)).map((name) => [name, { optional: true }])));
   });
 
@@ -23,7 +25,7 @@ describe('the package.json of a library', () => {
     const { exports, peerDependencies } = library({ angular: false });
     expect(Object.keys(Object(exports))).not.toContain('./angular');
     expect(Object.keys(Object(exports))).toContain('./react');
-    expect(Object.keys(Object(peerDependencies)).sort()).toEqual(['react', 'vue']);
+    expect(Object.keys(Object(peerDependencies)).toSorted()).toEqual(['react', 'vue']);
   });
 
   it('keeps the version and the private setting that the user gave the last build', () => {

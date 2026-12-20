@@ -20,13 +20,8 @@ export interface RerunDecision {
 }
 
 /** Whether to run the failed jobs of a run again, after attempt `attempt` of it. */
-export function rerunDecision(
-  failed: readonly FailedJob[],
-  attempt: number,
-): RerunDecision {
-  const own = failed.find(
-    job => !job.annotations.some(message => message.startsWith(RUNNER_LOST)),
-  );
+export function rerunDecision(failed: readonly FailedJob[], attempt: number): RerunDecision {
+  const own = failed.find((job) => !job.annotations.some((message) => message.startsWith(RUNNER_LOST)));
   if (own !== undefined) {
     return { rerun: false, reason: `${own.name} failed on its own` };
   }
@@ -44,6 +39,6 @@ export function rerunDecision(
   }
   return {
     rerun: true,
-    reason: `GitHub found no runner for: ${failed.map(job => job.name).join(', ')}`,
+    reason: `GitHub found no runner for: ${failed.map((job) => job.name).join(', ')}`,
   };
 }

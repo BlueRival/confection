@@ -22,7 +22,9 @@ export const storedFaceSchema = z.object({ ...faceFields, file: z.string() }).re
 export type StoredFace = z.infer<typeof storedFaceSchema>;
 
 /** The content of faces.json. */
-export const facesFileSchema = z.object({ family: z.string(), license: z.string(), source: z.string(), faces: z.array(storedFaceSchema).readonly() }).readonly();
+export const facesFileSchema = z
+  .object({ family: z.string(), license: z.string(), source: z.string(), faces: z.array(storedFaceSchema).readonly() })
+  .readonly();
 export type FacesFile = z.infer<typeof facesFileSchema>;
 
 /** The family name in lower case, with each run of characters that are not a to z or 0 to 9 as one dash. */

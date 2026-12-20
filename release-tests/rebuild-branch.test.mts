@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'vitest';
 import { git } from '../.github/scripts/git.mts';
-import {
-  rebuildBranch,
-  type RebuildResult,
-} from '../.github/scripts/rebuild-branch.mts';
+import { rebuildBranch, type RebuildResult } from '../.github/scripts/rebuild-branch.mts';
 import { setVersion } from '../.github/scripts/set-version.mts';
 import { BOT, commitAll, makeRepo, removeRepo, write } from './repo.mts';
 
@@ -45,14 +42,8 @@ describe('rebuildBranch', () => {
     const result = rebuild();
 
     assert.deepEqual(result, { status: 'rebuilt', commits: 1 });
-    assert.equal(
-      git(repo, ['log', '--format=%s|%an|%cn', 'main..change']),
-      'Add a|Author|release[bot]',
-    );
-    assert.equal(
-      git(repo, ['merge-base', 'main', 'change']),
-      git(repo, ['rev-parse', 'main']),
-    );
+    assert.equal(git(repo, ['log', '--format=%s|%an|%cn', 'main..change']), 'Add a|Author|release[bot]');
+    assert.equal(git(repo, ['merge-base', 'main', 'change']), git(repo, ['rev-parse', 'main']));
     assert.equal(git(repo, ['worktree', 'list']).split('\n').length, 1);
   });
 
@@ -75,10 +66,7 @@ describe('rebuildBranch', () => {
     });
 
     assert.deepEqual(result, { status: 'rebuilt', commits: 0 });
-    assert.equal(
-      git(repo, ['rev-parse', 'behind']),
-      git(repo, ['rev-parse', 'main']),
-    );
+    assert.equal(git(repo, ['rev-parse', 'behind']), git(repo, ['rev-parse', 'main']));
   });
 
   it('leaves out a commit whose change the new tip already has', () => {
@@ -107,16 +95,12 @@ describe('rebuildBranch', () => {
 
   it('refuses a branch with a merge commit', () => {
     git(repo, ['checkout', '-q', 'change']);
-    git(
-      repo,
-      ['merge', '-q', '--no-ff', '--no-verify', '-m', 'Merge main', 'main'],
-      {
-        GIT_AUTHOR_NAME: 'Author',
-        GIT_AUTHOR_EMAIL: 'author@example.com',
-        GIT_COMMITTER_NAME: 'Author',
-        GIT_COMMITTER_EMAIL: 'author@example.com',
-      },
-    );
+    git(repo, ['merge', '-q', '--no-ff', '--no-verify', '-m', 'Merge main', 'main'], {
+      GIT_AUTHOR_NAME: 'Author',
+      GIT_AUTHOR_EMAIL: 'author@example.com',
+      GIT_COMMITTER_NAME: 'Author',
+      GIT_COMMITTER_EMAIL: 'author@example.com',
+    });
     write(repo, 'c.txt', 'c\n');
     commitAll(repo, 'Add c');
     git(repo, ['checkout', '-q', 'main']);

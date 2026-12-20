@@ -4,11 +4,12 @@ import { z } from 'zod';
 import { describedTokenSchema } from '../../boundaries/token-description.ts';
 import type { DescribedToken } from '../../boundaries/token-description.ts';
 import { BuilderError } from '../../pipeline/builder-error.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 import { aliasTarget, isAlias } from '../../services/token-values.ts';
 import { TYPE_PROPS, customMediaName, entries, index, refName } from './token-css.ts';
 import type { Token, TokenNames } from './token-css.ts';
 
-const partsSchema = z.record(z.string(), z.unknown());
+const partsSchema = z.record(z.string(), z.json());
 
 /** One name of the `tokens` module in one theme. `part` is the part of a text style that it is. */
 interface Member {
@@ -18,9 +19,11 @@ interface Member {
 }
 
 // What the file of the token wrote for a member: the value of the token, or that of one part of a text style. The parts that come from the extensions point at no token.
-function writtenValue(token: Token, part: string | undefined): unknown {
+function writtenValue(token: Token, part: string | undefined): JsonValue | undefined {
   const written = token.original.$value;
-  if (part === undefined) return written;
+  if (part === undefined) {
+    return written;
+  }
   const key = TYPE_PROPS.find(([, property]) => property === part)?.[0];
   return key === undefined ? undefined : partsSchema.parse(written)[key];
 }
@@ -33,7 +36,10 @@ function membersOf(names: TokenNames, tokens: readonly Token[]): Map<string, Mem
       entries(names, token, byPath, false).map(([segments, value]): [string, Member] => {
         const part = segments[token.path.length];
         const written = writtenValue(token, part);
-        return [segments.join('.'), { token, ...(part !== undefined && { part }), value: { value, ...(isAlias(written) && { alias: aliasTarget(written) }) } }];
+        return [
+          segments.join('.'),
+          { token, ...(part !== undefined && { part }), value: { value, ...(isAlias(written) && { alias: aliasTarget(written) }) } },
+        ];
       }),
     ),
   );
@@ -44,7 +50,9 @@ export function describeTokens(names: TokenNames, light: readonly Token[], dark:
   const inDark = membersOf(names, dark);
   return [...membersOf(names, light)].map(([name, { token, part, value }]) => {
     const other = inDark.get(name);
-    if (other === undefined) throw new BuilderError(`The dark theme has no token ${name}`);
+    if (other === undefined) {
+      throw new BuilderError(`The dark theme has no token ${name}`);
+    }
     const { $description: description } = token;
     const ownInDark = other.token.$description;
     return describedTokenSchema.parse({

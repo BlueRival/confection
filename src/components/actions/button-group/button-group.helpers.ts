@@ -8,17 +8,20 @@ export const focusable = (element: Element): Element => {
   for (;;) {
     const root = target.shadowRoot;
     const inner = root?.delegatesFocus ? root.querySelector(INNER_FOCUSABLE) : null;
-    if (!inner) return target;
+    if (!inner) {
+      return target;
+    }
     target = inner;
   }
 };
 
 /** Waits until a custom element has drawn, when it can say so. Any other element is ready at once. */
 export const whenReady = async (element: Element): Promise<void> => {
-  const ready: unknown = Reflect.get(element, 'componentOnReady');
-  if (typeof ready !== 'function') return;
-  const done: unknown = ready.call(element);
-  await done;
+  const ready = Reflect.get(element, 'componentOnReady');
+  if (typeof ready !== 'function') {
+    return;
+  }
+  await ready.call(element);
 };
 
 /** Whether a button takes part in the arrow key order. A button that only has aria-disabled stays in it. */

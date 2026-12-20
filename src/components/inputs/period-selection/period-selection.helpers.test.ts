@@ -5,8 +5,10 @@ const TODAY = '2026-03-31';
 
 describe('period selection', () => {
   it.each([
-    { period: 'last7', start: '2026-03-25', end: TODAY }, { period: 'last30', start: '2026-03-02', end: TODAY },
-    { period: 'month', start: '2026-03-01', end: TODAY }, { period: 'last-month', start: '2026-02-01', end: '2026-02-28' },
+    { period: 'last7', start: '2026-03-25', end: TODAY },
+    { period: 'last30', start: '2026-03-02', end: TODAY },
+    { period: 'month', start: '2026-03-01', end: TODAY },
+    { period: 'last-month', start: '2026-02-01', end: '2026-02-28' },
   ])('gives $period the dates $start to $end', ({ period, start, end }) => {
     expect(appliedFor(period, TODAY, 'en')).toMatchObject({ start, end, preset: period });
   });

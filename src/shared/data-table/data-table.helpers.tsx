@@ -2,23 +2,29 @@
 import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../icon/icon';
-import type { CellRender, DataRow, SkeletonColumn } from './data-table.types';
+import type { CellRender, DataRow, DataValue, SkeletonColumn } from './data-table.types';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
-const isMissing = (value: unknown): boolean => value === null || value === undefined;
+const isMissing = (value: DataValue): boolean => value === null || value === undefined;
 
 // The rows in display order. Rows that have no value for the key go last, and equal rows keep their order.
 export function sortRows(rows: readonly DataRow[], key: string, direction: string): DataRow[] {
   const sign = direction === 'descending' ? -1 : 1;
   return rows
     .map((row, index) => ({ row, index }))
-    .sort((a, b) => {
+    .toSorted((a, b) => {
       const x = a.row[key];
       const y = b.row[key];
-      if (isMissing(x) && isMissing(y)) return a.index - b.index;
-      if (isMissing(x)) return 1;
-      if (isMissing(y)) return -1;
+      if (isMissing(x) && isMissing(y)) {
+        return a.index - b.index;
+      }
+      if (isMissing(x)) {
+        return 1;
+      }
+      if (isMissing(y)) {
+        return -1;
+      }
       const order = typeof x === 'number' && typeof y === 'number' ? x - y : collator.compare(String(x), String(y));
       return order * sign || a.index - b.index;
     })
@@ -49,8 +55,16 @@ export interface CheckboxSettings {
 export function dataTableCheckbox({ label, checked, indeterminate = false, disabled = false, onChange }: CheckboxSettings): VNode {
   return (
     <span class="cf-checkbox cf-data-table__checkbox">
-      <input type="checkbox" class="cf-checkbox__input" part="checkbox" aria-label={label}
-        checked={checked} indeterminate={indeterminate} disabled={disabled} onChange={onChange} />
+      <input
+        type="checkbox"
+        class="cf-checkbox__input"
+        part="checkbox"
+        aria-label={label}
+        checked={checked}
+        indeterminate={indeterminate}
+        disabled={disabled}
+        onChange={onChange}
+      />
       <span class="cf-checkbox__box"></span>
       <Icon name="check" class="cf-checkbox__icon cf-checkbox__icon--check" />
       <Icon name="minus" class="cf-checkbox__icon cf-checkbox__icon--minus" />
@@ -61,6 +75,8 @@ export function dataTableCheckbox({ label, checked, indeterminate = false, disab
 // What a cell holds for the result of a column's own drawing. An element the page made is placed inside a holder that takes no room of its own,
 // and is placed again whenever the cell is drawn, because the page may return a new element each time.
 export function drawnCell(content: ReturnType<CellRender>): VNode | VNode[] | string {
-  if (!(content instanceof Node)) return content;
+  if (!(content instanceof Node)) {
+    return content;
+  }
   return <span style={{ display: 'contents' }} ref={(holder) => holder?.replaceChildren(content)}></span>;
 }

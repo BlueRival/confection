@@ -3,7 +3,10 @@ import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { defineLanguage } from '../../../shared/language/define-language.ts';
 import './spinner.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './spinner.samples.ts';
+
+const label = (host: Element): string | undefined => host.shadowRoot?.querySelector('[part="label"]')?.textContent ?? undefined;
 
 describe('spinner', () => {
   it('renders cf-spinner with its defaults', async () => {
@@ -13,7 +16,6 @@ describe('spinner', () => {
 
   it('names what is loading in the language of the page, unless its label is set', async () => {
     defineLanguage('es', { loading: 'Cargando' });
-    const label = (host: Element): string | undefined => host.shadowRoot?.querySelector('[part="label"]')?.textContent ?? undefined;
     const english = await mount('<cf-spinner></cf-spinner>');
     expect(label(english)).toBe('Loading');
     const spanish = await mount('<div lang="es"><cf-spinner></cf-spinner><cf-spinner label="Subiendo"></cf-spinner></div>');
@@ -22,7 +24,7 @@ describe('spinner', () => {
     // The change of lang is seen in a microtask, which asks for the render; the render queue then runs in order.
     await Promise.resolve();
     await rendered();
-    expect(label(spanish.children[0]!)).toBe('Loading');
+    expect(label(present(spanish.children[0]))).toBe('Loading');
   });
 });
 

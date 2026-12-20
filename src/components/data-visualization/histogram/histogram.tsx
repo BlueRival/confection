@@ -44,10 +44,16 @@ interface Plot {
 @Component({
   tag: 'cf-histogram',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'histogram.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'histogram.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'histogram.host.css',
   ],
   shadow: true,
 })
@@ -72,7 +78,12 @@ export class CfHistogram extends CfChartFrame {
   @Prop() rangeLabel?: string;
 
   /** When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; from: number; to: number; count: number }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
+    index: number;
+    from: number;
+    to: number;
+    count: number;
+  }>;
 
   protected override kind: TextKey = 'histogram';
 
@@ -86,9 +97,15 @@ export class CfHistogram extends CfChartFrame {
     return `${textOf(this.host, 'fromTo', { from: f(b.from), to: f(b.to) })}${this.unit ? ` ${this.unit}` : ''}`;
   }
 
-  protected override get points(): HistogramPoint[] { return this.bins.map((b) => ({ label: this.range(b), ...b, value: b.count })); }
-  protected override get tableColumns(): string[] { return [this.rangeLabel ?? textOf(this.host, 'range'), this.countLabel ?? textOf(this.host, 'count')]; }
-  protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value)]); }
+  protected override get points(): HistogramPoint[] {
+    return this.bins.map((b) => ({ label: this.range(b), ...b, value: b.count }));
+  }
+  protected override get tableColumns(): string[] {
+    return [this.rangeLabel ?? textOf(this.host, 'range'), this.countLabel ?? textOf(this.host, 'count')];
+  }
+  protected override get tableRows(): string[][] {
+    return this.points.map((p) => [p.label, formatValue(p.value)]);
+  }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
@@ -97,13 +114,15 @@ export class CfHistogram extends CfChartFrame {
 
   override componentDidRender(): void {
     super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      const p = this.points[this.active];
-      if (p) this.cfPointFocus.emit({ index: this.active, from: p.from, to: p.to, count: p.value });
+    const p = this.activeChanged() ? this.points[this.active] : undefined;
+    if (p) {
+      this.cfPointFocus.emit({ index: this.active, from: p.from, to: p.to, count: p.value });
     }
   }
 
-  private edgeText(v: number): string { return formatValue(v, { format: this.format, digits: 2 }); }
+  private edgeText(v: number): string {
+    return formatValue(v, { format: this.format, digits: 2 });
+  }
 
   private measure(w: number, plotH: number): Plot {
     const bins = this.bins;
@@ -115,7 +134,13 @@ export class CfHistogram extends CfChartFrame {
     const top = 24;
     const bottom = 36;
     const y = linearScale([0, nth(ticks, -1)], [plotH - bottom, top]);
-    const edges = [...bins.map((b) => b.from), nth(bins.map((b) => b.to), -1)];
+    const edges = [
+      ...bins.map((b) => b.from),
+      nth(
+        bins.map((b) => b.to),
+        -1,
+      ),
+    ];
     const right = w - 12;
     const x = linearScale([nth(edges, 0), nth(edges, -1)], [left, right]);
     // Edge labels: every nth edge, starting with the first, so that neighbors never touch.
@@ -125,14 +150,21 @@ export class CfHistogram extends CfChartFrame {
   }
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
-    if (!this.bins.length) return null;
+    if (!this.bins.length) {
+      return null;
+    }
     const m = this.measure(w, plotH);
     return (
       <Fragment>
         {m.ticks.map((t) => this.renderTick(m, t))}
         {m.bins.map((b, i) => this.renderBin(m, b, i))}
-        {m.edges.map((e, i) => (i % m.every === 0
-          ? <text class="cf-chart-axis__category" x={m.x(e)} y={m.h - m.bottom + 20} text-anchor="middle" pointer-events="none">{this.edgeText(e)}</text> : null))}
+        {m.edges.map((e, i) =>
+          i % m.every === 0 ? (
+            <text class="cf-chart-axis__category" x={m.x(e)} y={m.h - m.bottom + 20} text-anchor="middle" pointer-events="none">
+              {this.edgeText(e)}
+            </text>
+          ) : null,
+        )}
       </Fragment>
     );
   }
@@ -140,8 +172,16 @@ export class CfHistogram extends CfChartFrame {
   private renderTick(m: Plot, t: number): VNode {
     return (
       <Fragment>
-        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={m.left} x2={m.w} y1={Math.round(m.y(t)) + 0.5} y2={Math.round(m.y(t)) + 0.5}></line>
-        <text class="cf-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">{m.fmtTick(t)}</text>
+        <line
+          class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'}
+          x1={m.left}
+          x2={m.w}
+          y1={Math.round(m.y(t)) + 0.5}
+          y2={Math.round(m.y(t)) + 0.5}
+        ></line>
+        <text class="cf-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">
+          {m.fmtTick(t)}
+        </text>
       </Fragment>
     );
   }
@@ -154,14 +194,32 @@ export class CfHistogram extends CfChartFrame {
     const boxX = x0 + (i > 0 ? GAP / 2 : 0);
     const bw = x1 - boxX - (i < m.bins.length - 1 ? GAP / 2 : 0);
     const by = m.y(b.count);
-    if (active) this.anchor = { x: (x0 + x1) / 2, y: by - (b.count === m.max ? 22 : 0) };
+    if (active) {
+      this.anchor = { x: (x0 + x1) / 2, y: by - (b.count === m.max ? 22 : 0) };
+    }
     return (
       <Fragment>
-        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={x0} y={m.top - 4} width={x1 - x0} height={m.h - m.bottom - m.top + 8}
-          rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <path class={`cf-histogram__bar cf-histogram__bar--s${this.color} ${active ? 'cf-histogram__bar--active' : ''}`}
-          d={barPath(boxX, by, bw, m.y(0) - by)} pointer-events="none"></path>
-        {b.count === m.max && m.max > 0 ? <text class="cf-chart-axis__value cf-histogram__value" x={(x0 + x1) / 2} y={by - 6} text-anchor="middle" pointer-events="none">{formatValue(b.count)}</text> : null}
+        <rect
+          class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`}
+          x={x0}
+          y={m.top - 4}
+          width={x1 - x0}
+          height={m.h - m.bottom - m.top + 8}
+          rx="4"
+          onPointerEnter={() => {
+            this.active = i;
+          }}
+        ></rect>
+        <path
+          class={`cf-histogram__bar cf-histogram__bar--s${this.color} ${active ? 'cf-histogram__bar--active' : ''}`}
+          d={barPath(boxX, by, bw, m.y(0) - by)}
+          pointer-events="none"
+        ></path>
+        {b.count === m.max && m.max > 0 ? (
+          <text class="cf-chart-axis__value cf-histogram__value" x={(x0 + x1) / 2} y={by - 6} text-anchor="middle" pointer-events="none">
+            {formatValue(b.count)}
+          </text>
+        ) : null}
       </Fragment>
     );
   }

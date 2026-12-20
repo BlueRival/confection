@@ -4,7 +4,9 @@
 import { z } from 'zod';
 
 /** The words of a brand color that its token carries. Every one is optional: a brand that wrote none has a token with no extensions. */
-export const brandColorWordsSchema = z.object({ title: z.string().optional(), label: z.string().optional(), role: z.string().optional(), summary: z.string().optional() }).readonly();
+export const brandColorWordsSchema = z
+  .object({ title: z.string().optional(), label: z.string().optional(), role: z.string().optional(), summary: z.string().optional() })
+  .readonly();
 export type BrandColorWords = z.infer<typeof brandColorWordsSchema>;
 
 const WORDS = ['title', 'label', 'role', 'summary'] as const;
@@ -16,7 +18,7 @@ const said = (text: string | undefined): string => (typeof text === 'string' ? t
  * The extensions of the token of a color, out of the color as the config gives it: the words it gives, under the prefix of the system. A color that gives none has no
  * extensions, so the token of a brand that wrote none is the token it always was.
  */
-export function brandColorExtensions(prefix: string, color: Readonly<Record<string, unknown>>): Record<string, BrandColorWords> | undefined {
+export function brandColorExtensions(prefix: string, color: BrandColorWords): Record<string, BrandColorWords> | undefined {
   const given = WORDS.flatMap((key) => {
     const text = color[key];
     return typeof text === 'string' && said(text) !== '' ? [[key, text] as const] : [];

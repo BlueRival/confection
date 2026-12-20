@@ -13,4 +13,5 @@ export function wedge(cx: number, cy: number, r: number, a0: number, a1: number)
 }
 
 // A whole disc, for a single part.
-export const fullWedge = (cx: number, cy: number, r: number): string => `M${cx - r},${cy}A${r},${r} 0 1 1 ${cx + r},${cy}A${r},${r} 0 1 1 ${cx - r},${cy}Z`;
+export const fullWedge = (cx: number, cy: number, r: number): string =>
+  `M${cx - r},${cy}A${r},${r} 0 1 1 ${cx + r},${cy}A${r},${r} 0 1 1 ${cx - r},${cy}Z`;

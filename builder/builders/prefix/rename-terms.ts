@@ -17,7 +17,10 @@ const capitalized = (word: string): string => word.charAt(0).toUpperCase() + wor
 const kebab = (text: string): string => wordsOf(text).join('-');
 const snake = (text: string): string => wordsOf(text).join('_');
 const pascal = (text: string): string => wordsOf(text).map(capitalized).join('');
-const camel = (text: string): string => wordsOf(text).map((word, index) => (index === 0 ? word : capitalized(word))).join('');
+const camel = (text: string): string =>
+  wordsOf(text)
+    .map((word, index) => (index === 0 ? word : capitalized(word)))
+    .join('');
 
 /** True when a config has a word that the source is not written with. */
 export const hasTermRenames = (terms: Terms): boolean => terms.tenant !== SOURCE_TERMS.tenant || terms.identifier !== SOURCE_TERMS.identifier;
@@ -55,7 +58,8 @@ function identifierForms(word: string): readonly (readonly [RegExp, string])[] {
   ];
 }
 
-const applied = (text: string, forms: readonly (readonly [RegExp, string])[]): string => forms.reduce((result, [form, to]) => result.replace(form, to), text);
+const applied = (text: string, forms: readonly (readonly [RegExp, string])[]): string =>
+  forms.reduce((result, [form, to]) => result.replace(form, to), text);
 
 /** The text of a source file in the words of a config. */
 export function renameTerms(text: string, terms: Terms): string {

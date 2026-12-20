@@ -14,16 +14,20 @@ describe('search-results-page', () => {
   });
 });
 
-describe('search results page behavior', () => {
-  const TYPES = [{ value: 'all', label: 'All' }, { value: 'Guide', label: 'Guides' }];
-  const RESULTS = '<cf-search-result type="Guide" heading="Firewall rules" href="#f" path="Guides" snippet="Every firewall has an owner"></cf-search-result>';
+// Types into the search field. The field is a child tag, so the text goes to its value.
+const type = (host: HTMLElement, text: string): Promise<Event> => {
+  const field = inside(host, '[part="field"] cf-text-input');
+  Reflect.set(field, 'value', text);
+  return send(field, new Event('input', { bubbles: true }));
+};
 
-  // Types into the search field. The field is a child tag, so the text goes to its value.
-  const type = (host: HTMLElement, text: string): Promise<Event> => {
-    const field = inside(host, '[part="field"] cf-text-input');
-    Reflect.set(field, 'value', text);
-    return send(field, new Event('input', { bubbles: true }));
-  };
+describe('search results page behavior', () => {
+  const TYPES = [
+    { value: 'all', label: 'All' },
+    { value: 'Guide', label: 'Guides' },
+  ];
+  const RESULTS =
+    '<cf-search-result type="Guide" heading="Firewall rules" href="#f" path="Guides" snippet="Every firewall has an owner"></cf-search-result>';
 
   it('tells the page the trimmed query from the button, Enter and the form, and the draft follows a new query', async () => {
     const host = await mountElement('cf-search-results-page', { heading: 'Results', query: 'old' }, RESULTS);
@@ -56,13 +60,28 @@ describe('search results page behavior', () => {
   });
 
   it('shows the count as a status, numbers the list from start, and marks the query in the results', async () => {
-    const host = await mountElement('cf-search-results-page', { heading: 'Results', query: 'firewall', countText: '1 result for "firewall"', start: 11 }, RESULTS);
-    expect([textsOf(host, '[part="count"]'), inside(host, '[part="count"]').getAttribute('role'), inside(host, '[part="list"]').getAttribute('start'), textsOf(host, '[part="match"]')]).toEqual([['1 result for "firewall"'], 'status', '11', ['Firewall', 'firewall']]);
+    const host = await mountElement(
+      'cf-search-results-page',
+      { heading: 'Results', query: 'firewall', countText: '1 result for "firewall"', start: 11 },
+      RESULTS,
+    );
+    expect([
+      textsOf(host, '[part="count"]'),
+      inside(host, '[part="count"]').getAttribute('role'),
+      inside(host, '[part="list"]').getAttribute('start'),
+      textsOf(host, '[part="match"]'),
+    ]).toEqual([['1 result for "firewall"'], 'status', '11', ['Firewall', 'firewall']]);
   });
 
   it('shows the guidance instead of the list and the pagination when nothing matches', async () => {
-    const host = await mountElement('cf-search-results-page', { heading: 'Results', headingLevel: 2, noResultsHeading: 'Nothing found', noResultsText: 'Try again', types: TYPES }, '<p slot="empty">Browse</p><cf-pagination slot="pagination"></cf-pagination>');
-    expect([textsOf(host, '#empty-title'), inside(host, '#empty-title').localName, textsOf(host, '[part="guidance"] .cf-empty-state__text')]).toEqual([['Nothing found'], 'h3', ['Try again']]);
+    const host = await mountElement(
+      'cf-search-results-page',
+      { heading: 'Results', headingLevel: 2, noResultsHeading: 'Nothing found', noResultsText: 'Try again', types: TYPES },
+      '<p slot="empty">Browse</p><cf-pagination slot="pagination"></cf-pagination>',
+    );
+    expect([textsOf(host, '#empty-title'), inside(host, '#empty-title').localName, textsOf(host, '[part="guidance"] .cf-empty-state__text')]).toEqual(
+      [['Nothing found'], 'h3', ['Try again']],
+    );
     expect(['list', 'pagination', 'filters'].map((part) => host.shadowRoot?.querySelector(`[part="${part}"]`))).toEqual([null, null, null]);
   });
 });

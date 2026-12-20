@@ -1,28 +1,28 @@
 {
   "coverage": {
     "builder": {
-      "lines": 99.31,
-      "functions": 99.37,
-      "statements": 98.02,
-      "branches": 93.03
+      "lines": 99.32,
+      "functions": 99.45,
+      "statements": 99.28,
+      "branches": 95.17
     },
     "elements": {
-      "lines": 99.82,
-      "functions": 99.44,
-      "statements": 99.04,
-      "branches": 91.88
+      "lines": 99.97,
+      "functions": 99.46,
+      "statements": 99.95,
+      "branches": 93.1
     }
   },
   "testDefinitions": {
-    "test:units": 685,
-    "test:specs": 1732,
+    "test:units": 713,
+    "test:specs": 1834,
     "test:minify": 4,
     "test:match-font": 4,
     "test:packaging": 54,
     "test:frameworks": 81
   },
   "vulnerabilities": 0,
-  "scorecard": 7.9,
+  "scorecard": 8.5,
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
     "testTime": ".github/test-time.json",

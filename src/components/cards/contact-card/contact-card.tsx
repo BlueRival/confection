@@ -27,7 +27,11 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-contact-card',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../card/card.css', 'contact-card.css', 'contact-card.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../card/card.css',
+    'contact-card.css',
+    'contact-card.host.css',
   ],
   shadow: true,
 })
@@ -52,32 +56,56 @@ export class CfContactCard {
   @Prop() hours = '';
 
   private renderHeader(): VNode | null {
-    if (!(this.eyebrow || this.heading)) return null;
+    if (!(this.eyebrow || this.heading)) {
+      return null;
+    }
     const Heading = headingTag(this.headingLevel);
     return (
       <header part="header" class="cf-card__header">
-        {this.eyebrow ? <p part="eyebrow" class="cf-card__eyebrow">{this.eyebrow}</p> : null}
-        {this.heading ? <Heading part="title" class="cf-card__title">{this.heading}</Heading> : null}
+        {this.eyebrow ? (
+          <p part="eyebrow" class="cf-card__eyebrow">
+            {this.eyebrow}
+          </p>
+        ) : null}
+        {this.heading ? (
+          <Heading part="title" class="cf-card__title">
+            {this.heading}
+          </Heading>
+        ) : null}
       </header>
     );
   }
 
   private renderEmail(): VNode | null {
-    if (!this.email) return null;
+    if (!this.email) {
+      return null;
+    }
     return (
       <li part="method" class="cf-contact-card__method">
         <Icon name="mail" class="cf-contact-card__icon" />
-        <span><span class="cf-visually-hidden-text">{textOf(this.host, 'emailPrefix')}</span><a part="link" class="cf-contact-card__link" href={`mailto:${this.email}`}>{marked(this.email)}</a></span>
+        <span>
+          <span class="cf-visually-hidden-text">{textOf(this.host, 'emailPrefix')}</span>
+          <a part="link" class="cf-contact-card__link" href={`mailto:${this.email}`}>
+            {marked(this.email)}
+          </a>
+        </span>
       </li>
     );
   }
 
   private renderPhone(): VNode | null {
-    if (!this.phone) return null;
+    if (!this.phone) {
+      return null;
+    }
     return (
       <li part="method" class="cf-contact-card__method">
         <Icon name="phone" class="cf-contact-card__icon" />
-        <span><span class="cf-visually-hidden-text">{textOf(this.host, 'phonePrefix')}</span><a part="link" class="cf-contact-card__link" href={`tel:${this.phone.replace(/[^0-9+]/g, '')}`}>{this.phone}</a></span>
+        <span>
+          <span class="cf-visually-hidden-text">{textOf(this.host, 'phonePrefix')}</span>
+          <a part="link" class="cf-contact-card__link" href={`tel:${this.phone.replace(/[^0-9+]/g, '')}`}>
+            {this.phone}
+          </a>
+        </span>
       </li>
     );
   }
@@ -88,11 +116,26 @@ export class CfContactCard {
       <article part="base" class={classes}>
         <div class="cf-card__content">
           <div part="identity" class="cf-contact-card__identity">
-            {this.avatar ? <span part="avatar" class="cf-contact-card__avatar"><Icon name="person" class="cf-contact-card__avatar-icon" /></span> : null}
+            {this.avatar ? (
+              <span part="avatar" class="cf-contact-card__avatar">
+                <Icon name="person" class="cf-contact-card__avatar-icon" />
+              </span>
+            ) : null}
             {this.renderHeader()}
           </div>
-          {this.email || this.phone ? <ul part="methods" class="cf-contact-card__methods">{this.renderEmail()}{this.renderPhone()}</ul> : null}
-          {this.hours ? <footer part="footer" class="cf-card__footer"><p part="hours" class="cf-contact-card__hours">{marked(this.hours)}</p></footer> : null}
+          {this.email || this.phone ? (
+            <ul part="methods" class="cf-contact-card__methods">
+              {this.renderEmail()}
+              {this.renderPhone()}
+            </ul>
+          ) : null}
+          {this.hours ? (
+            <footer part="footer" class="cf-card__footer">
+              <p part="hours" class="cf-contact-card__hours">
+                {marked(this.hours)}
+              </p>
+            </footer>
+          ) : null}
         </div>
       </article>
     );

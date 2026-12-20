@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
+import type { FormValue } from '../../../shared/form-state.ts';
 import './one-time-code-input.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -7,9 +9,11 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { allInside, enter, heard, inside, press } from '../../../../spec-support/user.ts';
 import { samples } from './one-time-code-input.samples.ts';
 
-interface CodeHost extends HTMLElement { value: string }
+interface CodeHost extends HTMLElement {
+  value: string;
+}
 
-async function codeInput(settings: Record<string, unknown> = {}): Promise<{ host: CodeHost; input: HTMLInputElement }> {
+async function codeInput(settings: Record<string, SettingValue> = {}): Promise<{ host: CodeHost; input: HTMLInputElement }> {
   const host = await mountElement<CodeHost>('cf-one-time-code-input', { label: 'Code', name: 'code', ...settings });
   return { host, input: inside<HTMLInputElement>(host, 'input') };
 }
@@ -18,7 +22,11 @@ describe('one-time-code-input', () => {
   it('is one text field that a phone can fill from a message, over one box for each character', async () => {
     const { host, input } = await codeInput();
     expect(allInside(host, 'input')).toHaveLength(1);
-    expect([input.getAttribute('autocomplete'), input.getAttribute('inputmode'), allInside(host, '.cf-one-time-code-input__box').length]).toEqual(['one-time-code', 'numeric', 6]);
+    expect([input.getAttribute('autocomplete'), input.getAttribute('inputmode'), allInside(host, '.cf-one-time-code-input__box').length]).toEqual([
+      'one-time-code',
+      'numeric',
+      6,
+    ]);
     const letters = await codeInput({ characters: 'letters-and-digits', length: 8 });
     expect([letters.input.getAttribute('inputmode'), allInside(letters.host, '.cf-one-time-code-input__box').length]).toEqual(['text', 8]);
   });
@@ -78,7 +86,7 @@ describe('one-time-code-input', () => {
   // A page that submits its form as soon as the code is complete would otherwise be stopped by the field itself.
   it('is valid already when it says that the code is complete', async () => {
     const { host, input } = await codeInput({ required: true });
-    const atCompletion: unknown[] = [];
+    const atCompletion: Array<ValidityStateFlags | FormValue> = [];
     host.addEventListener('cf-complete', () => atCompletion.push(internalsOf(host).validity, internalsOf(host).value));
     await enter(input, '304118');
     expect(atCompletion).toEqual([{}, '304118']);

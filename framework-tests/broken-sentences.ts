@@ -13,5 +13,7 @@ export function brokenSentences(): string[] {
       [...(host.shadowRoot?.querySelectorAll('slot') ?? [])].flatMap((slot) => {
         const box = slot.parentElement ?? host;
         return holdsText(slot) && isColumn(box) ? [`${sample.title}: ${host.localName} ${box.className}`] : [];
-      })));
+      }),
+    ),
+  );
 }

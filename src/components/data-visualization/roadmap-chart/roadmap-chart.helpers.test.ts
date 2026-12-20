@@ -1,10 +1,31 @@
 // The places and counts of a roadmap: quarters, lanes, rows, and the Today line.
 import { describe, expect, it } from 'vitest';
-import { drawnInitiatives, laneRowsOf, layoutOf, orderedOf, quarter, quarterLabel, rangeOf, roadmapCounts, statusOf, todayX } from './roadmap-chart.helpers.ts';
+import {
+  drawnInitiatives,
+  laneRowsOf,
+  layoutOf,
+  orderedOf,
+  quarter,
+  quarterLabel,
+  rangeOf,
+  roadmapCounts,
+  statusOf,
+  todayX,
+} from './roadmap-chart.helpers.ts';
 import type { RoadmapInitiative, RoadmapLane, RoadmapStatus } from './roadmap-chart.types.ts';
 
-const lanes: RoadmapLane[] = [{ key: 'a', label: 'Alpha' }, { key: 'b', label: 'Beta' }];
-const item = (id: string, lane: string, start: string, end: string, status?: string): RoadmapInitiative => ({ id, label: id, lane, start, end, status: status as RoadmapStatus | undefined });
+const lanes: RoadmapLane[] = [
+  { key: 'a', label: 'Alpha' },
+  { key: 'b', label: 'Beta' },
+];
+const item = (id: string, lane: string, start: string, end: string, status?: string): RoadmapInitiative => ({
+  id,
+  label: id,
+  lane,
+  start,
+  end,
+  status: status as RoadmapStatus | undefined,
+});
 
 describe('the quarters of a roadmap', () => {
   it('count across the year end and write back the same quarter', () => {
@@ -30,7 +51,9 @@ describe('the places of a roadmap', () => {
     expect(ordered.map((i) => i.id)).toEqual(['early', 'late', 'b1']);
     const rows = laneRowsOf(lanes, ordered);
     expect(rows.map((l) => l.rows.map((r) => r.items.map((i) => i.id)))).toEqual([[['early'], ['late']], [['b1']]]);
-    expect(laneRowsOf(lanes, orderedOf(lanes, [item('p', 'a', '2026-Q1', '2026-Q1'), item('q', 'a', '2026-Q3', '2026-Q3')])).at(0)?.rows).toHaveLength(1);
+    expect(
+      laneRowsOf(lanes, orderedOf(lanes, [item('p', 'a', '2026-Q1', '2026-Q1'), item('q', 'a', '2026-Q3', '2026-Q3')])).at(0)?.rows,
+    ).toHaveLength(1);
     expect(laneRowsOf(lanes, [])).toEqual([]);
   });
 
@@ -41,7 +64,11 @@ describe('the places of a roadmap', () => {
   });
 
   it('place the Today line by the day inside its quarter, and not at all outside the range', () => {
-    const layout = layoutOf(lanes, [item('a', 'a', '2026-Q1', '2026-Q4')], { range: [quarter('2026-Q1'), quarter('2026-Q4')], w: 800, words: { planned: 'Planned', 'in-progress': 'In progress', done: 'Done' } });
+    const layout = layoutOf(lanes, [item('a', 'a', '2026-Q1', '2026-Q4')], {
+      range: [quarter('2026-Q1'), quarter('2026-Q4')],
+      w: 800,
+      words: { planned: 'Planned', 'in-progress': 'In progress', done: 'Done' },
+    });
     const startOfQ4 = layout.x(quarter('2026-Q4'));
     expect(todayX('2026-10-01', layout)).toBeCloseTo(startOfQ4, 5);
     expect(todayX('2026-12-31', layout)).toBeGreaterThan(startOfQ4 + layout.colW * 0.98);

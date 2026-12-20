@@ -24,7 +24,13 @@ import { textOf } from '../../../shared/language/language';
  */
 @Component({
   tag: 'cf-check-your-answers',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'check-your-answers.css', '../multi-step-form/multi-step-form.css', 'check-your-answers.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'check-your-answers.css',
+    '../multi-step-form/multi-step-form.css',
+    'check-your-answers.host.css',
+  ],
   shadow: true,
 })
 export class CfCheckYourAnswers {
@@ -74,15 +80,21 @@ export class CfCheckYourAnswers {
   @Method()
   async focusHeading(): Promise<void> {
     const page = this.host.shadowRoot?.querySelector('cf-form-page');
-    if (!page) return;
+    if (!page) {
+      return;
+    }
     await whenDrawn(page);
-    const focus: unknown = Reflect.get(page, 'focusHeading');
-    if (typeof focus === 'function') await focus.call(page);
+    const focus = Reflect.get(page, 'focusHeading');
+    if (typeof focus === 'function') {
+      await focus.call(page);
+    }
   }
 
   private readonly handleDeclare = (event: Event): void => {
     this.declared = targetChecked(event);
-    if (this.declared) this.showError = false;
+    if (this.declared) {
+      this.showError = false;
+    }
   };
 
   private readonly handleBack = (): void => {
@@ -92,7 +104,9 @@ export class CfCheckYourAnswers {
   // The form is drawn here, around the form page, so Submit and Enter submit it. Only a submit that may go on is passed to the page.
   private readonly handleSubmit = (event: Event): void => {
     event.preventDefault();
-    if (this.busy) return;
+    if (this.busy) {
+      return;
+    }
     if (this.declarationLabel && !this.declared) {
       this.showError = true;
       return;
@@ -101,29 +115,58 @@ export class CfCheckYourAnswers {
   };
 
   private renderDeclaration(): VNode | null {
-    if (!this.declarationLabel) return null;
+    if (!this.declarationLabel) {
+      return null;
+    }
     return (
       <div part="declaration" class="cf-check-your-answers__declaration">
-        <cf-checkbox id="f-declaration" name="declaration" label={this.declarationLabel} error={this.showError ? this.declarationError ?? textOf(this.host, 'confirmRequestError') : ''}
-          checked={this.declared} onChange={this.handleDeclare}></cf-checkbox>
+        <cf-checkbox
+          id="f-declaration"
+          name="declaration"
+          label={this.declarationLabel}
+          error={this.showError ? (this.declarationError ?? textOf(this.host, 'confirmRequestError')) : ''}
+          checked={this.declared}
+          onChange={this.handleDeclare}
+        ></cf-checkbox>
       </div>
     );
   }
 
   render(): VNode {
-    const errors = this.showError && this.declarationLabel ? [{ href: '#f-declaration', message: (this.declarationError ?? textOf(this.host, 'confirmRequestError')) }] : [];
+    const errors =
+      this.showError && this.declarationLabel
+        ? [{ href: '#f-declaration', message: this.declarationError ?? textOf(this.host, 'confirmRequestError') }]
+        : [];
     return (
       <form noValidate onSubmit={this.handleSubmit}>
         <cf-form-page part="page" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel}>
-          {this.backLabel ? <cf-button slot="nav" class="cf-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>{this.backLabel}</cf-button> : null}
+          {this.backLabel ? (
+            <cf-button slot="nav" class="cf-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>
+              {this.backLabel}
+            </cf-button>
+          ) : null}
           <cf-error-summary slot="errors" errors={errors}></cf-error-summary>
-          {this.progress > 0 ? <cf-progress-bar slot="progress" size="sm" label={this.progressLabel ?? textOf(this.host, 'progress')} value={this.progress} valueText={textOf(this.host, 'percentDone', { percent: this.progress })}></cf-progress-bar> : null}
-          {this.slots.has('status') ? <div slot="status"><slot name="status"></slot></div> : null}
+          {this.progress > 0 ? (
+            <cf-progress-bar
+              slot="progress"
+              size="sm"
+              label={this.progressLabel ?? textOf(this.host, 'progress')}
+              value={this.progress}
+              valueText={textOf(this.host, 'percentDone', { percent: this.progress })}
+            ></cf-progress-bar>
+          ) : null}
+          {this.slots.has('status') ? (
+            <div slot="status">
+              <slot name="status"></slot>
+            </div>
+          ) : null}
           <div part="content" class="cf-check-your-answers">
             <slot></slot>
             {this.renderDeclaration()}
           </div>
-          <cf-button slot="actions" type="submit" loading={this.busy}>{this.submitLabel ?? textOf(this.host, 'submitRequest')}</cf-button>
+          <cf-button slot="actions" type="submit" loading={this.busy}>
+            {this.submitLabel ?? textOf(this.host, 'submitRequest')}
+          </cf-button>
         </cf-form-page>
       </form>
     );

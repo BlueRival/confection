@@ -3,7 +3,8 @@ import { forceUpdate } from '@stencil/core';
 import { mutationObserver } from './observers';
 
 /** True for a slot tag. A page drawn on a server has no slot tags of this kind, so the answer there is no. */
-export const isSlot = (node: unknown): node is HTMLSlotElement => typeof HTMLSlotElement !== 'undefined' && node instanceof HTMLSlotElement;
+export const isSlot = (node: EventTarget | null | undefined): node is HTMLSlotElement =>
+  typeof HTMLSlotElement !== 'undefined' && node instanceof HTMLSlotElement;
 
 const ELEMENT = 1;
 const TEXT = 3;
@@ -37,9 +38,9 @@ export class SlotWatcher {
   }
 
   has(name = ''): boolean {
-    return [...this.hostOf().childNodes].some((node) => (node instanceof Element
-      ? (node.getAttribute('slot') ?? '') === name
-      : !name && isWords(node)));
+    return [...this.hostOf().childNodes].some((node) =>
+      node instanceof Element ? (node.getAttribute('slot') ?? '') === name : !name && isWords(node),
+    );
   }
 
   /** Whether the default slot holds text of its own, outside any element. Such content is a sentence and flows as one; other content is a list of blocks. */
@@ -51,7 +52,9 @@ export class SlotWatcher {
 /** Gives each child the slot name of its place, and leaves a child that has it alone, so that naming again changes nothing. */
 export const nameSlots = (children: readonly Element[], nameOf: (index: number) => string): void => {
   children.forEach((child, index) => {
-    if (child.getAttribute('slot') !== nameOf(index)) child.setAttribute('slot', nameOf(index));
+    if (child.getAttribute('slot') !== nameOf(index)) {
+      child.setAttribute('slot', nameOf(index));
+    }
   });
 };
 
@@ -68,7 +71,9 @@ export class ChildItems {
   // Two observers, because a second observe() on the same target replaces the options of the first.
   private readonly children = mutationObserver(() => forceUpdate(this.hostOf()));
   private readonly attributes = mutationObserver((records) => {
-    if (records.some((record) => record.attributeName !== 'slot' && this.isItem(record.target))) forceUpdate(this.hostOf());
+    if (records.some((record) => record.attributeName !== 'slot' && this.isItem(record.target))) {
+      forceUpdate(this.hostOf());
+    }
   });
 
   constructor(hostOf: () => HTMLElement, tag: string, prefix = 'item') {
@@ -107,11 +112,14 @@ export class ChildItems {
 // item, and puts the content between the child's tags where it belongs. Such a component has no shadow root, returns
 // nothing from render(), and calls this in componentDidRender, so the parent draws again when one of its settings changes.
 export const redrawParent = (item: HTMLElement): void => {
-  if (item.parentElement) forceUpdate(item.parentElement);
+  if (item.parentElement) {
+    forceUpdate(item.parentElement);
+  }
 };
 
 // The text of a setting of a child tag, from its property when the tag is defined, and from the attribute when it is not yet.
 export const itemText = (element: Element, name: string): string => {
-  const value: unknown = Reflect.get(element, name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase()));
-  return typeof value === 'string' ? value : element.getAttribute(name) ?? '';
+  const property = name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());
+  const value = property in element ? Reflect.get(element, property) : undefined;
+  return typeof value === 'string' ? value : (element.getAttribute(name) ?? '');
 };

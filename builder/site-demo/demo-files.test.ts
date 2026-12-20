@@ -4,7 +4,8 @@ import { elementsOf, importsOf, filesNeeded } from './demo-files.ts';
 
 describe('the elements a page names', () => {
   it('lists each tag with the prefix once, in order of name, those in a template included', () => {
-    const page = '<cf-tabs label="x"><cf-tabs-panel></cf-tabs-panel></cf-tabs><template><cf-success-callout></cf-success-callout></template><cf-tabs>';
+    const page =
+      '<cf-tabs label="x"><cf-tabs-panel></cf-tabs-panel></cf-tabs><template><cf-success-callout></cf-success-callout></template><cf-tabs>';
     expect(elementsOf(page, 'cf')).toEqual(['cf-success-callout', 'cf-tabs', 'cf-tabs-panel']);
   });
 
@@ -43,7 +44,9 @@ describe('the files a page needs', () => {
   };
   const read = (name: string): string => {
     const code = library[name];
-    if (code === undefined) throw new Error(`no file ${name}`);
+    if (code === undefined) {
+      throw new Error(`no file ${name}`);
+    }
     return code;
   };
 

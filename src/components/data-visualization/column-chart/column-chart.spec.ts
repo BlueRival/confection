@@ -21,7 +21,10 @@ const DATA = [30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 48].map((value, i) => 
 describe('the labels of a column chart', () => {
   // Every bar is as tall as the bar with the note, so no side of its point is free of bars.
   it('puts the box of a note where it lies over no bar', async () => {
-    const root = await drawChart('cf-column-chart', { data: DATA.map((one) => ({ ...one, value: 48 })), annotations: [{ label: '2026-10-12', text: 'Data backfill' }] });
+    const root = await drawChart('cf-column-chart', {
+      data: DATA.map((one) => ({ ...one, value: 48 })),
+      annotations: [{ label: '2026-10-12', text: 'Data backfill' }],
+    });
     expect(barsUnder(noteBox(root), barBoxes(root, '.cf-column-chart__bar'))).toEqual([]);
   });
 
@@ -34,7 +37,10 @@ describe('the labels of a column chart', () => {
   it('writes the label of a reference line in two lines where it fits between two bars only so', async () => {
     const data = [48, 2, 48].map((value, i) => ({ label: `Week ${i + 1}`, value }));
     const root = await drawChart('cf-column-chart', { data, references: [{ value: 30, label: 'Target for the week of the first release' }] }, 400);
-    expect([...root.querySelectorAll('.cf-reference-line__label tspan')].map((line) => line.textContent)).toEqual(['Target for the week of', 'the first release, 30']);
+    expect([...root.querySelectorAll('.cf-reference-line__label tspan')].map((line) => line.textContent)).toEqual([
+      'Target for the week of',
+      'the first release, 30',
+    ]);
     const [, , last] = barBoxes(root, '.cf-column-chart__bar');
     expect(referenceLabelEnd(root)).toBeLessThan(last?.x0 ?? Number.NaN);
   });
@@ -42,6 +48,12 @@ describe('the labels of a column chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['cf-column-chart__bar--active', 'cf-column-chart__bar--s3', 'cf-column-chart__bar--s4', 'cf-column-chart__bar--s6', 'cf-column-chart__bar--s7', 'cf-column-chart__bar--s8',
+  classes: [
+    'cf-column-chart__bar--active',
+    'cf-column-chart__bar--s3',
+    'cf-column-chart__bar--s4',
+    'cf-column-chart__bar--s6',
+    'cf-column-chart__bar--s7',
+    'cf-column-chart__bar--s8',
   ],
 });

@@ -25,11 +25,13 @@ describe('print-this-page', () => {
       await click(inside(host, 'button'));
       expect(print).toHaveBeenCalledTimes(1);
     } finally {
-      if (original === undefined) Reflect.deleteProperty(window, 'print');
-      else Object.defineProperty(window, 'print', original);
+      if (original === undefined) {
+        Reflect.deleteProperty(window, 'print');
+      } else {
+        Object.defineProperty(window, 'print', original);
+      }
     }
   });
-
 });
 
 checkContract(import.meta.dirname, samples);

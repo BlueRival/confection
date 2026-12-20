@@ -34,8 +34,13 @@ const DEFAULTS = { value: [] as string[], options: [] as CheckboxGroupOption[] }
 @Component({
   tag: 'cf-checkbox-group',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../checkbox/checkbox.css', 'checkbox-group.css', 'checkbox-group.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../checkbox/checkbox.css',
+    'checkbox-group.css',
+    'checkbox-group.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -119,27 +124,55 @@ export class CfCheckboxGroup extends CfListControl {
     const checked = this.value.includes(option.value);
     return (
       <div part="option" class="cf-checkbox">
-        <input part="input" id={id} data-option="" class="cf-checkbox__input" type="checkbox" value={option.value}
-          checked={checked} ref={liveChecked(checked)} disabled={this.disabled || option.disabled}
-          aria-describedby={option.hint ? `${id}-hint` : undefined} onChange={this.handleOption} />
+        <input
+          part="input"
+          id={id}
+          data-option=""
+          class="cf-checkbox__input"
+          type="checkbox"
+          value={option.value}
+          checked={checked}
+          ref={liveChecked(checked)}
+          disabled={this.disabled || option.disabled}
+          aria-describedby={option.hint ? `${id}-hint` : undefined}
+          onChange={this.handleOption}
+        />
         {this.renderBox()}
-        <label part="label" class="cf-checkbox__label" htmlFor={id}>{option.label}</label>
-        {option.hint ? <p part="hint" class="cf-checkbox__hint" id={`${id}-hint`}>{option.hint}</p> : null}
+        <label part="label" class="cf-checkbox__label" htmlFor={id}>
+          {option.label}
+        </label>
+        {option.hint ? (
+          <p part="hint" class="cf-checkbox__hint" id={`${id}-hint`}>
+            {option.hint}
+          </p>
+        ) : null}
       </div>
     );
   }
 
   private renderSelectAll(): VNode | null {
-    if (!this.selectAll) return null;
+    if (!this.selectAll) {
+      return null;
+    }
     const enabled = this.enabledOptions.map((o) => o.value);
     const checked = enabled.length > 0 && enabled.every((v) => this.value.includes(v));
     return (
       <div part="select-all" class="cf-checkbox-group__select-all">
         <div class="cf-checkbox">
-          <input part="input" id="select-all" class="cf-checkbox__input" type="checkbox" checked={checked}
-            ref={liveChecked(checked)} disabled={this.disabled || !enabled.length} onChange={this.handleSelectAll} />
+          <input
+            part="input"
+            id="select-all"
+            class="cf-checkbox__input"
+            type="checkbox"
+            checked={checked}
+            ref={liveChecked(checked)}
+            disabled={this.disabled || !enabled.length}
+            onChange={this.handleSelectAll}
+          />
           {this.renderBox()}
-          <label part="label" class="cf-checkbox__label" htmlFor="select-all">{this.selectAllLabel ?? textOf(this.host, 'selectAll')}</label>
+          <label part="label" class="cf-checkbox__label" htmlFor="select-all">
+            {this.selectAllLabel ?? textOf(this.host, 'selectAll')}
+          </label>
         </div>
       </div>
     );
@@ -149,8 +182,12 @@ export class CfCheckboxGroup extends CfListControl {
     const options = this.options ?? [];
     const inline = this.inline && options.length <= INLINE_MAX && !this.selectAll;
     return (
-      <fieldset part="group" class={{ 'cf-checkbox-group': true, 'cf-checkbox-group--error': Boolean(this.error) }}
-        disabled={this.disabled} aria-describedby={this.describedBy}>
+      <fieldset
+        part="group"
+        class={{ 'cf-checkbox-group': true, 'cf-checkbox-group--error': Boolean(this.error) }}
+        disabled={this.disabled}
+        aria-describedby={this.describedBy}
+      >
         {this.renderLabel('legend')}
         <div class="cf-checkbox-group__body">
           {this.renderHint()}

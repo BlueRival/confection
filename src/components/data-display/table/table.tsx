@@ -48,9 +48,17 @@ const DEFAULTS = {
 @Component({
   tag: 'cf-table',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'table.css', '../table-caption/table-caption.css', '../table-totals-row/table-totals-row.css',
-    '../numeric-cell/numeric-cell.css', '../../status/status-pill/status-pill.css', '../../actions/link/link.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'table.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'table.css',
+    '../table-caption/table-caption.css',
+    '../table-totals-row/table-totals-row.css',
+    '../numeric-cell/numeric-cell.css',
+    '../../status/status-pill/status-pill.css',
+    '../../actions/link/link.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'table.host.css',
   ],
   shadow: true,
 })
@@ -108,15 +116,29 @@ export class CfTable extends CfSkeletonElement {
               {this.captionNote ? <span class="cf-table-caption__note">{this.captionNote}</span> : null}
             </caption>
           ) : null}
-          <thead class="cf-table__head"><tr class="cf-table__row">
-            {columns.map((column) => <th scope="col" class={{ 'cf-table__header-cell': true, 'cf-numeric-cell': Boolean(column.numeric) }}>{skeletonLabel(column)}</th>)}
-          </tr></thead>
+          <thead class="cf-table__head">
+            <tr class="cf-table__row">
+              {columns.map((column) => (
+                <th scope="col" class={{ 'cf-table__header-cell': true, 'cf-numeric-cell': Boolean(column.numeric) }}>
+                  {skeletonLabel(column)}
+                </th>
+              ))}
+            </tr>
+          </thead>
           <tbody class="cf-table__body">
             {Array.from({ length: rows }, () => (
               <tr class="cf-table__row" data-skeleton-row>
-                {columns.map((column, index) => (index === 0
-                  ? <th scope="row" class="cf-table__cell cf-table__cell--row-header" data-label={column.label}>{lineShape()}</th>
-                  : <td class={{ 'cf-table__cell': true, 'cf-numeric-cell': Boolean(column.numeric) }} data-label={column.label}>{lineShape()}</td>))}
+                {columns.map((column, index) =>
+                  index === 0 ? (
+                    <th scope="row" class="cf-table__cell cf-table__cell--row-header" data-label={column.label}>
+                      {lineShape()}
+                    </th>
+                  ) : (
+                    <td class={{ 'cf-table__cell': true, 'cf-numeric-cell': Boolean(column.numeric) }} data-label={column.label}>
+                      {lineShape()}
+                    </td>
+                  ),
+                )}
               </tr>
             ))}
           </tbody>
@@ -126,11 +148,19 @@ export class CfTable extends CfSkeletonElement {
   }
 
   private renderCaption(): VNode | null {
-    if (!this.caption) return null;
+    if (!this.caption) {
+      return null;
+    }
     return (
       <caption part="caption" class={this.captionClasses()}>
-        <span part="caption-title" class="cf-table-caption__title">{this.caption}</span>
-        {this.captionNote ? <span part="caption-note" class="cf-table-caption__note">{this.captionNote}</span> : null}
+        <span part="caption-title" class="cf-table-caption__title">
+          {this.caption}
+        </span>
+        {this.captionNote ? (
+          <span part="caption-note" class="cf-table-caption__note">
+            {this.captionNote}
+          </span>
+        ) : null}
       </caption>
     );
   }
@@ -138,9 +168,17 @@ export class CfTable extends CfSkeletonElement {
   private renderRow(row: TableCell[]): VNode {
     return (
       <tr part="row" class="cf-table__row" role="row">
-        {this.columns.map((column, index) => (index === 0
-          ? <th part="cell" scope="row" class="cf-table__cell cf-table__cell--row-header" data-label={column.label} role="rowheader">{cellContent(row[index])}</th>
-          : <td part="cell" class={{ 'cf-table__cell': true, 'cf-numeric-cell': Boolean(column.numeric) }} data-label={column.label} role="cell">{cellContent(row[index])}</td>))}
+        {this.columns.map((column, index) =>
+          index === 0 ? (
+            <th part="cell" scope="row" class="cf-table__cell cf-table__cell--row-header" data-label={column.label} role="rowheader">
+              {cellContent(row[index])}
+            </th>
+          ) : (
+            <td part="cell" class={{ 'cf-table__cell': true, 'cf-numeric-cell': Boolean(column.numeric) }} data-label={column.label} role="cell">
+              {cellContent(row[index])}
+            </td>
+          ),
+        )}
       </tr>
     );
   }
@@ -150,9 +188,13 @@ export class CfTable extends CfSkeletonElement {
     return (
       <tfoot part="foot" class="cf-table__foot" role="rowgroup">
         <tr part="totals" class={classes} role="row">
-          <th scope="row" class="cf-table-totals-row__label" role="rowheader">{this.totalsLabel}</th>
+          <th scope="row" class="cf-table-totals-row__label" role="rowheader">
+            {this.totalsLabel}
+          </th>
           {this.columns.slice(1).map((column, index) => (
-            <td class={column.numeric ? 'cf-table-totals-row__value' : 'cf-table-totals-row__cell'} data-label={column.label} role="cell">{cellContent(this.totals[index])}</td>
+            <td class={column.numeric ? 'cf-table-totals-row__value' : 'cf-table-totals-row__cell'} data-label={column.label} role="cell">
+              {cellContent(this.totals[index])}
+            </td>
           ))}
         </tr>
       </tfoot>
@@ -163,14 +205,26 @@ export class CfTable extends CfSkeletonElement {
     // A table in a narrow container takes the stacked form, which drops its table semantics in some browsers, so every table restates the roles on every element.
     const hasTotals = Boolean(this.totalsLabel) || this.totals.length > 0;
     return (
-      <div part="wrapper" class="cf-table__wrapper" tabindex={0} role="region"
-        aria-label={this.label || textOf(this.host, this.caption ? 'captionScrollable' : 'tableScrollable', { caption: this.caption })}>
+      <div
+        part="wrapper"
+        class="cf-table__wrapper"
+        tabindex={0}
+        role="region"
+        aria-label={this.label || textOf(this.host, this.caption ? 'captionScrollable' : 'tableScrollable', { caption: this.caption })}
+      >
         <table part="table" class={this.tableClasses()} role="table">
           {this.renderCaption()}
           <thead part="head" class="cf-table__head" role="rowgroup">
             <tr class="cf-table__row" role="row">
               {this.columns.map((column) => (
-                <th part="header-cell" scope="col" class={{ 'cf-table__header-cell': true, 'cf-numeric-cell': Boolean(column.numeric) }} role="columnheader">{column.label}</th>
+                <th
+                  part="header-cell"
+                  scope="col"
+                  class={{ 'cf-table__header-cell': true, 'cf-numeric-cell': Boolean(column.numeric) }}
+                  role="columnheader"
+                >
+                  {column.label}
+                </th>
               ))}
             </tr>
           </thead>

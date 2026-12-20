@@ -38,9 +38,14 @@ const DEFAULTS = { value: [] as string[], items: [] as TransferItem[] };
 @Component({
   tag: 'cf-transfer-list',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../checkbox/checkbox.css', '../../actions/button/button.css',
-    'transfer-list.css', 'transfer-list.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../checkbox/checkbox.css',
+    '../../actions/button/button.css',
+    'transfer-list.css',
+    'transfer-list.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -94,7 +99,9 @@ export class CfTransferList extends CfListControl {
 
   private move(from: Side): void {
     const moving = checkedIn(this.lists[from], this.checked);
-    if (this.disabled || moving.length === 0) return;
+    if (this.disabled || moving.length === 0) {
+      return;
+    }
     this.setValue(from === 'available' ? [...this.value, ...moving] : this.value.filter((value) => !moving.includes(value)));
     this.check(moving, false);
     const to: Side = from === 'available' ? 'chosen' : 'available';
@@ -104,7 +111,7 @@ export class CfTransferList extends CfListControl {
   }
 
   private headingOf(side: Side): string {
-    return side === 'available' ? this.availableLabel ?? textOf(this.host, 'available') : this.chosenLabel ?? textOf(this.host, 'chosen');
+    return side === 'available' ? (this.availableLabel ?? textOf(this.host, 'available')) : (this.chosenLabel ?? textOf(this.host, 'chosen'));
   }
 
   // The native indeterminate state is a property only, so it is set after each drawing.
@@ -127,10 +134,22 @@ export class CfTransferList extends CfListControl {
     const checked = !item.disabled && this.checked.includes(item.value);
     return (
       <div part="item" key={item.value} class="cf-checkbox">
-        <input part="input" id={id} class="cf-checkbox__input" type="checkbox" value={item.value} checked={checked} ref={liveChecked(checked)}
-          disabled={this.disabled || item.disabled} onInput={this.keepInside} onChange={this.handleItem} />
+        <input
+          part="input"
+          id={id}
+          class="cf-checkbox__input"
+          type="checkbox"
+          value={item.value}
+          checked={checked}
+          ref={liveChecked(checked)}
+          disabled={this.disabled || item.disabled}
+          onInput={this.keepInside}
+          onChange={this.handleItem}
+        />
         {this.renderBox()}
-        <label part="label" class="cf-checkbox__label" htmlFor={id}>{item.label}</label>
+        <label part="label" class="cf-checkbox__label" htmlFor={id}>
+          {item.label}
+        </label>
       </div>
     );
   }
@@ -142,10 +161,24 @@ export class CfTransferList extends CfListControl {
     const id = `${side}-all`;
     return (
       <div part="select-all" class="cf-checkbox cf-transfer-list__select-all">
-        <input part="input" id={id} class="cf-checkbox__input" type="checkbox" checked={all} ref={liveChecked(all)} data-some={String(count > 0 && !all)}
-          disabled={this.disabled || movable.length === 0} onInput={this.keepInside} onChange={() => { this.check(movable, !all); }} />
+        <input
+          part="input"
+          id={id}
+          class="cf-checkbox__input"
+          type="checkbox"
+          checked={all}
+          ref={liveChecked(all)}
+          data-some={String(count > 0 && !all)}
+          disabled={this.disabled || movable.length === 0}
+          onInput={this.keepInside}
+          onChange={() => {
+            this.check(movable, !all);
+          }}
+        />
         {this.renderBox()}
-        <label part="label" class="cf-checkbox__label" htmlFor={id}>{textOf(this.host, 'selectAll')}</label>
+        <label part="label" class="cf-checkbox__label" htmlFor={id}>
+          {textOf(this.host, 'selectAll')}
+        </label>
       </div>
     );
   }
@@ -155,13 +188,21 @@ export class CfTransferList extends CfListControl {
     return (
       <div part="panel" class="cf-transfer-list__panel" role="group" aria-labelledby={`${side}-heading`}>
         <div class="cf-transfer-list__header">
-          <div part="heading" id={`${side}-heading`} class="cf-transfer-list__heading">{this.headingOf(side)}</div>
-          <div part="count" class="cf-transfer-list__count">{checkedIn(list, this.checked).length} of {list.length} selected</div>
+          <div part="heading" id={`${side}-heading`} class="cf-transfer-list__heading">
+            {this.headingOf(side)}
+          </div>
+          <div part="count" class="cf-transfer-list__count">
+            {checkedIn(list, this.checked).length} of {list.length} selected
+          </div>
         </div>
         {this.renderSelectAll(side)}
         <div part="list" class="cf-transfer-list__list">
           {list.map((item) => this.renderItem(item, `item-${this.items.indexOf(item)}`))}
-          {list.length === 0 ? <p part="empty" class="cf-transfer-list__empty">{textOf(this.host, 'emptyList')}</p> : null}
+          {list.length === 0 ? (
+            <p part="empty" class="cf-transfer-list__empty">
+              {textOf(this.host, 'emptyList')}
+            </p>
+          ) : null}
         </div>
       </div>
     );
@@ -172,8 +213,16 @@ export class CfTransferList extends CfListControl {
     const add = from === 'available';
     const idle = this.disabled || checkedIn(this.lists[from], this.checked).length === 0;
     return (
-      <button part={add ? 'add' : 'remove'} class="cf-button cf-button--secondary cf-transfer-list__button" type="button"
-        disabled={this.disabled} aria-disabled={idle ? 'true' : undefined} onClick={() => { this.move(from); }}>
+      <button
+        part={add ? 'add' : 'remove'}
+        class="cf-button cf-button--secondary cf-transfer-list__button"
+        type="button"
+        disabled={this.disabled}
+        aria-disabled={idle ? 'true' : undefined}
+        onClick={() => {
+          this.move(from);
+        }}
+      >
         {add ? null : <Icon name="arrow-left" class="cf-transfer-list__arrow" />}
         {textOf(this.host, add ? 'add' : 'remove')}
         {add ? <Icon name="arrow-right" class="cf-transfer-list__arrow" /> : null}
@@ -183,19 +232,28 @@ export class CfTransferList extends CfListControl {
 
   render(): VNode {
     return (
-      <fieldset part="group" class={{ 'cf-transfer-list': true, 'cf-transfer-list--error': Boolean(this.error) }}
-        disabled={this.disabled} aria-describedby={this.describedBy}>
+      <fieldset
+        part="group"
+        class={{ 'cf-transfer-list': true, 'cf-transfer-list--error': Boolean(this.error) }}
+        disabled={this.disabled}
+        aria-describedby={this.describedBy}
+      >
         {this.renderLabel('legend')}
         <div class="cf-transfer-list__body">
           {this.renderHint()}
           {this.renderError()}
           <div class="cf-transfer-list__panels">
             {this.renderPanel('available')}
-            <div part="actions" class="cf-transfer-list__actions">{this.renderButton('available')}{this.renderButton('chosen')}</div>
+            <div part="actions" class="cf-transfer-list__actions">
+              {this.renderButton('available')}
+              {this.renderButton('chosen')}
+            </div>
             {this.renderPanel('chosen')}
           </div>
         </div>
-        <p class="cf-visually-hidden-text" aria-live="polite">{this.announcement}</p>
+        <p class="cf-visually-hidden-text" aria-live="polite">
+          {this.announcement}
+        </p>
       </fieldset>
     );
   }

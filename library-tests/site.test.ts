@@ -12,18 +12,27 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const PAGE = path.join(ROOT, 'site', 'pages', 'overview');
 const PUBLIC = path.join(PAGE, 'public');
 const read = (...parts: string[]): string => fs.readFileSync(path.join(...parts), 'utf8');
-const libraryJson = z.object({ items: z.array(z.object({ components: z.array(z.object({ tag: z.string() })) })) }).parse(JSON.parse(read(ROOT, 'dist', 'library.json')));
+const libraryJson = z
+  .object({ items: z.array(z.object({ components: z.array(z.object({ tag: z.string() })) })) })
+  .parse(JSON.parse(read(ROOT, 'dist', 'library.json')));
 const tags = new Set(libraryJson.items.flatMap((item) => item.components.map((component) => component.tag)));
 const exportsOf = z.object({ exports: z.record(z.string(), z.unknown()) }).parse(JSON.parse(read(ROOT, 'package.json'))).exports;
-const EXAMPLES = ['html/index.html', 'react/main.jsx', 'vue/main.js', 'vue/App.vue', 'angular/main.ts', 'angular/angular.json'].map((file) => read(PUBLIC, file));
+const EXAMPLES = ['html/index.html', 'react/main.jsx', 'vue/main.js', 'vue/App.vue', 'angular/main.ts', 'angular/angular.json'].map((file) =>
+  read(PUBLIC, file),
+);
 const DEMO_PAGES = fs.readdirSync(path.join(PUBLIC, 'demo')).filter((file) => file.endsWith('.html'));
 
 // Each brand of the demo as the page lists it: its name, its file, and the sentence that says what the file holds.
-const demoBrands = Array.from(read(PAGE, 'examples', '1-try.md').matchAll(/says: (?<says>.+)\n\s+file: brands\/(?<file>[a-z]+\.json)/g), (match) => ({ says: match.groups?.['says'] ?? '', file: match.groups?.['file'] ?? '' }));
+const demoBrands = Array.from(read(PAGE, 'examples', '1-try.md').matchAll(/says: (?<says>.+)\n\s+file: brands\/(?<file>[a-z]+\.json)/g), (match) => ({
+  says: match.groups?.['says'] ?? '',
+  file: match.groups?.['file'] ?? '',
+}));
 
 describe('what the page says', () => {
   it('names the package, its license, its repository and the Node.js it needs as package.json does', () => {
-    const own = z.object({ name: z.string(), license: z.string(), repository: z.object({ url: z.string() }), engines: z.object({ node: z.string() }) }).parse(JSON.parse(read(ROOT, 'package.json')));
+    const own = z
+      .object({ name: z.string(), license: z.string(), repository: z.object({ url: z.string() }), engines: z.object({ node: z.string() }) })
+      .parse(JSON.parse(read(ROOT, 'package.json')));
     const project = read(ROOT, 'site', 'project.yaml');
     expect(project).toContain(`\nname: ${own.name}\n`);
     expect(project).toContain(`\nlicense: ${own.license}\n`);
@@ -36,7 +45,7 @@ describe('what the page says', () => {
   });
 
   it('describes the corners and lines of each brand of the demo as its file sets them', () => {
-    expect(demoBrands.map(({ file }) => file).sort()).toEqual(fs.readdirSync(path.join(PUBLIC, 'brands')).sort());
+    expect(demoBrands.map(({ file }) => file).toSorted()).toEqual(fs.readdirSync(path.join(PUBLIC, 'brands')).toSorted());
     for (const { says, file } of demoBrands) {
       const { shape } = parseConfig(JSON.parse(read(PUBLIC, 'brands', file)));
       expect(says).toContain(shape.corners === 0 ? 'square corners' : `corners of ${shape.corners} pixels`);
@@ -82,30 +91,53 @@ describe.concurrent.each(ENGINE_NAMES)('a visitor of the demo in %s', (engine) =
     await context.route(`${ORIGIN}/**`, (route) => {
       const { pathname } = new URL(route.request().url());
       const file = path.join(PUBLIC, pathname.slice(ASSETS.length));
-      if (!pathname.startsWith(ASSETS) || !fs.existsSync(file)) return route.fulfill({ status: 404 });
+      if (!pathname.startsWith(ASSETS) || !fs.existsSync(file)) {
+        return route.fulfill({ status: 404 });
+      }
       return route.fulfill({ contentType: TYPES[path.extname(file)] ?? 'text/plain', body: fs.readFileSync(file) });
     });
   });
   afterAll(() => browser.close());
 
-  it.for(DEMO_PAGES)('fills in and saves the form of %s, with no fault on the page', async (file, { expect }) => {
+  it.for(DEMO_PAGES)('fills in and saves the form of %s, with no fault on the page', async (file, { expect: engineExpect }) => {
     const faults: string[] = [];
     const page = await context.newPage();
-    page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) faults.push(message.text()); });
+    page.on('console', (message) => {
+      if (['error', 'warning'].includes(message.type())) {
+        faults.push(message.text());
+      }
+    });
     page.on('pageerror', (error) => faults.push(error.message));
     page.on('requestfailed', (request) => faults.push(`${request.url()} failed`));
-    page.on('response', (response) => { if (!response.ok()) faults.push(`${response.url()} ${response.status()}`); });
+    page.on('response', (response) => {
+      if (!response.ok()) {
+        faults.push(`${response.url()} ${response.status()}`);
+      }
+    });
     // A file that does not load leaves its elements undefined for good, so the test waits for the elements or for the first fault, whichever comes.
-    const fault = new Promise<void>((resolve) => { page.on('pageerror', () => resolve()); page.on('response', (response) => { if (!response.ok()) resolve(); }); });
+    const fault = new Promise<void>((resolve) => {
+      page.on('pageerror', () => resolve());
+      page.on('response', (response) => {
+        if (!response.ok()) {
+          resolve();
+        }
+      });
+    });
     await page.goto(`${ORIGIN}${ASSETS}demo/${file}`);
     await Promise.race([page.waitForFunction(() => ['cf-select', 'cf-button', 'cf-success-callout'].every((tag) => customElements.get(tag))), fault]);
-    expect(faults).toEqual([]);
+    engineExpect(faults).toEqual([]);
     await page.locator('cf-select').evaluate((select) => Object.assign(select, { value: 'chat' }));
     await page.getByRole('button', { name: 'Save' }).click();
-    await expect.poll(() => page.locator('#saved').textContent()).toBe('"Long waits" goes out in team chat, once an hour, when a customer waits longer than 30 minutes.');
-    const undefinedTags = await page.evaluate(() => [...new Set([...document.querySelectorAll('*')].map((node) => node.localName))].filter((name) => name.startsWith('cf-') && !customElements.get(name)));
-    expect(undefinedTags).toEqual([]);
-    expect(faults).toEqual([]);
+    await engineExpect
+      .poll(() => page.locator('#saved').textContent())
+      .toBe('"Long waits" goes out in team chat, once an hour, when a customer waits longer than 30 minutes.');
+    const undefinedTags = await page.evaluate(() =>
+      [...new Set([...document.querySelectorAll('*')].map((node) => node.localName))].filter(
+        (name) => name.startsWith('cf-') && !customElements.get(name),
+      ),
+    );
+    engineExpect(undefinedTags).toEqual([]);
+    engineExpect(faults).toEqual([]);
     await page.close();
   });
 });

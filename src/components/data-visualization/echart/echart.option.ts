@@ -2,13 +2,15 @@ import { isRecord, legendTextWidth, list, rec, stripColors, withAlpha } from './
 import { legendHeight, legendNames } from './legend-room';
 import type { DrawContext, OptionObject, Tokens } from './echart.types';
 
-const hasFilledMarks = (series: readonly unknown[]): boolean => series.some((s) => isRecord(s) && (s.type === 'bar' || s.type === 'graph'));
+const hasFilledMarks = <Series>(series: readonly Series[]): boolean => series.some((s) => isRecord(s) && (s.type === 'bar' || s.type === 'graph'));
 
 // The height of the legend of an option at the width of the box, when the theme places it at the top (the option sets no place for it, and has one grid): the plot
 // starts below all of it, also when its items wrap onto a second row. 0 when there is no such legend.
 export function legendRoom(option: OptionObject, t: Tokens, boxWidth: number): number {
   const legend = option.legend;
-  if (!isRecord(legend) || legend.show === false || legend.top !== undefined || legend.bottom !== undefined || Array.isArray(option.grid)) return 0;
+  if (!isRecord(legend) || legend.show === false || legend.top !== undefined || legend.bottom !== undefined || Array.isArray(option.grid)) {
+    return 0;
+  }
   return legendHeight({
     names: legendNames(legend, list(option.series)),
     width: boxWidth,
@@ -21,7 +23,7 @@ export function legendRoom(option: OptionObject, t: Tokens, boxWidth: number): n
 
 // Accessibility and the decal patterns that separate series that draw filled marks. Lines, Sankey bands (labeled directly), and sequential
 // scales do not use them.
-function ariaOf(series: readonly unknown[], t: Tokens): OptionObject {
+function ariaOf<Series>(series: readonly Series[], t: Tokens): OptionObject {
   const pattern = withAlpha(t.surface, 0.5);
   return {
     enabled: true,
@@ -30,9 +32,27 @@ function ariaOf(series: readonly unknown[], t: Tokens): OptionObject {
       show: hasFilledMarks(series),
       decals: [
         { symbol: 'rect', dashArrayX: [1, 0], dashArrayY: [2, 5], symbolSize: 1, rotation: Math.PI / 6, color: pattern },
-        { symbol: 'circle', dashArrayX: [[8, 8], [0, 8, 8, 0]], dashArrayY: [6, 0], symbolSize: 0.8, color: pattern },
+        {
+          symbol: 'circle',
+          dashArrayX: [
+            [8, 8],
+            [0, 8, 8, 0],
+          ],
+          dashArrayY: [6, 0],
+          symbolSize: 0.8,
+          color: pattern,
+        },
         { symbol: 'rect', dashArrayX: [1, 0], dashArrayY: [4, 3], rotation: -Math.PI / 4, color: pattern },
-        { symbol: 'triangle', dashArrayX: [[9, 9], [0, 9, 9, 0]], dashArrayY: [7, 2], symbolSize: 0.75, color: pattern },
+        {
+          symbol: 'triangle',
+          dashArrayX: [
+            [9, 9],
+            [0, 9, 9, 0],
+          ],
+          dashArrayY: [7, 2],
+          symbolSize: 0.75,
+          color: pattern,
+        },
       ],
     },
   };
@@ -45,7 +65,9 @@ function colorSankey(s: OptionObject, t: Tokens, palette: readonly string[]): Op
   let next = 0;
   const data = list(s.data).map((n) => {
     const node = rec(n);
-    if (targets.has(node.name)) return n;
+    if (targets.has(node.name)) {
+      return n;
+    }
     const color = palette[next % palette.length];
     next += 1;
     return { ...node, itemStyle: { ...rec(node.itemStyle), color } };
@@ -68,11 +90,15 @@ export function prepareOption(clean: OptionObject, ctx: DrawContext, full: boole
   }
   // A legend of lines uses a line-height key, as the other line charts do.
   if (full && out.legend && !hasFilledMarks(series)) {
-    out.legend = Array.isArray(out.legend) ? out.legend.map((l) => ({ itemHeight: t.thick, ...rec(l) })) : { itemHeight: t.thick, ...rec(out.legend) };
+    out.legend = Array.isArray(out.legend)
+      ? out.legend.map((l) => ({ itemHeight: t.thick, ...rec(l) }))
+      : { itemHeight: t.thick, ...rec(out.legend) };
   }
   // A legend of 2 rows or more is taller than the room the theme leaves above the plot, so the grid starts below it.
   const room = full ? legendRoom(out, t, ctx.boxWidth) : 0;
-  if (room + t.s150 > t.s400 + t.s150) out.grid = { top: room + t.s150, ...rec(out.grid) };
+  if (room + t.s150 > t.s400 + t.s150) {
+    out.grid = { top: room + t.s150, ...rec(out.grid) };
+  }
   // A data zoom slider sits under the axis, so the grid leaves room for it.
   if (list(out.dataZoom).some((z) => rec(z).type === 'slider')) {
     out.grid = { bottom: t.s300 + t.s200 + t.s100, ...rec(out.grid) };
@@ -113,7 +139,9 @@ export function buildOption(raw: OptionObject | null, ctx: DrawContext): BuiltOp
 export function withZoom(option: OptionObject, zoom: readonly OptionObject[]): OptionObject {
   const base = option.baseOption;
   const target = isRecord(base) ? base : option;
-  if (!zoom.length || !target.dataZoom) return option;
-  const next = { ...target, dataZoom: list(target.dataZoom).map((z, i) => ({ ...rec(z), ...(zoom[i] ?? {}) })) };
+  if (!zoom.length || !target.dataZoom) {
+    return option;
+  }
+  const next = { ...target, dataZoom: list(target.dataZoom).map((z, i) => ({ ...rec(z), ...zoom[i] })) };
   return isRecord(base) ? { ...option, baseOption: next } : next;
 }

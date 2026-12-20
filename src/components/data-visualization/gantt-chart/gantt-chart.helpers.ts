@@ -19,20 +19,29 @@ const NAME_LINES = 2;
 // The width of a date range per character, as a share of the font size: tabular figures are wider than the average letter (GLYPH).
 export const RANGE_GLYPH = 0.6;
 
-const monthStart = (t: number): number => { const d = new Date(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1); };
-const addMonths = (t: number, n: number): number => { const d = new Date(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1); };
+const monthStart = (t: number): number => {
+  const d = new Date(t);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1);
+};
+const addMonths = (t: number, n: number): number => {
+  const d = new Date(t);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1);
+};
 const shortDate = (t: number, language: string): string => dateFormat(language, 'short').format(t);
 const longDate = (t: number, language: string): string => dateFormat(language, 'long').format(t);
 
 export const endOf = (t: GanttTask): string => (t.milestone ? t.start : (t.end ?? t.start));
 
 // The date range of a task, as it is written on its row in a compact chart.
-export const rangeOf = (t: GanttTask, language: string): string => (t.milestone
-  ? shortDate(time(t.start), language)
-  : textOf(language, 'fromTo', { from: shortDate(time(t.start), language), to: shortDate(time(endOf(t)), language) }));
+export const rangeOf = (t: GanttTask, language: string): string =>
+  t.milestone
+    ? shortDate(time(t.start), language)
+    : textOf(language, 'fromTo', { from: shortDate(time(t.start), language), to: shortDate(time(endOf(t)), language) });
 
 export function phaseList(phases: readonly GanttPhase[]): GanttPhaseSlot[] {
-  if (phases.length) return phases.map((p, i) => ({ ...p, slot: Math.min(8, Math.max(1, p.slot ?? i + 1)) }));
+  if (phases.length) {
+    return phases.map((p, i) => ({ ...p, slot: Math.min(8, Math.max(1, p.slot ?? i + 1)) }));
+  }
   return [{ key: undefined, label: '', slot: 1 }];
 }
 
@@ -47,9 +56,15 @@ export function rowList(tasks: readonly GanttTask[], phases: readonly GanttPhase
   const grouped = phases.length > 0;
   for (const p of list) {
     const own = tasks.filter((t) => (grouped ? phaseOf(list, t).key === p.key : true));
-    if (!own.length) continue;
-    if (grouped) rows.push({ type: 'group', phase: p, tasks: own });
-    for (const task of own) rows.push({ type: 'task', task, phase: p });
+    if (!own.length) {
+      continue;
+    }
+    if (grouped) {
+      rows.push({ type: 'group', phase: p, tasks: own });
+    }
+    for (const task of own) {
+      rows.push({ type: 'task', task, phase: p });
+    }
   }
   return rows;
 }
@@ -102,11 +117,16 @@ export function timelineOf(tasks: readonly GanttTask[], x0: number, x1: number):
   const first = monthStart(Math.min(...tasks.map((t) => time(t.start))));
   const last = addMonths(monthStart(Math.max(...tasks.map((t) => time(endOf(t))))), 1);
   const months: number[] = [];
-  for (let m = first; m < last; m = addMonths(m, 1)) months.push(m);
+  for (let m = first; m < last; m = addMonths(m, 1)) {
+    months.push(m);
+  }
   const perMonth = (x1 - x0) / months.length;
   const step = perMonth >= 40 ? 1 : perMonth >= 16 ? 3 : 6;
   return {
-    first, last, step, perMonth,
+    first,
+    last,
+    step,
+    perMonth,
     x: (t) => x0 + ((t - first) / (last - first)) * (x1 - x0),
     cells: months.filter((_, i) => i % step === 0),
     cellEnd: (m) => Math.min(last, addMonths(m, step)),
@@ -132,7 +152,14 @@ export function nameBoxes(rows: readonly GanttRow[], w: number, compact: boolean
 export function headerBoxes(line: GanttTimeline, language: string): Box[] {
   return line.cells.flatMap((m, i) => [
     ...(isYearStart(m, i) ? [labelBox({ x: line.x(m) + 4, y: 36, text: yearOf(m), size: FONT, glyph: RANGE_GLYPH })] : []),
-    labelBox({ x: (line.x(m) + line.x(line.cellEnd(m))) / 2, y: 52, text: monthText(line, m, language), size: FONT, glyph: RANGE_GLYPH, anchor: 'middle' }),
+    labelBox({
+      x: (line.x(m) + line.x(line.cellEnd(m))) / 2,
+      y: 52,
+      text: monthText(line, m, language),
+      size: FONT,
+      glyph: RANGE_GLYPH,
+      anchor: 'middle',
+    }),
   ]);
 }
 
@@ -141,7 +168,11 @@ export function headerBoxes(line: GanttTimeline, language: string): Box[] {
 export function connectorPath(points: readonly (readonly [number, number])[], boxes: readonly Box[]): string {
   let d = '';
   let pen: readonly [number, number] | null = null;
-  const moveTo = (x: number, y: number): void => { if (!pen || pen[0] !== x || pen[1] !== y) d += `M${x},${y}`; };
+  const moveTo = (x: number, y: number): void => {
+    if (!pen || pen[0] !== x || pen[1] !== y) {
+      d += `M${x},${y}`;
+    }
+  };
   for (let i = 1; i < points.length; i += 1) {
     const [x = 0, y = 0] = points[i] ?? [];
     const [px = 0, py = 0] = points[i - 1] ?? [];
@@ -152,7 +183,7 @@ export function connectorPath(points: readonly (readonly [number, number])[], bo
       continue;
     }
     const pieces = clearSpans(x, [Math.min(py, y), Math.max(py, y)], boxes);
-    const ordered = y > py ? pieces : pieces.map(([from, to]): [number, number] => [to, from]).reverse();
+    const ordered = y > py ? pieces : pieces.map(([from, to]): [number, number] => [to, from]).toReversed();
     for (const [from, to] of ordered) {
       moveTo(x, from);
       d += `V${to}`;
@@ -165,17 +196,27 @@ export function connectorPath(points: readonly (readonly [number, number])[], bo
 // The sentence that says what a task is: its dates, its progress, and what it depends on.
 export function describeTask(t: GanttTask, nameOf: (id: string) => string, language: string): string {
   const start = longDate(time(t.start), language);
-  const when = t.milestone ? textOf(language, 'milestoneOn', { date: start }) : textOf(language, 'fromTo', { from: start, to: longDate(time(endOf(t)), language) });
+  const when = t.milestone
+    ? textOf(language, 'milestoneOn', { date: start })
+    : textOf(language, 'fromTo', { from: start, to: longDate(time(endOf(t)), language) });
   const percent = formatValue(t.progress, { format: 'percent', language });
-  const done = !t.milestone && t.progress != null ? textOf(language, 'withProgress', { when, percent }) : when;
+  const done = !t.milestone && t.progress !== null && t.progress !== undefined ? textOf(language, 'withProgress', { when, percent }) : when;
   const after = t.dependsOn ?? [];
-  if (!after.length) return done;
-  return textOf(language, 'taskDependsOn', { sentence: done, names: new Intl.ListFormat(language, { type: 'conjunction' }).format(after.map(nameOf)) });
+  if (!after.length) {
+    return done;
+  }
+  return textOf(language, 'taskDependsOn', {
+    sentence: done,
+    names: new Intl.ListFormat(language, { type: 'conjunction' }).format(after.map(nameOf)),
+  });
 }
 
 // The end of a task bar in px: the end of its last day.
 export const barEnd = (t: GanttTask, x: (t: number) => number): number => x(time(endOf(t)) + DAY);
 
 // The top of the bar of a row: below the name in a compact chart, centered in the row otherwise.
-export const barYOf = (compact: boolean): ((g: GanttRow) => number) => (g) => (compact ? g.top + 28 + (g.lines.length - 1) * NAME_LINE : g.top + (g.height - BAR) / 2);
+export const barYOf =
+  (compact: boolean): ((g: GanttRow) => number) =>
+  (g) =>
+    compact ? g.top + 28 + (g.lines.length - 1) * NAME_LINE : g.top + (g.height - BAR) / 2;
 export const barHeightOf = (compact: boolean): number => (compact ? 14 : BAR);

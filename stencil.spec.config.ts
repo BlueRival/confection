@@ -23,7 +23,13 @@ export const config: Config = {
   buildEs5: false,
   outputTargets: [
     { type: 'docs-json', file: '.spec/docs.json' },
-    { type: 'dist-custom-elements', dir: '.spec/compiled', customElementsExportBehavior: 'auto-define-custom-elements', externalRuntime: true, generateTypeDeclarations: false },
+    {
+      type: 'dist-custom-elements',
+      dir: '.spec/compiled',
+      customElementsExportBehavior: 'auto-define-custom-elements',
+      externalRuntime: true,
+      generateTypeDeclarations: false,
+    },
   ],
   rollupPlugins: { before: [packagesStayImports] },
   extras: { additionalTagTransformers: true },

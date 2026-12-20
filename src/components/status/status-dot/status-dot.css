@@ -25,10 +25,18 @@
     forced-color-adjust: none;
   }
 
-  .cf-status-dot--success { --_dot: var(--cf-color-status-success-icon); }
-  .cf-status-dot--warning { --_dot: var(--cf-color-status-warning-icon); }
-  .cf-status-dot--error { --_dot: var(--cf-color-status-error-icon); }
-  .cf-status-dot--info { --_dot: var(--cf-color-status-info-icon); }
+  .cf-status-dot--success {
+    --_dot: var(--cf-color-status-success-icon);
+  }
+  .cf-status-dot--warning {
+    --_dot: var(--cf-color-status-warning-icon);
+  }
+  .cf-status-dot--error {
+    --_dot: var(--cf-color-status-error-icon);
+  }
+  .cf-status-dot--info {
+    --_dot: var(--cf-color-status-info-icon);
+  }
 
   .cf-status-dot__label {
     font-weight: var(--cf-font-weight-semibold);

@@ -36,41 +36,70 @@ const foldersIn = (folder: string): string[] =>
     .readdirSync(path.join(ROOT, folder), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .sort();
+    .toSorted();
 
 const filesIn = (folder: string): string[] =>
   fs
     .readdirSync(path.join(ROOT, folder), { withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => entry.name)
-    .sort();
+    .toSorted();
 
 function tokenGroupsIn(folder: string, pattern: RegExp): LibraryElement[] {
   return filesIn(folder).flatMap((file) => {
     const name = pattern.exec(file)?.[1];
-    if (name === undefined) return [];
-    return [{ kind: 'tokens' as const, name, at: path.join(folder, file), spec: path.join(folder, `${name}.tokens${SPEC_END}`), entry: path.join(ENTRIES, 'tokens', `${name}.md`) }];
+    if (name === undefined) {
+      return [];
+    }
+    return [
+      {
+        kind: 'tokens' as const,
+        name,
+        at: path.join(folder, file),
+        spec: path.join(folder, `${name}.tokens${SPEC_END}`),
+        entry: path.join(ENTRIES, 'tokens', `${name}.md`),
+      },
+    ];
   });
 }
 
-const tokenGroups = (): LibraryElement[] => [...foldersIn(STOCK_TOKENS).flatMap((tier) => tokenGroupsIn(path.join(STOCK_TOKENS, tier), STOCK_GROUP)), ...tokenGroupsIn(ENGINES, ENGINE_GROUP)];
+const tokenGroups = (): LibraryElement[] => [
+  ...foldersIn(STOCK_TOKENS).flatMap((tier) => tokenGroupsIn(path.join(STOCK_TOKENS, tier), STOCK_GROUP)),
+  ...tokenGroupsIn(ENGINES, ENGINE_GROUP),
+];
 
 const fonts = (): LibraryElement[] =>
-  foldersIn(STOCK_FONTS).map((name) => ({ kind: 'font', name, at: path.join(STOCK_FONTS, name), spec: path.join(STOCK_FONTS, name, `${name}${SPEC_END}`), entry: path.join(ENTRIES, 'fonts', `${name}.md`) }));
+  foldersIn(STOCK_FONTS).map((name) => ({
+    kind: 'font',
+    name,
+    at: path.join(STOCK_FONTS, name),
+    spec: path.join(STOCK_FONTS, name, `${name}${SPEC_END}`),
+    entry: path.join(ENTRIES, 'fonts', `${name}.md`),
+  }));
 
-const icons = (): LibraryElement[] => [{ kind: 'icons', name: 'icon', at: ICONS, spec: path.join(ICONS, `icon${SPEC_END}`), entry: path.join(ENTRIES, 'icons', 'icon.md') }];
+const icons = (): LibraryElement[] => [
+  { kind: 'icons', name: 'icon', at: ICONS, spec: path.join(ICONS, `icon${SPEC_END}`), entry: path.join(ENTRIES, 'icons', 'icon.md') },
+];
 
-const base = (): LibraryElement[] => [{ kind: 'base', name: 'base', at: BASE, spec: path.join(BASE, `base${SPEC_END}`), entry: path.join(ENTRIES, 'base', 'base.md') }];
+const base = (): LibraryElement[] => [
+  { kind: 'base', name: 'base', at: BASE, spec: path.join(BASE, `base${SPEC_END}`), entry: path.join(ENTRIES, 'base', 'base.md') },
+];
 
 const components = (): LibraryElement[] =>
   foldersIn(COMPONENTS)
     .filter((group) => path.join(COMPONENTS, group) !== BASE)
     .flatMap((group) =>
-    foldersIn(path.join(COMPONENTS, group)).map((name) => {
-      const at = path.join(COMPONENTS, group, name);
-      return { kind: 'component' as const, name, at, spec: path.join(at, `${name}${SPEC_END}`), entry: path.join(ENTRIES, 'components', group, `${name}.md`) };
-    }),
-  );
+      foldersIn(path.join(COMPONENTS, group)).map((name) => {
+        const at = path.join(COMPONENTS, group, name);
+        return {
+          kind: 'component' as const,
+          name,
+          at,
+          spec: path.join(at, `${name}${SPEC_END}`),
+          entry: path.join(ENTRIES, 'components', group, `${name}.md`),
+        };
+      }),
+    );
 
 /** Every element of the library: the token groups, the font families, the icons, the base stylesheet, then the components and layouts by group and name. */
 export const libraryElements = (): LibraryElement[] => [...tokenGroups(), ...fonts(), ...icons(), ...base(), ...components()];

@@ -12,7 +12,8 @@ async function run(words: readonly string[], build: NonNullable<Parameters<typeo
   const code = await runCommand(words, PLACES, { print: (line) => lines.push(line), build });
   return { code, text: lines.join('\n') };
 }
-const builds = (angular: boolean, out: string) => () => Promise.resolve({ name: 'acme-ui', out: path.resolve(PLACES.application, out), prefix: 'acme', angular });
+const builds = (angular: boolean, out: string) => () =>
+  Promise.resolve({ name: 'acme-ui', out: path.resolve(PLACES.application, out), prefix: 'acme', angular });
 const fails = () => Promise.reject(new BuilderError('The config is not valid:\nprefix: too long'));
 
 describe('the command', () => {

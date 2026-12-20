@@ -23,7 +23,7 @@ const MAX_VERSION_LENGTH = 50;
 const versionSchema = z
   .string()
   .max(MAX_VERSION_LENGTH)
-  .transform(text => text.split('.'))
+  .transform((text) => text.split('.'))
   .pipe(z.tuple([partSchema, partSchema, partSchema]))
   .readonly();
 
@@ -60,11 +60,7 @@ export function parseScope(text: string): Scope {
 
 /** The content of a package.json, from its text. Throws when it does not fit. */
 export function parseManifest(text: string): Manifest {
-  return parseWith(
-    manifestSchema,
-    JSON.parse(text),
-    'package.json is not valid',
-  );
+  return parseWith(manifestSchema, JSON.parse(text), 'package.json is not valid');
 }
 
 // Comments and fenced code blocks are dropped, so the template can explain the field, or
@@ -88,8 +84,7 @@ function scopeWithoutField(defaultScope?: string): Scope {
   const scope = scopeSchema.safeParse(defaultScope);
   if (!scope.success) {
     throw new Error(
-      'change_scope: missing. Add one line to the description: ' +
-        '"change_scope: revision", "change_scope: minor" or "change_scope: major".',
+      'change_scope: missing. Add one line to the description: "change_scope: revision", "change_scope: minor" or "change_scope: major".',
     );
   }
   return scope.data;
@@ -100,7 +95,7 @@ function scopeWithoutField(defaultScope?: string): Scope {
  * fill in the field, such as a dependency bot; it counts only when the field is missing.
  */
 export function readChangeScope(body: string, defaultScope?: string): Scope {
-  const values = visibleLines(body).flatMap(line => {
+  const values = visibleLines(body).flatMap((line) => {
     const value = FIELD.exec(line)?.[1];
     return value === undefined ? [] : [value.trim()];
   });
@@ -109,15 +104,11 @@ export function readChangeScope(body: string, defaultScope?: string): Scope {
     return scopeWithoutField(defaultScope);
   }
   if (more.length > 0) {
-    throw new Error(
-      `change_scope: given ${String(values.length)} times. Give it once.`,
-    );
+    throw new Error(`change_scope: given ${String(values.length)} times. Give it once.`);
   }
   const scope = scopeSchema.safeParse(value);
   if (!scope.success) {
-    throw new Error(
-      `change_scope: "${value}" is not valid. Use revision, minor or major.`,
-    );
+    throw new Error(`change_scope: "${value}" is not valid. Use revision, minor or major.`);
   }
   return scope.data;
 }
@@ -129,18 +120,17 @@ const ITEM = /^[-*](?:\s+|$)(.*)$/u;
 const NO_LOG =
   'Change log: missing. Add a section "## Change log" to the description, with one list ' +
   'item for each thing a user would notice, or one item that starts with "Internal:".';
-const NOT_AN_ITEM =
-  'Change log: every entry is a list item. Start each one with "- ".';
+const NOT_AN_ITEM = 'Change log: every entry is a list item. Start each one with "- ".';
 
 // The lines of the section "## Change log": from its heading to the next heading.
 function changeLogLines(body: string): readonly string[] | undefined {
   const lines = visibleLines(body);
-  const start = lines.findIndex(line => LOG_HEADING.test(line));
+  const start = lines.findIndex((line) => LOG_HEADING.test(line));
   if (start === -1) {
     return undefined;
   }
   const rest = lines.slice(start + 1);
-  const end = rest.findIndex(line => HEADING.test(line));
+  const end = rest.findIndex((line) => HEADING.test(line));
   return end === -1 ? rest : rest.slice(0, end);
 }
 
@@ -148,7 +138,7 @@ function changeLogLines(body: string): readonly string[] | undefined {
 // before it, so an entry may be written over several lines.
 function entriesOf(lines: readonly string[]): readonly string[] {
   let entries: readonly string[] = [];
-  for (const line of lines.map(each => each.trim()).filter(Boolean)) {
+  for (const line of lines.map((each) => each.trim()).filter(Boolean)) {
     const item = ITEM.exec(line)?.[1];
     const last = entries.at(-1);
     if (item !== undefined) {
@@ -159,7 +149,7 @@ function entriesOf(lines: readonly string[]): readonly string[] {
       entries = [...entries.slice(0, -1), `${last} ${line}`];
     }
   }
-  return entries.filter(entry => entry !== '');
+  return entries.filter((entry) => entry !== '');
 }
 
 /**
@@ -167,10 +157,7 @@ function entriesOf(lines: readonly string[]): readonly string[] {
  * package would notice, one list item each. `defaultEntry` is for authors that cannot write
  * the section, such as a dependency bot; it counts only when the section is missing.
  */
-export function readChangeLog(
-  body: string,
-  defaultEntry = '',
-): readonly string[] {
+export function readChangeLog(body: string, defaultEntry = ''): readonly string[] {
   const lines = changeLogLines(body);
   const fallback = defaultEntry.trim();
   if (lines === undefined && fallback !== '') {
@@ -196,11 +183,7 @@ const RELEASE = /^## (\S+) - (\d{4}-\d{2}-\d{2})\s*$/u;
 
 /** A release as a change log shows it: its heading, then its entries as a list. */
 export function releaseSection({ version, date, entries }: Release): string {
-  return [
-    `## ${version} - ${date}`,
-    '',
-    ...entries.map(each => `- ${each}`),
-  ].join('\n');
+  return [`## ${version} - ${date}`, '', ...entries.map((each) => `- ${each}`)].join('\n');
 }
 
 /**
@@ -210,9 +193,7 @@ export function releaseSection({ version, date, entries }: Release): string {
  */
 export function withRelease(text: string, release: Release): string {
   const lines = text.split('\n');
-  const starts = lines.flatMap((line, index) =>
-    RELEASE.test(line) ? [index] : [],
-  );
+  const starts = lines.flatMap((line, index) => (RELEASE.test(line) ? [index] : []));
   const [first = lines.length, second = lines.length] = starts;
   const same = RELEASE.exec(lines[first] ?? '')?.[1] === release.version;
   const parts = [
@@ -223,7 +204,7 @@ export function withRelease(text: string, release: Release): string {
       .join('\n')
       .trim(),
   ];
-  return `${parts.filter(part => part !== '').join('\n\n')}\n`;
+  return `${parts.filter((part) => part !== '').join('\n\n')}\n`;
 }
 
 function parseVersion(text: string): Version {
@@ -273,7 +254,7 @@ function compare(a: Version, b: Version): number {
  */
 export function highestVersion(versions: readonly string[]): string {
   const sorted = versions
-    .flatMap(version => {
+    .flatMap((version) => {
       const parsed = versionSchema.safeParse(version);
       return parsed.success ? [parsed.data] : [];
     })
@@ -303,14 +284,10 @@ export function publishTag(version: string, latest: string): PublishTag {
  * Releases are published in the order of their versions, so this one has to wait for it.
  * Undefined when there is no version below, or it is published.
  */
-export function unpublishedPredecessor(
-  version: string,
-  tagged: readonly string[],
-  published: readonly string[],
-): string | undefined {
+export function unpublishedPredecessor(version: string, tagged: readonly string[], published: readonly string[]): string | undefined {
   const current = versionSchema.parse(version);
   const below = highestVersion(
-    tagged.filter(tag => {
+    tagged.filter((tag) => {
       const parsed = versionSchema.safeParse(tag);
       return parsed.success && compare(parsed.data, current) < 0;
     }),

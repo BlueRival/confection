@@ -12,4 +12,5 @@ export interface Box {
 export const LABEL_GAP = 6;
 
 // Whether two boxes ({ x0, y0, x1, y1 }) are closer than `gap` to each other.
-export const boxesTouch = (a: Box, b: Box, gap: number = LABEL_GAP): boolean => a.x0 < b.x1 + gap && b.x0 < a.x1 + gap && a.y0 < b.y1 + gap && b.y0 < a.y1 + gap;
+export const boxesTouch = (a: Box, b: Box, gap: number = LABEL_GAP): boolean =>
+  a.x0 < b.x1 + gap && b.x0 < a.x1 + gap && a.y0 < b.y1 + gap && b.y0 < a.y1 + gap;

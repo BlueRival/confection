@@ -1,6 +1,7 @@
 // Dates, times and numbers in the language of the page, written by the Intl formats of the browser. A date is an ISO string, "2026-10-30",
 // read as a UTC day, so the reader's time zone never moves it. A language the browser has no formats for is written in English.
 import { textOf } from './language';
+import type { Printable } from '../printable';
 
 const ENGLISH = 'en';
 
@@ -14,7 +15,8 @@ const localesOf = (language: string): string[] => {
   }
 };
 
-export type DateStyle = 'numeric' | 'long' | 'full' | 'month' | 'short' | 'shortFull' | 'monthShort' | 'monthYearShort' | 'weekdayShort' | 'weekdayLong' | 'monthDay';
+export type DateStyle =
+  'numeric' | 'long' | 'full' | 'month' | 'short' | 'shortFull' | 'monthShort' | 'monthYearShort' | 'weekdayShort' | 'weekdayLong' | 'monthDay';
 
 // What each style writes, shown in English.
 const STYLES: Readonly<Record<DateStyle, Intl.DateTimeFormatOptions>> = {
@@ -65,10 +67,14 @@ export function numberFormat(language: string, options: Intl.NumberFormatOptions
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /** A date in a style, or the text itself when it is not an ISO date: "2026-10-30" is "October 30, 2026" in English. */
-export function dateText(language: string, date: unknown, style: DateStyle): string {
+export function dateText(language: string, date: Printable, style: DateStyle): string {
   const m = ISO_DATE.exec(String(date ?? ''));
-  if (!m) return String(date ?? '');
-  return dateFormat(language, style).format(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).replace(NARROW_SPACE, ' ');
+  if (!m) {
+    return String(date ?? '');
+  }
+  return dateFormat(language, style)
+    .format(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])))
+    .replace(NARROW_SPACE, ' ');
 }
 
 export type DatePart = 'year' | 'month' | 'day';
@@ -93,11 +99,15 @@ export function dateOrder(language: string): DateOrder {
 let digitValues: Map<string, string> | undefined;
 
 function allDigits(): Map<string, string> {
-  if (digitValues) return digitValues;
+  if (digitValues) {
+    return digitValues;
+  }
   const found = new Map<string, string>();
   for (const system of Intl.supportedValuesOf('numberingSystem')) {
     const written = [...new Intl.NumberFormat(`en-u-nu-${system}`, { useGrouping: false }).format(9876543210)];
-    if (written.length === 10) written.forEach((digit, i) => found.set(digit, String(9 - i)));
+    if (written.length === 10) {
+      written.forEach((digit, i) => found.set(digit, String(9 - i)));
+    }
   }
   digitValues = found;
   return found;
@@ -125,7 +135,9 @@ const CLOCK: Readonly<Record<'time' | 'hour', Intl.DateTimeFormatOptions>> = {
  * come from the language's table. */
 export function timeText(language: string, value: string | null | undefined, style: 'time' | 'hour' = 'time'): string {
   const m = /^(\d{2}):(\d{2})$/.exec(value ?? '');
-  if (!m) return '';
+  if (!m) {
+    return '';
+  }
   const hour = Number(m[1]);
   const key = `${language}|${style}`;
   let format = dateFormats.get(key);
@@ -134,8 +146,11 @@ export function timeText(language: string, value: string | null | undefined, sty
     dateFormats.set(key, format);
   }
   const half = textOf(language, hour < 12 ? 'am' : 'pm');
-  return format.formatToParts(Date.UTC(1970, 0, 1, hour, Number(m[2])))
-    .map((p) => (p.type === 'dayPeriod' ? half : p.value)).join('').replace(NARROW_SPACE, ' ');
+  return format
+    .formatToParts(Date.UTC(1970, 0, 1, hour, Number(m[2])))
+    .map((p) => (p.type === 'dayPeriod' ? half : p.value))
+    .join('')
+    .replace(NARROW_SPACE, ' ');
 }
 
 // The marks a language writes in a number: the decimal mark, and the mark between groups of thousands.
@@ -169,7 +184,9 @@ function numberPattern({ decimal, group }: NumberMarks): { whole: RegExp; group:
 export function readNumber(language: string, text: string): number {
   const plain = plainDigits(text).trim();
   const pattern = numberPattern(marksOf(language));
-  if (!pattern.whole.test(plain)) return Number.NaN;
+  if (!pattern.whole.test(plain)) {
+    return Number.NaN;
+  }
   return Number(plain.replace(pattern.group, '').replace(pattern.decimal, '.').replace('−', '-'));
 }
 

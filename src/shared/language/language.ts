@@ -16,7 +16,9 @@ import { english } from './english';
  * A text: words, or words for each plural rule of the language (zero, one, two, few, many, other), chosen by the value `count`. "other" is always
  * given. A part in braces, {name}, is a value put in.
  */
-export type Text = string | { readonly zero?: string; readonly one?: string; readonly two?: string; readonly few?: string; readonly many?: string; readonly other: string };
+export type Text =
+  | string
+  | { readonly zero?: string; readonly one?: string; readonly two?: string; readonly few?: string; readonly many?: string; readonly other: string };
 /** Texts by their keys. */
 export type Texts = Readonly<Record<string, Text>>;
 /** The values put into a text, by the names in its braces. */
@@ -44,7 +46,9 @@ const standard = (code: string): string | null => {
 // The codes a text is looked for in, from the most exact: zh-Hant-TW, zh-Hant, zh, en.
 const lookups = (code: string): string[] => {
   const tags: string[] = [];
-  for (let parts = code.split('-'); parts.length > 0; parts = parts.slice(0, -1)) tags.push(parts.join('-'));
+  for (let parts = code.split('-'); parts.length > 0; parts = parts.slice(0, -1)) {
+    tags.push(parts.join('-'));
+  }
   return tags.includes(ENGLISH) ? tags : [...tags, ENGLISH];
 };
 
@@ -52,7 +56,9 @@ const lookups = (code: string): string[] => {
 export function languageOf(element: Element): string {
   for (let at: Element | null = element; at !== null;) {
     const marked = at.closest('[lang]');
-    if (marked !== null) return standard(marked.getAttribute('lang') ?? '') ?? ENGLISH;
+    if (marked !== null) {
+      return standard(marked.getAttribute('lang') ?? '') ?? ENGLISH;
+    }
     const root = at.getRootNode();
     at = root instanceof ShadowRoot ? root.host : null;
   }
@@ -67,8 +73,11 @@ let watching = false;
 const drawAgain = (): void => {
   for (const ref of shown) {
     const element = ref.deref();
-    if (element === undefined) shown.delete(ref);
-    else forceUpdate(element);
+    if (element === undefined) {
+      shown.delete(ref);
+    } else {
+      forceUpdate(element);
+    }
   }
 };
 
@@ -77,9 +86,13 @@ const remember = (element: Element): void => {
     watching = true;
     page.redraws.add(drawAgain);
     // A server that draws the page has no observer, and its page does not change after it is drawn.
-    if (typeof MutationObserver !== 'undefined') new MutationObserver(drawAgain).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'], subtree: true });
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(drawAgain).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'], subtree: true });
+    }
   }
-  if (known.has(element)) return;
+  if (known.has(element)) {
+    return;
+  }
   known.add(element);
   shown.add(new WeakRef(element));
 };
@@ -87,11 +100,14 @@ const remember = (element: Element): void => {
 // The words of a text for the values: the plural form for the count, then each value in its place, a number written the way of the language.
 const words = (text: Text, code: string, values: TextValues): string => {
   const count = values.count;
-  const form = typeof text === 'string' ? text : (typeof count === 'number' ? text[new Intl.PluralRules(code).select(count)] : undefined) ?? text.other;
+  const form =
+    typeof text === 'string' ? text : ((typeof count === 'number' ? text[new Intl.PluralRules(code).select(count)] : undefined) ?? text.other);
   const numbers = new Intl.NumberFormat(code, { maximumFractionDigits: 10 });
   return form.replace(/\{(\w+)\}/g, (part, name: string) => {
     const value = values[name];
-    if (value === undefined) return part;
+    if (value === undefined) {
+      return part;
+    }
     return typeof value === 'number' ? numbers.format(value) : value;
   });
 };
@@ -102,10 +118,14 @@ const words = (text: Text, code: string, values: TextValues): string => {
  */
 export function textOf(where: Element | string, key: string, values: TextValues = {}): string {
   const code = typeof where === 'string' ? (standard(where) ?? ENGLISH) : languageOf(where);
-  if (typeof where !== 'string') remember(where);
+  if (typeof where !== 'string') {
+    remember(where);
+  }
   for (const tag of lookups(code)) {
     const text = page.languages.get(tag)?.[key];
-    if (text !== undefined) return words(text, code, values);
+    if (text !== undefined) {
+      return words(text, code, values);
+    }
   }
   const text: Text | undefined = (english as Texts)[key];
   return text === undefined ? key : words(text, code, values);
@@ -120,21 +140,25 @@ const PLACE = '\u0001';
  */
 export function textAround<T extends object>(where: Element | string, key: string, values: Record<string, string | number | T>): (string | T)[] {
   const nodes: T[] = [];
-  const words: Record<string, string | number> = {};
+  const inserted: Record<string, string | number> = {};
   for (const [name, value] of Object.entries(values)) {
     if (typeof value === 'object') {
-      words[name] = `${PLACE}${nodes.length}${PLACE}`;
+      inserted[name] = `${PLACE}${nodes.length}${PLACE}`;
       nodes.push(value);
-    } else words[name] = value;
+    } else {
+      inserted[name] = value;
+    }
   }
-  const parts = textOf(where, key, words).split(PLACE);
+  const parts = textOf(where, key, inserted).split(PLACE);
   return parts.map((part, index) => (index % 2 ? (nodes[Number(part)] as T) : part)).filter((part) => part !== '');
 }
 
 /** Puts texts into a language, over the texts of the same keys, and draws the components of every copy again. The texts are checked by defineLanguage. */
 export function addTexts(code: string, texts: Texts): void {
   page.languages.set(code, { ...page.languages.get(code), ...texts });
-  for (const redraw of page.redraws) redraw();
+  for (const redraw of page.redraws) {
+    redraw();
+  }
 }
 
 export { standard as standardCode };

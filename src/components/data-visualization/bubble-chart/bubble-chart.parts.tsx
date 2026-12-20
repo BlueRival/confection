@@ -20,12 +20,31 @@ function keyCircle(r: number, v: number, format: NumberFormat): VNode {
 }
 
 // The key of the sizes: a small and a large circle, each with its value.
-export function bubbleKey({ host, max, largest, label, format, fmt }: { host: Element; max: number; largest: number; label: string; format: NumberFormat; fmt: FormatOptions }): VNode {
+export function bubbleKey({
+  host,
+  max,
+  largest,
+  label,
+  format,
+  fmt,
+}: {
+  host: Element;
+  max: number;
+  largest: number;
+  label: string;
+  format: NumberFormat;
+  fmt: FormatOptions;
+}): VNode {
   return (
-    <span class="cf-bubble-chart__key" part="size-key" role="img"
-      aria-label={textOf(host, 'bubbleKeyHint', { label: label.toLowerCase(), max: formatValue(max, fmt) })}>
+    <span
+      class="cf-bubble-chart__key"
+      part="size-key"
+      role="img"
+      aria-label={textOf(host, 'bubbleKeyHint', { label: label.toLowerCase(), max: formatValue(max, fmt) })}
+    >
       <span class="cf-bubble-chart__key-title">{textOf(host, 'areaShows', { label: label.toLowerCase() })}</span>
-      {keyCircle(largest * 0.5, max / 4, format)}{keyCircle(largest, max, format)}
+      {keyCircle(largest * 0.5, max / 4, format)}
+      {keyCircle(largest, max, format)}
     </span>
   );
 }

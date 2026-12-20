@@ -43,20 +43,31 @@ export class MenuList {
   private placed = CLOSED;
   private resting: number | undefined;
 
-  constructor(private readonly owner: MenuOwner, private readonly actions: MenuActions) {}
+  constructor(
+    private readonly owner: MenuOwner,
+    private readonly actions: MenuActions,
+  ) {}
 
   /** Puts the focus on the first or the last item of the menu. */
   focus(end: 'first' | 'last'): void {
-    this.itemsOf(this.byRole(LIST)).at(end === 'first' ? 0 : -1)?.focus();
+    this.itemsOf(this.byRole(LIST))
+      .at(end === 'first' ? 0 : -1)
+      ?.focus();
   }
 
   /** After each render of the element: places a submenu that has just opened, and gives it the focus. */
   afterRender(open: boolean): void {
     const { index } = this.owner._submenu;
-    if (!open && index !== CLOSED) this.showSubmenu(CLOSED);
-    if (index !== this.placed) this.place();
+    if (!open && index !== CLOSED) {
+      this.showSubmenu(CLOSED);
+    }
+    if (index !== this.placed) {
+      this.place();
+    }
     this.placed = index;
-    if (this.focusNext !== null) this.byRole(`#${this.focusNext}`)?.focus();
+    if (this.focusNext !== null) {
+      this.byRole(`#${this.focusNext}`)?.focus();
+    }
     this.focusNext = null;
   }
 
@@ -65,16 +76,24 @@ export class MenuList {
     const { index, side, up } = this.owner._submenu;
     const [item, submenu] = [this.byRole(`#item-${index}`), this.byRole(`#submenu-${index}`)];
     // A submenu inside its menu takes the width of the menu, so its size no longer says whether it fits at the side. It stays inside until it closes.
-    if (!item || !submenu || side === 'inside') return;
+    if (!item || !submenu || side === 'inside') {
+      return;
+    }
     const place = placeSubmenu(item.getBoundingClientRect(), submenu);
-    if (place.side !== side || place.up !== up) this.owner._submenu = { index, ...place };
+    if (place.side !== side || place.up !== up) {
+      this.owner._submenu = { index, ...place };
+    }
   }
 
   readonly handleKeydown = (event: KeyboardEvent): void => {
     // Tab closes the menu and lets the focus move on.
-    if (event.key === 'Tab') this.actions.close(false);
+    if (event.key === 'Tab') {
+      this.actions.close(false);
+    }
     const action = this.actionOf(event);
-    if (!action) return;
+    if (!action) {
+      return;
+    }
     event.preventDefault();
     action();
   };
@@ -82,11 +101,17 @@ export class MenuList {
   render() {
     return menuItems(this.owner.items, (item, index) => {
       const enter = (event: PointerEvent): void => this.enterItem(event, index);
-      if (!opensSubmenu(item)) return this.renderEntry(item, `item-${index}`, enter);
+      if (!opensSubmenu(item)) {
+        return this.renderEntry(item, `item-${index}`, enter);
+      }
       const { _submenu: submenu } = this.owner;
       return submenuItem({
-        item, id: String(index), place: submenu.index === index ? submenu : null,
-        open: () => this.openSubmenu(index), enterItem: enter, enterSubmenu: () => clearTimeout(this.resting),
+        item,
+        id: String(index),
+        place: submenu.index === index ? submenu : null,
+        open: () => this.openSubmenu(index),
+        enterItem: enter,
+        enterSubmenu: () => clearTimeout(this.resting),
         renderEntry: (entry, id) => this.renderEntry(entry, id),
       });
     });
@@ -94,10 +119,23 @@ export class MenuList {
 
   private renderEntry(item: DropdownMenuEntry, id: string, enter?: (event: PointerEvent) => void) {
     const common = {
-      id, part: 'item', ...itemRole(item), class: itemClasses(item), tabindex: '-1', onPointerEnter: enter,
+      id,
+      part: 'item',
+      ...itemRole(item),
+      class: itemClasses(item),
+      tabindex: '-1',
+      onPointerEnter: enter,
       onClick: (event: MouseEvent) => this.choose(event, item),
     };
-    return isLink(item) ? <a {...common} href={item.href}>{itemContent(item)}</a> : <button {...common} type="button">{itemContent(item)}</button>;
+    return isLink(item) ? (
+      <a {...common} href={item.href}>
+        {itemContent(item)}
+      </a>
+    ) : (
+      <button {...common} type="button">
+        {itemContent(item)}
+      </button>
+    );
   }
 
   private choose(event: Event, item: DropdownMenuEntry): void {
@@ -108,7 +146,9 @@ export class MenuList {
     this.owner.items = itemsAfter(this.owner.items, item);
     this.actions.chosen(choiceOf(item));
     // A person may check several items, so a checkbox leaves the menu open.
-    if (item.type !== 'checkbox') this.actions.close(true);
+    if (item.type !== 'checkbox') {
+      this.actions.close(true);
+    }
   }
 
   private byRole(selector: string): HTMLElement | null {
@@ -128,14 +168,19 @@ export class MenuList {
 
   private showSubmenu(index: number): void {
     clearTimeout(this.resting);
-    if (index !== this.owner._submenu.index) this.owner._submenu = { ...NO_SUBMENU, index };
+    if (index !== this.owner._submenu.index) {
+      this.owner._submenu = { ...NO_SUBMENU, index };
+    }
   }
 
   // The focus goes to the first item of the submenu. A submenu that the pointer has opened can be seen already, and any other after the next render.
   private openSubmenu(index: number): void {
     const first = `item-${index}-0`;
-    if (index === this.owner._submenu.index) this.byRole(`#${first}`)?.focus();
-    else this.focusNext = first;
+    if (index === this.owner._submenu.index) {
+      this.byRole(`#${first}`)?.focus();
+    } else {
+      this.focusNext = first;
+    }
     this.showSubmenu(index);
   }
 
@@ -145,7 +190,9 @@ export class MenuList {
   }
 
   private enterItem(event: PointerEvent, index: number): void {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType !== 'mouse') {
+      return;
+    }
     clearTimeout(this.resting);
     this.resting = window.setTimeout(() => this.rest(index), REST_MS);
   }
@@ -153,8 +200,12 @@ export class MenuList {
   // The pointer rests on an item: its submenu opens, and the submenu of another item closes. The focus leaves a submenu that closes.
   private rest(index: number): void {
     const next = opensSubmenu(this.owner.items[index]) ? index : CLOSED;
-    if (next === this.owner._submenu.index) return;
-    if (this.focused().inSubmenu) this.closeSubmenu();
+    if (next === this.owner._submenu.index) {
+      return;
+    }
+    if (this.focused().inSubmenu) {
+      this.closeSubmenu();
+    }
     this.showSubmenu(next);
   }
 
@@ -173,9 +224,13 @@ export class MenuList {
     };
     // A link does not follow Space on its own. A button does.
     const { target } = event;
-    if (event.key === ' ' && target instanceof HTMLAnchorElement) return () => target.click();
+    if (event.key === ' ' && target instanceof HTMLAnchorElement) {
+      return () => target.click();
+    }
     // Typing a letter moves to the next item whose label starts with the letters typed in the last half second.
-    if (typesLetter(event)) return () => this.typing(at.items, at.index, event.key)?.focus();
+    if (typesLetter(event)) {
+      return () => this.typing(at.items, at.index, event.key)?.focus();
+    }
     return actions[event.key];
   }
 }

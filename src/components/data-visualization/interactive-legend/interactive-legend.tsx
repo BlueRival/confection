@@ -51,7 +51,9 @@ export class CfInteractiveLegend {
     applyDefaults<CfInteractiveLegend>(this, DEFAULTS);
   }
 
-  private get visibleCount(): number { return this.items.filter((i) => !this.hidden.includes(i.key)).length; }
+  private get visibleCount(): number {
+    return this.items.filter((i) => !this.hidden.includes(i.key)).length;
+  }
 
   private toggle(item: LegendItem): void {
     const isHidden = this.hidden.includes(item.key);
@@ -61,7 +63,11 @@ export class CfInteractiveLegend {
       return;
     }
     this.hidden = isHidden ? this.hidden.filter((k) => k !== item.key) : [...this.hidden, item.key];
-    this.note = textOf(this.host, isHidden ? 'seriesShown' : 'seriesHidden', { label: item.label, visible: this.visibleCount, total: this.items.length });
+    this.note = textOf(this.host, isHidden ? 'seriesShown' : 'seriesHidden', {
+      label: item.label,
+      visible: this.visibleCount,
+      total: this.items.length,
+    });
     this.emit(item.key, isHidden);
   }
 
@@ -82,13 +88,21 @@ export class CfInteractiveLegend {
     const shape = item.shape && item.shape !== 'square' ? ` cf-interactive-legend__swatch--${item.shape}` : '';
     const color = item.tone === 'neutral' ? 'neutral' : slot;
     return (
-      <div class="cf-interactive-legend__item"><button type="button" class="cf-interactive-legend__button" part="item"
-        aria-pressed={off ? 'false' : 'true'} aria-disabled={!off && atMinimum ? 'true' : undefined} onClick={() => this.toggle(item)}>
-        <span class={`cf-interactive-legend__swatch cf-interactive-legend__swatch--${color}${shape}`} part="swatch" aria-hidden="true"></span>
-        <span class="cf-interactive-legend__label">{item.label}</span>
-        {item.value ? <span class="cf-interactive-legend__value">{item.value}</span> : null}
-        {off ? <Icon name="eye-off" class="cf-interactive-legend__state" /> : null}
-      </button></div>
+      <div class="cf-interactive-legend__item">
+        <button
+          type="button"
+          class="cf-interactive-legend__button"
+          part="item"
+          aria-pressed={off ? 'false' : 'true'}
+          aria-disabled={!off && atMinimum ? 'true' : undefined}
+          onClick={() => this.toggle(item)}
+        >
+          <span class={`cf-interactive-legend__swatch cf-interactive-legend__swatch--${color}${shape}`} part="swatch" aria-hidden="true"></span>
+          <span class="cf-interactive-legend__label">{item.label}</span>
+          {item.value ? <span class="cf-interactive-legend__value">{item.value}</span> : null}
+          {off ? <Icon name="eye-off" class="cf-interactive-legend__state" /> : null}
+        </button>
+      </div>
     );
   }
 
@@ -97,9 +111,15 @@ export class CfInteractiveLegend {
     return [
       <div class="cf-interactive-legend" part="legend" role="group" aria-label={this.label ?? textOf(this.host, 'series')}>
         {this.items.map((item, i) => this.renderItem(item, i, atMinimum))}
-        {this.hidden.length ? <button type="button" class="cf-interactive-legend__reset" part="reset" onClick={this.showAll}>{textOf(this.host, 'showAll')}</button> : null}
+        {this.hidden.length ? (
+          <button type="button" class="cf-interactive-legend__reset" part="reset" onClick={this.showAll}>
+            {textOf(this.host, 'showAll')}
+          </button>
+        ) : null}
       </div>,
-      <p class="cf-visually-hidden-text" role="status" aria-live="polite">{this.note}</p>,
+      <p class="cf-visually-hidden-text" role="status" aria-live="polite">
+        {this.note}
+      </p>,
     ];
   }
 }

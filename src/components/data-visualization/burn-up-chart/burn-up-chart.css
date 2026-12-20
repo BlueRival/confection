@@ -8,7 +8,9 @@
     stroke-linecap: round;
   }
 
-  .cf-burn-up-chart__line--s2 { stroke: var(--cf-color-dataviz-categorical-2); }
+  .cf-burn-up-chart__line--s2 {
+    stroke: var(--cf-color-dataviz-categorical-2);
+  }
 
   /* The ideal line is a dashed line in a neutral color, so it differs from the data lines by its shape and not by hue. */
   .cf-burn-up-chart__line--ideal {
@@ -25,7 +27,9 @@
     fill: var(--cf-color-dataviz-categorical-1);
   }
 
-  .cf-burn-up-chart__dot--s2 { fill: var(--cf-color-dataviz-categorical-2); }
+  .cf-burn-up-chart__dot--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
 
   .cf-burn-up-chart__crosshair {
     stroke: var(--cf-color-border-strong);
@@ -39,9 +43,15 @@
     gap: var(--cf-space-100);
   }
 
-  .cf-burn-up-chart__key--s1 { background: var(--cf-color-dataviz-categorical-1); }
-  .cf-burn-up-chart__key--s2 { background: var(--cf-color-dataviz-categorical-2); }
-  .cf-burn-up-chart__key--ideal { background: var(--cf-color-border-strong); }
+  .cf-burn-up-chart__key--s1 {
+    background: var(--cf-color-dataviz-categorical-1);
+  }
+  .cf-burn-up-chart__key--s2 {
+    background: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-burn-up-chart__key--ideal {
+    background: var(--cf-color-border-strong);
+  }
 
   .cf-burn-up-chart__swatch--ideal {
     color: var(--cf-color-border-strong);

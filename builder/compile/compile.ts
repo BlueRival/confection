@@ -14,12 +14,25 @@ const PACKAGES = path.join(ROOT, 'node_modules');
 
 // The command, with the packages it needs left out: they are installed with it.
 const writeCommand = (output: string) =>
-  build({ entryPoints: [path.join(ROOT, 'builder', 'command', 'confection.ts')], bundle: true, packages: 'external', format: 'esm', platform: 'node', target: 'node26', outfile: path.join(output, 'confection.js'), logLevel: 'warning' });
+  build({
+    entryPoints: [path.join(ROOT, 'builder', 'command', 'confection.ts')],
+    bundle: true,
+    packages: 'external',
+    format: 'esm',
+    platform: 'node',
+    target: 'node26',
+    outfile: path.join(output, 'confection.js'),
+    logLevel: 'warning',
+  });
 
 /** Writes everything that is compiled once into `output`. */
 export async function compileAll(output: string): Promise<void> {
   fs.mkdirSync(output, { recursive: true });
-  await Promise.all([writeCommand(output), writeStencilConfig(path.join(ROOT, 'stencil.hydrate.config.ts'), PACKAGES, output), writeRuntimes(PACKAGES, path.join(output, RUNTIMES_FOLDER))]);
+  await Promise.all([
+    writeCommand(output),
+    writeStencilConfig(path.join(ROOT, 'stencil.hydrate.config.ts'), PACKAGES, output),
+    writeRuntimes(PACKAGES, path.join(output, RUNTIMES_FOLDER)),
+  ]);
   fs.writeFileSync(path.join(output, LICENSES_FILE), licensesText(PACKAGES));
 }
 

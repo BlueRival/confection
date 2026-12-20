@@ -1,11 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './split-button.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './split-button.samples.ts';
 
 describe('split-button', () => {
@@ -16,20 +18,29 @@ describe('split-button', () => {
 });
 
 const ITEMS = [
-  { label: 'Save as draft', value: 'draft' }, { label: 'Schedule', disabled: true }, { label: 'Open docs', value: 'docs', href: '#docs' },
+  { label: 'Save as draft', value: 'draft' },
+  { label: 'Schedule', disabled: true },
+  { label: 'Open docs', value: 'docs', href: '#docs' },
   { label: 'Discard', value: 'discard', warning: true, divider: true },
 ];
 
-interface SplitHost extends HTMLElement { open: boolean; items: unknown[] }
+interface SplitHost extends HTMLElement {
+  open: boolean;
+  items: SettingValue[];
+}
 
 // The split button with its main button, toggle and menu, and the text of the item that has the focus.
-async function split(settings: Record<string, unknown> = {}): Promise<{ host: SplitHost; main: HTMLElement; toggle: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
+async function split(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: SplitHost; main: HTMLElement; toggle: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
   const host = await mountElement<SplitHost>('cf-split-button', { items: ITEMS, ...settings }, 'Save');
   const focused = (): string | undefined => host.shadowRoot?.activeElement?.textContent?.trim();
   return { host, main: inside(host, '[part="main"]'), toggle: inside(host, '[part="toggle"]'), list: inside(host, '[role="menu"]'), focused };
 }
 
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('how a person uses a split button', () => {
   it('opens from the toggle with the arrow keys and puts the focus on the first or last item, and Escape closes it', async () => {
@@ -69,6 +80,15 @@ describe('how a person uses a split button', () => {
     expect(focused()).toBe('Open docs');
   });
 
+  it('leaves a key that it has no use for to the browser, and keeps the menu open with the focus where it was', async () => {
+    const { host, toggle, list, focused } = await split();
+    await press(toggle, 'ArrowDown');
+    const item = inside(list, '[role="menuitem"]');
+    const function2 = await press(item, 'F2');
+    const copy = await press(item, 'c', { ctrlKey: true });
+    expect([function2.defaultPrevented, copy.defaultPrevented, host.open, focused()]).toEqual([false, false, true, 'Save as draft']);
+  });
+
   it('closes with Escape from an item and puts the focus on the toggle, and closes with Tab and leaves the focus alone', async () => {
     const { host, toggle, list } = await split();
     const item = inside(list, '[role="menuitem"]');
@@ -101,7 +121,7 @@ describe('what a split button tells the page', () => {
     const { host, toggle, list } = await split();
     const [chosen, clicks] = [heard(host, 'cf-select'), heard(host, 'click')];
     await click(toggle);
-    await click(allInside(list, '[role="menuitem"]')[0]!);
+    await click(present(allInside(list, '[role="menuitem"]')[0]));
     expect([chosen, clicks, host.open, host.shadowRoot?.activeElement === toggle]).toEqual([[{ value: 'draft' }], [], false, true]);
     host.items = [{ label: 'Archive' }];
     await click(toggle);
@@ -113,7 +133,7 @@ describe('what a split button tells the page', () => {
     const { host, toggle, list } = await split();
     const chosen = heard(host, 'cf-select');
     await click(toggle);
-    const disabled = allInside(list, '[role="menuitem"]')[1]!;
+    const disabled = present(allInside(list, '[role="menuitem"]')[1]);
     expect(disabled.getAttribute('aria-disabled')).toBe('true');
     expect((await click(disabled)).defaultPrevented).toBe(true);
     expect([chosen, host.open]).toEqual([[], true]);
@@ -140,7 +160,11 @@ describe('what a split button tells the page', () => {
 describe('what a screen reader is told by a split button', () => {
   it('says whether the menu is open, which list it controls, and what names the toggle and the list', async () => {
     const { host, toggle, list } = await split({ menuLabel: 'More ways to save' });
-    expect([toggle.getAttribute('aria-haspopup'), toggle.getAttribute('aria-expanded'), toggle.getAttribute('aria-label')]).toEqual(['menu', 'false', 'More ways to save']);
+    expect([toggle.getAttribute('aria-haspopup'), toggle.getAttribute('aria-expanded'), toggle.getAttribute('aria-label')]).toEqual([
+      'menu',
+      'false',
+      'More ways to save',
+    ]);
     expect([toggle.getAttribute('aria-controls'), list.getAttribute('aria-labelledby'), toggle.id]).toEqual([list.id, 'toggle', 'toggle']);
     await click(toggle);
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
@@ -155,7 +179,12 @@ describe('what a screen reader is told by a split button', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
     Reflect.set(host, 'loading', true);
     await click(main);
-    expect([host.open, main.getAttribute('aria-busy'), main.getAttribute('aria-disabled'), toggle.hasAttribute('disabled')]).toEqual([false, 'true', 'true', true]);
+    expect([host.open, main.getAttribute('aria-busy'), main.getAttribute('aria-disabled'), toggle.hasAttribute('disabled')]).toEqual([
+      false,
+      'true',
+      'true',
+      true,
+    ]);
     expect(textsOf(host, '[part="main"]')).toEqual(['Loading']);
   });
 });
@@ -197,7 +226,9 @@ describe('where the menu of a split button opens', () => {
     try {
       const { host, toggle, list } = await split();
       const sides: number[] = [];
-      list.addEventListener('focusin', () => { sides.push(allInside(host, '.cf-split-button--above').length); });
+      list.addEventListener('focusin', () => {
+        sides.push(allInside(host, '.cf-split-button--above').length);
+      });
       await click(toggle);
       await rendered();
       expect(sides).toEqual([1]);

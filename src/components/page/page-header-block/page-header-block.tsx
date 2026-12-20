@@ -30,8 +30,12 @@ const DEFAULTS = { links: [] as HeaderLink[] };
 @Component({
   tag: 'cf-page-header-block',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../brand-identity/brand-band/brand-band.css',
-    '../../layout-primitives/container/container.css', 'page-header-block.css', 'page-header-block.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../brand-identity/brand-band/brand-band.css',
+    '../../layout-primitives/container/container.css',
+    'page-header-block.css',
+    'page-header-block.host.css',
   ],
   shadow: true,
 })
@@ -66,12 +70,20 @@ export class CfPageHeaderBlock {
       return (
         <ul part="links" class="cf-page-header-block__links">
           {this.links.map((link) => (
-            <li><a part="link" class="cf-page-header-block__link" href={link.href} aria-current={link.label === this.current ? 'page' : undefined}>{link.label}</a></li>
+            <li>
+              <a part="link" class="cf-page-header-block__link" href={link.href} aria-current={link.label === this.current ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
           ))}
         </ul>
       );
     }
-    return <div part="links" class="cf-page-header-block__links"><slot></slot></div>;
+    return (
+      <div part="links" class="cf-page-header-block__links">
+        <slot></slot>
+      </div>
+    );
   }
 
   render() {
@@ -82,10 +94,18 @@ export class CfPageHeaderBlock {
           <div class="cf-container">
             <div part="layout" class="cf-page-header-block__layout">
               <div part="identity" class="cf-page-header-block__identity">
-                <p part="site" class="cf-page-header-block__site">{this.site}</p>
-                <p part="account" class="cf-page-header-block__account">{this.account}</p>
+                <p part="site" class="cf-page-header-block__site">
+                  {this.site}
+                </p>
+                <p part="account" class="cf-page-header-block__account">
+                  {this.account}
+                </p>
               </div>
-              {this.links.length || this.slots.has() ? <nav part="nav" class="cf-page-header-block__nav" aria-label={textOf(this.host, 'site')}>{this.renderLinks()}</nav> : null}
+              {this.links.length || this.slots.has() ? (
+                <nav part="nav" class="cf-page-header-block__nav" aria-label={textOf(this.host, 'site')}>
+                  {this.renderLinks()}
+                </nav>
+              ) : null}
             </div>
           </div>
         </div>

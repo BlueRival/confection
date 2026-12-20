@@ -17,14 +17,30 @@
     pointer-events: none;
   }
 
-  .cf-scatter-plot__mark--s2 { fill: var(--cf-color-dataviz-categorical-2); }
-  .cf-scatter-plot__mark--s3 { fill: var(--cf-color-dataviz-categorical-3); }
-  .cf-scatter-plot__mark--s4 { fill: var(--cf-color-dataviz-categorical-4); }
-  .cf-scatter-plot__mark--s5 { fill: var(--cf-color-dataviz-categorical-5); }
-  .cf-scatter-plot__mark--s6 { fill: var(--cf-color-dataviz-categorical-6); }
-  .cf-scatter-plot__mark--s7 { fill: var(--cf-color-dataviz-categorical-7); }
-  .cf-scatter-plot__mark--s8 { fill: var(--cf-color-dataviz-categorical-8); }
-  .cf-scatter-plot__mark--other { fill: var(--cf-color-dataviz-status-neutral); }
+  .cf-scatter-plot__mark--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-scatter-plot__mark--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-scatter-plot__mark--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-scatter-plot__mark--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-scatter-plot__mark--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-scatter-plot__mark--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-scatter-plot__mark--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
+  .cf-scatter-plot__mark--other {
+    fill: var(--cf-color-dataviz-status-neutral);
+  }
 
   .cf-scatter-plot__active {
     fill: none;

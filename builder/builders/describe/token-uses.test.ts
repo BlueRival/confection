@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { tokenUsesOf } from './token-uses.ts';
 
-const TOKENS = new Map([['--zz-space-1', 'space.1'], ['--zz-space-10', 'space.10'], ['--zz-color-text', 'color.text']]);
+const TOKENS = new Map([
+  ['--zz-space-1', 'space.1'],
+  ['--zz-space-10', 'space.10'],
+  ['--zz-color-text', 'color.text'],
+]);
 const usesOf = (...sheets: readonly string[]) => tokenUsesOf(sheets, TOKENS);
 
 describe('tokenUsesOf', () => {
@@ -20,11 +24,15 @@ describe('tokenUsesOf', () => {
   });
 
   it('follows a custom property to the CSS properties that read it, through another custom property and another sheet', () => {
-    expect(usesOf('.a{--_ink:var(--zz-color-text);--_line:var(--_ink)}', '.b{border-color:var(--_line);color:var(--_ink)}')).toEqual([{ name: 'color.text', uses: 1, properties: ['border-color', 'color'] }]);
+    expect(usesOf('.a{--_ink:var(--zz-color-text);--_line:var(--_ink)}', '.b{border-color:var(--_line);color:var(--_ink)}')).toEqual([
+      { name: 'color.text', uses: 1, properties: ['border-color', 'color'] },
+    ]);
   });
 
   it('ends at custom properties that read each other', () => {
-    expect(usesOf('.a{--_a:var(--_b,var(--zz-color-text));--_b:var(--_a);color:var(--_b)}')).toEqual([{ name: 'color.text', uses: 1, properties: ['color'] }]);
+    expect(usesOf('.a{--_a:var(--_b,var(--zz-color-text));--_b:var(--_a);color:var(--_b)}')).toEqual([
+      { name: 'color.text', uses: 1, properties: ['color'] },
+    ]);
   });
 
   it('gives no CSS property for a token that only a custom property of no reader holds', () => {
@@ -36,7 +44,14 @@ describe('tokenUsesOf', () => {
   });
 
   it('reads the last declaration of a rule with no semicolon, a fallback, a calculation, and a rule inside a rule', () => {
-    expect(usesOf('.a{&:hover{gap:calc(2 * var( --zz-space-1 ))}@media (width > 1px){margin:var(--_x, var(--zz-space-10))}}').map(({ name, properties }) => [name, properties])).toEqual([['space.1', ['gap']], ['space.10', ['margin']]]);
+    expect(
+      usesOf('.a{&:hover{gap:calc(2 * var( --zz-space-1 ))}@media (width > 1px){margin:var(--_x, var(--zz-space-10))}}').map(
+        ({ name, properties }) => [name, properties],
+      ),
+    ).toEqual([
+      ['space.1', ['gap']],
+      ['space.10', ['margin']],
+    ]);
   });
 
   it('takes nothing from a comment, from a custom property that is no token, or from a sheet with no token', () => {

@@ -55,11 +55,23 @@ export class CfListPage {
   }
 
   private renderResults(hasFilters: boolean, hasEmpty: boolean): VNode | null {
-    if (!(hasEmpty || this.slots.has())) return null;
+    if (!(hasEmpty || this.slots.has())) {
+      return null;
+    }
     return (
       <div part="results" class="cf-list-page__results">
-        {hasFilters || this.countText ? <p part="summary" class="cf-list-page__summary" role="status">{this.countText}</p> : null}
-        {hasEmpty ? <div part="empty"><slot name="empty"></slot></div> : <slot></slot>}
+        {hasFilters || this.countText ? (
+          <p part="summary" class="cf-list-page__summary" role="status">
+            {this.countText}
+          </p>
+        ) : null}
+        {hasEmpty ? (
+          <div part="empty">
+            <slot name="empty"></slot>
+          </div>
+        ) : (
+          <slot></slot>
+        )}
       </div>
     );
   }
@@ -69,10 +81,23 @@ export class CfListPage {
     const hasFilters = this.slots.has('filters');
     return (
       <div part="base" class="cf-list-page">
-        <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={hasTotal ? `${this.heading} (${this.total})` : this.heading} heading-level={this.headingLevel}>
-          {this.slots.has('actions') ? <div slot="actions" part="actions" class="cf-list-page__actions"><slot name="actions"></slot></div> : null}
+        <cf-page-header
+          part="header"
+          eyebrow={this.eyebrow || undefined}
+          heading={hasTotal ? `${this.heading} (${this.total})` : this.heading}
+          heading-level={this.headingLevel}
+        >
+          {this.slots.has('actions') ? (
+            <div slot="actions" part="actions" class="cf-list-page__actions">
+              <slot name="actions"></slot>
+            </div>
+          ) : null}
         </cf-page-header>
-        {hasFilters ? <div part="filters" class="cf-list-page__filters" role="search" aria-label={this.filtersLabel ?? textOf(this.host, 'filters')}><slot name="filters"></slot></div> : null}
+        {hasFilters ? (
+          <div part="filters" class="cf-list-page__filters" role="search" aria-label={this.filtersLabel ?? textOf(this.host, 'filters')}>
+            <slot name="filters"></slot>
+          </div>
+        ) : null}
         {this.renderResults(hasFilters, this.slots.has('empty'))}
       </div>
     );

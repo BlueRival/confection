@@ -10,6 +10,7 @@ const fonts = stockFonts().filter(({ name }) => name in KINDS);
 
 describe('fonts measured in the browser', () => {
   let measured: readonly MeasuredFont[] = [];
+  const contrastOf = (family: string): number => measured.find((font) => font.family === family)?.measurement.contrast ?? 0;
   beforeAll(async () => {
     const measurements = await measureFonts(fonts);
     measured = fonts.flatMap(({ name: family }, index) => measurements.slice(index, index + 1).map((measurement) => ({ family, measurement })));
@@ -28,7 +29,6 @@ describe('fonts measured in the browser', () => {
   });
 
   it('have strokes of one thickness in a slab serif and of two in a book serif', () => {
-    const contrastOf = (family: string): number => measured.find((font) => font.family === family)?.measurement.contrast ?? 0;
     expect(contrastOf('Source Serif 4') / contrastOf('Aleo')).toBeGreaterThan(1.5);
   });
 });

@@ -63,10 +63,18 @@
     block-size: 20px;
   }
 
-  .cf-timeline__marker--info { color: var(--cf-color-status-info-icon); }
-  .cf-timeline__marker--success { color: var(--cf-color-status-success-icon); }
-  .cf-timeline__marker--warning { color: var(--cf-color-status-warning-icon); }
-  .cf-timeline__marker--error { color: var(--cf-color-status-error-icon); }
+  .cf-timeline__marker--info {
+    color: var(--cf-color-status-info-icon);
+  }
+  .cf-timeline__marker--success {
+    color: var(--cf-color-status-success-icon);
+  }
+  .cf-timeline__marker--warning {
+    color: var(--cf-color-status-warning-icon);
+  }
+  .cf-timeline__marker--error {
+    color: var(--cf-color-status-error-icon);
+  }
 
   .cf-timeline__time {
     grid-column: 2;

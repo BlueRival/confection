@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './file-upload.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
@@ -7,9 +8,14 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './file-upload.samples.ts';
 
-interface UploadHost extends HTMLElement { files: File[]; addFiles(files: File[]): Promise<void> }
+interface UploadHost extends HTMLElement {
+  formResetCallback(): void;
+  files: File[];
+  addFiles(files: File[]): Promise<void>;
+}
 
 // Adds files as the method does, and waits for the render.
 async function add(host: UploadHost, files: File[]): Promise<void> {
@@ -23,7 +29,8 @@ const report = file('report.pdf', 'application/pdf');
 const photo = file('photo.png', 'image/png');
 const notes = file('notes.txt', 'text/plain');
 
-const upload = (settings: Record<string, unknown> = {}): Promise<UploadHost> => mountElement<UploadHost>('cf-file-upload', { label: 'Files', name: 'docs', ...settings });
+const upload = (settings: Record<string, SettingValue> = {}): Promise<UploadHost> =>
+  mountElement<UploadHost>('cf-file-upload', { label: 'Files', name: 'docs', ...settings });
 const said = (host: HTMLElement): string => textsOf(host, '[role="status"]')[0] ?? '';
 const names = (host: UploadHost): string[] => host.files.map((one) => one.name);
 
@@ -64,7 +71,7 @@ describe('file-upload', () => {
     expect(names(host)).toEqual(['report.pdf', 'photo.png']);
     expect(textsOf(host, '.cf-file-upload__file-name')).toEqual(['report.pdf', 'photo.png']);
     expect(said(host)).toBe('photo.png added.');
-    await click(allInside(host, '[part="remove"]')[0]!);
+    await click(present(allInside(host, '[part="remove"]')[0]));
     expect(names(host)).toEqual(['photo.png']);
     expect(said(host)).toBe('report.pdf removed');
     expect(changes).toHaveLength(3);
@@ -83,8 +90,8 @@ describe('file-upload', () => {
     expect(said(host)).toContain('notes.txt added with an error.');
     expect(internalsOf(host).validationMessage).toBe('Remove the files that have errors');
     expect(allInside(host, '[part="file"]')).toHaveLength(3);
-    await click(allInside(host, '[part="remove"]')[0]!);
-    await click(allInside(host, '[part="remove"]')[0]!);
+    await click(present(allInside(host, '[part="remove"]')[0]));
+    await click(present(allInside(host, '[part="remove"]')[0]));
     expect(internalsOf(host).validationMessage).toBe('');
   });
 
@@ -148,7 +155,13 @@ describe('file-upload', () => {
     const input = inside<HTMLInputElement>(host, '#control');
     let path = 'C:\\fakepath\\report.pdf';
     Object.defineProperty(input, 'files', { configurable: true, value: [report] });
-    Object.defineProperty(input, 'value', { configurable: true, get: () => path, set: (next: string) => { path = next; } });
+    Object.defineProperty(input, 'value', {
+      configurable: true,
+      get: () => path,
+      set: (next: string) => {
+        path = next;
+      },
+    });
     await send(input, new Event('change', { bubbles: true }));
     expect(names(host)).toEqual(['report.pdf']);
     expect(path).toBe('');
@@ -157,7 +170,7 @@ describe('file-upload', () => {
   it('empties the list, the message, and the form value when the form is reset', async () => {
     const host = await upload({ multiple: true });
     await add(host, [report, photo]);
-    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    host.formResetCallback();
     await rendered();
     await rendered();
     expect([names(host), said(host), allInside(host, '[part="file"]').length]).toEqual([[], '', 0]);
@@ -180,7 +193,15 @@ checkContract(import.meta.dirname, samples, {
   parts: ['file', 'list', 'remove'],
   settings: ['name', 'required', 'value'],
   classes: [
-    'cf-file-upload__file', 'cf-file-upload__file--error', 'cf-file-upload__file-error', 'cf-file-upload__file-icon', 'cf-file-upload__file-name',
-    'cf-file-upload__file-size', 'cf-file-upload__file-text', 'cf-file-upload__list', 'cf-file-upload__remove', 'cf-file-upload__zone--dragging',
+    'cf-file-upload__file',
+    'cf-file-upload__file--error',
+    'cf-file-upload__file-error',
+    'cf-file-upload__file-icon',
+    'cf-file-upload__file-name',
+    'cf-file-upload__file-size',
+    'cf-file-upload__file-text',
+    'cf-file-upload__list',
+    'cf-file-upload__remove',
+    'cf-file-upload__zone--dragging',
   ],
 });

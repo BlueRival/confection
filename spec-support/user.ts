@@ -1,5 +1,6 @@
 // What a person does to an element on the page, and what the page hears from it. Every act waits until the renders it causes are done.
 import { rendered } from './mount.ts';
+import type { SettingValue } from './sample.ts';
 
 /** The root an element renders in: its shadow root, or the element itself when it has none. */
 export const rootOf = (host: Element): Element | ShadowRoot => host.shadowRoot ?? host;
@@ -7,7 +8,9 @@ export const rootOf = (host: Element): Element | ShadowRoot => host.shadowRoot ?
 /** The first element that the selector finds in what the host renders. There must be one. */
 export function inside<Found extends HTMLElement = HTMLElement>(host: Element, selector: string): Found {
   const found = rootOf(host).querySelector<Found>(selector);
-  if (found === null) throw new Error(`<${host.localName}> renders no ${selector}`);
+  if (found === null) {
+    throw new Error(`<${host.localName}> renders no ${selector}`);
+  }
   return found;
 }
 
@@ -15,7 +18,8 @@ export function inside<Found extends HTMLElement = HTMLElement>(host: Element, s
 export const allInside = (host: Element, selector: string): HTMLElement[] => [...rootOf(host).querySelectorAll<HTMLElement>(selector)];
 
 /** The text of every element that the selector finds, with each run of white space as one space. */
-export const textsOf = (host: Element, selector: string): string[] => allInside(host, selector).map((one) => (one.textContent ?? '').replace(/\s+/g, ' ').trim());
+export const textsOf = (host: Element, selector: string): string[] =>
+  allInside(host, selector).map((one) => (one.textContent ?? '').replace(/\s+/g, ' ').trim());
 
 /** Sends an event to an element, as a browser does for what a person does, and waits for the render. Gives the event. */
 export async function send<Sent extends Event>(target: EventTarget, event: Sent): Promise<Sent> {
@@ -30,15 +34,19 @@ const PERSON = { bubbles: true, cancelable: true, composed: true };
 /** Presses keys one after the other on an element. Gives the event of the last one. */
 export async function press(target: EventTarget, keys: string | readonly string[], more: KeyboardEventInit = {}): Promise<KeyboardEvent> {
   let last = new KeyboardEvent('keydown');
-  for (const key of [keys].flat()) last = await send(target, new KeyboardEvent('keydown', { ...PERSON, key, ...more }));
+  for (const key of [keys].flat()) {
+    last = await send(target, new KeyboardEvent('keydown', { ...PERSON, key, ...more }));
+  }
   return last;
 }
 
 /** Clicks an element. */
-export const click = (target: EventTarget, more: MouseEventInit = {}): Promise<MouseEvent> => send(target, new MouseEvent('click', { ...PERSON, ...more }));
+export const click = (target: EventTarget, more: MouseEventInit = {}): Promise<MouseEvent> =>
+  send(target, new MouseEvent('click', { ...PERSON, ...more }));
 
 /** Sends a pointer or mouse event of the given name to an element. */
-export const point = (target: EventTarget, name: string, more: PointerEventInit = {}): Promise<PointerEvent> => send(target, new PointerEvent(name, { ...PERSON, ...more }));
+export const point = (target: EventTarget, name: string, more: PointerEventInit = {}): Promise<PointerEvent> =>
+  send(target, new PointerEvent(name, { ...PERSON, ...more }));
 
 /** Puts the text in a field, as typing it does. */
 export function enter(field: HTMLElement, text: string): Promise<Event> {
@@ -47,11 +55,12 @@ export function enter(field: HTMLElement, text: string): Promise<Event> {
 }
 
 /** Moves the focus away from an element, to another one or to nothing. */
-export const leave = (from: EventTarget, to: EventTarget | null = null): Promise<FocusEvent> => send(from, new FocusEvent('focusout', { ...PERSON, relatedTarget: to }));
+export const leave = (from: EventTarget, to: EventTarget | null = null): Promise<FocusEvent> =>
+  send(from, new FocusEvent('focusout', { ...PERSON, relatedTarget: to }));
 
 /** Records the detail of every event of the name that reaches the element from now on. */
-export function heard(host: EventTarget, name: string): unknown[] {
-  const details: unknown[] = [];
+export function heard(host: EventTarget, name: string): SettingValue[] {
+  const details: SettingValue[] = [];
   host.addEventListener(name, (event) => details.push(event instanceof CustomEvent ? event.detail : null));
   return details;
 }

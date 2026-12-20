@@ -28,7 +28,13 @@ const isRightToLeft = (element: Element): boolean => getComputedStyle(element).d
  */
 @Component({
   tag: 'cf-carousel',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'carousel.css', 'carousel.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    'carousel.css',
+    'carousel.host.css',
+  ],
   shadow: true,
 })
 export class CfCarousel {
@@ -48,7 +54,10 @@ export class CfCarousel {
   /** What a screen reader says after a press of a button. */
   @State() said = '';
   /** When other items show. `detail.first` and `detail.last` are positions counted from 1. */
-  @Event({ eventName: 'cf-items-change', bubbles: true, composed: true, cancelable: false }) cfItemsChange!: EventEmitter<{ first: number; last: number }>;
+  @Event({ eventName: 'cf-items-change', bubbles: true, composed: true, cancelable: false }) cfItemsChange!: EventEmitter<{
+    first: number;
+    last: number;
+  }>;
 
   private row: HTMLElement | undefined;
   // Where the last press of a button scrolls to, until the row is there. A second press counts on from there, not from the middle of the movement.
@@ -68,16 +77,20 @@ export class CfCarousel {
   // Watching again reports the size again, so a new item and a new item width are counted too.
   componentDidRender(): void {
     this.sizes.disconnect();
-    if (this.row) this.sizes.observe(this.row);
+    if (this.row) {
+      this.sizes.observe(this.row);
+    }
   }
 
   private items(): readonly HTMLElement[] {
-    return [...this.row?.querySelectorAll<HTMLElement>('.cf-carousel__item') ?? []];
+    return [...(this.row?.querySelectorAll<HTMLElement>('.cf-carousel__item') ?? [])];
   }
 
   private measures(): Measures | null {
     const [one, two] = this.items();
-    if (!this.row?.offsetWidth || !one) return null;
+    if (!this.row?.offsetWidth || !one) {
+      return null;
+    }
     const item = one.getBoundingClientRect().width;
     const step = two ? Math.abs(two.getBoundingClientRect().left - one.getBoundingClientRect().left) : item;
     const ring = parseFloat(getComputedStyle(this.row).paddingInlineStart) || 0;
@@ -93,13 +106,19 @@ export class CfCarousel {
     const measures = this.measures();
     const next = measures && rangeAt(this.scrolled(), measures);
     const before = this.range;
-    if (next?.first === before?.first && next?.last === before?.last) return;
+    if (next?.first === before?.first && next?.last === before?.last) {
+      return;
+    }
     this.range = next;
-    if (next && before) this.cfItemsChange.emit({ ...next });
+    if (next && before) {
+      this.cfItemsChange.emit({ ...next });
+    }
   }
 
   private readonly handleScroll = (): void => {
-    if (this.aim !== null && Math.abs(this.scrolled() - this.aim) < 1) this.aim = null;
+    if (this.aim !== null && Math.abs(this.scrolled() - this.aim) < 1) {
+      this.aim = null;
+    }
     this.measure();
   };
 
@@ -109,10 +128,14 @@ export class CfCarousel {
 
   private move(direction: 'next' | 'previous'): void {
     const measures = this.measures();
-    if (!this.row || !measures) return;
+    if (!this.row || !measures) {
+      return;
+    }
     const from = this.aim ?? this.scrolled();
     const to = moveFrom(from, direction, measures);
-    if (Math.abs(to - from) < 1) return;
+    if (Math.abs(to - from) < 1) {
+      return;
+    }
     this.aim = to;
     this.said = this.describe(rangeAt(to, measures), measures.count);
     this.row.scrollTo({ left: isRightToLeft(this.row) ? -to : to });
@@ -126,8 +149,14 @@ export class CfCarousel {
   private renderButton(direction: 'next' | 'previous', atEnd: boolean) {
     const next = direction === 'next';
     return (
-      <button part={`${direction}-button`} class="cf-button cf-button--secondary cf-button--icon-only" type="button" aria-label={textOf(this.host, next ? 'next' : 'previous')}
-        aria-disabled={atEnd ? 'true' : undefined} onClick={() => this.move(direction)}>
+      <button
+        part={`${direction}-button`}
+        class="cf-button cf-button--secondary cf-button--icon-only"
+        type="button"
+        aria-label={textOf(this.host, next ? 'next' : 'previous')}
+        aria-disabled={atEnd ? 'true' : undefined}
+        onClick={() => this.move(direction)}
+      >
         <Icon name={next ? 'chevron-right' : 'chevron-left'} class="cf-button__icon" />
       </button>
     );
@@ -136,7 +165,9 @@ export class CfCarousel {
   private renderControls(range: Range, count: number) {
     return (
       <div class="cf-carousel__controls">
-        <p part="position" class="cf-carousel__position">{this.describe(range, count)}</p>
+        <p part="position" class="cf-carousel__position">
+          {this.describe(range, count)}
+        </p>
         {this.renderButton('previous', range.first === 1)}
         {this.renderButton('next', range.last === count)}
       </div>
@@ -149,17 +180,41 @@ export class CfCarousel {
     nameSlots(children, (index) => `item-${index}`);
     const scrolls = this.range !== null && (this.range.first > 1 || this.range.last < children.length);
     return (
-      <div part="base" role="group" aria-roledescription={textOf(this.host, 'carousel')} aria-label={this.heading || this.label || undefined}
-        class={{ 'cf-carousel': true, [`cf-carousel--${this.itemWidth}`]: this.itemWidth !== 'md' }}>
+      <div
+        part="base"
+        role="group"
+        aria-roledescription={textOf(this.host, 'carousel')}
+        aria-label={this.heading || this.label || undefined}
+        class={{ 'cf-carousel': true, [`cf-carousel--${this.itemWidth}`]: this.itemWidth !== 'md' }}
+      >
         {this.heading || scrolls ? (
           <div class="cf-carousel__bar">
-            {this.heading ? <Heading part="heading" class="cf-carousel__heading">{this.heading}</Heading> : null}
+            {this.heading ? (
+              <Heading part="heading" class="cf-carousel__heading">
+                {this.heading}
+              </Heading>
+            ) : null}
             {scrolls && this.range ? this.renderControls(this.range, children.length) : null}
           </div>
         ) : null}
-        <p class="cf-visually-hidden-text" role="status">{this.said}</p>
-        <ul part="row" role="list" class="cf-carousel__row" ref={(row) => { this.row = row; }} onScroll={this.handleScroll} onScrollEnd={this.handleScrollEnd}>
-          {children.map((_, index) => <li part="item" class="cf-carousel__item"><slot name={`item-${index}`}></slot></li>)}
+        <p class="cf-visually-hidden-text" role="status">
+          {this.said}
+        </p>
+        <ul
+          part="row"
+          role="list"
+          class="cf-carousel__row"
+          ref={(row) => {
+            this.row = row;
+          }}
+          onScroll={this.handleScroll}
+          onScrollEnd={this.handleScrollEnd}
+        >
+          {children.map((_, index) => (
+            <li part="item" class="cf-carousel__item">
+              <slot name={`item-${index}`}></slot>
+            </li>
+          ))}
         </ul>
       </div>
     );

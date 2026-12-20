@@ -26,9 +26,13 @@ const DEFAULTS = { words: [] as string[] };
 @Component({
   tag: 'cf-rating-input',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../../actions/button/button.css',
-    'rating-input.css', 'rating-input.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../actions/button/button.css',
+    'rating-input.css',
+    'rating-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -80,9 +84,19 @@ export class CfRatingInput extends CfFormControl {
   private renderStar(star: number, rating: number) {
     return (
       <span part="star" class={{ 'cf-rating-input__star': true, 'cf-rating-input__star--on': star <= rating }}>
-        <input part="input" class="cf-rating-input__input" type="radio" name="rating" value={String(star)} checked={star === rating}
-          aria-label={this.textOf(star)} disabled={this.disabled} required={this.required}
-          onInput={this.handleInput} onChange={this.handleChange} />
+        <input
+          part="input"
+          class="cf-rating-input__input"
+          type="radio"
+          name="rating"
+          value={String(star)}
+          checked={star === rating}
+          aria-label={this.textOf(star)}
+          disabled={this.disabled}
+          required={this.required}
+          onInput={this.handleInput}
+          onChange={this.handleChange}
+        />
         <Icon name="star" class="cf-rating-input__icon" />
       </span>
     );
@@ -92,7 +106,9 @@ export class CfRatingInput extends CfFormControl {
     return (
       <span part="star" class="cf-rating-input__star">
         <Icon name="star" class="cf-rating-input__icon" />
-        <span class="cf-rating-input__fill" style={{ inlineSize: `${fillOf(star, rating)}%` }}><Icon name="star" class="cf-rating-input__icon" /></span>
+        <span class="cf-rating-input__fill" style={{ inlineSize: `${fillOf(star, rating)}%` }}>
+          <Icon name="star" class="cf-rating-input__icon" />
+        </span>
       </span>
     );
   }
@@ -102,8 +118,12 @@ export class CfRatingInput extends CfFormControl {
       <div part="group" class="cf-rating-input cf-rating-input--readonly">
         {this.label ? <p class={`cf-form-field__label${this.hideLabel ? ' cf-visually-hidden-text' : ''}`}>{this.label}</p> : null}
         <div class="cf-rating-input__row">
-          <span part="stars" class="cf-rating-input__stars" aria-hidden="true">{this.stars.map((star) => this.renderShownStar(star, rating ?? 0))}</span>
-          <span part="text" class="cf-rating-input__text">{rating === null ? textIn(this.host, 'notRated') : this.textOf(rating)}</span>
+          <span part="stars" class="cf-rating-input__stars" aria-hidden="true">
+            {this.stars.map((star) => this.renderShownStar(star, rating ?? 0))}
+          </span>
+          <span part="text" class="cf-rating-input__text">
+            {rating === null ? textIn(this.host, 'notRated') : this.textOf(rating)}
+          </span>
         </div>
       </div>
     );
@@ -111,19 +131,33 @@ export class CfRatingInput extends CfFormControl {
 
   render() {
     const rating = ratingOf(this.value, this.stars.length);
-    if (this.readonly) return this.renderShown(rating);
+    if (this.readonly) {
+      return this.renderShown(rating);
+    }
     return (
-      <fieldset part="group" class={{ 'cf-rating-input': true, 'cf-rating-input--error': Boolean(this.error) }}
-        disabled={this.disabled} aria-describedby={this.describedBy}>
+      <fieldset
+        part="group"
+        class={{ 'cf-rating-input': true, 'cf-rating-input--error': Boolean(this.error) }}
+        disabled={this.disabled}
+        aria-describedby={this.describedBy}
+      >
         {this.renderLabel('legend')}
         <div class="cf-rating-input__body">
           {this.renderHint()}
           {this.renderError()}
           <div class="cf-rating-input__row">
-            <span part="stars" class="cf-rating-input__stars">{this.stars.map((star) => this.renderStar(star, rating ?? 0))}</span>
-            {rating ? <span part="text" class="cf-rating-input__text" aria-hidden="true">{this.textOf(rating)}</span> : null}
+            <span part="stars" class="cf-rating-input__stars">
+              {this.stars.map((star) => this.renderStar(star, rating ?? 0))}
+            </span>
+            {rating ? (
+              <span part="text" class="cf-rating-input__text" aria-hidden="true">
+                {this.textOf(rating)}
+              </span>
+            ) : null}
             {rating && !this.required && !this.disabled ? (
-              <button part="clear" class="cf-button cf-button--tertiary cf-button--sm" type="button" onClick={this.clear}>{textIn(this.host, 'clearRating')}</button>
+              <button part="clear" class="cf-button cf-button--tertiary cf-button--sm" type="button" onClick={this.clear}>
+                {textIn(this.host, 'clearRating')}
+              </button>
             ) : null}
           </div>
         </div>

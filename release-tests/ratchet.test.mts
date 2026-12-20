@@ -39,9 +39,6 @@ describe('ratchetReport', () => {
       file: '.github/release-time.json',
     });
 
-    assert.equal(
-      report.text,
-      'The release, from the merge to npm, took 25.0 minutes, over the limit of 20 minutes in .github/release-time.json.',
-    );
+    assert.equal(report.text, 'The release, from the merge to npm, took 25.0 minutes, over the limit of 20 minutes in .github/release-time.json.');
   });
 });

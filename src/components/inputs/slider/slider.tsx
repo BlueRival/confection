@@ -24,8 +24,13 @@ import { numberFormat, readNumber } from '../../../shared/language/formats';
 @Component({
   tag: 'cf-slider',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'slider.css', 'slider.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../text-input/text-input.css',
+    'slider.css',
+    'slider.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -101,7 +106,9 @@ export class CfSlider extends CfFormControl {
   private readonly handleNumberChange = (event: Event): void => {
     const input = event.target as HTMLInputElement;
     const n = readNumber(languageOf(this.host), input.value);
-    if (!Number.isNaN(n)) this.value = String(n);
+    if (!Number.isNaN(n)) {
+      this.value = String(n);
+    }
     this.draft = null;
     this.internals.setFormValue(this.formValue);
     input.value = this.typed(this.number);
@@ -109,33 +116,65 @@ export class CfSlider extends CfFormControl {
   };
 
   private renderNumber() {
-    if (!this.showInput) return null;
+    if (!this.showInput) {
+      return null;
+    }
     const input = (
-      <input part="number" class={{ 'cf-text-input': true, 'cf-slider__number': !this.unit, 'cf-text-input--has-suffix': Boolean(this.unit) }}
-        type="text" inputMode="decimal" autocomplete="off" aria-label={textOf(this.host, 'exactValue', { field: this.label })}
-        value={this.draft ?? this.typed(this.number)} ref={liveValue(this.draft ?? this.typed(this.number))} disabled={this.disabled}
+      <input
+        part="number"
+        class={{ 'cf-text-input': true, 'cf-slider__number': !this.unit, 'cf-text-input--has-suffix': Boolean(this.unit) }}
+        type="text"
+        inputMode="decimal"
+        autocomplete="off"
+        aria-label={textOf(this.host, 'exactValue', { field: this.label })}
+        value={this.draft ?? this.typed(this.number)}
+        ref={liveValue(this.draft ?? this.typed(this.number))}
+        disabled={this.disabled}
         aria-invalid={this.shownError ? 'true' : undefined}
-        onInput={this.handleNumberInput} onChange={this.handleNumberChange} />
+        onInput={this.handleNumberInput}
+        onChange={this.handleNumberChange}
+      />
     );
     return this.unit ? (
       <div class="cf-text-input__wrapper cf-slider__number-wrapper">
         {input}
-        <span class="cf-text-input__suffix" aria-hidden="true">{this.unit}</span>
+        <span class="cf-text-input__suffix" aria-hidden="true">
+          {this.unit}
+        </span>
       </div>
-    ) : input;
+    ) : (
+      input
+    );
   }
 
   private renderTrack(n: number) {
     return (
       <div part="track" class="cf-slider__track">
         <span class={{ 'cf-slider__rail': true, 'cf-slider__rail--disabled': this.disabled }} aria-hidden="true"></span>
-        <progress class={{ 'cf-slider__fill': true, 'cf-slider__fill--disabled': this.disabled }} aria-hidden="true" tabindex={-1}
-          max={this.max - this.min} value={n - this.min}></progress>
-        <input part="input" id="control" class="cf-slider__input" type="range"
-          min={this.min} max={this.max} step={this.step}
-          value={String(n)} ref={liveValue(String(n))} disabled={this.disabled}
-          aria-valuetext={this.text(n)} aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
-          onInput={this.handleSliderInput} onChange={this.handleChange} />
+        <progress
+          class={{ 'cf-slider__fill': true, 'cf-slider__fill--disabled': this.disabled }}
+          aria-hidden="true"
+          tabindex={-1}
+          max={this.max - this.min}
+          value={n - this.min}
+        ></progress>
+        <input
+          part="input"
+          id="control"
+          class="cf-slider__input"
+          type="range"
+          min={this.min}
+          max={this.max}
+          step={this.step}
+          value={String(n)}
+          ref={liveValue(String(n))}
+          disabled={this.disabled}
+          aria-valuetext={this.text(n)}
+          aria-invalid={this.shownError ? 'true' : undefined}
+          aria-describedby={this.describedBy}
+          onInput={this.handleSliderInput}
+          onChange={this.handleChange}
+        />
       </div>
     );
   }
@@ -146,7 +185,9 @@ export class CfSlider extends CfFormControl {
       <div part="field" class={{ 'cf-slider': true, 'cf-slider--error': Boolean(this.error) }}>
         <div class="cf-slider__header">
           {this.renderLabel()}
-          <output part="value" class="cf-slider__value" htmlFor="control">{this.text(n)}</output>
+          <output part="value" class="cf-slider__value" htmlFor="control">
+            {this.text(n)}
+          </output>
         </div>
         {this.renderHint()}
         {this.renderError()}
@@ -154,7 +195,10 @@ export class CfSlider extends CfFormControl {
           <div class="cf-slider__control">
             {this.renderTrack(n)}
             {this.hideScale ? null : (
-              <div part="scale" class="cf-slider__scale" aria-hidden="true"><span>{this.text(this.min)}</span><span>{this.text(this.max)}</span></div>
+              <div part="scale" class="cf-slider__scale" aria-hidden="true">
+                <span>{this.text(this.min)}</span>
+                <span>{this.text(this.max)}</span>
+              </div>
             )}
           </div>
           {this.renderNumber()}
