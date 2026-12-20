@@ -40,7 +40,7 @@ minutes, so it is not part of `npm test`; run it on demand or on a schedule. It 
 ends with a failure status when a test fails.
 
 `npm run -s check` type checks the builder and the tests, and fails on any comment that switches a lint rule or the type check off: fix the code
-it would hide. `npm test` builds and runs every test, in Chromium, Firefox and WebKit, and stays under 60 seconds. A fault in one engine is a fault of
+it would hide. `npm test` builds and runs every test, in Chromium, Firefox and WebKit, and stays under 3 minutes. A fault in one engine is a fault of
 the library.
 
 `library-tests/misuse.ts` holds wrong uses of the library's types. Each line that ends with `// does not compile: <why>` must be refused by the
