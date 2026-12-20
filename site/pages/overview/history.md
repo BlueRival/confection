@@ -1,3 +1,7 @@
+## 0.2.1 - 2026-12-20
+
+- Fixed: the release workflow starts, so versions reach npm. 0.2.0 was never published; this is the first version on npm.
+
 ## 0.2.0 - 2026-12-20
 
 - Added: the first release on npm. Confection builds a web component library from one config of fonts, colors, corners and lines, for plain JavaScript, Vue, React and Angular. Every version before 1.0.0 is a pre-release.
