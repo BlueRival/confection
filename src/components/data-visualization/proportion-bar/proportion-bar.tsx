@@ -127,11 +127,9 @@ export class CfProportionBar extends CfChart {
       tip.style.setProperty('inset-inline-start', `${Math.max(0, Math.min(room, this.anchor.x - tip.offsetWidth / 2))}px`);
       tip.style.setProperty('inset-block-start', `${this.anchor.y + 6}px`);
     }
-    if (this.activeChanged() && this.active >= 0) {
-      const p = this.points[this.active];
-      if (p) {
-        this.cfPointFocus.emit({ index: this.active, label: p.label, value: p.value, share: p.share });
-      }
+    const p = this.activeChanged() ? this.points[this.active] : undefined;
+    if (p) {
+      this.cfPointFocus.emit({ index: this.active, label: p.label, value: p.value, share: p.share });
     }
   }
 

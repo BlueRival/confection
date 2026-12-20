@@ -5,6 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { DEFAULT_STATE, FIELDS, STATES } from './address-entry.helpers';
 import type { AddressErrors, AddressField, AddressValues } from './address-entry.types';
 import { savedEntries } from '../../../shared/form-state';
+import type { FormValue } from '../../../shared/form-state';
 import { textOf } from '../../../shared/language/language';
 import { values } from '../../../generated/values';
 
@@ -111,7 +112,7 @@ export class CfAddressEntry {
     this.show({});
   }
 
-  formStateRestoreCallback(state: unknown): void {
+  formStateRestoreCallback(state: FormValue): void {
     const saved = savedEntries(state);
     if (saved?.length === FIELDS.length) {
       this.values = Object.fromEntries(FIELDS.map((field, index) => [field.name, saved[index]]));
@@ -173,16 +174,15 @@ export class CfAddressEntry {
   private readonly handleField = (event: Event): void => {
     const target = event.target as HTMLInputElement;
     const field = FIELDS.find((candidate) => candidate.name === target.name);
-    if (!field) {
-      return;
-    }
-    this.values = { ...this.current(), [field.name]: target.value };
-    if (!this.shownErrors[field.name]) {
-      return;
-    }
-    this.shownErrors = { ...this.shownErrors, [field.name]: this.problem(field, target.value) };
-    if (!FIELDS.some((candidate) => this.shownErrors[candidate.name])) {
-      this.summary = [];
+    if (field) {
+      this.values = { ...this.current(), [field.name]: target.value };
+      if (!this.shownErrors[field.name]) {
+        return;
+      }
+      this.shownErrors = { ...this.shownErrors, [field.name]: this.problem(field, target.value) };
+      if (!FIELDS.some((candidate) => this.shownErrors[candidate.name])) {
+        this.summary = [];
+      }
     }
   };
 

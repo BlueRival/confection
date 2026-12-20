@@ -1,6 +1,7 @@
 // Writes the semantic color files for light and dark from the role table in builder/stock/semantic-roles.json.
 // The table names a role and a grade for every token. This module picks the brand-dependent variants and chooses
 // the text color on every fill by contrast, so a fill never gets white text by assumption.
+import { known } from '../../pipeline/known.ts';
 import { z } from 'zod';
 import type { Registry } from './registry.ts';
 import { stockFileName } from '../../pipeline/stock-folder.ts';
@@ -84,7 +85,7 @@ const categoricalSchema = z
     labelDesc: z.string(),
   })
   .readonly();
-const sameSteps = (group: { readonly light: readonly unknown[]; readonly dark: readonly unknown[] }): boolean =>
+const sameSteps = <Step>(group: { readonly light: readonly Step[]; readonly dark: readonly Step[] }): boolean =>
   group.light.length === group.dark.length;
 const SAME_STEPS = 'light and dark need the same number of steps';
 const sequentialSchema = z
@@ -489,11 +490,7 @@ function describe(entry: Entry, mode: Mode, ctx: Context): string {
 
 // The value of a token that was settled, by its path.
 function settled(values: ReadonlyMap<string, Value>, path: string): Value {
-  const value = values.get(path);
-  if (value === undefined) {
-    throw new Error(`The semantic role table has no value for ${path}`);
-  }
-  return value;
+  return known(values.get(path), `The semantic role table has no value for ${path}`);
 }
 
 // The text color on fills is chosen by contrast, once the values of the fills are known. A fill that the config leaves out (its `when`) is not counted.

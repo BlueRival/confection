@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { mount, rendered } from '../../../../spec-support/mount.ts';
+import { mount, ready, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './select.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
@@ -27,7 +28,9 @@ const nextFrame = (): Promise<void> =>
   });
 
 // The select of four fruits, its control, and the option that a screen reader is told is active.
-async function fruit(settings: Record<string, unknown> = {}): Promise<{ host: SelectHost; control: HTMLElement; active: () => string | undefined }> {
+async function fruit(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: SelectHost; control: HTMLElement; active: () => string | undefined }> {
   const host = await mountElement<SelectHost>('cf-select', { label: 'Fruit', options: FRUIT, ...settings });
   const control = inside(host, '[role="combobox"]');
   const active = (): string | undefined => {
@@ -241,7 +244,7 @@ describe('select', () => {
 });
 
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
-const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
+const rests = async (settings: Record<string, SettingValue>): Promise<boolean> => {
   const box = inside(await mountElement('cf-select', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
   expect(box.querySelector('#control')).not.toBeNull();
   return box.classList.contains('cf-floating-label--resting');
@@ -267,6 +270,17 @@ describe('select with keys and focus that change nothing', () => {
     const changes = heard(host, 'change');
     await leave(control);
     expect([host.value, host.open, changes]).toEqual(['cherry', false, []]);
+  });
+
+  it('ignores a resize of the window that comes before its first drawing, when it is already open', async () => {
+    const select = document.createElement('cf-select');
+    select.setAttribute('label', 'Fruit');
+    select.setAttribute('open', '');
+    document.body.replaceChildren(select);
+    window.dispatchEvent(new Event('resize'));
+    expect(select.shadowRoot?.querySelector('[role="listbox"]')).toBeNull();
+    await ready(select);
+    expect(inside(select, '[role="listbox"]')).toBeDefined();
   });
 
   it('closes on Tab when it has no options to choose from', async () => {

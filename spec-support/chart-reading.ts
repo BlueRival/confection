@@ -2,9 +2,10 @@
 // text for a screen reader say the same value, and Escape hides it. A
 // reading of a value that is no longer in the data goes away.
 import { expect, it, vi } from 'vitest';
+import { z } from 'zod';
 import { rendered } from './mount.ts';
 import { mountSample } from './mount-sample.ts';
-import type { Sample } from './sample.ts';
+import type { Sample, SampleValue, SettingValue } from './sample.ts';
 import { allInside, heard, inside, point, press, textsOf } from './user.ts';
 
 /**
@@ -107,23 +108,29 @@ export function checkReading(
   });
 }
 
-const isRow = (row: unknown): row is Record<string, unknown> => typeof row === 'object' && row !== null && !Array.isArray(row);
+type Row = { readonly [key: string]: SampleValue };
+const isRow = (row: SampleValue | undefined): row is Row => typeof row === 'object' && row !== null && !Array.isArray(row);
 
 // The row with the change made to its value, or to each of its values when it has several.
-function withValues(row: unknown, change: (value: unknown) => unknown): unknown {
+function withValues(row: SampleValue, change: (value: SampleValue) => SampleValue): SampleValue {
   if (!isRow(row)) {
     return typeof row === 'number' ? change(row) : row;
   }
-  const values = isRow(row['values'])
-    ? { values: Object.fromEntries(Object.entries(row['values']).map(([key, value]) => [key, change(value)])) }
-    : {};
-  return { ...row, ...('value' in row ? { value: change(row['value']) } : {}), ...values };
+  const inner = row['values'];
+  const changed: Record<string, SampleValue> = { ...row };
+  if (isRow(inner)) {
+    changed['values'] = Object.fromEntries(Object.entries(inner).map(([key, value]) => [key, change(value ?? null)]));
+  }
+  if ('value' in row) {
+    changed['value'] = change(row['value'] ?? null);
+  }
+  return changed;
 }
 
-const negative = (value: unknown): unknown => (typeof value === 'number' ? -value : value);
+const negative = (value: SampleValue): SampleValue => (typeof value === 'number' ? -value : value);
 
 // The data a page may have besides the usual: each by name, made from the data of a sample.
-const UNUSUAL: Readonly<Record<string, (data: readonly unknown[]) => unknown[]>> = {
+const UNUSUAL: Readonly<Record<string, (data: readonly SampleValue[]) => SampleValue[]>> = {
   'the first value is missing': (data) => data.map((row, i) => (i === 0 ? withValues(row, () => null) : row)),
   'the last value is missing': (data) => data.map((row, i) => (i === data.length - 1 ? withValues(row, () => null) : row)),
   'every value is missing': (data) => data.map((row) => withValues(row, () => null)),
@@ -161,7 +168,7 @@ export async function brokenBy(sample: Sample, plot: string): Promise<string[]> 
 }
 
 /** Presses each key on the plot, and gives the live text after each key and every cf-point-focus detail. */
-export async function readKeys(host: HTMLElement, keys: readonly string[]): Promise<{ texts: string[]; told: unknown[] }> {
+export async function readKeys(host: HTMLElement, keys: readonly string[]): Promise<{ texts: string[]; told: SettingValue[] }> {
   const told = heard(host, 'cf-point-focus');
   const texts: string[] = [];
   for (const key of keys) {
@@ -171,5 +178,7 @@ export async function readKeys(host: HTMLElement, keys: readonly string[]): Prom
   return { texts, told };
 }
 
+const detailSchema = z.object({ index: z.json() });
+
 /** The index of each cf-point-focus detail. */
-export const indexesOf = (told: readonly unknown[]): unknown[] => told.map((detail) => Reflect.get(detail as object, 'index'));
+export const indexesOf = (told: readonly SettingValue[]): SampleValue[] => told.map((detail) => detailSchema.parse(detail).index);

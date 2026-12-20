@@ -8,7 +8,7 @@ export const LINE = 2;
 // The height of the body of a period that opened and closed at the same value, so it can still be seen.
 export const SMALLEST_BODY = 3;
 
-const isPrice = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
+const isPrice = <Value>(value: Value): value is Value & number => typeof value === 'number' && Number.isFinite(value);
 
 /** The periods of the chart from its data. A period without all four values has no candle. */
 export const candlesOf = (data: readonly ChartRow[] | null | undefined): Candle[] =>

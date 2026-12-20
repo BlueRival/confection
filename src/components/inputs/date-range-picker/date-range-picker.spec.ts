@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './date-range-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -21,7 +22,7 @@ interface RangeHost extends HTMLElement {
 }
 
 // A range picker with a fixed today, and the parts of it that a person uses.
-async function range(settings: Record<string, unknown> = {}): Promise<{ host: RangeHost; start: HTMLInputElement; end: HTMLInputElement }> {
+async function range(settings: Record<string, SettingValue> = {}): Promise<{ host: RangeHost; start: HTMLInputElement; end: HTMLInputElement }> {
   const host = await mountElement<RangeHost>('cf-date-range-picker', { label: 'Stay', today: '2026-10-14', ...settings });
   return { host, start: inside<HTMLInputElement>(host, '#start'), end: inside<HTMLInputElement>(host, '#end') };
 }
@@ -134,6 +135,12 @@ describe('date-range-picker', () => {
       1,
     ]);
     expect(internalsOf(host).value).toBeNull();
+  });
+
+  it('keeps its dates when it is told to close while it is already closed', async () => {
+    const { host } = await range({ start: '2026-10-05', end: '2026-10-08' });
+    await host.close();
+    expect([host.open, host.start, host.end]).toEqual([false, '2026-10-05', '2026-10-08']);
   });
 
   it('puts the dates back when it closes before an end date is chosen, and does not open when it is disabled', async () => {

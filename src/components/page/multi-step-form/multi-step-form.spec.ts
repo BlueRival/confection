@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './form-step.tsx';
 import './multi-step-form.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -21,7 +22,7 @@ const EXTRA = '<div slot="review">Review</div><p slot="saved">Saved text</p><p s
 
 // The form of three steps.
 async function steps(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: FormHost; submit: () => Promise<Event>; back: () => HTMLElement; page: () => HTMLElement }> {
   const host = await mountElement<FormHost>('cf-multi-step-form', { heading: 'Request', ...settings }, STEPS + EXTRA);
   return {
@@ -92,7 +93,7 @@ describe('multi-step form behavior', () => {
 
   it('shows the progress of the steps, and full progress to a reader who came to change one answer', async () => {
     const { host, submit } = await steps();
-    const progress = (): unknown[] => [
+    const progress = (): SettingValue[] => [
       Reflect.get(inside(host, 'cf-progress-bar'), 'value'),
       Reflect.get(inside(host, 'cf-progress-bar'), 'valueText'),
     ];

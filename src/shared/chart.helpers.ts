@@ -5,6 +5,7 @@ import { numberFormat } from './language/formats';
 import { textOf } from './language/language';
 import type { Box } from './label-boxes';
 import type { NumberFormat } from './setting-types';
+import type { Printable } from './printable';
 
 // ---- scales and ticks ----------------------------------------------------------------------------------------------
 
@@ -139,7 +140,7 @@ export const tickFormat = (ticks: readonly number[], opts: FormatOptions = {}): 
 };
 
 // Splits a category label into at most 2 lines that fit `chars` characters each, with an ellipsis when it is longer.
-export function wrapLabel(text: unknown, chars: number, maxLines = 2): string[] {
+export function wrapLabel(text: Printable, chars: number, maxLines = 2): string[] {
   const words = String(text).split(/\s+/);
   const lines = [''];
   for (const w of words) {

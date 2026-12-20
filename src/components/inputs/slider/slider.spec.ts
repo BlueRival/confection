@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './slider.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -8,11 +9,12 @@ import { enter, heard, inside, send, textsOf } from '../../../../spec-support/us
 import { samples } from './slider.samples.ts';
 
 interface SliderHost extends HTMLElement {
+  formResetCallback(): void;
   value: string;
 }
 
 // The slider with its range input, and its number field when it has one.
-async function slider(settings: Record<string, unknown> = {}): Promise<{ host: SliderHost; range: HTMLInputElement; shown: () => string }> {
+async function slider(settings: Record<string, SettingValue> = {}): Promise<{ host: SliderHost; range: HTMLInputElement; shown: () => string }> {
   const host = await mountElement<SliderHost>('cf-slider', { label: 'Volume', name: 'volume', ...settings });
   return { host, range: inside<HTMLInputElement>(host, '#control'), shown: () => textsOf(host, '[part="value"]')[0] ?? '' };
 }
@@ -104,7 +106,7 @@ describe('slider', () => {
     host.setAttribute('value', '20');
     await enter(range, '70');
     await enter(typeIn(host), '8');
-    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    host.formResetCallback();
     await send(host, new Event('x'));
     expect([host.value, typeIn(host).value]).toEqual(['', '50']);
     const off = await slider({ showInput: true, disabled: true });

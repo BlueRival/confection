@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './filtering-and-search.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -22,7 +23,7 @@ const TAGS = [
 const FILTERS = '<button slot="filters" id="first">Team</button><button slot="filters">Environment</button>';
 
 // The bar with these settings and a filter in its slot, and the page that takes a tag off when told to remove one.
-async function bar(settings: Record<string, unknown> = {}, html = FILTERS): Promise<BarHost> {
+async function bar(settings: Record<string, SettingValue> = {}, html = FILTERS): Promise<BarHost> {
   const host = await mountElement<BarHost>('cf-filtering-and-search', settings, html);
   host.addEventListener('cf-filter-remove', (event) => {
     host.applied = host.applied.filter((tag) => tag.key !== (event as CustomEvent<{ key: string }>).detail.key);

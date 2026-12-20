@@ -2,6 +2,7 @@
 // and the validity that the element sets, and names the form the element is in. A spec reads them with internalsOf.
 import { BUILD } from '@stencil/core/internal/app-data';
 import { afterAll, afterEach } from 'vitest';
+import type { FormValue } from '../src/shared/form-state.ts';
 
 // The shared Stencil runtime of the spec files starts with two parts off that a build of the library turns on, because its components use them: the
 // conversion of an attribute to a setting (@AttrDeserialize) and form elements.
@@ -11,12 +12,12 @@ Object.assign(BUILD, { deserializer: true, formAssociated: true });
 export interface InternalsMock {
   role: string | null;
   readonly form: HTMLFormElement | null;
-  value: unknown;
+  value: FormValue;
   /** What a browser would give back to the element when it restores the form: the state, or the value when no state was given. */
-  state: unknown;
+  state: FormValue;
   validity: Readonly<Record<string, boolean>>;
   validationMessage: string;
-  setFormValue(value: unknown, state?: unknown): void;
+  setFormValue(value: FormValue, state?: FormValue): void;
   setValidity(flags?: Readonly<Record<string, boolean>>, message?: string): void;
 }
 

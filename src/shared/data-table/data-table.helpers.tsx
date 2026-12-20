@@ -2,11 +2,11 @@
 import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../icon/icon';
-import type { CellRender, DataRow, SkeletonColumn } from './data-table.types';
+import type { CellRender, DataRow, DataValue, SkeletonColumn } from './data-table.types';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
-const isMissing = (value: unknown): boolean => value === null || value === undefined;
+const isMissing = (value: DataValue): boolean => value === null || value === undefined;
 
 // The rows in display order. Rows that have no value for the key go last, and equal rows keep their order.
 export function sortRows(rows: readonly DataRow[], key: string, direction: string): DataRow[] {

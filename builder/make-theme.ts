@@ -18,6 +18,7 @@ import { registryOf } from './lib/engines/registry.ts';
 import { STOCK_FOLDER } from './pipeline/stock-folder.ts';
 import { parseTokenRoles, tokenOf } from './pipeline/token-roles.ts';
 import { ICON_PATHS } from '../src/shared/icon/icon-paths.ts';
+import type { JsonValue } from './pipeline/schemas.ts';
 
 /** The prefix the source of the library is written with. */
 export const SOURCE_PREFIX = 'cf';
@@ -30,7 +31,7 @@ export interface ThemePlace {
 
 export interface Theme {
   /** What the token engines derived from the config, and the lines they report. */
-  readonly data: unknown;
+  readonly data: JsonValue;
   readonly report: readonly string[];
   readonly outputs: TokenOutputs;
   readonly palette: PaletteOutput;

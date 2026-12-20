@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './range-slider.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
@@ -10,14 +11,15 @@ import { enter, heard, inside, point, send, textsOf } from '../../../../spec-sup
 import { samples } from './range-slider.samples.ts';
 
 interface RangeHost extends HTMLElement {
+  formResetCallback(): void;
   start: string;
   end: string;
 }
 
-async function range(settings: Record<string, unknown> = {}) {
+async function range(settings: Record<string, SettingValue> = {}) {
   const host = await mountElement<RangeHost>('cf-range-slider', { label: 'Price', name: 'price', ...settings });
   const [low, high] = [inside<HTMLInputElement>(host, '[part="start"]'), inside<HTMLInputElement>(host, '[part="end"]')];
-  const sent = (): unknown[] => [...(internalsOf(host).value as FormData).entries()];
+  const sent = (): Array<[string, FormDataEntryValue]> => [...(internalsOf(host).value as FormData).entries()];
   return {
     host,
     low,
@@ -93,6 +95,14 @@ describe('range slider', () => {
     expect([await front('40'), await front('100')]).toEqual([false, true]);
   });
 
+  it('tells the page of no change when the pointer is released on the track without a press', async () => {
+    const { host, track, at } = await range({ start: '20', end: '60' });
+    const changes = heard(host, 'change');
+    await point(track, 'pointerup', { clientX: 50 });
+    await point(track, 'pointercancel', { clientX: 50 });
+    expect([at(), changes]).toEqual([['20', '60'], []]);
+  });
+
   it('moves the closer thumb to a press on the track, and follows the pointer until it lets go', async () => {
     const { host, track, at } = await range({ start: '20', end: '60' });
     const [inputs, changes] = [heard(host, 'input'), heard(host, 'change')];
@@ -128,7 +138,7 @@ describe('range slider', () => {
     const { track, at } = await range({ start: '20', end: '60' });
     const { restore } = placeBoxes({ '.cf-range-slider__way': [0, 0, 100, 8] });
     track.setPointerCapture = () => undefined;
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction: 'rtl', getPropertyValue: () => '' } as unknown as CSSStyleDeclaration);
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(Object.assign(Object.create(null), { direction: 'rtl', getPropertyValue: () => '' }));
     try {
       await point(track, 'pointerdown', { clientX: 10, button: 2 });
       expect(at()).toEqual(['20', '60']);
@@ -158,7 +168,7 @@ describe('range slider', () => {
   it('goes back to the first values when the form is reset, and does not move when disabled', async () => {
     const { host, low, at } = await range();
     await enter(low, '30');
-    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    host.formResetCallback();
     await send(host, new Event('x'));
     expect(at()).toEqual(['0', '100']);
     const off = await range({ disabled: true });

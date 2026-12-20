@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
 import { toJson } from './json.ts';
+import type { Writable } from './json.ts';
 
 const plain = (value: object): string => `${JSON.stringify(value, null, 2)}\n`;
 
@@ -32,13 +34,13 @@ describe('toJson', () => {
   });
 
   it('refuses a value JSON cannot hold', () => {
-    expect(() => toJson({ f: () => 1 })).toThrow('Cannot write a function as JSON');
+    expect(() => toJson({ f: z.custom<Writable>().parse(() => 1) })).toThrow('Cannot write a function as JSON');
     expect(() => toJson([undefined])).toThrow('Cannot write a undefined as JSON');
   });
 
   it('writes nesting far deeper than the call stack allows', () => {
     const depth = 6000;
-    let value: object = [];
+    let value: Writable = [];
     for (let i = 0; i < depth; i += 1) {
       value = [value];
     }

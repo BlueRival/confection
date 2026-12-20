@@ -110,11 +110,9 @@ export class CfRadarChart extends CfChart {
 
   override componentDidRender(): void {
     super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      const r = this.axes[this.active];
-      if (r) {
-        this.cfPointFocus.emit({ index: this.active, label: r.label, values: r.values });
-      }
+    const r = this.activeChanged() ? this.axes[this.active] : undefined;
+    if (r) {
+      this.cfPointFocus.emit({ index: this.active, label: r.label, values: r.values });
     }
   }
 

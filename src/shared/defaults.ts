@@ -12,7 +12,7 @@ export function applyDefaults<T extends object>(element: T, defaults: Readonly<P
     if (Reflect.get(element, name) !== null && Reflect.get(element, name) !== undefined) {
       continue;
     }
-    const value: unknown = Reflect.get(defaults, name);
+    const value: Partial<T>[keyof T] = Reflect.get(defaults, name);
     Reflect.set(element, name, typeof value === 'object' && value !== null ? structuredClone(value) : value);
   }
 }

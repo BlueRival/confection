@@ -1,11 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './status-strip.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading, indexesOf, readKeys } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './status-strip.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { inside, point, textsOf } from '../../../../spec-support/user.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
+import { allInside, inside, point, press, textsOf } from '../../../../spec-support/user.ts';
 import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 
 describe('status-strip', () => {
@@ -65,6 +66,36 @@ describe('status-strip by a person', () => {
       'October 14, 2026: Operational',
       'October 1, 2026: Operational',
     ]);
+  });
+});
+
+const reading = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
+
+describe('a status strip that has no width', () => {
+  const days = [1, 2, 3].map((d) => ({ date: `2026-10-0${d}`, status: 'operational' }));
+
+  it('draws no strip when its width is zero, and ignores a pointer move that arrives after the drawing was taken away', async () => {
+    const resize = mockResizes();
+    try {
+      const host = await mountElement('cf-status-strip', { data: days });
+      await resize(400);
+      const area = inside(host, '.cf-chart-axis__hit');
+      await resize(0);
+      expect(allInside(host, '.cf-chart-axis__svg')).toHaveLength(0);
+      await point(area, 'pointermove', { clientX: 10, clientY: 5 });
+      expect(reading(host)).toBe('');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('keeps the day the reader is on when a key that moves nothing is pressed', async () => {
+    const host = await mountElement('cf-status-strip', { data: days });
+    const plot = inside(host, '[part="plot"]');
+    await press(plot, 'Home');
+    expect(reading(host)).toBe('October 1, 2026: Operational');
+    await press(plot, 'x');
+    expect(reading(host)).toBe('October 1, 2026: Operational');
   });
 });
 

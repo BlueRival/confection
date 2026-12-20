@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './file-upload.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
@@ -11,6 +12,7 @@ import { present } from '../../../../spec-support/present.ts';
 import { samples } from './file-upload.samples.ts';
 
 interface UploadHost extends HTMLElement {
+  formResetCallback(): void;
   files: File[];
   addFiles(files: File[]): Promise<void>;
 }
@@ -27,7 +29,7 @@ const report = file('report.pdf', 'application/pdf');
 const photo = file('photo.png', 'image/png');
 const notes = file('notes.txt', 'text/plain');
 
-const upload = (settings: Record<string, unknown> = {}): Promise<UploadHost> =>
+const upload = (settings: Record<string, SettingValue> = {}): Promise<UploadHost> =>
   mountElement<UploadHost>('cf-file-upload', { label: 'Files', name: 'docs', ...settings });
 const said = (host: HTMLElement): string => textsOf(host, '[role="status"]')[0] ?? '';
 const names = (host: UploadHost): string[] => host.files.map((one) => one.name);
@@ -168,7 +170,7 @@ describe('file-upload', () => {
   it('empties the list, the message, and the form value when the form is reset', async () => {
     const host = await upload({ multiple: true });
     await add(host, [report, photo]);
-    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    host.formResetCallback();
     await rendered();
     await rendered();
     expect([names(host), said(host), allInside(host, '[part="file"]').length]).toEqual([[], '', 0]);

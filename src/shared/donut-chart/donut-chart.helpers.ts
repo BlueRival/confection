@@ -40,7 +40,8 @@ export function spansOf(values: readonly number[], total: number): Span[] {
   });
 }
 
-const colorOf = (color: unknown): number | string | undefined => (typeof color === 'number' || typeof color === 'string' ? color : undefined);
+const colorOf = (color: ChartRow[string]): number | string | undefined =>
+  typeof color === 'number' || typeof color === 'string' ? color : undefined;
 
 /**
  * The parts, largest first. Past `limit` parts the rest, from the `keep`th on, become one "Other" part, last, in the neutral color.

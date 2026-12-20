@@ -102,14 +102,14 @@ export const skeletonColumns = <T extends { readonly label: string }>(
   columns && columns.length > 0 ? columns : Array.from({ length: SKELETON_COLUMNS }, () => ({ label: '' }));
 export const skeletonLabel = (column: { readonly label: string }): string | VNode => column.label || lineShape('short');
 // The area of a component that states its height in pixels is that tall, so the page does not move when the data arrives. One that states none has the shape of a picture.
-const area = (height: unknown): VNode =>
+const area = (height: number | undefined): VNode =>
   typeof height === 'number' && height > 0 ? (
     <span class="cf-skeleton-shape cf-skeleton-shape--panel" style={{ blockSize: `${height}px` }}></span>
   ) : (
     shape('block')
   );
 // The drawings, by what the component shows when its data is there.
-const DRAWINGS: Record<SkeletonKind, (height: unknown) => VNode | VNode[]> = {
+const DRAWINGS: Record<SkeletonKind, (height: number | undefined) => VNode | VNode[]> = {
   // A chart, a map, or a grid of cells: one area.
   area,
   // Lines of text: a heading and three lines.
@@ -120,14 +120,15 @@ const DRAWINGS: Record<SkeletonKind, (height: unknown) => VNode | VNode[]> = {
 
 // The skeleton of a component: `kind` is area, lines, or line, and `height` is the height that the component states, if it
 // states one. It is hidden from assistive technology, because the component itself says that it is busy.
-export const skeletonOf = (kind: SkeletonKind, height?: unknown): VNode => (
+export const skeletonOf = (kind: SkeletonKind, height?: number): VNode => (
   <div part="skeleton" class="cf-skeleton-loader__layout" aria-hidden="true">
     {DRAWINGS[kind](height)}
   </div>
 );
 
 // A count of rows that is not a whole number of 0 or more is the default.
-const rowCount = (value: unknown): number => (typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : DEFAULT_SKELETON_ROWS);
+const rowCount = (value: number | undefined): number =>
+  typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : DEFAULT_SKELETON_ROWS;
 
 function refresh(): void {
   for (const apply of attached.values()) {
@@ -146,8 +147,9 @@ export abstract class CfSkeletonElement {
   declare skeletonRows?: number;
 
   // The height that the component states in pixels, if it has a `height` (a setting or a getter of its own).
-  private get statedHeight(): unknown {
-    return Reflect.get(this, 'height');
+  private get statedHeight(): number | undefined {
+    const height = Reflect.get(this, 'height');
+    return typeof height === 'number' ? height : undefined;
   }
   renderSkeleton?(rows: number): VNode;
   abstract renderLoaded(): VNode | VNode[] | null;

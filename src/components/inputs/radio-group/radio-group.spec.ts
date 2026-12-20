@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './radio-group.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './radio-group.samples.ts';
@@ -20,8 +21,8 @@ const OPTIONS = [
   { value: 'b', label: 'Beta', disabled: true },
   { value: 'c', label: 'Gamma' },
 ];
-const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown =>
-  Reflect.apply(Reflect.get(host, name) as (...all: unknown[]) => unknown, host, values);
+const call = (host: HTMLElement, name: string, ...values: SettingValue[]): SettingValue =>
+  Reflect.apply(Reflect.get(host, name) as (...all: SettingValue[]) => SettingValue, host, values);
 const radios = (host: HTMLElement): HTMLInputElement[] => allInside(host, 'input') as HTMLInputElement[];
 
 describe('how a radio group works in a form', () => {

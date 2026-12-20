@@ -9,7 +9,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { rendered } from './mount.ts';
 import { mountSample } from './mount-sample.ts';
-import type { Sample } from './sample.ts';
+import type { Sample, SettingValue } from './sample.ts';
 import { undefinedProperties } from './sheets.ts';
 import { SPEC_ROOT } from './spec-root.ts';
 
@@ -83,7 +83,7 @@ function shown(host: HTMLElement, without = ''): Shown {
 }
 
 /** The values a setting can be changed to that are not its value now: each value it lists, the other of a yes or no, or a changed number or text. */
-export function otherValues(setting: Setting, now: unknown): unknown[] {
+export function otherValues(setting: Setting, now: SettingValue): SettingValue[] {
   const types = new Set(setting.values.map((one) => one.type));
   const listed = setting.values.flatMap((one) => (one.value === undefined ? [] : [one.value]));
   if (listed.length > 0) {
@@ -101,7 +101,7 @@ export function otherValues(setting: Setting, now: unknown): unknown[] {
   return [];
 }
 
-async function changedBy(sample: Sample, setting: Setting, value: unknown): Promise<Shown> {
+async function changedBy(sample: Sample, setting: Setting, value: SettingValue): Promise<Shown> {
   const host = await mountSample(sample);
   Reflect.set(host, setting.name, value);
   await rendered();
@@ -131,7 +131,7 @@ async function settingResult(sample: Sample, setting: Setting): Promise<SettingR
 const holdsData = (setting: Setting): boolean => setting.values.every((one) => !['string', 'number', 'boolean'].includes(one.type));
 
 // The values a page can give a setting that the setting does not list: no data before the data has come, and a word outside the fixed set, which an attribute can hold.
-function unlistedValues(setting: Setting): unknown[] {
+function unlistedValues(setting: Setting): SettingValue[] {
   if (holdsData(setting)) {
     return [undefined, null];
   }

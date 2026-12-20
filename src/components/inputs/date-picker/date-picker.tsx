@@ -9,6 +9,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { liveValue } from '../../../shared/live';
 import { placePopup } from '../../../shared/popup';
 import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../calendar/calendar.types';
+import type { NativeControl } from '../../../shared/field';
 
 /**
  * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
@@ -149,11 +150,7 @@ export class CfDatePicker extends CfTextControl {
     ) : null;
   }
 
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) {
-      return;
-    }
+  protected override copyValidity(control: NativeControl): void {
     const problem = this.error || this.problem;
     if (problem) {
       this.internals.setValidity({ customError: true }, problem, control);

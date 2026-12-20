@@ -7,6 +7,7 @@ import type { BarLinePart, BarLineRow } from '../../../shared/combo-chart/combo-
 import { axisText, longText, throughputRows, throughputSeries } from './throughput-chart.helpers';
 import { languageOf, textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
+import type { Printable } from '../../../shared/printable';
 
 /**
  * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
@@ -67,10 +68,10 @@ export class CfThroughputChart extends CfBarLineChartBase {
   protected override get rows(): BarLineRow[] {
     return throughputRows(this.data ?? [], this.averageWeeks);
   }
-  protected override axisText(label: unknown): string {
+  protected override axisText(label: Printable): string {
     return axisText(label, languageOf(this.host));
   }
-  protected override longText(label: unknown): string {
+  protected override longText(label: Printable): string {
     return longText(label, languageOf(this.host));
   }
 }

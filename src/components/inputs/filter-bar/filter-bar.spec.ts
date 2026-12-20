@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, enter, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
@@ -27,7 +28,7 @@ interface Controls {
 }
 
 // The bar over a search field, a native select, and a multi-choice control, with the bar's settings.
-async function bar(settings: Record<string, unknown> = {}): Promise<Controls> {
+async function bar(settings: Record<string, SettingValue> = {}): Promise<Controls> {
   const host = await mountElement('cf-filter-bar', settings, FIELDS);
   const found = (selector: string): HTMLElement => {
     const element = host.querySelector<HTMLElement>(selector);
@@ -46,7 +47,7 @@ async function bar(settings: Record<string, unknown> = {}): Promise<Controls> {
 
 const tags = (host: HTMLElement): string[] => textsOf(host, '[part="tag"]');
 // Each act waits until the bar has told the page, which it does at the end of its debounce.
-const settle = async (act: Promise<unknown>): Promise<void> => {
+const settle = async <Settled>(act: Promise<Settled>): Promise<void> => {
   await act;
   await vi.advanceTimersByTimeAsync(0);
 };
@@ -133,6 +134,17 @@ describe('filter-bar', () => {
     expect(allInside(host, '[part="clear-all"]')).toEqual([]);
   });
 
+  it('removes one tag when its button is clicked twice before the bar has drawn again', async () => {
+    const { host, search, environment } = await bar();
+    await type(search, 'storefront');
+    await choose(environment, 'prod');
+    const last = allInside(host, '[part="tag"]')[1] as HTMLElement;
+    last.click();
+    last.click();
+    await settle(Promise.resolve());
+    expect([search.value, environment.value, tags(host)]).toEqual(['storefront', '', ['Search: storefront']]);
+  });
+
   it('shows Clear all for one search tag and not for one other filter', async () => {
     const { host, search, environment } = await bar();
     await choose(environment, 'prod');
@@ -145,7 +157,7 @@ describe('filter-bar', () => {
   it('says the count in a status: all, some of the total, and none that match', async () => {
     const { host, environment } = await bar({ noun: 'projects' });
     expect(allInside(host, '[part="count"]')).toEqual([]);
-    const count = async (settings: Record<string, unknown>): Promise<string[]> => {
+    const count = async (settings: Record<string, SettingValue>): Promise<string[]> => {
       for (const [name, value] of Object.entries(settings)) {
         Reflect.set(host, name, value);
       }

@@ -5,6 +5,7 @@ import { CfFieldPair } from '../../../shared/field-pair';
 import type { PairProblem } from '../../../shared/field-pair';
 import { formatTime } from '../../../shared/times';
 import { savedEntries } from '../../../shared/form-state';
+import type { FormValue } from '../../../shared/form-state';
 import { languageOf, textOf } from '../../../shared/language/language';
 
 /**
@@ -106,7 +107,7 @@ export class CfTimeRangePicker extends CfFieldPair {
     this.end = this.defaults.end;
   }
 
-  formStateRestoreCallback(state: unknown): void {
+  formStateRestoreCallback(state: FormValue): void {
     const [start, end] = savedEntries(state) ?? [];
     if (start === undefined || end === undefined) {
       return;

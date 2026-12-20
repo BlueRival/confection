@@ -1,5 +1,6 @@
 // How one item of a menu looks, and how the items stand in groups, in every menu.
 import { Fragment, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
 import { Icon } from '../icon/icon';
 import type { DropdownMenuEntry } from './dropdown-menu.types';
 import { menuSections } from './menu-choice';
@@ -38,7 +39,7 @@ export const itemContent = (item: DropdownMenuEntry) => (
 );
 
 /** The items of a menu in their groups: a line above a group that asks for one, and the heading that names a group. */
-export const menuItems = <Item extends DropdownMenuEntry>(items: readonly Item[], renderItem: (item: Item, index: number) => unknown) =>
+export const menuItems = <Item extends DropdownMenuEntry>(items: readonly Item[], renderItem: (item: Item, index: number) => VNode) =>
   menuSections(items).map(({ heading, start, items: group }) => {
     const entries = group.map((item, place) => renderItem(item, start + place));
     return (

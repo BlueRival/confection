@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
@@ -18,7 +19,7 @@ const PICTURES = [
 
 interface GalleryHost extends HTMLElement {
   current: number;
-  pictures: unknown;
+  pictures: SettingValue;
 }
 interface DialogHost extends HTMLElement {
   open: boolean;
@@ -27,7 +28,7 @@ interface DialogHost extends HTMLElement {
 }
 
 // A gallery, and what a person sees of the dialog.
-async function gallery(settings: Record<string, unknown> = {}) {
+async function gallery(settings: Record<string, SettingValue> = {}) {
   const host = await mountElement<GalleryHost>('cf-image-gallery', { pictures: PICTURES, ...settings });
   const dialog = inside<DialogHost>(host, '[part="dialog"]');
   const large = (): string | null | undefined => host.shadowRoot?.querySelector('[part="picture"]')?.getAttribute('src');

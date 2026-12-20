@@ -6,6 +6,7 @@ import type { ActiveFilter, FilterDetail } from './filter-bar.types';
 import { FIELD_DRAWN } from '../../../shared/drawn';
 import { resizeObserver } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
+import type { Printable } from '../../../shared/printable';
 
 // The container width, in pixels, from which the filters sit in the bar. This is the `container.wide` token value.
 const WIDE = 800;
@@ -16,36 +17,32 @@ const FILTERS_SLOT = { part: 'filters', class: 'cf-filter-bar__filters' };
 const STACKED_SLOT = { class: 'cf-filter-bar__filters cf-filter-bar__filters--stacked' };
 
 interface OptionEntry {
-  value?: unknown;
-  label?: unknown;
-  options?: unknown;
+  value?: Printable;
+  label?: Printable;
+  options?: Printable | readonly OptionEntry[];
 }
 
-const entries = (list: unknown): OptionEntry[] => {
-  if (!Array.isArray(list)) {
-    return [];
-  }
-  const items: unknown[] = list;
-  return items.filter((item): item is OptionEntry => typeof item === 'object' && item !== null);
-};
+const entries = (list: Printable | readonly OptionEntry[]): readonly OptionEntry[] =>
+  Array.isArray(list) ? list.filter((item): item is OptionEntry => typeof item === 'object' && item !== null) : [];
 
-const flatOptions = (options: unknown): OptionEntry[] => entries(options).flatMap((entry) => (entry.options ? entries(entry.options) : [entry]));
+const flatOptions = (options: Printable | readonly OptionEntry[]): readonly OptionEntry[] =>
+  entries(options).flatMap((entry) => (entry.options ? entries(entry.options) : [entry]));
 
 // The text of the option of a native select that has this value. Its options are a collection of elements, not a list of entries.
-const nativeWords = (select: HTMLSelectElement, value: unknown): string | undefined =>
+const nativeWords = (select: HTMLSelectElement, value: Printable): string | undefined =>
   Array.from(select.options)
     .find((option) => option.value === value)
     ?.textContent?.trim();
 
 // The text a control's own method gives for a value, such as `labelFor`, or undefined when it has no such method.
-const asked = (control: Element, method: string, value: unknown): string | undefined => {
-  const fn: unknown = Reflect.get(control, method);
-  const text: unknown = typeof fn === 'function' ? fn.call(control, value) : undefined;
+const asked = (control: Element, method: string, value: Printable): string | undefined => {
+  const fn = Reflect.get(control, method);
+  const text = typeof fn === 'function' ? fn.call(control, value) : undefined;
   return typeof text === 'string' && text ? text : undefined;
 };
 
 // The words for a value of a control: the label of its option when it has options, else the value.
-const wordsFor = (control: Element, value: unknown): string => {
+const wordsFor = (control: Element, value: Printable): string => {
   if (control instanceof HTMLSelectElement) {
     return nativeWords(control, value) ?? String(value);
   }
@@ -62,7 +59,7 @@ const wordsFor = (control: Element, value: unknown): string => {
 
 // The text of a setting of a control, or an empty string when it has none.
 const attributeOf = (control: Element, name: string): string => {
-  const value: unknown = Reflect.get(control, name);
+  const value = Reflect.get(control, name);
   return typeof value === 'string' ? value : '';
 };
 
@@ -169,7 +166,7 @@ export class CfFilterBar {
     ];
   }
 
-  private entryFor(control: Element, search: boolean, value: unknown, text: string, key: string): ActiveFilter {
+  private entryFor(control: Element, search: boolean, value: ActiveFilter['value'], text: string, key: string): ActiveFilter {
     const name = attributeOf(control, 'name') || (control.getAttribute('name') ?? '');
     const label = search ? textOf(this.host, 'search') : attributeOf(control, 'label') || control.getAttribute('aria-label') || name;
     return { name, label, value, text: `${label}: ${text}`, search, control, key };
@@ -179,12 +176,11 @@ export class CfFilterBar {
   private readonly refresh = (): void => {
     const filters: ActiveFilter[] = [];
     for (const { control, search } of this.controls) {
-      const values: unknown = Reflect.get(control, 'values');
-      const value: unknown = Reflect.get(control, 'value');
+      const values = Reflect.get(control, 'values');
+      const value = Reflect.get(control, 'value');
       const name = attributeOf(control, 'name') || (control.getAttribute('name') ?? '');
       if (Array.isArray(values)) {
-        const list: unknown[] = values;
-        for (const v of list) {
+        for (const v of values) {
           filters.push(this.entryFor(control, search, v, wordsFor(control, v), `${name}:${String(v)}`));
         }
       } else if (value !== undefined && value !== '' && value !== null) {
@@ -202,7 +198,7 @@ export class CfFilterBar {
   // Sets a control back to no filter and tells the page through the control's own events.
   private reset(filter: ActiveFilter): void {
     const { control, value } = filter;
-    const values: unknown = Reflect.get(control, 'values');
+    const values = Reflect.get(control, 'values');
     if (Array.isArray(values)) {
       Reflect.set(
         control,

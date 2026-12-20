@@ -4,6 +4,7 @@ import type { Config } from '../../config/schema.ts';
 import { MONTH_NAMES } from '../../config/words.ts';
 import { libraryValuesSchema } from '../../boundaries/library-values.ts';
 import type { LibraryValues } from '../../boundaries/library-values.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 // What this step reads from the data of the engines.
 const engineDataSchema = z.object({
@@ -29,7 +30,7 @@ function brandValues(config: Config): LibraryValues['brand'] {
 }
 
 /** The values of the library for a config. `data` is the data that generateTokens gives back. */
-export function buildValues(config: Config, data: unknown): LibraryValues {
+export function buildValues(config: Config, data: JsonValue): LibraryValues {
   const engine = engineDataSchema.parse(data);
   const month = MONTH_NAMES.findIndex((name) => name === config.fiscal.startMonth);
   return libraryValuesSchema.parse({

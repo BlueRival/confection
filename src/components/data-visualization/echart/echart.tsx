@@ -20,6 +20,7 @@ import { SVGRenderer } from 'echarts/renderers';
 import { isNumberCell } from '../../../shared/chart.helpers';
 import { numberFormat } from '../../../shared/language/formats';
 import { fontsOnTheirWay, inTime, withoutFonts } from './echart.fonts';
+import type { FontsLoading } from './echart.fonts';
 import { isRecord, list, rec } from './echart.helpers';
 import { buildOption, legendRoom, withZoom } from './echart.option';
 import { buildTheme, paletteOf, readTokens } from './echart.theme';
@@ -208,7 +209,7 @@ export class CfEchart {
   }
 
   // Draws the chart when the fonts that this option needs are there. An option that was set in the meantime may need others, so it is drawn anew.
-  private async drawWith(fonts: Promise<unknown>, option: OptionObject): Promise<void> {
+  private async drawWith(fonts: FontsLoading, option: OptionObject): Promise<void> {
     this.fonts = 'coming';
     if (!(await inTime(fonts))) {
       this.fonts = 'late';

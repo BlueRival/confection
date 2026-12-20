@@ -152,6 +152,32 @@ describe('tabs', () => {
     expect([none, (lock ?? '').length > 0, icons()[0] !== lock]).toEqual([undefined, true, true]);
   });
 
+  it('keeps the focus on the tab that a key reaches when it is already the selected one', async () => {
+    const host = await four();
+    await press(present(tabsOf(host)[0]), 'End');
+    await press(present(tabsOf(host)[3]), 'End');
+    expect([host.selected, host.shadowRoot?.activeElement]).toEqual([3, tabsOf(host)[3]]);
+  });
+
+  it('points each tab at its panel for assistive technology when the browser supports it', async () => {
+    const controls = new WeakMap<Element, Element[]>();
+    Object.defineProperty(Element.prototype, 'ariaControlsElements', {
+      configurable: true,
+      get(this: Element) {
+        return controls.get(this);
+      },
+      set(this: Element, value: Element[]) {
+        controls.set(this, value);
+      },
+    });
+    try {
+      const host = await four();
+      expect(tabsOf(host).map((tab) => controls.get(tab))).toEqual([...host.children].map((one) => [one]));
+    } finally {
+      Reflect.deleteProperty(Element.prototype, 'ariaControlsElements');
+    }
+  });
+
   it('gives the look of the tabs to its panels, and shows no tab when it has no panels', async () => {
     const host = await four({ variant: 'contained' });
     expect([...host.children].map((one) => one.getAttribute('variant'))).toEqual(['contained', 'contained', 'contained', 'contained']);

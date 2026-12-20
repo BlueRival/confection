@@ -1,5 +1,6 @@
 // What a person does to an element on the page, and what the page hears from it. Every act waits until the renders it causes are done.
 import { rendered } from './mount.ts';
+import type { SettingValue } from './sample.ts';
 
 /** The root an element renders in: its shadow root, or the element itself when it has none. */
 export const rootOf = (host: Element): Element | ShadowRoot => host.shadowRoot ?? host;
@@ -58,8 +59,8 @@ export const leave = (from: EventTarget, to: EventTarget | null = null): Promise
   send(from, new FocusEvent('focusout', { ...PERSON, relatedTarget: to }));
 
 /** Records the detail of every event of the name that reaches the element from now on. */
-export function heard(host: EventTarget, name: string): unknown[] {
-  const details: unknown[] = [];
+export function heard(host: EventTarget, name: string): SettingValue[] {
+  const details: SettingValue[] = [];
   host.addEventListener(name, (event) => details.push(event instanceof CustomEvent ? event.detail : null));
   return details;
 }

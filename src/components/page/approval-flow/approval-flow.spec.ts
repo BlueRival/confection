@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import './approval-flow.tsx';
@@ -19,7 +20,7 @@ const STAGES = ['Request', 'Review', 'Decision', 'Notification']
   .map((name) => `<cf-approval-stage name="${name}" detail="${name} detail"></cf-approval-stage>`)
   .join('');
 
-const flow = (settings: Record<string, unknown> = {}): Promise<HTMLElement> =>
+const flow = (settings: Record<string, SettingValue> = {}): Promise<HTMLElement> =>
   mountElement('cf-approval-flow', { number: 'REQ-1', ...settings }, STAGES);
 const actionButton = (host: HTMLElement, label: string): HTMLElement => {
   const found = allInside(host, '[part="action"]').find((button) => button.textContent?.trim() === label);

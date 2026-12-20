@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { z } from 'zod';
+import type { JsonValue } from '../builder/pipeline/schemas.ts';
 import { placeExample } from './example.ts';
 
 const run = promisify(execFile);
@@ -16,7 +17,16 @@ const OUTPUT = 64 * 1024 * 1024;
 export const APPLICATIONS = ['react', 'vue', 'angular', 'html'] as const;
 export type Application = (typeof APPLICATIONS)[number];
 
-const packedSchema = z.array(z.object({ filename: z.string().min(1), files: z.array(z.object({ path: z.string() })) })).length(1);
+const packedEntrySchema = z.object({ filename: z.string().min(1), files: z.array(z.object({ path: z.string() })) });
+const packedSchema = z.array(packedEntrySchema).length(1);
+// npm prints a list, or an object that holds the entries.
+const listedSchema = z.union([
+  packedSchema,
+  z
+    .record(z.string(), packedEntrySchema)
+    .transform((entries) => Object.values(entries))
+    .pipe(packedSchema),
+]);
 const failureSchema = z.object({ stdout: z.string(), stderr: z.string() });
 
 const environment = { npm_config_offline: 'true', ...process.env };
@@ -40,15 +50,14 @@ export interface Packed {
 
 /** Writes the file that npm would publish into a folder, and returns it. It packs the build that is there. */
 export async function packLibrary(into: string): Promise<Packed> {
-  const listed: unknown = JSON.parse(await npm(ROOT, ['pack', '--json', '--ignore-scripts', '--pack-destination', into]));
-  const [packed] = packedSchema.parse(Array.isArray(listed) ? listed : Object.values(Object(listed)));
+  const [packed] = listedSchema.parse(JSON.parse(await npm(ROOT, ['pack', '--json', '--ignore-scripts', '--pack-destination', into])));
   return { file: path.join(into, path.basename(packed?.filename ?? '')), paths: packed?.files.map((file) => file.path) ?? [] };
 }
 
 /** The targets in `exports` of a package.json that no path of the package matches. A `*` in a target matches any part of a path. */
-export function missingExports(exports: unknown, paths: readonly string[]): string[] {
+export function missingExports(exports: JsonValue, paths: readonly string[]): string[] {
   const missing: string[] = [];
-  const stack: unknown[] = [exports];
+  const stack: JsonValue[] = [exports];
   while (stack.length > 0) {
     const entry = stack.pop();
     if (typeof entry === 'string') {

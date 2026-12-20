@@ -22,6 +22,7 @@ import {
 import { BAR_GAP, FEW_BARS, FONT, lastOf, partsOf, pathText, pathsOf, valueOf } from './combo-chart.helpers';
 import type { BarLineFrame, BarLinePart, BarLineRow, BarLineSeries } from './combo-chart.types';
 import { textOf } from '../language/language';
+import type { Printable } from '../printable';
 
 export abstract class CfBarLineChartBase extends CfChart {
   /** The series to draw, each with its name and values. */
@@ -48,10 +49,10 @@ export abstract class CfBarLineChartBase extends CfChart {
   protected get rows(): BarLineRow[] {
     return (this.data ?? []).map((d) => ({ label: d.label ?? '', values: d.values }));
   }
-  protected axisText(label: unknown): string {
+  protected axisText(label: Printable): string {
     return String(label);
   }
-  protected longText(label: unknown): string {
+  protected longText(label: Printable): string {
     return String(label);
   }
 

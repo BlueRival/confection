@@ -79,8 +79,7 @@ describe('the option that is drawn', () => {
   });
 });
 
-const legends = (type: string): unknown =>
-  buildOption({ legend: [{ left: 0 }, { right: 0, itemHeight: 9 }], series: [{ type }] }, ctx()).option.legend;
+const legends = (type: string) => buildOption({ legend: [{ left: 0 }, { right: 0, itemHeight: 9 }], series: [{ type }] }, ctx()).option.legend;
 
 describe('an option for several widths', () => {
   it('has its base drawn in full, and each media option only in the parts it changes, all without color settings', () => {

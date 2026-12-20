@@ -3,8 +3,9 @@ import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseConfig } from './parse-config.ts';
+import type { JsonValue } from '../pipeline/schemas.ts';
 
-const problemsOf = (raw: unknown): string => {
+const problemsOf = (raw: JsonValue): string => {
   try {
     parseConfig(raw);
   } catch (error) {

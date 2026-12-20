@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './tooltip.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { inside, point, press, sendThroughSlot } from '../../../../spec-support/user.ts';
+import { inside, point, press, send, sendThroughSlot } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './tooltip.samples.ts';
 import { resolveTarget } from './tooltip.helpers.ts';
@@ -18,7 +19,7 @@ interface TooltipHost extends HTMLElement {
 }
 
 // A tooltip around a button, and its container, which hears the pointer.
-async function around(settings: Record<string, unknown> = {}): Promise<{ host: TooltipHost; container: HTMLElement; button: HTMLElement }> {
+async function around(settings: Record<string, SettingValue> = {}): Promise<{ host: TooltipHost; container: HTMLElement; button: HTMLElement }> {
   const host = await mountElement<TooltipHost>('cf-tooltip', { text: 'Exports the findings', delay: 300, ...settings }, '<button>Export</button>');
   return { host, container: inside(host, '.cf-tooltip'), button: present(host.querySelector('button')) };
 }
@@ -125,6 +126,16 @@ describe('using a tooltip', () => {
     expect(button.hasAttribute('aria-description')).toBe(false);
   });
 
+  it('moves the description to a new trigger when the page replaces the old one', async () => {
+    const { host, button } = await around();
+    await rendered();
+    const replacement = document.createElement('button');
+    button.replaceWith(replacement);
+    await send(inside(host, 'slot'), new Event('slotchange'));
+    await vi.waitFor(() => expect(replacement.getAttribute('aria-description')).toBe('Exports the findings'));
+    expect(button.hasAttribute('aria-description')).toBe(false);
+  });
+
   it('keeps a description that the trigger already has', async () => {
     const host = await mountElement<TooltipHost>(
       'cf-tooltip',
@@ -160,7 +171,7 @@ describe('where a tooltip opens', () => {
     { where: 'in that window from the left edge of a trigger at the left', left: 20, width: 20, page: 150, direction: 'ltr', align: 'start' },
   ])('opens $where', async ({ left, width, page, direction, align }) => {
     const { restore } = placeBoxes({ '.cf-tooltip': [left, 100, width, 40], '.cf-tooltip__bubble': [0, 0, 200, 30] }, page);
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, getPropertyValue: () => '' } as unknown as CSSStyleDeclaration);
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(Object.assign(Object.create(null), { direction, getPropertyValue: () => '' }));
     try {
       const { host } = await around({ open: true });
       await rendered();

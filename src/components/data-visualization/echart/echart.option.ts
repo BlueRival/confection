@@ -2,7 +2,7 @@ import { isRecord, legendTextWidth, list, rec, stripColors, withAlpha } from './
 import { legendHeight, legendNames } from './legend-room';
 import type { DrawContext, OptionObject, Tokens } from './echart.types';
 
-const hasFilledMarks = (series: readonly unknown[]): boolean => series.some((s) => isRecord(s) && (s.type === 'bar' || s.type === 'graph'));
+const hasFilledMarks = <Series>(series: readonly Series[]): boolean => series.some((s) => isRecord(s) && (s.type === 'bar' || s.type === 'graph'));
 
 // The height of the legend of an option at the width of the box, when the theme places it at the top (the option sets no place for it, and has one grid): the plot
 // starts below all of it, also when its items wrap onto a second row. 0 when there is no such legend.
@@ -23,7 +23,7 @@ export function legendRoom(option: OptionObject, t: Tokens, boxWidth: number): n
 
 // Accessibility and the decal patterns that separate series that draw filled marks. Lines, Sankey bands (labeled directly), and sequential
 // scales do not use them.
-function ariaOf(series: readonly unknown[], t: Tokens): OptionObject {
+function ariaOf<Series>(series: readonly Series[], t: Tokens): OptionObject {
   const pattern = withAlpha(t.surface, 0.5);
   return {
     enabled: true,

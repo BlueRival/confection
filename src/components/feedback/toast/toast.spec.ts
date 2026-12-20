@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, ready, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './toast-region.tsx';
 import './toast.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -16,7 +17,7 @@ interface ToastHost extends HTMLElement {
 }
 
 // A toast that stays until it is told otherwise, with the closes it has told the page about.
-async function toast(settings: Record<string, unknown> = {}): Promise<{ host: ToastHost; closes: unknown[] }> {
+async function toast(settings: Record<string, SettingValue> = {}): Promise<{ host: ToastHost; closes: SettingValue[] }> {
   const host = await mountElement<ToastHost>('cf-toast', { duration: 0, ...settings }, 'Saved');
   return { host, closes: heard(host, 'cf-close') };
 }
@@ -107,6 +108,13 @@ describe('toast', () => {
     expect(closes).toEqual([]);
     await vi.advanceTimersByTimeAsync(1);
     expect([closes, error.closes]).toEqual([[{ reason: 'timeout' }], []]);
+  });
+
+  it('stays open when the pointer enters a toast that has no time to run', async () => {
+    const { host, closes } = await toast();
+    await point(host, 'mouseenter');
+    await point(host, 'mouseleave');
+    expect([closes, host.leaving]).toEqual([[], false]);
   });
 
   it('stops its time while the pointer is over it, and goes on with what was left', async () => {

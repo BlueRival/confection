@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './multiselect.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -24,7 +25,7 @@ interface MultiHost extends HTMLElement {
 
 // The multiselect of four fruits, its input, the chosen values as the form gets them, and what the status region says.
 async function fruit(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: MultiHost; input: HTMLInputElement; sent: () => string[]; said: () => string }> {
   const host = await mountElement<MultiHost>('cf-multiselect', { label: 'Fruit', name: 'fruit', options: FRUIT, ...settings });
   const sent = (): string[] => {
@@ -181,7 +182,7 @@ describe('multiselect', () => {
 });
 
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
-const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
+const rests = async (settings: Record<string, SettingValue>): Promise<boolean> => {
   const box = inside(await mountElement('cf-multiselect', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
   expect(box.querySelector('#control')).not.toBeNull();
   return box.classList.contains('cf-floating-label--resting');

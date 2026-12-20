@@ -12,7 +12,7 @@ const GAP = 2;
 // The height of a very small level, so it can still be seen.
 const SMALLEST = 1;
 
-const numberOf = (value: unknown): number | null => (typeof value === 'number' && Number.isFinite(value) ? value : null);
+const numberOf = <Value>(value: Value): number | null => (typeof value === 'number' && Number.isFinite(value) ? value : null);
 const sizeOf = (value: number | null): number => Math.max(0, value ?? 0);
 
 /** The levels of the chart from its data, in the order given, with their shares of the total. A value below zero has no share. */

@@ -133,34 +133,33 @@ export class CfTooltip {
   private place(): void {
     const bubble = this.bubble();
     const container = this.host.shadowRoot?.querySelector('.cf-tooltip');
-    if (!bubble || !container) {
-      return;
+    if (bubble && container) {
+      const box = container.getBoundingClientRect();
+      const height = bubble.offsetHeight;
+      const width = bubble.offsetWidth;
+      const room = { below: window.innerHeight - box.bottom, above: box.top };
+      // A tooltip whose trigger is outside the window keeps the side that `placement` names.
+      this._above = this.placement === 'top' ? !inWindow(box) || room.above >= height || room.above > room.below : opensAbove(box, height);
+      const viewport = document.documentElement.clientWidth;
+      const centered = box.left + box.width / 2 - width / 2;
+      let align: string;
+      if (centered >= 0 && centered + width <= viewport) {
+        align = 'center';
+      } else if (box.left + width <= viewport) {
+        align = 'start';
+      } else if (box.right - width >= 0) {
+        align = 'end';
+      } else {
+        align = centered < 0 ? 'start' : 'end';
+      }
+      const left = { center: centered, start: box.left, end: box.right - width }[align] ?? centered;
+      this._shift = leftInWindow(left, width, 0) - left;
+      // Physical left and right differ from start and end in a right-to-left page.
+      if (getComputedStyle(this.host).direction === 'rtl' && align !== 'center') {
+        align = align === 'start' ? 'end' : 'start';
+      }
+      this._align = align;
     }
-    const box = container.getBoundingClientRect();
-    const height = bubble.offsetHeight;
-    const width = bubble.offsetWidth;
-    const room = { below: window.innerHeight - box.bottom, above: box.top };
-    // A tooltip whose trigger is outside the window keeps the side that `placement` names.
-    this._above = this.placement === 'top' ? !inWindow(box) || room.above >= height || room.above > room.below : opensAbove(box, height);
-    const viewport = document.documentElement.clientWidth;
-    const centered = box.left + box.width / 2 - width / 2;
-    let align: string;
-    if (centered >= 0 && centered + width <= viewport) {
-      align = 'center';
-    } else if (box.left + width <= viewport) {
-      align = 'start';
-    } else if (box.right - width >= 0) {
-      align = 'end';
-    } else {
-      align = centered < 0 ? 'start' : 'end';
-    }
-    const left = { center: centered, start: box.left, end: box.right - width }[align] ?? centered;
-    this._shift = leftInWindow(left, width, 0) - left;
-    // Physical left and right differ from start and end in a right-to-left page.
-    if (getComputedStyle(this.host).direction === 'rtl' && align !== 'center') {
-      align = align === 'start' ? 'end' : 'start';
-    }
-    this._align = align;
   }
 
   private schedule(): void {

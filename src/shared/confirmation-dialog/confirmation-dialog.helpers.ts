@@ -27,9 +27,8 @@ export function confirmDialog({ heading, message, confirmLabel, cancelLabel, var
       resolve(confirmed);
     });
     document.body.append(dialog);
-    const show: unknown = Reflect.get(dialog, 'show');
-    if (typeof show === 'function') {
-      void show.call(dialog);
+    if ('show' in dialog && typeof dialog.show === 'function') {
+      void dialog.show();
     }
   });
 }

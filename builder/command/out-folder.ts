@@ -5,11 +5,12 @@ import path from 'node:path';
 import { BuilderError } from '../pipeline/builder-error.ts';
 import { removeInside } from '../pipeline/remove-tree.ts';
 import { isLibrary } from './library-package.ts';
+import type { JsonValue } from '../pipeline/schemas.ts';
 
 /** What a build writes into the folder of a library. Anything else in the folder is the user's and stays. */
 const WRITTEN = ['package.json', 'LICENSE', 'dist'] as const;
 
-function readJson(file: string): unknown {
+function readJson(file: string): JsonValue | undefined {
   try {
     return JSON.parse(fs.readFileSync(file, 'utf8'));
   } catch {
@@ -18,7 +19,7 @@ function readJson(file: string): unknown {
 }
 
 /** The package.json of the library in the folder, or undefined when the folder is new or empty. Throws when the folder holds anything else. */
-export function previousLibrary(out: string): unknown {
+export function previousLibrary(out: string): JsonValue | undefined {
   const stats = fs.statSync(out, { throwIfNoEntry: false });
   if (stats === undefined) {
     return undefined;

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { allInside, click, heard, inside, point, press, send, textsOf } from '../../../../spec-support/user.ts';
@@ -8,7 +9,7 @@ import { samples } from './command-palette.samples.ts';
 
 interface PaletteHost extends HTMLElement {
   open: boolean;
-  commands: unknown[];
+  commands: SettingValue[];
   show(): Promise<void>;
   close(): Promise<void>;
 }
@@ -20,7 +21,7 @@ const COMMANDS = [
 ];
 
 // An open palette, and what a person sees and does in it: the commands shown, the one that Enter runs, and typed text.
-async function palette(settings: Record<string, unknown> = {}) {
+async function palette(settings: Record<string, SettingValue> = {}) {
   const host = await mountElement<PaletteHost>('cf-command-palette', { commands: COMMANDS, open: true, ...settings }, '');
   const input = inside<HTMLInputElement>(host, '#input');
   const shown = (): string[] => textsOf(host, '[role="option"]');

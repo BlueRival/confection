@@ -7,6 +7,7 @@ import { RESERVED, ROLE_BY_POSITION } from './config.ts';
 import { stockFileName } from '../../pipeline/stock-folder.ts';
 import { z } from 'zod';
 import { parsed } from '../../pipeline/schemas.ts';
+import { known } from '../../pipeline/known.ts';
 import { seedsFromLogo } from './logo-seeds.ts';
 import { filled } from '../../boundaries/filled.ts';
 import { descriptions } from './descriptions.ts';
@@ -38,7 +39,7 @@ type Family = {
   brandName?: string;
 };
 type Anchor = { readonly label: string; readonly seed: Seed };
-type Namer = (...candidates: unknown[]) => string;
+type Namer = (...candidates: (string | undefined)[]) => string;
 type Tint = 'none' | 'low' | 'medium';
 type NeutralHue = 'primary' | 'warm' | 'cool' | 'none';
 type Fit = 'keep' | 'snap' | 'strict';
@@ -54,11 +55,7 @@ const toOklch = converter('oklch');
 const toOklab = converter('oklab');
 const toRgb = converter('rgb');
 
-const FITS: readonly Fit[] = ['keep', 'snap', 'strict'];
-const HARMONIES = ['monochromatic', 'analogous', 'complementary', 'split-complementary', 'triadic', 'tetradic'] as const;
 const HARMONY_STEP = { analogous: 30, complementary: 180, 'split-complementary': 150, triadic: 120, tetradic: 90, monochromatic: 15 };
-const NEUTRAL_HUES: readonly NeutralHue[] = ['primary', 'warm', 'cool', 'none'];
-const NEUTRAL_TINTS: readonly Tint[] = ['none', 'low', 'medium'];
 const DERIVED_KEYS = ['seeds', 'fit', 'harmony', 'neutral', 'roles', 'ink', 'ramp', 'chart'];
 
 // The families of the explicit form, in template order. The error, warning, success, info, and visited roles
@@ -100,7 +97,7 @@ function oklabDistance(hexA: string, hexB: string): number {
   return Math.hypot(a.l - b.l, a.a - b.a, a.b - b.b);
 }
 
-function normalizeHexInput(value: unknown, path: string): string {
+function normalizeHexInput(value: string | undefined, path: string): string {
   if (typeof value !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(value)) {
     fail(path, `expected a 6-digit hex color, got ${JSON.stringify(value)}`);
   }
@@ -168,20 +165,8 @@ function checkInput(color: ColorSection): { fit: Fit; harmony: Harmony; tint: Ti
   }
   const fit = color.fit ?? 'keep';
   const harmony = color.harmony ?? 'analogous';
-  if (!FITS.includes(fit)) {
-    fail('fit', `expected one of ${FITS.join(', ')}`);
-  }
-  if (!HARMONIES.includes(harmony)) {
-    fail('harmony', `expected one of ${HARMONIES.join(', ')}`);
-  }
   const tint = color.neutral?.tint ?? 'low';
   const hue = color.neutral?.hue ?? 'primary';
-  if (!NEUTRAL_TINTS.includes(tint)) {
-    fail('neutral.tint', `expected one of ${NEUTRAL_TINTS.join(', ')}`);
-  }
-  if (!NEUTRAL_HUES.includes(hue)) {
-    fail('neutral.hue', `expected one of ${NEUTRAL_HUES.join(', ')}`);
-  }
   return { fit, harmony, tint, hue };
 }
 
@@ -191,9 +176,6 @@ function readSeeds(spec: ColorSection['seeds'], context: Context, report: string
   }
   if (spec.from === 'logo') {
     return seedsFromLogoFile(spec, context, report);
-  }
-  if (spec.from !== 'keys') {
-    return fail('seeds.from', 'expected "keys" or "logo"');
   }
   if (!Array.isArray(spec.keys) || spec.keys.length < 1 || spec.keys.length > 8) {
     fail('seeds.keys', 'expected 1 to 8 key colors');
@@ -216,14 +198,14 @@ function seedsFromLogoFile(spec: NonNullable<ColorSection['seeds']>, context: Co
 }
 
 // A family or brand color name: lower case letters and digits, not reserved, not used yet.
-const clean = (name: unknown): string =>
+const clean = (name: string | undefined): string =>
   String(name ?? '')
     .toLowerCase()
     .replace(/[^a-z0-9]/g, '');
 
 function makeNamer(): Namer {
   const used = new Set([...RESERVED, 'spectrum', 'official']);
-  return (...candidates: unknown[]): string => {
+  return (...candidates: (string | undefined)[]): string => {
     const valid = candidates.map(clean).filter((c) => /^[a-z][a-z0-9]*$/.test(c));
     const free = valid.find((c) => !used.has(c));
     if (free) {
@@ -331,10 +313,7 @@ function describeSeed({ s, seed, role }: { s: string; seed: number; role: string
 
 // Assigns the 7 colored families: the primary, the 5 roles in hue zones, and the accent.
 function assignFamilies(seeds: readonly Seed[], harmony: Harmony, zones: Zones, name: Namer, chosen: ReadonlyMap<string, Seed>): Map<string, Family> {
-  const primary = seeds[0];
-  if (primary === undefined) {
-    throw new TypeError('There is no key color');
-  }
+  const primary = known(seeds[0], 'There is no key color');
   const families = new Map<string, Family>();
   const taken = new Set([primary.zone.name]);
   const chroma = functionalChroma(seeds);
@@ -514,13 +493,13 @@ function jobDone(hex: string, primary: boolean, ramp: Ramp): boolean {
   return Math.max(contrast(hex, '#FFFFFF'), contrast(hex, ramp[90])) >= MIN_TEXT;
 }
 
-function snapSeed(seed: Seed, ramp: Ramp): Snapped | null {
+// The grades of a ramp are solved to fixed luminances, so the darkest grade carries white text and the lightest carries dark text: some grade
+// of every ramp does the job.
+function snapSeed(seed: Seed, ramp: Ramp): Snapped {
   const own = colorRamp(seed.hex);
   const candidates = GRADES.filter((g) => jobDone(own[g], seed.i === 1, ramp));
-  if (candidates.length === 0) {
-    return null;
-  }
-  const grade = candidates.reduce((best, g) => (oklabDistance(own[g], seed.hex) < oklabDistance(own[best], seed.hex) ? g : best));
+  const first = known(candidates[0], `No grade of the ramp of key color ${seed.i} (${seed.hex}) can do its job`);
+  const grade = candidates.reduce((best, g) => (oklabDistance(own[g], seed.hex) < oklabDistance(own[best], seed.hex) ? g : best), first);
   return { grade, hex: own[grade], distance: oklabDistance(own[grade], seed.hex) };
 }
 
@@ -539,10 +518,6 @@ function applyFit(fit: Fit, seeds: readonly Seed[], ramp: Ramp, report: string[]
       continue;
     }
     const snapped = snapSeed(p.seed, ramp);
-    if (!snapped) {
-      report.push(`Key color ${p.seed.i} (${p.seed.hex}) cannot do its job (${p.text}) and no grade of its ramp can. It is kept.`);
-      continue;
-    }
     moved.set(p.seed.i, snapped);
     report.push(
       `Key color ${p.seed.i} (${p.seed.hex}) cannot do its job: ${p.text}. It snapped to ramp grade ${snapped.grade}, ${snapped.hex}, an OKLab distance of ${snapped.distance.toFixed(3)}. The source value is kept under color.brand.official.`,
@@ -603,11 +578,8 @@ export function deriveExplicit(
   const name = makeNamer();
   const chosen = readChosen(colorSection, seeds);
   const families = assignFamilies(seeds, harmony, zones, name, chosen);
-  const primaryFamily = families.get('primary');
-  const [firstSeed] = seeds;
-  if (primaryFamily === undefined || firstSeed === undefined) {
-    throw new TypeError('There is no primary family');
-  }
+  const primaryFamily = known(families.get('primary'), 'There is no primary family');
+  const firstSeed = known(seeds[0], 'There is no key color');
   const spec = neutralSpec(tint, hue, primaryFamily, firstSeed);
   const neutral = neutralName(spec, name);
   const ramp = neutralRamp(spec.hueHex, spec.tint);
@@ -618,13 +590,7 @@ export function deriveExplicit(
   const brand: { name: string; hex: string; description: string }[] = [];
   const brandNameOf = new Map<number | string, string>();
   const official: { name: string; hex: string; description: string }[] = [];
-  const familyOf = (role: string): Family => {
-    const family = families.get(role);
-    if (family === undefined) {
-      throw new TypeError(`There is no family for ${role}`);
-    }
-    return family;
-  };
+  const familyOf = (role: string): Family => known(families.get(role), `There is no family for ${role}`);
   const words = descriptions(registry).derived;
   for (const s of seeds) {
     const fam = [...families.entries()].find(([, f]) => f.seed === s);
@@ -663,10 +629,7 @@ export function deriveExplicit(
     return { name: f.name, anchor: f.seed ? f.seed.hex : f.hex };
   });
   report.push(`Neutral: ${neutral}, tint ${spec.tint}${spec.tint === 'none' ? '' : `, hue from ${hue === 'primary' ? 'the primary' : hue}`}.`);
-  const [firstFamily] = famList;
-  if (firstFamily === undefined) {
-    throw new TypeError('There is no family');
-  }
+  const firstFamily = known(famList[0], 'There is no family');
   const color = {
     brand,
     ...(official.length > 0 || colorSection.official ? { official: [...official, ...(colorSection.official ?? [])] } : {}),
@@ -710,10 +673,7 @@ function givenFamilies(color: Explicit): Given[] {
 // The color that is made for a role that the config gives no color for, as the derived form makes one: the accent from the primary by the harmony,
 // any other in the part of the hue circle of its role, away from the colors that the config gives there.
 function madeColor(role: string, colors: readonly (Described & { readonly hex: string })[], zones: Zones): { hex: string; how: string } {
-  const [primary] = colors;
-  if (primary === undefined) {
-    throw new TypeError('There is no first family color');
-  }
+  const primary = known(colors[0], 'There is no first family color');
   if (role === 'accent') {
     const hue = norm(primary.h + HARMONY_STEP[FILL_HARMONY]);
     return {

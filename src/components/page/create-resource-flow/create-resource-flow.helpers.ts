@@ -21,7 +21,7 @@ export const isListLink = (event: Event): boolean => {
 
 // Calls a method of a library element, such as `show`, when the element has it.
 export const callMethod = (element: Element | null | undefined, name: string): void => {
-  const method: unknown = element ? Reflect.get(element, name) : undefined;
+  const method = element ? Reflect.get(element, name) : undefined;
   if (element && typeof method === 'function') {
     void method.call(element);
   }

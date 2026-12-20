@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { type Place, placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
@@ -17,7 +18,9 @@ interface CardHost extends HTMLElement {
 }
 
 // A card about a link, with a link in the card. The frame hears the pointer and the focus.
-async function card(settings: Record<string, unknown> = {}): Promise<{ host: CardHost; frame: HTMLElement; link: HTMLElement; inner: HTMLElement }> {
+async function card(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: CardHost; frame: HTMLElement; link: HTMLElement; inner: HTMLElement }> {
   const host = await mountElement<CardHost>(
     'cf-hover-card',
     { delay: 300, ...settings },

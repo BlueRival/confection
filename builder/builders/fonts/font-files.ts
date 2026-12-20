@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { facesFileSchema, fontFaceCss } from '../../lib/font-faces.ts';
 import type { StoredFace } from '../../lib/font-faces.ts';
 import { BuilderError } from '../../pipeline/builder-error.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 /** The folder of the fonts in the output, and the stylesheet in it that declares every font face. */
 export const FONTS_FOLDER = 'fonts';
@@ -33,7 +34,7 @@ export interface FamilyFaces extends FontFamily {
 }
 
 /** The families that a build needs, in the order display, text, mono, each once. `data` is what the token engines give back. */
-export function fontFamiliesOf(data: unknown): readonly FontFamily[] {
+export function fontFamiliesOf(data: JsonValue): readonly FontFamily[] {
   const { display, text, mono } = engineDataSchema.parse(data).fonts;
   const named = [display, text, mono].flatMap(({ family, folder }) => (folder === undefined ? [] : [{ family, folder }]));
   return named.filter((font, index) => named.findIndex((other) => other.folder === font.folder) === index);

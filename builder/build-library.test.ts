@@ -6,6 +6,7 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildLibrary } from './build-library.ts';
 import { removeWhole } from './pipeline/remove-tree.ts';
+import type { JsonValue } from './pipeline/schemas.ts';
 import { finishLibrary } from './finish-library.ts';
 import { libraryDescriptionSchema, sourceItemsSchema } from './boundaries/library-description.ts';
 import { stencilDocsSchema } from './boundaries/stencil-docs.ts';
@@ -98,7 +99,7 @@ describe.each(['source', 'lean', 'public'])('the build of the config %s', (name)
   });
 });
 
-const mapsOf = (name: string): unknown => JSON.parse(text(name, '.build', 'source-maps.tsconfig.json'));
+const mapsOf = (name: string): JsonValue => JSON.parse(text(name, '.build', 'source-maps.tsconfig.json'));
 
 describe('the source maps', () => {
   it('are on for a config that does not name them, and off for a config that turns them off', () => {
@@ -142,7 +143,7 @@ describe('a config with another prefix and other color families', () => {
 
   // Stencil reads each entry of "include" as a path from the root of the library, and warns when none is the source folder it compiles.
   it('tells the Stencil build of a tsconfig whose include is the folder of the copy', () => {
-    const tsconfig: unknown = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'tsconfig.build.json'), 'utf8'));
+    const tsconfig: JsonValue = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'tsconfig.build.json'), 'utf8'));
     expect(tsconfig).toEqual({ extends: './tsconfig.json', include: [path.join('.build', 'src')], exclude: [] });
   });
 
@@ -347,7 +348,7 @@ describe('the step after the Stencil build', () => {
   });
 
   it('writes an email module that runs with no browser and fills a layout in the words of the config', async () => {
-    const email = (await import(at('public', 'dist', 'email', 'index.js'))) as Record<string, unknown>;
+    const email = await import(at('public', 'dist', 'email', 'index.js'));
     expect(Object.keys(email).length).toBeGreaterThan(0);
     expect(text('public', 'dist', 'email', 'index.js')).toContain('footer.department');
     expect(text('public', 'dist', 'email', 'index.d.ts')).toBe(text('public', '.build', 'email', 'index.d.ts'));

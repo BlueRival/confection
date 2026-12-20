@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { defineLanguage } from '../../../shared/language/define-language.ts';
 import { spanish } from '../../../shared/language/spanish.ts';
 import './number-input.tsx';
@@ -10,11 +11,12 @@ import { enter, heard, inside, press, send, textsOf } from '../../../../spec-sup
 import { samples } from './number-input.samples.ts';
 
 interface NumberHost extends HTMLElement {
+  formResetCallback(): void;
   value: string;
 }
 
 // The number field, and its native input.
-async function field(settings: Record<string, unknown> = {}): Promise<{ host: NumberHost; input: HTMLInputElement }> {
+async function field(settings: Record<string, SettingValue> = {}): Promise<{ host: NumberHost; input: HTMLInputElement }> {
   const host = await mountElement<NumberHost>('cf-number-input', { label: 'Amount', name: 'amount', ...settings });
   return { host, input: inside<HTMLInputElement>(host, '#control') };
 }
@@ -126,7 +128,7 @@ describe('number-input', () => {
     await send(host, new Event('invalid'));
     expect(shown(host)).toBe('Error: Enter a number');
     await enter(input, '4');
-    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    host.formResetCallback();
     await send(host, new Event('x'));
     expect([host.value, shown(host)]).toEqual(['', '']);
   });
@@ -146,7 +148,7 @@ describe('number-input', () => {
 });
 
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
-const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
+const rests = async (settings: Record<string, SettingValue>): Promise<boolean> => {
   const box = inside(await mountElement('cf-number-input', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
   expect(box.querySelector('#control')).not.toBeNull();
   return box.classList.contains('cf-floating-label--resting');

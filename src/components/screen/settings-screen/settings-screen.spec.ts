@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { z } from 'zod';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, textsOf } from '../../../../spec-support/user.ts';
 import './settings-actions.tsx';
@@ -19,11 +21,9 @@ describe('settings-screen', () => {
 
 const SECTIONS =
   '<cf-settings-section name="alerts" heading="Alerts" icon="bell"></cf-settings-section><cf-settings-section name="danger" heading="Danger zone" icon="nope" heading-level="3" irreversible></cf-settings-section>';
-const screen = (settings: Record<string, unknown> = {}): Promise<HTMLElement> => mountElement('cf-settings-screen', settings, SECTIONS);
-const linksOf = (host: HTMLElement): Array<Record<string, unknown>> => {
-  const items: unknown = Reflect.get(inside(host, 'cf-side-navigation'), 'items');
-  return Array.isArray(items) ? items.filter((item): item is Record<string, unknown> => typeof item === 'object' && item !== null) : [];
-};
+const screen = (settings: Record<string, SettingValue> = {}): Promise<HTMLElement> => mountElement('cf-settings-screen', settings, SECTIONS);
+const linksSchema = z.array(z.object({ label: z.string(), href: z.string(), icon: z.string(), current: z.boolean() }));
+const linksOf = (host: HTMLElement): z.infer<typeof linksSchema> => linksSchema.parse(Reflect.get(inside(host, 'cf-side-navigation'), 'items'));
 
 describe('settings-screen behavior', () => {
   const scrolled: Element[] = [];

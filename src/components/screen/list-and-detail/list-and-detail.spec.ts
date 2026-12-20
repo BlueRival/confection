@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './list-and-detail-item.tsx';
 import './list-and-detail.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -18,7 +19,7 @@ const ITEMS =
 
 // The layout of three records, its listbox, and the options.
 async function records(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
   html = ITEMS,
 ): Promise<{ host: LayoutHost; list: HTMLElement; options: () => HTMLElement[] }> {
   const host = await mountElement<LayoutHost>('cf-list-and-detail', { heading: 'Records', selected: 'a', ...settings }, html);

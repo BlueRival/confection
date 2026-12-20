@@ -35,7 +35,7 @@ function section(heading: string, lines: readonly string[]): string[] {
 }
 
 /** The report in Markdown: when, which commit, the result and the counts, then each failed test and each file that could not run. */
-export function writeReport(json: unknown, run: Run): string {
+export function writeReport<Json>(json: Json, run: Run): string {
   const files = resultsSchema.parse(json).testResults;
   const tests = files.flatMap((file) => file.assertionResults);
   const count = (status: string): number => tests.filter((test) => test.status === status).length;

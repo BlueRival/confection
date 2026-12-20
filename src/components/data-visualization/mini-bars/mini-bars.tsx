@@ -59,11 +59,10 @@ export class CfMiniBars extends CfSkeletonElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.resizeObserver = resizeObserver(([entry]) => {
-      if (!entry) {
-        return;
+      if (entry) {
+        this.width = Math.floor(entry.contentRect.width);
+        this.height = Math.floor(entry.contentRect.height);
       }
-      this.width = Math.floor(entry.contentRect.width);
-      this.height = Math.floor(entry.contentRect.height);
     });
     this.resizeObserver.observe(this.host);
   }

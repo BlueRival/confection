@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './dropdown-menu.tsx';
@@ -25,12 +26,12 @@ const ITEMS = [
 
 interface MenuHost extends HTMLElement {
   open: boolean;
-  items: unknown[];
+  items: SettingValue[];
 }
 
 // The menu with its trigger, and the text of the item that has the focus.
 async function menu(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: MenuHost; trigger: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
   const host = await mountElement<MenuHost>('cf-dropdown-menu', { label: 'Actions', items: ITEMS, ...settings });
   const focused = (): string | undefined => host.shadowRoot?.activeElement?.textContent?.trim();
@@ -269,6 +270,30 @@ describe('the submenus of a dropdown menu', () => {
     vi.advanceTimersByTime(250);
     await rendered();
     expect([openSubmenus(host), focused()]).toEqual([['Move to'], 'Export as']);
+  });
+
+  it('keeps a submenu open when the mouse rests on the item that already opened it', async () => {
+    const { host, trigger } = await menu({ items: NESTED });
+    await click(trigger);
+    await click(inside(host, '#item-1'));
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await point(inside(host, '#item-1'), 'pointerenter', { pointerType: 'mouse' });
+    vi.advanceTimersByTime(250);
+    await rendered();
+    expect(openSubmenus(host)).toEqual(['Export as']);
+  });
+
+  it('moves the focus into a submenu that the mouse opened when Right is pressed on its item', async () => {
+    const { host, trigger, list, focused } = await menu({ items: NESTED });
+    await press(trigger, 'ArrowDown');
+    await press(list, 'ArrowDown');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await point(inside(host, '#item-1'), 'pointerenter', { pointerType: 'mouse' });
+    vi.advanceTimersByTime(250);
+    await rendered();
+    expect([openSubmenus(host), focused()]).toEqual([['Export as'], 'Export as']);
+    await press(list, 'ArrowRight');
+    expect(focused()).toBe('PDF');
   });
 
   it('does not open because a finger passes over its item', async () => {

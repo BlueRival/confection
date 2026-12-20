@@ -8,4 +8,4 @@ export class BuilderError extends Error {
 }
 
 /** The message of anything that was thrown: the message of an Error, and the text of any other value. */
-export const messageOf = (thrown: unknown): string => (thrown instanceof Error ? thrown.message : String(thrown));
+export const messageOf = <Thrown>(thrown: Thrown): string => (thrown instanceof Error ? thrown.message : String(thrown));

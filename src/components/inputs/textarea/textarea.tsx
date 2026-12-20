@@ -63,11 +63,7 @@ export class CfTextarea extends CfTextControl {
     return this.maxlength ? this.maxlength - (this.value ?? '').length : null;
   }
 
-  private get countText(): string {
-    const left = this.remaining;
-    if (left === null) {
-      return '';
-    }
+  private countText(left: number): string {
     const n = Math.abs(left);
     return textOf(this.host, left >= 0 ? 'charactersRemaining' : 'charactersTooMany', { count: n });
   }
@@ -77,7 +73,7 @@ export class CfTextarea extends CfTextControl {
     clearTimeout(this.announceTimer);
     this.announceTimer = setTimeout(() => {
       const left = this.remaining;
-      this.announcement = left !== null && left <= ANNOUNCE_AT ? this.countText : '';
+      this.announcement = left !== null && left <= ANNOUNCE_AT ? this.countText(left) : '';
     }, ANNOUNCE_DELAY);
   };
 
@@ -85,10 +81,11 @@ export class CfTextarea extends CfTextControl {
     if (!this.characterCount || !this.maxlength) {
       return null;
     }
-    const over = (this.remaining ?? 0) < 0;
+    const left = this.remaining ?? 0;
+    const over = left < 0;
     return [
       <p part="count" class={{ 'cf-textarea__count': true, 'cf-textarea__count--over': over }} aria-hidden="true">
-        {this.countText}
+        {this.countText(left)}
       </p>,
       <p class="cf-visually-hidden-text" aria-live="polite">
         {this.announcement}

@@ -1,5 +1,6 @@
 // Announces a message from any code, without a reference to the announcer. The first call places the announcer on the page.
 import type { Politeness } from './live-region-announcer.types';
+import type { Printable } from '../printable';
 
 const TAG = 'cf-live-region-announcer';
 
@@ -23,7 +24,7 @@ function announcerOfPage(): Element {
 }
 
 /** Finds the page's announcer, or places a new one at the end of the body, and queues the message on it. */
-export function announce(message: unknown, options: { politeness?: Politeness } = {}): void {
+export function announce(message: Printable, options: { politeness?: Politeness } = {}): void {
   const text = String(message ?? '').trim();
   if (!text) {
     return;

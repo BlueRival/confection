@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './create-resource-flow.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -23,7 +24,7 @@ function enterIn(holder: HTMLElement, field: HTMLElement, more: KeyboardEventIni
 }
 
 // The flow with its list and two fields, and the part of it that a person uses.
-async function flow(settings: Record<string, unknown> = {}): Promise<{ host: FlowHost; part: (name: string) => HTMLElement }> {
+async function flow(settings: Record<string, SettingValue> = {}): Promise<{ host: FlowHost; part: (name: string) => HTMLElement }> {
   const host = await mountElement<FlowHost>('cf-create-resource-flow', { heading: 'Alerts', createLabel: 'Create alert', ...settings }, LIST);
   return { host, part: (name) => inside(host, `[part="${name}"]`) };
 }
@@ -57,6 +58,13 @@ describe('create resource flow behavior', () => {
       { text: 'Create alert' },
     ]);
     expect(Reflect.get(inside(page.host, '[part="form-header"]'), 'heading')).toBe('Create alert');
+  });
+
+  it('closes the form page again before its heading is drawn, and shows the list', async () => {
+    const { host, part } = await flow({ form: 'page' });
+    await host.open();
+    await host.close();
+    expect([host.view, part('primary-button') === host.shadowRoot?.activeElement]).toEqual(['list', true]);
   });
 
   it('closes with close(), tells the page once, shows the list again, and moves the focus to the create button', async () => {

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './theme-toggle.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './theme-toggle.samples.ts';
@@ -22,7 +23,7 @@ afterEach(() => {
 const page = (): string | null => document.documentElement.getAttribute('data-theme');
 const choose = (host: HTMLElement, value: string): Promise<Event> =>
   send(inside(host, `input[value="${value}"]`), new Event('change', { bubbles: true }));
-const chosen = (host: HTMLElement): unknown => Reflect.get(host, 'value');
+const chosen = (host: HTMLElement): SettingValue => Reflect.get(host, 'value');
 
 const refuse = (): never => {
   throw new Error('refused');

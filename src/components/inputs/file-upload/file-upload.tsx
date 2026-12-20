@@ -6,6 +6,8 @@ import { Icon } from '../../../shared/icon/icon';
 import { MB, articleFor, list, sameFile, sizeText, typeName } from './file-upload.helpers';
 import type { FileEntry } from './file-upload.types';
 import { languageOf, textOf } from '../../../shared/language/language';
+import type { FormValue } from '../../../shared/form-state';
+import type { NativeControl } from '../../../shared/field';
 
 /**
  * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
@@ -171,7 +173,7 @@ export class CfFileUpload extends CfFormControl {
   }
 
   // The files that the browser kept, which are the ones that had no error.
-  override formStateRestoreCallback(state: unknown): void {
+  override formStateRestoreCallback(state: FormValue): void {
     if (!(state instanceof FormData)) {
       return;
     }
@@ -179,11 +181,7 @@ export class CfFileUpload extends CfFormControl {
     this.entries = files.map((file) => ({ id: this.nextId++, file, error: this.problem(file) }));
   }
 
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) {
-      return;
-    }
+  protected override copyValidity(control: NativeControl): void {
     if (this.error) {
       this.internals.setValidity({ customError: true }, this.error, control);
     } else if (this.entries.some((e) => e.error)) {

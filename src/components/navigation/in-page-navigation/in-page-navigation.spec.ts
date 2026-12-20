@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './in-page-navigation.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -15,12 +16,19 @@ const ITEMS = [
 
 interface NavHost extends HTMLElement {
   current: string;
-  items: unknown[];
+  items: SettingValue[];
 }
 
 // An IntersectionObserver that the test drives: it records what is watched and lets the test report what is in view.
-class MockObserver {
+class MockObserver implements IntersectionObserver {
   static made: MockObserver[] = [];
+  readonly root = null;
+  readonly rootMargin = '';
+  readonly scrollMargin = '';
+  readonly thresholds: readonly number[] = [];
+  takeRecords(): IntersectionObserverEntry[] {
+    return [];
+  }
   watched: Element[] = [];
   disconnected = false;
   constructor(private readonly callback: IntersectionObserverCallback) {
@@ -36,13 +44,13 @@ class MockObserver {
   see(inView: readonly string[], out: readonly string[] = []): void {
     const entry = (id: string, isIntersecting: boolean): IntersectionObserverEntry =>
       ({ target: present(this.watched.find((one) => one.id === id)), isIntersecting }) as IntersectionObserverEntry;
-    this.callback([...inView.map((id) => entry(id, true)), ...out.map((id) => entry(id, false))], this as unknown as IntersectionObserver);
+    this.callback([...inView.map((id) => entry(id, true)), ...out.map((id) => entry(id, false))], this);
   }
 }
 const latest = (): MockObserver => present(MockObserver.made.at(-1));
 
 // The page with a heading for each item, and the navigation on top of it.
-async function page(settings: Record<string, unknown> = {}): Promise<{ host: NavHost; headings: HTMLElement[] }> {
+async function page(settings: Record<string, SettingValue> = {}): Promise<{ host: NavHost; headings: HTMLElement[] }> {
   vi.stubGlobal('IntersectionObserver', MockObserver);
   // In this DOM the document is not an instance of the global Document, which it is in a browser.
   vi.stubGlobal('Document', document.constructor);
@@ -155,6 +163,20 @@ describe('in-page-navigation', () => {
     expect(latest().disconnected).toBe(true);
     vi.spyOn(window, 'scrollY', 'get').mockReturnValue(1400);
     await send(window, new Event('scroll'));
+    expect(host.current).toBe('');
+  });
+});
+
+describe('in-page-navigation without items', () => {
+  it('marks no section when the page reaches its end and the list is empty', async () => {
+    const { host } = await page();
+    host.items = [];
+    await send(host, new Event('x'));
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(600);
+    vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(2000);
+    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(1400);
+    latest().see([]);
+    await send(host, new Event('x'));
     expect(host.current).toBe('');
   });
 });

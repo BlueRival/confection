@@ -5,9 +5,11 @@ import { STOCK_FOLDER, stockFileName } from '../../pipeline/stock-folder.ts';
 import { parseTokenRoles } from '../../pipeline/token-roles.ts';
 import { normalizeConfig } from './config.ts';
 import type { NormalizedConfig } from './config.ts';
+import type { Writable } from './json.ts';
 import { cssStack, fontData, fontFile, renamePrefix, typeFile, untestedReport, weightReport } from './fonts.ts';
 import { registryOf } from './registry.ts';
 import type { Registry } from './registry.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const registry = registryOf(STOCK_FOLDER);
 const roles = parseTokenRoles(registry.text('token-roles.json'));
@@ -23,7 +25,7 @@ const FAMILIES = [
 ];
 const NEUTRAL = { name: 'slate', hueFrom: 'blue', tint: 'low' } as const;
 const DEFAULT_TYPE = { display: { category: 'sans-humanist' }, text: { category: 'sans-humanist' }, mono: { category: 'mono' } };
-const make = (type: Record<string, unknown>, extra: Record<string, unknown> = {}): NormalizedConfig =>
+const make = (type: Record<string, JsonValue>, extra: Record<string, JsonValue> = {}): NormalizedConfig =>
   normalizeConfig(
     parseConfig({
       color: { brand: [{ name: 'blue', hex: '#2557d6' }], families: FAMILIES, neutral: NEUTRAL },
@@ -172,7 +174,7 @@ describe('fontFile, for the order of the size steps', () => {
 });
 
 describe('renamePrefix', () => {
-  const tree = { tp: { unit: [{ tp: 1 }, 'x', null], map: new Map<string, unknown>([['tp', { tp: 2 }]]) }, other: 'tp' };
+  const tree = { tp: { unit: [{ tp: 1 }, 'x', null], map: new Map<string, Writable>([['tp', { tp: 2 }]]) }, other: 'tp' };
 
   it('renames the keys of objects at every depth and keeps keys of maps and values', () => {
     expect(renamePrefix(tree, 'zz', 'tp')).toEqual({ zz: { unit: [{ zz: 1 }, 'x', null], map: new Map([['tp', { zz: 2 }]]) }, other: 'tp' });
@@ -254,7 +256,7 @@ describe('weightReport, for the weights a browser picks', () => {
   });
 });
 
-const reportFor = (group: Record<string, unknown>) =>
+const reportFor = (group: Record<string, JsonValue>) =>
   reportOf(withTextWeights(named('Inter', 'Inter', 'Fira Code'), [500]), registryWith({ [TYPE_FILE]: JSON.stringify({ type: group }) }));
 
 const typography = (fontWeight: string) => ({

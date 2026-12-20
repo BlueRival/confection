@@ -4,6 +4,7 @@ import { wrapLabel, GLYPH, VALUE_FONT, VALUE_GLYPH, niceTicks, tickFormat } from
 import type { FormatOptions } from '../chart.helpers';
 import { LABEL_GAP, boxesTouch } from '../label-boxes';
 import type { Box } from '../label-boxes';
+import type { Printable } from '../printable';
 
 export type { Box };
 export { LABEL_GAP, boxesTouch };
@@ -19,7 +20,7 @@ export const FONT = 13;
 export const nth = (list: readonly number[], index: number): number => list.at(index) ?? Number.NaN;
 
 // Reads 2026-10-01 as a UTC time so a label never shifts with the reader's time zone.
-export const time = (date: unknown): number => {
+export const time = (date: Printable): number => {
   const [y = Number.NaN, m = Number.NaN, d = Number.NaN] = String(date).split('-').map(Number);
   return Date.UTC(y, m - 1, d);
 };
@@ -28,7 +29,7 @@ export const time = (date: unknown): number => {
 export const todayString = (): string => new Date().toISOString().slice(0, 10);
 
 // The pixel width of a label in the chart label type.
-export const textWidth = (text: unknown, size: number = FONT, glyph: number = GLYPH): number => Math.ceil(String(text).length * size * glyph);
+export const textWidth = (text: Printable, size: number = FONT, glyph: number = GLYPH): number => Math.ceil(String(text).length * size * glyph);
 // The glyph width that axis labels are measured with when they are thinned or kept apart. It is wider than the average (GLYPH), because a label such as "May" is
 // made of wide letters, and a label measured too narrow touches its neighbour.
 export const AXIS_GLYPH = 0.66;
@@ -44,7 +45,7 @@ export const DESCENT = 0.25;
 export interface LabelBoxOptions {
   x: number;
   y: number;
-  text: unknown;
+  text: Printable;
   size?: number;
   anchor?: Anchor;
   glyph?: number;
@@ -61,7 +62,7 @@ export function labelBox({ x, y, text, size = FONT, anchor = 'start', glyph = GL
 }
 
 // The box of a value label (an end label, a value above a bar), which is set in the larger, semibold value type.
-export const valueBox = ({ x, y, text, anchor }: { x: number; y: number; text: unknown; anchor?: Anchor }): Box =>
+export const valueBox = ({ x, y, text, anchor }: { x: number; y: number; text: Printable; anchor?: Anchor }): Box =>
   labelBox({ x, y, text, size: VALUE_FONT, glyph: VALUE_GLYPH, anchor });
 
 // Whether the line from [x1, y1] to [x2, y2] comes within `gap` of a box: the line is clipped to the box grown by the gap (Liang-Barsky).
@@ -155,7 +156,7 @@ export const tickColumn = (ticks: readonly number[], format: (v: number) => stri
   Math.ceil(Math.max(...ticks.map((t) => format(t).length)) * FONT * AXIS_GLYPH) + 12;
 
 // The x of a value label centered on `x` that is moved the least so that it stays inside [lo, hi].
-export const keepInside = (x: number, text: unknown, [lo, hi]: readonly [number, number]): number => {
+export const keepInside = (x: number, text: Printable, [lo, hi]: readonly [number, number]): number => {
   const half = valueBox({ x: 0, y: 0, text, anchor: 'middle' }).x1;
   return Math.min(hi - half, Math.max(lo + half, x));
 };
@@ -188,10 +189,8 @@ export function fitTicks({
   fmt?: FormatOptions;
   count: number;
 }): number[] {
+  // niceTicks gives at least three ticks for a count of two or more, the only counts the loop below tries.
   const fits = (ticks: readonly number[]): boolean => {
-    if (ticks.length < 3) {
-      return true;
-    }
     const format = tickFormat(ticks, fmt);
     return (
       thinEvery(
@@ -211,7 +210,7 @@ export function fitTicks({
  * The lines of a category label wrapped to `chars` characters in at most `maxLines` lines, or null when the label does not fit whole: a word longer than a line,
  * or more lines than there are.
  */
-export function fitLines(text: unknown, chars: number, maxLines = 2): string[] | null {
+export function fitLines(text: Printable, chars: number, maxLines = 2): string[] | null {
   const lines = [''];
   for (const word of String(text).split(/\s+/).filter(Boolean)) {
     const at = lines.length - 1;
@@ -236,7 +235,7 @@ export function fitLines(text: unknown, chars: number, maxLines = 2): string[] |
  * The lines of a label in `chars` characters and at most `maxLines` lines: the whole label when it fits (fitLines), else the lines cut with an ellipsis so that no
  * line is longer than `chars`.
  */
-export function wrapOrCut(text: unknown, chars: number, maxLines = 2): string[] {
+export function wrapOrCut(text: Printable, chars: number, maxLines = 2): string[] {
   const whole = fitLines(text, chars, maxLines);
   if (whole) {
     return whole;

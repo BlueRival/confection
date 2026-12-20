@@ -172,7 +172,7 @@ export abstract class CfScatterPlotBase extends CfChart {
     }
     if (this.interactiveLegend && groups.length > 1) {
       // The list of hidden groups goes in by spread: the typing of a tag takes `hidden` as the boolean of every HTML element.
-      const hiddenGroups: Record<string, unknown> = { hidden: this.hidden };
+      const hiddenGroups: Record<string, string[]> = { hidden: this.hidden };
       return (
         <div class="cf-scatter-plot__legend" part="legend">
           <cf-interactive-legend

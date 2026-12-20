@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import '../calendar/calendar.tsx';
 import '../date-picker/date-picker.tsx';
 import '../time-picker/time-picker.tsx';
@@ -17,7 +18,7 @@ interface MomentHost extends HTMLElement {
 }
 
 // The control with a fixed today, its two pickers, and their text fields.
-async function moment(settings: Record<string, unknown> = {}) {
+async function moment(settings: Record<string, SettingValue> = {}) {
   const host = await mountElement<MomentHost>('cf-date-time-picker', { label: 'Start', today: '2026-10-14', ...settings });
   const picker = (name: string): HTMLElement => inside(host, `cf-${name}-picker`);
   const field = (name: string): HTMLInputElement => inside<HTMLInputElement>(picker(name), 'input');

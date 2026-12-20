@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './period-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -15,7 +16,7 @@ interface PeriodHost extends HTMLElement {
 }
 
 // A period picker with a fixed today (a Wednesday in October 2026).
-const period = (settings: Record<string, unknown> = {}): Promise<PeriodHost> =>
+const period = (settings: Record<string, SettingValue> = {}): Promise<PeriodHost> =>
   mountElement<PeriodHost>('cf-period-picker', { today: '2026-10-14', ...settings });
 
 // Chooses the preset in the list, as a person does.

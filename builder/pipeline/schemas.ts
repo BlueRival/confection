@@ -9,11 +9,14 @@ import { BuilderError, messageOf } from './builder-error.ts';
  * that returns a value. Here a value is checked once to be a function and is passed on as it is. The types of the arguments and of the
  * result are written in `Signature`, from the types that the other schemas give.
  */
-export const functionOf = <Signature extends (...args: never[]) => unknown>() =>
+export const functionOf = <Signature extends (...args: never[]) => void>() =>
   z.custom<Signature>((value) => typeof value === 'function', 'expected a function');
 
+/** Any JSON value. A type for what a JSON text holds once a schema has read it; it does no checking by itself. */
+export type JsonValue = string | number | boolean | null | readonly JsonValue[] | { readonly [key: string]: JsonValue };
+
 /** The value as `schema` reads it. A value that does not fit is a builder error: what the value is (a file, or a token of a file), then what is wrong and where. */
-export function parsed<Schema extends z.ZodType>(schema: Schema, value: unknown, what: string): z.infer<Schema> {
+export function parsed<Schema extends z.ZodType, Given>(schema: Schema, value: Given, what: string): z.infer<Schema> {
   const result = schema.safeParse(value);
   if (!result.success) {
     throw new BuilderError(`${what}: ${z.prettifyError(result.error)}`);

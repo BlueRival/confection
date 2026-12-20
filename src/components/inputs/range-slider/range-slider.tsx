@@ -6,6 +6,7 @@ import { liveValue } from '../../../shared/live';
 import { numberText } from '../../../shared/number-text';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
 import { savedEntries } from '../../../shared/form-state';
+import type { FormValue } from '../../../shared/form-state';
 import { languageOf, textOf } from '../../../shared/language/language';
 
 type End = 'start' | 'end';
@@ -97,7 +98,7 @@ export class CfRangeSlider extends CfField {
     this.end = this.defaults.end;
   }
 
-  formStateRestoreCallback(state: unknown): void {
+  formStateRestoreCallback(state: FormValue): void {
     const [start, end] = savedEntries(state) ?? [];
     if (start === undefined || end === undefined) {
       return;
@@ -117,11 +118,10 @@ export class CfRangeSlider extends CfField {
 
   // The native input has moved its thumb already, so a thumb that went past the other one is put back here.
   private readonly handleInput = (which: End, event: Event): void => {
-    if (!(event.target instanceof HTMLInputElement)) {
-      return;
+    if (event.target instanceof HTMLInputElement) {
+      const n = this.move(which, Number(event.target.value));
+      liveValue(String(n))(event.target);
     }
-    const n = this.move(which, Number(event.target.value));
-    liveValue(String(n))(event.target);
   };
 
   // The change event of an input stays inside the shadow root, so the host fires its own.

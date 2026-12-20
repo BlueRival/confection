@@ -5,7 +5,7 @@ import { configSchema } from './schema.ts';
 import type { Config } from './schema.ts';
 
 /** The config of the value given, which is what a config file holds. A value that is not a valid config throws, with one line for each problem. */
-export function parseConfig(raw: unknown): Config {
+export function parseConfig<Raw>(raw: Raw): Config {
   const result = configSchema.safeParse(raw, { reportInput: true });
   if (result.success) {
     return result.data;

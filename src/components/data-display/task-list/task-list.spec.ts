@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './task-list.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
@@ -33,7 +34,7 @@ describe('task-list', () => {
   });
 
   it('shows a task that waits on others as Cannot start yet with its text and no link, until they are completed', async () => {
-    const host = await mountElement<HTMLElement & { sections: unknown }>('cf-task-list', { sections: SECTIONS });
+    const host = await mountElement<HTMLElement & { sections: SettingValue }>('cf-task-list', { sections: SECTIONS });
     expect(allInside(host, 'a[data-task="b"]')).toHaveLength(0);
     expect(textsOf(host, '[part="hint"]')[1]).toBe('Do A and C first.');
     expect(textsOf(host, '[part="status"]')[1]).toBe('Cannot start yet');
@@ -51,7 +52,7 @@ describe('task-list', () => {
   });
 
   it('states what remains before submit, enables submit when all are complete, and moves focus to a task', async () => {
-    const host = await mountElement<HTMLElement & { sections: unknown; focusTask(id: string): Promise<void> }>('cf-task-list', {
+    const host = await mountElement<HTMLElement & { sections: SettingValue; focusTask(id: string): Promise<void> }>('cf-task-list', {
       sections: SECTIONS,
       submitLabel: 'Send',
     });

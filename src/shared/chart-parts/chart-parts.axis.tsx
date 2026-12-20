@@ -5,6 +5,7 @@ import { bandScale } from '../chart.helpers';
 import type { BandScale } from '../chart.helpers';
 import { LABEL_GAP, FONT, AXIS_GLYPH, ASCENT, DESCENT, DAY, nth, textWidth, labelBox, keepClear, fitLines } from './chart-parts.labels';
 import type { Anchor } from './chart-parts.labels';
+import type { Printable } from '../printable';
 
 // The distance from the axis line to the first baseline of the labels under it, in px.
 const BASELINE = 22;
@@ -38,7 +39,7 @@ export interface AxisNames {
  * each that does not show; `depth`, the room from the axis line to the bottom of the names; and `reach`, how far the turned names go past the left bound, in px.
  */
 export function axisLabels(
-  texts: readonly unknown[],
+  texts: readonly Printable[],
   band: number,
   { size = FONT, glyph = AXIS_GLYPH, maxLines = 2, first = band / 2, bounds = [-Infinity, Infinity], lineHeight = 15.6 }: AxisLabelOptions = {},
 ): AxisNames {
@@ -74,7 +75,7 @@ export function axisLabels(
  * the plot starts, the band scale, and what axisLabels gave. The other options are those of axisLabels.
  */
 export function categoryAxis(
-  texts: readonly unknown[],
+  texts: readonly Printable[],
   { left, right, w, padding, ...options }: { left: number; right: number; w: number; padding?: number } & AxisLabelOptions,
 ): { left: number; x: BandScale; names: AxisNames } {
   const scaleAt = (start: number): BandScale => bandScale(texts.length, [start, right], { padding });
@@ -212,10 +213,7 @@ export function endLabel({
 // Moves through a rows-by-columns grid with the arrow keys, Home and End (Control with Home or End goes to the first or
 // last cell). Returns the new index, -1 for Escape, or undefined when the key is not a grid key. The edges do not wrap.
 export function gridIndex(event: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey'>, active: number, rows: number, cols: number): number | undefined {
-  const n = rows * cols;
-  if (!n) {
-    return undefined;
-  }
+  // Every caller draws a grid only when it has a row and a column.
   const at = active < 0 ? 0 : active;
   const r = Math.floor(at / cols);
   const c = at % cols;
@@ -232,7 +230,7 @@ export function gridIndex(event: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKe
     case 'Home':
       return event.ctrlKey || event.metaKey ? 0 : to(r, 0);
     case 'End':
-      return event.ctrlKey || event.metaKey ? n - 1 : to(r, cols - 1);
+      return event.ctrlKey || event.metaKey ? rows * cols - 1 : to(r, cols - 1);
     case 'Escape':
       return -1;
     default:

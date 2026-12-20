@@ -25,6 +25,11 @@ describe('parseTokenTree', () => {
       'a.tokens.json: color.red: ',
     ],
     ['a group whose name starts with $', JSON.stringify({ $color: { red: COLOR } }), 'a.tokens.json: '],
+    [
+      'groups nested deeper than the call stack reaches',
+      `${'{"a":'.repeat(100000)}{}${'}'.repeat(100000)}`,
+      'a.tokens.json: the groups are nested too deep to read',
+    ],
   ])('refuses %s and names the place', (_what, text, message) => {
     expect(() => parseTokenTree(text, 'a.tokens.json')).toThrow(message);
   });

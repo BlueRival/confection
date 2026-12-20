@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './tree-view.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -27,7 +28,7 @@ interface TreeHost extends HTMLElement {
 
 // The tree of three top nodes, its rows by node id, and the id of the row that has the focus.
 async function tree(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: TreeHost; row: (id: string) => HTMLElement; focused: () => string | undefined }> {
   const host = await mountElement<TreeHost>('cf-tree-view', { nodes: TREE, ...settings });
   return {
@@ -142,6 +143,16 @@ describe('tree-view', () => {
     expect(allInside(empty.host, '[role="treeitem"]')).toHaveLength(0);
     const { host } = await tree({ selected: 'b' });
     expect(allInside(host, '[tabindex="0"]').map((one) => one.dataset.id)).toEqual(['b']);
+  });
+
+  it('leaves a key that does nothing there alone: the page keeps the key, and the tree does not change', async () => {
+    const { host, row, focused } = await tree({ expanded: ['a'] });
+    const selects = heard(host, 'cf-select');
+    const toggles = heard(host, 'cf-toggle');
+    const plain = await press(row('a'), 'Escape');
+    const shortcut = await press(row('a'), 'a', { ctrlKey: true });
+    expect([plain.defaultPrevented, shortcut.defaultPrevented]).toEqual([false, false]);
+    expect([focused(), host.expanded, host.selected, selects.length, toggles.length]).toEqual([undefined, ['a'], '', 0, 0]);
   });
 });
 

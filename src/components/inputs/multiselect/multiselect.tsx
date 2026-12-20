@@ -6,6 +6,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { CfComboboxBase } from '../../../shared/combobox/combobox-base';
 import type { ComboOption } from '../../../shared/combobox/combobox.types';
 import { savedEntries } from '../../../shared/form-state';
+import type { FormValue } from '../../../shared/form-state';
 import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -139,7 +140,7 @@ export class CfMultiselect extends CfComboboxBase {
     this._text = '';
   }
 
-  override formStateRestoreCallback(state: unknown): void {
+  override formStateRestoreCallback(state: FormValue): void {
     const values = savedEntries(state);
     if (values) {
       this.values = values;

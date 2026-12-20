@@ -60,7 +60,7 @@ export class CfCharacterCount {
     if (attr) {
       return Number(attr);
     }
-    const property: unknown = Reflect.get(field, 'maxlength');
+    const property = Reflect.get(field, 'maxlength');
     return typeof property === 'number' && property ? property : null;
   }
 

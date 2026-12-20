@@ -4,6 +4,7 @@
 import type { Config } from '@stencil/core';
 import fs from 'node:fs';
 import { transform } from 'esbuild';
+import { z } from 'zod';
 import { angularOutputTarget } from '@stencil/angular-output-target';
 import { reactOutputTarget } from '@stencil/react-output-target';
 import { vueOutputTarget } from '@stencil/vue-output-target';
@@ -12,11 +13,11 @@ import { keepEarlyValues } from './builder/builders/register/early-values';
 // The name consumers import the library by, which is the name of the package that is built, and where the source of the wrappers of each framework is
 // written before it is compiled.
 function packageName(): string {
-  const name: unknown = Reflect.get(Object(JSON.parse(fs.readFileSync('package.json', 'utf8'))), 'name');
-  if (typeof name !== 'string') {
+  const named = z.object({ name: z.string() }).safeParse(JSON.parse(fs.readFileSync('package.json', 'utf8')));
+  if (!named.success) {
     throw new Error('package.json does not name the package');
   }
-  return name;
+  return named.data.name;
 }
 const PACKAGE = packageName();
 const WRAPPERS = '.build/wrappers';
@@ -30,23 +31,24 @@ function chosenSource(): { srcDir: string; tsconfig?: string } {
   if (text === undefined) {
     return { srcDir: 'src' };
   }
-  const choice: unknown = JSON.parse(text);
-  const srcDir: unknown = Reflect.get(Object(choice), 'srcDir');
-  const tsconfig: unknown = Reflect.get(Object(choice), 'tsconfig');
-  if (typeof srcDir !== 'string' || typeof tsconfig !== 'string') {
+  const choice = z.object({ srcDir: z.string(), tsconfig: z.string() }).safeParse(JSON.parse(text));
+  if (!choice.success) {
     throw new Error(`${SOURCE_CHOICE} does not name a source folder and a tsconfig`);
   }
-  return { srcDir, tsconfig };
+  return choice.data;
 }
 
 // Whether the config asks for source maps, as the builder tells every compiler. Stencil writes none by itself outside its development mode.
 function wantsSourceMaps(): boolean {
-  const written: unknown = JSON.parse(fs.readFileSync('.build/source-maps.tsconfig.json', 'utf8'));
-  return Reflect.get(Object(Reflect.get(Object(written), 'compilerOptions')), 'sourceMap') === true;
+  const written = z
+    .object({ compilerOptions: z.object({ sourceMap: z.json().optional() }) })
+    .parse(JSON.parse(fs.readFileSync('.build/source-maps.tsconfig.json', 'utf8')));
+  return written.compilerOptions.sourceMap === true;
 }
 
 // Whether the config asks for minified scripts, as the builder tells it. The stylesheets are minified always, for the reason below.
-const wantsMinified = (): boolean => Reflect.get(Object(JSON.parse(fs.readFileSync('.build/minify.json', 'utf8'))), 'minify') === true;
+const wantsMinified = (): boolean =>
+  z.object({ minify: z.json().optional() }).parse(JSON.parse(fs.readFileSync('.build/minify.json', 'utf8'))).minify === true;
 
 // Stencil's own CSS parser fails without a word on an @media rule nested in an @layer, and then leaves the whole stylesheet as written. esbuild
 // minifies each stylesheet before Stencil reads it.

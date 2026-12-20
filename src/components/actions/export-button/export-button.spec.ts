@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './export-button.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -24,7 +25,7 @@ interface ExportHost extends HTMLElement {
   open: boolean;
 }
 
-const exporter = (settings: Record<string, unknown> = {}): Promise<ExportHost> => mountElement<ExportHost>('cf-export-button', settings);
+const exporter = (settings: Record<string, SettingValue> = {}): Promise<ExportHost> => mountElement<ExportHost>('cf-export-button', settings);
 
 describe('what an export button does differently from a split button', () => {
   it('asks for the chosen format once, and sends cf-export in place of cf-select, when it has several formats', async () => {

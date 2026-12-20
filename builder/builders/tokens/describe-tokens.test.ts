@@ -2,9 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { describeTokens } from './describe-tokens.ts';
 import { tokenSchema } from './token-css.ts';
 import type { Token } from './token-css.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const NAMES = { prefix: 'zz', space: 'space' };
-const tokenOf = (path: string, type: string, value: unknown, changes: { readonly written?: unknown; readonly description?: string } = {}): Token =>
+const tokenOf = (
+  path: string,
+  type: string,
+  value: JsonValue,
+  changes: { readonly written?: JsonValue; readonly description?: string } = {},
+): Token =>
   tokenSchema.parse({
     path: path.split('.'),
     $type: type,

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import { allInside, click, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
@@ -128,7 +129,7 @@ describe('primary-navigation', () => {
     const inRow = (host: HTMLElement): string[] => textsOf(host, `${ENTRY}:not(${ENTRY}--out) > .cf-primary-navigation__link`);
 
     // A row of the given width. Each entry is 100 pixels wide, and the More button 80.
-    async function row(width: number, settings: Record<string, unknown> = { overflow: 'more' }) {
+    async function row(width: number, settings: Record<string, SettingValue> = { overflow: 'more' }) {
       const resized = mockResizes();
       const layout = placeBoxes({ [LIST]: [0, 0, width, 48], [MORE]: [0, 0, 80, 48], [ENTRY]: [0, 0, 100, 48] });
       const host = await mountElement('cf-primary-navigation', { items: SECTIONS, ...settings });
@@ -201,6 +202,27 @@ describe('primary-navigation', () => {
         allInside(host, GROUP)[1]?.focus();
         await resize(280);
         expect(host.shadowRoot?.activeElement).toBe(inside(host, `${MORE} ${GROUP}`));
+      } finally {
+        restore();
+      }
+    });
+
+    it('keeps the row as it is when it is resized but the same entries still fit', async () => {
+      const { host, resize, restore } = await row(280);
+      try {
+        await resize(300);
+        expect(inRow(host)).toEqual(['Home', 'Reports', 'More']);
+      } finally {
+        restore();
+      }
+    });
+
+    it('shows every entry again when the page turns the More button off, and ignores later resizes', async () => {
+      const { host, resize, restore } = await row(280);
+      try {
+        Reflect.set(host, 'overflow', 'wrap');
+        await resize(100);
+        expect(inRow(host)).toEqual(['Home', 'Reports', 'Records', 'Help']);
       } finally {
         restore();
       }

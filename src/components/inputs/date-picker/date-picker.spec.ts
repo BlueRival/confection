@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './date-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -9,6 +10,8 @@ import { present } from '../../../../spec-support/present.ts';
 import { samples } from './date-picker.samples.ts';
 
 interface PickerHost extends HTMLElement {
+  getProblem(): Promise<string>;
+  formResetCallback(): void;
   value: string;
   open: boolean;
   show(): Promise<void>;
@@ -16,7 +19,7 @@ interface PickerHost extends HTMLElement {
 }
 
 // A date picker with a fixed today, and the parts of it that a person uses.
-async function picker(settings: Record<string, unknown> = {}): Promise<{ host: PickerHost; field: HTMLInputElement; button: HTMLElement }> {
+async function picker(settings: Record<string, SettingValue> = {}): Promise<{ host: PickerHost; field: HTMLInputElement; button: HTMLElement }> {
   const host = await mountElement<PickerHost>('cf-date-picker', { label: 'Due', today: '2026-10-14', ...settings });
   return { host, field: inside<HTMLInputElement>(host, 'input'), button: inside(host, '.cf-date-picker__button') };
 }
@@ -32,13 +35,13 @@ describe('date-picker', () => {
 
   it('tells another element what is wrong before it shows it, and a form reset clears text that is not a date', async () => {
     const { host, field } = await picker();
-    const problem = async (): Promise<string> => (host as unknown as { getProblem(): Promise<string> }).getProblem();
+    const problem = async (): Promise<string> => host.getProblem();
     await enter(field, '13/45/2026');
     expect(await problem()).toBe('Enter a real date in the format MM/DD/YYYY, for example 07/01/2026');
     expect(textsOf(host, '.cf-inline-validation-message')).toEqual([]);
     await send(field, new Event('change', { bubbles: true }));
     expect(textsOf(host, '.cf-inline-validation-message')).toHaveLength(1);
-    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    host.formResetCallback();
     await rendered();
     expect([field.value, await problem(), textsOf(host, '.cf-inline-validation-message')]).toEqual(['', '', []]);
   });
@@ -167,7 +170,7 @@ describe('date-picker', () => {
 });
 
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
-const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
+const rests = async (settings: Record<string, SettingValue>): Promise<boolean> => {
   const box = inside(await mountElement('cf-date-picker', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
   expect(box.querySelector('#control')).not.toBeNull();
   return box.classList.contains('cf-floating-label--resting');

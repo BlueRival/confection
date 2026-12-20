@@ -72,7 +72,7 @@ function placedTokens(files: readonly TokenFile[]): PlacedToken[] {
 }
 
 /** The value that `value` stands for: itself, or the value at the end of its aliases. */
-type Follow = (value: unknown) => unknown;
+type Follow = (value: WrittenToken['$value']) => WrittenToken['$value'];
 
 // Follows the aliases of the token `from`. An alias that points at no token, or back at itself, is an error that names the file and the token.
 function followerOf(from: PlacedToken, byName: ReadonlyMap<string, WrittenToken>): Follow {
@@ -97,7 +97,7 @@ function followerOf(from: PlacedToken, byName: ReadonlyMap<string, WrittenToken>
 }
 
 // The extensions of a token, with the aliases at the two ends of a fluid size followed. No other member of an extension can be an alias.
-const followedExtensions = (extensions: NonNullable<WrittenToken['$extensions']>, follow: Follow): Record<string, unknown> =>
+const followedExtensions = (extensions: NonNullable<WrittenToken['$extensions']>, follow: Follow) =>
   Object.fromEntries(
     Object.entries(extensions).map(([prefix, { fluid, ...rest }]) => [
       prefix,

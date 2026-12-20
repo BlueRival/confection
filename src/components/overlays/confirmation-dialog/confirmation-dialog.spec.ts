@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './confirmation-dialog.tsx';
 import { confirmDialog } from '../../../shared/confirmation-dialog/confirmation-dialog.helpers.ts';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -14,7 +15,9 @@ interface ConfirmHost extends HTMLElement {
 }
 
 // An open dialog that asks about deleting a project, with the confirms and cancels it has told the page about.
-async function asking(settings: Record<string, unknown> = {}): Promise<{ host: ConfirmHost; confirms: unknown[]; cancels: unknown[] }> {
+async function asking(
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: ConfirmHost; confirms: SettingValue[]; cancels: SettingValue[] }> {
   const host = await mountElement<ConfirmHost>('cf-confirmation-dialog', {
     heading: 'Delete project',
     message: 'This cannot be undone.',

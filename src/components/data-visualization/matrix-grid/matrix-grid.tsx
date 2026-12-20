@@ -155,11 +155,8 @@ export class CfMatrixGrid extends CfChart {
 
   override componentDidRender(): void {
     super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      const p = this.points[this.active];
-      if (!p) {
-        return;
-      }
+    const p = this.activeChanged() ? this.points[this.active] : undefined;
+    if (p) {
       const item = this.itemAt(p.r, p.c);
       this.cfPointFocus.emit({
         index: this.active,
@@ -194,10 +191,8 @@ export class CfMatrixGrid extends CfChart {
     this.active = row * this.columnList.length + col;
   }
 
+  // Called only from super.renderLoaded, which renderLoaded reaches only with data.
   protected override renderLegend(): VNode | null {
-    if (!this.hasData) {
-      return null;
-    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'status')}>
         {this.statusList.map((s) => (

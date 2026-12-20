@@ -7,6 +7,7 @@ import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import { allInside, click, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
 import './menubar.tsx';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './menubar.samples.ts';
 
 const MENUS = [
@@ -215,6 +216,37 @@ describe('menubar', () => {
     await over(plain);
     await rest();
     expect([opened(), focused()]).toEqual([['File'], 'Export as']);
+  });
+
+  it('ignores a key that no entry of the bar has the focus for', async () => {
+    const host = await mountElement('cf-menubar', { menus: MENUS, label: 'Document' }, '');
+    const event = await press(inside(host, '[role="menubar"]'), 'ArrowDown');
+    expect([event.defaultPrevented, textsOf(host, '[aria-expanded="true"]')]).toEqual([false, []]);
+  });
+
+  it('keeps the focus where it is when no entry starts with the letter typed', async () => {
+    const { focused, keys } = await bar();
+    await keys('z');
+    expect(focused()).toBe('File');
+  });
+
+  it('does not open a submenu when a finger touches an item', async () => {
+    const { host, opened, name } = await bar();
+    await click(name('File'));
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await point(inside(host, '#item-0-1'), 'pointerenter', { pointerType: 'touch' });
+    await rest();
+    expect(opened()).toEqual(['File']);
+  });
+
+  it('changes nothing when a mouse rests on an item that has no submenu and none is open', async () => {
+    const { host, opened, focused, name } = await bar();
+    await click(name('File'));
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await over(present(name('New').parentElement));
+    await rest();
+    expect([opened(), focused()]).toEqual([['File'], 'New']);
+    expect(inside(host, '#submenu-0-1').classList.contains('cf-menubar__menu--open')).toBe(false);
   });
 
   it('closes when the focus or a pointer goes elsewhere, and by Tab', async () => {

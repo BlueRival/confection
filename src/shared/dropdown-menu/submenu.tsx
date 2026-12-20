@@ -1,5 +1,6 @@
 // An item that opens a submenu, in every menu that has them: which items do, where the submenu opens, and how both look.
 import { h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
 import { Icon } from '../icon/icon';
 import type { DropdownMenuEntry, DropdownMenuItem } from './dropdown-menu.types';
 import { itemClasses, itemContent, menuItems } from './menu-item';
@@ -44,7 +45,7 @@ export interface SubmenuView {
   readonly enterItem: (event: PointerEvent) => void;
   /** The pointer comes into the submenu. */
   readonly enterSubmenu: () => void;
-  readonly renderEntry: (item: DropdownMenuEntry, id: string) => unknown;
+  readonly renderEntry: (item: DropdownMenuEntry, id: string) => VNode;
 }
 
 const submenuClasses = (place: SubmenuPlace | null): Record<string, boolean> => ({

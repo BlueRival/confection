@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './language-selector.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './language-selector.samples.ts';
@@ -25,7 +26,7 @@ afterEach(() => {
   root.lang = before;
 });
 
-const start = async (settings: Record<string, unknown> = {}): Promise<unknown> =>
+const start = async (settings: Record<string, SettingValue> = {}): Promise<SettingValue> =>
   Reflect.get(await mountElement('cf-language-selector', { languages: LANGUAGES, storageKey: 'my-language', ...settings }), 'value');
 
 describe('how a person chooses a language', () => {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './rating-input.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
@@ -21,7 +22,7 @@ async function choose(host: HTMLElement, star: number): Promise<void> {
   await send(radio, new Event('change', { bubbles: true }));
 }
 
-const shown = async (value: string): Promise<unknown> => {
+const shown = async (value: string): Promise<SettingValue> => {
   const host = await mountElement('cf-rating-input', { value, readonly: true, max: 2 });
   return [fills(host), textsOf(host, '[part="text"]')];
 };

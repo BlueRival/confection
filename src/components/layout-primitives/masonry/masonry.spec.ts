@@ -41,7 +41,7 @@ const columns = (count: number): void => {
   vi.spyOn(window, 'getComputedStyle').mockImplementation((grid) => {
     const used = [...grid.querySelectorAll<HTMLElement>('.cf-masonry__item')].map((item) => Number(item.style.getPropertyValue('--_column')));
     const all = grid.classList.contains('cf-masonry--placed') ? Math.max(count, ...used) : count;
-    return { gridTemplateColumns: Array(all).fill('280px').join(' '), rowGap: '24px' } as unknown as CSSStyleDeclaration;
+    return { gridTemplateColumns: Array(all).fill('280px').join(' '), rowGap: '24px' } as CSSStyleDeclaration;
   });
 };
 

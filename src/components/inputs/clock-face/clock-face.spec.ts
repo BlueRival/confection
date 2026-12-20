@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import './clock-face.tsx';
 import '../../actions/segmented-control/segmented-control.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
@@ -11,7 +12,7 @@ interface ClockHost extends HTMLElement {
   value: string;
 }
 
-const clock = (settings: Record<string, unknown> = {}): Promise<ClockHost> => mountElement<ClockHost>('cf-clock-face', settings);
+const clock = (settings: Record<string, SettingValue> = {}): Promise<ClockHost> => mountElement<ClockHost>('cf-clock-face', settings);
 const number = (host: HTMLElement, name: string): HTMLElement => inside(host, `[role="option"][aria-label="${name}"]`);
 const tabStop = (host: HTMLElement): string[] => allInside(host, '[role="option"][tabindex="0"]').map((one) => one.getAttribute('aria-label') ?? '');
 const chosen = (host: HTMLElement): string[] =>
@@ -116,6 +117,13 @@ describe('clock-face', () => {
     expect(tabStop(host)).toEqual(['1 p.m.']);
     await chooseHalf(host, 'a.m.');
     expect(tabStop(host)).toEqual(['1 p.m.']);
+  });
+
+  it('ignores a key pressed on the dial where there is no number', async () => {
+    const host = await clock();
+    const before = tabStop(host);
+    await press(inside(host, '[role="listbox"]'), 'ArrowRight');
+    expect(tabStop(host)).toEqual(before);
   });
 
   it('shows a minute between two numbers of the dial, with the hand on it and no number chosen', async () => {

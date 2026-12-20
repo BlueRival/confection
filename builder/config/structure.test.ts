@@ -5,8 +5,9 @@ import { hex, text } from './kinds.ts';
 import { problemsOf } from './problems.ts';
 import { kindUnion, list, section, whenValid } from './structure.ts';
 import type { Problem } from './problems.ts';
+import type { JsonValue } from '../pipeline/schemas.ts';
 
-const problems = (schema: z.ZodType, value: unknown): Problem[] => {
+const problems = (schema: z.ZodType, value: JsonValue): Problem[] => {
   const result = schema.safeParse(value, { reportInput: true });
   return result.success ? [] : problemsOf(result.error.issues);
 };

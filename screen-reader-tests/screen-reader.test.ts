@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
+import type { z } from 'zod';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
 import { writePage } from '../framework-tests/pages.ts';
 import { readSamples } from '../framework-tests/samples.ts';
@@ -26,7 +27,8 @@ const CONTAINERS = 8;
 // A page has to fit on the screen of the container, the longest samples included.
 const SAMPLES_ON_A_PAGE = 25;
 
-const heard = (page: string): unknown => JSON.parse(fs.readFileSync(path.join(HEARD, `${page}.json`), 'utf8'));
+const heard = <Schema extends z.ZodType>(page: string, schema: Schema): z.infer<Schema> =>
+  schema.parse(JSON.parse(fs.readFileSync(path.join(HEARD, `${page}.json`), 'utf8')));
 const keyOf = ({ element, sample }: Reading): string => `${element}: ${sample}`;
 
 let samples: readonly SheetSample[];
@@ -65,13 +67,13 @@ beforeAll(async () => {
       CONTAINERS,
       { pages: PAGES, dist: DIST, heard: HEARD },
     );
-    const read = parts.map(({ name, some }) => ({ some, page: readPageSchema.parse(heard(name)) }));
+    const read = parts.map(({ name, some }) => ({ some, page: heard(name, readPageSchema) }));
     readings = read.flatMap(({ some, page }) =>
       page.samples.flatMap(({ index, speech, parts: given }) =>
         some.slice(index, index + 1).map(({ element, name }) => ({ element, sample: name, speech, parts: given })),
       ),
     );
-    const steps = walks.map(({ name, walk }) => ({ walk, page: walkedPageSchema.parse(heard(name)) }));
+    const steps = walks.map(({ name, walk }) => ({ walk, page: heard(name, walkedPageSchema) }));
     walked = new Map(steps.map(({ walk, page }) => [walk.name, page.flatMap(({ said }) => said)]));
     errors = [...read.flatMap(({ page }) => page.errors), ...steps.flatMap(({ page }) => page.flatMap((one) => one.errors))];
   } finally {

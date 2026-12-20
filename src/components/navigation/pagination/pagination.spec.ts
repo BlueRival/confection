@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './pagination.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -14,7 +15,7 @@ interface PageHost extends HTMLElement {
 }
 
 // The pagination of 236 items in pages of 20, with the page set.
-const pager = (settings: Record<string, unknown> = {}): Promise<PageHost> =>
+const pager = (settings: Record<string, SettingValue> = {}): Promise<PageHost> =>
   mountElement<PageHost>('cf-pagination', { totalItems: 236, pageSize: 20, page: 3, ...settings });
 const shown = (host: HTMLElement): string[] => textsOf(host, '.cf-pagination__item--page, .cf-pagination__item--ellipsis');
 const control = (host: HTMLElement, name: string): HTMLElement => inside(host, `[aria-label="${name}"]`);

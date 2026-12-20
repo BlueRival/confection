@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import '../time-picker/time-picker.tsx';
 import './time-range-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -16,12 +17,12 @@ interface RangeHost extends HTMLElement {
 }
 
 // The control, its two pickers, and their text fields.
-async function range(settings: Record<string, unknown> = {}) {
+async function range(settings: Record<string, SettingValue> = {}) {
   const host = await mountElement<RangeHost>('cf-time-range-picker', { label: 'Hours', name: 'hours', ...settings });
   const picker = (name: string): HTMLElement => inside(host, `[part~="${name}"]`);
   const field = (name: string): HTMLInputElement => inside<HTMLInputElement>(picker(name), 'input');
   const times = (name: string): string[] => textsOf(picker(name), '.cf-combobox__option-label');
-  const sent = (): unknown[] => [...(internalsOf(host).value as unknown as FormData)];
+  const sent = (): Array<[string, FormDataEntryValue]> => [...(internalsOf(host).value as FormData)];
   return {
     host,
     picker,

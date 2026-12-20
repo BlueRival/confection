@@ -39,6 +39,14 @@ describe('shapeFile', () => {
       '{radius.md}',
     ]);
   });
+
+  it('keeps containers at the largest radius, with a note, when they should be rounder than corners that are already the largest', () => {
+    const notes: string[] = [];
+    const config = normalizeConfig({ ...BASE, shape: { corners: 24, containers: 'rounder' } }, { templatePrefix: 'tp' }, registry);
+    const tokens = flatten(tokenTreeSchema.parse(shapeFile(config, notes, registry)));
+    expect(tokens.get('radius.container')?.$value).toBe(tokens.get('radius.control')?.$value);
+    expect(notes).toEqual([expect.stringContaining('shape.containers is "rounder", but corners 24 is the largest radius step')]);
+  });
 });
 
 /** The widths of the thin, the thick and the heavy border for a choice of lines. */

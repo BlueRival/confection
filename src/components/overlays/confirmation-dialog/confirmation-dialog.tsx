@@ -71,7 +71,7 @@ export class CfConfirmationDialog {
 
   private closeModal(): void {
     const modal = this.host.shadowRoot?.querySelector('cf-modal-dialog');
-    const close: unknown = modal ? Reflect.get(modal, 'close') : undefined;
+    const close = modal ? Reflect.get(modal, 'close') : undefined;
     if (modal && typeof close === 'function') {
       void close.call(modal, 'method');
     }
@@ -98,11 +98,10 @@ export class CfConfirmationDialog {
       return;
     }
     const cancel = this.host.shadowRoot?.querySelector<HTMLElement>('[part="cancel-button"]');
-    if (!cancel) {
-      return;
+    if (cancel) {
+      await whenDrawn(cancel);
+      cancel.focus();
     }
-    await whenDrawn(cancel);
-    cancel.focus();
   };
 
   private readonly handleClose = (): void => {

@@ -9,6 +9,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { DEFAULT_PRESET, PRESETS, presetNamed, presetNote, resolvePreset } from './period-picker.helpers';
 import type { PeriodPickerPreset } from './period-picker.helpers';
 import { savedEntries } from '../../../shared/form-state';
+import type { FormValue } from '../../../shared/form-state';
 
 /**
  * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
@@ -136,7 +137,7 @@ export class CfPeriodPicker extends CfFormControl {
   }
 
   // The preset is saved with the dates, so a period such as "this month" stays that preset when the browser gives it back.
-  override formStateRestoreCallback(state: unknown): void {
+  override formStateRestoreCallback(state: FormValue): void {
     const [preset, start, end] = savedEntries(state) ?? [];
     if (preset === undefined || start === undefined || end === undefined) {
       return;
@@ -208,22 +209,21 @@ export class CfPeriodPicker extends CfFormControl {
 
   private readonly handleApply = async (): Promise<void> => {
     const range = this.host.shadowRoot?.querySelector('cf-date-range-picker');
-    if (!range) {
-      return;
+    if (range) {
+      if (!(await range.validate())) {
+        const { start, end } = await range.getProblems();
+        const errors = [
+          { field: 'start', message: start },
+          { field: 'end', message: end },
+        ].filter((e) => e.message);
+        this.cfPeriodInvalid.emit({ errors });
+        return;
+      }
+      this.start = range.start;
+      this.end = range.end;
+      this.preset = 'custom';
+      this.apply();
     }
-    if (!(await range.validate())) {
-      const { start, end } = await range.getProblems();
-      const errors = [
-        { field: 'start', message: start },
-        { field: 'end', message: end },
-      ].filter((e) => e.message);
-      this.cfPeriodInvalid.emit({ errors });
-      return;
-    }
-    this.start = range.start;
-    this.end = range.end;
-    this.preset = 'custom';
-    this.apply();
   };
 
   private renderCustom() {

@@ -108,7 +108,7 @@ function keepOnPage(): void {
   }
 }
 
-const frame = (): Promise<unknown> => new Promise((resolve) => requestAnimationFrame(resolve));
+const frame = (): Promise<number> => new Promise<number>((resolve) => requestAnimationFrame(resolve));
 // Whether a component of the samples has not drawn itself yet, which it marks with a class.
 const left = (): boolean => all('.docs-room *').some((one) => one.localName.startsWith('cf-') && !one.classList.contains('hydrated'));
 

@@ -5,10 +5,11 @@ import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { deriveExplicit, fillFamilies } from './derive.ts';
 import { contrast } from './color.ts';
 import { registryOf } from './registry.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const registry = registryOf(STOCK_FOLDER);
 type Key = { hex: string; name?: string };
-type Extra = Record<string, unknown>;
+type Extra = Record<string, JsonValue>;
 
 // The color section that a person writes in the derived form, checked by the config definition.
 const section = (keys: readonly Key[], extra: Extra = {}): Config['color'] =>
@@ -444,6 +445,22 @@ describe('fillFamilies of a role that has a color in its zone', () => {
     expect(filled.report).toEqual([
       'Error: danger, a functional color at hue 13, in the red zone, #BE3B56, because the config gives no brand color and no anchor for it.',
     ]);
+  });
+
+  it('darkens a made color until white text reaches 4.5:1 on it, as a vivid green does at mid lightness', () => {
+    const families = [
+      { name: 'blue', anchor: '#0051E3' },
+      { name: 'red', anchor: '#F00012' },
+      { name: 'purple', anchor: '#952EE2' },
+      { name: 'green' },
+      { name: 'yellow', anchor: '#F2CB00' },
+      { name: 'mint', anchor: '#00DF9A' },
+      { name: 'cyan', anchor: '#009FC1' },
+      { name: 'slate' },
+    ];
+    const filled = fillFamilies({ brand: [], families }, registry);
+    expect(filled.report[0]).toContain('a functional color at hue 144, in the green zone, #008318');
+    expect(contrast('#008318', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
   });
 
   it('leaves the section it was given as it was', () => {

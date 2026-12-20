@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './date-input.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -13,7 +14,7 @@ interface DateInputHost extends HTMLElement {
 
 // A date input, and its month, day and year fields.
 async function dateInput(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: DateInputHost; month: HTMLInputElement; day: HTMLInputElement; year: HTMLInputElement }> {
   const host = await mountElement<DateInputHost>('cf-date-input', { label: 'Birth date', ...settings });
   return {

@@ -13,7 +13,7 @@ const copy = async (): Promise<Library> => {
 
 // Each test starts from a fresh page and a fresh module, so no language one test defines is seen by another.
 const fresh = async (): Promise<Library> => {
-  delete (globalThis as Record<symbol, unknown>)[Symbol.for('confection.languages')];
+  Reflect.deleteProperty(globalThis, Symbol.for('confection.languages'));
   return copy();
 };
 
@@ -167,6 +167,29 @@ describe('defining a language', () => {
     await second;
     expect(draw.mock.calls).toEqual([[shown], [shown]]);
     vi.doUnmock('@stencil/core');
+  });
+
+  it('forgets a component that the page has let go, and draws the others', async () => {
+    const draw = vi.fn();
+    vi.doMock('@stencil/core', () => ({ forceUpdate: draw }));
+    vi.stubGlobal(
+      'WeakRef',
+      class {
+        deref(): undefined {
+          return undefined;
+        }
+      },
+    );
+    try {
+      const { defineLanguage, textOf } = await fresh();
+      textOf(put('<b data-it></b>'), 'close');
+      defineLanguage('es', { close: 'Cerrar' });
+      defineLanguage('es', { close: 'Cerrar de nuevo' });
+      expect(draw).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+      vi.doUnmock('@stencil/core');
+    }
   });
 
   it('are shared by every copy of the library on the page, and each copy draws its own components again', async () => {

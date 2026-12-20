@@ -3,6 +3,7 @@ import type { FormatOptions } from '../chart.helpers';
 import { categoryAxis, tickColumn } from '../chart-parts/chart-parts';
 import type { AxisNames } from '../chart-parts/chart-parts.axis';
 import type { BandScale } from '../chart.helpers';
+import type { Printable } from '../printable';
 
 export interface BarFrame {
   ticks: number[];
@@ -29,7 +30,7 @@ export function barFrame({
   fmt,
   padding,
 }: {
-  labels: readonly unknown[];
+  labels: readonly Printable[];
   values: readonly number[];
   below?: boolean;
   w: number;

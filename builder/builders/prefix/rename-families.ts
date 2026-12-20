@@ -3,6 +3,7 @@
 // stylesheet that reads `sequential-blue-3` reads the scale of the config's own primary family. Decided here, without a file.
 import { z } from 'zod';
 import { TEMPLATE_FAMILIES } from '../../lib/engines/config.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const GRADES = '95|90|80|70|60|50|40|30|20|10|5';
 const WORD_START = '(?<![A-Za-z0-9_])';
@@ -15,7 +16,7 @@ export type Renames = z.infer<typeof renamesSchema>;
 const engineDataSchema = z.object({ families: renamesSchema });
 
 /** The renames in the data that the token engines give back. */
-export const renamesOf = (data: unknown): Renames => engineDataSchema.parse(data).families;
+export const renamesOf = (data: JsonValue): Renames => engineDataSchema.parse(data).families;
 
 // A family name appears in identifiers only, in these forms. Each form has three groups: the text kept before the name, the name, and what follows.
 // The diverging form has two names, so its third group is the second name.

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
@@ -71,7 +72,7 @@ describe('cf-carousel', () => {
     });
     ({ places, restore } = layout);
     scrolls = vi.fn<(to: ScrollToOptions) => void>();
-    vi.spyOn(Element.prototype, 'scrollTo').mockImplementation(scrolls as unknown as typeof Element.prototype.scrollTo);
+    vi.spyOn(Element.prototype, 'scrollTo').mockImplementation(scrolls as typeof Element.prototype.scrollTo);
   });
 
   afterEach(() => {
@@ -80,7 +81,7 @@ describe('cf-carousel', () => {
     vi.unstubAllGlobals();
   });
 
-  async function withItems(count: number, settings: Record<string, unknown> = { heading: 'Guides' }): Promise<HTMLElement> {
+  async function withItems(count: number, settings: Record<string, SettingValue> = { heading: 'Guides' }): Promise<HTMLElement> {
     const host = await mountElement('cf-carousel', settings, items(count));
     await resized();
     return host;
@@ -165,6 +166,14 @@ describe('cf-carousel', () => {
     inside(host, '[part=row]').dispatchEvent(new Event('scrollend'));
     await click(inside(host, '[part=next-button]'));
     expect(scrolls).toHaveBeenLastCalledWith({ left: 440 });
+  });
+
+  it('does nothing on a press when the row has lost its size since it was drawn', async () => {
+    const host = await withItems(8);
+    places['.cf-carousel__row'] = [0, 0, 0, 100];
+    await click(inside(host, '[part=next-button]'));
+    expect(scrolls).not.toHaveBeenCalled();
+    expect(inside(host, '[role=status]').textContent).toBe('');
   });
 
   it('scrolls the other way in a page that reads from right to left', async () => {

@@ -2,6 +2,7 @@
 // from 0 to 100 percent. Stripes are equal blocks.
 import { z } from 'zod';
 import type { BandImage } from '../../boundaries/token-description.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const bandSchema = z.object({ band: z.object({ count: z.number().int().min(0), style: z.string() }) });
 
@@ -15,7 +16,7 @@ function stopPlace(index: number, count: number, stripes: boolean): string {
 }
 
 /** The custom property `--<prefix>-signature-band-image` and its value, or nothing for a config with no band. `data` is the data that generateTokens gives back. */
-export function bandImageOf(data: unknown, prefix: string): BandImage | undefined {
+export function bandImageOf(data: JsonValue, prefix: string): BandImage | undefined {
   const { count, style } = bandSchema.parse(data).band;
   if (count === 0 || style === 'none') {
     return undefined;

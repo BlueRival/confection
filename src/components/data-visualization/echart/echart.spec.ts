@@ -1,34 +1,42 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { MockInstance } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './echart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './echart.samples.ts';
+import type { OptionObject } from './echart.types.ts';
 
 const doNothing = (): void => undefined;
+
+// What the chart gives the chart engine as its theme.
+interface Theme {
+  color?: string[];
+  textStyle?: { fontFamily?: string };
+}
 
 // The chart engine is a mock: it draws nothing and keeps the calls it gets, so the specs do not load the real one. `zoom` is the range a reader has zoomed to.
 const engine = vi.hoisted(() => ({
   calls: [] as string[],
-  options: [] as Record<string, unknown>[],
-  themes: [] as { color?: string[] }[],
+  options: [] as OptionObject[],
+  themes: [] as Theme[],
   zoom: [] as object[],
   fails: false,
 }));
 vi.mock('echarts/core', () => ({
-  init: (_box: unknown, theme: object) => {
+  init: (_box: HTMLElement, theme: Theme) => {
     engine.calls.push('init');
     engine.themes.push(theme);
     return {
-      setOption: (option: Record<string, unknown>) => {
+      setOption: (option: OptionObject) => {
         engine.calls.push('setOption');
         engine.options.push(option);
         if (engine.fails) {
           throw new Error('The option is not valid');
         }
       },
-      setTheme: (newTheme: object) => {
+      setTheme: (newTheme: Theme) => {
         engine.calls.push('setTheme');
         engine.themes.push(newTheme);
       },
@@ -99,12 +107,14 @@ describe('echart', () => {
   });
 });
 
-const familyOf = (theme: unknown): unknown => (theme as { textStyle?: { fontFamily?: string } } | undefined)?.textStyle?.fontFamily;
+const familyOf = (theme: Theme | undefined): string | undefined => theme?.textStyle?.fontFamily;
 
 // The fonts have not come after three seconds.
-async function passTheLimit(limit: { mock: { calls: unknown[][] } }): Promise<void> {
+async function passTheLimit(limit: MockInstance<typeof setTimeout>): Promise<void> {
   const [end] = limit.mock.calls.find(([, time]) => time === 3000) ?? [];
-  (end as () => void)();
+  if (typeof end === 'function') {
+    end();
+  }
   await vi.waitFor(() => expect(engine.calls).toContain('setOption'));
 }
 
@@ -310,6 +320,51 @@ describe('the drawing of an echart', () => {
     warn.mockRestore();
   });
 
+  it('keeps its chart and does nothing when its box loses its width, and resizes again when the width is back', async () => {
+    await mountElement('cf-echart', { option: OPTION });
+    calls();
+    width = 0;
+    resized();
+    expect(calls()).toEqual([]);
+    width = 600;
+    resized();
+    expect(calls()).toEqual(['resize']);
+  });
+
+  it('draws nothing for a theme change while its box has no width, and draws when the width comes', async () => {
+    width = 0;
+    await mountElement('cf-echart', { option: OPTION });
+    document.documentElement.setAttribute('data-theme', 'dark');
+    await rendered();
+    expect(calls()).toEqual([]);
+    width = 600;
+    resized();
+    expect(calls()).toEqual(['init', 'setOption']);
+  });
+
+  it('draws nothing when its box lost its width while its fonts loaded, and draws when the width comes', async () => {
+    const fonts = mockFonts(false);
+    await mountElement('cf-echart', { option: OPTION });
+    width = 0;
+    await fonts.done();
+    expect(calls()).toEqual([]);
+    width = 600;
+    resized();
+    await vi.waitFor(() => expect(engine.calls).toEqual(['init', 'setOption']));
+  });
+
+  it('asks for the fonts of plain latin text when the option cannot be written as text', async () => {
+    const fonts = mockFonts(false);
+    const unwritable = {
+      ...OPTION,
+      get note(): string {
+        throw new Error('The note cannot be written as text');
+      },
+    };
+    await mountElement('cf-echart', { option: unwritable });
+    expect(fonts.asked[0]).toMatch(/Brand.* A$/);
+  });
+
   it('removes the chart when the option is taken away or the element leaves the page', async () => {
     const host = await mountElement('cf-echart', { option: OPTION });
     calls();
@@ -339,7 +394,7 @@ describe('the drawing of an echart', () => {
 
   it('takes the colors of the new theme when the system changes between light and dark, and keeps the zoom', async () => {
     const scheme = Object.assign(new EventTarget(), { matches: false });
-    vi.spyOn(window, 'matchMedia').mockReturnValue(scheme as unknown as MediaQueryList);
+    vi.spyOn(window, 'matchMedia').mockReturnValue(scheme as MediaQueryList);
     const host = await mountElement('cf-echart', { option: OPTION });
     expect(calls()).toEqual(['init', 'setOption']);
     host.style.setProperty('--cf-color-dataviz-categorical-1', '#123456');

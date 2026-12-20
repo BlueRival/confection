@@ -1,6 +1,7 @@
 // The package.json of the library that a user builds. It follows from the package.json of Confection, which offers the same files for the default brand.
 import { z } from 'zod';
 import { BuilderError } from '../pipeline/builder-error.ts';
+import type { JsonValue } from '../pipeline/schemas.ts';
 
 /** What a package.json of Confection holds that a library takes over. */
 const confectionSchema = z.object({
@@ -32,9 +33,9 @@ const nameSchema = z
 export interface PackageRequest {
   readonly name: string;
   /** The package.json of Confection, as read from its file. */
-  readonly confection: unknown;
+  readonly confection: JsonValue;
   /** The package.json of the last build of this library, or undefined for the first. */
-  readonly previous: unknown;
+  readonly previous: JsonValue | undefined;
   /** Whether the library has the Angular wrappers. */
   readonly angular: boolean;
 }
@@ -50,13 +51,13 @@ export function packageName(name: string): string {
 }
 
 /** Whether the package.json was written by this command. */
-export const isLibrary = (packageJson: unknown): boolean => markedSchema.safeParse(packageJson).success;
+export const isLibrary = (packageJson: JsonValue | undefined): boolean => markedSchema.safeParse(packageJson).success;
 
 /** The package.json of a library. */
-export function libraryPackage({ name, confection, previous, angular }: PackageRequest): Readonly<Record<string, unknown>> {
+export function libraryPackage({ name, confection, previous, angular }: PackageRequest): Readonly<Record<string, JsonValue>> {
   const from = confectionSchema.parse(confection);
   const kept = keptSchema.parse(previous ?? {});
-  const has = ([key]: readonly [string, unknown]): boolean => angular || !(OF_ANGULAR.has(key) || key === './angular');
+  const has = <Value>([key]: readonly [string, Value]): boolean => angular || !(OF_ANGULAR.has(key) || key === './angular');
   const only = <T>(record: Readonly<Record<string, T>>): Record<string, T> => Object.fromEntries(Object.entries(record).filter(has));
   return {
     name,
