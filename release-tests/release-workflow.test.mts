@@ -25,4 +25,8 @@ describe('release.yml', () => {
   it('publishes only after the tests and the order check', () => {
     assert.deepEqual(needsOf('publish').toSorted(), ['npm-tag', 'tests']);
   });
+
+  it('publishes the documentation only once npm has the version, so it never shows a version that is not out', () => {
+    assert.deepEqual(needsOf('docs'), ['publish']);
+  });
 });
