@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { z } from 'zod';
+import { placeExample } from './example.ts';
 
 const run = promisify(execFile);
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -60,6 +61,7 @@ export function missingExports(exports: unknown, paths: readonly string[]): stri
 export async function installApp(name: Application, packed: string, into: string): Promise<string> {
   const folder = path.join(into, name);
   fs.cpSync(path.join(import.meta.dirname, name), folder, { recursive: true });
+  placeExample(name, folder);
   await npm(folder, ['install', '--no-audit', '--no-fund', '--save-dev', packed]);
   await npm(folder, ['run', 'library']);
   await npm(folder, ['run', 'build', '--if-present']);

@@ -11,8 +11,8 @@ import { ENGINE_NAMES, launch } from '../library-tests/engines.ts';
 import type { Engine } from '../library-tests/engines.ts';
 import { APPLICATIONS, installApp, missingExports, packLibrary } from './install-app.ts';
 import type { Packed } from './install-app.ts';
-import { useApp } from './use-app.ts';
-import type { Visit } from './use-app.ts';
+import { useApp, useExample } from './use-app.ts';
+import type { ExampleVisit, Visit } from './use-app.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PICTURES = path.join(ROOT, '.trial');
@@ -43,10 +43,15 @@ it('packs every file that exports names', () => {
 
 describe.concurrent.each(APPLICATIONS)('the %s application', (name) => {
   const visits = new Map<Engine, Visit>();
+  const examples = new Map<Engine, ExampleVisit>();
   const visitIn = (engine: Engine): Visit => visits.get(engine) ?? expect.fail(`${name} was not used in ${engine}`);
+  const exampleIn = (engine: Engine): ExampleVisit => examples.get(engine) ?? expect.fail(`the example in ${name} was not used in ${engine}`);
   beforeAll(async () => {
     const folder = await installApp(name, packed.file, work);
-    await Promise.all(browsers.map(async ([engine, browser]) => { visits.set(engine, await useApp(browser, folder, path.join(PICTURES, `${name}-${engine}`))); }));
+    await Promise.all(browsers.map(async ([engine, browser]) => {
+      visits.set(engine, await useApp(browser, folder, path.join(PICTURES, `${name}-${engine}`)));
+      examples.set(engine, await useExample(browser, folder));
+    }));
   });
 
   describe.each(ENGINE_NAMES)('in %s', (engine) => {
@@ -68,6 +73,11 @@ describe.concurrent.each(APPLICATIONS)('the %s application', (name) => {
     it('opens a window, hears that it was closed, and opens it again', () => {
       expect(visitIn(engine).windowShown).toEqual([true, false, true]);
       expect(visitIn(engine).savedAfterDelete).toBe(0);
+    });
+
+    // The example of the project page, as the page shows it: a broken example fails here. The plain HTML example has no handlers.
+    it('builds and runs the example of the project page', () => {
+      expect(exampleIn(engine)).toEqual({ errors: [], buttons: ['Save', 'Cancel'], logged: name === 'html' ? [] : ['Saved', 'Cancelled'] });
     });
   });
 });

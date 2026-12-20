@@ -159,6 +159,6 @@ The estimates use the same experience as the section above.
 | Issues | #15 | security policy, contributing guide, code of conduct, issue templates, editorconfig | 25 | 2026-12-19 16:38 | 2026-12-19 16:40 | 2 | -92% | The issue named every file and its content; only the code of conduct and the templates were new text, and the formatting was measured, not chosen. |
 | Issues | #16 | the pull request process in AGENTS.md, and .agents/ | 30 | 2026-12-19 16:40 | 2026-12-19 16:42 | 2 | -93% | TICKETS.md, RELEASING.md and CONTRIBUTING.md already held the facts; the procedures only point to them in order. |
 | Issues | #22 | one metrics file, written by one command, checked in CI | 60 | 2026-12-19 16:42 | 2026-12-19 16:48 | 6 | -90% | the test time files came from asc unchanged; the metrics file follows the pattern of the download sizes |
-| Issues | #11 | the trial applications compile the snippets of the usage page | 60 | 2026-12-19 16:48 | | | | |
-| Issues | #24 | the badge row, with every badge whose source exists | 15 | | | | | |
+| Issues | #11 | the trial applications compile the snippets of the usage page | 60 | 2026-12-19 16:48 | 2026-12-19 17:06 | 18 | -70% | the trial apps already built and visited pages; each needed only a second page and one browser check |
+| Issues | #24 | the badge row, with every badge whose source exists | 15 | 2026-12-19 17:06 | | | | |
 | Issues | #23 | every maintained Node.js line and the listed platforms in CI | 120 | | | | | |
