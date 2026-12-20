@@ -1,8 +1,8 @@
-// The layout that every element keeps: one file or folder, one spec file, one ticket, and nothing of another element inside it.
+// The layout that every element keeps: one file or folder, one spec file, one entry, and nothing of another element inside it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BASE, COMPONENTS, TICKETS, libraryElements } from './elements.ts';
+import { BASE, COMPONENTS, ENTRIES, libraryElements } from './elements.ts';
 import { SAMPLES_END } from './sample.ts';
 import { ROOT, SPEC_END } from './spec-root.ts';
 
@@ -38,7 +38,7 @@ function reachesInto(file: string): string[] {
 
 describe('the elements of the library', () => {
   it('each have a name of their own within their kind', () => {
-    const keys = elements.map((element) => `${element.kind}/${element.ticket}`);
+    const keys = elements.map((element) => `${element.kind}/${element.entry}`);
     expect(keys.filter((key, index) => keys.indexOf(key) !== index)).toEqual([]);
   });
 
@@ -53,16 +53,16 @@ describe('the elements of the library', () => {
     expect(found).toEqual(components.map((element) => path.join(element.at, `${element.name}${SAMPLES_END}`)).sort());
   });
 
-  it('each have one ticket, and there is no other ticket', () => {
-    expect(filesUnder(TICKETS).sort()).toEqual(elements.map((element) => element.ticket).sort());
+  it('each have one entry, and there is no other entry', () => {
+    expect(filesUnder(ENTRIES).sort()).toEqual(elements.map((element) => element.entry).sort());
   });
 
-  it('each have a ticket that names the element and its spec file', () => {
+  it('each have an entry that names the element and its spec file', () => {
     const wrong = elements.filter((element) => {
-      const text = fs.readFileSync(path.join(ROOT, element.ticket), 'utf8');
+      const text = fs.readFileSync(path.join(ROOT, element.entry), 'utf8');
       return !text.includes(`\`${element.at}\``) || !text.includes(`\`${element.spec}\``);
     });
-    expect(wrong.map((element) => element.ticket)).toEqual([]);
+    expect(wrong.map((element) => element.entry)).toEqual([]);
   });
 
   it('keep to their own folder: a file of one reaches into another only for the types the other declares', () => {
