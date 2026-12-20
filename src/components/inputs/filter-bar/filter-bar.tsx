@@ -66,6 +66,8 @@ const attributeOf = (control: Element, name: string): string => {
   return typeof value === 'string' ? value : '';
 };
 
+const named = (el: Element): Element[] => (el.matches('[name]') ? [el] : Array.from(el.querySelectorAll('[name]')));
+
 /**
  * The row of filter controls above a data list. The controls go in the default slot and the search field in the
  * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
@@ -157,7 +159,6 @@ export class CfFilterBar {
   get controls(): Array<{ control: Element; search: boolean }> {
     const slotted = (selector: string): Element[] =>
       this.host.shadowRoot?.querySelector<HTMLSlotElement>(selector)?.assignedElements({ flatten: true }) ?? [];
-    const named = (el: Element): Element[] => (el.matches('[name]') ? [el] : Array.from(el.querySelectorAll('[name]')));
     return [
       ...slotted('slot[name="search"]')
         .flatMap(named)

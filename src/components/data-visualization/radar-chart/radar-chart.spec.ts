@@ -38,15 +38,16 @@ describe('the ring values of a radar chart', () => {
   });
 });
 
+const written = async (second: string): Promise<string | undefined> => {
+  const data = ['Network', second, 'Logging', 'Compliance'].map((label) => ({ label, values: { score: 50 } }));
+  const root = await drawChart('cf-radar-chart', { data, series: [{ key: 'score', label: 'Score' }] }, 420);
+  return [...root.querySelectorAll('svg text:not(.cf-radar-chart__tick)')].map((one) =>
+    [...one.querySelectorAll('tspan')].map((line) => line.textContent).join(' '),
+  )[1];
+};
+
 describe('the names of the axes of a radar chart', () => {
   it('are written whole on a narrow drawing, also when a cut name would leave more room, and cut only where a word is longer than a line', async () => {
-    const written = async (second: string): Promise<string | undefined> => {
-      const data = ['Network', second, 'Logging', 'Compliance'].map((label) => ({ label, values: { score: 50 } }));
-      const root = await drawChart('cf-radar-chart', { data, series: [{ key: 'score', label: 'Score' }] }, 420);
-      return [...root.querySelectorAll('svg text:not(.cf-radar-chart__tick)')].map((one) =>
-        [...one.querySelectorAll('tspan')].map((line) => line.textContent).join(' '),
-      )[1];
-    };
     expect(await written('Identity and access management controls')).toBe('Identity and access management controls');
     expect(await written('Interoperability-and-identity-management')).toMatch(/^Inter.*\.\.\.$/);
   });

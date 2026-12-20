@@ -6,6 +6,11 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './restricted-access-notice.samples.ts';
 
+const forms = async (variant: string): Promise<string[]> => {
+  const host = await mountElement('cf-restricted-access-notice', { variant, label: 'Records', statement: 'Do not copy.' });
+  return allInside(host, '[part="base"], [part="marker"]').map((one) => one.className);
+};
+
 describe('restricted-access-notice', () => {
   it('renders cf-restricted-access-notice with its defaults', async () => {
     const host = await mount('<cf-restricted-access-notice></cf-restricted-access-notice>');
@@ -40,10 +45,6 @@ describe('restricted-access-notice', () => {
   });
 
   it('draws the document and marker variants in their own form, the export as a section, and an unknown variant as a page', async () => {
-    const forms = async (variant: string): Promise<string[]> => {
-      const host = await mountElement('cf-restricted-access-notice', { variant, label: 'Records', statement: 'Do not copy.' });
-      return allInside(host, '[part="base"], [part="marker"]').map((one) => one.className);
-    };
     expect(await forms('document')).toEqual(['cf-restricted-access-notice cf-restricted-access-notice--document']);
     expect(await forms('marker')).toEqual(['cf-restricted-access-notice__marker']);
     expect(await forms('export')).toEqual(['cf-restricted-access-notice cf-restricted-access-notice--section']);

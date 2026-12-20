@@ -275,12 +275,12 @@ describe('syntaxColors with families that give few colors', () => {
   });
 });
 
-describe('syntaxColors of the neutral kinds', () => {
-  const neutralOf = (steps: Readonly<Record<string, string>>): string[] => {
-    const { comment, punctuation } = syntaxColors(grays(steps), WHITE, choices);
-    return [comment.step, punctuation.step];
-  };
+const neutralOf = (steps: Readonly<Record<string, string>>): string[] => {
+  const { comment, punctuation } = syntaxColors(grays(steps), WHITE, choices);
+  return [comment.step, punctuation.step];
+};
 
+describe('syntaxColors of the neutral kinds', () => {
   it.each([
     ['the comment the least readable step and the punctuation the next one that reaches its contrast', SCALE, ['50', '60']],
     ['the punctuation a step above the comment when the comment already reaches its contrast', STRONG, ['60', '70']],

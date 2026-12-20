@@ -15,15 +15,16 @@ export const aliasTarget = (v: string): string => {
   return String(match[1]);
 };
 
+const childrenOf = (node: TokenTree, path: readonly string[]): [readonly string[], Token | TokenTree][] =>
+  Object.entries(node)
+    .filter(([key]) => !key.startsWith('$'))
+    .map(([key, val]): [readonly string[], Token | TokenTree] => [[...path, key], val])
+    .toReversed();
+
 /** Every token of a tree with the names on its path, `start` first, in the order of the file. A loop with an explicit stack: the children of a group are
  *  pushed in reverse, so they come off in their own order and each group is finished before its next sibling. */
 export function tokenEntries(root: TokenTree, start: readonly string[] = []): [readonly string[], Token][] {
   const found: [readonly string[], Token][] = [];
-  const childrenOf = (node: TokenTree, path: readonly string[]): [readonly string[], Token | TokenTree][] =>
-    Object.entries(node)
-      .filter(([key]) => !key.startsWith('$'))
-      .map(([key, val]): [readonly string[], Token | TokenTree] => [[...path, key], val])
-      .toReversed();
   const stack = childrenOf(root, start);
   for (let next = stack.pop(); next !== undefined; next = stack.pop()) {
     const [path, val] = next;

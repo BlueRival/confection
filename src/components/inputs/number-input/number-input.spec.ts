@@ -146,12 +146,13 @@ describe('number-input', () => {
 });
 
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
+const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
+  const box = inside(await mountElement('cf-number-input', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
+  expect(box.querySelector('#control')).not.toBeNull();
+  return box.classList.contains('cf-floating-label--resting');
+};
+
 it('rests a floating label in the box only while the field is empty', async () => {
-  const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('cf-number-input', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
-    expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('cf-floating-label--resting');
-  };
   expect([await rests({}), await rests({ value: '12' })]).toEqual([true, false]);
 });
 

@@ -109,9 +109,11 @@ function keepOnPage(): void {
 }
 
 const frame = (): Promise<unknown> => new Promise((resolve) => requestAnimationFrame(resolve));
+// Whether a component of the samples has not drawn itself yet, which it marks with a class.
+const left = (): boolean => all('.docs-room *').some((one) => one.localName.startsWith('cf-') && !one.classList.contains('hydrated'));
+
 // Resolves when each of these components has drawn itself, which it marks with a class.
 function drawn(): Promise<void> {
-  const left = (): boolean => all('.docs-room *').some((one) => one.localName.startsWith('cf-') && !one.classList.contains('hydrated'));
   return new Promise((resolve) => {
     if (!left()) {
       return resolve();
@@ -130,7 +132,7 @@ function drawn(): Promise<void> {
 // A sample that shows an open list is as tall as the list, so the list does not cover the code below it. What changed its height may move what it
 // draws, so it is measured again.
 async function makeRoom(): Promise<void> {
-  for (let left = FRAMES_TO_FIT; left > 0; left -= 1) {
+  for (let framesLeft = FRAMES_TO_FIT; framesLeft > 0; framesLeft -= 1) {
     await frame();
     const rooms = all('.docs-room').map((room) => ({ room, need: roomNeeded(room), height: room.getBoundingClientRect().height }));
     const small = rooms.filter(({ need }) => need.top > 0 || need.bottom > 0);

@@ -39,9 +39,10 @@ const unique = (names: readonly string[]): string[] => [...new Set(names)].toSor
 
 // The custom properties that a stylesheet sets on the root of the document, which is where the tokens are. A property that a rule sets on some
 // other element belongs to that element and is no token.
+// A rule is on the root when one of its selectors is the root alone, with or without a condition on the root: no element below it.
+const onRoot = (selectors: string): boolean => selectors.split(',').some((selector) => /^:root\S*$/.test(selector.trim()));
+
 function rootProperties(css: string, prefix: string): string[] {
-  // A rule is on the root when one of its selectors is the root alone, with or without a condition on the root: no element below it.
-  const onRoot = (selectors: string): boolean => selectors.split(',').some((selector) => /^:root\S*$/.test(selector.trim()));
   const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((rule) => onRoot(rule[1] ?? ''));
   const property = new RegExp(`(--${prefix}-[a-z0-9-]+)\\s*:`, 'g');
   return unique(rules.flatMap((rule) => [...(rule[2] ?? '').matchAll(property)].map((found) => found[1] ?? '')));

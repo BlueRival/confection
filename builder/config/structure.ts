@@ -40,6 +40,8 @@ export const whenValid = { when: ({ issues }: { readonly issues: readonly unknow
 const sizeSchema = z.object({ min: z.number().int().optional(), max: z.number().int().optional() });
 type Size = z.infer<typeof sizeSchema>;
 
+const items = (n: number | undefined): string => `${n} ${n === 1 ? 'item' : 'items'}`;
+
 /** A list of values of one kind, with the least and the most items it may have. */
 export function list<Item extends z.ZodType>(item: Item, { min, max }: Size = {}) {
   const bound =
@@ -47,7 +49,6 @@ export function list<Item extends z.ZodType>(item: Item, { min, max }: Size = {}
     (issue: { readonly input?: unknown }): string => {
       const count = Array.isArray(issue.input) ? issue.input.length : 0;
       const exactly = min !== undefined && min === max;
-      const items = (n: number | undefined): string => `${n} ${n === 1 ? 'item' : 'items'}`;
       return kind === 'needs'
         ? `needs ${exactly ? 'exactly' : 'at least'} ${items(min)}, has ${count}`
         : `allows ${exactly ? 'exactly' : 'at most'} ${items(max)}, has ${count}`;

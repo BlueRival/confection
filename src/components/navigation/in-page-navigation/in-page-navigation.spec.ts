@@ -61,6 +61,11 @@ afterEach(() => {
   history.replaceState(null, '', '#');
 });
 
+const scrollTo = async (y: number): Promise<void> => {
+  vi.spyOn(window, 'scrollY', 'get').mockReturnValue(y);
+  await send(window, new Event('scroll'));
+};
+
 describe('in-page-navigation', () => {
   it('renders cf-in-page-navigation with its defaults', async () => {
     const host = await mount('<cf-in-page-navigation></cf-in-page-navigation>');
@@ -133,10 +138,6 @@ describe('in-page-navigation', () => {
     const { host } = await page();
     vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(600);
     vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(2000);
-    const scrollTo = async (y: number): Promise<void> => {
-      vi.spyOn(window, 'scrollY', 'get').mockReturnValue(y);
-      await send(window, new Event('scroll'));
-    };
     await scrollTo(500);
     expect(host.current).toBe('');
     await scrollTo(1400);

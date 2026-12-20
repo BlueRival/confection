@@ -43,6 +43,8 @@ const hotkey = async (init: KeyboardEventInit): Promise<boolean> => {
   return event.defaultPrevented;
 };
 
+const locked = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
+
 describe('command-palette', () => {
   it('renders cf-command-palette with its defaults, closed', async () => {
     const host = await mount('<cf-command-palette></cf-command-palette>');
@@ -212,7 +214,6 @@ describe('command-palette', () => {
 
   it('lets the page scroll again when an open palette is taken off the page', async () => {
     const { host } = await palette();
-    const locked = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
     expect(locked()).toBe(true);
     host.remove();
     expect(locked()).toBe(false);

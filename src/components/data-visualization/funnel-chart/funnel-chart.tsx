@@ -9,6 +9,8 @@ import type { FunnelPlot, FunnelPointFocus, FunnelStage } from './funnel-chart.t
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
+const shareCell = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'): string => (i ? shareText(stage[part]) : '');
+
 /**
  * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
  * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
@@ -68,8 +70,12 @@ export class CfFunnelChart extends CfChart {
     ];
   }
   protected override get tableRows(): string[][] {
-    const share = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'): string => (i ? shareText(stage[part]) : '');
-    return this.stages.map((stage, i) => [stage.label, formatValue(stage.value, this.fmt), share(stage, i, 'ofFirst'), share(stage, i, 'ofBefore')]);
+    return this.stages.map((stage, i) => [
+      stage.label,
+      formatValue(stage.value, this.fmt),
+      shareCell(stage, i, 'ofFirst'),
+      shareCell(stage, i, 'ofBefore'),
+    ]);
   }
 
   // One row for each stage, so the height follows the number of stages.

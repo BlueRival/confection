@@ -20,13 +20,13 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('how messages reach a screen reader', () => {
-  async function announcer(): Promise<{ host: AnnouncerHost; pass: (ms: number) => Promise<unknown>; regions: () => string[] }> {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    const host = await mount<AnnouncerHost>('<cf-live-region-announcer></cf-live-region-announcer>');
-    return { host, pass: (ms) => vi.advanceTimersByTimeAsync(ms), regions: () => textsOf(host, '[part]') };
-  }
+async function announcer(): Promise<{ host: AnnouncerHost; pass: (ms: number) => Promise<unknown>; regions: () => string[] }> {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const host = await mount<AnnouncerHost>('<cf-live-region-announcer></cf-live-region-announcer>');
+  return { host, pass: (ms) => vi.advanceTimersByTimeAsync(ms), regions: () => textsOf(host, '[part]') };
+}
 
+describe('how messages reach a screen reader', () => {
   it('waits until the region is known, writes the queued messages one at a time, and then empties the region', async () => {
     const { host, pass, regions } = await announcer();
     const said = heard(host, 'cf-announce');

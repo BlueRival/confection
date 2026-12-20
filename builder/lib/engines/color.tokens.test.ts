@@ -108,12 +108,12 @@ describe('the brand fill of the primary family on an ink surface', () => {
   });
 });
 
-describe('the color that tints an item on the brand background', () => {
-  const tintOf = (hex: string) => {
-    const result = build(make([{ name: 'blue', hex }]));
-    return [...new Set((['light', 'dark'] as const).map((mode) => valuesOf(result, mode, ['color.state.on-brand'])['color.state.on-brand']))];
-  };
+const tintOf = (hex: string) => {
+  const result = build(make([{ name: 'blue', hex }]));
+  return [...new Set((['light', 'dark'] as const).map((mode) => valuesOf(result, mode, ['color.state.on-brand'])['color.state.on-brand']))];
+};
 
+describe('the color that tints an item on the brand background', () => {
   it('is the color of the text when the text stays at 4.5:1 on a pressed item, so the tint shows on a brand that is nearly black', () => {
     expect(tintOf('#0A0A0A')).toEqual(['{color.white}']);
     expect(tintOf('#FFE600')).toEqual(['{color.black}']);
@@ -125,13 +125,13 @@ describe('the color that tints an item on the brand background', () => {
   });
 });
 
-describe('the ink label in the description of the brand surface', () => {
-  const inkSurface = (
-    brand: readonly { name: string; hex: string; label?: string }[],
-    extra: Record<string, unknown>,
-    top: Record<string, unknown> = {},
-  ) => descriptionOf(build(make(brand, { roles: { brandSurface: 'ink' }, ...extra }, top)), 'light', 'color.background.brand');
+const inkSurface = (
+  brand: readonly { name: string; hex: string; label?: string }[],
+  extra: Record<string, unknown>,
+  top: Record<string, unknown> = {},
+) => descriptionOf(build(make(brand, { roles: { brandSurface: 'ink' }, ...extra }, top)), 'light', 'color.background.brand');
 
+describe('the ink label in the description of the brand surface', () => {
   it('is the label of the brand color named ink', () => {
     expect(inkSurface([NAVY, { name: 'ink', hex: '#101820', label: 'Deep Ink' }], {}, { name: 'Orbit' })).toBe(
       'Background of brand surfaces such as the header and the footer, which is Deep Ink in both themes.',
@@ -181,10 +181,10 @@ describe('the warning fill', () => {
   });
 });
 
-describe('the accent fill', () => {
-  const accent = (brand: readonly { name: string; hex: string }[], extra: Record<string, unknown> = ACCENT) =>
-    valuesOf(build(make(brand, { roles: extra })), 'light', ['color.action.accent.background']);
+const accent = (brand: readonly { name: string; hex: string }[], extra: Record<string, unknown> = ACCENT) =>
+  valuesOf(build(make(brand, { roles: extra })), 'light', ['color.action.accent.background']);
 
+describe('the accent fill', () => {
   it('is the brand color of the accent family when one text color reaches 4.5:1 on it and on its states', () => {
     expect(accent([NAVY, PINK('#9E1F55')])).toEqual({ 'color.action.accent.background': '{color.brand.pink}' });
   });
@@ -202,10 +202,10 @@ describe('the accent fill', () => {
   });
 });
 
-describe('the primary action', () => {
-  const primary = (brand: readonly { name: string; hex: string }[], action: 'solid' | 'gradient' | 'bright') =>
-    build(make(brand, { roles: { primaryAction: action } }));
+const primary = (brand: readonly { name: string; hex: string }[], action: 'solid' | 'gradient' | 'bright') =>
+  build(make(brand, { roles: { primaryAction: action } }));
 
+describe('the primary action', () => {
   const FILL = ['color.action.primary.background', 'color.action.primary.background-hover', 'color.action.primary.background-pressed'];
   const fillOf = (hex: string, mode: 'light' | 'dark') => Object.values(valuesOf(primary([{ name: 'blue', hex }], 'solid'), mode, FILL));
 
@@ -396,9 +396,10 @@ describe('groups of the role table', () => {
   });
 });
 
+const band = (stops: readonly unknown[], extra: Record<string, unknown> = {}) =>
+  build(make([NAVY], {}, { signature: { band: { style: 'gradient', stops, ...extra } } }));
+
 describe('the band tokens', () => {
-  const band = (stops: readonly unknown[], extra: Record<string, unknown> = {}) =>
-    build(make([NAVY], {}, { signature: { band: { style: 'gradient', stops, ...extra } } }));
   const paths = ['color.signature.band.1', 'color.signature.band.2', 'color.signature.band.3'];
 
   it('points a stop that names a brand color at it and any other stop at its place in the spectrum', () => {

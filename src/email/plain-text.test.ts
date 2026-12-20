@@ -2,6 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import { toPlainText } from './plain-text.ts';
 
+// More HTML follows, because a sign that is taken for markup swallows what comes after it.
+const readFrom = (html: string): string => toPlainText(`${html}<p>End</p>`);
+
 describe('the plain text of an email', () => {
   it('underlines a heading, and sets each paragraph apart', () => {
     expect(
@@ -41,8 +44,6 @@ describe('the plain text of an email', () => {
   it('keeps what a person wrote, signs of the markup included, wherever it stands', () => {
     const text = 'a &lt;b&gt; &amp;amp; R&amp;D&#39;s';
     const read = `a <b> &amp; R&D's`;
-    // More HTML follows, because a sign that is taken for markup swallows what comes after it.
-    const readFrom = (html: string): string => toPlainText(`${html}<p>End</p>`);
     expect(readFrom(`<p>${text}</p>`)).toBe(`${read}\n\nEnd\n`);
     expect(readFrom(`<h2>${text}</h2>`)).toBe(`${read}\n${'-'.repeat(read.length)}\n\nEnd\n`);
     expect(readFrom(`<p><a href="/x">${text}</a></p>`)).toBe(`${read} (/x)\n\nEnd\n`);

@@ -79,10 +79,13 @@ const LIBRARY = {
 const README =
   '# Confection\n\n[![Tests](https://example.com/badge.svg)](https://example.com/tests)\n\nComponents for any brand.\n\n## Use it\n\nInstall it.\n\n## Work on Confection itself\n\nRun the tests.\n';
 
+const code = (text: string): string => `<code class="cf-inline-code">${text}</code>`;
+
 describe('the documentation site', () => {
   let base: string;
   let count: number;
   const read = (file: string): string => fs.readFileSync(path.join(base, 'site', file), 'utf8');
+  const titles = (file: string): (string | undefined)[] => [...read(file).matchAll(/<h2[^>]*>([^<]*)</g)].map((match) => match[1]);
   const put = (file: string, text: string): void => {
     fs.mkdirSync(path.dirname(path.join(base, file)), { recursive: true });
     fs.writeFileSync(path.join(base, file), text);
@@ -138,7 +141,6 @@ describe('the documentation site', () => {
   });
 
   it('gives each setting its type, its default and its attribute in HTML', () => {
-    const code = (text: string): string => `<code class="cf-inline-code">${text}</code>`;
     const page = read('modal-dialog.html');
     expect(page).toContain(
       `<tr><th scope="row">${code('closeLabel')}<br>${code('close-label')} in HTML</th><td>${code('string')}</td><td>${code('&quot;Close&quot;')}</td><td>The name of the button.</td></tr>`,
@@ -171,7 +173,6 @@ describe('the documentation site', () => {
   });
 
   it('shows the classes of an item with no component, and only the sections that have content', () => {
-    const titles = (file: string): (string | undefined)[] => [...read(file).matchAll(/<h2[^>]*>([^<]*)</g)].map((match) => match[1]);
     expect(titles('card.html')).toEqual(['Samples', 'Classes']);
     expect(titles('modal-dialog.html')).toEqual([
       'Samples',

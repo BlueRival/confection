@@ -23,8 +23,9 @@ export const releaseProblems = ({ tag, manifest, changes, readme }: Release): re
   ];
 };
 
+const read = (file: string): string => fs.readFileSync(path.resolve(import.meta.dirname, '..', file), 'utf8');
+
 if (import.meta.main) {
-  const read = (file: string): string => fs.readFileSync(path.resolve(import.meta.dirname, '..', file), 'utf8');
   const problems = releaseProblems({
     tag: process.argv[2] ?? '',
     manifest: read('package.json'),

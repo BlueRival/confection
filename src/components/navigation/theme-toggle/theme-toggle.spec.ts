@@ -24,6 +24,10 @@ const choose = (host: HTMLElement, value: string): Promise<Event> =>
   send(inside(host, `input[value="${value}"]`), new Event('change', { bubbles: true }));
 const chosen = (host: HTMLElement): unknown => Reflect.get(host, 'value');
 
+const refuse = (): never => {
+  throw new Error('refused');
+};
+
 describe('how a person chooses a theme', () => {
   it('sets the theme of the page, keeps the choice, and tells the page the theme in effect', async () => {
     const host = await mountElement('cf-theme-toggle', { storageKey: 'my-theme' });
@@ -52,9 +56,6 @@ describe('how a person chooses a theme', () => {
   });
 
   it('still sets the theme when the browser refuses the storage', async () => {
-    const refuse = (): never => {
-      throw new Error('refused');
-    };
     vi.stubGlobal('localStorage', { getItem: refuse, setItem: refuse });
     try {
       const host = await mountElement('cf-theme-toggle');

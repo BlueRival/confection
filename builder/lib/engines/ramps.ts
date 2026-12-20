@@ -79,6 +79,8 @@ function solveLightness(targetY: number, c: number, h: number | undefined): numb
 
 // Rounding to 8-bit hex can move luminance outside tolerance at the dark end.
 // Search the 27 neighbouring byte triples for the closest luminance, in a fixed order.
+const clamp = (v: number): number => Math.min(255, Math.max(0, v));
+
 function fitBytes(bytes: Bytes, targetY: number): Bytes {
   const within = (b: Bytes): boolean => Math.abs(luminanceRgb(b) - targetY) <= TOLERANCE * targetY;
   if (within(bytes)) {
@@ -89,7 +91,6 @@ function fitBytes(bytes: Bytes, targetY: number): Bytes {
   for (let dr = -1; dr <= 1; dr++) {
     for (let dg = -1; dg <= 1; dg++) {
       for (let db = -1; db <= 1; db++) {
-        const clamp = (v: number): number => Math.min(255, Math.max(0, v));
         const cand: Bytes = [clamp(bytes[0] + dr), clamp(bytes[1] + dg), clamp(bytes[2] + db)];
         const err = Math.abs(luminanceRgb(cand) - targetY);
         if (err < bestErr) {

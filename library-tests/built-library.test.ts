@@ -105,9 +105,9 @@ describe('the files of the package', () => {
   });
 });
 
-describe('the description of the library', () => {
-  const described = () => libraryDescriptionSchema.parse(JSON.parse(read(path.join(DIST, DESCRIPTION_FILE))));
+const described = () => libraryDescriptionSchema.parse(JSON.parse(read(path.join(DIST, DESCRIPTION_FILE))));
 
+describe('the description of the library', () => {
   it('holds every component of the library once, under an item, with the prefix of the library', () => {
     const { prefix: stated, items } = described();
     expect(stated).toBe(prefix);

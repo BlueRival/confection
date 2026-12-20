@@ -22,6 +22,8 @@ async function drawer(settings: Record<string, unknown> = {}): Promise<{ host: D
   return { host, closes: heard(host, 'cf-close'), dialog: inside<HTMLDialogElement>(host, 'dialog') };
 }
 
+const locked = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
+
 describe('drawer', () => {
   afterEach(() => vi.unstubAllGlobals());
 
@@ -111,7 +113,6 @@ describe('drawer', () => {
   it('lets the page scroll again when it is taken off the page while it is open', async () => {
     const { host, dialog } = await drawer({ open: true });
     await vi.waitFor(() => expect(dialog.open).toBe(true));
-    const locked = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
     expect(locked()).toBe(true);
     host.remove();
     expect(locked()).toBe(false);

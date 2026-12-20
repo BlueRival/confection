@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs the formatter check, the linter, the check for comments that switch them off, and the type check before each commit, so most faults
+# never reach CI. `npm install` and `npm ci` point git at this folder (the `prepare` script).
+set -eu
+npm run -s check

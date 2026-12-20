@@ -17,6 +17,8 @@ const namesOf = (words: string): string[] => [...words.matchAll(/\{(\w+)\}/g)].f
 const otherOf = (text: Text): string => (typeof text === 'string' ? text : text.other);
 const kept = (names: string[]): string[] => [...new Set(names.filter((name) => !GRAMMAR_ONLY.has(name)))];
 
+const edges = (words: string): string => `${words.startsWith(' ') ? 'start' : ''}${words.endsWith(' ') ? 'end' : ''}`;
+
 describe.each(Object.entries(LANGUAGES))('the texts in %s', (code, texts) => {
   it('have every key of English, and no other', () => {
     expect(Object.keys(texts).toSorted()).toEqual(Object.keys(ENGLISH).toSorted());
@@ -44,7 +46,6 @@ describe.each(Object.entries(LANGUAGES))('the texts in %s', (code, texts) => {
   });
 
   it('keep the spaces that English keeps at the start and the end, and have no empty text', () => {
-    const edges = (words: string): string => `${words.startsWith(' ') ? 'start' : ''}${words.endsWith(' ') ? 'end' : ''}`;
     const wrong = Object.entries(ENGLISH).filter(([key, text]) => {
       const own = texts[key];
       return own === undefined || formsOf(own).some((words) => words.trim() === '' || edges(words) !== edges(otherOf(text)));

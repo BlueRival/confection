@@ -140,16 +140,16 @@ const PLACE = '\u0001';
  */
 export function textAround<T extends object>(where: Element | string, key: string, values: Record<string, string | number | T>): (string | T)[] {
   const nodes: T[] = [];
-  const words: Record<string, string | number> = {};
+  const inserted: Record<string, string | number> = {};
   for (const [name, value] of Object.entries(values)) {
     if (typeof value === 'object') {
-      words[name] = `${PLACE}${nodes.length}${PLACE}`;
+      inserted[name] = `${PLACE}${nodes.length}${PLACE}`;
       nodes.push(value);
     } else {
-      words[name] = value;
+      inserted[name] = value;
     }
   }
-  const parts = textOf(where, key, words).split(PLACE);
+  const parts = textOf(where, key, inserted).split(PLACE);
   return parts.map((part, index) => (index % 2 ? (nodes[Number(part)] as T) : part)).filter((part) => part !== '');
 }
 

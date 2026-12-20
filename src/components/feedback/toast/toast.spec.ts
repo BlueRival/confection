@@ -71,9 +71,9 @@ describe('toast', () => {
   it('runs the action function given to showToast when the user presses the action button', async () => {
     document.body.replaceChildren();
     const pressed: string[] = [];
-    const toast = showToast({ message: 'Project deleted', actionLabel: 'Undo', duration: 0, onAction: () => pressed.push('undo') });
-    await ready(toast);
-    const button = toast.shadowRoot?.querySelector<HTMLButtonElement>('[part="action"]');
+    const shown = showToast({ message: 'Project deleted', actionLabel: 'Undo', duration: 0, onAction: () => pressed.push('undo') });
+    await ready(shown);
+    const button = shown.shadowRoot?.querySelector<HTMLButtonElement>('[part="action"]');
     if (!button) {
       throw new Error('The toast has no action button');
     }

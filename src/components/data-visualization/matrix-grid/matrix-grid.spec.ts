@@ -8,6 +8,8 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, heard, inside, point, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './matrix-grid.samples.ts';
 
+const live = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
+
 describe('matrix-grid', () => {
   it('renders cf-matrix-grid with its defaults', async () => {
     const host = await mount('<cf-matrix-grid></cf-matrix-grid>');
@@ -29,7 +31,6 @@ describe('matrix-grid', () => {
     { row: 'a', column: 'y', status: 'partial', note: 'Half done.' },
     { row: 'b', column: 'x', status: 'unknown', note: '' },
   ];
-  const live = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
 
   it('tells a screen reader the status and note of each cell, "No status" for a cell with none, and moves by row with the down arrow', async () => {
     const host = await mountElement('cf-matrix-grid', { ...LINES, data: DATA });

@@ -79,6 +79,9 @@ describe('the option that is drawn', () => {
   });
 });
 
+const legends = (type: string): unknown =>
+  buildOption({ legend: [{ left: 0 }, { right: 0, itemHeight: 9 }], series: [{ type }] }, ctx()).option.legend;
+
 describe('an option for several widths', () => {
   it('has its base drawn in full, and each media option only in the parts it changes, all without color settings', () => {
     const built = buildOption(
@@ -97,8 +100,6 @@ describe('an option for several widths', () => {
   });
 
   it('gives each of several legends the key of a line, and a legend beside bars the usual key', () => {
-    const legends = (type: string): unknown =>
-      buildOption({ legend: [{ left: 0 }, { right: 0, itemHeight: 9 }], series: [{ type }] }, ctx()).option.legend;
     expect(legends('line')).toEqual([
       { left: 0, itemHeight: T.thick },
       { right: 0, itemHeight: 9 },

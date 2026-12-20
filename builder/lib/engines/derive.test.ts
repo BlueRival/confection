@@ -333,8 +333,9 @@ describe('deriveExplicit refuses a color section it cannot derive from', () => {
   });
 });
 
+const logo = (): Buffer => Buffer.from('<svg><path fill="#2D6A4F"/></svg>');
+
 describe('deriveExplicit key colors read from a logo', () => {
-  const logo = (): Buffer => Buffer.from('<svg><path fill="#2D6A4F"/></svg>');
   const fromLogo = withSeeds({ from: 'logo' });
 
   it('reads the colors of the logo that the context names, and reports them', () => {

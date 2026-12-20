@@ -3,6 +3,8 @@ import { hideNames } from './hide-names.ts';
 
 const code = (name: string): string => /_[0-9a-f]{8}/.exec(hideNames(`this._${name}`))?.[0] ?? '';
 
+const read = (line: string): string => hideNames(`  private measure = 1;\n  private load = 2;\n${line}`).split('\n')[2] ?? '';
+
 describe('hideNames', () => {
   it('gives a private member a code where it is declared and where it is read, and the same code every time', () => {
     const text = hideNames(
@@ -18,7 +20,6 @@ describe('hideNames', () => {
 
   it('gives a private member its code where it is taken out of this by its name, and keeps the name of the variable', () => {
     const [, measure, load] = /private (\w+) = 1;\n {2}private (\w+)/.exec(hideNames('  private measure = 1;\n  private load = 2;\n')) ?? [];
-    const read = (line: string): string => hideNames(`  private measure = 1;\n  private load = 2;\n${line}`).split('\n')[2] ?? '';
     expect(read('const { measure, value, load: first } = this;')).toBe(`const { ${measure}: measure, value, ${load}: first } = this;`);
     expect(read('const { measure } = box;')).toBe('const { measure } = box;');
   });

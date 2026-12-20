@@ -20,6 +20,8 @@ const bodies = (root: ParentNode): number[][] =>
 const kinds = (root: ParentNode): string[] =>
   [...root.querySelectorAll('.cf-candlestick-chart__candle')].map((candle) => /candle--(\w+)/.exec(candle.getAttribute('class') ?? '')?.[1] ?? '');
 
+const names = async (data: object[]): Promise<string[]> => textsOf(await mountElement(TAG, { data }), '.cf-legend__label');
+
 describe('candlestick-chart', () => {
   checkReading(samples);
 
@@ -62,7 +64,6 @@ describe('candlestick-chart', () => {
   });
 
   it('names in the key only the kinds of candles it has', async () => {
-    const names = async (data: object[]): Promise<string[]> => textsOf(await mountElement(TAG, { data }), '.cf-legend__label');
     expect(await names([RISE, RISE])).toEqual(['Rise']);
     expect(await names([SAME, FALL, RISE])).toEqual(['Rise', 'Fall', 'Unchanged']);
     expect(await names([{ label: 'D' }])).toEqual([]);

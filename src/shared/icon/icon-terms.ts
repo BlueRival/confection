@@ -393,9 +393,10 @@ const RANK_TERM = 4;
 // A term equals the query when it is the whole query, or one single word that is a query word the name did not match. So "back"
 // finds the icons with the term "back" before those that only have "backup" or "go back to top", and "back arrow" does the same
 // for the word "back" of an icon whose name holds "arrow".
+const sameAs = (a: readonly string[], b: readonly string[]): boolean =>
+  a.length === b.length && a.every((word, i) => wordMatch(b[i] ?? '', word) === WHOLE);
+
 const termEquals = (words: readonly string[], queryWords: readonly string[], restWords: readonly string[]): boolean => {
-  const sameAs = (a: readonly string[], b: readonly string[]): boolean =>
-    a.length === b.length && a.every((word, i) => wordMatch(b[i] ?? '', word) === WHOLE);
   return sameAs(words, queryWords) || (words.length === 1 && restWords.some((word) => wordMatch(word, words[0] ?? '') === WHOLE));
 };
 

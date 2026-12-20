@@ -19,5 +19,27 @@
     "no-underscore-dangle": "off",
     // An import for its effect is how a component library works: it defines the custom elements of a module, or loads a style sheet.
     "import/no-unassigned-import": "off"
-  }
+  },
+  "overrides": [
+    {
+      // These files hold functions that Playwright sends into the page, alone. A helper the function uses must be inside it, or the page does not
+      // have it, so a helper inside such a function is right here.
+      "files": [
+        "framework-tests/load-page.ts",
+        "framework-tests/contrast-math.ts",
+        "framework-tests/widths.ts",
+        "framework-tests/container-width.ts",
+        "framework-tests/joined-words.ts",
+        "framework-tests/arrows.ts",
+        "framework-tests/contrast.ts",
+        "framework-tests/broken-sentences.ts",
+        "framework-tests/drawing.ts",
+        "framework-tests/room.ts",
+        "builder/font-match/measure-fonts.ts",
+        "library-tests/open-list.test.ts",
+        "screen-reader-tests/listen.cjs"
+      ],
+      "rules": { "unicorn/consistent-function-scoping": "off" }
+    }
+  ]
 }

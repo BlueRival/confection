@@ -3,6 +3,8 @@ import { groupFiles, groupTokens, withoutProperty } from '../../../../spec-suppo
 
 const tokens = groupTokens('semantic', 'elevation');
 
+const pathsOf = (file: string): string[] => tokens.filter((one) => one.file === file).map((one) => one.path);
+
 describe('the elevation tokens', () => {
   it('are written to elevation.dark.tokens.json and elevation.light.tokens.json', () => {
     expect(groupFiles('semantic', 'elevation')).toEqual(['elevation.dark.tokens.json', 'elevation.light.tokens.json']);
@@ -14,7 +16,6 @@ describe('the elevation tokens', () => {
   });
 
   it('have the same tokens in the light file and in the dark file', () => {
-    const pathsOf = (file: string): string[] => tokens.filter((one) => one.file === file).map((one) => one.path);
     expect(pathsOf('elevation.dark.tokens.json')).toEqual(pathsOf('elevation.light.tokens.json'));
   });
 });

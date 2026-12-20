@@ -61,13 +61,13 @@ const ALL = [
 ];
 const STATES_WITH = (value: number): Array<{ state: string; value: number }> => ALL.map((state) => ({ state, value }));
 
+const live = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
+
 describe('choropleth-map', () => {
   it('renders cf-choropleth-map with its defaults', async () => {
     const host = await mount('<cf-choropleth-map></cf-choropleth-map>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
-
-  const live = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
   const DATA = [
     { state: 'Alaska', value: 10 },
     { state: 'Wisconsin', value: 20 },

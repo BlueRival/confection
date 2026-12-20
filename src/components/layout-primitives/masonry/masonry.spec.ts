@@ -9,6 +9,8 @@ import { placeItems } from './masonry.helpers.ts';
 import './masonry.tsx';
 import { samples } from './masonry.samples.ts';
 
+const doNothing = (): void => undefined;
+
 describe('placing the items', () => {
   it('puts each item in the shortest column, and in the first one when several are as short', () => {
     expect(placeItems([100, 50, 80, 20], 3, 10)).toEqual([
@@ -30,25 +32,26 @@ describe('placing the items', () => {
   });
 });
 
+const placesOf = (host: HTMLElement): string[] =>
+  allInside(host, '[part=item]').map((item) => `${item.style.getPropertyValue('--_column')} at ${item.style.getPropertyValue('--_top')}`);
+
+// The page of a spec file computes no grid, so the columns and the gap that the stylesheet gives are stated here. Like a browser, this counts the columns that
+// placed items are in as well.
+const columns = (count: number): void => {
+  vi.spyOn(window, 'getComputedStyle').mockImplementation((grid) => {
+    const used = [...grid.querySelectorAll<HTMLElement>('.cf-masonry__item')].map((item) => Number(item.style.getPropertyValue('--_column')));
+    const all = grid.classList.contains('cf-masonry--placed') ? Math.max(count, ...used) : count;
+    return { gridTemplateColumns: Array(all).fill('280px').join(' '), rowGap: '24px' } as unknown as CSSStyleDeclaration;
+  });
+};
+
 describe('a masonry on the page', () => {
-  let restore = (): void => {};
+  let restore = doNothing;
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     restore();
   });
-
-  // The page of a spec file computes no grid, so the columns and the gap that the stylesheet gives are stated here. Like a browser, this counts the columns that
-  // placed items are in as well.
-  const columns = (count: number): void => {
-    vi.spyOn(window, 'getComputedStyle').mockImplementation((grid) => {
-      const used = [...grid.querySelectorAll<HTMLElement>('.cf-masonry__item')].map((item) => Number(item.style.getPropertyValue('--_column')));
-      const all = grid.classList.contains('cf-masonry--placed') ? Math.max(count, ...used) : count;
-      return { gridTemplateColumns: Array(all).fill('280px').join(' '), rowGap: '24px' } as unknown as CSSStyleDeclaration;
-    });
-  };
-  const placesOf = (host: HTMLElement): string[] =>
-    allInside(host, '[part=item]').map((item) => `${item.style.getPropertyValue('--_column')} at ${item.style.getPropertyValue('--_top')}`);
 
   async function laidOut(
     count: number,

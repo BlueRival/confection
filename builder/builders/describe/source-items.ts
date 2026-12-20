@@ -31,11 +31,12 @@ export function titleOf(id: string): string {
 
 const COMMENT = /\/\*[\s\S]*?\*\//g;
 
+const isVariant = (name: string): boolean => name.includes('--');
+
 /** The classes that the stylesheets of an item define, by what each names. `prefix` is the prefix of the names in the stylesheets. */
 export function classesOf(sheets: readonly string[], prefix: string): Classes {
   const text = sheets.join('\n').replace(COMMENT, '');
   const names = [...new Set([...text.matchAll(new RegExp(`\\.(${prefix}-[A-Za-z0-9_-]+)`, 'g'))].map((found) => found[1] ?? ''))].toSorted();
-  const isVariant = (name: string): boolean => name.includes('--');
   const isElement = (name: string): boolean => name.includes('__') && !isVariant(name);
   return {
     blocks: names.filter((name) => !isVariant(name) && !isElement(name)),

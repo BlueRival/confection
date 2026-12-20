@@ -9,6 +9,8 @@ import { click, heard, inside, send, textsOf } from '../../../../spec-support/us
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './drill-down.samples.ts';
 
+const doNothing = (): void => undefined;
+
 const FILTERS = [
   { value: 'all', label: 'All teams', text: 'all teams' },
   { value: 'data', label: 'Data team' },
@@ -36,6 +38,8 @@ async function drill(settings: Record<string, unknown> = {}): Promise<{ host: Dr
 afterEach(() => {
   vi.restoreAllMocks();
 });
+
+let scrolled: (top: number) => void = doNothing;
 
 describe('drill-down', () => {
   it('renders cf-drill-down with its defaults', async () => {
@@ -98,7 +102,6 @@ describe('drill-down', () => {
   });
 
   it('puts the page back at the scroll position of the level it returns to', async () => {
-    let scrolled: (top: number) => void = () => undefined;
     const done = new Promise<number>((resolve) => {
       scrolled = resolve;
     });

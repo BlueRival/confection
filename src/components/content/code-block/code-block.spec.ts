@@ -24,6 +24,11 @@ function mockClipboard(writeText: (text: string) => Promise<void>): void {
   vi.stubGlobal('navigator', { clipboard: { writeText } });
 }
 
+const fits = (text: string): boolean => text.length <= 10;
+
+const nameWith = async (settings: Record<string, unknown>): Promise<string | null> =>
+  inside(await mountElement('cf-code-block', settings, 'a'), '[part="pre"]').getAttribute('aria-label');
+
 describe('a code block', () => {
   afterEach(() => {
     vi.useRealTimers();
@@ -89,15 +94,12 @@ describe('a code block', () => {
   });
 
   it('names its scroll region by the file, else by the language', async () => {
-    const nameWith = async (settings: Record<string, unknown>): Promise<string | null> =>
-      inside(await mountElement('cf-code-block', settings, 'a'), '[part="pre"]').getAttribute('aria-label');
     expect(await nameWith({ fileName: 'a.json', language: 'JSON' })).toBe('Code of a.json');
     expect(await nameWith({ language: 'JSON' })).toBe('JSON code');
     expect(await nameWith({})).toBe('Code');
   });
 
   it('cuts a file name at its start to the longest end that fits', () => {
-    const fits = (text: string): boolean => text.length <= 10;
     expect(shortenStart('short.ts', fits)).toBe('short.ts');
     expect(shortenStart('folder/settings.json', fits)).toBe(`${ELLIPSIS}gs.json`);
     expect(shortenStart('folder/settings.json', () => false)).toBe(`${ELLIPSIS}n`);

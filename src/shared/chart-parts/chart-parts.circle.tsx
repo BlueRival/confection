@@ -98,9 +98,9 @@ export function circleOf({ w, h: height, labels, values, fmt }: CircleInput): Ci
   const numbers = values.map((value) => value ?? 0);
   const ticks = niceTicks(Math.min(0, ...numbers), Math.max(0, ...numbers), 3);
   const radius = linearScale([Math.min(...ticks), Math.max(...ticks)], [outer * HOLE, outer]);
-  const at = (category: number, radius: number): Point => {
+  const at = (category: number, distance: number): Point => {
     const [cos, sin] = directionOf(category, texts.length);
-    return [cx + radius * cos, cy + radius * sin];
+    return [cx + distance * cos, cy + distance * sin];
   };
   const placed = texts.map((text, i) => {
     const [x, middle] = at(i, outer + LABEL_SPACE + FONT / 2);

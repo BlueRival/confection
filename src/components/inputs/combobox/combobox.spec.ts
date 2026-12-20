@@ -274,6 +274,8 @@ describe('where the list of a combobox opens', () => {
   });
 });
 
+const count = async (settings: Record<string, unknown>): Promise<number> => allInside((await fruit(settings)).host, '[part="clear"]').length;
+
 describe('the clear button of a combobox', () => {
   it('clears the value and the typed text, tells the page once, and keeps the focus in the field', async () => {
     const { host, input } = await fruit({ clearable: true, value: 'apple' });
@@ -289,7 +291,6 @@ describe('the clear button of a combobox', () => {
   });
 
   it('is there only when it is asked for, the field is enabled, and there is something to clear', async () => {
-    const count = async (settings: Record<string, unknown>): Promise<number> => allInside((await fruit(settings)).host, '[part="clear"]').length;
     expect([
       await count({ value: 'apple' }),
       await count({ clearable: true }),
@@ -340,12 +341,13 @@ describe('a combobox that takes values of its user', () => {
 });
 
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
+const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
+  const box = inside(await mountElement('cf-combobox', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
+  expect(box.querySelector('#control')).not.toBeNull();
+  return box.classList.contains('cf-floating-label--resting');
+};
+
 it('rests a floating label in the box only while the field is empty', async () => {
-  const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('cf-combobox', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
-    expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('cf-floating-label--resting');
-  };
   expect([
     await rests({ options: [{ value: 'a', label: 'Apple' }] }),
     await rests({ value: 'a', options: [{ value: 'a', label: 'Apple' }] }),

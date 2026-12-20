@@ -11,6 +11,8 @@ import '../../cards/link-card/link-card.tsx';
 import '../../media/image/image.tsx';
 import { samples } from './carousel.samples.ts';
 
+const doNothing = (): void => undefined;
+
 // Items of 100 pixels with a gap of 10, in a row that shows three of them and a half.
 const measures = { view: 370, item: 100, step: 110, count: 8 };
 
@@ -39,8 +41,23 @@ describe('where a button goes', () => {
   });
 });
 
+const stopped = (host: HTMLElement): (string | null)[] =>
+  ['previous', 'next'].map((name) => inside(host, `[part=${name}-button]`).getAttribute('aria-disabled'));
+
+const position = (host: HTMLElement): string | null | undefined => host.shadowRoot?.querySelector('[part=position]')?.textContent;
+
+// The page of a spec file does not scroll, so the test puts the row where the browser would.
+async function scrolledTo(host: HTMLElement, left: number): Promise<void> {
+  const row = inside(host, '[part=row]');
+  row.scrollLeft = left;
+  row.dispatchEvent(new Event('scroll'));
+  await rendered();
+}
+
+const items = (count: number): string => Array.from({ length: count }, (_, index) => `<p>Item ${index + 1}</p>`).join('');
+
 describe('cf-carousel', () => {
-  let restore = (): void => {};
+  let restore = doNothing;
   let resized: () => Promise<void>;
   let places: ReturnType<typeof placeBoxes>['places'];
   let scrolls: ReturnType<typeof vi.fn<(to: ScrollToOptions) => void>>;
@@ -63,25 +80,11 @@ describe('cf-carousel', () => {
     vi.unstubAllGlobals();
   });
 
-  const items = (count: number): string => Array.from({ length: count }, (_, index) => `<p>Item ${index + 1}</p>`).join('');
-
   async function withItems(count: number, settings: Record<string, unknown> = { heading: 'Guides' }): Promise<HTMLElement> {
     const host = await mountElement('cf-carousel', settings, items(count));
     await resized();
     return host;
   }
-
-  // The page of a spec file does not scroll, so the test puts the row where the browser would.
-  async function scrolledTo(host: HTMLElement, left: number): Promise<void> {
-    const row = inside(host, '[part=row]');
-    row.scrollLeft = left;
-    row.dispatchEvent(new Event('scroll'));
-    await rendered();
-  }
-
-  const position = (host: HTMLElement): string | null | undefined => host.shadowRoot?.querySelector('[part=position]')?.textContent;
-  const stopped = (host: HTMLElement): (string | null)[] =>
-    ['previous', 'next'].map((name) => inside(host, `[part=${name}-button]`).getAttribute('aria-disabled'));
 
   it('draws each item in a list, in the order of the page, under a name', async () => {
     const host = await withItems(3);

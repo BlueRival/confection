@@ -35,8 +35,8 @@ describe('sign in page behavior', () => {
     const host = await mountElement('cf-sign-in-page', { heading: 'Sign in' }, '<p slot="header">Header</p>');
     const main = inside(host, 'main');
     main.scrollIntoView = vi.fn();
-    const click = await send(inside(host, '[part="skip-link"]'), new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }));
-    expect([click.defaultPrevented, host.shadowRoot?.activeElement === main, vi.mocked(main.scrollIntoView).mock.calls]).toEqual([
+    const skipClick = await send(inside(host, '[part="skip-link"]'), new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }));
+    expect([skipClick.defaultPrevented, host.shadowRoot?.activeElement === main, vi.mocked(main.scrollIntoView).mock.calls]).toEqual([
       true,
       true,
       [[{ block: 'start' }]],

@@ -85,21 +85,21 @@ const findModals = (tab) =>
 // Keeps the chosen samples, and puts words that Orca reads around them: before the first, before each, and after the last.
 const prepare = (tab, keep, inModal) =>
   tab.evaluate(
-    ({ keep, inModal, START, END, MARK }) => {
+    ({ keep: kept, inModal: inDialog, START: startText, END: endText, MARK: markText }) => {
       const line = (name, text) => Object.assign(document.createElement(name), { textContent: text });
       // The page scrolls under the mouse pointer while Orca reads. A chart under the pointer would speak a value that nobody asked for.
       document.documentElement.style.setProperty('pointer-events', 'none');
       const samples = [...document.querySelectorAll('[data-sheet="sample"]')];
       samples.forEach((one, index) => {
-        if (!keep.includes(index)) {
+        if (!kept.includes(index)) {
           one.remove();
         } else {
           one.removeAttribute('title');
         }
       });
       let frame = document.querySelector('main');
-      if (inModal) {
-        const left = [samples[keep[0]]];
+      if (inDialog) {
+        const left = [samples[kept[0]]];
         for (let root = left.pop(); root; root = left.pop()) {
           for (const one of root.querySelectorAll('*')) {
             if (one.shadowRoot) {
@@ -110,16 +110,16 @@ const prepare = (tab, keep, inModal) =>
             }
           }
         }
-        frame.prepend(line('p', `${MARK} ${keep[0]}.`));
+        frame.prepend(line('p', `${markText} ${kept[0]}.`));
       } else {
-        for (const index of keep) {
-          samples[index].before(line('p', `${MARK} ${index}.`));
+        for (const index of kept) {
+          samples[index].before(line('p', `${markText} ${index}.`));
         }
       }
       for (const id of ['reading-start-1', 'reading-start-0']) {
-        frame.prepend(Object.assign(line('p', START), { tabIndex: -1, id }));
+        frame.prepend(Object.assign(line('p', startText), { tabIndex: -1, id }));
       }
-      frame.append(line('p', END));
+      frame.append(line('p', endText));
     },
     { keep, inModal, START, END, MARK },
   );
@@ -186,14 +186,14 @@ const settle = async (tab) => {
 };
 
 const focusStart = (tab, id) =>
-  tab.evaluate((id) => {
+  tab.evaluate((startId) => {
     const left = [document];
     for (let root = left.pop(); root; root = left.pop()) {
       for (const one of root.querySelectorAll('*')) {
         if (one.shadowRoot) {
           left.push(one.shadowRoot);
         }
-        if (one.id === id) {
+        if (one.id === startId) {
           one.focus();
         }
       }
@@ -245,9 +245,9 @@ const read = async (tab) => {
 
 // Changes settings of the component of the one sample on the page, as an application does.
 const change = (tab, settings) =>
-  tab.evaluate((settings) => {
+  tab.evaluate((changes) => {
     const component = [...document.querySelectorAll('[data-sheet="sample"] *')].find((one) => one.localName.includes('-'));
-    Object.assign(component, settings);
+    Object.assign(component, changes);
   }, settings);
 
 // Goes through one sample with the keyboard, from just before it, and gives what Orca says after each key or change.

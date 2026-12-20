@@ -2,9 +2,11 @@
 import { vi } from 'vitest';
 import { mount, rendered } from './mount.ts';
 
+const doNothing = (): void => undefined;
+
 /** Puts the element on the page, tells it the size its container gives, and gives the root that holds its drawing. */
 export async function drawn(tag: string, settings: object, size: [number, number] = [120, 30]): Promise<ShadowRoot> {
-  let resize: ResizeObserverCallback = () => {};
+  let resize: ResizeObserverCallback = doNothing;
   vi.stubGlobal(
     'ResizeObserver',
     class {

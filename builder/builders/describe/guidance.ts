@@ -22,9 +22,10 @@ interface Section {
   readonly body: string;
 }
 
+const isSection = (part: string): boolean => part.startsWith('## ');
+
 /** The sections of a text in their order, and whether there is text before the first one. */
 function split(text: string): { readonly isPreceded: boolean; readonly sections: readonly Section[] } {
-  const isSection = (part: string): boolean => part.startsWith('## ');
   // A new line before and after the text, so the first heading starts a part like the others and the last one ends like the others.
   const parts = `\n${text}\n`.split(/^(?=## )/m);
   const sections = parts

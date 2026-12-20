@@ -21,6 +21,14 @@ describe('line-chart', () => {
 describe('what a line chart shows beside its lines', () => {
   const data = ['2026-10-01', '2026-10-02', '2026-10-03'].map((date, i) => ({ date, values: { a: 10 + i } }));
   const series = [{ key: 'a', label: 'A' }];
+  const note = (date: string): Promise<ShadowRoot> =>
+    drawChart('cf-line-chart', {
+      data,
+      series,
+      reference: { value: 11, label: 'Goal' },
+      references: [{ value: 12, label: 'Limit' }],
+      annotations: [{ date, text: 'Launch' }],
+    });
 
   it('puts the tooltip to the right of the date, and to the left where the right has no room', async () => {
     const layout = placeBoxes({ '.cf-chart-tooltip': [0, 0, 200, 80] });
@@ -35,14 +43,6 @@ describe('what a line chart shows beside its lines', () => {
   });
 
   it('draws every reference line, and no note for a date that is not in the data', async () => {
-    const note = (date: string): Promise<ShadowRoot> =>
-      drawChart('cf-line-chart', {
-        data,
-        series,
-        reference: { value: 11, label: 'Goal' },
-        references: [{ value: 12, label: 'Limit' }],
-        annotations: [{ date, text: 'Launch' }],
-      });
     const drawn = await note('2026-10-02');
     expect([...drawn.querySelectorAll('.cf-reference-line__label')].map((one) => one.textContent)).toEqual(['Goal, 11', 'Limit, 12']);
     expect(drawn.querySelectorAll('.cf-chart-annotation__box')).toHaveLength(1);

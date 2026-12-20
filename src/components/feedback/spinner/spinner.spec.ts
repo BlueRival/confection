@@ -6,6 +6,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './spinner.samples.ts';
 
+const label = (host: Element): string | undefined => host.shadowRoot?.querySelector('[part="label"]')?.textContent ?? undefined;
+
 describe('spinner', () => {
   it('renders cf-spinner with its defaults', async () => {
     const host = await mount('<cf-spinner></cf-spinner>');
@@ -14,7 +16,6 @@ describe('spinner', () => {
 
   it('names what is loading in the language of the page, unless its label is set', async () => {
     defineLanguage('es', { loading: 'Cargando' });
-    const label = (host: Element): string | undefined => host.shadowRoot?.querySelector('[part="label"]')?.textContent ?? undefined;
     const english = await mount('<cf-spinner></cf-spinner>');
     expect(label(english)).toBe('Loading');
     const spanish = await mount('<div lang="es"><cf-spinner></cf-spinner><cf-spinner label="Subiendo"></cf-spinner></div>');

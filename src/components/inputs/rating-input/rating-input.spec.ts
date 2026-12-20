@@ -21,6 +21,11 @@ async function choose(host: HTMLElement, star: number): Promise<void> {
   await send(radio, new Event('change', { bubbles: true }));
 }
 
+const shown = async (value: string): Promise<unknown> => {
+  const host = await mountElement('cf-rating-input', { value, readonly: true, max: 2 });
+  return [fills(host), textsOf(host, '[part="text"]')];
+};
+
 describe('rating-input', () => {
   it('fills the stars up to the one the user chooses, says it in words, and gives it to the form', async () => {
     const host = await mountElement('cf-rating-input', { words: ['Poor', 'Fair', 'Good'], max: 3 });
@@ -72,10 +77,6 @@ describe('rating-input', () => {
   });
 
   it('keeps a shown rating between no stars and all stars, and says when there is none', async () => {
-    const shown = async (value: string): Promise<unknown> => {
-      const host = await mountElement('cf-rating-input', { value, readonly: true, max: 2 });
-      return [fills(host), textsOf(host, '[part="text"]')];
-    };
     expect(await shown('9')).toEqual([['100%', '100%'], ['2 out of 2']]);
     expect(await shown('-1')).toEqual([['0%', '0%'], ['0 out of 2']]);
     for (const none of ['', 'many']) {

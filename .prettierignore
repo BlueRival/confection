@@ -8,6 +8,8 @@ CHANGELOG.md
 site/pages/overview/history.md
 site/pages/overview/public/demo/
 builder/fixtures/proven/
+# Stencil writes this one on every build.
+src/components.d.ts
 # Pieces of e-mail HTML, kept byte for byte: e-mail programs read conditional comments and table
 # layouts that a formatter would change.
 src/email/templates/*.html

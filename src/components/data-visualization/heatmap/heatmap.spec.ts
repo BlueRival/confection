@@ -8,6 +8,10 @@ import { allInside, heard, inside, point, press, textsOf } from '../../../../spe
 import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 import { samples } from './heatmap.samples.ts';
 
+const scale = (host: HTMLElement): string | null => inside(host, '[part="legend"]').getAttribute('aria-label');
+
+const live = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
+
 describe('heatmap', () => {
   it('renders cf-heatmap with its defaults', async () => {
     const host = await mount('<cf-heatmap></cf-heatmap>');
@@ -24,7 +28,6 @@ describe('heatmap', () => {
       { key: 'feb', label: 'Feb' },
     ],
   };
-  const live = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
 
   it('reads each cell with its row, column and value, "No data" for a missing cell, and tells the page the cell once', async () => {
     const host = await mountElement('cf-heatmap', {
@@ -64,7 +67,6 @@ describe('heatmap', () => {
       { row: 'r1', column: 'jan', value: -4 },
       { row: 'r2', column: 'feb', value: 9 },
     ];
-    const scale = (host: HTMLElement): string | null => inside(host, '[part="legend"]').getAttribute('aria-label');
     expect(scale(await mountElement('cf-heatmap', { ...AXES, data }))).toBe('Color scale from the lowest value, -4, to the highest value, 9.');
     expect(scale(await mountElement('cf-heatmap', { ...AXES, data, min: 0, max: 100 }))).toBe(
       'Color scale from the lowest value, 0, to the highest value, 100.',

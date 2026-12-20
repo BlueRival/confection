@@ -113,11 +113,12 @@ describe('the icon and the clear button of a text input', () => {
 });
 
 // The text input stands for every field that can take a floating label: all of them draw it in the same base class.
-describe('a floating label', () => {
-  const floating = (settings: Record<string, unknown> = {}): Promise<HTMLElement> =>
-    mountElement('cf-text-input', { label: 'City', floatingLabel: true, ...settings });
-  const rests = (host: HTMLElement): boolean => inside(host, '.cf-floating-label').classList.contains('cf-floating-label--resting');
+const rests = (host: HTMLElement): boolean => inside(host, '.cf-floating-label').classList.contains('cf-floating-label--resting');
 
+const floating = (settings: Record<string, unknown> = {}): Promise<HTMLElement> =>
+  mountElement('cf-text-input', { label: 'City', floatingLabel: true, ...settings });
+
+describe('a floating label', () => {
   it('is off unless a page asks for it', async () => {
     const host = await mountElement('cf-text-input', { label: 'City' });
     expect(host.shadowRoot?.querySelector('.cf-floating-label')).toBeNull();

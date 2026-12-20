@@ -125,6 +125,8 @@ function percentOf(count: number): number {
   return count === 0 ? 0 : Number((100 / count).toFixed(4));
 }
 
+const semanticPaths = (tree: Parameters<typeof flatten>[0]): Set<string> => new Set(flatten(tree).keys());
+
 /** The data that the template receives from the token engines: the colors, the families, the fonts, the icons, the band, the theme, and the actions. */
 export function buildData(
   cfg: NormalizedConfig,
@@ -146,7 +148,6 @@ export function buildData(
   const iconStyle = iconStyleOf(cfg.type.iconStyle, sets);
   const lightMap = loadMode(files, 'light');
   const darkMap = loadMode(files, 'dark');
-  const semanticPaths = (tree: Parameters<typeof flatten>[0]): Set<string> => new Set(flatten(tree).keys());
   const inLight = semanticPaths(treeOf(semantic.light));
   const inDark = semanticPaths(treeOf(semantic.dark));
   const fam: Record<string, { name: string; nameCap: string }> = {};

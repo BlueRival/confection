@@ -9,6 +9,8 @@ import { click, heard, inside, leave, point, press, send } from '../../../../spe
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './popover.samples.ts';
 
+const doNothing = (): void => undefined;
+
 interface PopoverHost extends HTMLElement {
   open: boolean;
   show: () => Promise<void>;
@@ -37,6 +39,11 @@ describe('popover', () => {
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
+
+const shown = async (one: HTMLElement): Promise<boolean> => {
+  await send(inside(one, 'slot[name="footer"]'), new Event('slotchange'));
+  return !inside(one, '[part="footer"]').hidden;
+};
 
 describe('using a popover', () => {
   it('opens when the trigger is clicked, moves the focus in, and tells the page once', async () => {
@@ -109,10 +116,6 @@ describe('using a popover', () => {
   it('shows the footer only when it has something in it', async () => {
     const { host } = await closed();
     const bare = await mountElement<PopoverHost>('cf-popover', {}, 'Text');
-    const shown = async (one: HTMLElement): Promise<boolean> => {
-      await send(inside(one, 'slot[name="footer"]'), new Event('slotchange'));
-      return !inside(one, '[part="footer"]').hidden;
-    };
     expect([await shown(host), await shown(bare)]).toEqual([true, false]);
   });
 
@@ -132,21 +135,21 @@ describe('using a popover', () => {
 });
 
 // The page of a spec file loads no stylesheet, so the lengths that the popover reads from its styles are given here: every length it asks for is 8 pixels.
+const styled = (direction: string): void => {
+  vi.spyOn(window, 'getComputedStyle').mockReturnValue({
+    direction,
+    fontSize: '16px',
+    getPropertyValue: () => '8px',
+  } as unknown as CSSStyleDeclaration);
+};
+
 describe('where a popover opens', () => {
-  let restore = (): void => {};
+  let restore = doNothing;
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     restore();
   });
-
-  const styled = (direction: string): void => {
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue({
-      direction,
-      fontSize: '16px',
-      getPropertyValue: () => '8px',
-    } as unknown as CSSStyleDeclaration);
-  };
 
   // An open popover with a panel of 300 by 200 pixels, its trigger in the given box, and the call that changes a box while it is open.
   async function placed(

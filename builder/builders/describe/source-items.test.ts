@@ -33,14 +33,14 @@ describe('titleOf', () => {
   });
 });
 
-describe('renameSample', () => {
-  const rename = (text: string): string =>
-    text
-      .replace(/\bcf-/g, 'zz-')
-      .replace(/this\.account\b/g, 'this.serviceArea')
-      .replace(/\baccountName\b/g, 'serviceAreaName')
-      .replace(/\baccount-name\b/g, 'service-area-name');
+const rename = (text: string): string =>
+  text
+    .replace(/\bcf-/g, 'zz-')
+    .replace(/this\.account\b/g, 'this.serviceArea')
+    .replace(/\baccountName\b/g, 'serviceAreaName')
+    .replace(/\baccount-name\b/g, 'service-area-name');
 
+describe('renameSample', () => {
   it('gives the tag, the HTML, and the names of the settings the names of the config, and leaves what the settings say', () => {
     const sample = {
       name: 'Account open',

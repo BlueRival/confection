@@ -29,6 +29,8 @@ async function range(settings: Record<string, unknown> = {}) {
   };
 }
 
+const front = async (start: string): Promise<boolean> => (await range({ start, end: '100' })).low.classList.contains('cf-range-slider__input--front');
+
 describe('range slider', () => {
   it('renders cf-range-slider with its defaults, over the whole track', async () => {
     const host = await mount('<cf-range-slider></cf-range-slider>');
@@ -88,8 +90,6 @@ describe('range slider', () => {
   });
 
   it('puts the first thumb on top past the middle, where it is the one that can still move', async () => {
-    const front = async (start: string): Promise<boolean> =>
-      (await range({ start, end: '100' })).low.classList.contains('cf-range-slider__input--front');
     expect([await front('40'), await front('100')]).toEqual([false, true]);
   });
 

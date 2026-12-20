@@ -6,6 +6,8 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './echart.samples.ts';
 
+const doNothing = (): void => undefined;
+
 // The chart engine is a mock: it draws nothing and keeps the calls it gets, so the specs do not load the real one. `zoom` is the range a reader has zoomed to.
 const engine = vi.hoisted(() => ({
   calls: [] as string[],
@@ -26,9 +28,9 @@ vi.mock('echarts/core', () => ({
           throw new Error('The option is not valid');
         }
       },
-      setTheme: (theme: object) => {
+      setTheme: (newTheme: object) => {
         engine.calls.push('setTheme');
-        engine.themes.push(theme);
+        engine.themes.push(newTheme);
       },
       resize: () => {
         engine.calls.push('resize');
@@ -97,6 +99,50 @@ describe('echart', () => {
   });
 });
 
+const familyOf = (theme: unknown): unknown => (theme as { textStyle?: { fontFamily?: string } } | undefined)?.textStyle?.fontFamily;
+
+// The fonts have not come after three seconds.
+async function passTheLimit(limit: { mock: { calls: unknown[][] } }): Promise<void> {
+  const [end] = limit.mock.calls.find(([, time]) => time === 3000) ?? [];
+  (end as () => void)();
+  await vi.waitFor(() => expect(engine.calls).toContain('setOption'));
+}
+
+// The fonts of the page as a mock. `loaded` says whether they are there, and `done` ends the loading that the chart asked for.
+function mockFonts(loaded: boolean, status = 'loaded'): { asked: string[]; done: () => Promise<void> } {
+  const asked: string[] = [];
+  let finish = doNothing;
+  const loading = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  const load = (font: string, text: string): Promise<void> => {
+    asked.push(`${font} ${text}`);
+    return loading;
+  };
+  Object.defineProperty(document, 'fonts', {
+    configurable: true,
+    value: { check: () => loaded, load, [Symbol.iterator]: () => [{ status }].values() },
+  });
+  const style = getComputedStyle(document.documentElement);
+  vi.spyOn(window, 'getComputedStyle').mockReturnValue(
+    Object({ fontSize: style.fontSize, getPropertyValue: (name: string) => (name === '--cf-font-family-text' ? 'Brand' : '') }),
+  );
+  return {
+    asked,
+    done: async () => {
+      finish();
+      await new Promise((resolve) => {
+        setTimeout(resolve);
+      });
+    },
+  };
+}
+
+// The calls the engine got since the last look.
+const calls = (): string[] => engine.calls.splice(0);
+
+let resized: () => void = doNothing;
+
 describe('the drawing of an echart', () => {
   const OPTION = {
     xAxis: { type: 'category', data: ['Jan', 'Feb'] },
@@ -105,7 +151,6 @@ describe('the drawing of an echart', () => {
     series: [{ type: 'line', name: 'Spend', data: [1, 2] }],
   };
   let width = 600;
-  let resized: () => void = () => {};
 
   beforeEach(() => {
     width = 600;
@@ -129,39 +174,6 @@ describe('the drawing of an echart', () => {
     Reflect.deleteProperty(document, 'fonts');
     document.documentElement.removeAttribute('data-theme');
   });
-
-  // The calls the engine got since the last look.
-  const calls = (): string[] => engine.calls.splice(0);
-
-  // The fonts of the page as a mock. `loaded` says whether they are there, and `done` ends the loading that the chart asked for.
-  function mockFonts(loaded: boolean, status = 'loaded'): { asked: string[]; done: () => Promise<void> } {
-    const asked: string[] = [];
-    let finish = (): void => {};
-    const loading = new Promise<void>((resolve) => {
-      finish = resolve;
-    });
-    const load = (font: string, text: string): Promise<void> => {
-      asked.push(`${font} ${text}`);
-      return loading;
-    };
-    Object.defineProperty(document, 'fonts', {
-      configurable: true,
-      value: { check: () => loaded, load, [Symbol.iterator]: () => [{ status }].values() },
-    });
-    const style = getComputedStyle(document.documentElement);
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue(
-      Object({ fontSize: style.fontSize, getPropertyValue: (name: string) => (name === '--cf-font-family-text' ? 'Brand' : '') }),
-    );
-    return {
-      asked,
-      done: async () => {
-        finish();
-        await new Promise((resolve) => {
-          setTimeout(resolve);
-        });
-      },
-    };
-  }
 
   // The engine keeps every text width it measured, so a chart drawn before its font is there would keep the widths of another font.
   it('draws only when the fonts of its texts are there, and draws the option of that moment', async () => {
@@ -197,14 +209,6 @@ describe('the drawing of an echart', () => {
     await fonts.done();
     expect(calls()).toEqual([]);
   });
-
-  // The fonts have not come after three seconds.
-  async function passTheLimit(limit: { mock: { calls: unknown[][] } }): Promise<void> {
-    const [end] = limit.mock.calls.find(([, time]) => time === 3000) ?? [];
-    (end as () => void)();
-    await vi.waitFor(() => expect(engine.calls).toContain('setOption'));
-  }
-  const familyOf = (theme: unknown): unknown => (theme as { textStyle?: { fontFamily?: string } } | undefined)?.textStyle?.fontFamily;
 
   it('draws without its fonts when they do not come in three seconds, and again with them when they come', async () => {
     const fonts = mockFonts(false);

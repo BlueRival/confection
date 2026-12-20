@@ -204,10 +204,11 @@ export function todayX(today: string, layout: RoadmapLayout): number | null {
 export const isYearQuarter = (q: number, n: number): boolean => q % 4 === 0 || n === 0;
 
 // The boxes of every text of the drawing, so the Today line stops short of each of them.
+const at = (text: string, tx: number, ty: number, anchor: 'start' | 'middle' | 'end' = 'start', dy = 0): Box =>
+  labelBox({ x: tx, y: ty + dy, text, size: FONT, glyph: AXIS_GLYPH, anchor });
+
 export function textBoxes(layout: RoadmapLayout): Box[] {
   const { compact, w, x, q0, count, colW } = layout;
-  const at = (text: string, tx: number, ty: number, anchor: 'start' | 'middle' | 'end' = 'start', dy = 0): Box =>
-    labelBox({ x: tx, y: ty + dy, text, size: FONT, glyph: AXIS_GLYPH, anchor });
   const laneBoxes = layout.blocks.flatMap((b) =>
     b.laneLines.map((line, n) =>
       compact ? at(line, 8, b.laneTop + (COMPACT_LANE - 2) / 2, 'start', 0.32 * FONT) : at(line, 0, b.laneTop + PAD + 18 + n * 17),

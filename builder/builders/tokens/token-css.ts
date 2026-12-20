@@ -149,8 +149,9 @@ export function scalarCss({ prefix, space }: TokenNames, token: Token): string {
 
 // The clamp() of a fluid size: the size grows with the viewport between the two viewports. read-tokens.ts has already followed the
 // aliases of the two ends, so the sizes are dimensions in rem.
+const px = (dimension: Dimension): number => dimension.value * 16;
+
 function fluidCss(fluid: Fluid): string {
-  const px = (dimension: Dimension): number => dimension.value * 16;
   const min = px(fluid.min);
   const max = px(fluid.max);
   const viewportMin = parseFloat(fluid.minViewport);

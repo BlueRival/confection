@@ -52,6 +52,9 @@ afterAll(() => {
   fs.rmSync(base, { recursive: true });
 });
 
+// A space is written in rem, and a token that points at one in px. The default text size of a page makes them the same length.
+const inPx = (value = ''): string => value.replace(/^([\d.]+)rem$/, (_, size: string) => `${Number(size) * 16}px`);
+
 describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primary }) => {
   it('gives token values of both themes under the same names', () => {
     const { light, dark } = runOf(name).outputs;
@@ -86,8 +89,8 @@ describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primar
     expect(palette.css).toContain(`--${prefix}-palette-background:`);
     expect(palette.colors.map((color) => color.name)).toEqual(palette.offered);
     // The stylesheet sets the light colors first, then the dark ones.
-    const inCss = (name: string, part: string): (string | undefined)[] =>
-      [...palette.css.matchAll(new RegExp(`--${prefix}-palette-${name}-${part}: ([^;]+);`, 'g'))].map((found) => found[1]).slice(0, 2);
+    const inCss = (colorName: string, part: string): (string | undefined)[] =>
+      [...palette.css.matchAll(new RegExp(`--${prefix}-palette-${colorName}-${part}: ([^;]+);`, 'g'))].map((found) => found[1]).slice(0, 2);
     for (const { name: color, light, dark } of palette.colors) {
       expect([light.background, dark.background]).toEqual(inCss(color, 'background'));
       expect([light.foreground, dark.foreground]).toEqual(inCss(color, 'foreground'));
@@ -100,8 +103,6 @@ describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primar
     expect(Object.fromEntries(described.map((token) => [token.name, token.dark.value]))).toEqual(dark);
     const pointing = described.filter((token) => token.light.alias !== undefined);
     expect(pointing.length).toBeGreaterThan(100);
-    // A space is written in rem, and a token that points at one in px. The default text size of a page makes them the same length.
-    const inPx = (value = ''): string => value.replace(/^([\d.]+)rem$/, (_, size: string) => `${Number(size) * 16}px`);
     expect(pointing.filter((token) => inPx(light[token.light.alias ?? '']) !== inPx(token.light.value)).map((token) => token.name)).toEqual([]);
   });
 

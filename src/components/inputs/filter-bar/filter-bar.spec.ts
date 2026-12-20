@@ -9,6 +9,8 @@ import './filter-bar.tsx';
 import '../multiselect/multiselect.tsx';
 import '../time-picker/time-picker.tsx';
 
+const doNothing = (): void => undefined;
+
 const FIELDS = `<input slot="search" name="q" aria-label="Search projects">
   <select name="environment" aria-label="Environment"><option value="">All</option><option value="prod">Production</option><option value="test">Test</option></select>
   <div name="team" id="team"></div>`;
@@ -165,7 +167,7 @@ describe('filter-bar', () => {
   });
 
   it('puts the filters in a drawer behind a Filters button on a narrow container, with the number of tags', async () => {
-    let resize: ResizeObserverCallback = () => {};
+    let resize: ResizeObserverCallback = doNothing;
     vi.stubGlobal(
       'ResizeObserver',
       class {

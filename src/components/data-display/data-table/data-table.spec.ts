@@ -36,6 +36,8 @@ async function table(settings: Record<string, unknown> = {}): Promise<{ host: Ta
 const header = (host: HTMLElement, label: string): HTMLElement =>
   present(allInside(host, 'thead th').find((one) => (one.textContent ?? '').includes(label)));
 
+const cells = (one: HTMLElement, query: string): number => inside(one, query).children.length;
+
 describe('data-table', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -201,7 +203,6 @@ describe('data-table', () => {
     const rows = allInside(host, 'tbody tr').map((row) => row.id || (row.querySelector('th')?.textContent ?? ''));
     expect(rows).toEqual(['gamma', 'detail-r3', 'delta', 'beta', 'detail-r1', 'Alpha']);
     const busy = await table({ expandable: true, loading: true });
-    const cells = (one: HTMLElement, query: string): number => inside(one, query).children.length;
     expect([cells(host, 'colgroup'), cells(host, 'thead tr'), cells(host, 'tbody tr'), cells(busy.host, 'tbody tr')]).toEqual([4, 4, 4, 4]);
   });
 

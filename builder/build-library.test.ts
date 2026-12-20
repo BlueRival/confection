@@ -37,8 +37,8 @@ const text = (name: string, ...parts: string[]): string => fs.readFileSync(at(na
 async function build(name: string, config: ReturnType<typeof parseConfig>): Promise<void> {
   const root = path.join(base, name);
   fs.mkdirSync(path.join(root, 'src'), { recursive: true });
-  for (const name of fs.readdirSync(SOURCE).filter((one) => one !== 'generated')) {
-    fs.symlinkSync(path.join(SOURCE, name), path.join(root, 'src', name));
+  for (const entry of fs.readdirSync(SOURCE).filter((one) => one !== 'generated')) {
+    fs.symlinkSync(path.join(SOURCE, entry), path.join(root, 'src', entry));
   }
   // What an earlier build left, which this build must not keep.
   fs.mkdirSync(path.join(root, 'dist'));
@@ -98,9 +98,9 @@ describe.each(['source', 'lean', 'public'])('the build of the config %s', (name)
   });
 });
 
-describe('the source maps', () => {
-  const mapsOf = (name: string): unknown => JSON.parse(text(name, '.build', 'source-maps.tsconfig.json'));
+const mapsOf = (name: string): unknown => JSON.parse(text(name, '.build', 'source-maps.tsconfig.json'));
 
+describe('the source maps', () => {
   it('are on for a config that does not name them, and off for a config that turns them off', () => {
     expect([mapsOf('source'), mapsOf('lean')]).toEqual([{ compilerOptions: { sourceMap: true, inlineSources: true } }, { compilerOptions: {} }]);
   });
@@ -132,6 +132,9 @@ describe('a config with the names of the source', () => {
   });
 });
 
+const tests = (folder: string): string[] =>
+  fs.readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((file) => /\.(spec|test)\.ts$/.test(file));
+
 describe('a config with another prefix and other color families', () => {
   it('compiles a copy of the source, which the Stencil build is told of', () => {
     expect(JSON.parse(text('lean', '.build', 'source.json'))).toEqual({ srcDir: path.join('.build', 'src'), tsconfig: 'tsconfig.build.json' });
@@ -154,8 +157,6 @@ describe('a config with another prefix and other color families', () => {
   });
 
   it('leaves the spec files and the test files out of the copy', () => {
-    const tests = (folder: string): string[] =>
-      fs.readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((file) => /\.(spec|test)\.ts$/.test(file));
     expect(tests(at('lean', 'src')).some((file) => file.endsWith('.test.ts'))).toBe(true);
     expect(tests(at('lean', 'src')).some((file) => file.endsWith('.spec.ts'))).toBe(true);
     expect(tests(at('lean', '.build', 'src'))).toEqual([]);
@@ -205,9 +206,10 @@ describe('a config with words of its own', () => {
 const itemsOf = (name: string) => sourceItemsSchema.parse(JSON.parse(text(name, '.build', 'items.json')));
 const itemOf = (name: string, id: string) => itemsOf(name).items.find((item) => item.id === id);
 
+const idsOf = (name: string): string[] => itemsOf(name).items.map((item) => item.id);
+
 describe('the items that the step before the build hands on', () => {
   it('are the same items for every config', () => {
-    const idsOf = (name: string): string[] => itemsOf(name).items.map((item) => item.id);
     expect(idsOf('source').length).toBeGreaterThan(0);
     expect(idsOf('lean')).toEqual(idsOf('source'));
   });

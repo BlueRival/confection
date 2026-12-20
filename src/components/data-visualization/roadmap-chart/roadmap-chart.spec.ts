@@ -39,6 +39,8 @@ describe('roadmap-chart by a person', () => {
   });
 });
 
+const numbers = (el: Element, ...names: string[]): number[] => names.map((n) => Number(el.getAttribute(n)));
+
 describe('roadmap-chart compact layout', () => {
   const LANES = [
     { key: 'a', label: 'Alpha' },
@@ -50,7 +52,6 @@ describe('roadmap-chart compact layout', () => {
     { id: 'i3', label: 'Ship', lane: 'b', start: '2026-Q4', end: '2026-Q4' },
   ];
   const WIDTH = 400;
-  const numbers = (el: Element, ...names: string[]): number[] => names.map((n) => Number(el.getAttribute(n)));
 
   it('under 560 px draws every lane and initiative with its name and status, inside the drawing, one under the other', async () => {
     const root = await drawChart('cf-roadmap-chart', { lanes: LANES, initiatives: ITEMS }, WIDTH);

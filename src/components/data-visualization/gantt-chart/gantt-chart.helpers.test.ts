@@ -5,6 +5,8 @@ import type { GanttTask } from './gantt-chart.types.ts';
 
 const task = (id: string, start: string, end?: string, more: Partial<GanttTask> = {}): GanttTask => ({ id, label: id, start, end, ...more });
 
+const name = (id: string): string => id.toUpperCase();
+
 describe('the dates of a Gantt chart', () => {
   it('write a milestone as one day, and a task with no end as one day', () => {
     expect(endOf(task('m', '2026-03-05', '2026-04-01', { milestone: true }))).toBe('2026-03-05');
@@ -14,7 +16,6 @@ describe('the dates of a Gantt chart', () => {
   });
 
   it('describe a task by its dates, its progress, and what it waits for', () => {
-    const name = (id: string): string => id.toUpperCase();
     expect(describeTask(task('t', '2026-12-30', '2027-01-02', { progress: 50, dependsOn: ['a', 'b'] }), name, 'en')).toBe(
       'December 30, 2026 to January 2, 2027, 50% complete. Depends on A and B',
     );

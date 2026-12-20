@@ -99,7 +99,7 @@ describe.concurrent.each(ENGINE_NAMES)('a visitor of the demo in %s', (engine) =
   });
   afterAll(() => browser.close());
 
-  it.for(DEMO_PAGES)('fills in and saves the form of %s, with no fault on the page', async (file, { expect }) => {
+  it.for(DEMO_PAGES)('fills in and saves the form of %s, with no fault on the page', async (file, { expect: engineExpect }) => {
     const faults: string[] = [];
     const page = await context.newPage();
     page.on('console', (message) => {
@@ -125,10 +125,10 @@ describe.concurrent.each(ENGINE_NAMES)('a visitor of the demo in %s', (engine) =
     });
     await page.goto(`${ORIGIN}${ASSETS}demo/${file}`);
     await Promise.race([page.waitForFunction(() => ['cf-select', 'cf-button', 'cf-success-callout'].every((tag) => customElements.get(tag))), fault]);
-    expect(faults).toEqual([]);
+    engineExpect(faults).toEqual([]);
     await page.locator('cf-select').evaluate((select) => Object.assign(select, { value: 'chat' }));
     await page.getByRole('button', { name: 'Save' }).click();
-    await expect
+    await engineExpect
       .poll(() => page.locator('#saved').textContent())
       .toBe('"Long waits" goes out in team chat, once an hour, when a customer waits longer than 30 minutes.');
     const undefinedTags = await page.evaluate(() =>
@@ -136,8 +136,8 @@ describe.concurrent.each(ENGINE_NAMES)('a visitor of the demo in %s', (engine) =
         (name) => name.startsWith('cf-') && !customElements.get(name),
       ),
     );
-    expect(undefinedTags).toEqual([]);
-    expect(faults).toEqual([]);
+    engineExpect(undefinedTags).toEqual([]);
+    engineExpect(faults).toEqual([]);
     await page.close();
   });
 });

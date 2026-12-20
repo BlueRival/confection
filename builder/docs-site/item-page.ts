@@ -74,13 +74,15 @@ const defaultHtml = ({ default: value }: Property): string => (value === undefin
 const nameHtml = ({ name, attribute }: Property): string =>
   inlineCode(name) + (attribute === undefined || attribute === name ? '' : `<br>${inlineCode(attribute)} in HTML`);
 
+const detail = (one: string): string => (one === 'void' ? 'Nothing' : inlineCode(one));
+
+const slotName = (name: string): string => (name === '' ? 'The content between the tags' : inlineCode(name));
+
 /** What a component takes and gives, under its tag when the item has more than one. */
 function componentHtml(component: Component, addressOf: AddressOf): string {
   const text = (one: string): string => inlineHtml(one, addressOf);
   const part = (title: string, heads: readonly string[], rows: readonly Row[]): string =>
     rows.length === 0 ? '' : `${heading(3, title, `${component.tag}-${title.toLowerCase()}`)}\n${table(`${title} of ${component.tag}`, heads, rows)}`;
-  const slotName = (name: string): string => (name === '' ? 'The content between the tags' : inlineCode(name));
-  const detail = (one: string): string => (one === 'void' ? 'Nothing' : inlineCode(one));
   const types = component.types
     .filter((one) => one.name !== ICON_NAME)
     .map((one) => (one.declaration.startsWith('export') ? one.declaration : `export type ${one.name} = ${one.declaration};`));

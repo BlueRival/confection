@@ -14,6 +14,13 @@ describe('search-results-page', () => {
   });
 });
 
+// Types into the search field. The field is a child tag, so the text goes to its value.
+const type = (host: HTMLElement, text: string): Promise<Event> => {
+  const field = inside(host, '[part="field"] cf-text-input');
+  Reflect.set(field, 'value', text);
+  return send(field, new Event('input', { bubbles: true }));
+};
+
 describe('search results page behavior', () => {
   const TYPES = [
     { value: 'all', label: 'All' },
@@ -21,13 +28,6 @@ describe('search results page behavior', () => {
   ];
   const RESULTS =
     '<cf-search-result type="Guide" heading="Firewall rules" href="#f" path="Guides" snippet="Every firewall has an owner"></cf-search-result>';
-
-  // Types into the search field. The field is a child tag, so the text goes to its value.
-  const type = (host: HTMLElement, text: string): Promise<Event> => {
-    const field = inside(host, '[part="field"] cf-text-input');
-    Reflect.set(field, 'value', text);
-    return send(field, new Event('input', { bubbles: true }));
-  };
 
   it('tells the page the trimmed query from the button, Enter and the form, and the draft follows a new query', async () => {
     const host = await mountElement('cf-search-results-page', { heading: 'Results', query: 'old' }, RESULTS);

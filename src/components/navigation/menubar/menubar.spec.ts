@@ -63,6 +63,13 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+const over = (target: HTMLElement) => point(target, 'pointerenter', { pointerType: 'mouse' });
+
+const rest = async (): Promise<void> => {
+  vi.advanceTimersByTime(200);
+  await rendered();
+};
+
 describe('menubar', () => {
   it('renders cf-menubar with its defaults', async () => {
     const host = await mount('<cf-menubar></cf-menubar>');
@@ -194,11 +201,6 @@ describe('menubar', () => {
     const { host, opened, focused, name, keys } = await bar();
     await click(name('File'));
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    const rest = async (): Promise<void> => {
-      vi.advanceTimersByTime(200);
-      await rendered();
-    };
-    const over = (target: HTMLElement) => point(target, 'pointerenter', { pointerType: 'mouse' });
     const item = inside(host, '#item-0-1');
     const plain = name('New').parentElement ?? name('New');
     await over(item);

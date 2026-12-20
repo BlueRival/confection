@@ -27,6 +27,8 @@ export interface ReferenceLabel extends LabelPlace {
   box: Box;
 }
 
+const boxesOf = ({ x, y, lines }: LabelPlace): Box[] => lines.map((line, n) => labelBox({ x, y: y + n * REFERENCE_STEP, text: line, anchor: 'end' }));
+
 /**
  * Where the label of a horizontal reference line at y `at` goes, from x `from` to `to`: above the line at the label gap, ending at the end of the line; else
  * below it; else moved along the line, a fifth of its width at a time and then 10 px at a time, until no path of `avoid` (the lines of the chart) and no box of `taken`
@@ -62,8 +64,6 @@ export function referenceLabelAt({
     const shifts = [...fifths, ...fine].filter((shift, n) => !n || to - shift - width >= from);
     return shifts.flatMap((shift) => ys.map((y) => ({ x: to - shift, y, lines })));
   });
-  const boxesOf = ({ x, y, lines }: LabelPlace): Box[] =>
-    lines.map((line, n) => labelBox({ x, y: y + n * REFERENCE_STEP, text: line, anchor: 'end' }));
   const clear = (place: LabelPlace): boolean =>
     boxesOf(place).every((box) => !avoid.some((path) => pathTouchesBox(path, box)) && !taken.some((other) => boxesTouch(box, other)));
   // The first place tried (the label on one line, at the end of the line, above it) is the one used when none is clear.

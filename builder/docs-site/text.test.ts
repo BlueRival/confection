@@ -3,6 +3,11 @@ import { inlineHtml, textHtml } from './text.ts';
 
 const flat = (html: string): string => html.replaceAll('\n', '');
 
+const link = (text: string): string =>
+  `<a href="https://a.test/b" target="_blank" rel="noopener">${text}<span class="cf-visually-hidden-text"> (opens in a new tab)</span></a>`;
+
+const addressOf = (name: string): string | null => (name === 'link' ? 'link.html' : null);
+
 describe('a text as HTML', () => {
   it('shows every letter as it is written', () => {
     expect(textHtml('Use <b> & "quotes".')).toBe('<p>Use &lt;b&gt; &amp; &quot;quotes&quot;.</p>');
@@ -11,14 +16,11 @@ describe('a text as HTML', () => {
     expect(flat(textHtml('One\ntwo\n\nThree'))).toBe('<p>One two</p><p>Three</p>');
   });
   it('makes a name in backticks a link when it has a page', () => {
-    const addressOf = (name: string): string | null => (name === 'link' ? 'link.html' : null);
     expect(inlineHtml('`link` or `<a>`', addressOf)).toBe(
       '<a href="link.html"><code class="cf-inline-code">link</code></a> or <code class="cf-inline-code">&lt;a&gt;</code>',
     );
   });
   it('opens a link that leaves the site in a new tab, and says so', () => {
-    const link = (text: string): string =>
-      `<a href="https://a.test/b" target="_blank" rel="noopener">${text}<span class="cf-visually-hidden-text"> (opens in a new tab)</span></a>`;
     expect(inlineHtml('See https://a.test/b.')).toBe(`See ${link('https://a.test/b')}.`);
     expect(inlineHtml('[the page](https://a.test/b)')).toBe(link('the page'));
   });

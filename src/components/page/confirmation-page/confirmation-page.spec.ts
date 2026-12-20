@@ -13,6 +13,9 @@ describe('confirmation-page', () => {
   });
 });
 
+const partsOf = (host: HTMLElement): string[] =>
+  ['header', 'reference', 'receipt', 'next', 'links', 'footer'].filter((part) => allInside(host, `[part="${part}"]`).length > 0);
+
 describe('confirmation page behavior', () => {
   it('the skip link moves the focus to the main region and stops the native jump', async () => {
     const host = await mountElement('cf-confirmation-page', { heading: 'Done' }, '<p slot="header">Header</p>');
@@ -37,8 +40,6 @@ describe('confirmation page behavior', () => {
   });
 
   it('draws each part only when the page gives what is in it, with the next steps one heading level below the title', async () => {
-    const partsOf = (host: HTMLElement): string[] =>
-      ['header', 'reference', 'receipt', 'next', 'links', 'footer'].filter((part) => allInside(host, `[part="${part}"]`).length > 0);
     expect(partsOf(await mountElement('cf-confirmation-page', { heading: 'Done' }))).toEqual([]);
     const full = await mountElement(
       'cf-confirmation-page',

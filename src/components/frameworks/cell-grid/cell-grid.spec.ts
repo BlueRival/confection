@@ -13,6 +13,28 @@ import { samples } from './cell-grid.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'cell-grid.css'), 'utf8');
 const rule = (selector: string): string => sheet.split(`${selector} {`)[1]?.split('}')[0] ?? '';
 
+const labels = (host: HTMLElement): Array<string | null> => allInside(host, '[part="cell"]').map((cell) => cell.getAttribute('aria-label'));
+
+const cells = (byColumn: boolean): Promise<HTMLElement> =>
+  mountElement(
+    'cf-cell-grid',
+    { rows: 2, columns: 3, byColumn },
+    [
+      'number="4" label="By number"',
+      'row="2" column="3" label="By place"',
+      'column="3" label="First row"',
+      'row="3" label="Outside"',
+      'number="7" label="Beyond"',
+    ]
+      .map((settings) => `<cf-cell-grid-cell ${settings}></cf-cell-grid-cell>`)
+      .join(''),
+  );
+
+const names = async (settings: Record<string, unknown>): Promise<Array<string | null>> =>
+  allInside(await mountElement('cf-cell-grid', { rows: 2, columns: 3, available: 'cells', ...settings }), 'button').map((cell) =>
+    cell.getAttribute('aria-label'),
+  );
+
 describe('cell-grid', () => {
   it('renders cf-cell-grid with its defaults', async () => {
     const host = await mount('<cf-cell-grid></cf-cell-grid>');
@@ -35,10 +57,6 @@ describe('cell-grid', () => {
   });
 
   it('numbers its cells along the rows, or down the columns, and names each button by that number', async () => {
-    const names = async (settings: Record<string, unknown>): Promise<Array<string | null>> =>
-      allInside(await mountElement('cf-cell-grid', { rows: 2, columns: 3, available: 'cells', ...settings }), 'button').map((cell) =>
-        cell.getAttribute('aria-label'),
-      );
     expect(await names({})).toEqual(['Cell 1', 'Cell 2', 'Cell 3', 'Cell 4', 'Cell 5', 'Cell 6']);
     const host = await mountElement('cf-cell-grid', { rows: 2, columns: 3, available: 'cells', byColumn: true, cellName: 'Seat' });
     expect(allInside(host, '[part="column"]').map((column) => [...column.children].map((cell) => cell.getAttribute('aria-label')))).toEqual([
@@ -49,21 +67,6 @@ describe('cell-grid', () => {
   });
 
   it('puts a cell in its place by its number in either order, or by its row and column, and leaves out one outside the grid', async () => {
-    const cells = (byColumn: boolean): Promise<HTMLElement> =>
-      mountElement(
-        'cf-cell-grid',
-        { rows: 2, columns: 3, byColumn },
-        [
-          'number="4" label="By number"',
-          'row="2" column="3" label="By place"',
-          'column="3" label="First row"',
-          'row="3" label="Outside"',
-          'number="7" label="Beyond"',
-        ]
-          .map((settings) => `<cf-cell-grid-cell ${settings}></cf-cell-grid-cell>`)
-          .join(''),
-      );
-    const labels = (host: HTMLElement): Array<string | null> => allInside(host, '[part="cell"]').map((cell) => cell.getAttribute('aria-label'));
     expect(labels(await cells(false))).toEqual([null, null, 'First row', 'By number', null, 'By place']);
     expect(labels(await cells(true))).toEqual([null, null, null, 'By number', 'First row', 'By place']);
   });
@@ -97,8 +100,8 @@ describe('cell-grid', () => {
       ['Column 2', true],
     ]);
     expect([textsOf(host, '[part="label"]'), allInside(host, 'button button, button div').length]).toEqual([['1', '2'], 0]);
-    const cells = await mountElement('cf-cell-grid', { rows: 1, columns: 1, available: 'cells', locked: true });
-    expect(inside(cells, 'button').hasAttribute('disabled')).toBe(true);
+    const cellGrid = await mountElement('cf-cell-grid', { rows: 1, columns: 1, available: 'cells', locked: true });
+    expect(inside(cellGrid, 'button').hasAttribute('disabled')).toBe(true);
   });
 
   it('is one image with a name in its small form, and shows what the page puts over it', async () => {

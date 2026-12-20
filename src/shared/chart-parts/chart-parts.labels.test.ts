@@ -16,6 +16,8 @@ import {
 
 const BOX = { x0: 100, y0: 100, x1: 200, y1: 120 };
 
+const at = (x: number, priority: number): { x: number; y: number; text: string; priority: number } => ({ x, y: 50, text: '1,234', priority });
+
 describe('the labels of a chart', () => {
   it('reads a date as a day in UTC, so a label never shifts with the time zone of the reader', () => {
     expect(new Date(time('2026-10-01')).toISOString()).toBe('2026-10-01T00:00:00.000Z');
@@ -107,7 +109,6 @@ describe('the labels of a chart', () => {
   });
 
   it('keeps the value of the taller bar when two values would touch', () => {
-    const at = (x: number, priority: number): { x: number; y: number; text: string; priority: number } => ({ x, y: 50, text: '1,234', priority });
     expect(keepValuesClear([at(0, 1), at(20, 3), at(200, 2)])).toEqual([false, true, true]);
   });
 

@@ -1,6 +1,8 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+const doNothing = (): void => undefined;
+
 type Library = typeof import('./language.ts') & typeof import('./define-language.ts');
 
 // Another copy of the library on the same page, as a part of an application built apart would load.
@@ -55,6 +57,9 @@ describe('the language of an element', () => {
   });
 });
 
+// Which digits Arabic is written in depends on the version of the language data of the engine, so the numbers are written by the engine.
+const n = (count: number): string => new Intl.NumberFormat('ar').format(count);
+
 describe('a text', () => {
   it('is English when the language has no text for the key', async () => {
     const { textOf } = await fresh();
@@ -100,8 +105,6 @@ describe('a text', () => {
     defineLanguage('en', { rows: { one: '{count} row', other: '{count} rows' } });
     defineLanguage('ar', { rows: { zero: 'لا صفوف', one: 'صف واحد', two: 'صفان', few: '{count} صفوف', many: '{count} صفًا', other: '{count} صف' } });
     expect([textOf('en', 'rows', { count: 1 }), textOf('en', 'rows', { count: 3 })]).toEqual(['1 row', '3 rows']);
-    // Which digits Arabic is written in depends on the version of the language data of the engine, so the numbers are written by the engine.
-    const n = (count: number): string => new Intl.NumberFormat('ar').format(count);
     expect([0, 1, 2, 3, 11, 100].map((count) => textOf('ar', 'rows', { count }))).toEqual([
       'لا صفوف',
       'صف واحد',
@@ -144,7 +147,7 @@ describe('defining a language', () => {
 
   it('draws again every component that shows a text, and does so when a lang changes', async () => {
     // The second drawing comes from an observer of the page, so the test waits for that call itself, not for time to pass.
-    let drawnAgain = (): void => undefined;
+    let drawnAgain = doNothing;
     const second = new Promise<void>((resolve) => {
       drawnAgain = resolve;
     });

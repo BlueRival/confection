@@ -12,6 +12,8 @@ import type { Rect, TreemapGroup, TreemapPoint } from './treemap.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
+const roomFor = (n: number): number => n * LINE + 2 * PAD - 4;
+
 /**
  * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
  * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
@@ -176,7 +178,6 @@ export class CfTreemap extends CfChart {
     // and it fits the width.
     const chars = Math.floor((r.w - 2 * PAD) / (FONT * GLYPH));
     const lines = fitLines(p.name, chars, NAME_LINES);
-    const roomFor = (n: number): number => n * LINE + 2 * PAD - 4;
     const amount = formatValue(p.value, { ...this.fmt, compact: true });
     const showName = lines !== null && r.h >= roomFor(lines.length);
     const showAmount = lines !== null && showName && r.h >= roomFor(lines.length + 1) && amount.length <= chars;

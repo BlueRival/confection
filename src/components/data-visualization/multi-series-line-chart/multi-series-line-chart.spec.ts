@@ -13,13 +13,15 @@ describe('multi-series-line-chart', () => {
   });
 });
 
+const charts = (root: ParentNode, selector: string): Element[] => [...root.querySelectorAll(selector)];
+
+const series = (n: number) => Array.from({ length: n }, (_, i) => ({ key: `s${i}`, label: `Series ${i + 1}` }));
+
 describe('multi-series-line-chart by a person', () => {
-  const series = (n: number) => Array.from({ length: n }, (_, i) => ({ key: `s${i}`, label: `Series ${i + 1}` }));
   const data = [
     { date: '2026-10-01', values: { s0: 1, s1: 10, s2: 3, s3: 4, s4: 5 } },
     { date: '2026-10-02', values: { s0: 2, s1: 20, s2: 3, s3: 4, s4: 5 } },
   ];
-  const charts = (root: ParentNode, selector: string): Element[] => [...root.querySelectorAll(selector)];
 
   it('draws up to 4 series in one chart, and more than 4 as one small chart for each series, each named with the series and the title', async () => {
     const one = await drawn('cf-multi-series-line-chart', { label: 'Patched', series: series(4), data }, [600, 300]);

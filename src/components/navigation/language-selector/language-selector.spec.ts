@@ -25,6 +25,9 @@ afterEach(() => {
   root.lang = before;
 });
 
+const start = async (settings: Record<string, unknown> = {}): Promise<unknown> =>
+  Reflect.get(await mountElement('cf-language-selector', { languages: LANGUAGES, storageKey: 'my-language', ...settings }), 'value');
+
 describe('how a person chooses a language', () => {
   it('sets the language of the page, keeps the choice under the key, and tells the page the code and the name', async () => {
     const host = await mountElement('cf-language-selector', { languages: LANGUAGES, storageKey: 'my-language' });
@@ -36,8 +39,6 @@ describe('how a person chooses a language', () => {
   });
 
   it('starts with the kept language, then with the language of the page, then with the first one', async () => {
-    const start = async (settings: Record<string, unknown> = {}): Promise<unknown> =>
-      Reflect.get(await mountElement('cf-language-selector', { languages: LANGUAGES, storageKey: 'my-language', ...settings }), 'value');
     root.lang = 'de';
     expect(await start()).toBe('en');
     root.lang = 'fr';

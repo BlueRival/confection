@@ -15,14 +15,15 @@ describe('combo-chart', () => {
   checkReading(samples);
 });
 
-describe('the bars of a combo chart', () => {
-  const draw = (values: readonly Record<string, number | null>[], bars: readonly string[]): Promise<ShadowRoot> =>
-    drawChart('cf-combo-chart', {
-      data: values.map((one, i) => ({ label: `M${i}`, values: one })),
-      series: bars.map((key) => ({ key, label: key, type: 'bar' })),
-    });
-  const yOf = (element: Element | undefined): number => Number(element?.getAttribute('y'));
+const yOf = (element: Element | undefined): number => Number(element?.getAttribute('y'));
 
+const draw = (values: readonly Record<string, number | null>[], bars: readonly string[]): Promise<ShadowRoot> =>
+  drawChart('cf-combo-chart', {
+    data: values.map((one, i) => ({ label: `M${i}`, values: one })),
+    series: bars.map((key) => ({ key, label: key, type: 'bar' })),
+  });
+
+describe('the bars of a combo chart', () => {
   it('hang below the zero line for a negative value, with the value below the bar', async () => {
     const root = await draw([{ a: 40 }, { a: -40 }], ['a']);
     const ends = [...root.querySelectorAll('.cf-chart-axis__grid')].map((line) => Number(line.getAttribute('y1')));

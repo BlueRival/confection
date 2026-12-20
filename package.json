@@ -146,13 +146,15 @@
     "vue": "3.5.47"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || exit 0",
     "generate": "node builder/build.ts",
     "build": "npm run -s build:before && stencil build && npm run -s build:after && npm run -s check:guidance",
     "match:font": "node builder/font-match/match-font.ts",
     "sizes:write": "node library-tests/write-download-sizes.ts",
     "metrics:write": "node spec-support/write-metrics.ts",
     "metrics:check": "node spec-support/write-metrics.ts --check",
-    "check": "tsc -p builder && tsc -p spec-support && node spec-support/suppressions.ts",
+    "check": "tsc -p builder && tsc -p spec-support && npm run -s lint",
+    "lint": "prettier --check --log-level warn . && oxlint --quiet && node spec-support/suppressions.ts",
     "check:release": "node spec-support/release-check.ts",
     "check:guidance": "node builder/builders/describe/check-guidance.ts",
     "test": "npm run -s build:before && node spec-support/side-by-side.ts build:compile check test:units test:specs test:minify test:match-font && node spec-support/side-by-side.ts test:packaging test:frameworks check:guidance",

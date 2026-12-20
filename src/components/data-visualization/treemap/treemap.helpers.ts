@@ -13,6 +13,11 @@ export const NAME_LINES = 2;
 
 // Squarified layout (Bruls, Huizing, and van Wijk): rectangles for `values` (largest first) that fill `rect`, with
 // aspect ratios as close to 1 as the order allows.
+const worst = (row: readonly number[], side: number): number => {
+  const s = row.reduce((a, b) => a + b, 0);
+  return Math.max((side * side * Math.max(...row)) / (s * s), (s * s) / (side * side * Math.min(...row)));
+};
+
 export function squarify(values: readonly number[], rect: Rect): Rect[] {
   const total = values.reduce((sum, v) => sum + v, 0);
   if (!total || rect.w <= 0 || rect.h <= 0) {
@@ -21,10 +26,6 @@ export function squarify(values: readonly number[], rect: Rect): Rect[] {
   const areas = values.map((v) => (v / total) * rect.w * rect.h);
   const out: Rect[] = [];
   const r = { ...rect };
-  const worst = (row: readonly number[], side: number): number => {
-    const s = row.reduce((a, b) => a + b, 0);
-    return Math.max((side * side * Math.max(...row)) / (s * s), (s * s) / (side * side * Math.min(...row)));
-  };
   let i = 0;
   while (i < areas.length) {
     const side = Math.min(r.w, r.h);

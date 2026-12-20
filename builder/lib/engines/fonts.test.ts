@@ -254,20 +254,21 @@ describe('weightReport, for the weights a browser picks', () => {
   });
 });
 
-describe('weightReport, for the tokens of a type file', () => {
-  const typography = (fontWeight: string) => ({
-    $type: 'typography',
-    $value: {
-      fontFamily: '{font.family.text}',
-      fontWeight,
-      fontSize: '{font.size.1100}',
-      letterSpacing: '{font.letter-spacing.tight}',
-      lineHeight: '{font.line-height.tight}',
-    },
-  });
-  const reportFor = (group: Record<string, unknown>) =>
-    reportOf(withTextWeights(named('Inter', 'Inter', 'Fira Code'), [500]), registryWith({ [TYPE_FILE]: JSON.stringify({ type: group }) }));
+const reportFor = (group: Record<string, unknown>) =>
+  reportOf(withTextWeights(named('Inter', 'Inter', 'Fira Code'), [500]), registryWith({ [TYPE_FILE]: JSON.stringify({ type: group }) }));
 
+const typography = (fontWeight: string) => ({
+  $type: 'typography',
+  $value: {
+    fontFamily: '{font.family.text}',
+    fontWeight,
+    fontSize: '{font.size.1100}',
+    letterSpacing: '{font.letter-spacing.tight}',
+    lineHeight: '{font.line-height.tight}',
+  },
+});
+
+describe('weightReport, for the tokens of a type file', () => {
   it('lists the missing weights from the lightest to the heaviest, whatever the order of the tokens', () => {
     expect(reportFor({ a: typography('{font.weight.bold}'), b: typography('{font.weight.regular}') })).toEqual([
       'Inter (text) has no weight 400, which type.b use. Browsers render weight 500.',

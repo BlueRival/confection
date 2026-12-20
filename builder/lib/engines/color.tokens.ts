@@ -120,9 +120,9 @@ const registrySchema = z
     const entries = tokens.filter((token) => 'path' in token);
     const paths = new Set(entries.map((entry) => entry.path));
     for (const entry of entries) {
-      for (const fill of [entry.light, entry.dark].flatMap(fillsOf)) {
-        if (!paths.has(fill)) {
-          context.addIssue({ code: 'custom', message: `${entry.path} is a text color on ${fill}, which is no token of the table` });
+      for (const fillPath of [entry.light, entry.dark].flatMap(fillsOf)) {
+        if (!paths.has(fillPath)) {
+          context.addIssue({ code: 'custom', message: `${entry.path} is a text color on ${fillPath}, which is no token of the table` });
         }
       }
     }
@@ -230,17 +230,17 @@ function darkNeutral(ctx: Context, mode: Mode): string {
 }
 
 // The better of the candidates: the one with the higher lowest contrast across the fills the text sits on.
-function pickOn(ctx: Context, candidates: readonly Value[], fillHexes: readonly string[]): Value {
-  const score = (candidate: Value) => Math.min(...fillHexes.map((h) => contrast(hexOf(ctx, candidate), h)));
+function pickOn(ctx: Context, candidates: readonly Value[], hexesOfFills: readonly string[]): Value {
+  const score = (candidate: Value) => Math.min(...hexesOfFills.map((h) => contrast(hexOf(ctx, candidate), h)));
   return candidates.reduce((best, c) => (score(c) > score(best) ? c : best));
 }
 
 // The candidates for text on a fill: white and the dark neutral.
 const neutralInks = (ctx: Context, mode: Mode): Value[] => ['{color.white}', darkNeutral(ctx, mode)];
 
-const bestScore = (ctx: Context, mode: Mode, fillHexes: readonly string[]): number => {
-  const value = pickOn(ctx, neutralInks(ctx, mode), fillHexes);
-  return Math.min(...fillHexes.map((h) => contrast(hexOf(ctx, value), h)));
+const bestScore = (ctx: Context, mode: Mode, hexesOfFills: readonly string[]): number => {
+  const value = pickOn(ctx, neutralInks(ctx, mode), hexesOfFills);
+  return Math.min(...hexesOfFills.map((h) => contrast(hexOf(ctx, value), h)));
 };
 
 const GRADE_WORD = /^([a-z])\.(\d+)$/;

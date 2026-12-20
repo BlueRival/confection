@@ -14,14 +14,14 @@ describe('detail-page', () => {
   });
 });
 
-describe('detail page behavior', () => {
-  // The DOM here sends no event through a slot, so the event goes to the content region with the tabs as its origin.
-  const changeTab = (host: HTMLElement, origin: Element, index: number): Promise<Event> => {
-    const event = new CustomEvent('cf-tab-change', { bubbles: true, detail: { index } });
-    Object.defineProperty(event, 'target', { value: origin });
-    return send(inside(host, '[part="content"]'), event);
-  };
+// The DOM here sends no event through a slot, so the event goes to the content region with the tabs as its origin.
+const changeTab = (host: HTMLElement, origin: Element, index: number): Promise<Event> => {
+  const event = new CustomEvent('cf-tab-change', { bubbles: true, detail: { index } });
+  Object.defineProperty(event, 'target', { value: origin });
+  return send(inside(host, '[part="content"]'), event);
+};
 
+describe('detail page behavior', () => {
   it('takes the selected tab from its own tabs, ignores tabs inside a panel, and passes its tab to the tabs', async () => {
     const host = await mountElement<HTMLElement & { tab: number }>(
       'cf-detail-page',

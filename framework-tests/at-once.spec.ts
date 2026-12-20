@@ -1,10 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { atOnce, inTime, pagesAtOnce } from './at-once.ts';
 
+const doNothing = (): void => undefined;
+
 // A step that ends only when the test says so, and says when it started.
 const held = (): { readonly step: () => Promise<string>; readonly started: Promise<void>; readonly end: () => void } => {
-  let end = (): void => undefined;
-  let start = (): void => undefined;
+  let end = doNothing;
+  let start = doNothing;
   const started = new Promise<void>((resolve) => {
     start = resolve;
   });

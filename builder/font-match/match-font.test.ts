@@ -21,6 +21,8 @@ describe('the kind of a font', () => {
   });
 });
 
+const points = (filled: number) => Array.from({ length: 100 }, (_, index) => (index < filled ? 255 : 0));
+
 describe('the closest font', () => {
   it('is the same font, at a difference of 0, then the one with more ink in the same place, and last one that draws nothing', () => {
     const stock = [font('Blank', { pictures: [] }), font('Near', { pictures: [[255, 0, 0, 0]] }), font('Same', {})];
@@ -32,7 +34,6 @@ describe('the closest font', () => {
   });
 
   it('is called similar when it is a little further than close', () => {
-    const points = (filled: number) => Array.from({ length: 100 }, (_, index) => (index < filled ? 255 : 0));
     const own = { ...SANS, pictures: [points(100)] };
     const stock = [50, 43, 40].map((filled) => ({ family: `${filled}`, measurement: { ...SANS, pictures: [points(filled)] } }));
     expect(rankFonts(own, stock).map(({ likeness }) => likeness)).toEqual(['close', 'similar', 'different']);

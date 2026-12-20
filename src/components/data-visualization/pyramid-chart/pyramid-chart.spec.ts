@@ -27,6 +27,8 @@ const levelsOf = (root: ParentNode): Level[] =>
   });
 const rowsOf = (root: ParentNode): number[] => [...root.querySelectorAll('.cf-chart-axis__category')].map((text) => Number(text.getAttribute('y')));
 
+const slope = (level: Level | undefined): number => ((level?.wide ?? 0) - (level?.narrow ?? 0)) / ((level?.bottom ?? 0) - (level?.top ?? 0));
+
 describe('pyramid-chart', () => {
   checkReading(samples);
 
@@ -54,7 +56,6 @@ describe('pyramid-chart', () => {
     const [a, b] = levelsOf(await drawn(TAG, { data: levels(100, 300) }, [900, 280]));
     expect(a?.narrow).toBe(0);
     expect((b?.top ?? 0) - (a?.bottom ?? 0)).toBeCloseTo(2, 3);
-    const slope = (level: Level | undefined): number => ((level?.wide ?? 0) - (level?.narrow ?? 0)) / ((level?.bottom ?? 0) - (level?.top ?? 0));
     expect(slope(a)).toBeCloseTo(slope(b), 3);
   });
 

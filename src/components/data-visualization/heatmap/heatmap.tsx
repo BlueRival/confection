@@ -12,6 +12,10 @@ import type { InfoScale } from '../../../generated/values';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
+// A column label that does not fit its column uses its short text, then its first 3 letters. When even that does not leave the label gap to the next
+// label, every nth label shows, evenly (the others stay in the table of the data).
+const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
+
 /**
  * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
  * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
@@ -209,10 +213,6 @@ export class CfHeatmap extends CfChart {
     if (this.active >= 0) {
       this.anchor = { x: labelW + activeCol * colW + colW / 2, y: HEADER + activeRow * ch };
     }
-
-    // A column label that does not fit its column uses its short text, then its first 3 letters. When even that does not leave the label gap to the next
-    // label, every nth label shows, evenly (the others stay in the table of the data).
-    const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
     const columnText = (col: HeatLine): string => (axisWidth(col.label) + LABEL_GAP <= colW ? col.label : (col.short ?? col.label.slice(0, 3)));
     const columnTexts = cols.map(columnText);
     const every = thinEvery(columnTexts.map(axisWidth), colW);

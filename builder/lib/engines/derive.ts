@@ -139,14 +139,14 @@ class Zones {
 
   of(h: number): Zone {
     return found(
-      this.list.find((z) => (z.from < z.to ? h >= z.from && h < z.to : h >= z.from || h < z.to)),
+      this.list.find((zone) => (zone.from < zone.to ? h >= zone.from && h < zone.to : h >= zone.from || h < zone.to)),
       `hue ${h}`,
     );
   }
 
   named(name: string): Zone {
     return found(
-      this.list.find((z) => z.name === name),
+      this.list.find((zone) => zone.name === name),
       `zone ${name}`,
     );
   }
@@ -216,12 +216,13 @@ function seedsFromLogoFile(spec: NonNullable<ColorSection['seeds']>, context: Co
 }
 
 // A family or brand color name: lower case letters and digits, not reserved, not used yet.
+const clean = (name: unknown): string =>
+  String(name ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+
 function makeNamer(): Namer {
   const used = new Set([...RESERVED, 'spectrum', 'official']);
-  const clean = (name: unknown): string =>
-    String(name ?? '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, '');
   return (...candidates: unknown[]): string => {
     const valid = candidates.map(clean).filter((c) => /^[a-z][a-z0-9]*$/.test(c));
     const free = valid.find((c) => !used.has(c));

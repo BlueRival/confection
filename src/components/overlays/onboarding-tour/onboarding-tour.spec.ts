@@ -43,6 +43,8 @@ async function tour(
 
 afterEach(() => document.querySelector('#find')?.remove());
 
+const box = (top: number, left: number, width: number, height: number): DOMRect => new DOMRect(left, top, width, height);
+
 describe('onboarding-tour', () => {
   it('renders cf-onboarding-tour with its defaults', async () => {
     const host = await mount('<cf-onboarding-tour></cf-onboarding-tour>');
@@ -155,7 +157,6 @@ describe('onboarding-tour', () => {
   // A page may hold the tour inside a part that moves or contains what is fixed to the window. The ring is then placed from the corner of
   // that part, not from the corner of the window.
   it('places the ring from the corner of the frame that holds what the tour fixes', async () => {
-    const box = (top: number, left: number, width: number, height: number): DOMRect => new DOMRect(left, top, width, height);
     const measure = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function measured(this: Element) {
       if (this.classList.contains('cf-onboarding-tour')) {
         return box(500, 40, 800, 600);

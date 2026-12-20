@@ -279,10 +279,11 @@ export class CfOnboardingTour {
   }
 
   // The first side with room: the step's placement, the opposite side, then below and above.
-  private chooseSide(room: Record<string, number>, w: number, h: number): string {
+  private chooseSide(room: Record<string, number>, w: number, panelHeight: number): string {
     const preferred = this.step()?.placement ?? 'bottom';
     const order = [preferred, OPPOSITE[preferred] ?? 'top', 'bottom', 'top'];
-    const fits = (side: string): boolean => (side === 'bottom' || side === 'top' ? (room[side] ?? -Infinity) >= h : (room[side] ?? -Infinity) >= w);
+    const fits = (side: string): boolean =>
+      side === 'bottom' || side === 'top' ? (room[side] ?? -Infinity) >= panelHeight : (room[side] ?? -Infinity) >= w;
     return order.find(fits) ?? ((room['bottom'] ?? 0) >= (room['top'] ?? 0) ? 'bottom' : 'top');
   }
 
@@ -322,16 +323,16 @@ export class CfOnboardingTour {
   private positionPanel(panel: HTMLElement, box: Box, metrics: Metrics): void {
     const { edge, gap, rtl, width, height } = metrics;
     const w = panel.offsetWidth;
-    const h = panel.offsetHeight;
-    const side = this.chooseSide(this.roomAround(box, metrics), w, h);
+    const panelHeight = panel.offsetHeight;
+    const side = this.chooseSide(this.roomAround(box, metrics), w, panelHeight);
     const clamp = (value: number, size: number, limit: number): number => Math.min(Math.max(value, edge), Math.max(edge, limit - edge - size));
     let top: number;
     let left: number;
     if (side === 'bottom' || side === 'top') {
       left = clamp(box.left + (box.width - w) / 2, w, width);
-      top = clamp(side === 'bottom' ? box.bottom + gap : box.top - gap - h, h, height);
+      top = clamp(side === 'bottom' ? box.bottom + gap : box.top - gap - panelHeight, panelHeight, height);
     } else {
-      top = clamp(box.top + (box.height - h) / 2, h, height);
+      top = clamp(box.top + (box.height - panelHeight) / 2, panelHeight, height);
       const toRight = (side === 'end') !== rtl;
       left = clamp(toRight ? box.right + gap : box.left - gap - w, w, width);
     }

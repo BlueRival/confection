@@ -23,6 +23,10 @@ async function dialogWith(settings: Record<string, unknown> = {}): Promise<{ hos
   return { host, closes: heard(host, 'cf-close'), dialog: inside<HTMLDialogElement>(host, 'dialog') };
 }
 
+const attrs = (one: HTMLElement): Array<string | null> => ['role', 'aria-describedby'].map((name) => inside(one, 'dialog').getAttribute(name));
+
+const hasScrollLockAttribute = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
+
 describe('modal-dialog', () => {
   afterEach(() => vi.unstubAllGlobals());
 
@@ -112,10 +116,9 @@ describe('modal-dialog', () => {
   it('lets the page scroll again when it is taken off the page while it is open', async () => {
     const { host, dialog } = await dialogWith({ open: true });
     await vi.waitFor(() => expect(dialog.open).toBe(true));
-    const locked = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
-    expect(locked()).toBe(true);
+    expect(hasScrollLockAttribute()).toBe(true);
     host.remove();
-    expect(locked()).toBe(false);
+    expect(hasScrollLockAttribute()).toBe(false);
   });
 
   it('tells a screen reader its heading and shows the footer only when it has actions', async () => {
@@ -131,7 +134,6 @@ describe('modal-dialog', () => {
   it('is an alert dialog described by its body only when the alert setting is on', async () => {
     const { host } = await dialogWith({ alert: true });
     const plain = await dialogWith();
-    const attrs = (one: HTMLElement): Array<string | null> => ['role', 'aria-describedby'].map((name) => inside(one, 'dialog').getAttribute(name));
     expect([attrs(host), attrs(plain.host)]).toEqual([
       ['alertdialog', 'body'],
       [null, null],
@@ -154,6 +156,8 @@ describe('modal-dialog', () => {
 });
 
 // A new style sheet in a document makes the browser work out the style of every element of the page again, so a lock must not add one each time.
+const locked = (): boolean => document.documentElement.getAttributeNames().some((name) => name.endsWith('-scroll-locked'));
+
 describe('the scroll lock of the page', () => {
   it('adds its style sheet to the document once, however many times the page is locked', () => {
     lockScroll();
@@ -169,7 +173,6 @@ describe('the scroll lock of the page', () => {
   });
 
   it('locks the page until the last surface that locked it lets go', () => {
-    const locked = (): boolean => document.documentElement.getAttributeNames().some((name) => name.endsWith('-scroll-locked'));
     lockScroll();
     lockScroll();
     unlockScroll();
