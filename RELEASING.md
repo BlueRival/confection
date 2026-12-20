@@ -52,7 +52,8 @@ A tag runs `release.yml` as the tagged commit has it, and a re-run of that run u
 3. The next merge releases the next version, with every change of the deleted one. The deleted version keeps its entry in `CHANGELOG.md` and the history
    page, and never reaches npm.
 
-0.2.0 went this way: its tag started no release, so 0.2.1 is the first version on npm.
+The same holds for a release that starts and then stops on a fault of its own workflow or scripts. 0.2.0 went this way, because its
+`release.yml` could not start, and so did 0.2.1, because a script took only SHA-1 commit ids. 0.2.2 is the first version on npm.
 
 ## A fault in a published version
 

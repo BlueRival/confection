@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.2 - 2026-12-20
+
+- Fixed: the release workflow accepts the commit ids of this repository, so versions reach npm. 0.2.0 and 0.2.1 were never published.
+
 ## 0.2.1 - 2026-12-20
 
 - Fixed: the release workflow starts, so versions reach npm. 0.2.0 was never published; this is the first version on npm.

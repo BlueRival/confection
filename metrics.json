@@ -14,7 +14,7 @@
     }
   },
   "testDefinitions": {
-    "test:units": 666,
+    "test:units": 667,
     "test:specs": 1727,
     "test:minify": 4,
     "test:match-font": 4,
