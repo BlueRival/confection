@@ -28,6 +28,6 @@
   "exclude": ["compiled"],
   "include": [
     "**/*.ts",
-    "../library-tests/**/*.ts", "../framework-tests/**/*.ts", "../screen-reader-tests/**/*.ts", "../minify-tests/**/*.ts", "../trial-apps/*.ts"
+    "../library-tests/**/*.ts", "../framework-tests/**/*.ts", "../screen-reader-tests/**/*.ts", "../minify-tests/**/*.ts", "../trial-apps/*.ts", "../.github/scripts/*.mts", "../release-tests/*.mts"
   ]
 }

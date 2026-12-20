@@ -1,6 +1,7 @@
 // The spec files: one beside each element, each testing that element alone. All run with one command, in parallel, as many files at once as the
 // machine has processors. The elements of the source run in a DOM; the modules of the source
 // that need no page (`*.test.ts` beside the module), the tokens, and the fonts run in Node.
+import fs from 'node:fs';
 import os from 'node:os';
 import { defineConfig } from 'vitest/config';
 import { generatedSource, stencilSource } from './spec-support/stencil-source.ts';
@@ -21,12 +22,12 @@ export default defineConfig({
       exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts', 'src/**/*.samples.ts', 'src/**/*.d.ts', 'src/generated/**'],
       reporter: ['text-summary', 'json-summary', 'json'],
       reportsDirectory: 'coverage/elements',
-      // The floors only go up: when the coverage improves, the floor moves with it.
-      thresholds: { statements: 99, branches: 91.8, functions: 99.4, lines: 99.7 },
+      // The floors only go up: spec-support/write-metrics.ts raises them in metrics.json.
+      thresholds: JSON.parse(fs.readFileSync('metrics.json', 'utf8')).coverage.elements,
     },
     projects: [
       { plugins: [stencilSource()], test: { name: 'source', include: ['src/**/*.spec.ts'], environment: 'happy-dom', setupFiles: ['spec-support/setup.ts'] } },
-      { plugins: [generatedSource()], test: { name: 'builder', include: ['src/**/*.test.ts', 'builder/**/*.spec.ts', 'spec-support/**/*.test.ts', 'framework-tests/**/*.spec.ts', 'screen-reader-tests/**/*.spec.ts'], environment: 'node' } },
+      { plugins: [generatedSource()], test: { name: 'builder', include: ['src/**/*.test.ts', 'builder/**/*.spec.ts', 'spec-support/**/*.test.ts', 'framework-tests/**/*.spec.ts', 'screen-reader-tests/**/*.spec.ts', 'trial-apps/*.spec.ts'], environment: 'node' } },
     ],
   },
 });

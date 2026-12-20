@@ -1,0 +1,64 @@
+// Measures the health numbers and records them in metrics.json (metrics.ts says what it holds). Run the coverage of the builder and of the elements
+// first (`npm run -s test:coverage` and `npm run -s test:elements:coverage`), because this reads their summaries.
+//
+// `node spec-support/write-metrics.ts` writes the file. With `--check` it writes nothing. Either way it fails when a number got worse than the file says.
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { z } from 'zod';
+import { listedSuites, metricsSchema, nextMetrics } from './metrics.ts';
+import type { Coverage, Measured } from './metrics.ts';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const FILE = path.join(ROOT, 'metrics.json');
+const SUMMARIES = { builder: 'coverage/coverage-summary.json', elements: 'coverage/elements/coverage-summary.json' } as const;
+
+const pct = z.object({ pct: z.number() });
+const summarySchema = z.object({ total: z.object({ lines: pct, functions: pct, statements: pct, branches: pct }) });
+const auditSchema = z.object({ metadata: z.object({ vulnerabilities: z.object({ total: z.number().int().min(0) }) }) });
+const listSchema = z.array(z.unknown());
+const scriptsSchema = z.object({ scripts: z.record(z.string(), z.string()) });
+
+function readCoverage(file: string): Coverage {
+  const at = path.join(ROOT, file);
+  if (!fs.existsSync(at)) throw new Error(`${file} is missing: run the coverage first (see the top of write-metrics.ts).`);
+  const { total } = summarySchema.parse(JSON.parse(fs.readFileSync(at, 'utf8')));
+  return { lines: total.lines.pct, functions: total.functions.pct, statements: total.statements.pct, branches: total.branches.pct };
+}
+
+function countTests(): Record<string, number> {
+  const { scripts } = scriptsSchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
+  const counts: Record<string, number> = {};
+  for (const [name, args] of Object.entries(listedSuites(scripts))) {
+    const listed = execFileSync('sh', ['-c', `node_modules/.bin/vitest ${args}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    counts[name] = listSchema.parse(JSON.parse(listed)).length;
+  }
+  return counts;
+}
+
+/** Open vulnerabilities in every lock file of the repository, by npm audit. */
+function countVulnerabilities(): number {
+  const locks = execFileSync('git', ['ls-files', '*package-lock.json'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
+  let total = 0;
+  for (const lock of locks) {
+    // npm audit exits with 1 when it finds a vulnerability; the count is in its report either way.
+    const report = execFileSync('sh', ['-c', 'npm audit --package-lock-only --json || true'], { cwd: path.join(ROOT, path.dirname(lock)), encoding: 'utf8' });
+    total += auditSchema.parse(JSON.parse(report)).metadata.vulnerabilities.total;
+  }
+  return total;
+}
+
+function measure(): Measured {
+  return {
+    coverage: { builder: readCoverage(SUMMARIES.builder), elements: readCoverage(SUMMARIES.elements) },
+    testDefinitions: countTests(),
+    vulnerabilities: countVulnerabilities(),
+  };
+}
+
+const recorded = metricsSchema.parse(JSON.parse(fs.readFileSync(FILE, 'utf8')));
+const { metrics, worse } = nextMetrics(recorded, measure());
+if (!process.argv.includes('--check')) fs.writeFileSync(FILE, `${JSON.stringify(metrics, null, 2)}\n`);
+for (const line of worse) console.error(`Worse than metrics.json: ${line}`);
+console.log(`Coverage, ${String(Object.values(metrics.testDefinitions).reduce((sum, n) => sum + n, 0))} test definitions and ${String(metrics.vulnerabilities)} vulnerabilities checked.`);
+process.exitCode = worse.length > 0 ? 1 : 0;

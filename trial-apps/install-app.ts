@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { z } from 'zod';
+import { placeExample } from './example.ts';
 
 const run = promisify(execFile);
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -15,7 +16,7 @@ const OUTPUT = 64 * 1024 * 1024;
 export const APPLICATIONS = ['react', 'vue', 'angular', 'html'] as const;
 export type Application = (typeof APPLICATIONS)[number];
 
-const packedSchema = z.array(z.object({ filename: z.string().min(1) })).length(1);
+const packedSchema = z.array(z.object({ filename: z.string().min(1), files: z.array(z.object({ path: z.string() })) })).length(1);
 const failureSchema = z.object({ stdout: z.string(), stderr: z.string() });
 
 const environment = { npm_config_offline: 'true', ...process.env };
@@ -29,17 +30,38 @@ async function npm(folder: string, args: readonly string[]): Promise<string> {
   }
 }
 
-/** Writes the file that npm would publish into a folder, and returns its path. It packs the build that is there. */
-export async function packLibrary(into: string): Promise<string> {
+/** The file that npm would publish, and the paths of the files in it. */
+export interface Packed {
+  readonly file: string;
+  readonly paths: readonly string[];
+}
+
+/** Writes the file that npm would publish into a folder, and returns it. It packs the build that is there. */
+export async function packLibrary(into: string): Promise<Packed> {
   const listed: unknown = JSON.parse(await npm(ROOT, ['pack', '--json', '--ignore-scripts', '--pack-destination', into]));
   const [packed] = packedSchema.parse(Array.isArray(listed) ? listed : Object.values(Object(listed)));
-  return path.join(into, path.basename(packed?.filename ?? ''));
+  return { file: path.join(into, path.basename(packed?.filename ?? '')), paths: packed?.files.map((file) => file.path) ?? [] };
+}
+
+/** The targets in `exports` of a package.json that no path of the package matches. A `*` in a target matches any part of a path. */
+export function missingExports(exports: unknown, paths: readonly string[]): string[] {
+  const missing: string[] = [];
+  const stack: unknown[] = [exports];
+  while (stack.length > 0) {
+    const entry = stack.pop();
+    if (typeof entry === 'string') {
+      const pattern = new RegExp(`^${entry.replace(/^\.\//u, '').split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/gu, '\\$&')).join('.+')}$`, 'u');
+      if (!paths.some((file) => pattern.test(file))) missing.push(entry);
+    } else if (entry !== null && typeof entry === 'object') stack.push(...Object.values(entry));
+  }
+  return missing.sort();
 }
 
 /** Makes one application in a folder and returns the folder to serve. */
 export async function installApp(name: Application, packed: string, into: string): Promise<string> {
   const folder = path.join(into, name);
   fs.cpSync(path.join(import.meta.dirname, name), folder, { recursive: true });
+  placeExample(name, folder);
   await npm(folder, ['install', '--no-audit', '--no-fund', '--save-dev', packed]);
   await npm(folder, ['run', 'library']);
   await npm(folder, ['run', 'build', '--if-present']);

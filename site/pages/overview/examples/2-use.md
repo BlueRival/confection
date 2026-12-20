@@ -1,6 +1,6 @@
 ## How to use it {#use}
 
-confection isn't on npm yet, so the command that runs a build comes with its first release. Until then you can build from the [source code on GitHub](https://github.com/BlueRival/confection#readme).
+confection is in pre-release: every version before 1.0.0 is a beta. A version that raises the second number, as in 0.2.0 to 0.3.0, may need a change in your app, and the change log says which.
 
 ### 1. Describe your brand
 
@@ -30,9 +30,11 @@ Element names start with cf, as in \<cf-button\>. To use your own letters, add a
 
 ### 2. Build the library
 
-confection reads brand.json and writes the folder design-system. It holds the same components for plain HTML, React, Vue and Angular, with your fonts, colors and icons. Add the folder to your app like any other package:
+Install confection, and build. confection reads brand.json and writes the folder design-system. It holds the same components for plain HTML, React, Vue and Angular, with your fonts, colors and icons. Add the folder to your app like any other package:
 
-```shell Add the library to your app
+```shell Build the library and add it to your app
+npm install --save-dev confection
+npx confection build brand.json
 npm install ./design-system
 ```
 

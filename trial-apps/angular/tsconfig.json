@@ -12,5 +12,5 @@
   "angularCompilerOptions": {
     "strictTemplates": true
   },
-  "include": ["src"]
+  "include": ["src", "example"]
 }

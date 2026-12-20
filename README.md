@@ -1,5 +1,9 @@
 # Confection
 
+[![Tests](https://github.com/BlueRival/confection/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/tests.yml)
+[![Security](https://github.com/BlueRival/confection/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/security.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.
 
 Home page: https://bluerival.com/oss/confection
@@ -17,11 +21,12 @@ styling of its own.
 
 ## Status
 
-Confection is not published in this form yet. The `confection` versions on npm up to 0.1.1 are an earlier, unrelated tool.
+Confection is in pre-release. Every version before 1.0.0 is a beta, and a version that raises the second number, as in 0.2.0 to 0.3.0, may need a
+change in your application; `CHANGELOG.md` says which. The `confection` versions on npm up to 0.1.1 are an earlier, unrelated tool.
 
 ## Use it with your brand
 
-Node 26 or later is needed.
+Node.js 22.18.0 or later is needed, on Linux or macOS.
 
 Write a config. Every section is optional, and a section you leave out has a default. `type` names all three fonts when it is given.
 
@@ -136,32 +141,8 @@ own that sit beside the elements.
 
 ## Work on Confection itself
 
-```sh
-npm ci
-npm run install:angular-tools
-npx playwright install chromium firefox webkit
-npm run build:all
-npm test
-```
-
-The tests open the library in three browser engines: Chromium (Chrome and Edge), Firefox, and WebKit (Safari). Playwright downloads them once.
-
-The library is written to `dist/`, in the default brand.
-
-`npm run build:docs` writes the documentation site to `.docs/`: every component with its samples, its settings and its code for each framework. Open
-`.docs/index.html` in a browser. It needs no server.
-
-`npm run test:trial` packs Confection, installs the package into each application of `trial-apps/`, and uses each one in all three. npm stays offline in
-that test, so the packages of the four applications must be in the npm cache. To fill it the first time, run
-`npm_config_offline=false npm run test:trial`.
-
-GitHub runs all of this on every push to `main` and on every pull request, together with the type check and the coverage (`.github/workflows/tests.yml`).
-
-`npm run -s test:screen-reader:report` builds the library and has Orca, the screen reader of Linux, read every sample aloud in Docker containers. It takes
-minutes, so it is not part of `npm test`; run it on demand or on a schedule. It prints a short report and writes it to `.screen-reader/reports/`, and it
-ends with a failure status when a test fails.
-
-`RELEASING.md` says how a version gets to npm, and `CHANGELOG.md` what changed in each.
+`CONTRIBUTING.md` says how to build and test Confection and how to open a pull request. `RELEASING.md` says how a version gets to npm,
+and `CHANGELOG.md` what changed in each.
 
 Is the font of a brand not in the stock? This finds the closest one that is, and prints the setting for the config:
 
