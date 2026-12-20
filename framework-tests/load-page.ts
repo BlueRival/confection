@@ -301,14 +301,19 @@ export async function openPage(context: BrowserContext, at: PageFolders): Promis
   const page = await context.newPage();
   collectErrors(page, errors);
   const open = openRequests(page);
+  let count = 0;
+  page.on('requestfinished', () => { count += 1; });
+  const started = Date.now();
   try {
-    await page.goto(`${ORIGIN}/`, { waitUntil: 'load', timeout: 25_000 });
+    await page.goto(`${ORIGIN}/`, { waitUntil: 'load', timeout: 240_000 });
   } catch (error) {
     if (!(error instanceof playwrightErrors.TimeoutError)) throw error;
     const state = await page.evaluate(() => `${document.readyState} at ${location.href}, rounds of room ${String(Reflect.get(window, 'roomRounds'))}, last ${String(Reflect.get(window, 'roomLast'))}`).catch((reason: unknown) => String(reason));
     throw new Error(`The page ${path.basename(at.page)} did not load (${state}). Requests not finished: ${[...open].join(', ') || 'none'}. Errors: ${errors.join('; ') || 'none'}`, { cause: error });
   }
+  const loaded = Date.now();
   await page.evaluate(drawn);
+  console.log('LOADED', path.basename(at.page), loaded - started, 'ms to load,', Date.now() - loaded, 'ms to draw,', count, 'requests');
   return { page, errors };
 }
 

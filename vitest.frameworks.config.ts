@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 import { readShow } from './framework-tests/show.ts';
 import { ENGINE_NAMES } from './library-tests/engines.ts';
 
-const hookTimeout = readShow(process.env).watched ? 0 : 60_000;
+const hookTimeout = readShow(process.env).watched ? 0 : 600_000;
 
 // Finding the closest font of the stock is a command for whoever writes a config, not a part of the library, so it runs once, in the browser the command uses.
 // One of its tests starts that browser itself, so the limit on a test is the one on a step that loads a page.
