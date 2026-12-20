@@ -5,7 +5,7 @@ import type { Token, TokenTree } from '../../boundaries/token-tree.ts';
 const ALIAS = /^\{([^}]+)\}$/;
 
 /** True for a value that is an alias: a token path in braces, such as {color.white}. */
-export const isAlias = (v: unknown): v is string => typeof v === 'string' && ALIAS.test(v);
+export const isAlias = (v: Token['$value']): v is string => typeof v === 'string' && ALIAS.test(v);
 
 export const aliasTarget = (v: string): string => {
   const match = ALIAS.exec(v);
@@ -88,13 +88,13 @@ export function resolveColor(path: string, map: ReadonlyMap<string, Token>): { r
   return v;
 }
 
-type Group = { [name: string]: unknown };
-const isGroup = (value: unknown): value is Group => typeof value === 'object' && value !== null;
+type Group<Member> = { [name: string]: Member | Group<Member> };
+const isGroup = <Member>(value: Member | Group<Member>): value is Group<Member> => typeof value === 'object' && value !== null;
 
 /** Puts `value` in `root` at the dotted `path`, making the groups on the way. This changes `root`. */
 export function setPath<Member>(root: { [name: string]: Member }, path: string, value: Member): void {
   const parts = path.split('.');
-  let node: Group = root;
+  let node: Group<Member> = root;
   for (const p of parts.slice(0, -1)) {
     const next = (node[p] ??= {});
     // A name on the way that holds a value that is no group cannot be written into: assigning into it is a TypeError.

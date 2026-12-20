@@ -12,6 +12,7 @@ import { normalizeConfig } from './config.ts';
 import { makePalette } from './palette.ts';
 import { flatten } from './tokens.ts';
 import { registryOf } from './registry.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const registry = registryOf(STOCK_FOLDER);
 const roles = parseTokenRoles(registry.text('token-roles.json'));
@@ -26,7 +27,7 @@ const FAMILIES = [
   { name: 'slate' },
 ];
 const NEUTRAL = { name: 'slate', hueFrom: 'blue', tint: 'low' } as const;
-const make = (brand: readonly { name: string; hex: string }[], extra: Record<string, unknown> = {}, top: Record<string, unknown> = {}): Config =>
+const make = (brand: readonly { name: string; hex: string }[], extra: Record<string, JsonValue> = {}, top: Record<string, JsonValue> = {}): Config =>
   parseConfig({
     signature: { band: { style: 'gradient', stops: brand.some((b) => b.name === 'blue') ? ['brand:blue', '#112233'] : ['#112233', '#445566'] } },
     ...top,
@@ -127,8 +128,8 @@ describe('the color that tints an item on the brand background', () => {
 
 const inkSurface = (
   brand: readonly { name: string; hex: string; label?: string }[],
-  extra: Record<string, unknown>,
-  top: Record<string, unknown> = {},
+  extra: Record<string, JsonValue>,
+  top: Record<string, JsonValue> = {},
 ) => descriptionOf(build(make(brand, { roles: { brandSurface: 'ink' }, ...extra }, top)), 'light', 'color.background.brand');
 
 describe('the ink label in the description of the brand surface', () => {
@@ -181,7 +182,7 @@ describe('the warning fill', () => {
   });
 });
 
-const accent = (brand: readonly { name: string; hex: string }[], extra: Record<string, unknown> = ACCENT) =>
+const accent = (brand: readonly { name: string; hex: string }[], extra: Record<string, JsonValue> = ACCENT) =>
   valuesOf(build(make(brand, { roles: extra })), 'light', ['color.action.accent.background']);
 
 describe('the accent fill', () => {
@@ -396,7 +397,7 @@ describe('groups of the role table', () => {
   });
 });
 
-const band = (stops: readonly unknown[], extra: Record<string, unknown> = {}) =>
+const band = (stops: readonly JsonValue[], extra: Record<string, JsonValue> = {}) =>
   build(make([NAVY], {}, { signature: { band: { style: 'gradient', stops, ...extra } } }));
 
 describe('the band tokens', () => {

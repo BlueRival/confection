@@ -7,6 +7,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { COMPILED_FOLDER } from '../pipeline/compiled-folder.ts';
 import { removeWhole } from '../pipeline/remove-tree.ts';
+import type { JsonValue } from '../pipeline/schemas.ts';
 
 /** What the build reads of Confection, besides what is compiled. The same places hold them in the repository and in the installed package. */
 export const SOURCE: readonly string[] = [
@@ -51,7 +52,7 @@ function linkPackages(names: readonly string[], from: string, project: string): 
 export interface WorkRequest {
   /** The folder of Confection: the repository or the installed package. */
   readonly confection: string;
-  readonly packageJson: Readonly<Record<string, unknown>>;
+  readonly packageJson: Readonly<Record<string, JsonValue>>;
   /** The compiler of Angular in the application, or undefined when the library gets no Angular wrappers. */
   readonly angularCompiler: string | undefined;
   /** Whether a file of the source is part of the build. */

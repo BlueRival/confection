@@ -84,7 +84,7 @@ const categoricalSchema = z
     labelDesc: z.string(),
   })
   .readonly();
-const sameSteps = (group: { readonly light: readonly unknown[]; readonly dark: readonly unknown[] }): boolean =>
+const sameSteps = <Step>(group: { readonly light: readonly Step[]; readonly dark: readonly Step[] }): boolean =>
   group.light.length === group.dark.length;
 const SAME_STEPS = 'light and dark need the same number of steps';
 const sequentialSchema = z

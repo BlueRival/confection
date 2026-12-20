@@ -16,11 +16,11 @@ export const tokenSchema = z
     /** What the token is for. */
     $description: z.string(),
     /** The value, or the value that its alias points at. The parts of a typography stay aliases. */
-    $value: z.unknown(),
+    $value: z.json(),
     /** The extensions of the token by name: the system's own are under its prefix. */
-    $extensions: z.record(z.string(), z.unknown()).readonly().optional(),
+    $extensions: z.record(z.string(), z.json()).readonly().optional(),
     /** The token as its file wrote it, before aliases were followed. */
-    original: z.object({ $value: z.unknown() }).readonly(),
+    original: z.object({ $value: z.json() }).readonly(),
     /** The file the token is in. */
     filePath: z.string(),
   })
@@ -175,7 +175,7 @@ export function entries(names: TokenNames, token: Token, byPath: ReadonlyMap<str
   const name = token.path.join('.');
   const out: Entry[] = [];
   for (const [key, property] of TYPE_PROPS) {
-    const source = (original as Readonly<Record<string, unknown>>)[key];
+    const source = typeof original === 'object' && original !== null && !Array.isArray(original) ? original[key] : undefined;
     if (!isAlias(source)) {
       throw new BuilderError(`${name}: ${key} must be a token reference, and it is ${String(source)}`);
     }

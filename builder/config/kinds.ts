@@ -7,7 +7,7 @@ import { describe, nearest, show } from './values.ts';
 
 const wrongKind =
   (expected: string) =>
-  (issue: { readonly input?: unknown }): string =>
+  <Input>(issue: { readonly input?: Input | undefined }): string =>
     `expected ${expected}, got ${describe(issue.input)}`;
 
 /** Text. A number or true or false that a person meant as text must be quoted, and the message says so. */
@@ -37,7 +37,7 @@ export function pattern(regex: RegExp, hint: string) {
 }
 
 const HEX = /^#[0-9A-Fa-f]{6}$/;
-const hexMessage = (issue: { readonly input?: unknown }): string => {
+const hexMessage = <Input>(issue: { readonly input?: Input | undefined }): string => {
   const value = issue.input;
   // An unquoted # starts a comment in YAML, so a color written without quotes arrives as an empty value.
   const hint = value === null ? ' An unquoted # starts a comment, so write the value in quotes.' : '';
@@ -59,9 +59,9 @@ export function reference() {
 
 /** One of the values, written as the value or as its text (a person may write `corners: 8` or `corners: "8"`). The value is kept as it was written. */
 export function choice<const Values extends readonly [string | number, ...(string | number)[]]>(values: Values) {
-  const accepts = (input: unknown): boolean =>
+  const accepts = <Input>(input: Input): boolean =>
     (typeof input === 'string' || typeof input === 'number') && values.some((allowed) => String(allowed) === String(input));
-  const message = (issue: { readonly input?: unknown }): string => {
+  const message = <Input>(issue: { readonly input?: Input | undefined }): string => {
     const close = typeof issue.input === 'string' ? nearest(issue.input, values.map(String)) : null;
     return `must be one of ${values.join(', ')}; got ${show(issue.input)}${close ? `. Did you mean "${close}"?` : ''}`;
   };

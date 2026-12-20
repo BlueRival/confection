@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { readTokens } from './read-tokens.ts';
 import type { TokenFile } from './read-tokens.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
-const size = (value: unknown) => ({ $type: 'dimension', $description: 'A size.', $value: value });
+const size = (value: JsonValue) => ({ $type: 'dimension', $description: 'A size.', $value: value });
 const px = (value: number) => ({ value, unit: 'px' });
-const file = (name: string, tree: unknown): TokenFile => ({ path: `/work/${name}.tokens.json`, text: JSON.stringify(tree) });
+const file = (name: string, tree: JsonValue): TokenFile => ({ path: `/work/${name}.tokens.json`, text: JSON.stringify(tree) });
 const valuesOf = (...files: readonly TokenFile[]) => readTokens(files).map((token) => [token.path.join('.'), token.$value]);
 
 describe('readTokens', () => {

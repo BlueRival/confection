@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { jsonValue } from '../pipeline/schemas.ts';
 import { isLibrary, libraryPackage, packageName } from './library-package.ts';
 
 // The real package.json: what a library takes from it has to be there.
-const confection: unknown = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '..', '..', 'package.json'), 'utf8'));
+const confection = jsonValue(fs.readFileSync(path.resolve(import.meta.dirname, '..', '..', 'package.json'), 'utf8'), 'package.json');
 const library = (change: Partial<Parameters<typeof libraryPackage>[0]> = {}) =>
   libraryPackage({ name: 'acme-ui', confection, previous: undefined, angular: true, ...change });
 

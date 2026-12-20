@@ -5,10 +5,11 @@ import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { deriveExplicit, fillFamilies } from './derive.ts';
 import { contrast } from './color.ts';
 import { registryOf } from './registry.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const registry = registryOf(STOCK_FOLDER);
 type Key = { hex: string; name?: string };
-type Extra = Record<string, unknown>;
+type Extra = Record<string, JsonValue>;
 
 // The color section that a person writes in the derived form, checked by the config definition.
 const section = (keys: readonly Key[], extra: Extra = {}): Config['color'] =>

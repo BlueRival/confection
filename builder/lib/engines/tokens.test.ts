@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { loadMode, resolveColor } from './tokens.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
-const color = (value: unknown) => ({ $type: 'color', $description: 'A color.', $value: value });
+const color = (value: JsonValue) => ({ $type: 'color', $description: 'A color.', $value: value });
 const hex = (value: string) => ({ colorSpace: 'srgb', components: [0, 0, 0], hex: value });
-const themeOf = (tree: unknown) => loadMode(new Map([['a.tokens.json', JSON.stringify({ color: tree })]]), 'light');
+const themeOf = (tree: JsonValue) => loadMode(new Map([['a.tokens.json', JSON.stringify({ color: tree })]]), 'light');
 
 describe('the color of a token', () => {
   it('is the color at the end of its aliases', () => {

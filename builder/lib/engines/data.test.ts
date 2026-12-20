@@ -11,6 +11,7 @@ import { buildData } from './data.ts';
 import { toJson } from './json.ts';
 import { makePalette } from './palette.ts';
 import { registryOf } from './registry.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const registry = registryOf(STOCK_FOLDER);
 const tokenRoles = parseTokenRoles(registry.text('token-roles.json'));
@@ -31,10 +32,10 @@ interface Options {
   readonly anchor?: string;
   readonly brand?: readonly { name: string; hex: string }[];
   readonly ink?: string;
-  readonly band?: Record<string, unknown>;
+  readonly band?: Record<string, JsonValue>;
   readonly shadowColor?: 'ink' | 'neutral';
   readonly official?: readonly { name: string; hex: string }[];
-  readonly roles?: Record<string, unknown>;
+  readonly roles?: Record<string, JsonValue>;
 }
 
 /** The inputs of buildData for a config, made the way the engines make them. */
@@ -83,8 +84,8 @@ type Inputs = ReturnType<typeof inputsOf>;
 const build = (inputs: Inputs, cfg: NormalizedConfig = inputs.cfg) => buildData(cfg, inputs.parts);
 
 /** The members of a data object by these names. */
-const members = (data: unknown, names: readonly string[]): unknown => {
-  const found: Record<string, unknown> = {};
+const members = (data: JsonValue, names: readonly string[]): JsonValue => {
+  const found: Record<string, JsonValue> = {};
   if (typeof data === 'object' && data !== null) {
     for (const [key, value] of Object.entries(data)) {
       if (names.includes(key)) {
@@ -95,7 +96,7 @@ const members = (data: unknown, names: readonly string[]): unknown => {
   return found;
 };
 /** The value at a dotted path of a data tree, or undefined. */
-const at = (data: unknown, path: string): unknown => {
+const at = (data: JsonValue | undefined, path: string): JsonValue | undefined => {
   let node = data;
   for (const name of path.split('.')) {
     if (typeof node !== 'object' || node === null) {

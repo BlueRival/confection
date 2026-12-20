@@ -1,13 +1,13 @@
 // Small functions on plain values that the config modules share.
 
 /** True for a map of keys: not null and not a list. */
-export const isMap = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
+export const isMap = <Value>(value: Value): boolean => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 /** The key path of a child as text: `identity.name`, `family.products.0.id`. */
 export const joinPath = (parent: string, key: string | number): string => (parent === '' ? String(key) : `${parent}.${key}`);
 
 /** What a value is, in the words a message uses. */
-export function describe(value: unknown): string {
+export function describe<Value>(value: Value): string {
   if (value === null) {
     return 'an empty value';
   }
@@ -33,7 +33,7 @@ export function describe(value: unknown): string {
 }
 
 /** A value as a message shows it: text in quotes, a number or true or false as it is, anything else by its kind. */
-export function show(value: unknown): string {
+export function show<Value>(value: Value): string {
   if (typeof value === 'string') {
     return JSON.stringify(value);
   }

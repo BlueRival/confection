@@ -3,6 +3,7 @@ import { sourceItemsSchema } from '../../boundaries/library-description.ts';
 import { stencilDocsSchema } from '../../boundaries/stencil-docs.ts';
 import type { StencilDocs } from '../../boundaries/stencil-docs.ts';
 import { describeLibrary } from './describe-library.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const NONE = { blocks: [], elements: [], variants: [] };
 const samples = ['One', 'Two', 'Three'].map((name) => ({ name, html: '<hr>' }));
@@ -51,7 +52,7 @@ const component = {
   dependencies: ['zz-icon'],
 };
 const panel = { ...component, filePath: 'src/components/navigation/tabs/tabs-panel.tsx', tag: 'zz-tabs-panel', docs: 'One panel.', props: [] };
-const docsOf = (...components: unknown[]) =>
+const docsOf = (...components: JsonValue[]) =>
   stencilDocsSchema.parse({ components, typeLibrary: { [SIZE]: { declaration: "export type Size = 'sm' | 'md' | 'lg';", path: '/a/b' } } });
 const describeWith = (docs: StencilDocs) => describeLibrary(items, docs, new Map());
 const describeTabs = (changes: object) => describeWith(docsOf({ ...component, ...changes })).items[0];

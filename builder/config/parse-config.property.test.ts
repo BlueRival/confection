@@ -6,19 +6,20 @@ import path from 'node:path';
 import { z } from 'zod';
 import { BuilderError } from '../pipeline/builder-error.ts';
 import { parseConfig } from './parse-config.ts';
+import type { Config } from './schema.ts';
 
 // A fixed seed: a failing run fails the same way every time, and fast-check prints the value that failed.
 const RUNS = { seed: 20261220, numRuns: 200 } as const;
 const FIXTURE = z
-  .record(z.string(), z.unknown())
+  .record(z.string(), z.json())
   .parse(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'fixtures', 'public.json'), 'utf8')));
 
 /** What parseConfig did with the value: the config, or the error it threw. */
-function outcomeOf(raw: unknown): { readonly config?: unknown; readonly error?: unknown } {
+function outcomeOf<Raw>(raw: Raw): { readonly config?: Config; readonly error?: Error } {
   try {
     return { config: parseConfig(raw) };
   } catch (error) {
-    return { error };
+    return { error: error instanceof Error ? error : new Error(String(error)) };
   }
 }
 

@@ -38,7 +38,7 @@ type Family = {
   brandName?: string;
 };
 type Anchor = { readonly label: string; readonly seed: Seed };
-type Namer = (...candidates: unknown[]) => string;
+type Namer = (...candidates: (string | undefined)[]) => string;
 type Tint = 'none' | 'low' | 'medium';
 type NeutralHue = 'primary' | 'warm' | 'cool' | 'none';
 type Fit = 'keep' | 'snap' | 'strict';
@@ -100,7 +100,7 @@ function oklabDistance(hexA: string, hexB: string): number {
   return Math.hypot(a.l - b.l, a.a - b.a, a.b - b.b);
 }
 
-function normalizeHexInput(value: unknown, path: string): string {
+function normalizeHexInput(value: string | undefined, path: string): string {
   if (typeof value !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(value)) {
     fail(path, `expected a 6-digit hex color, got ${JSON.stringify(value)}`);
   }
@@ -216,14 +216,14 @@ function seedsFromLogoFile(spec: NonNullable<ColorSection['seeds']>, context: Co
 }
 
 // A family or brand color name: lower case letters and digits, not reserved, not used yet.
-const clean = (name: unknown): string =>
+const clean = (name: string | undefined): string =>
   String(name ?? '')
     .toLowerCase()
     .replace(/[^a-z0-9]/g, '');
 
 function makeNamer(): Namer {
   const used = new Set([...RESERVED, 'spectrum', 'official']);
-  return (...candidates: unknown[]): string => {
+  return (...candidates: (string | undefined)[]): string => {
     const valid = candidates.map(clean).filter((c) => /^[a-z][a-z0-9]*$/.test(c));
     const free = valid.find((c) => !used.has(c));
     if (free) {

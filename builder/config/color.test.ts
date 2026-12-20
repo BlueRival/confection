@@ -3,14 +3,15 @@ import { describe, expect, it } from 'vitest';
 import { color, FAMILY_ROLES, SEED_ROLES } from './color.ts';
 import { problemsOf } from './problems.ts';
 import type { Problem } from './problems.ts';
+import type { JsonValue } from '../pipeline/schemas.ts';
 
 const NAMES = ['blue', 'red', 'purple', 'green', 'yellow', 'pink', 'cyan', 'slate'] as const;
 const families = (names: readonly string[] = NAMES) => names.map((name) => ({ name }));
 const BRAND = [{ name: 'blue', hex: '#2557d6' }];
-const explicit = (extra: Record<string, unknown> = {}) => ({ brand: BRAND, families: families(), ...extra });
-const derived = (extra: Record<string, unknown> = {}) => ({ seeds: { from: 'keys', keys: [{ hex: '#2557d6' }, { hex: '#d6a325' }] }, ...extra });
+const explicit = (extra: Record<string, JsonValue> = {}) => ({ brand: BRAND, families: families(), ...extra });
+const derived = (extra: Record<string, JsonValue> = {}) => ({ seeds: { from: 'keys', keys: [{ hex: '#2557d6' }, { hex: '#d6a325' }] }, ...extra });
 
-const problems = (value: unknown): Problem[] => {
+const problems = (value: JsonValue): Problem[] => {
   const result = color.safeParse(value, { reportInput: true });
   return result.success ? [] : problemsOf(result.error.issues);
 };

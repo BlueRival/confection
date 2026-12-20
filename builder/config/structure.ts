@@ -6,7 +6,7 @@ import { describe, isMap } from './values.ts';
 
 const wrongKind =
   (expected: string) =>
-  (issue: { readonly input?: unknown }): string =>
+  <Input>(issue: { readonly input?: Input | undefined }): string =>
     `expected ${expected}, got ${describe(issue.input)}`;
 
 // The issue of a key that the map does not have. Its message is made when the path is known (problems.ts), because the hint names the path of the
@@ -35,7 +35,7 @@ export function section<Shape extends z.ZodRawShape>(
  * The parameter of a rule between keys (`superRefine`): the rule runs when no key of the map or the list has a problem, so a value that is wrong is not
  * also reported by a rule that needs it right.
  */
-export const whenValid = { when: ({ issues }: { readonly issues: readonly unknown[] }) => issues.length === 0 };
+export const whenValid = { when: <Issue>({ issues }: { readonly issues: readonly Issue[] }) => issues.length === 0 };
 
 const sizeSchema = z.object({ min: z.number().int().optional(), max: z.number().int().optional() });
 type Size = z.infer<typeof sizeSchema>;
@@ -46,7 +46,7 @@ const items = (n: number | undefined): string => `${n} ${n === 1 ? 'item' : 'ite
 export function list<Item extends z.ZodType>(item: Item, { min, max }: Size = {}) {
   const bound =
     (kind: 'needs' | 'allows') =>
-    (issue: { readonly input?: unknown }): string => {
+    <Input>(issue: { readonly input?: Input | undefined }): string => {
       const count = Array.isArray(issue.input) ? issue.input.length : 0;
       const exactly = min !== undefined && min === max;
       return kind === 'needs'
@@ -70,7 +70,7 @@ const schemaOfAny = z.custom<z.ZodType>((value) => value instanceof z.ZodType);
 const byKindSchema = z.object({ text: schemaOfAny.optional(), map: schemaOfAny.optional(), list: schemaOfAny.optional() });
 type ByKind = z.infer<typeof byKindSchema>;
 
-const kindOf = (value: unknown, emptyIsText: boolean): Kind | undefined => {
+const kindOf = <Value>(value: Value, emptyIsText: boolean): Kind | undefined => {
   if (typeof value === 'string' || (emptyIsText && value === null)) {
     return 'text';
   }

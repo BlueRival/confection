@@ -1,6 +1,7 @@
 // Writes the font token file and the font data, and finds font weights a family does not have.
 import { z } from 'zod';
 import { toJson } from './json.ts';
+import type { Writable } from './json.ts';
 import { slugOf } from '../font-faces.ts';
 import { flatten, tokenEntries } from './tokens.ts';
 import { tokenOf } from '../../pipeline/token-roles.ts';
@@ -16,7 +17,7 @@ type Role = (typeof ROLES)[number];
 type Font = NormalizedConfig['type'][Role];
 
 /** The stored font file, as far as the engines read it: its font group, with the family stacks and the size steps. */
-type FontFile = { font: { family: unknown; size: Record<string, unknown> } };
+type FontFile = { font: { family: Writable; size: Record<string, Writable> } };
 const fontFileSchema = z.custom<FontFile>(
   (value) =>
     typeof value === 'object' && value !== null && 'font' in value && typeof value.font === 'object' && value.font !== null && 'size' in value.font,
@@ -48,7 +49,7 @@ function stackDescription(role: Role, font: Font, registry: NormalizedConfig['ty
 export function fontFile(cfg: NormalizedConfig, registry: Registry): string {
   // The file that is made here is a copy of the stored one with its parts replaced.
   const file = parsed(fontFileSchema, registry.copy('tokens/primitive/font.tokens.json'), 'tokens/primitive/font.tokens.json');
-  const family: Record<string, unknown> = {};
+  const family: Record<string, Writable> = {};
   for (const role of ROLES) {
     const font = cfg.type[role];
     family[role] = { $type: 'fontFamily', $value: stackOf(font), $description: stackDescription(role, font, cfg.type.registry) };
@@ -60,7 +61,7 @@ export function fontFile(cfg: NormalizedConfig, registry: Registry): string {
   if (cfg.compat.fontSizeOrder === 'ascending') {
     const sizes = file.font.size;
     Object.assign(file.font, {
-      size: new Map<string, unknown>([
+      size: new Map<string, Writable>([
         ['050', sizes['050']],
         ['075', sizes['075']],
         ...Object.entries(sizes).filter(([k]) => k !== '050' && k !== '075'),
@@ -71,7 +72,7 @@ export function fontFile(cfg: NormalizedConfig, registry: Registry): string {
 }
 
 // A container of the tree gets an empty copy of its own kind; a leaf is its own copy.
-function emptyCopy(node: unknown): unknown {
+function emptyCopy(node: Writable): Writable {
   if (node instanceof Map) {
     return new Map();
   }
@@ -82,17 +83,17 @@ function emptyCopy(node: unknown): unknown {
 }
 
 // The children of a node as [key, child] pairs, in order. An item of a list has no key.
-function entriesOf(node: unknown): [unknown, unknown][] {
+function entriesOf(node: Writable): [string | null, Writable][] {
   if (node instanceof Map) {
     return [...node];
   }
   if (Array.isArray(node)) {
-    return node.map((child): [unknown, unknown] => [null, child]);
+    return node.map((child): [null, Writable] => [null, child]);
   }
   return node !== null && typeof node === 'object' ? Object.entries(node) : [];
 }
 
-function adopt(to: unknown, key: unknown, child: unknown): void {
+function adopt(to: Writable, key: string | null, child: Writable): void {
   if (to instanceof Map) {
     to.set(key, child);
   } else if (Array.isArray(to)) {
@@ -104,11 +105,11 @@ function adopt(to: unknown, key: unknown, child: unknown): void {
 
 // The extension key that holds a token's CSS unit carries the brand prefix: a key of an object that is the template's prefix is the system's. The tree is copied with
 // a loop over an explicit stack, not by recursion: each pair is a node of the source and the empty copy that gets its children. A key of a Map is kept as it is.
-export function renamePrefix<Tree>(root: Tree, prefix: string, templatePrefix: string): Tree;
-export function renamePrefix(root: unknown, prefix: string, templatePrefix: string): unknown {
-  const rename = (key: unknown): unknown => (key === templatePrefix ? prefix : key);
+export function renamePrefix<Tree extends Writable>(root: Tree, prefix: string, templatePrefix: string): Tree;
+export function renamePrefix(root: Writable, prefix: string, templatePrefix: string): Writable {
+  const rename = (key: string | null): string | null => (key === templatePrefix ? prefix : key);
   const copy = emptyCopy(root);
-  const stack: [unknown, unknown][] = [[root, copy]];
+  const stack: [Writable, Writable][] = [[root, copy]];
   for (let pair = stack.pop(); pair !== undefined; pair = stack.pop()) {
     const [from, to] = pair;
     for (const [key, child] of entriesOf(from)) {

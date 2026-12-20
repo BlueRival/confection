@@ -3,6 +3,7 @@
 import { sampleSchema } from '../../../spec-support/sample.ts';
 import type { Sample } from '../../../spec-support/sample.ts';
 import type { Classes } from '../../boundaries/library-description.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 /** The titles that are not the words of the id with a capital first letter. */
 const TITLES: Readonly<Record<string, string>> = {
@@ -59,7 +60,7 @@ export function renameSample(sample: Sample, rename: (text: string) => string): 
   const setting = (name: string): string => rename(`this.${name}`).slice('this.'.length);
   const inNames = <Value>(settings: Readonly<Record<string, Value>>): Record<string, Value> =>
     Object.fromEntries(Object.entries(settings).map(([name, value]) => [setting(name), value]));
-  const texts = sampleSchema.parse(JSON.parse(JSON.stringify(sample), (_, value: unknown) => (typeof value === 'string' ? rename(value) : value)));
+  const texts = sampleSchema.parse(JSON.parse(JSON.stringify(sample), (_, value: JsonValue) => (typeof value === 'string' ? rename(value) : value)));
   return {
     ...texts,
     ...(texts.settings && { settings: inNames(texts.settings) }),

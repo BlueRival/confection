@@ -7,6 +7,7 @@ import { BuilderError } from '../../pipeline/builder-error.ts';
 import type { Mode } from '../../services/token-values.ts';
 import { choosePalette, paletteCss } from './palette-rules.ts';
 import type { HexOf, Palette, Resolved } from './palette-rules.ts';
+import type { JsonValue } from '../../pipeline/schemas.ts';
 
 /** The roles whose families are the hues of the palette, in the order of its names. */
 const PALETTE_ROLES = ['error', 'primary', 'visited', 'success', 'warning', 'accent', 'info', 'neutral'] as const;
@@ -28,7 +29,7 @@ type EngineData = z.infer<typeof engineDataSchema>;
 
 // The value at a token path in a tree of colors, or nothing when the tree does not hold the path.
 function valueOrNothing(tree: z.infer<typeof colorTree>, tokenPath: string): string | undefined {
-  let node: unknown = tree;
+  let node: JsonValue | undefined = tree;
   for (const key of tokenPath.split('.')) {
     if (typeof node !== 'object' || node === null || Array.isArray(node)) {
       return undefined;
@@ -89,7 +90,7 @@ function colorsOf({ rules }: Palette): PaletteColor[] {
 }
 
 /** The palette of a config. `data` is the data that generateTokens gives back, and `choicesText` is the text of stock/palette.json. */
-export function buildPalette(data: unknown, { prefix, choicesText }: { readonly prefix: string; readonly choicesText: string }): PaletteOutput {
+export function buildPalette(data: JsonValue, { prefix, choicesText }: { readonly prefix: string; readonly choicesText: string }): PaletteOutput {
   const engine = engineDataSchema.parse(data);
   const choices = parsePaletteChoices(choicesText);
   const hues = PALETTE_ROLES.map((role) => engine.fam[role].name);
