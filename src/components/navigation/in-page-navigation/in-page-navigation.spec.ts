@@ -4,6 +4,7 @@ import './in-page-navigation.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './in-page-navigation.samples.ts';
 
 const ITEMS = [
@@ -34,11 +35,11 @@ class MockObserver {
   }
   see(inView: readonly string[], out: readonly string[] = []): void {
     const entry = (id: string, isIntersecting: boolean): IntersectionObserverEntry =>
-      ({ target: this.watched.find((one) => one.id === id)!, isIntersecting }) as IntersectionObserverEntry;
+      ({ target: present(this.watched.find((one) => one.id === id)), isIntersecting }) as IntersectionObserverEntry;
     this.callback([...inView.map((id) => entry(id, true)), ...out.map((id) => entry(id, false))], this as unknown as IntersectionObserver);
   }
 }
-const latest = (): MockObserver => MockObserver.made.at(-1)!;
+const latest = (): MockObserver => present(MockObserver.made.at(-1));
 
 // The page with a heading for each item, and the navigation on top of it.
 async function page(settings: Record<string, unknown> = {}): Promise<{ host: NavHost; headings: HTMLElement[] }> {
@@ -86,13 +87,13 @@ describe('in-page-navigation', () => {
 
   it('goes to the section of a clicked link, puts the focus on it, sets the address, and tells the page once', async () => {
     const { host, headings } = await page();
-    const scrolled = vi.spyOn(headings[2]!, 'scrollIntoView').mockImplementation(() => {});
+    const scrolled = vi.spyOn(present(headings[2]), 'scrollIntoView').mockImplementation(() => {});
     const changes = heard(host, 'cf-section-change');
-    const link = allInside(host, 'a')[2]!;
+    const link = present(allInside(host, 'a')[2]);
     const first = await click(link);
     expect(first.defaultPrevented).toBe(true);
     expect(scrolled).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
-    expect([document.activeElement, headings[2]!.getAttribute('tabindex'), location.hash]).toEqual([headings[2], '-1', '#three']);
+    expect([document.activeElement, present(headings[2]).getAttribute('tabindex'), location.hash]).toEqual([headings[2], '-1', '#three']);
     expect([host.current, link.getAttribute('aria-current')]).toEqual(['three', 'location']);
     await click(link);
     expect(changes).toEqual([{ id: 'three' }]);
@@ -100,9 +101,9 @@ describe('in-page-navigation', () => {
 
   it('goes to the section at once for a reader who wants less motion', async () => {
     const { host, headings } = await page();
-    const scrolled = vi.spyOn(headings[0]!, 'scrollIntoView').mockImplementation(() => {});
+    const scrolled = vi.spyOn(present(headings[0]), 'scrollIntoView').mockImplementation(() => {});
     vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
-    await click(allInside(host, 'a')[0]!);
+    await click(present(allInside(host, 'a')[0]));
     expect(scrolled).toHaveBeenCalledWith({ behavior: 'auto', block: 'start' });
   });
 

@@ -4,6 +4,7 @@ import './create-resource-flow.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, send } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './create-resource-flow.samples.ts';
 
 interface FlowHost extends HTMLElement {
@@ -90,11 +91,11 @@ describe('create resource flow behavior', () => {
     await click(host);
     const submit = await send(part('form'), new Event('submit', { bubbles: true, cancelable: true }));
     expect([submit.defaultPrevented, submits.length]).toEqual([true, 1]);
-    const field = host.querySelector<HTMLInputElement>('input')!;
+    const field = present(host.querySelector<HTMLInputElement>('input'));
     await enterIn(part('form'), field);
     expect(submits).toHaveLength(2);
     await enterIn(part('form'), field, { isComposing: true });
-    await enterIn(part('form'), host.querySelector('textarea')!);
+    await enterIn(part('form'), present(host.querySelector('textarea')));
     await enterIn(part('form'), field, { key: 'a' });
     expect(submits).toHaveLength(2);
     Reflect.set(host, 'busy', true);
@@ -111,7 +112,7 @@ describe('create resource flow behavior', () => {
     await host.open();
     await click(host);
     await click(part('submit-button'));
-    await enterIn(part('dialog'), host.querySelector('input')!);
+    await enterIn(part('dialog'), present(host.querySelector('input')));
     expect(submits).toHaveLength(2);
     expect(part('submit-button').textContent).toBe('Create alert');
     Reflect.set(host, 'busy', true);

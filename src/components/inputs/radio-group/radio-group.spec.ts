@@ -6,6 +6,7 @@ import { samples } from './radio-group.samples.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, heard, send } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 
 describe('radio-group', () => {
   it('renders cf-radio-group with its defaults', async () => {
@@ -29,10 +30,10 @@ describe('how a radio group works in a form', () => {
     const changes = heard(host, 'change');
     expect([Reflect.get(host, 'value'), internalsOf(host).value]).toEqual(['', null]);
     const [first, , third] = radios(host);
-    third!.checked = true;
-    await send(third!, new Event('input', { bubbles: true, composed: true }));
-    await send(third!, new Event('change', { bubbles: true }));
-    expect([Reflect.get(host, 'value'), internalsOf(host).value, changes.length, first!.checked]).toEqual(['c', 'c', 1, false]);
+    present(third).checked = true;
+    await send(present(third), new Event('input', { bubbles: true, composed: true }));
+    await send(present(third), new Event('change', { bubbles: true }));
+    expect([Reflect.get(host, 'value'), internalsOf(host).value, changes.length, present(first).checked]).toEqual(['c', 'c', 1, false]);
   });
 
   it('turns off a disabled option, or every option when the group is disabled', async () => {

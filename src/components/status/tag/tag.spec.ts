@@ -4,6 +4,7 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard } from '../../../../spec-support/user.ts';
 import './tag.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './tag.samples.ts';
 
 describe('tag', () => {
@@ -27,9 +28,9 @@ describe('tag', () => {
     const [removed, clicked] = [heard(host, 'cf-remove'), heard(host, 'click')];
     const [control, remove] = allInside(host, 'button');
     expect(remove?.getAttribute('aria-label')).toBe('Remove Records team');
-    await click(remove!);
+    await click(present(remove));
     expect([removed, clicked.length]).toEqual([[{ label: 'Records team' }], 0]);
-    await click(control!);
+    await click(present(control));
     expect([removed.length, clicked.length]).toEqual([1, 1]);
   });
 });

@@ -4,6 +4,7 @@ import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { allInside, click, heard, inside, press } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import './speed-dial.tsx';
 import { samples } from './speed-dial.samples.ts';
 
@@ -49,7 +50,7 @@ describe('speed-dial', () => {
     const host = await dial();
     const chosen = heard(host, 'cf-select');
     await click(trigger(host));
-    await click(allInside(host, '[part="item"]')[0]!);
+    await click(present(allInside(host, '[part="item"]')[0]));
     expect([chosen, trigger(host).getAttribute('aria-expanded'), host.shadowRoot?.activeElement === trigger(host)]).toEqual([
       [{ value: 'folder' }],
       'false',
@@ -70,7 +71,7 @@ describe('speed-dial', () => {
     });
     Object.assign(host, { label: 'Add', items: ITEMS, open: true });
     document.body.append(host);
-    watch.observe(host.shadowRoot!, { childList: true, subtree: true });
+    watch.observe(present(host.shadowRoot), { childList: true, subtree: true });
     return expect(promise).resolves.toBe(true);
   });
 

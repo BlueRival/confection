@@ -4,6 +4,7 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import './card-collection.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './card-collection.samples.ts';
 
 describe('card-collection', () => {
@@ -80,11 +81,11 @@ describe('card-collection behavior', () => {
       ],
     });
     const [full, bare] = allInside(host, '[part="card"]');
-    expect(inside(full!, '[part="link"]').getAttribute('href')).toBe('/full');
-    expect(textsOf(full!, '.cf-card__eyebrow, .cf-card__body, .cf-card__footer')).toEqual(['Guide', 'About it', 'Live3 min']);
-    expect(inside(full!, '.cf-status-pill').classList.contains('cf-status-pill--success')).toBe(true);
-    expect(inside(bare!, '[part="link"]').getAttribute('href')).toBe('#');
-    expect(allInside(bare!, '.cf-card__footer, .cf-card__body, .cf-card__eyebrow')).toEqual([]);
+    expect(inside(present(full), '[part="link"]').getAttribute('href')).toBe('/full');
+    expect(textsOf(present(full), '.cf-card__eyebrow, .cf-card__body, .cf-card__footer')).toEqual(['Guide', 'About it', 'Live3 min']);
+    expect(inside(present(full), '.cf-status-pill').classList.contains('cf-status-pill--success')).toBe(true);
+    expect(inside(present(bare), '[part="link"]').getAttribute('href')).toBe('#');
+    expect(allInside(present(bare), '.cf-card__footer, .cf-card__body, .cf-card__eyebrow')).toEqual([]);
   });
 
   it('names the list and shows the empty message instead of a list when there are no cards', async () => {

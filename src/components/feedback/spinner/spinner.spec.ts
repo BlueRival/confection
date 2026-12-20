@@ -3,6 +3,7 @@ import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { defineLanguage } from '../../../shared/language/define-language.ts';
 import './spinner.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './spinner.samples.ts';
 
 describe('spinner', () => {
@@ -22,7 +23,7 @@ describe('spinner', () => {
     // The change of lang is seen in a microtask, which asks for the render; the render queue then runs in order.
     await Promise.resolve();
     await rendered();
-    expect(label(spanish.children[0]!)).toBe('Loading');
+    expect(label(present(spanish.children[0]))).toBe('Loading');
   });
 });
 

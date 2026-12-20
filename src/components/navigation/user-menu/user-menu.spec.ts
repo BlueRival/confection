@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './user-menu.samples.ts';
 
 describe('user-menu', () => {
@@ -53,7 +54,7 @@ describe('what a user menu does differently from a dropdown menu', () => {
     expect([trigger.getAttribute('aria-expanded'), host.getAttribute('align'), host.getAttribute('variant')]).toEqual(['false', 'end', 'tertiary']);
     await press(trigger, 'ArrowUp');
     expect(host.shadowRoot?.activeElement?.textContent).toBe('Sign out');
-    await click(allInside(host, '[role="menuitem"]')[1]!);
+    await click(present(allInside(host, '[role="menuitem"]')[1]));
     expect([chosen, host.hasAttribute('open')]).toEqual([[{ value: 'sign-out' }], false]);
   });
 });

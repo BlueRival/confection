@@ -5,6 +5,7 @@ import './multi-step-form.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, send } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './multi-step-form.samples.ts';
 
 interface FormHost extends HTMLElement {
@@ -106,7 +107,7 @@ describe('multi-step form behavior', () => {
   it('submits with Enter in a text field only, and not in a checkbox or while a letter is typed', async () => {
     const { host } = await steps();
     const continues = heard(host, 'cf-continue');
-    const [text, box] = [host.querySelector<HTMLInputElement>('[name="a"]')!, host.querySelector<HTMLInputElement>('[name="b"]')!];
+    const [text, box] = [present(host.querySelector<HTMLInputElement>('[name="a"]')), present(host.querySelector<HTMLInputElement>('[name="b"]'))];
     await keyIn(host, box, 'Enter');
     await keyIn(host, text, 'a');
     expect(continues).toEqual([]);

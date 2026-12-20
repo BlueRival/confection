@@ -6,6 +6,7 @@ import './tooltip.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { inside, point, press, sendThroughSlot } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './tooltip.samples.ts';
 
 interface TooltipHost extends HTMLElement {
@@ -18,7 +19,7 @@ interface TooltipHost extends HTMLElement {
 // A tooltip around a button, and its container, which hears the pointer.
 async function around(settings: Record<string, unknown> = {}): Promise<{ host: TooltipHost; container: HTMLElement; button: HTMLElement }> {
   const host = await mountElement<TooltipHost>('cf-tooltip', { text: 'Exports the findings', delay: 300, ...settings }, '<button>Export</button>');
-  return { host, container: inside(host, '.cf-tooltip'), button: host.querySelector('button')! };
+  return { host, container: inside(host, '.cf-tooltip'), button: present(host.querySelector('button')) };
 }
 
 // Moves the fake clock on, with a little more so that the renders that follow are drawn, then puts the real clock back.

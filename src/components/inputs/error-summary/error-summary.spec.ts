@@ -3,6 +3,7 @@ import { mount } from '../../../../spec-support/mount.ts';
 import './error-summary.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { allInside, click, heard, inside, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './error-summary.samples.ts';
 
 interface SummaryHost extends HTMLElement {
@@ -76,7 +77,7 @@ describe('error-summary', () => {
 
   it('scrolls to the label of the field, and at once for a reader who wants less motion', async () => {
     const host = await summary();
-    const field = document.getElementById('name')!;
+    const field = present(document.getElementById('name'));
     const label = document.createElement('label');
     label.htmlFor = 'name';
     document.body.append(label);

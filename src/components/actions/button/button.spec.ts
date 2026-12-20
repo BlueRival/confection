@@ -6,6 +6,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './button.samples.ts';
 
 describe('button', () => {
@@ -29,7 +30,7 @@ describe('button', () => {
     await click(inside(submit, 'button'));
     expect(submits).toHaveLength(1);
     expect(internalsOf(submit).value).toBe('go');
-    const field = form.querySelector('input')!;
+    const field = present(form.querySelector('input'));
     field.value = 'changed';
     await click(inside(reset, 'button'));
     expect(field.value).toBe('start');
@@ -39,7 +40,7 @@ describe('button', () => {
     for (const settings of [{ disabled: true }, { loading: true }]) {
       const form = await mount('<form><cf-button type="submit">Send</cf-button></form>', (holder) => {
         for (const [name, value] of Object.entries(settings)) {
-          Reflect.set(holder.querySelector('cf-button')!, name, value);
+          Reflect.set(present(holder.querySelector('cf-button')), name, value);
         }
       });
       const submits: number[] = [];
@@ -47,7 +48,7 @@ describe('button', () => {
         event.preventDefault();
         submits.push(1);
       });
-      const host = form.querySelector('cf-button')!;
+      const host = present(form.querySelector('cf-button'));
       const heardClicks = heard(host, 'click');
       await click(inside(host, 'button'));
       expect([submits.length, heardClicks.length]).toEqual([0, 0]);

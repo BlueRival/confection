@@ -7,6 +7,7 @@ import './settings-row.tsx';
 import './settings-screen.tsx';
 import './settings-section.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './settings-screen.samples.ts';
 
 describe('settings-screen', () => {
@@ -52,7 +53,7 @@ describe('settings-screen behavior', () => {
     const host = await screen();
     const changes = heard(host, 'cf-group-change');
     const focused = vi.fn();
-    const target = host.querySelectorAll('cf-settings-section')[1]!;
+    const target = present(host.querySelectorAll('cf-settings-section')[1]);
     Reflect.set(target, 'focusHeading', focused);
     await Reflect.get(host, 'goTo').call(host, 'danger');
     await rendered();

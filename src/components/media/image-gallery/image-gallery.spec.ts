@@ -3,6 +3,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import '../../overlays/modal-dialog/modal-dialog.tsx';
 import './image-gallery.tsx';
 import { samples } from './image-gallery.samples.ts';
@@ -49,7 +50,7 @@ describe('image-gallery', () => {
     const { host, dialog, large } = await gallery();
     const changes = heard(host, 'cf-picture-change');
     expect(dialog.open).toBe(false);
-    await click(allInside(host, '[part="button"]')[2]!);
+    await click(present(allInside(host, '[part="button"]')[2]));
     expect([dialog.open, dialog.heading, large(), changes]).toEqual([true, 'Picture 3 of 3', '/c.jpg', [{ current: 3 }]]);
   });
 

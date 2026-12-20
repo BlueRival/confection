@@ -8,6 +8,7 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, click, heard, inside, press } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './segmented-control.samples.ts';
 
 interface SegmentedHost extends HTMLElement {
@@ -35,31 +36,31 @@ describe('segmented-control', () => {
     const { host, segments } = await period();
     const seen: string[] = [];
     for (const key of ['ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'Home', 'ArrowUp', 'ArrowDown']) {
-      const event = await press(seen.length === 0 ? segments[0]! : (host.shadowRoot?.activeElement ?? segments[0]!), key);
+      const event = await press(seen.length === 0 ? present(segments[0]) : (host.shadowRoot?.activeElement ?? present(segments[0])), key);
       expect(event.defaultPrevented).toBe(true);
       seen.push(`${host.value}`);
     }
     expect(seen).toEqual(['week', 'day', 'week', 'week', 'day', 'week', 'day']);
     expect(host.shadowRoot?.activeElement).toBe(segments[0]);
-    expect((await press(segments[0]!, 'a')).defaultPrevented).toBe(false);
+    expect((await press(present(segments[0]), 'a')).defaultPrevented).toBe(false);
   });
 
   it('follows the direction of the page with the left and right arrows', async () => {
     const { host, segments } = await period({ value: 'day' });
     host.style.direction = 'rtl';
-    await press(segments[0]!, 'ArrowLeft');
+    await press(present(segments[0]), 'ArrowLeft');
     expect(host.value).toBe('week');
-    await press(segments[1]!, 'ArrowRight');
+    await press(present(segments[1]), 'ArrowRight');
     expect(host.value).toBe('day');
   });
 
   it('tells the page once for each change with the exact value, and not when the chosen option is chosen again', async () => {
     const { host, segments } = await period();
     const [inputs, changes] = [heard(host, 'input'), heard(host, 'change')];
-    await click(segments[1]!);
+    await click(present(segments[1]));
     expect([host.value, inputs, changes]).toEqual(['week', [{ value: 'week' }], [{ value: 'week' }]]);
-    await click(segments[1]!);
-    await click(segments[2]!);
+    await click(present(segments[1]));
+    await click(present(segments[2]));
     expect([inputs.length, changes.length, host.value]).toEqual([1, 1, 'week']);
   });
 
@@ -72,7 +73,7 @@ describe('segmented-control', () => {
       ['false', '-1', ''],
       ['false', '-1', 'true'],
     ]);
-    await click(segments[0]!);
+    await click(present(segments[0]));
     expect(state()).toEqual([
       ['true', '0', ''],
       ['false', '-1', ''],
@@ -84,7 +85,7 @@ describe('segmented-control', () => {
   it('sends the chosen value with the form, goes back to the first value on reset, and blocks all when disabled', async () => {
     const { host, segments } = await period({ value: 'week', name: 'period' });
     expect(internalsOf(host).value).toBe('week');
-    await click(segments[0]!);
+    await click(present(segments[0]));
     expect(internalsOf(host).value).toBe('day');
     Reflect.apply(Reflect.get(host, 'formResetCallback') as () => void, host, []);
     await rendered();
@@ -92,8 +93,8 @@ describe('segmented-control', () => {
     Reflect.apply(Reflect.get(host, 'formDisabledCallback') as (disabled: boolean) => void, host, [true]);
     await rendered();
     const [changes, group] = [heard(host, 'change'), inside(host, '[role="radiogroup"]')];
-    await click(segments[0]!);
-    await press(segments[1]!, 'ArrowRight');
+    await click(present(segments[0]));
+    await press(present(segments[1]), 'ArrowRight');
     expect([host.value, changes.length, group.getAttribute('aria-disabled'), segments.map((s) => s.getAttribute('tabindex'))]).toEqual([
       'week',
       0,
@@ -107,7 +108,7 @@ describe('segmented-control', () => {
     const segments = allInside(host, '[part="segment"]');
     const changes = heard(host, 'change');
     for (const index of [1, 0, 2, 1]) {
-      await click(segments[index]!);
+      await click(present(segments[index]));
     }
     expect(changes).toEqual([
       { value: 'week', values: ['week'] },
@@ -120,7 +121,7 @@ describe('segmented-control', () => {
       [null, 'false', '-1'],
     ]);
     expect([inside(host, '[part="container"]').getAttribute('role'), host.value]).toEqual(['group', '']);
-    expect((await press(segments[0]!, 'ArrowRight')).defaultPrevented).toBe(false);
+    expect((await press(present(segments[0]), 'ArrowRight')).defaultPrevented).toBe(false);
   });
 
   it('sends every chosen value with the form, and goes back to the first values on reset', async () => {
@@ -131,7 +132,7 @@ describe('segmented-control', () => {
     );
     const sent = (): unknown => (internalsOf(host).value as FormData).getAll('p');
     expect(sent()).toEqual(['day', 'week']);
-    await click(allInside(host, '[part="segment"]')[0]!);
+    await click(present(allInside(host, '[part="segment"]')[0]));
     expect(sent()).toEqual(['week']);
     Reflect.apply(Reflect.get(host, 'formResetCallback') as () => void, host, []);
     await rendered();
@@ -169,7 +170,7 @@ describe('segmented-control', () => {
       options: [{ label: 'List' }, { value: 'b', label: 'Board', icon: 'chart' }],
     });
     expect(allInside(host, '[role="radio"]').map((s) => s.getAttribute('aria-label') ?? s.textContent)).toEqual(['List', 'Board']);
-    await click(allInside(host, '[role="radio"]')[0]!);
+    await click(present(allInside(host, '[role="radio"]')[0]));
     expect(host.value).toBe('List');
     const empty = await mountElement<SegmentedHost>('cf-segmented-control', { label: 'None' });
     expect(allInside(empty, '[role="radio"]')).toHaveLength(0);
@@ -184,7 +185,7 @@ describe('segmented-control', () => {
     await rendered();
     const segments = allInside(host, '[role="radio"]');
     expect(segments).toHaveLength(4);
-    await click(segments[3]!);
+    await click(present(segments[3]));
     expect(host.value).toBe('year');
   });
 });

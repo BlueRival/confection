@@ -5,6 +5,7 @@ import './context-menu.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, point, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './context-menu.samples.ts';
 
 describe('context-menu', () => {
@@ -135,7 +136,7 @@ describe('how a person uses an open context menu', () => {
     const { host, row, list } = await rows();
     const chosen = heard(host, 'cf-select');
     await rightClick(host, row);
-    await click(allInside(list, '[role="menuitem"]')[2]!);
+    await click(present(allInside(list, '[role="menuitem"]')[2]));
     expect([chosen, host.open, host.shadowRoot?.activeElement === null, document.activeElement === row]).toEqual([
       [{ value: 'Copy link', context: 'file-1' }],
       false,
@@ -143,7 +144,7 @@ describe('how a person uses an open context menu', () => {
       true,
     ]);
     await rightClick(host, row);
-    const disabled = allInside(list, '[role="menuitem"]')[1]!;
+    const disabled = present(allInside(list, '[role="menuitem"]')[1]);
     expect(disabled.getAttribute('aria-disabled')).toBe('true');
     await click(disabled);
     expect([chosen.length, host.open]).toEqual([1, true]);

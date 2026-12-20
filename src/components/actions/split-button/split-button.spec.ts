@@ -6,6 +6,7 @@ import './split-button.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './split-button.samples.ts';
 
 describe('split-button', () => {
@@ -110,7 +111,7 @@ describe('what a split button tells the page', () => {
     const { host, toggle, list } = await split();
     const [chosen, clicks] = [heard(host, 'cf-select'), heard(host, 'click')];
     await click(toggle);
-    await click(allInside(list, '[role="menuitem"]')[0]!);
+    await click(present(allInside(list, '[role="menuitem"]')[0]));
     expect([chosen, clicks, host.open, host.shadowRoot?.activeElement === toggle]).toEqual([[{ value: 'draft' }], [], false, true]);
     host.items = [{ label: 'Archive' }];
     await click(toggle);
@@ -122,7 +123,7 @@ describe('what a split button tells the page', () => {
     const { host, toggle, list } = await split();
     const chosen = heard(host, 'cf-select');
     await click(toggle);
-    const disabled = allInside(list, '[role="menuitem"]')[1]!;
+    const disabled = present(allInside(list, '[role="menuitem"]')[1]);
     expect(disabled.getAttribute('aria-disabled')).toBe('true');
     expect((await click(disabled)).defaultPrevented).toBe(true);
     expect([chosen, host.open]).toEqual([[], true]);

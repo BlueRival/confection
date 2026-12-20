@@ -4,6 +4,7 @@ import './global-search.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, enter, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './global-search.samples.ts';
 
 const FOUND = [
@@ -123,8 +124,8 @@ describe('global-search', () => {
     expect(allInside(few.host, '[role="option"]').filter((option) => option.textContent.startsWith('Budget'))).toEqual([]);
     const { host } = await search({ value: 'plain', open: true, suggestions: [{ label: 'Plain' }, { label: 'Plain report', type: 'Report' }] });
     const [plain, report] = allInside(host, '[role="group"]');
-    expect(plain!.hasAttribute('aria-labelledby')).toBe(false);
-    expect(inside(host, `#${report!.getAttribute('aria-labelledby')}`).textContent).toBe('Report');
+    expect(present(plain).hasAttribute('aria-labelledby')).toBe(false);
+    expect(inside(host, `#${present(report).getAttribute('aria-labelledby')}`).textContent).toBe('Report');
   });
 
   it('closes with Escape, then clears the text with the next Escape, and closes with Tab', async () => {
@@ -155,7 +156,7 @@ describe('global-search', () => {
     // A press on a suggestion leaves the focus in the field, or the list would close before the click.
     const presses = await Promise.all(allInside(host, '[role="option"]').map((option) => point(option, 'pointerdown')));
     expect(presses.map((one) => one.defaultPrevented)).toEqual([true, true, true, true]);
-    await click(allInside(host, '[role="option"]')[2]!);
+    await click(present(allInside(host, '[role="option"]')[2]));
     expect(chosen).toEqual([{ label: 'Budget review', type: 'Meeting', href: '#budget-review' }]);
     expect(host.open).toBe(false);
   });

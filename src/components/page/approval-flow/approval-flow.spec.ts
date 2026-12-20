@@ -5,6 +5,7 @@ import { allInside, click, heard, inside, send, textsOf } from '../../../../spec
 import './approval-flow.tsx';
 import './approval-stage.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './approval-flow.samples.ts';
 
 describe('approval-flow', () => {
@@ -77,12 +78,12 @@ describe('approval-flow behavior', () => {
       await click(actionButton(host, 'Withdraw request'));
       const dialog = document.body.querySelector('cf-confirmation-dialog');
       expect(dialog).not.toBeNull();
-      expect(Reflect.get(dialog!, 'heading')).toBe('Withdraw this request?');
-      expect(Reflect.get(dialog!, 'message')).toContain('REQ-1');
+      expect(Reflect.get(present(dialog), 'heading')).toBe('Withdraw this request?');
+      expect(Reflect.get(present(dialog), 'message')).toContain('REQ-1');
       if (confirm) {
-        await send(dialog!, new CustomEvent('cf-confirm'));
+        await send(present(dialog), new CustomEvent('cf-confirm'));
       }
-      await send(dialog!, new CustomEvent('cf-close'));
+      await send(present(dialog), new CustomEvent('cf-close'));
       expect(changes.length).toBe(confirm ? 1 : 0);
       expect(document.body.querySelector('cf-confirmation-dialog')).toBeNull();
     }

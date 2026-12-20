@@ -5,6 +5,7 @@ import './drawer.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, point, press, send, sendThroughSlot } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './drawer.samples.ts';
 
 interface DrawerHost extends HTMLElement {
@@ -86,7 +87,7 @@ describe('drawer', () => {
     expect(document.activeElement).toBe(before);
     const shiftTab = await press(close, 'Tab', { shiftKey: true });
     expect([shiftTab.defaultPrevented, document.activeElement]).toEqual([true, host.querySelector('button')]);
-    const tab = await sendThroughSlot(host.querySelector('button')!, dialog, new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }));
+    const tab = await sendThroughSlot(present(host.querySelector('button')), dialog, new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }));
     expect([tab.defaultPrevented, host.shadowRoot?.activeElement === close]).toEqual([true, true]);
   });
 

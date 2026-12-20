@@ -6,6 +6,7 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, click, enter, heard, inside, leave, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './multiselect.samples.ts';
 
 const FRUIT = [
@@ -69,7 +70,7 @@ describe('multiselect', () => {
     ]);
     const options = allInside(host, '[role="option"]');
     expect(options.map((o) => o.getAttribute('aria-selected'))).toEqual(['true', 'false', 'true', 'false']);
-    await click(options[0]!);
+    await click(present(options[0]));
     expect([host.values, said(), changes.length, textsOf(host, '.cf-multiselect__count')]).toEqual([
       ['cherry'],
       'Apple removed. 1 selected.',
@@ -107,7 +108,7 @@ describe('multiselect', () => {
     input.focus();
     input.setSelectionRange(0, 0);
     for (const key of ['ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowRight', 'ArrowRight']) {
-      await press(host.shadowRoot!.activeElement!, key);
+      await press(present(present(host.shadowRoot).activeElement), key);
       steps.push(focused());
     }
     expect(steps).toEqual(['Remove Cherry', 'Remove Apple', 'Remove Apple', 'Remove Cherry', 'input']);
@@ -143,7 +144,7 @@ describe('multiselect', () => {
 
   it('is not valid without a choice when it is required, and takes values and a reset from the form', async () => {
     const host = await mount<MultiHost>('<cf-multiselect label="Fruit" name="fruit" required value="apple, cherry"></cf-multiselect>', (holder) => {
-      Reflect.set(holder.firstElementChild!, 'options', FRUIT);
+      Reflect.set(present(holder.firstElementChild), 'options', FRUIT);
     });
     const sent = (): string[] => {
       const data = internalsOf(host).value;

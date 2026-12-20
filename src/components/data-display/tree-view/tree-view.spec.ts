@@ -4,6 +4,7 @@ import './tree-view.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, press } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './tree-view.samples.ts';
 
 const TREE = [
@@ -133,7 +134,7 @@ describe('tree-view', () => {
     expect(state('a2')).toEqual(['2', '2', '2', null]);
     expect(state('c')).toEqual(['1', '3', '3', 'false']);
     expect(state('a')).toEqual(['1', '3', '1', 'true']);
-    expect(row('a').getAttribute('aria-owns')).toBe(inside(row('a').parentElement!, '[role="group"]').id);
+    expect(row('a').getAttribute('aria-owns')).toBe(inside(present(row('a').parentElement), '[role="group"]').id);
   });
 
   it('shows no rows for no nodes, and keeps a single tab stop that follows the selected node', async () => {

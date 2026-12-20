@@ -6,6 +6,7 @@ import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { allInside, click, heard, inside, leave, point, press, send } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './select.samples.ts';
 
 const FRUIT = [
@@ -83,9 +84,9 @@ describe('select', () => {
     const { host, control } = await fruit();
     await click(control);
     const [, banana, cherry] = allInside(host, '[role="option"]');
-    await click(banana!);
+    await click(present(banana));
     expect([host.value, host.open]).toEqual(['apple', true]);
-    await click(cherry!);
+    await click(present(cherry));
     expect([host.value, host.open]).toEqual(['cherry', false]);
   });
 
@@ -147,7 +148,7 @@ describe('select', () => {
   it('keeps the focus in the control while an option is pressed', async () => {
     const { host, control } = await fruit();
     await click(control);
-    expect((await point(allInside(host, '[role="option"]')[2]!, 'mousedown')).defaultPrevented).toBe(true);
+    expect((await point(present(allInside(host, '[role="option"]')[2]), 'mousedown')).defaultPrevented).toBe(true);
   });
 
   it('scrolls its list, down and up, until the active option is in view', async () => {
@@ -208,9 +209,9 @@ describe('select', () => {
     const { host, control, active } = await fruit();
     await click(control);
     const [, banana, cherry] = allInside(host, '[role="option"]');
-    await point(banana!, 'mousemove');
+    await point(present(banana), 'mousemove');
     expect(active()).toBe('Apple');
-    await point(cherry!, 'mousemove');
+    await point(present(cherry), 'mousemove');
     expect(active()).toBe('Cherry');
   });
 

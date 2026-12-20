@@ -6,6 +6,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { inside, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './scatter-plot.samples.ts';
 
 describe('scatter-plot', () => {
@@ -52,7 +53,7 @@ describe('scatter-plot', () => {
     );
     const box = noteBox(root);
     const [, , width, height] = (root.querySelector('svg:has(.cf-chart-annotation__box)')?.getAttribute('viewBox') ?? '').split(' ').map(Number);
-    expect([box.x0 >= 0, box.y0 >= 0, box.x1 <= width!, box.y1 <= height!]).toEqual([true, true, true, true]);
+    expect([box.x0 >= 0, box.y0 >= 0, box.x1 <= present(width), box.y1 <= present(height)]).toEqual([true, true, true, true]);
     expect([...root.querySelectorAll('.cf-chart-annotation__text tspan')].map((line) => line.textContent).join(' ')).toBe(
       'Moved to the new site in June',
     );

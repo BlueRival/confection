@@ -4,6 +4,7 @@ import './detail-page.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './detail-page.samples.ts';
 
 describe('detail-page', () => {
@@ -58,7 +59,7 @@ describe('detail page behavior', () => {
     const host = await mountElement('cf-detail-page', { heading: 'Detail', tab: 2 });
     host.innerHTML = '<cf-tabs></cf-tabs>';
     await send(inside(host, '[part="content"] slot'), new Event('slotchange'));
-    expect(Reflect.get(host.querySelector('cf-tabs')!, 'selected')).toBe(2);
+    expect(Reflect.get(present(host.querySelector('cf-tabs')), 'selected')).toBe(2);
   });
 });
 

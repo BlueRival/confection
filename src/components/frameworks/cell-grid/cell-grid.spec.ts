@@ -7,6 +7,7 @@ import './cell-grid.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, inside, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './cell-grid.samples.ts';
 
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'cell-grid.css'), 'utf8');
@@ -74,15 +75,19 @@ describe('cell-grid', () => {
       '<cf-cell-grid-cell number="1" participant="2" label="Taken by Ana" current></cf-cell-grid-cell><cf-cell-grid-cell number="2"><b>7</b></cf-cell-grid-cell>',
     );
     const [marked, filled, free] = allInside(host, '[part="cell"]');
-    expect([marked!.getAttribute('role'), marked!.getAttribute('aria-label'), marked!.getAttribute('aria-current')]).toEqual([
+    expect([present(marked).getAttribute('role'), present(marked).getAttribute('aria-label'), present(marked).getAttribute('aria-current')]).toEqual([
       'img',
       'Taken by Ana',
       'true',
     ]);
-    expect(marked!.querySelector('.cf-marker--participant-2')?.getAttribute('aria-hidden')).toBe('true');
+    expect(present(marked).querySelector('.cf-marker--participant-2')?.getAttribute('aria-hidden')).toBe('true');
     // A cell that holds something is not a button. It shows what the page put in it.
-    const slotName = filled!.querySelector('slot')?.getAttribute('name');
-    expect([filled!.localName, free!.localName, host.querySelector('b')?.parentElement?.getAttribute('slot')]).toEqual(['div', 'button', slotName]);
+    const slotName = present(filled).querySelector('slot')?.getAttribute('name');
+    expect([present(filled).localName, present(free).localName, host.querySelector('b')?.parentElement?.getAttribute('slot')]).toEqual([
+      'div',
+      'button',
+      slotName,
+    ]);
   });
 
   it('makes each column one button, numbers the columns, and turns all buttons off when it is locked', async () => {

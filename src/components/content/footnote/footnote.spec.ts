@@ -6,6 +6,7 @@ import './footnote.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './footnote.samples.ts';
 
 describe('footnote', () => {
@@ -32,7 +33,7 @@ describe('footnote', () => {
 
   it('draws no backlink for a note without a reference, and names the list by its heading', async () => {
     const host = await mountElement('cf-footnote', { heading: 'Notes', headingLevel: 4 }, '<cf-footnote-item>Alone.</cf-footnote-item>');
-    expect(allInside(host.querySelector<HTMLElement>('cf-footnote-item')!, '.cf-footnote__backlink')).toHaveLength(0);
+    expect(allInside(present(host.querySelector<HTMLElement>('cf-footnote-item')), '.cf-footnote__backlink')).toHaveLength(0);
     expect(inside(host, 'h4').textContent).toBe('Notes');
     expect(inside(host, 'section').getAttribute('aria-labelledby')).toBe('title');
   });

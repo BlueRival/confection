@@ -6,6 +6,7 @@ import { samples } from './feedback-widget.samples.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, enter, heard, inside, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 
 describe('feedback-widget', () => {
   it('renders cf-feedback-widget with its defaults', async () => {
@@ -15,7 +16,7 @@ describe('feedback-widget', () => {
 });
 
 const answerWith = (host: HTMLElement, answer: 'yes' | 'no'): Promise<MouseEvent> =>
-  click(allInside(host, '[part="choice"]')[answer === 'yes' ? 0 : 1]!);
+  click(present(allInside(host, '[part="choice"]')[answer === 'yes' ? 0 : 1]));
 
 describe('how a person gives feedback', () => {
   it('sends a yes at once, thanks the person, and puts the focus on the thanks', async () => {

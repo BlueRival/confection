@@ -6,6 +6,7 @@ import { samples } from './password-input.samples.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, enter, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 
 describe('password-input', () => {
   it('renders cf-password-input with its defaults', async () => {
@@ -28,7 +29,7 @@ describe('how a person shows and hides a password', () => {
 
   it('hides the password and sends the typed text when Enter submits the form', async () => {
     const form = await mount<HTMLFormElement>('<form><cf-password-input shown></cf-password-input></form>');
-    const host = form.querySelector('cf-password-input')! as HTMLElement;
+    const host = present(form.querySelector('cf-password-input')) as HTMLElement;
     await vi.waitFor(() => expect(host.classList.contains('hydrated')).toBe(true));
     const submit = vi.spyOn(form, 'requestSubmit').mockReturnValue(undefined);
     const field = inside<HTMLInputElement>(host, 'input');

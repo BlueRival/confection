@@ -4,6 +4,7 @@ import { type Place, placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { heard, inside, press, sendThroughSlot } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import '../../actions/link/link.tsx';
 import '../../media/avatar/avatar.tsx';
 import './hover-card.tsx';
@@ -25,8 +26,8 @@ async function card(settings: Record<string, unknown> = {}): Promise<{ host: Car
   return {
     host,
     frame: inside(host, '.cf-hover-card'),
-    link: host.querySelector<HTMLElement>('[slot]')!,
-    inner: host.querySelector<HTMLElement>('.inner')!,
+    link: present(host.querySelector<HTMLElement>('[slot]')),
+    inner: present(host.querySelector<HTMLElement>('.inner')),
   };
 }
 

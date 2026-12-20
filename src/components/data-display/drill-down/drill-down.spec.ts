@@ -6,6 +6,7 @@ import '../../navigation/breadcrumb/breadcrumb.tsx';
 import '../../inputs/select/select.tsx';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './drill-down.samples.ts';
 
 const FILTERS = [
@@ -29,7 +30,7 @@ async function drill(settings: Record<string, unknown> = {}): Promise<{ host: Dr
     { heading: 'Spend', level: 'teams', period: 'November 2026', filters: FILTERS, filter: 'all', ...settings },
     FIGURES,
   );
-  return { host, link: (id) => host.querySelector<HTMLElement>(`#${id}`)! };
+  return { host, link: (id) => present(host.querySelector<HTMLElement>(`#${id}`)) };
 }
 
 afterEach(() => {

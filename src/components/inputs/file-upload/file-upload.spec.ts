@@ -7,6 +7,7 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './file-upload.samples.ts';
 
 interface UploadHost extends HTMLElement {
@@ -68,7 +69,7 @@ describe('file-upload', () => {
     expect(names(host)).toEqual(['report.pdf', 'photo.png']);
     expect(textsOf(host, '.cf-file-upload__file-name')).toEqual(['report.pdf', 'photo.png']);
     expect(said(host)).toBe('photo.png added.');
-    await click(allInside(host, '[part="remove"]')[0]!);
+    await click(present(allInside(host, '[part="remove"]')[0]));
     expect(names(host)).toEqual(['photo.png']);
     expect(said(host)).toBe('report.pdf removed');
     expect(changes).toHaveLength(3);
@@ -87,8 +88,8 @@ describe('file-upload', () => {
     expect(said(host)).toContain('notes.txt added with an error.');
     expect(internalsOf(host).validationMessage).toBe('Remove the files that have errors');
     expect(allInside(host, '[part="file"]')).toHaveLength(3);
-    await click(allInside(host, '[part="remove"]')[0]!);
-    await click(allInside(host, '[part="remove"]')[0]!);
+    await click(present(allInside(host, '[part="remove"]')[0]));
+    await click(present(allInside(host, '[part="remove"]')[0]));
     expect(internalsOf(host).validationMessage).toBe('');
   });
 

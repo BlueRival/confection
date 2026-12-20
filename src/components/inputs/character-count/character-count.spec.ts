@@ -5,6 +5,7 @@ import '../textarea/textarea.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './character-count.samples.ts';
 import { enter, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 
 describe('character-count', () => {
   it('renders cf-character-count with its defaults', async () => {
@@ -22,7 +23,7 @@ const spoken = (host: HTMLElement): string | undefined => textsOf(host, '[aria-l
 async function counted(html: string): Promise<HTMLElement> {
   await mount(html);
   await rendered();
-  const host = document.querySelector<HTMLElement>('cf-character-count')!;
+  const host = present(document.querySelector<HTMLElement>('cf-character-count'));
   await vi.waitFor(() => expect(host.classList.contains('hydrated')).toBe(true));
   await rendered();
   return host;
@@ -31,7 +32,7 @@ async function counted(html: string): Promise<HTMLElement> {
 describe('how the count follows the field', () => {
   it('counts what is in the field and what is typed, with the right word, and says when there is too much', async () => {
     const host = await counted('<cf-character-count><label>Note <textarea maxlength="5">abc</textarea></label></cf-character-count>');
-    const field = host.querySelector('textarea')!;
+    const field = present(host.querySelector('textarea'));
     expect(countOf(host)).toBe('2 characters remaining');
     for (const [text, count] of [
       ['abcd', '1 character remaining'],
@@ -46,13 +47,13 @@ describe('how the count follows the field', () => {
 
   it('counts the text that the page sets on a library field by code later', async () => {
     const host = await counted('<cf-character-count limit="10"><cf-textarea label="Note"></cf-textarea></cf-character-count>');
-    Reflect.set(host.querySelector('cf-textarea')!, 'value', 'abcd');
+    Reflect.set(present(host.querySelector('cf-textarea')), 'value', 'abcd');
     await vi.waitFor(() => expect(countOf(host)).toBe('6 characters remaining'));
   });
 
   it('tells a screen reader only near the limit, and only once the person stops typing', async () => {
     const host = await counted('<cf-character-count limit="30"><input></cf-character-count>');
-    const field = host.querySelector('input')!;
+    const field = present(host.querySelector('input'));
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     await enter(field, 'a');
     vi.advanceTimersByTime(1000);
@@ -78,7 +79,7 @@ describe('how the count follows the field', () => {
     await rendered();
     await rendered();
     expect(countOf(host)).toBe('9 characters remaining');
-    await enter(document.querySelector<HTMLElement>('#one')!, 'abcdef');
+    await enter(present(document.querySelector<HTMLElement>('#one')), 'abcdef');
     expect(countOf(host)).toBe('9 characters remaining');
   });
 
@@ -91,7 +92,7 @@ describe('how the count follows the field', () => {
     host.innerHTML = '<input value="abcd">';
     await send(inside(host, 'slot'), new Event('slotchange'));
     expect(countOf(host)).toBe('6 characters remaining');
-    await enter(host.querySelector('input')!, 'abcde');
+    await enter(present(host.querySelector('input')), 'abcde');
     expect(countOf(host)).toBe('5 characters remaining');
   });
 });

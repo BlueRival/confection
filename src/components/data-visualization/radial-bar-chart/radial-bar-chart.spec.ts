@@ -6,6 +6,7 @@ import { drawn } from '../../../../spec-support/drawn.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { point, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './radial-bar-chart.samples.ts';
 
 const TAG = 'cf-radial-bar-chart';
@@ -80,7 +81,7 @@ describe('radial-bar-chart', () => {
     expect(labels.length).toBeGreaterThan(0);
     for (const label of labels) {
       const room = (label.textContent ?? '').length * 13 * 0.6;
-      const start = numberOf(label, 'x') - { start: 0, middle: room / 2, end: room }[label.getAttribute('text-anchor') ?? 'start']!;
+      const start = numberOf(label, 'x') - present({ start: 0, middle: room / 2, end: room }[label.getAttribute('text-anchor') ?? 'start']);
       expect(start).toBeGreaterThanOrEqual(0);
       expect(start + room).toBeLessThanOrEqual(width);
       expect(numberOf(label, 'y')).toBeGreaterThanOrEqual(10);

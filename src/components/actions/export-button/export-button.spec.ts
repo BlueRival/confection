@@ -4,6 +4,7 @@ import './export-button.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './export-button.samples.ts';
 
 describe('export-button', () => {
@@ -38,7 +39,7 @@ describe('what an export button does differently from a split button', () => {
     expect(textsOf(host, '[role="menuitem"]')).toEqual(['CSV (.csv)', 'JSON lines', 'XLS', 'PDF (.pdf)']);
     await press(trigger, 'ArrowUp');
     expect([host.open, host.shadowRoot?.activeElement?.textContent]).toEqual([true, 'PDF (.pdf)']);
-    await click(allInside(host, '[role="menuitem"]')[1]!);
+    await click(present(allInside(host, '[role="menuitem"]')[1]));
     expect([asked, selected, clicks, host.open]).toEqual([[{ format: 'json' }], [], [], false]);
   });
 

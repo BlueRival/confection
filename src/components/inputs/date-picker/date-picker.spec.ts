@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { allInside, click, enter, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './date-picker.samples.ts';
 
 interface PickerHost extends HTMLElement {
@@ -67,7 +68,7 @@ describe('date-picker', () => {
       ['10/31/2026', 'Enter a date on or before 10/30/2026'],
       ['10/20/2026', 'October 20, 2026 is not available. Enter a different date.'],
     ];
-    await enter(field, cases[0]![0]);
+    await enter(field, present(cases[0])[0]);
     expect(errorOf(host)).toBe('');
     for (const [text, message] of cases) {
       await enter(field, text);
@@ -178,7 +179,7 @@ it('rests a floating label in the box only while the field is empty', async () =
 it('closes with the Close button, which puts the focus back on the calendar button and changes nothing', async () => {
   const { host, button } = await picker();
   await click(button);
-  await click(allInside(host, '.cf-date-picker__footer button').at(-1)!);
+  await click(present(allInside(host, '.cf-date-picker__footer button').at(-1)));
   expect([host.open, host.value, host.shadowRoot?.activeElement]).toEqual([false, '', button]);
 });
 

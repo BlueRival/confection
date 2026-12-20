@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './column-chooser.samples.ts';
 
 const COLUMNS = [
@@ -65,10 +66,10 @@ describe('column-chooser', () => {
     const { host, boxes } = await chooser({ open: true, hidden: ['cost'] });
     const changes = heard(host, 'cf-columns-change');
     expect(boxes().map((box) => box.checked)).toEqual([true, true, true, false]);
-    await click(boxes()[1]!);
+    await click(present(boxes()[1]));
     expect(hiddenOf(host)).toEqual(['cost', 'owner']);
     expect(changes).toEqual([{ hidden: ['cost', 'owner'], visible: ['name', 'region'] }]);
-    await click(boxes()[3]!);
+    await click(present(boxes()[3]));
     expect(changes).toEqual([
       { hidden: ['cost', 'owner'], visible: ['name', 'region'] },
       { hidden: ['owner'], visible: ['name', 'region', 'cost'] },
@@ -94,7 +95,7 @@ describe('column-chooser', () => {
     const { host, boxes } = await chooser({ open: true, hidden: ['cost'], defaultHidden: ['region'] });
     const changes = heard(host, 'cf-columns-change');
     expect(textsOf(host, '[role="status"]')).toEqual(['3 of 4 columns shown']);
-    await click(boxes()[1]!);
+    await click(present(boxes()[1]));
     expect(textsOf(host, '[role="status"]')).toEqual(['2 of 4 columns shown']);
     const reset = inside<HTMLButtonElement>(host, '[part="reset"]');
     expect(reset.disabled).toBe(false);

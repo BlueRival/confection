@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './rating-input.samples.ts';
 
 checkContract(import.meta.dirname, samples, { settings: ['name', 'value'] });
@@ -14,7 +15,7 @@ const filled = (host: HTMLElement): number => allInside(host, '.cf-rating-input_
 const fills = (host: HTMLElement): string[] => allInside(host, '.cf-rating-input__fill').map((fill) => fill.style.inlineSize);
 
 async function choose(host: HTMLElement, star: number): Promise<void> {
-  const radio = radios(host)[star - 1]!;
+  const radio = present(radios(host)[star - 1]);
   radio.checked = true;
   await send(radio, new Event('input', { bubbles: true, composed: true }));
   await send(radio, new Event('change', { bubbles: true }));
@@ -45,7 +46,7 @@ describe('rating-input', () => {
       false,
     ]);
     expect(events.map((list) => list.length)).toEqual([1, 1]);
-    expect(host.shadowRoot!.activeElement).toBe(radios(host)[0]);
+    expect(present(host.shadowRoot).activeElement).toBe(radios(host)[0]);
   });
 
   it('has no clear button without a rating, when a rating is required, or when it is disabled', async () => {

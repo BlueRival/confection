@@ -5,6 +5,7 @@ import { allInside, click, inside } from '../../../../spec-support/user.ts';
 import './key-value-list-row.tsx';
 import './key-value-list.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './key-value-list.samples.ts';
 
 describe('key-value-list', () => {
@@ -72,9 +73,9 @@ describe('skeleton mode, through key-value-list', () => {
     await settle();
     const [own, cascading, loaded] = [...document.body.children] as HTMLElement[];
     const busy = (host: HTMLElement): boolean => host.querySelector(LIST)?.hasAttribute('aria-busy') ?? false;
-    expect([busy(own!), busy(cascading!), busy(loaded!)]).toEqual([false, true, false]);
+    expect([busy(present(own)), busy(present(cascading)), busy(present(loaded))]).toEqual([false, true, false]);
     const later = document.createElement(LIST);
-    cascading!.append(later);
+    present(cascading).append(later);
     await ready(later);
     await settle();
     expect(later.getAttribute('aria-busy')).toBe('true');

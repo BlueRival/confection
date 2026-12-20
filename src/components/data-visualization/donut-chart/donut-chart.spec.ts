@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { mountSample } from '../../../../spec-support/mount-sample.ts';
 import { allInside, inside, point } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './donut-chart.samples.ts';
 
 describe('donut-chart', () => {
@@ -16,10 +17,10 @@ describe('donut-chart', () => {
   checkReading(samples);
 
   it('marks the part whose entry in the legend is under the pointer, until the pointer leaves the legend', async () => {
-    const host = await mountSample(samples[0]!);
+    const host = await mountSample(present(samples[0]));
     const marked = (): number[] =>
       allInside(host, '.cf-donut-chart__item').flatMap((item, i) => (item.classList.contains('cf-donut-chart__item--active') ? [i] : []));
-    await point(allInside(host, '.cf-donut-chart__item')[1]!, 'pointerenter');
+    await point(present(allInside(host, '.cf-donut-chart__item')[1]), 'pointerenter');
     expect([marked(), allInside(host, '.cf-donut-chart__segment--active').length]).toEqual([[1], 1]);
     await point(inside(host, '.cf-legend'), 'pointerleave');
     expect([marked(), allInside(host, '.cf-donut-chart__segment--active').length]).toEqual([[], 0]);

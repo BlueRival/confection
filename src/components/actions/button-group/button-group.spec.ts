@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import { inside, send } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './button-group.samples.ts';
 
 const THREE = '<button id="a">One</button><button id="b" disabled>Two</button><button id="c">Three</button><button id="d">Four</button>';
@@ -26,7 +27,7 @@ async function press(button: HTMLElement, key: string): Promise<KeyboardEvent> {
 async function through<Sent extends Event>(button: HTMLElement, event: Sent): Promise<Sent> {
   const path = event.composedPath.bind(event);
   Object.defineProperty(event, 'composedPath', { value: () => [button, ...path()] });
-  const slot = inside(button.parentElement!, 'slot');
+  const slot = inside(present(button.parentElement), 'slot');
   return send(slot, event);
 }
 
@@ -51,33 +52,33 @@ describe('button-group', () => {
       [a, 'End'],
       [d, 'Home'],
     ] as const) {
-      const event = await press(target!, key);
+      const event = await press(present(target), key);
       seen.push((document.activeElement ?? host).id);
       expect(event.defaultPrevented).toBe(true);
     }
     expect(seen).toEqual(['c', 'd', 'a', 'd', 'd', 'a']);
-    await press(a!, 'ArrowRight');
+    await press(present(a), 'ArrowRight');
     expect(stops(buttons)).toEqual(['-1', '-1', '0', '-1']);
-    expect((await press(a!, 'a')).defaultPrevented).toBe(false);
+    expect((await press(present(a), 'a')).defaultPrevented).toBe(false);
   });
 
   it('moves with the up and down keys when vertical, and leaves the other arrows alone', async () => {
     const { buttons } = await toolbar({ orientation: 'vertical' });
     const [a, , c] = buttons;
-    await press(a!, 'ArrowDown');
+    await press(present(a), 'ArrowDown');
     expect(document.activeElement).toBe(c);
-    const sideways = await press(c!, 'ArrowRight');
+    const sideways = await press(present(c), 'ArrowRight');
     expect([sideways.defaultPrevented, document.activeElement]).toEqual([false, c]);
-    await press(c!, 'ArrowUp');
+    await press(present(c), 'ArrowUp');
     expect(document.activeElement).toBe(a);
   });
 
   it('goes to its last button with End and to its first with Home', async () => {
     const { buttons } = await toolbar();
     const [a, , , d] = buttons;
-    await press(a!, 'End');
+    await press(present(a), 'End');
     expect([document.activeElement, stops(buttons)]).toEqual([d, ['-1', '-1', '-1', '0']]);
-    await press(d!, 'Home');
+    await press(present(d), 'Home');
     expect([document.activeElement, stops(buttons)]).toEqual([a, ['0', '-1', '-1', '-1']]);
   });
 
@@ -97,7 +98,7 @@ describe('button-group', () => {
   it('leaves every button in the Tab order without the toolbar setting, and becomes a toolbar when it is set', async () => {
     const { host, buttons } = await toolbar({ toolbar: false });
     expect(stops(buttons)).toEqual([null, null, null, null]);
-    expect((await press(buttons[0]!, 'ArrowRight')).defaultPrevented).toBe(false);
+    expect((await press(present(buttons[0]), 'ArrowRight')).defaultPrevented).toBe(false);
     Reflect.set(host, 'toolbar', true);
     await rendered();
     await rendered();
@@ -110,19 +111,19 @@ describe('button-group', () => {
 
   it('moves the Tab stop to a button that takes the focus, and ignores focus when it is not a toolbar', async () => {
     const { buttons } = await toolbar();
-    await through(buttons[2]!, new FocusEvent('focusin', { bubbles: true, composed: true }));
+    await through(present(buttons[2]), new FocusEvent('focusin', { bubbles: true, composed: true }));
     expect(stops(buttons)).toEqual(['-1', '-1', '0', '-1']);
     const plain = await toolbar({ toolbar: false });
-    await through(plain.buttons[2]!, new FocusEvent('focusin', { bubbles: true, composed: true }));
+    await through(present(plain.buttons[2]), new FocusEvent('focusin', { bubbles: true, composed: true }));
     expect(stops(plain.buttons)).toEqual([null, null, null, null]);
   });
 
   it('swaps the left and right arrows on a right-to-left page', async () => {
     const { host, buttons } = await toolbar({}, '<button id="a">One</button><button id="c">Three</button>');
     host.style.direction = 'rtl';
-    await press(buttons[0]!, 'ArrowLeft');
+    await press(present(buttons[0]), 'ArrowLeft');
     expect(document.activeElement).toBe(buttons[1]);
-    const right = await press(buttons[1]!, 'ArrowRight');
+    const right = await press(present(buttons[1]), 'ArrowRight');
     expect([right.defaultPrevented, document.activeElement]).toEqual([true, buttons[0]]);
   });
 
@@ -131,12 +132,12 @@ describe('button-group', () => {
       {},
       '<button id="a">One</button><button id="b" hidden>Two</button><button id="c" aria-disabled="true">Three</button>',
     );
-    await press(buttons[0]!, 'ArrowRight');
+    await press(present(buttons[0]), 'ArrowRight');
     expect(document.activeElement).toBe(buttons[2]);
-    buttons[2]!.setAttribute('disabled', '');
+    present(buttons[2]).setAttribute('disabled', '');
     await rendered();
     await rendered();
-    await press(buttons[0]!, 'ArrowRight');
+    await press(present(buttons[0]), 'ArrowRight');
     expect(document.activeElement).toBe(buttons[0]);
     expect(stops(buttons)).toEqual(['0', '-1', '-1']);
   });
@@ -147,7 +148,7 @@ describe('button-group', () => {
       const { host, buttons } = await toolbar({}, '<button id="a">One</button><button id="c">Three</button>');
       const group = inside(host, '[part="group"]');
       expect([group.classList.contains('cf-button-group--stacked'), group.getAttribute('aria-orientation')]).toEqual([true, 'vertical']);
-      await press(buttons[0]!, 'ArrowDown');
+      await press(present(buttons[0]), 'ArrowDown');
       expect(document.activeElement).toBe(buttons[1]);
     } finally {
       wide.mockRestore();
@@ -161,7 +162,7 @@ describe('button-group', () => {
     try {
       const { host } = await toolbar();
       const stacked = (): boolean => inside(host, '[part="group"]').classList.contains('cf-button-group--stacked');
-      host.parentElement!.style.padding = '0px';
+      present(host.parentElement).style.padding = '0px';
       await resize();
       expect(stacked()).toBe(true);
       room.mockReturnValue(1500);
@@ -179,15 +180,15 @@ describe('button-group', () => {
     host.insertAdjacentHTML('beforeend', '<button id="b">Two</button>');
     await send(inside(host, 'slot'), new Event('slotchange'));
     await rendered();
-    const added = host.querySelector<HTMLElement>('#b')!;
+    const added = present(host.querySelector<HTMLElement>('#b'));
     expect(stops([...buttons, added])).toEqual(['0', '-1']);
-    await press(buttons[0]!, 'ArrowRight');
+    await press(present(buttons[0]), 'ArrowRight');
     expect(document.activeElement).toBe(added);
   });
 
   it('does nothing and does not fail when no button is enabled', async () => {
     const { buttons } = await toolbar({}, '<button disabled>One</button><button disabled>Two</button>');
-    const event = await press(buttons[0]!, 'Home');
+    const event = await press(present(buttons[0]), 'Home');
     expect([event.defaultPrevented, stops(buttons)]).toEqual([true, ['-1', '-1']]);
   });
 });

@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './side-navigation.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 
 describe('side-navigation', () => {
   it('renders cf-side-navigation with its defaults', async () => {
@@ -35,8 +36,8 @@ describe('how a person uses a side navigation', () => {
       ['true', 'false'],
       [true, false],
     ]);
-    await click(allInside(host, '[part="expander"]')[1]!);
-    await click(allInside(host, '[part="expander"]')[0]!);
+    await click(present(allInside(host, '[part="expander"]')[1]));
+    await click(present(allInside(host, '[part="expander"]')[0]));
     expect([expanded(host), shownLists(host)]).toEqual([
       ['false', 'true'],
       [false, true],

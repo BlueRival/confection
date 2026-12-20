@@ -6,6 +6,7 @@ import './check-your-answers.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './check-your-answers.samples.ts';
 
 interface PageHost extends HTMLElement {
@@ -30,7 +31,7 @@ async function answers(
 }
 
 // The section and its rows, which draw in their own shadow root.
-const section = (host: HTMLElement): HTMLElement => host.querySelector<HTMLElement>('cf-check-your-answers-section')!;
+const section = (host: HTMLElement): HTMLElement => present(host.querySelector<HTMLElement>('cf-check-your-answers-section'));
 
 describe('check-your-answers', () => {
   it('renders cf-check-your-answers with its defaults', async () => {
@@ -89,13 +90,13 @@ describe('check your answers behavior', () => {
     expect(textsOf(section(host), 'dt')).toEqual(['Project name', 'Budget']);
     expect(textsOf(section(host), 'dd')).toEqual(['Storefront', 'Change project name', 'Not provided', 'Add budget']);
     const [change, add] = allInside(section(host), 'a');
-    expect((await click(change!)).defaultPrevented).toBe(true);
-    await click(add!);
+    expect((await click(present(change))).defaultPrevented).toBe(true);
+    await click(present(add));
     expect(changes).toEqual([
       { name: 'n', href: '#n' },
       { name: 'b', href: '' },
     ]);
-    expect(add!.getAttribute('href')).toBe('#');
+    expect(present(add).getAttribute('href')).toBe('#');
   });
 
   it('shows the progress bar only above 0, and the status message when one is given', async () => {

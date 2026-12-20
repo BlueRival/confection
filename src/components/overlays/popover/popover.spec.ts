@@ -6,6 +6,7 @@ import './popover.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, leave, point, press, send } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './popover.samples.ts';
 
 interface PopoverHost extends HTMLElement {
@@ -67,7 +68,7 @@ describe('using a popover', () => {
     await click(trigger);
     await click(inside(host, '[part="close-button"]'));
     await click(trigger);
-    await point(host.querySelector('a')!, 'pointerdown');
+    await point(present(host.querySelector('a')), 'pointerdown');
     expect(host.open).toBe(true);
     await point(document.body, 'pointerdown');
     expect(closes).toEqual([{ reason: 'trigger' }, { reason: 'close-button' }, { reason: 'outside' }]);
@@ -185,7 +186,7 @@ describe('where a popover opens', () => {
   it('is placed again when the page scrolls and when its content grows, for as long as it is open', async () => {
     const resize = mockResizes();
     const { host, place } = await placed('start', [100, 500, 60, 40]);
-    const above = (): boolean => inside(host, '[role="dialog"]').parentElement!.classList.contains('cf-popover--above');
+    const above = (): boolean => present(inside(host, '[role="dialog"]').parentElement).classList.contains('cf-popover--above');
     expect(above()).toBe(false);
     place('.cf-popover__panel', [0, 0, 300, 400]);
     await resize();

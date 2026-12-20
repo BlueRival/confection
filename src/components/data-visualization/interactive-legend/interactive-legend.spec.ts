@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './interactive-legend.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 
 describe('interactive-legend', () => {
   it('renders cf-interactive-legend with its defaults', async () => {
@@ -24,7 +25,7 @@ describe('how a person switches series', () => {
   it('switches a series off and on, tells the page, and says how many show', async () => {
     const host = await mountElement('cf-interactive-legend', { items: ITEMS });
     const toggles = heard(host, 'cf-series-toggle');
-    const south = allInside(host, '[part="item"]')[1]!;
+    const south = present(allInside(host, '[part="item"]')[1]);
     await click(south);
     expect([pressed(host), textsOf(host, '[role="status"]')]).toEqual([['true', 'false', 'true'], ['South hidden. 2 of 3 series showing.']]);
     await click(south);
@@ -38,7 +39,7 @@ describe('how a person switches series', () => {
   it('keeps the last series on and says why', async () => {
     const host = await mountElement('cf-interactive-legend', { items: ITEMS, hidden: ['b', 'c'] });
     const toggles = heard(host, 'cf-series-toggle');
-    const north = allInside(host, '[part="item"]')[0]!;
+    const north = present(allInside(host, '[part="item"]')[0]);
     expect(north.getAttribute('aria-disabled')).toBe('true');
     await click(north);
     expect([pressed(host)[0], toggles, textsOf(host, '[role="status"]')]).toEqual([

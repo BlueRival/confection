@@ -4,6 +4,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './inline-edit.samples.ts';
 
 interface EditHost extends HTMLElement {
@@ -21,7 +22,7 @@ async function budget(settings: Record<string, unknown> = {}): Promise<{ host: E
     { fieldLabel: 'Budget', rowName: 'storefront', value: '$60', ...settings },
     '<input slot="editor" value="60">',
   );
-  return { host, editor: host.querySelector('input')!, edit: () => inside(host, '[part="edit-action"]') };
+  return { host, editor: present(host.querySelector('input')), edit: () => inside(host, '[part="edit-action"]') };
 }
 
 // The DOM here does not send a key of a slotted editor through the slot, so a key reaches the form directly.
@@ -150,7 +151,7 @@ describe('inline-edit', () => {
       '<cf-inline-edit field-label="Budget"><input slot="editor" value="60"></cf-inline-edit><cf-inline-edit field-label="Owner"><input slot="editor" value="ann"></cf-inline-edit>',
     );
     const [first, second] = [...document.querySelectorAll<EditHost>('cf-inline-edit')] as [EditHost, EditHost];
-    const text = first.querySelector('input')!;
+    const text = present(first.querySelector('input'));
     await first.open();
     await settled();
     text.value = '61';

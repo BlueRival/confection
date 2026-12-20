@@ -3,6 +3,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, enter, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './filter-bar.samples.ts';
 import './filter-bar.tsx';
 import '../multiselect/multiselect.tsx';
@@ -222,7 +223,7 @@ describe('filter-bar', () => {
   it('shows the choices that the page sets on a control by code later, and does not tell the page what the page did', async () => {
     const host = await mountElement('cf-filter-bar', {}, '<cf-multiselect name="team" label="Team"></cf-multiselect>');
     const changes = heard(host, 'cf-filters-change');
-    const team = host.querySelector('cf-multiselect')!;
+    const team = present(host.querySelector('cf-multiselect'));
     Reflect.set(team, 'options', TEAMS);
     Reflect.set(team, 'values', ['billing']);
     await vi.waitFor(() => expect(tags(host)).toEqual(['Team: Billing team']));

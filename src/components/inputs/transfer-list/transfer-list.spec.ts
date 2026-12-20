@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './transfer-list.samples.ts';
 
 checkContract(import.meta.dirname, samples, { settings: ['name', 'required'] });
@@ -92,7 +93,7 @@ describe('transfer-list', () => {
     add.focus();
     await click(add);
     await click(add);
-    expect([add.disabled, add.getAttribute('aria-disabled'), host.shadowRoot!.activeElement === add, changes.length]).toEqual([
+    expect([add.disabled, add.getAttribute('aria-disabled'), present(host.shadowRoot).activeElement === add, changes.length]).toEqual([
       false,
       'true',
       true,

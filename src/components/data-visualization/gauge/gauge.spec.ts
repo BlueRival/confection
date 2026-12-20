@@ -6,6 +6,7 @@ import { checkReading, readKeys } from '../../../../spec-support/chart-reading.t
 import { samples } from './gauge.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, inside, point, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 
 describe('gauge', () => {
   it('renders cf-gauge with its defaults', async () => {
@@ -39,7 +40,7 @@ describe('gauge by a person', () => {
     const reading = (): string => textsOf(host, '.cf-chart-tooltip').join('');
     await point(inside(host, '.cf-gauge__marker-ring'), 'pointerenter');
     expect(reading()).toContain('82%');
-    await point(allInside(host, '.cf-gauge__band')[0]!, 'pointerenter');
+    await point(present(allInside(host, '.cf-gauge__band')[0]), 'pointerenter');
     expect(reading()).toContain('0% to 70%');
   });
 

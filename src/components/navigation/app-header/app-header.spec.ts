@@ -4,6 +4,7 @@ import './app-header.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, leave, point, press, sendThroughSlot, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './app-header.samples.ts';
 
 interface HeaderHost extends HTMLElement {
@@ -63,9 +64,9 @@ describe('app-header', () => {
 
   it('closes when a link of the navigation is chosen, and stays open for what is not a link', async () => {
     const host = await withMenu({ menuOpen: true });
-    await sendThroughSlot(host.querySelector('button')!, inside(host, '#navigation'), new MouseEvent('click'));
+    await sendThroughSlot(present(host.querySelector('button')), inside(host, '#navigation'), new MouseEvent('click'));
     expect(host.menuOpen).toBe(true);
-    await sendThroughSlot(host.querySelector('a')!, inside(host, '#navigation'), new MouseEvent('click'));
+    await sendThroughSlot(present(host.querySelector('a')), inside(host, '#navigation'), new MouseEvent('click'));
     expect(host.menuOpen).toBe(false);
   });
 

@@ -6,6 +6,7 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, click, enter, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './date-range-picker.samples.ts';
 
 interface RangeHost extends HTMLElement {
@@ -223,8 +224,12 @@ describe('date-range-picker', () => {
     const { host } = await range({ start: '2026-10-20', end: '2026-10-25' });
     const buttons = allInside(host, '.cf-date-picker__button');
     expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual(['Choose start date, October 20, 2026', 'Choose end date, October 25, 2026']);
-    await click(buttons[1]!);
-    expect([host.open, buttons[1]!.getAttribute('aria-expanded'), buttons[0]!.getAttribute('aria-expanded')]).toEqual([true, 'true', 'true']);
+    await click(present(buttons[1]));
+    expect([host.open, present(buttons[1]).getAttribute('aria-expanded'), present(buttons[0]).getAttribute('aria-expanded')]).toEqual([
+      true,
+      'true',
+      'true',
+    ]);
   });
 
   it('closes with the Close button, which puts the focus back on the calendar button and changes nothing', async () => {

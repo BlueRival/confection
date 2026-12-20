@@ -7,6 +7,7 @@ import { mountSample } from '../../../../spec-support/mount-sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 import { allInside, click, heard, inside, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './tabs.samples.ts';
 
 const panel = (label: string, settings = ''): string => `<cf-tabs-panel label="${label}"${settings}>Text of ${label}</cf-tabs-panel>`;
@@ -42,7 +43,7 @@ describe('tabs', () => {
     const host = await four();
     const steps: number[] = [];
     for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'Home']) {
-      await press(tabsOf(host)[host.selected]!, key);
+      await press(present(tabsOf(host)[host.selected]), key);
       steps.push(host.selected);
     }
     expect(steps).toEqual([2, 3, 0, 2, 0, 3, 0]);
@@ -54,10 +55,10 @@ describe('tabs', () => {
     host.style.direction = 'rtl';
     const steps: number[] = [];
     for (const key of ['ArrowLeft', 'ArrowLeft', 'ArrowRight']) {
-      await press(tabsOf(host)[host.selected]!, key);
+      await press(present(tabsOf(host)[host.selected]), key);
       steps.push(host.selected);
     }
-    const down = await press(tabsOf(host)[host.selected]!, 'ArrowDown');
+    const down = await press(present(tabsOf(host)[host.selected]), 'ArrowDown');
     expect([steps, host.selected, down.defaultPrevented]).toEqual([[2, 3, 2], 2, false]);
   });
 
@@ -65,10 +66,10 @@ describe('tabs', () => {
     const host = await four();
     const changes = heard(host, 'cf-tab-change');
     const tabs = tabsOf(host);
-    await click(tabs[2]!);
-    await click(tabs[2]!);
-    await click(tabs[1]!);
-    await press(tabsOf(host)[2]!, 'End');
+    await click(present(tabs[2]));
+    await click(present(tabs[2]));
+    await click(present(tabs[1]));
+    await press(present(tabsOf(host)[2]), 'End');
     expect(changes).toEqual([{ index: 2 }, { index: 3 }]);
     expect(host.selected).toBe(3);
   });
@@ -76,7 +77,7 @@ describe('tabs', () => {
   it('shows only the panel of the selected tab, and tells a screen reader which tab is selected', async () => {
     const host = await four();
     expect(shownPanels(host)).toEqual(['One']);
-    await click(tabsOf(host)[3]!);
+    await click(present(tabsOf(host)[3]));
     expect(shownPanels(host)).toEqual(['Four']);
     expect(tabsOf(host).map((tab) => [tab.getAttribute('aria-selected'), tab.getAttribute('tabindex'), tab.getAttribute('aria-disabled')])).toEqual([
       ['false', '-1', null],
@@ -99,7 +100,7 @@ describe('tabs', () => {
     const host = (await mountSample(sampleOf([panel('One', ' disabled'), panel('Two', ' disabled')]))) as TabsHost;
     const changes = heard(host, 'change');
     for (const key of ['ArrowRight', 'ArrowLeft', 'Home', 'End']) {
-      await press(tabsOf(host)[0]!, key);
+      await press(present(tabsOf(host)[0]), key);
     }
     expect([host.selected, changes]).toEqual([0, []]);
   });
@@ -107,15 +108,19 @@ describe('tabs', () => {
   it('takes the name of a panel from its label, also when the label is removed, and keeps a tabindex that the page set', async () => {
     const host = await mountSample(sampleOf([panel('One'), panel('Two', ' tabindex="-1"')]));
     const [one, two] = [...host.children];
-    expect([one!.getAttribute('aria-label'), one!.getAttribute('tabindex'), two!.getAttribute('tabindex')]).toEqual(['One', '0', '-1']);
-    Reflect.set(one!, 'label', '');
+    expect([present(one).getAttribute('aria-label'), present(one).getAttribute('tabindex'), present(two).getAttribute('tabindex')]).toEqual([
+      'One',
+      '0',
+      '-1',
+    ]);
+    Reflect.set(present(one), 'label', '');
     await send(host, new Event('x'));
-    expect(one!.hasAttribute('aria-label')).toBe(false);
+    expect(present(one).hasAttribute('aria-label')).toBe(false);
   });
 
   it('redraws a tab when its panel changes its count, state or label', async () => {
     const host = await four({ label: 'Sections' });
-    const [one, two] = [host.children[0]!, host.children[1]!];
+    const [one, two] = [present(host.children[0]), present(host.children[1])];
     one.setAttribute('badge', '7');
     await click(host);
     expect(textsOf(host, '[role="tab"]')).toEqual(['One7', 'Two', 'Three', 'Four']);
@@ -132,7 +137,7 @@ describe('tabs', () => {
     const host = await four({ orientation: 'vertical' });
     const steps: number[] = [];
     for (const key of ['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'ArrowRight']) {
-      await press(tabsOf(host)[host.selected]!, key);
+      await press(present(tabsOf(host)[host.selected]), key);
       steps.push(host.selected);
     }
     expect([steps, inside(host, '[role="tablist"]').getAttribute('aria-orientation')]).toEqual([[2, 3, 0, 3, 3], 'vertical']);
@@ -142,7 +147,7 @@ describe('tabs', () => {
     const host = await mountSample(sampleOf([panel('One', ' icon-start="lock"'), panel('Two')]));
     const icons = (): (string | undefined)[] => tabsOf(host).map((tab) => tab.querySelector('.cf-tabs__icon')?.innerHTML);
     const [lock, none] = icons();
-    Reflect.set(host.children[0]!, 'iconStart', 'bell');
+    Reflect.set(present(host.children[0]), 'iconStart', 'bell');
     await click(host);
     expect([none, (lock ?? '').length > 0, icons()[0] !== lock]).toEqual([undefined, true, true]);
   });

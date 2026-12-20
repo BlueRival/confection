@@ -6,6 +6,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { allInside, click, enter, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './combobox.samples.ts';
 
 const FRUIT = [
@@ -129,10 +130,10 @@ describe('combobox', () => {
     const { host } = await fruit({ required: true });
     expect(internalsOf(host).validationMessage).toBe('Choose an option');
     await click(inside(host, '.cf-combobox__toggle'));
-    const [, banana, cherry] = [...host.shadowRoot!.querySelectorAll<HTMLElement>('[role="option"]')];
-    await click(banana!);
+    const [, banana, cherry] = [...present(host.shadowRoot).querySelectorAll<HTMLElement>('[role="option"]')];
+    await click(present(banana));
     expect([host.value, host.open]).toEqual(['', true]);
-    await click(cherry!);
+    await click(present(cherry));
     expect([host.value, host.open, internalsOf(host).validationMessage]).toEqual(['cherry', false, '']);
     const off = await fruit({ disabled: true });
     await press(off.input, 'ArrowDown');
@@ -222,7 +223,7 @@ describe('where the list of a combobox opens', () => {
 
   it('keeps the focus in the field while the toggle button or an option is pressed', async () => {
     const { host } = await fruit({ open: true });
-    const pressed = [inside(host, '.cf-combobox__toggle'), allInside(host, '[role="option"]')[0]!];
+    const pressed = [inside(host, '.cf-combobox__toggle'), present(allInside(host, '[role="option"]')[0])];
     for (const target of pressed) {
       expect((await point(target, 'mousedown')).defaultPrevented).toBe(true);
     }
@@ -267,9 +268,9 @@ describe('where the list of a combobox opens', () => {
     expect(internalsOf(host).validationMessage).toBe('Pick a fruit');
     await click(inside(host, '.cf-combobox__toggle'));
     const options = allInside(host, '[role="option"]');
-    await point(options[2]!, 'mousemove');
+    await point(present(options[2]), 'mousemove');
     expect(active()).toBe('Cherry');
-    expect(input.getAttribute('aria-activedescendant')).toBe(options[2]!.id);
+    expect(input.getAttribute('aria-activedescendant')).toBe(present(options[2]).id);
   });
 });
 
@@ -281,7 +282,7 @@ describe('the clear button of a combobox', () => {
     expect([clear.getAttribute('aria-label'), (await point(clear, 'mousedown')).defaultPrevented]).toEqual(['Clear Fruit', true]);
     await click(clear);
     expect([host.value, input.value, host.open, changes.length, internalsOf(host).value]).toEqual(['', '', false, 1, '']);
-    expect([allInside(host, '[part="clear"]').length, host.shadowRoot!.activeElement]).toEqual([0, input]);
+    expect([allInside(host, '[part="clear"]').length, present(host.shadowRoot).activeElement]).toEqual([0, input]);
     await enter(input, 'zz');
     await click(inside(host, '[part="clear"]'));
     expect([input.value, host.open, changes.length]).toEqual(['', false, 1]);

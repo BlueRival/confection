@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { samples } from './data-table.samples.ts';
 
 const COLUMNS = [
@@ -32,7 +33,8 @@ async function table(settings: Record<string, unknown> = {}): Promise<{ host: Ta
   const host = await mountElement<TableHost>('cf-data-table', { columns: COLUMNS, rows: ROWS, caption: 'Files', ...settings });
   return { host, names: () => textsOf(host, 'tbody th[scope="row"]'), live: () => textsOf(host, '[role="status"]')[0] ?? '' };
 }
-const header = (host: HTMLElement, label: string): HTMLElement => allInside(host, 'thead th').find((one) => (one.textContent ?? '').includes(label))!;
+const header = (host: HTMLElement, label: string): HTMLElement =>
+  present(allInside(host, 'thead th').find((one) => (one.textContent ?? '').includes(label)));
 
 describe('data-table', () => {
   afterEach(() => {
@@ -90,13 +92,13 @@ describe('data-table', () => {
     const all = (): HTMLInputElement => inside<HTMLInputElement>(host, '.cf-data-table__select-head input');
     const boxes = (): HTMLInputElement[] => allInside(host, 'tbody input[type="checkbox"]') as HTMLInputElement[];
     expect(all().disabled).toBe(false);
-    await click(boxes()[1]!);
+    await click(present(boxes()[1]));
     expect([host.selectedIds, live(), all().indeterminate, all().checked]).toEqual([['r2'], '1 selected', true, false]);
-    expect(boxes()[1]!.getAttribute('aria-label')).toBe('Select Alpha');
+    expect(present(boxes()[1]).getAttribute('aria-label')).toBe('Select Alpha');
     await click(all());
     expect([host.selectedIds, live(), all().indeterminate, all().checked]).toEqual([['r1', 'r2', 'r3', 'r4'], 'All 4 rows selected', false, true]);
-    await click(boxes()[0]!);
-    await click(boxes()[1]!);
+    await click(present(boxes()[0]));
+    await click(present(boxes()[1]));
     expect(host.selectedIds).toEqual(['r3', 'r4']);
     await click(all());
     await click(all());
@@ -175,7 +177,7 @@ describe('data-table', () => {
     const { host } = await table({ expandable: true, selectable: true });
     host.insertAdjacentHTML('beforeend', '<p slot="detail-r2">More</p>');
     const toggles = heard(host, 'cf-row-toggle');
-    const button = (): HTMLElement => allInside(host, 'tbody button')[1]!;
+    const button = (): HTMLElement => present(allInside(host, 'tbody button')[1]);
     expect([button().getAttribute('aria-label'), button().getAttribute('aria-expanded'), button().hasAttribute('aria-controls')]).toEqual([
       'Details of Alpha',
       'false',
