@@ -6,6 +6,7 @@ import { samples } from './checkbox.samples.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { heard, inside, send } from '../../../../spec-support/user.ts';
+import { liveChecked } from '../../../shared/live.ts';
 
 describe('checkbox', () => {
   it('renders cf-checkbox with its defaults', async () => {
@@ -75,6 +76,18 @@ describe('how a checkbox works in a form', () => {
     field.checked = true;
     await send(field, new Event('change', { bubbles: true }));
     expect(internalsOf(host).validity['valueMissing']).toBeUndefined();
+  });
+});
+
+describe('the controls that keep what the user did', () => {
+  it('put the checked state of the drawing back on a checkbox that the user changed', () => {
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = true;
+    liveChecked(false)(box);
+    expect(box.checked).toBe(false);
+    liveChecked(false)(box);
+    expect(box.checked).toBe(false);
   });
 });
 

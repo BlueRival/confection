@@ -90,4 +90,13 @@ describe('what an export button does differently from a split button', () => {
   });
 });
 
+describe('the trigger of an export button with several formats', () => {
+  it('opens the menu of formats when it is clicked, and exports nothing yet', async () => {
+    const host = await exporter({ formats: ['csv', 'pdf'] });
+    const asked = heard(host, 'cf-export');
+    await click(inside(host, '[part="trigger"]'));
+    expect([host.open, asked]).toEqual([true, []]);
+  });
+});
+
 checkContract(import.meta.dirname, samples);

@@ -146,6 +146,20 @@ describe('heatmap', () => {
   checkReading(samples, { atEnd: 'stays' });
 });
 
+describe('the keys of heatmap', () => {
+  it('leave a key that is not a grid key to the browser, and stay on the same cell', async () => {
+    const host = await mountElement('cf-heatmap', {
+      rows: [{ key: 'r1', label: 'Records' }],
+      columns: [{ key: 'jan', label: 'Jan' }],
+      data: [{ row: 'r1', column: 'jan', value: 5 }],
+    });
+    const plot = inside(host, '[part="plot"]');
+    await press(plot, 'ArrowRight');
+    const event = await press(plot, 'x');
+    expect([event.defaultPrevented, live(host)]).toEqual([false, 'Records, Jan: 5']);
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['emptyHeading', 'emptyText'],

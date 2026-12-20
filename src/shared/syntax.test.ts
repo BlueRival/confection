@@ -171,6 +171,10 @@ describe('the colors of code', () => {
     expect(painted('<p>{{ x.go() }} {{ y.run(</p>', 'html')).toEqual(['tag p', 'function go', 'tag p']);
   });
 
+  it('take a single brace in the text of a page as text, and keep the tag after it colored', () => {
+    expect(painted('<p>a { b</p>', 'html')).toEqual(['tag p', 'tag p']);
+  });
+
   it('end a tag that is cut off by the next tag, so the next tag keeps its colors', () => {
     expect(painted('<a <b>x</b>', 'html')).toEqual(['tag a', 'tag b', 'tag b']);
   });

@@ -7,6 +7,7 @@ import { samples } from './diverging-bar-chart.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { boxesOf } from '../../../../spec-support/mark-box.ts';
 import { drawn } from '../../../../spec-support/drawn.ts';
+import { leftBarPath } from './diverging-bar-chart.helpers.ts';
 
 describe('diverging-bar-chart', () => {
   it('renders cf-diverging-bar-chart with its defaults', async () => {
@@ -51,6 +52,13 @@ describe('diverging-bar-chart by a person', () => {
     expect(down?.width).toBeCloseTo(half?.width ?? 0, 3);
     expect(half?.x0).toBeCloseTo(down?.x1 ?? 0, 3);
     expect(boxesOf(root, '.cf-diverging-bar-chart__bar')).toHaveLength(3);
+  });
+});
+
+describe('the bar of diverging-bar-chart that grows to the left', () => {
+  it('has a rounded end on the left, and no path at all when it has no width', () => {
+    expect(leftBarPath(50, 10, 20, 10)).toBe('M50,10H34Q30,10 30,14V16Q30,20 34,20H50Z');
+    expect(leftBarPath(50, 10, 0, 10)).toBe('');
   });
 });
 

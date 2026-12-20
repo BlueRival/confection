@@ -5,7 +5,7 @@ import { mockResizes } from '../../../../spec-support/observers.ts';
 import { click, inside, rootOf, send } from '../../../../spec-support/user.ts';
 import './code-block.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
-import { ELLIPSIS, dedent, shortenStart } from './code-block.helpers.ts';
+import { ELLIPSIS, dedent, isWritten, shortenStart } from './code-block.helpers.ts';
 import { samples } from './code-block.samples.ts';
 
 describe('code-block', () => {
@@ -119,6 +119,30 @@ describe('a code block', () => {
     } finally {
       Reflect.deleteProperty(document, 'fonts');
     }
+  });
+});
+
+describe('the text of the code in a code block', () => {
+  it('loses the indent that the page gives it, and keeps the indent inside the code', () => {
+    expect(dedent('\n    if (a) {\n      go();\n    }\n  ')).toBe('if (a) {\n  go();\n}');
+  });
+});
+
+const clipboard = (writeText: (text: string) => Promise<void>): void => {
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+};
+
+describe('the write of a code block to the clipboard', () => {
+  it('is written when the browser takes the text, and is not when the browser refuses it', async () => {
+    const taken: string[] = [];
+    clipboard((text) => {
+      taken.push(text);
+      return Promise.resolve();
+    });
+    expect(await isWritten('npm ci')).toBe(true);
+    expect(taken).toEqual(['npm ci']);
+    clipboard(() => Promise.reject(new Error('refused')));
+    expect(await isWritten('npm ci')).toBe(false);
   });
 });
 

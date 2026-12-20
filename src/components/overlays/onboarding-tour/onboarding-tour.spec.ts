@@ -6,6 +6,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './onboarding-tour.samples.ts';
+import { deepActiveElement } from './onboarding-tour.helpers.ts';
 
 interface TourHost extends HTMLElement {
   open: boolean;
@@ -244,6 +245,24 @@ describe('onboarding-tour', () => {
     } finally {
       layout.restore();
       vi.restoreAllMocks();
+    }
+  });
+});
+
+describe('the focused element of the onboarding tour', () => {
+  it('is found inside shadow roots, down to the element that has the focus', () => {
+    const host = document.createElement('div');
+    const input = document.createElement('input');
+    host.attachShadow({ mode: 'open' }).append(input);
+    document.body.replaceChildren(host);
+    input.focus();
+    // The DOM of the spec run does not give the host the element that is focused in its root, so the root says it.
+    Object.defineProperty(host.shadowRoot, 'activeElement', { value: input });
+    Object.defineProperty(document, 'activeElement', { value: host, configurable: true });
+    try {
+      expect(deepActiveElement()).toBe(input);
+    } finally {
+      Reflect.deleteProperty(document, 'activeElement');
     }
   });
 });

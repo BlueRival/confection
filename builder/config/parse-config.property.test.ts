@@ -9,7 +9,9 @@ import { parseConfig } from './parse-config.ts';
 
 // A fixed seed: a failing run fails the same way every time, and fast-check prints the value that failed.
 const RUNS = { seed: 20261220, numRuns: 200 } as const;
-const FIXTURE = z.record(z.string(), z.unknown()).parse(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'fixtures', 'public.json'), 'utf8')));
+const FIXTURE = z
+  .record(z.string(), z.unknown())
+  .parse(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'fixtures', 'public.json'), 'utf8')));
 
 /** What parseConfig did with the value: the config, or the error it threw. */
 function outcomeOf(raw: unknown): { readonly config?: unknown; readonly error?: unknown } {
@@ -35,7 +37,9 @@ describe('any value a config file can hold', () => {
     await fc.assert(
       fc.property(fc.dictionary(fc.constantFrom('prefix', 'name', 'schema', 'theme'), fc.jsonValue()), (raw) => {
         const { config } = outcomeOf(raw);
-        if (config !== undefined) expect(parseConfig(config)).toEqual(config);
+        if (config !== undefined) {
+          expect(parseConfig(config)).toEqual(config);
+        }
       }),
       RUNS,
     );
@@ -47,7 +51,9 @@ describe('a valid config with one top-level value replaced', () => {
     await fc.assert(
       fc.property(fc.constantFrom(...Object.keys(FIXTURE)), fc.jsonValue(), (key, value) => {
         const { error } = outcomeOf({ ...FIXTURE, [key]: value });
-        if (error !== undefined) expect(error instanceof BuilderError && error.message.includes(key)).toBe(true);
+        if (error !== undefined) {
+          expect(error instanceof BuilderError && error.message.includes(key)).toBe(true);
+        }
       }),
       RUNS,
     );

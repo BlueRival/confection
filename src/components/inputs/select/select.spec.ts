@@ -254,6 +254,29 @@ it('rests a floating label in the box only while the field is empty', async () =
   ]).toEqual([true, false]);
 });
 
+describe('select with keys and focus that change nothing', () => {
+  it('stays open on a key it has no use for, and leaves that key to the browser', async () => {
+    const { host, control, active } = await fruit();
+    await press(control, 'ArrowDown');
+    const event = await press(control, 'Shift');
+    expect([event.defaultPrevented, host.open, active()]).toEqual([false, true, 'Apple']);
+  });
+
+  it('keeps its value when the focus leaves while the list is closed', async () => {
+    const { host, control } = await fruit({ value: 'cherry' });
+    const changes = heard(host, 'change');
+    await leave(control);
+    expect([host.value, host.open, changes]).toEqual(['cherry', false, []]);
+  });
+
+  it('closes on Tab when it has no options to choose from', async () => {
+    const { host, control } = await fruit({ options: [] });
+    await press(control, 'ArrowDown');
+    await press(control, 'Tab');
+    expect(host.open).toBe(false);
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   settings: ['autocomplete', 'name', 'optional'],
   classes: ['cf-select__item--active', 'cf-select__option'],

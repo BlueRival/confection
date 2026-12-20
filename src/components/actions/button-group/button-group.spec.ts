@@ -7,6 +7,7 @@ import { mockResizes } from '../../../../spec-support/observers.ts';
 import { inside, send } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './button-group.samples.ts';
+import { focusable, whenReady } from './button-group.helpers.ts';
 
 const THREE = '<button id="a">One</button><button id="b" disabled>Two</button><button id="c">Three</button><button id="d">Four</button>';
 
@@ -190,6 +191,40 @@ describe('button-group', () => {
     const { buttons } = await toolbar({}, '<button disabled>One</button><button disabled>Two</button>');
     const event = await press(present(buttons[0]), 'Home');
     expect([event.defaultPrevented, stops(buttons)]).toEqual([true, ['-1', '-1']]);
+  });
+});
+
+// The DOM of the spec run does not report delegatesFocus of a shadow root, so the roots say it themselves.
+const delegating = (host: Element, child: Element): void => {
+  const root = host.attachShadow({ mode: 'open', delegatesFocus: true });
+  Object.defineProperty(root, 'delegatesFocus', { value: true });
+  root.append(child);
+};
+
+describe('the helpers of a button group', () => {
+  it('give the focusable element inside nested components that delegate focus, and the element itself otherwise', () => {
+    const outer = document.createElement('div');
+    const inner = document.createElement('div');
+    const button = document.createElement('button');
+    inner.setAttribute('tabindex', '0');
+    delegating(outer, inner);
+    delegating(inner, button);
+    expect(focusable(outer)).toBe(button);
+    expect(focusable(button)).toBe(button);
+  });
+
+  it('wait for a component to say it has drawn, and for nothing else', async () => {
+    const plain = document.createElement('div');
+    const component = document.createElement('div');
+    const order: string[] = [];
+    Reflect.set(component, 'componentOnReady', async () => {
+      await Promise.resolve();
+      order.push('drawn');
+    });
+    await whenReady(plain);
+    await whenReady(component);
+    order.push('after');
+    expect(order).toEqual(['drawn', 'after']);
   });
 });
 

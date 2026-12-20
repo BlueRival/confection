@@ -175,6 +175,27 @@ describe('inline-edit', () => {
   });
 });
 
+describe('the focus of inline-edit', () => {
+  it('goes to the editor only once the editor says it has drawn', async () => {
+    const { host, editor } = await budget();
+    const { promise: gate, resolve: drawn } = Promise.withResolvers<void>();
+    Reflect.set(editor, 'componentOnReady', () => gate);
+    await host.open();
+    await rendered();
+    expect(document.activeElement).not.toBe(editor);
+    drawn();
+    await gate;
+    await rendered();
+    expect(document.activeElement).toBe(editor);
+  });
+
+  it('opens without an editor in its slot, and has nothing to focus', async () => {
+    const host = await mountElement<EditHost>('cf-inline-edit', { fieldLabel: 'Budget', rowName: 'storefront', value: '$60' });
+    await host.open();
+    expect(host.editing).toBe(true);
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   settings: ['error', 'headingLevel', 'note', 'saving'],
 });

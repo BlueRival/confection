@@ -4,6 +4,8 @@ import './gantt-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading, readKeys } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './gantt-chart.samples.ts';
+import { BAR, NAME_LINE, barYOf } from './gantt-chart.helpers.ts';
+import type { GanttRow } from './gantt-chart.types.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, inside, point, textsOf } from '../../../../spec-support/user.ts';
 import { drawChart } from '../../../../spec-support/chart-drawing.ts';
@@ -116,6 +118,24 @@ describe('gantt-chart compact layout', () => {
     const [x0, x1] = (await chip('2026-10-16')) ?? [0, 0];
     // The chip stands on a whole pixel.
     expect(Math.abs((x0 + x1) / 2 - (6 + 15.5 * ((WIDTH - 14) / 31)))).toBeLessThanOrEqual(1);
+  });
+});
+
+describe('the top of a bar of gantt-chart', () => {
+  const row: GanttRow = {
+    r: { type: 'task', task: { id: 't', label: 'one', start: '2026-10-01' }, phase: { label: 'P', slot: 1 } },
+    top: 100,
+    height: 40,
+    lines: ['one', 'two'],
+    nameX: 0,
+    baseline: 0,
+    range: '',
+    index: 0,
+  };
+
+  it('is centered in its row, or below the name lines in a compact chart', () => {
+    expect(barYOf(false)(row)).toBe(100 + (40 - BAR) / 2);
+    expect(barYOf(true)(row)).toBe(100 + 28 + NAME_LINE);
   });
 });
 

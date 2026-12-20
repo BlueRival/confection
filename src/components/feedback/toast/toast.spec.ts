@@ -207,6 +207,16 @@ describe('toast', () => {
   });
 });
 
+describe('showToast on a page that does not define cf-toast', () => {
+  it('says so, and shows nothing', () => {
+    const create = document.createElement.bind(document);
+    const spy = vi.spyOn(document, 'createElement').mockImplementation((name: string) => create(name === 'cf-toast' ? 'div' : name));
+    expect(() => showToast({ message: 'Saved' })).toThrow('cf-toast is not defined on this page');
+    spy.mockRestore();
+    expect(document.querySelector('cf-toast-region')).toBeNull();
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   settings: ['duration'],
 });

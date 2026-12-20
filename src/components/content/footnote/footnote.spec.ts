@@ -46,6 +46,16 @@ describe('footnote', () => {
   });
 });
 
+describe('the notes of a footnote list', () => {
+  it('are numbered only when the slot of the list changes, not for a slotchange of something else', async () => {
+    const host = await mountElement('cf-footnote', { heading: 'Notes' }, '<cf-footnote-item id="note-1" reference="ref-1">First.</cf-footnote-item>');
+    const note = present(host.querySelector('cf-footnote-item'));
+    Reflect.set(note, 'number', 7);
+    await send(note, new Event('slotchange', { bubbles: true }));
+    expect(Reflect.get(note, 'number')).toBe(7);
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   classes: ['cf-footnote__backlink', 'cf-footnote__item', 'cf-footnote__ref', 'cf-footnote__text'],
 });

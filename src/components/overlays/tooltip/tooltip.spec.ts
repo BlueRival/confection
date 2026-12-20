@@ -8,6 +8,7 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { inside, point, press, sendThroughSlot } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './tooltip.samples.ts';
+import { resolveTarget } from './tooltip.helpers.ts';
 
 interface TooltipHost extends HTMLElement {
   open: boolean;
@@ -208,6 +209,27 @@ describe('where a tooltip opens', () => {
     const open = (): Promise<HTMLElement> =>
       mount(`<cf-tooltip text="Exports the findings" placement="${placement}" open><button>Export</button></cf-tooltip>`);
     expect(await opensAbove(open, top, { surface: 'cf-tooltip__bubble', above: 'cf-tooltip--above' })).toBe(above);
+  });
+});
+
+// The DOM of the spec run does not report delegatesFocus of a shadow root, so the roots say it themselves.
+const delegating = (host: Element, ...children: Element[]): void => {
+  const root = host.attachShadow({ mode: 'open', delegatesFocus: true });
+  Object.defineProperty(root, 'delegatesFocus', { value: true });
+  root.append(...children);
+};
+
+describe('the element that carries the description of a tooltip', () => {
+  it('is the focusable element inside a component that delegates focus, however deep, and the element itself otherwise', () => {
+    const outer = document.createElement('div');
+    const middle = document.createElement('div');
+    const button = document.createElement('button');
+    middle.setAttribute('tabindex', '0');
+    delegating(outer, middle);
+    delegating(middle, button);
+    expect(resolveTarget(outer)).toBe(button);
+    expect(resolveTarget(button)).toBe(button);
+    expect(resolveTarget(null)).toBeNull();
   });
 });
 

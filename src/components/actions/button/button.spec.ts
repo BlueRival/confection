@@ -86,6 +86,20 @@ describe('button', () => {
   });
 });
 
+describe('a submit button that has no form to submit', () => {
+  it('does nothing outside a form, and does not submit the form when it is a link', async () => {
+    const lone = await mountElement('cf-button', { type: 'submit' }, 'Send');
+    const submits: Event[] = [];
+    const onSubmit = (event: Event): number => submits.push(event);
+    document.addEventListener('submit', onSubmit);
+    await click(inside(lone, 'button'));
+    const form = await mount('<form><cf-button type="submit" href="/next">Next</cf-button></form>');
+    await click(inside(present(form.querySelector('cf-button')), 'a'));
+    document.removeEventListener('submit', onSubmit);
+    expect(submits).toHaveLength(0);
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   settings: ['name', 'target', 'type', 'value'],
   classes: ['cf-button--icon-only'],
