@@ -14,7 +14,8 @@ describe('feedback-widget', () => {
   });
 });
 
-const answerWith = (host: HTMLElement, answer: 'yes' | 'no'): Promise<MouseEvent> => click(allInside(host, '[part="choice"]')[answer === 'yes' ? 0 : 1]!);
+const answerWith = (host: HTMLElement, answer: 'yes' | 'no'): Promise<MouseEvent> =>
+  click(allInside(host, '[part="choice"]')[answer === 'yes' ? 0 : 1]!);
 
 describe('how a person gives feedback', () => {
   it('sends a yes at once, thanks the person, and puts the focus on the thanks', async () => {
@@ -37,7 +38,8 @@ describe('how a person gives feedback', () => {
   });
 
   it.each([
-    { commentOn: 'both', answer: 'yes', asks: true }, { commentOn: 'none', answer: 'no', asks: false },
+    { commentOn: 'both', answer: 'yes', asks: true },
+    { commentOn: 'none', answer: 'no', asks: false },
   ] as const)('with commentOn $commentOn, a $answer leads to a comment: $asks', async ({ commentOn, answer, asks }) => {
     const host = await mountElement('cf-feedback-widget', { commentOn });
     await answerWith(host, answer);

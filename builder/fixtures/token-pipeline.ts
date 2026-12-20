@@ -34,6 +34,9 @@ export function runTokens(config: Config, folder: string): TokenRun {
     fs.writeFileSync(file, text);
     return file;
   });
-  const outputs = buildTokens(files.filter((file) => file.endsWith('.tokens.json')), { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space') });
+  const outputs = buildTokens(
+    files.filter((file) => file.endsWith('.tokens.json')),
+    { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space') },
+  );
   return { config, data: tokens.data, report: tokens.report, outputs };
 }

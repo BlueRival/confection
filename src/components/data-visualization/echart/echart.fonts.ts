@@ -15,7 +15,8 @@ function charactersOf(option: OptionObject): string {
 
 // Whether the page has the font for these characters. WebKit gives a font the status `error` while it loads, when the font is shown as soon as it
 // is there (`font-display: swap`), and then says that it has the font. So a font with that status is asked for again; one that did fail fails at once.
-const isThere = (font: string, characters: string): boolean => document.fonts.check(font, characters) && ![...document.fonts].some((face) => face.status === 'error');
+const isThere = (font: string, characters: string): boolean =>
+  document.fonts.check(font, characters) && ![...document.fonts].some((face) => face.status === 'error');
 
 /** Starts to load the fonts that the texts of the option need. Resolves when each is there or failed; null when nothing is to load. */
 export function fontsOnTheirWay(option: OptionObject, t: Tokens): Promise<unknown> | null {
@@ -29,7 +30,9 @@ export function fontsOnTheirWay(option: OptionObject, t: Tokens): Promise<unknow
 
 /** Waits for the fonts as long as a chart may stay empty. Tells whether they came in that time. */
 export function inTime(fonts: Promise<unknown>): Promise<boolean> {
-  const tooLong = new Promise<boolean>((resolve) => { setTimeout(() => resolve(false), LONGEST_WAIT); });
+  const tooLong = new Promise<boolean>((resolve) => {
+    setTimeout(() => resolve(false), LONGEST_WAIT);
+  });
   return Promise.race([fonts.then(() => true), tooLong]);
 }
 

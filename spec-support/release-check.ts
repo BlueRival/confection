@@ -25,7 +25,12 @@ export const releaseProblems = ({ tag, manifest, changes, readme }: Release): re
 
 if (import.meta.main) {
   const read = (file: string): string => fs.readFileSync(path.resolve(import.meta.dirname, '..', file), 'utf8');
-  const problems = releaseProblems({ tag: process.argv[2] ?? '', manifest: read('package.json'), changes: read('CHANGELOG.md'), readme: read('README.md') });
+  const problems = releaseProblems({
+    tag: process.argv[2] ?? '',
+    manifest: read('package.json'),
+    changes: read('CHANGELOG.md'),
+    readme: read('README.md'),
+  });
   for (const problem of problems) console.error(problem);
   process.exitCode = problems.length === 0 ? 0 : 1;
 }

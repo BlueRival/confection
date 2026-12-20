@@ -17,7 +17,12 @@ describe.concurrent.each(ENGINE_NAMES)('the open list of a select in %s', (engin
     page.on('console', (message) => warnings.push(message.text()));
     await registerLibrary(page, [select]);
     await page.evaluate(() => {
-      Object.assign(document.querySelector('.hydrated') ?? {}, { options: [{ value: 'a', label: 'First' }, { value: 'b', label: 'Second' }] });
+      Object.assign(document.querySelector('.hydrated') ?? {}, {
+        options: [
+          { value: 'a', label: 'First' },
+          { value: 'b', label: 'Second' },
+        ],
+      });
       scrollTo(0, 600);
     });
     await page.getByRole('combobox').click();
@@ -27,18 +32,24 @@ describe.concurrent.each(ENGINE_NAMES)('the open list of a select in %s', (engin
   afterAll(() => browser.close());
 
   // How far the list is from the left edge and the bottom of its field, and how far the page is scrolled.
-  const readPlace = (): Promise<{ left: number; below: number; scrolled: number }> => page.evaluate(async () => {
-    const frame = (): Promise<number> => new Promise((done) => { requestAnimationFrame(done); });
-    await frame();
-    await frame();
-    const root = document.querySelector('.hydrated')?.shadowRoot;
-    const [field, list] = ['combobox', 'listbox'].map((role) => root?.querySelector(`[role="${role}"]`)?.getBoundingClientRect() ?? new DOMRect());
-    return { left: Math.round(list!.left - field!.left), below: Math.round(list!.top - field!.bottom), scrolled: scrollY };
-  });
+  const readPlace = (): Promise<{ left: number; below: number; scrolled: number }> =>
+    page.evaluate(async () => {
+      const frame = (): Promise<number> =>
+        new Promise((done) => {
+          requestAnimationFrame(done);
+        });
+      await frame();
+      await frame();
+      const root = document.querySelector('.hydrated')?.shadowRoot;
+      const [field, list] = ['combobox', 'listbox'].map((role) => root?.querySelector(`[role="${role}"]`)?.getBoundingClientRect() ?? new DOMRect());
+      return { left: Math.round(list!.left - field!.left), below: Math.round(list!.top - field!.bottom), scrolled: scrollY };
+    });
 
   it('stays at its field when the page scrolls, and no script moves it', async () => {
     expect(await readPlace()).toEqual({ left: 0, below: 4, scrolled: 600 });
-    await page.evaluate(() => { scrollTo(0, 750); });
+    await page.evaluate(() => {
+      scrollTo(0, 750);
+    });
     expect(await readPlace()).toEqual({ left: 0, below: 4, scrolled: 750 });
     expect(warnings).toEqual([]);
   });

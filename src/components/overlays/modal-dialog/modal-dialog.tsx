@@ -28,7 +28,13 @@ import type { Size } from '../../../shared/setting-types';
  */
 @Component({
   tag: 'cf-modal-dialog',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/slotted-container.css', '../../../shared/visually-hidden-text.css', 'modal-dialog.css', 'modal-dialog.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/slotted-container.css',
+    '../../../shared/visually-hidden-text.css',
+    'modal-dialog.css',
+    'modal-dialog.host.css',
+  ],
   shadow: true,
 })
 export class CfModalDialog {
@@ -223,18 +229,40 @@ export class CfModalDialog {
   render() {
     const classes = { 'cf-modal-dialog': true, [`cf-modal-dialog--${this.size}`]: true };
     return (
-      <dialog part="dialog" class={classes} role={this.alert ? 'alertdialog' : undefined} aria-labelledby="heading"
-        aria-describedby={this.alert ? 'body' : undefined} onCancel={this.handleCancel} onClose={this.handleClose} onKeyDown={this.handleKeydown}>
+      <dialog
+        part="dialog"
+        class={classes}
+        role={this.alert ? 'alertdialog' : undefined}
+        aria-labelledby="heading"
+        aria-describedby={this.alert ? 'body' : undefined}
+        onCancel={this.handleCancel}
+        onClose={this.handleClose}
+        onKeyDown={this.handleKeydown}
+      >
         <div class="cf-modal-dialog__frame" onPointerDown={this.handlePointerDown} onClick={this.handleBackdropClick}>
           <div part="surface" class="cf-modal-dialog__surface">
             <div part="header" class="cf-modal-dialog__header">
-              <h2 part="heading" class="cf-modal-dialog__heading" id="heading" tabindex="-1">{this.heading}</h2>
-              <button part="close-button" class="cf-modal-dialog__close" type="button" aria-label={textOf(this.host, 'close')} onClick={this.handleCloseButton}>
+              <h2 part="heading" class="cf-modal-dialog__heading" id="heading" tabindex="-1">
+                {this.heading}
+              </h2>
+              <button
+                part="close-button"
+                class="cf-modal-dialog__close"
+                type="button"
+                aria-label={textOf(this.host, 'close')}
+                onClick={this.handleCloseButton}
+              >
                 <Icon name="close" class="cf-modal-dialog__close-icon" />
               </button>
             </div>
-            <div part="body" class="cf-modal-dialog__body cf-slotted-container" id="body" tabindex={this.scrolls ? '0' : undefined}
-              role={this.scrolls ? 'region' : undefined} aria-labelledby={this.scrolls ? 'heading' : undefined}>
+            <div
+              part="body"
+              class="cf-modal-dialog__body cf-slotted-container"
+              id="body"
+              tabindex={this.scrolls ? '0' : undefined}
+              role={this.scrolls ? 'region' : undefined}
+              aria-labelledby={this.scrolls ? 'heading' : undefined}
+            >
               <slot></slot>
             </div>
             <div part="footer" class="cf-modal-dialog__footer" hidden={!this.hasFooter}>

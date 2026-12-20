@@ -1,6 +1,10 @@
 import type { TreeEntry, TreeInfo, TreeNode } from './tree-view.types';
 
-interface Pending { list: readonly TreeNode[]; parent: TreeNode | null; level: number }
+interface Pending {
+  list: readonly TreeNode[];
+  parent: TreeNode | null;
+  level: number;
+}
 
 // Every node by id, with its parent, level, and siblings. The nodes are listed from the top down with a stack.
 export function indexNodes(nodes: readonly TreeNode[]): Map<string, TreeInfo> {
@@ -29,14 +33,14 @@ export function visibleNodes(nodes: readonly TreeNode[], expanded: readonly stri
 
 // The rows of the nodes that show, made from the leaves up: the nodes are listed from the top down with a stack, then
 // each row is made after the rows of its own children, which it holds in its group.
-export function buildRows<Row>(
-  nodes: readonly TreeNode[], expanded: readonly string[], makeRow: (entry: TreeEntry<Row>) => Row,
-): Row[] {
+export function buildRows<Row>(nodes: readonly TreeNode[], expanded: readonly string[], makeRow: (entry: TreeEntry<Row>) => Row): Row[] {
   const entries: TreeEntry<Row>[] = [];
   const stack: TreeEntry<Row>[] = [];
   const push = (list: readonly TreeNode[], depth: number, parent: TreeEntry<Row> | null): void => {
     const pending: TreeEntry<Row>[] = [];
-    list.forEach((node, i) => { pending.push({ node, level: depth, i, size: list.length, parent, rendered: [] }); });
+    list.forEach((node, i) => {
+      pending.push({ node, level: depth, i, size: list.length, parent, rendered: [] });
+    });
     stack.push(...pending.reverse());
   };
   push(nodes, 1, null);

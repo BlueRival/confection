@@ -5,15 +5,23 @@
   }
 
   /* The two ends of the diverging palette. They show direction around zero, not good or bad. */
-  .cf-diverging-bar-chart__bar--positive { fill: var(--cf-color-dataviz-diverging-red-blue-8); }
-  .cf-diverging-bar-chart__bar--negative { fill: var(--cf-color-dataviz-diverging-red-blue-2); }
+  .cf-diverging-bar-chart__bar--positive {
+    fill: var(--cf-color-dataviz-diverging-red-blue-8);
+  }
+  .cf-diverging-bar-chart__bar--negative {
+    fill: var(--cf-color-dataviz-diverging-red-blue-2);
+  }
 
   .cf-diverging-bar-chart__bar--active {
     opacity: 0.8;
   }
 
-  .cf-diverging-bar-chart__key--positive { color: var(--cf-color-dataviz-diverging-red-blue-8); }
-  .cf-diverging-bar-chart__key--negative { color: var(--cf-color-dataviz-diverging-red-blue-2); }
+  .cf-diverging-bar-chart__key--positive {
+    color: var(--cf-color-dataviz-diverging-red-blue-8);
+  }
+  .cf-diverging-bar-chart__key--negative {
+    color: var(--cf-color-dataviz-diverging-red-blue-2);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .cf-diverging-bar-chart__bar {

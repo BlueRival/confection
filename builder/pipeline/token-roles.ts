@@ -9,19 +9,60 @@ export const TOKEN_ROLES_FILE = 'builder/stock/token-roles.json';
 
 /** The roles of the Office service: the color table of the model (the key of the table follows `office.`), the three font stacks, the lengths, the prefix of the chart colors, and the groups of the numbered categorical colors, of the status colors, and of the type styles. */
 export const OFFICE_ROLES = [
-  'office.canvas', 'office.surfaceSubtle', 'office.surfaceSunken', 'office.brandSurface', 'office.brandSubtle',
-  'office.text', 'office.textSecondary', 'office.textInverse', 'office.onBrand', 'office.link', 'office.linkVisited',
-  'office.borderSubtle', 'office.borderDefault', 'office.borderStrong', 'office.borderBrand', 'office.primary', 'office.onPrimary',
-  'office.family-display', 'office.family-text', 'office.family-mono',
-  'office.border-thin', 'office.border-thick', 'office.border-heavy',
-  'office.band-height', 'office.band-line-height', 'office.band-thick', 'office.band-thin', 'office.rule',
-  'office.logo-height', 'office.figure-height', 'office.header-height', 'office.letterhead-height',
-  'office.cover-before', 'office.cover-after', 'office.page-margin', 'office.header-footer',
-  'office.spacing-before', 'office.spacing-after', 'office.numbering-indent', 'office.default-tab-stop',
-  'office.cell-padding', 'office.row-padding', 'office.level-before',
-  'office.slide-margin', 'office.slide-gap', 'office.slide-top', 'office.footer-height', 'office.footer-bottom',
-  'office.title-row-height', 'office.head-row-height',
-  'office.categorical', 'office.categorical-numbered', 'office.status', 'office.type',
+  'office.canvas',
+  'office.surfaceSubtle',
+  'office.surfaceSunken',
+  'office.brandSurface',
+  'office.brandSubtle',
+  'office.text',
+  'office.textSecondary',
+  'office.textInverse',
+  'office.onBrand',
+  'office.link',
+  'office.linkVisited',
+  'office.borderSubtle',
+  'office.borderDefault',
+  'office.borderStrong',
+  'office.borderBrand',
+  'office.primary',
+  'office.onPrimary',
+  'office.family-display',
+  'office.family-text',
+  'office.family-mono',
+  'office.border-thin',
+  'office.border-thick',
+  'office.border-heavy',
+  'office.band-height',
+  'office.band-line-height',
+  'office.band-thick',
+  'office.band-thin',
+  'office.rule',
+  'office.logo-height',
+  'office.figure-height',
+  'office.header-height',
+  'office.letterhead-height',
+  'office.cover-before',
+  'office.cover-after',
+  'office.page-margin',
+  'office.header-footer',
+  'office.spacing-before',
+  'office.spacing-after',
+  'office.numbering-indent',
+  'office.default-tab-stop',
+  'office.cell-padding',
+  'office.row-padding',
+  'office.level-before',
+  'office.slide-margin',
+  'office.slide-gap',
+  'office.slide-top',
+  'office.footer-height',
+  'office.footer-bottom',
+  'office.title-row-height',
+  'office.head-row-height',
+  'office.categorical',
+  'office.categorical-numbered',
+  'office.status',
+  'office.type',
 ] as const;
 export const officeRoleSchema = z.enum(OFFICE_ROLES);
 export type OfficeRole = z.infer<typeof officeRoleSchema>;
@@ -32,8 +73,19 @@ export type OfficeRole = z.infer<typeof officeRoleSchema>;
  * warning and the accent, the data visualization colors, the band), the start of the chart colors, and the start of the font weights.
  */
 export const ENGINE_ROLES = [
-  'engines.brand-text', 'engines.brand-fill', 'engines.brand-warning', 'engines.dark-canvas', 'engines.accent-action', 'engines.ink',
-  'engines.brand-border', 'engines.warning-actions', 'engines.accent-actions', 'engines.chart-colors', 'engines.dataviz', 'engines.band', 'engines.font-weight',
+  'engines.brand-text',
+  'engines.brand-fill',
+  'engines.brand-warning',
+  'engines.dark-canvas',
+  'engines.accent-action',
+  'engines.ink',
+  'engines.brand-border',
+  'engines.warning-actions',
+  'engines.accent-actions',
+  'engines.chart-colors',
+  'engines.dataviz',
+  'engines.band',
+  'engines.font-weight',
 ] as const;
 /** The one role of the engines whose value is a list, in `lists`: the pairs of tokens whose contrast the engines check. */
 export const CONTRAST_PAIRS_ROLE = 'engines.contrast-pairs';
@@ -49,7 +101,9 @@ export type TokenRoleName = (typeof TOKEN_ROLE_NAMES)[number];
 const tokenNameSchema = z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'a token name: lower case letters, digits, "." and "-"');
 
 /** A pair of tokens whose contrast is checked: the text token, the token it sits on, the least ratio, and whether a system may lack both (the pair is then left out). */
-const contrastPairSchema = z.strictObject({ fg: tokenNameSchema, bg: tokenNameSchema, min: z.number().positive(), optional: z.boolean().optional() }).readonly();
+const contrastPairSchema = z
+  .strictObject({ fg: tokenNameSchema, bg: tokenNameSchema, min: z.number().positive(), optional: z.boolean().optional() })
+  .readonly();
 export type ContrastPair = z.infer<typeof contrastPairSchema>;
 
 /**

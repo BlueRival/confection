@@ -30,7 +30,19 @@ export class CfStatusDot {
     const tone = TONES.includes(this.tone) ? this.tone : 'neutral';
     const classes = { 'cf-status-dot': true, [`cf-status-dot--${tone}`]: tone !== 'neutral' };
     return (
-      <span part="base" class={classes}><span part="label" class="cf-status-dot__label">{this.label}</span>{this.detail ? <Fragment>{' '}<span part="detail" class="cf-status-dot__detail">{this.detail}</span></Fragment> : null}</span>
+      <span part="base" class={classes}>
+        <span part="label" class="cf-status-dot__label">
+          {this.label}
+        </span>
+        {this.detail ? (
+          <Fragment>
+            {' '}
+            <span part="detail" class="cf-status-dot__detail">
+              {this.detail}
+            </span>
+          </Fragment>
+        ) : null}
+      </span>
     );
   }
 }

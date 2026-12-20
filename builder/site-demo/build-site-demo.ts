@@ -4,4 +4,8 @@ import path from 'node:path';
 import { commandBuild, writeDemos } from './write-demos.ts';
 
 const root = path.resolve(import.meta.dirname, '..', '..');
-console.log((await writeDemos(path.join(root, 'site', 'pages', 'overview', 'public'), commandBuild(path.join(root, 'builder', 'compiled', 'confection.js')))).join('\n'));
+console.log(
+  (
+    await writeDemos(path.join(root, 'site', 'pages', 'overview', 'public'), commandBuild(path.join(root, 'builder', 'compiled', 'confection.js')))
+  ).join('\n'),
+);

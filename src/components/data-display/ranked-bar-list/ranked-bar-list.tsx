@@ -60,9 +60,15 @@ export class CfRankedBarList {
       <ol part="base" class={classes} aria-label={this.label || textOf(this.host, 'rankedList')}>
         {this.items.map((item) => (
           <li part="item" class="cf-ranked-bar-list__item">
-            <span part="label" class="cf-ranked-bar-list__label">{item.label}</span>
-            <span part="value" class="cf-ranked-bar-list__value">{item.value}</span>
-            <div part="bar" class="cf-ranked-bar-list__bar" aria-hidden="true"><div part="fill" class="cf-ranked-bar-list__fill"></div></div>
+            <span part="label" class="cf-ranked-bar-list__label">
+              {item.label}
+            </span>
+            <span part="value" class="cf-ranked-bar-list__value">
+              {item.value}
+            </span>
+            <div part="bar" class="cf-ranked-bar-list__bar" aria-hidden="true">
+              <div part="fill" class="cf-ranked-bar-list__fill"></div>
+            </div>
           </li>
         ))}
       </ol>

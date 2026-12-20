@@ -8,7 +8,13 @@ const same = (text: string): string => text;
 describe('parseGuidance', () => {
   it('gives each section under its own name, without its heading', () => {
     const text = SECTIONS.map((heading, index) => `## ${heading}\n\n- Text ${index}.\n`).join('\n');
-    expect(parseGuidance(text, same)).toEqual({ whenToUse: '- Text 0.', whenNotToUse: '- Text 1.', contentRules: '- Text 2.', accessibility: '- Text 3.', relatedItems: '- Text 4.' });
+    expect(parseGuidance(text, same)).toEqual({
+      whenToUse: '- Text 0.',
+      whenNotToUse: '- Text 1.',
+      contentRules: '- Text 2.',
+      accessibility: '- Text 3.',
+      relatedItems: '- Text 4.',
+    });
   });
 
   it('keeps the paragraphs and the lists inside a section as they are written', () => {

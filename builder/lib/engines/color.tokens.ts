@@ -72,16 +72,39 @@ const entrySchema = z
 type Entry = z.infer<typeof entrySchema>;
 
 const categoricalSchema = z
-  .object({ group: z.literal('categorical'), names: z.array(z.string()).readonly(), light: z.string(), dark: z.string(), desc: z.string(), labels: z.string(), labelDesc: z.string() })
+  .object({
+    group: z.literal('categorical'),
+    names: z.array(z.string()).readonly(),
+    light: z.string(),
+    dark: z.string(),
+    desc: z.string(),
+    labels: z.string(),
+    labelDesc: z.string(),
+  })
   .readonly();
-const sameSteps = (group: { readonly light: readonly unknown[]; readonly dark: readonly unknown[] }): boolean => group.light.length === group.dark.length;
+const sameSteps = (group: { readonly light: readonly unknown[]; readonly dark: readonly unknown[] }): boolean =>
+  group.light.length === group.dark.length;
 const SAME_STEPS = 'light and dark need the same number of steps';
 const sequentialSchema = z
-  .object({ group: z.literal('sequential'), roles: z.array(z.string()).readonly(), light: z.array(z.number()).readonly(), dark: z.array(z.number()).readonly(), desc: z.string(), descDark: z.string() })
+  .object({
+    group: z.literal('sequential'),
+    roles: z.array(z.string()).readonly(),
+    light: z.array(z.number()).readonly(),
+    dark: z.array(z.number()).readonly(),
+    desc: z.string(),
+    descDark: z.string(),
+  })
   .refine(sameSteps, SAME_STEPS)
   .readonly();
 const divergingSchema = z
-  .object({ group: z.literal('diverging'), from: z.string(), to: z.string(), light: z.array(z.string()).readonly(), dark: z.array(z.string()).readonly(), desc: z.string() })
+  .object({
+    group: z.literal('diverging'),
+    from: z.string(),
+    to: z.string(),
+    light: z.array(z.string()).readonly(),
+    dark: z.array(z.string()).readonly(),
+    desc: z.string(),
+  })
   .refine(sameSteps, SAME_STEPS)
   .readonly();
 const bandGroupSchema = z.object({ group: z.literal('band') }).readonly();
@@ -96,7 +119,8 @@ const registrySchema = z
     const paths = new Set(entries.map((entry) => entry.path));
     for (const entry of entries) {
       for (const fill of [entry.light, entry.dark].flatMap(fillsOf)) {
-        if (!paths.has(fill)) context.addIssue({ code: 'custom', message: `${entry.path} is a text color on ${fill}, which is no token of the table` });
+        if (!paths.has(fill))
+          context.addIssue({ code: 'custom', message: `${entry.path} is a text color on ${fill}, which is no token of the table` });
       }
     }
   })
@@ -107,7 +131,9 @@ const alphaSchema = z.object({ $value: z.number() });
 const opacitySchema = z.object({ opacity: z.object({ scrim: alphaSchema, state: z.record(z.string(), alphaSchema) }) });
 
 /** The family of each role by its letter in the role table. */
-const familiesSchema = z.object({ n: z.string(), p: z.string(), e: z.string(), v: z.string(), s: z.string(), w: z.string(), a: z.string(), i: z.string(), g: z.string() }).readonly();
+const familiesSchema = z
+  .object({ n: z.string(), p: z.string(), e: z.string(), v: z.string(), s: z.string(), w: z.string(), a: z.string(), i: z.string(), g: z.string() })
+  .readonly();
 
 /** What the choosers work with: the config, the palette, the families of the roles, the notes for the report, and the values the choosers have decided. */
 const contextSchema = z
@@ -174,7 +200,20 @@ function makeContext(cfg: NormalizedConfig, palette: Palette, from: Sources): Co
   const fam = { n: r.neutral, p: r.primary, e: r.error, v: r.visited, s: r.success, w: r.warning, a: r.accent, i: r.info, g: r.gradientEnd };
   const ramp = (role: string, grade: number | string) => `{color.${familyOf(fam, role)}.${grade}}`;
   const inkAlias = cfg.ink ? '{color.brand.ink}' : ramp('n', 95);
-  return { cfg, fam, ramp, inkAlias, shadowHex: palette.shadowHex, hexOfAlias: palette.hexOfAlias, label: inkLabel(cfg), ...alphasOf(registry), registry, roles, notes: [], decided: {} };
+  return {
+    cfg,
+    fam,
+    ramp,
+    inkAlias,
+    shadowHex: palette.shadowHex,
+    hexOfAlias: palette.hexOfAlias,
+    label: inkLabel(cfg),
+    ...alphasOf(registry),
+    registry,
+    roles,
+    notes: [],
+    decided: {},
+  };
 }
 
 function darkNeutral(ctx: Context, mode: Mode): string {
@@ -243,12 +282,16 @@ function decideBrandText(ctx: Context): string {
   const fallback = ctx.ramp('p', 60);
   const surfaces = ['{color.white}', ctx.ramp('n', 5)].map((a) => ctx.hexOfAlias(a));
   if (!alias) {
-    ctx.notes.push(`The brand has no color named ${ctx.fam.p}, so ${roleToken(ctx, 'engines.brand-text')} and ${roleToken(ctx, 'engines.brand-border')} use ${fallback}.`);
+    ctx.notes.push(
+      `The brand has no color named ${ctx.fam.p}, so ${roleToken(ctx, 'engines.brand-text')} and ${roleToken(ctx, 'engines.brand-border')} use ${fallback}.`,
+    );
     return fallback;
   }
   const worst = Math.min(...surfaces.map((s) => contrast(ctx.hexOfAlias(alias), s)));
   if (worst >= MIN_TEXT) return alias;
-  ctx.notes.push(`color.brand.${ctx.fam.p} has ${worst.toFixed(2)}:1 against the light surfaces, below ${MIN_TEXT}:1. ${roleToken(ctx, 'engines.brand-text')} and ${roleToken(ctx, 'engines.brand-border')} use ${fallback} instead.`);
+  ctx.notes.push(
+    `color.brand.${ctx.fam.p} has ${worst.toFixed(2)}:1 against the light surfaces, below ${MIN_TEXT}:1. ${roleToken(ctx, 'engines.brand-text')} and ${roleToken(ctx, 'engines.brand-border')} use ${fallback} instead.`,
+  );
   return fallback;
 }
 
@@ -263,7 +306,9 @@ function decideBrandFill(ctx: Context): string {
   const hex = ctx.hexOfAlias(alias);
   const worst = Math.min(...MODES.map((m) => bestScore(ctx, m, [hex])));
   if (worst >= MIN_TEXT) return alias;
-  ctx.notes.push(`Neither white nor the dark neutral reaches ${MIN_TEXT}:1 on color.brand.${ctx.fam.p} (best ${worst.toFixed(2)}:1). ${roleToken(ctx, 'engines.brand-fill')} uses ${fallback} instead.`);
+  ctx.notes.push(
+    `Neither white nor the dark neutral reaches ${MIN_TEXT}:1 on color.brand.${ctx.fam.p} (best ${worst.toFixed(2)}:1). ${roleToken(ctx, 'engines.brand-fill')} uses ${fallback} instead.`,
+  );
   return fallback;
 }
 
@@ -303,9 +348,13 @@ function decideWarning(ctx: Context, table: ReadonlyMap<string, Entry>): string 
     return fallback;
   }
   const state = (mode: Mode, name: string) => stateHex(ctx, entryAt(table, `${roleToken(ctx, 'engines.warning-actions')}.${name}`), mode);
-  const worst = Math.min(...MODES.map((m) => bestScore(ctx, m, [ctx.hexOfAlias(alias), state(m, 'background-hover'), state(m, 'background-pressed')])));
+  const worst = Math.min(
+    ...MODES.map((m) => bestScore(ctx, m, [ctx.hexOfAlias(alias), state(m, 'background-hover'), state(m, 'background-pressed')])),
+  );
   if (worst >= MIN_TEXT) return alias;
-  ctx.notes.push(`Text on color.brand.${ctx.fam.w} and its hover and pressed grades reaches only ${worst.toFixed(2)}:1, below ${MIN_TEXT}:1. Warning fills use ${fallback} instead.`);
+  ctx.notes.push(
+    `Text on color.brand.${ctx.fam.w} and its hover and pressed grades reaches only ${worst.toFixed(2)}:1, below ${MIN_TEXT}:1. Warning fills use ${fallback} instead.`,
+  );
   return fallback;
 }
 
@@ -327,13 +376,15 @@ function categoricalEntries(group: z.infer<typeof categoricalSchema>, ctx: Conte
 }
 
 function sequentialEntries(group: z.infer<typeof sequentialSchema>, ctx: Context): Entry[] {
-  return group.roles.flatMap((role) => group.light.map((lightGrade, i) => ({
-    path: `${roleToken(ctx, 'engines.dataviz')}.${group.group}.${familyOf(ctx.fam, role)}.${i + 1}`,
-    light: `${role}.${lightGrade}`,
-    dark: `${role}.${group.dark[i]}`,
-    desc: fill(group.desc, { n: i + 1, family: familyOf(ctx.fam, role) }),
-    descDark: fill(group.descDark, { n: i + 1, family: familyOf(ctx.fam, role) }),
-  })));
+  return group.roles.flatMap((role) =>
+    group.light.map((lightGrade, i) => ({
+      path: `${roleToken(ctx, 'engines.dataviz')}.${group.group}.${familyOf(ctx.fam, role)}.${i + 1}`,
+      light: `${role}.${lightGrade}`,
+      dark: `${role}.${group.dark[i]}`,
+      desc: fill(group.desc, { n: i + 1, family: familyOf(ctx.fam, role) }),
+      descDark: fill(group.descDark, { n: i + 1, family: familyOf(ctx.fam, role) }),
+    })),
+  );
 }
 
 function divergingEntries(group: z.infer<typeof divergingSchema>, ctx: Context): Entry[] {
@@ -370,7 +421,8 @@ function expandGroup(group: Group, ctx: Context): Entry[] {
   }
 }
 
-const applies = (entry: Entry, ctx: Context): boolean => !entry.when || Object.entries(entry.when).every(([key, value]) => optionOf(ctx.cfg, key) === value);
+const applies = (entry: Entry, ctx: Context): boolean =>
+  !entry.when || Object.entries(entry.when).every(([key, value]) => optionOf(ctx.cfg, key) === value);
 
 function expandTable(table: z.infer<typeof registrySchema>['tokens'], ctx: Context): Entry[] {
   return table.flatMap((raw) => {
@@ -429,10 +481,14 @@ function decidePrimaryBright(ctx: Context): string {
   const fallback = ctx.ramp('p', 30);
   if (ctx.cfg.roles.primaryAction !== 'bright') return fallback;
   const alias = brandAliasFor(ctx, 'p');
-  if (!alias) throw new Error(`roles.primaryAction is "bright", but the brand has no color named ${ctx.fam.p} to fill primary actions with. Use "solid".`);
+  if (!alias)
+    throw new Error(`roles.primaryAction is "bright", but the brand has no color named ${ctx.fam.p} to fill primary actions with. Use "solid".`);
   const gray = ctx.hexOfAlias(ctx.ramp('n', BRIGHT_TEXT_GRADE));
   const worst = Math.min(...[alias, ctx.ramp('p', 20), ctx.ramp('p', 30)].map((fillAlias) => contrast(gray, ctx.hexOfAlias(fillAlias))));
-  if (worst < MIN_TEXT) throw new Error(`roles.primaryAction is "bright", but dark gray text reaches only ${worst.toFixed(2)}:1 on color.brand.${ctx.fam.p} and its hover and pressed grades, below ${MIN_TEXT}:1. "bright" needs a light primary color. Use "solid".`);
+  if (worst < MIN_TEXT)
+    throw new Error(
+      `roles.primaryAction is "bright", but dark gray text reaches only ${worst.toFixed(2)}:1 on color.brand.${ctx.fam.p} and its hover and pressed grades, below ${MIN_TEXT}:1. "bright" needs a light primary color. Use "solid".`,
+    );
   return alias;
 }
 
@@ -468,7 +524,10 @@ function decidePrimaryFill(ctx: Context, mode: Mode): States {
   const page = ctx.hexOfAlias(mode === 'light' ? '{color.white}' : ctx.ramp('n', 95));
   const ink = hexOf(ctx, pickOn(ctx, neutralInks(ctx, mode), [ctx.hexOfAlias(alias)]));
   const own = brandStates(ctx, FIRST_STATE[mode], (hex) => contrast(ink, hex) >= MIN_TEXT && contrast(page, hex) >= MIN_FILL[mode]);
-  if (!own && mode === 'light') ctx.notes.push(`color.brand.${ctx.fam.p} cannot fill a solid primary action: its text is not readable in every state, or the action does not show on the page. ${fallback[0]} fills it instead.`);
+  if (!own && mode === 'light')
+    ctx.notes.push(
+      `color.brand.${ctx.fam.p} cannot fill a solid primary action: its text is not readable in every state, or the action does not show on the page. ${fallback[0]} fills it instead.`,
+    );
   return own ?? fallback;
 }
 
@@ -488,9 +547,16 @@ function decideActions(ctx: Context): Record<string, string> {
   const [text, textHover] = decideOnPage(ctx, MIN_TEXT);
   const [shape, shapeHover] = decideOnPage(ctx, MIN_SHAPE);
   return {
-    $primaryFill: light, $primaryFillHover: lightHover, $primaryFillPressed: lightPressed,
-    $primaryFillDark: dark, $primaryFillDarkHover: darkHover, $primaryFillDarkPressed: darkPressed,
-    $actionText: text, $actionTextHover: textHover, $actionShape: shape, $actionShapeHover: shapeHover,
+    $primaryFill: light,
+    $primaryFillHover: lightHover,
+    $primaryFillPressed: lightPressed,
+    $primaryFillDark: dark,
+    $primaryFillDarkHover: darkHover,
+    $primaryFillDarkPressed: darkPressed,
+    $actionText: text,
+    $actionTextHover: textHover,
+    $actionShape: shape,
+    $actionShapeHover: shapeHover,
   };
 }
 

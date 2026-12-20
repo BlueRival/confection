@@ -36,12 +36,25 @@ describe('sign in page behavior', () => {
     const main = inside(host, 'main');
     main.scrollIntoView = vi.fn();
     const click = await send(inside(host, '[part="skip-link"]'), new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }));
-    expect([click.defaultPrevented, host.shadowRoot?.activeElement === main, vi.mocked(main.scrollIntoView).mock.calls]).toEqual([true, true, [[{ block: 'start' }]]]);
+    expect([click.defaultPrevented, host.shadowRoot?.activeElement === main, vi.mocked(main.scrollIntoView).mock.calls]).toEqual([
+      true,
+      true,
+      [[{ block: 'start' }]],
+    ]);
   });
 
   it('lists the help links, and none when there are none', async () => {
-    const host = await mountElement('cf-sign-in-page', { heading: 'Sign in', help: [{ label: 'Help', href: '#h' }, { label: 'Contact', href: '#c' }] });
-    expect([textsOf(host, '[part="help"] cf-link'), allInside(host, '[part="help"] cf-link').map((link) => Reflect.get(link, 'href'))]).toEqual([['Help', 'Contact'], ['#h', '#c']]);
+    const host = await mountElement('cf-sign-in-page', {
+      heading: 'Sign in',
+      help: [
+        { label: 'Help', href: '#h' },
+        { label: 'Contact', href: '#c' },
+      ],
+    });
+    expect([textsOf(host, '[part="help"] cf-link'), allInside(host, '[part="help"] cf-link').map((link) => Reflect.get(link, 'href'))]).toEqual([
+      ['Help', 'Contact'],
+      ['#h', '#c'],
+    ]);
     const bare = await mountElement('cf-sign-in-page', { heading: 'Sign in' });
     expect(bare.shadowRoot?.querySelector('[part="help"]')).toBeNull();
   });

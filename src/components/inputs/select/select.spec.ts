@@ -9,12 +9,21 @@ import { allInside, click, heard, inside, leave, point, press, send } from '../.
 import { samples } from './select.samples.ts';
 
 const FRUIT = [
-  { value: 'apple', label: 'Apple' }, { value: 'banana', label: 'Banana', disabled: true }, { value: 'cherry', label: 'Cherry' }, { value: 'citron', label: 'Citron' },
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana', disabled: true },
+  { value: 'cherry', label: 'Cherry' },
+  { value: 'citron', label: 'Citron' },
 ];
 
-interface SelectHost extends HTMLElement { value: string; open: boolean }
+interface SelectHost extends HTMLElement {
+  value: string;
+  open: boolean;
+}
 
-const nextFrame = (): Promise<void> => new Promise((resolve) => { requestAnimationFrame(() => resolve()); });
+const nextFrame = (): Promise<void> =>
+  new Promise((resolve) => {
+    requestAnimationFrame(() => resolve());
+  });
 
 // The select of four fruits, its control, and the option that a screen reader is told is active.
 async function fruit(settings: Record<string, unknown> = {}): Promise<{ host: SelectHost; control: HTMLElement; active: () => string | undefined }> {
@@ -237,7 +246,10 @@ it('rests a floating label in the box only while the field is empty', async () =
     expect(box.querySelector('#control')).not.toBeNull();
     return box.classList.contains('cf-floating-label--resting');
   };
-  expect([await rests({ placeholder: 'Choose a fruit', options: [{ value: 'a', label: 'Apple' }] }), await rests({ placeholder: 'Choose a fruit', value: 'a', options: [{ value: 'a', label: 'Apple' }] })]).toEqual([true, false]);
+  expect([
+    await rests({ placeholder: 'Choose a fruit', options: [{ value: 'a', label: 'Apple' }] }),
+    await rests({ placeholder: 'Choose a fruit', value: 'a', options: [{ value: 'a', label: 'Apple' }] }),
+  ]).toEqual([true, false]);
 });
 
 checkContract(import.meta.dirname, samples, {

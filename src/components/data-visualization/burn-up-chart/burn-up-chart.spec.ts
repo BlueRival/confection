@@ -20,7 +20,10 @@ const rows = (done: readonly number[], scope: number): object[] => DATES.map((da
 
 describe('the end labels of a burn-up chart', () => {
   it.each([
-    ['the completed line ends on the scope line before the last date', rows([0, 3, 5, 8, 11, 11, 11, 15, 18, 20, 24, 27, 27, 27, 30, 34, 36, 38, 40], 40)],
+    [
+      'the completed line ends on the scope line before the last date',
+      rows([0, 3, 5, 8, 11, 11, 11, 15, 18, 20, 24, 27, 27, 27, 30, 34, 36, 38, 40], 40),
+    ],
     ['the completed line ends on the ideal line', rows([0, 1, 2, 4], 24)],
   ])('shows both end labels where no line passes through them, when %s', async (_, data) => {
     const root = await drawChart('cf-burn-up-chart', { data });
@@ -32,7 +35,9 @@ describe('the end labels of a burn-up chart', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   classes: [
-    'cf-burn-up-chart__crosshair', 'cf-burn-up-chart__key--ideal', 'cf-burn-up-chart__key--s1',
+    'cf-burn-up-chart__crosshair',
+    'cf-burn-up-chart__key--ideal',
+    'cf-burn-up-chart__key--s1',
     'cf-burn-up-chart__key--s2',
     'cf-burn-up-chart__tooltip-row',
   ],

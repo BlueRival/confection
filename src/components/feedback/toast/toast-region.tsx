@@ -15,6 +15,12 @@ import { Component, h } from '@stencil/core';
 })
 export class CfToastRegion {
   render() {
-    return <div part="region" class="cf-toast-region"><div part="list" class="cf-toast-region__list"><slot></slot></div></div>;
+    return (
+      <div part="region" class="cf-toast-region">
+        <div part="list" class="cf-toast-region__list">
+          <slot></slot>
+        </div>
+      </div>
+    );
   }
 }

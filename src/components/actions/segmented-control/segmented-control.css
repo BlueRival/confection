@@ -86,7 +86,9 @@
      on color. */
   .cf-segmented-control__segment:is([aria-checked="true"], [aria-pressed="true"]) {
     background: var(--cf-color-background-surface-raised);
-    box-shadow: var(--cf-elevation-1), inset 0 0 0 var(--cf-border-width-thick) var(--cf-color-control-selected);
+    box-shadow:
+      var(--cf-elevation-1),
+      inset 0 0 0 var(--cf-border-width-thick) var(--cf-color-control-selected);
     color: var(--cf-color-text-primary);
     font-weight: var(--cf-font-weight-semibold);
   }

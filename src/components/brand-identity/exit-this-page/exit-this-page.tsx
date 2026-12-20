@@ -117,11 +117,17 @@ export class CfExitThisPage {
       <div part="container" class="cf-exit-this-page">
         <div part="bar" class="cf-exit-this-page__bar">
           <a part="link" class="cf-exit-this-page__link" href={this.href} onClick={this.handleClick}>
-            <span part="label" class="cf-exit-this-page__label">{this.label ?? textOf(this.host, 'exitPage')}</span>
-            <span part="hint" class="cf-exit-this-page__hint" aria-hidden="true">{this.shown || (this.hint ?? textOf(this.host, 'exitPageHint'))}</span>
+            <span part="label" class="cf-exit-this-page__label">
+              {this.label ?? textOf(this.host, 'exitPage')}
+            </span>
+            <span part="hint" class="cf-exit-this-page__hint" aria-hidden="true">
+              {this.shown || (this.hint ?? textOf(this.host, 'exitPageHint'))}
+            </span>
           </a>
         </div>
-        <p part="status" class="cf-exit-this-page__status" role="status">{this.announcement}</p>
+        <p part="status" class="cf-exit-this-page__status" role="status">
+          {this.announcement}
+        </p>
       </div>,
     ];
   }

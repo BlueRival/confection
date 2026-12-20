@@ -17,25 +17,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { z } from 'zod';
-import {
-  baseRefOf,
-  botOf,
-  git,
-  gitSucceeds,
-  identity,
-  type Bot,
-  type Environment,
-} from './git.mts';
-import {
-  highestVersion,
-  nextVersion,
-  parseManifest,
-  parseScope,
-  readChangeLog,
-  withRelease,
-  type Release,
-  type Scope,
-} from './release-rules.mts';
+import { baseRefOf, botOf, git, gitSucceeds, identity, type Bot, type Environment } from './git.mts';
+import { highestVersion, nextVersion, parseManifest, parseScope, readChangeLog, withRelease, type Release, type Scope } from './release-rules.mts';
 import { parseWith } from './parse.mts';
 import { rebuildBranch } from './rebuild-branch.mts';
 
@@ -49,7 +32,7 @@ const CHANGE_LOGS = [
   { file: 'site/pages/overview/history.md', start: '' },
 ] as const;
 
-const FILES = [...PACKAGE_FILES, ...CHANGE_LOGS.map(each => each.file)];
+const FILES = [...PACKAGE_FILES, ...CHANGE_LOGS.map((each) => each.file)];
 
 // Generous: longer than a description is, and longer than an entry is.
 const MAX_BODY_LENGTH = 100_000;
@@ -88,31 +71,19 @@ export interface VersionSet {
 // either can be behind: a version that was never released must not be lowered by an older
 // tag, and a tag must not be reused when the package file was left behind.
 function baseVersion(repo: string, baseRef: string): string {
-  const manifest = parseManifest(
-    git(repo, ['show', `${baseRef}:package.json`]),
-  );
-  const tags = git(repo, ['tag', '--list', 'v*', '--merged', baseRef]).split(
-    '\n',
-  );
-  return highestVersion([manifest.version, ...tags.map(tag => tag.slice(1))]);
+  const manifest = parseManifest(git(repo, ['show', `${baseRef}:package.json`]));
+  const tags = git(repo, ['tag', '--list', 'v*', '--merged', baseRef]).split('\n');
+  return highestVersion([manifest.version, ...tags.map((tag) => tag.slice(1))]);
 }
 
 /** The version the branch must hold: the one that follows the version of its target. */
-export function wantedVersion(
-  repo: string,
-  baseRef: string,
-  scope: Scope,
-): string {
+export function wantedVersion(repo: string, baseRef: string, scope: Scope): string {
   return nextVersion(baseVersion(repo, baseRef), scope);
 }
 
 // Writes the version into both package files. npm owns their format, so npm writes them.
 function writeVersion(repo: string, version: string): void {
-  const options = [
-    '--no-git-tag-version',
-    '--allow-same-version',
-    '--ignore-scripts',
-  ];
+  const options = ['--no-git-tag-version', '--allow-same-version', '--ignore-scripts'];
   execFileSync('npm', ['version', version, ...options], {
     cwd: repo,
     stdio: 'ignore',
@@ -139,14 +110,7 @@ function writeChangeLogs(repo: string, release: Release): void {
  * Sets the version in both package files, writes the release into both change logs, and
  * commits them as the bot.
  */
-export function setVersion({
-  repo,
-  baseRef,
-  scope,
-  bot,
-  entries,
-  today,
-}: VersionChange): VersionSet {
+export function setVersion({ repo, baseRef, scope, bot, entries, today }: VersionChange): VersionSet {
   const author = identity(bot);
   const version = wantedVersion(repo, baseRef, scope);
   writeVersion(repo, version);
@@ -169,10 +133,7 @@ export function setVersion({
 
 // Whether the commit holds the same files as HEAD, and sits on top of the target branch.
 function sameAs(repo: string, commit: string, baseRef: string): boolean {
-  return (
-    gitSucceeds(repo, ['diff', '--quiet', commit, 'HEAD']) &&
-    gitSucceeds(repo, ['merge-base', '--is-ancestor', baseRef, commit])
-  );
+  return gitSucceeds(repo, ['diff', '--quiet', commit, 'HEAD']) && gitSucceeds(repo, ['merge-base', '--is-ancestor', baseRef, commit]);
 }
 
 // Puts the checked out branch on its target without its version commits, then sets the
@@ -225,11 +186,7 @@ export interface Call {
 }
 
 /** Does what the command line asks, in the repository of the call. Returns the line to print. */
-export function main(
-  args: readonly string[],
-  environment: Environment,
-  { repo, now }: Call,
-): string {
+export function main(args: readonly string[], environment: Environment, { repo, now }: Call): string {
   const [first, second] = args;
   const baseRef = baseRefOf(environment);
   if (first === '--preview') {

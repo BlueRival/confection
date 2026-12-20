@@ -11,7 +11,8 @@ const CONFECTION = path.resolve(import.meta.dirname, '..', '..');
 const TEMPORARY = os.tmpdir();
 let base = '';
 const at = (...parts: string[]): string => path.join(base, ...parts);
-const build = (config: string, out = 'ui', name?: string) => buildPackage({ confection: CONFECTION, application: base }, { config, out, name, isPart: (file) => !file.includes('components') });
+const build = (config: string, out = 'ui', name?: string) =>
+  buildPackage({ confection: CONFECTION, application: base }, { config, out, name, isPart: (file) => !file.includes('components') });
 
 beforeAll(() => {
   base = fs.mkdtempSync(path.join(fs.realpathSync(TEMPORARY), 'build-package-'));
@@ -53,7 +54,12 @@ describe('a build that cannot finish', () => {
 
 describe('the folder that a build works in', () => {
   it('has the source and the packages that the source imports, and nothing that was generated', () => {
-    const work = makeWorkFolder({ confection: CONFECTION, packageJson: { name: 'ui' }, angularCompiler: undefined, isPart: (file) => !file.includes('components') });
+    const work = makeWorkFolder({
+      confection: CONFECTION,
+      packageJson: { name: 'ui' },
+      angularCompiler: undefined,
+      isPart: (file) => !file.includes('components'),
+    });
     expect(fs.existsSync(path.join(work, 'src', 'index.ts'))).toBe(true);
     expect(fs.existsSync(path.join(work, 'src', 'generated'))).toBe(false);
     expect(JSON.parse(fs.readFileSync(path.join(work, 'package.json'), 'utf8'))).toEqual({ name: 'ui' });

@@ -40,7 +40,10 @@ describe('the closest font', () => {
 
   it('takes the same room, and has strokes of the same contrast, when the letters are alike', () => {
     expect(rankFonts(SANS, [font('Wide', { width: 1.3 }), font('Level', { width: 1.1 })]).map(({ family }) => family)).toEqual(['Level', 'Wide']);
-    expect(rankFonts(SANS, [font('Hairline', { contrast: 6 }), font('Even', { contrast: 1.3 })]).map(({ family }) => family)).toEqual(['Even', 'Hairline']);
+    expect(rankFonts(SANS, [font('Hairline', { contrast: 6 }), font('Even', { contrast: 1.3 })]).map(({ family }) => family)).toEqual([
+      'Even',
+      'Hairline',
+    ]);
   });
 
   it('is never of another kind, however alike the letters are', () => {
@@ -90,13 +93,25 @@ describe('the command', () => {
     { name: 'a file that could not be measured', file: import.meta.filename, message: 'match-font.test.ts was not measured' },
   ])('says what is wrong and fails with $name', async ({ file, message }) => {
     const printed: string[] = [];
-    expect(await runMatch(file, async () => [], (line) => printed.push(line))).toBe(1);
+    expect(
+      await runMatch(
+        file,
+        async () => [],
+        (line) => printed.push(line),
+      ),
+    ).toBe(1);
     expect(printed).toEqual([message]);
   });
 
   it('prints the report and ends well', async () => {
     const printed: string[] = [];
-    expect(await runMatch(import.meta.filename, async (fonts) => fonts.map(() => SANS), (line) => printed.push(line))).toBe(0);
+    expect(
+      await runMatch(
+        import.meta.filename,
+        async (fonts) => fonts.map(() => SANS),
+        (line) => printed.push(line),
+      ),
+    ).toBe(0);
     expect(printed[0]).toBe('match-font.test.ts is a sans serif font. The closest fonts of the stock:');
   });
 });

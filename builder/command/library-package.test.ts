@@ -5,7 +5,8 @@ import { isLibrary, libraryPackage, packageName } from './library-package.ts';
 
 // The real package.json: what a library takes from it has to be there.
 const confection: unknown = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '..', '..', 'package.json'), 'utf8'));
-const library = (change: Partial<Parameters<typeof libraryPackage>[0]> = {}) => libraryPackage({ name: 'acme-ui', confection, previous: undefined, angular: true, ...change });
+const library = (change: Partial<Parameters<typeof libraryPackage>[0]> = {}) =>
+  libraryPackage({ name: 'acme-ui', confection, previous: undefined, angular: true, ...change });
 
 describe('the package.json of a library', () => {
   it('offers the files of Confection under the name of the user, and is private until the user changes that', () => {

@@ -23,8 +23,12 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-switch',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'switch.css', 'switch.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    'switch.css',
+    'switch.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -81,13 +85,32 @@ export class CfSwitch extends CfFormControl {
       <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderError()}
         <div part="row" class={{ 'cf-switch': true, 'cf-switch--has-state': this.showState }}>
-          <input part="input" id="control" class="cf-switch__input" type="checkbox" role="switch"
-            checked={this.checked} disabled={this.disabled}
-            aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedByIds()}
-            onInput={this.handleSwitchInput} onChange={this.handleSwitchChange} />
-          <label part="label" class={{ 'cf-switch__label': true, 'cf-visually-hidden-text': this.hideLabel }} htmlFor="control">{this.label}</label>
-          {this.hint ? <p part="hint" class="cf-switch__hint" id="hint">{this.hint}</p> : null}
-          {this.showState ? <span part="state" class="cf-switch__state" aria-hidden="true">{textOf(this.host, this.checked ? 'on' : 'off')}</span> : null}
+          <input
+            part="input"
+            id="control"
+            class="cf-switch__input"
+            type="checkbox"
+            role="switch"
+            checked={this.checked}
+            disabled={this.disabled}
+            aria-invalid={this.shownError ? 'true' : undefined}
+            aria-describedby={this.describedByIds()}
+            onInput={this.handleSwitchInput}
+            onChange={this.handleSwitchChange}
+          />
+          <label part="label" class={{ 'cf-switch__label': true, 'cf-visually-hidden-text': this.hideLabel }} htmlFor="control">
+            {this.label}
+          </label>
+          {this.hint ? (
+            <p part="hint" class="cf-switch__hint" id="hint">
+              {this.hint}
+            </p>
+          ) : null}
+          {this.showState ? (
+            <span part="state" class="cf-switch__state" aria-hidden="true">
+              {textOf(this.host, this.checked ? 'on' : 'off')}
+            </span>
+          ) : null}
           <span part="track" class="cf-switch__track" aria-hidden="true"></span>
           <span part="thumb" class="cf-switch__thumb" aria-hidden="true"></span>
           <Icon name="check" class="cf-switch__icon" />

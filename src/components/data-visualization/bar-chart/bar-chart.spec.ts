@@ -26,12 +26,19 @@ describe('the labels of a bar chart', () => {
 
   // Every bar is as tall as the bar with the note, so no side of its point is free of bars.
   it('puts the box of a note where it lies over no bar', async () => {
-    const root = await drawChart('cf-bar-chart', { data: DATA.map((one) => ({ ...one, value: 48 })), annotations: [{ label: 'Plains', text: 'Data backfill' }] });
+    const root = await drawChart('cf-bar-chart', {
+      data: DATA.map((one) => ({ ...one, value: 48 })),
+      annotations: [{ label: 'Plains', text: 'Data backfill' }],
+    });
     expect(barsUnder(noteBox(root), barBoxes(root, '.cf-bar-chart__bar'))).toEqual([]);
   });
 
   it('puts the box of a note at least the label gap from a reference line', async () => {
-    const root = await drawChart('cf-bar-chart', { data: DATA, references: [{ value: 40, label: 'Weekly target' }], annotations: [{ label: 'Plains', text: 'Data backfill' }] });
+    const root = await drawChart('cf-bar-chart', {
+      data: DATA,
+      references: [{ value: 40, label: 'Weekly target' }],
+      annotations: [{ label: 'Plains', text: 'Data backfill' }],
+    });
     const line = Number(root.querySelector('.cf-reference-line__line')?.getAttribute('y1'));
     const box = noteBox(root);
     expect(Math.min(Math.abs(box.y0 - line), Math.abs(box.y1 - line))).toBeGreaterThanOrEqual(6);
@@ -48,7 +55,12 @@ describe('the labels of a bar chart', () => {
 checkContract(import.meta.dirname, samples, {
   settings: ['labels'],
   parts: ['tooltip'],
-  classes: ['cf-bar-chart__bar--active', 'cf-bar-chart__bar--s3',
-    'cf-bar-chart__bar--s5', 'cf-bar-chart__bar--s6', 'cf-bar-chart__bar--s7', 'cf-bar-chart__bar--s8',
+  classes: [
+    'cf-bar-chart__bar--active',
+    'cf-bar-chart__bar--s3',
+    'cf-bar-chart__bar--s5',
+    'cf-bar-chart__bar--s6',
+    'cf-bar-chart__bar--s7',
+    'cf-bar-chart__bar--s8',
   ],
 });

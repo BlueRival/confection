@@ -2,7 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import { intersectionObserver, mutationObserver, resizeObserver } from './observers';
 
-const neverCalled = (): never => { throw new Error('An observer that watches nothing reported a change'); };
+const neverCalled = (): never => {
+  throw new Error('An observer that watches nothing reported a change');
+};
 const ELEMENT = {} as Element;
 
 describe('the observers where a page is drawn on a server', () => {

@@ -14,7 +14,8 @@ describe('text-input', () => {
   });
 });
 
-const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown => Reflect.apply(Reflect.get(host, name) as (...all: unknown[]) => unknown, host, values);
+const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown =>
+  Reflect.apply(Reflect.get(host, name) as (...all: unknown[]) => unknown, host, values);
 
 // The text input stands for every control whose value is one text: all of them take this from the same base class.
 describe('how a text field works in a form', () => {
@@ -22,7 +23,9 @@ describe('how a text field works in a form', () => {
     const host = await mountElement('cf-text-input', { name: 'city' });
     const field = inside<HTMLInputElement>(host, 'input');
     let changes = 0;
-    host.addEventListener('change', () => { changes += 1; });
+    host.addEventListener('change', () => {
+      changes += 1;
+    });
     await enter(field, 'Denver');
     expect([Reflect.get(host, 'value'), internalsOf(host).value, changes]).toEqual(['Denver', 'Denver', 0]);
     await send(field, new Event('change', { bubbles: true }));
@@ -89,22 +92,30 @@ describe('the icon and the clear button of a text input', () => {
     expect([allInside(host, '[part="clear"]').length, host.shadowRoot?.activeElement]).toEqual([0, input]);
   });
 
-  it.each([{ clearable: false }, { value: '' }, { disabled: true }, { readonly: true }])('has no clear button when there is nothing it may clear: %o', async (settings) => {
-    const host = await mountElement('cf-text-input', { label: 'City', clearable: true, value: 'Denver', ...settings });
-    expect(allInside(host, '[part="clear"]')).toEqual([]);
-  });
+  it.each([{ clearable: false }, { value: '' }, { disabled: true }, { readonly: true }])(
+    'has no clear button when there is nothing it may clear: %o',
+    async (settings) => {
+      const host = await mountElement('cf-text-input', { label: 'City', clearable: true, value: 'Denver', ...settings });
+      expect(allInside(host, '[part="clear"]')).toEqual([]);
+    },
+  );
 
   it('keeps the same input and its focus when the clear button comes with the first letter', async () => {
     const host = await mountElement('cf-text-input', { label: 'City', clearable: true, iconStart: 'search' });
     const input = inside<HTMLInputElement>(host, 'input');
     await enter(input, 'D');
-    expect([inside(host, 'input') === input, allInside(host, '[part="clear"]').length, allInside(host, '.cf-text-input__icon').length]).toEqual([true, 1, 1]);
+    expect([inside(host, 'input') === input, allInside(host, '[part="clear"]').length, allInside(host, '.cf-text-input__icon').length]).toEqual([
+      true,
+      1,
+      1,
+    ]);
   });
 });
 
 // The text input stands for every field that can take a floating label: all of them draw it in the same base class.
 describe('a floating label', () => {
-  const floating = (settings: Record<string, unknown> = {}): Promise<HTMLElement> => mountElement('cf-text-input', { label: 'City', floatingLabel: true, ...settings });
+  const floating = (settings: Record<string, unknown> = {}): Promise<HTMLElement> =>
+    mountElement('cf-text-input', { label: 'City', floatingLabel: true, ...settings });
   const rests = (host: HTMLElement): boolean => inside(host, '.cf-floating-label').classList.contains('cf-floating-label--resting');
 
   it('is off unless a page asks for it', async () => {
@@ -139,8 +150,11 @@ describe('a floating label', () => {
 
   it('rests beside a fixed text and not on it', async () => {
     const host = await floating({ prefixText: '$', suffixText: 'a month' });
-    expect([...inside(host, '.cf-text-input__wrapper').children].map((part) => part.className.split(' ')[0]))
-      .toEqual(['cf-text-input__prefix', 'cf-floating-label', 'cf-text-input__suffix']);
+    expect([...inside(host, '.cf-text-input__wrapper').children].map((part) => part.className.split(' ')[0])).toEqual([
+      'cf-text-input__prefix',
+      'cf-floating-label',
+      'cf-text-input__suffix',
+    ]);
     expect(rests(host)).toBe(true);
   });
 

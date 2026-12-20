@@ -13,13 +13,20 @@ export function spreadNames(ys: readonly number[], rows: readonly number[], { lo
   const order = ys.map((_, i) => i).sort((a, b) => at(ys, a) - at(ys, b));
   const above: number[] = [];
   let room = 0;
-  order.forEach((i, k) => { above[k] = room; room += (at(rows, i) - 1) * NAME_LINE; });
+  order.forEach((i, k) => {
+    above[k] = room;
+    room += (at(rows, i) - 1) * NAME_LINE;
+  });
   // A name wanted closer to the one above than its extra room allows is wanted at that one's place: the order of the names stays.
   const wanted: number[] = [];
-  order.forEach((i, k) => { wanted[k] = Math.max(at(ys, i) - at(above, k), wanted[k - 1] ?? -Infinity); });
+  order.forEach((i, k) => {
+    wanted[k] = Math.max(at(ys, i) - at(above, k), wanted[k - 1] ?? -Infinity);
+  });
   const lastRows = at(rows, at(order, -1));
   const moved = spreadLabels(wanted, { gap: valueRow, lo, hi: hi - (lastRows - 1) * NAME_LINE - at(above, -1) });
   const out: number[] = [];
-  order.forEach((i, k) => { out[i] = at(moved, k) + at(above, k); });
+  order.forEach((i, k) => {
+    out[i] = at(moved, k) + at(above, k);
+  });
   return out;
 }

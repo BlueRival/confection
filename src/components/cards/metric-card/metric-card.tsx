@@ -28,8 +28,12 @@ const HIDDEN: Readonly<Record<string, string>> = { increase: 'Increase of ', dec
 @Component({
   tag: 'cf-metric-card',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../card/card.css',
-    '../../data-display/stat-block/stat-block.css', 'metric-card.css', 'metric-card.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../card/card.css',
+    '../../data-display/stat-block/stat-block.css',
+    'metric-card.css',
+    'metric-card.host.css',
   ],
   shadow: true,
 })
@@ -74,8 +78,17 @@ export class CfMetricCard {
     };
     return (
       <p part="change" class="cf-stat-block__footer">
-        {this.delta ? <span part="delta" class={deltaClasses}><span class="cf-visually-hidden-text">{HIDDEN[direction]}</span>{this.delta}</span> : null}
-        {this.context ? <span part="context" class="cf-stat-block__context">{this.context}</span> : null}
+        {this.delta ? (
+          <span part="delta" class={deltaClasses}>
+            <span class="cf-visually-hidden-text">{HIDDEN[direction]}</span>
+            {this.delta}
+          </span>
+        ) : null}
+        {this.context ? (
+          <span part="context" class="cf-stat-block__context">
+            {this.context}
+          </span>
+        ) : null}
       </p>
     );
   }
@@ -84,7 +97,10 @@ export class CfMetricCard {
     if (!this.linkText) return null;
     return (
       <footer part="footer" class="cf-metric-card__footer">
-        <a part="link" class="cf-metric-card__link" href={this.href || undefined}>{this.linkText}<Icon name="arrow-right" class="cf-metric-card__icon" /></a>
+        <a part="link" class="cf-metric-card__link" href={this.href || undefined}>
+          {this.linkText}
+          <Icon name="arrow-right" class="cf-metric-card__icon" />
+        </a>
       </footer>
     );
   }
@@ -96,12 +112,20 @@ export class CfMetricCard {
       <article part="base" class={classes}>
         <div class="cf-card__content">
           <div part="stat" class="cf-stat-block">
-            <p part="label" class="cf-stat-block__label">{this.label}</p>
-            <p part="value" class="cf-stat-block__value">{this.value}</p>
+            <p part="label" class="cf-stat-block__label">
+              {this.label}
+            </p>
+            <p part="value" class="cf-stat-block__value">
+              {this.value}
+            </p>
             {this.renderChange(direction)}
           </div>
         </div>
-        {this.slots.has('chart') ? <div part="chart" class="cf-metric-card__chart"><slot name="chart"></slot></div> : null}
+        {this.slots.has('chart') ? (
+          <div part="chart" class="cf-metric-card__chart">
+            <slot name="chart"></slot>
+          </div>
+        ) : null}
         {this.renderFooter()}
       </article>
     );

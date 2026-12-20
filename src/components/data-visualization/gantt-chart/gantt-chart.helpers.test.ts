@@ -15,8 +15,12 @@ describe('the dates of a Gantt chart', () => {
 
   it('describe a task by its dates, its progress, and what it waits for', () => {
     const name = (id: string): string => id.toUpperCase();
-    expect(describeTask(task('t', '2026-12-30', '2027-01-02', { progress: 50, dependsOn: ['a', 'b'] }), name, 'en')).toBe('December 30, 2026 to January 2, 2027, 50% complete. Depends on A and B');
-    expect(describeTask(task('m', '2026-02-28', undefined, { milestone: true, progress: 100, dependsOn: [] }), name, 'en')).toBe('Milestone, February 28, 2026');
+    expect(describeTask(task('t', '2026-12-30', '2027-01-02', { progress: 50, dependsOn: ['a', 'b'] }), name, 'en')).toBe(
+      'December 30, 2026 to January 2, 2027, 50% complete. Depends on A and B',
+    );
+    expect(describeTask(task('m', '2026-02-28', undefined, { milestone: true, progress: 100, dependsOn: [] }), name, 'en')).toBe(
+      'Milestone, February 28, 2026',
+    );
   });
 
   it('cover every month from the first start to the end of the last month, across a year end', () => {
@@ -40,11 +44,25 @@ describe('the dates of a Gantt chart', () => {
 
 describe('the rows of a Gantt chart', () => {
   it('group tasks under their phase, put a task of an unknown phase in the first, and skip a phase with no tasks', () => {
-    const phases = [{ key: 'p1', label: 'Build' }, { key: 'p2', label: 'Ship' }, { key: 'p3', label: 'Empty' }];
+    const phases = [
+      { key: 'p1', label: 'Build' },
+      { key: 'p2', label: 'Ship' },
+      { key: 'p3', label: 'Empty' },
+    ];
     const rows = rowList([task('a', '2026-01-01', undefined, { phase: 'p2' }), task('b', '2026-01-01', undefined, { phase: 'nope' })], phases);
-    expect(rows.map((r) => (r.type === 'group' ? `group ${r.phase.key}` : `task ${r.task.id}`))).toEqual(['group p1', 'task b', 'group p2', 'task a']);
+    expect(rows.map((r) => (r.type === 'group' ? `group ${r.phase.key}` : `task ${r.task.id}`))).toEqual([
+      'group p1',
+      'task b',
+      'group p2',
+      'task a',
+    ]);
     expect(rowList([task('a', '2026-01-01')], []).map((r) => r.type)).toEqual(['task']);
-    expect(phaseList([{ key: 'x', label: 'X', slot: 12 }, { key: 'y', label: 'Y', slot: 0 }]).map((p) => p.slot)).toEqual([8, 1]);
+    expect(
+      phaseList([
+        { key: 'x', label: 'X', slot: 12 },
+        { key: 'y', label: 'Y', slot: 0 },
+      ]).map((p) => p.slot),
+    ).toEqual([8, 1]);
   });
 
   it('give each row a height from its lines, and end below the last one; a name that wraps makes its row taller', () => {
@@ -61,9 +79,32 @@ describe('the rows of a Gantt chart', () => {
   });
 
   it('join the points of a connector, and cut a vertical run where a label stands in the way', () => {
-    expect(connectorPath([[0, 0], [10, 0], [10, 50]], [])).toBe('M0,0H10V50');
-    const cut = connectorPath([[10, 0], [10, 100]], [{ x0: 0, y0: 40, x1: 30, y1: 60 }]);
+    expect(
+      connectorPath(
+        [
+          [0, 0],
+          [10, 0],
+          [10, 50],
+        ],
+        [],
+      ),
+    ).toBe('M0,0H10V50');
+    const cut = connectorPath(
+      [
+        [10, 0],
+        [10, 100],
+      ],
+      [{ x0: 0, y0: 40, x1: 30, y1: 60 }],
+    );
     expect(cut.match(/V/g)).toHaveLength(2);
-    expect(connectorPath([[10, 100], [10, 0]], []).startsWith('M10,100V0')).toBe(true);
+    expect(
+      connectorPath(
+        [
+          [10, 100],
+          [10, 0],
+        ],
+        [],
+      ).startsWith('M10,100V0'),
+    ).toBe(true);
   });
 });

@@ -2,7 +2,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: "Full decision request",
+    name: 'Full decision request',
     html: `<div class="cf-container"><section class="cf-decision-request" aria-labelledby="decision-question-full">
   <p class="cf-decision-request__eyebrow">Decision needed</p>
   <h2 class="cf-decision-request__question" id="decision-question-full">Do you approve a 12-month virtual machine commitment of $18,500 per month?</h2>
@@ -30,7 +30,7 @@ export const samples: readonly Sample[] = [
 </section></div>`,
   },
   {
-    name: "Short decision request",
+    name: 'Short decision request',
     html: `<div class="cf-container"><section class="cf-decision-request" aria-labelledby="decision-question-short">
   <p class="cf-decision-request__eyebrow">Decision needed</p>
   <h2 class="cf-decision-request__question" id="decision-question-short">Do you approve a 12-month virtual machine commitment of $18,500 per month?</h2>
@@ -46,7 +46,7 @@ export const samples: readonly Sample[] = [
 </section></div>`,
   },
   {
-    name: "Decision request with approval line",
+    name: 'Decision request with approval line',
     html: `<div class="cf-container"><section class="cf-decision-request" aria-labelledby="decision-question-approval">
   <p class="cf-decision-request__eyebrow">Decision needed</p>
   <h2 class="cf-decision-request__question" id="decision-question-approval">Do you approve a 12-month virtual machine commitment of $18,500 per month?</h2>

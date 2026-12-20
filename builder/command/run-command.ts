@@ -20,7 +20,11 @@ const NO_ANGULAR = 'It has no Angular wrappers, because @angular/compiler-cli is
 
 function reportOf({ name, out, prefix, angular }: BuiltPackage, application: string): readonly string[] {
   const folder = fromApplication(out, application);
-  return [`Built ${name} in ${folder}. Its elements start with ${prefix}-, as in <${prefix}-button>.`, ...(angular ? [] : [NO_ANGULAR]), `Add it to your application: npm install ${folder}`];
+  return [
+    `Built ${name} in ${folder}. Its elements start with ${prefix}-, as in <${prefix}-button>.`,
+    ...(angular ? [] : [NO_ANGULAR]),
+    `Add it to your application: npm install ${folder}`,
+  ];
 }
 
 /** Carries out a build. A test gives its own. */
@@ -28,13 +32,18 @@ type Build = typeof buildPackage;
 
 async function answer(request: Request, places: Places, build: Build, print: (line: string) => void): Promise<void> {
   if (request.command === 'help') return print(USAGE);
-  if (request.command === 'version') return print(versionSchema.parse(JSON.parse(fs.readFileSync(path.join(places.confection, 'package.json'), 'utf8'))).version);
+  if (request.command === 'version')
+    return print(versionSchema.parse(JSON.parse(fs.readFileSync(path.join(places.confection, 'package.json'), 'utf8'))).version);
   print('Building. This takes about half a minute.');
   reportOf(await build(places, request), places.application).forEach((line) => print(line));
 }
 
 /** Does what the words ask, prints about it, and gives the code that the program ends with: 0, or 1 for a failure. */
-export async function runCommand(args: readonly string[], places: Places, { print, build = buildPackage }: { readonly print: (line: string) => void; readonly build?: Build }): Promise<number> {
+export async function runCommand(
+  args: readonly string[],
+  places: Places,
+  { print, build = buildPackage }: { readonly print: (line: string) => void; readonly build?: Build },
+): Promise<number> {
   try {
     await answer(readArguments(args), places, build, print);
     return 0;

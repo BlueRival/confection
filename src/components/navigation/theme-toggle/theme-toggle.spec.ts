@@ -20,7 +20,8 @@ afterEach(() => {
 });
 
 const page = (): string | null => document.documentElement.getAttribute('data-theme');
-const choose = (host: HTMLElement, value: string): Promise<Event> => send(inside(host, `input[value="${value}"]`), new Event('change', { bubbles: true }));
+const choose = (host: HTMLElement, value: string): Promise<Event> =>
+  send(inside(host, `input[value="${value}"]`), new Event('change', { bubbles: true }));
 const chosen = (host: HTMLElement): unknown => Reflect.get(host, 'value');
 
 describe('how a person chooses a theme', () => {
@@ -33,7 +34,10 @@ describe('how a person chooses a theme', () => {
     await choose(host, 'system');
     expect([page(), localStorage.getItem('my-theme')]).toEqual([null, 'system']);
     await choose(host, 'system');
-    expect(changes).toEqual([{ value: 'light', resolved: 'light' }, { value: 'system', resolved: 'dark' }]);
+    expect(changes).toEqual([
+      { value: 'light', resolved: 'light' },
+      { value: 'system', resolved: 'dark' },
+    ]);
   });
 
   it('starts with the kept choice, then with the theme of the page, then with System', async () => {
@@ -48,7 +52,9 @@ describe('how a person chooses a theme', () => {
   });
 
   it('still sets the theme when the browser refuses the storage', async () => {
-    const refuse = (): never => { throw new Error('refused'); };
+    const refuse = (): never => {
+      throw new Error('refused');
+    };
     vi.stubGlobal('localStorage', { getItem: refuse, setItem: refuse });
     try {
       const host = await mountElement('cf-theme-toggle');

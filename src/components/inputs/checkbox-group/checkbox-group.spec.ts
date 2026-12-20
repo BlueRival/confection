@@ -8,9 +8,15 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { allInside, click, heard, inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './checkbox-group.samples.ts';
 
-const OPTIONS = [{ value: 'dev', label: 'Development' }, { value: 'test', label: 'Test' }, { value: 'prod', label: 'Production' }];
+const OPTIONS = [
+  { value: 'dev', label: 'Development' },
+  { value: 'test', label: 'Test' },
+  { value: 'prod', label: 'Production' },
+];
 
-interface GroupHost extends HTMLElement { value: string[] }
+interface GroupHost extends HTMLElement {
+  value: string[];
+}
 
 // The group of three environments with these settings, and its checkboxes.
 async function envs(settings: Record<string, unknown>): Promise<{ host: GroupHost; boxes: HTMLElement[] }> {
@@ -44,7 +50,10 @@ describe('checkbox-group', () => {
 
   it('reads the checked values from the value attribute, a list with commas', async () => {
     const host = await mount<GroupHost>('<cf-checkbox-group label="Environments" name="env" value="dev, prod,"></cf-checkbox-group>');
-    expect([host.value, sent(host)]).toEqual([['dev', 'prod'], ['dev', 'prod']]);
+    expect([host.value, sent(host)]).toEqual([
+      ['dev', 'prod'],
+      ['dev', 'prod'],
+    ]);
   });
 
   it('sends nothing without a name, goes back to the first value on reset, and takes back a saved state', async () => {

@@ -17,15 +17,33 @@
   }
 
   /* The share on a wedge takes the label color that the palette has for the series color of the wedge, which reaches 4.5:1 on it. */
-  .cf-pie-chart__label--s1 { fill: var(--cf-color-dataviz-on-categorical-1); }
-  .cf-pie-chart__label--s2 { fill: var(--cf-color-dataviz-on-categorical-2); }
-  .cf-pie-chart__label--s3 { fill: var(--cf-color-dataviz-on-categorical-3); }
-  .cf-pie-chart__label--s4 { fill: var(--cf-color-dataviz-on-categorical-4); }
-  .cf-pie-chart__label--s5 { fill: var(--cf-color-dataviz-on-categorical-5); }
-  .cf-pie-chart__label--s6 { fill: var(--cf-color-dataviz-on-categorical-6); }
-  .cf-pie-chart__label--s7 { fill: var(--cf-color-dataviz-on-categorical-7); }
-  .cf-pie-chart__label--s8 { fill: var(--cf-color-dataviz-on-categorical-8); }
-  .cf-pie-chart__label--other { fill: var(--cf-color-dataviz-ink-on-pale); }
+  .cf-pie-chart__label--s1 {
+    fill: var(--cf-color-dataviz-on-categorical-1);
+  }
+  .cf-pie-chart__label--s2 {
+    fill: var(--cf-color-dataviz-on-categorical-2);
+  }
+  .cf-pie-chart__label--s3 {
+    fill: var(--cf-color-dataviz-on-categorical-3);
+  }
+  .cf-pie-chart__label--s4 {
+    fill: var(--cf-color-dataviz-on-categorical-4);
+  }
+  .cf-pie-chart__label--s5 {
+    fill: var(--cf-color-dataviz-on-categorical-5);
+  }
+  .cf-pie-chart__label--s6 {
+    fill: var(--cf-color-dataviz-on-categorical-6);
+  }
+  .cf-pie-chart__label--s7 {
+    fill: var(--cf-color-dataviz-on-categorical-7);
+  }
+  .cf-pie-chart__label--s8 {
+    fill: var(--cf-color-dataviz-on-categorical-8);
+  }
+  .cf-pie-chart__label--other {
+    fill: var(--cf-color-dataviz-ink-on-pale);
+  }
 
   @media (forced-colors: active) {
     .cf-pie-chart__label {

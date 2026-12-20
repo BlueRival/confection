@@ -33,8 +33,12 @@ const DEFAULT_ITEMS: DropdownMenuItem[] = [
 @Component({
   tag: 'cf-user-menu',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css',
-    '../dropdown-menu/dropdown-menu.css', 'user-menu.css', 'user-menu.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    '../dropdown-menu/dropdown-menu.css',
+    'user-menu.css',
+    'user-menu.host.css',
   ],
   shadow: true,
 })
@@ -74,12 +78,24 @@ export class CfUserMenu extends CfDropdownMenuBase {
       'cf-button--lg': this.size === 'lg',
     };
     return (
-      <button part="trigger" id="trigger" type="button" class={buttonClasses} disabled={this.disabled}
-        aria-haspopup="menu" aria-expanded={this.open ? 'true' : 'false'} aria-controls={`${this.uid}-menu`}
-        onClick={this.handleTriggerClick} onKeyDown={this.handleTriggerKeydown}>
-        <span part="avatar" class="cf-user-menu__avatar" aria-hidden="true">{this.initials()}</span>
+      <button
+        part="trigger"
+        id="trigger"
+        type="button"
+        class={buttonClasses}
+        disabled={this.disabled}
+        aria-haspopup="menu"
+        aria-expanded={this.open ? 'true' : 'false'}
+        aria-controls={`${this.uid}-menu`}
+        onClick={this.handleTriggerClick}
+        onKeyDown={this.handleTriggerKeydown}
+      >
+        <span part="avatar" class="cf-user-menu__avatar" aria-hidden="true">
+          {this.initials()}
+        </span>
         {/* The accessible name starts with the visible name, so speech input users can say what they see. */}
-        <span class={this.avatarOnly ? 'cf-visually-hidden-text' : 'cf-user-menu__name'}>{this.name}</span><span class="cf-visually-hidden-text">, account menu</span>
+        <span class={this.avatarOnly ? 'cf-visually-hidden-text' : 'cf-user-menu__name'}>{this.name}</span>
+        <span class="cf-visually-hidden-text">, account menu</span>
         <Icon name="chevron-down" class="cf-button__icon cf-dropdown-menu__chevron" />
       </button>
     );

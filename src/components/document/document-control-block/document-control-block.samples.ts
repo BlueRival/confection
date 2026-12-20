@@ -2,7 +2,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: "Approved document",
+    name: 'Approved document',
     html: `<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header"><span class="cf-running-header-and-footer__start">Quarterly cost report</span><span class="cf-running-header-and-footer__end">Policy</span></header>
   <div class="cf-running-header-and-footer__body"><div class="cf-document-control-block"><dl class="cf-document-control-block__facts">
@@ -18,7 +18,7 @@ export const samples: readonly Sample[] = [
 </div>`,
   },
   {
-    name: "Draft document",
+    name: 'Draft document',
     html: `<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header"><span class="cf-running-header-and-footer__start">Quarterly cost report</span><span class="cf-running-header-and-footer__end">Policy</span></header>
   <div class="cf-running-header-and-footer__body"><div class="cf-document-control-block"><dl class="cf-document-control-block__facts">
@@ -34,7 +34,7 @@ export const samples: readonly Sample[] = [
 </div>`,
   },
   {
-    name: "Retired document in context",
+    name: 'Retired document in context',
     html: `<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header"><span class="cf-running-header-and-footer__start">Quarterly cost report</span><span class="cf-running-header-and-footer__end">Policy</span></header>
   <div class="cf-running-header-and-footer__body"><div class="cf-stack"><p class="cf-eyebrow-label">Records office</p><h1 class="cf-heading cf-heading--headline-lg">Project labeling standard</h1><div class="cf-document-control-block"><dl class="cf-document-control-block__facts">

@@ -7,12 +7,19 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './list-and-detail.samples.ts';
 
-interface LayoutHost extends HTMLElement { selected: string; view: string }
+interface LayoutHost extends HTMLElement {
+  selected: string;
+  view: string;
+}
 
-const ITEMS = '<cf-list-and-detail-item value="a" heading="Alpha" meta="First"></cf-list-and-detail-item><cf-list-and-detail-item value="b" heading="Beta"></cf-list-and-detail-item><cf-list-and-detail-item value="c" heading="Gamma"></cf-list-and-detail-item>';
+const ITEMS =
+  '<cf-list-and-detail-item value="a" heading="Alpha" meta="First"></cf-list-and-detail-item><cf-list-and-detail-item value="b" heading="Beta"></cf-list-and-detail-item><cf-list-and-detail-item value="c" heading="Gamma"></cf-list-and-detail-item>';
 
 // The layout of three records, its listbox, and the options.
-async function records(settings: Record<string, unknown> = {}, html = ITEMS): Promise<{ host: LayoutHost; list: HTMLElement; options: () => HTMLElement[] }> {
+async function records(
+  settings: Record<string, unknown> = {},
+  html = ITEMS,
+): Promise<{ host: LayoutHost; list: HTMLElement; options: () => HTMLElement[] }> {
   const host = await mountElement<LayoutHost>('cf-list-and-detail', { heading: 'Records', selected: 'a', ...settings }, html);
   return { host, list: inside(host, '[role="listbox"]'), options: () => allInside(host, '[role="option"]') };
 }
@@ -113,7 +120,10 @@ describe('list and detail behavior', () => {
     expect(textsOf(host, '[part="empty"]')).toEqual(['Pick one.']);
     expect(host.shadowRoot?.querySelector('[part="back"]')).toBeNull();
     const none = await records({ selected: '' }, '');
-    expect([allInside(none.host, '[role="option"]').length, textsOf(none.host, '[part="empty"]')]).toEqual([0, ['Select an item to see its details.']]);
+    expect([allInside(none.host, '[role="option"]').length, textsOf(none.host, '[part="empty"]')]).toEqual([
+      0,
+      ['Select an item to see its details.'],
+    ]);
     await press(none.list, 'ArrowDown');
     expect(none.host.selected).toBe('');
   });

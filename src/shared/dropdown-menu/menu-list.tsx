@@ -43,11 +43,16 @@ export class MenuList {
   private placed = CLOSED;
   private resting: number | undefined;
 
-  constructor(private readonly owner: MenuOwner, private readonly actions: MenuActions) {}
+  constructor(
+    private readonly owner: MenuOwner,
+    private readonly actions: MenuActions,
+  ) {}
 
   /** Puts the focus on the first or the last item of the menu. */
   focus(end: 'first' | 'last'): void {
-    this.itemsOf(this.byRole(LIST)).at(end === 'first' ? 0 : -1)?.focus();
+    this.itemsOf(this.byRole(LIST))
+      .at(end === 'first' ? 0 : -1)
+      ?.focus();
   }
 
   /** After each render of the element: places a submenu that has just opened, and gives it the focus. */
@@ -85,8 +90,12 @@ export class MenuList {
       if (!opensSubmenu(item)) return this.renderEntry(item, `item-${index}`, enter);
       const { _submenu: submenu } = this.owner;
       return submenuItem({
-        item, id: String(index), place: submenu.index === index ? submenu : null,
-        open: () => this.openSubmenu(index), enterItem: enter, enterSubmenu: () => clearTimeout(this.resting),
+        item,
+        id: String(index),
+        place: submenu.index === index ? submenu : null,
+        open: () => this.openSubmenu(index),
+        enterItem: enter,
+        enterSubmenu: () => clearTimeout(this.resting),
         renderEntry: (entry, id) => this.renderEntry(entry, id),
       });
     });
@@ -94,10 +103,23 @@ export class MenuList {
 
   private renderEntry(item: DropdownMenuEntry, id: string, enter?: (event: PointerEvent) => void) {
     const common = {
-      id, part: 'item', ...itemRole(item), class: itemClasses(item), tabindex: '-1', onPointerEnter: enter,
+      id,
+      part: 'item',
+      ...itemRole(item),
+      class: itemClasses(item),
+      tabindex: '-1',
+      onPointerEnter: enter,
       onClick: (event: MouseEvent) => this.choose(event, item),
     };
-    return isLink(item) ? <a {...common} href={item.href}>{itemContent(item)}</a> : <button {...common} type="button">{itemContent(item)}</button>;
+    return isLink(item) ? (
+      <a {...common} href={item.href}>
+        {itemContent(item)}
+      </a>
+    ) : (
+      <button {...common} type="button">
+        {itemContent(item)}
+      </button>
+    );
   }
 
   private choose(event: Event, item: DropdownMenuEntry): void {

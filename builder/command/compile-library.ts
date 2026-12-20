@@ -29,7 +29,11 @@ const run = (script: string, args: readonly string[], work: string): Promise<voi
 
 /** Compiles the components, with the script that draws them on a server. */
 export async function compileComponents(confection: string, work: string): Promise<void> {
-  await run(scriptOf(packageFolder('@stencil/core', path.join(confection, 'package.json')), 'stencil'), ['build', '--config', 'stencil.config.js'], work);
+  await run(
+    scriptOf(packageFolder('@stencil/core', path.join(confection, 'package.json')), 'stencil'),
+    ['build', '--config', 'stencil.config.js'],
+    work,
+  );
 }
 
 /**
@@ -37,7 +41,12 @@ export async function compileComponents(confection: string, work: string): Promi
  * frameworks installed. Those of Angular are compiled by the compiler of the application, when it has one.
  */
 export async function compileWrappers(confection: string, work: string, angularCompiler: string | undefined): Promise<void> {
-  const typescript = run(scriptOf(packageFolder('typescript', path.join(confection, 'package.json')), 'tsc'), ['-p', 'wrappers.tsconfig.json', '--noCheck'], work);
-  const angular = angularCompiler === undefined ? Promise.resolve() : run(scriptOf(angularCompiler, 'ngc'), ['-p', 'wrappers/angular/tsconfig.json'], work);
+  const typescript = run(
+    scriptOf(packageFolder('typescript', path.join(confection, 'package.json')), 'tsc'),
+    ['-p', 'wrappers.tsconfig.json', '--noCheck'],
+    work,
+  );
+  const angular =
+    angularCompiler === undefined ? Promise.resolve() : run(scriptOf(angularCompiler, 'ngc'), ['-p', 'wrappers/angular/tsconfig.json'], work);
   await Promise.all([typescript, angular]);
 }

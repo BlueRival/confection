@@ -17,12 +17,20 @@ describe('gauge', () => {
 });
 
 describe('gauge by a person', () => {
-  const BANDS = [{ from: 0, to: 70, label: 'On track', tone: 'good' }, { from: 70, to: 100, label: 'Watch', tone: 'caution' }];
+  const BANDS = [
+    { from: 0, to: 70, label: 'On track', tone: 'good' },
+    { from: 70, to: 100, label: 'Watch', tone: 'caution' },
+  ];
 
   it('reads the current value with the band it is in, then each band with its range, and tells the page once for each move', async () => {
     const host = await mountElement('cf-gauge', { value: 82, min: 0, max: 100, format: 'percent', bands: BANDS });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'Home']);
-    expect(texts).toEqual(['Current value, in the Watch band: 82%', 'On track band: 0% to 70%', 'Watch band: 70% to 100%', 'Current value, in the Watch band: 82%']);
+    expect(texts).toEqual([
+      'Current value, in the Watch band: 82%',
+      'On track band: 0% to 70%',
+      'Watch band: 70% to 100%',
+      'Current value, in the Watch band: 82%',
+    ]);
     expect(told[1]).toEqual({ index: 1, label: 'On track band', value: 0 });
   });
 
@@ -54,14 +62,17 @@ describe('gauge by a person', () => {
   it('writes the edges of the bands beside the dial: to the left on the left side, to the right on the right side, and in the middle at the top and at the ends', async () => {
     const bands = [0, 20, 50, 80].map((from, i) => ({ from, to: [20, 50, 80, 100][i], label: `Band ${i}`, tone: 'neutral' }));
     const host = await mountElement('cf-gauge', { value: 30, min: 0, max: 100, format: 'percent', bands });
-    expect(allInside(host, '.cf-chart-axis__tick').map((text) => [text.textContent, text.getAttribute('text-anchor')]))
-      .toEqual([['0%', 'middle'], ['20%', 'end'], ['50%', 'middle'], ['80%', 'start'], ['100%', 'middle']]);
+    expect(allInside(host, '.cf-chart-axis__tick').map((text) => [text.textContent, text.getAttribute('text-anchor')])).toEqual([
+      ['0%', 'middle'],
+      ['20%', 'end'],
+      ['50%', 'middle'],
+      ['80%', 'start'],
+      ['100%', 'middle'],
+    ]);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['cf-gauge__band--active',
-    'cf-gauge__key--neutral',
-  ],
+  classes: ['cf-gauge__band--active', 'cf-gauge__key--neutral'],
 });

@@ -21,7 +21,17 @@ const componentSchema = z.object({
   tag: z.string(),
   docs: z.string(),
   props: z.array(propSchema),
-  events: z.array(z.object({ event: z.string(), detail: z.string(), bubbles: z.boolean(), cancelable: z.boolean(), composed: z.boolean(), docs: z.string(), complexType: complexTypeSchema })),
+  events: z.array(
+    z.object({
+      event: z.string(),
+      detail: z.string(),
+      bubbles: z.boolean(),
+      cancelable: z.boolean(),
+      composed: z.boolean(),
+      docs: z.string(),
+      complexType: complexTypeSchema,
+    }),
+  ),
   methods: z.array(z.object({ name: z.string(), signature: z.string(), docs: z.string(), complexType: complexTypeSchema })),
   slots: z.array(namedSchema),
   parts: z.array(namedSchema),

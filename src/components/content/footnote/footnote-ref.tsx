@@ -28,7 +28,12 @@ export class CfFootnoteRef {
   render() {
     return (
       <sup part="base">
-        <a part="link" class="cf-footnote__ref" href={`#${this.note}`} aria-label={textOf(this.host, 'footnoteNumber', { n: (this.host.textContent ?? '').trim() })}>
+        <a
+          part="link"
+          class="cf-footnote__ref"
+          href={`#${this.note}`}
+          aria-label={textOf(this.host, 'footnoteNumber', { n: (this.host.textContent ?? '').trim() })}
+        >
           <slot onSlotchange={this.handleSlotChange}></slot>
         </a>
       </sup>

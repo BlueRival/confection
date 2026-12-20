@@ -15,11 +15,19 @@
   }
 
   .cf-icon-button[aria-pressed="true"]:not([aria-disabled="true"]):hover {
-    background: color-mix(in srgb, var(--cf-color-state-selected-border) calc(var(--cf-opacity-state-selected) * 100%), var(--cf-color-state-selected));
+    background: color-mix(
+      in srgb,
+      var(--cf-color-state-selected-border) calc(var(--cf-opacity-state-selected) * 100%),
+      var(--cf-color-state-selected)
+    );
   }
 
   .cf-icon-button[aria-pressed="true"]:not([aria-disabled="true"]):active {
-    background: color-mix(in srgb, var(--cf-color-state-selected-border) calc(var(--cf-opacity-state-pressed) * 200%), var(--cf-color-state-selected));
+    background: color-mix(
+      in srgb,
+      var(--cf-color-state-selected-border) calc(var(--cf-opacity-state-pressed) * 200%),
+      var(--cf-color-state-selected)
+    );
   }
 
   .cf-icon-button__icon--lg {

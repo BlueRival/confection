@@ -18,7 +18,7 @@ const WINDOW = { width: 1280, height: 32000 };
 
 // Listens until Orca has said the words. The next capture starts in the same turn in which the one before it ends, so nothing is lost between two.
 const hearUntil = async (words) => {
-  for (let silent = 0; silent < SILENT; ) {
+  for (let silent = 0; silent < SILENT;) {
     const said = await orca.spokenPhraseLog();
     if (said.some((one) => one.includes(words))) return said.filter(Boolean).join('. ');
     const { spokenPhrase } = await orca.capture(() => undefined, { capture: true });
@@ -42,50 +42,61 @@ const open = async (browser, page) => {
     return route.fulfill({ contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
   });
   await tab.goto(`${HOST}/`);
-  await tab.waitForFunction(() => [...document.querySelectorAll('[data-sheet="sample"] *')]
-    .filter((one) => one.localName.includes('-') && customElements.get(one.localName)).every((one) => one.classList.contains('hydrated')));
+  await tab.waitForFunction(() =>
+    [...document.querySelectorAll('[data-sheet="sample"] *')]
+      .filter((one) => one.localName.includes('-') && customElements.get(one.localName))
+      .every((one) => one.classList.contains('hydrated')),
+  );
   return { tab, errors };
 };
 
 // Finds the samples that show a modal window. A modal window hides the rest of the page from a screen reader, so each is read on a load of its own.
-const findModals = (tab) => tab.evaluate(() => {
-  const sampleOf = (element) => {
-    let at = element;
-    while (!at.closest('[data-sheet="sample"]')) at = at.getRootNode().host;
-    return at.closest('[data-sheet="sample"]');
-  };
-  const left = [document];
-  const found = new Set();
-  for (let root = left.pop(); root; root = left.pop()) {
-    for (const one of root.querySelectorAll('*')) {
-      if (one.shadowRoot) left.push(one.shadowRoot);
-      if (one.matches('dialog:modal')) found.add(sampleOf(one));
-    }
-  }
-  return [...document.querySelectorAll('[data-sheet="sample"]')].flatMap((one, index) => (found.has(one) ? [index] : []));
-});
-
-// Keeps the chosen samples, and puts words that Orca reads around them: before the first, before each, and after the last.
-const prepare = (tab, keep, inModal) => tab.evaluate(({ keep, inModal, START, END, MARK }) => {
-  const line = (name, text) => Object.assign(document.createElement(name), { textContent: text });
-  // The page scrolls under the mouse pointer while Orca reads. A chart under the pointer would speak a value that nobody asked for.
-  document.documentElement.style.setProperty('pointer-events', 'none');
-  const samples = [...document.querySelectorAll('[data-sheet="sample"]')];
-  samples.forEach((one, index) => { if (!keep.includes(index)) one.remove(); else one.removeAttribute('title'); });
-  let frame = document.querySelector('main');
-  if (inModal) {
-    const left = [samples[keep[0]]];
+const findModals = (tab) =>
+  tab.evaluate(() => {
+    const sampleOf = (element) => {
+      let at = element;
+      while (!at.closest('[data-sheet="sample"]')) at = at.getRootNode().host;
+      return at.closest('[data-sheet="sample"]');
+    };
+    const left = [document];
+    const found = new Set();
     for (let root = left.pop(); root; root = left.pop()) {
       for (const one of root.querySelectorAll('*')) {
         if (one.shadowRoot) left.push(one.shadowRoot);
-        if (one.matches('dialog:modal')) frame = one;
+        if (one.matches('dialog:modal')) found.add(sampleOf(one));
       }
     }
-    frame.prepend(line('p', `${MARK} ${keep[0]}.`));
-  } else for (const index of keep) samples[index].before(line('p', `${MARK} ${index}.`));
-  for (const id of ['reading-start-1', 'reading-start-0']) frame.prepend(Object.assign(line('p', START), { tabIndex: -1, id }));
-  frame.append(line('p', END));
-}, { keep, inModal, START, END, MARK });
+    return [...document.querySelectorAll('[data-sheet="sample"]')].flatMap((one, index) => (found.has(one) ? [index] : []));
+  });
+
+// Keeps the chosen samples, and puts words that Orca reads around them: before the first, before each, and after the last.
+const prepare = (tab, keep, inModal) =>
+  tab.evaluate(
+    ({ keep, inModal, START, END, MARK }) => {
+      const line = (name, text) => Object.assign(document.createElement(name), { textContent: text });
+      // The page scrolls under the mouse pointer while Orca reads. A chart under the pointer would speak a value that nobody asked for.
+      document.documentElement.style.setProperty('pointer-events', 'none');
+      const samples = [...document.querySelectorAll('[data-sheet="sample"]')];
+      samples.forEach((one, index) => {
+        if (!keep.includes(index)) one.remove();
+        else one.removeAttribute('title');
+      });
+      let frame = document.querySelector('main');
+      if (inModal) {
+        const left = [samples[keep[0]]];
+        for (let root = left.pop(); root; root = left.pop()) {
+          for (const one of root.querySelectorAll('*')) {
+            if (one.shadowRoot) left.push(one.shadowRoot);
+            if (one.matches('dialog:modal')) frame = one;
+          }
+        }
+        frame.prepend(line('p', `${MARK} ${keep[0]}.`));
+      } else for (const index of keep) samples[index].before(line('p', `${MARK} ${index}.`));
+      for (const id of ['reading-start-1', 'reading-start-0']) frame.prepend(Object.assign(line('p', START), { tabIndex: -1, id }));
+      frame.append(line('p', END));
+    },
+    { keep, inModal, START, END, MARK },
+  );
 
 // What the browser gives a screen reader in each sample: every text, and every part that has a name, each with the roles of the parts around it.
 const exposed = async (tab) => {
@@ -100,12 +111,20 @@ const exposed = async (tab) => {
     const left = [{ node: top, inside: [] }];
     for (let at = left.pop(); at; at = left.pop()) {
       const { node, inside } = at;
-      const role = node.ignored ? '' : node.role?.value ?? '';
+      const role = node.ignored ? '' : (node.role?.value ?? '');
       const name = node.name?.value ?? '';
       const isLine = [START, END, MARK].some((line) => name.startsWith(line));
       if (role !== '' && role !== 'InlineTextBox' && name.trim() !== '' && !isLine) {
         const states = Object.fromEntries((node.properties ?? []).map((one) => [one.name, one.value.value]));
-        parts.push({ role, name, value: String(node.value?.value ?? ''), inside, checked: String(states.checked ?? ''), selected: String(states.selected ?? ''), invalid: String(states.invalid ?? '') });
+        parts.push({
+          role,
+          name,
+          value: String(node.value?.value ?? ''),
+          inside,
+          checked: String(states.checked ?? ''),
+          selected: String(states.selected ?? ''),
+          invalid: String(states.invalid ?? ''),
+        });
       }
       const around = role === '' || role === 'generic' ? inside : [...inside, role];
       left.push(...[...(node.childIds ?? [])].reverse().flatMap((id) => (byId.has(id) ? [{ node: byId.get(id), inside: around }] : [])));
@@ -124,8 +143,11 @@ const exposed = async (tab) => {
 // Waits until the page has the height that it keeps, and refuses a page that does not fit in the window.
 const settle = async (tab) => {
   const height = await tab.evaluate(async () => {
-    const frame = () => new Promise((resolve) => { requestAnimationFrame(resolve); });
-    for (let before = -1; before !== document.documentElement.scrollHeight; ) {
+    const frame = () =>
+      new Promise((resolve) => {
+        requestAnimationFrame(resolve);
+      });
+    for (let before = -1; before !== document.documentElement.scrollHeight;) {
       before = document.documentElement.scrollHeight;
       await frame();
       await frame();
@@ -135,15 +157,16 @@ const settle = async (tab) => {
   if (height > WINDOW.height) throw new Error(`The page is ${height} pixels tall, and the window ${WINDOW.height}. Put fewer samples on it.`);
 };
 
-const focusStart = (tab, id) => tab.evaluate((id) => {
-  const left = [document];
-  for (let root = left.pop(); root; root = left.pop()) {
-    for (const one of root.querySelectorAll('*')) {
-      if (one.shadowRoot) left.push(one.shadowRoot);
-      if (one.id === id) one.focus();
+const focusStart = (tab, id) =>
+  tab.evaluate((id) => {
+    const left = [document];
+    for (let root = left.pop(); root; root = left.pop()) {
+      for (const one of root.querySelectorAll('*')) {
+        if (one.shadowRoot) left.push(one.shadowRoot);
+        if (one.id === id) one.focus();
+      }
     }
-  }
-}, id);
+  }, id);
 
 // Puts Orca on the start. A component that opens with the page moves the focus, or makes Orca speak, some time after the page is there. So the focus goes to the one
 // start line and to the other, until a start line is the last thing Orca says before it is silent.
@@ -174,17 +197,22 @@ const startReading = async (tab) => {
 const read = async (tab) => {
   await startReading(tab);
   const said = await hearUntil(END);
-  return said.slice(0, said.lastIndexOf(END)).split(`${MARK} `).slice(1).map((part) => {
-    const [, index, speech] = /^(\d+)\.*\s*(.*)$/s.exec(part);
-    return { index: Number(index), speech: speech.trim() };
-  });
+  return said
+    .slice(0, said.lastIndexOf(END))
+    .split(`${MARK} `)
+    .slice(1)
+    .map((part) => {
+      const [, index, speech] = /^(\d+)\.*\s*(.*)$/s.exec(part);
+      return { index: Number(index), speech: speech.trim() };
+    });
 };
 
 // Changes settings of the component of the one sample on the page, as an application does.
-const change = (tab, settings) => tab.evaluate((settings) => {
-  const component = [...document.querySelectorAll('[data-sheet="sample"] *')].find((one) => one.localName.includes('-'));
-  Object.assign(component, settings);
-}, settings);
+const change = (tab, settings) =>
+  tab.evaluate((settings) => {
+    const component = [...document.querySelectorAll('[data-sheet="sample"] *')].find((one) => one.localName.includes('-'));
+    Object.assign(component, settings);
+  }, settings);
 
 // Goes through one sample with the keyboard, from just before it, and gives what Orca says after each key or change.
 const useKeys = async (browser, page, { index, keys }) => {
@@ -245,10 +273,13 @@ const main = async () => {
     browser = await chromium.launch({ headless: false, args: ['--force-renderer-accessibility'] });
     for (const page of process.argv[2].split(',')) {
       const from = Date.now();
-      await readPage(browser, page).then(() => console.log(`page ${page}: ${Date.now() - from} ms`), (error) => {
-        console.error(`page ${page}: ${error.message}`);
-        process.exitCode = 1;
-      });
+      await readPage(browser, page).then(
+        () => console.log(`page ${page}: ${Date.now() - from} ms`),
+        (error) => {
+          console.error(`page ${page}: ${error.message}`);
+          process.exitCode = 1;
+        },
+      );
     }
   } finally {
     await browser?.close();
@@ -256,4 +287,7 @@ const main = async () => {
   }
 };
 
-main().catch((error) => { console.error(error); process.exit(1); });
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

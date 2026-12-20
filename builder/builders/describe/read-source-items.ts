@@ -36,7 +36,16 @@ async function readItem(componentsDir: string, file: string, { prefix, rename, r
   const { samples } = moduleSchema.parse(await import(pathToFileURL(file).href));
   const [guidance] = listFiles(folder, (one) => one.endsWith(GUIDANCE_END)).map((one) => parseGuidance(fs.readFileSync(one, 'utf8'), rename));
   const description = sheets.map(descriptionIn).find((text) => text !== undefined);
-  return sourceItemSchema.parse({ id, title: titleOf(id), category, ...(description !== undefined && { description }), classes: classesOf(sheets, prefix), tokens: tokenUsesOf([...sheets, ...hostSheets], tokens), samples: samples.map((sample) => renameSample(sample, rename)), ...(guidance && { guidance }) });
+  return sourceItemSchema.parse({
+    id,
+    title: titleOf(id),
+    category,
+    ...(description !== undefined && { description }),
+    classes: classesOf(sheets, prefix),
+    tokens: tokenUsesOf([...sheets, ...hostSheets], tokens),
+    samples: samples.map((sample) => renameSample(sample, rename)),
+    ...(guidance && { guidance }),
+  });
 }
 
 /** Every item under `componentsDir`, in the order of the paths. */

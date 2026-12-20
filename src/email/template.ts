@@ -9,12 +9,27 @@
 //                                          Inside, @first and @last are true for the first and last item
 
 type SectionKind = 'root' | 'if' | 'unless' | 'each' | 'with';
-interface TextNode { readonly type: 'text'; readonly value: string }
-interface ValueNode { readonly type: 'var' | 'raw'; readonly name: string }
-interface SectionNode { readonly type: SectionKind; readonly name: string; readonly children: TemplateNode[]; readonly otherwise: TemplateNode[]; inElse: boolean }
+interface TextNode {
+  readonly type: 'text';
+  readonly value: string;
+}
+interface ValueNode {
+  readonly type: 'var' | 'raw';
+  readonly name: string;
+}
+interface SectionNode {
+  readonly type: SectionKind;
+  readonly name: string;
+  readonly children: TemplateNode[];
+  readonly otherwise: TemplateNode[];
+  inElse: boolean;
+}
 type TemplateNode = TextNode | ValueNode | SectionNode;
 type Scopes = readonly unknown[];
-interface Work { readonly node: TemplateNode; readonly scopes: Scopes }
+interface Work {
+  readonly node: TemplateNode;
+  readonly scopes: Scopes;
+}
 
 const SECTION_KINDS: readonly string[] = ['if', 'unless', 'each', 'with'];
 const PREHEADER_PAD = '&#8204;&nbsp;'.repeat(90);
@@ -27,7 +42,13 @@ const isRecord = (value: unknown): value is Record<string, unknown> => value !==
 
 // The parenthesis after "var" becomes an entity too, so that no words of a message are taken for a token of the template.
 const escapeHtml = (value: unknown): string =>
-  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/(var)\(/gi, '$1&#40;');
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/(var)\(/gi, '$1&#40;');
 
 function openSection(body: string, stack: SectionNode[], top: SectionNode): void {
   const [kind = '', ...rest] = body.split(/\s+/);
@@ -86,7 +107,8 @@ function lookup(name: string, scopes: Scopes): unknown {
   return undefined;
 }
 
-const truthy = (value: unknown): boolean => !(value === undefined || value === null || value === false || value === '' || (Array.isArray(value) && value.length === 0));
+const truthy = (value: unknown): boolean =>
+  !(value === undefined || value === null || value === false || value === '' || (Array.isArray(value) && value.length === 0));
 
 function valueText(node: ValueNode, scopes: Scopes): string {
   const value = lookup(node.name, scopes);
@@ -109,11 +131,16 @@ function eachWork(node: SectionNode, scopes: Scopes): Work[] {
 function sectionWork(node: SectionNode, scopes: Scopes): Work[] {
   const value = lookup(node.name, scopes);
   switch (node.type) {
-    case 'if': return withScope(truthy(value) ? node.children : node.otherwise, scopes);
-    case 'unless': return withScope(truthy(value) ? [] : node.children, scopes);
-    case 'with': return truthy(value) ? withScope(node.children, [...scopes, value]) : [];
-    case 'each': return eachWork(node, scopes);
-    default: return withScope(node.children, scopes);
+    case 'if':
+      return withScope(truthy(value) ? node.children : node.otherwise, scopes);
+    case 'unless':
+      return withScope(truthy(value) ? [] : node.children, scopes);
+    case 'with':
+      return truthy(value) ? withScope(node.children, [...scopes, value]) : [];
+    case 'each':
+      return eachWork(node, scopes);
+    default:
+      return withScope(node.children, scopes);
   }
 }
 

@@ -15,7 +15,13 @@ describe('side-navigation', () => {
 
 const ITEMS = [
   { label: 'Overview', href: '#overview', icon: 'home' },
-  { label: 'Orders', children: [{ label: 'Open', href: '#open' }, { label: 'Closed', href: '#closed', current: true }] },
+  {
+    label: 'Orders',
+    children: [
+      { label: 'Open', href: '#open' },
+      { label: 'Closed', href: '#closed', current: true },
+    ],
+  },
   { label: 'Reports', children: [{ label: 'Monthly', href: '#monthly' }] },
 ];
 const expanded = (host: HTMLElement): (string | null)[] => allInside(host, '[part="expander"]').map((one) => one.getAttribute('aria-expanded'));
@@ -25,11 +31,20 @@ describe('how a person uses a side navigation', () => {
   it('starts with the group of the current page open, and opens and closes a group by its chevron', async () => {
     const host = await mountElement('cf-side-navigation', { items: ITEMS });
     const toggles = heard(host, 'cf-toggle');
-    expect([expanded(host), shownLists(host)]).toEqual([['true', 'false'], [true, false]]);
+    expect([expanded(host), shownLists(host)]).toEqual([
+      ['true', 'false'],
+      [true, false],
+    ]);
     await click(allInside(host, '[part="expander"]')[1]!);
     await click(allInside(host, '[part="expander"]')[0]!);
-    expect([expanded(host), shownLists(host)]).toEqual([['false', 'true'], [false, true]]);
-    expect(toggles).toEqual([{ open: true, label: 'Reports' }, { open: false, label: 'Orders' }]);
+    expect([expanded(host), shownLists(host)]).toEqual([
+      ['false', 'true'],
+      [false, true],
+    ]);
+    expect(toggles).toEqual([
+      { open: true, label: 'Reports' },
+      { open: false, label: 'Orders' },
+    ]);
   });
 
   it('opens the group of the page that becomes current later', async () => {
@@ -56,7 +71,11 @@ describe('how a person uses a side navigation', () => {
     const host = await mountElement('cf-side-navigation', { items: ITEMS, collapsed: true });
     expect(textsOf(host, '[aria-current="page"]')).toEqual(['Closed']);
     const top = allInside(host, '[part="link"]:not(.cf-side-navigation__link--child)');
-    expect(top.map((link) => [link.getAttribute('href'), link.title])).toEqual([['#overview', 'Overview'], ['#open', 'Orders'], ['#monthly', 'Reports']]);
+    expect(top.map((link) => [link.getAttribute('href'), link.title])).toEqual([
+      ['#overview', 'Overview'],
+      ['#open', 'Orders'],
+      ['#monthly', 'Reports'],
+    ]);
   });
 });
 

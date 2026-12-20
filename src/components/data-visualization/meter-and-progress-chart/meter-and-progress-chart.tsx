@@ -26,10 +26,16 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-meter-and-progress-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'meter-and-progress-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'meter-and-progress-chart.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'meter-and-progress-chart.host.css',
   ],
   shadow: true,
 })
@@ -45,12 +51,22 @@ export class CfMeterAndProgressChart extends CfChart {
   /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
   @Prop() valueLabel?: string;
   /** When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number; target: number }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
+    index: number;
+    label: string;
+    value: number;
+    target: number;
+  }>;
 
   protected override kind: TextKey = 'progressChart';
 
   protected override get points(): MeterPoint[] {
-    return (this.data ?? []).map((d) => ({ label: d.label ?? '', value: Math.max(0, d.value ?? 0), target: Math.max(0, Number(d.target ?? 0)), color: Number(d.color ?? this.color) }));
+    return (this.data ?? []).map((d) => ({
+      label: d.label ?? '',
+      value: Math.max(0, d.value ?? 0),
+      target: Math.max(0, Number(d.target ?? 0)),
+      color: Number(d.color ?? this.color),
+    }));
   }
 
   // The end of the track.
@@ -61,20 +77,37 @@ export class CfMeterAndProgressChart extends CfChart {
     return nth(niceTicks(0, top, 4), -1);
   }
 
-  override get height(): number { return TOP + this.points.length * (ROW[this.size] ?? ROW.md); }
+  override get height(): number {
+    return TOP + this.points.length * (ROW[this.size] ?? ROW.md);
+  }
 
   // "On target" or how far below or above, in the unit of the value. A percent measure counts in points.
   private status(p: MeterPoint): string {
     const gap = Math.abs(p.value - p.target);
     if (gap === 0) return textOf(this.host, 'onTarget');
-    const amount = this.format === 'percent' ? textOf(this.host, 'points', { amount: formatValue(gap, { format: 'number', digits: 1 }) }) : formatValue(gap, this.fmt);
+    const amount =
+      this.format === 'percent'
+        ? textOf(this.host, 'points', { amount: formatValue(gap, { format: 'number', digits: 1 }) })
+        : formatValue(gap, this.fmt);
     return textOf(this.host, p.value > p.target ? 'aboveTarget' : 'belowTarget', { amount });
   }
 
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'measure'), this.valueLabel ?? textOf(this.host, 'value'), textOf(this.host, 'target'), textOf(this.host, 'shareOfTarget')]; }
+  protected override get tableColumns(): string[] {
+    return [
+      this.categoryLabel ?? textOf(this.host, 'measure'),
+      this.valueLabel ?? textOf(this.host, 'value'),
+      textOf(this.host, 'target'),
+      textOf(this.host, 'shareOfTarget'),
+    ];
+  }
   protected override get tableRows(): string[][] {
-    return this.points.map((p) => [p.label, formatValue(p.value, this.fmt),
-      ...(p.target ? [formatValue(p.target, this.fmt), formatValue((p.value / p.target) * 100, { format: 'percent', digits: 0 })] : [textOf(this.host, 'noTarget'), textOf(this.host, 'noTarget')])]);
+    return this.points.map((p) => [
+      p.label,
+      formatValue(p.value, this.fmt),
+      ...(p.target
+        ? [formatValue(p.target, this.fmt), formatValue((p.value / p.target) * 100, { format: 'percent', digits: 0 })]
+        : [textOf(this.host, 'noTarget'), textOf(this.host, 'noTarget')]),
+    ]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
@@ -110,7 +143,12 @@ export class CfMeterAndProgressChart extends CfChart {
     const maxChars = Math.max(6, Math.min(LABEL_CHARS, Math.floor((w * 0.4 - 12) / glyph)));
     const lines = pts.map((p) => wrapLabel(p.label, maxChars));
     const left = Math.ceil(Math.max(...lines.flat().map((l) => l.length)) * glyph) + 12;
-    const valueW = Math.ceil(Math.max(...pts.flatMap((p) => [text(p.value).length, textOf(this.host, 'targetValue', { value: text(p.target) }).length * 0.9])) * glyph * 1.05) + 8;
+    const valueW =
+      Math.ceil(
+        Math.max(...pts.flatMap((p) => [text(p.value).length, textOf(this.host, 'targetValue', { value: text(p.target) }).length * 0.9])) *
+          glyph *
+          1.05,
+      ) + 8;
     const right = w - valueW - 12;
     const x = (v: number): number => left + (Math.min(v, max) / max) * (right - left);
     return { w, rowH: ROW[this.size] ?? ROW.md, mark: MARK[this.size] ?? MARK.md, lines, left, right, x, text };
@@ -134,17 +172,49 @@ export class CfMeterAndProgressChart extends CfChart {
     if (active) this.anchor = { x: x(p.value), y: by + mark + TICK_OVERHANG + 6 };
     return (
       <Fragment>
-        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x="0" y={TOP + i * rowH} width={m.w} height={rowH}
-          rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x={left - 10} y={cy} text-anchor="end" pointer-events="none">
-          {rowLines.map((line, n) => <tspan x={left - 10} dy={n ? '1.2em' : rowLines.length > 1 ? '-0.28em' : '0.32em'}>{line}</tspan>)}
+        <rect
+          class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`}
+          x="0"
+          y={TOP + i * rowH}
+          width={m.w}
+          height={rowH}
+          rx="4"
+          onPointerEnter={() => {
+            this.active = i;
+          }}
+        ></rect>
+        <text
+          class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`}
+          x={left - 10}
+          y={cy}
+          text-anchor="end"
+          pointer-events="none"
+        >
+          {rowLines.map((line, n) => (
+            <tspan x={left - 10} dy={n ? '1.2em' : rowLines.length > 1 ? '-0.28em' : '0.32em'}>
+              {line}
+            </tspan>
+          ))}
         </text>
-        <path class={`cf-meter-and-progress-chart__track cf-meter-and-progress-chart__track--s${slot}`} d={barPath(left, by, right - left, mark, { horizontal: true })} pointer-events="none"></path>
-        <path class={`cf-meter-and-progress-chart__fill cf-meter-and-progress-chart__fill--s${slot} ${active ? 'cf-meter-and-progress-chart__fill--active' : ''}`}
-          d={barPath(left, by, x(p.value) - left, mark, { horizontal: true })} pointer-events="none"></path>
+        <path
+          class={`cf-meter-and-progress-chart__track cf-meter-and-progress-chart__track--s${slot}`}
+          d={barPath(left, by, right - left, mark, { horizontal: true })}
+          pointer-events="none"
+        ></path>
+        <path
+          class={`cf-meter-and-progress-chart__fill cf-meter-and-progress-chart__fill--s${slot} ${active ? 'cf-meter-and-progress-chart__fill--active' : ''}`}
+          d={barPath(left, by, x(p.value) - left, mark, { horizontal: true })}
+          pointer-events="none"
+        ></path>
         {p.target ? this.renderTarget(m, p, by) : null}
-        <text class="cf-chart-axis__value" x={right + 12} y={cy - 2} text-anchor="start" pointer-events="none">{m.text(p.value)}</text>
-        {p.target ? <text class="cf-meter-and-progress-chart__target-label" x={right + 12} y={cy + 14} pointer-events="none">{textOf(this.host, 'targetValue', { value: m.text(p.target) })}</text> : null}
+        <text class="cf-chart-axis__value" x={right + 12} y={cy - 2} text-anchor="start" pointer-events="none">
+          {m.text(p.value)}
+        </text>
+        {p.target ? (
+          <text class="cf-meter-and-progress-chart__target-label" x={right + 12} y={cy + 14} pointer-events="none">
+            {textOf(this.host, 'targetValue', { value: m.text(p.target) })}
+          </text>
+        ) : null}
       </Fragment>
     );
   }
@@ -153,8 +223,22 @@ export class CfMeterAndProgressChart extends CfChart {
     const tx = Math.round(m.x(p.target));
     return (
       <Fragment>
-        <line class="cf-meter-and-progress-chart__target-ring" x1={tx} x2={tx} y1={by - TICK_OVERHANG} y2={by + m.mark + TICK_OVERHANG} pointer-events="none"></line>
-        <line class="cf-meter-and-progress-chart__target" x1={tx} x2={tx} y1={by - TICK_OVERHANG} y2={by + m.mark + TICK_OVERHANG} pointer-events="none"></line>
+        <line
+          class="cf-meter-and-progress-chart__target-ring"
+          x1={tx}
+          x2={tx}
+          y1={by - TICK_OVERHANG}
+          y2={by + m.mark + TICK_OVERHANG}
+          pointer-events="none"
+        ></line>
+        <line
+          class="cf-meter-and-progress-chart__target"
+          x1={tx}
+          x2={tx}
+          y1={by - TICK_OVERHANG}
+          y2={by + m.mark + TICK_OVERHANG}
+          pointer-events="none"
+        ></line>
       </Fragment>
     );
   }

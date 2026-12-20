@@ -24,9 +24,13 @@ import { languageOf, textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-file-upload',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../../actions/button/button.css',
-    'file-upload.css', 'file-upload.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../actions/button/button.css',
+    'file-upload.css',
+    'file-upload.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -57,7 +61,10 @@ export class CfFileUpload extends CfFormControl {
   }
 
   private get tokens(): string[] {
-    return (this.accept ?? '').split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
+    return (this.accept ?? '')
+      .split(',')
+      .map((t) => t.trim().toLowerCase())
+      .filter(Boolean);
   }
 
   private get typeNames(): string[] {
@@ -208,14 +215,23 @@ export class CfFileUpload extends CfFormControl {
           <span class="cf-file-upload__file-name">{name}</span>
           <span class="cf-file-upload__file-size">{sizeText(entry.file.size, languageOf(this.host))}</span>
         </div>
-        <button part="remove" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-file-upload__remove"
-          disabled={this.disabled} onClick={() => this.removeFile(entry)}>
-          <span>{textOf(this.host, 'remove')}<span class="cf-visually-hidden-text"> {name}</span></span>
+        <button
+          part="remove"
+          type="button"
+          class="cf-button cf-button--tertiary cf-button--sm cf-file-upload__remove"
+          disabled={this.disabled}
+          onClick={() => this.removeFile(entry)}
+        >
+          <span>
+            {textOf(this.host, 'remove')}
+            <span class="cf-visually-hidden-text"> {name}</span>
+          </span>
         </button>
         {entry.error ? (
           <p role="paragraph" class="cf-inline-validation-message cf-file-upload__file-error">
             <Icon name="error" class="cf-inline-validation-message__icon" />
-            <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>{entry.error}
+            <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>
+            {entry.error}
           </p>
         ) : null}
       </li>
@@ -232,15 +248,33 @@ export class CfFileUpload extends CfFormControl {
     };
     const multiple = this.multiple ? 'Drag and drop files here, or' : 'Drag and drop a file here, or';
     return (
-      <div part="zone" class={zone} onDragEnter={this.handleDragEnter} onDragOver={this.handleDragOver}
-        onDragLeave={this.handleDragLeave} onDrop={this.handleDrop}>
+      <div
+        part="zone"
+        class={zone}
+        onDragEnter={this.handleDragEnter}
+        onDragOver={this.handleDragOver}
+        onDragLeave={this.handleDragLeave}
+        onDrop={this.handleDrop}
+      >
         <Icon name="upload" class="cf-file-upload__icon" />
         <p class="cf-file-upload__prompt">{this.dragging ? textOf(this.host, 'dropFiles') : multiple}</p>
-        <input part="input" id="control" class="cf-file-upload__input" type="file" multiple={this.multiple}
-          accept={this.accept || undefined} disabled={this.disabled}
-          aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
-          onChange={this.handlePick} />
-        {limits ? <p part="limits" class="cf-file-upload__limits">{limits}</p> : null}
+        <input
+          part="input"
+          id="control"
+          class="cf-file-upload__input"
+          type="file"
+          multiple={this.multiple}
+          accept={this.accept || undefined}
+          disabled={this.disabled}
+          aria-invalid={this.shownError ? 'true' : undefined}
+          aria-describedby={this.describedBy}
+          onChange={this.handlePick}
+        />
+        {limits ? (
+          <p part="limits" class="cf-file-upload__limits">
+            {limits}
+          </p>
+        ) : null}
       </div>
     );
   }
@@ -258,7 +292,9 @@ export class CfFileUpload extends CfFormControl {
               {this.entries.map((e) => this.renderFile(e))}
             </ul>
           ) : null}
-          <p class="cf-visually-hidden-text" role="status">{this.announcement}</p>
+          <p class="cf-visually-hidden-text" role="status">
+            {this.announcement}
+          </p>
         </div>
       </div>
     );

@@ -1,5 +1,6 @@
 // The focus rules that the overlays share: which element can take focus, and which element has it.
-const FOCUSABLE = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, [tabindex]:not([tabindex="-1"]), [contenteditable=""], [contenteditable="true"]';
+const FOCUSABLE =
+  'a[href], button, input:not([type="hidden"]), select, textarea, summary, [tabindex]:not([tabindex="-1"]), [contenteditable=""], [contenteditable="true"]';
 
 // Whether an element is drawn. An element that is not drawn takes no focus.
 export const hasBox = (el: HTMLElement): boolean => !el.checkVisibility || el.checkVisibility();

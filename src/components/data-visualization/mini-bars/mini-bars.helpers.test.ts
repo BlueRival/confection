@@ -5,7 +5,12 @@ import { MAX_BARS, barsOf } from './mini-bars.helpers.ts';
 describe('the bars of the data', () => {
   it('take a number, a gap, or a labeled value, and fill what is missing', () => {
     expect(barsOf([5, null, { label: 'Mon', value: 0 }, { value: 3 }, { label: 'Tue' }, {}])).toEqual([
-      { label: '', value: 5 }, { label: '', value: null }, { label: 'Mon', value: 0 }, { label: '', value: 3 }, { label: 'Tue', value: null }, { label: '', value: null },
+      { label: '', value: 5 },
+      { label: '', value: null },
+      { label: 'Mon', value: 0 },
+      { label: '', value: 3 },
+      { label: 'Tue', value: null },
+      { label: '', value: null },
     ]);
   });
 

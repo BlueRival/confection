@@ -38,7 +38,12 @@ describe('rating-input', () => {
     const host = await mountElement('cf-rating-input', { value: '4' });
     const events = [heard(host, 'input'), heard(host, 'change')];
     await click(inside(host, '[part="clear"]'));
-    expect([Reflect.get(host, 'value'), internalsOf(host).value, filled(host), radios(host).some((radio) => radio.checked)]).toEqual(['', null, 0, false]);
+    expect([Reflect.get(host, 'value'), internalsOf(host).value, filled(host), radios(host).some((radio) => radio.checked)]).toEqual([
+      '',
+      null,
+      0,
+      false,
+    ]);
     expect(events.map((list) => list.length)).toEqual([1, 1]);
     expect(host.shadowRoot!.activeElement).toBe(radios(host)[0]);
   });
@@ -76,7 +81,13 @@ describe('rating-input', () => {
   });
 
   it('has from 2 to 10 stars, and 5 when the number makes no sense', async () => {
-    for (const [max, stars] of [[1, 2], [7, 7], [50, 10], [Number.NaN, 5], [0, 5]] as const) {
+    for (const [max, stars] of [
+      [1, 2],
+      [7, 7],
+      [50, 10],
+      [Number.NaN, 5],
+      [0, 5],
+    ] as const) {
       expect(radios(await mountElement('cf-rating-input', { max })).length).toBe(stars);
     }
   });

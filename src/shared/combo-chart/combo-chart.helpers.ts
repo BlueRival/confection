@@ -27,8 +27,14 @@ export function pathsOf(rows: readonly BarLineRow[], s: BarLinePart, x: (i: numb
   let pen: [number, number][] | null = null;
   rows.forEach((r, i) => {
     const v = valueOf(r, s);
-    if (v === null) { pen = null; return; }
-    if (!pen) { pen = []; paths.push(pen); }
+    if (v === null) {
+      pen = null;
+      return;
+    }
+    if (!pen) {
+      pen = [];
+      paths.push(pen);
+    }
     pen.push([x(i), y(v)]);
   });
   return paths;

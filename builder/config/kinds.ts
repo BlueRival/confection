@@ -5,7 +5,10 @@ import { z } from 'zod';
 import { marks, patternMark } from './marks.ts';
 import { describe, nearest, show } from './values.ts';
 
-const wrongKind = (expected: string) => (issue: { readonly input?: unknown }): string => `expected ${expected}, got ${describe(issue.input)}`;
+const wrongKind =
+  (expected: string) =>
+  (issue: { readonly input?: unknown }): string =>
+    `expected ${expected}, got ${describe(issue.input)}`;
 
 /** Text. A number or true or false that a person meant as text must be quoted, and the message says so. */
 export const text = () => z.string({ error: (issue) => `${wrongKind('text')(issue)}. Quote the value if it is meant as text.` });
@@ -54,7 +57,8 @@ export function reference() {
 
 /** One of the values, written as the value or as its text (a person may write `corners: 8` or `corners: "8"`). The value is kept as it was written. */
 export function choice<const Values extends readonly [string | number, ...(string | number)[]]>(values: Values) {
-  const accepts = (input: unknown): boolean => (typeof input === 'string' || typeof input === 'number') && values.some((allowed) => String(allowed) === String(input));
+  const accepts = (input: unknown): boolean =>
+    (typeof input === 'string' || typeof input === 'number') && values.some((allowed) => String(allowed) === String(input));
   const message = (issue: { readonly input?: unknown }): string => {
     const close = typeof issue.input === 'string' ? nearest(issue.input, values.map(String)) : null;
     return `must be one of ${values.join(', ')}; got ${show(issue.input)}${close ? `. Did you mean "${close}"?` : ''}`;

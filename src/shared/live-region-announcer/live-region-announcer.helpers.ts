@@ -7,7 +7,8 @@ interface Announcer extends HTMLElement {
   announce(message: string, politeness?: string): Promise<void>;
 }
 
-const isAnnouncer = (element: Element | null): element is Announcer => element !== null && 'announce' in element && typeof element.announce === 'function';
+const isAnnouncer = (element: Element | null): element is Announcer =>
+  element !== null && 'announce' in element && typeof element.announce === 'function';
 
 // Finds the page's announcer, or places a new one at the end of the body. The tag is written out in createElement because
 // the compiler reads it there to define the announcer with every component that announces.

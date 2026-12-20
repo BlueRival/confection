@@ -15,11 +15,15 @@ describe('context-menu', () => {
 });
 
 const ITEMS = [
-  { label: 'Open', value: 'open' }, { label: 'Archive', value: 'archive', disabled: true }, { label: 'Copy link' },
+  { label: 'Open', value: 'open' },
+  { label: 'Archive', value: 'archive', disabled: true },
+  { label: 'Copy link' },
   { label: 'Delete', value: 'delete', warning: true, divider: true },
 ];
 
-interface ContextHost extends HTMLElement { open: boolean }
+interface ContextHost extends HTMLElement {
+  open: boolean;
+}
 
 // An element of the page that the menu surrounds.
 const light = (host: HTMLElement, selector: string): HTMLElement => {
@@ -29,7 +33,9 @@ const light = (host: HTMLElement, selector: string): HTMLElement => {
 };
 
 // A menu around two rows, the row that a person acts on, and the text of the item that has the focus.
-async function rows(settings: Record<string, unknown> = {}): Promise<{ host: ContextHost; row: HTMLElement; plain: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
+async function rows(
+  settings: Record<string, unknown> = {},
+): Promise<{ host: ContextHost; row: HTMLElement; plain: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
   const html = '<button data-context="file-1">File 1</button><p>Plain text</p><input type="text">';
   const host = await mountElement<ContextHost>('cf-context-menu', { items: ITEMS, label: 'File actions', ...settings }, html);
   const focused = (): string | undefined => host.shadowRoot?.activeElement?.textContent?.trim();
@@ -50,7 +56,9 @@ const rightClick = (host: HTMLElement, target: HTMLElement, at = { clientX: 40, 
 const pressOnRow = (host: HTMLElement, target: HTMLElement, key: string, more: KeyboardEventInit = {}): Promise<KeyboardEvent> =>
   send(box(host), fromRow(new KeyboardEvent('keydown', { ...PERSON, key, ...more }), target));
 
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('how a person opens a context menu', () => {
   it('opens by right click at the pointer, tells the page the context first, and puts the focus on the first item', async () => {
@@ -126,7 +134,12 @@ describe('how a person uses an open context menu', () => {
     const chosen = heard(host, 'cf-select');
     await rightClick(host, row);
     await click(allInside(list, '[role="menuitem"]')[2]!);
-    expect([chosen, host.open, host.shadowRoot?.activeElement === null, document.activeElement === row]).toEqual([[{ value: 'Copy link', context: 'file-1' }], false, true, true]);
+    expect([chosen, host.open, host.shadowRoot?.activeElement === null, document.activeElement === row]).toEqual([
+      [{ value: 'Copy link', context: 'file-1' }],
+      false,
+      true,
+      true,
+    ]);
     await rightClick(host, row);
     const disabled = allInside(list, '[role="menuitem"]')[1]!;
     expect(disabled.getAttribute('aria-disabled')).toBe('true');
@@ -148,7 +161,10 @@ describe('how a person uses an open context menu', () => {
     expect(host.open).toBe(true);
     await point(document.body, 'pointerdown');
     expect(host.open).toBe(false);
-    for (const [target, name] of [[document, 'scroll'], [window, 'resize']] as const) {
+    for (const [target, name] of [
+      [document, 'scroll'],
+      [window, 'resize'],
+    ] as const) {
       await rightClick(host, row);
       await send(target, new Event(name));
       expect([name, host.open]).toEqual([name, false]);
@@ -159,7 +175,10 @@ describe('how a person uses an open context menu', () => {
 describe('what a context menu tells a screen reader and what its settings change', () => {
   it('names the menu by its label, marks a disabled and a warning item, and draws a divider', async () => {
     const { host, list } = await rows();
-    expect([list.getAttribute('aria-label'), textsOf(host, '[role="menuitem"]')]).toEqual(['File actions', ['Open', 'Archive', 'Copy link', 'Delete']]);
+    expect([list.getAttribute('aria-label'), textsOf(host, '[role="menuitem"]')]).toEqual([
+      'File actions',
+      ['Open', 'Archive', 'Copy link', 'Delete'],
+    ]);
     expect(allInside(host, '[role="separator"]')).toHaveLength(1);
     expect(inside(host, '.cf-dropdown-menu__item--warning').textContent).toBe('Delete');
     expect(host.hasAttribute('open')).toBe(false);
@@ -183,7 +202,11 @@ describe('the checked items of a context menu', () => {
     const chosen = heard(host, 'cf-select');
     await rightClick(host, row);
     await click(inside(host, '[role="menuitemcheckbox"]'));
-    expect([chosen, host.open, textsOf(host, '[aria-checked="true"]')]).toEqual([[{ value: 'pinned', checked: true, context: 'file-1' }], true, ['Pinned']]);
+    expect([chosen, host.open, textsOf(host, '[aria-checked="true"]')]).toEqual([
+      [{ value: 'pinned', checked: true, context: 'file-1' }],
+      true,
+      ['Pinned'],
+    ]);
   });
 });
 

@@ -14,15 +14,19 @@ describe('approval-flow', () => {
   });
 });
 
-const STAGES = ['Request', 'Review', 'Decision', 'Notification'].map((name) => `<cf-approval-stage name="${name}" detail="${name} detail"></cf-approval-stage>`).join('');
+const STAGES = ['Request', 'Review', 'Decision', 'Notification']
+  .map((name) => `<cf-approval-stage name="${name}" detail="${name} detail"></cf-approval-stage>`)
+  .join('');
 
-const flow = (settings: Record<string, unknown> = {}): Promise<HTMLElement> => mountElement('cf-approval-flow', { number: 'REQ-1', ...settings }, STAGES);
+const flow = (settings: Record<string, unknown> = {}): Promise<HTMLElement> =>
+  mountElement('cf-approval-flow', { number: 'REQ-1', ...settings }, STAGES);
 const actionButton = (host: HTMLElement, label: string): HTMLElement => {
   const found = allInside(host, '[part="action"]').find((button) => button.textContent?.trim() === label);
   if (!found) throw new Error(`no action ${label}`);
   return found;
 };
-const markers = (host: HTMLElement): string[] => allInside(host, '[part="stage"]').map((stage) => [...stage.classList].find((name) => name.includes('--'))?.split('--')[1] ?? '');
+const markers = (host: HTMLElement): string[] =>
+  allInside(host, '[part="stage"]').map((stage) => [...stage.classList].find((name) => name.includes('--'))?.split('--')[1] ?? '');
 
 describe('approval-flow behavior', () => {
   it('submits a draft: tells the page the action, then the new state, and shows the status, the stages, the actions, and the announcement', async () => {
@@ -95,11 +99,17 @@ describe('approval-flow behavior', () => {
   });
 
   it('lists the events under a heading at the given level, and shows no activity without events', async () => {
-    const events = [{ date: 'Nov 2', text: 'Returned' }, { date: 'Oct 30', text: 'Submitted' }];
+    const events = [
+      { date: 'Nov 2', text: 'Returned' },
+      { date: 'Oct 30', text: 'Submitted' },
+    ];
     const host = await flow({ events, headingLevel: 3, activityHeading: 'History' });
     expect(inside(host, '[part="activity-title"]').localName).toBe('h3');
     expect(textsOf(host, '[part="activity-title"]')).toEqual(['History']);
-    expect([textsOf(host, '.cf-approval-flow__event-date'), textsOf(host, '.cf-approval-flow__event-text')]).toEqual([['Nov 2', 'Oct 30'], ['Returned', 'Submitted']]);
+    expect([textsOf(host, '.cf-approval-flow__event-date'), textsOf(host, '.cf-approval-flow__event-text')]).toEqual([
+      ['Nov 2', 'Oct 30'],
+      ['Returned', 'Submitted'],
+    ]);
     expect(allInside(await flow(), '[part="activity"]')).toEqual([]);
   });
 });

@@ -22,20 +22,32 @@ export const FRAMEWORKS = ['HTML', 'React', 'Vue', 'Angular'] as const;
 export type Framework = (typeof FRAMEWORKS)[number];
 export type ExampleCode = Readonly<Record<Framework, readonly CodeFile[]>>;
 
-const pascal = (tag: string): string => tag.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join('');
+const pascal = (tag: string): string =>
+  tag
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join('');
 const asIs = (text: string): string => text;
 const inAttribute = (text: string): string => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 const kebab = (name: string): string => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
-const usedComponents = (tokens: readonly SampleToken[]): string[] => [...new Set(tokens.filter(isComponent).map((token) => pascal(token.tag)))].sort();
-const importOf = (names: readonly string[], framework: string): string[] => (names.length === 0 ? [] : [`import { ${names.join(', ')} } from '${PACKAGE}/${framework}';`]);
-const declared = (constants: readonly Constant[]): string => constants.map((one) => `const ${one.name} = ${printValue(one.value, one.name.length + 10)};\n`).join('');
+const usedComponents = (tokens: readonly SampleToken[]): string[] =>
+  [...new Set(tokens.filter(isComponent).map((token) => pascal(token.tag)))].sort();
+const importOf = (names: readonly string[], framework: string): string[] =>
+  names.length === 0 ? [] : [`import { ${names.join(', ')} } from '${PACKAGE}/${framework}';`];
+const declared = (constants: readonly Constant[]): string =>
+  constants.map((one) => `const ${one.name} = ${printValue(one.value, one.name.length + 10)};\n`).join('');
 /** The parts of a file with an empty line between them. */
-const inParts = (...parts: readonly string[]): string => parts.map((part) => part.trimEnd()).filter((part) => part !== '').join('\n\n');
+const inParts = (...parts: readonly string[]): string =>
+  parts
+    .map((part) => part.trimEnd())
+    .filter((part) => part !== '')
+    .join('\n\n');
 
 /** Writes the attributes of a tag, with the settings of a component before the others. */
-const attributesWith = (setting: (one: Setting) => string | null, attribute: Dialect['attributes']) => (tag: OpenTag): readonly string[] =>
-  [...(isComponent(tag) ? tag.settings.map(setting).filter((one) => one !== null) : []), ...attribute(tag)];
+const attributesWith =
+  (setting: (one: Setting) => string | null, attribute: Dialect['attributes']) =>
+  (tag: OpenTag): readonly string[] => [...(isComponent(tag) ? tag.settings.map(setting).filter((one) => one !== null) : []), ...attribute(tag)];
 const plainAttributes = (tag: OpenTag): string[] => tag.attributes.map(writeAttribute);
 
 // An attribute holds a text, a number, and yes or no. Everything else is set on the element by a script.
@@ -80,18 +92,32 @@ function htmlFiles(source: readonly SampleToken[]): CodeFile[] {
 }
 
 // The value of a setting inside an expression of a framework: the constant that holds it, or the value itself.
-const expression = (setting: Setting, constants: readonly Constant[]): string => constantFor(setting, constants) ?? (typeof setting.value === 'string' ? quoted(setting.value) : String(setting.value));
+const expression = (setting: Setting, constants: readonly Constant[]): string =>
+  constantFor(setting, constants) ?? (typeof setting.value === 'string' ? quoted(setting.value) : String(setting.value));
 
 function reactFiles(tokens: readonly SampleToken[]): CodeFile[] {
   const constants = constantsOf(tokens);
   const setting = (one: Setting): string => {
     if (one.value === true) return one.property.name;
-    return typeof one.value === 'string' ? `${one.property.name}="${inAttribute(one.value)}"` : `${one.property.name}={${expression(one, constants)}}`;
+    return typeof one.value === 'string'
+      ? `${one.property.name}="${inAttribute(one.value)}"`
+      : `${one.property.name}={${expression(one, constants)}}`;
   };
   const components = new Set(tokens.filter(isComponent).map((token) => token.tag));
-  const dialect: Dialect = { tag: (name) => (components.has(name) ? pascal(name) : name), attributes: attributesWith(setting, (tag) => tag.attributes.map((one) => jsxAttribute(one, tag.tag))), text: jsxText, voidEnd: ' />' };
+  const dialect: Dialect = {
+    tag: (name) => (components.has(name) ? pascal(name) : name),
+    attributes: attributesWith(setting, (tag) => tag.attributes.map((one) => jsxAttribute(one, tag.tag))),
+    text: jsxText,
+    voidEnd: ' />',
+  };
   const markup = isOneElement(tokens) ? printMarkup(tokens, dialect, 2) : `    <>\n${printMarkup(tokens, dialect, 3)}\n    </>`;
-  return [{ name: 'Example.jsx', syntax: 'javascript', code: inParts(...importOf(usedComponents(tokens), 'react'), declared(constants), `export function Example() {\n  return (\n${markup}\n  );\n}`) }];
+  return [
+    {
+      name: 'Example.jsx',
+      syntax: 'javascript',
+      code: inParts(...importOf(usedComponents(tokens), 'react'), declared(constants), `export function Example() {\n  return (\n${markup}\n  );\n}`),
+    },
+  ];
 }
 
 // Whether the sample is one element with everything else inside it, which is what a component of React returns.
@@ -128,12 +154,26 @@ function angularFiles(tokens: readonly SampleToken[]): CodeFile[] {
     typeof one.value === 'string' ? `${one.property.name}="${inAttribute(one.value)}"` : `[${one.property.name}]="${expression(one, constants)}"`;
   const dialect: Dialect = { tag: asIs, attributes: attributesWith(setting, plainAttributes), text: angularText, voidEnd: '>' };
   const names = usedComponents(tokens);
-  const fields = constants.map((one) => `  ${one.name}: ${pascal(one.tag)}['${one.setting}'] = ${printValue(one.value, one.name.length * 2 + one.tag.length + 12, '  ')};\n`).join('');
-  const decorator = ['@Component({', "  selector: 'app-example',", ...(names.length === 0 ? [] : [`  imports: [${names.join(', ')}],`]), "  templateUrl: './example.component.html',", '})'].join('\n');
+  const fields = constants
+    .map(
+      (one) => `  ${one.name}: ${pascal(one.tag)}['${one.setting}'] = ${printValue(one.value, one.name.length * 2 + one.tag.length + 12, '  ')};\n`,
+    )
+    .join('');
+  const decorator = [
+    '@Component({',
+    "  selector: 'app-example',",
+    ...(names.length === 0 ? [] : [`  imports: [${names.join(', ')}],`]),
+    "  templateUrl: './example.component.html',",
+    '})',
+  ].join('\n');
   const body = `${decorator}\nexport class ExampleComponent {${fields === '' ? '' : `\n${fields}`}}`;
   return [
     { name: 'example.component.html', syntax: 'html', code: printMarkup(tokens, dialect) },
-    { name: 'example.component.ts', syntax: 'typescript', code: inParts(["import { Component } from '@angular/core';", ...importOf(names, 'angular')].join('\n'), body) },
+    {
+      name: 'example.component.ts',
+      syntax: 'typescript',
+      code: inParts(["import { Component } from '@angular/core';", ...importOf(names, 'angular')].join('\n'), body),
+    },
   ];
 }
 

@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { writeReport } from './report.ts';
 
 const test = (fullName: string, status: string, failureMessages: string[] | null = null) => ({ fullName, status, failureMessages });
-const file = (status: string, assertionResults: unknown[], message = '') => ({ name: '/repo/screen-reader-tests/screen-reader.test.ts', status, message, assertionResults });
+const file = (status: string, assertionResults: unknown[], message = '') => ({
+  name: '/repo/screen-reader-tests/screen-reader.test.ts',
+  status,
+  message,
+  assertionResults,
+});
 const results = (testResults: unknown[]) => ({ testResults });
 const RUN = { commit: 'abc1234', startedAt: new Date('2026-12-16T18:00:00Z'), seconds: 312.4 };
 
@@ -18,7 +23,10 @@ describe('the report of a screen reader run', () => {
   });
 
   it('lists each failed test with the first line of its message', () => {
-    const report = writeReport(results([file('failed', [test('cf-select: basic says its name', 'failed', ['AssertionError: expected "" to be "Fruit"\n    at line 4'])])]), RUN);
+    const report = writeReport(
+      results([file('failed', [test('cf-select: basic says its name', 'failed', ['AssertionError: expected "" to be "Fruit"\n    at line 4'])])]),
+      RUN,
+    );
     expect(report).toContain('Failed: 0 of 1 tests passed, 1 failed, 0 skipped.');
     expect(report).toContain('## Failed tests\n\n- cf-select: basic says its name: AssertionError: expected "" to be "Fruit"');
     expect(report).not.toContain('at line 4');

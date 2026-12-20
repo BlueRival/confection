@@ -41,7 +41,15 @@ export async function writeSite({ dist, readme, out }: SiteFolders): Promise<num
     ...pages.map((page) => fs.writeFile(path.join(out, page.file), framed(page))),
     fs.writeFile(path.join(out, 'menu.json'), JSON.stringify(menu)),
     fs.copyFile(path.join(BROWSER, 'docs.css'), path.join(out, 'docs.css')),
-    build({ entryPoints: [path.join(BROWSER, 'docs.ts')], outfile: path.join(out, 'docs.js'), bundle: true, format: 'esm', minify: true, target: 'es2024', logLevel: 'warning' }),
+    build({
+      entryPoints: [path.join(BROWSER, 'docs.ts')],
+      outfile: path.join(out, 'docs.js'),
+      bundle: true,
+      format: 'esm',
+      minify: true,
+      target: 'es2024',
+      logLevel: 'warning',
+    }),
     copyLibrary(dist, out),
   ]);
   return pages.length;

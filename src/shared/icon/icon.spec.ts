@@ -13,7 +13,11 @@ function shapesOf(markup: string): Element[] {
 
 describe('the icons', () => {
   it('each have one or more shapes', () => {
-    expect(Object.entries(ICON_PATHS).filter(([, markup]) => shapesOf(markup).length === 0).map(([name]) => name)).toEqual([]);
+    expect(
+      Object.entries(ICON_PATHS)
+        .filter(([, markup]) => shapesOf(markup).length === 0)
+        .map(([name]) => name),
+    ).toEqual([]);
   });
 
   it('each have search terms, and no terms are for an icon that is not there', () => {
@@ -22,7 +26,14 @@ describe('the icons', () => {
 });
 
 describe('the search for an icon', () => {
-  const terms = { trash: ['delete', 'garbage bin'], 'arrow-left': ['back', 'previous'], 'arrow-up': ['go back to top'], archive: ['backup'], copy: ['duplicate'], x: ['close', 'delete'] };
+  const terms = {
+    trash: ['delete', 'garbage bin'],
+    'arrow-left': ['back', 'previous'],
+    'arrow-up': ['go back to top'],
+    archive: ['backup'],
+    copy: ['duplicate'],
+    x: ['close', 'delete'],
+  };
   const names = Object.keys(terms);
   const found = (query: string | null): string[] => searchIcons(query, names, terms);
 

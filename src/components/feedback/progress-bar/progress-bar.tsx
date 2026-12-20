@@ -18,9 +18,7 @@ const isNumber = (value: number | null | undefined): value is number => value !=
  */
 @Component({
   tag: 'cf-progress-bar',
-  styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'progress-bar.css', 'progress-bar.host.css',
-  ],
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'progress-bar.css', 'progress-bar.host.css'],
   shadow: true,
 })
 export class CfProgressBar {
@@ -63,20 +61,35 @@ export class CfProgressBar {
     const text = this.valueText || (determinate ? `${Math.round(this.percent())}%` : '');
     const marker = this.marker();
     return (
-      <div part="container" class={{
-        'cf-progress-bar': true,
-        'cf-progress-bar--sm': this.size === 'sm',
-        'cf-progress-bar--success': this.variant === 'success',
-        'cf-progress-bar--error': this.variant === 'error',
-        'cf-progress-bar--indeterminate': !determinate,
-      }}>
+      <div
+        part="container"
+        class={{
+          'cf-progress-bar': true,
+          'cf-progress-bar--sm': this.size === 'sm',
+          'cf-progress-bar--success': this.variant === 'success',
+          'cf-progress-bar--error': this.variant === 'error',
+          'cf-progress-bar--indeterminate': !determinate,
+        }}
+      >
         <div class="cf-progress-bar__header">
-          <span part="label" class="cf-progress-bar__label" id="label">{this.label}</span>
-          <span part="value-text" class="cf-progress-bar__value-text" hidden={!text && !marker}>{marker}{text}</span>
+          <span part="label" class="cf-progress-bar__label" id="label">
+            {this.label}
+          </span>
+          <span part="value-text" class="cf-progress-bar__value-text" hidden={!text && !marker}>
+            {marker}
+            {text}
+          </span>
         </div>
-        <div part="track" class="cf-progress-bar__track" role="progressbar" aria-labelledby="label"
-          aria-valuemin={this.min} aria-valuemax={this.max}
-          aria-valuenow={isNumber(this.value) ? this.value : undefined} aria-valuetext={text || undefined}>
+        <div
+          part="track"
+          class="cf-progress-bar__track"
+          role="progressbar"
+          aria-labelledby="label"
+          aria-valuemin={this.min}
+          aria-valuemax={this.max}
+          aria-valuenow={isNumber(this.value) ? this.value : undefined}
+          aria-valuetext={text || undefined}
+        >
           <div part="fill" class="cf-progress-bar__fill"></div>
         </div>
       </div>

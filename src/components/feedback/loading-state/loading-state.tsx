@@ -30,14 +30,14 @@ const detailSkeleton = (): VNode => (
       {bar('cf-skeleton-shape--circle')}
       <div class="cf-loading-state__cell">{bar('cf-skeleton-shape--title')}</div>
     </div>
-    {bar()}{bar()}{bar('cf-skeleton-shape--medium')}
+    {bar()}
+    {bar()}
+    {bar('cf-skeleton-shape--medium')}
     {bar('cf-skeleton-shape--panel')}
   </div>
 );
 
-const cardsSkeleton = (): VNode => (
-  <div class="cf-loading-state__grid cf-loading-state__grid--three">{[1, 2, 3].map(() => cardSkeleton())}</div>
-);
+const cardsSkeleton = (): VNode => <div class="cf-loading-state__grid cf-loading-state__grid--three">{[1, 2, 3].map(() => cardSkeleton())}</div>;
 
 const SHAPES: Readonly<Record<string, () => VNode>> = {
   cards: cardsSkeleton,
@@ -58,8 +58,12 @@ const SHAPES: Readonly<Record<string, () => VNode>> = {
 @Component({
   tag: 'cf-loading-state',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../layout-primitives/stack/stack.css',
-    '../../media/skeleton-shape/skeleton-shape.css', 'loading-state.css', 'loading-state.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../layout-primitives/stack/stack.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    'loading-state.css',
+    'loading-state.host.css',
   ],
   shadow: true,
 })
@@ -75,8 +79,16 @@ export class CfLoadingState {
     const placeholder = SHAPES[this.shape] ?? cardsSkeleton;
     return (
       <div part="base" class="cf-loading-state cf-stack" aria-busy={this.loading ? 'true' : 'false'}>
-        {this.loading ? <div part="skeleton" aria-hidden="true">{placeholder()}</div> : <slot></slot>}
-        <p part="status" class="cf-visually-hidden-text" role="status">{this.loading ? this.label ?? textOf(getElement(this), 'loadingContent') : ''}</p>
+        {this.loading ? (
+          <div part="skeleton" aria-hidden="true">
+            {placeholder()}
+          </div>
+        ) : (
+          <slot></slot>
+        )}
+        <p part="status" class="cf-visually-hidden-text" role="status">
+          {this.loading ? (this.label ?? textOf(getElement(this), 'loadingContent')) : ''}
+        </p>
       </div>
     );
   }

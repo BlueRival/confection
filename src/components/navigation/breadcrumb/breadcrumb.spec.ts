@@ -17,11 +17,21 @@ describe('breadcrumb', () => {
 describe('breadcrumb behavior', () => {
   it('marks the last level as the current page, links the others, and offers a link back to the parent', async () => {
     const host = await mountElement('cf-breadcrumb', { trail: [{ text: 'Home', href: '/' }, { text: 'Guides', href: '/g' }, { text: 'Rules' }] });
-    expect([textsOf(host, '[part="link"]'), textsOf(host, '[part="current"]'), inside(host, '[part="current"]').getAttribute('aria-current'), textsOf(host, '[part="back"]'), inside(host, '[part="back"]').getAttribute('href')]).toEqual([['Home', 'Guides'], ['Rules'], 'page', ['Back to Guides'], '/g']);
+    expect([
+      textsOf(host, '[part="link"]'),
+      textsOf(host, '[part="current"]'),
+      inside(host, '[part="current"]').getAttribute('aria-current'),
+      textsOf(host, '[part="back"]'),
+      inside(host, '[part="back"]').getAttribute('href'),
+    ]).toEqual([['Home', 'Guides'], ['Rules'], 'page', ['Back to Guides'], '/g']);
   });
 
   it('reads the child tags, draws again when one changes, and has no back link for one level', async () => {
-    const host = await mountElement('cf-breadcrumb', {}, '<cf-breadcrumb-item href="/">Home</cf-breadcrumb-item><cf-breadcrumb-item>Now</cf-breadcrumb-item>');
+    const host = await mountElement(
+      'cf-breadcrumb',
+      {},
+      '<cf-breadcrumb-item href="/">Home</cf-breadcrumb-item><cf-breadcrumb-item>Now</cf-breadcrumb-item>',
+    );
     expect([textsOf(host, '[part="item"]'), textsOf(host, '[part="back"]')]).toEqual([['Home', 'Now'], ['Back to Home']]);
     host.querySelector('cf-breadcrumb-item')?.setAttribute('href', '/home');
     await rendered();

@@ -25,12 +25,22 @@ export { checkContrast } from './contrast.ts';
 
 /** The readers of a stock folder, as `registryOf` makes them. */
 const registrySchema = z
-  .object({ text: functionOf<Registry['text']>(), tokens: functionOf<Registry['tokens']>(), copy: functionOf<Registry['copy']>(), json: functionOf<Registry['json']>() })
+  .object({
+    text: functionOf<Registry['text']>(),
+    tokens: functionOf<Registry['tokens']>(),
+    copy: functionOf<Registry['copy']>(),
+    json: functionOf<Registry['json']>(),
+  })
   .readonly();
 
 /** What generateTokens takes besides the config: the prefix of the system and the prefix of the template, the logo that the key colors may be read from, the stock to read, and the token roles of the template. */
 const tokenContextSchema = configContextSchema
-  .extend({ seedLogoReference: z.string().optional(), readReference: functionOf<(reference: string) => Buffer>().optional(), registry: registrySchema, tokenRoles: tokenRolesSchema })
+  .extend({
+    seedLogoReference: z.string().optional(),
+    readReference: functionOf<(reference: string) => Buffer>().optional(),
+    registry: registrySchema,
+    tokenRoles: tokenRolesSchema,
+  })
   .readonly();
 type TokenContext = z.infer<typeof tokenContextSchema>;
 
@@ -53,8 +63,16 @@ type Semantic = ReturnType<typeof buildSemanticColor>;
 
 const DIR = TOKENS_FOLDER;
 const STATIC_FILES = [
-  'primitive/breakpoints-grid', 'primitive/color-chart', 'primitive/motion', 'primitive/opacity',
-  'primitive/radius', 'primitive/size', 'primitive/space', 'primitive/z', 'semantic/elevation.light', 'semantic/focus',
+  'primitive/breakpoints-grid',
+  'primitive/color-chart',
+  'primitive/motion',
+  'primitive/opacity',
+  'primitive/radius',
+  'primitive/size',
+  'primitive/space',
+  'primitive/z',
+  'semantic/elevation.light',
+  'semantic/focus',
 ];
 
 function assembleFiles(cfg: NormalizedConfig, parts: Parts, from: { readonly semantic: Semantic; readonly registry: Registry }): Map<string, string> {
@@ -118,6 +136,12 @@ export function generateTokens(rawConfig: Config, context: TokenContext): Tokens
     elevationDark: elevationDarkFile(cfg, palette.shadowHex, registry),
   };
   const files = assembleFiles(cfg, parts, { semantic, registry });
-  report.push(...semantic.notes, ...shapeNotes, ...weightReport(cfg, registry, context.tokenRoles), ...untestedReport(cfg), ...checkContrast(files, context.tokenRoles).map(describeFailure));
+  report.push(
+    ...semantic.notes,
+    ...shapeNotes,
+    ...weightReport(cfg, registry, context.tokenRoles),
+    ...untestedReport(cfg),
+    ...checkContrast(files, context.tokenRoles).map(describeFailure),
+  );
   return { files, data: buildData(cfg, { files, palette, semantic, registry, tokenRoles: context.tokenRoles }), report };
 }

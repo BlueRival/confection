@@ -60,7 +60,9 @@ function ownerOf(node: Element, host: Element): Element | null {
 // The names the attribute holds on the elements the host renders itself, not on those that a component inside it renders without a shadow root.
 function namesIn(host: Element, roots: readonly ParentNode[], attribute: string): Set<string> {
   const own = (one: Element): boolean => [null, host].includes(ownerOf(one, host));
-  return new Set(roots.flatMap((root) => [...root.querySelectorAll(`[${attribute}]`)].filter(own).flatMap((one) => words(one.getAttribute(attribute)))));
+  return new Set(
+    roots.flatMap((root) => [...root.querySelectorAll(`[${attribute}]`)].filter(own).flatMap((one) => words(one.getAttribute(attribute)))),
+  );
 }
 
 function shown(host: HTMLElement, without = ''): Shown {
@@ -68,7 +70,12 @@ function shown(host: HTMLElement, without = ''): Shown {
   const roots = shadow === null ? [host] : [host, shadow];
   const slots = new Set(shadow === null ? [] : [...shadow.querySelectorAll('slot')].map((slot) => slot.getAttribute('name') ?? ''));
   const attributes = [...host.attributes].filter((one) => one.name !== without).map((one) => `${one.name}=${one.value}`);
-  return { parts: namesIn(host, roots, 'part'), slots, classes: new Set([...host.classList, ...namesIn(host, roots, 'class')]), text: `${attributes.join(' ')}|${shadow?.innerHTML ?? ''}|${host.innerHTML}` };
+  return {
+    parts: namesIn(host, roots, 'part'),
+    slots,
+    classes: new Set([...host.classList, ...namesIn(host, roots, 'class')]),
+    text: `${attributes.join(' ')}|${shadow?.innerHTML ?? ''}|${host.innerHTML}`,
+  };
 }
 
 /** The values a setting can be changed to that are not its value now: each value it lists, the other of a yes or no, or a changed number or text. */
@@ -148,7 +155,8 @@ async function see(samples: readonly Sample[]): Promise<Seen> {
     seen.byTag.set(tag, [...(seen.byTag.get(tag) ?? []), shown(await mountSample(sample))]);
   }
   for (const sample of firstOfEachTag(samples)) {
-    for (const setting of componentOf(sample.tag ?? '').props) seen.settings.set(`${sample.tag ?? ''} ${setting.name}`, await settingResult(sample, setting));
+    for (const setting of componentOf(sample.tag ?? '').props)
+      seen.settings.set(`${sample.tag ?? ''} ${setting.name}`, await settingResult(sample, setting));
     seen.failures.set(sample.tag ?? '', await failuresWithUnlistedValues(sample, componentOf(sample.tag ?? '').props));
   }
   return seen;
@@ -171,7 +179,8 @@ function allShown(seen: Seen): Shown[] {
   return [...[...seen.byTag.values()].flat(), ...[...seen.settings.values()].flatMap((result) => result.after)];
 }
 
-const declaredOnly = (names: readonly string[] | undefined, declared: readonly string[]): string[] => (names ?? []).filter((name) => declared.includes(name)).sort();
+const declaredOnly = (names: readonly string[] | undefined, declared: readonly string[]): string[] =>
+  (names ?? []).filter((name) => declared.includes(name)).sort();
 
 // What a missing value looks like once it is written into the page.
 const BROKEN = /.{0,30}(?:\bNaN\b|\bundefined\b|\[object Object\]|\bInfinity\b|\bInvalid Date\b).{0,10}/g;
@@ -187,7 +196,12 @@ function checkNames(component: Component, seen: readonly Shown[], exceptions: Ex
     partsNotDeclared: missing(shownParts, new Set(parts)),
     brokenValues: [...new Set(seen.flatMap((one) => one.text.match(BROKEN) ?? []))],
     slotsNotShown: missing(slots, union(seen.map((one) => one.slots))),
-  }).toEqual({ partsNotShown: declaredOnly(exceptions.parts, parts), partsNotDeclared: [], brokenValues: [], slotsNotShown: declaredOnly(exceptions.slots, slots) });
+  }).toEqual({
+    partsNotShown: declaredOnly(exceptions.parts, parts),
+    partsNotDeclared: [],
+    brokenValues: [],
+    slotsNotShown: declaredOnly(exceptions.slots, slots),
+  });
 }
 
 // The settings with a value that changes nothing in the first sample of the component.
@@ -227,7 +241,10 @@ export function checkContract(folder: string, samples: readonly Sample[], except
     }
     it('has stylesheets whose classes are all used and whose custom properties all exist', () => {
       const classesNotUsed = missing(sheetClasses(folder), union(allShown(seen).map((one) => one.classes)));
-      expect({ classesNotUsed, propertiesNotDefined: undefinedProperties(folder) }).toEqual({ classesNotUsed: [...(exceptions.classes ?? [])].sort(), propertiesNotDefined: [] });
+      expect({ classesNotUsed, propertiesNotDefined: undefinedProperties(folder) }).toEqual({
+        classesNotUsed: [...(exceptions.classes ?? [])].sort(),
+        propertiesNotDefined: [],
+      });
     });
   });
 }

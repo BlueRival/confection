@@ -26,7 +26,10 @@ const lines = (label: string, series: readonly { name: string; values: readonly 
   const all = series.flatMap((one) => one.values);
   const [low, high] = [Math.min(...all), Math.max(...all)];
   const drawn = series.map((one, index) => {
-    const points = one.values.map((value, i) => ({ x: Math.round(30 + (360 / (one.values.length - 1)) * i), y: Math.round(122 - ((value - low) / (high - low)) * 100) }));
+    const points = one.values.map((value, i) => ({
+      x: Math.round(30 + (360 / (one.values.length - 1)) * i),
+      y: Math.round(122 - ((value - low) / (high - low)) * 100),
+    }));
     const last = points.at(-1) ?? { x: 0, y: 0 };
     return `<polyline points="${points.map((at) => `${at.x},${at.y}`).join(' ')}" style="fill: none; stroke: var(--cf-color-dataviz-categorical-${index + 1}); stroke-width: 2"></polyline><text x="${last.x + 8}" y="${last.y + 4}" ${WORDS}>${one.name}</text>`;
   });
@@ -34,7 +37,51 @@ const lines = (label: string, series: readonly { name: string; values: readonly 
 };
 
 export const samples: readonly Sample[] = [
-  { name: 'Table closed', html: fallback(lines('Line chart of daily spend', [{ name: 'Billing', values: [2230, 2310, 2480] }, { name: 'Support', values: [1830, 1870, 2056] }]), 'Billing stayed the highest, at $2,480 on October 30.', ['Date', 'Billing', 'Support'], [['Oct 1', '$2,230', '$1,830'], ['Oct 15', '$2,310', '$1,870'], ['Oct 30', '$2,480', '$2,056']], false) },
-  { name: 'Table open', html: fallback(bars('Bar chart of spend by team', ['Records team', 'Storefront', 'Billing', 'Support'], [58280, 43490, 73910, 29890]), 'Billing spent the most in October 2026, $73,910.', ['Team', 'Spend'], [['Records team', '$58,280'], ['Storefront', '$43,490'], ['Billing', '$73,910'], ['Support', '$29,890']], true) },
-  { name: 'Counts table open', html: fallback(bars('Bar chart of open findings', ['Critical', 'High', 'Medium', 'Low'], [3, 14, 41, 67]), 'Most open findings are low severity.', ['Severity', 'Open findings'], [['Critical', '3'], ['High', '14'], ['Medium', '41'], ['Low', '67']], true) },
+  {
+    name: 'Table closed',
+    html: fallback(
+      lines('Line chart of daily spend', [
+        { name: 'Billing', values: [2230, 2310, 2480] },
+        { name: 'Support', values: [1830, 1870, 2056] },
+      ]),
+      'Billing stayed the highest, at $2,480 on October 30.',
+      ['Date', 'Billing', 'Support'],
+      [
+        ['Oct 1', '$2,230', '$1,830'],
+        ['Oct 15', '$2,310', '$1,870'],
+        ['Oct 30', '$2,480', '$2,056'],
+      ],
+      false,
+    ),
+  },
+  {
+    name: 'Table open',
+    html: fallback(
+      bars('Bar chart of spend by team', ['Records team', 'Storefront', 'Billing', 'Support'], [58280, 43490, 73910, 29890]),
+      'Billing spent the most in October 2026, $73,910.',
+      ['Team', 'Spend'],
+      [
+        ['Records team', '$58,280'],
+        ['Storefront', '$43,490'],
+        ['Billing', '$73,910'],
+        ['Support', '$29,890'],
+      ],
+      true,
+    ),
+  },
+  {
+    name: 'Counts table open',
+    html: fallback(
+      bars('Bar chart of open findings', ['Critical', 'High', 'Medium', 'Low'], [3, 14, 41, 67]),
+      'Most open findings are low severity.',
+      ['Severity', 'Open findings'],
+      [
+        ['Critical', '3'],
+        ['High', '14'],
+        ['Medium', '41'],
+        ['Low', '67'],
+      ],
+      true,
+    ),
+  },
 ];

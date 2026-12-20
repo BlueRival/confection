@@ -29,8 +29,14 @@ const DEFAULTS = { commands: [] as PaletteCommand[] };
  */
 @Component({
   tag: 'cf-command-palette',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../overlays/modal-dialog/modal-dialog.css', '../global-search/global-search.css',
-    'command-palette.css', 'command-palette.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../overlays/modal-dialog/modal-dialog.css',
+    '../global-search/global-search.css',
+    'command-palette.css',
+    'command-palette.host.css',
+  ],
   shadow: true,
 })
 export class CfCommandPalette {
@@ -185,8 +191,14 @@ export class CfCommandPalette {
 
   private renderOption(command: PaletteCommand, index: number) {
     return (
-      <div part="option" id={`option-${index}`} role="option" aria-selected={index === this._active ? 'true' : 'false'}
-        class="cf-global-search__option cf-command-palette__option" onClick={() => this.choose(command)}>
+      <div
+        part="option"
+        id={`option-${index}`}
+        role="option"
+        aria-selected={index === this._active ? 'true' : 'false'}
+        class="cf-global-search__option cf-command-palette__option"
+        onClick={() => this.choose(command)}
+      >
         {command.icon ? <Icon name={command.icon} class="cf-command-palette__option-icon" /> : null}
         <span class="cf-command-palette__option-text">
           <span class="cf-global-search__option-title">{command.label}</span>
@@ -200,7 +212,11 @@ export class CfCommandPalette {
     const id = `group-${first}`;
     return (
       <div part="group" class="cf-global-search__group" role="group" aria-labelledby={name ? id : undefined}>
-        {name ? <div id={id} class="cf-global-search__group-label" role="presentation">{name}</div> : null}
+        {name ? (
+          <div id={id} class="cf-global-search__group-label" role="presentation">
+            {name}
+          </div>
+        ) : null}
         {commands.map((command, index) => this.renderOption(command, first + index))}
       </div>
     );
@@ -210,10 +226,31 @@ export class CfCommandPalette {
     return (
       <div class="cf-command-palette__field">
         <Icon name="search" class="cf-global-search__icon" />
-        <input part="input" id="input" class="cf-global-search__input" type="text" value={this._query} placeholder={this.placeholder ?? textOf(this.host, 'searchCommands')} autocomplete="off"
-          aria-label={this.label ?? textOf(this.host, 'commands')} role="combobox" aria-expanded={count > 0 ? 'true' : 'false'} aria-controls="list" aria-autocomplete="list"
-          aria-activedescendant={count > 0 ? `option-${this._active}` : undefined} onInput={this.handleInput} onKeyDown={this.handleInputKeydown} />
-        <button part="close-button" id="close" class="cf-modal-dialog__close" type="button" aria-label={textOf(this.host, 'close')} onClick={() => this.closeFor('close-button')}>
+        <input
+          part="input"
+          id="input"
+          class="cf-global-search__input"
+          type="text"
+          value={this._query}
+          placeholder={this.placeholder ?? textOf(this.host, 'searchCommands')}
+          autocomplete="off"
+          aria-label={this.label ?? textOf(this.host, 'commands')}
+          role="combobox"
+          aria-expanded={count > 0 ? 'true' : 'false'}
+          aria-controls="list"
+          aria-autocomplete="list"
+          aria-activedescendant={count > 0 ? `option-${this._active}` : undefined}
+          onInput={this.handleInput}
+          onKeyDown={this.handleInputKeydown}
+        />
+        <button
+          part="close-button"
+          id="close"
+          class="cf-modal-dialog__close"
+          type="button"
+          aria-label={textOf(this.host, 'close')}
+          onClick={() => this.closeFor('close-button')}
+        >
           <Icon name="close" class="cf-modal-dialog__close-icon" />
         </button>
       </div>
@@ -223,15 +260,32 @@ export class CfCommandPalette {
   render() {
     const groups = matchingGroups(this.commands, this._query);
     const count = groups.reduce((total, group) => total + group.commands.length, 0);
-    const status = count > 0 ? textOf(this.host, 'commandsAvailable', { count }) : this.noResultsText ?? textOf(this.host, 'noCommands');
+    const status = count > 0 ? textOf(this.host, 'commandsAvailable', { count }) : (this.noResultsText ?? textOf(this.host, 'noCommands'));
     return (
-      <dialog part="dialog" class="cf-modal-dialog cf-command-palette" aria-label={this.label ?? textOf(this.host, 'commands')} onCancel={this.handleCancel} onKeyDown={this.handleKeydown}>
+      <dialog
+        part="dialog"
+        class="cf-modal-dialog cf-command-palette"
+        aria-label={this.label ?? textOf(this.host, 'commands')}
+        onCancel={this.handleCancel}
+        onKeyDown={this.handleKeydown}
+      >
         <div class="cf-modal-dialog__frame cf-command-palette__frame" onPointerDown={this.handleBackdrop}>
           <div part="surface" class="cf-modal-dialog__surface cf-command-palette__surface" onMouseDown={this.keepFocus}>
             {this.renderField(count)}
-            <div part="list" id="list" class="cf-command-palette__list" role="listbox" aria-label={this.label ?? textOf(this.host, 'commands')} hidden={count === 0}>{groups.map((group) => this.renderGroup(group))}</div>
+            <div
+              part="list"
+              id="list"
+              class="cf-command-palette__list"
+              role="listbox"
+              aria-label={this.label ?? textOf(this.host, 'commands')}
+              hidden={count === 0}
+            >
+              {groups.map((group) => this.renderGroup(group))}
+            </div>
             {count > 0 ? null : <p class="cf-global-search__empty">{this.noResultsText ?? textOf(this.host, 'noCommands')}</p>}
-            <div class="cf-visually-hidden-text" role="status">{this.open ? status : ''}</div>
+            <div class="cf-visually-hidden-text" role="status">
+              {this.open ? status : ''}
+            </div>
           </div>
         </div>
       </dialog>

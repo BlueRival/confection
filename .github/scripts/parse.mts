@@ -13,11 +13,9 @@ interface Problem {
 // One line per problem: where it is, then what is wrong.
 function describe(problems: readonly Problem[]): string {
   return problems
-    .map(problem => {
+    .map((problem) => {
       const where = problem.path.map(String).join('.');
-      return where === ''
-        ? `  ${problem.message}`
-        : `  ${where}: ${problem.message}`;
+      return where === '' ? `  ${problem.message}` : `  ${where}: ${problem.message}`;
     })
     .join('\n');
 }
@@ -26,11 +24,7 @@ function describe(problems: readonly Problem[]): string {
  * The value as the schema types it. Throws an error that starts with `what` and lists every
  * problem when the value does not fit the schema.
  */
-export function parseWith<Schema extends z.ZodType>(
-  schema: Schema,
-  input: Unchecked,
-  what: string,
-): z.output<Schema> {
+export function parseWith<Schema extends z.ZodType>(schema: Schema, input: Unchecked, what: string): z.output<Schema> {
   const result = schema.safeParse(input);
   if (!result.success) {
     throw new Error(`${what}:\n${describe(result.error.issues)}`);

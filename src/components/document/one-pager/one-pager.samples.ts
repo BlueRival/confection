@@ -2,7 +2,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: "Fact sheet with two columns",
+    name: 'Fact sheet with two columns',
     html: `<div class="cf-document-page__canvas"><section class="cf-document-page cf-document-page--compact-margins" aria-label="One-pager, 1 page">
   
   <div class="cf-document-page__body cf-one-pager__body"><header class="cf-one-pager__header"><div class="cf-one-pager__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><p class="cf-one-pager__type-label">Fact sheet, October 30, 2026</p></header><h1 class="cf-one-pager__title">Project portal</h1><p class="cf-one-pager__lead">The project portal is the single place where department staff request projects, track approvals, and see their monthly cost.</p><section class="cf-document-page__figures" aria-label="Key facts">
@@ -18,7 +18,7 @@ export const samples: readonly Sample[] = [
 </section></div>`,
   },
   {
-    name: "Fact sheet with one column",
+    name: 'Fact sheet with one column',
     html: `<div class="cf-document-page__canvas"><section class="cf-document-page cf-document-page--compact-margins" aria-label="One-pager, 1 page">
   
   <div class="cf-document-page__body cf-one-pager__body"><header class="cf-one-pager__header"><div class="cf-one-pager__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><p class="cf-one-pager__type-label">Fact sheet, October 30, 2026</p></header><h1 class="cf-one-pager__title">Project portal</h1><p class="cf-one-pager__lead">The project portal is the single place where department staff request projects, track approvals, and see their monthly cost.</p><section class="cf-document-page__figures" aria-label="Key facts">
@@ -34,7 +34,7 @@ export const samples: readonly Sample[] = [
 </section></div>`,
   },
   {
-    name: "Fact sheet with no type label",
+    name: 'Fact sheet with no type label',
     html: `<div class="cf-document-page__canvas"><section class="cf-document-page cf-document-page--compact-margins" aria-label="One-pager, 1 page">
   
   <div class="cf-document-page__body cf-one-pager__body"><header class="cf-one-pager__header"><div class="cf-one-pager__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div></header><h1 class="cf-one-pager__title">Portal quick facts</h1><p class="cf-one-pager__lead">What the project portal does and who can use it.</p><section class="cf-document-page__figures" aria-label="Key facts">

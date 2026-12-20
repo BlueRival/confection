@@ -71,6 +71,16 @@ export async function makeTheme(config: Config, at: ThemePlace): Promise<Theme> 
     choices: parseCodeColorChoices(registry.text(CODE_COLOR_CHOICES_FILE)),
   };
   const bandImage = bandImageOf(data, prefix);
-  const css = (await transform(outputs.css + bandImageRule(bandImage) + palette.css + codeColorsCss(codeColors), { loader: 'css', minify: true })).code;
-  return { data, report, outputs, palette, codeColors, bandImage, css, icons: iconSheet(prefix, Object.entries(ICON_PATHS), readIconStyle(outputs.light)) };
+  const css = (await transform(outputs.css + bandImageRule(bandImage) + palette.css + codeColorsCss(codeColors), { loader: 'css', minify: true }))
+    .code;
+  return {
+    data,
+    report,
+    outputs,
+    palette,
+    codeColors,
+    bandImage,
+    css,
+    icons: iconSheet(prefix, Object.entries(ICON_PATHS), readIconStyle(outputs.light)),
+  };
 }

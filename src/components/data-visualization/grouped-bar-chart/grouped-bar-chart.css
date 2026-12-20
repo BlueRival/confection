@@ -41,11 +41,25 @@
     background: var(--cf-color-dataviz-categorical-1);
   }
 
-  .cf-grouped-bar-chart__key--s2 { background: var(--cf-color-dataviz-categorical-2); }
-  .cf-grouped-bar-chart__key--s3 { background: var(--cf-color-dataviz-categorical-3); }
-  .cf-grouped-bar-chart__key--s4 { background: var(--cf-color-dataviz-categorical-4); }
-  .cf-grouped-bar-chart__key--s5 { background: var(--cf-color-dataviz-categorical-5); }
-  .cf-grouped-bar-chart__key--s6 { background: var(--cf-color-dataviz-categorical-6); }
-  .cf-grouped-bar-chart__key--s7 { background: var(--cf-color-dataviz-categorical-7); }
-  .cf-grouped-bar-chart__key--s8 { background: var(--cf-color-dataviz-categorical-8); }
+  .cf-grouped-bar-chart__key--s2 {
+    background: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-grouped-bar-chart__key--s3 {
+    background: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-grouped-bar-chart__key--s4 {
+    background: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-grouped-bar-chart__key--s5 {
+    background: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-grouped-bar-chart__key--s6 {
+    background: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-grouped-bar-chart__key--s7 {
+    background: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-grouped-bar-chart__key--s8 {
+    background: var(--cf-color-dataviz-categorical-8);
+  }
 }

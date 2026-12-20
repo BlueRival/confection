@@ -177,14 +177,25 @@ export class CfTabs {
 
   private renderTab(panel: TabsPanelElement, i: number) {
     return (
-      <button part="tab" type="button" role="tab" class="cf-tabs__tab"
+      <button
+        part="tab"
+        type="button"
+        role="tab"
+        class="cf-tabs__tab"
         aria-selected={i === this.selected ? 'true' : 'false'}
         aria-disabled={panel.disabled ? 'true' : undefined}
         tabindex={i === this.selected ? '0' : '-1'}
-        onClick={() => this.select(i)}>
+        onClick={() => this.select(i)}
+      >
         {panel.iconStart ? <Icon name={panel.iconStart} class="cf-tabs__icon" /> : null}
-        <span part="label" class="cf-tabs__label" data-label={panel.label ?? ''}>{panel.label}</span>
-        {panel.badge ? <span part="badge" class="cf-tabs__badge">{panel.badge}</span> : null}
+        <span part="label" class="cf-tabs__label" data-label={panel.label ?? ''}>
+          {panel.label}
+        </span>
+        {panel.badge ? (
+          <span part="badge" class="cf-tabs__badge">
+            {panel.badge}
+          </span>
+        ) : null}
       </button>
     );
   }
@@ -194,9 +205,15 @@ export class CfTabs {
     return (
       <div part="container" class={{ 'cf-tabs': true, 'cf-tabs--contained': this.variant === 'contained', 'cf-tabs--vertical': vertical }}>
         <div part="header" class="cf-tabs__header">
-          <div part="tablist" role="tablist" aria-label={this.label || undefined} aria-orientation={vertical ? 'vertical' : undefined}
+          <div
+            part="tablist"
+            role="tablist"
+            aria-label={this.label || undefined}
+            aria-orientation={vertical ? 'vertical' : undefined}
             class={{ 'cf-tabs__list': true, 'cf-tabs__list--fade-start': this._fadeStart, 'cf-tabs__list--fade-end': this._fadeEnd }}
-            onKeyDown={this.handleKeydown} onScroll={this.updateFades}>
+            onKeyDown={this.handleKeydown}
+            onScroll={this.updateFades}
+          >
             {this._panels.map((panel, i) => this.renderTab(panel, i))}
           </div>
         </div>

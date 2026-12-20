@@ -27,7 +27,9 @@ function split(text: string): { readonly isPreceded: boolean; readonly sections:
   const isSection = (part: string): boolean => part.startsWith('## ');
   // A new line before and after the text, so the first heading starts a part like the others and the last one ends like the others.
   const parts = `\n${text}\n`.split(/^(?=## )/m);
-  const sections = parts.filter(isSection).map((part) => ({ heading: part.slice(3, part.indexOf('\n')).trim(), body: part.slice(part.indexOf('\n')).trim() }));
+  const sections = parts
+    .filter(isSection)
+    .map((part) => ({ heading: part.slice(3, part.indexOf('\n')).trim(), body: part.slice(part.indexOf('\n')).trim() }));
   return { isPreceded: parts.some((part) => !isSection(part) && part.trim() !== ''), sections };
 }
 
@@ -43,7 +45,9 @@ function problemOf(heading: string, sections: readonly Section[]): string | unde
 export function guidanceProblems(text: string): readonly string[] {
   const { isPreceded, sections } = split(text);
   const headings = Object.values(HEADINGS);
-  const strangers = sections.filter(({ heading }) => !headings.includes(heading)).map(({ heading }) => `the section "${heading}" is not a section of guidance`);
+  const strangers = sections
+    .filter(({ heading }) => !headings.includes(heading))
+    .map(({ heading }) => `the section "${heading}" is not a section of guidance`);
   const problems = headings.map((heading) => problemOf(heading, sections)).filter((problem) => problem !== undefined);
   return [...(isPreceded ? ['there is text before the first section'] : []), ...strangers, ...problems];
 }
@@ -52,6 +56,8 @@ export function guidanceProblems(text: string): readonly string[] {
 export function parseGuidance(text: string, rename: (text: string) => string): Guidance | undefined {
   if (guidanceProblems(text).length > 0) return undefined;
   const { sections } = split(text);
-  const named = Object.entries(HEADINGS).flatMap(([name, heading]) => sections.filter((section) => section.heading === heading).map(({ body }) => [name, rename(body)]));
+  const named = Object.entries(HEADINGS).flatMap(([name, heading]) =>
+    sections.filter((section) => section.heading === heading).map(({ body }) => [name, rename(body)]),
+  );
   return guidanceSchema.parse(Object.fromEntries(named));
 }

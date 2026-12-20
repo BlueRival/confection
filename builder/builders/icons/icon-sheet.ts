@@ -14,7 +14,9 @@ export const iconSchema = z.tuple([z.string(), z.string()]).readonly();
 export type Icon = z.infer<typeof iconSchema>;
 
 /** The drawing style of the icons as the tokens give it: the numbers have no unit, because the grid of an icon has none. */
-export const iconStyleSchema = z.object({ strokeWidth: z.string(), lineCap: z.string(), lineJoin: z.string(), cornerRadius: z.string(), dotCap: z.string() }).readonly();
+export const iconStyleSchema = z
+  .object({ strokeWidth: z.string(), lineCap: z.string(), lineJoin: z.string(), cornerRadius: z.string(), dotCap: z.string() })
+  .readonly();
 export type IconStyle = z.infer<typeof iconStyleSchema>;
 
 const unitless = (value: string): string => value.replace(/px$/, '');
@@ -26,7 +28,13 @@ export function readIconStyle(tokens: TokenValues): IconStyle {
     if (value === undefined) throw new BuilderError(`the token icon.${name} is missing`);
     return value;
   };
-  return { strokeWidth: unitless(one('stroke-width')), lineCap: one('line-cap'), lineJoin: one('line-join'), cornerRadius: unitless(one('corner-radius')), dotCap: one('dot-cap') };
+  return {
+    strokeWidth: unitless(one('stroke-width')),
+    lineCap: one('line-cap'),
+    lineJoin: one('line-join'),
+    cornerRadius: unitless(one('corner-radius')),
+    dotCap: one('dot-cap'),
+  };
 }
 
 // A shape that reads a token writes it as style="rx:var(--cf-icon-corner-radius)", which a browser resolves on a page. A standalone drawing has no
@@ -64,7 +72,10 @@ const ESCAPED: Readonly<Record<string, string>> = { '%': '%25', '#': '%23', '<':
  */
 export function encodeSvg(svg: string): string {
   if (svg.includes("'")) throw new BuilderError('an icon drawing holds a single quote, which a data address cannot take');
-  return svg.replace(/\r?\n/g, '').replace(/"/g, "'").replace(/[%#<>{}]/g, (character) => ESCAPED[character] ?? character);
+  return svg
+    .replace(/\r?\n/g, '')
+    .replace(/"/g, "'")
+    .replace(/[%#<>{}]/g, (character) => ESCAPED[character] ?? character);
 }
 
 /**
@@ -74,10 +85,23 @@ export function encodeSvg(svg: string): string {
  */
 export function iconRule(prefix: string, [name, markup]: Icon, style: IconStyle): string {
   const mask = `url("data:image/svg+xml,${encodeSvg(iconSvg(markup, style))}") center / contain no-repeat;`;
-  return [`  .${iconClassName(prefix, name)} {`, '    background-color: currentColor;', `    -webkit-mask: ${mask}`, `    mask: ${mask}`, '  }', ''].join('\n');
+  return [
+    `  .${iconClassName(prefix, name)} {`,
+    '    background-color: currentColor;',
+    `    -webkit-mask: ${mask}`,
+    `    mask: ${mask}`,
+    '  }',
+    '',
+  ].join('\n');
 }
 
 /** The sheet: the layer order of the prefix, then one rule for each icon in the order of the set, in the layer of the items. */
 export function iconSheet(prefix: string, icons: readonly Icon[], style: IconStyle): string {
-  return [`@layer ${prefix}.base, ${prefix}.elements;`, `@layer ${prefix}.elements {`, ...icons.map((icon) => iconRule(prefix, icon, style)), '}', ''].join('\n');
+  return [
+    `@layer ${prefix}.base, ${prefix}.elements;`,
+    `@layer ${prefix}.elements {`,
+    ...icons.map((icon) => iconRule(prefix, icon, style)),
+    '}',
+    '',
+  ].join('\n');
 }

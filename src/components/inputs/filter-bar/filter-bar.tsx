@@ -15,7 +15,11 @@ const SEARCH_SLOT = { part: 'search', class: 'cf-filter-bar__search' };
 const FILTERS_SLOT = { part: 'filters', class: 'cf-filter-bar__filters' };
 const STACKED_SLOT = { class: 'cf-filter-bar__filters cf-filter-bar__filters--stacked' };
 
-interface OptionEntry { value?: unknown; label?: unknown; options?: unknown }
+interface OptionEntry {
+  value?: unknown;
+  label?: unknown;
+  options?: unknown;
+}
 
 const entries = (list: unknown): OptionEntry[] => {
   if (!Array.isArray(list)) return [];
@@ -27,7 +31,9 @@ const flatOptions = (options: unknown): OptionEntry[] => entries(options).flatMa
 
 // The text of the option of a native select that has this value. Its options are a collection of elements, not a list of entries.
 const nativeWords = (select: HTMLSelectElement, value: unknown): string | undefined =>
-  Array.from(select.options).find((option) => option.value === value)?.textContent?.trim();
+  Array.from(select.options)
+    .find((option) => option.value === value)
+    ?.textContent?.trim();
 
 // The text a control's own method gives for a value, such as `labelFor`, or undefined when it has no such method.
 const asked = (control: Element, method: string, value: unknown): string | undefined => {
@@ -79,7 +85,13 @@ const attributeOf = (control: Element, name: string): string => {
  */
 @Component({
   tag: 'cf-filter-bar',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'filter-bar.css', 'filter-bar.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    'filter-bar.css',
+    'filter-bar.host.css',
+  ],
   shadow: true,
 })
 export class CfFilterBar {
@@ -98,7 +110,9 @@ export class CfFilterBar {
   @State() _open = false;
   @State() _filters: ActiveFilter[] = [];
   /** When a control changes, or the user removes a tag or chooses Clear all. `detail.filters` lists the active filters as `{ name, label, value, text, search }`. */
-  @Event({ eventName: 'cf-filters-change', bubbles: true, composed: true, cancelable: false }) cfFiltersChange!: EventEmitter<{ filters: FilterDetail[] }>;
+  @Event({ eventName: 'cf-filters-change', bubbles: true, composed: true, cancelable: false }) cfFiltersChange!: EventEmitter<{
+    filters: FilterDetail[];
+  }>;
 
   private timer = 0;
   private resizeObserver?: ResizeObserver;
@@ -115,7 +129,9 @@ export class CfFilterBar {
     this.host.addEventListener('input', this.handleControl);
     this.host.addEventListener('change', this.handleControl);
     this.host.addEventListener(FIELD_DRAWN, this.refresh);
-    this.resizeObserver = resizeObserver(([entry]) => { if (entry) this._wide = entry.contentRect.width >= WIDE; });
+    this.resizeObserver = resizeObserver(([entry]) => {
+      if (entry) this._wide = entry.contentRect.width >= WIDE;
+    });
     this.resizeObserver.observe(this.host);
   }
 
@@ -129,11 +145,16 @@ export class CfFilterBar {
 
   // The controls in the search slot, then the filter slot, in the order they show on screen.
   get controls(): Array<{ control: Element; search: boolean }> {
-    const slotted = (selector: string): Element[] => this.host.shadowRoot?.querySelector<HTMLSlotElement>(selector)?.assignedElements({ flatten: true }) ?? [];
+    const slotted = (selector: string): Element[] =>
+      this.host.shadowRoot?.querySelector<HTMLSlotElement>(selector)?.assignedElements({ flatten: true }) ?? [];
     const named = (el: Element): Element[] => (el.matches('[name]') ? [el] : Array.from(el.querySelectorAll('[name]')));
     return [
-      ...slotted('slot[name="search"]').flatMap(named).map((control) => ({ control, search: true })),
-      ...slotted('slot:not([name])').flatMap(named).map((control) => ({ control, search: false })),
+      ...slotted('slot[name="search"]')
+        .flatMap(named)
+        .map((control) => ({ control, search: true })),
+      ...slotted('slot:not([name])')
+        .flatMap(named)
+        .map((control) => ({ control, search: false })),
     ];
   }
 
@@ -169,7 +190,12 @@ export class CfFilterBar {
   private reset(filter: ActiveFilter): void {
     const { control, value } = filter;
     const values: unknown = Reflect.get(control, 'values');
-    if (Array.isArray(values)) Reflect.set(control, 'values', values.filter((v) => v !== value));
+    if (Array.isArray(values))
+      Reflect.set(
+        control,
+        'values',
+        values.filter((v) => v !== value),
+      );
     else Reflect.set(control, 'value', '');
     control.dispatchEvent(new globalThis.Event('input', { bubbles: true, composed: true }));
     control.dispatchEvent(new globalThis.Event('change', { bubbles: true }));
@@ -228,30 +254,47 @@ export class CfFilterBar {
         <ul part="applied" class="cf-filter-bar__applied" aria-label={textOf(this.host, 'appliedFilters')}>
           {this._filters.map((f, i) => (
             <li>
-              <button part="tag" type="button" class="cf-filter-bar__tag" aria-label={textOf(this.host, 'removeFilter', { filter: f.text })}
-                onClick={() => this.removeFilter(i)}>
+              <button
+                part="tag"
+                type="button"
+                class="cf-filter-bar__tag"
+                aria-label={textOf(this.host, 'removeFilter', { filter: f.text })}
+                onClick={() => this.removeFilter(i)}
+              >
                 <span class="cf-filter-bar__tag-text">{f.text}</span>
                 <Icon name="close" class="cf-filter-bar__tag-icon" />
               </button>
             </li>
           ))}
         </ul>
-        {showClear ? <button part="clear-all" type="button" class="cf-button cf-button--tertiary cf-button--sm"
-          onClick={() => this.clearAll()}>{textOf(this.host, 'clearAll')}</button> : null}
+        {showClear ? (
+          <button part="clear-all" type="button" class="cf-button cf-button--tertiary cf-button--sm" onClick={() => this.clearAll()}>
+            {textOf(this.host, 'clearAll')}
+          </button>
+        ) : null}
       </div>
     );
   }
 
   private renderFilters() {
     const n = this.filterCount;
-    return this._wide
-      ? <slot {...FILTERS_SLOT} onSlotchange={this.refresh}></slot>
-      : (
-        <button part="filters-button" type="button" class="cf-button cf-button--secondary" aria-haspopup="dialog"
-          aria-expanded={this._open ? 'true' : 'false'} onClick={() => { this._open = true; }}>
-          <Icon name="filter" class="cf-button__icon" /><span>{n ? textOf(this.host, 'filtersCount', { count: n }) : textOf(this.host, 'filters')}</span>
-        </button>
-      );
+    return this._wide ? (
+      <slot {...FILTERS_SLOT} onSlotchange={this.refresh}></slot>
+    ) : (
+      <button
+        part="filters-button"
+        type="button"
+        class="cf-button cf-button--secondary"
+        aria-haspopup="dialog"
+        aria-expanded={this._open ? 'true' : 'false'}
+        onClick={() => {
+          this._open = true;
+        }}
+      >
+        <Icon name="filter" class="cf-button__icon" />
+        <span>{n ? textOf(this.host, 'filtersCount', { count: n }) : textOf(this.host, 'filters')}</span>
+      </button>
+    );
   }
 
   private renderDrawer() {
@@ -259,9 +302,25 @@ export class CfFilterBar {
     const count = this.count;
     const results = count === undefined ? textOf(this.host, 'showResults') : textOf(this.host, 'showCountResults', { count });
     return (
-      <cf-drawer part="drawer" heading={textOf(this.host, 'filters')} open={this._open} onCf-close={() => { this._open = false; }}>
+      <cf-drawer
+        part="drawer"
+        heading={textOf(this.host, 'filters')}
+        open={this._open}
+        onCf-close={() => {
+          this._open = false;
+        }}
+      >
         <slot {...STACKED_SLOT} onSlotchange={this.refresh}></slot>
-        <button slot="footer" type="button" class="cf-button cf-button--primary" onClick={() => { this._open = false; }}>{results}</button>
+        <button
+          slot="footer"
+          type="button"
+          class="cf-button cf-button--primary"
+          onClick={() => {
+            this._open = false;
+          }}
+        >
+          {results}
+        </button>
       </cf-drawer>
     );
   }
@@ -276,7 +335,11 @@ export class CfFilterBar {
         </div>
         {this.renderDrawer()}
         {this.renderTags()}
-        {countText ? <p part="count" class="cf-filter-bar__count" role="status">{countText}</p> : null}
+        {countText ? (
+          <p part="count" class="cf-filter-bar__count" role="status">
+            {countText}
+          </p>
+        ) : null}
       </div>
     );
   }

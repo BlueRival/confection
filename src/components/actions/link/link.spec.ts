@@ -11,5 +11,4 @@ describe('link', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-});
+checkContract(import.meta.dirname, samples, {});

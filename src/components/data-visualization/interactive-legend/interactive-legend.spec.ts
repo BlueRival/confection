@@ -13,7 +13,11 @@ describe('interactive-legend', () => {
   });
 });
 
-const ITEMS = [{ key: 'a', label: 'North' }, { key: 'b', label: 'South' }, { key: 'c', label: 'Total', tone: 'neutral', shape: 'line', slot: 12 }];
+const ITEMS = [
+  { key: 'a', label: 'North' },
+  { key: 'b', label: 'South' },
+  { key: 'c', label: 'Total', tone: 'neutral', shape: 'line', slot: 12 },
+];
 const pressed = (host: HTMLElement): (string | null)[] => allInside(host, '[part="item"]').map((one) => one.getAttribute('aria-pressed'));
 
 describe('how a person switches series', () => {
@@ -25,7 +29,10 @@ describe('how a person switches series', () => {
     expect([pressed(host), textsOf(host, '[role="status"]')]).toEqual([['true', 'false', 'true'], ['South hidden. 2 of 3 series showing.']]);
     await click(south);
     expect([pressed(host), textsOf(host, '[role="status"]')]).toEqual([['true', 'true', 'true'], ['South shown. 3 of 3 series showing.']]);
-    expect(toggles).toEqual([{ key: 'b', visible: false, hidden: ['b'] }, { key: 'b', visible: true, hidden: [] }]);
+    expect(toggles).toEqual([
+      { key: 'b', visible: false, hidden: ['b'] },
+      { key: 'b', visible: true, hidden: [] },
+    ]);
   });
 
   it('keeps the last series on and says why', async () => {
@@ -34,7 +41,11 @@ describe('how a person switches series', () => {
     const north = allInside(host, '[part="item"]')[0]!;
     expect(north.getAttribute('aria-disabled')).toBe('true');
     await click(north);
-    expect([pressed(host)[0], toggles, textsOf(host, '[role="status"]')]).toEqual(['true', [], ['North stays on. A chart needs at least 1 series showing.']]);
+    expect([pressed(host)[0], toggles, textsOf(host, '[role="status"]')]).toEqual([
+      'true',
+      [],
+      ['North stays on. A chart needs at least 1 series showing.'],
+    ]);
   });
 
   it('shows every series again, and offers that only while one is off', async () => {
@@ -49,6 +60,9 @@ describe('how a person switches series', () => {
 checkContract(import.meta.dirname, samples, {
   settings: ['minVisible'],
   classes: [
-    'cf-interactive-legend__swatch--5', 'cf-interactive-legend__swatch--6', 'cf-interactive-legend__swatch--7', 'cf-interactive-legend__swatch--8',
+    'cf-interactive-legend__swatch--5',
+    'cf-interactive-legend__swatch--6',
+    'cf-interactive-legend__swatch--7',
+    'cf-interactive-legend__swatch--8',
   ],
 });

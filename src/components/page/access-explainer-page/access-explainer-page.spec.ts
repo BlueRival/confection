@@ -15,8 +15,14 @@ describe('access-explainer-page', () => {
 checkContract(import.meta.dirname, samples, {
   slots: [''],
   classes: [
-    'cf-access-explainer-page__limits', 'cf-access-explainer-page__step-action', 'cf-access-explainer-page__step-detail',
-    'cf-access-explainer-page__step-meta', 'cf-access-explainer-page__steps', 'cf-access-explainer-page__system',
-    'cf-access-explainer-page__system-link', 'cf-access-explainer-page__systems', 'cf-access-explainer-page__text',
+    'cf-access-explainer-page__limits',
+    'cf-access-explainer-page__step-action',
+    'cf-access-explainer-page__step-detail',
+    'cf-access-explainer-page__step-meta',
+    'cf-access-explainer-page__steps',
+    'cf-access-explainer-page__system',
+    'cf-access-explainer-page__system-link',
+    'cf-access-explainer-page__systems',
+    'cf-access-explainer-page__text',
   ],
 });

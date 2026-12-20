@@ -24,8 +24,11 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-split-button',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../button/button.css',
-    'split-button.css', 'split-button.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../button/button.css',
+    'split-button.css',
+    'split-button.host.css',
   ],
   shadow: true,
 })
@@ -45,9 +48,11 @@ export class CfSplitButton extends CfMenuButtonBase {
   };
 
   private mainContent() {
-    const start = this.loading
-      ? <span class="cf-button__spinner" aria-hidden="true"></span>
-      : this.iconStart && <Icon name={this.iconStart} class="cf-button__icon" />;
+    const start = this.loading ? (
+      <span class="cf-button__spinner" aria-hidden="true"></span>
+    ) : (
+      this.iconStart && <Icon name={this.iconStart} class="cf-button__icon" />
+    );
     return [start, <slot></slot>, this.loading && <span class="cf-visually-hidden-text">{textOf(this.host, 'loading')}</span>];
   }
 
@@ -67,12 +72,30 @@ export class CfSplitButton extends CfMenuButtonBase {
     return (
       <div part="container" class={wrapper} onFocusout={this.handleFocusout}>
         <div class="cf-split-button__group">
-          <button part="main" type="button" class={`${base} cf-split-button__main ${size} ${this.loading ? 'cf-button--loading' : ''}`}
-            disabled={this.disabled} aria-disabled={this.loading ? 'true' : undefined} aria-busy={this.loading ? 'true' : undefined}
-            onClick={this.handleMainClick}>{this.mainContent()}</button>
-          <button part="toggle" id="toggle" type="button" class={`${base} cf-split-button__toggle ${size}`} disabled={inert}
-            aria-haspopup="menu" aria-expanded={this.open ? 'true' : 'false'} aria-controls={this.menuId()}
-            aria-label={this.menuLabel ?? textOf(this.host, 'moreActions')} onClick={this.onTriggerClick} onKeyDown={this.onTriggerKeydown}>
+          <button
+            part="main"
+            type="button"
+            class={`${base} cf-split-button__main ${size} ${this.loading ? 'cf-button--loading' : ''}`}
+            disabled={this.disabled}
+            aria-disabled={this.loading ? 'true' : undefined}
+            aria-busy={this.loading ? 'true' : undefined}
+            onClick={this.handleMainClick}
+          >
+            {this.mainContent()}
+          </button>
+          <button
+            part="toggle"
+            id="toggle"
+            type="button"
+            class={`${base} cf-split-button__toggle ${size}`}
+            disabled={inert}
+            aria-haspopup="menu"
+            aria-expanded={this.open ? 'true' : 'false'}
+            aria-controls={this.menuId()}
+            aria-label={this.menuLabel ?? textOf(this.host, 'moreActions')}
+            onClick={this.onTriggerClick}
+            onKeyDown={this.onTriggerKeydown}
+          >
             <Icon name="chevron-down" class="cf-button__icon cf-split-button__chevron" />
           </button>
         </div>

@@ -15,8 +15,11 @@ describe('footnote', () => {
   });
 
   it('links each reference to its note, and each note back to its reference, with the numbers in order', async () => {
-    const host = await mountElement('cf-footnote', { heading: 'Notes' },
-      '<cf-footnote-item id="note-1" reference="ref-1">First.</cf-footnote-item><cf-footnote-item id="note-2" reference="ref-2">Second.</cf-footnote-item>');
+    const host = await mountElement(
+      'cf-footnote',
+      { heading: 'Notes' },
+      '<cf-footnote-item id="note-1" reference="ref-1">First.</cf-footnote-item><cf-footnote-item id="note-2" reference="ref-2">Second.</cf-footnote-item>',
+    );
     const ref = await mountElement('cf-footnote-ref', { note: 'note-2' }, '2');
     const link = inside(ref, 'a');
     expect([link.getAttribute('href'), link.getAttribute('aria-label')]).toEqual(['#note-2', 'Footnote 2']);

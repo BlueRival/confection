@@ -20,7 +20,13 @@ import { Icon } from '../../../shared/icon/icon';
  */
 @Component({
   tag: 'cf-settings-section',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'settings-screen.css', '../../text-styles/section-heading/section-heading.css', 'settings-section.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'settings-screen.css',
+    '../../text-styles/section-heading/section-heading.css',
+    'settings-section.host.css',
+  ],
   shadow: true,
 })
 export class CfSettingsSection {
@@ -52,16 +58,33 @@ export class CfSettingsSection {
 
   render(): VNode {
     const Title = headingTag(this.headingLevel, 2);
-    const statusClasses = { 'cf-settings-screen__status': Boolean(this.status), 'cf-settings-screen__status--saved': this.saved, 'cf-settings-screen__status--block': true };
+    const statusClasses = {
+      'cf-settings-screen__status': Boolean(this.status),
+      'cf-settings-screen__status--saved': this.saved,
+      'cf-settings-screen__status--block': true,
+    };
     return (
-      <section part="base" class={{ 'cf-settings-screen__section': true, 'cf-settings-screen__section--irreversible': this.irreversible }} aria-labelledby="title">
+      <section
+        part="base"
+        class={{ 'cf-settings-screen__section': true, 'cf-settings-screen__section--irreversible': this.irreversible }}
+        aria-labelledby="title"
+      >
         <div part="header" class="cf-settings-screen__section-header">
-          <Title part="title" class="cf-section-heading cf-settings-screen__heading" id="title" tabindex="-1">{this.heading}</Title>
-          {this.description ? <p part="description" class="cf-settings-screen__description">{this.description}</p> : null}
+          <Title part="title" class="cf-section-heading cf-settings-screen__heading" id="title" tabindex="-1">
+            {this.heading}
+          </Title>
+          {this.description ? (
+            <p part="description" class="cf-settings-screen__description">
+              {this.description}
+            </p>
+          ) : null}
         </div>
         <div part="body" class="cf-settings-screen__group">
           <slot></slot>
-          <p part="status" class={statusClasses} role="status">{this.status && this.saved ? <Icon name="check" class="cf-settings-screen__status-icon" /> : null}{this.status || null}</p>
+          <p part="status" class={statusClasses} role="status">
+            {this.status && this.saved ? <Icon name="check" class="cf-settings-screen__status-icon" /> : null}
+            {this.status || null}
+          </p>
         </div>
       </section>
     );

@@ -41,7 +41,6 @@ describe('disclosure', () => {
     await rendered();
     expect(details.open).toBe(true);
   });
-
 });
 
 checkContract(import.meta.dirname, samples);

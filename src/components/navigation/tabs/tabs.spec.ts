@@ -10,18 +10,28 @@ import { allInside, click, heard, inside, press, send, textsOf } from '../../../
 import { samples } from './tabs.samples.ts';
 
 const panel = (label: string, settings = ''): string => `<cf-tabs-panel label="${label}"${settings}>Text of ${label}</cf-tabs-panel>`;
-const sampleOf = (panels: string[], settings: Record<string, SampleValue> = {}): Sample => ({ name: 'tabs', tag: 'cf-tabs', settings, html: panels.join('') });
+const sampleOf = (panels: string[], settings: Record<string, SampleValue> = {}): Sample => ({
+  name: 'tabs',
+  tag: 'cf-tabs',
+  settings,
+  html: panels.join(''),
+});
 
-interface TabsHost extends HTMLElement { selected: number }
+interface TabsHost extends HTMLElement {
+  selected: number;
+}
 
 // Tabs One, Two (disabled), Three, Four.
 const four = (settings: Record<string, SampleValue> = {}): Promise<TabsHost> =>
   mountSample(sampleOf([panel('One'), panel('Two', ' disabled'), panel('Three'), panel('Four')], settings)) as Promise<TabsHost>;
 const tabsOf = (host: HTMLElement): HTMLElement[] => allInside(host, '[role="tab"]');
-const shownPanels = (host: HTMLElement): string[] => [...host.children].filter((one) => !(one as HTMLElement).hidden).map((one) => one.getAttribute('label') ?? '');
+const shownPanels = (host: HTMLElement): string[] =>
+  [...host.children].filter((one) => !(one as HTMLElement).hidden).map((one) => one.getAttribute('label') ?? '');
 
 describe('tabs', () => {
-  afterEach(() => { vi.unstubAllGlobals(); });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
 
   it('renders cf-tabs with its defaults', async () => {
     const host = await mount('<cf-tabs></cf-tabs>');
@@ -69,21 +79,24 @@ describe('tabs', () => {
     await click(tabsOf(host)[3]!);
     expect(shownPanels(host)).toEqual(['Four']);
     expect(tabsOf(host).map((tab) => [tab.getAttribute('aria-selected'), tab.getAttribute('tabindex'), tab.getAttribute('aria-disabled')])).toEqual([
-      ['false', '-1', null], ['false', '-1', 'true'], ['false', '-1', null], ['true', '0', null],
+      ['false', '-1', null],
+      ['false', '-1', 'true'],
+      ['false', '-1', null],
+      ['true', '0', null],
     ]);
     expect(host.children[3]?.getAttribute('role')).toBe('tabpanel');
     expect(host.children[3]?.getAttribute('aria-label')).toBe('Four');
   });
 
   it('starts on the first enabled tab when the selected one is disabled or missing', async () => {
-    const disabledFirst = await mountSample(sampleOf([panel('One', ' disabled'), panel('Two')], { selected: 0 })) as TabsHost;
+    const disabledFirst = (await mountSample(sampleOf([panel('One', ' disabled'), panel('Two')], { selected: 0 }))) as TabsHost;
     expect([disabledFirst.selected, shownPanels(disabledFirst)]).toEqual([1, ['Two']]);
-    const missing = await mountSample(sampleOf([panel('One'), panel('Two')], { selected: 5 })) as TabsHost;
+    const missing = (await mountSample(sampleOf([panel('One'), panel('Two')], { selected: 5 }))) as TabsHost;
     expect([missing.selected, shownPanels(missing)]).toEqual([0, ['One']]);
   });
 
   it('stays as it is for every key when no tab can be chosen', async () => {
-    const host = await mountSample(sampleOf([panel('One', ' disabled'), panel('Two', ' disabled')])) as TabsHost;
+    const host = (await mountSample(sampleOf([panel('One', ' disabled'), panel('Two', ' disabled')]))) as TabsHost;
     const changes = heard(host, 'change');
     for (const key of ['ArrowRight', 'ArrowLeft', 'Home', 'End']) await press(tabsOf(host)[0]!, key);
     expect([host.selected, changes]).toEqual([0, []]);
@@ -135,7 +148,7 @@ describe('tabs', () => {
   it('gives the look of the tabs to its panels, and shows no tab when it has no panels', async () => {
     const host = await four({ variant: 'contained' });
     expect([...host.children].map((one) => one.getAttribute('variant'))).toEqual(['contained', 'contained', 'contained', 'contained']);
-    const empty = await mountSample(sampleOf([])) as TabsHost;
+    const empty = (await mountSample(sampleOf([]))) as TabsHost;
     expect(tabsOf(empty)).toHaveLength(0);
   });
 

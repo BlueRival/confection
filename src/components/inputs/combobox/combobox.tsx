@@ -38,9 +38,14 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-combobox',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'combobox.css',
-    '../../../shared/floating-label.css', 'combobox.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../text-input/text-input.css',
+    'combobox.css',
+    '../../../shared/floating-label.css',
+    'combobox.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -77,7 +82,9 @@ export class CfCombobox extends CfComboboxBase {
     const list = super.listed;
     const text = this._query.trim();
     const own = text ? this.optionFor(text) : undefined;
-    return own && this.isCustom(own) ? [...list, { ...own, label: (this.customText ?? textOf(this.host, 'useText')).replace('{text}', () => text) }] : list;
+    return own && this.isCustom(own)
+      ? [...list, { ...own, label: (this.customText ?? textOf(this.host, 'useText')).replace('{text}', () => text) }]
+      : list;
   }
 
   protected override pick(option: ComboOption): void {
@@ -91,8 +98,18 @@ export class CfCombobox extends CfComboboxBase {
   protected override renderSuffix(): VNode | null {
     if (!this.clearable || this.disabled || this.isEmpty) return null;
     return (
-      <button part="clear" type="button" tabindex="-1" class="cf-combobox__toggle cf-combobox__clear" aria-label={textOf(this.host, 'clearField', { field: this.label })}
-        onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => { this.clear(); this.control?.focus(); }}>
+      <button
+        part="clear"
+        type="button"
+        tabindex="-1"
+        class="cf-combobox__toggle cf-combobox__clear"
+        aria-label={textOf(this.host, 'clearField', { field: this.label })}
+        onMouseDown={(e: MouseEvent) => e.preventDefault()}
+        onClick={() => {
+          this.clear();
+          this.control?.focus();
+        }}
+      >
         <Icon name="close" class="cf-combobox__clear-icon" />
       </button>
     );

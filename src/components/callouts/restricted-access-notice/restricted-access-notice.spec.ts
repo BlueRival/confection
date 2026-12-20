@@ -14,9 +14,24 @@ describe('restricted-access-notice', () => {
 
   it('shows the source link, the access line and the contact only when they are set, and the extra content only when there is some', async () => {
     const bare = await mountElement('cf-restricted-access-notice', { label: 'Records', statement: 'Do not copy.' });
-    expect(['.cf-restricted-access-notice__source', '.cf-restricted-access-notice__contact', '[part="extra"]'].map((one) => allInside(bare, one).length)).toEqual([0, 0, 0]);
-    const full = await mountElement('cf-restricted-access-notice', { label: 'Records', statement: 'Do not copy.', sourceText: 'Read the policy', sourceHref: '#policy', request: true, contact: 'the records team' }, '<p>Extra</p>');
-    expect(textsOf(full, '.cf-restricted-access-notice__contact')).toEqual(['To ask for access, read who can get access. Questions go to the records team.']);
+    expect(
+      ['.cf-restricted-access-notice__source', '.cf-restricted-access-notice__contact', '[part="extra"]'].map((one) => allInside(bare, one).length),
+    ).toEqual([0, 0, 0]);
+    const full = await mountElement(
+      'cf-restricted-access-notice',
+      {
+        label: 'Records',
+        statement: 'Do not copy.',
+        sourceText: 'Read the policy',
+        sourceHref: '#policy',
+        request: true,
+        contact: 'the records team',
+      },
+      '<p>Extra</p>',
+    );
+    expect(textsOf(full, '.cf-restricted-access-notice__contact')).toEqual([
+      'To ask for access, read who can get access. Questions go to the records team.',
+    ]);
     expect(inside(full, '.cf-restricted-access-notice__source a').getAttribute('href')).toBe('#policy');
     expect(allInside(full, '[part="extra"]')).toHaveLength(1);
     const plain = await mountElement('cf-restricted-access-notice', { sourceText: 'Read the policy' });
@@ -36,7 +51,6 @@ describe('restricted-access-notice', () => {
     const marker = await mountElement('cf-restricted-access-notice', { variant: 'marker' });
     expect(textsOf(marker, '[part="marker"]')).toEqual(['Restricted']);
   });
-
 });
 
 checkContract(import.meta.dirname, samples, {

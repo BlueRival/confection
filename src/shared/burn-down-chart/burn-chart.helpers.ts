@@ -4,12 +4,18 @@ import type { BurnEnd, BurnLabelPlace, BurnLabelled, BurnLine } from './burn-cha
 
 export const FONT = 12;
 
-const isWeekday = (t: number): boolean => { const d = new Date(t).getUTCDay(); return d !== 0 && d !== 6; };
+const isWeekday = (t: number): boolean => {
+  const d = new Date(t).getUTCDay();
+  return d !== 0 && d !== 6;
+};
 
 // An ideal line moves in equal steps on each weekday and stays level on Saturday and Sunday. `ts` are the dates as UTC times.
 export function idealValues(ts: readonly number[], from: number, to: number): number[] {
   let worked = 0;
-  const done = ts.map((t, i) => { if (i && isWeekday(t)) worked += 1; return worked; });
+  const done = ts.map((t, i) => {
+    if (i && isWeekday(t)) worked += 1;
+    return worked;
+  });
   const total = done.at(-1) || 1;
   return done.map((n) => from + (to - from) * (n / total));
 }
@@ -26,8 +32,14 @@ export function burnRuns(line: BurnLine, xs: readonly number[], y: (v: number) =
   const runs: Point[][] = [];
   let run: Point[] | null = null;
   line.values.forEach((v, i) => {
-    if (typeof v !== 'number') { run = null; return; }
-    if (run === null) { run = []; runs.push(run); }
+    if (typeof v !== 'number') {
+      run = null;
+      return;
+    }
+    if (run === null) {
+      run = [];
+      runs.push(run);
+    }
     run.push([xs[i] ?? 0, y(v)]);
   });
   return runs;
@@ -35,7 +47,9 @@ export function burnRuns(line: BurnLine, xs: readonly number[], y: (v: number) =
 
 // The path of a line over the dates at `xs`: the pen lifts between two runs.
 export function burnPath(line: BurnLine, xs: readonly number[], y: (v: number) => number): string {
-  return burnRuns(line, xs, y).map((run) => run.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)},${py.toFixed(1)}`).join('')).join('');
+  return burnRuns(line, xs, y)
+    .map((run) => run.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)},${py.toFixed(1)}`).join(''))
+    .join('');
 }
 
 // The places the label of an end at (cx, cy) can take, in the order they are tried: after the end, above it, and below it. x is where the text is anchored and y
@@ -63,10 +77,11 @@ export function labelEnds(ends: readonly { l: BurnLine; end: BurnEnd }[], { xs, 
   const taken: Box[] = [];
   return ends.map((e) => {
     const ly = y(e.end.v);
-    const place = endPlaces(xs[e.end.i] ?? 0, ly).find((p) => {
-      const box = valueBox({ ...p, text: labelOf(e.end.v) });
-      return inside(box, bounds) && keepClear([box], { paths, taken })[0] === true;
-    }) ?? null;
+    const place =
+      endPlaces(xs[e.end.i] ?? 0, ly).find((p) => {
+        const box = valueBox({ ...p, text: labelOf(e.end.v) });
+        return inside(box, bounds) && keepClear([box], { paths, taken })[0] === true;
+      }) ?? null;
     if (place !== null) taken.push(valueBox({ ...place, text: labelOf(e.end.v) }));
     return { ...e, ly, place };
   });

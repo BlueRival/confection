@@ -16,7 +16,10 @@ describe('user-menu', () => {
 
 describe('what a user menu does differently from a dropdown menu', () => {
   it.each([
-    { name: 'Jordan Rivera', initials: 'JR' }, { name: '  sam   lee  patel ', initials: 'SP' }, { name: 'alex', initials: 'A' }, { name: '', initials: '' },
+    { name: 'Jordan Rivera', initials: 'JR' },
+    { name: '  sam   lee  patel ', initials: 'SP' },
+    { name: 'alex', initials: 'A' },
+    { name: '', initials: '' },
   ])('shows "$initials" in the avatar for the name "$name"', async ({ name, initials }) => {
     const host = await mountElement('cf-user-menu', { name });
     expect(textsOf(host, '[part="avatar"]')).toEqual([initials]);

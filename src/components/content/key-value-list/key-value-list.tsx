@@ -29,8 +29,12 @@ const DEFAULTS = {
 @Component({
   tag: 'cf-key-value-list',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'key-value-list.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'key-value-list.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'key-value-list.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'key-value-list.host.css',
   ],
   shadow: true,
 })
@@ -83,8 +87,12 @@ export class CfKeyValueList extends CfSkeletonElement {
     const whole = isIdentifier(text);
     return (
       <div part="row" class="cf-key-value-list__row">
-        <dt part="key" class="cf-key-value-list__key">{key}</dt>
-        <dd part="value" class="cf-key-value-list__value" data-whole={whole} title={whole ? text : undefined}>{value}</dd>
+        <dt part="key" class="cf-key-value-list__key">
+          {key}
+        </dt>
+        <dd part="value" class="cf-key-value-list__value" data-whole={whole} title={whole ? text : undefined}>
+          {value}
+        </dd>
       </div>
     );
   }
@@ -93,7 +101,9 @@ export class CfKeyValueList extends CfSkeletonElement {
     return (
       <dl part="base" class={this.listClasses()}>
         {this.rows.map(({ label, value }) => this.renderRow(label, marked(value), String(value)))}
-        {this.items.elements.map((item, i) => this.renderRow(itemText(item, 'label'), <slot name={this.items.slotName(i)}></slot>, (item.textContent ?? '').trim()))}
+        {this.items.elements.map((item, i) =>
+          this.renderRow(itemText(item, 'label'), <slot name={this.items.slotName(i)}></slot>, (item.textContent ?? '').trim()),
+        )}
       </dl>
     );
   }

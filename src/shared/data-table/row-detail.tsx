@@ -19,14 +19,23 @@ const detailId = (id: DataRow['id']): string => `detail-${id}`;
 
 /** The header of the column of buttons. Only a screen reader gets its text. */
 export const toggleHead = (host: Element): VNode => (
-  <th scope="col" class="cf-table__header-cell cf-data-table__toggle-head"><span class="cf-visually-hidden-text">{textOf(host, 'details')}</span></th>
+  <th scope="col" class="cf-table__header-cell cf-data-table__toggle-head">
+    <span class="cf-visually-hidden-text">{textOf(host, 'details')}</span>
+  </th>
 );
 
 /** The cell with the button that opens and closes the detail of a row. */
 export const toggleCell = ({ host, id, name, open, onToggle }: RowToggle): VNode => (
   <td class="cf-table__cell cf-data-table__cell cf-data-table__toggle-cell">
-    <button type="button" part="row-toggle" class="cf-data-table__toggle" aria-label={textOf(host, 'detailsOf', { name })}
-      aria-expanded={open ? 'true' : 'false'} aria-controls={open ? detailId(id) : undefined} onClick={onToggle}>
+    <button
+      type="button"
+      part="row-toggle"
+      class="cf-data-table__toggle"
+      aria-label={textOf(host, 'detailsOf', { name })}
+      aria-expanded={open ? 'true' : 'false'}
+      aria-controls={open ? detailId(id) : undefined}
+      onClick={onToggle}
+    >
       <Icon name="chevron-right" class={open ? 'cf-data-table__toggle-icon cf-data-table__toggle-icon--open' : 'cf-data-table__toggle-icon'} />
     </button>
   </td>
@@ -35,6 +44,10 @@ export const toggleCell = ({ host, id, name, open, onToggle }: RowToggle): VNode
 /** The row under an open row. It is as wide as the table and shows what the page put in the slot of that row. */
 export const detailRow = (id: DataRow['id'], span: number): VNode => (
   <tr key={detailId(id)} id={detailId(id)} part="detail-row" class="cf-table__row cf-data-table__detail-row">
-    <td colSpan={span} part="detail" class="cf-table__cell cf-data-table__detail"><div class="cf-data-table__detail-content"><slot name={detailId(id)}></slot></div></td>
+    <td colSpan={span} part="detail" class="cf-table__cell cf-data-table__detail">
+      <div class="cf-data-table__detail-content">
+        <slot name={detailId(id)}></slot>
+      </div>
+    </td>
   </tr>
 );

@@ -2,7 +2,12 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 const WAVE = [0, 38, -22, 61, 14, -47, 29, -8, 52, -31, 17, 44, -19, 6];
 const day = (n: number): string => `2026-10-${String(n).padStart(2, '0')}`;
-const SERVICES = [{ key: 'compute', label: 'Compute' }, { key: 'analytics', label: 'Analytics' }, { key: 'storage', label: 'Storage' }, { key: 'network', label: 'Networking' }];
+const SERVICES = [
+  { key: 'compute', label: 'Compute' },
+  { key: 'analytics', label: 'Analytics' },
+  { key: 'storage', label: 'Storage' },
+  { key: 'network', label: 'Networking' },
+];
 const SPEND = Array.from({ length: 30 }, (_, i) => ({
   date: day(i + 1),
   values: {
@@ -15,12 +20,58 @@ const SPEND = Array.from({ length: 30 }, (_, i) => ({
 // October 17, 2026 is a Saturday, so the first two days of each week of this data are the weekend.
 const SESSIONS = Array.from({ length: 14 }, (_, i) => ({
   date: day(i + 17),
-  values: { desktop: Math.round(3300 + WAVE[i % WAVE.length]! * 8 - (i % 7 < 2 ? 1700 : 0)), phone: Math.round(1500 + WAVE[(i + 3) % WAVE.length]! * 4 - (i % 7 < 2 ? 600 : 0)), tablet: Math.round(380 + WAVE[(i + 6) % WAVE.length]! * 2) },
+  values: {
+    desktop: Math.round(3300 + WAVE[i % WAVE.length]! * 8 - (i % 7 < 2 ? 1700 : 0)),
+    phone: Math.round(1500 + WAVE[(i + 3) % WAVE.length]! * 4 - (i % 7 < 2 ? 600 : 0)),
+    tablet: Math.round(380 + WAVE[(i + 6) % WAVE.length]! * 2),
+  },
 }));
-const GAP = Array.from({ length: 12 }, (_, i) => ({ date: day(i + 1), values: { compute: 1000 + 12 * i, analytics: i === 5 ? null : 380 + 6 * i, storage: 340 + 2 * i } }));
+const GAP = Array.from({ length: 12 }, (_, i) => ({
+  date: day(i + 1),
+  values: { compute: 1000 + 12 * i, analytics: i === 5 ? null : 380 + 6 * i, storage: 340 + 2 * i },
+}));
 
 export const samples: readonly Sample[] = [
-  { name: 'Daily spend by service', tag: 'cf-stacked-area-chart', settings: { label: 'Daily spend by service, October 2026', format: 'currency', series: SERVICES, data: SPEND, summary: 'Compute is the largest service every day and total spend rises through October.' }, html: '' },
-  { name: 'Sessions by device, small', tag: 'cf-stacked-area-chart', settings: { label: 'Signed-in sessions by device, last 14 days', format: 'number', size: 'sm', series: [{ key: 'desktop', label: 'Desktop' }, { key: 'phone', label: 'Phone' }, { key: 'tablet', label: 'Tablet' }], data: SESSIONS, summary: 'Sessions drop on weekends, most of all on desktop.' }, html: '' },
-  { name: 'With a missing value, large', tag: 'cf-stacked-area-chart', settings: { label: 'Daily spend by service, October 2026', format: 'currency', size: 'lg', series: SERVICES.slice(0, 3), data: GAP, summary: 'Analytics has no value on October 6.' }, html: '' },
+  {
+    name: 'Daily spend by service',
+    tag: 'cf-stacked-area-chart',
+    settings: {
+      label: 'Daily spend by service, October 2026',
+      format: 'currency',
+      series: SERVICES,
+      data: SPEND,
+      summary: 'Compute is the largest service every day and total spend rises through October.',
+    },
+    html: '',
+  },
+  {
+    name: 'Sessions by device, small',
+    tag: 'cf-stacked-area-chart',
+    settings: {
+      label: 'Signed-in sessions by device, last 14 days',
+      format: 'number',
+      size: 'sm',
+      series: [
+        { key: 'desktop', label: 'Desktop' },
+        { key: 'phone', label: 'Phone' },
+        { key: 'tablet', label: 'Tablet' },
+      ],
+      data: SESSIONS,
+      summary: 'Sessions drop on weekends, most of all on desktop.',
+    },
+    html: '',
+  },
+  {
+    name: 'With a missing value, large',
+    tag: 'cf-stacked-area-chart',
+    settings: {
+      label: 'Daily spend by service, October 2026',
+      format: 'currency',
+      size: 'lg',
+      series: SERVICES.slice(0, 3),
+      data: GAP,
+      summary: 'Analytics has no value on October 6.',
+    },
+    html: '',
+  },
 ];

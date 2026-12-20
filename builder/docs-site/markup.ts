@@ -36,7 +36,21 @@ export interface Dialect {
 }
 
 /** The elements of HTML that never have content. */
-const VOID_TAGS: ReadonlySet<string> = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+const VOID_TAGS: ReadonlySet<string> = new Set([
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'source',
+  'track',
+  'wbr',
+]);
 /** How long a line of code may be before its attributes go on lines of their own. */
 export const LINE_LENGTH = 100;
 const INDENT = '  ';
@@ -44,7 +58,8 @@ const INDENT = '  ';
 const TAG_OR_TEXT = /<\/([a-z][\w-]*)\s*>|<([a-z][\w-]*)((?:\s+[^\s=>/]+(?:="[^"]*")?)*)\s*(\/?)>|([^<]+)/giy;
 const ATTRIBUTE = /([^\s=]+)(?:="([^"]*)")?/g;
 
-const readAttributes = (text: string): Attribute[] => [...text.matchAll(ATTRIBUTE)].map((found) => ({ name: found[1] ?? '', value: found[2] ?? null }));
+const readAttributes = (text: string): Attribute[] =>
+  [...text.matchAll(ATTRIBUTE)].map((found) => ({ name: found[1] ?? '', value: found[2] ?? null }));
 
 const tokenOf = ([, closed, opened, attributes = '', slash, text]: RegExpExecArray): Token => {
   if (closed !== undefined) return { kind: 'close', tag: closed };

@@ -94,13 +94,25 @@ export abstract class CfField {
   renderLabel(tag: 'label' | 'legend' = 'label'): VNode {
     const optional = this.optional && !this.required ? [' ', <span class="cf-form-field__optional">{textOf(this.host, 'optionalMark')}</span>] : null;
     const classes = `cf-form-field__label${this.hideLabel ? ' cf-visually-hidden-text' : ''}`;
-    return tag === 'legend'
-      ? <legend class={classes}>{this.shownLabel}{optional}</legend>
-      : <label class={classes} id="label" htmlFor="control">{this.shownLabel}{optional}</label>;
+    return tag === 'legend' ? (
+      <legend class={classes}>
+        {this.shownLabel}
+        {optional}
+      </legend>
+    ) : (
+      <label class={classes} id="label" htmlFor="control">
+        {this.shownLabel}
+        {optional}
+      </label>
+    );
   }
 
   renderHint(): VNode | null {
-    return this.shownHint ? <p class="cf-form-field__hint" id="hint">{this.shownHint}</p> : null;
+    return this.shownHint ? (
+      <p class="cf-form-field__hint" id="hint">
+        {this.shownHint}
+      </p>
+    ) : null;
   }
 
   // Chromium takes the role of paragraph away from a `p` that is a flex box. Without the role a screen reader leaves the error out when it reads the group.
@@ -108,7 +120,8 @@ export abstract class CfField {
     return this.shownError ? (
       <p role="paragraph" class="cf-inline-validation-message" id="error">
         <Icon name="error" class="cf-inline-validation-message__icon" />
-        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>{this.shownError}
+        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>
+        {this.shownError}
       </p>
     ) : null;
   }

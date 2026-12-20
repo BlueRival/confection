@@ -50,11 +50,21 @@ export class CfMeterBar {
     return (
       <div part="base" class={classes}>
         <div part="header" class="cf-meter-bar__header">
-          <span part="label" class="cf-meter-bar__label">{this.label}</span>
-          <span part="value" class="cf-meter-bar__value">{this.value}</span>
+          <span part="label" class="cf-meter-bar__label">
+            {this.label}
+          </span>
+          <span part="value" class="cf-meter-bar__value">
+            {this.value}
+          </span>
         </div>
-        <div part="track" class="cf-meter-bar__track" aria-hidden="true"><div part="fill" class="cf-meter-bar__fill"></div></div>
-        {this.status && alarming ? <p part="status" class="cf-meter-bar__status">{this.status}</p> : null}
+        <div part="track" class="cf-meter-bar__track" aria-hidden="true">
+          <div part="fill" class="cf-meter-bar__fill"></div>
+        </div>
+        {this.status && alarming ? (
+          <p part="status" class="cf-meter-bar__status">
+            {this.status}
+          </p>
+        ) : null}
       </div>
     );
   }

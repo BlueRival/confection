@@ -48,10 +48,12 @@ describe.concurrent.each(APPLICATIONS)('the %s application', (name) => {
   const exampleIn = (engine: Engine): ExampleVisit => examples.get(engine) ?? expect.fail(`the example in ${name} was not used in ${engine}`);
   beforeAll(async () => {
     const folder = await installApp(name, packed.file, work);
-    await Promise.all(browsers.map(async ([engine, browser]) => {
-      visits.set(engine, await useApp(browser, folder, path.join(PICTURES, `${name}-${engine}`)));
-      examples.set(engine, await useExample(browser, folder));
-    }));
+    await Promise.all(
+      browsers.map(async ([engine, browser]) => {
+        visits.set(engine, await useApp(browser, folder, path.join(PICTURES, `${name}-${engine}`)));
+        examples.set(engine, await useExample(browser, folder));
+      }),
+    );
   });
 
   describe.each(ENGINE_NAMES)('in %s', (engine) => {

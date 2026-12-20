@@ -19,7 +19,12 @@ function spectrumTokens(band: NormalizedConfig['band'], registry: Registry): Tok
 
 // The words a brand gives a color (title, role, summary) travel with its token, for the pages and the files that say what the color is for.
 function brandColorTokens(cfg: NormalizedConfig, registry: Registry): TokenTree {
-  return Object.fromEntries(cfg.brand.map((b) => [b.name, colorToken(b.hex, b.description ?? filled(descriptions(registry).brandColor, { name: b.name }), brandColorExtensions(cfg.prefix, b))]));
+  return Object.fromEntries(
+    cfg.brand.map((b) => [
+      b.name,
+      colorToken(b.hex, b.description ?? filled(descriptions(registry).brandColor, { name: b.name }), brandColorExtensions(cfg.prefix, b)),
+    ]),
+  );
 }
 
 function inkTokens(cfg: NormalizedConfig, registry: Registry): TokenTree {
@@ -29,10 +34,23 @@ function inkTokens(cfg: NormalizedConfig, registry: Registry): TokenTree {
 
 function officialTokens(cfg: NormalizedConfig, registry: Registry): TokenTree {
   if (cfg.official.length === 0) return {};
-  return { official: Object.fromEntries(cfg.official.map((o) => [o.name, colorToken(o.hex, o.description ?? filled(descriptions(registry).official, { name: o.name }))])) };
+  return {
+    official: Object.fromEntries(
+      cfg.official.map((o) => [o.name, colorToken(o.hex, o.description ?? filled(descriptions(registry).official, { name: o.name }))]),
+    ),
+  };
 }
 
 export function brandFile(cfg: NormalizedConfig, registry: Registry): TokenTree {
   const spectrum = spectrumTokens(cfg.band, registry);
-  return { color: { brand: { ...brandColorTokens(cfg, registry), ...inkTokens(cfg, registry), ...(Object.keys(spectrum).length > 0 ? { spectrum } : {}), ...officialTokens(cfg, registry) } } };
+  return {
+    color: {
+      brand: {
+        ...brandColorTokens(cfg, registry),
+        ...inkTokens(cfg, registry),
+        ...(Object.keys(spectrum).length > 0 ? { spectrum } : {}),
+        ...officialTokens(cfg, registry),
+      },
+    },
+  };
 }

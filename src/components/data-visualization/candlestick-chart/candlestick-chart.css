@@ -1,8 +1,14 @@
 @layer cf.elements {
   /* The two ends of the diverging palette show direction and not good or bad. The body differs too: hollow for a rise, filled for a fall. */
-  .cf-candlestick-chart__candle--rise { color: var(--cf-color-dataviz-diverging-red-blue-8); }
-  .cf-candlestick-chart__candle--fall { color: var(--cf-color-dataviz-diverging-red-blue-2); }
-  .cf-candlestick-chart__candle--unchanged { color: var(--cf-color-status-neutral-solid); }
+  .cf-candlestick-chart__candle--rise {
+    color: var(--cf-color-dataviz-diverging-red-blue-8);
+  }
+  .cf-candlestick-chart__candle--fall {
+    color: var(--cf-color-dataviz-diverging-red-blue-2);
+  }
+  .cf-candlestick-chart__candle--unchanged {
+    color: var(--cf-color-status-neutral-solid);
+  }
 
   .cf-candlestick-chart__line,
   .cf-candlestick-chart__body {
@@ -10,8 +16,12 @@
     stroke-width: var(--cf-border-width-thick);
   }
 
-  .cf-candlestick-chart__body { fill: currentColor; }
-  .cf-candlestick-chart__candle--rise .cf-candlestick-chart__body { fill: var(--cf-color-background-surface); }
+  .cf-candlestick-chart__body {
+    fill: currentColor;
+  }
+  .cf-candlestick-chart__candle--rise .cf-candlestick-chart__body {
+    fill: var(--cf-color-background-surface);
+  }
 
   .cf-candlestick-chart__key--rise {
     border: var(--cf-border-width-thick) solid currentColor;
@@ -19,14 +29,18 @@
     color: var(--cf-color-dataviz-diverging-red-blue-8);
   }
 
-  .cf-candlestick-chart__key--fall { color: var(--cf-color-dataviz-diverging-red-blue-2); }
+  .cf-candlestick-chart__key--fall {
+    color: var(--cf-color-dataviz-diverging-red-blue-2);
+  }
 
   .cf-candlestick-chart__key--unchanged {
     block-size: var(--cf-border-width-heavy);
     color: var(--cf-color-status-neutral-solid);
   }
 
-  .cf-candlestick-chart__key { box-sizing: border-box; }
+  .cf-candlestick-chart__key {
+    box-sizing: border-box;
+  }
 
   .cf-candlestick-chart__tip {
     display: grid;
@@ -48,8 +62,14 @@
   }
 
   @media (forced-colors: active) {
-    .cf-candlestick-chart__candle { color: CanvasText; }
-    .cf-candlestick-chart__candle--rise .cf-candlestick-chart__body { fill: Canvas; }
-    .cf-candlestick-chart__key { color: CanvasText; }
+    .cf-candlestick-chart__candle {
+      color: CanvasText;
+    }
+    .cf-candlestick-chart__candle--rise .cf-candlestick-chart__body {
+      fill: Canvas;
+    }
+    .cf-candlestick-chart__key {
+      color: CanvasText;
+    }
   }
 }

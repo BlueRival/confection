@@ -13,7 +13,9 @@ describe('character-count', () => {
   });
 });
 
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const countOf = (host: HTMLElement): string | undefined => textsOf(host, '[part="count"]')[0];
 const spoken = (host: HTMLElement): string | undefined => textsOf(host, '[aria-live]')[0];
@@ -31,7 +33,12 @@ describe('how the count follows the field', () => {
     const host = await counted('<cf-character-count><label>Note <textarea maxlength="5">abc</textarea></label></cf-character-count>');
     const field = host.querySelector('textarea')!;
     expect(countOf(host)).toBe('2 characters remaining');
-    for (const [text, count] of [['abcd', '1 character remaining'], ['abcde', '0 characters remaining'], ['abcdef', '1 character too many'], ['abcdefg', '2 characters too many']] as const) {
+    for (const [text, count] of [
+      ['abcd', '1 character remaining'],
+      ['abcde', '0 characters remaining'],
+      ['abcdef', '1 character too many'],
+      ['abcdefg', '2 characters too many'],
+    ] as const) {
       await enter(field, text);
       expect(countOf(host)).toBe(count);
     }
@@ -63,7 +70,9 @@ describe('how the count follows the field', () => {
   });
 
   it('counts the field that "for" names, and another field when "for" changes', async () => {
-    const host = await counted('<cf-character-count for="one" limit="10"></cf-character-count><input id="one" value="abc"><input id="two" value="a">');
+    const host = await counted(
+      '<cf-character-count for="one" limit="10"></cf-character-count><input id="one" value="abc"><input id="two" value="a">',
+    );
     expect(countOf(host)).toBe('7 characters remaining');
     host.setAttribute('for', 'two');
     await rendered();

@@ -9,8 +9,8 @@ const BLUE_LIGHT = '#8fb8dc';
 const BLUE_MID = '#4a82b8';
 const BLUE_DEEP = '#1f4468';
 
-const svg = (label: string, art: string): string => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}">${art}</svg>`;
-
+const svg = (label: string, art: string): string =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}">${art}</svg>`;
 
 const PEAKS = svg(
   'Illustration of snow-capped peaks above a pine forest under a clear sky',

@@ -39,6 +39,5 @@ describe('histogram by a person', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['cf-histogram__bar--active', 'cf-histogram__bar--s4', 'cf-histogram__bar--s6', 'cf-histogram__bar--s7', 'cf-histogram__bar--s8',
-  ],
+  classes: ['cf-histogram__bar--active', 'cf-histogram__bar--s4', 'cf-histogram__bar--s6', 'cf-histogram__bar--s7', 'cf-histogram__bar--s8'],
 });

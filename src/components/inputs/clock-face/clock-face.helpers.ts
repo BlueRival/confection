@@ -28,7 +28,8 @@ const isInside = (time: number, limits: TimeLimits): boolean => {
 /** The times the dials can give from `from`, over `length` minutes. */
 export const timesIn = (from: number, length: number, limits: TimeLimits): number[] =>
   Array.from({ length: length / 60 }, (_, hour) => minutesOf(limits.step).map((minute) => from + hour * 60 + minute))
-    .flat().filter((time) => isInside(time, limits));
+    .flat()
+    .filter((time) => isInside(time, limits));
 
 /** The wanted time when it can be chosen, else the nearest time in the stretch that can. Null when there is none. */
 export const nearest = (wanted: number, from: number, length: number, limits: TimeLimits): number | null => {
@@ -66,5 +67,13 @@ export const hourOptions = (late: boolean, chosen: number | null, context: DialC
 export const minuteOptions = (hour: number, chosen: number | null, { limits, language }: { limits: TimeLimits; language: string }): ClockOption[] =>
   minutesOf(limits.step).map((value) => {
     const time = hour * 60 + value;
-    return { value, text: pad(value), name: formatTime(textOf(time), language), turn: value * 6, inner: false, selected: time === chosen, blocked: !isInside(time, limits) };
+    return {
+      value,
+      text: pad(value),
+      name: formatTime(textOf(time), language),
+      turn: value * 6,
+      inner: false,
+      selected: time === chosen,
+      blocked: !isInside(time, limits),
+    };
   });

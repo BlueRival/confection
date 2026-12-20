@@ -2,7 +2,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: "Summary with a decision request",
+    name: 'Summary with a decision request',
     html: `<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Page 3 of 26">
   <div class="cf-document-page__header"><div class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Quarterly platform report</p><p class="cf-running-header-and-footer__end">Executive summary</p></div></div>
   <div class="cf-document-page__body"><section class="cf-executive-summary" aria-labelledby="exec-summary-decision">
@@ -41,7 +41,7 @@ export const samples: readonly Sample[] = [
 </section></div>`,
   },
   {
-    name: "Summary with a warning",
+    name: 'Summary with a warning',
     html: `<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Page 3 of 26">
   <div class="cf-document-page__header"><div class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Quarterly platform report</p><p class="cf-running-header-and-footer__end">Executive summary</p></div></div>
   <div class="cf-document-page__body"><section class="cf-executive-summary" aria-labelledby="exec-summary-status">
@@ -68,7 +68,7 @@ export const samples: readonly Sample[] = [
 </section></div>`,
   },
   {
-    name: "Summary with a short decision",
+    name: 'Summary with a short decision',
     html: `<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Page 3 of 26">
   <div class="cf-document-page__header"><div class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Quarterly platform report</p><p class="cf-running-header-and-footer__end">Executive summary</p></div></div>
   <div class="cf-document-page__body"><section class="cf-executive-summary" aria-labelledby="exec-summary-decision-3">

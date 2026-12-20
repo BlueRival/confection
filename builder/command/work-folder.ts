@@ -9,7 +9,15 @@ import { COMPILED_FOLDER } from '../pipeline/compiled-folder.ts';
 import { removeWhole } from '../pipeline/remove-tree.ts';
 
 /** What the build reads of Confection, besides what is compiled. The same places hold them in the repository and in the installed package. */
-export const SOURCE: readonly string[] = ['src', 'spec-support/sample.ts', 'tsconfig.json', 'tsconfig.build.json', 'wrappers.tsconfig.json', 'wrappers/angular/tsconfig.json', 'LICENSE'];
+export const SOURCE: readonly string[] = [
+  'src',
+  'spec-support/sample.ts',
+  'tsconfig.json',
+  'tsconfig.build.json',
+  'wrappers.tsconfig.json',
+  'wrappers/angular/tsconfig.json',
+  'LICENSE',
+];
 const COMPILED = ['stencil.config.js', 'angular-component-lib'];
 /** The packages that the source and the Stencil build import, which are installed with Confection. */
 const PACKAGES = ['@stencil/core', 'echarts', 'esbuild', 'zod'];
@@ -51,12 +59,14 @@ export interface WorkRequest {
 // Fills the folder with the source, the package.json and the links to the packages.
 function fill(work: string, { confection, packageJson, angularCompiler, isPart }: WorkRequest): void {
   const generated = path.join(confection, 'src', 'generated');
-  const copy = (from: string, name: string): void => fs.cpSync(path.join(from, name), path.join(work, name), { recursive: true, filter: (file) => file !== generated && isPart(file) });
+  const copy = (from: string, name: string): void =>
+    fs.cpSync(path.join(from, name), path.join(work, name), { recursive: true, filter: (file) => file !== generated && isPart(file) });
   for (const name of SOURCE) copy(confection, name);
   for (const name of COMPILED) copy(COMPILED_FOLDER, name);
   fs.writeFileSync(path.join(work, 'package.json'), `${JSON.stringify(packageJson, null, 2)}\n`);
   linkPackages(PACKAGES, path.join(confection, 'package.json'), work);
-  if (angularCompiler !== undefined) linkPackages(ANGULAR_PACKAGES, path.join(angularCompiler, 'package.json'), path.join(work, 'wrappers', 'angular'));
+  if (angularCompiler !== undefined)
+    linkPackages(ANGULAR_PACKAGES, path.join(angularCompiler, 'package.json'), path.join(work, 'wrappers', 'angular'));
 }
 
 /** Makes the folder and gives its path. The caller removes it. Nothing is left of a folder that could not be filled. */

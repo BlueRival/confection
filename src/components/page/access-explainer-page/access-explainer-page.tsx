@@ -39,10 +39,14 @@ interface Section {
 @Component({
   tag: 'cf-access-explainer-page',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css',
-    '../../text-styles/eyebrow-label/eyebrow-label.css', '../../text-styles/page-title/page-title.css',
-    '../../text-styles/caption-text/caption-text.css', '../../text-styles/section-heading/section-heading.css',
-    'access-explainer-page.css', 'access-explainer-page.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../text-styles/eyebrow-label/eyebrow-label.css',
+    '../../text-styles/page-title/page-title.css',
+    '../../text-styles/caption-text/caption-text.css',
+    '../../text-styles/section-heading/section-heading.css',
+    'access-explainer-page.css',
+    'access-explainer-page.host.css',
   ],
   shadow: true,
 })
@@ -80,13 +84,27 @@ export class CfAccessExplainerPage {
     const date = isoDate(this.reviewed);
     return (
       <header part="header" class="cf-access-explainer-page__header">
-        {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
-        <Title part="title" class="cf-page-title">{this.heading}</Title>
-        {this.summary ? <p part="summary" class="cf-access-explainer-page__summary">{this.summary}</p> : null}
+        {this.eyebrow ? (
+          <p part="eyebrow" class="cf-eyebrow-label">
+            {this.eyebrow}
+          </p>
+        ) : null}
+        <Title part="title" class="cf-page-title">
+          {this.heading}
+        </Title>
+        {this.summary ? (
+          <p part="summary" class="cf-access-explainer-page__summary">
+            {this.summary}
+          </p>
+        ) : null}
         {this.slots.has('actions') || this.reviewed ? (
           <div part="actions" class="cf-access-explainer-page__actions">
             <slot name="actions"></slot>
-            {this.reviewed ? <p part="reviewed" class="cf-caption-text">{textAround(this.host, 'rulesLastReviewed', { time: <time dateTime={date || undefined}>{this.reviewed}</time> })}</p> : null}
+            {this.reviewed ? (
+              <p part="reviewed" class="cf-caption-text">
+                {textAround(this.host, 'rulesLastReviewed', { time: <time dateTime={date || undefined}>{this.reviewed}</time> })}
+              </p>
+            ) : null}
           </div>
         ) : null}
       </header>
@@ -100,7 +118,9 @@ export class CfAccessExplainerPage {
       <div part="sections" class="cf-access-explainer-page__sections">
         {sections.map(({ id, heading }, i) => (
           <section part="section" class="cf-access-explainer-page__section" id={id} aria-labelledby={`${id}-title`}>
-            <SectionTitle part="section-title" class="cf-section-heading" id={`${id}-title`}>{heading}</SectionTitle>
+            <SectionTitle part="section-title" class="cf-section-heading" id={`${id}-title`}>
+              {heading}
+            </SectionTitle>
             <slot name={this.sectionItems.slotName(i)}></slot>
           </section>
         ))}
@@ -116,7 +136,11 @@ export class CfAccessExplainerPage {
     const hasContents = this.showContents && sections.length > 0;
     return (
       <div part="base" class="cf-access-explainer-page">
-        {this.slots.has('breadcrumb') ? <div part="breadcrumb"><slot name="breadcrumb"></slot></div> : null}
+        {this.slots.has('breadcrumb') ? (
+          <div part="breadcrumb">
+            <slot name="breadcrumb"></slot>
+          </div>
+        ) : null}
         {this.renderHeader()}
         <div part="body" class={{ 'cf-access-explainer-page__body': true, 'cf-access-explainer-page__body--single': !hasContents }}>
           {hasContents ? (

@@ -48,14 +48,34 @@ export class CfRingProgress {
     const c = d / 2;
     const slot = Math.min(8, Math.max(1, this.color));
     return (
-      <div class="cf-ring-progress__ring" part="ring" role="progressbar" aria-label={this.label || textOf(this.host, 'progress')}
-        aria-valuemin="0" aria-valuemax="100" aria-valuenow={pct} aria-valuetext={this.caption ? `${text}, ${this.caption}` : text}>
+      <div
+        class="cf-ring-progress__ring"
+        part="ring"
+        role="progressbar"
+        aria-label={this.label || textOf(this.host, 'progress')}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow={pct}
+        aria-valuetext={this.caption ? `${text}, ${this.caption}` : text}
+      >
         <svg class="cf-ring-progress__svg" width={d} height={d} viewBox={`0 0 ${d} ${d}`} aria-hidden="true">
           <circle class={`cf-ring-progress__track cf-ring-progress__track--s${slot}`} cx={c} cy={c} r={r} stroke-width={stroke}></circle>
-          {pct > 0 ? <circle class={`cf-ring-progress__arc cf-ring-progress__arc--s${slot}`} cx={c} cy={c} r={r} stroke-width={stroke}
-            pathLength="100" stroke-dasharray={`${pct} 100`} transform={`rotate(-90 ${c} ${c})`}></circle> : null}
+          {pct > 0 ? (
+            <circle
+              class={`cf-ring-progress__arc cf-ring-progress__arc--s${slot}`}
+              cx={c}
+              cy={c}
+              r={r}
+              stroke-width={stroke}
+              pathLength="100"
+              stroke-dasharray={`${pct} 100`}
+              transform={`rotate(-90 ${c} ${c})`}
+            ></circle>
+          ) : null}
         </svg>
-        <span class="cf-ring-progress__value" part="value">{text}</span>
+        <span class="cf-ring-progress__value" part="value">
+          {text}
+        </span>
       </div>
     );
   }
@@ -67,8 +87,16 @@ export class CfRingProgress {
     return (
       <div class={`cf-ring-progress cf-ring-progress--${size}`} part="container">
         {this.renderRing(d, stroke, pct, formatValue(pct, { format: 'percent' }))}
-        {this.label ? <p class="cf-ring-progress__label" part="label">{this.label}</p> : null}
-        {this.caption ? <p class="cf-ring-progress__caption" part="caption">{this.caption}</p> : null}
+        {this.label ? (
+          <p class="cf-ring-progress__label" part="label">
+            {this.label}
+          </p>
+        ) : null}
+        {this.caption ? (
+          <p class="cf-ring-progress__caption" part="caption">
+            {this.caption}
+          </p>
+        ) : null}
       </div>
     );
   }

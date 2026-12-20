@@ -40,8 +40,14 @@ export class CfImage {
     };
     return (
       <figure part="base" class={classes}>
-        <div part="frame" class="cf-image__frame"><slot></slot></div>
-        {this.caption ? <figcaption part="caption" class="cf-image__caption">{this.caption}</figcaption> : null}
+        <div part="frame" class="cf-image__frame">
+          <slot></slot>
+        </div>
+        {this.caption ? (
+          <figcaption part="caption" class="cf-image__caption">
+            {this.caption}
+          </figcaption>
+        ) : null}
       </figure>
     );
   }

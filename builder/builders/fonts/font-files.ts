@@ -65,6 +65,7 @@ export function writeFonts(families: readonly FontFamily[], stockFonts: string, 
   const withFaces = families.map((font) => facesOf(font, stockFonts));
   fs.mkdirSync(to, { recursive: true });
   fs.writeFileSync(path.join(to, FONTS_SHEET), fontsCssOf(withFaces));
-  for (const font of families) fs.cpSync(folderIn(stockFonts, font.folder), folderIn(to, font.folder), { recursive: true, filter: (from) => !from.endsWith(SPEC_FILE_END) });
+  for (const font of families)
+    fs.cpSync(folderIn(stockFonts, font.folder), folderIn(to, font.folder), { recursive: true, filter: (from) => !from.endsWith(SPEC_FILE_END) });
   return families;
 }

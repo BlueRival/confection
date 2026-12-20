@@ -37,15 +37,27 @@ export interface AxisNames {
  * Returns { turned, every, lines, xs, depth, reach }: for each name the lines it shows and the x it is centered on (the x its text ends at, when turned), null lines for
  * each that does not show; `depth`, the room from the axis line to the bottom of the names; and `reach`, how far the turned names go past the left bound, in px.
  */
-export function axisLabels(texts: readonly unknown[], band: number, { size = FONT, glyph = AXIS_GLYPH, maxLines = 2, first = band / 2, bounds = [-Infinity, Infinity], lineHeight = 15.6 }: AxisLabelOptions = {}): AxisNames {
+export function axisLabels(
+  texts: readonly unknown[],
+  band: number,
+  { size = FONT, glyph = AXIS_GLYPH, maxLines = 2, first = band / 2, bounds = [-Infinity, Infinity], lineHeight = 15.6 }: AxisLabelOptions = {},
+): AxisNames {
   const per = size * glyph;
   const wide = (lines: readonly string[]): number => Math.ceil(Math.max(...lines.map((line) => line.length)) * per);
   const wrapped = texts.map((text) => fitLines(text, Math.floor((band - LABEL_GAP) / per), maxLines));
   const whole = wrapped.filter((lines): lines is string[] => lines !== null);
   if (whole.length === wrapped.length) {
-    const centerOf = (i: number, lines: readonly string[]): number => Math.min(bounds[1] - wide(lines) / 2, Math.max(bounds[0] + wide(lines) / 2, first + i * band));
+    const centerOf = (i: number, lines: readonly string[]): number =>
+      Math.min(bounds[1] - wide(lines) / 2, Math.max(bounds[0] + wide(lines) / 2, first + i * band));
     const rows = Math.max(1, ...whole.map((lines) => lines.length));
-    return { turned: false, every: 1, lines: whole, xs: whole.map((lines, i) => centerOf(i, lines)), depth: BASELINE + (rows - 1) * lineHeight + Math.ceil(size * DESCENT), reach: 0 };
+    return {
+      turned: false,
+      every: 1,
+      lines: whole,
+      xs: whole.map((lines, i) => centerOf(i, lines)),
+      depth: BASELINE + (rows - 1) * lineHeight + Math.ceil(size * DESCENT),
+      reach: 0,
+    };
   }
   // The slanted names end a little right of their bar's center, so the middle of their last letter is under the bar.
   const every = Math.max(1, Math.ceil((size * (ASCENT + DESCENT) + LABEL_GAP) / (band * SLANT)));
@@ -61,7 +73,10 @@ export function axisLabels(texts: readonly unknown[], band: number, { size = FON
  * that turn reach left of the first bar, so the plot starts further right, by the reach, until the first name is inside the drawing. Returns { left, x, names }: where
  * the plot starts, the band scale, and what axisLabels gave. The other options are those of axisLabels.
  */
-export function categoryAxis(texts: readonly unknown[], { left, right, w, padding, ...options }: { left: number; right: number; w: number; padding?: number } & AxisLabelOptions): { left: number; x: BandScale; names: AxisNames } {
+export function categoryAxis(
+  texts: readonly unknown[],
+  { left, right, w, padding, ...options }: { left: number; right: number; w: number; padding?: number } & AxisLabelOptions,
+): { left: number; x: BandScale; names: AxisNames } {
   const scaleAt = (start: number): BandScale => bandScale(texts.length, [start, right], { padding });
   const namesAt = (scale: BandScale): AxisNames => axisLabels(texts, scale.band, { first: scale.center(0), bounds: [0, w], ...options });
   let start = left;
@@ -81,13 +96,36 @@ export function categoryAxis(texts: readonly unknown[], { left, right, w, paddin
  * (then there is no text). A level name is centered on x; a `turned` name ends at x and is turned 45 degrees about (x, y). `lineHeight` is the distance between
  * two lines, in px.
  */
-export function categoryText({ lines, x, y, active = false, lineHeight = 15.6, turned = false }: { lines: readonly string[] | null; x: number; y: number; active?: boolean; lineHeight?: number; turned?: boolean }): VNode | null {
+export function categoryText({
+  lines,
+  x,
+  y,
+  active = false,
+  lineHeight = 15.6,
+  turned = false,
+}: {
+  lines: readonly string[] | null;
+  x: number;
+  y: number;
+  active?: boolean;
+  lineHeight?: number;
+  turned?: boolean;
+}): VNode | null {
   if (!lines) return null;
   const cls = `cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`;
-  if (turned) return <text class={cls} x={x} y={y} text-anchor="end" transform={`rotate(-45 ${x} ${y})`} pointer-events="none">{lines[0]}</text>;
+  if (turned)
+    return (
+      <text class={cls} x={x} y={y} text-anchor="end" transform={`rotate(-45 ${x} ${y})`} pointer-events="none">
+        {lines[0]}
+      </text>
+    );
   return (
     <text class={cls} x={x} y={y} text-anchor="middle" pointer-events="none">
-      {lines.map((line, n) => <tspan x={x} dy={n ? lineHeight : 0}>{line}</tspan>)}
+      {lines.map((line, n) => (
+        <tspan x={x} dy={n ? lineHeight : 0}>
+          {line}
+        </tspan>
+      ))}
     </text>
   );
 }
@@ -104,7 +142,23 @@ export interface DateLabel {
  * labels that show before it. `ts` are the times in order, `x` gives the pixel of a time and `text` the label of a time, `start` is where the axis starts, and `y` the
  * baseline of the labels. The first label starts at the start of the axis when centering it would reach under the tick labels of the value axis.
  */
-export function dateAxisLabels({ ts, room, x, text, start, y, size = FONT }: { ts: readonly number[]; room: number; x: (t: number) => number; text: (t: number) => string; start: number; y: number; size?: number }): DateLabel[] {
+export function dateAxisLabels({
+  ts,
+  room,
+  x,
+  text,
+  start,
+  y,
+  size = FONT,
+}: {
+  ts: readonly number[];
+  room: number;
+  x: (t: number) => number;
+  text: (t: number) => string;
+  start: number;
+  y: number;
+  size?: number;
+}): DateLabel[] {
   const last = nth(ts, -1);
   const every = Math.ceil(((last - nth(ts, 0)) / DAY + 1) / Math.max(2, Math.floor(room / 80)));
   const wanted = ts.filter((_, i) => i % every === 0);
@@ -115,7 +169,9 @@ export function dateAxisLabels({ ts, room, x, text, start, y, size = FONT }: { t
     return { text: label, x: edge ? start : x(t), anchor: edge ? 'start' : 'middle' };
   });
   const priority = [0, placed.length - 1, ...placed.slice(1, -1).map((_, i) => i + 1)].filter((n, k, all) => all.indexOf(n) === k);
-  const kept = keepClear(priority.map((n) => labelBox({ x: placed[n]?.x ?? Number.NaN, y, text: placed[n]?.text, size, glyph: AXIS_GLYPH, anchor: placed[n]?.anchor })));
+  const kept = keepClear(
+    priority.map((n) => labelBox({ x: placed[n]?.x ?? Number.NaN, y, text: placed[n]?.text, size, glyph: AXIS_GLYPH, anchor: placed[n]?.anchor })),
+  );
   const show = new Set(priority.filter((_, k) => kept[k]));
   return placed.filter((_, n) => show.has(n));
 }
@@ -124,11 +180,27 @@ export function dateAxisLabels({ ts, room, x, text, start, y, size = FONT }: { t
  * The end label of a line: the text right of the line's end at (x, y), at `labelY` when it was moved apart from other end labels, with a short leader from
  * the end to the label when it moved, so the label is joined to its line.
  */
-export function endLabel({ x, y, labelY, text, offset = 12, className = 'cf-chart-axis__value' }: { x: number; y: number; labelY: number; text: string; offset?: number; className?: string }): VNode[] {
+export function endLabel({
+  x,
+  y,
+  labelY,
+  text,
+  offset = 12,
+  className = 'cf-chart-axis__value',
+}: {
+  x: number;
+  y: number;
+  labelY: number;
+  text: string;
+  offset?: number;
+  className?: string;
+}): VNode[] {
   const moved = Math.abs(labelY - y) > 1;
   return [
     moved ? <path class="cf-chart-axis__leader" d={`M${x + 6},${y}L${x + offset - 3},${labelY}`}></path> : null,
-    <text class={className} x={x + offset} y={labelY} dy="0.32em" pointer-events="none">{text}</text>,
+    <text class={className} x={x + offset} y={labelY} dy="0.32em" pointer-events="none">
+      {text}
+    </text>,
   ].filter((node): node is VNode => node !== null);
 }
 
@@ -142,13 +214,21 @@ export function gridIndex(event: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKe
   const c = at % cols;
   const to = (rr: number, cc: number): number => Math.max(0, Math.min(rows - 1, rr)) * cols + Math.max(0, Math.min(cols - 1, cc));
   switch (event.key) {
-    case 'ArrowRight': return active < 0 ? 0 : to(r, c + 1);
-    case 'ArrowLeft': return active < 0 ? 0 : to(r, c - 1);
-    case 'ArrowDown': return active < 0 ? 0 : to(r + 1, c);
-    case 'ArrowUp': return active < 0 ? 0 : to(r - 1, c);
-    case 'Home': return event.ctrlKey || event.metaKey ? 0 : to(r, 0);
-    case 'End': return event.ctrlKey || event.metaKey ? n - 1 : to(r, cols - 1);
-    case 'Escape': return -1;
-    default: return undefined;
+    case 'ArrowRight':
+      return active < 0 ? 0 : to(r, c + 1);
+    case 'ArrowLeft':
+      return active < 0 ? 0 : to(r, c - 1);
+    case 'ArrowDown':
+      return active < 0 ? 0 : to(r + 1, c);
+    case 'ArrowUp':
+      return active < 0 ? 0 : to(r - 1, c);
+    case 'Home':
+      return event.ctrlKey || event.metaKey ? 0 : to(r, 0);
+    case 'End':
+      return event.ctrlKey || event.metaKey ? n - 1 : to(r, cols - 1);
+    case 'Escape':
+      return -1;
+    default:
+      return undefined;
   }
 }

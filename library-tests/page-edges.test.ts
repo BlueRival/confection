@@ -21,21 +21,30 @@ describe.each(ENGINE_NAMES)('a page in %s', (engine) => {
   afterAll(() => browser.close());
 
   // The left edge of what is inside each part: its box and its side padding.
-  const readEdges = (): Promise<number[]> => page.evaluate((start) => {
-    const inside = (element: string, part: string): Element | null | undefined => document.querySelector(`${start}-${element}`)?.shadowRoot?.querySelector(`.${start}-${element}__${part}`);
-    const boxes = [inside('app-header', 'inner'), inside('app-shell', 'body'), inside('app-footer', 'inner'), document.querySelector(`.${start}-container`)];
-    return boxes.map((box) => (box ? box.getBoundingClientRect().left + Number.parseFloat(getComputedStyle(box).paddingLeft) : -1));
-  }, prefix);
+  const readEdges = (): Promise<number[]> =>
+    page.evaluate((start) => {
+      const inside = (element: string, part: string): Element | null | undefined =>
+        document.querySelector(`${start}-${element}`)?.shadowRoot?.querySelector(`.${start}-${element}__${part}`);
+      const boxes = [
+        inside('app-header', 'inner'),
+        inside('app-shell', 'body'),
+        inside('app-footer', 'inner'),
+        document.querySelector(`.${start}-container`),
+      ];
+      return boxes.map((box) => (box ? box.getBoundingClientRect().left + Number.parseFloat(getComputedStyle(box).paddingLeft) : -1));
+    }, prefix);
 
   it('starts the menu beside the content, and has the same space above and below the name in a header without navigation', async () => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    const read = (): Promise<number[]> => page.evaluate((start) => {
-      const box = (element: string, part: string): DOMRect => document.querySelector(`${start}-${element}`)?.shadowRoot?.querySelector(`[part="${part}"]`)?.getBoundingClientRect() ?? new DOMRect();
-      const nav = document.querySelector(`${start}-app-shell`)?.shadowRoot?.querySelector('[part="nav"]');
-      const room = nav ? Number.parseFloat(getComputedStyle(nav).paddingTop) : Number.NaN;
-      const [bar, name] = [box('app-header', 'bar'), box('app-header', 'identity')];
-      return [box('app-shell', 'nav').top + room - box('app-shell', 'main').top, name.top - bar.top - (bar.bottom - name.bottom)].map(Math.round);
-    }, prefix);
+    const read = (): Promise<number[]> =>
+      page.evaluate((start) => {
+        const box = (element: string, part: string): DOMRect =>
+          document.querySelector(`${start}-${element}`)?.shadowRoot?.querySelector(`[part="${part}"]`)?.getBoundingClientRect() ?? new DOMRect();
+        const nav = document.querySelector(`${start}-app-shell`)?.shadowRoot?.querySelector('[part="nav"]');
+        const room = nav ? Number.parseFloat(getComputedStyle(nav).paddingTop) : Number.NaN;
+        const [bar, name] = [box('app-header', 'bar'), box('app-header', 'identity')];
+        return [box('app-shell', 'nav').top + room - box('app-shell', 'main').top, name.top - bar.top - (bar.bottom - name.bottom)].map(Math.round);
+      }, prefix);
     // A size is reported to the component after a frame, so the test waits for the result.
     await expect.poll(read).toEqual([0, 0]);
   });

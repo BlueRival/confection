@@ -19,8 +19,11 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-chart-card',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css',
-    '../../cards/card/card.css', 'chart-card.css', 'chart-card.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../cards/card/card.css',
+    'chart-card.css',
+    'chart-card.host.css',
   ],
   shadow: true,
 })
@@ -42,7 +45,12 @@ export class CfChartCard {
 
   private renderFreshness() {
     if (!this.asOf) return null;
-    return <p class="cf-card__footer cf-chart-card__freshness" part="freshness">{textOf(this.host, 'dataAsOf', { time: this.asOf })}{this.source ? [' ', textOf(this.host, 'sourceIs', { source: this.source })] : null}</p>;
+    return (
+      <p class="cf-card__footer cf-chart-card__freshness" part="freshness">
+        {textOf(this.host, 'dataAsOf', { time: this.asOf })}
+        {this.source ? [' ', textOf(this.host, 'sourceIs', { source: this.source })] : null}
+      </p>
+    );
   }
 
   render() {
@@ -53,13 +61,25 @@ export class CfChartCard {
           <header class="cf-card__header cf-chart-card__header" part="header">
             <div class="cf-chart-card__heading">
               {this.eyebrow ? <p class="cf-card__eyebrow">{this.eyebrow}</p> : null}
-              <div class="cf-card__title" id="title" part="title" role="heading" aria-level={level}>{this.heading}</div>
+              <div class="cf-card__title" id="title" part="title" role="heading" aria-level={level}>
+                {this.heading}
+              </div>
             </div>
-            <div class="cf-chart-card__actions"><slot name="actions"></slot></div>
+            <div class="cf-chart-card__actions">
+              <slot name="actions"></slot>
+            </div>
           </header>
-          {this.takeaway ? <p class="cf-chart-card__takeaway" part="takeaway">{this.takeaway}</p> : null}
-          <div class="cf-chart-card__legend"><slot name="legend"></slot></div>
-          <div class="cf-card__body cf-chart-card__chart" part="chart"><slot></slot></div>
+          {this.takeaway ? (
+            <p class="cf-chart-card__takeaway" part="takeaway">
+              {this.takeaway}
+            </p>
+          ) : null}
+          <div class="cf-chart-card__legend">
+            <slot name="legend"></slot>
+          </div>
+          <div class="cf-card__body cf-chart-card__chart" part="chart">
+            <slot></slot>
+          </div>
           {this.renderFreshness()}
         </div>
       </article>

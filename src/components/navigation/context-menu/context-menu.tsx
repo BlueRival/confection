@@ -39,7 +39,13 @@ type DomElement = NonNullable<ReturnType<Document['elementFromPoint']>>;
  */
 @Component({
   tag: 'cf-context-menu',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../dropdown-menu/dropdown-menu.css', 'context-menu.css', 'context-menu.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../dropdown-menu/dropdown-menu.css',
+    'context-menu.css',
+    'context-menu.host.css',
+  ],
   shadow: true,
 })
 export class CfContextMenu {
@@ -61,7 +67,8 @@ export class CfContextMenu {
   private origin: DomElement | null = null;
   private context = '';
   private readonly list = new MenuList(this, {
-    close: (restoreFocus) => this.close(restoreFocus), chosen: (choice) => this.cfSelect.emit({ ...choice, context: this.context }),
+    close: (restoreFocus) => this.close(restoreFocus),
+    chosen: (choice) => this.cfSelect.emit({ ...choice, context: this.context }),
   });
   private pending: { clientX: number; clientY: number } | null = null;
 
@@ -153,11 +160,20 @@ export class CfContextMenu {
 
   render() {
     return (
-      <div class={{ 'cf-context-menu': true, 'cf-dropdown-menu--open': this.open }}
-        onContextMenu={this.handleContextMenu} onKeyDown={this.handleKeydown}>
+      <div
+        class={{ 'cf-context-menu': true, 'cf-dropdown-menu--open': this.open }}
+        onContextMenu={this.handleContextMenu}
+        onKeyDown={this.handleKeydown}
+      >
         <slot></slot>
-        <div part="menu" id={`${this.uid}-menu`} class="cf-dropdown-menu__menu cf-context-menu__menu" role="menu"
-          aria-label={this.label ?? textOf(this.host, 'actions')} onKeyDown={this.list.handleKeydown}>
+        <div
+          part="menu"
+          id={`${this.uid}-menu`}
+          class="cf-dropdown-menu__menu cf-context-menu__menu"
+          role="menu"
+          aria-label={this.label ?? textOf(this.host, 'actions')}
+          onKeyDown={this.list.handleKeydown}
+        >
           {this.list.render()}
         </div>
       </div>

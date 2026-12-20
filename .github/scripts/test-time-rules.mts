@@ -24,8 +24,7 @@ export interface TestTime {
   readonly longest: { readonly name: string; readonly seconds: number };
 }
 
-const seconds = (from: string, to: string): number =>
-  (Date.parse(to) - Date.parse(from)) / 1000;
+const seconds = (from: string, to: string): number => (Date.parse(to) - Date.parse(from)) / 1000;
 
 /** How long the run took, from its completed jobs. */
 export function testTime(jobs: readonly TimedJob[]): TestTime {
@@ -36,9 +35,9 @@ export function testTime(jobs: readonly TimedJob[]): TestTime {
       longest: { name: 'none', seconds: 0 },
     };
   }
-  const first = Math.min(...jobs.map(job => Date.parse(job.createdAt)));
-  const last = Math.max(...jobs.map(job => Date.parse(job.completedAt)));
-  const ran = jobs.map(job => ({
+  const first = Math.min(...jobs.map((job) => Date.parse(job.createdAt)));
+  const last = Math.max(...jobs.map((job) => Date.parse(job.completedAt)));
+  const ran = jobs.map((job) => ({
     name: job.name,
     seconds: seconds(job.startedAt, job.completedAt),
   }));

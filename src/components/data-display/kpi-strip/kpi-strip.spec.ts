@@ -19,10 +19,13 @@ describe('kpi-strip', () => {
     slot.dispatchEvent(new Event('slotchange'));
     expect(named.querySelector('cf-stat-block')?.getAttribute('role')).toBe('listitem');
     const bare = await mountElement('cf-kpi-strip', { items: [{ label: 'Open', value: '17', status: 'x' }] });
-    expect([inside(bare, 'section').getAttribute('aria-label'), allInside(bare, '.cf-kpi-strip__period').length, allInside(bare, 'li')]).toEqual(['Key figures', 0, expect.any(Array)]);
+    expect([inside(bare, 'section').getAttribute('aria-label'), allInside(bare, '.cf-kpi-strip__period').length, allInside(bare, 'li')]).toEqual([
+      'Key figures',
+      0,
+      expect.any(Array),
+    ]);
     expect(textsOf(bare, 'li')[0]).toContain('17');
   });
-
 });
 
 checkContract(import.meta.dirname, samples);

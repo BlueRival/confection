@@ -11,7 +11,13 @@ export function hexToRgb(hex: string): readonly [number, number, number] {
 }
 
 export function rgbToHex([r, g, b]: readonly [number, number, number]): string {
-  return '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+  return (
+    '#' +
+    [r, g, b]
+      .map((v) => v.toString(16).padStart(2, '0'))
+      .join('')
+      .toUpperCase()
+  );
 }
 
 function channel(v8: number): number {
@@ -59,4 +65,3 @@ export function dtcgColor(hex: string, alpha?: number): z.infer<typeof colorValu
 export function colorToken(hex: string, description: string, extensions?: Token['$extensions']): Token {
   return { $type: 'color', $value: dtcgColor(hex), $description: description, ...(extensions ? { $extensions: extensions } : {}) };
 }
-

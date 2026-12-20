@@ -46,8 +46,11 @@ const DEFAULTS = { help: [] as SignInHelpLink[] };
 @Component({
   tag: 'cf-sign-in-page',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/skip-link/skip-link.css',
-    'sign-in-page.css', 'sign-in-page.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/skip-link/skip-link.css',
+    'sign-in-page.css',
+    'sign-in-page.host.css',
   ],
   shadow: true,
 })
@@ -102,10 +105,22 @@ export class CfSignInPage {
     const Title = headingTag(this.headingLevel, 1);
     return (
       <div part="heading-group" class="cf-sign-in-page__heading-group">
-        <span part="art" class="cf-sign-in-page__art" aria-hidden="true"><Icon name="lock" class="cf-sign-in-page__icon" /></span>
-        <Title part="title" class="cf-sign-in-page__title">{this.heading}</Title>
-        {this.slots.has() ? <p part="intro" class="cf-sign-in-page__intro"><slot></slot></p> : null}
-        {this.slots.has('note') ? <p part="note" class="cf-sign-in-page__note"><slot name="note"></slot></p> : null}
+        <span part="art" class="cf-sign-in-page__art" aria-hidden="true">
+          <Icon name="lock" class="cf-sign-in-page__icon" />
+        </span>
+        <Title part="title" class="cf-sign-in-page__title">
+          {this.heading}
+        </Title>
+        {this.slots.has() ? (
+          <p part="intro" class="cf-sign-in-page__intro">
+            <slot></slot>
+          </p>
+        ) : null}
+        {this.slots.has('note') ? (
+          <p part="note" class="cf-sign-in-page__note">
+            <slot name="note"></slot>
+          </p>
+        ) : null}
       </div>
     );
   }
@@ -113,7 +128,11 @@ export class CfSignInPage {
   private helpLinks(): VNode {
     return (
       <ul part="help" class="cf-sign-in-page__help">
-        {this.help.map(({ label, href }) => <li><cf-link href={href}>{label}</cf-link></li>)}
+        {this.help.map(({ label, href }) => (
+          <li>
+            <cf-link href={href}>{label}</cf-link>
+          </li>
+        ))}
       </ul>
     );
   }
@@ -121,15 +140,29 @@ export class CfSignInPage {
   render() {
     return (
       <div part="base" class="cf-sign-in-page">
-        {this.slots.has('header') ? <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>{this.skipLabel ?? textOf(this.host, 'skipToContent')}</a> : null}
+        {this.slots.has('header') ? (
+          <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>
+            {this.skipLabel ?? textOf(this.host, 'skipToContent')}
+          </a>
+        ) : null}
         <slot name="banner"></slot>
         <slot name="header"></slot>
         <main part="main" class="cf-sign-in-page__main" id="main-content" tabindex={-1}>
           <div part="card" class="cf-sign-in-page__card">
             <slot name="notice"></slot>
             {this.headingGroup()}
-            <cf-button part="button" fullWidth loading={this.redirecting} iconEnd={this.redirecting ? undefined : 'arrow-right'} onClick={this.signIn}>{this.buttonLabel ?? textOf(this.host, 'signIn')}</cf-button>
-            <p part="status" class="cf-visually-hidden-text" role="status">{this.redirecting ? this.redirectingText ?? textOf(this.host, 'goingToSignIn') : ''}</p>
+            <cf-button
+              part="button"
+              fullWidth
+              loading={this.redirecting}
+              iconEnd={this.redirecting ? undefined : 'arrow-right'}
+              onClick={this.signIn}
+            >
+              {this.buttonLabel ?? textOf(this.host, 'signIn')}
+            </cf-button>
+            <p part="status" class="cf-visually-hidden-text" role="status">
+              {this.redirecting ? (this.redirectingText ?? textOf(this.host, 'goingToSignIn')) : ''}
+            </p>
             {this.help.length ? this.helpLinks() : null}
           </div>
         </main>

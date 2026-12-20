@@ -35,7 +35,7 @@ export abstract class CfFieldPair extends CfField {
   }
 
   override get shownError(): string {
-    return this.error || (this._left ? this.pairProblem?.text ?? '' : '');
+    return this.error || (this._left ? (this.pairProblem?.text ?? '') : '');
   }
 
   override componentDidRender(): void {
@@ -53,7 +53,7 @@ export abstract class CfFieldPair extends CfField {
     const { pickers, pairProblem } = this;
     const wrong = this._own.findIndex(Boolean);
     const text = this.error || pairProblem?.text || this._own[wrong] || '';
-    const anchor = pickers[this.error ? 0 : pairProblem?.at ?? Math.max(wrong, 0)];
+    const anchor = pickers[this.error ? 0 : (pairProblem?.at ?? Math.max(wrong, 0))];
     if (!text || !anchor) this.internals.setValidity({});
     else if (!this.error && pairProblem?.missing) this.internals.setValidity({ valueMissing: true }, text, anchor);
     else this.internals.setValidity({ customError: true }, text, anchor);
@@ -95,8 +95,12 @@ export abstract class CfFieldPair extends CfField {
 
   protected renderPair(first: VNode, second: VNode): VNode {
     return (
-      <fieldset part="group" class={{ 'cf-form-field': true, 'cf-field-pair': true, 'cf-form-field--error': Boolean(this.shownError) }}
-        disabled={this.disabled} aria-describedby={this.describedBy}>
+      <fieldset
+        part="group"
+        class={{ 'cf-form-field': true, 'cf-field-pair': true, 'cf-form-field--error': Boolean(this.shownError) }}
+        disabled={this.disabled}
+        aria-describedby={this.describedBy}
+      >
         {this.renderLabel('legend')}
         <div class="cf-field-pair__body">
           {this.renderHint()}

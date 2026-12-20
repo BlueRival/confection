@@ -28,8 +28,11 @@ const isControl = (element: Element): element is NativeControl => element.matche
 @Component({
   tag: 'cf-form-field',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'form-field.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    'form-field.host.css',
   ],
   shadow: true,
 })
@@ -58,8 +61,7 @@ export class CfFormField {
   get controls(): NativeControl[] {
     const slot = this.host.shadowRoot?.querySelector('slot');
     if (!slot) return [];
-    return slot.assignedElements({ flatten: true })
-      .flatMap((el) => (isControl(el) ? [el] : [...el.querySelectorAll<NativeControl>(CONTROLS)]));
+    return slot.assignedElements({ flatten: true }).flatMap((el) => (isControl(el) ? [el] : [...el.querySelectorAll<NativeControl>(CONTROLS)]));
   }
 
   componentDidRender(): void {
@@ -70,7 +72,10 @@ export class CfFormField {
   private put(control: NativeControl, name: string, value: string | null): void {
     const mine = this.owned.get(control) ?? new Set<string>();
     if (value === null || value === '') {
-      if (mine.has(name)) { control.removeAttribute(name); mine.delete(name); }
+      if (mine.has(name)) {
+        control.removeAttribute(name);
+        mine.delete(name);
+      }
       return;
     }
     if (control.hasAttribute(name) && !mine.has(name)) return;
@@ -80,7 +85,10 @@ export class CfFormField {
   }
 
   private wire(): void {
-    if (this.group) { this.unwire(); return; }
+    if (this.group) {
+      this.unwire();
+      return;
+    }
     const description = [this.hint, this.error ? `Error: ${this.error}` : ''].filter(Boolean).join(' ');
     for (const control of this.controls) {
       const named = (control.labels?.length ?? 0) > 0 || control.hasAttribute('aria-labelledby');
@@ -111,7 +119,8 @@ export class CfFormField {
     return this.error ? (
       <p part="error" role="paragraph" class="cf-inline-validation-message" id="error">
         <Icon name="error" class="cf-inline-validation-message__icon" />
-        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>{this.error}
+        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>
+        {this.error}
       </p>
     ) : null;
   }
@@ -119,17 +128,37 @@ export class CfFormField {
   render() {
     const describedBy = [this.hint ? 'hint' : '', this.error ? 'error' : ''].filter(Boolean).join(' ');
     return (
-      <div part="base" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.error) }}
-        role={this.group ? 'group' : undefined} aria-labelledby={this.group ? 'label' : undefined}
-        aria-describedby={this.group && describedBy ? describedBy : undefined}>
+      <div
+        part="base"
+        class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.error) }}
+        role={this.group ? 'group' : undefined}
+        aria-labelledby={this.group ? 'label' : undefined}
+        aria-describedby={this.group && describedBy ? describedBy : undefined}
+      >
         <div part="label" class="cf-form-field__label" id="label" onClick={this.focusControl}>
-          {this.label}{this.optional ? [' ', <span part="optional" class="cf-form-field__optional">{textOf(this.host, 'optionalMark')}</span>] : null}
+          {this.label}
+          {this.optional
+            ? [
+                ' ',
+                <span part="optional" class="cf-form-field__optional">
+                  {textOf(this.host, 'optionalMark')}
+                </span>,
+              ]
+            : null}
         </div>
-        {this.hint ? <p part="hint" class="cf-form-field__hint" id="hint">{this.hint}</p> : null}
+        {this.hint ? (
+          <p part="hint" class="cf-form-field__hint" id="hint">
+            {this.hint}
+          </p>
+        ) : null}
         {this.renderError()}
-        {this.group
-          ? <div part="control" class="cf-form-field__control"><slot onSlotchange={this.handleSlotChange}></slot></div>
-          : <slot onSlotchange={this.handleSlotChange}></slot>}
+        {this.group ? (
+          <div part="control" class="cf-form-field__control">
+            <slot onSlotchange={this.handleSlotChange}></slot>
+          </div>
+        ) : (
+          <slot onSlotchange={this.handleSlotChange}></slot>
+        )}
       </div>
     );
   }

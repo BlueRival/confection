@@ -70,10 +70,16 @@ export class CfSettingsScreen {
     return (
       <div part="base" class="cf-settings-screen">
         <div part="nav" class="cf-settings-screen__nav" onClick={this.handleNav}>
-          <cf-side-navigation label={this.navLabel ?? textOf(this.host, 'settingsGroups')} toggle-label={this.navLabel ?? textOf(this.host, 'settingsGroups')} items={sections.map((section) => linkOf(section, this.group))}></cf-side-navigation>
+          <cf-side-navigation
+            label={this.navLabel ?? textOf(this.host, 'settingsGroups')}
+            toggle-label={this.navLabel ?? textOf(this.host, 'settingsGroups')}
+            items={sections.map((section) => linkOf(section, this.group))}
+          ></cf-side-navigation>
         </div>
         <div part="sections" class="cf-settings-screen__sections">
-          {sections.map((_, index) => <slot name={this.items.slotName(index)}></slot>)}
+          {sections.map((_, index) => (
+            <slot name={this.items.slotName(index)}></slot>
+          ))}
         </div>
       </div>
     );

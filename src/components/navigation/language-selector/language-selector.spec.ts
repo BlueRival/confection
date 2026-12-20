@@ -13,7 +13,10 @@ describe('language-selector', () => {
   });
 });
 
-const LANGUAGES = [{ code: 'en', label: 'English' }, { code: 'fr', label: 'Francais' }];
+const LANGUAGES = [
+  { code: 'en', label: 'English' },
+  { code: 'fr', label: 'Francais' },
+];
 const root = document.documentElement;
 const before = root.lang;
 

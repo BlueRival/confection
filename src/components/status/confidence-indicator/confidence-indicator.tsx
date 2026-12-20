@@ -17,7 +17,12 @@ const LEVELS: ReadonlySet<string> = new Set(['high', 'medium', 'low']);
  */
 @Component({
   tag: 'cf-confidence-indicator',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'confidence-indicator.css', 'confidence-indicator.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'confidence-indicator.css',
+    'confidence-indicator.host.css',
+  ],
   shadow: true,
 })
 export class CfConfidenceIndicator {
@@ -37,8 +42,14 @@ export class CfConfidenceIndicator {
           <span part="segment" class="cf-confidence-indicator__segment"></span>
           <span part="segment" class="cf-confidence-indicator__segment"></span>
         </span>
-        <span part="label" class="cf-confidence-indicator__label">{textOf(this.host, 'levelConfidence', { level: textOf(this.host, level) })}</span>
-        {this.detail ? <span part="detail" class="cf-confidence-indicator__detail">{this.detail}</span> : null}
+        <span part="label" class="cf-confidence-indicator__label">
+          {textOf(this.host, 'levelConfidence', { level: textOf(this.host, level) })}
+        </span>
+        {this.detail ? (
+          <span part="detail" class="cf-confidence-indicator__detail">
+            {this.detail}
+          </span>
+        ) : null}
       </span>
     );
   }

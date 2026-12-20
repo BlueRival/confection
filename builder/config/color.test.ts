@@ -27,15 +27,27 @@ describe('the lists of roles', () => {
 
 describe('a valid color', () => {
   it('in the explicit form gets the ramp and the chart defaults', () => {
-    expect(color.safeParse(explicit()).data).toEqual({ brand: BRAND, families: families(), ramp: { chroma: 'bell', hueDrift: 'none' }, chart: 'default' });
+    expect(color.safeParse(explicit()).data).toEqual({
+      brand: BRAND,
+      families: families(),
+      ramp: { chroma: 'bell', hueDrift: 'none' },
+      chart: 'default',
+    });
   });
 
   it('in the derived form keeps the seeds as given', () => {
-    expect(color.safeParse(derived({ fit: 'snap', harmony: 'triadic' })).data).toEqual({ ...derived({ fit: 'snap', harmony: 'triadic' }), ramp: { chroma: 'bell', hueDrift: 'none' }, chart: 'default' });
+    expect(color.safeParse(derived({ fit: 'snap', harmony: 'triadic' })).data).toEqual({
+      ...derived({ fit: 'snap', harmony: 'triadic' }),
+      ramp: { chroma: 'bell', hueDrift: 'none' },
+      chart: 'default',
+    });
   });
 
   it('takes the ink as a hex color or as a map with a hex', () => {
-    expect([color.safeParse(explicit({ ink: '#101010' })).data?.ink, color.safeParse(explicit({ ink: { hex: '#101010', description: 'ink' } })).data?.ink]).toEqual(['#101010', { hex: '#101010', description: 'ink' }]);
+    expect([
+      color.safeParse(explicit({ ink: '#101010' })).data?.ink,
+      color.safeParse(explicit({ ink: { hex: '#101010', description: 'ink' } })).data?.ink,
+    ]).toEqual(['#101010', { hex: '#101010', description: 'ink' }]);
   });
 
   it('takes a neutral that names the last family and a hue from another family', () => {
@@ -82,7 +94,9 @@ describe('the shape of the keys', () => {
   });
 
   it('refuses an ink that is neither a hex color nor a map', () => {
-    expect(problems(explicit({ ink: 3 }))).toEqual([{ path: 'ink', message: 'expected a hex color, or a map with hex and description, got a number' }]);
+    expect(problems(explicit({ ink: 3 }))).toEqual([
+      { path: 'ink', message: 'expected a hex color, or a map with hex and description, got a number' },
+    ]);
   });
 });
 
@@ -92,7 +106,9 @@ describe('the keys that belong to one form', () => {
   });
 
   it.each(['fit', 'harmony'])('refuses %s without seeds', (key) => {
-    expect(problems(explicit({ [key]: key === 'fit' ? 'keep' : 'triadic' }))).toEqual([{ path: key, message: `color.${key} belongs to the derived form and needs color.seeds` }]);
+    expect(problems(explicit({ [key]: key === 'fit' ? 'keep' : 'triadic' }))).toEqual([
+      { path: key, message: `color.${key} belongs to the derived form and needs color.seeds` },
+    ]);
   });
 
   it('refuses seeds from keys that has no keys', () => {
@@ -114,7 +130,9 @@ describe('roles that point at a key color', () => {
     ['a space before the number', 'seed: 2', 'seed:1 to seed:2'],
     ['a number in another notation', 'seed:1e0', 'seed:1 to seed:2'],
   ])('refuses %s', (_what, given, range) => {
-    expect(problems(derived({ roles: { warning: given } }))).toEqual([{ path: 'roles.warning', message: `"${given}" is not a key color. Use ${range}, or a key color name` }]);
+    expect(problems(derived({ roles: { warning: given } }))).toEqual([
+      { path: 'roles.warning', message: `"${given}" is not a key color. Use ${range}, or a key color name` },
+    ]);
   });
 
   it('does not name the last key color when the keys come from a logo', () => {
@@ -132,7 +150,12 @@ describe('roles that point at a key color', () => {
 
 describe('names that must be families', () => {
   it('tells the family that the neutral is not, and the nearest one', () => {
-    expect(problems(explicit({ neutral: { name: 'slte' } }))).toEqual([{ path: 'neutral.name', message: '"slte" is not in color.families (blue, red, purple, green, yellow, pink, cyan, slate). Did you mean "slate"?' }]);
+    expect(problems(explicit({ neutral: { name: 'slte' } }))).toEqual([
+      {
+        path: 'neutral.name',
+        message: '"slte" is not in color.families (blue, red, purple, green, yellow, pink, cyan, slate). Did you mean "slate"?',
+      },
+    ]);
   });
 
   it('gives no nearest family when none is close', () => {
@@ -143,12 +166,17 @@ describe('names that must be families', () => {
 
   it('checks the role that names a family', () => {
     expect(problems(explicit({ roles: { gradientEnd: 'cyna' } }))).toEqual([
-      { path: 'roles.gradientEnd', message: '"cyna" is not in color.families (blue, red, purple, green, yellow, pink, cyan, slate). Did you mean "cyan"?' },
+      {
+        path: 'roles.gradientEnd',
+        message: '"cyna" is not in color.families (blue, red, purple, green, yellow, pink, cyan, slate). Did you mean "cyan"?',
+      },
     ]);
   });
 
   it('refuses a neutral that is a family but not the last one', () => {
-    expect(problems(explicit({ neutral: { name: 'red' } }))).toEqual([{ path: 'neutral.name', message: 'the neutral family must be the last family, "slate"' }]);
+    expect(problems(explicit({ neutral: { name: 'red' } }))).toEqual([
+      { path: 'neutral.name', message: 'the neutral family must be the last family, "slate"' },
+    ]);
   });
 
   it('does not check the names when the color has no families', () => {
@@ -158,7 +186,9 @@ describe('names that must be families', () => {
 
 describe('names that must be free', () => {
   it.each(['spectrum', 'official'])('refuses the brand color name %s', (name) => {
-    expect(problems(explicit({ brand: [{ name, hex: '#2557d6' }] }))).toEqual([{ path: 'brand.0.name', message: `"${name}" is reserved and cannot be a brand color name` }]);
+    expect(problems(explicit({ brand: [{ name, hex: '#2557d6' }] }))).toEqual([
+      { path: 'brand.0.name', message: `"${name}" is reserved and cannot be a brand color name` },
+    ]);
   });
 
   it('refuses a family named like a group of the token files', () => {
@@ -168,8 +198,26 @@ describe('names that must be free', () => {
   });
 
   it.each([
-    ['brand', 'brand color', explicit({ brand: [{ name: 'blue', hex: '#2557d6' }, { name: 'blue', hex: '#112233' }] })],
-    ['official', 'official color', explicit({ official: [{ name: 'gold', hex: '#d6a325' }, { name: 'gold', hex: '#d6a326' }] })],
+    [
+      'brand',
+      'brand color',
+      explicit({
+        brand: [
+          { name: 'blue', hex: '#2557d6' },
+          { name: 'blue', hex: '#112233' },
+        ],
+      }),
+    ],
+    [
+      'official',
+      'official color',
+      explicit({
+        official: [
+          { name: 'gold', hex: '#d6a325' },
+          { name: 'gold', hex: '#d6a326' },
+        ],
+      }),
+    ],
     ['families', 'family', explicit({ families: families([...NAMES.slice(0, 7), 'blue']) })],
   ])('refuses a name used twice in %s', (key, label, value) => {
     const index = key === 'families' ? 7 : 1;
@@ -178,7 +226,16 @@ describe('names that must be free', () => {
   });
 
   it('refuses the same name twice in the lists of one color, each at its own path', () => {
-    expect(problems(explicit({ brand: [{ name: 'spectrum', hex: '#2557d6' }, { name: 'spectrum', hex: '#112233' }] }))).toEqual([
+    expect(
+      problems(
+        explicit({
+          brand: [
+            { name: 'spectrum', hex: '#2557d6' },
+            { name: 'spectrum', hex: '#112233' },
+          ],
+        }),
+      ),
+    ).toEqual([
       { path: 'brand.0.name', message: '"spectrum" is reserved and cannot be a brand color name' },
       { path: 'brand.1.name', message: '"spectrum" is reserved and cannot be a brand color name' },
       { path: 'brand.1.name', message: 'the brand color name "spectrum" is used twice' },
@@ -188,8 +245,16 @@ describe('names that must be free', () => {
 
 describe('the rules between keys', () => {
   it('wait until every key is valid, so a wrong value is told alone', () => {
-    expect(problems(explicit({ brand: [{ name: 'blue', hex: 'red' }, { name: 'blue', hex: '#112233' }], neutral: { name: 'red' } }))).toEqual([
-      { path: 'brand.0.hex', message: 'expected a hex color such as "#2E6FD8", got "red".' },
-    ]);
+    expect(
+      problems(
+        explicit({
+          brand: [
+            { name: 'blue', hex: 'red' },
+            { name: 'blue', hex: '#112233' },
+          ],
+          neutral: { name: 'red' },
+        }),
+      ),
+    ).toEqual([{ path: 'brand.0.hex', message: 'expected a hex color such as "#2E6FD8", got "red".' }]);
   });
 });

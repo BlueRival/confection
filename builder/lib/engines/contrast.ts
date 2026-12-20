@@ -58,11 +58,13 @@ function rampFailures(files: ReadonlyMap<string, string>): RampFailure[] {
   for (const family of Object.keys(color).filter((f) => f !== 'white' && f !== 'black')) {
     for (const a of GRADES) {
       const err = Math.abs(luminance(hex(family, a)) - TARGET_Y[a]) / TARGET_Y[a];
-      if (err > TOLERANCE) fail('luminance', family, `${family}.${a} is ${(err * 100).toFixed(2)} percent from its target, above ${TOLERANCE * 100} percent`);
+      if (err > TOLERANCE)
+        fail('luminance', family, `${family}.${a} is ${(err * 100).toFixed(2)} percent from its target, above ${TOLERANCE * 100} percent`);
       for (const b of GRADES.filter((g) => g - a >= 40)) {
         const min = b - a >= 50 ? 4.5 : 3;
         const ratio = contrast(hex(family, a), hex(family, b));
-        if (ratio < min) fail(`grades ${min === 4.5 ? '50' : '40'} apart`, family, `${family}.${a} on ${family}.${b} is ${ratio.toFixed(2)}:1, below ${min}:1`);
+        if (ratio < min)
+          fail(`grades ${min === 4.5 ? '50' : '40'} apart`, family, `${family}.${a} on ${family}.${b} is ${ratio.toFixed(2)}:1, below ${min}:1`);
       }
       if (a >= 50 && contrast(white, hex(family, a)) < 4.5) {
         fail('white on grade 50 and darker', family, `white on ${family}.${a} is ${contrast(white, hex(family, a)).toFixed(2)}:1, below 4.5:1`);

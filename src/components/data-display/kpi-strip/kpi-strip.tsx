@@ -31,7 +31,14 @@ const DEFAULTS = {
  */
 @Component({
   tag: 'cf-kpi-strip',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'kpi-strip.css', '../stat-block/stat-block.css', '../drill-down/drill-down.css', 'kpi-strip.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'kpi-strip.css',
+    '../stat-block/stat-block.css',
+    '../drill-down/drill-down.css',
+    'kpi-strip.host.css',
+  ],
   shadow: true,
 })
 export class CfKpiStrip {
@@ -48,16 +55,24 @@ export class CfKpiStrip {
 
   // A stat block between the tags is a list item for assistive technology.
   private readonly markItems = (): void => {
-    [...this.host.children].forEach((child) => { if (!child.hasAttribute('role')) child.setAttribute('role', 'listitem'); });
+    [...this.host.children].forEach((child) => {
+      if (!child.hasAttribute('role')) child.setAttribute('role', 'listitem');
+    });
   };
 
   render(): VNode {
     return (
       <section part="base" class="cf-kpi-strip" aria-label={this.period || textOf(this.host, 'keyFigures')}>
-        {this.period ? <p part="period" class="cf-kpi-strip__period">{this.period}</p> : null}
+        {this.period ? (
+          <p part="period" class="cf-kpi-strip__period">
+            {this.period}
+          </p>
+        ) : null}
         <ul part="items" class="cf-kpi-strip__items" role="list">
           {this.items.map((item) => (
-            <li part="item" class={{ 'cf-kpi-strip__item': true, 'cf-drill-down__item': Boolean(item.href) }}>{statBlockTemplate(item, false)}</li>
+            <li part="item" class={{ 'cf-kpi-strip__item': true, 'cf-drill-down__item': Boolean(item.href) }}>
+              {statBlockTemplate(item, false)}
+            </li>
           ))}
           <slot onSlotchange={this.markItems}></slot>
         </ul>

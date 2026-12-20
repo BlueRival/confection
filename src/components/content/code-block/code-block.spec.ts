@@ -75,7 +75,11 @@ describe('a code block', () => {
     Object.defineProperty(file, 'clientWidth', { value: 10 });
     Object.defineProperty(file, 'scrollWidth', { get: () => file.textContent.length });
     await resized();
-    expect([file.textContent, file.title, file.getAttribute('aria-label')]).toEqual([`${ELLIPSIS}gs.json`, 'folder/settings.json', 'folder/settings.json']);
+    expect([file.textContent, file.title, file.getAttribute('aria-label')]).toEqual([
+      `${ELLIPSIS}gs.json`,
+      'folder/settings.json',
+      'folder/settings.json',
+    ]);
   });
 
   it('has no button for more lines when every line shows', async () => {
@@ -85,7 +89,8 @@ describe('a code block', () => {
   });
 
   it('names its scroll region by the file, else by the language', async () => {
-    const nameWith = async (settings: Record<string, unknown>): Promise<string | null> => inside(await mountElement('cf-code-block', settings, 'a'), '[part="pre"]').getAttribute('aria-label');
+    const nameWith = async (settings: Record<string, unknown>): Promise<string | null> =>
+      inside(await mountElement('cf-code-block', settings, 'a'), '[part="pre"]').getAttribute('aria-label');
     expect(await nameWith({ fileName: 'a.json', language: 'JSON' })).toBe('Code of a.json');
     expect(await nameWith({ language: 'JSON' })).toBe('JSON code');
     expect(await nameWith({})).toBe('Code');
@@ -109,7 +114,9 @@ describe('a code block', () => {
       Object.defineProperty(file, 'scrollWidth', { get: () => file.textContent.length });
       await send(fonts, new Event('loadingdone'));
       expect(file.textContent).toBe(`${ELLIPSIS}gs.json`);
-    } finally { Reflect.deleteProperty(document, 'fonts'); }
+    } finally {
+      Reflect.deleteProperty(document, 'fonts');
+    }
   });
 });
 
@@ -118,7 +125,11 @@ checkContract(import.meta.dirname, samples, {
   slots: [''],
   settings: ['maxLines'],
   classes: [
-    'cf-code-block__more', 'cf-code-block__syntax--comment', 'cf-code-block__syntax--keyword', 'cf-code-block__syntax--number',
-    'cf-code-block__syntax--property', 'cf-code-block__syntax--tag',
+    'cf-code-block__more',
+    'cf-code-block__syntax--comment',
+    'cf-code-block__syntax--keyword',
+    'cf-code-block__syntax--number',
+    'cf-code-block__syntax--property',
+    'cf-code-block__syntax--tag',
   ],
 });

@@ -44,7 +44,10 @@ beforeAll(async () => {
   const load = async (name: Brand): Promise<void> => {
     const at = (page: string): PageFolders => ({ page, dist: DIST, brand: path.join(brands, name) });
     const schemes = READS_COLORS ? SCHEMES : [];
-    const [colors, widths] = await Promise.all([Promise.all(schemes.map((scheme) => loadBrandPage(browser, at(all), scheme))), loadNarrowPage(browser, at(narrow))]);
+    const [colors, widths] = await Promise.all([
+      Promise.all(schemes.map((scheme) => loadBrandPage(browser, at(all), scheme))),
+      loadNarrowPage(browser, at(narrow)),
+    ]);
     reports.set(name, { colors, widths });
   };
   try {

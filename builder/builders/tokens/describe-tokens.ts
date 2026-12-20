@@ -33,7 +33,10 @@ function membersOf(names: TokenNames, tokens: readonly Token[]): Map<string, Mem
       entries(names, token, byPath, false).map(([segments, value]): [string, Member] => {
         const part = segments[token.path.length];
         const written = writtenValue(token, part);
-        return [segments.join('.'), { token, ...(part !== undefined && { part }), value: { value, ...(isAlias(written) && { alias: aliasTarget(written) }) } }];
+        return [
+          segments.join('.'),
+          { token, ...(part !== undefined && { part }), value: { value, ...(isAlias(written) && { alias: aliasTarget(written) }) } },
+        ];
       }),
     ),
   );

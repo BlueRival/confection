@@ -42,8 +42,11 @@ const isWritten = async (text: string, legacy: (text: string) => boolean): Promi
 @Component({
   tag: 'cf-copy-to-clipboard',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../button/button.css',
-    'copy-to-clipboard.css', 'copy-to-clipboard.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../button/button.css',
+    'copy-to-clipboard.css',
+    'copy-to-clipboard.host.css',
   ],
   shadow: true,
 })
@@ -139,7 +142,9 @@ export class CfCopyToClipboard {
       announce(textOf(this.host, 'couldNotCopy'), { politeness: 'assertive' });
       this.cfCopyError.emit({ value: text });
     }
-    this.resetTimer = window.setTimeout(() => { this.state = 'idle'; }, this.duration);
+    this.resetTimer = window.setTimeout(() => {
+      this.state = 'idle';
+    }, this.duration);
   }
 
   private readonly handleClick = (): void => {
@@ -158,10 +163,19 @@ export class CfCopyToClipboard {
       'cf-copy-to-clipboard__button--failed': this.state === 'failed',
     };
     const iconName = STATE_ICONS[this.state] ?? 'copy';
-    const text = { idle: this.label ?? textOf(this.host, 'copy'), copied: textOf(this.host, 'copied'), failed: textOf(this.host, 'couldNotCopy') }[this.state] ?? this.label ?? textOf(this.host, 'copy');
+    const text =
+      { idle: this.label ?? textOf(this.host, 'copy'), copied: textOf(this.host, 'copied'), failed: textOf(this.host, 'couldNotCopy') }[this.state] ??
+      this.label ??
+      textOf(this.host, 'copy');
     return (
-      <button part="button" type="button" class={classes} disabled={this.disabled}
-        aria-label={this.iconOnly ? this.label ?? textOf(this.host, 'copy') : undefined} onClick={this.handleClick}>
+      <button
+        part="button"
+        type="button"
+        class={classes}
+        disabled={this.disabled}
+        aria-label={this.iconOnly ? (this.label ?? textOf(this.host, 'copy')) : undefined}
+        onClick={this.handleClick}
+      >
         <Icon name={iconName} class="cf-button__icon" />
         {this.iconOnly ? null : <span>{text}</span>}
       </button>
@@ -177,9 +191,13 @@ export class CfCopyToClipboard {
     };
     return (
       <span part="container" class={classes}>
-        {this.inline
-          ? <span part="value" class="cf-copy-to-clipboard__value"><slot>{marked(this.value)}</slot></span>
-          : <slot ref={hide}></slot>}
+        {this.inline ? (
+          <span part="value" class="cf-copy-to-clipboard__value">
+            <slot>{marked(this.value)}</slot>
+          </span>
+        ) : (
+          <slot ref={hide}></slot>
+        )}
         {this.renderButton()}
       </span>
     );

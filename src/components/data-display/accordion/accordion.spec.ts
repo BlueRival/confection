@@ -14,8 +14,12 @@ describe('accordion', () => {
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
-  interface ItemHost extends HTMLElement { open: boolean; setOpen(open: boolean, emit?: boolean): Promise<void> }
-  const FOUR = '<cf-accordion-item heading="A"><p>a</p></cf-accordion-item><cf-accordion-item heading="B" open><p>b</p></cf-accordion-item><cf-accordion-item heading="C"><p>c</p></cf-accordion-item>';
+  interface ItemHost extends HTMLElement {
+    open: boolean;
+    setOpen(open: boolean, emit?: boolean): Promise<void>;
+  }
+  const FOUR =
+    '<cf-accordion-item heading="A"><p>a</p></cf-accordion-item><cf-accordion-item heading="B" open><p>b</p></cf-accordion-item><cf-accordion-item heading="C"><p>c</p></cf-accordion-item>';
   const itemsOf = (host: HTMLElement): ItemHost[] => [...host.querySelectorAll<ItemHost>('cf-accordion-item')];
 
   it('opens and closes an item on a click, says it in aria-expanded, and tells the page once each time', async () => {
@@ -62,7 +66,11 @@ describe('accordion', () => {
     expect(all.textContent).toContain('Show all sections');
     await click(all);
     await rendered();
-    expect([itemsOf(host).map((item) => item.open), all.getAttribute('aria-expanded'), all.textContent]).toEqual([[true, true, true], 'true', 'Hide all sections']);
+    expect([itemsOf(host).map((item) => item.open), all.getAttribute('aria-expanded'), all.textContent]).toEqual([
+      [true, true, true],
+      'true',
+      'Hide all sections',
+    ]);
     await click(all);
     await rendered();
     expect(itemsOf(host).map((item) => item.open)).toEqual([false, false, false]);
@@ -81,14 +89,24 @@ describe('accordion', () => {
     const single = await added({ single: true }, FOUR);
     expect(itemsOf(single).map((item) => item.open)).toEqual([false, true, false, false]);
     const all = await added({ showAll: true, headingLevel: 5 }, '');
-    expect([inside(all, '[part="toggle-all"]').textContent, inside(itemsOf(all)[0]!, '[role="heading"]').getAttribute('aria-level')]).toEqual(['Hide all sections', '5']);
+    expect([inside(all, '[part="toggle-all"]').textContent, inside(itemsOf(all)[0]!, '[role="heading"]').getAttribute('aria-level')]).toEqual([
+      'Hide all sections',
+      '5',
+    ]);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   settings: ['headingLevel', 'single'],
   classes: [
-    'cf-accordion__clip', 'cf-accordion__content', 'cf-accordion__heading', 'cf-accordion__item', 'cf-accordion__item--open',
-    'cf-accordion__panel--collapsible', 'cf-accordion__panel--open', 'cf-accordion__title', 'cf-accordion__trigger',
+    'cf-accordion__clip',
+    'cf-accordion__content',
+    'cf-accordion__heading',
+    'cf-accordion__item',
+    'cf-accordion__item--open',
+    'cf-accordion__panel--collapsible',
+    'cf-accordion__panel--open',
+    'cf-accordion__title',
+    'cf-accordion__trigger',
   ],
 });

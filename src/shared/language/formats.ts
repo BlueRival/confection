@@ -14,7 +14,8 @@ const localesOf = (language: string): string[] => {
   }
 };
 
-export type DateStyle = 'numeric' | 'long' | 'full' | 'month' | 'short' | 'shortFull' | 'monthShort' | 'monthYearShort' | 'weekdayShort' | 'weekdayLong' | 'monthDay';
+export type DateStyle =
+  'numeric' | 'long' | 'full' | 'month' | 'short' | 'shortFull' | 'monthShort' | 'monthYearShort' | 'weekdayShort' | 'weekdayLong' | 'monthDay';
 
 // What each style writes, shown in English.
 const STYLES: Readonly<Record<DateStyle, Intl.DateTimeFormatOptions>> = {
@@ -68,7 +69,9 @@ const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 export function dateText(language: string, date: unknown, style: DateStyle): string {
   const m = ISO_DATE.exec(String(date ?? ''));
   if (!m) return String(date ?? '');
-  return dateFormat(language, style).format(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).replace(NARROW_SPACE, ' ');
+  return dateFormat(language, style)
+    .format(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])))
+    .replace(NARROW_SPACE, ' ');
 }
 
 export type DatePart = 'year' | 'month' | 'day';
@@ -134,8 +137,11 @@ export function timeText(language: string, value: string | null | undefined, sty
     dateFormats.set(key, format);
   }
   const half = textOf(language, hour < 12 ? 'am' : 'pm');
-  return format.formatToParts(Date.UTC(1970, 0, 1, hour, Number(m[2])))
-    .map((p) => (p.type === 'dayPeriod' ? half : p.value)).join('').replace(NARROW_SPACE, ' ');
+  return format
+    .formatToParts(Date.UTC(1970, 0, 1, hour, Number(m[2])))
+    .map((p) => (p.type === 'dayPeriod' ? half : p.value))
+    .join('')
+    .replace(NARROW_SPACE, ' ');
 }
 
 // The marks a language writes in a number: the decimal mark, and the mark between groups of thousands.

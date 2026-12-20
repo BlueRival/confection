@@ -37,9 +37,9 @@ export class SlotWatcher {
   }
 
   has(name = ''): boolean {
-    return [...this.hostOf().childNodes].some((node) => (node instanceof Element
-      ? (node.getAttribute('slot') ?? '') === name
-      : !name && isWords(node)));
+    return [...this.hostOf().childNodes].some((node) =>
+      node instanceof Element ? (node.getAttribute('slot') ?? '') === name : !name && isWords(node),
+    );
   }
 
   /** Whether the default slot holds text of its own, outside any element. Such content is a sentence and flows as one; other content is a list of blocks. */
@@ -112,6 +112,9 @@ export const redrawParent = (item: HTMLElement): void => {
 
 // The text of a setting of a child tag, from its property when the tag is defined, and from the attribute when it is not yet.
 export const itemText = (element: Element, name: string): string => {
-  const value: unknown = Reflect.get(element, name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase()));
-  return typeof value === 'string' ? value : element.getAttribute(name) ?? '';
+  const value: unknown = Reflect.get(
+    element,
+    name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase()),
+  );
+  return typeof value === 'string' ? value : (element.getAttribute(name) ?? '');
 };

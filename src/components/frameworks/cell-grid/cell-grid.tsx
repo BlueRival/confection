@@ -40,7 +40,11 @@ interface CellInfo {
 @Component({
   tag: 'cf-cell-grid',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../marker/marker.css', 'cell-grid.css', 'cell-grid.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../marker/marker.css',
+    'cell-grid.css',
+    'cell-grid.host.css',
   ],
   shadow: true,
 })
@@ -132,19 +136,54 @@ export class CfCellGrid {
     const current = data?.current ? 'true' : undefined;
     const content = this.cellContent(data);
     // A cell with a name states what is in it, so a marker inside is hidden from assistive technology.
-    if (data?.label) return <div part="cell" class={classes} role="img" aria-label={data.label} aria-current={current}>{content}</div>;
-    if (this.available === 'columns') return <span part="cell" class={classes} aria-current={current}>{content}</span>;
+    if (data?.label)
+      return (
+        <div part="cell" class={classes} role="img" aria-label={data.label} aria-current={current}>
+          {content}
+        </div>
+      );
+    if (this.available === 'columns')
+      return (
+        <span part="cell" class={classes} aria-current={current}>
+          {content}
+        </span>
+      );
     if (this.available === 'cells' && content === null) {
-      return <button part="cell" type="button" class={classes} aria-current={current} aria-label={`${this.cellName ?? textOf(this.host, 'cell')} ${this.numberOf(r, c)}`} disabled={this.locked}></button>;
+      return (
+        <button
+          part="cell"
+          type="button"
+          class={classes}
+          aria-current={current}
+          aria-label={`${this.cellName ?? textOf(this.host, 'cell')} ${this.numberOf(r, c)}`}
+          disabled={this.locked}
+        ></button>
+      );
     }
-    return <div part="cell" class={classes} aria-current={current}>{content}</div>;
+    return (
+      <div part="cell" class={classes} aria-current={current}>
+        {content}
+      </div>
+    );
   }
 
   private column(found: Map<string, CellInfo>, rows: number[], c: number): VNode {
     const cells = rows.map((r) => this.cell(found, r, c));
-    return this.available === 'columns'
-      ? <button part="column" type="button" class="cf-cell-grid__column" aria-label={`${this.columnName ?? textOf(this.host, 'column')} ${c + 1}`} disabled={this.locked}>{cells}</button>
-      : <div part="column" class="cf-cell-grid__column">{cells}</div>;
+    return this.available === 'columns' ? (
+      <button
+        part="column"
+        type="button"
+        class="cf-cell-grid__column"
+        aria-label={`${this.columnName ?? textOf(this.host, 'column')} ${c + 1}`}
+        disabled={this.locked}
+      >
+        {cells}
+      </button>
+    ) : (
+      <div part="column" class="cf-cell-grid__column">
+        {cells}
+      </div>
+    );
   }
 
   private renderPlot(found: Map<string, CellInfo>, rows: number[], columns: number[]): VNode {
@@ -153,8 +192,16 @@ export class CfCellGrid {
         {this.byColumn
           ? columns.map((c) => this.column(found, rows, c))
           : rows.map((r) => <div class="cf-cell-grid__row">{columns.map((c) => this.cell(found, r, c))}</div>)}
-        {this.slots.has('overlay') ? <div part="overlay" class="cf-cell-grid__overlay cf-cell-grid__overlay--aligned"><slot name="overlay"></slot></div> : null}
-        {this.scrim ? <div part="overlay" class="cf-cell-grid__overlay cf-cell-grid__overlay--scrim"><span>{this.scrim}</span></div> : null}
+        {this.slots.has('overlay') ? (
+          <div part="overlay" class="cf-cell-grid__overlay cf-cell-grid__overlay--aligned">
+            <slot name="overlay"></slot>
+          </div>
+        ) : null}
+        {this.scrim ? (
+          <div part="overlay" class="cf-cell-grid__overlay cf-cell-grid__overlay--scrim">
+            <span>{this.scrim}</span>
+          </div>
+        ) : null}
       </div>
     );
   }
@@ -175,10 +222,24 @@ export class CfCellGrid {
     // The aligned overlay reads the counts of the grid from 2 custom properties on the block.
     const style = { '--cf-cell-grid-columns': String(this.columns), '--cf-cell-grid-rows': String(this.rows) };
     return (
-      <div part="base" class={classes} style={style} role={named ? 'img' : undefined} aria-label={named ? this.label : undefined}
-        aria-disabled={this.locked ? 'true' : undefined}>
+      <div
+        part="base"
+        class={classes}
+        style={style}
+        role={named ? 'img' : undefined}
+        aria-label={named ? this.label : undefined}
+        aria-disabled={this.locked ? 'true' : undefined}
+      >
         {this.renderPlot(found, rows, columns)}
-        {this.labels ? <div part="labels" class="cf-cell-grid__labels">{columns.map((c) => <span part="label" class="cf-cell-grid__label">{c + 1}</span>)}</div> : null}
+        {this.labels ? (
+          <div part="labels" class="cf-cell-grid__labels">
+            {columns.map((c) => (
+              <span part="label" class="cf-cell-grid__label">
+                {c + 1}
+              </span>
+            ))}
+          </div>
+        ) : null}
       </div>
     );
   }

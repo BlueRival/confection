@@ -31,7 +31,10 @@ const propertySchema = z
   .readonly();
 export type Property = z.infer<typeof propertySchema>;
 
-const eventSchema = z.object({ name: textSchema, detail: textSchema, bubbles: z.boolean(), cancelable: z.boolean(), composed: z.boolean(), description: textSchema }).strict().readonly();
+const eventSchema = z
+  .object({ name: textSchema, detail: textSchema, bubbles: z.boolean(), cancelable: z.boolean(), composed: z.boolean(), description: textSchema })
+  .strict()
+  .readonly();
 const methodSchema = z.object({ name: textSchema, signature: textSchema, description: textSchema }).strict().readonly();
 /** A type that the settings, the events or the methods name, with its declaration in TypeScript. */
 const typeSchema = z.object({ name: textSchema, declaration: textSchema }).strict().readonly();
@@ -55,31 +58,57 @@ export const componentSchema = z
 export type Component = z.infer<typeof componentSchema>;
 
 /** The classes of an item: those of a whole element, those of an element inside it (`__`), and those that change its look (`--`). */
-const classesSchema = z.object({ blocks: z.array(textSchema).readonly(), elements: z.array(textSchema).readonly(), variants: z.array(textSchema).readonly() }).strict().readonly();
+const classesSchema = z
+  .object({ blocks: z.array(textSchema).readonly(), elements: z.array(textSchema).readonly(), variants: z.array(textSchema).readonly() })
+  .strict()
+  .readonly();
 export type Classes = z.infer<typeof classesSchema>;
 
 /** When and how to use an item, as its authors say it. Each section is Markdown. */
-export const guidanceSchema = z.object({ whenToUse: textSchema, whenNotToUse: textSchema, contentRules: textSchema, accessibility: textSchema, relatedItems: textSchema }).strict().readonly();
+export const guidanceSchema = z
+  .object({ whenToUse: textSchema, whenNotToUse: textSchema, contentRules: textSchema, accessibility: textSchema, relatedItems: textSchema })
+  .strict()
+  .readonly();
 export type Guidance = z.infer<typeof guidanceSchema>;
 
 /** What both steps know of an item. The tokens are those that its own stylesheets read, the most used first. An item whose guidance is not written has none. */
-const itemFields = { id: textSchema, title: textSchema, category: textSchema, classes: classesSchema, tokens: z.array(tokenUseSchema).readonly(), samples: samplesSchema, guidance: guidanceSchema.optional() };
+const itemFields = {
+  id: textSchema,
+  title: textSchema,
+  category: textSchema,
+  classes: classesSchema,
+  tokens: z.array(tokenUseSchema).readonly(),
+  samples: samplesSchema,
+  guidance: guidanceSchema.optional(),
+};
 
 /** One item of the library. An item with no component is classes of the stylesheet of the elements. */
-export const itemSchema = z.object({ ...itemFields, description: textSchema, components: z.array(componentSchema).readonly() }).strict().readonly();
+export const itemSchema = z
+  .object({ ...itemFields, description: textSchema, components: z.array(componentSchema).readonly() })
+  .strict()
+  .readonly();
 export type Item = z.infer<typeof itemSchema>;
 
 /** What is true of the whole library. The base classes are those of the base styles, which belong to no item. The icons are the names that a setting of the type IconName takes. */
 const libraryFields = { prefix: textSchema, baseClasses: classesSchema, icons: z.array(textSchema).min(1).readonly(), ...customPropertyFields };
 
-export const libraryDescriptionSchema = z.object({ ...libraryFields, items: z.array(itemSchema).min(1).readonly() }).strict().readonly();
+export const libraryDescriptionSchema = z
+  .object({ ...libraryFields, items: z.array(itemSchema).min(1).readonly() })
+  .strict()
+  .readonly();
 export type LibraryDescription = z.infer<typeof libraryDescriptionSchema>;
 
 /** What the step before the Stencil build knows of an item: all but its components. An item with components is described by them. */
-export const sourceItemSchema = z.object({ ...itemFields, description: textSchema.optional() }).strict().readonly();
+export const sourceItemSchema = z
+  .object({ ...itemFields, description: textSchema.optional() })
+  .strict()
+  .readonly();
 export type SourceItem = z.infer<typeof sourceItemSchema>;
 
 /** The file with which the step before the Stencil build hands the items to the step after it. */
 export const SOURCE_ITEMS_FILE = 'items.json';
-export const sourceItemsSchema = z.object({ ...libraryFields, items: z.array(sourceItemSchema).min(1).readonly() }).strict().readonly();
+export const sourceItemsSchema = z
+  .object({ ...libraryFields, items: z.array(sourceItemSchema).min(1).readonly() })
+  .strict()
+  .readonly();
 export type SourceItems = z.infer<typeof sourceItemsSchema>;

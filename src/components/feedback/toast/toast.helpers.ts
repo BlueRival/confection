@@ -10,20 +10,23 @@ const REGION_PRIME = 100;
 // The regions that are still waiting, each with the promise that ends the wait.
 const priming = new WeakMap<Element, Promise<void>>();
 
-const isToast = (element: Element): element is HTMLElement & ToastApi => 'leaving' in element && typeof element.leaving === 'boolean'
-  && 'dismiss' in element && typeof element.dismiss === 'function';
+const isToast = (element: Element): element is HTMLElement & ToastApi =>
+  'leaving' in element && typeof element.leaving === 'boolean' && 'dismiss' in element && typeof element.dismiss === 'function';
 
 function regionOfPage(): Element {
   const found = document.querySelector('cf-toast-region');
   if (found) return found;
   const region = document.createElement('cf-toast-region');
   document.body.append(region);
-  priming.set(region, new Promise<void>((ok) => {
-    setTimeout(() => {
-      priming.delete(region);
-      ok();
-    }, REGION_PRIME);
-  }));
+  priming.set(
+    region,
+    new Promise<void>((ok) => {
+      setTimeout(() => {
+        priming.delete(region);
+        ok();
+      }, REGION_PRIME);
+    }),
+  );
   return region;
 }
 
@@ -31,7 +34,9 @@ function regionOfPage(): Element {
 function place(region: Element, toast: Element): void {
   region.append(toast);
   const visible = [...region.querySelectorAll('cf-toast')].filter(isToast).filter((t) => !t.leaving);
-  visible.slice(0, Math.max(0, visible.length - MAX_VISIBLE)).forEach((t) => { void t.dismiss('limit'); });
+  visible.slice(0, Math.max(0, visible.length - MAX_VISIBLE)).forEach((t) => {
+    void t.dismiss('limit');
+  });
 }
 
 /**
@@ -39,7 +44,8 @@ function place(region: Element, toast: Element): void {
  * user closes it. An error toast never closes by itself. Toasts shown before the region is ready wait, so they arrive in
  * the order they were shown.
  */
-export function showToast({ message, variant = 'info', actionLabel = '', onAction, duration = DEFAULT_DURATION }: ToastOptions = {}): HTMLElement & ToastApi {
+export function showToast({ message, variant = 'info', actionLabel = '', onAction, duration = DEFAULT_DURATION }: ToastOptions = {}): HTMLElement &
+  ToastApi {
   const toast = Object.assign(document.createElement('cf-toast'), { variant, actionLabel, duration });
   toast.textContent = message ?? '';
   if (onAction) toast.addEventListener('cf-action', () => onAction());

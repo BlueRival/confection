@@ -26,7 +26,8 @@ const DIST = path.join(LIBRARY, 'dist');
 
 // The source with the scripts of these elements alone. The stylesheets of the others stay, because an element may use one.
 const COMPONENTS = path.join(PROJECT, 'src', 'components') + path.sep;
-const isPart = (file: string): boolean => !(file.startsWith(COMPONENTS) && /\.(tsx|samples\.ts)$/.test(file) && !ELEMENTS.includes(path.basename(path.dirname(file))));
+const isPart = (file: string): boolean =>
+  !(file.startsWith(COMPONENTS) && /\.(tsx|samples\.ts)$/.test(file) && !ELEMENTS.includes(path.basename(path.dirname(file))));
 
 let sheet: Sheet;
 let report: PageReport;
@@ -43,14 +44,23 @@ beforeAll(async () => {
   await writePage('plain', sheet, page, { root: LIBRARY, angularPackages: '' });
   const browser = await chromium.launch();
   try {
-    report = await loadPage(browser, { page, dist: DIST, samples: sheet.samples.map(({ settings, inner }) => ({ settings, inner })), watched: false, alone: false, scheme: 'light' });
+    report = await loadPage(browser, {
+      page,
+      dist: DIST,
+      samples: sheet.samples.map(({ settings, inner }) => ({ settings, inner })),
+      watched: false,
+      alone: false,
+      scheme: 'light',
+    });
   } finally {
     await browser.close();
   }
 });
 
 it('has no private name of the source in the scripts', () => {
-  const declared = /private (?:readonly )?(\w+) = /.exec(fs.readFileSync(path.join(PROJECT, 'src', 'components', 'inputs', 'select', 'select.tsx'), 'utf8'))?.[1] ?? '';
+  const declared =
+    /private (?:readonly )?(\w+) = /.exec(fs.readFileSync(path.join(PROJECT, 'src', 'components', 'inputs', 'select', 'select.tsx'), 'utf8'))?.[1] ??
+    '';
   expect(declared).not.toBe('');
   expect(fs.readFileSync(path.join(DIST, 'components', `${sheet.prefix}-select.js`), 'utf8')).not.toContain(`this.${declared}`);
 });
@@ -61,13 +71,27 @@ it('has no error of any kind on the page', () => {
 
 it('defines, sets and draws every component on the page', () => {
   expect(report.counts).toMatchObject({ component: ELEMENTS.length, sample: sheet.samples.length });
-  expect([report.componentsNotDefined, report.componentsNotRendered, report.settingsNotSet, report.samplesThatDrawNothing, report.samplesThatLeaveTheirRoom]).toEqual([[], [], [], [], []]);
+  expect([
+    report.componentsNotDefined,
+    report.componentsNotRendered,
+    report.settingsNotSet,
+    report.samplesThatDrawNothing,
+    report.samplesThatLeaveTheirRoom,
+  ]).toEqual([[], [], [], [], []]);
 });
 
 it('is a package of its own, with the name of its folder and with nothing to install besides', () => {
-  const written = z.object({ name: z.string(), dependencies: z.unknown() }).partial().parse(JSON.parse(fs.readFileSync(path.join(LIBRARY, 'package.json'), 'utf8')));
+  const written = z
+    .object({ name: z.string(), dependencies: z.unknown() })
+    .partial()
+    .parse(JSON.parse(fs.readFileSync(path.join(LIBRARY, 'package.json'), 'utf8')));
   expect(written).toEqual({ name: 'library' });
-  const scripts = ['react', 'vue'].flatMap((framework) => fs.readdirSync(path.join(DIST, framework)).filter((file) => file.endsWith('.js')).map((file) => fs.readFileSync(path.join(DIST, framework, file), 'utf8')));
+  const scripts = ['react', 'vue'].flatMap((framework) =>
+    fs
+      .readdirSync(path.join(DIST, framework))
+      .filter((file) => file.endsWith('.js'))
+      .map((file) => fs.readFileSync(path.join(DIST, framework, file), 'utf8')),
+  );
   const packages = scripts.flatMap((script) => [...script.matchAll(/from\s*["'](\w+)/g)].map((found) => found[1]));
   expect([...new Set(packages)].sort()).toEqual(['library', 'react', 'vue']);
 });

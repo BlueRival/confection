@@ -6,7 +6,11 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, send } from '../../../../spec-support/user.ts';
 import { samples } from './create-resource-flow.samples.ts';
 
-interface FlowHost extends HTMLElement { view: string; close: () => Promise<void>; open: () => Promise<void> }
+interface FlowHost extends HTMLElement {
+  view: string;
+  close: () => Promise<void>;
+  open: () => Promise<void>;
+}
 
 const LIST = '<p id="list">Existing</p><input slot="fields" name="n" type="text"><textarea slot="fields" name="t"></textarea>';
 
@@ -42,9 +46,14 @@ describe('create resource flow behavior', () => {
     await page.host.open();
     await click(page.host);
     expect(page.host.shadowRoot?.querySelector('[part="dialog"]')).toBeNull();
-    expect([page.host.shadowRoot?.querySelector('[part="list"]'), page.host.shadowRoot?.querySelector('[part="primary-button"]')]).toEqual([null, null]);
+    expect([page.host.shadowRoot?.querySelector('[part="list"]'), page.host.shadowRoot?.querySelector('[part="primary-button"]')]).toEqual([
+      null,
+      null,
+    ]);
     expect(Reflect.get(inside(page.host, '[part="breadcrumb"]'), 'trail')).toEqual([
-      { text: 'Home', href: '/' }, { text: 'Alerts', href: '#list' }, { text: 'Create alert' },
+      { text: 'Home', href: '/' },
+      { text: 'Alerts', href: '#list' },
+      { text: 'Create alert' },
     ]);
     expect(Reflect.get(inside(page.host, '[part="form-header"]'), 'heading')).toBe('Create alert');
   });
@@ -117,7 +126,9 @@ describe('create resource flow behavior', () => {
     await host.open();
     await click(host);
     let shown = 0;
-    Reflect.set(part('dialog'), 'show', () => { shown += 1; });
+    Reflect.set(part('dialog'), 'show', () => {
+      shown += 1;
+    });
     host.addEventListener('cf-cancel', (event) => event.preventDefault(), { once: true });
     await send(part('dialog'), new CustomEvent('cf-close', { bubbles: true, composed: true }));
     expect([host.view, cancels.length, shown]).toEqual(['form', 1, 1]);

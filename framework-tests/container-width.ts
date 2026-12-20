@@ -6,7 +6,8 @@
 export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
   // The borders and the padding between a component and its inner container may differ. A difference above this part of the width is a fault.
   const TOLERANCE = 0.1;
-  const flatParent = (one: Element): Element | null => one.assignedSlot ?? one.parentElement ?? (one.parentNode instanceof ShadowRoot ? one.parentNode.host : null);
+  const flatParent = (one: Element): Element | null =>
+    one.assignedSlot ?? one.parentElement ?? (one.parentNode instanceof ShadowRoot ? one.parentNode.host : null);
   const isContainer = (one: Element): boolean => {
     const { containerType, display } = getComputedStyle(one);
     return containerType === 'inline-size' && display !== 'contents';
@@ -37,7 +38,8 @@ export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
     host.append(probe);
     return probe;
   };
-  const partsOf = (probe: HTMLDivElement): [HTMLStyleElement, HTMLElement] => [...(probe.shadowRoot?.children ?? [])] as [HTMLStyleElement, HTMLElement];
+  const partsOf = (probe: HTMLDivElement): [HTMLStyleElement, HTMLElement] =>
+    [...(probe.shadowRoot?.children ?? [])] as [HTMLStyleElement, HTMLElement];
   const slots = [...document.querySelectorAll('[data-sheet="sample"]')].flatMap(slotsOf);
   // Every slot gets its probe before any is measured, so the page is laid out once for all of them, not twice for each. A probe takes no room, so it
   // does not change the width around another.
@@ -45,9 +47,13 @@ export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
     const root = slot.getRootNode();
     return root instanceof ShadowRoot ? [{ slot, name: `${root.host.localName} [${slot.name}]`, probe: probeIn(slot, root.host) }] : [];
   });
-  const measured = asked.map((one) => ({ ...one, width: one.probe.assignedSlot === one.slot && partsOf(one.probe)[1].getClientRects().length > 0 ? widthAround(one.probe) : null }));
+  const measured = asked.map((one) => ({
+    ...one,
+    width: one.probe.assignedSlot === one.slot && partsOf(one.probe)[1].getClientRects().length > 0 ? widthAround(one.probe) : null,
+  }));
   for (const { probe, width } of measured) {
-    partsOf(probe)[0].textContent = `@container (min-width: ${(width ?? 0) * (1 - TOLERANCE)}px) and (max-width: ${(width ?? 0) * (1 + TOLERANCE)}px) { b { order: 1; } }`;
+    partsOf(probe)[0].textContent =
+      `@container (min-width: ${(width ?? 0) * (1 - TOLERANCE)}px) and (max-width: ${(width ?? 0) * (1 + TOLERANCE)}px) { b { order: 1; } }`;
   }
   const seen = measured.map(({ name, probe, width }) => ({ name, sees: width === null ? null : getComputedStyle(partsOf(probe)[1]).order === '1' }));
   for (const { probe } of asked) probe.remove();

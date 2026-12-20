@@ -6,12 +6,13 @@ import type { Segment, SegmentOption } from './segmented-control.types';
 export const isIconName = (name: string): name is IconName => name in ICON_PATHS;
 
 /** The segments of a list of options, with the defaults filled in. */
-export const segmentsOf = (options: readonly SegmentOption[]): Segment[] => options.map((option) => ({
-  value: option.value ?? option.label,
-  label: option.label,
-  icon: option.icon ?? '',
-  disabled: Boolean(option.disabled),
-}));
+export const segmentsOf = (options: readonly SegmentOption[]): Segment[] =>
+  options.map((option) => ({
+    value: option.value ?? option.label,
+    label: option.label,
+    icon: option.icon ?? '',
+    disabled: Boolean(option.disabled),
+  }));
 
 /**
  * The nearest enabled segment from `from`, moving by `step` and wrapping around the ends. Returns -1 if none.

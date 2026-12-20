@@ -6,7 +6,13 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, point, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './calendar.samples.ts';
 
-interface CalendarHost extends HTMLElement { value: string; start: string; end: string; reveal(date?: string): Promise<void>; focusDate(): Promise<void> }
+interface CalendarHost extends HTMLElement {
+  value: string;
+  start: string;
+  end: string;
+  reveal(date?: string): Promise<void>;
+  focusDate(): Promise<void>;
+}
 
 const cell = (host: HTMLElement, date: string): HTMLElement => inside(host, `[data-date="${date}"]`);
 const title = (host: HTMLElement): string => textsOf(host, '.cf-calendar__title')[0] ?? '';
@@ -26,11 +32,33 @@ describe('calendar', () => {
     const host = await october();
     expect(tabStops(host)).toEqual(['2026-10-14']);
     const steps: string[] = [];
-    for (const [key, more] of [['ArrowRight', {}], ['ArrowLeft', {}], ['ArrowDown', {}], ['ArrowUp', {}], ['Home', {}], ['End', {}], ['PageDown', {}], ['PageUp', {}], ['PageDown', { shiftKey: true }], ['PageUp', { shiftKey: true }]] as const) {
+    for (const [key, more] of [
+      ['ArrowRight', {}],
+      ['ArrowLeft', {}],
+      ['ArrowDown', {}],
+      ['ArrowUp', {}],
+      ['Home', {}],
+      ['End', {}],
+      ['PageDown', {}],
+      ['PageUp', {}],
+      ['PageDown', { shiftKey: true }],
+      ['PageUp', { shiftKey: true }],
+    ] as const) {
       await press(cell(host, tabStops(host)[0] ?? ''), key, more);
       steps.push(`${tabStops(host)}`);
     }
-    expect(steps).toEqual(['2026-10-15', '2026-10-14', '2026-10-21', '2026-10-14', '2026-10-11', '2026-10-17', '2026-11-17', '2026-10-17', '2027-10-17', '2026-10-17']);
+    expect(steps).toEqual([
+      '2026-10-15',
+      '2026-10-14',
+      '2026-10-21',
+      '2026-10-14',
+      '2026-10-11',
+      '2026-10-17',
+      '2026-11-17',
+      '2026-10-17',
+      '2027-10-17',
+      '2026-10-17',
+    ]);
     expect(title(host)).toBe('October 2026');
   });
 
@@ -38,7 +66,15 @@ describe('calendar', () => {
     const host = await mount('<cf-calendar lang="es" today="2026-10-14" view="2026-10"></cf-calendar>');
     expect(textsOf(host, '.cf-calendar__weekday')[0]).toBe('lun');
     const firstRow = allInside(host, 'tbody tr')[0];
-    expect([...(firstRow?.children ?? [])].map((td) => (td as HTMLElement).dataset['date'] ?? '')).toEqual(['', '', '', '2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04']);
+    expect([...(firstRow?.children ?? [])].map((td) => (td as HTMLElement).dataset['date'] ?? '')).toEqual([
+      '',
+      '',
+      '',
+      '2026-10-01',
+      '2026-10-02',
+      '2026-10-03',
+      '2026-10-04',
+    ]);
     await press(cell(host, '2026-10-14'), 'Home');
     expect(tabStops(host)).toEqual(['2026-10-12']);
     await press(cell(host, '2026-10-12'), 'End');
@@ -65,7 +101,11 @@ describe('calendar', () => {
     await press(cell(host, '2026-10-21'), 'Enter');
     await press(cell(host, '2026-10-22'), ' ');
     expect(chosen).toEqual([{ value: '2026-10-20' }, { value: '2026-10-21' }, { value: '2026-10-22' }]);
-    expect([host.value, cell(host, '2026-10-22').getAttribute('aria-selected'), cell(host, '2026-10-20').getAttribute('aria-selected')]).toEqual(['2026-10-22', 'true', 'false']);
+    expect([host.value, cell(host, '2026-10-22').getAttribute('aria-selected'), cell(host, '2026-10-20').getAttribute('aria-selected')]).toEqual([
+      '2026-10-22',
+      'true',
+      'false',
+    ]);
   });
 
   it('does not choose a date before the minimum, after the maximum, or that is disabled, and stops the focus at the limits', async () => {
@@ -91,9 +131,15 @@ describe('calendar', () => {
     await click(cell(host, '2026-10-08'));
     await click(cell(host, '2026-10-12'));
     await click(cell(host, '2026-10-12'));
-    expect(chosen.slice(4)).toEqual([{ start: '2026-10-12', end: '' }, { start: '2026-10-12', end: '2026-10-12' }]);
+    expect(chosen.slice(4)).toEqual([
+      { start: '2026-10-12', end: '' },
+      { start: '2026-10-12', end: '2026-10-12' },
+    ]);
     expect(chosen.slice(0, 4)).toEqual([
-      { start: '2026-10-10', end: '' }, { start: '2026-10-10', end: '2026-10-14' }, { start: '2026-10-05', end: '' }, { start: '2026-10-05', end: '2026-10-08' },
+      { start: '2026-10-10', end: '' },
+      { start: '2026-10-10', end: '2026-10-14' },
+      { start: '2026-10-05', end: '' },
+      { start: '2026-10-05', end: '2026-10-08' },
     ]);
     await click(cell(host, '2026-10-05'));
     await click(cell(host, '2026-10-08'));
@@ -129,7 +175,8 @@ describe('calendar', () => {
 
   it('previews the range up to the date under the pointer while the end is not chosen, and drops the preview when the pointer leaves', async () => {
     const host = await october({ range: true });
-    const previewed = (): Array<string | undefined> => allInside(host, '.cf-calendar__cell--range-start, .cf-calendar__cell--inside, .cf-calendar__cell--range-end').map((one) => one.dataset.date);
+    const previewed = (): Array<string | undefined> =>
+      allInside(host, '.cf-calendar__cell--range-start, .cf-calendar__cell--inside, .cf-calendar__cell--range-end').map((one) => one.dataset.date);
     await point(cell(host, '2026-10-12'), 'pointerover');
     expect(previewed()).toEqual([]);
     await click(cell(host, '2026-10-10'));

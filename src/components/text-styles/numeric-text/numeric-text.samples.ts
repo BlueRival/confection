@@ -2,15 +2,15 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: "Amount in dollars",
-    html: "<p class=\"cf-numeric-text\">$48,200.00</p>",
+    name: 'Amount in dollars',
+    html: '<p class="cf-numeric-text">$48,200.00</p>',
   },
   {
-    name: "Percentage",
-    html: "<p class=\"cf-numeric-text\">62.5%</p>",
+    name: 'Percentage',
+    html: '<p class="cf-numeric-text">62.5%</p>',
   },
   {
-    name: "Count",
-    html: "<p class=\"cf-numeric-text\">1,284,903</p>",
+    name: 'Count',
+    html: '<p class="cf-numeric-text">1,284,903</p>',
   },
 ];

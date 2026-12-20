@@ -13,15 +13,20 @@ const FOUND = [
   { label: 'Quarterly budget', type: 'Report', href: '#quarterly' },
 ];
 
-interface SearchHost extends HTMLElement { value: string; open: boolean }
+interface SearchHost extends HTMLElement {
+  value: string;
+  open: boolean;
+}
 
 // The search field with its suggestions, its input, and the option that a screen reader is told is active.
-async function search(settings: Record<string, unknown> = {}): Promise<{ host: SearchHost; input: HTMLInputElement; active: () => string | undefined }> {
+async function search(
+  settings: Record<string, unknown> = {},
+): Promise<{ host: SearchHost; input: HTMLInputElement; active: () => string | undefined }> {
   const host = await mountElement<SearchHost>('cf-global-search', { suggestions: FOUND, ...settings });
   const input = inside<HTMLInputElement>(host, 'input');
   const active = (): string | undefined => {
     const id = input.getAttribute('aria-activedescendant');
-    return id === null ? undefined : inside(host, `#${id}`).textContent ?? undefined;
+    return id === null ? undefined : (inside(host, `#${id}`).textContent ?? undefined);
   };
   return { host, input, active };
 }
@@ -40,7 +45,12 @@ describe('global-search', () => {
     await enter(input, 'budget');
     expect([host.open, input.getAttribute('aria-expanded')]).toEqual([true, 'true']);
     expect(textsOf(host, '.cf-global-search__group-label')).toEqual(['Report', 'Meeting']);
-    expect(textsOf(host, '[role="option"]')).toEqual(['Budget 2026Yearly planning', 'Quarterly budget', 'Budget review', 'See all results for "budget"']);
+    expect(textsOf(host, '[role="option"]')).toEqual([
+      'Budget 2026Yearly planning',
+      'Quarterly budget',
+      'Budget review',
+      'See all results for "budget"',
+    ]);
     expect(textsOf(host, '[role="status"]')).toEqual(['3 suggestions available']);
     expect(typed).toEqual([{ query: 'b' }, { query: 'budget' }]);
     await enter(input, 'budgetx');
@@ -56,7 +66,15 @@ describe('global-search', () => {
       await press(input, key);
       steps.push(active());
     }
-    expect(steps).toEqual(['Budget 2026Yearly planning', 'Quarterly budget', 'Budget review', 'See all results for "budget"', undefined, 'See all results for "budget"', 'Budget review']);
+    expect(steps).toEqual([
+      'Budget 2026Yearly planning',
+      'Quarterly budget',
+      'Budget review',
+      'See all results for "budget"',
+      undefined,
+      'See all results for "budget"',
+      'Budget review',
+    ]);
     expect(inside(input.getRootNode() as unknown as HTMLElement, '[aria-selected="true"]').textContent).toBe('Budget review');
   });
 

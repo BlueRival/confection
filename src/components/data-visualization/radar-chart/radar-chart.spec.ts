@@ -21,7 +21,10 @@ describe('the ring values of a radar chart', () => {
     const data = ['Identity', 'Network', 'Data', 'Logging', 'Compliance'].map((label, i) => ({ label, values: { score: 75 - i } }));
     const root = await drawChart('cf-radar-chart', { data, series: [{ key: 'score', label: 'Score' }] });
     const spoke = Number(root.querySelector('.cf-radar-chart__dot')?.getAttribute('cx'));
-    const ticks = [...root.querySelectorAll('.cf-radar-chart__tick')].map((tick) => [tick.getAttribute('text-anchor'), Number(tick.getAttribute('x')) - spoke]);
+    const ticks = [...root.querySelectorAll('.cf-radar-chart__tick')].map((tick) => [
+      tick.getAttribute('text-anchor'),
+      Number(tick.getAttribute('x')) - spoke,
+    ]);
     expect(ticks).toEqual(ticks.map(() => ['start', 10]));
     expect(ticks.length).toBeGreaterThan(1);
   });
@@ -40,7 +43,9 @@ describe('the names of the axes of a radar chart', () => {
     const written = async (second: string): Promise<string | undefined> => {
       const data = ['Network', second, 'Logging', 'Compliance'].map((label) => ({ label, values: { score: 50 } }));
       const root = await drawChart('cf-radar-chart', { data, series: [{ key: 'score', label: 'Score' }] }, 420);
-      return [...root.querySelectorAll('svg text:not(.cf-radar-chart__tick)')].map((one) => [...one.querySelectorAll('tspan')].map((line) => line.textContent).join(' '))[1];
+      return [...root.querySelectorAll('svg text:not(.cf-radar-chart__tick)')].map((one) =>
+        [...one.querySelectorAll('tspan')].map((line) => line.textContent).join(' '),
+      )[1];
     };
     expect(await written('Identity and access management controls')).toBe('Identity and access management controls');
     expect(await written('Interoperability-and-identity-management')).toMatch(/^Inter.*\.\.\.$/);
@@ -49,8 +54,11 @@ describe('the names of the axes of a radar chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['cf-radar-chart__key--s1',
-    'cf-radar-chart__key--s2', 'cf-radar-chart__note',
-    'cf-radar-chart__spoke--active', 'cf-radar-chart__tooltip-row',
+  classes: [
+    'cf-radar-chart__key--s1',
+    'cf-radar-chart__key--s2',
+    'cf-radar-chart__note',
+    'cf-radar-chart__spoke--active',
+    'cf-radar-chart__tooltip-row',
   ],
 });

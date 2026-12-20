@@ -10,7 +10,13 @@ import { launch, ENGINE_NAMES } from './engines.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const ORIGIN = 'https://docs.test';
-const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2' };
+const TYPES: Readonly<Record<string, string>> = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.woff2': 'font/woff2',
+};
 let site: string;
 
 beforeAll(async () => {
@@ -20,13 +26,22 @@ beforeAll(async () => {
 afterAll(() => removeWhole(site));
 
 it('has no link to a page or a heading that is not there', () => {
-  const pages = new Map(fs.readdirSync(site).filter((file) => file.endsWith('.html')).map((file) => [file, fs.readFileSync(path.join(site, file), 'utf8')]));
+  const pages = new Map(
+    fs
+      .readdirSync(site)
+      .filter((file) => file.endsWith('.html'))
+      .map((file) => [file, fs.readFileSync(path.join(site, file), 'utf8')]),
+  );
   // The samples have links of their own, to addresses that are made up.
   const outside = (html: string): string => html.replaceAll(/<div class="docs-room">.*?<cf-tabs class="docs-code"/gs, '');
-  const dead = [...pages].flatMap(([page, html]) => [...outside(html).matchAll(/ href="([^":]*)"/g)]
-    .map(([, link = '']) => link.split('#'))
-    .filter(([file = '', id]) => !file.endsWith('.css') && (id === undefined ? !pages.has(file) : !pages.get(file || page)?.includes(` id="${id}"`)))
-    .map((link) => `${page}: ${link.join('#')}`));
+  const dead = [...pages].flatMap(([page, html]) =>
+    [...outside(html).matchAll(/ href="([^":]*)"/g)]
+      .map(([, link = '']) => link.split('#'))
+      .filter(
+        ([file = '', id]) => !file.endsWith('.css') && (id === undefined ? !pages.has(file) : !pages.get(file || page)?.includes(` id="${id}"`)),
+      )
+      .map((link) => `${page}: ${link.join('#')}`),
+  );
   expect(dead).toEqual([]);
 });
 
@@ -43,7 +58,9 @@ describe.concurrent.each(ENGINE_NAMES)('a reader in %s', (engine) => {
       const file = path.join(site, new URL(route.request().url()).pathname);
       return route.fulfill({ contentType: TYPES[path.extname(file)] ?? 'text/plain', body: fs.readFileSync(file) });
     });
-    context.on('console', (message) => { if (['error', 'warning'].includes(message.type())) faults.push(message.text()); });
+    context.on('console', (message) => {
+      if (['error', 'warning'].includes(message.type())) faults.push(message.text());
+    });
     context.on('weberror', (error) => faults.push(error.error().message));
   });
   afterAll(() => browser.close());
@@ -58,7 +75,7 @@ describe.concurrent.each(ENGINE_NAMES)('a reader in %s', (engine) => {
   it('sees the samples with their settings, with the page marked in the menu', async ({ expect }) => {
     const page = await open('data-table.html');
     const current = page.getByRole('navigation', { name: 'Documentation' }).locator('[aria-current="page"]');
-    expect([await current.innerText(), await page.locator('.docs-room').first().locator('tbody tr').count() > 1]).toEqual(['Data table', true]);
+    expect([await current.innerText(), (await page.locator('.docs-room').first().locator('tbody tr').count()) > 1]).toEqual(['Data table', true]);
     expect(faults).toEqual([]);
   });
 
@@ -92,11 +109,13 @@ describe.concurrent.each(ENGINE_NAMES)('a reader in %s', (engine) => {
     const heading = await page.locator('#when-to-use-it').boundingBox();
     expect([await page.evaluate(() => scrollY > 0), heading !== null && heading.y >= 0 && heading.y < 800]).toEqual([true, true]);
     // The first sample is closed, and the other two show their list.
-    const lists = await page.locator('.docs-room').evaluateAll((rooms) => rooms.map((room) => {
-      const list = room.querySelector('cf-combobox')?.shadowRoot?.querySelector('[role="listbox"]')?.getBoundingClientRect();
-      if (list === undefined || list.height === 0) return 'closed';
-      return list.bottom <= room.getBoundingClientRect().bottom + 1 ? 'has room' : 'covers the code';
-    }));
+    const lists = await page.locator('.docs-room').evaluateAll((rooms) =>
+      rooms.map((room) => {
+        const list = room.querySelector('cf-combobox')?.shadowRoot?.querySelector('[role="listbox"]')?.getBoundingClientRect();
+        if (list === undefined || list.height === 0) return 'closed';
+        return list.bottom <= room.getBoundingClientRect().bottom + 1 ? 'has room' : 'covers the code';
+      }),
+    );
     expect(lists).toEqual(['closed', 'has room', 'has room']);
   });
 

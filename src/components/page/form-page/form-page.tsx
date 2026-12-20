@@ -41,8 +41,12 @@ const NARROW = 480;
 @Component({
   tag: 'cf-form-page',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'form-page.css',
-    '../../text-styles/eyebrow-label/eyebrow-label.css', '../../text-styles/page-title/page-title.css', 'form-page.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'form-page.css',
+    '../../text-styles/eyebrow-label/eyebrow-label.css',
+    '../../text-styles/page-title/page-title.css',
+    'form-page.host.css',
   ],
   shadow: true,
 })
@@ -68,7 +72,9 @@ export class CfFormPage {
   private readonly widened = new WeakSet<Element>();
   private readonly resize = resizeObserver(() => this.fitActions());
   private aside?: HTMLElement;
-  private readonly asideResize = resizeObserver(() => { this.asideScrolls = this.aside !== undefined && this.aside.scrollHeight > this.aside.clientHeight; });
+  private readonly asideResize = resizeObserver(() => {
+    this.asideScrolls = this.aside !== undefined && this.aside.scrollHeight > this.aside.clientHeight;
+  });
   private readonly takeAside = (aside?: HTMLElement): void => {
     if (aside === this.aside) return;
     this.asideResize.disconnect();
@@ -121,19 +127,39 @@ export class CfFormPage {
     const Title = headingTag(this.headingLevel, 1);
     return (
       <div part="heading-group" class="cf-form-page__heading-group">
-        {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
+        {this.eyebrow ? (
+          <p part="eyebrow" class="cf-eyebrow-label">
+            {this.eyebrow}
+          </p>
+        ) : null}
         <slot name="progress"></slot>
-        <Title part="title" class="cf-page-title" tabindex="-1">{this.heading}</Title>
-        {this.lead ? <p part="lead" class="cf-form-page__lead">{this.lead}</p> : null}
+        <Title part="title" class="cf-page-title" tabindex="-1">
+          {this.heading}
+        </Title>
+        {this.lead ? (
+          <p part="lead" class="cf-form-page__lead">
+            {this.lead}
+          </p>
+        ) : null}
       </div>
     );
   }
 
   private renderAside(): VNode {
     return (
-      <aside part="aside" class="cf-form-page__aside" ref={this.takeAside} tabindex={this.asideScrolls ? '0' : undefined}
-        aria-labelledby={(this.asideHeading ?? textOf(this.host, 'getHelp')) ? 'aside-title' : undefined} aria-label={(this.asideHeading ?? textOf(this.host, 'getHelp')) ? undefined : textOf(this.host, 'help')}>
-        {(this.asideHeading ?? textOf(this.host, 'getHelp')) ? <h2 part="aside-title" class="cf-form-page__aside-title" id="aside-title">{this.asideHeading ?? textOf(this.host, 'getHelp')}</h2> : null}
+      <aside
+        part="aside"
+        class="cf-form-page__aside"
+        ref={this.takeAside}
+        tabindex={this.asideScrolls ? '0' : undefined}
+        aria-labelledby={(this.asideHeading ?? textOf(this.host, 'getHelp')) ? 'aside-title' : undefined}
+        aria-label={(this.asideHeading ?? textOf(this.host, 'getHelp')) ? undefined : textOf(this.host, 'help')}
+      >
+        {(this.asideHeading ?? textOf(this.host, 'getHelp')) ? (
+          <h2 part="aside-title" class="cf-form-page__aside-title" id="aside-title">
+            {this.asideHeading ?? textOf(this.host, 'getHelp')}
+          </h2>
+        ) : null}
         <slot name="aside"></slot>
       </aside>
     );
@@ -144,14 +170,24 @@ export class CfFormPage {
     return (
       <div part="base" class={hasAside ? 'cf-form-page cf-form-page--with-aside' : 'cf-form-page'}>
         <div part="body" class="cf-form-page__body">
-          {this.slots.has('nav') ? <div part="nav" class="cf-form-page__nav"><slot name="nav"></slot></div> : null}
+          {this.slots.has('nav') ? (
+            <div part="nav" class="cf-form-page__nav">
+              <slot name="nav"></slot>
+            </div>
+          ) : null}
           <div part="column" class="cf-form-page__column">
             <slot name="errors"></slot>
             {this.renderHeadingGroup()}
             <slot name="status"></slot>
             <div part="form" class="cf-form-page__form">
-              <div part="fields" class="cf-form-page__fields"><slot></slot></div>
-              {this.slots.has('actions') ? <div part="actions" class="cf-form-page__actions"><slot name="actions" onSlotchange={this.onActionsChange}></slot></div> : null}
+              <div part="fields" class="cf-form-page__fields">
+                <slot></slot>
+              </div>
+              {this.slots.has('actions') ? (
+                <div part="actions" class="cf-form-page__actions">
+                  <slot name="actions" onSlotchange={this.onActionsChange}></slot>
+                </div>
+              ) : null}
             </div>
           </div>
           {hasAside ? this.renderAside() : null}

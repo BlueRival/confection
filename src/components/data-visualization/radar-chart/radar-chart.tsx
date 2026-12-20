@@ -18,7 +18,6 @@ import type { TextKey } from '../../../shared/language/english';
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { series: [] as RadarSeries[] };
 
-
 // How far from the top spoke a ring value starts, in px: past the 6 px ring around a point on the spoke, with 4 px clear.
 const RING_VALUE_START = 10;
 
@@ -38,10 +37,17 @@ const RING_VALUE_START = 10;
 @Component({
   tag: 'cf-radar-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'radar-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'radar-chart.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'radar-chart.host.css',
   ],
   shadow: true,
 })
@@ -55,7 +61,11 @@ export class CfRadarChart extends CfChart {
   /** The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English. */
   @Prop() categoryLabel?: string;
   /** When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
+    index: number;
+    label: string | undefined;
+    values: Readonly<Record<string, number | null | undefined>> | undefined;
+  }>;
 
   protected override kind: TextKey = 'radarChart';
 
@@ -64,15 +74,31 @@ export class CfRadarChart extends CfChart {
     super.componentWillRender();
   }
 
-  override get height(): number { return CIRCLE_HEIGHTS[this.size] ?? CIRCLE_HEIGHTS.md; }
-  private get axes(): ChartRow[] { return this.data ?? []; }
-  private slotOf(s: RadarSeries, i: number): number { return Math.min(2, Math.max(1, s.slot ?? i + 1)); }
-  private get valid(): boolean { return this.axes.length >= 3 && this.axes.length <= MAX_AXES && this.series.length >= 1 && this.series.length <= MAX_SERIES; }
-  private cellOf(r: ChartRow, s: RadarSeries): number | null { return r.values?.[s.key] ?? null; }
+  override get height(): number {
+    return CIRCLE_HEIGHTS[this.size] ?? CIRCLE_HEIGHTS.md;
+  }
+  private get axes(): ChartRow[] {
+    return this.data ?? [];
+  }
+  private slotOf(s: RadarSeries, i: number): number {
+    return Math.min(2, Math.max(1, s.slot ?? i + 1));
+  }
+  private get valid(): boolean {
+    return this.axes.length >= 3 && this.axes.length <= MAX_AXES && this.series.length >= 1 && this.series.length <= MAX_SERIES;
+  }
+  private cellOf(r: ChartRow, s: RadarSeries): number | null {
+    return r.values?.[s.key] ?? null;
+  }
 
-  protected override get points(): ChartPoint[] { return this.axes.map((r) => ({ label: r.label ?? '', value: null })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'measure'), ...this.series.map((s) => s.label)]; }
-  protected override get tableRows(): string[][] { return this.axes.map((r) => [r.label ?? '', ...this.series.map((s) => formatValue(this.cellOf(r, s), this.fmt))]); }
+  protected override get points(): ChartPoint[] {
+    return this.axes.map((r) => ({ label: r.label ?? '', value: null }));
+  }
+  protected override get tableColumns(): string[] {
+    return [this.categoryLabel ?? textOf(this.host, 'measure'), ...this.series.map((s) => s.label)];
+  }
+  protected override get tableRows(): string[][] {
+    return this.axes.map((r) => [r.label ?? '', ...this.series.map((s) => formatValue(this.cellOf(r, s), this.fmt))]);
+  }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const r = this.axes[i];
@@ -96,7 +122,8 @@ export class CfRadarChart extends CfChart {
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch cf-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
             <span class="cf-legend__label">{s.label}</span>
-          </li>))}
+          </li>
+        ))}
       </ul>
     );
   }
@@ -112,7 +139,8 @@ export class CfRadarChart extends CfChart {
             <span class={`cf-chart-tooltip__key cf-radar-chart__key--s${this.slotOf(s, i)}`}></span>
             <span class="cf-chart-tooltip__value">{formatValue(this.cellOf(r, s), this.fmt)}</span>
             <span class="cf-chart-tooltip__label">{s.label}</span>
-          </div>))}
+          </div>
+        ))}
       </div>
     );
   }
@@ -128,10 +156,11 @@ export class CfRadarChart extends CfChart {
   // The chart takes the room of the card: the labels wrap to the width that lets the outer ring be the largest at which every label is inside the drawing.
   // A wrap that cuts a label with an ellipsis is taken only when no other wrap keeps every label whole.
   private fitLabels(w: number, plotH: number, labelAt: RadarPlot['labelAt']): { R: number; lines: string[][] } {
-    const boxesOf = (R: number, lines: string[][]): Box[] => lines.flatMap((rowLines, i) => {
-      const at = labelAt(i, R, rowLines.length);
-      return rowLines.map((line, k) => labelBox({ x: at.x, y: at.first + k * LINE, text: line, size: FONT, glyph: AXIS_GLYPH, anchor: at.anchor }));
-    });
+    const boxesOf = (R: number, lines: string[][]): Box[] =>
+      lines.flatMap((rowLines, i) => {
+        const at = labelAt(i, R, rowLines.length);
+        return rowLines.map((line, k) => labelBox({ x: at.x, y: at.first + k * LINE, text: line, size: FONT, glyph: AXIS_GLYPH, anchor: at.anchor }));
+      });
     const inside = (box: Box): boolean => box.x0 >= 0 && box.x1 <= w && box.y0 >= 4 && box.y1 <= plotH - 2;
     const choices = [24, 18, 14, 11, 9].map((chars) => {
       const lines = this.axes.map((r) => wrapOrCut(r.label ?? '', chars, chars < 14 ? 3 : 2));
@@ -169,16 +198,30 @@ export class CfRadarChart extends CfChart {
     // The scale numbers start beside the top spoke at the height of their rings, clear of the points on the spoke, over the shapes, with a halo. The outer ones come
     // first, and one that would touch another is left out.
     const outerFirst = [...ticks].reverse();
-    const keep = keepClear(outerFirst.map((t) => labelBox({ x: cx + RING_VALUE_START, y: cy - radius(t) + 0.32 * FONT, text: fmtTick(t), size: FONT, glyph: AXIS_GLYPH, anchor: 'start' })));
+    const keep = keepClear(
+      outerFirst.map((t) =>
+        labelBox({ x: cx + RING_VALUE_START, y: cy - radius(t) + 0.32 * FONT, text: fmtTick(t), size: FONT, glyph: AXIS_GLYPH, anchor: 'start' }),
+      ),
+    );
     const scale = outerFirst.map((t, k) => ({ t, shown: keep[k] === true }));
     return { cx, cy, R, lines, ticks, scale, angle, at, radius, fmtTick, labelAt };
   }
 
   // The note drawn in place of a chart whose data does not fit the form.
   private renderNote(w: number, plotH: number): VNode {
-    const note = ['A radar chart shows 3 to 6 axes and up to 2 series.', 'Use grouped bars or small multiples for this data. The table has every value.']
-      .flatMap((sentence) => wrapOrCut(sentence, Math.max(8, Math.floor((w - 16) / (13 * AXIS_GLYPH))), 3));
-    return <text class="cf-radar-chart__note" x={w / 2} y={plotH / 2 - ((note.length - 1) * 20) / 2} text-anchor="middle">{note.map((line, n) => <tspan x={w / 2} dy={n ? 20 : 0}>{line}</tspan>)}</text>;
+    const note = [
+      'A radar chart shows 3 to 6 axes and up to 2 series.',
+      'Use grouped bars or small multiples for this data. The table has every value.',
+    ].flatMap((sentence) => wrapOrCut(sentence, Math.max(8, Math.floor((w - 16) / (13 * AXIS_GLYPH))), 3));
+    return (
+      <text class="cf-radar-chart__note" x={w / 2} y={plotH / 2 - ((note.length - 1) * 20) / 2} text-anchor="middle">
+        {note.map((line, n) => (
+          <tspan x={w / 2} dy={n ? 20 : 0}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+    );
   }
 
   protected override renderPlot(w: number, plotH: number): VNode {
@@ -191,18 +234,59 @@ export class CfRadarChart extends CfChart {
       const [ax, ay] = at(this.active, Math.max(...this.series.map((s) => radius(row?.values?.[s.key] ?? 0))));
       this.anchor = { x: ax, y: ay };
     }
-    const ring = (t: number): string => `${rows.map((_, i) => `${i ? 'L' : 'M'}${at(i, radius(t)).map((c) => c.toFixed(1)).join(',')}`).join('')}Z`;
-    const shape = (s: RadarSeries): string => `${rows.map((r, i) => `${i ? 'L' : 'M'}${at(i, radius(r.values?.[s.key] ?? 0)).map((c) => c.toFixed(1)).join(',')}`).join('')}Z`;
+    const ring = (t: number): string =>
+      `${rows
+        .map(
+          (_, i) =>
+            `${i ? 'L' : 'M'}${at(i, radius(t))
+              .map((c) => c.toFixed(1))
+              .join(',')}`,
+        )
+        .join('')}Z`;
+    const shape = (s: RadarSeries): string =>
+      `${rows
+        .map(
+          (r, i) =>
+            `${i ? 'L' : 'M'}${at(i, radius(r.values?.[s.key] ?? 0))
+              .map((c) => c.toFixed(1))
+              .join(',')}`,
+        )
+        .join('')}Z`;
     return (
       <Fragment>
-        {m.ticks.map((t) => <path class="cf-radar-chart__ring" d={ring(t)}></path>)}
-        {rows.map((_, i) => <line class={`cf-radar-chart__spoke ${i === this.active ? 'cf-radar-chart__spoke--active' : ''}`} x1={cx} y1={cy}
-          x2={at(i, m.R)[0]} y2={at(i, m.R)[1]}></line>)}
-        {this.series.map((s, i) => <path class={`cf-radar-chart__area cf-radar-chart__area--s${this.slotOf(s, i)}`} d={shape(s)} pointer-events="none"></path>)}
+        {m.ticks.map((t) => (
+          <path class="cf-radar-chart__ring" d={ring(t)}></path>
+        ))}
+        {rows.map((_, i) => (
+          <line
+            class={`cf-radar-chart__spoke ${i === this.active ? 'cf-radar-chart__spoke--active' : ''}`}
+            x1={cx}
+            y1={cy}
+            x2={at(i, m.R)[0]}
+            y2={at(i, m.R)[1]}
+          ></line>
+        ))}
+        {this.series.map((s, i) => (
+          <path class={`cf-radar-chart__area cf-radar-chart__area--s${this.slotOf(s, i)}`} d={shape(s)} pointer-events="none"></path>
+        ))}
         {this.series.map((s, k) => rows.map((r, i) => this.renderDot([at(i, radius(r.values?.[s.key] ?? 0)), this.slotOf(s, k)])))}
-        {m.scale.map(({ t, shown }) => (shown ? <text class="cf-radar-chart__tick" x={cx + RING_VALUE_START} y={cy - radius(t)} dy="0.32em" text-anchor="start" pointer-events="none">{m.fmtTick(t)}</text> : null))}
+        {m.scale.map(({ t, shown }) =>
+          shown ? (
+            <text class="cf-radar-chart__tick" x={cx + RING_VALUE_START} y={cy - radius(t)} dy="0.32em" text-anchor="start" pointer-events="none">
+              {m.fmtTick(t)}
+            </text>
+          ) : null,
+        )}
         {rows.map((_, i) => this.renderLabel(m, i))}
-        <rect class="cf-chart-axis__hit" x="0" y="0" width={w} height={plotH} onPointerMove={(e: PointerEvent) => this.pick(e, cx, cy, rows.length)} onPointerDown={(e: PointerEvent) => this.pick(e, cx, cy, rows.length)}></rect>
+        <rect
+          class="cf-chart-axis__hit"
+          x="0"
+          y="0"
+          width={w}
+          height={plotH}
+          onPointerMove={(e: PointerEvent) => this.pick(e, cx, cy, rows.length)}
+          onPointerDown={(e: PointerEvent) => this.pick(e, cx, cy, rows.length)}
+        ></rect>
       </Fragment>
     );
   }
@@ -220,8 +304,18 @@ export class CfRadarChart extends CfChart {
     const rowLines = m.lines[i] ?? [];
     const { x, first, anchor } = m.labelAt(i, m.R, rowLines.length);
     return (
-      <text class={`cf-chart-axis__category ${i === this.active ? 'cf-chart-axis__category--active' : ''}`} x={x} y={first} text-anchor={anchor} pointer-events="none">
-        {rowLines.map((line, k) => <tspan x={x} dy={k ? LINE : 0}>{line}</tspan>)}
+      <text
+        class={`cf-chart-axis__category ${i === this.active ? 'cf-chart-axis__category--active' : ''}`}
+        x={x}
+        y={first}
+        text-anchor={anchor}
+        pointer-events="none"
+      >
+        {rowLines.map((line, k) => (
+          <tspan x={x} dy={k ? LINE : 0}>
+            {line}
+          </tspan>
+        ))}
       </text>
     );
   }

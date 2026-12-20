@@ -1,7 +1,16 @@
 import { GLYPH } from '../../../shared/chart.helpers';
 import type { Box } from '../../../shared/label-boxes';
 import { AXIS_GLYPH, labelBox, time, todayString, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
-import type { RoadmapBar, RoadmapBlock, RoadmapInitiative, RoadmapLane, RoadmapLaneRows, RoadmapLayout, RoadmapStatus, RoadmapWords } from './roadmap-chart.types';
+import type {
+  RoadmapBar,
+  RoadmapBlock,
+  RoadmapInitiative,
+  RoadmapLane,
+  RoadmapLaneRows,
+  RoadmapLayout,
+  RoadmapStatus,
+  RoadmapWords,
+} from './roadmap-chart.types';
 
 export const FONT = 13;
 export const HEADER = 64;
@@ -29,12 +38,17 @@ export const quarter = (text: string): number => {
 export const quarterLabel = (n: number): string => `Q${(n % 4) + 1} ${Math.floor(n / 4)}`;
 
 // The initiatives the chart draws: the ones in a lane of the chart. The drawing, the readings, the table, and the counts of a summary all take them from here.
-export const drawnInitiatives = (lanes: readonly RoadmapLane[] | null | undefined, initiatives: readonly RoadmapInitiative[] | null | undefined): RoadmapInitiative[] =>
-  (initiatives ?? []).filter((i) => (lanes ?? []).some((l) => l.key === i.lane));
+export const drawnInitiatives = (
+  lanes: readonly RoadmapLane[] | null | undefined,
+  initiatives: readonly RoadmapInitiative[] | null | undefined,
+): RoadmapInitiative[] => (initiatives ?? []).filter((i) => (lanes ?? []).some((l) => l.key === i.lane));
 // The status an initiative is drawn with: one that is not known is planned.
 export const statusOf = (item: RoadmapInitiative): RoadmapStatus => (item.status && Object.hasOwn(STATUS, item.status) ? item.status : 'planned');
 // How many of the drawn initiatives have each status, as { done, 'in-progress', planned }.
-export const roadmapCounts = (lanes: readonly RoadmapLane[] | null | undefined, initiatives: readonly RoadmapInitiative[] | null | undefined): Record<string, number> => {
+export const roadmapCounts = (
+  lanes: readonly RoadmapLane[] | null | undefined,
+  initiatives: readonly RoadmapInitiative[] | null | undefined,
+): Record<string, number> => {
   const counts: Record<string, number> = { done: 0, 'in-progress': 0, planned: 0 };
   for (const item of drawnInitiatives(lanes, initiatives)) counts[statusOf(item)] = (counts[statusOf(item)] ?? 0) + 1;
   return counts;
@@ -42,21 +56,30 @@ export const roadmapCounts = (lanes: readonly RoadmapLane[] | null | undefined, 
 
 // Initiatives in reading order: by lane, then by start.
 export function orderedOf(lanes: readonly RoadmapLane[], initiatives: readonly RoadmapInitiative[]): RoadmapInitiative[] {
-  return [...drawnInitiatives(lanes, initiatives)]
-    .sort((a, b) => lanes.findIndex((l) => l.key === a.lane) - lanes.findIndex((l) => l.key === b.lane) || quarter(a.start) - quarter(b.start) || quarter(a.end) - quarter(b.end));
+  return [...drawnInitiatives(lanes, initiatives)].sort(
+    (a, b) =>
+      lanes.findIndex((l) => l.key === a.lane) - lanes.findIndex((l) => l.key === b.lane) ||
+      quarter(a.start) - quarter(b.start) ||
+      quarter(a.end) - quarter(b.end),
+  );
 }
 
 // The lane rows: each lane's initiatives placed on the first sub-row where they do not overlap.
 export function laneRowsOf(lanes: readonly RoadmapLane[], ordered: readonly RoadmapInitiative[]): RoadmapLaneRows[] {
-  return lanes.map((lane) => {
-    const rows: RoadmapLaneRows['rows'] = [];
-    for (const item of ordered.filter((i) => i.lane === lane.key)) {
-      const s = quarter(item.start);
-      const row = rows.find((r) => r.end < s);
-      if (row) { row.items.push(item); row.end = quarter(item.end); } else rows.push({ items: [item], end: quarter(item.end) });
-    }
-    return { lane, rows };
-  }).filter((l) => l.rows.length);
+  return lanes
+    .map((lane) => {
+      const rows: RoadmapLaneRows['rows'] = [];
+      for (const item of ordered.filter((i) => i.lane === lane.key)) {
+        const s = quarter(item.start);
+        const row = rows.find((r) => r.end < s);
+        if (row) {
+          row.items.push(item);
+          row.end = quarter(item.end);
+        } else rows.push({ items: [item], end: quarter(item.end) });
+      }
+      return { lane, rows };
+    })
+    .filter((l) => l.rows.length);
 }
 
 // The first and last quarter shown.
@@ -72,10 +95,16 @@ export function compactName(item: RoadmapInitiative, w: number, word: string): s
 }
 
 // The height of the row of an initiative in a compact chart: the bar, the status, and the lines of the name.
-export const compactRow = (item: RoadmapInitiative, w: number, word: string): number => COMPACT_ROW + (compactName(item, w, word).length - 1) * NAME_LINE;
+export const compactRow = (item: RoadmapInitiative, w: number, word: string): number =>
+  COMPACT_ROW + (compactName(item, w, word).length - 1) * NAME_LINE;
 
 // What every lane and bar is laid out with: the width, whether the chart is compact, the width of the lane names, and the status words.
-interface Frame { readonly w: number; readonly compact: boolean; readonly laneW: number; readonly words: RoadmapWords }
+interface Frame {
+  readonly w: number;
+  readonly compact: boolean;
+  readonly laneW: number;
+  readonly words: RoadmapWords;
+}
 
 // The lanes laid out from the top of the first one (HEADER), and the bottom of the last.
 function blocksOf(laneRows: readonly RoadmapLaneRows[], { w, compact, laneW, words }: Frame): { blocks: RoadmapBlock[]; top: number } {
@@ -98,13 +127,23 @@ function blocksOf(laneRows: readonly RoadmapLaneRows[], { w, compact, laneW, wor
       }
       top += 4;
     }
-    return { lane, laneTop, laneBottom: top, items, laneLines: compact ? [lane.label] : wrapOrCut(lane.label, Math.floor(laneW / (FONT * AXIS_GLYPH)), 2) };
+    return {
+      lane,
+      laneTop,
+      laneBottom: top,
+      items,
+      laneLines: compact ? [lane.label] : wrapOrCut(lane.label, Math.floor(laneW / (FONT * AXIS_GLYPH)), 2),
+    };
   });
   return { blocks, top };
 }
 
 // One bar placed in its row.
-function placeBar(item: RoadmapInitiative, at: { readonly y: number; readonly rowH: number; readonly i: number }, ctx: Frame & { readonly x: (q: number) => number }): RoadmapBar {
+function placeBar(
+  item: RoadmapInitiative,
+  at: { readonly y: number; readonly rowH: number; readonly i: number },
+  ctx: Frame & { readonly x: (q: number) => number },
+): RoadmapBar {
   const { y, rowH, i } = at;
   const status = statusOf(item);
   const word = ctx.words[status];
@@ -121,7 +160,11 @@ function placeBar(item: RoadmapInitiative, at: { readonly y: number; readonly ro
 }
 
 // The drawing `w` px wide over the quarters of `range`, with the status `words`: the lanes, the bars, and the scale of the quarters. The pointer and the height read it as well, so the one place decides every size.
-export function layoutOf(lanes: readonly RoadmapLane[], initiatives: readonly RoadmapInitiative[], view: { readonly range: readonly [number, number]; readonly w: number; readonly words: RoadmapWords }): RoadmapLayout {
+export function layoutOf(
+  lanes: readonly RoadmapLane[],
+  initiatives: readonly RoadmapInitiative[],
+  view: { readonly range: readonly [number, number]; readonly w: number; readonly words: RoadmapWords },
+): RoadmapLayout {
   const { range, w, words } = view;
   const compact = w < COMPACT;
   const [q0, q1] = range;
@@ -155,8 +198,13 @@ export const isYearQuarter = (q: number, n: number): boolean => q % 4 === 0 || n
 // The boxes of every text of the drawing, so the Today line stops short of each of them.
 export function textBoxes(layout: RoadmapLayout): Box[] {
   const { compact, w, x, q0, count, colW } = layout;
-  const at = (text: string, tx: number, ty: number, anchor: 'start' | 'middle' | 'end' = 'start', dy = 0): Box => labelBox({ x: tx, y: ty + dy, text, size: FONT, glyph: AXIS_GLYPH, anchor });
-  const laneBoxes = layout.blocks.flatMap((b) => b.laneLines.map((line, n) => (compact ? at(line, 8, b.laneTop + (COMPACT_LANE - 2) / 2, 'start', 0.32 * FONT) : at(line, 0, b.laneTop + PAD + 18 + n * 17))));
+  const at = (text: string, tx: number, ty: number, anchor: 'start' | 'middle' | 'end' = 'start', dy = 0): Box =>
+    labelBox({ x: tx, y: ty + dy, text, size: FONT, glyph: AXIS_GLYPH, anchor });
+  const laneBoxes = layout.blocks.flatMap((b) =>
+    b.laneLines.map((line, n) =>
+      compact ? at(line, 8, b.laneTop + (COMPACT_LANE - 2) / 2, 'start', 0.32 * FONT) : at(line, 0, b.laneTop + PAD + 18 + n * 17),
+    ),
+  );
   const headerBoxes = Array.from({ length: count }, (_, n) => [
     ...(isYearQuarter(q0 + n, n) ? [at(String(Math.floor((q0 + n) / 4)), x(q0 + n) + 4, 36)] : []),
     at(`Q${((q0 + n) % 4) + 1}`, x(q0 + n) + colW / 2, 52, 'middle'),
@@ -164,7 +212,10 @@ export function textBoxes(layout: RoadmapLayout): Box[] {
   const barBoxes = layout.bars.flatMap(({ lines, showStatus, word, boxX, textTop, y }) => {
     return compact
       ? [...lines.map((line, n) => at(line, 8, y + 18 + n * NAME_LINE)), at(word, w - 8, y + 18, 'end')]
-      : [...lines.map((line, n) => at(line, boxX + 34, textTop + n * NAME_LINE, 'start', 0.32 * FONT)), ...(showStatus ? [at(word, boxX + 34, textTop + lines.length * NAME_LINE + 2, 'start', 0.32 * FONT)] : [])];
+      : [
+          ...lines.map((line, n) => at(line, boxX + 34, textTop + n * NAME_LINE, 'start', 0.32 * FONT)),
+          ...(showStatus ? [at(word, boxX + 34, textTop + lines.length * NAME_LINE + 2, 'start', 0.32 * FONT)] : []),
+        ];
   });
   return [...laneBoxes, ...headerBoxes, ...barBoxes];
 }

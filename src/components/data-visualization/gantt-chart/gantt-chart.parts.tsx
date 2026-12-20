@@ -10,8 +10,18 @@ export function legendOf(phases: readonly { slot: number; label: string }[], has
   if (!phases.length && !hasMilestones) return null;
   return (
     <ul class="cf-legend" part="legend" role="list" aria-label={textOf(host, 'phases')}>
-      {phases.map((p) => <li class="cf-legend__item"><span class={`cf-legend__swatch cf-legend__swatch--${p.slot}`} aria-hidden="true"></span><span class="cf-legend__label">{p.label}</span></li>)}
-      {hasMilestones ? <li class="cf-legend__item"><span class="cf-legend__swatch cf-gantt-chart__swatch--diamond cf-gantt-chart__swatch--neutral" aria-hidden="true"></span><span class="cf-legend__label">{textOf(host, 'milestone')}</span></li> : null}
+      {phases.map((p) => (
+        <li class="cf-legend__item">
+          <span class={`cf-legend__swatch cf-legend__swatch--${p.slot}`} aria-hidden="true"></span>
+          <span class="cf-legend__label">{p.label}</span>
+        </li>
+      ))}
+      {hasMilestones ? (
+        <li class="cf-legend__item">
+          <span class="cf-legend__swatch cf-gantt-chart__swatch--diamond cf-gantt-chart__swatch--neutral" aria-hidden="true"></span>
+          <span class="cf-legend__label">{textOf(host, 'milestone')}</span>
+        </li>
+      ) : null}
     </ul>
   );
 }
@@ -21,7 +31,9 @@ export function headerCells(f: GanttFrame, top: number): VNode {
   const { line } = f;
   return (
     <Fragment>
-      {line.cells.map((m) => <line class="cf-chart-axis__grid" x1={Math.round(line.x(m)) + 0.5} x2={Math.round(line.x(m)) + 0.5} y1={top - 2} y2={f.bottom}></line>)}
+      {line.cells.map((m) => (
+        <line class="cf-chart-axis__grid" x1={Math.round(line.x(m)) + 0.5} x2={Math.round(line.x(m)) + 0.5} y1={top - 2} y2={f.bottom}></line>
+      ))}
     </Fragment>
   );
 }
@@ -32,15 +44,27 @@ export function headerLabels(f: GanttFrame): VNode {
     <Fragment>
       {line.cells.map((m, i) => (
         <Fragment>
-          {isYearStart(m, i) ? <text class="cf-gantt-chart__year" x={line.x(m) + 4} y="36">{yearOf(m)}</text> : null}
-          <text class="cf-gantt-chart__month" x={(line.x(m) + line.x(line.cellEnd(m))) / 2} y="52" text-anchor="middle">{monthText(line, m, f.language)}</text>
-        </Fragment>))}
+          {isYearStart(m, i) ? (
+            <text class="cf-gantt-chart__year" x={line.x(m) + 4} y="36">
+              {yearOf(m)}
+            </text>
+          ) : null}
+          <text class="cf-gantt-chart__month" x={(line.x(m) + line.x(line.cellEnd(m))) / 2} y="52" text-anchor="middle">
+            {monthText(line, m, f.language)}
+          </text>
+        </Fragment>
+      ))}
     </Fragment>
   );
 }
 
 // The lines of a name or a phase label, set from its first baseline.
-const lineText = (g: GanttRow): VNode[] => g.lines.map((line, n) => <tspan x={g.nameX} dy={n ? NAME_LINE : 0}>{line}</tspan>);
+const lineText = (g: GanttRow): VNode[] =>
+  g.lines.map((line, n) => (
+    <tspan x={g.nameX} dy={n ? NAME_LINE : 0}>
+      {line}
+    </tspan>
+  ));
 
 // A phase: its label, and its bar from its first start to its last end (wide charts only).
 export function groupRow(g: GanttRow, f: GanttFrame, tasks: readonly GanttTask[], slot: number): VNode {
@@ -49,8 +73,19 @@ export function groupRow(g: GanttRow, f: GanttFrame, tasks: readonly GanttTask[]
   const ge = Math.max(...tasks.map((t) => time(endOf(t)) + DAY));
   return (
     <g class={`cf-gantt-chart__task cf-gantt-chart__task--s${slot}`}>
-      <text class={`cf-gantt-chart__group-label ${f.compact ? 'cf-gantt-chart__group-label--band' : ''}`} x={g.nameX} y={g.baseline}>{lineText(g)}</text>
-      {f.compact ? null : <rect class="cf-gantt-chart__phase-bar" x={x(gs)} y={g.top + (g.height - 2) / 2 - 3} width={Math.max(2, x(ge) - x(gs))} height="6" rx="3"></rect>}
+      <text class={`cf-gantt-chart__group-label ${f.compact ? 'cf-gantt-chart__group-label--band' : ''}`} x={g.nameX} y={g.baseline}>
+        {lineText(g)}
+      </text>
+      {f.compact ? null : (
+        <rect
+          class="cf-gantt-chart__phase-bar"
+          x={x(gs)}
+          y={g.top + (g.height - 2) / 2 - 3}
+          width={Math.max(2, x(ge) - x(gs))}
+          height="6"
+          rx="3"
+        ></rect>
+      )}
     </g>
   );
 }
@@ -67,7 +102,9 @@ function mark(t: GanttTask, f: GanttFrame, y: number): VNode {
   return (
     <Fragment>
       <rect class="cf-gantt-chart__bar" x={xs + 0.5} y={y + 0.5} width={Math.max(4, xe - xs - 1)} height={f.barH - 1} rx="4"></rect>
-      {done > 0 ? <rect class="cf-gantt-chart__progress" x={xs} y={y} width={Math.max(2, ((xe - xs) * done) / 100)} height={f.barH} rx="4"></rect> : null}
+      {done > 0 ? (
+        <rect class="cf-gantt-chart__progress" x={xs} y={y} width={Math.max(2, ((xe - xs) * done) / 100)} height={f.barH} rx="4"></rect>
+      ) : null}
     </Fragment>
   );
 }
@@ -77,8 +114,18 @@ export function taskRow(g: GanttRow, f: GanttFrame, t: GanttTask, slot: number):
   const isActive = g.index === f.activeIndex;
   return (
     <g class={`cf-gantt-chart__task cf-gantt-chart__task--s${slot}`}>
-      <text class={`cf-gantt-chart__task-label ${f.compact ? 'cf-gantt-chart__task-label--outside' : ''} ${isActive ? 'cf-gantt-chart__task-label--active' : ''}`} x={g.nameX} y={g.baseline}>{lineText(g)}</text>
-      {f.compact ? <text class="cf-gantt-chart__range cf-gantt-chart__range--outside" x={f.w - 8} y={g.baseline} text-anchor="end">{g.range}</text> : null}
+      <text
+        class={`cf-gantt-chart__task-label ${f.compact ? 'cf-gantt-chart__task-label--outside' : ''} ${isActive ? 'cf-gantt-chart__task-label--active' : ''}`}
+        x={g.nameX}
+        y={g.baseline}
+      >
+        {lineText(g)}
+      </text>
+      {f.compact ? (
+        <text class="cf-gantt-chart__range cf-gantt-chart__range--outside" x={f.w - 8} y={g.baseline} text-anchor="end">
+          {g.range}
+        </text>
+      ) : null}
       {mark(t, f, f.barY(g))}
     </g>
   );
@@ -98,8 +145,20 @@ export function dependency(task: GanttTask, pred: GanttTask, f: GanttFrame): VNo
   const turn = xs - xe >= 2 * d + 6;
   const mid = y2 > y1 ? a.top + a.height : a.top;
   const points: [number, number][] = turn
-    ? [[xe, y1], [xe + d, y1], [xe + d, y2], [xs - 6, y2]]
-    : [[xe, y1], [xe + d, y1], [xe + d, mid], [xs - d - 6, mid], [xs - d - 6, y2], [xs - 6, y2]];
+    ? [
+        [xe, y1],
+        [xe + d, y1],
+        [xe + d, y2],
+        [xs - 6, y2],
+      ]
+    : [
+        [xe, y1],
+        [xe + d, y1],
+        [xe + d, mid],
+        [xs - d - 6, mid],
+        [xs - d - 6, y2],
+        [xs - 6, y2],
+      ];
   return (
     <Fragment>
       <path class="cf-gantt-chart__dependency" d={connectorPath(points, f.boxes)}></path>

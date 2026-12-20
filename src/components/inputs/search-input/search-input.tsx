@@ -22,9 +22,14 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-search-input',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
-    '../../actions/button/button.css', 'search-input.css', 'search-input.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../text-input/text-input.css',
+    '../../actions/button/button.css',
+    'search-input.css',
+    'search-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -80,20 +85,39 @@ export class CfSearchInput extends CfFormControl {
   private input() {
     const classes = { 'cf-text-input': true, 'cf-search-input__input': true, 'cf-text-input--sm': this.size === 'sm' };
     return (
-      <input part="input" id="control" class={classes} type="search" name={this.name || undefined}
-        value={this.value ?? ''} ref={liveValue(this.value ?? '')} placeholder={this.placeholder || undefined}
-        autocomplete={this.autocomplete || 'off'} enterkeyhint="search" spellcheck={false}
-        required={this.required} disabled={this.disabled}
-        aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
-        onInput={this.handleInput} onChange={this.handleChange} onKeyDown={this.handleKeydown} />
+      <input
+        part="input"
+        id="control"
+        class={classes}
+        type="search"
+        name={this.name || undefined}
+        value={this.value ?? ''}
+        ref={liveValue(this.value ?? '')}
+        placeholder={this.placeholder || undefined}
+        autocomplete={this.autocomplete || 'off'}
+        enterkeyhint="search"
+        spellcheck={false}
+        required={this.required}
+        disabled={this.disabled}
+        aria-invalid={this.shownError ? 'true' : undefined}
+        aria-describedby={this.describedBy}
+        onInput={this.handleInput}
+        onChange={this.handleChange}
+        onKeyDown={this.handleKeydown}
+      />
     );
   }
 
   private clearButton() {
     if (!this.value || this.disabled) return null;
     return (
-      <button part="clear" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-button--icon-only cf-search-input__clear"
-        aria-label={this.clearLabel ?? textOf(this.host, 'clearSearch')} onClick={this.clear}>
+      <button
+        part="clear"
+        type="button"
+        class="cf-button cf-button--tertiary cf-button--sm cf-button--icon-only cf-search-input__clear"
+        aria-label={this.clearLabel ?? textOf(this.host, 'clearSearch')}
+        onClick={this.clear}
+      >
         <Icon name="close" class="cf-button__icon" />
       </button>
     );

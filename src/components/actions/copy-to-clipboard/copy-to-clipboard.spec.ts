@@ -6,24 +6,40 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './copy-to-clipboard.samples.ts';
 
-interface CopyHost extends HTMLElement { state: string; value: string; target: string; copy: () => Promise<void> }
+interface CopyHost extends HTMLElement {
+  state: string;
+  value: string;
+  target: string;
+  copy: () => Promise<void>;
+}
 
 // Gives navigator a clipboard that writes to the list, or that refuses.
 function clipboard(refuse = false): string[] {
   const written: string[] = [];
-  vi.stubGlobal('navigator', { clipboard: { writeText: (text: string) => (refuse ? Promise.reject(new Error('denied')) : Promise.resolve(void written.push(text))) } });
+  vi.stubGlobal('navigator', {
+    clipboard: { writeText: (text: string) => (refuse ? Promise.reject(new Error('denied')) : Promise.resolve(void written.push(text))) },
+  });
   return written;
 }
-const copier = (settings: Record<string, unknown> = {}, html = ''): Promise<CopyHost> => mountElement<CopyHost>('cf-copy-to-clipboard', settings, html);
+const copier = (settings: Record<string, unknown> = {}, html = ''): Promise<CopyHost> =>
+  mountElement<CopyHost>('cf-copy-to-clipboard', settings, html);
 // A screen reader announcer on the page, which records what it is told.
 function listener(): Array<[string, string | undefined]> {
   const told: Array<[string, string | undefined]> = [];
-  document.body.append(Object.assign(document.createElement('cf-live-region-announcer'), { announce: (message: string, politeness?: string) => Promise.resolve(void told.push([message, politeness])) }));
+  document.body.append(
+    Object.assign(document.createElement('cf-live-region-announcer'), {
+      announce: (message: string, politeness?: string) => Promise.resolve(void told.push([message, politeness])),
+    }),
+  );
   return told;
 }
 const labelOf = (host: HTMLElement): string => textsOf(host, 'button')[0] ?? '';
 
-afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 describe('copy-to-clipboard', () => {
   it('renders cf-copy-to-clipboard with its defaults', async () => {

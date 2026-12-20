@@ -27,16 +27,28 @@ export function readDrawings(): string {
     if ((box.width < 0.5 && box.height < 0.5) || one.localName === 'tbody') return [];
     const style = getComputedStyle(one);
     const place = [box.left - origin.left, box.top - origin.top, box.width, box.height].map(tenth);
-    return [{ name: [one.localName, ...one.classList].join('.'), place, look: [style.color, style.backgroundColor, style.borderTopColor, style.font].join(', ') }];
+    return [
+      {
+        name: [one.localName, ...one.classList].join('.'),
+        place,
+        look: [style.color, style.backgroundColor, style.borderTopColor, style.font].join(', '),
+      },
+    ];
   };
   const samples = [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"]')].map((section) => ({ section, elements: within(section) }));
   // Firefox evens out the columns of a text from where they ended the time before, so their height depends on how often the page was laid out
   // while it loaded. Text in columns is laid out afresh before it is read, which comes out the same every time.
-  const inColumns = samples.flatMap(({ elements }) => elements).filter((one): one is HTMLElement => one instanceof HTMLElement && getComputedStyle(one).columnCount !== 'auto');
+  const inColumns = samples
+    .flatMap(({ elements }) => elements)
+    .filter((one): one is HTMLElement => one instanceof HTMLElement && getComputedStyle(one).columnCount !== 'auto');
   const shown = inColumns.map((one) => one.style.display);
-  inColumns.forEach((one) => { one.style.display = 'none'; });
+  inColumns.forEach((one) => {
+    one.style.display = 'none';
+  });
   document.body.getBoundingClientRect();
-  inColumns.forEach((one, index) => { one.style.display = shown[index] ?? ''; });
+  inColumns.forEach((one, index) => {
+    one.style.display = shown[index] ?? '';
+  });
   const drawings = samples.map(({ section, elements }): Drawing => {
     const origin = section.getBoundingClientRect();
     return { title: section.title, parts: elements.flatMap((one) => partOf(one, origin)) };
@@ -47,7 +59,9 @@ export function readDrawings(): string {
 // A browser puts a line of text on a whole pixel of the window, so a part moves by less than a pixel with the place of its sample on the page.
 const ROUNDING = 1;
 const isSame = (one: Part | undefined, other: Part | undefined): boolean =>
-  one?.name === other?.name && one?.look === other?.look && (one?.place ?? []).every((value, at) => Math.abs(value - (other?.place[at] ?? Infinity)) < ROUNDING);
+  one?.name === other?.name &&
+  one?.look === other?.look &&
+  (one?.place ?? []).every((value, at) => Math.abs(value - (other?.place[at] ?? Infinity)) < ROUNDING);
 const told = (part: Part | undefined): string => (part === undefined ? 'nothing' : `${part.name} at ${part.place.join(' ')}, ${part.look}`);
 
 /** Names each sample that two pages draw differently, with the first part of it that differs: on the page compared with, then on the page checked. */

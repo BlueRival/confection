@@ -72,9 +72,21 @@ async function writeEmail(root: string): Promise<void> {
   const choice = path.join(root, '.build', 'source.json');
   const source = fs.existsSync(choice) ? sourceChoiceSchema.parse(JSON.parse(fs.readFileSync(choice, 'utf8'))).srcDir : 'src';
   const email = path.join(root, 'dist', 'email');
-  const { sourceMap } = sourceMapsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', 'source-maps.tsconfig.json'), 'utf8'))).compilerOptions;
+  const { sourceMap } = sourceMapsSchema.parse(
+    JSON.parse(fs.readFileSync(path.join(root, '.build', 'source-maps.tsconfig.json'), 'utf8')),
+  ).compilerOptions;
   const { minify } = minifySchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', 'minify.json'), 'utf8')));
-  await build({ entryPoints: [path.join(root, source, 'email', 'index.ts')], bundle: true, minify, sourcemap: sourceMap, format: 'esm', platform: 'neutral', outfile: path.join(email, 'index.js'), tsconfigRaw: {}, logLevel: 'warning' });
+  await build({
+    entryPoints: [path.join(root, source, 'email', 'index.ts')],
+    bundle: true,
+    minify,
+    sourcemap: sourceMap,
+    format: 'esm',
+    platform: 'neutral',
+    outfile: path.join(email, 'index.js'),
+    tsconfigRaw: {},
+    logLevel: 'warning',
+  });
   fs.copyFileSync(path.join(root, '.build', 'email', 'index.d.ts'), path.join(email, 'index.d.ts'));
 }
 
@@ -82,14 +94,22 @@ const TYPES_END = '.d.ts';
 
 // The exported types of the types files of the library, by the place of each file.
 function readDeclarations(folder: string): Declarations {
-  return new Map(listFiles(folder, (file) => file.endsWith(TYPES_END)).map((file) => [path.relative(folder, file).slice(0, -TYPES_END.length), declarationsIn(fs.readFileSync(file, 'utf8'))]));
+  return new Map(
+    listFiles(folder, (file) => file.endsWith(TYPES_END)).map((file) => [
+      path.relative(folder, file).slice(0, -TYPES_END.length),
+      declarationsIn(fs.readFileSync(file, 'utf8')),
+    ]),
+  );
 }
 
 // The description of the library: the items that the step before the build wrote, with the components that the Stencil build lists.
 function writeDescription(root: string): void {
   const items = sourceItemsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', SOURCE_ITEMS_FILE), 'utf8')));
   const docs = stencilDocsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, 'dist', 'docs.json'), 'utf8')));
-  fs.writeFileSync(path.join(root, 'dist', DESCRIPTION_FILE), `${JSON.stringify(describeLibrary(items, docs, readDeclarations(path.join(root, 'dist', 'types'))), null, 2)}\n`);
+  fs.writeFileSync(
+    path.join(root, 'dist', DESCRIPTION_FILE),
+    `${JSON.stringify(describeLibrary(items, docs, readDeclarations(path.join(root, 'dist', 'types'))), null, 2)}\n`,
+  );
 }
 
 /** Finishes the library that the Stencil build wrote under the root. */

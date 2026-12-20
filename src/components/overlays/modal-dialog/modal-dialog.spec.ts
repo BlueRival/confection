@@ -8,7 +8,11 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, point, press, send, sendThroughSlot } from '../../../../spec-support/user.ts';
 import { samples } from './modal-dialog.samples.ts';
 
-interface DialogHost extends HTMLElement { open: boolean; show(): Promise<void>; close(reason?: string): Promise<void> }
+interface DialogHost extends HTMLElement {
+  open: boolean;
+  show(): Promise<void>;
+  close(reason?: string): Promise<void>;
+}
 
 const BODY = '<input id="name" /><button slot="footer">Save</button>';
 
@@ -51,7 +55,10 @@ describe('modal-dialog', () => {
     await reasons(() => Promise.resolve(dialog.dispatchEvent(new Event('cancel', { cancelable: true }))));
     await reasons(() => click(inside(host, '.cf-modal-dialog__close')));
     const frame = inside(host, '.cf-modal-dialog__frame');
-    await reasons(async () => { await point(frame, 'pointerdown'); await click(frame); });
+    await reasons(async () => {
+      await point(frame, 'pointerdown');
+      await click(frame);
+    });
     expect(closes).toEqual([{ reason: 'escape' }, { reason: 'close-button' }, { reason: 'backdrop' }]);
   });
 
@@ -124,7 +131,10 @@ describe('modal-dialog', () => {
     const { host } = await dialogWith({ alert: true });
     const plain = await dialogWith();
     const attrs = (one: HTMLElement): Array<string | null> => ['role', 'aria-describedby'].map((name) => inside(one, 'dialog').getAttribute(name));
-    expect([attrs(host), attrs(plain.host)]).toEqual([['alertdialog', 'body'], [null, null]]);
+    expect([attrs(host), attrs(plain.host)]).toEqual([
+      ['alertdialog', 'body'],
+      [null, null],
+    ]);
   });
 
   it('puts the focus on the heading when the body has nothing to focus, and a close of a closed drawer leaves no reason behind', async () => {

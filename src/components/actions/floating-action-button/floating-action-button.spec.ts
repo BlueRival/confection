@@ -31,7 +31,9 @@ describe('floating-action-button', () => {
   it('tells the page about a press with a click', async () => {
     const host = await mountElement('cf-floating-action-button', SETTINGS);
     let clicks = 0;
-    host.addEventListener('click', () => { clicks += 1; });
+    host.addEventListener('click', () => {
+      clicks += 1;
+    });
     inside(host, 'button').click();
     expect(clicks).toBe(1);
   });

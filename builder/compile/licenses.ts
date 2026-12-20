@@ -32,6 +32,9 @@ function folderOf(packages: string, name: string): string {
 
 /** The text with the license of every package. `packages` is the node_modules folder with the packages. */
 export function licensesText(packages: string): string {
-  const parts = [...PACKAGES].flatMap(([name, files]) => [`\n${'='.repeat(80)}\n${name}\n${'='.repeat(80)}\n`, ...files.map((file) => fs.readFileSync(path.join(folderOf(packages, name), file), 'utf8').trimEnd() + '\n')]);
+  const parts = [...PACKAGES].flatMap(([name, files]) => [
+    `\n${'='.repeat(80)}\n${name}\n${'='.repeat(80)}\n`,
+    ...files.map((file) => fs.readFileSync(path.join(folderOf(packages, name), file), 'utf8').trimEnd() + '\n'),
+  ]);
   return [HEADER, ...parts].join('\n');
 }

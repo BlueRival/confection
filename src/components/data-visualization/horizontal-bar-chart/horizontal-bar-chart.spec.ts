@@ -18,7 +18,12 @@ describe('horizontal-bar-chart', () => {
 });
 
 describe('horizontal-bar-chart by a person', () => {
-  const DATA = [{ label: 'One', value: 10 }, { label: 'Two', value: 0 }, { label: 'Three', value: -4 }, { label: 'Four', value: null }];
+  const DATA = [
+    { label: 'One', value: 10 },
+    { label: 'Two', value: 0 },
+    { label: 'Three', value: -4 },
+    { label: 'Four', value: null },
+  ];
 
   it('reads the bars in the order of the data with sort none, a zero, a negative and a missing value, and tells the page once for each move', async () => {
     const host = await mountElement('cf-horizontal-bar-chart', { data: DATA, sort: 'none', format: 'number' });
@@ -28,7 +33,20 @@ describe('horizontal-bar-chart by a person', () => {
   });
 
   it('draws a bar twice as long for twice the value, from one start, with no bar for zero, a negative or a missing value', async () => {
-    const root = await drawn('cf-horizontal-bar-chart', { data: [{ label: 'A', value: 100 }, { label: 'B', value: 50 }, { label: 'C', value: 0 }, { label: 'D', value: -5 }], sort: 'none', format: 'number' }, [600, 300]);
+    const root = await drawn(
+      'cf-horizontal-bar-chart',
+      {
+        data: [
+          { label: 'A', value: 100 },
+          { label: 'B', value: 50 },
+          { label: 'C', value: 0 },
+          { label: 'D', value: -5 },
+        ],
+        sort: 'none',
+        format: 'number',
+      },
+      [600, 300],
+    );
     const [a, b, c, d] = boxesOf(root, '.cf-horizontal-bar-chart__bar');
     expect(a?.width).toBeCloseTo(2 * (b?.width ?? 0), 3);
     expect(a?.x0).toBe(b?.x0);
@@ -36,14 +54,29 @@ describe('horizontal-bar-chart by a person', () => {
   });
 
   it('breaks a long name into lines that sit around the middle of its bar', async () => {
-    const root = await drawn('cf-horizontal-bar-chart', { data: [{ label: 'One', value: 1 }, { label: 'Regional containers received on weekdays', value: 2 }], sort: 'none' }, [360, 300]);
+    const root = await drawn(
+      'cf-horizontal-bar-chart',
+      {
+        data: [
+          { label: 'One', value: 1 },
+          { label: 'Regional containers received on weekdays', value: 2 },
+        ],
+        sort: 'none',
+      },
+      [360, 300],
+    );
     expect([...root.querySelectorAll('tspan')].map((line) => line.getAttribute('dy'))).toEqual(['0.32em', '-0.28em', '1.2em']);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['cf-horizontal-bar-chart__bar--active', 'cf-horizontal-bar-chart__bar--s3', 'cf-horizontal-bar-chart__bar--s5', 'cf-horizontal-bar-chart__bar--s6', 'cf-horizontal-bar-chart__bar--s7',
+  classes: [
+    'cf-horizontal-bar-chart__bar--active',
+    'cf-horizontal-bar-chart__bar--s3',
+    'cf-horizontal-bar-chart__bar--s5',
+    'cf-horizontal-bar-chart__bar--s6',
+    'cf-horizontal-bar-chart__bar--s7',
     'cf-horizontal-bar-chart__bar--s8',
   ],
 });

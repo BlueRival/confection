@@ -16,7 +16,7 @@
 .confection-theme:hover {
   border-color: var(--br-color-brand-cyan);
 }
-.confection-theme[aria-pressed='true'] {
+.confection-theme[aria-pressed="true"] {
   border-color: var(--br-color-brand-cyan);
   background: var(--br-color-brand-cyan);
   color: var(--br-color-brand-ink);

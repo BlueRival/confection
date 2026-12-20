@@ -34,6 +34,5 @@ describe('the labels inside the fills of cf-pie-chart', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['centerLabel'],
-  classes: ['cf-pie-chart__label--s5', 'cf-pie-chart__label--s6', 'cf-pie-chart__label--s7', 'cf-pie-chart__label--s8',
-  ],
+  classes: ['cf-pie-chart__label--s5', 'cf-pie-chart__label--s6', 'cf-pie-chart__label--s7', 'cf-pie-chart__label--s8'],
 });

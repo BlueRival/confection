@@ -30,7 +30,11 @@ describe('renameFamilies', () => {
 });
 
 describe('hasRenames', () => {
-  it.each([[{}, false], [{ blue: 'blue' }, false], [RENAMES, true]])('%o: %s', (renames, expected) => {
+  it.each([
+    [{}, false],
+    [{ blue: 'blue' }, false],
+    [RENAMES, true],
+  ])('%o: %s', (renames, expected) => {
     expect(hasRenames(renames)).toBe(expected);
   });
 });

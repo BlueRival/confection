@@ -19,7 +19,14 @@ export function bandPartial(count: number): string {
   if (count === 0) return '<!--text:skip--><!--/text:skip-->\n';
   const percent = String(Math.floor((100 / count) * 100) / 100);
   const cells = Array.from({ length: count }, (_item, index) => bandCell(percent, index + 1));
-  return ['<!--text:skip--><tr><td style="font-size:0;line-height:0;">', '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>', ...cells, '</tr></table>', '</td></tr><!--/text:skip-->', ''].join('\n');
+  return [
+    '<!--text:skip--><tr><td style="font-size:0;line-height:0;">',
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>',
+    ...cells,
+    '</tr></table>',
+    '</td></tr><!--/text:skip-->',
+    '',
+  ].join('\n');
 }
 
 function withPartials(id: string, source: string, partials: TemplateFiles): string {
@@ -38,7 +45,9 @@ function withPartials(id: string, source: string, partials: TemplateFiles): stri
 /** Each layout of `files` with its shared parts put in, by the name of the layout. `count` is the number of colors of the signature band. */
 export function layoutTemplates(files: TemplateFiles, count: number): TemplateFiles {
   const partials = { ...files, 'brand-band': bandPartial(count) };
-  const ids = Object.keys(files).filter((name) => LAYOUT.test(name)).sort();
+  const ids = Object.keys(files)
+    .filter((name) => LAYOUT.test(name))
+    .sort();
   if (ids.length === 0) throw new Error('there is no email layout');
   return Object.fromEntries(ids.map((id) => [id, withPartials(id, files[id] ?? '', partials)]));
 }
@@ -47,7 +56,9 @@ export function layoutTemplates(files: TemplateFiles, count: number): TemplateFi
 export const emailTemplatesModule = (templates: TemplateFiles): string =>
   [
     '// The templates of the email layouts, each with its shared parts put in. Written by the builder; do not edit.',
-    `export type EmailLayout = ${Object.keys(templates).map((id) => JSON.stringify(id)).join(' | ')};`,
+    `export type EmailLayout = ${Object.keys(templates)
+      .map((id) => JSON.stringify(id))
+      .join(' | ')};`,
     `export const EMAIL_TEMPLATES: Readonly<Record<EmailLayout, string>> = ${JSON.stringify(templates, null, 2)};`,
     '',
   ].join('\n');
@@ -56,7 +67,9 @@ export const emailTemplatesModule = (templates: TemplateFiles): string =>
 export const emailModuleTypes = (templates: TemplateFiles): string =>
   [
     '/** The name of an email layout. */',
-    `export type EmailLayout = ${Object.keys(templates).map((id) => JSON.stringify(id)).join(' | ')};`,
+    `export type EmailLayout = ${Object.keys(templates)
+      .map((id) => JSON.stringify(id))
+      .join(' | ')};`,
     '/** The most bytes of HTML that one email may have. */',
     'export declare const MAX_HTML_BYTES: number;',
     '/** The names of the email layouts. */',

@@ -18,12 +18,23 @@ describe('waterfall-chart', () => {
 });
 
 describe('waterfall-chart by a person', () => {
-  const DATA = [{ label: 'Start', value: 100, total: true }, { label: 'Up', value: 50 }, { label: 'Down', value: -30 }, { label: 'End', total: true }];
+  const DATA = [
+    { label: 'Start', value: 100, total: true },
+    { label: 'Up', value: 50 },
+    { label: 'Down', value: -30 },
+    { label: 'End', total: true },
+  ];
 
   it('reads each step with its change and running total, and tells the page the change and the total once for each move', async () => {
     const host = await mountElement('cf-waterfall-chart', { data: DATA, format: 'number' });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'Home']);
-    expect(texts).toEqual(['Start, total: 100', 'Up, increase. Running total 150: +50', 'Down, decrease. Running total 120: -30', 'End, total: 120', 'Start, total: 100']);
+    expect(texts).toEqual([
+      'Start, total: 100',
+      'Up, increase. Running total 150: +50',
+      'Down, decrease. Running total 120: -30',
+      'End, total: 120',
+      'Start, total: 100',
+    ]);
     expect(told[2]).toEqual({ index: 2, label: 'Down', value: -30, total: 120 });
   });
 
@@ -42,6 +53,5 @@ describe('waterfall-chart by a person', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['cf-waterfall-chart__bar--active',
-  ],
+  classes: ['cf-waterfall-chart__bar--active'],
 });

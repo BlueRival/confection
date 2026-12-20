@@ -28,7 +28,8 @@ export function startPage(readme: string): Page {
 const byCategory = (items: readonly Item[]): (readonly [string, readonly Item[]])[] =>
   [...new Set(items.map((item) => item.category))].map((category) => [category, items.filter((item) => item.category === category)]);
 
-const headed = (title: string, lead: string): string => `<header class="docs-head">\n${heading(1, title)}\n<div class="docs-lead"><p>${lead}</p></div>\n</header>`;
+const headed = (title: string, lead: string): string =>
+  `<header class="docs-head">\n${heading(1, title)}\n<div class="docs-lead"><p>${lead}</p></div>\n</header>`;
 
 function componentsPage(items: readonly Item[]): Page {
   const lists = byCategory(items).map(([category, members]) => {
@@ -41,8 +42,15 @@ function componentsPage(items: readonly Item[]): Page {
 
 function iconsPage(icons: readonly string[], prefix: string): Page {
   const lead = `The ${icons.length} icons. A setting of the type ${inlineCode('IconName')} takes the name of one. In HTML, the class ${inlineCode(`${prefix}-icon-info`)} draws the icon info.`;
-  const list = icons.map((name) => `<li><span class="${prefix}-icon ${prefix}-icon--lg ${prefix}-icon-${name}" aria-hidden="true"></span>${inlineCode(name)}</li>`);
-  return { file: GENERAL.icons, title: 'Icons', description: `The ${icons.length} icons of the library, with their names.`, content: `${headed('Icons', lead)}\n<ul class="docs-icons">\n${list.join('\n')}\n</ul>` };
+  const list = icons.map(
+    (name) => `<li><span class="${prefix}-icon ${prefix}-icon--lg ${prefix}-icon-${name}" aria-hidden="true"></span>${inlineCode(name)}</li>`,
+  );
+  return {
+    file: GENERAL.icons,
+    title: 'Icons',
+    description: `The ${icons.length} icons of the library, with their names.`,
+    content: `${headed('Icons', lead)}\n<ul class="docs-icons">\n${list.join('\n')}\n</ul>`,
+  };
 }
 
 const swatch = (type: string, value: string): string => (type === 'color' ? `<span class="docs-swatch" style="background: ${value}"></span>` : '');
@@ -53,10 +61,20 @@ function tokensPage({ tokens }: LibraryDescription): Page {
   const tables = groups.map((group) => {
     const rows = tokens
       .filter((token) => token.name.split('.')[0] === group)
-      .map(({ property, type, light, dark, description }) => [inlineCode(property), swatch(type, light.value) + inlineCode(light.value), swatch(type, dark.value) + inlineCode(dark.value), inlineHtml(description ?? '')]);
+      .map(({ property, type, light, dark, description }) => [
+        inlineCode(property),
+        swatch(type, light.value) + inlineCode(light.value),
+        swatch(type, dark.value) + inlineCode(dark.value),
+        inlineHtml(description ?? ''),
+      ]);
     return `<section>\n${heading(2, categoryName(group), group)}\n${table(categoryName(group), ['Name', 'Light theme', 'Dark theme', 'Use'], rows)}\n</section>`;
   });
-  return { file: GENERAL.tokens, title: 'Tokens', description: `The ${tokens.length} design tokens of the library, with their values in both themes.`, content: [headed('Tokens', lead), ...tables].join('\n') };
+  return {
+    file: GENERAL.tokens,
+    title: 'Tokens',
+    description: `The ${tokens.length} design tokens of the library, with their values in both themes.`,
+    content: [headed('Tokens', lead), ...tables].join('\n'),
+  };
 }
 
 /** Every page of the documentation and its menu, from the description of the built library and the README of Confection. */
@@ -64,7 +82,9 @@ export function site(library: LibraryDescription, readme: string): Site {
   const { items } = library;
   const addresses = new Map(items.map((item) => [item.id, `${item.id}.html`]));
   const tags = new Map(items.flatMap((item) => item.components.map((component) => [component.tag, `${item.id}.html`])));
-  const tokens = new Map<string, TokenValue>(library.tokens.map(({ name, property, light, dark }) => [name, { property, light: light.value, dark: dark.value }]));
+  const tokens = new Map<string, TokenValue>(
+    library.tokens.map(({ name, property, light, dark }) => [name, { property, light: light.value, dark: dark.value }]),
+  );
   const known: Library = {
     components: new Map(items.flatMap((item) => item.components.map((component) => [component.tag, component]))),
     addressOf: (name) => addresses.get(name) ?? tags.get(name) ?? null,

@@ -31,7 +31,11 @@ function templatePath(path: string, cfg: NormalizedConfig): string {
   if (seg[0] === 'color' && second !== undefined) seg[1] = second;
   const fourth = tpl(seg[3]);
   if (seg[1] === 'dataviz' && seg[2] === 'sequential' && fourth !== undefined) seg[3] = fourth;
-  if (seg[1] === 'dataviz' && seg[2] === 'diverging') seg[3] = (seg[3] ?? '').split('-').map((n) => toTpl.get(n) ?? n).join('-');
+  if (seg[1] === 'dataviz' && seg[2] === 'diverging')
+    seg[3] = (seg[3] ?? '')
+      .split('-')
+      .map((n) => toTpl.get(n) ?? n)
+      .join('-');
   return seg.join('.');
 }
 
@@ -82,7 +86,13 @@ function brandColorFacts(cfg: NormalizedConfig, semantic: Semantic, roles: Token
   const isBrand = (path: string): boolean => String(light.get(path)?.$value ?? '').startsWith('{color.brand.');
   const [first] = cfg.families;
   if (first === undefined) throw new TypeError('The config has no color family');
-  return { primary: first.brandHex !== undefined, anchor: (first.anchor ?? first.brandHex ?? '').replace('#', ''), text: isBrand(tokenOf(roles, 'engines.brand-text')), fill: isBrand(tokenOf(roles, 'engines.brand-fill')), warning: isBrand(tokenOf(roles, 'engines.brand-warning')) };
+  return {
+    primary: first.brandHex !== undefined,
+    anchor: (first.anchor ?? first.brandHex ?? '').replace('#', ''),
+    text: isBrand(tokenOf(roles, 'engines.brand-text')),
+    fill: isBrand(tokenOf(roles, 'engines.brand-fill')),
+    warning: isBrand(tokenOf(roles, 'engines.brand-warning')),
+  };
 }
 
 // The token of the dark canvas and of the shadow color, by its path in the names of the template, for the sentences that state them. The canvas is read from the dark
@@ -101,7 +111,19 @@ function percentOf(count: number): number {
 /** The data that the template receives from the token engines: the colors, the families, the fonts, the icons, the band, the theme, and the actions. */
 export function buildData(
   cfg: NormalizedConfig,
-  { files, palette, semantic, registry, tokenRoles }: { readonly files: ReadonlyMap<string, string>; readonly palette: ReturnType<typeof makePalette>; readonly semantic: Semantic; readonly registry: Registry; readonly tokenRoles: TokenRoles },
+  {
+    files,
+    palette,
+    semantic,
+    registry,
+    tokenRoles,
+  }: {
+    readonly files: ReadonlyMap<string, string>;
+    readonly palette: ReturnType<typeof makePalette>;
+    readonly semantic: Semantic;
+    readonly registry: Registry;
+    readonly tokenRoles: TokenRoles;
+  },
 ): z.infer<ReturnType<typeof z.json>> {
   const sets = iconSetsOf(registry);
   const iconStyle = iconStyleOf(cfg.type.iconStyle, sets);
@@ -116,7 +138,10 @@ export function buildData(
   for (const f of cfg.families) if (f.name !== f.tpl) families[f.tpl] = f.name;
   const stops = cfg.band.stops.map((s) => s.hex);
   return {
-    hex: addTemplateBrandNames(nestedHex(palette.primitives, cfg, () => true), cfg),
+    hex: addTemplateBrandNames(
+      nestedHex(palette.primitives, cfg, () => true),
+      cfg,
+    ),
     hexLight: nestedHex(lightMap, cfg, (p) => inLight.has(p)),
     hexDark: nestedHex(darkMap, cfg, (p) => inDark.has(p)),
     tokenNote: nestedNotes(lightMap, cfg),
@@ -124,13 +149,26 @@ export function buildData(
     families,
     fonts: fontData(cfg),
     // The icon set, for the page that explains the icons: its id, its name as a reader sees it, and the values of its style.
-    icons: { style: cfg.type.iconStyle, name: iconSetDisplayName(cfg.type.iconStyle), followsText: cfg.type.iconStyle === iconSetOf(cfg.type.text.category, sets), ...iconStyleWords(iconStyle, sets), lineCapValue: iconStyle.lineCap, lineJoinValue: iconStyle.lineJoin },
+    icons: {
+      style: cfg.type.iconStyle,
+      name: iconSetDisplayName(cfg.type.iconStyle),
+      followsText: cfg.type.iconStyle === iconSetOf(cfg.type.text.category, sets),
+      ...iconStyleWords(iconStyle, sets),
+      lineCapValue: iconStyle.lineCap,
+      lineJoinValue: iconStyle.lineJoin,
+    },
     band: { name: cfg.band.name, style: cfg.band.style, count: stops.length, stops, percent: percentOf(stops.length) },
     theme: { default: cfg.theme.default },
     // For the pages that list the action tokens: how primary actions are filled, and whether the accent action is
     // filled with the brand color of the accent family or with a ramp grade.
     brandColor: brandColorFacts(cfg, semantic, tokenRoles),
     named: namedTokens(cfg, semantic, tokenRoles),
-    actions: { primary: cfg.roles.primaryAction, accent: cfg.roles.accentAction, accentBrand: String(flatten(treeOf(semantic.light)).get(tokenOf(tokenRoles, 'engines.accent-action'))?.$value ?? '').startsWith('{color.brand.') },
+    actions: {
+      primary: cfg.roles.primaryAction,
+      accent: cfg.roles.accentAction,
+      accentBrand: String(flatten(treeOf(semantic.light)).get(tokenOf(tokenRoles, 'engines.accent-action'))?.$value ?? '').startsWith(
+        '{color.brand.',
+      ),
+    },
   };
 }

@@ -4,12 +4,14 @@ import path from 'node:path';
 import { z } from 'zod';
 
 const resultsSchema = z.object({
-  testResults: z.array(z.object({
-    name: z.string(),
-    status: z.string(),
-    message: z.string(),
-    assertionResults: z.array(z.object({ fullName: z.string(), status: z.string(), failureMessages: z.array(z.string()).nullable() })),
-  })),
+  testResults: z.array(
+    z.object({
+      name: z.string(),
+      status: z.string(),
+      message: z.string(),
+      assertionResults: z.array(z.object({ fullName: z.string(), status: z.string(), failureMessages: z.array(z.string()).nullable() })),
+    }),
+  ),
 });
 
 /** What the report says about the run itself. */
@@ -43,8 +45,14 @@ export function writeReport(json: unknown, run: Run): string {
     `# Screen reader run, ${when}`,
     `Commit ${run.commit}, ${Math.round(run.seconds)} seconds.`,
     `${result}: ${passed} of ${tests.length} tests passed, ${failed} failed, ${tests.length - passed - failed} skipped.`,
-    ...section('Failed tests', tests.filter((test) => test.status === 'failed').map((test) => `${test.fullName}: ${firstLine(test.failureMessages?.[0] ?? '')}`)),
-    ...section('Files that could not run', broken.map((file) => `${fileName(file.name)}: ${firstLine(file.message)}`)),
+    ...section(
+      'Failed tests',
+      tests.filter((test) => test.status === 'failed').map((test) => `${test.fullName}: ${firstLine(test.failureMessages?.[0] ?? '')}`),
+    ),
+    ...section(
+      'Files that could not run',
+      broken.map((file) => `${fileName(file.name)}: ${firstLine(file.message)}`),
+    ),
     '',
   ].join('\n');
 }

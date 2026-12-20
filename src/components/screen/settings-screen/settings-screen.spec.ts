@@ -16,7 +16,8 @@ describe('settings-screen', () => {
   });
 });
 
-const SECTIONS = '<cf-settings-section name="alerts" heading="Alerts" icon="bell"></cf-settings-section><cf-settings-section name="danger" heading="Danger zone" icon="nope" heading-level="3" irreversible></cf-settings-section>';
+const SECTIONS =
+  '<cf-settings-section name="alerts" heading="Alerts" icon="bell"></cf-settings-section><cf-settings-section name="danger" heading="Danger zone" icon="nope" heading-level="3" irreversible></cf-settings-section>';
 const screen = (settings: Record<string, unknown> = {}): Promise<HTMLElement> => mountElement('cf-settings-screen', settings, SECTIONS);
 const linksOf = (host: HTMLElement): Array<Record<string, unknown>> => {
   const items: unknown = Reflect.get(inside(host, 'cf-side-navigation'), 'items');
@@ -27,7 +28,9 @@ describe('settings-screen behavior', () => {
   const scrolled: Element[] = [];
   const original = Reflect.get(Element.prototype, 'scrollIntoView');
   const stubScroll = (): void => {
-    Reflect.set(Element.prototype, 'scrollIntoView', function scroll(this: Element) { scrolled.push(this); });
+    Reflect.set(Element.prototype, 'scrollIntoView', function scroll(this: Element) {
+      scrolled.push(this);
+    });
   };
   afterEach(() => {
     scrolled.length = 0;
@@ -83,7 +86,10 @@ describe('settings-screen behavior', () => {
   it('marks an irreversible section, and shows the status of a section or an actions row with the check mark only when saved', async () => {
     const danger = await mountElement('cf-settings-section', { heading: 'Danger', irreversible: true, status: 'Saved.', saved: true });
     expect(inside(danger, '[part="base"]').classList.contains('cf-settings-screen__section--irreversible')).toBe(true);
-    expect([textsOf(danger, '[part="status"]'), allInside(danger, '[part="status"] svg, [part="status"] cf-icon, [part="status"] .cf-settings-screen__status-icon').length > 0]).toEqual([['Saved.'], true]);
+    expect([
+      textsOf(danger, '[part="status"]'),
+      allInside(danger, '[part="status"] svg, [part="status"] cf-icon, [part="status"] .cf-settings-screen__status-icon').length > 0,
+    ]).toEqual([['Saved.'], true]);
     const plain = await mountElement('cf-settings-section', { heading: 'Plain', status: 'Unsaved changes' });
     expect(inside(plain, '[part="base"]').classList.contains('cf-settings-screen__section--irreversible')).toBe(false);
     expect(allInside(plain, '.cf-settings-screen__status-icon')).toEqual([]);
@@ -99,9 +105,19 @@ checkContract(import.meta.dirname, samples, {
   slots: [''],
   settings: ['group'],
   classes: [
-    'cf-settings-screen__description', 'cf-settings-screen__footer', 'cf-settings-screen__group', 'cf-settings-screen__heading',
-    'cf-settings-screen__row', 'cf-settings-screen__row-text', 'cf-settings-screen__row-title', 'cf-settings-screen__section',
-    'cf-settings-screen__section--irreversible', 'cf-settings-screen__section-header', 'cf-settings-screen__status',
-    'cf-settings-screen__status--block', 'cf-settings-screen__status--saved', 'cf-settings-screen__status-icon',
+    'cf-settings-screen__description',
+    'cf-settings-screen__footer',
+    'cf-settings-screen__group',
+    'cf-settings-screen__heading',
+    'cf-settings-screen__row',
+    'cf-settings-screen__row-text',
+    'cf-settings-screen__row-title',
+    'cf-settings-screen__section',
+    'cf-settings-screen__section--irreversible',
+    'cf-settings-screen__section-header',
+    'cf-settings-screen__status',
+    'cf-settings-screen__status--block',
+    'cf-settings-screen__status--saved',
+    'cf-settings-screen__status-icon',
   ],
 });

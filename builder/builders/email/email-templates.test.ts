@@ -22,7 +22,11 @@ describe('layoutTemplates', () => {
 });
 
 describe('bandPartial', () => {
-  it.each([[1, ['100']], [3, ['33.33', '33.33', '33.33']], [4, ['25', '25', '25', '25']]])('gives %i cells of equal width', (count, widths) => {
+  it.each([
+    [1, ['100']],
+    [3, ['33.33', '33.33', '33.33']],
+    [4, ['25', '25', '25', '25']],
+  ])('gives %i cells of equal width', (count, widths) => {
     const cells = [...bandPartial(count).matchAll(/<td width="([0-9.]+)%"/g)].map((cell) => cell[1]);
     expect(cells).toEqual(widths);
   });

@@ -50,13 +50,17 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   private seenActive = -1;
 
   private readonly onKey = (event: KeyboardEvent): void => this.handleKey(event);
-  private readonly clearActive = (): void => { this.active = -1; };
+  private readonly clearActive = (): void => {
+    this.active = -1;
+  };
 
   override connectedCallback(): void {
     super.connectedCallback();
     // The width is read at once, so the first drawing already has it (a drawing whose height follows its width does not change height when the resize report comes).
     this.width = this.width || this.host.clientWidth;
-    this.resizeObserver = resizeObserver(([entry]) => { if (entry) this.width = Math.floor(entry.contentRect.width); });
+    this.resizeObserver = resizeObserver(([entry]) => {
+      if (entry) this.width = Math.floor(entry.contentRect.width);
+    });
     this.resizeObserver.observe(this.host);
   }
 
@@ -79,10 +83,16 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   }
 
   // The height of the drawing, from `size`.
-  get height(): number { return HEIGHTS[this.size] ?? HEIGHTS.md; }
+  get height(): number {
+    return HEIGHTS[this.size] ?? HEIGHTS.md;
+  }
   // The language of the page, which dates and numbers are written in.
-  protected get language(): string { return languageOf(this.host); }
-  protected get fmt(): FormatOptions { return { format: this.format, unit: this.unit, language: this.language }; }
+  protected get language(): string {
+    return languageOf(this.host);
+  }
+  protected get fmt(): FormatOptions {
+    return { format: this.format, unit: this.unit, language: this.language };
+  }
   protected abstract get points(): ChartPoint[];
   protected abstract get tableColumns(): string[];
   protected abstract get tableRows(): string[][];
@@ -93,17 +103,26 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   protected get tableNumeric(): boolean[] {
     const rows = this.tableRows;
     const noData = textOf(this.host, 'noData');
-    return this.tableColumns.map((_, i) => i > 0 && rows.every((row) => {
-      const cell = String(row[i] ?? '').trim();
-      return cell === '' || isNumberCell(cell, noData);
-    }));
+    return this.tableColumns.map(
+      (_, i) =>
+        i > 0 &&
+        rows.every((row) => {
+          const cell = String(row[i] ?? '').trim();
+          return cell === '' || isNumberCell(cell, noData);
+        }),
+    );
   }
 
   // Arrow keys move through the values in reading order; Home and End jump; Escape hides the reading.
   protected handleKey(event: KeyboardEvent): void {
     const n = this.points.length;
     if (!n) return;
-    const moves = new Map([['ArrowRight', 1], ['ArrowDown', 1], ['ArrowLeft', -1], ['ArrowUp', -1]]);
+    const moves = new Map([
+      ['ArrowRight', 1],
+      ['ArrowDown', 1],
+      ['ArrowLeft', -1],
+      ['ArrowUp', -1],
+    ]);
     const move = moves.get(event.key);
     if (move !== undefined) this.active = this.active < 0 ? 0 : (this.active + move + n) % n;
     else if (event.key === 'Home') this.active = 0;
@@ -124,10 +143,12 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   // where it stands, keeping clear of it would put the tooltip far from its mark.
   protected labelBoxes(plot: Element): Box[] {
     const origin = plot.getBoundingClientRect();
-    return [...plot.querySelectorAll('svg text:not([data-under-tooltip])')].map((text) => {
-      const box = text.getBoundingClientRect();
-      return { x0: box.left - origin.left, y0: box.top - origin.top, x1: box.right - origin.left, y1: box.bottom - origin.top };
-    }).filter((box) => box.x1 > box.x0);
+    return [...plot.querySelectorAll('svg text:not([data-under-tooltip])')]
+      .map((text) => {
+        const box = text.getBoundingClientRect();
+        return { x0: box.left - origin.left, y0: box.top - origin.top, x1: box.right - origin.left, y1: box.bottom - origin.top };
+      })
+      .filter((box) => box.x1 > box.x0);
   }
 
   // Places the tooltip next to the active mark, where it covers no label (placeTooltip). Subclasses set this.anchor = { x, y } while rendering.
@@ -167,12 +188,30 @@ export abstract class CfChartFrame extends CfSkeletonElement {
         <div class="cf-table__wrapper cf-chart-data-table__scroll">
           <table class="cf-table cf-table--compact cf-chart-data-table__table">
             <caption class="cf-visually-hidden-text">{this.label}</caption>
-            <thead class="cf-table__head"><tr class="cf-table__row">{this.tableColumns.map((c, i) => (
-              <th scope="col" class={{ 'cf-table__header-cell': true, ...end(i) }}>{c}</th>))}</tr></thead>
-            <tbody class="cf-table__body">{this.tableRows.map((row) => (
-              <tr class="cf-table__row">{row.map((cell, i) => (i
-                ? <td class={{ 'cf-table__cell': true, ...end(i) }}>{marked(cell)}</td>
-                : <th scope="row" class={{ 'cf-table__cell': true, 'cf-table__cell--row-header': true, ...end(i) }}>{marked(cell)}</th>))}</tr>))}</tbody>
+            <thead class="cf-table__head">
+              <tr class="cf-table__row">
+                {this.tableColumns.map((c, i) => (
+                  <th scope="col" class={{ 'cf-table__header-cell': true, ...end(i) }}>
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody class="cf-table__body">
+              {this.tableRows.map((row) => (
+                <tr class="cf-table__row">
+                  {row.map((cell, i) =>
+                    i ? (
+                      <td class={{ 'cf-table__cell': true, ...end(i) }}>{marked(cell)}</td>
+                    ) : (
+                      <th scope="row" class={{ 'cf-table__cell': true, 'cf-table__cell--row-header': true, ...end(i) }}>
+                        {marked(cell)}
+                      </th>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
           </table>
         </div>
       </details>
@@ -185,13 +224,21 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   }
 
   // Extra classes on the figure, for a chart whose stylesheet styles the figure itself.
-  protected get figureClass(): string { return 'cf-chart-axis'; }
+  protected get figureClass(): string {
+    return 'cf-chart-axis';
+  }
   // Extra classes on the focusable plot area.
-  protected get plotClass(): string { return 'cf-chart-axis__plot'; }
+  protected get plotClass(): string {
+    return 'cf-chart-axis__plot';
+  }
   // What one arrow key press reads, for the plot's accessible name: "each value", "each date", "each bar".
-  protected get readUnit(): TextKey { return 'unitValue'; }
+  protected get readUnit(): TextKey {
+    return 'unitValue';
+  }
   // The width and height of the drawing handed to renderPlot(). A chart whose drawing is not the full width returns its own.
-  protected get plotSize(): [number, number] { return [this.width, this.height]; }
+  protected get plotSize(): [number, number] {
+    return [this.width, this.height];
+  }
 
   // Draws the marks of the chart inside the svg, `w` by `h` px.
   protected abstract renderPlot(w: number, h: number): VNode | VNode[] | null;
@@ -203,11 +250,23 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   protected renderPlotArea(): VNode {
     const [pw, ph] = this.plotSize;
     return (
-      <div class={this.plotClass} part="plot" tabindex="0" role="group" style={{ '--chart-axis-plot-block-size': `${ph}px` }}
+      <div
+        class={this.plotClass}
+        part="plot"
+        tabindex="0"
+        role="group"
+        style={{ '--chart-axis-plot-block-size': `${ph}px` }}
         aria-label={textOf(this.host, 'chartHint', { label: this.label, kind: textOf(this.host, this.kind), unit: textOf(this.host, this.readUnit) })}
         aria-describedby={this.summary ? 'summary' : undefined}
-        onKeyDown={this.onKey} onBlur={this.clearActive} onPointerLeave={this.clearActive}>
-        {this.width ? <svg class="cf-chart-axis__svg" width={pw} height={ph} viewBox={`0 0 ${pw} ${ph}`} aria-hidden="true">{this.renderPlot(pw, ph)}</svg> : null}
+        onKeyDown={this.onKey}
+        onBlur={this.clearActive}
+        onPointerLeave={this.clearActive}
+      >
+        {this.width ? (
+          <svg class="cf-chart-axis__svg" width={pw} height={ph} viewBox={`0 0 ${pw} ${ph}`} aria-hidden="true">
+            {this.renderPlot(pw, ph)}
+          </svg>
+        ) : null}
         {this.renderTooltip()}
       </div>
     );
@@ -225,8 +284,14 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     return (
       <figure class={this.figureClass} part="figure">
         {this.renderBody()}
-        {this.summary ? <figcaption class="cf-chart-axis__summary" id="summary">{this.summary}</figcaption> : null}
-        <p class="cf-visually-hidden-text" aria-live="polite">{r ? `${r.label}: ${r.value}` : ''}</p>
+        {this.summary ? (
+          <figcaption class="cf-chart-axis__summary" id="summary">
+            {this.summary}
+          </figcaption>
+        ) : null}
+        <p class="cf-visually-hidden-text" aria-live="polite">
+          {r ? `${r.label}: ${r.value}` : ''}
+        </p>
         {this.renderTable()}
       </figure>
     );

@@ -113,7 +113,9 @@ export class CfTreeView {
   private typeahead(key: string, visible: TreeNode[], current: TreeNode): void {
     clearTimeout(this.typedTimer);
     this.typed += key.toLowerCase();
-    this.typedTimer = window.setTimeout(() => { this.typed = ''; }, 500);
+    this.typedTimer = window.setTimeout(() => {
+      this.typed = '';
+    }, 500);
     const start = visible.findIndex((n) => n.id === current.id);
     const order = [...visible.slice(start + 1), ...visible.slice(0, start + 1)];
     const hit = order.find((n) => n.label.toLowerCase().startsWith(this.typed));
@@ -146,21 +148,37 @@ export class CfTreeView {
   private handleKeydown(event: KeyboardEvent, node: TreeNode): void {
     const visible = visibleNodes(this.nodes, this.expanded);
     const { key } = event;
-    if (this.moveFocus(key, visible, visible.findIndex((n) => n.id === node.id)) || this.handleHorizontal(key, node)) {
+    if (
+      this.moveFocus(
+        key,
+        visible,
+        visible.findIndex((n) => n.id === node.id),
+      ) ||
+      this.handleHorizontal(key, node)
+    ) {
       event.preventDefault();
       return;
     }
     if (key === 'Enter' || key === ' ') this.select(node);
     else if (key === '*') (indexNodes(this.nodes).get(node.id)?.siblings ?? []).forEach((n) => this.setExpanded(n, true));
-    else if (key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) { this.typeahead(key, visible, node); return; }
-    else return;
+    else if (key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      this.typeahead(key, visible, node);
+      return;
+    } else return;
     event.preventDefault();
   }
 
   private renderToggle(node: TreeNode, open: boolean) {
     if (!this.isBranch(node)) return <span class="cf-tree-view__toggle-space"></span>;
     return (
-      <span part="toggle" onClick={(e: MouseEvent) => { e.stopPropagation(); this.focusId = node.id; this.setExpanded(node, !open); }}>
+      <span
+        part="toggle"
+        onClick={(e: MouseEvent) => {
+          e.stopPropagation();
+          this.focusId = node.id;
+          this.setExpanded(node, !open);
+        }}
+      >
         <Icon name="chevron-right" class={open ? 'cf-tree-view__toggle cf-tree-view__toggle--open' : 'cf-tree-view__toggle'} />
       </span>
     );
@@ -171,22 +189,46 @@ export class CfTreeView {
     const id = `${this.uid}-${node.id}`;
     return (
       <li class="cf-tree-view__node" role="none">
-        <div part="item" role="treeitem" id={id} data-id={node.id} class="cf-tree-view__row"
-          aria-level={String(level)} aria-setsize={String(size)} aria-posinset={String(i + 1)}
-          aria-expanded={this.isBranch(node) ? String(open) : undefined} aria-selected={node.id === this.selected ? 'true' : 'false'}
+        <div
+          part="item"
+          role="treeitem"
+          id={id}
+          data-id={node.id}
+          class="cf-tree-view__row"
+          aria-level={String(level)}
+          aria-setsize={String(size)}
+          aria-posinset={String(i + 1)}
+          aria-expanded={this.isBranch(node) ? String(open) : undefined}
+          aria-selected={node.id === this.selected ? 'true' : 'false'}
           aria-owns={open ? `${id}-group` : undefined}
           tabindex={node.id === tabStop ? '0' : '-1'}
-          onClick={() => { this.focusId = node.id; this.select(node); }}
-          onFocus={() => { this.focusId = node.id; }}
-          onKeyDown={(e: KeyboardEvent) => this.handleKeydown(e, node)}>
+          onClick={() => {
+            this.focusId = node.id;
+            this.select(node);
+          }}
+          onFocus={() => {
+            this.focusId = node.id;
+          }}
+          onKeyDown={(e: KeyboardEvent) => this.handleKeydown(e, node)}
+        >
           {this.renderToggle(node, open)}
           {node.icon ? <Icon name={node.icon} class="cf-tree-view__icon" /> : null}
           <span class="cf-tree-view__text">
-            <span part="label" class="cf-tree-view__label" title={node.label}>{node.label}</span>
-            {node.detail ? <span part="detail" class="cf-tree-view__detail">{node.detail}</span> : null}
+            <span part="label" class="cf-tree-view__label" title={node.label}>
+              {node.label}
+            </span>
+            {node.detail ? (
+              <span part="detail" class="cf-tree-view__detail">
+                {node.detail}
+              </span>
+            ) : null}
           </span>
         </div>
-        {open ? <ul part="group" id={`${id}-group`} class="cf-tree-view__group" role="group">{children}</ul> : null}
+        {open ? (
+          <ul part="group" id={`${id}-group`} class="cf-tree-view__group" role="group">
+            {children}
+          </ul>
+        ) : null}
       </li>
     );
   }
@@ -194,6 +236,10 @@ export class CfTreeView {
   render() {
     const tabStop = this.tabStop();
     const rows = buildRows<VNode>(this.nodes, this.expanded, (entry) => this.renderRow(entry, tabStop));
-    return <ul part="tree" class="cf-tree-view" role="tree" aria-label={this.label ?? textOf(this.host, 'hierarchy')}>{rows}</ul>;
+    return (
+      <ul part="tree" class="cf-tree-view" role="tree" aria-label={this.label ?? textOf(this.host, 'hierarchy')}>
+        {rows}
+      </ul>
+    );
   }
 }

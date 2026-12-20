@@ -11,7 +11,9 @@ const cancel = () => console.log('Cancelled');
 const App = () => (
   <div className="cf-cluster">
     <CfButton onClick={save}>Save</CfButton>
-    <CfButton variant="secondary" onClick={cancel}>Cancel</CfButton>
+    <CfButton variant="secondary" onClick={cancel}>
+      Cancel
+    </CfButton>
   </div>
 );
 

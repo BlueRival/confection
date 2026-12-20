@@ -18,7 +18,22 @@ const ROWS: SampleValue = [
 const DETAIL = '<p slot="detail-p3">Runs the weekly reports. The last run ended on October 22, 2026 with no errors.</p>';
 
 export const samples: readonly Sample[] = [
-  { name: 'Sortable columns, with a row open', tag: 'cf-data-table', settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', sortKey: 'name', sortDirection: 'ascending', expandable: true, openIds: ['p3'] }, html: DETAIL },
-  { name: 'Compact, striped, with selected rows', tag: 'cf-data-table', settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', selectable: true, selectedIds: ['p1', 'p3'], striped: true, density: 'compact' }, html: '<span slot="toolbar">Showing 5 projects</span><span slot="footer">Page 1 of 1</span>' },
-  { name: 'No rows', tag: 'cf-data-table', settings: { columns: COLUMNS, rows: [], caption: 'Projects', emptyMessage: 'No projects match the filter.' }, html: '' },
+  {
+    name: 'Sortable columns, with a row open',
+    tag: 'cf-data-table',
+    settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', sortKey: 'name', sortDirection: 'ascending', expandable: true, openIds: ['p3'] },
+    html: DETAIL,
+  },
+  {
+    name: 'Compact, striped, with selected rows',
+    tag: 'cf-data-table',
+    settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', selectable: true, selectedIds: ['p1', 'p3'], striped: true, density: 'compact' },
+    html: '<span slot="toolbar">Showing 5 projects</span><span slot="footer">Page 1 of 1</span>',
+  },
+  {
+    name: 'No rows',
+    tag: 'cf-data-table',
+    settings: { columns: COLUMNS, rows: [], caption: 'Projects', emptyMessage: 'No projects match the filter.' },
+    html: '',
+  },
 ];

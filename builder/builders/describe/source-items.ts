@@ -37,19 +37,27 @@ export function classesOf(sheets: readonly string[], prefix: string): Classes {
   const names = [...new Set([...text.matchAll(new RegExp(`\\.(${prefix}-[A-Za-z0-9_-]+)`, 'g'))].map((found) => found[1] ?? ''))].sort();
   const isVariant = (name: string): boolean => name.includes('--');
   const isElement = (name: string): boolean => name.includes('__') && !isVariant(name);
-  return { blocks: names.filter((name) => !isVariant(name) && !isElement(name)), elements: names.filter(isElement), variants: names.filter(isVariant) };
+  return {
+    blocks: names.filter((name) => !isVariant(name) && !isElement(name)),
+    elements: names.filter(isElement),
+    variants: names.filter(isVariant),
+  };
 }
 
 /** The documentation comment of a stylesheet, as one line. */
 export function descriptionIn(sheet: string): string | undefined {
   const comment = /\/\*\*([\s\S]*?)\*\//.exec(sheet)?.[1];
-  return comment?.replace(/^\s*\*/gm, '').replace(/\s+/g, ' ').trim();
+  return comment
+    ?.replace(/^\s*\*/gm, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /** A sample in the names of a config. `rename` gives a text of the source in those names; it knows a setting by the way a component reads it. */
 export function renameSample(sample: Sample, rename: (text: string) => string): Sample {
   const setting = (name: string): string => rename(`this.${name}`).slice('this.'.length);
-  const inNames = <Value>(settings: Readonly<Record<string, Value>>): Record<string, Value> => Object.fromEntries(Object.entries(settings).map(([name, value]) => [setting(name), value]));
+  const inNames = <Value>(settings: Readonly<Record<string, Value>>): Record<string, Value> =>
+    Object.fromEntries(Object.entries(settings).map(([name, value]) => [setting(name), value]));
   const texts = sampleSchema.parse(JSON.parse(JSON.stringify(sample), (_, value: unknown) => (typeof value === 'string' ? rename(value) : value)));
   return {
     ...texts,

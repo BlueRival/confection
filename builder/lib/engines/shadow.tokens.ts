@@ -36,7 +36,10 @@ function shadowValue(hex: string, layers: readonly Layer[], factor: number) {
 function levelTokens(look: { hex: string; uses: readonly string[] }, recipe: Recipe, factor: number): TokenTree {
   const { hex, uses } = look;
   return Object.fromEntries(
-    Object.entries(recipe.levels).map(([level, layers]) => [level, { $type: 'shadow', $value: shadowValue(hex, layers, factor), $description: uses[Number(level)] }]),
+    Object.entries(recipe.levels).map(([level, layers]) => [
+      level,
+      { $type: 'shadow', $value: shadowValue(hex, layers, factor), $description: uses[Number(level)] },
+    ]),
   );
 }
 

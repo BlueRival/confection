@@ -16,7 +16,10 @@ describe('key-value-list', () => {
 
 const LIST = 'cf-key-value-list';
 const skeletonRows = (host: HTMLElement): number => allInside(host, '[data-skeleton-row]').length;
-const settle = async (): Promise<void> => { await rendered(); await rendered(); };
+const settle = async (): Promise<void> => {
+  await rendered();
+  await rendered();
+};
 
 describe('skeleton mode, through key-value-list', () => {
   it('draws the skeleton rows while the flag is set: busy to assistive technology, hidden and inert inside, and back to the data when the flag goes', async () => {
@@ -25,7 +28,12 @@ describe('skeleton mode, through key-value-list', () => {
     host.setAttribute('skeleton', '');
     await settle();
     const drawing = inside(host, '[part="skeleton"]');
-    expect([host.getAttribute('aria-busy'), skeletonRows(host), drawing.getAttribute('aria-hidden'), drawing.hasAttribute('inert')]).toEqual(['true', 5, 'true', true]);
+    expect([host.getAttribute('aria-busy'), skeletonRows(host), drawing.getAttribute('aria-hidden'), drawing.hasAttribute('inert')]).toEqual([
+      'true',
+      5,
+      'true',
+      true,
+    ]);
     host.removeAttribute('skeleton');
     await settle();
     expect([host.hasAttribute('aria-busy'), skeletonRows(host), allInside(host, '[part="row"]').length]).toEqual([false, 0, 1]);
@@ -48,7 +56,12 @@ describe('skeleton mode, through key-value-list', () => {
       await Reflect.get(host, 'skeleton').call(host, ...args);
       return host.getAttribute('skeleton');
     };
-    expect([await set(true), await set(true, { cascade: true }), await set(false, { cascade: true }), await set(false)]).toEqual(['on', 'cascade', 'off', null]);
+    expect([await set(true), await set(true, { cascade: true }), await set(false, { cascade: true }), await set(false)]).toEqual([
+      'on',
+      'cascade',
+      'off',
+      null,
+    ]);
   });
 
   it('reaches a component inside only when the flag cascades, and the nearest flag wins, also for one added later', async () => {

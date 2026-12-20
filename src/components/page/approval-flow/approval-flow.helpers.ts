@@ -3,7 +3,14 @@ import type { IconName } from '../../../shared/icon/icon-paths';
 import type { ApprovalAction, ApprovalState, StageMark } from './approval-flow.types';
 
 // The tone of the status pill for each state. Draft is the neutral tone, which has no modifier class.
-export const TONES: Readonly<Record<string, string>> = { Draft: '', Submitted: 'info', 'In review': 'info', Approved: 'success', Returned: 'warning', Rejected: 'error' };
+export const TONES: Readonly<Record<string, string>> = {
+  Draft: '',
+  Submitted: 'info',
+  'In review': 'info',
+  Approved: 'success',
+  Returned: 'warning',
+  Rejected: 'error',
+};
 
 // The marker of each of the 4 stages for each state: done, current, upcoming, returned, or rejected.
 export const MARKS: Readonly<Record<string, readonly StageMark[]>> = {
@@ -15,11 +22,20 @@ export const MARKS: Readonly<Record<string, readonly StageMark[]>> = {
   Rejected: ['done', 'done', 'rejected', 'done'],
 };
 export const MARKER_ICON: Readonly<Partial<Record<StageMark, IconName>>> = { done: 'check', returned: 'warning', rejected: 'error' };
-export const MARKER_WORD: Readonly<Record<StageMark, TextKey>> = { done: 'completed', current: 'current', upcoming: 'notStarted', returned: 'returned', rejected: 'rejected' };
+export const MARKER_WORD: Readonly<Record<StageMark, TextKey>> = {
+  done: 'completed',
+  current: 'current',
+  upcoming: 'notStarted',
+  returned: 'returned',
+  rejected: 'rejected',
+};
 
 // The actions the requester may take in each state.
 export const ACTIONS: Readonly<Record<string, readonly ApprovalAction[]>> = {
-  Draft: [['primary', 'submitForApproval', 'submit'], ['tertiary', 'deleteDraft', 'delete']],
+  Draft: [
+    ['primary', 'submitForApproval', 'submit'],
+    ['tertiary', 'deleteDraft', 'delete'],
+  ],
   Submitted: [['tertiary', 'withdrawRequest', 'withdraw']],
   'In review': [['tertiary', 'withdrawRequest', 'withdraw']],
   Returned: [['primary', 'editAndResubmit', 'resubmit']],

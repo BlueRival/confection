@@ -15,18 +15,18 @@ const HEIGHT = 900;
 const HAD_A_FAULT: Readonly<Record<string, string>> = {
   'alert-banner': 'a long action ran off the banner at 320 in a wide font',
   'approval-flow': 'a long email address under a stage ran off the card at 700',
-  'calendar': 'the days ran off the window at 320',
+  calendar: 'the days ran off the window at 320',
   'card-collection': 'the cards and the search field ran off the window at 320',
   'column-chooser': 'the open panel ran off the side of the window at 320',
   'cover-page': 'a long word of the title ran off the page at 320 in most fonts',
   'date-picker': 'the open calendar ran off the window at 320',
   'date-range-picker': 'the open calendar ran off the window at 320',
   'detail-page': 'the cards of the sections touched at every width',
-  'echart': 'the chart kept its old width when the window became narrower',
+  echart: 'the chart kept its old width when the window became narrower',
   'hover-card': 'a card with a stack in it was a few pixels wide and its text ran off it at every width',
   'keyboard-key': 'the keys of two lines touched at every width in a wide font',
   'policy-document': 'a long word of a heading ran off the sheet at 320',
-  'tooltip': 'a bubble open at load kept the place it was given for another font or another width',
+  tooltip: 'a bubble open at load kept the place it was given for another font or another width',
   'user-menu': 'a menu open at load ran off the start side of the window at every width',
 };
 
@@ -61,23 +61,31 @@ function readFaults(): string[] {
     if (part.shadowRoot !== null) return [...part.shadowRoot.children];
     return part instanceof HTMLSlotElement && part.assignedElements().length > 0 ? part.assignedElements() : [...part.children];
   };
-  const isPlaced = (part: Element, style: CSSStyleDeclaration): boolean => ['absolute', 'fixed'].includes(style.position) || part.matches(':popover-open');
+  const isPlaced = (part: Element, style: CSSStyleDeclaration): boolean =>
+    ['absolute', 'fixed'].includes(style.position) || part.matches(':popover-open');
   const runsOff = (part: Element, style: CSSStyleDeclaration, limit: Step['limit']): boolean => {
     const box = part.getBoundingClientRect();
     // A part of one pixel is there for a screen reader alone.
     if (limit === null || box.width <= 1 || box.height <= 1) return false;
     // The text of a part can be wider than the part itself.
-    const right = style.overflowX === 'visible' && style.display !== 'inline' && part instanceof HTMLElement ? Math.max(box.right, box.left + part.scrollWidth) : box.right;
+    const right =
+      style.overflowX === 'visible' && style.display !== 'inline' && part instanceof HTMLElement
+        ? Math.max(box.right, box.left + part.scrollWidth)
+        : box.right;
     return box.left < limit.left - ROUNDING || right > limit.right + ROUNDING;
   };
   // What is in a closed part that opens has a place and draws nothing. A part without a box of its own can hold parts that draw.
-  const isDrawn = (part: Element, style: CSSStyleDeclaration): boolean => style.display === 'contents' || part.checkVisibility({ visibilityProperty: true });
+  const isDrawn = (part: Element, style: CSSStyleDeclaration): boolean =>
+    style.display === 'contents' || part.checkVisibility({ visibilityProperty: true });
   const hasBorder = (style: CSSStyleDeclaration): boolean =>
     ['static', 'relative'].includes(style.position) &&
     [style.borderTopWidth, style.borderBottomWidth, style.borderLeftWidth, style.borderTopLeftRadius].every((size) => parseFloat(size) > 0) &&
     style.borderTopColor !== 'rgba(0, 0, 0, 0)';
   const holds = (outer: Edges, inner: Edges): boolean =>
-    inner.left >= outer.left - ROUNDING && inner.right <= outer.right + ROUNDING && inner.top >= outer.top - ROUNDING && inner.bottom <= outer.bottom + ROUNDING;
+    inner.left >= outer.left - ROUNDING &&
+    inner.right <= outer.right + ROUNDING &&
+    inner.top >= outer.top - ROUNDING &&
+    inner.bottom <= outer.bottom + ROUNDING;
   // Two boxes touch when they share a stretch of one side and no room is left between them.
   const touch = (one: Edges, other: Edges): boolean => {
     const SIDE = 20;
@@ -102,7 +110,12 @@ function readFaults(): string[] {
       const inside = ['auto', 'scroll'].includes(style.overflowX) ? null : placed ? edges : limit;
       if (!(part instanceof SVGElement)) left.push(...below(part).map((one) => ({ part: one, limit: inside })));
     }
-    const pairs = boxes.flatMap((one, index) => boxes.slice(index + 1).filter((other) => touch(one.edges, other.edges)).map((other) => `${section.title}: ${one.name} touches ${other.name}`));
+    const pairs = boxes.flatMap((one, index) =>
+      boxes
+        .slice(index + 1)
+        .filter((other) => touch(one.edges, other.edges))
+        .map((other) => `${section.title}: ${one.name} touches ${other.name}`),
+    );
     return [...faults, ...pairs];
   };
   return [...new Set([...document.querySelectorAll<HTMLElement>('[data-sheet="sample"]')].flatMap(faultsOf))];

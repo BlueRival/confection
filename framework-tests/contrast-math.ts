@@ -51,11 +51,12 @@ export function contrastMath() {
     return pairs.map(([upper, lower]): Segment => [over(upper[0], lower[0]), over(upper[1], lower[1])]);
   };
   /** The parts of a gradient: one for each two neighboring stops, or one plain part for a single color. */
-  const segmentsOf = (stops: readonly Color[]): Segment[] => stops.flatMap((stop, index): Segment[] => {
-    const next = stops[index + 1];
-    if (next !== undefined) return [[stop, next]];
-    return stops.length === 1 ? [[stop, stop]] : [];
-  });
+  const segmentsOf = (stops: readonly Color[]): Segment[] =>
+    stops.flatMap((stop, index): Segment[] => {
+      const next = stops[index + 1];
+      if (next !== undefined) return [[stop, next]];
+      return stops.length === 1 ? [[stop, stop]] : [];
+    });
   /** The stop colors of a computed background image, in order. Null for anything but one gradient of sRGB colors blended in sRGB. */
   const stopsOf = (image: string): string[] | null => {
     const calls = [...image.matchAll(/([a-z-]+)\(/g)].map((call) => call[1] ?? '');

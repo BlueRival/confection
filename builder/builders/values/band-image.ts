@@ -16,7 +16,10 @@ function stopPlace(index: number, count: number, stripes: boolean): string {
 export function bandImageOf(data: unknown, prefix: string): BandImage | undefined {
   const { count, style } = bandSchema.parse(data).band;
   if (count === 0 || style === 'none') return undefined;
-  const stops = Array.from({ length: count }, (_, index) => `var(--${prefix}-color-signature-band-${index + 1}) ${stopPlace(index, count, style === 'stripes')}`);
+  const stops = Array.from(
+    { length: count },
+    (_, index) => `var(--${prefix}-color-signature-band-${index + 1}) ${stopPlace(index, count, style === 'stripes')}`,
+  );
   return { property: `--${prefix}-signature-band-image`, value: `linear-gradient(to right,${stops.join(',')})` };
 }
 

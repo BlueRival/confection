@@ -33,8 +33,11 @@ import { values } from '../../../generated/values';
 @Component({
   tag: 'cf-address-entry',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    'address-entry.css', 'address-entry.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    'address-entry.css',
+    'address-entry.host.css',
   ],
   shadow: true,
   formAssociated: true,
@@ -59,7 +62,9 @@ export class CfAddressEntry {
   @State() shownErrors: AddressErrors = {};
   @State() summary: Array<{ href: string; message: string }> = [];
   /** When the form is submitted and the address has problems. The submit is stopped. Detail: `{ errors }`, the messages by field name. */
-  @Event({ eventName: 'cf-address-invalid', bubbles: true, composed: true, cancelable: false }) cfAddressInvalid!: EventEmitter<{ errors: AddressErrors }>;
+  @Event({ eventName: 'cf-address-invalid', bubbles: true, composed: true, cancelable: false }) cfAddressInvalid!: EventEmitter<{
+    errors: AddressErrors;
+  }>;
 
   private scope: Node | null = null;
 
@@ -177,12 +182,35 @@ export class CfAddressEntry {
     const value = this.current()[field.name] ?? '';
     const error = this.shownErrors[field.name] ?? '';
     const classes = error ? 'cf-address-entry__field--error' : '';
-    return field.control === 'select'
-      ? <cf-select part={field.name} class={classes} id={`f-${field.name}`} name={field.name} label={textOf(this.host, field.label)} error={error}
-          autocomplete={field.autocomplete} options={STATES} value={value} disabled={this.disabled}></cf-select>
-      : <cf-text-input part={field.name} class={classes} id={`f-${field.name}`} name={field.name} label={textOf(this.host, field.label)} error={error}
-          optional={Boolean(field.optional)} autocomplete={field.autocomplete} inputmode={field.inputmode ?? ''} width={field.width ?? ''}
-          value={value} disabled={this.disabled}></cf-text-input>;
+    return field.control === 'select' ? (
+      <cf-select
+        part={field.name}
+        class={classes}
+        id={`f-${field.name}`}
+        name={field.name}
+        label={textOf(this.host, field.label)}
+        error={error}
+        autocomplete={field.autocomplete}
+        options={STATES}
+        value={value}
+        disabled={this.disabled}
+      ></cf-select>
+    ) : (
+      <cf-text-input
+        part={field.name}
+        class={classes}
+        id={`f-${field.name}`}
+        name={field.name}
+        label={textOf(this.host, field.label)}
+        error={error}
+        optional={Boolean(field.optional)}
+        autocomplete={field.autocomplete}
+        inputmode={field.inputmode ?? ''}
+        width={field.width ?? ''}
+        value={value}
+        disabled={this.disabled}
+      ></cf-text-input>
+    );
   }
 
   render() {
@@ -190,11 +218,11 @@ export class CfAddressEntry {
       <div part="base" class="cf-address-entry">
         <cf-error-summary part="error-summary" errors={this.summary}></cf-error-summary>
         <fieldset part="group" class="cf-form-field" disabled={this.disabled} onInput={this.handleField} onChange={this.handleChange}>
-          <legend part="legend" class="cf-form-field__label cf-address-entry__legend">{this.legend ?? textOf(this.host, 'mailingAddress')}{this.optionalAddress
-            ? [' ', <span class="cf-form-field__optional">{textOf(this.host, 'optionalMark')}</span>] : null}</legend>
-          <div class="cf-address-entry__fields">
-            {FIELDS.map((field) => this.renderField(field))}
-          </div>
+          <legend part="legend" class="cf-form-field__label cf-address-entry__legend">
+            {this.legend ?? textOf(this.host, 'mailingAddress')}
+            {this.optionalAddress ? [' ', <span class="cf-form-field__optional">{textOf(this.host, 'optionalMark')}</span>] : null}
+          </legend>
+          <div class="cf-address-entry__fields">{FIELDS.map((field) => this.renderField(field))}</div>
         </fieldset>
       </div>
     );

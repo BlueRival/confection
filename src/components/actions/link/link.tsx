@@ -45,9 +45,21 @@ export class CfLink {
       'cf-link--external': this.external,
     };
     return (
-      <a part="base" class={classes} href={this.href || undefined} target={this.external ? NEW_TAB_TARGET : undefined}
-        rel={this.external ? NEW_TAB_REL : undefined}><slot></slot>{this.trailingIcon()}{
-        this.external ? <span part="hidden-text" class="cf-visually-hidden-text">{NEW_TAB_TEXT}</span> : null}</a>
+      <a
+        part="base"
+        class={classes}
+        href={this.href || undefined}
+        target={this.external ? NEW_TAB_TARGET : undefined}
+        rel={this.external ? NEW_TAB_REL : undefined}
+      >
+        <slot></slot>
+        {this.trailingIcon()}
+        {this.external ? (
+          <span part="hidden-text" class="cf-visually-hidden-text">
+            {NEW_TAB_TEXT}
+          </span>
+        ) : null}
+      </a>
     );
   }
 }

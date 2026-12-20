@@ -167,8 +167,8 @@ export class CfSplitPanelScreen {
     const rtl = getComputedStyle(this.host).direction === 'rtl';
     const box = this.body()?.getBoundingClientRect();
     const step = box ? (tokenPx(this.host, '--cf-space-200') / (this.horizontal ? box.height : box.width)) * 100 : 0;
-    const grow = this.horizontal ? 'ArrowUp' : (rtl ? 'ArrowRight' : 'ArrowLeft');
-    const shrink = this.horizontal ? 'ArrowDown' : (rtl ? 'ArrowLeft' : 'ArrowRight');
+    const grow = this.horizontal ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft';
+    const shrink = this.horizontal ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight';
     if (event.key === grow) this.setSize(this.size + step);
     else if (event.key === shrink) this.setSize(this.size - step);
     else if (event.key === 'Home') this.setSize(MIN);
@@ -188,11 +188,24 @@ export class CfSplitPanelScreen {
 
   private renderDivider(size: number): VNode {
     return (
-      <div part="divider" class="cf-split-panel-screen__divider" role="separator" tabindex="0" aria-label={textOf(this.host, 'resizePanel')}
-        aria-orientation={this.horizontal ? 'horizontal' : 'vertical'} aria-controls="panel"
-        aria-valuenow={size} aria-valuemin={MIN} aria-valuemax={MAX} aria-valuetext={textOf(this.host, 'panelPercent', { size })}
-        onKeyDown={this.handleDividerKey} onPointerDown={this.handlePointerDown} onPointerMove={this.handlePointerMove} onPointerUp={this.handlePointerUp}
-        onPointerCancel={this.handlePointerUp}></div>
+      <div
+        part="divider"
+        class="cf-split-panel-screen__divider"
+        role="separator"
+        tabindex="0"
+        aria-label={textOf(this.host, 'resizePanel')}
+        aria-orientation={this.horizontal ? 'horizontal' : 'vertical'}
+        aria-controls="panel"
+        aria-valuenow={size}
+        aria-valuemin={MIN}
+        aria-valuemax={MAX}
+        aria-valuetext={textOf(this.host, 'panelPercent', { size })}
+        onKeyDown={this.handleDividerKey}
+        onPointerDown={this.handlePointerDown}
+        onPointerMove={this.handlePointerMove}
+        onPointerUp={this.handlePointerUp}
+        onPointerCancel={this.handlePointerUp}
+      ></div>
     );
   }
 
@@ -202,13 +215,29 @@ export class CfSplitPanelScreen {
       <aside part="panel" class="cf-split-panel-screen__panel" id="panel" aria-labelledby="title" onKeyDown={this.handlePanelKey}>
         <div part="panel-header" class="cf-split-panel-screen__panel-header">
           <button part="back" class="cf-split-panel-screen__back" type="button" onClick={this.handleClose}>
-            <Icon name="arrow-left" class="cf-split-panel-screen__back-icon" />{this.backLabel ?? textOf(this.host, 'back')}
+            <Icon name="arrow-left" class="cf-split-panel-screen__back-icon" />
+            {this.backLabel ?? textOf(this.host, 'back')}
           </button>
-          <Title part="title" class="cf-split-panel-screen__title" id="title" tabindex="-1">{this.panelHeading}</Title>
-          <cf-button part="close-button" class="cf-split-panel-screen__close-button" variant="tertiary" size="sm" iconStart="close" onClick={this.handleClose}>{this.closeLabel ?? textOf(this.host, 'closePanel')}</cf-button>
+          <Title part="title" class="cf-split-panel-screen__title" id="title" tabindex="-1">
+            {this.panelHeading}
+          </Title>
+          <cf-button
+            part="close-button"
+            class="cf-split-panel-screen__close-button"
+            variant="tertiary"
+            size="sm"
+            iconStart="close"
+            onClick={this.handleClose}
+          >
+            {this.closeLabel ?? textOf(this.host, 'closePanel')}
+          </cf-button>
         </div>
         <div part="panel-body" class="cf-split-panel-screen__panel-body">
-          {this.loading ? <cf-skeleton-loader loading preset="text" label={this.loadingLabel ?? textOf(this.host, 'loadingPanel')}></cf-skeleton-loader> : <slot name="panel"></slot>}
+          {this.loading ? (
+            <cf-skeleton-loader loading preset="text" label={this.loadingLabel ?? textOf(this.host, 'loadingPanel')}></cf-skeleton-loader>
+          ) : (
+            <slot name="panel"></slot>
+          )}
         </div>
       </aside>
     );
@@ -217,14 +246,24 @@ export class CfSplitPanelScreen {
   render(): VNode {
     const size = Math.round(this.size);
     return (
-      <section part="base" class="cf-split-panel-screen" data-panel={this.open ? 'open' : 'closed'} data-variant={this.variant}
-        data-dragging={this.dragging ? '' : undefined} aria-label={this.label || undefined}>
+      <section
+        part="base"
+        class="cf-split-panel-screen"
+        data-panel={this.open ? 'open' : 'closed'}
+        data-variant={this.variant}
+        data-dragging={this.dragging ? '' : undefined}
+        aria-label={this.label || undefined}
+      >
         <div part="body" class="cf-split-panel-screen__body">
-          <div part="main" class="cf-split-panel-screen__main" onClick={this.handleRemember}><slot></slot></div>
+          <div part="main" class="cf-split-panel-screen__main" onClick={this.handleRemember}>
+            <slot></slot>
+          </div>
           {this.renderDivider(size)}
           {this.renderPanel()}
         </div>
-        <p class="cf-visually-hidden-text" role="status">{this.status}</p>
+        <p class="cf-visually-hidden-text" role="status">
+          {this.status}
+        </p>
       </section>
     );
   }

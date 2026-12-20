@@ -10,7 +10,11 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { click, enter, heard, inside, leave, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './date-time-picker.samples.ts';
 
-interface MomentHost extends HTMLElement { value: string; min: string; formResetCallback(): void }
+interface MomentHost extends HTMLElement {
+  value: string;
+  min: string;
+  formResetCallback(): void;
+}
 
 // The control with a fixed today, its two pickers, and their text fields.
 async function moment(settings: Record<string, unknown> = {}) {
@@ -18,7 +22,14 @@ async function moment(settings: Record<string, unknown> = {}) {
   const picker = (name: string): HTMLElement => inside(host, `cf-${name}-picker`);
   const field = (name: string): HTMLInputElement => inside<HTMLInputElement>(picker(name), 'input');
   const problem = (): string => internalsOf(host).validationMessage;
-  return { host, picker, field, problem, group: inside(host, '.cf-field-pair__fields'), errors: () => textsOf(host, '.cf-inline-validation-message') };
+  return {
+    host,
+    picker,
+    field,
+    problem,
+    group: inside(host, '.cf-field-pair__fields'),
+    errors: () => textsOf(host, '.cf-inline-validation-message'),
+  };
 }
 
 describe('date-time-picker', () => {
@@ -121,8 +132,19 @@ describe('date-time-picker', () => {
   });
 
   it('gives its labels, its time zone, and its day to the two pickers', async () => {
-    const { picker } = await moment({ dateLabel: 'Visit date', timeLabel: 'Visit time', zone: 'CET', zoneName: 'Central European Time', timeZone: 'Europe/Paris', isDateDisabled: () => true });
-    expect([...textsOf(picker('date'), 'label'), ...textsOf(picker('time'), 'label'), ...textsOf(picker('time'), '.cf-time-picker__zone')]).toEqual(['Visit date', 'Visit time', 'CET']);
+    const { picker } = await moment({
+      dateLabel: 'Visit date',
+      timeLabel: 'Visit time',
+      zone: 'CET',
+      zoneName: 'Central European Time',
+      timeZone: 'Europe/Paris',
+      isDateDisabled: () => true,
+    });
+    expect([...textsOf(picker('date'), 'label'), ...textsOf(picker('time'), 'label'), ...textsOf(picker('time'), '.cf-time-picker__zone')]).toEqual([
+      'Visit date',
+      'Visit time',
+      'CET',
+    ]);
     expect(textsOf(picker('time'), '.cf-form-field__hint')[0]).toContain('Central European Time (CET)');
     expect(picker('date')).toMatchObject({ today: '2026-10-14', timeZone: 'Europe/Paris' });
     expect(inside<HTMLButtonElement>(picker('date'), '.cf-date-picker__footer button').disabled).toBe(true);
@@ -133,7 +155,9 @@ describe('date-time-picker', () => {
     const host = page.localName === 'form' ? inside(page, 'cf-date-time-picker') : page;
     const form = host.closest('form') ?? document.createElement('form');
     let sent = 0;
-    form.requestSubmit = () => { sent += 1; };
+    form.requestSubmit = () => {
+      sent += 1;
+    };
     const [date, time] = [inside(host, 'cf-date-picker'), inside(host, 'cf-time-picker')];
     await press(inside(time, 'input'), ['ArrowDown', 'ArrowDown', 'Enter']);
     await press(inside(date, '.cf-date-picker__button'), 'Enter');
@@ -162,6 +186,5 @@ describe('date-time-picker', () => {
 
 checkContract(import.meta.dirname, samples, {
   // The first line is what the two pickers show in their own shadow roots.
-  settings: ['dateLabel', 'max', 'min', 'step', 'timeLabel', 'timeZone', 'today', 'value', 'zone', 'zoneName',
-    'name', 'optional'],
+  settings: ['dateLabel', 'max', 'min', 'step', 'timeLabel', 'timeZone', 'today', 'value', 'zone', 'zoneName', 'name', 'optional'],
 });

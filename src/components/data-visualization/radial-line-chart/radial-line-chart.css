@@ -1,12 +1,28 @@
 @layer cf.elements {
-  .cf-radial-line-chart__series--s1 { --_series: var(--cf-color-dataviz-categorical-1); }
-  .cf-radial-line-chart__series--s2 { --_series: var(--cf-color-dataviz-categorical-2); }
-  .cf-radial-line-chart__series--s3 { --_series: var(--cf-color-dataviz-categorical-3); }
-  .cf-radial-line-chart__series--s4 { --_series: var(--cf-color-dataviz-categorical-4); }
-  .cf-radial-line-chart__series--s5 { --_series: var(--cf-color-dataviz-categorical-5); }
-  .cf-radial-line-chart__series--s6 { --_series: var(--cf-color-dataviz-categorical-6); }
-  .cf-radial-line-chart__series--s7 { --_series: var(--cf-color-dataviz-categorical-7); }
-  .cf-radial-line-chart__series--s8 { --_series: var(--cf-color-dataviz-categorical-8); }
+  .cf-radial-line-chart__series--s1 {
+    --_series: var(--cf-color-dataviz-categorical-1);
+  }
+  .cf-radial-line-chart__series--s2 {
+    --_series: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-radial-line-chart__series--s3 {
+    --_series: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-radial-line-chart__series--s4 {
+    --_series: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-radial-line-chart__series--s5 {
+    --_series: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-radial-line-chart__series--s6 {
+    --_series: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-radial-line-chart__series--s7 {
+    --_series: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-radial-line-chart__series--s8 {
+    --_series: var(--cf-color-dataviz-categorical-8);
+  }
 
   .cf-radial-line-chart__line {
     fill: none;
@@ -16,8 +32,12 @@
   }
 
   /* Each line has its own pattern, so the lines differ without color too: in print, in forced colors, and for a reader who sees the colors alike. */
-  .cf-radial-line-chart__line--dashed { stroke-dasharray: 8 4; }
-  .cf-radial-line-chart__line--dotted { stroke-dasharray: 2 4; }
+  .cf-radial-line-chart__line--dashed {
+    stroke-dasharray: 8 4;
+  }
+  .cf-radial-line-chart__line--dotted {
+    stroke-dasharray: 2 4;
+  }
 
   .cf-radial-line-chart__dot {
     fill: var(--_series);
@@ -30,9 +50,13 @@
     stroke-width: var(--cf-border-width-thin);
   }
 
-  .cf-radial-line-chart__spoke--active { stroke: var(--cf-color-border-strong); }
+  .cf-radial-line-chart__spoke--active {
+    stroke: var(--cf-color-border-strong);
+  }
 
-  .cf-radial-line-chart__key { flex: none; }
+  .cf-radial-line-chart__key {
+    flex: none;
+  }
 
   .cf-radial-line-chart__tooltip-row {
     display: flex;
@@ -41,8 +65,12 @@
   }
 
   @media (forced-colors: active) {
-    .cf-radial-line-chart__line { stroke: CanvasText; }
+    .cf-radial-line-chart__line {
+      stroke: CanvasText;
+    }
 
-    .cf-radial-line-chart__dot { fill: CanvasText; }
+    .cf-radial-line-chart__dot {
+      fill: CanvasText;
+    }
   }
 }

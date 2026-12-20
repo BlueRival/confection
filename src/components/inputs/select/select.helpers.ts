@@ -7,9 +7,9 @@ type FlatEntry = SelectOption & { group?: string; placeholder?: boolean };
 // first entry, with an empty value. `index` is the place in this list, and the id of the option in the page is made from it.
 export const entriesOf = (options: readonly SelectItem[] | null | undefined, placeholder = ''): SelectEntry[] => {
   const first: FlatEntry[] = placeholder ? [{ value: '', label: placeholder, placeholder: true }] : [];
-  const rest: FlatEntry[] = (options ?? []).flatMap((entry) => (
-    'options' in entry ? entry.options.map((o) => ({ ...o, group: entry.group })) : [entry]
-  ));
+  const rest: FlatEntry[] = (options ?? []).flatMap((entry) =>
+    'options' in entry ? entry.options.map((o) => ({ ...o, group: entry.group })) : [entry],
+  );
   return [...first, ...rest].map((entry, index) => ({ ...entry, index }));
 };
 

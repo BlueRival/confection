@@ -29,7 +29,13 @@ import type { Size } from '../../../shared/setting-types';
  */
 @Component({
   tag: 'cf-drawer',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/slotted-container.css', '../../../shared/visually-hidden-text.css', 'drawer.css', 'drawer.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/slotted-container.css',
+    '../../../shared/visually-hidden-text.css',
+    'drawer.css',
+    'drawer.host.css',
+  ],
   shadow: true,
 })
 export class CfDrawer {
@@ -177,7 +183,9 @@ export class CfDrawer {
       event.preventDefault();
       this.closeFor('escape');
     } else {
-      setTimeout(() => { if (this.shown && !this.dialog()?.open) this.finishClose(); }, 0);
+      setTimeout(() => {
+        if (this.shown && !this.dialog()?.open) this.finishClose();
+      }, 0);
     }
   };
 
@@ -223,18 +231,38 @@ export class CfDrawer {
   render() {
     const classes = { 'cf-drawer': true, [`cf-drawer--${this.size}`]: true, [`cf-drawer--${this.placement}`]: true };
     return (
-      <dialog part="dialog" class={classes} aria-labelledby="heading"
-        onCancel={this.handleCancel} onClose={this.handleClose} onKeyDown={this.handleKeydown}>
+      <dialog
+        part="dialog"
+        class={classes}
+        aria-labelledby="heading"
+        onCancel={this.handleCancel}
+        onClose={this.handleClose}
+        onKeyDown={this.handleKeydown}
+      >
         <div class="cf-drawer__frame" onPointerDown={this.handlePointerDown} onClick={this.handleBackdropClick}>
           <div part="surface" class="cf-drawer__surface">
             <div part="header" class="cf-drawer__header">
-              <h2 part="heading" class="cf-drawer__heading" id="heading" tabindex="-1">{this.heading}</h2>
-              <button part="close-button" class="cf-drawer__close" type="button" aria-label={textOf(this.host, 'close')} onClick={this.handleCloseButton}>
+              <h2 part="heading" class="cf-drawer__heading" id="heading" tabindex="-1">
+                {this.heading}
+              </h2>
+              <button
+                part="close-button"
+                class="cf-drawer__close"
+                type="button"
+                aria-label={textOf(this.host, 'close')}
+                onClick={this.handleCloseButton}
+              >
                 <Icon name="close" class="cf-drawer__close-icon" />
               </button>
             </div>
-            <div part="body" class="cf-drawer__body cf-slotted-container" id="body" tabindex={this.scrolls ? '0' : undefined}
-              role={this.scrolls ? 'region' : undefined} aria-labelledby={this.scrolls ? 'heading' : undefined}>
+            <div
+              part="body"
+              class="cf-drawer__body cf-slotted-container"
+              id="body"
+              tabindex={this.scrolls ? '0' : undefined}
+              role={this.scrolls ? 'region' : undefined}
+              aria-labelledby={this.scrolls ? 'heading' : undefined}
+            >
               <slot></slot>
             </div>
             <div part="footer" class="cf-drawer__footer" hidden={!this.hasFooter}>

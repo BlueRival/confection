@@ -8,14 +8,25 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './check-your-answers.samples.ts';
 
-interface PageHost extends HTMLElement { declared: boolean; showError: boolean }
+interface PageHost extends HTMLElement {
+  declared: boolean;
+  showError: boolean;
+}
 
-const ROWS = '<cf-check-your-answers-section heading="Project"><cf-check-your-answers-row name="n" label="Project name" value="Storefront" change-href="#n"></cf-check-your-answers-row><cf-check-your-answers-row name="b" label="Budget" add-label="Add"></cf-check-your-answers-row></cf-check-your-answers-section>';
+const ROWS =
+  '<cf-check-your-answers-section heading="Project"><cf-check-your-answers-row name="n" label="Project name" value="Storefront" change-href="#n"></cf-check-your-answers-row><cf-check-your-answers-row name="b" label="Budget" add-label="Add"></cf-check-your-answers-row></cf-check-your-answers-section>';
 
 // The page with one section of two answers, one of them empty.
-async function answers(settings: Record<string, unknown> = {}, html = ROWS): Promise<{ host: PageHost; submit: () => Promise<Event>; box: () => HTMLElement }> {
+async function answers(
+  settings: Record<string, unknown> = {},
+  html = ROWS,
+): Promise<{ host: PageHost; submit: () => Promise<Event>; box: () => HTMLElement }> {
   const host = await mountElement<PageHost>('cf-check-your-answers', { heading: 'Check', ...settings }, html);
-  return { host, submit: () => send(inside(host, 'form'), new Event('submit', { bubbles: true, cancelable: true })), box: () => inside(host, 'cf-checkbox') };
+  return {
+    host,
+    submit: () => send(inside(host, 'form'), new Event('submit', { bubbles: true, cancelable: true })),
+    box: () => inside(host, 'cf-checkbox'),
+  };
 }
 
 // The section and its rows, which draw in their own shadow root.
@@ -34,7 +45,9 @@ describe('check your answers behavior', () => {
     const submits = heard(host, 'cf-submit');
     expect((await submit()).defaultPrevented).toBe(true);
     expect([submits.length, host.showError, Reflect.get(box(), 'error')]).toEqual([0, true, 'Select the box to confirm your request']);
-    expect(Reflect.get(inside(host, 'cf-error-summary'), 'errors')).toEqual([{ href: '#f-declaration', message: 'Select the box to confirm your request' }]);
+    expect(Reflect.get(inside(host, 'cf-error-summary'), 'errors')).toEqual([
+      { href: '#f-declaration', message: 'Select the box to confirm your request' },
+    ]);
     Reflect.set(box(), 'checked', true);
     await send(box(), new Event('change', { bubbles: true }));
     expect([host.declared, host.showError, Reflect.get(box(), 'error')]).toEqual([true, false, '']);
@@ -78,7 +91,10 @@ describe('check your answers behavior', () => {
     const [change, add] = allInside(section(host), 'a');
     expect((await click(change!)).defaultPrevented).toBe(true);
     await click(add!);
-    expect(changes).toEqual([{ name: 'n', href: '#n' }, { name: 'b', href: '' }]);
+    expect(changes).toEqual([
+      { name: 'n', href: '#n' },
+      { name: 'b', href: '' },
+    ]);
     expect(add!.getAttribute('href')).toBe('#');
   });
 
@@ -95,7 +111,9 @@ describe('check your answers behavior', () => {
   it('moves the focus to the heading with focusHeading()', async () => {
     const { host } = await answers();
     let focused = 0;
-    Reflect.set(inside(host, 'cf-form-page'), 'focusHeading', () => { focused += 1; });
+    Reflect.set(inside(host, 'cf-form-page'), 'focusHeading', () => {
+      focused += 1;
+    });
     await Reflect.get(host, 'focusHeading').call(host);
     expect(focused).toBe(1);
   });
@@ -105,7 +123,11 @@ checkContract(import.meta.dirname, samples, {
   slots: ['status'],
   settings: ['declarationError', 'declarationLabel', 'eyebrow', 'heading', 'progress', 'progressLabel'],
   classes: [
-    'cf-check-your-answers__action', 'cf-check-your-answers__empty', 'cf-check-your-answers__link', 'cf-check-your-answers__list',
-    'cf-check-your-answers__row', 'cf-check-your-answers__section',
+    'cf-check-your-answers__action',
+    'cf-check-your-answers__empty',
+    'cf-check-your-answers__link',
+    'cf-check-your-answers__list',
+    'cf-check-your-answers__row',
+    'cf-check-your-answers__section',
   ],
 });

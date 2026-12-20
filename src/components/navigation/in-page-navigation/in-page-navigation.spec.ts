@@ -6,21 +6,35 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './in-page-navigation.samples.ts';
 
-const ITEMS = [{ id: 'one', label: 'One' }, { id: 'two', label: 'Two', level: 3 }, { id: 'three', label: 'Three' }];
+const ITEMS = [
+  { id: 'one', label: 'One' },
+  { id: 'two', label: 'Two', level: 3 },
+  { id: 'three', label: 'Three' },
+];
 
-interface NavHost extends HTMLElement { current: string; items: unknown[] }
+interface NavHost extends HTMLElement {
+  current: string;
+  items: unknown[];
+}
 
 // An IntersectionObserver that the test drives: it records what is watched and lets the test report what is in view.
 class MockObserver {
   static made: MockObserver[] = [];
   watched: Element[] = [];
   disconnected = false;
-  constructor(private readonly callback: IntersectionObserverCallback) { MockObserver.made.push(this); }
-  observe(target: Element): void { this.watched.push(target); }
+  constructor(private readonly callback: IntersectionObserverCallback) {
+    MockObserver.made.push(this);
+  }
+  observe(target: Element): void {
+    this.watched.push(target);
+  }
   unobserve(): void {}
-  disconnect(): void { this.disconnected = true; }
+  disconnect(): void {
+    this.disconnected = true;
+  }
   see(inView: readonly string[], out: readonly string[] = []): void {
-    const entry = (id: string, isIntersecting: boolean): IntersectionObserverEntry => ({ target: this.watched.find((one) => one.id === id)!, isIntersecting } as IntersectionObserverEntry);
+    const entry = (id: string, isIntersecting: boolean): IntersectionObserverEntry =>
+      ({ target: this.watched.find((one) => one.id === id)!, isIntersecting }) as IntersectionObserverEntry;
     this.callback([...inView.map((id) => entry(id, true)), ...out.map((id) => entry(id, false))], this as unknown as IntersectionObserver);
   }
 }
@@ -40,7 +54,11 @@ async function page(settings: Record<string, unknown> = {}): Promise<{ host: Nav
   return { host, headings };
 }
 
-afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); history.replaceState(null, '', '#'); });
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  history.replaceState(null, '', '#');
+});
 
 describe('in-page-navigation', () => {
   it('renders cf-in-page-navigation with its defaults', async () => {

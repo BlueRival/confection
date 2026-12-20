@@ -36,7 +36,11 @@ export async function matchFont(file: string | undefined, measure: Measure): Pro
   const stock = stockFonts();
   const [brand, ...rest] = await measure([{ name, bytes: fs.readFileSync(file) }, ...stock]);
   if (brand === undefined) throw new BuilderError(`${name} was not measured`);
-  return reportLines(name, brand, stock.flatMap(({ name: family }, index) => rest.slice(index, index + 1).map((measurement) => ({ family, measurement }))));
+  return reportLines(
+    name,
+    brand,
+    stock.flatMap(({ name: family }, index) => rest.slice(index, index + 1).map((measurement) => ({ family, measurement }))),
+  );
 }
 
 /** Prints the report about the font in `file`, or the reason there is none, and gives the code that the program ends with: 0, or 1 for a failure. */

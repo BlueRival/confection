@@ -49,7 +49,13 @@ interface Focused {
  */
 @Component({
   tag: 'cf-menubar',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../dropdown-menu/dropdown-menu.css', 'menubar.css', 'menubar.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../dropdown-menu/dropdown-menu.css',
+    'menubar.css',
+    'menubar.host.css',
+  ],
   shadow: true,
 })
 export class CfMenubar {
@@ -169,7 +175,8 @@ export class CfMenubar {
   }
 
   private goForward(at: Focused): void {
-    if (at.level === 'menu' && opensSubmenu(this.menus[this._menu]?.items[at.index])) this.show(this._menu, at.index, `item-${this._menu}-${at.index}-0`);
+    if (at.level === 'menu' && opensSubmenu(this.menus[this._menu]?.items[at.index]))
+      this.show(this._menu, at.index, `item-${this._menu}-${at.index}-0`);
     else this.moveInBar('next');
   }
 
@@ -263,17 +270,41 @@ export class CfMenubar {
   }
 
   private renderChoice(item: DropdownMenuEntry, id: string) {
-    const common = { id, part: 'item', ...itemRole(item), class: itemClasses(item), tabindex: '-1', onClick: (event: MouseEvent) => this.choose(event, item) };
-    return isLink(item) ? <a {...common} href={item.href}>{itemContent(item)}</a> : <button {...common} type="button">{itemContent(item)}</button>;
+    const common = {
+      id,
+      part: 'item',
+      ...itemRole(item),
+      class: itemClasses(item),
+      tabindex: '-1',
+      onClick: (event: MouseEvent) => this.choose(event, item),
+    };
+    return isLink(item) ? (
+      <a {...common} href={item.href}>
+        {itemContent(item)}
+      </a>
+    ) : (
+      <button {...common} type="button">
+        {itemContent(item)}
+      </button>
+    );
   }
 
   private renderItem(item: DropdownMenuItem, menu: number, index: number) {
     const id = `${menu}-${index}`;
     const enterItem = (event: PointerEvent): void => this.enterItem(event, index);
-    if (!opensSubmenu(item)) return <div role="none" onPointerEnter={enterItem}>{this.renderChoice(item, `item-${id}`)}</div>;
+    if (!opensSubmenu(item))
+      return (
+        <div role="none" onPointerEnter={enterItem}>
+          {this.renderChoice(item, `item-${id}`)}
+        </div>
+      );
     return submenuItem({
-      item, id, place: menu === this._menu && index === this._item ? { side: this._side, up: this._up } : null,
-      open: () => this.show(menu, index, `item-${id}-0`), enterItem, enterSubmenu: () => clearTimeout(this.resting),
+      item,
+      id,
+      place: menu === this._menu && index === this._item ? { side: this._side, up: this._up } : null,
+      open: () => this.show(menu, index, `item-${id}-0`),
+      enterItem,
+      enterSubmenu: () => clearTimeout(this.resting),
       renderEntry: (entry, entryId) => this.renderChoice(entry, entryId),
     });
   }
@@ -288,9 +319,18 @@ export class CfMenubar {
     };
     return (
       <div role="none" class="cf-menubar__entry">
-        <button part="name" id={`name-${index}`} type="button" role="menuitem" class="cf-menubar__name"
-          tabindex={index === Math.min(this._tab, this.menus.length - 1) ? '0' : '-1'} aria-haspopup="menu" aria-expanded={open ? 'true' : 'false'}
-          onClick={() => this.clickName(index)} onPointerEnter={(event) => this.enterName(event, index)}>
+        <button
+          part="name"
+          id={`name-${index}`}
+          type="button"
+          role="menuitem"
+          class="cf-menubar__name"
+          tabindex={index === Math.min(this._tab, this.menus.length - 1) ? '0' : '-1'}
+          aria-haspopup="menu"
+          aria-expanded={open ? 'true' : 'false'}
+          onClick={() => this.clickName(index)}
+          onPointerEnter={(event) => this.enterName(event, index)}
+        >
           {label}
         </button>
         <div part="menu" id={`menu-${index}`} class={classes} role="menu" aria-labelledby={`name-${index}`}>
@@ -302,7 +342,15 @@ export class CfMenubar {
 
   render() {
     return (
-      <div part="bar" id="bar" class="cf-menubar" role="menubar" aria-label={this.label ?? textOf(this.host, 'commands')} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
+      <div
+        part="bar"
+        id="bar"
+        class="cf-menubar"
+        role="menubar"
+        aria-label={this.label ?? textOf(this.host, 'commands')}
+        onKeyDown={this.handleKeydown}
+        onFocusout={this.handleFocusout}
+      >
         {this.menus.map((menu, index) => this.renderMenu(menu, index))}
       </div>
     );

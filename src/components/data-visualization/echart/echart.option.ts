@@ -30,9 +30,27 @@ function ariaOf(series: readonly unknown[], t: Tokens): OptionObject {
       show: hasFilledMarks(series),
       decals: [
         { symbol: 'rect', dashArrayX: [1, 0], dashArrayY: [2, 5], symbolSize: 1, rotation: Math.PI / 6, color: pattern },
-        { symbol: 'circle', dashArrayX: [[8, 8], [0, 8, 8, 0]], dashArrayY: [6, 0], symbolSize: 0.8, color: pattern },
+        {
+          symbol: 'circle',
+          dashArrayX: [
+            [8, 8],
+            [0, 8, 8, 0],
+          ],
+          dashArrayY: [6, 0],
+          symbolSize: 0.8,
+          color: pattern,
+        },
         { symbol: 'rect', dashArrayX: [1, 0], dashArrayY: [4, 3], rotation: -Math.PI / 4, color: pattern },
-        { symbol: 'triangle', dashArrayX: [[9, 9], [0, 9, 9, 0]], dashArrayY: [7, 2], symbolSize: 0.75, color: pattern },
+        {
+          symbol: 'triangle',
+          dashArrayX: [
+            [9, 9],
+            [0, 9, 9, 0],
+          ],
+          dashArrayY: [7, 2],
+          symbolSize: 0.75,
+          color: pattern,
+        },
       ],
     },
   };
@@ -68,7 +86,9 @@ export function prepareOption(clean: OptionObject, ctx: DrawContext, full: boole
   }
   // A legend of lines uses a line-height key, as the other line charts do.
   if (full && out.legend && !hasFilledMarks(series)) {
-    out.legend = Array.isArray(out.legend) ? out.legend.map((l) => ({ itemHeight: t.thick, ...rec(l) })) : { itemHeight: t.thick, ...rec(out.legend) };
+    out.legend = Array.isArray(out.legend)
+      ? out.legend.map((l) => ({ itemHeight: t.thick, ...rec(l) }))
+      : { itemHeight: t.thick, ...rec(out.legend) };
   }
   // A legend of 2 rows or more is taller than the room the theme leaves above the plot, so the grid starts below it.
   const room = full ? legendRoom(out, t, ctx.boxWidth) : 0;

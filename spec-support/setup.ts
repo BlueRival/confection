@@ -70,7 +70,9 @@ const atStart = SHARED.map((proto) => Object.getOwnPropertyDescriptors(proto));
 
 function putBack(proto: object, before: PropertyDescriptorMap): string[] {
   const now: PropertyDescriptorMap = Object.getOwnPropertyDescriptors(proto);
-  const left = [...new Set([...Object.keys(now), ...Object.keys(before)])].filter((name) => now[name]?.value !== before[name]?.value || now[name]?.get !== before[name]?.get);
+  const left = [...new Set([...Object.keys(now), ...Object.keys(before)])].filter(
+    (name) => now[name]?.value !== before[name]?.value || now[name]?.get !== before[name]?.get,
+  );
   for (const name of left) {
     const descriptor = before[name];
     if (descriptor) Object.defineProperty(proto, name, descriptor);

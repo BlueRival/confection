@@ -12,7 +12,13 @@ import { Component, Element, Prop, h } from '@stencil/core';
  */
 @Component({
   tag: 'cf-ordered-list',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../text-styles/body-text/body-text.css', 'ordered-list.css', 'ordered-list.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../text-styles/body-text/body-text.css',
+    'ordered-list.css',
+    'ordered-list.host.css',
+  ],
   shadow: true,
 })
 export class CfOrderedList {
@@ -32,6 +38,10 @@ export class CfOrderedList {
       'cf-ordered-list--nested': this.nested,
     };
     // Some screen readers stop announcing a list with no markers, so the plain variant says it is a list.
-    return <ol part="base" class={classes} role={this.variant === 'plain' ? 'list' : undefined}><slot></slot></ol>;
+    return (
+      <ol part="base" class={classes} role={this.variant === 'plain' ? 'list' : undefined}>
+        <slot></slot>
+      </ol>
+    );
   }
 }

@@ -12,9 +12,13 @@ describe('live-region-announcer', () => {
   });
 });
 
-interface AnnouncerHost extends HTMLElement { announce(message: string, politeness?: string): Promise<void> }
+interface AnnouncerHost extends HTMLElement {
+  announce(message: string, politeness?: string): Promise<void>;
+}
 
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('how messages reach a screen reader', () => {
   async function announcer(): Promise<{ host: AnnouncerHost; pass: (ms: number) => Promise<unknown>; regions: () => string[] }> {

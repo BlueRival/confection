@@ -8,11 +8,16 @@
     --cf-one-time-code-input-gap: var(--cf-space-100);
 
     container-type: inline-size;
-    contain-intrinsic-inline-size: calc(var(--cf-one-time-code-input-length) * (var(--cf-size-control-md) + var(--cf-one-time-code-input-gap)) - var(--cf-one-time-code-input-gap));
+    contain-intrinsic-inline-size: calc(
+      var(--cf-one-time-code-input-length) * (var(--cf-size-control-md) + var(--cf-one-time-code-input-gap)) - var(--cf-one-time-code-input-gap)
+    );
   }
 
   .cf-one-time-code-input__boxes {
-    --cf-one-time-code-input-box: min(var(--cf-size-control-md), (100cqi + var(--cf-one-time-code-input-gap)) / var(--cf-one-time-code-input-length) - var(--cf-one-time-code-input-gap));
+    --cf-one-time-code-input-box: min(
+      var(--cf-size-control-md),
+      (100cqi + var(--cf-one-time-code-input-gap)) / var(--cf-one-time-code-input-length) - var(--cf-one-time-code-input-gap)
+    );
     --cf-one-time-code-input-step: calc(var(--cf-one-time-code-input-box) + var(--cf-one-time-code-input-gap));
 
     position: relative;

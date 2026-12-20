@@ -23,14 +23,18 @@ const run = promisify(execFile);
 function copySource(): void {
   removeInside(ROOT, SPEC_SOURCE);
   removeInside(ROOT, path.join(SPEC_ROOT, '.build'));
-  fs.cpSync(SOURCE, SPEC_SOURCE, { recursive: true, filter: (from) => from !== path.join(SOURCE, 'generated') && !from.endsWith(SPEC_END) && !from.endsWith(TEST_END) && !from.endsWith(SAMPLES_END) });
+  fs.cpSync(SOURCE, SPEC_SOURCE, {
+    recursive: true,
+    filter: (from) => from !== path.join(SOURCE, 'generated') && !from.endsWith(SPEC_END) && !from.endsWith(TEST_END) && !from.endsWith(SAMPLES_END),
+  });
 }
 
 // One value for the whole copy: the name and the content of every file in it, and the config of the compile.
 function sourceMark(): string {
   const hash = createHash('sha256').update(fs.readFileSync(path.join(ROOT, COMPILER_CONFIG)));
   const files = fs.readdirSync(SPEC_SOURCE, { recursive: true, encoding: 'utf8' }).sort();
-  for (const file of files.filter((one) => fs.statSync(path.join(SPEC_SOURCE, one)).isFile())) hash.update(file).update(fs.readFileSync(path.join(SPEC_SOURCE, file)));
+  for (const file of files.filter((one) => fs.statSync(path.join(SPEC_SOURCE, one)).isFile()))
+    hash.update(file).update(fs.readFileSync(path.join(SPEC_SOURCE, file)));
   return hash.digest('hex');
 }
 

@@ -18,7 +18,12 @@ describe('diverging-bar-chart', () => {
 });
 
 describe('diverging-bar-chart by a person', () => {
-  const DATA = [{ label: 'One', value: 10 }, { label: 'Two', value: 0 }, { label: 'Three', value: -5 }, { label: 'Four', value: null }];
+  const DATA = [
+    { label: 'One', value: 10 },
+    { label: 'Two', value: 0 },
+    { label: 'Three', value: -5 },
+    { label: 'Four', value: null },
+  ];
 
   it('reads the bars from the largest down, with a zero, a negative and a missing value, and tells the page once for each move', async () => {
     const host = await mountElement('cf-diverging-bar-chart', { data: DATA, format: 'number' });
@@ -28,7 +33,19 @@ describe('diverging-bar-chart by a person', () => {
   });
 
   it('draws a bar twice as long for twice the value, a negative bar on the other side of the same axis, and none for zero', async () => {
-    const root = await drawn('cf-diverging-bar-chart', { data: [{ label: 'Big', value: 10 }, { label: 'Half', value: 5 }, { label: 'Zero', value: 0 }, { label: 'Down', value: -5 }], format: 'number' }, [600, 300]);
+    const root = await drawn(
+      'cf-diverging-bar-chart',
+      {
+        data: [
+          { label: 'Big', value: 10 },
+          { label: 'Half', value: 5 },
+          { label: 'Zero', value: 0 },
+          { label: 'Down', value: -5 },
+        ],
+        format: 'number',
+      },
+      [600, 300],
+    );
     const [big, half, down] = boxesOf(root, '.cf-diverging-bar-chart__bar');
     expect(big?.width).toBeCloseTo(2 * (half?.width ?? 0), 3);
     expect(down?.width).toBeCloseTo(half?.width ?? 0, 3);
@@ -40,6 +57,5 @@ describe('diverging-bar-chart by a person', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['sort'],
-  classes: ['cf-diverging-bar-chart__bar--active',
-  ],
+  classes: ['cf-diverging-bar-chart__bar--active'],
 });

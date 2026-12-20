@@ -7,7 +7,11 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, point, press, send, sendThroughSlot } from '../../../../spec-support/user.ts';
 import { samples } from './drawer.samples.ts';
 
-interface DrawerHost extends HTMLElement { open: boolean; show(): Promise<void>; close(reason?: string): Promise<void> }
+interface DrawerHost extends HTMLElement {
+  open: boolean;
+  show(): Promise<void>;
+  close(reason?: string): Promise<void>;
+}
 
 const BODY = '<input id="name" /><button slot="footer">Save</button>';
 
@@ -50,7 +54,10 @@ describe('drawer', () => {
     await reasons(() => Promise.resolve(dialog.dispatchEvent(new Event('cancel', { cancelable: true }))));
     await reasons(() => click(inside(host, '.cf-drawer__close')));
     const frame = inside(host, '.cf-drawer__frame');
-    await reasons(async () => { await point(frame, 'pointerdown'); await click(frame); });
+    await reasons(async () => {
+      await point(frame, 'pointerdown');
+      await click(frame);
+    });
     expect(closes).toEqual([{ reason: 'escape' }, { reason: 'close-button' }, { reason: 'backdrop' }]);
   });
 

@@ -15,10 +15,15 @@ describe('button', () => {
   });
 
   it('submits and resets the form it is in, and sends its name and value with a submit', async () => {
-    const form = await mount('<form><input name="q" value="start"><cf-button type="submit" name="act" value="go">Send</cf-button><cf-button type="reset">Clear</cf-button><cf-button>Plain</cf-button></form>');
+    const form = await mount(
+      '<form><input name="q" value="start"><cf-button type="submit" name="act" value="go">Send</cf-button><cf-button type="reset">Clear</cf-button><cf-button>Plain</cf-button></form>',
+    );
     const [submit, reset, plain] = [...form.querySelectorAll<HTMLElement>('cf-button')] as [HTMLElement, HTMLElement, HTMLElement];
     const submits: number[] = [];
-    form.addEventListener('submit', (event) => { event.preventDefault(); submits.push(1); });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      submits.push(1);
+    });
     await click(inside(plain, 'button'));
     expect(submits).toHaveLength(0);
     await click(inside(submit, 'button'));
@@ -36,7 +41,10 @@ describe('button', () => {
         for (const [name, value] of Object.entries(settings)) Reflect.set(holder.querySelector('cf-button')!, name, value);
       });
       const submits: number[] = [];
-      form.addEventListener('submit', (event) => { event.preventDefault(); submits.push(1); });
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submits.push(1);
+      });
       const host = form.querySelector('cf-button')!;
       const heardClicks = heard(host, 'click');
       await click(inside(host, 'button'));

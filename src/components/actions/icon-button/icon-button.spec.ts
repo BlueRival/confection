@@ -50,7 +50,11 @@ describe('icon-button', () => {
   ])('says what its count or dot means in its name and its tooltip: %o', async (settings, name, shown) => {
     const host = await mountElement('cf-icon-button', { label: 'Inbox', ...settings });
     const mark = host.shadowRoot?.querySelector('[part="badge"]');
-    expect([inside(host, 'button').getAttribute('aria-label'), Reflect.get(inside(host, 'cf-tooltip'), 'text'), mark?.textContent]).toEqual([name, name, shown]);
+    expect([inside(host, 'button').getAttribute('aria-label'), Reflect.get(inside(host, 'cf-tooltip'), 'text'), mark?.textContent]).toEqual([
+      name,
+      name,
+      shown,
+    ]);
   });
 
   it('warns the developer once about a dot that says nothing to a screen reader', async () => {

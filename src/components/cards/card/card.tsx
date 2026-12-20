@@ -28,8 +28,12 @@ import type { CardVariant } from '../../../shared/setting-types';
 @Component({
   tag: 'cf-card',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'card.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'card.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'card.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'card.host.css',
   ],
   shadow: true,
 })
@@ -72,9 +76,21 @@ export class CfCard extends CfSkeletonElement {
     const Heading = headingTag(this.headingLevel);
     return (
       <header part="header" class="cf-card__header">
-        {this.eyebrow ? <p part="eyebrow" class="cf-card__eyebrow">{this.eyebrow}</p> : null}
-        {this.heading ? <Heading part="title" class="cf-card__title">{this.heading}</Heading> : null}
-        {this.meta ? <p part="meta" class="cf-card__meta">{this.meta}</p> : null}
+        {this.eyebrow ? (
+          <p part="eyebrow" class="cf-card__eyebrow">
+            {this.eyebrow}
+          </p>
+        ) : null}
+        {this.heading ? (
+          <Heading part="title" class="cf-card__title">
+            {this.heading}
+          </Heading>
+        ) : null}
+        {this.meta ? (
+          <p part="meta" class="cf-card__meta">
+            {this.meta}
+          </p>
+        ) : null}
       </header>
     );
   }
@@ -87,11 +103,23 @@ export class CfCard extends CfSkeletonElement {
     };
     return (
       <article part="base" class={classes}>
-        {this.slots.has('media') ? <div part="media" class="cf-card__media"><slot name="media"></slot></div> : null}
+        {this.slots.has('media') ? (
+          <div part="media" class="cf-card__media">
+            <slot name="media"></slot>
+          </div>
+        ) : null}
         <div class="cf-card__content">
           {this.renderHeader()}
-          {this.slots.has() ? <div part="body" class={{ 'cf-card__body': true, 'cf-card__body--text': this.slots.hasText() }}><slot></slot></div> : null}
-          {this.slots.has('footer') ? <footer part="footer" class="cf-card__footer"><slot name="footer"></slot></footer> : null}
+          {this.slots.has() ? (
+            <div part="body" class={{ 'cf-card__body': true, 'cf-card__body--text': this.slots.hasText() }}>
+              <slot></slot>
+            </div>
+          ) : null}
+          {this.slots.has('footer') ? (
+            <footer part="footer" class="cf-card__footer">
+              <slot name="footer"></slot>
+            </footer>
+          ) : null}
         </div>
       </article>
     );

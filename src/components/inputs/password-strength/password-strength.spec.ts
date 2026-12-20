@@ -9,9 +9,14 @@ import { samples } from './password-strength.samples.ts';
 
 checkContract(import.meta.dirname, samples);
 
-const RULES: PasswordRule[] = [{ text: 'Four characters', pattern: '.{4,}' }, { text: 'A number', pattern: '[0-9]' }];
+const RULES: PasswordRule[] = [
+  { text: 'Four characters', pattern: '.{4,}' },
+  { text: 'A number', pattern: '[0-9]' },
+];
 
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const metOf = (host: HTMLElement): boolean[] => allInside(host, '[part="rule"]').map((rule) => rule.textContent.endsWith(', met'));
 const spoken = (host: HTMLElement): string | undefined => textsOf(host, '[aria-live]')[0];
@@ -29,7 +34,12 @@ describe('password-strength', () => {
   it('marks each rule as the user types, and takes the mark away again', async () => {
     const host = await following('<cf-password-strength><input type="password"></cf-password-strength>');
     const field = host.querySelector('input')!;
-    for (const [text, met] of [['', [false, false]], ['abcd', [true, false]], ['abc4', [true, true]], ['4', [false, true]]] as const) {
+    for (const [text, met] of [
+      ['', [false, false]],
+      ['abcd', [true, false]],
+      ['abc4', [true, true]],
+      ['4', [false, true]],
+    ] as const) {
       await enter(field, text);
       expect(metOf(host)).toEqual(met);
     }
@@ -54,7 +64,10 @@ describe('password-strength', () => {
 
   it('checks the password again when the rules change', async () => {
     const host = await following('<cf-password-strength><input value="abcd"></cf-password-strength>');
-    (host as HTMLElement & { rules: PasswordRule[] }).rules = [{ text: 'Five characters', pattern: '.{5,}' }, { text: 'A letter', pattern: '\\p{L}' }];
+    (host as HTMLElement & { rules: PasswordRule[] }).rules = [
+      { text: 'Five characters', pattern: '.{5,}' },
+      { text: 'A letter', pattern: '\\p{L}' },
+    ];
     await rendered();
     expect(metOf(host)).toEqual([false, true]);
   });

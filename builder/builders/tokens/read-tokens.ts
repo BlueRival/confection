@@ -44,7 +44,8 @@ function placesInside({ path, members }: Place): Place[] {
 // The token at a place, or nothing when the place is a group. Only one file can have a token.
 function tokenAt({ path, members }: Place): PlacedToken | undefined {
   const [first, second] = members;
-  if (second !== undefined && first !== undefined && members.some(({ member }) => isToken(member))) throw new BuilderError(`${second.file}: ${path.join('.')} is already in ${first.file}`);
+  if (second !== undefined && first !== undefined && members.some(({ member }) => isToken(member)))
+    throw new BuilderError(`${second.file}: ${path.join('.')} is already in ${first.file}`);
   return first !== undefined && isToken(first.member) ? { path, file: first.file, token: first.member } : undefined;
 }
 
@@ -85,7 +86,10 @@ function followerOf(from: PlacedToken, byName: ReadonlyMap<string, WrittenToken>
 // The extensions of a token, with the aliases at the two ends of a fluid size followed. No other member of an extension can be an alias.
 const followedExtensions = (extensions: NonNullable<WrittenToken['$extensions']>, follow: Follow): Record<string, unknown> =>
   Object.fromEntries(
-    Object.entries(extensions).map(([prefix, { fluid, ...rest }]) => [prefix, { ...rest, ...(fluid !== undefined && { fluid: { ...fluid, min: follow(fluid.min), max: follow(fluid.max) } }) }]),
+    Object.entries(extensions).map(([prefix, { fluid, ...rest }]) => [
+      prefix,
+      { ...rest, ...(fluid !== undefined && { fluid: { ...fluid, min: follow(fluid.min), max: follow(fluid.max) } }) },
+    ]),
   );
 
 /** Every token of the files, with its aliases followed. The tokens of a group stand together, at the place of the first file that has the group. A fault is a BuilderError that names the file and the token. */

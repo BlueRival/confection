@@ -9,16 +9,23 @@ import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, heard, inside, send } from '../../../../spec-support/user.ts';
 import { samples } from './address-entry.samples.ts';
 
-interface AddressHost extends HTMLElement { values: Record<string, string>; errors: Record<string, string>; validate(): Promise<boolean> }
+interface AddressHost extends HTMLElement {
+  values: Record<string, string>;
+  errors: Record<string, string>;
+  validate(): Promise<boolean>;
+}
 
 const FULL = { street: ' 120 Main Street ', unit: '', city: 'Springfield', state: 'CO', zip: '80104' };
 const ZIP_HELP = `Enter a ZIP code with 5 digits, such as ${values.place.postalCode}`;
 
 const address = (settings: Record<string, unknown> = {}): Promise<AddressHost> => mountElement<AddressHost>('cf-address-entry', settings);
 const field = (host: HTMLElement, name: string): HTMLElement => inside(host, `[part="${name}"]`);
-const errorsShown = (host: HTMLElement): Record<string, string> => Object.fromEntries(
-  ['street', 'unit', 'city', 'state', 'zip'].map((name) => [name, String(Reflect.get(field(host, name), 'error'))]).filter(([, message]) => message !== ''),
-);
+const errorsShown = (host: HTMLElement): Record<string, string> =>
+  Object.fromEntries(
+    ['street', 'unit', 'city', 'state', 'zip']
+      .map((name) => [name, String(Reflect.get(field(host, name), 'error'))])
+      .filter(([, message]) => message !== ''),
+  );
 const summary = (host: HTMLElement): unknown => Reflect.get(inside(host, '[part="error-summary"]'), 'errors');
 
 // A person types in a field of the address, as the field inside it reports it.
@@ -34,7 +41,15 @@ function inForm(host: HTMLElement): { form: HTMLFormElement; submits: unknown[];
   document.body.replaceChildren(form);
   form.append(host);
   const submits = heard(form, 'submit');
-  return { form, submits, submit: () => { const event = new Event('submit', { bubbles: true, cancelable: true }); form.dispatchEvent(event); return event; } };
+  return {
+    form,
+    submits,
+    submit: () => {
+      const event = new Event('submit', { bubbles: true, cancelable: true });
+      form.dispatchEvent(event);
+      return event;
+    },
+  };
 }
 
 describe('address-entry', () => {
@@ -49,7 +64,9 @@ describe('address-entry', () => {
     await send(host, new Event('x'));
     expect(errorsShown(host)).toEqual({ street: 'Enter a street address', city: 'Enter a city', zip: 'Enter a ZIP code' });
     expect(summary(host)).toEqual([
-      { href: '#f-street', message: 'Enter a street address' }, { href: '#f-city', message: 'Enter a city' }, { href: '#f-zip', message: 'Enter a ZIP code' },
+      { href: '#f-street', message: 'Enter a street address' },
+      { href: '#f-city', message: 'Enter a city' },
+      { href: '#f-zip', message: 'Enter a ZIP code' },
     ]);
     host.values = { ...FULL, zip: '8010' };
     expect(await host.validate()).toBe(false);
@@ -79,7 +96,13 @@ describe('address-entry', () => {
   it('submits the five values trimmed under the field names, and under the name with a hyphen when it has one', async () => {
     const host = await address({ values: FULL });
     const entries = (): Array<[string, string]> => [...(internalsOf(host).value as FormData).entries()].map(([name, value]) => [name, String(value)]);
-    expect(entries()).toEqual([['street', '120 Main Street'], ['unit', ''], ['city', 'Springfield'], ['state', 'CO'], ['zip', '80104']]);
+    expect(entries()).toEqual([
+      ['street', '120 Main Street'],
+      ['unit', ''],
+      ['city', 'Springfield'],
+      ['state', 'CO'],
+      ['zip', '80104'],
+    ]);
     const named = await address({ name: 'billing', values: { zip: '1' } });
     expect((internalsOf(named).value as FormData).get('billing-state')).toBe(values.place.region);
     expect((internalsOf(named).value as FormData).get('billing-zip')).toBe('1');
@@ -136,7 +159,10 @@ describe('address-entry', () => {
     const host = await address({ name: 'billing' });
     await restoreForm(host, saved);
     const shown = ['street', 'city', 'zip'].map((name) => Reflect.get(field(host, name), 'value'));
-    expect([host.values, shown]).toEqual([{ street: '120 Main Street', unit: '', city: 'Springfield', state: 'CO', zip: '80104' }, ['120 Main Street', 'Springfield', '80104']]);
+    expect([host.values, shown]).toEqual([
+      { street: '120 Main Street', unit: '', city: 'Springfield', state: 'CO', zip: '80104' },
+      ['120 Main Street', 'Springfield', '80104'],
+    ]);
     const half = new FormData();
     half.append('billing-street', '1 Elm Street');
     await restoreForm(host, half);
@@ -146,7 +172,11 @@ describe('address-entry', () => {
   it('turns every field off when it is disabled, and on again when its form enables it', async () => {
     const host = await address({ disabled: true });
     expect(inside<HTMLFieldSetElement>(host, 'fieldset').disabled).toBe(true);
-    expect(allInside(host, '[part]').filter((one) => Reflect.get(one, 'disabled') === true).map((one) => one.getAttribute('part'))).toEqual(['group', 'street', 'unit', 'city', 'state', 'zip']);
+    expect(
+      allInside(host, '[part]')
+        .filter((one) => Reflect.get(one, 'disabled') === true)
+        .map((one) => one.getAttribute('part')),
+    ).toEqual(['group', 'street', 'unit', 'city', 'state', 'zip']);
     (host as unknown as { formDisabledCallback(disabled: boolean): void }).formDisabledCallback(false);
     await send(host, new Event('x'));
     expect(host.hasAttribute('disabled')).toBe(false);

@@ -7,7 +7,19 @@ import { CfChart } from '../chart';
 import { formatValue } from '../chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../chart.helpers';
 import { applyDefaults } from '../defaults';
-import { referenceLine, chartAnnotation, spreadLabels, valueRow, endLabel, labelBox, dateAxisLabels, AXIS_GLYPH, FONT as LABEL_FONT, tickColumn, time } from '../chart-parts/chart-parts';
+import {
+  referenceLine,
+  chartAnnotation,
+  spreadLabels,
+  valueRow,
+  endLabel,
+  labelBox,
+  dateAxisLabels,
+  AXIS_GLYPH,
+  FONT as LABEL_FONT,
+  tickColumn,
+  time,
+} from '../chart-parts/chart-parts';
 import { dateFormat } from '../language/formats';
 import { nth } from '../chart-parts/chart-parts.labels';
 import type { Path } from '../chart-parts/chart-parts.labels';
@@ -61,7 +73,11 @@ export abstract class CfLineChartBase extends CfChart {
   /** The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English. */
   @Prop() dateLabel?: string;
   /** When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; date: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
+    index: number;
+    date: string | undefined;
+    values: Readonly<Record<string, number | null | undefined>> | undefined;
+  }>;
 
   protected override kind: TextKey = 'lineChart';
 
@@ -70,14 +86,25 @@ export abstract class CfLineChartBase extends CfChart {
     super.componentWillRender();
   }
 
-  protected get dates(): ChartRow[] { return this.data ?? []; }
-  protected slotOf(s: LineSeries, i: number): number { return Math.min(8, Math.max(1, s.slot ?? i + 1)); }
+  protected get dates(): ChartRow[] {
+    return this.data ?? [];
+  }
+  protected slotOf(s: LineSeries, i: number): number {
+    return Math.min(8, Math.max(1, s.slot ?? i + 1));
+  }
 
   // One reading per date. The value text lists every series at that date, so the live announcement reads them all.
-  protected override get points(): ChartPoint[] { return this.dates.map((d) => ({ label: dateFormat(this.language, 'long').format(time(d.date)), value: null, date: d.date })); }
-  protected override get tableColumns(): string[] { return [this.dateLabel ?? textOf(getElement(this), 'date'), ...this.series.map((s) => s.label)]; }
+  protected override get points(): ChartPoint[] {
+    return this.dates.map((d) => ({ label: dateFormat(this.language, 'long').format(time(d.date)), value: null, date: d.date }));
+  }
+  protected override get tableColumns(): string[] {
+    return [this.dateLabel ?? textOf(getElement(this), 'date'), ...this.series.map((s) => s.label)];
+  }
   protected override get tableRows(): string[][] {
-    return this.dates.map((d) => [dateFormat(this.language, 'long').format(time(d.date)), ...this.series.map((s) => formatValue(d.values?.[s.key] ?? null, this.fmt))]);
+    return this.dates.map((d) => [
+      dateFormat(this.language, 'long').format(time(d.date)),
+      ...this.series.map((s) => formatValue(d.values?.[s.key] ?? null, this.fmt)),
+    ]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
@@ -112,7 +139,9 @@ export abstract class CfLineChartBase extends CfChart {
     if (!svgEl || !xs.length) return;
     const x = event.clientX - svgEl.getBoundingClientRect().left;
     let best = 0;
-    xs.forEach((px, i) => { if (Math.abs(px - x) < Math.abs(nth(xs, best) - x)) best = i; });
+    xs.forEach((px, i) => {
+      if (Math.abs(px - x) < Math.abs(nth(xs, best) - x)) best = i;
+    });
     if (best !== this.active) this.active = best;
   }
 
@@ -130,8 +159,12 @@ export abstract class CfLineChartBase extends CfChart {
     );
   }
 
-  protected override get figureClass(): string { return 'cf-chart-axis cf-line-chart'; }
-  protected override get readUnit(): TextKey { return 'unitDate'; }
+  protected override get figureClass(): string {
+    return 'cf-chart-axis cf-line-chart';
+  }
+  protected override get readUnit(): TextKey {
+    return 'unitDate';
+  }
 
   protected override renderTooltip(): VNode | null {
     const d = this.dates[this.active];
@@ -171,14 +204,39 @@ export abstract class CfLineChartBase extends CfChart {
     const xMax = nth(ts, -1);
     const x = (t: number): number => left + 8 + ((t - xMin) / (xMax - xMin || 1)) * (w - right - left - 8);
     const xs = ts.map(x);
-    return { w, left, right, top, base: y(axisLo), bottom, ts, x, xs, y, ticks, fmtTick, labelOf, refs, last, paths: this.series.map((s) => pathsOf(dates, s.key, xs, y)) };
+    return {
+      w,
+      left,
+      right,
+      top,
+      base: y(axisLo),
+      bottom,
+      ts,
+      x,
+      xs,
+      y,
+      ticks,
+      fmtTick,
+      labelOf,
+      refs,
+      last,
+      paths: this.series.map((s) => pathsOf(dates, s.key, xs, y)),
+    };
   }
 
   private renderTicks(p: Plot): VNode[] {
     return p.ticks.map((t) => (
       <Fragment>
-        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={p.left} x2={p.w - p.right + 8} y1={Math.round(p.y(t)) + 0.5} y2={Math.round(p.y(t)) + 0.5}></line>
-        <text class="cf-chart-axis__tick" x={p.left - 8} y={p.y(t)} dy="0.32em" text-anchor="end">{p.fmtTick(t)}</text>
+        <line
+          class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'}
+          x1={p.left}
+          x2={p.w - p.right + 8}
+          y1={Math.round(p.y(t)) + 0.5}
+          y2={Math.round(p.y(t)) + 0.5}
+        ></line>
+        <text class="cf-chart-axis__tick" x={p.left - 8} y={p.y(t)} dy="0.32em" text-anchor="end">
+          {p.fmtTick(t)}
+        </text>
       </Fragment>
     ));
   }
@@ -186,14 +244,39 @@ export abstract class CfLineChartBase extends CfChart {
   // The date labels: an ordered axis keeps its first and last label, and leaves out the ones between that would touch them.
   private renderDateLabels(p: Plot, plotH: number): VNode[] {
     const y = plotH - p.bottom + 20;
-    const labels = dateAxisLabels({ ts: p.ts, room: p.w - p.right - p.left, x: p.x, text: (t) => dateFormat(this.language, 'short').format(t), start: p.left, y, size: LABEL_FONT });
-    return labels.map(({ text, x: lx, anchor }) => <text class="cf-chart-axis__category" x={lx} y={y} text-anchor={anchor}>{text}</text>);
+    const labels = dateAxisLabels({
+      ts: p.ts,
+      room: p.w - p.right - p.left,
+      x: p.x,
+      text: (t) => dateFormat(this.language, 'short').format(t),
+      start: p.left,
+      y,
+      size: LABEL_FONT,
+    });
+    return labels.map(({ text, x: lx, anchor }) => (
+      <text class="cf-chart-axis__category" x={lx} y={y} text-anchor={anchor}>
+        {text}
+      </text>
+    ));
   }
 
   private renderReferences(p: Plot): VNode[] {
     // The tick labels of the value axis, for the labels that keep clear of them.
-    const taken = p.ticks.map((t) => labelBox({ x: p.left - 8, y: p.y(t) + 0.32 * LABEL_FONT, text: p.fmtTick(t), size: LABEL_FONT, glyph: AXIS_GLYPH, anchor: 'end' }));
-    return p.refs.map((r) => referenceLine({ axis: 'y', at: p.y(r.value), from: p.left, to: p.w - p.right + 8, label: `${r.label}, ${p.labelOf(r.value)}`, variant: r.variant, avoid: p.paths.flat(), taken }));
+    const taken = p.ticks.map((t) =>
+      labelBox({ x: p.left - 8, y: p.y(t) + 0.32 * LABEL_FONT, text: p.fmtTick(t), size: LABEL_FONT, glyph: AXIS_GLYPH, anchor: 'end' }),
+    );
+    return p.refs.map((r) =>
+      referenceLine({
+        axis: 'y',
+        at: p.y(r.value),
+        from: p.left,
+        to: p.w - p.right + 8,
+        label: `${r.label}, ${p.labelOf(r.value)}`,
+        variant: r.variant,
+        avoid: p.paths.flat(),
+        taken,
+      }),
+    );
   }
 
   private renderArea(p: Plot): VNode | null {
@@ -205,11 +288,19 @@ export abstract class CfLineChartBase extends CfChart {
 
   // The end of each line: a ring, a dot, and a label. Lines that end close together get their labels moved apart, each joined to its line's end by a leader.
   private renderEnds(p: Plot): VNode[] {
-    const ends = this.series.flatMap((s, i) => { const l = p.last[i]; return l ? [{ s, i, l, ly: p.y(l.v) }] : []; });
-    const labelYs = spreadLabels(ends.map((e) => e.ly), { gap: valueRow, lo: p.top, hi: p.base });
+    const ends = this.series.flatMap((s, i) => {
+      const l = p.last[i];
+      return l ? [{ s, i, l, ly: p.y(l.v) }] : [];
+    });
+    const labelYs = spreadLabels(
+      ends.map((e) => e.ly),
+      { gap: valueRow, lo: p.top, hi: p.base },
+    );
     return [
       ...ends.map(({ l, ly }) => <circle class="cf-line-chart__ring" cx={nth(p.xs, l.i)} cy={ly} r="6"></circle>),
-      ...ends.map(({ s, i, l, ly }) => <circle class={`cf-line-chart__dot cf-line-chart__dot--s${this.slotOf(s, i)}`} cx={nth(p.xs, l.i)} cy={ly} r="4"></circle>),
+      ...ends.map(({ s, i, l, ly }) => (
+        <circle class={`cf-line-chart__dot cf-line-chart__dot--s${this.slotOf(s, i)}`} cx={nth(p.xs, l.i)} cy={ly} r="4"></circle>
+      )),
       ...ends.flatMap(({ l, ly }, n) => endLabel({ x: nth(p.xs, l.i), y: ly, labelY: nth(labelYs, n), text: p.labelOf(l.v) })),
     ];
   }
@@ -219,10 +310,12 @@ export abstract class CfLineChartBase extends CfChart {
     const cx = nth(p.xs, this.active);
     return this.series.flatMap((s, i) => {
       const v = row.values?.[s.key];
-      return typeof v === 'number' ? [
-        <circle class="cf-line-chart__ring" cx={cx} cy={p.y(v)} r="6"></circle>,
-        <circle class={`cf-line-chart__dot cf-line-chart__dot--s${this.slotOf(s, i)}`} cx={cx} cy={p.y(v)} r="4"></circle>,
-      ] : [];
+      return typeof v === 'number'
+        ? [
+            <circle class="cf-line-chart__ring" cx={cx} cy={p.y(v)} r="6"></circle>,
+            <circle class={`cf-line-chart__dot cf-line-chart__dot--s${this.slotOf(s, i)}`} cx={cx} cy={p.y(v)} r="4"></circle>,
+          ]
+        : [];
     });
   }
 
@@ -246,12 +339,21 @@ export abstract class CfLineChartBase extends CfChart {
         {this.renderReferences(p)}
         {this.renderArea(p)}
         {activeRow ? <line class="cf-line-chart__crosshair" x1={hit} x2={hit} y1={p.top} y2={p.base}></line> : null}
-        {this.series.map((s, i) => <path class={`cf-line-chart__line cf-line-chart__line--s${this.slotOf(s, i)}`} d={pathFor(p.paths[i] ?? [])}></path>)}
+        {this.series.map((s, i) => (
+          <path class={`cf-line-chart__line cf-line-chart__line--s${this.slotOf(s, i)}`} d={pathFor(p.paths[i] ?? [])}></path>
+        ))}
         {this.renderEnds(p)}
         {activeRow ? this.renderActive(p, activeRow) : null}
         <g pointer-events="none">{(this.annotations ?? []).map((a) => this.renderAnnotation(a, p))}</g>
-        <rect class="cf-chart-axis__hit" x={p.left} y={p.top} width={Math.max(0, p.w - p.right - p.left + 8)} height={p.base - p.top}
-          onPointerMove={(e: PointerEvent) => this.pick(e, p.xs)} onPointerDown={(e: PointerEvent) => this.pick(e, p.xs)}></rect>
+        <rect
+          class="cf-chart-axis__hit"
+          x={p.left}
+          y={p.top}
+          width={Math.max(0, p.w - p.right - p.left + 8)}
+          height={p.base - p.top}
+          onPointerMove={(e: PointerEvent) => this.pick(e, p.xs)}
+          onPointerDown={(e: PointerEvent) => this.pick(e, p.xs)}
+        ></rect>
       </Fragment>
     );
   }

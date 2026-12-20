@@ -6,11 +6,21 @@ import { click, heard, inside, press, send, textsOf } from '../../../../spec-sup
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { samples } from './inline-edit.samples.ts';
 
-interface EditHost extends HTMLElement { editing: boolean; error: string; open(): Promise<void>; cancel(): Promise<void>; save(): Promise<void> }
+interface EditHost extends HTMLElement {
+  editing: boolean;
+  error: string;
+  open(): Promise<void>;
+  cancel(): Promise<void>;
+  save(): Promise<void>;
+}
 
 // The inline edit of a budget, and its editor. The editor is a plain input, which holds the text.
 async function budget(settings: Record<string, unknown> = {}): Promise<{ host: EditHost; editor: HTMLInputElement; edit: () => HTMLElement }> {
-  const host = await mountElement<EditHost>('cf-inline-edit', { fieldLabel: 'Budget', rowName: 'storefront', value: '$60', ...settings }, '<input slot="editor" value="60">');
+  const host = await mountElement<EditHost>(
+    'cf-inline-edit',
+    { fieldLabel: 'Budget', rowName: 'storefront', value: '$60', ...settings },
+    '<input slot="editor" value="60">',
+  );
   return { host, editor: host.querySelector('input')!, edit: () => inside(host, '[part="edit-action"]') };
 }
 
@@ -18,7 +28,9 @@ async function budget(settings: Record<string, unknown> = {}): Promise<{ host: E
 const keyInForm = (host: HTMLElement, key: string): Promise<KeyboardEvent> => press(inside(host, 'form'), key);
 
 // Waits for the focus that follows an opened or closed editor.
-const settled = async (): Promise<void> => { for (let step = 0; step < 4; step++) await rendered(); };
+const settled = async (): Promise<void> => {
+  for (let step = 0; step < 4; step++) await rendered();
+};
 
 describe('inline-edit', () => {
   it('renders cf-inline-edit with its defaults', async () => {
@@ -81,9 +93,16 @@ describe('inline-edit', () => {
     expect(saved).toEqual([{ value: '60' }]);
   });
 
-  it.each([{ variant: 'table-cell', size: 'sm' }, { variant: 'heading', size: 'md' }])('gives its editor the size $size in a $variant, and locks it while it is saving', async ({ variant, size }) => {
+  it.each([
+    { variant: 'table-cell', size: 'sm' },
+    { variant: 'heading', size: 'md' },
+  ])('gives its editor the size $size in a $variant, and locks it while it is saving', async ({ variant, size }) => {
     const { host, editor } = await budget({ variant });
-    for (const [name, value] of [['readonly', false], ['size', 'lg']] as const) Object.defineProperty(editor, name, { value, writable: true });
+    for (const [name, value] of [
+      ['readonly', false],
+      ['size', 'lg'],
+    ] as const)
+      Object.defineProperty(editor, name, { value, writable: true });
     Object.assign(host, { editing: true, saving: true });
     await settled();
     expect([Reflect.get(editor, 'readonly'), Reflect.get(editor, 'size')]).toEqual([true, size]);
@@ -124,7 +143,9 @@ describe('inline-edit', () => {
   });
 
   it('refuses a second editor while another one has unsaved text, and asks before the page closes', async () => {
-    await mount('<cf-inline-edit field-label="Budget"><input slot="editor" value="60"></cf-inline-edit><cf-inline-edit field-label="Owner"><input slot="editor" value="ann"></cf-inline-edit>');
+    await mount(
+      '<cf-inline-edit field-label="Budget"><input slot="editor" value="60"></cf-inline-edit><cf-inline-edit field-label="Owner"><input slot="editor" value="ann"></cf-inline-edit>',
+    );
     const [first, second] = [...document.querySelectorAll<EditHost>('cf-inline-edit')] as [EditHost, EditHost];
     const text = first.querySelector('input')!;
     await first.open();

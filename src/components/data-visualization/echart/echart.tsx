@@ -6,8 +6,14 @@ import { init, use } from 'echarts/core';
 import type { EChartsType } from 'echarts/core';
 import { LineChart, BarChart, SankeyChart, HeatmapChart, GraphChart } from 'echarts/charts';
 import {
-  GridComponent, TooltipComponent, DataZoomComponent, VisualMapComponent, LegendComponent, AriaComponent,
-  CalendarComponent, TitleComponent,
+  GridComponent,
+  TooltipComponent,
+  DataZoomComponent,
+  VisualMapComponent,
+  LegendComponent,
+  AriaComponent,
+  CalendarComponent,
+  TitleComponent,
 } from 'echarts/components';
 import { LegacyGridContainLabel, LabelLayout } from 'echarts/features';
 import { SVGRenderer } from 'echarts/renderers';
@@ -23,12 +29,26 @@ import type { Size } from '../../../shared/setting-types';
 import { languageOf, textOf } from '../../../shared/language/language';
 
 use([
-  LineChart, BarChart, SankeyChart, HeatmapChart, GraphChart,
-  GridComponent, TooltipComponent, DataZoomComponent, VisualMapComponent, LegendComponent, AriaComponent,
-  CalendarComponent, TitleComponent, LegacyGridContainLabel, LabelLayout, SVGRenderer,
+  LineChart,
+  BarChart,
+  SankeyChart,
+  HeatmapChart,
+  GraphChart,
+  GridComponent,
+  TooltipComponent,
+  DataZoomComponent,
+  VisualMapComponent,
+  LegendComponent,
+  AriaComponent,
+  CalendarComponent,
+  TitleComponent,
+  LegacyGridContainLabel,
+  LabelLayout,
+  SVGRenderer,
 ]);
 
-const WARNING = 'cf-echart: color settings in the option were removed. Colors come from the design system. Use the color-start attribute to move where the palette begins.';
+const WARNING =
+  'cf-echart: color settings in the option were removed. Colors come from the design system. Use the color-start attribute to move where the palette begins.';
 
 /**
  * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
@@ -47,8 +67,12 @@ const WARNING = 'cf-echart: color settings in the option were removed. Colors co
 @Component({
   tag: 'cf-echart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
-    '../chart-data-table/chart-data-table.css', 'echart.css', 'echart.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../chart-data-table/chart-data-table.css',
+    'echart.css',
+    'echart.host.css',
   ],
   shadow: true,
 })
@@ -91,7 +115,9 @@ export class CfEchart {
   private scheme?: MediaQueryList;
 
   private readonly onScheme = (): void => this.retheme();
-  private readonly setBox = (element?: HTMLDivElement): void => { this.box = element ?? null; };
+  private readonly setBox = (element?: HTMLDivElement): void => {
+    this.box = element ?? null;
+  };
 
   @Watch('option')
   @Watch('colorStart')
@@ -224,10 +250,14 @@ export class CfEchart {
 
   private numericColumns(table: EchartTable): boolean[] {
     const noData = textOf(this.host, 'noData');
-    return table.columns.map((_, i) => i > 0 && table.rows.every((row) => {
-      const cell = String(row[i] ?? '').trim();
-      return cell === '' || isNumberCell(cell, noData);
-    }));
+    return table.columns.map(
+      (_, i) =>
+        i > 0 &&
+        table.rows.every((row) => {
+          const cell = String(row[i] ?? '').trim();
+          return cell === '' || isNumberCell(cell, noData);
+        }),
+    );
   }
 
   private renderTable(): VNode | null {
@@ -235,18 +265,38 @@ export class CfEchart {
     if (!table?.columns?.length) return null;
     const numeric = this.numericColumns(table);
     const end = (i: number): string => (numeric[i] ? 'cf-chart-data-table__number' : '');
-    const show = (cell: string | number | undefined): string | number | undefined => (typeof cell === 'number' ? numberFormat(languageOf(this.host)).format(cell) : cell);
+    const show = (cell: string | number | undefined): string | number | undefined =>
+      typeof cell === 'number' ? numberFormat(languageOf(this.host)).format(cell) : cell;
     return (
       <details class="cf-chart-data-table cf-echart__table" part="table">
         <summary class="cf-chart-data-table__toggle">{textOf(this.host, 'showDataAsTable')}</summary>
         <div class="cf-table__wrapper cf-chart-data-table__scroll cf-echart__scroll">
           <table class="cf-table cf-table--compact cf-chart-data-table__table">
             <caption class="cf-visually-hidden-text">{this.heading}</caption>
-            <thead class="cf-table__head"><tr class="cf-table__row">{table.columns.map((c, i) => (
-              <th scope="col" class={`cf-table__header-cell ${end(i)}`}>{c}</th>))}</tr></thead>
-            <tbody class="cf-table__body">{table.rows.map((row) => <tr class="cf-table__row">{row.map((cell, i) => (i
-              ? <td class={`cf-table__cell ${end(i)}`}>{show(cell)}</td>
-              : <th scope="row" class={`cf-table__cell cf-table__cell--row-header ${end(i)}`}>{show(cell)}</th>))}</tr>)}</tbody>
+            <thead class="cf-table__head">
+              <tr class="cf-table__row">
+                {table.columns.map((c, i) => (
+                  <th scope="col" class={`cf-table__header-cell ${end(i)}`}>
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody class="cf-table__body">
+              {table.rows.map((row) => (
+                <tr class="cf-table__row">
+                  {row.map((cell, i) =>
+                    i ? (
+                      <td class={`cf-table__cell ${end(i)}`}>{show(cell)}</td>
+                    ) : (
+                      <th scope="row" class={`cf-table__cell cf-table__cell--row-header ${end(i)}`}>
+                        {show(cell)}
+                      </th>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
           </table>
         </div>
       </details>
@@ -266,8 +316,16 @@ export class CfEchart {
     const size = ['sm', 'md', 'lg'].includes(this.height) ? this.height : 'md';
     return (
       <figure class="cf-echart" part="figure">
-        {this.heading && !this.hideHeading ? <p class="cf-echart__title" part="title">{this.heading}</p> : null}
-        {this.description ? <p class="cf-echart__description" part="description">{this.description}</p> : null}
+        {this.heading && !this.hideHeading ? (
+          <p class="cf-echart__title" part="title">
+            {this.heading}
+          </p>
+        ) : null}
+        {this.description ? (
+          <p class="cf-echart__description" part="description">
+            {this.description}
+          </p>
+        ) : null}
         <div class={`cf-echart__chart cf-echart__chart--${size}`} part="chart" role="img" aria-label={this.accessibleName()} ref={this.setBox}></div>
         {this.guardedTable()}
       </figure>

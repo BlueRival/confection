@@ -44,5 +44,4 @@ describe('how an alert banner is dismissed', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-});
+checkContract(import.meta.dirname, samples, {});

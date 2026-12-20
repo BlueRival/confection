@@ -7,11 +7,20 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, enter, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './confirmation-dialog.samples.ts';
 
-interface ConfirmHost extends HTMLElement { open: boolean; show(): Promise<void>; close(): Promise<void> }
+interface ConfirmHost extends HTMLElement {
+  open: boolean;
+  show(): Promise<void>;
+  close(): Promise<void>;
+}
 
 // An open dialog that asks about deleting a project, with the confirms and cancels it has told the page about.
 async function asking(settings: Record<string, unknown> = {}): Promise<{ host: ConfirmHost; confirms: unknown[]; cancels: unknown[] }> {
-  const host = await mountElement<ConfirmHost>('cf-confirmation-dialog', { heading: 'Delete project', message: 'This cannot be undone.', open: true, ...settings });
+  const host = await mountElement<ConfirmHost>('cf-confirmation-dialog', {
+    heading: 'Delete project',
+    message: 'This cannot be undone.',
+    open: true,
+    ...settings,
+  });
   const modal = inside(host, 'cf-modal-dialog');
   await vi.waitFor(() => expect(inside(modal, 'dialog').hasAttribute('open')).toBe(true));
   return { host, confirms: heard(host, 'cf-confirm'), cancels: heard(host, 'cf-cancel') };
@@ -89,16 +98,29 @@ describe('confirmation-dialog', () => {
 
   it('shows the message, the labels it is given, and a warning icon and a warning button for the warning variant', async () => {
     const { host } = await asking({ variant: 'warning', confirmLabel: 'Delete it', cancelLabel: 'Keep it' });
-    expect([textsOf(host, '[part="message"]'), textsOf(host, '[part="confirm-button"]'), textsOf(host, '[part="cancel-button"]')]).toEqual([['This cannot be undone.'], ['Delete it'], ['Keep it']]);
-    expect([Reflect.get(part(host, 'confirm-button'), 'variant'), host.shadowRoot?.querySelector('.cf-confirmation-dialog__icon') === null]).toEqual(['warning', false]);
+    expect([textsOf(host, '[part="message"]'), textsOf(host, '[part="confirm-button"]'), textsOf(host, '[part="cancel-button"]')]).toEqual([
+      ['This cannot be undone.'],
+      ['Delete it'],
+      ['Keep it'],
+    ]);
+    expect([Reflect.get(part(host, 'confirm-button'), 'variant'), host.shadowRoot?.querySelector('.cf-confirmation-dialog__icon') === null]).toEqual([
+      'warning',
+      false,
+    ]);
     const plain = await asking();
-    expect([Reflect.get(part(plain.host, 'confirm-button'), 'variant'), plain.host.shadowRoot?.querySelector('.cf-confirmation-dialog__icon') === null]).toEqual(['primary', true]);
+    expect([
+      Reflect.get(part(plain.host, 'confirm-button'), 'variant'),
+      plain.host.shadowRoot?.querySelector('.cf-confirmation-dialog__icon') === null,
+    ]).toEqual(['primary', true]);
   });
 });
 
 describe('confirmDialog', () => {
   it('opens a dialog with the given words, answers yes or no, and leaves nothing on the page', async () => {
-    for (const [button, answer] of [['confirm-button', true], ['cancel-button', false]] as const) {
+    for (const [button, answer] of [
+      ['confirm-button', true],
+      ['cancel-button', false],
+    ] as const) {
       const words = { heading: 'Delete project', message: 'This cannot be undone.', confirmLabel: 'Delete', cancelLabel: 'Keep' };
       const answered = confirmDialog(words);
       const dialog = document.body.querySelector<ConfirmHost>('cf-confirmation-dialog');

@@ -49,7 +49,7 @@ export class CfMasonry {
   }
 
   private items(): readonly HTMLElement[] {
-    return [...this.grid?.querySelectorAll<HTMLElement>('.cf-masonry__item') ?? []];
+    return [...(this.grid?.querySelectorAll<HTMLElement>('.cf-masonry__item') ?? [])];
   }
 
   // The number of columns and the gap come from the stylesheet, so the width of a column is stated in one place. They are read from the plain grid, because the
@@ -61,7 +61,11 @@ export class CfMasonry {
     const style = getComputedStyle(this.grid);
     const columns = style.gridTemplateColumns.split(' ').length;
     const items = this.items();
-    const places = placeItems(items.map((item) => item.offsetHeight), columns, parseFloat(style.rowGap));
+    const places = placeItems(
+      items.map((item) => item.offsetHeight),
+      columns,
+      parseFloat(style.rowGap),
+    );
     items.forEach((item, index) => {
       item.style.setProperty('--_column', String((places[index]?.column ?? 0) + 1));
       item.style.setProperty('--_top', `${places[index]?.top ?? 0}px`);
@@ -73,9 +77,22 @@ export class CfMasonry {
     const children = [...this.host.children];
     nameSlots(children, (index) => `item-${index}`);
     return (
-      <div part="grid" ref={(grid) => { this.grid = grid; }}
-        class={{ 'cf-masonry': true, [`cf-masonry--column-${this.columnWidth}`]: this.columnWidth !== 'md', [`cf-masonry--gap-${this.gap}`]: this.gap !== 'default' }}>
-        {children.map((_, index) => <div part="item" class="cf-masonry__item cf-slotted-container"><slot name={`item-${index}`}></slot></div>)}
+      <div
+        part="grid"
+        ref={(grid) => {
+          this.grid = grid;
+        }}
+        class={{
+          'cf-masonry': true,
+          [`cf-masonry--column-${this.columnWidth}`]: this.columnWidth !== 'md',
+          [`cf-masonry--gap-${this.gap}`]: this.gap !== 'default',
+        }}
+      >
+        {children.map((_, index) => (
+          <div part="item" class="cf-masonry__item cf-slotted-container">
+            <slot name={`item-${index}`}></slot>
+          </div>
+        ))}
       </div>
     );
   }

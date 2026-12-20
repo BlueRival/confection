@@ -6,16 +6,30 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, enter, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './filtering-and-search.samples.ts';
 
-interface BarHost extends HTMLElement { q: string; countText: string; open: boolean; applied: Array<{ key: string; label: string }>; focusSearch(): Promise<void> }
+interface BarHost extends HTMLElement {
+  q: string;
+  countText: string;
+  open: boolean;
+  applied: Array<{ key: string; label: string }>;
+  focusSearch(): Promise<void>;
+}
 
-const TAGS = [{ key: 'q', label: 'Search: storefront' }, { key: 'team', label: 'Team: Records team' }, { key: 'environment', label: 'Environment: Production' }];
+const TAGS = [
+  { key: 'q', label: 'Search: storefront' },
+  { key: 'team', label: 'Team: Records team' },
+  { key: 'environment', label: 'Environment: Production' },
+];
 const FILTERS = '<button slot="filters" id="first">Team</button><button slot="filters">Environment</button>';
 
 // The bar with these settings and a filter in its slot, and the page that takes a tag off when told to remove one.
 async function bar(settings: Record<string, unknown> = {}, html = FILTERS): Promise<BarHost> {
   const host = await mountElement<BarHost>('cf-filtering-and-search', settings, html);
-  host.addEventListener('cf-filter-remove', (event) => { host.applied = host.applied.filter((tag) => tag.key !== (event as CustomEvent<{ key: string }>).detail.key); });
-  host.addEventListener('cf-clear-all', () => { host.applied = []; });
+  host.addEventListener('cf-filter-remove', (event) => {
+    host.applied = host.applied.filter((tag) => tag.key !== (event as CustomEvent<{ key: string }>).detail.key);
+  });
+  host.addEventListener('cf-clear-all', () => {
+    host.applied = [];
+  });
   return host;
 }
 
@@ -42,7 +56,12 @@ describe('filtering-and-search', () => {
     const button = inside(host, '[part="filters-button"]');
     expect([button.getAttribute('aria-expanded'), button.getAttribute('aria-controls'), host.open]).toEqual(['false', 'filters-panel', false]);
     await click(button);
-    expect([button.getAttribute('aria-expanded'), host.open, host.hasAttribute('open'), document.activeElement?.id]).toEqual(['true', true, true, 'first']);
+    expect([button.getAttribute('aria-expanded'), host.open, host.hasAttribute('open'), document.activeElement?.id]).toEqual([
+      'true',
+      true,
+      true,
+      'first',
+    ]);
     const focus = vi.spyOn(button, 'focus');
     await click(inside(host, '[part="done"]'));
     expect([host.open, button.getAttribute('aria-expanded'), focus.mock.calls.length]).toEqual([false, 'false', 1]);
@@ -81,7 +100,9 @@ describe('filtering-and-search', () => {
     const focus = vi.spyOn(search, 'focus');
     await click(tags(host)[1] as HTMLElement);
     expect([host.shadowRoot?.activeElement, focus.mock.calls.length]).toEqual([null, 0]);
-    host.addEventListener('cf-filter-remove', () => { host.applied = []; });
+    host.addEventListener('cf-filter-remove', () => {
+      host.applied = [];
+    });
     await click(tags(host)[1] as HTMLElement);
     expect(focus).toHaveBeenCalledTimes(1);
   });

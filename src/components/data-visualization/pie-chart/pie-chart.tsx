@@ -26,10 +26,18 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-pie-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
-    '../donut-chart/donut-chart.css', 'pie-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'pie-chart.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
+    '../donut-chart/donut-chart.css',
+    'pie-chart.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'pie-chart.host.css',
   ],
   shadow: true,
 })
@@ -39,7 +47,9 @@ export class CfPieChart extends CfDonutChartBase {
   protected override kind: TextKey = 'pieChart';
 
   // The parts, largest first. Past 5 parts the rest become one "Other" part, last, in the neutral color.
-  protected override get points(): DonutPart[] { return partsOf(this.data ?? [], { limit: MAX_PARTS, keep: MAX_PARTS - 1, other: textOf(this.host, 'other') }); }
+  protected override get points(): DonutPart[] {
+    return partsOf(this.data ?? [], { limit: MAX_PARTS, keep: MAX_PARTS - 1, other: textOf(this.host, 'other') });
+  }
 
   private renderWedge(p: DonutPart, i: number, span: Span, d: number, visible: number): VNode | null {
     if (p.value <= 0) return null;
@@ -58,12 +68,17 @@ export class CfPieChart extends CfDonutChartBase {
     const slot = p.other ? 'other' : `s${p.color}`;
     return (
       <Fragment>
-        <path class={`cf-donut-chart__segment cf-donut-chart__segment--${slot} cf-pie-chart__slice ${active ? 'cf-donut-chart__segment--active' : ''}`}
+        <path
+          class={`cf-donut-chart__segment cf-donut-chart__segment--${slot} cf-pie-chart__slice ${active ? 'cf-donut-chart__segment--active' : ''}`}
           d={visible === 1 ? fullWedge(c, c, r) : wedge(c, c, r, a0, a1)}
-          onPointerEnter={() => { this.active = i; }}></path>
+          onPointerEnter={() => {
+            this.active = i;
+          }}
+        ></path>
         {fits ? (
-          <text class={`cf-pie-chart__label cf-pie-chart__label--${slot}`}
-            x={lx} y={ly} dy="0.32em" text-anchor="middle" pointer-events="none">{text}</text>
+          <text class={`cf-pie-chart__label cf-pie-chart__label--${slot}`} x={lx} y={ly} dy="0.32em" text-anchor="middle" pointer-events="none">
+            {text}
+          </text>
         ) : null}
       </Fragment>
     );
@@ -71,10 +86,15 @@ export class CfPieChart extends CfDonutChartBase {
 
   protected override renderRing(d: number): VNode {
     const pts = this.points;
-    const spans = spansOf(pts.map((p) => p.value), this.total);
+    const spans = spansOf(
+      pts.map((p) => p.value),
+      this.total,
+    );
     const visible = pts.filter((p) => p.value > 0).length;
     return <Fragment>{pts.map((p, i) => this.renderWedge(p, i, spans[i] ?? { a0: 0, a1: 0 }, d, visible))}</Fragment>;
   }
 
-  protected override fmtTotal(): string { return formatValue(this.total, { ...this.fmt, compact: this.total >= 10000 }); }
+  protected override fmtTotal(): string {
+    return formatValue(this.total, { ...this.fmt, compact: this.total >= 10000 });
+  }
 }

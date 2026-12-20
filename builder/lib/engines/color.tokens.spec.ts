@@ -22,7 +22,9 @@ describe('the color tokens', () => {
   // A label inside a series fill is small text, so it needs 4.5:1 on the fill it sits on, whichever series color that is.
   it.each(['light', 'dark'] as const)('give every chart series color a label color that reaches 4.5:1 on it, in the %s theme', (theme) => {
     const color = themeColors(theme);
-    const slots = tokens.filter((one) => one.file === `color.${theme}.tokens.json` && one.path.startsWith('color.dataviz.categorical.')).map((one) => one.path.split('.').at(-1));
+    const slots = tokens
+      .filter((one) => one.file === `color.${theme}.tokens.json` && one.path.startsWith('color.dataviz.categorical.'))
+      .map((one) => one.path.split('.').at(-1));
     const low = slots.filter((slot) => contrast(color(`color.dataviz.on-categorical.${slot}`), color(`color.dataviz.categorical.${slot}`)) < 4.5);
     expect(slots.length).toBe(8);
     expect(low).toEqual([]);

@@ -1,18 +1,38 @@
 @layer cf.elements {
-  .cf-funnel-chart__bar--s1 { fill: var(--cf-color-dataviz-categorical-1); }
-  .cf-funnel-chart__bar--s2 { fill: var(--cf-color-dataviz-categorical-2); }
-  .cf-funnel-chart__bar--s3 { fill: var(--cf-color-dataviz-categorical-3); }
-  .cf-funnel-chart__bar--s4 { fill: var(--cf-color-dataviz-categorical-4); }
-  .cf-funnel-chart__bar--s5 { fill: var(--cf-color-dataviz-categorical-5); }
-  .cf-funnel-chart__bar--s6 { fill: var(--cf-color-dataviz-categorical-6); }
-  .cf-funnel-chart__bar--s7 { fill: var(--cf-color-dataviz-categorical-7); }
-  .cf-funnel-chart__bar--s8 { fill: var(--cf-color-dataviz-categorical-8); }
+  .cf-funnel-chart__bar--s1 {
+    fill: var(--cf-color-dataviz-categorical-1);
+  }
+  .cf-funnel-chart__bar--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-funnel-chart__bar--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-funnel-chart__bar--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-funnel-chart__bar--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-funnel-chart__bar--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-funnel-chart__bar--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-funnel-chart__bar--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
 
   /* The slope is not data, so it is a faint form of the color of the bars. */
-  .cf-funnel-chart__slope { opacity: 0.2; }
+  .cf-funnel-chart__slope {
+    opacity: 0.2;
+  }
 
   @media (forced-colors: active) {
-    .cf-funnel-chart__bar { fill: CanvasText; }
+    .cf-funnel-chart__bar {
+      fill: CanvasText;
+    }
 
     .cf-funnel-chart__slope {
       fill: none;

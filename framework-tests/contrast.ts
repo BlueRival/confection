@@ -42,7 +42,8 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
   const SKIPPED = '[aria-hidden="true"], :disabled, [disabled], [aria-disabled="true"], [inert]';
   const isSkipped = (one: Element): boolean => {
     // The label of a control that is not available is part of that control.
-    for (let at: Element | null = one; at !== null; at = behind(at)) if (at.matches(SKIPPED) || (at instanceof HTMLLabelElement && at.control?.matches(':disabled') === true)) return true;
+    for (let at: Element | null = one; at !== null; at = behind(at))
+      if (at.matches(SKIPPED) || (at instanceof HTMLLabelElement && at.control?.matches(':disabled') === true)) return true;
     return false;
   };
   // The layers behind an element, from the element down, until a plain opaque color covers all. A reason in place of the layers when one cannot be read.
@@ -65,9 +66,17 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
     const root = shape.getRootNode();
     const id = /#([^"')]+)/.exec(fill)?.[1] ?? '';
     const source = root instanceof Document || root instanceof ShadowRoot ? root.getElementById(id) : null;
-    if (source instanceof SVGGradientElement) return math.segmentsOf([...source.querySelectorAll('stop')].map((stop) => colorOf(getComputedStyle(stop).stopColor, opacity * parseFloat(getComputedStyle(stop).stopOpacity))));
+    if (source instanceof SVGGradientElement)
+      return math.segmentsOf(
+        [...source.querySelectorAll('stop')].map((stop) =>
+          colorOf(getComputedStyle(stop).stopColor, opacity * parseFloat(getComputedStyle(stop).stopOpacity)),
+        ),
+      );
     if (!(source instanceof SVGPatternElement)) return `a drawing paint it cannot read: ${fill}`;
-    return [...source.querySelectorAll('*')].flatMap((part) => inksOf(part, opacity)).concat([[0, 0, 0, 0]]).flatMap(plain);
+    return [...source.querySelectorAll('*')]
+      .flatMap((part) => inksOf(part, opacity))
+      .concat([[0, 0, 0, 0]])
+      .flatMap(plain);
   };
   // The colors one shape inside a pattern draws, its fill and its line.
   const inksOf = (part: Element, opacity: number): Color[] => {
@@ -81,7 +90,9 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
     const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
     const shapes = [...(text.ownerSVGElement?.querySelectorAll('rect, circle, ellipse, path, polygon') ?? [])].reverse();
     const layers: Segment[][] = [];
-    for (const shape of shapes.filter((one) => one.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING && !one.closest('pattern, defs'))) {
+    for (const shape of shapes.filter(
+      (one) => one.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING && !one.closest('pattern, defs'),
+    )) {
       const place = shape.getBoundingClientRect();
       const style = getComputedStyle(shape);
       if (x < place.left || x > place.right || y < place.top || y > place.bottom || style.fill === 'none') continue;
@@ -109,13 +120,18 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
   for (let from = open.pop(); from !== undefined; from = open.pop()) {
     for (const one of from.querySelectorAll('*')) {
       if (one.shadowRoot !== null) open.push(one.shadowRoot);
-      const own = [...one.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).map((node) => node.textContent ?? '').join('').trim();
+      const own = [...one.childNodes]
+        .filter((node) => node.nodeType === Node.TEXT_NODE)
+        .map((node) => node.textContent ?? '')
+        .join('')
+        .trim();
       const value = one instanceof HTMLInputElement || one instanceof HTMLTextAreaElement ? one.value.trim() : '';
       if (own !== '' || value !== '') texts.push([one, own === '' ? value : own]);
     }
   }
   const sampleOf = (one: Element): string => {
-    for (let at: Element | null = one; at !== null; at = behind(at)) if (at instanceof HTMLElement && at.dataset['sheet'] === 'sample') return at.title;
+    for (let at: Element | null = one; at !== null; at = behind(at))
+      if (at instanceof HTMLElement && at.dataset['sheet'] === 'sample') return at.title;
     return '';
   };
   const below: string[] = [];
@@ -134,7 +150,8 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
     measured.add(kind);
     const ratio = typeof backdrop === 'string' ? null : math.worstRatio(ink, backdrop);
     const label = `${sampleOf(one)}: "${text.slice(0, 40)}"`;
-    if (ratio === null) below.push(`${label} cannot be measured: ${typeof backdrop === 'string' ? backdrop : 'text that lets a gradient show through'}`);
+    if (ratio === null)
+      below.push(`${label} cannot be measured: ${typeof backdrop === 'string' ? backdrop : 'text that lets a gradient show through'}`);
     else if (ratio < need) below.push(`${label} ${ratio.toFixed(2)} of ${need}`);
   }
   return { checked: measured.size, below };

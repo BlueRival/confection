@@ -45,7 +45,9 @@ describe('typesNamedBy', () => {
   });
 
   it('takes the type of the same file when two files have one of that name', () => {
-    expect(typesNamedBy([{ name: 'Start', id: 'src/a/select.types.tsx::Start', declaration: 'export type Start = Choice;' }], files)[0]?.declaration).toContain('value: string');
+    expect(
+      typesNamedBy([{ name: 'Start', id: 'src/a/select.types.tsx::Start', declaration: 'export type Start = Choice;' }], files)[0]?.declaration,
+    ).toContain('value: string');
   });
 
   it('follows no word of a text or a comment', () => {

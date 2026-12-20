@@ -12,8 +12,12 @@ import { CfSparklineBase } from '../../../shared/sparkline/sparkline-base';
 @Component({
   tag: 'cf-sparkline',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'sparkline.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'sparkline.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'sparkline.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'sparkline.host.css',
   ],
   shadow: true,
 })

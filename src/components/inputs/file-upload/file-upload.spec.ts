@@ -9,7 +9,10 @@ import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './file-upload.samples.ts';
 
-interface UploadHost extends HTMLElement { files: File[]; addFiles(files: File[]): Promise<void> }
+interface UploadHost extends HTMLElement {
+  files: File[];
+  addFiles(files: File[]): Promise<void>;
+}
 
 // Adds files as the method does, and waits for the render.
 async function add(host: UploadHost, files: File[]): Promise<void> {
@@ -23,7 +26,8 @@ const report = file('report.pdf', 'application/pdf');
 const photo = file('photo.png', 'image/png');
 const notes = file('notes.txt', 'text/plain');
 
-const upload = (settings: Record<string, unknown> = {}): Promise<UploadHost> => mountElement<UploadHost>('cf-file-upload', { label: 'Files', name: 'docs', ...settings });
+const upload = (settings: Record<string, unknown> = {}): Promise<UploadHost> =>
+  mountElement<UploadHost>('cf-file-upload', { label: 'Files', name: 'docs', ...settings });
 const said = (host: HTMLElement): string => textsOf(host, '[role="status"]')[0] ?? '';
 const names = (host: UploadHost): string[] => host.files.map((one) => one.name);
 
@@ -148,7 +152,13 @@ describe('file-upload', () => {
     const input = inside<HTMLInputElement>(host, '#control');
     let path = 'C:\\fakepath\\report.pdf';
     Object.defineProperty(input, 'files', { configurable: true, value: [report] });
-    Object.defineProperty(input, 'value', { configurable: true, get: () => path, set: (next: string) => { path = next; } });
+    Object.defineProperty(input, 'value', {
+      configurable: true,
+      get: () => path,
+      set: (next: string) => {
+        path = next;
+      },
+    });
     await send(input, new Event('change', { bubbles: true }));
     expect(names(host)).toEqual(['report.pdf']);
     expect(path).toBe('');
@@ -180,7 +190,15 @@ checkContract(import.meta.dirname, samples, {
   parts: ['file', 'list', 'remove'],
   settings: ['name', 'required', 'value'],
   classes: [
-    'cf-file-upload__file', 'cf-file-upload__file--error', 'cf-file-upload__file-error', 'cf-file-upload__file-icon', 'cf-file-upload__file-name',
-    'cf-file-upload__file-size', 'cf-file-upload__file-text', 'cf-file-upload__list', 'cf-file-upload__remove', 'cf-file-upload__zone--dragging',
+    'cf-file-upload__file',
+    'cf-file-upload__file--error',
+    'cf-file-upload__file-error',
+    'cf-file-upload__file-icon',
+    'cf-file-upload__file-name',
+    'cf-file-upload__file-size',
+    'cf-file-upload__file-text',
+    'cf-file-upload__list',
+    'cf-file-upload__remove',
+    'cf-file-upload__zone--dragging',
   ],
 });

@@ -1,52 +1,79 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cloud costs</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="design-system/dist/fonts/fonts.css">
-  <link rel="stylesheet" href="design-system/dist/components/tokens.css">
-  <link rel="stylesheet" href="design-system/dist/components/elements.css">
-  <link rel="stylesheet" href="design-system/dist/components/icons.css">
-  <script type="module" src="main.js"></script>
-</head>
-<body>
-  <cf-app-shell>
-    <cf-app-header slot="header" service-name="Cloud costs" account-name="Records team" href="#overview">
-      <cf-primary-navigation slot="navigation" variant="on-brand"></cf-primary-navigation>
-    </cf-app-header>
-    <div class="cf-stack">
-      <h1 class="cf-page-title">Cloud spending, October 2026</h1>
-      <p class="cf-lead-paragraph">A trial app in plain HTML. Its components are from a library that one command built from brand.json.</p>
-    </div>
-    <div class="cf-grid cf-grid--cols-3">
-      <cf-metric-card label="Spend this month" value="$229,580" delta="6.3%" direction="increase" sentiment="negative" context="compared with September"></cf-metric-card>
-      <cf-metric-card label="Savings found" value="$18,200" delta="$4,100" direction="increase" sentiment="positive" context="compared with September"></cf-metric-card>
-      <cf-metric-card label="Teams over budget" value="1" delta="2" direction="decrease" sentiment="positive" context="compared with September"></cf-metric-card>
-    </div>
-    <div class="cf-grid cf-grid--cols-2">
-      <cf-bar-chart label="Spend by team" format="currency" category-label="Team" value-label="Spend" summary="Billing is the only team over the $60,000 monthly budget."></cf-bar-chart>
-      <cf-data-table caption="Largest projects"></cf-data-table>
-    </div>
-    <cf-card>
-      <form class="cf-stack">
-        <h2 class="cf-section-heading">Add a budget alert</h2>
-        <cf-text-input label="Alert name" name="name" required></cf-text-input>
-        <cf-select label="Team" name="team" placeholder="Select a team" required></cf-select>
-        <cf-checkbox label="Email the project owners" name="email"></cf-checkbox>
-        <div class="cf-cluster">
-          <cf-button type="submit">Save alert</cf-button>
-          <cf-button variant="secondary" id="ask">Delete all alerts</cf-button>
-        </div>
-      </form>
-    </cf-card>
-    <div id="saved"></div>
-  </cf-app-shell>
-  <cf-modal-dialog heading="Delete all alerts?">
-    <p class="cf-body-text">This removes the budget alerts of every team.</p>
-    <cf-button slot="footer" variant="tertiary" id="cancel">Cancel</cf-button>
-    <cf-button slot="footer" variant="warning" id="remove">Delete alerts</cf-button>
-  </cf-modal-dialog>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloud costs</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="design-system/dist/fonts/fonts.css" />
+    <link rel="stylesheet" href="design-system/dist/components/tokens.css" />
+    <link rel="stylesheet" href="design-system/dist/components/elements.css" />
+    <link rel="stylesheet" href="design-system/dist/components/icons.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <cf-app-shell>
+      <cf-app-header slot="header" service-name="Cloud costs" account-name="Records team" href="#overview">
+        <cf-primary-navigation slot="navigation" variant="on-brand"></cf-primary-navigation>
+      </cf-app-header>
+      <div class="cf-stack">
+        <h1 class="cf-page-title">Cloud spending, October 2026</h1>
+        <p class="cf-lead-paragraph">A trial app in plain HTML. Its components are from a library that one command built from brand.json.</p>
+      </div>
+      <div class="cf-grid cf-grid--cols-3">
+        <cf-metric-card
+          label="Spend this month"
+          value="$229,580"
+          delta="6.3%"
+          direction="increase"
+          sentiment="negative"
+          context="compared with September"
+        ></cf-metric-card>
+        <cf-metric-card
+          label="Savings found"
+          value="$18,200"
+          delta="$4,100"
+          direction="increase"
+          sentiment="positive"
+          context="compared with September"
+        ></cf-metric-card>
+        <cf-metric-card
+          label="Teams over budget"
+          value="1"
+          delta="2"
+          direction="decrease"
+          sentiment="positive"
+          context="compared with September"
+        ></cf-metric-card>
+      </div>
+      <div class="cf-grid cf-grid--cols-2">
+        <cf-bar-chart
+          label="Spend by team"
+          format="currency"
+          category-label="Team"
+          value-label="Spend"
+          summary="Billing is the only team over the $60,000 monthly budget."
+        ></cf-bar-chart>
+        <cf-data-table caption="Largest projects"></cf-data-table>
+      </div>
+      <cf-card>
+        <form class="cf-stack">
+          <h2 class="cf-section-heading">Add a budget alert</h2>
+          <cf-text-input label="Alert name" name="name" required></cf-text-input>
+          <cf-select label="Team" name="team" placeholder="Select a team" required></cf-select>
+          <cf-checkbox label="Email the project owners" name="email"></cf-checkbox>
+          <div class="cf-cluster">
+            <cf-button type="submit">Save alert</cf-button>
+            <cf-button variant="secondary" id="ask">Delete all alerts</cf-button>
+          </div>
+        </form>
+      </cf-card>
+      <div id="saved"></div>
+    </cf-app-shell>
+    <cf-modal-dialog heading="Delete all alerts?">
+      <p class="cf-body-text">This removes the budget alerts of every team.</p>
+      <cf-button slot="footer" variant="tertiary" id="cancel">Cancel</cf-button>
+      <cf-button slot="footer" variant="warning" id="remove">Delete alerts</cf-button>
+    </cf-modal-dialog>
+  </body>
 </html>

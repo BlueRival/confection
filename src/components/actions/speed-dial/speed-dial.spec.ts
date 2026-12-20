@@ -8,7 +8,8 @@ import './speed-dial.tsx';
 import { samples } from './speed-dial.samples.ts';
 
 const ITEMS = [
-  { label: 'Add a folder', value: 'folder', icon: 'folder' }, { label: 'Upload a document', icon: 'upload' },
+  { label: 'Add a folder', value: 'folder', icon: 'folder' },
+  { label: 'Upload a document', icon: 'upload' },
   { label: 'Help', icon: 'info', href: '#help' },
 ];
 const dial = async (settings = {}): Promise<HTMLElement> => mountElement('cf-speed-dial', { label: 'Add', items: ITEMS, ...settings });
@@ -49,8 +50,11 @@ describe('speed-dial', () => {
     const chosen = heard(host, 'cf-select');
     await click(trigger(host));
     await click(allInside(host, '[part="item"]')[0]!);
-    expect([chosen, trigger(host).getAttribute('aria-expanded'), host.shadowRoot?.activeElement === trigger(host)])
-      .toEqual([[{ value: 'folder' }], 'false', true]);
+    expect([chosen, trigger(host).getAttribute('aria-expanded'), host.shadowRoot?.activeElement === trigger(host)]).toEqual([
+      [{ value: 'folder' }],
+      'false',
+      true,
+    ]);
   });
 
   it('is at the end edge from its first drawing, before its place is measured', () => {

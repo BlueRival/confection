@@ -8,9 +8,9 @@ describe('renameTerms', () => {
     ['the element of a class', '.cf-app-header__account {', '.cf-app-header__service_area {'],
     ['the class of the user menu', 'cf-user-menu__identity-account', 'cf-user-menu__identity-service-area'],
     ['the class of the email header', 'class="account-name"', 'class="service-area-name"'],
-    ['a setting with a longer name', '@Prop() accountName = \'\';', '@Prop() serviceAreaName = \'\';'],
-    ['a setting where it is declared', '@Prop() account = \'\';', '@Prop() serviceArea = \'\';'],
-    ['a setting with options where it is declared', '@Prop({ reflect: true }) account = \'\';', '@Prop({ reflect: true }) serviceArea = \'\';'],
+    ['a setting with a longer name', "@Prop() accountName = '';", "@Prop() serviceAreaName = '';"],
+    ['a setting where it is declared', "@Prop() account = '';", "@Prop() serviceArea = '';"],
+    ['a setting with options where it is declared', "@Prop({ reflect: true }) account = '';", "@Prop({ reflect: true }) serviceArea = '';"],
     ['a setting where it is read', '{this.account}', '{this.serviceArea}'],
     ['a setting where it is set', '<x-y account={name}>', '<x-y serviceArea={name}>'],
     ['a part', '<p part="account">', '<p part="service-area">'],
@@ -44,7 +44,9 @@ describe('renameTerms', () => {
 
 describe('renameTermPath', () => {
   it('renames the folder and the file of the identifier', () => {
-    expect(renameTermPath('brand-identity/site-identifier/site-identifier.types.ts', TERMS)).toBe('brand-identity/county-identifier/county-identifier.types.ts');
+    expect(renameTermPath('brand-identity/site-identifier/site-identifier.types.ts', TERMS)).toBe(
+      'brand-identity/county-identifier/county-identifier.types.ts',
+    );
   });
 
   it('leaves every other path', () => {

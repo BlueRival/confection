@@ -9,7 +9,8 @@ export const GAP = 2;
 export const SEGMENT_PADDING = 6;
 
 // Each series keeps the color slot it names, or the slot of its position when it names none.
-export const partsOf = (series: readonly StackSeries[]): StackPart[] => series.map((s, i) => ({ key: s.key, label: s.label, color: s.color ?? i + 1 }));
+export const partsOf = (series: readonly StackSeries[]): StackPart[] =>
+  series.map((s, i) => ({ key: s.key, label: s.label, color: s.color ?? i + 1 }));
 
 // The bars in display order, largest total first unless sort is "none".
 export function stackPoints(data: readonly ChartRow[], parts: readonly StackPart[], sort: string): StackPoint[] {

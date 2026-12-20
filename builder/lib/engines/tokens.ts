@@ -18,7 +18,10 @@ export const aliasTarget = (v: string): string => {
 export function tokenEntries(root: TokenTree, start: readonly string[] = []): [readonly string[], Token][] {
   const found: [readonly string[], Token][] = [];
   const childrenOf = (node: TokenTree, path: readonly string[]): [readonly string[], Token | TokenTree][] =>
-    Object.entries(node).filter(([key]) => !key.startsWith('$')).map(([key, val]): [readonly string[], Token | TokenTree] => [[...path, key], val]).reverse();
+    Object.entries(node)
+      .filter(([key]) => !key.startsWith('$'))
+      .map(([key, val]): [readonly string[], Token | TokenTree] => [[...path, key], val])
+      .reverse();
   const stack = childrenOf(root, start);
   for (let next = stack.pop(); next !== undefined; next = stack.pop()) {
     const [path, val] = next;

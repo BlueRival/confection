@@ -5,8 +5,15 @@ import { atOnce, inTime, pagesAtOnce } from './at-once.ts';
 const held = (): { readonly step: () => Promise<string>; readonly started: Promise<void>; readonly end: () => void } => {
   let end = (): void => undefined;
   let start = (): void => undefined;
-  const started = new Promise<void>((resolve) => { start = resolve; });
-  const step = (): Promise<string> => { start(); return new Promise<string>((resolve) => { end = () => resolve('done'); }); };
+  const started = new Promise<void>((resolve) => {
+    start = resolve;
+  });
+  const step = (): Promise<string> => {
+    start();
+    return new Promise<string>((resolve) => {
+      end = () => resolve('done');
+    });
+  };
   return { step, started, end: () => end() };
 };
 
@@ -17,7 +24,9 @@ describe('running at most a number of steps at once', () => {
     const results = [run(first.step), run(second.step)];
     await first.started;
     let secondStarted = false;
-    void second.started.then(() => { secondStarted = true; });
+    void second.started.then(() => {
+      secondStarted = true;
+    });
     await Promise.resolve();
     expect(secondStarted).toBe(false);
     first.end();
@@ -45,7 +54,13 @@ describe('running at most a number of steps at once', () => {
   it('starts the waiting steps in the order they came', async () => {
     const run = atOnce(1);
     const order: number[] = [];
-    await Promise.all([1, 2, 3].map((n) => run(async () => { order.push(n); })));
+    await Promise.all(
+      [1, 2, 3].map((n) =>
+        run(async () => {
+          order.push(n);
+        }),
+      ),
+    );
     expect(order).toEqual([1, 2, 3]);
   });
 
@@ -65,11 +80,22 @@ describe('the number of pages a test file loads at once', () => {
 });
 
 describe('the limit on the time of one page', () => {
-  beforeEach(() => { vi.useFakeTimers(); });
-  afterEach(() => { vi.useRealTimers(); });
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it('ends work that runs past the limit, and names the page and the step it was in', async () => {
-    const late = inTime((step) => { step('opening'); step('reading the modals'); return new Promise<never>(() => undefined); }, { limitMs: 1000, name: 'plain' });
+    const late = inTime(
+      (step) => {
+        step('opening');
+        step('reading the modals');
+        return new Promise<never>(() => undefined);
+      },
+      { limitMs: 1000, name: 'plain' },
+    );
     const failed = expect(late).rejects.toThrow('The page plain took more than 1 s, in the step reading the modals');
     await vi.advanceTimersByTimeAsync(1000);
     await failed;

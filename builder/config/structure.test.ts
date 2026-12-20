@@ -36,7 +36,9 @@ describe('section', () => {
 
   it('does not take a key that every object has for a removed key', () => {
     const closed = section(shape, { removed: { old: 'use size instead' } });
-    expect(problems(closed, { name: 'a', constructor: 1 })).toEqual([{ path: 'constructor', message: 'unknown key "constructor". Valid keys: name, size.' }]);
+    expect(problems(closed, { name: 'a', constructor: 1 })).toEqual([
+      { path: 'constructor', message: 'unknown key "constructor". Valid keys: name, size.' },
+    ]);
   });
 
   it('says what it expected when the value is not a map, with the default wording', () => {
@@ -48,7 +50,9 @@ describe('section', () => {
   });
 
   it('says a required key is missing at the map that lacks it', () => {
-    expect(problems(section({ inner: section(shape) }), { inner: { size: 'b' } })).toEqual([{ path: 'inner', message: 'missing required key "name" in inner' }]);
+    expect(problems(section({ inner: section(shape) }), { inner: { size: 'b' } })).toEqual([
+      { path: 'inner', message: 'missing required key "name" in inner' },
+    ]);
   });
 });
 
@@ -62,7 +66,9 @@ describe('whenValid', () => {
   });
 
   it('skips the rule when a key has a problem, so only that problem is told', () => {
-    expect(problems(rule, { a: 'x', b: 3 })).toEqual([{ path: 'b', message: 'expected text, got a number. Quote the value if it is meant as text.' }]);
+    expect(problems(rule, { a: 'x', b: 3 })).toEqual([
+      { path: 'b', message: 'expected text, got a number. Quote the value if it is meant as text.' },
+    ]);
   });
 });
 
@@ -100,7 +106,9 @@ describe('list', () => {
   });
 
   it('tells the problem of an item at the index of the item', () => {
-    expect(problems(list(text()), ['a', 3])).toEqual([{ path: '1', message: 'expected text, got a number. Quote the value if it is meant as text.' }]);
+    expect(problems(list(text()), ['a', 3])).toEqual([
+      { path: '1', message: 'expected text, got a number. Quote the value if it is meant as text.' },
+    ]);
   });
 });
 
@@ -108,15 +116,23 @@ describe('kindUnion', () => {
   const ink = kindUnion({ text: hex(), map: section({ hex: hex() }), list: list(hex(), { min: 1 }) }, 'a color, a map, or a list');
 
   it('gives a value to the schema of its kind and keeps the result', () => {
-    expect([ink.safeParse('#112233').data, ink.safeParse({ hex: '#112233' }).data, ink.safeParse(['#112233']).data]).toEqual(['#112233', { hex: '#112233' }, ['#112233']]);
+    expect([ink.safeParse('#112233').data, ink.safeParse({ hex: '#112233' }).data, ink.safeParse(['#112233']).data]).toEqual([
+      '#112233',
+      { hex: '#112233' },
+      ['#112233'],
+    ]);
   });
 
   it('tells the problem of the schema of the kind, at the path below the value', () => {
-    expect(problems(section({ ink }), { ink: { hex: 'red' } })).toEqual([{ path: 'ink.hex', message: 'expected a hex color such as "#2E6FD8", got "red".' }]);
+    expect(problems(section({ ink }), { ink: { hex: 'red' } })).toEqual([
+      { path: 'ink.hex', message: 'expected a hex color such as "#2E6FD8", got "red".' },
+    ]);
   });
 
   it('keeps the unknown key hint of a map inside the union', () => {
-    expect(problems(section({ ink }), { ink: { hex: '#112233', hx: 1 } })).toEqual([{ path: 'ink.hx', message: 'unknown key "hx". Nearest valid key: "ink.hex".' }]);
+    expect(problems(section({ ink }), { ink: { hex: '#112233', hx: 1 } })).toEqual([
+      { path: 'ink.hx', message: 'unknown key "hx". Nearest valid key: "ink.hex".' },
+    ]);
   });
 
   it('tells the problem of an item of a list kind', () => {
@@ -124,7 +140,12 @@ describe('kindUnion', () => {
   });
 
   it('gives an empty value to the text schema by default, which has the better message', () => {
-    expect(problems(ink, null)).toEqual([{ path: '', message: 'expected a hex color such as "#2E6FD8", got an empty value. An unquoted # starts a comment, so write the value in quotes.' }]);
+    expect(problems(ink, null)).toEqual([
+      {
+        path: '',
+        message: 'expected a hex color such as "#2E6FD8", got an empty value. An unquoted # starts a comment, so write the value in quotes.',
+      },
+    ]);
   });
 
   it('refuses an empty value as no kind when emptyIsText is off', () => {

@@ -23,7 +23,9 @@ describe('fontFamiliesOf', () => {
   });
 
   it('gives no family for system fonts', () => {
-    expect(fontFamiliesOf({ fonts: { display: { family: 'System UI' }, text: { family: 'System UI' }, mono: { family: 'System Mono' } } })).toEqual([]);
+    expect(fontFamiliesOf({ fonts: { display: { family: 'System UI' }, text: { family: 'System UI' }, mono: { family: 'System Mono' } } })).toEqual(
+      [],
+    );
   });
 });
 
@@ -32,7 +34,12 @@ describe('writeFonts', () => {
     writeFonts([FIRA], STOCK_FONTS, to);
     const sheet = fs.readFileSync(path.join(to, FONTS_SHEET), 'utf8');
     const files = fs.readdirSync(path.join(to, 'fira-code')).sort();
-    expect(files).toEqual(fs.readdirSync(path.join(STOCK_FONTS, 'fira-code')).filter((file) => !file.endsWith('.spec.ts')).sort());
+    expect(files).toEqual(
+      fs
+        .readdirSync(path.join(STOCK_FONTS, 'fira-code'))
+        .filter((file) => !file.endsWith('.spec.ts'))
+        .sort(),
+    );
     expect(files).toContain('LICENSE.txt');
     expect(sheet.match(/@font-face/g)?.length).toBeGreaterThan(0);
     expect(sheet).toContain('font-family: "Fira Code"');
@@ -46,7 +53,11 @@ describe('writeFonts', () => {
   });
 
   it.each([
-    ['a family that the stock does not have', { family: 'Gone', folder: 'gone' }, 'The font family "Gone" has no folder with font files in the stock'],
+    [
+      'a family that the stock does not have',
+      { family: 'Gone', folder: 'gone' },
+      'The font family "Gone" has no folder with font files in the stock',
+    ],
     ['a folder that leaves the stock', { family: 'Out', folder: path.join('..', 'tokens') }, 'is not inside'],
     ['a folder with no name', { family: 'None', folder: '' }, 'is not inside'],
   ])('stops at %s', (_what, font, message) => {

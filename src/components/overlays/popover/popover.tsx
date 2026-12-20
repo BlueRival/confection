@@ -34,7 +34,13 @@ let nextId = 0;
  */
 @Component({
   tag: 'cf-popover',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'popover.css', 'popover.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    'popover.css',
+    'popover.host.css',
+  ],
   shadow: true,
 })
 export class CfPopover {
@@ -256,7 +262,9 @@ export class CfPopover {
   private renderHeader() {
     return (
       <div part="header" class="cf-popover__header">
-        <h2 part="heading" class="cf-popover__heading" id={`${this.uid}-heading`}>{this.heading}</h2>
+        <h2 part="heading" class="cf-popover__heading" id={`${this.uid}-heading`}>
+          {this.heading}
+        </h2>
         {this.closable ? (
           <button part="close-button" class="cf-popover__close" type="button" aria-label={textOf(this.host, 'close')} onClick={this.handleCloseClick}>
             <Icon name="close" class="cf-popover__close-icon" />
@@ -279,13 +287,24 @@ export class CfPopover {
       <div class={classes} onFocusout={this.handleFocusout}>
         <div class="cf-popover__trigger" onClick={this.handleTriggerClick}>
           <slot name="trigger">
-            <button part="trigger" type="button" class="cf-button cf-button--secondary cf-popover__default-trigger">{this.triggerLabel ?? textOf(this.host, 'open')}</button>
+            <button part="trigger" type="button" class="cf-button cf-button--secondary cf-popover__default-trigger">
+              {this.triggerLabel ?? textOf(this.host, 'open')}
+            </button>
           </slot>
         </div>
-        <div part="panel" id={`${this.uid}-panel`} class="cf-popover__panel" role="dialog" tabindex="-1"
-          aria-labelledby={this.heading ? `${this.uid}-heading` : undefined} aria-label={!this.heading && this.label ? this.label : undefined}>
+        <div
+          part="panel"
+          id={`${this.uid}-panel`}
+          class="cf-popover__panel"
+          role="dialog"
+          tabindex="-1"
+          aria-labelledby={this.heading ? `${this.uid}-heading` : undefined}
+          aria-label={!this.heading && this.label ? this.label : undefined}
+        >
           {hasHeader ? this.renderHeader() : null}
-          <div part="body" class="cf-popover__body"><slot></slot></div>
+          <div part="body" class="cf-popover__body">
+            <slot></slot>
+          </div>
           <div part="footer" class="cf-popover__footer" hidden={!this._hasFooter}>
             <slot name="footer" onSlotchange={this.handleFooterSlot}></slot>
           </div>

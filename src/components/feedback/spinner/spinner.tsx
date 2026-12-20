@@ -33,7 +33,9 @@ export class CfSpinner {
     return (
       <span part="container" class={{ 'cf-spinner': true, 'cf-spinner--sm': this.size === 'sm', 'cf-spinner--lg': this.size === 'lg' }}>
         <span part="ring" class="cf-spinner__ring" aria-hidden="true"></span>
-        <span part="label" class={{ 'cf-spinner__label': true, 'cf-spinner__label--hidden': !this.showLabel }}>{this.label ?? textOf(this.host, 'loading')}</span>
+        <span part="label" class={{ 'cf-spinner__label': true, 'cf-spinner__label--hidden': !this.showLabel }}>
+          {this.label ?? textOf(this.host, 'loading')}
+        </span>
       </span>
     );
   }

@@ -26,7 +26,9 @@ async function npm(folder: string, args: readonly string[]): Promise<string> {
     return (await run('npm', [...args], { cwd: folder, maxBuffer: OUTPUT, env: environment })).stdout;
   } catch (error) {
     const said = failureSchema.safeParse(error);
-    throw new Error(`npm ${args.join(' ')} failed in ${folder}\n${said.success ? said.data.stdout + said.data.stderr : String(error)}`, { cause: error });
+    throw new Error(`npm ${args.join(' ')} failed in ${folder}\n${said.success ? said.data.stdout + said.data.stderr : String(error)}`, {
+      cause: error,
+    });
   }
 }
 
@@ -50,7 +52,14 @@ export function missingExports(exports: unknown, paths: readonly string[]): stri
   while (stack.length > 0) {
     const entry = stack.pop();
     if (typeof entry === 'string') {
-      const pattern = new RegExp(`^${entry.replace(/^\.\//u, '').split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/gu, '\\$&')).join('.+')}$`, 'u');
+      const pattern = new RegExp(
+        `^${entry
+          .replace(/^\.\//u, '')
+          .split('*')
+          .map((part) => part.replace(/[.+?^${}()|[\]\\]/gu, '\\$&'))
+          .join('.+')}$`,
+        'u',
+      );
       if (!paths.some((file) => pattern.test(file))) missing.push(entry);
     } else if (entry !== null && typeof entry === 'object') stack.push(...Object.values(entry));
   }

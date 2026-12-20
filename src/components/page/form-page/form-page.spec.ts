@@ -19,11 +19,33 @@ describe('form page behavior', () => {
   // Mounts the page with two action buttons, the second one made full width by its author. Gives the page and a way to set its width.
   async function withActions(): Promise<{ host: HTMLElement; buttons: Element[]; resizeTo: (width: number) => Promise<void> }> {
     const callbacks: ResizeObserverCallback[] = [];
-    vi.stubGlobal('ResizeObserver', class { constructor(callback: ResizeObserverCallback) { callbacks.push(callback); } observe(): void {} unobserve(): void {} disconnect(): void {} });
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: ResizeObserverCallback) {
+          callbacks.push(callback);
+        }
+        observe(): void {}
+        unobserve(): void {}
+        disconnect(): void {}
+      },
+    );
     let width = 600;
-    const host = await mountElement('cf-form-page', { heading: 'Form' }, '<cf-button slot="actions">Save</cf-button><cf-button slot="actions" full-width>Cancel</cf-button><a slot="actions" href="#x">Link</a>');
-    host.getBoundingClientRect = () => ({ width } as DOMRect);
-    return { host, buttons: [...host.querySelectorAll('cf-button')], resizeTo: async (next) => { width = next; for (const notify of callbacks) notify([], {} as ResizeObserver); await rendered(); } };
+    const host = await mountElement(
+      'cf-form-page',
+      { heading: 'Form' },
+      '<cf-button slot="actions">Save</cf-button><cf-button slot="actions" full-width>Cancel</cf-button><a slot="actions" href="#x">Link</a>',
+    );
+    host.getBoundingClientRect = () => ({ width }) as DOMRect;
+    return {
+      host,
+      buttons: [...host.querySelectorAll('cf-button')],
+      resizeTo: async (next) => {
+        width = next;
+        for (const notify of callbacks) notify([], {} as ResizeObserver);
+        await rendered();
+      },
+    };
   }
 
   it('makes the action buttons full width below 480 pixels and lets go again when the page is wide, but keeps a width the author gave', async () => {
@@ -38,9 +60,16 @@ describe('form page behavior', () => {
   });
 
   it('moves the focus to the heading with focusHeading, and draws the aside only when it has content', async () => {
-    const host = await mountElement<HTMLElement & { focusHeading: () => Promise<void> }>('cf-form-page', { heading: 'Form', asideHeading: '' }, '<p slot="aside">Help</p>');
+    const host = await mountElement<HTMLElement & { focusHeading: () => Promise<void> }>(
+      'cf-form-page',
+      { heading: 'Form', asideHeading: '' },
+      '<p slot="aside">Help</p>',
+    );
     await host.focusHeading();
-    expect([host.shadowRoot?.activeElement === inside(host, '[part="title"]'), inside(host, '[part="aside"]').getAttribute('aria-label')]).toEqual([true, 'Help']);
+    expect([host.shadowRoot?.activeElement === inside(host, '[part="title"]'), inside(host, '[part="aside"]').getAttribute('aria-label')]).toEqual([
+      true,
+      'Help',
+    ]);
     const bare = await mountElement('cf-form-page', { heading: 'Form' });
     expect(bare.shadowRoot?.querySelector('[part="aside"]')).toBeNull();
   });

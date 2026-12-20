@@ -20,7 +20,10 @@ const filesUnder = (folder: string): string[] =>
 // The file that an import names, with the ending it leaves out.
 const fileOf = (from: string, named: string): string => {
   const stated = path.join(path.dirname(from), named);
-  return [stated, `${stated}.ts`, `${stated}.tsx`].find((file) => fs.existsSync(path.join(ROOT, file)) && fs.statSync(path.join(ROOT, file)).isFile()) ?? stated;
+  return (
+    [stated, `${stated}.ts`, `${stated}.tsx`].find((file) => fs.existsSync(path.join(ROOT, file)) && fs.statSync(path.join(ROOT, file)).isFile()) ??
+    stated
+  );
 };
 
 const elementFolderOf = (file: string): string => file.split(path.sep).slice(0, 4).join(path.sep);
@@ -43,12 +46,16 @@ describe('the elements of the library', () => {
   });
 
   it('each have one spec file, and there is no other spec file', () => {
-    const found = SEARCHED.flatMap(filesUnder).filter((file) => file.endsWith(SPEC_END)).sort();
+    const found = SEARCHED.flatMap(filesUnder)
+      .filter((file) => file.endsWith(SPEC_END))
+      .sort();
     expect(found).toEqual(elements.map((element) => element.spec).sort());
   });
 
   it('each have one file of samples when they are a component, and there is no other file of samples', () => {
-    const found = SEARCHED.flatMap(filesUnder).filter((file) => file.endsWith(SAMPLES_END)).sort();
+    const found = SEARCHED.flatMap(filesUnder)
+      .filter((file) => file.endsWith(SAMPLES_END))
+      .sort();
     const components = elements.filter((element) => element.kind === 'component');
     expect(found).toEqual(components.map((element) => path.join(element.at, `${element.name}${SAMPLES_END}`)).sort());
   });
@@ -72,14 +79,23 @@ describe('the elements of the library', () => {
 
   // Chromium takes the role of paragraph away from a `p` that is a flex box in a shadow root, and a screen reader then leaves the message out.
   it('give each message of a wrong field the role of a paragraph', () => {
-    const messages = filesUnder('src').filter((file) => file.endsWith('.tsx')).flatMap((file) => fs.readFileSync(path.join(ROOT, file), 'utf8').match(/<p\b[^>]*cf-inline-validation-message[ "'][^>]*>/g) ?? []);
+    const messages = filesUnder('src')
+      .filter((file) => file.endsWith('.tsx'))
+      .flatMap((file) => fs.readFileSync(path.join(ROOT, file), 'utf8').match(/<p\b[^>]*cf-inline-validation-message[ "'][^>]*>/g) ?? []);
     expect(messages).not.toEqual([]);
     expect(messages.filter((tag) => !tag.includes(' role="paragraph"'))).toEqual([]);
   });
 
   it('have nothing loose beside their folders', () => {
     const groups = fs.readdirSync(path.join(ROOT, COMPONENTS), { withFileTypes: true }).filter((group) => path.join(COMPONENTS, group.name) !== BASE);
-    const inGroups = groups.filter((group) => group.isDirectory()).flatMap((group) => fs.readdirSync(path.join(ROOT, COMPONENTS, group.name), { withFileTypes: true }).filter((entry) => !entry.isDirectory()).map((entry) => path.join(group.name, entry.name)));
+    const inGroups = groups
+      .filter((group) => group.isDirectory())
+      .flatMap((group) =>
+        fs
+          .readdirSync(path.join(ROOT, COMPONENTS, group.name), { withFileTypes: true })
+          .filter((entry) => !entry.isDirectory())
+          .map((entry) => path.join(group.name, entry.name)),
+      );
     expect([...groups.filter((group) => !group.isDirectory()).map((group) => group.name), ...inGroups]).toEqual([]);
   });
 });

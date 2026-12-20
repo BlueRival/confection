@@ -9,7 +9,15 @@ const laidOut = (html: string): string => printMarkup(readMarkup(html), AS_IT_IS
 describe('reading HTML', () => {
   it('reads tags with their attributes, and texts as they are written', () => {
     expect(readMarkup('<input checked type="text">A &uarr; b<path d="M0 0"/></p>')).toEqual([
-      { kind: 'open', tag: 'input', attributes: [{ name: 'checked', value: null }, { name: 'type', value: 'text' }], alone: true },
+      {
+        kind: 'open',
+        tag: 'input',
+        attributes: [
+          { name: 'checked', value: null },
+          { name: 'type', value: 'text' },
+        ],
+        alone: true,
+      },
       { kind: 'text', text: 'A &uarr; b' },
       { kind: 'open', tag: 'path', attributes: [{ name: 'd', value: 'M0 0' }], alone: true },
       { kind: 'close', tag: 'p' },
@@ -48,7 +56,12 @@ describe('laying HTML out', () => {
   });
 
   it('asks the kind of code how to write each thing', () => {
-    const loud: Dialect = { tag: (name) => name.toUpperCase(), attributes: (tag) => tag.attributes.map(({ name }) => `[${name}]`), text: (text) => `(${text})`, voidEnd: ' />' };
+    const loud: Dialect = {
+      tag: (name) => name.toUpperCase(),
+      attributes: (tag) => tag.attributes.map(({ name }) => `[${name}]`),
+      text: (text) => `(${text})`,
+      voidEnd: ' />',
+    };
     expect(printMarkup(readMarkup('<p id="a">x<br></p>'), loud, 1)).toBe('  <P [id]>(x)<BR /></P>');
   });
 });

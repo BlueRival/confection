@@ -13,6 +13,8 @@ export const tokenPx = (element: Element, name: string): number => {
 
 // The control that gets focus back when the panel closes: the nearest button, link, or focusable element of the event path.
 export const openerOf = (event: Event): HTMLElement | SVGElement | null => {
-  const found = event.composedPath().find((node) => (node instanceof HTMLElement || node instanceof SVGElement) && node.matches('button, a[href], [tabindex]'));
+  const found = event
+    .composedPath()
+    .find((node) => (node instanceof HTMLElement || node instanceof SVGElement) && node.matches('button, a[href], [tabindex]'));
   return found instanceof HTMLElement || found instanceof SVGElement ? found : null;
 };

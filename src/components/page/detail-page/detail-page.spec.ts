@@ -22,7 +22,11 @@ describe('detail page behavior', () => {
   };
 
   it('takes the selected tab from its own tabs, ignores tabs inside a panel, and passes its tab to the tabs', async () => {
-    const host = await mountElement<HTMLElement & { tab: number }>('cf-detail-page', { heading: 'Detail' }, '<cf-tabs></cf-tabs><div><cf-tabs id="inner"></cf-tabs></div>');
+    const host = await mountElement<HTMLElement & { tab: number }>(
+      'cf-detail-page',
+      { heading: 'Detail' },
+      '<cf-tabs></cf-tabs><div><cf-tabs id="inner"></cf-tabs></div>',
+    );
     const tabs = host.querySelector('cf-tabs') as HTMLElement;
     await changeTab(host, tabs, 2);
     expect(host.tab).toBe(2);
@@ -36,8 +40,16 @@ describe('detail page behavior', () => {
   it('shows the status with its tone only when there is one, and the actions only when there are some', async () => {
     const bare = await mountElement('cf-detail-page', { heading: 'Detail' });
     expect([bare.shadowRoot?.querySelector('[part="status"]'), bare.shadowRoot?.querySelector('[part="actions"]')]).toEqual([null, null]);
-    const full = await mountElement('cf-detail-page', { heading: 'Detail', status: 'Active', statusVariant: 'success' }, '<button slot="actions">Edit</button>');
-    expect([inside(full, '[part="status"]').className, textsOf(full, '[part="status"]'), full.shadowRoot?.querySelector('[part="actions"]') !== null]).toEqual(['cf-status-pill cf-status-pill--success', ['Active'], true]);
+    const full = await mountElement(
+      'cf-detail-page',
+      { heading: 'Detail', status: 'Active', statusVariant: 'success' },
+      '<button slot="actions">Edit</button>',
+    );
+    expect([
+      inside(full, '[part="status"]').className,
+      textsOf(full, '[part="status"]'),
+      full.shadowRoot?.querySelector('[part="actions"]') !== null,
+    ]).toEqual(['cf-status-pill cf-status-pill--success', ['Active'], true]);
     const odd = await mountElement('cf-detail-page', { heading: 'Detail', status: 'Active', statusVariant: 'purple' });
     expect(inside(odd, '[part="status"]').className).toBe('cf-status-pill');
   });
@@ -53,7 +65,12 @@ describe('detail page behavior', () => {
 checkContract(import.meta.dirname, samples, {
   settings: ['tab'],
   classes: [
-    'cf-detail-page__activity', 'cf-detail-page__activity-item', 'cf-detail-page__activity-text', 'cf-detail-page__activity-time',
-    'cf-detail-page__columns', 'cf-detail-page__panel', 'cf-detail-page__panel-header',
+    'cf-detail-page__activity',
+    'cf-detail-page__activity-item',
+    'cf-detail-page__activity-text',
+    'cf-detail-page__activity-time',
+    'cf-detail-page__columns',
+    'cf-detail-page__panel',
+    'cf-detail-page__panel-header',
   ],
 });

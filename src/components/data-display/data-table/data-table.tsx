@@ -39,9 +39,18 @@ import { CfDataTableBase } from '../../../shared/data-table/data-table-base';
 @Component({
   tag: 'cf-data-table',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../table/table.css', '../numeric-cell/numeric-cell.css', '../../status/status-pill/status-pill.css',
-    '../../status/badge/badge.css', '../../actions/button/button.css', '../../inputs/checkbox/checkbox.css', 'data-table.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'data-table.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../table/table.css',
+    '../numeric-cell/numeric-cell.css',
+    '../../status/status-pill/status-pill.css',
+    '../../status/badge/badge.css',
+    '../../actions/button/button.css',
+    '../../inputs/checkbox/checkbox.css',
+    'data-table.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'data-table.host.css',
   ],
   shadow: true,
 })

@@ -7,7 +7,12 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { allInside, click, enter, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './date-picker.samples.ts';
 
-interface PickerHost extends HTMLElement { value: string; open: boolean; show(): Promise<void>; close(options?: { restoreFocus?: boolean }): Promise<void> }
+interface PickerHost extends HTMLElement {
+  value: string;
+  open: boolean;
+  show(): Promise<void>;
+  close(options?: { restoreFocus?: boolean }): Promise<void>;
+}
 
 // A date picker with a fixed today, and the parts of it that a person uses.
 async function picker(settings: Record<string, unknown> = {}): Promise<{ host: PickerHost; field: HTMLInputElement; button: HTMLElement }> {
@@ -94,7 +99,11 @@ describe('date-picker', () => {
 
   it('opens with Alt+Arrow Down but not with Arrow Down, moves the focus into the calendar, and closes with Escape and focus back on the button', async () => {
     const { host, field, button } = await picker({ value: '2026-10-20' });
-    expect([host.open, button.getAttribute('aria-expanded'), button.getAttribute('aria-label')]).toEqual([false, 'false', 'Change date, October 20, 2026']);
+    expect([host.open, button.getAttribute('aria-expanded'), button.getAttribute('aria-label')]).toEqual([
+      false,
+      'false',
+      'Change date, October 20, 2026',
+    ]);
     await press(field, 'ArrowDown');
     expect(host.open).toBe(false);
     await press(field, 'ArrowDown', { altKey: true });

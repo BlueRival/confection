@@ -83,11 +83,18 @@ function valueDigits(value: number, format: NumberFormat): number {
 }
 
 // The style of each format. A percent is written the way the language writes one: 87% in English, 87 % in French.
-const STYLE: Readonly<Record<NumberFormat, Intl.NumberFormatOptions>> = { number: {}, currency: { style: 'currency', currency: 'USD' }, percent: { style: 'percent' } };
+const STYLE: Readonly<Record<NumberFormat, Intl.NumberFormatOptions>> = {
+  number: {},
+  currency: { style: 'currency', currency: 'USD' },
+  percent: { style: 'percent' },
+};
 
 // Formats a value for labels, tooltips, and tables. format: number, currency (US dollars), or percent (the value is
 // already in percent). compact uses 12.4K and $4.2M. unit is appended with a space.
-export function formatValue(value: number | null | undefined, { format = 'number', compact = false, unit = '', digits, language = 'en' }: FormatOptions = {}): string {
+export function formatValue(
+  value: number | null | undefined,
+  { format = 'number', compact = false, unit = '', digits, language = 'en' }: FormatOptions = {},
+): string {
   if (value === null || value === undefined || Number.isNaN(value)) return textOf(language, 'noData');
   const max = digits ?? (compact || format === 'percent' ? 1 : valueDigits(value, format));
   // The minimum fraction digits are always given. Left out, the engine takes them from the style and the notation, and engines of different
@@ -130,7 +137,10 @@ export function wrapLabel(text: unknown, chars: number, maxLines = 2): string[] 
     if (!line) lines[lines.length - 1] = w;
     else if (`${line} ${w}`.length <= chars) lines[lines.length - 1] = `${line} ${w}`;
     else if (lines.length < maxLines) lines.push(w);
-    else { lines[maxLines - 1] = `${lines[maxLines - 1]}...`; break; }
+    else {
+      lines[maxLines - 1] = `${lines[maxLines - 1]}...`;
+      break;
+    }
   }
   return lines.map((l) => (l.length > chars + 3 ? `${l.slice(0, chars - 1)}...` : l));
 }

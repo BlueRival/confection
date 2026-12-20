@@ -26,10 +26,17 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-choropleth-map',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'choropleth-map.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'choropleth-map.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'choropleth-map.host.css',
   ],
   shadow: true,
 })
@@ -40,13 +47,21 @@ export class CfChoroplethMap extends CfChart {
   @Prop() valueLabel?: string;
 
   /** When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; state: string; value: number | null | undefined }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
+    index: number;
+    state: string;
+    value: number | null | undefined;
+  }>;
 
   protected override kind: TextKey = 'tileMapStates';
 
   // Before the width is known the cell is the largest it can be, so the plot area reserves the tallest map from the first render.
-  private get cell(): number { return this.width ? Math.max(0, Math.min(MAX_CELL, Math.floor(this.width / COLS))) : MAX_CELL; }
-  override get height(): number { return this.cell * ROWS; }
+  private get cell(): number {
+    return this.width ? Math.max(0, Math.min(MAX_CELL, Math.floor(this.width / COLS))) : MAX_CELL;
+  }
+  override get height(): number {
+    return this.cell * ROWS;
+  }
 
   // Value by state name.
   private get valueByState(): Map<string, number> {
@@ -81,7 +96,9 @@ export class CfChoroplethMap extends CfChart {
     return READING.map((c) => ({ label: c.name, value: byState.get(c.name) ?? null, state: c }));
   }
 
-  protected override get tableColumns(): string[] { return [textOf(this.host, 'state'), this.valueLabel ?? textOf(this.host, 'value')]; }
+  protected override get tableColumns(): string[] {
+    return [textOf(this.host, 'state'), this.valueLabel ?? textOf(this.host, 'value')];
+  }
   protected override get tableRows(): string[][] {
     const byState = this.valueByState;
     return BY_NAME.map((c) => [c.name, formatValue(byState.get(c.name) ?? null, this.fmt)]);
@@ -100,7 +117,10 @@ export class CfChoroplethMap extends CfChart {
 
   private moveVertically(dir: number): void {
     const at = READING[this.active];
-    if (!at) { this.active = 0; return; }
+    if (!at) {
+      this.active = 0;
+      return;
+    }
     for (let row = at.row + dir; row >= 0 && row < ROWS; row += dir) {
       const options = READING.filter((c) => c.row === row);
       const [first] = options;
@@ -132,14 +152,22 @@ export class CfChoroplethMap extends CfChart {
     if (!edges.length) return null;
     const missing = this.points.some((p) => p.value === null);
     const edgeText = tickFormat(edges, this.fmt);
-    const range = (k: number): string => textOf(this.host, 'fromTo', { from: edgeText(edges[k] ?? Number.NaN), to: edgeText(edges[k + 1] ?? Number.NaN) });
+    const range = (k: number): string =>
+      textOf(this.host, 'fromTo', { from: edgeText(edges[k] ?? Number.NaN), to: edgeText(edges[k + 1] ?? Number.NaN) });
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'valueClasses')}>
-        {steps.map((step, k) => <li class="cf-legend__item">
-          <span class={`cf-legend__swatch cf-choropleth-map__key--b${step}`} aria-hidden="true"></span>
-          <span class="cf-legend__label">{range(k)}</span>
-        </li>)}
-        {missing ? <li class="cf-legend__item"><span class="cf-legend__swatch cf-choropleth-map__key--empty" aria-hidden="true"></span><span class="cf-legend__label">{textOf(this.host, 'noData')}</span></li> : null}
+        {steps.map((step, k) => (
+          <li class="cf-legend__item">
+            <span class={`cf-legend__swatch cf-choropleth-map__key--b${step}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{range(k)}</span>
+          </li>
+        ))}
+        {missing ? (
+          <li class="cf-legend__item">
+            <span class="cf-legend__swatch cf-choropleth-map__key--empty" aria-hidden="true"></span>
+            <span class="cf-legend__label">{textOf(this.host, 'noData')}</span>
+          </li>
+        ) : null}
       </ul>
     );
   }
@@ -168,10 +196,31 @@ export class CfChoroplethMap extends CfChart {
     const amountText = (v: number): string => formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
     return (
       <Fragment>
-        <rect class={`cf-choropleth-map__tile ${step ? `cf-choropleth-map__tile--b${step}` : 'cf-choropleth-map__tile--empty'}`} x={x} y={y} width={s} height={s} rx="2"
-          onPointerEnter={() => { this.active = i; }}></rect>
-        <text class={`cf-choropleth-map__abbr ${label}`} x={x + s / 2} y={y + s / 2 + (roomForValue && p.value !== null ? -2 : 4)} text-anchor="middle" pointer-events="none">{p.state.abbr}</text>
-        {roomForValue && p.value !== null ? <text class={`cf-choropleth-map__amount ${label}`} x={x + s / 2} y={y + s / 2 + 12} text-anchor="middle" pointer-events="none">{amountText(p.value)}</text> : null}
+        <rect
+          class={`cf-choropleth-map__tile ${step ? `cf-choropleth-map__tile--b${step}` : 'cf-choropleth-map__tile--empty'}`}
+          x={x}
+          y={y}
+          width={s}
+          height={s}
+          rx="2"
+          onPointerEnter={() => {
+            this.active = i;
+          }}
+        ></rect>
+        <text
+          class={`cf-choropleth-map__abbr ${label}`}
+          x={x + s / 2}
+          y={y + s / 2 + (roomForValue && p.value !== null ? -2 : 4)}
+          text-anchor="middle"
+          pointer-events="none"
+        >
+          {p.state.abbr}
+        </text>
+        {roomForValue && p.value !== null ? (
+          <text class={`cf-choropleth-map__amount ${label}`} x={x + s / 2} y={y + s / 2 + 12} text-anchor="middle" pointer-events="none">
+            {amountText(p.value)}
+          </text>
+        ) : null}
       </Fragment>
     );
   }

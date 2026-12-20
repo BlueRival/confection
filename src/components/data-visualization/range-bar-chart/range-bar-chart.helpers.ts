@@ -17,7 +17,8 @@ export const SMALLEST_BAR = 4;
 const isEnd = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
 
 /** The rows of the chart from its data. The lower value is always the low end, whichever field holds it. */
-export const rangeRows = (data: readonly ChartRow[] | null | undefined): RangeRow[] => (data ?? []).map((row) => {
-  const { label = '', from, to } = row;
-  return { label, range: isEnd(from) && isEnd(to) ? [Math.min(from, to), Math.max(from, to)] : null };
-});
+export const rangeRows = (data: readonly ChartRow[] | null | undefined): RangeRow[] =>
+  (data ?? []).map((row) => {
+    const { label = '', from, to } = row;
+    return { label, range: isEnd(from) && isEnd(to) ? [Math.min(from, to), Math.max(from, to)] : null };
+  });

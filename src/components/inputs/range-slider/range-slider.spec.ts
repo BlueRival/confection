@@ -9,13 +9,24 @@ import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { enter, heard, inside, point, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './range-slider.samples.ts';
 
-interface RangeHost extends HTMLElement { start: string; end: string }
+interface RangeHost extends HTMLElement {
+  start: string;
+  end: string;
+}
 
 async function range(settings: Record<string, unknown> = {}) {
   const host = await mountElement<RangeHost>('cf-range-slider', { label: 'Price', name: 'price', ...settings });
   const [low, high] = [inside<HTMLInputElement>(host, '[part="start"]'), inside<HTMLInputElement>(host, '[part="end"]')];
   const sent = (): unknown[] => [...(internalsOf(host).value as FormData).entries()];
-  return { host, low, high, sent, at: () => [low.value, high.value], track: inside(host, '[part="track"]'), shown: () => textsOf(host, '[part="value"]')[0] };
+  return {
+    host,
+    low,
+    high,
+    sent,
+    at: () => [low.value, high.value],
+    track: inside(host, '[part="track"]'),
+    shown: () => textsOf(host, '[part="value"]')[0],
+  };
 }
 
 describe('range slider', () => {
@@ -28,18 +39,30 @@ describe('range slider', () => {
   it('keeps both numbers on the track and on a step, and the highest never under the lowest', async () => {
     const { host, at } = await range({ min: 10, max: 50, step: 10 });
     const seen: string[][] = [];
-    for (const [start, end] of [['24', '36'], ['0', '999'], ['40', '20'], ['abc', '']] as const) {
+    for (const [start, end] of [
+      ['24', '36'],
+      ['0', '999'],
+      ['40', '20'],
+      ['abc', ''],
+    ] as const) {
       Object.assign(host, { start, end });
       await send(host, new Event('x'));
       seen.push(at());
     }
-    expect(seen).toEqual([['20', '40'], ['10', '50'], ['40', '40'], ['10', '50']]);
+    expect(seen).toEqual([
+      ['20', '40'],
+      ['10', '50'],
+      ['40', '40'],
+      ['10', '50'],
+    ]);
   });
 
   it('names each thumb, and shows both numbers with the unit once', async () => {
     const { low, high, shown, host } = await range({ start: '3', end: '1400', max: 2000, unit: 'days', endLabel: 'longest' });
-    expect([low, high].map((one) => [one.getAttribute('aria-label'), one.getAttribute('aria-valuetext')]))
-      .toEqual([['Price, lowest', '3 days'], ['Price, longest', '1,400 days']]);
+    expect([low, high].map((one) => [one.getAttribute('aria-label'), one.getAttribute('aria-valuetext')])).toEqual([
+      ['Price, lowest', '3 days'],
+      ['Price, longest', '1,400 days'],
+    ]);
     expect([shown(), textsOf(host, '[part="scale"] span')]).toEqual(['3 to 1,400 days', ['0 days', '2,000 days']]);
   });
 
@@ -52,13 +75,21 @@ describe('range slider', () => {
     await enter(low, '90');
     expect([host.start, at()]).toEqual(['60', ['60', '60']]);
     await enter(high, '10');
-    expect([host.end, at(), sent()]).toEqual(['60', ['60', '60'], [['price-start', '60'], ['price-end', '60']]]);
+    expect([host.end, at(), sent()]).toEqual([
+      '60',
+      ['60', '60'],
+      [
+        ['price-start', '60'],
+        ['price-end', '60'],
+      ],
+    ]);
     await send(high, new Event('change', { bubbles: true }));
     expect([inputs.length, changes.length]).toEqual([4, 1]);
   });
 
   it('puts the first thumb on top past the middle, where it is the one that can still move', async () => {
-    const front = async (start: string): Promise<boolean> => (await range({ start, end: '100' })).low.classList.contains('cf-range-slider__input--front');
+    const front = async (start: string): Promise<boolean> =>
+      (await range({ start, end: '100' })).low.classList.contains('cf-range-slider__input--front');
     expect([await front('40'), await front('100')]).toEqual([false, true]);
   });
 
@@ -68,12 +99,28 @@ describe('range slider', () => {
     const { restore } = placeBoxes({ '.cf-range-slider__way': [0, 0, 100, 8] });
     track.setPointerCapture = () => undefined;
     const seen: string[][] = [];
-    for (const [name, clientX] of [['pointerdown', 30], ['pointermove', 35], ['pointerup', 35], ['pointermove', 5], ['pointerdown', 90], ['pointerup', 90], ['pointerdown', 10]] as const) {
+    for (const [name, clientX] of [
+      ['pointerdown', 30],
+      ['pointermove', 35],
+      ['pointerup', 35],
+      ['pointermove', 5],
+      ['pointerdown', 90],
+      ['pointerup', 90],
+      ['pointerdown', 10],
+    ] as const) {
       await point(track, name, { clientX, button: 0 });
       seen.push(at());
     }
     restore();
-    expect(seen).toEqual([['30', '60'], ['35', '60'], ['35', '60'], ['35', '60'], ['35', '90'], ['35', '90'], ['10', '90']]);
+    expect(seen).toEqual([
+      ['30', '60'],
+      ['35', '60'],
+      ['35', '60'],
+      ['35', '60'],
+      ['35', '90'],
+      ['35', '90'],
+      ['10', '90'],
+    ]);
     expect([inputs.length, changes.length]).toEqual([4, 2]);
   });
 
@@ -97,7 +144,13 @@ describe('range slider', () => {
     const saved = await range({ start: '20', end: '70' });
     const { host, at, sent } = await range();
     await restoreForm(host, saved.host);
-    expect([at(), sent()]).toEqual([['20', '70'], [['price-start', '20'], ['price-end', '70']]]);
+    expect([at(), sent()]).toEqual([
+      ['20', '70'],
+      [
+        ['price-start', '20'],
+        ['price-end', '70'],
+      ],
+    ]);
     await restoreForm(host, '40');
     expect(at()).toEqual(['20', '70']);
   });

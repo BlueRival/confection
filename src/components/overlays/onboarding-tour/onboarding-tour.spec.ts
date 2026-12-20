@@ -8,9 +8,16 @@ import { allInside, click, heard, inside, press, send, textsOf } from '../../../
 import { samples } from './onboarding-tour.samples.ts';
 
 interface TourHost extends HTMLElement {
-  open: boolean; index: number; steps: object[];
-  start: (index?: number) => Promise<void>; next: () => Promise<void>; back: () => Promise<void>; goTo: (index: number) => Promise<void>;
-  finish: () => Promise<void>; skip: (reason?: string) => Promise<void>; end: () => Promise<void>;
+  open: boolean;
+  index: number;
+  steps: object[];
+  start: (index?: number) => Promise<void>;
+  next: () => Promise<void>;
+  back: () => Promise<void>;
+  goTo: (index: number) => Promise<void>;
+  finish: () => Promise<void>;
+  skip: (reason?: string) => Promise<void>;
+  end: () => Promise<void>;
 }
 
 const STEPS = [
@@ -20,10 +27,18 @@ const STEPS = [
 ];
 
 // A tour of three steps beside the button that its first step points at, and what it tells the page.
-async function tour(settings: Record<string, unknown> = {}): Promise<{ host: TourHost; steps: unknown[]; completes: unknown[]; skips: unknown[]; button: (part: string) => HTMLElement }> {
+async function tour(
+  settings: Record<string, unknown> = {},
+): Promise<{ host: TourHost; steps: unknown[]; completes: unknown[]; skips: unknown[]; button: (part: string) => HTMLElement }> {
   const host = await mountElement<TourHost>('cf-onboarding-tour', { steps: STEPS, ...settings });
   document.body.insertAdjacentHTML('beforeend', '<button id="find">Find</button>');
-  return { host, steps: heard(host, 'cf-step-change'), completes: heard(host, 'cf-complete'), skips: heard(host, 'cf-skip'), button: (part) => inside(host, `[part="${part}"]`) };
+  return {
+    host,
+    steps: heard(host, 'cf-step-change'),
+    completes: heard(host, 'cf-complete'),
+    skips: heard(host, 'cf-skip'),
+    button: (part) => inside(host, `[part="${part}"]`),
+  };
 }
 
 afterEach(() => document.querySelector('#find')?.remove());
@@ -145,7 +160,9 @@ describe('onboarding-tour', () => {
       if (this.classList.contains('cf-onboarding-tour')) return box(500, 40, 800, 600);
       return this.id === 'target' ? box(620, 140, 100, 40) : box(0, 0, 0, 0);
     });
-    const host = await mount<HTMLElement & { steps: object[]; open: boolean }>('<cf-onboarding-tour></cf-onboarding-tour><button id="target">Export</button>');
+    const host = await mount<HTMLElement & { steps: object[]; open: boolean }>(
+      '<cf-onboarding-tour></cf-onboarding-tour><button id="target">Export</button>',
+    );
     Object.assign(host, { steps: [{ target: '#target', heading: 'Export', body: 'Download the report.' }], open: true });
     await rendered();
     await rendered();
@@ -160,15 +177,55 @@ describe('onboarding-tour', () => {
     { where: 'above its target', placement: 'top', left: 500, top: 300, direction: 'ltr', at: ['400px', '92px'] },
     { where: 'beside its target, at the end', placement: 'end', left: 500, top: 300, direction: 'ltr', at: ['608px', '220px'] },
     { where: 'beside its target, at the start', placement: 'start', left: 500, top: 300, direction: 'ltr', at: ['192px', '220px'] },
-    { where: 'at the end, which is the left side of a page that reads from the right', placement: 'end', left: 500, top: 300, direction: 'rtl', at: ['192px', '220px'] },
-    { where: 'at the opposite side when the side asked for has no room', placement: 'end', left: 1100, top: 300, direction: 'ltr', at: ['792px', '220px'] },
+    {
+      where: 'at the end, which is the left side of a page that reads from the right',
+      placement: 'end',
+      left: 500,
+      top: 300,
+      direction: 'rtl',
+      at: ['192px', '220px'],
+    },
+    {
+      where: 'at the opposite side when the side asked for has no room',
+      placement: 'end',
+      left: 1100,
+      top: 300,
+      direction: 'ltr',
+      at: ['792px', '220px'],
+    },
     { where: 'above a target at the bottom of the window', placement: 'bottom', left: 500, top: 700, direction: 'ltr', at: ['400px', '492px'] },
     { where: 'inside the window when its target is at the edge', placement: 'bottom', left: 0, top: 300, direction: 'ltr', at: ['8px', '348px'] },
-    { where: 'above a target that leaves no side enough room, when that is the larger part', placement: 'bottom', left: 0, top: 150, width: 1280, height: 600, direction: 'ltr', at: ['490px', '8px'] },
-    { where: 'below such a target when that is the larger part', placement: 'top', left: 0, top: 50, width: 1280, height: 600, direction: 'ltr', at: ['490px', '592px'] },
+    {
+      where: 'above a target that leaves no side enough room, when that is the larger part',
+      placement: 'bottom',
+      left: 0,
+      top: 150,
+      width: 1280,
+      height: 600,
+      direction: 'ltr',
+      at: ['490px', '8px'],
+    },
+    {
+      where: 'below such a target when that is the larger part',
+      placement: 'top',
+      left: 0,
+      top: 50,
+      width: 1280,
+      height: 600,
+      direction: 'ltr',
+      at: ['490px', '592px'],
+    },
   ])('puts the panel $where', async ({ placement, left, top, width = 100, height = 40, direction, at }) => {
-    const layout = placeBoxes({ '.cf-onboarding-tour': [0, 0, 1280, 800], '.cf-onboarding-tour__panel': [0, 0, 300, 200], '#find': [left, top, width, height] });
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, fontSize: '16px', getPropertyValue: () => '8px' } as unknown as CSSStyleDeclaration);
+    const layout = placeBoxes({
+      '.cf-onboarding-tour': [0, 0, 1280, 800],
+      '.cf-onboarding-tour__panel': [0, 0, 300, 200],
+      '#find': [left, top, width, height],
+    });
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue({
+      direction,
+      fontSize: '16px',
+      getPropertyValue: () => '8px',
+    } as unknown as CSSStyleDeclaration);
     try {
       const { host } = await tour();
       host.steps = [{ target: document.querySelector('#find'), heading: 'Find', body: 'Search the projects.', placement }];
@@ -190,7 +247,14 @@ describe('onboarding-tour', () => {
 
 checkContract(import.meta.dirname, samples, {
   classes: [
-    'cf-onboarding-tour', 'cf-onboarding-tour__actions', 'cf-onboarding-tour__body', 'cf-onboarding-tour__count', 'cf-onboarding-tour__heading',
-    'cf-onboarding-tour__panel', 'cf-onboarding-tour__panel--centered', 'cf-onboarding-tour__ring', 'cf-onboarding-tour__skip',
+    'cf-onboarding-tour',
+    'cf-onboarding-tour__actions',
+    'cf-onboarding-tour__body',
+    'cf-onboarding-tour__count',
+    'cf-onboarding-tour__heading',
+    'cf-onboarding-tour__panel',
+    'cf-onboarding-tour__panel--centered',
+    'cf-onboarding-tour__ring',
+    'cf-onboarding-tour__skip',
   ],
 });

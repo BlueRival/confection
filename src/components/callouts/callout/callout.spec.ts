@@ -20,5 +20,4 @@ describe('callout', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-});
+checkContract(import.meta.dirname, samples, {});

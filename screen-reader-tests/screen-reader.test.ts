@@ -39,10 +39,16 @@ beforeAll(async () => {
   samples = await readSamples(source);
   const sheet = readSheet(DIST, samples);
   const write = (name: string, some: readonly SheetSample[]): Promise<void> =>
-    writePage('plain', { ...sheet, samples: some, tokens: [], components: [], classes: [] }, path.join(PAGES, name), { root: ROOT, angularPackages: '' });
+    writePage('plain', { ...sheet, samples: some, tokens: [], components: [], classes: [] }, path.join(PAGES, name), {
+      root: ROOT,
+      angularPackages: '',
+    });
   // The samples are dealt out one by one, so the slow ones of one component come to different pages.
   const count = Math.ceil(samples.length / SAMPLES_ON_A_PAGE);
-  const parts = Array.from({ length: count }, (_, page) => ({ name: `sheet-${page}`, some: samples.filter((_sample, index) => index % count === page) }));
+  const parts = Array.from({ length: count }, (_, page) => ({
+    name: `sheet-${page}`,
+    some: samples.filter((_sample, index) => index % count === page),
+  }));
   // One walk on a page: a key press is heard only in the component under test.
   const walks = WALKS.map((walk, index) => ({ name: `walk-${index}`, walk }));
   try {
@@ -54,10 +60,16 @@ beforeAll(async () => {
         fs.writeFileSync(path.join(PAGES, name, 'keys.json'), JSON.stringify([{ index: 0, keys: walk.steps.map((step) => step.does) }]));
       }),
     ]);
-    await listen([...parts, ...walks].map(({ name }) => name), CONTAINERS, { pages: PAGES, dist: DIST, heard: HEARD });
+    await listen(
+      [...parts, ...walks].map(({ name }) => name),
+      CONTAINERS,
+      { pages: PAGES, dist: DIST, heard: HEARD },
+    );
     const read = parts.map(({ name, some }) => ({ some, page: readPageSchema.parse(heard(name)) }));
     readings = read.flatMap(({ some, page }) =>
-      page.samples.flatMap(({ index, speech, parts: given }) => some.slice(index, index + 1).map(({ element, name }) => ({ element, sample: name, speech, parts: given }))),
+      page.samples.flatMap(({ index, speech, parts: given }) =>
+        some.slice(index, index + 1).map(({ element, name }) => ({ element, sample: name, speech, parts: given })),
+      ),
     );
     const steps = walks.map(({ name, walk }) => ({ walk, page: walkedPageSchema.parse(heard(name)) }));
     walked = new Map(steps.map(({ walk, page }) => [walk.name, page.flatMap(({ said }) => said)]));
@@ -74,7 +86,12 @@ describe('the contact sheet read aloud', () => {
   });
 
   it('has no silent sample but the ones that have nothing to say', () => {
-    expect(readings.filter(({ speech }) => speech === '').map(keyOf).sort()).toEqual(Object.keys(SAYS_NOTHING).sort());
+    expect(
+      readings
+        .filter(({ speech }) => speech === '')
+        .map(keyOf)
+        .sort(),
+    ).toEqual(Object.keys(SAYS_NOTHING).sort());
   });
 
   it('has every name and every text said', () => {

@@ -68,13 +68,36 @@ export class CfChartPage {
     const Statement = headingTag(Math.min(6, level + 1), 2);
     return (
       <div part="base" class="cf-chart-page">
-        {this.heading ? <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={level} lead={this.lead || undefined}></cf-page-header> : null}
-        {this.slots.has('filters') ? (
-          <form part="filters" class="cf-chart-page__filters" aria-label={this.filterLabel ?? textOf(this.host, 'filters')} onSubmit={this.preventSubmit}><slot name="filters"></slot></form>
+        {this.heading ? (
+          <cf-page-header
+            part="header"
+            eyebrow={this.eyebrow || undefined}
+            heading={this.heading}
+            heading-level={level}
+            lead={this.lead || undefined}
+          ></cf-page-header>
         ) : null}
-        {this.statement ? <Statement part="statement" class="cf-chart-page__statement">{this.statement}</Statement> : null}
-        <div part="grid" class="cf-chart-page__grid"><slot></slot></div>
-        <p part="status" class="cf-visually-hidden-text" role="status">{this.announcement}</p>
+        {this.slots.has('filters') ? (
+          <form
+            part="filters"
+            class="cf-chart-page__filters"
+            aria-label={this.filterLabel ?? textOf(this.host, 'filters')}
+            onSubmit={this.preventSubmit}
+          >
+            <slot name="filters"></slot>
+          </form>
+        ) : null}
+        {this.statement ? (
+          <Statement part="statement" class="cf-chart-page__statement">
+            {this.statement}
+          </Statement>
+        ) : null}
+        <div part="grid" class="cf-chart-page__grid">
+          <slot></slot>
+        </div>
+        <p part="status" class="cf-visually-hidden-text" role="status">
+          {this.announcement}
+        </p>
       </div>
     );
   }

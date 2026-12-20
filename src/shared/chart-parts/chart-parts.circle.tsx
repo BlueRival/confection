@@ -16,8 +16,20 @@ const HOLE = 0.3;
 const LABEL_SPACE = 8;
 const TURN = 2 * Math.PI;
 
-interface CircleInput { readonly w: number; readonly h: number; readonly labels: readonly string[]; readonly values: readonly (number | null)[]; readonly fmt: FormatOptions }
-interface CircleLabel { readonly text: string; readonly x: number; readonly y: number; readonly anchor: Anchor; readonly shown: boolean }
+interface CircleInput {
+  readonly w: number;
+  readonly h: number;
+  readonly labels: readonly string[];
+  readonly values: readonly (number | null)[];
+  readonly fmt: FormatOptions;
+}
+interface CircleLabel {
+  readonly text: string;
+  readonly x: number;
+  readonly y: number;
+  readonly anchor: Anchor;
+  readonly shown: boolean;
+}
 export interface Circle {
   readonly cx: number;
   readonly cy: number;
@@ -69,12 +81,14 @@ const boxOf = ({ text, x, y, anchor }: Omit<CircleLabel, 'shown'>): Box => label
 
 // Labels that are too many are thinned evenly around the whole circle, so the steps between them are all the same.
 function thinned(labels: readonly Omit<CircleLabel, 'shown'>[]): CircleLabel[] {
-  const fits = (every: number): boolean => labels.length % every === 0 && keepClear(labels.filter((_, i) => i % every === 0).map(boxOf)).every(Boolean);
+  const fits = (every: number): boolean =>
+    labels.length % every === 0 && keepClear(labels.filter((_, i) => i % every === 0).map(boxOf)).every(Boolean);
   const every = labels.map((_, i) => i + 1).find(fits) ?? 1;
   return labels.map((label, i) => ({ ...label, shown: i % every === 0 }));
 }
 
-const labelChars = (w: number): number => Math.max(4, Math.min(LABEL_CHARS, Math.floor((w / 2 - MIN_RADIUS - LABEL_SPACE - FONT / 2) / (FONT * AXIS_GLYPH))));
+const labelChars = (w: number): number =>
+  Math.max(4, Math.min(LABEL_CHARS, Math.floor((w / 2 - MIN_RADIUS - LABEL_SPACE - FONT / 2) / (FONT * AXIS_GLYPH))));
 
 /** Measures the circle: the largest one that leaves room for the labels around it. */
 export function circleOf({ w, h: height, labels, values, fmt }: CircleInput): Circle {
@@ -92,13 +106,26 @@ export function circleOf({ w, h: height, labels, values, fmt }: CircleInput): Ci
     const [x, middle] = at(i, outer + LABEL_SPACE + FONT / 2);
     return { text, x, y: middle + FONT * 0.32, anchor: anchorOf(directionOf(i, texts.length)[0]) };
   });
-  return { cx, cy, hole: outer * HOLE, outer, ticks, labels: thinned(placed), tickText: tickFormat([...ticks], { ...fmt, unit: '' }), unit: fmt.unit ?? '', at, radius };
+  return {
+    cx,
+    cy,
+    hole: outer * HOLE,
+    outer,
+    ticks,
+    labels: thinned(placed),
+    tickText: tickFormat([...ticks], { ...fmt, unit: '' }),
+    unit: fmt.unit ?? '',
+    at,
+    radius,
+  };
 }
 
 /** The rings of the values, behind the marks. */
 export const circleRings = ({ cx, cy, ticks, radius }: Circle): VNode => (
   <Fragment>
-    {ticks.map((tick) => <circle class={`cf-chart-circle__ring ${tick === 0 ? 'cf-chart-circle__ring--zero' : ''}`} cx={cx} cy={cy} r={radius(tick)}></circle>)}
+    {ticks.map((tick) => (
+      <circle class={`cf-chart-circle__ring ${tick === 0 ? 'cf-chart-circle__ring--zero' : ''}`} cx={cx} cy={cy} r={radius(tick)}></circle>
+    ))}
   </Fragment>
 );
 
@@ -114,11 +141,31 @@ export function circleTexts({ ticks, labels, tickText, unit, at, radius }: Circl
   const [unitClear, ...clear] = keepClear([...names, corner, ...numbers].map(boxOf)).slice(names.length);
   return (
     <Fragment>
-      {unit && unitClear ? <text class="cf-chart-circle__unit" x={corner.x} y={corner.y} pointer-events="none">{unit}</text> : null}
-      {numbers.filter((_, k) => clear[k]).map(({ text, x, y, anchor }) => <text class="cf-chart-circle__number" data-under-tooltip x={x} y={y} text-anchor={anchor} pointer-events="none">{text}</text>)}
-      {labels.map(({ text, x, y, anchor, shown }, i) => (shown
-        ? <text class={`cf-chart-axis__category ${i === active ? 'cf-chart-axis__category--active' : ''}`} x={x} y={y} text-anchor={anchor} pointer-events="none">{text}</text>
-        : null))}
+      {unit && unitClear ? (
+        <text class="cf-chart-circle__unit" x={corner.x} y={corner.y} pointer-events="none">
+          {unit}
+        </text>
+      ) : null}
+      {numbers
+        .filter((_, k) => clear[k])
+        .map(({ text, x, y, anchor }) => (
+          <text class="cf-chart-circle__number" data-under-tooltip x={x} y={y} text-anchor={anchor} pointer-events="none">
+            {text}
+          </text>
+        ))}
+      {labels.map(({ text, x, y, anchor, shown }, i) =>
+        shown ? (
+          <text
+            class={`cf-chart-axis__category ${i === active ? 'cf-chart-axis__category--active' : ''}`}
+            x={x}
+            y={y}
+            text-anchor={anchor}
+            pointer-events="none"
+          >
+            {text}
+          </text>
+        ) : null,
+      )}
     </Fragment>
   );
 }

@@ -24,7 +24,8 @@ export function sector(cx: number, cy: number, inner: number, outer: number, a0:
 
 // A whole ring, for a single part: 2 full circles, filled with the even-odd rule.
 export function fullRing(cx: number, cy: number, inner: number, outer: number): string {
-  const circle = (r: number, sweep: number): string => `M${cx + r},${cy}A${r},${r} 0 1 ${sweep} ${cx - r},${cy}A${r},${r} 0 1 ${sweep} ${cx + r},${cy}Z`;
+  const circle = (r: number, sweep: number): string =>
+    `M${cx + r},${cy}A${r},${r} 0 1 ${sweep} ${cx - r},${cy}A${r},${r} 0 1 ${sweep} ${cx + r},${cy}Z`;
   return circle(outer, 1) + circle(inner, 0);
 }
 
@@ -46,10 +47,15 @@ const colorOf = (color: unknown): number | string | undefined => (typeof color =
  * A part takes the color its row names, or the slot of its position.
  */
 /** How the smallest parts fold into one: past `limit` parts, the first `keep` stay and the rest become one part named `other`. */
-export interface Fold { readonly limit: number; readonly keep: number; readonly other: string }
+export interface Fold {
+  readonly limit: number;
+  readonly keep: number;
+  readonly other: string;
+}
 
 export function partsOf(data: readonly ChartRow[], { limit, keep, other }: Fold): DonutPart[] {
-  const rows = data.map((d) => ({ label: d.label ?? '', value: Math.max(0, d.value ?? 0), color: colorOf(d.color), other: false }))
+  const rows = data
+    .map((d) => ({ label: d.label ?? '', value: Math.max(0, d.value ?? 0), color: colorOf(d.color), other: false }))
     .sort((a, b) => b.value - a.value);
   const folded = rows.length > limit;
   const kept = folded ? rows.slice(0, keep) : rows;

@@ -20,23 +20,37 @@ describe('confirmation page behavior', () => {
     const main = inside(host, 'main');
     main.scrollIntoView = vi.fn();
     const click = await send(link, new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }));
-    expect([click.defaultPrevented, host.shadowRoot?.activeElement === main, vi.mocked(main.scrollIntoView).mock.calls]).toEqual([true, true, [[{ block: 'start' }]]]);
+    expect([click.defaultPrevented, host.shadowRoot?.activeElement === main, vi.mocked(main.scrollIntoView).mock.calls]).toEqual([
+      true,
+      true,
+      [[{ block: 'start' }]],
+    ]);
   });
 
   it('draws the skip link only when there is a banner or a header', async () => {
     const plain = await mountElement('cf-confirmation-page', { heading: 'Done' });
     const banner = await mountElement('cf-confirmation-page', { heading: 'Done' }, '<p slot="banner">Notice</p>');
-    expect([plain.shadowRoot?.querySelector('[part="skip-link"]'), banner.shadowRoot?.querySelector('[part="skip-link"]') !== null]).toEqual([null, true]);
+    expect([plain.shadowRoot?.querySelector('[part="skip-link"]'), banner.shadowRoot?.querySelector('[part="skip-link"]') !== null]).toEqual([
+      null,
+      true,
+    ]);
   });
 
   it('draws each part only when the page gives what is in it, with the next steps one heading level below the title', async () => {
-    const partsOf = (host: HTMLElement): string[] => ['header', 'reference', 'receipt', 'next', 'links', 'footer'].filter((part) => allInside(host, `[part="${part}"]`).length > 0);
+    const partsOf = (host: HTMLElement): string[] =>
+      ['header', 'reference', 'receipt', 'next', 'links', 'footer'].filter((part) => allInside(host, `[part="${part}"]`).length > 0);
     expect(partsOf(await mountElement('cf-confirmation-page', { heading: 'Done' }))).toEqual([]);
-    const full = await mountElement('cf-confirmation-page', { heading: 'Done', headingLevel: 2, reference: 'A-1', email: 'sam@example.com', links: [{ label: 'Home', href: '/' }] },
-      '<p slot="header">Header</p><p>We call you.</p><p slot="footer">Footer</p>');
+    const full = await mountElement(
+      'cf-confirmation-page',
+      { heading: 'Done', headingLevel: 2, reference: 'A-1', email: 'sam@example.com', links: [{ label: 'Home', href: '/' }] },
+      '<p slot="header">Header</p><p>We call you.</p><p slot="footer">Footer</p>',
+    );
     expect(partsOf(full)).toEqual(['header', 'reference', 'receipt', 'next', 'links', 'footer']);
-    expect([textsOf(full, '[part="reference"]'), textsOf(full, '[part="receipt"]'), textsOf(full, 'h3')])
-      .toEqual([['Request A-1'], ['We sent a confirmation to sam@example.com.'], ['What happens next']]);
+    expect([textsOf(full, '[part="reference"]'), textsOf(full, '[part="receipt"]'), textsOf(full, 'h3')]).toEqual([
+      ['Request A-1'],
+      ['We sent a confirmation to sam@example.com.'],
+      ['What happens next'],
+    ]);
     expect(textsOf(full, '[part="link"]')).toEqual(['Home']);
   });
 });

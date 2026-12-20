@@ -16,7 +16,9 @@ const MATCH_FONT = 'framework-tests/match-font.test.ts';
 export default defineConfig({
   test: {
     projects: [
-      ...ENGINE_NAMES.map((engine) => ({ test: { name: engine, include: ['framework-tests/**/*.test.ts'], exclude: [MATCH_FONT], hookTimeout, provide: { engine } } })),
+      ...ENGINE_NAMES.map((engine) => ({
+        test: { name: engine, include: ['framework-tests/**/*.test.ts'], exclude: [MATCH_FONT], hookTimeout, provide: { engine } },
+      })),
       { test: { name: 'match-font', include: [MATCH_FONT], hookTimeout: pageTimeout, testTimeout: pageTimeout } },
     ],
   },

@@ -50,9 +50,24 @@ export class CfAvatar {
   }
 
   private renderContent() {
-    if (this.showsPhoto()) return <img part="image" class="cf-avatar__image" src={this.src} alt="" onError={() => { this.failed = true; }} />;
+    if (this.showsPhoto())
+      return (
+        <img
+          part="image"
+          class="cf-avatar__image"
+          src={this.src}
+          alt=""
+          onError={() => {
+            this.failed = true;
+          }}
+        />
+      );
     if (this.neutral) return <Icon name="person" class="cf-avatar__icon" />;
-    return <span part="initials" class="cf-avatar__initials">{initialsOf(this.name)}</span>;
+    return (
+      <span part="initials" class="cf-avatar__initials">
+        {initialsOf(this.name)}
+      </span>
+    );
   }
 
   render() {
@@ -60,8 +75,14 @@ export class CfAvatar {
     const quiet = this.neutral || this.showsPhoto();
     const classes = { 'cf-avatar': true, [`cf-avatar--${this.size}`]: this.size === 'sm' || this.size === 'lg', 'cf-avatar--neutral': quiet };
     return (
-      <span part="base" class={classes} data-color={this.color && !quiet ? this.color : undefined}
-        role={named ? 'img' : undefined} aria-label={named ? this.name : undefined} aria-hidden={named ? undefined : 'true'}>
+      <span
+        part="base"
+        class={classes}
+        data-color={this.color && !quiet ? this.color : undefined}
+        role={named ? 'img' : undefined}
+        aria-label={named ? this.name : undefined}
+        aria-hidden={named ? undefined : 'true'}
+      >
         {this.renderContent()}
       </span>
     );

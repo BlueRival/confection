@@ -49,8 +49,16 @@ export interface CheckboxSettings {
 export function dataTableCheckbox({ label, checked, indeterminate = false, disabled = false, onChange }: CheckboxSettings): VNode {
   return (
     <span class="cf-checkbox cf-data-table__checkbox">
-      <input type="checkbox" class="cf-checkbox__input" part="checkbox" aria-label={label}
-        checked={checked} indeterminate={indeterminate} disabled={disabled} onChange={onChange} />
+      <input
+        type="checkbox"
+        class="cf-checkbox__input"
+        part="checkbox"
+        aria-label={label}
+        checked={checked}
+        indeterminate={indeterminate}
+        disabled={disabled}
+        onChange={onChange}
+      />
       <span class="cf-checkbox__box"></span>
       <Icon name="check" class="cf-checkbox__icon cf-checkbox__icon--check" />
       <Icon name="minus" class="cf-checkbox__icon cf-checkbox__icon--minus" />

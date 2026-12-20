@@ -17,7 +17,8 @@ describe('donut-chart', () => {
 
   it('marks the part whose entry in the legend is under the pointer, until the pointer leaves the legend', async () => {
     const host = await mountSample(samples[0]!);
-    const marked = (): number[] => allInside(host, '.cf-donut-chart__item').flatMap((item, i) => (item.classList.contains('cf-donut-chart__item--active') ? [i] : []));
+    const marked = (): number[] =>
+      allInside(host, '.cf-donut-chart__item').flatMap((item, i) => (item.classList.contains('cf-donut-chart__item--active') ? [i] : []));
     await point(allInside(host, '.cf-donut-chart__item')[1]!, 'pointerenter');
     expect([marked(), allInside(host, '.cf-donut-chart__segment--active').length]).toEqual([[1], 1]);
     await point(inside(host, '.cf-legend'), 'pointerleave');

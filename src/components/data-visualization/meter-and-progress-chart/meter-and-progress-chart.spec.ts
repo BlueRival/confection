@@ -19,12 +19,21 @@ describe('meter-and-progress-chart', () => {
 });
 
 describe('meter-and-progress-chart by a person', () => {
-  const DATA = [{ label: 'One', value: 50, target: 80 }, { label: 'Two', value: 0, target: 10 }, { label: 'Three', value: 100, target: 40 }];
+  const DATA = [
+    { label: 'One', value: 50, target: 80 },
+    { label: 'Two', value: 0, target: 10 },
+    { label: 'Three', value: 100, target: 40 },
+  ];
 
   it('reads each meter with its target and how far it is from it, a zero value too, and tells the page once for each move', async () => {
     const host = await mountElement('cf-meter-and-progress-chart', { data: DATA, max: 100, format: 'number' });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft']);
-    expect(texts).toEqual(['One, target 80, 30 below target: 50', 'Two, target 10, 10 below target: 0', 'Three, target 40, 60 above target: 100', 'Two, target 10, 10 below target: 0']);
+    expect(texts).toEqual([
+      'One, target 80, 30 below target: 50',
+      'Two, target 10, 10 below target: 0',
+      'Three, target 40, 60 above target: 100',
+      'Two, target 10, 10 below target: 0',
+    ]);
     expect(indexesOf(told)).toEqual([0, 1, 2, 1]);
   });
 
@@ -45,17 +54,31 @@ describe('meter-and-progress-chart by a person', () => {
   });
 
   it('says "on target" for a value at its target, and counts the distance of a percent in points', async () => {
-    const data = [{ label: 'One', value: 80, target: 80 }, { label: 'Two', value: 72.5, target: 80 }];
+    const data = [
+      { label: 'One', value: 80, target: 80 },
+      { label: 'Two', value: 72.5, target: 80 },
+    ];
     const host = await mountElement('cf-meter-and-progress-chart', { data, max: 100, format: 'percent' });
-    expect((await readKeys(host, ['ArrowRight', 'ArrowRight'])).texts).toEqual(['One, target 80%, on target: 80%', 'Two, target 80%, 7.5 points below target: 72.5%']);
+    expect((await readKeys(host, ['ArrowRight', 'ArrowRight'])).texts).toEqual([
+      'One, target 80%, on target: 80%',
+      'Two, target 80%, 7.5 points below target: 72.5%',
+    ]);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['cf-meter-and-progress-chart__fill--active', 'cf-meter-and-progress-chart__fill--s4', 'cf-meter-and-progress-chart__fill--s5',
-    'cf-meter-and-progress-chart__fill--s6', 'cf-meter-and-progress-chart__fill--s7', 'cf-meter-and-progress-chart__fill--s8',
-    'cf-meter-and-progress-chart__track--s4', 'cf-meter-and-progress-chart__track--s5', 'cf-meter-and-progress-chart__track--s6',
-    'cf-meter-and-progress-chart__track--s7', 'cf-meter-and-progress-chart__track--s8',
+  classes: [
+    'cf-meter-and-progress-chart__fill--active',
+    'cf-meter-and-progress-chart__fill--s4',
+    'cf-meter-and-progress-chart__fill--s5',
+    'cf-meter-and-progress-chart__fill--s6',
+    'cf-meter-and-progress-chart__fill--s7',
+    'cf-meter-and-progress-chart__fill--s8',
+    'cf-meter-and-progress-chart__track--s4',
+    'cf-meter-and-progress-chart__track--s5',
+    'cf-meter-and-progress-chart__track--s6',
+    'cf-meter-and-progress-chart__track--s7',
+    'cf-meter-and-progress-chart__track--s8',
   ],
 });

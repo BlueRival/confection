@@ -2,7 +2,20 @@
 import { flag, pattern, siteName, text } from './kinds.ts';
 import { section } from './structure.ts';
 
-export const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as const;
+export const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const;
 
 /** How the brand is named in running text. The brand name itself is the top key `name`. */
 export const brand = section({

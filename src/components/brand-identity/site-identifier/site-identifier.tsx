@@ -27,8 +27,11 @@ const DEFAULTS = { links: [] as IdentifierLink[] };
 @Component({
   tag: 'cf-site-identifier',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../layout-primitives/container/container.css',
-    'site-identifier.css', 'site-identifier.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../layout-primitives/container/container.css',
+    'site-identifier.css',
+    'site-identifier.host.css',
   ],
   shadow: true,
 })
@@ -62,7 +65,13 @@ export class CfSiteIdentifier {
     if (!this.links.length) return null;
     return (
       <ul part="links" class="cf-site-identifier__links">
-        {this.links.map((link) => <li><a part="link" class="cf-site-identifier__link" href={link.href}>{link.label}</a></li>)}
+        {this.links.map((link) => (
+          <li>
+            <a part="link" class="cf-site-identifier__link" href={link.href}>
+              {link.label}
+            </a>
+          </li>
+        ))}
       </ul>
     );
   }
@@ -74,11 +83,21 @@ export class CfSiteIdentifier {
           <div part="inner" class="cf-site-identifier__inner">
             <div part="identity" class="cf-site-identifier__identity">
               {this.slots.has('logo') ? <slot name="logo"></slot> : null}
-              <p part="account" class="cf-site-identifier__account">{this.account}</p>
-              {this.product ? <p part="product" class="cf-site-identifier__product">{this.product}</p> : null}
+              <p part="account" class="cf-site-identifier__account">
+                {this.account}
+              </p>
+              {this.product ? (
+                <p part="product" class="cf-site-identifier__product">
+                  {this.product}
+                </p>
+              ) : null}
             </div>
             {this.renderLinks()}
-            {this.statement ? <p part="statement" class="cf-site-identifier__statement">{this.statement}</p> : null}
+            {this.statement ? (
+              <p part="statement" class="cf-site-identifier__statement">
+                {this.statement}
+              </p>
+            ) : null}
           </div>
         </div>
       </section>

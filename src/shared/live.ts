@@ -3,10 +3,14 @@
 // text in the control. These set the control itself on every drawing: `<input value={v} ref={liveValue(v)} />`.
 type ValueControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
-export const liveValue = (value: string) => (control?: ValueControl): void => {
-  if (control && control.value !== value) control.value = value;
-};
+export const liveValue =
+  (value: string) =>
+  (control?: ValueControl): void => {
+    if (control && control.value !== value) control.value = value;
+  };
 
-export const liveChecked = (checked: boolean) => (control?: HTMLInputElement): void => {
-  if (control && control.checked !== checked) control.checked = checked;
-};
+export const liveChecked =
+  (checked: boolean) =>
+  (control?: HTMLInputElement): void => {
+    if (control && control.checked !== checked) control.checked = checked;
+  };

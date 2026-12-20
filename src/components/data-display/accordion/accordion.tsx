@@ -74,7 +74,11 @@ export class CfAccordion {
     if (!this.single) return;
     const open = this.items().filter((item) => item.open);
     const winner = keep ?? open[0];
-    open.filter((item) => item !== winner).forEach((item) => { void item.setOpen(false, true); });
+    open
+      .filter((item) => item !== winner)
+      .forEach((item) => {
+        void item.setOpen(false, true);
+      });
   }
 
   private updateAllOpen(): void {
@@ -83,7 +87,10 @@ export class CfAccordion {
   }
 
   private onMutations(records: MutationRecord[]): void {
-    const opened = records.map((r) => r.target).filter((t): t is ItemElement => isItem(t) && t.open).pop();
+    const opened = records
+      .map((r) => r.target)
+      .filter((t): t is ItemElement => isItem(t) && t.open)
+      .pop();
     this.enforceSingle(opened);
     this.updateAllOpen();
   }
@@ -96,15 +103,22 @@ export class CfAccordion {
 
   private readonly handleToggleAll = (): void => {
     const open = !this.allOpen;
-    this.items().forEach((item) => { void item.setOpen(open, true); });
+    this.items().forEach((item) => {
+      void item.setOpen(open, true);
+    });
   };
 
   private renderControls(): VNode | null {
     if (!this.showAll || this.single) return null;
     return (
       <div class="cf-accordion__controls" part="controls">
-        <button type="button" class="cf-accordion__toggle-all" part="toggle-all"
-          aria-expanded={this.allOpen ? 'true' : 'false'} onClick={this.handleToggleAll}>
+        <button
+          type="button"
+          class="cf-accordion__toggle-all"
+          part="toggle-all"
+          aria-expanded={this.allOpen ? 'true' : 'false'}
+          onClick={this.handleToggleAll}
+        >
           {textOf(this.host, this.allOpen ? 'hideAllSections' : 'showAllSections')}
           <Icon name={this.allOpen ? 'chevron-up' : 'chevron-down'} class="cf-accordion__icon" />
         </button>
@@ -115,7 +129,9 @@ export class CfAccordion {
   render(): VNode[] {
     return [
       this.renderControls(),
-      <div class="cf-accordion" part="base"><slot onSlotchange={this.handleSlotChange}></slot></div>,
+      <div class="cf-accordion" part="base">
+        <slot onSlotchange={this.handleSlotChange}></slot>
+      </div>,
     ];
   }
 }

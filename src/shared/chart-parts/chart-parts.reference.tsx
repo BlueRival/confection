@@ -11,7 +11,10 @@ const REFERENCE_STEP = 15;
 function splitInTwo(text: unknown): [string, string] | null {
   const words = String(text).split(/\s+/).filter(Boolean);
   const cuts = words.slice(1).map((_, k): [string, string] => [words.slice(0, k + 1).join(' '), words.slice(k + 1).join(' ')]);
-  return cuts.reduce<[string, string] | null>((best, cut) => (best === null || Math.max(cut[0].length, cut[1].length) < Math.max(best[0].length, best[1].length) ? cut : best), null);
+  return cuts.reduce<[string, string] | null>(
+    (best, cut) => (best === null || Math.max(cut[0].length, cut[1].length) < Math.max(best[0].length, best[1].length) ? cut : best),
+    null,
+  );
 }
 
 interface LabelPlace {
@@ -31,7 +34,21 @@ export interface ReferenceLabel extends LabelPlace {
  * into 2 lines. With no clear place it is above the line at its end, on one line.
  * Returns { x, y, box, lines } for a text anchored at its end: `y` is the baseline of its first line, and `lines` are its lines.
  */
-export function referenceLabelAt({ at, from, to, text, avoid = [], taken = [] }: { at: number; from: number; to: number; text: unknown; avoid?: readonly Path[]; taken?: readonly Box[] }): ReferenceLabel {
+export function referenceLabelAt({
+  at,
+  from,
+  to,
+  text,
+  avoid = [],
+  taken = [],
+}: {
+  at: number;
+  from: number;
+  to: number;
+  text: unknown;
+  avoid?: readonly Path[];
+  taken?: readonly Box[];
+}): ReferenceLabel {
   const lift = LABEL_GAP + Math.ceil(FONT * DESCENT);
   const drop = LABEL_GAP + Math.ceil(FONT * ASCENT);
   const split = splitInTwo(text);
@@ -45,8 +62,10 @@ export function referenceLabelAt({ at, from, to, text, avoid = [], taken = [] }:
     const shifts = [...fifths, ...fine].filter((shift, n) => !n || to - shift - width >= from);
     return shifts.flatMap((shift) => ys.map((y) => ({ x: to - shift, y, lines })));
   });
-  const boxesOf = ({ x, y, lines }: LabelPlace): Box[] => lines.map((line, n) => labelBox({ x, y: y + n * REFERENCE_STEP, text: line, anchor: 'end' }));
-  const clear = (place: LabelPlace): boolean => boxesOf(place).every((box) => !avoid.some((path) => pathTouchesBox(path, box)) && !taken.some((other) => boxesTouch(box, other)));
+  const boxesOf = ({ x, y, lines }: LabelPlace): Box[] =>
+    lines.map((line, n) => labelBox({ x, y: y + n * REFERENCE_STEP, text: line, anchor: 'end' }));
+  const clear = (place: LabelPlace): boolean =>
+    boxesOf(place).every((box) => !avoid.some((path) => pathTouchesBox(path, box)) && !taken.some((other) => boxesTouch(box, other)));
   // The first place tried (the label on one line, at the end of the line, above it) is the one used when none is clear.
   const { x, y, lines } = shapes.flat().find(clear) ?? { x: to, y: at - lift, lines: [String(text)] };
   const boxes = boxesOf({ x, y, lines });
@@ -94,7 +113,17 @@ function horizontalLine({ at, from, to, label = '', variant = 'target', avoid = 
   return (
     <g class="cf-reference-line" part="reference-line">
       <line class={lineCls} x1={from} x2={to} y1={pos} y2={pos}></line>
-      {place ? <text class="cf-reference-line__label" x={place.x} y={place.y} text-anchor="end">{place.lines.length > 1 ? place.lines.map((line, n) => <tspan x={place.x} dy={n ? REFERENCE_STEP : 0}>{line}</tspan>) : label}</text> : null}
+      {place ? (
+        <text class="cf-reference-line__label" x={place.x} y={place.y} text-anchor="end">
+          {place.lines.length > 1
+            ? place.lines.map((line, n) => (
+                <tspan x={place.x} dy={n ? REFERENCE_STEP : 0}>
+                  {line}
+                </tspan>
+              ))
+            : label}
+        </text>
+      ) : null}
     </g>
   );
 }
@@ -112,7 +141,9 @@ function verticalLine({ at, from, to, label = '', variant = 'target', bounds, ta
       <g class="cf-reference-line" part="reference-line">
         {pieces}
         <rect class="cf-reference-line__chip" x={x} y={from - 22} width={w} height="20" rx="4"></rect>
-        <text class="cf-reference-line__chip-text" x={x + w / 2} y={from - 12} dy="0.32em" text-anchor="middle">{label}</text>
+        <text class="cf-reference-line__chip-text" x={x + w / 2} y={from - 12} dy="0.32em" text-anchor="middle">
+          {label}
+        </text>
       </g>
     );
   }
@@ -121,12 +152,17 @@ function verticalLine({ at, from, to, label = '', variant = 'target', bounds, ta
   const sideAt = (anchor: Anchor): { anchor: Anchor; x: number } => ({ anchor, x: anchor === 'end' ? pos - 6 : pos + 6 });
   const start = sideAt('start');
   const end = sideAt('end');
-  const fits = ({ anchor, x }: { anchor: Anchor; x: number }): boolean => (anchor === 'end' ? x - w >= min : x + w <= max) && !taken.some((box) => boxesTouch(labelBox({ x, y, text: label, anchor }), box));
+  const fits = ({ anchor, x }: { anchor: Anchor; x: number }): boolean =>
+    (anchor === 'end' ? x - w >= min : x + w <= max) && !taken.some((box) => boxesTouch(labelBox({ x, y, text: label, anchor }), box));
   const side = [start, end].find(fits) ?? (pos + 6 + w > max ? end : start);
   return (
     <g class="cf-reference-line" part="reference-line">
       {pieces}
-      {label ? <text class="cf-reference-line__label" x={side.x} y={y} text-anchor={side.anchor}>{label}</text> : null}
+      {label ? (
+        <text class="cf-reference-line__label" x={side.x} y={y} text-anchor={side.anchor}>
+          {label}
+        </text>
+      ) : null}
     </g>
   );
 }

@@ -45,16 +45,8 @@ try {
     },
     'JOBS or GITHUB_STEP_SUMMARY is not valid',
   );
-  const jobs = parseWith(
-    jobsSchema,
-    JSON.parse(input.JOBS),
-    'JOBS is not a list of jobs',
-  );
-  const { limitMinutes } = parseWith(
-    limitSchema,
-    JSON.parse(readFileSync(LIMIT_FILE, 'utf8')),
-    `${LIMIT_FILE} is not valid`,
-  );
+  const jobs = parseWith(jobsSchema, JSON.parse(input.JOBS), 'JOBS is not a list of jobs');
+  const { limitMinutes } = parseWith(limitSchema, JSON.parse(readFileSync(LIMIT_FILE, 'utf8')), `${LIMIT_FILE} is not valid`);
   const time = testTime(jobs);
   const report = ratchetReport({ what: 'The tests', seconds: time.wallSeconds, limitMinutes, file: LIMIT_FILE });
   console.log(`::${report.level}::${report.text}`);

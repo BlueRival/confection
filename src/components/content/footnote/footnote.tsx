@@ -30,15 +30,26 @@ export class CfFootnote {
   private readonly numberNotes = (event: Event): void => {
     const slot = event.target;
     if (!isSlot(slot)) return;
-    slot.assignedElements().filter((note) => 'number' in note).forEach((note, index) => { Reflect.set(note, 'number', index + 1); });
+    slot
+      .assignedElements()
+      .filter((note) => 'number' in note)
+      .forEach((note, index) => {
+        Reflect.set(note, 'number', index + 1);
+      });
   };
 
   render() {
     const Heading = headingTag(this.headingLevel, 2);
     return (
       <section part="base" class="cf-footnote" aria-labelledby={this.heading ? 'title' : undefined}>
-        {this.heading ? <Heading part="title" class="cf-footnote__title" id="title">{this.heading}</Heading> : null}
-        <ol part="list" class="cf-footnote__list" role="list"><slot onSlotchange={this.numberNotes}></slot></ol>
+        {this.heading ? (
+          <Heading part="title" class="cf-footnote__title" id="title">
+            {this.heading}
+          </Heading>
+        ) : null}
+        <ol part="list" class="cf-footnote__list" role="list">
+          <slot onSlotchange={this.numberNotes}></slot>
+        </ol>
       </section>
     );
   }

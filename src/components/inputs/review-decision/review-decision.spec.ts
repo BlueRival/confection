@@ -15,7 +15,10 @@ describe('review-decision', () => {
 
 describe('how a review decision shows a decision', () => {
   it('lists each check with its result, and shows the decision panel until a decision is recorded', async () => {
-    const evidence = [{ name: 'Budget', result: 'Passed', detail: 'Active' }, { name: 'Network', result: 'Failed', detail: 'Public' }];
+    const evidence = [
+      { name: 'Budget', result: 'Passed', detail: 'Active' },
+      { name: 'Network', result: 'Failed', detail: 'Public' },
+    ];
     const host = await mountElement('cf-review-decision', { evidence }, '<form slot="decision">form</form>');
     expect(textsOf(host, '[part="check"] .cf-status-pill')).toEqual(['Passed', 'Failed']);
     expect(allInside(host, '.cf-status-pill--error')).toHaveLength(1);

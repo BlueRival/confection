@@ -13,7 +13,15 @@ const filledIn = (slot: string): string => slot.replace(/<\w+>/g, '1');
 
 const componentSchema = z.object({ tag: z.string(), slots: z.array(z.string()).readonly(), labelled: z.boolean(), timed: z.boolean() }).readonly();
 /** What the sheet shows: the custom properties of the tokens, the components with the names of their slots, and the classes of the stylesheet. */
-export const sheetSchema = z.object({ prefix: z.string().min(1), tokens: z.array(z.string()).min(1).readonly(), components: z.array(componentSchema).min(1).readonly(), classes: z.array(z.string()).readonly(), samples: sheetSamplesSchema }).readonly();
+export const sheetSchema = z
+  .object({
+    prefix: z.string().min(1),
+    tokens: z.array(z.string()).min(1).readonly(),
+    components: z.array(componentSchema).min(1).readonly(),
+    classes: z.array(z.string()).readonly(),
+    samples: sheetSamplesSchema,
+  })
+  .readonly();
 export type Sheet = z.infer<typeof sheetSchema>;
 export type SheetComponent = z.infer<typeof componentSchema>;
 
@@ -47,15 +55,26 @@ export function readSheet(dist: string, samples: readonly SheetSample[]): Sheet 
   const tags = new Set(components.map((component) => component.tag));
   const tokens = rootProperties(read(path.join('components', 'tokens.css')), prefix);
   // A class of the stylesheet that is the class of a whole element: not a part of one, not a variant of one, and not the tag of a component.
-  const blocks = [...read(path.join('components', 'elements.css')).matchAll(new RegExp(`\\.(${prefix}-[a-z0-9]+(?:-[a-z0-9]+)*)(?![a-z0-9_-])`, 'g'))].map((found) => found[1] ?? '');
+  const blocks = [
+    ...read(path.join('components', 'elements.css')).matchAll(new RegExp(`\\.(${prefix}-[a-z0-9]+(?:-[a-z0-9]+)*)(?![a-z0-9_-])`, 'g')),
+  ].map((found) => found[1] ?? '');
   return sheetSchema.parse({
     prefix,
     tokens,
-    components: components.map((component) => ({ tag: component.tag, slots: component.slots.map((slot) => filledIn(slot.name)), labelled: component.properties.some((prop) => prop.name === LABEL), timed: component.properties.some((prop) => prop.name === DURATION && prop.type === 'number') })),
+    components: components.map((component) => ({
+      tag: component.tag,
+      slots: component.slots.map((slot) => filledIn(slot.name)),
+      labelled: component.properties.some((prop) => prop.name === LABEL),
+      timed: component.properties.some((prop) => prop.name === DURATION && prop.type === 'number'),
+    })),
     classes: unique(blocks).filter((name) => !tags.has(name)),
     samples,
   });
 }
 
 /** The name a wrapper gives the component of a tag: cf-data-table is CfDataTable. */
-export const wrapperName = (tag: string): string => tag.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join('');
+export const wrapperName = (tag: string): string =>
+  tag
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join('');

@@ -8,14 +8,26 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, leave, point, press, send } from '../../../../spec-support/user.ts';
 import { samples } from './popover.samples.ts';
 
-interface PopoverHost extends HTMLElement { open: boolean; show: () => Promise<void>; close: (reason?: string) => Promise<void> }
+interface PopoverHost extends HTMLElement {
+  open: boolean;
+  show: () => Promise<void>;
+  close: (reason?: string) => Promise<void>;
+}
 
 const CONTENT = '<a href="/owner">Owner page</a><button slot="footer">Copy</button>';
 
 // A closed popover with its default trigger, and the events that it sends.
-async function closed(settings: Record<string, unknown> = {}): Promise<{ host: PopoverHost; trigger: HTMLElement; panel: HTMLElement; opened: unknown[]; closes: unknown[] }> {
+async function closed(
+  settings: Record<string, unknown> = {},
+): Promise<{ host: PopoverHost; trigger: HTMLElement; panel: HTMLElement; opened: unknown[]; closes: unknown[] }> {
   const host = await mountElement<PopoverHost>('cf-popover', { heading: 'Project owner', ...settings }, CONTENT);
-  return { host, trigger: inside(host, '.cf-popover__default-trigger'), panel: inside(host, '[role="dialog"]'), opened: heard(host, 'cf-open'), closes: heard(host, 'cf-close') };
+  return {
+    host,
+    trigger: inside(host, '.cf-popover__default-trigger'),
+    panel: inside(host, '[role="dialog"]'),
+    opened: heard(host, 'cf-open'),
+    closes: heard(host, 'cf-close'),
+  };
 }
 
 describe('popover', () => {
@@ -96,7 +108,10 @@ describe('using a popover', () => {
   it('shows the footer only when it has something in it', async () => {
     const { host } = await closed();
     const bare = await mountElement<PopoverHost>('cf-popover', {}, 'Text');
-    const shown = async (one: HTMLElement): Promise<boolean> => { await send(inside(one, 'slot[name="footer"]'), new Event('slotchange')); return !inside(one, '[part="footer"]').hidden; };
+    const shown = async (one: HTMLElement): Promise<boolean> => {
+      await send(inside(one, 'slot[name="footer"]'), new Event('slotchange'));
+      return !inside(one, '[part="footer"]').hidden;
+    };
     expect([await shown(host), await shown(bare)]).toEqual([true, false]);
   });
 
@@ -107,7 +122,11 @@ describe('using a popover', () => {
     expect(inside(titled.host, '[part="close-button"]').getAttribute('aria-label')).toBe('Close');
     const labelled = await mountElement<PopoverHost>('cf-popover', { label: 'Project details' }, 'Text');
     const panel = inside(labelled, '[role="dialog"]');
-    expect([panel.getAttribute('aria-label'), panel.hasAttribute('aria-labelledby'), labelled.shadowRoot?.querySelector('[part="header"]')]).toEqual(['Project details', false, null]);
+    expect([panel.getAttribute('aria-label'), panel.hasAttribute('aria-labelledby'), labelled.shadowRoot?.querySelector('[part="header"]')]).toEqual([
+      'Project details',
+      false,
+      null,
+    ]);
   });
 });
 
@@ -121,23 +140,43 @@ describe('where a popover opens', () => {
   });
 
   const styled = (direction: string): void => {
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, fontSize: '16px', getPropertyValue: () => '8px' } as unknown as CSSStyleDeclaration);
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue({
+      direction,
+      fontSize: '16px',
+      getPropertyValue: () => '8px',
+    } as unknown as CSSStyleDeclaration);
   };
 
   // An open popover with a panel of 300 by 200 pixels, its trigger in the given box, and the call that changes a box while it is open.
-  async function placed(placement: string, trigger: Place, direction = 'ltr'): Promise<{ host: PopoverHost; panel: HTMLElement; place: (selector: string, box: Place) => void }> {
+  async function placed(
+    placement: string,
+    trigger: Place,
+    direction = 'ltr',
+  ): Promise<{ host: PopoverHost; panel: HTMLElement; place: (selector: string, box: Place) => void }> {
     styled(direction);
     const layout = placeBoxes({ '.cf-popover': trigger, '.cf-popover__panel': [0, 0, 300, 200] });
     restore = layout.restore;
     const host = await mountElement<PopoverHost>('cf-popover', { heading: 'Project owner', placement, open: true }, CONTENT);
-    return { host, panel: inside(host, '[role="dialog"]'), place: (selector, box) => { layout.places[selector] = box; } };
+    return {
+      host,
+      panel: inside(host, '[role="dialog"]'),
+      place: (selector, box) => {
+        layout.places[selector] = box;
+      },
+    };
   }
 
   it.each([
     { where: 'a start panel near the right edge moves left', placement: 'start', left: 1200, direction: 'ltr', shift: '-228px' },
     { where: 'an end panel near the left edge moves right', placement: 'end', left: 10, direction: 'ltr', shift: '238px' },
     { where: 'a centered panel with room on both sides stays', placement: 'center', left: 640, direction: 'ltr', shift: '0px' },
-    { where: 'a start panel of a page that reads from the right lines up with the right edge of the trigger', placement: 'start', left: 10, direction: 'rtl', shift: '238px' },
+    {
+      where: 'a start panel of a page that reads from the right lines up with the right edge of the trigger',
+      placement: 'start',
+      left: 10,
+      direction: 'rtl',
+      shift: '238px',
+    },
   ])('keeps the panel in the window: $where', async ({ placement, left, direction, shift }) => {
     const { panel } = await placed(placement, [left, 100, 60, 40], direction);
     expect(panel.style.getPropertyValue('--_shift')).toBe(shift);
@@ -173,7 +212,8 @@ describe('where a popover opens', () => {
     { where: 'below the window, where a person sees neither side', placement: 'start', top: 5000, above: false },
   ])('opens $where: above is $above', async ({ placement, top, above }) => {
     styled('ltr');
-    const open = (): Promise<HTMLElement> => mount(`<cf-popover heading="Project owner" trigger-label="Details" placement="${placement}" open>The team owns the project.</cf-popover>`);
+    const open = (): Promise<HTMLElement> =>
+      mount(`<cf-popover heading="Project owner" trigger-label="Details" placement="${placement}" open>The team owns the project.</cf-popover>`);
     expect(await opensAbove(open, top, { surface: 'cf-popover__panel', above: 'cf-popover--above' })).toBe(above);
   });
 });

@@ -11,8 +11,14 @@ import { registryOf } from './registry.ts';
 const registry = registryOf(STOCK_FOLDER);
 const roles = parseTokenRoles(registry.text('token-roles.json'));
 const FAMILIES = [
-  { name: 'blue' }, { name: 'red', anchor: '#B9473E' }, { name: 'purple', anchor: '#984FA6' }, { name: 'green', anchor: '#05893E' },
-  { name: 'yellow', anchor: '#E6C13B' }, { name: 'pink', anchor: '#D2557F' }, { name: 'cyan', anchor: '#007E9A' }, { name: 'slate' },
+  { name: 'blue' },
+  { name: 'red', anchor: '#B9473E' },
+  { name: 'purple', anchor: '#984FA6' },
+  { name: 'green', anchor: '#05893E' },
+  { name: 'yellow', anchor: '#E6C13B' },
+  { name: 'pink', anchor: '#D2557F' },
+  { name: 'cyan', anchor: '#007E9A' },
+  { name: 'slate' },
 ];
 const config = parseConfig({
   color: { brand: [{ name: 'blue', hex: '#2557d6' }], families: FAMILIES, neutral: { name: 'slate', hueFrom: 'blue', tint: 'low' } },
@@ -42,7 +48,9 @@ describe('checkContrast of the pairs', () => {
   it('reports a pair below its minimum in each mode, with the resolved colors and the ratio', () => {
     const pair = { fg: 'color.text.primary', bg: 'color.text.primary', min: 4.5 };
     const failures = checkContrast(files, withPairs([pair]));
-    expect(failures.map((f) => f.ramp === undefined ? { mode: f.mode, ratio: f.ratio, same: f.fgHex === f.bgHex, optional: f.optional } : f)).toEqual([
+    expect(
+      failures.map((f) => (f.ramp === undefined ? { mode: f.mode, ratio: f.ratio, same: f.fgHex === f.bgHex, optional: f.optional } : f)),
+    ).toEqual([
       { mode: 'light', ratio: 1, same: true, optional: false },
       { mode: 'dark', ratio: 1, same: true, optional: false },
     ]);
@@ -63,7 +71,19 @@ describe('checkContrast of the pairs', () => {
 
   it('reports a pair with a token that does not exist as missing, with no colors', () => {
     const failures = checkContrast(files, withPairs([{ fg: 'color.text.nowhere', bg: 'color.background.canvas', min: 4.5 }]));
-    expect(failures).toEqual(['light', 'dark'].map((mode) => ({ mode, fg: 'color.text.nowhere', bg: 'color.background.canvas', min: 4.5, optional: false, fgHex: null, bgHex: null, ratio: 0, missing: true })));
+    expect(failures).toEqual(
+      ['light', 'dark'].map((mode) => ({
+        mode,
+        fg: 'color.text.nowhere',
+        bg: 'color.background.canvas',
+        min: 4.5,
+        optional: false,
+        fgHex: null,
+        bgHex: null,
+        ratio: 0,
+        missing: true,
+      })),
+    );
   });
 
   it('skips an optional pair when neither of its tokens exists', () => {
@@ -79,11 +99,18 @@ describe('checkContrast of the pairs', () => {
 describe('checkContrast of the ramps', () => {
   it('reports a grade whose luminance is off its target, with how far off', () => {
     const failures = rampFailures(ramps(['blue', '5'], '#808080'));
-    expect(failures[0]).toEqual({ ramp: true, rule: 'luminance', family: 'blue', detail: 'blue.5 is 75.47 percent from its target, above 3 percent' });
+    expect(failures[0]).toEqual({
+      ramp: true,
+      rule: 'luminance',
+      family: 'blue',
+      detail: 'blue.5 is 75.47 percent from its target, above 3 percent',
+    });
   });
 
   it('reports grades that are 40 apart below 3 to 1 and grades 50 or more apart below 4.5 to 1', () => {
-    const details = rampFailures(ramps(['blue', '5'], '#808080')).filter((f) => f.ramp === true && f.rule.startsWith('grades')).map((f) => f.ramp === true && [f.rule, f.detail]);
+    const details = rampFailures(ramps(['blue', '5'], '#808080'))
+      .filter((f) => f.ramp === true && f.rule.startsWith('grades'))
+      .map((f) => f.ramp === true && [f.rule, f.detail]);
     expect(details).toEqual([
       ['grades 40 apart', 'blue.5 on blue.50 is 1.16:1, below 3:1'],
       ['grades 50 apart', 'blue.5 on blue.60 is 1.67:1, below 4.5:1'],
@@ -94,7 +121,9 @@ describe('checkContrast of the ramps', () => {
   });
 
   it('requires 4.5 to 1 of grades exactly 50 apart', () => {
-    const details = rampFailures(ramps(['blue', '10'], '#B8B8B8')).filter((f) => f.ramp === true && f.rule.startsWith('grades') && f.detail.startsWith('blue.10 on blue.60')).map((f) => f.ramp === true && f.detail);
+    const details = rampFailures(ramps(['blue', '10'], '#B8B8B8'))
+      .filter((f) => f.ramp === true && f.rule.startsWith('grades') && f.detail.startsWith('blue.10 on blue.60'))
+      .map((f) => f.ramp === true && f.detail);
     expect(details).toEqual(['blue.10 on blue.60 is 3.32:1, below 4.5:1']);
   });
 
@@ -104,10 +133,15 @@ describe('checkContrast of the ramps', () => {
   });
 
   it('reports white on a grade of 50 or darker that is below 4.5 to 1', () => {
-    const failures = rampFailures(ramps(['white'], '#9A9A9A')).filter((f) => f.ramp === true && f.family === 'blue' && f.rule === 'white on grade 50 and darker');
-    expect(failures.map((f) => f.ramp === true && f.detail)).toEqual(['white on blue.50 is 1.63:1, below 4.5:1', 'white on blue.60 is 2.34:1, below 4.5:1', 'white on blue.70 is 3.41:1, below 4.5:1']);
+    const failures = rampFailures(ramps(['white'], '#9A9A9A')).filter(
+      (f) => f.ramp === true && f.family === 'blue' && f.rule === 'white on grade 50 and darker',
+    );
+    expect(failures.map((f) => f.ramp === true && f.detail)).toEqual([
+      'white on blue.50 is 1.63:1, below 4.5:1',
+      'white on blue.60 is 2.34:1, below 4.5:1',
+      'white on blue.70 is 3.41:1, below 4.5:1',
+    ]);
   });
-
 });
 
 describe('checkContrast of a ramp file that is not usable', () => {
@@ -118,26 +152,49 @@ describe('checkContrast of a ramp file that is not usable', () => {
   });
 
   it('fails when the ramp file has no color group', () => {
-    expect(() => checkContrast(withRamps(() => '{}'), NO_PAIRS)).toThrow(new TypeError(`${RAMPS} has no color group`));
+    expect(() =>
+      checkContrast(
+        withRamps(() => '{}'),
+        NO_PAIRS,
+      ),
+    ).toThrow(new TypeError(`${RAMPS} has no color group`));
   });
 
   it('fails when a grade of a family is missing', () => {
-    expect(() => checkContrast(withRamps((text) => text.replace('"5": {', '"6": {')), NO_PAIRS)).toThrow(new TypeError(`${RAMPS} has a color that is not a hex`));
+    expect(() =>
+      checkContrast(
+        withRamps((text) => text.replace('"5": {', '"6": {')),
+        NO_PAIRS,
+      ),
+    ).toThrow(new TypeError(`${RAMPS} has a color that is not a hex`));
   });
 });
 
 describe('describeFailure', () => {
-  const pair = { mode: 'dark', fg: 'color.a', bg: 'color.b', min: 4.5, optional: false, fgHex: '#111111', bgHex: '#222222', ratio: 1.2345 } as const satisfies ContrastFailure;
+  const pair = {
+    mode: 'dark',
+    fg: 'color.a',
+    bg: 'color.b',
+    min: 4.5,
+    optional: false,
+    fgHex: '#111111',
+    bgHex: '#222222',
+    ratio: 1.2345,
+  } as const satisfies ContrastFailure;
 
   it('says what a pair that is below its minimum has', () => {
     expect(describeFailure(pair)).toBe('Contrast in dark mode: color.a (#111111) on color.b (#222222) is 1.23:1, below 4.5:1.');
   });
 
   it('says that a pair with a missing token cannot be checked', () => {
-    expect(describeFailure({ ...pair, fgHex: null, bgHex: null, ratio: 0, missing: true })).toBe('Contrast pair in dark mode cannot be checked: color.a or color.b does not exist.');
+    expect(describeFailure({ ...pair, fgHex: null, bgHex: null, ratio: 0, missing: true })).toBe(
+      'Contrast pair in dark mode cannot be checked: color.a or color.b does not exist.',
+    );
   });
 
   it('says which ramp guarantee does not hold', () => {
-    expect(describeFailure({ ramp: true, rule: 'luminance', family: 'blue', detail: 'blue.5 is off' })).toBe('Ramp guarantee (luminance) does not hold: blue.5 is off.');
+    expect(describeFailure({ ramp: true, rule: 'luminance', family: 'blue', detail: 'blue.5 is off' })).toBe(
+      'Ramp guarantee (luminance) does not hold: blue.5 is off.',
+    );
   });
 });

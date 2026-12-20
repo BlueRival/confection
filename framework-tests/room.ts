@@ -17,11 +17,15 @@ export function roomNeeded(section: HTMLElement): Room {
   const box = section.getBoundingClientRect();
   // The margins of the section are part of its room: the page makes the one above taller for what opens upward. At the sides they reach the edges of the window.
   const style = getComputedStyle(section);
-  const room = { top: box.top - parseFloat(style.marginTop), left: box.left - parseFloat(style.marginLeft), right: box.right + parseFloat(style.marginRight) };
+  const room = {
+    top: box.top - parseFloat(style.marginTop),
+    left: box.left - parseFloat(style.marginLeft),
+    right: box.right + parseFloat(style.marginRight),
+  };
   const need = { top: 0, left: 0, right: 0, bottom: section.scrollHeight - section.clientHeight };
   // A part is in a modal window also when a component passes it through a slot into a window of its own.
   const inModal = (part: Element): boolean => {
-    for (let at: Element | null = part; at !== null; ) {
+    for (let at: Element | null = part; at !== null;) {
       if (at.matches('dialog:modal')) return true;
       const root: Node = at.getRootNode();
       at = at.assignedSlot ?? at.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
@@ -51,7 +55,13 @@ export function roomNeeded(section: HTMLElement): Room {
     for (const one of root.querySelectorAll('*')) {
       // An open popover is drawn over the whole page, at its anchor, so it counts like what is placed outside the flow.
       const placed = ['absolute', 'fixed'].includes(getComputedStyle(one).position) || one.matches(':popover-open');
-      if (!placed || moving.some((part) => part.contains(one)) || !one.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || inModal(one)) continue;
+      if (
+        !placed ||
+        moving.some((part) => part.contains(one)) ||
+        !one.checkVisibility({ visibilityProperty: true, opacityProperty: true }) ||
+        inModal(one)
+      )
+        continue;
       const at = one.getBoundingClientRect();
       // What a component parks above or beside the page until it has the focus, such as a skip link, cannot be seen and covers nothing.
       if (at.width <= 1 || at.height <= 1 || at.bottom + scrollY < 0 || at.right + scrollX < 0) continue;

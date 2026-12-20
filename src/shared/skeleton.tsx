@@ -32,7 +32,10 @@ const SHADOW_ROOT = 11;
 // Every attached component with skeleton mode, with the function that makes it look up its flag again.
 const attached = new Map<Element, () => void>();
 
-interface Flag { readonly on: boolean; readonly cascade: boolean }
+interface Flag {
+  readonly on: boolean;
+  readonly cascade: boolean;
+}
 
 const isCapable = (element: Element): boolean => Reflect.get(element, CAPABLE) === true;
 
@@ -81,13 +84,18 @@ export const shape = (variant = ''): VNode => <span class={shapeClass(variant)}>
 export const lineShape = (variant = ''): VNode => <span class={shapeClass(variant)} style={{ fontSize: 'inherit', blockSize: '1lh' }}></span>;
 // The columns that the skeleton of a table draws: the ones the page gave the table, or 3 when it gave none yet, each with a shape for its label.
 const SKELETON_COLUMNS = 3;
-export const skeletonColumns = <T extends { readonly label: string }>(columns: readonly T[] | null | undefined): readonly (T | { readonly label: string })[] =>
-  (columns && columns.length > 0 ? columns : Array.from({ length: SKELETON_COLUMNS }, () => ({ label: '' })));
+export const skeletonColumns = <T extends { readonly label: string }>(
+  columns: readonly T[] | null | undefined,
+): readonly (T | { readonly label: string })[] =>
+  columns && columns.length > 0 ? columns : Array.from({ length: SKELETON_COLUMNS }, () => ({ label: '' }));
 export const skeletonLabel = (column: { readonly label: string }): string | VNode => column.label || lineShape('short');
 // The area of a component that states its height in pixels is that tall, so the page does not move when the data arrives. One that states none has the shape of a picture.
-const area = (height: unknown): VNode => (typeof height === 'number' && height > 0
-  ? <span class="cf-skeleton-shape cf-skeleton-shape--panel" style={{ blockSize: `${height}px` }}></span>
-  : shape('block'));
+const area = (height: unknown): VNode =>
+  typeof height === 'number' && height > 0 ? (
+    <span class="cf-skeleton-shape cf-skeleton-shape--panel" style={{ blockSize: `${height}px` }}></span>
+  ) : (
+    shape('block')
+  );
 // The drawings, by what the component shows when its data is there.
 const DRAWINGS: Record<SkeletonKind, (height: unknown) => VNode | VNode[]> = {
   // A chart, a map, or a grid of cells: one area.

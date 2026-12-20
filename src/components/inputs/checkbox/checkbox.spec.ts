@@ -14,7 +14,8 @@ describe('checkbox', () => {
   });
 });
 
-const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown => Reflect.apply(Reflect.get(host, name) as (...all: unknown[]) => unknown, host, values);
+const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown =>
+  Reflect.apply(Reflect.get(host, name) as (...all: unknown[]) => unknown, host, values);
 
 describe('how a checkbox works in a form', () => {
   it('checked by a person, fires input and change once, clears the mixed state, and sends its value only while checked', async () => {
@@ -23,7 +24,9 @@ describe('how a checkbox works in a form', () => {
     const inputs = heard(host, 'input');
     // What a page reads while it handles the input event.
     const mixed: unknown[] = [];
-    host.addEventListener('input', () => { mixed.push(Reflect.get(host, 'indeterminate')); });
+    host.addEventListener('input', () => {
+      mixed.push(Reflect.get(host, 'indeterminate'));
+    });
     const changes = heard(host, 'change');
     expect(internalsOf(host).value).toBeNull();
     field.checked = true;

@@ -38,7 +38,12 @@ const numberOf = (element: Element | null, name: string): number => Number(eleme
 /** The box of the note of the chart. */
 export function noteBox(root: ShadowRoot): DrawnBox {
   const box = root.querySelector('.cf-chart-annotation__box');
-  return { x0: numberOf(box, 'x'), y0: numberOf(box, 'y'), x1: numberOf(box, 'x') + numberOf(box, 'width'), y1: numberOf(box, 'y') + numberOf(box, 'height') };
+  return {
+    x0: numberOf(box, 'x'),
+    y0: numberOf(box, 'y'),
+    x1: numberOf(box, 'x') + numberOf(box, 'width'),
+    y1: numberOf(box, 'y') + numberOf(box, 'height'),
+  };
 }
 
 /** Where the label of the reference line ends: the label is anchored at its end. */
@@ -55,8 +60,17 @@ type DrawnPoint = [number, number];
 
 /** The lines of the drawing, each run of every path that `selector` finds as its points in order. A path starts a new run at every M. */
 export function drawnRuns(root: ShadowRoot, selector: string): DrawnPoint[][] {
-  return [...root.querySelectorAll(selector)].flatMap((path) => (path.getAttribute('d') ?? '').split('M').filter(Boolean)
-    .map((run) => run.split('L').map((point): DrawnPoint => { const [x, y] = point.split(',').map(Number); return [x ?? Number.NaN, y ?? Number.NaN]; })));
+  return [...root.querySelectorAll(selector)].flatMap((path) =>
+    (path.getAttribute('d') ?? '')
+      .split('M')
+      .filter(Boolean)
+      .map((run) =>
+        run.split('L').map((point): DrawnPoint => {
+          const [x, y] = point.split(',').map(Number);
+          return [x ?? Number.NaN, y ?? Number.NaN];
+        }),
+      ),
+  );
 }
 
 /** The boxes of the value labels of the drawing. A value label is anchored at its x, and its y is its baseline; a figure is taken as 8 px wide. */

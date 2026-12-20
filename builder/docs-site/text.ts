@@ -2,7 +2,8 @@
 // blocks of code, code between backticks, links and addresses. Anything else is shown as it is written.
 
 /** A text as HTML shows it, also between the quotes of an attribute. */
-export const escaped = (text: string): string => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+export const escaped = (text: string): string =>
+  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 /** The address of the page about a name in backticks, or null when there is none. */
 export type AddressOf = (name: string) => string | null;
@@ -35,7 +36,11 @@ export function inlineHtml(text: string, addressOf: AddressOf = NOWHERE): string
 }
 
 /** The id of a heading, from its words. */
-export const headingId = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const headingId = (text: string): string =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 
 interface Block {
   readonly kind: 'heading' | 'paragraph' | 'item' | 'numbered' | 'nested' | 'code';
@@ -74,7 +79,8 @@ function blocksOf(markdown: string): Block[] {
     else {
       const block = startedBy(line);
       const last = blocks.at(-1);
-      if (open && block.kind === 'paragraph' && line.trim() !== '' && last !== undefined) blocks[blocks.length - 1] = { ...last, text: `${last.text} ${block.text}` };
+      if (open && block.kind === 'paragraph' && line.trim() !== '' && last !== undefined)
+        blocks[blocks.length - 1] = { ...last, text: `${last.text} ${block.text}` };
       else if (line.trim() !== '') blocks.push(block);
     }
     open = code === null && fence === null && line.trim() !== '';
@@ -83,7 +89,12 @@ function blocksOf(markdown: string): Block[] {
 }
 
 const LANGUAGES: Readonly<Record<string, readonly [shown: string, syntax: string]>> = {
-  html: ['HTML', 'html'], json: ['JSON', 'json'], js: ['JavaScript', 'javascript'], jsx: ['JavaScript', 'javascript'], sh: ['Shell', 'shell'], ts: ['TypeScript', 'typescript'],
+  html: ['HTML', 'html'],
+  json: ['JSON', 'json'],
+  js: ['JavaScript', 'javascript'],
+  jsx: ['JavaScript', 'javascript'],
+  sh: ['Shell', 'shell'],
+  ts: ['TypeScript', 'typescript'],
 };
 /** A block of code, in the colors of its language. */
 export function codeBlock(code: string, language: string, fileName = ''): string {

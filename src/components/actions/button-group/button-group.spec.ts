@@ -43,7 +43,14 @@ describe('button-group', () => {
     const [a, , c, d] = buttons;
     expect(stops(buttons)).toEqual(['0', '-1', '-1', '-1']);
     const seen: Array<string | undefined> = [];
-    for (const [target, key] of [[a, 'ArrowRight'], [c, 'ArrowRight'], [d, 'ArrowRight'], [a, 'ArrowLeft'], [a, 'End'], [d, 'Home']] as const) {
+    for (const [target, key] of [
+      [a, 'ArrowRight'],
+      [c, 'ArrowRight'],
+      [d, 'ArrowRight'],
+      [a, 'ArrowLeft'],
+      [a, 'End'],
+      [d, 'Home'],
+    ] as const) {
       const event = await press(target!, key);
       seen.push((document.activeElement ?? host).id);
       expect(event.defaultPrevented).toBe(true);
@@ -77,7 +84,11 @@ describe('button-group', () => {
   it('says what it is: a labeled group, or a toolbar with its direction', async () => {
     const plain = await mountElement('cf-button-group', { label: 'Actions' }, THREE);
     const group = inside(plain, '[part="group"]');
-    expect([group.getAttribute('role'), group.getAttribute('aria-label'), group.hasAttribute('aria-orientation')]).toEqual(['group', 'Actions', false]);
+    expect([group.getAttribute('role'), group.getAttribute('aria-label'), group.hasAttribute('aria-orientation')]).toEqual([
+      'group',
+      'Actions',
+      false,
+    ]);
     const bar = await toolbar({ orientation: 'vertical' });
     const barGroup = inside(bar.host, '[part="group"]');
     expect([barGroup.getAttribute('role'), barGroup.getAttribute('aria-orientation')]).toEqual(['toolbar', 'vertical']);
@@ -116,7 +127,10 @@ describe('button-group', () => {
   });
 
   it('skips a hidden button, keeps one that only has aria-disabled, and moves the stop off a button that becomes disabled', async () => {
-    const { buttons } = await toolbar({}, '<button id="a">One</button><button id="b" hidden>Two</button><button id="c" aria-disabled="true">Three</button>');
+    const { buttons } = await toolbar(
+      {},
+      '<button id="a">One</button><button id="b" hidden>Two</button><button id="c" aria-disabled="true">Three</button>',
+    );
     await press(buttons[0]!, 'ArrowRight');
     expect(document.activeElement).toBe(buttons[2]);
     buttons[2]!.setAttribute('disabled', '');

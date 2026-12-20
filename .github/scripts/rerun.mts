@@ -32,11 +32,7 @@ try {
     { JOBS: process.env['JOBS'], ATTEMPT: process.env['ATTEMPT'] },
     'JOBS or ATTEMPT is not valid',
   );
-  const jobs = parseWith(
-    jobsSchema,
-    JSON.parse(input.JOBS),
-    'JOBS is not a list of jobs',
-  );
+  const jobs = parseWith(jobsSchema, JSON.parse(input.JOBS), 'JOBS is not a list of jobs');
   const decision = rerunDecision(jobs, input.ATTEMPT);
   console.log(`${decision.rerun ? 'rerun' : 'stop'}: ${decision.reason}`);
 } catch (caught) {

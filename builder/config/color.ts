@@ -120,12 +120,18 @@ export const color = section({
   for (const role of FAMILY_ROLES) mustBeFamily(['roles', role], value.roles?.[role]);
   // A name that two entries share, or that the token files use for something else, would make two tokens of one name.
   value.brand?.forEach((entry, index) => {
-    if ((RESERVED_BRAND_NAMES as readonly string[]).includes(entry.name)) report(['brand', index, 'name'], `"${entry.name}" is reserved and cannot be a brand color name`);
+    if ((RESERVED_BRAND_NAMES as readonly string[]).includes(entry.name))
+      report(['brand', index, 'name'], `"${entry.name}" is reserved and cannot be a brand color name`);
   });
   value.families?.forEach((entry, index) => {
-    if ((RESERVED_TOKEN_NAMES as readonly string[]).includes(entry.name)) report(['families', index, 'name'], `"${entry.name}" is reserved: the token files use it for a group of tokens`);
+    if ((RESERVED_TOKEN_NAMES as readonly string[]).includes(entry.name))
+      report(['families', index, 'name'], `"${entry.name}" is reserved: the token files use it for a group of tokens`);
   });
-  for (const [key, label] of [['brand', 'brand color'], ['official', 'official color'], ['families', 'family']] as const) {
+  for (const [key, label] of [
+    ['brand', 'brand color'],
+    ['official', 'official color'],
+    ['families', 'family'],
+  ] as const) {
     const seen = new Set<string>();
     value[key]?.forEach((entry, index) => {
       if (seen.has(entry.name)) report([key, index, 'name'], `the ${label} name "${entry.name}" is used twice`);

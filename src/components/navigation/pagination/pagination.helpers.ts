@@ -5,8 +5,14 @@ export const pageSizeList = (value: string | readonly number[] | null | undefine
   return numbers.filter((n) => n > 0);
 };
 
-export interface PageNumber { readonly type: 'page'; readonly n: number }
-export interface PageGap { readonly type: 'gap'; readonly key: string }
+export interface PageNumber {
+  readonly type: 'page';
+  readonly n: number;
+}
+export interface PageGap {
+  readonly type: 'gap';
+  readonly key: string;
+}
 export type PageEntry = PageNumber | PageGap;
 
 // The page numbers to show: first, last, current, 1 neighbor each side. A gap of exactly 1 page shows that page.

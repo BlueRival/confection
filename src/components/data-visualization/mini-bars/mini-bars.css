@@ -17,13 +17,27 @@
     fill: var(--cf-color-dataviz-categorical-1);
   }
 
-  .cf-mini-bars__bar--s2 { fill: var(--cf-color-dataviz-categorical-2); }
-  .cf-mini-bars__bar--s3 { fill: var(--cf-color-dataviz-categorical-3); }
-  .cf-mini-bars__bar--s4 { fill: var(--cf-color-dataviz-categorical-4); }
-  .cf-mini-bars__bar--s5 { fill: var(--cf-color-dataviz-categorical-5); }
-  .cf-mini-bars__bar--s6 { fill: var(--cf-color-dataviz-categorical-6); }
-  .cf-mini-bars__bar--s7 { fill: var(--cf-color-dataviz-categorical-7); }
-  .cf-mini-bars__bar--s8 { fill: var(--cf-color-dataviz-categorical-8); }
+  .cf-mini-bars__bar--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-mini-bars__bar--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-mini-bars__bar--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-mini-bars__bar--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-mini-bars__bar--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-mini-bars__bar--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-mini-bars__bar--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
 
   /* With the last bar emphasized, the earlier bars step back to a neutral that still meets 3:1 against the surface. */
   .cf-mini-bars__bar--muted {

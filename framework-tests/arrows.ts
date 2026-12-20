@@ -20,7 +20,11 @@ export function arrowsNotTurned(): ArrowReport {
   // The way the arrow points on the screen: the effect of its own turn, scale and transform, in the order CSS applies them, on a step to the right.
   const way = (arrow: SVGElement): string => {
     const style = getComputedStyle(arrow);
-    const parts = [style.rotate === 'none' ? '' : `rotate(${style.rotate})`, style.scale === 'none' ? '' : `scale(${style.scale.split(' ').join(', ')})`, style.transform === 'none' ? '' : style.transform];
+    const parts = [
+      style.rotate === 'none' ? '' : `rotate(${style.rotate})`,
+      style.scale === 'none' ? '' : `scale(${style.scale.split(' ').join(', ')})`,
+      style.transform === 'none' ? '' : style.transform,
+    ];
     const matrix = new DOMMatrix(parts.join(' ').trim() || 'none');
     const end = matrix.transformPoint(new DOMPoint(1, 0));
     const start = matrix.transformPoint(new DOMPoint(0, 0));
@@ -39,9 +43,14 @@ export function arrowsNotTurned(): ArrowReport {
   else root.setAttribute('dir', dir);
   const sampleOf = (arrow: Element): string => {
     let at: Node | null = arrow;
-    while (at !== null && !(at instanceof HTMLElement && at.dataset['sheet'] === 'sample')) at = at.parentNode instanceof ShadowRoot ? at.parentNode.host : at.parentNode;
+    while (at !== null && !(at instanceof HTMLElement && at.dataset['sheet'] === 'sample'))
+      at = at.parentNode instanceof ShadowRoot ? at.parentNode.host : at.parentNode;
     return at instanceof HTMLElement ? at.title : '(no sample)';
   };
-  const notTurned = arrows.flatMap((arrow, index) => (after[index] === mirrored(before[index] ?? '') ? [] : [`${sampleOf(arrow)}: ${arrow.dataset['icon'] ?? ''} ${before[index] ?? ''} -> ${after[index] ?? ''}`]));
+  const notTurned = arrows.flatMap((arrow, index) =>
+    after[index] === mirrored(before[index] ?? '')
+      ? []
+      : [`${sampleOf(arrow)}: ${arrow.dataset['icon'] ?? ''} ${before[index] ?? ''} -> ${after[index] ?? ''}`],
+  );
   return { checked: arrows.length, notTurned };
 }

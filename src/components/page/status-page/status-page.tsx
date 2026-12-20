@@ -15,7 +15,9 @@ interface IndexedNotice {
 }
 
 const pill = (part: string, tone: string, text: string): VNode => (
-  <span part={part} class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: tone !== 'neutral' }}>{text}</span>
+  <span part={part} class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: tone !== 'neutral' }}>
+    {text}
+  </span>
 );
 
 /**
@@ -61,10 +63,16 @@ const pill = (part: string, tone: string, text: string): VNode => (
 @Component({
   tag: 'cf-status-page',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'status-page.css',
-    '../../status/status-pill/status-pill.css', '../../text-styles/eyebrow-label/eyebrow-label.css', '../../text-styles/page-title/page-title.css',
-    '../../text-styles/body-text/body-text.css', '../../text-styles/caption-text/caption-text.css',
-    '../../text-styles/section-heading/section-heading.css', 'status-page.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'status-page.css',
+    '../../status/status-pill/status-pill.css',
+    '../../text-styles/eyebrow-label/eyebrow-label.css',
+    '../../text-styles/page-title/page-title.css',
+    '../../text-styles/body-text/body-text.css',
+    '../../text-styles/caption-text/caption-text.css',
+    '../../text-styles/section-heading/section-heading.css',
+    'status-page.host.css',
   ],
   shadow: true,
 })
@@ -106,12 +114,21 @@ export class CfStatusPage {
     return (
       <article part="notice" class="cf-status-page__notice">
         <div class="cf-status-page__notice-head">
-          <NoticeTitle part="notice-title" class="cf-status-page__notice-title">{heading}</NoticeTitle>
+          <NoticeTitle part="notice-title" class="cf-status-page__notice-title">
+            {heading}
+          </NoticeTitle>
           {stage ? pill('notice-stage', STAGE_TONE[stage] ?? 'neutral', stateWord(this.host, stage)) : null}
         </div>
-        <p part="notice-text" class="cf-status-page__notice-text"><slot name={this.noticeItems.slotName(index)}></slot></p>
-        <p part="notice-meta" class="cf-caption-text">{incident ? ['Started ', time, '.'] : [time, '.']}{' '}
-          <cf-link href={itemText(item, 'href') || '#'}>{textOf(this.host, incident ? 'readIncidentUpdates' : 'readMaintenanceNotice')}<span class="cf-visually-hidden-text">{' '}{textOf(this.host, 'forItem', { name: heading })}</span></cf-link></p>
+        <p part="notice-text" class="cf-status-page__notice-text">
+          <slot name={this.noticeItems.slotName(index)}></slot>
+        </p>
+        <p part="notice-meta" class="cf-caption-text">
+          {incident ? ['Started ', time, '.'] : [time, '.']}{' '}
+          <cf-link href={itemText(item, 'href') || '#'}>
+            {textOf(this.host, incident ? 'readIncidentUpdates' : 'readMaintenanceNotice')}
+            <span class="cf-visually-hidden-text"> {textOf(this.host, 'forItem', { name: heading })}</span>
+          </cf-link>
+        </p>
       </article>
     );
   }
@@ -121,10 +138,18 @@ export class CfStatusPage {
     const SectionTitle = heads.section;
     return (
       <section part={section.part} class="cf-status-page__section" aria-labelledby={section.id}>
-        <SectionTitle part="section-title" class="cf-section-heading" id={section.id}>{textOf(this.host, section.title)}</SectionTitle>
-        {list.length === 0
-          ? <p part="none" class="cf-status-page__none">{textOf(this.host, section.none)}</p>
-          : <div part="notices" class="cf-status-page__notices">{list.map(({ item, index }) => this.renderNotice(item, index, heads.notice))}</div>}
+        <SectionTitle part="section-title" class="cf-section-heading" id={section.id}>
+          {textOf(this.host, section.title)}
+        </SectionTitle>
+        {list.length === 0 ? (
+          <p part="none" class="cf-status-page__none">
+            {textOf(this.host, section.none)}
+          </p>
+        ) : (
+          <div part="notices" class="cf-status-page__notices">
+            {list.map(({ item, index }) => this.renderNotice(item, index, heads.notice))}
+          </div>
+        )}
       </section>
     );
   }
@@ -133,8 +158,14 @@ export class CfStatusPage {
     return (
       <section part="overall" class={`cf-status-page__overall cf-status-page__overall--${overall.tone}`} aria-labelledby="overall-title">
         <Icon name={overall.icon} class="cf-status-page__overall-icon" />
-        <SectionTitle part="overall-title" class="cf-status-page__overall-title" id="overall-title">{textOf(this.host, overall.title)}</SectionTitle>
-        {this.summary ? <p part="overall-text" class="cf-status-page__overall-text">{this.summary}</p> : null}
+        <SectionTitle part="overall-title" class="cf-status-page__overall-title" id="overall-title">
+          {textOf(this.host, overall.title)}
+        </SectionTitle>
+        {this.summary ? (
+          <p part="overall-text" class="cf-status-page__overall-text">
+            {this.summary}
+          </p>
+        ) : null}
       </section>
     );
   }
@@ -144,8 +175,14 @@ export class CfStatusPage {
     return (
       <li part="service" class="cf-status-page__service">
         <div class="cf-status-page__service-text">
-          <p part="service-name" class="cf-status-page__service-name">{itemText(service, 'name')}</p>
-          {itemText(service, 'description') ? <p part="service-description" class="cf-status-page__service-description">{itemText(service, 'description')}</p> : null}
+          <p part="service-name" class="cf-status-page__service-name">
+            {itemText(service, 'name')}
+          </p>
+          {itemText(service, 'description') ? (
+            <p part="service-description" class="cf-status-page__service-description">
+              {itemText(service, 'description')}
+            </p>
+          ) : null}
         </div>
         {pill('service-state', SERVICE_TONE[state] ?? 'neutral', stateWord(this.host, state))}
       </li>
@@ -156,7 +193,9 @@ export class CfStatusPage {
     if (!services.length) return null;
     return (
       <section part="services" class="cf-status-page__section" aria-labelledby="services-title">
-        <SectionTitle part="section-title" class="cf-section-heading" id="services-title">{textOf(this.host, 'services')}</SectionTitle>
+        <SectionTitle part="section-title" class="cf-section-heading" id="services-title">
+          {textOf(this.host, 'services')}
+        </SectionTitle>
         <ul part="service-list" class="cf-status-page__services">
           {services.map((service) => this.renderService(service))}
         </ul>
@@ -168,16 +207,26 @@ export class CfStatusPage {
     if (!this.slots.has('history')) return null;
     return (
       <section part="history" class="cf-status-page__section" aria-labelledby="history-title">
-        <SectionTitle part="section-title" class="cf-section-heading" id="history-title">{textOf(this.host, 'past90Days')}</SectionTitle>
+        <SectionTitle part="section-title" class="cf-section-heading" id="history-title">
+          {textOf(this.host, 'past90Days')}
+        </SectionTitle>
         <slot name="history"></slot>
-        {this.slots.has('history-link') ? <p class="cf-caption-text"><slot name="history-link"></slot></p> : null}
+        {this.slots.has('history-link') ? (
+          <p class="cf-caption-text">
+            <slot name="history-link"></slot>
+          </p>
+        ) : null}
       </section>
     );
   }
 
   render(): VNode {
     const level = Number(this.headingLevel) || 1;
-    const heads: StatusHeadings = { title: headingTag(level, 1), section: headingTag(Math.min(6, level + 1), 2), notice: headingTag(Math.min(6, level + 2), 3) };
+    const heads: StatusHeadings = {
+      title: headingTag(level, 1),
+      section: headingTag(Math.min(6, level + 1), 2),
+      notice: headingTag(Math.min(6, level + 2), 3),
+    };
     const Title = heads.title;
     const services = this.serviceItems.elements;
     const notices = this.noticeItems.elements.map((item, index) => ({ item, index }));
@@ -185,16 +234,34 @@ export class CfStatusPage {
     return (
       <div part="base" class="cf-status-page">
         <header part="heading" class="cf-status-page__heading">
-          {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
-          <Title part="title" class="cf-page-title">{this.heading}</Title>
-          {this.slots.has('lead') ? <p part="lead" class="cf-body-text"><slot name="lead"></slot></p> : null}
+          {this.eyebrow ? (
+            <p part="eyebrow" class="cf-eyebrow-label">
+              {this.eyebrow}
+            </p>
+          ) : null}
+          <Title part="title" class="cf-page-title">
+            {this.heading}
+          </Title>
+          {this.slots.has('lead') ? (
+            <p part="lead" class="cf-body-text">
+              <slot name="lead"></slot>
+            </p>
+          ) : null}
         </header>
 
         {overall ? this.renderOverall(overall, heads.section) : null}
 
         <div class="cf-status-page__columns">
-          {this.renderNoticeSection({ part: 'incidents', id: 'incidents-title', title: 'activeIncidents', none: 'noActiveIncidents', kind: 'incident' }, notices, heads)}
-          {this.renderNoticeSection({ part: 'maintenance', id: 'maintenance-title', title: 'plannedMaintenance', none: 'noPlannedMaintenance', kind: 'maintenance' }, notices, heads)}
+          {this.renderNoticeSection(
+            { part: 'incidents', id: 'incidents-title', title: 'activeIncidents', none: 'noActiveIncidents', kind: 'incident' },
+            notices,
+            heads,
+          )}
+          {this.renderNoticeSection(
+            { part: 'maintenance', id: 'maintenance-title', title: 'plannedMaintenance', none: 'noPlannedMaintenance', kind: 'maintenance' },
+            notices,
+            heads,
+          )}
         </div>
 
         {this.renderServices(services, heads.section)}

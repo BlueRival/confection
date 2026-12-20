@@ -13,7 +13,13 @@ import type { VNode } from '@stencil/core';
  */
 @Component({
   tag: 'cf-settings-row',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'settings-screen.css', '../../text-styles/caption-text/caption-text.css', 'settings-row.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'settings-screen.css',
+    '../../text-styles/caption-text/caption-text.css',
+    'settings-row.host.css',
+  ],
   shadow: true,
 })
 export class CfSettingsRow {
@@ -26,8 +32,14 @@ export class CfSettingsRow {
     return (
       <div part="base" class="cf-settings-screen__row">
         <div part="text" class="cf-settings-screen__row-text">
-          <span part="title" class="cf-settings-screen__row-title">{this.heading}</span>
-          {this.description ? <span part="description" class="cf-caption-text">{this.description}</span> : null}
+          <span part="title" class="cf-settings-screen__row-title">
+            {this.heading}
+          </span>
+          {this.description ? (
+            <span part="description" class="cf-caption-text">
+              {this.description}
+            </span>
+          ) : null}
         </div>
         <slot></slot>
       </div>

@@ -47,7 +47,10 @@ function countVulnerabilities(): number {
   let total = 0;
   for (const lock of locks) {
     // npm audit exits with 1 when it finds a vulnerability; the count is in its report either way.
-    const report = execFileSync('sh', ['-c', 'npm audit --package-lock-only --json || true'], { cwd: path.join(ROOT, path.dirname(lock)), encoding: 'utf8' });
+    const report = execFileSync('sh', ['-c', 'npm audit --package-lock-only --json || true'], {
+      cwd: path.join(ROOT, path.dirname(lock)),
+      encoding: 'utf8',
+    });
     total += auditSchema.parse(JSON.parse(report)).metadata.vulnerabilities.total;
   }
   return total;
@@ -75,5 +78,7 @@ const recorded = metricsSchema.parse(JSON.parse(fs.readFileSync(FILE, 'utf8')));
 const { metrics, worse } = nextMetrics(recorded, await measure());
 if (!CHECK) fs.writeFileSync(FILE, `${JSON.stringify(metrics, null, 2)}\n`);
 for (const line of worse) console.error(`Worse than metrics.json: ${line}`);
-console.log(`Coverage, ${String(Object.values(metrics.testDefinitions).reduce((sum, n) => sum + n, 0))} test definitions and ${String(metrics.vulnerabilities)} vulnerabilities checked.`);
+console.log(
+  `Coverage, ${String(Object.values(metrics.testDefinitions).reduce((sum, n) => sum + n, 0))} test definitions and ${String(metrics.vulnerabilities)} vulnerabilities checked.`,
+);
 process.exitCode = worse.length > 0 ? 1 : 0;

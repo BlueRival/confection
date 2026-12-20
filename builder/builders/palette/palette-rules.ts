@@ -49,7 +49,11 @@ const ruleSchema = z.object({ name: z.string(), colors: resolvedSchema }).readon
 export type Rule = z.infer<typeof ruleSchema>;
 
 const paletteSchema = z
-  .object({ offered: z.array(z.string()).readonly(), excluded: z.array(excludedSchema).readonly(), rules: z.record(modeSchema, z.array(ruleSchema).readonly()).readonly() })
+  .object({
+    offered: z.array(z.string()).readonly(),
+    excluded: z.array(excludedSchema).readonly(),
+    rules: z.record(modeSchema, z.array(ruleSchema).readonly()).readonly(),
+  })
   .readonly();
 export type Palette = z.infer<typeof paletteSchema>;
 
@@ -57,7 +61,8 @@ export type Palette = z.infer<typeof paletteSchema>;
 export const mirror = (step: number): number => 100 - step;
 
 // The step `delta` places from `step` in the list of steps, held at the ends of the list.
-const stepBy = (steps: readonly number[], step: number, delta: number): number => steps[Math.min(steps.length - 1, Math.max(0, steps.indexOf(step) + delta))] ?? step;
+const stepBy = (steps: readonly number[], step: number, delta: number): number =>
+  steps[Math.min(steps.length - 1, Math.max(0, steps.indexOf(step) + delta))] ?? step;
 
 /** The hex values, in upper case, of the reserved colors in one theme: the colors of the meanings and of the severities. */
 export const exclusiveValues = (mode: Mode, { hexOf, choices }: Pick<PaletteContext, 'hexOf' | 'choices'>): Set<string> =>
@@ -68,7 +73,12 @@ export const exclusiveValues = (mode: Mode, { hexOf, choices }: Pick<PaletteCont
  * and the lightest ink of the neutral ramp) the one that has the most contrast, the first of them when two have the same. It fails when even that
  * one is under the ratio `min`.
  */
-export function pickInk(background: string, min: number, mode: Mode, { hexOf, neutral, choices }: PaletteContext): { readonly c: string; readonly r: number } {
+export function pickInk(
+  background: string,
+  min: number,
+  mode: Mode,
+  { hexOf, neutral, choices }: PaletteContext,
+): { readonly c: string; readonly r: number } {
   const candidates = choices.ink.map((token) => hexOf(mode, filled(token, { neutral })));
   const scored = candidates.map((c) => ({ c, r: contrast(c, background) }));
   const best = scored.reduce((a, b) => (b.r > a.r ? b : a));
@@ -127,7 +137,11 @@ export function paletteCss({ rules }: Palette, { prefix, header }: { readonly pr
       .join('\n');
   const vars = (mode: Mode, selector: string, indent: string): string =>
     `${indent}${selector} {\n${rules[mode]
-      .map(({ name, colors }) => (['background', 'foreground', 'border', 'icon'] as const).map((part) => `${indent}  --${prefix}-palette-${name}-${part}: ${colors[part]};`).join('\n'))
+      .map(({ name, colors }) =>
+        (['background', 'foreground', 'border', 'icon'] as const)
+          .map((part) => `${indent}  --${prefix}-palette-${name}-${part}: ${colors[part]};`)
+          .join('\n'),
+      )
       .join('\n')}\n${indent}}`;
   return [
     `/* ${header} */`,

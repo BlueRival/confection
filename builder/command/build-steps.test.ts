@@ -59,6 +59,8 @@ it('names a package that the compiler of Angular needs and the application does 
   fs.mkdirSync(at('tmp'));
   vi.stubEnv('TMPDIR', at('tmp'));
   install('@angular/compiler-cli', '@angular/core');
-  expect(() => makeWorkFolder({ confection: CONFECTION, packageJson: {}, angularCompiler: at('node_modules', '@angular', 'compiler-cli'), isPart })).toThrow('The package rxjs is not installed');
+  expect(() =>
+    makeWorkFolder({ confection: CONFECTION, packageJson: {}, angularCompiler: at('node_modules', '@angular', 'compiler-cli'), isPart }),
+  ).toThrow('The package rxjs is not installed');
   expect(fs.readdirSync(at('tmp'))).toEqual([]);
 });

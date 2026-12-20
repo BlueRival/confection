@@ -44,13 +44,27 @@ export class CfCallout {
   render() {
     const variant = ICONS[this.variant] ? this.variant : 'info';
     return (
-      <div part="base" class={{ 'cf-callout': true, [`cf-callout--${variant}`]: variant !== 'info' }} role="note"
-        aria-labelledby={this.heading ? 'title' : undefined}>
+      <div
+        part="base"
+        class={{ 'cf-callout': true, [`cf-callout--${variant}`]: variant !== 'info' }}
+        role="note"
+        aria-labelledby={this.heading ? 'title' : undefined}
+      >
         <Icon name={ICONS[variant] ?? 'info'} class="cf-callout__icon" />
         <div class="cf-callout__content">
-          {this.heading ? <p part="title" class="cf-callout__title" id="title">{this.heading}</p> : null}
-          <div part="body" class={{ 'cf-callout__body': true, 'cf-callout__body--text': this.slots.hasText() }}><slot></slot></div>
-          {this.slots.has('actions') ? <div part="actions" class="cf-callout__actions"><slot name="actions"></slot></div> : null}
+          {this.heading ? (
+            <p part="title" class="cf-callout__title" id="title">
+              {this.heading}
+            </p>
+          ) : null}
+          <div part="body" class={{ 'cf-callout__body': true, 'cf-callout__body--text': this.slots.hasText() }}>
+            <slot></slot>
+          </div>
+          {this.slots.has('actions') ? (
+            <div part="actions" class="cf-callout__actions">
+              <slot name="actions"></slot>
+            </div>
+          ) : null}
         </div>
       </div>
     );

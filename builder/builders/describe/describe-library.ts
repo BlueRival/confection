@@ -26,7 +26,10 @@ const jsonText = z.string().transform((text, context) => {
 function defaultOf(text: string | undefined): z.infer<ReturnType<typeof z.json>> | undefined {
   const quoted = /^'([^'\\]*)'$/.exec(text ?? '')?.[1];
   if (quoted !== undefined) return quoted;
-  const asJson = (text ?? '').replace(/([{,]\s*)(\w+):/g, '$1"$2":').replaceAll("'", '"').replace(/,(\s*[\]}])/g, '$1');
+  const asJson = (text ?? '')
+    .replace(/([{,]\s*)(\w+):/g, '$1"$2":')
+    .replaceAll("'", '"')
+    .replace(/,(\s*[\]}])/g, '$1');
   return jsonText.safeParse(asJson).data ?? undefined;
 }
 
@@ -35,7 +38,10 @@ function valuesOf(prop: DocsProp, library: TypeLibrary): readonly string[] | und
   const given = prop.values.filter((one) => one.type !== 'undefined');
   const values = given.flatMap((one) => (one.value === undefined ? [] : [one.value]));
   if (values.length === 0 || values.length < given.length) return undefined;
-  const source = [prop.complexType.original, ...Object.values(prop.complexType.references).map((one) => library[one.id ?? '']?.declaration ?? '')].join('\n');
+  const source = [
+    prop.complexType.original,
+    ...Object.values(prop.complexType.references).map((one) => library[one.id ?? '']?.declaration ?? ''),
+  ].join('\n');
   const place = (value: string): number => source.indexOf(`'${value}'`);
   return values.toSorted((a, b) => place(a) - place(b));
 }
@@ -43,7 +49,14 @@ function valuesOf(prop: DocsProp, library: TypeLibrary): readonly string[] | und
 function propertyOf(prop: DocsProp, library: TypeLibrary) {
   const values = valuesOf(prop, library);
   const standard = defaultOf(prop.default);
-  return { name: prop.name, ...(prop.attr !== undefined && { attribute: prop.attr }), type: oneLine(prop.complexType.original), ...(values && { values }), ...(standard !== undefined && { default: standard }), description: oneLine(prop.docs) };
+  return {
+    name: prop.name,
+    ...(prop.attr !== undefined && { attribute: prop.attr }),
+    type: oneLine(prop.complexType.original),
+    ...(values && { values }),
+    ...(standard !== undefined && { default: standard }),
+    description: oneLine(prop.docs),
+  };
 }
 
 // The types of the library that a component names, and those that they name.
@@ -62,7 +75,14 @@ const componentOf = (component: DocsComponent, library: TypeLibrary, files: Decl
   tag: component.tag,
   description: oneLine(component.docs),
   properties: component.props.map((prop) => propertyOf(prop, library)),
-  events: component.events.map(({ event, detail, bubbles, cancelable, composed, docs }) => ({ name: event, detail: oneLine(detail), bubbles, cancelable, composed, description: oneLine(docs) })),
+  events: component.events.map(({ event, detail, bubbles, cancelable, composed, docs }) => ({
+    name: event,
+    detail: oneLine(detail),
+    bubbles,
+    cancelable,
+    composed,
+    description: oneLine(docs),
+  })),
   methods: component.methods.map(({ name, signature, docs }) => ({ name, signature: oneLine(signature), description: oneLine(docs) })),
   slots: component.slots.map(named),
   parts: component.parts.map(named),
@@ -79,7 +99,9 @@ export function describeLibrary({ items, ...library }: SourceItems, docs: Stenci
   const describeItem = (item: SourceItem) => {
     const all = byFolder.get(`${item.category}/${item.id}`) ?? [];
     const isMain = (component: DocsComponent): boolean => component.tag === `${library.prefix}-${item.id}`;
-    const components = [...all.filter(isMain), ...all.filter((component) => !isMain(component))].map((component) => componentOf(component, docs.typeLibrary, files));
+    const components = [...all.filter(isMain), ...all.filter((component) => !isMain(component))].map((component) =>
+      componentOf(component, docs.typeLibrary, files),
+    );
     const description = components[0]?.description ?? item.description;
     if (description === undefined) throw new BuilderError(`The item ${item.id} has no component and no description in its stylesheet`);
     return { ...item, description, components };

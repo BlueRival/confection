@@ -20,7 +20,9 @@ const codeOf = (name: string): string => `_${createHash('sha256').update(name).d
 
 // The code takes the place of the member; the variable keeps its name.
 const hideTaken = (names: string, own: ReadonlySet<string | undefined>): string =>
-  names.replace(TAKEN_NAME, (whole, comma: string, space: string, name: string, alias: string | undefined) => (own.has(name) ? `${comma}${space}${codeOf(name)}${alias ?? `: ${name}`}` : whole));
+  names.replace(TAKEN_NAME, (whole, comma: string, space: string, name: string, alias: string | undefined) =>
+    own.has(name) ? `${comma}${space}${codeOf(name)}${alias ?? `: ${name}`}` : whole,
+  );
 
 /** The text of a source file with a code in place of every name that only the inside of the library uses. */
 export function hideNames(text: string): string {

@@ -15,8 +15,15 @@ const PICTURES = [
   { src: '/c.jpg', alt: 'A market', caption: 'The market.' },
 ];
 
-interface GalleryHost extends HTMLElement { current: number; pictures: unknown }
-interface DialogHost extends HTMLElement { open: boolean; heading: string; close(reason?: string): Promise<void> }
+interface GalleryHost extends HTMLElement {
+  current: number;
+  pictures: unknown;
+}
+interface DialogHost extends HTMLElement {
+  open: boolean;
+  heading: string;
+  close(reason?: string): Promise<void>;
+}
 
 // A gallery, and what a person sees of the dialog.
 async function gallery(settings: Record<string, unknown> = {}) {
@@ -31,7 +38,11 @@ describe('image-gallery', () => {
   it('names each button after its picture, and lists the smaller file when there is one', async () => {
     const { host } = await gallery();
     const images = allInside(host, '[part="button"] img');
-    expect(images.map((image) => [image.getAttribute('src'), image.getAttribute('alt')])).toEqual([['/a-small.jpg', 'A harbor'], ['/b.jpg', 'A bridge'], ['/c.jpg', 'A market']]);
+    expect(images.map((image) => [image.getAttribute('src'), image.getAttribute('alt')])).toEqual([
+      ['/a-small.jpg', 'A harbor'],
+      ['/b.jpg', 'A bridge'],
+      ['/c.jpg', 'A market'],
+    ]);
   });
 
   it('shows the picture that is pressed large, and gives its position', async () => {
@@ -47,11 +58,19 @@ describe('image-gallery', () => {
     const changes = heard(host, 'cf-picture-change');
     await click(button('next'));
     await click(button('next'));
-    expect([large(), button('next').getAttribute('aria-disabled'), button('previous').getAttribute('aria-disabled')]).toEqual(['/c.jpg', 'true', null]);
+    expect([large(), button('next').getAttribute('aria-disabled'), button('previous').getAttribute('aria-disabled')]).toEqual([
+      '/c.jpg',
+      'true',
+      null,
+    ]);
     await click(button('previous'));
     await click(button('previous'));
     await click(button('previous'));
-    expect([large(), button('previous').getAttribute('aria-disabled'), changes]).toEqual(['/a.jpg', 'true', [{ current: 3 }, { current: 2 }, { current: 1 }]]);
+    expect([large(), button('previous').getAttribute('aria-disabled'), changes]).toEqual([
+      '/a.jpg',
+      'true',
+      [{ current: 3 }, { current: 2 }, { current: 1 }],
+    ]);
   });
 
   it('moves with the arrow keys, Home and End', async () => {

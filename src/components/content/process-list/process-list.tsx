@@ -73,8 +73,15 @@ export class CfProcessList {
     return (
       <li part="step" class="cf-process-list__step" aria-current={isCurrent ? 'step' : undefined}>
         <div class="cf-process-list__content">
-          <Heading part="title" class="cf-process-list__title">{heading}{isCurrent ? <span class="cf-visually-hidden-text">{textOf(this.host, 'currentStepNote')}</span> : null}</Heading>
-          {detail ? <div part="detail" class="cf-process-list__detail">{detail}</div> : null}
+          <Heading part="title" class="cf-process-list__title">
+            {heading}
+            {isCurrent ? <span class="cf-visually-hidden-text">{textOf(this.host, 'currentStepNote')}</span> : null}
+          </Heading>
+          {detail ? (
+            <div part="detail" class="cf-process-list__detail">
+              {detail}
+            </div>
+          ) : null}
         </div>
       </li>
     );

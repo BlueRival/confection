@@ -13,7 +13,9 @@ describe('textarea', () => {
   });
 });
 
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('how a textarea counts what is typed', () => {
   it('counts down with the right word, marks too much, and tells a screen reader near the limit once typing stops', async () => {

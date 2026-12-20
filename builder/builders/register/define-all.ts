@@ -9,13 +9,8 @@ export const defineNames = (declarations: string): string[] => [...new Set(decla
 
 /** The text of define-all.js: one function that calls every registering function. */
 export const defineAllModule = (names: readonly string[]): string =>
-  [
-    `import { ${names.join(', ')} } from './index.js';`,
-    'export function defineAll() {',
-    ...names.map((name) => `  ${name}();`),
-    '}',
-    '',
-  ].join('\n');
+  [`import { ${names.join(', ')} } from './index.js';`, 'export function defineAll() {', ...names.map((name) => `  ${name}();`), '}', ''].join('\n');
 
 /** The text of define-all.d.ts. */
-export const DEFINE_ALL_TYPES = '/** Registers every component of the library. A component that is registered already is left as it is. */\nexport declare function defineAll(): void;\n';
+export const DEFINE_ALL_TYPES =
+  '/** Registers every component of the library. A component that is registered already is left as it is. */\nexport declare function defineAll(): void;\n';

@@ -8,13 +8,27 @@
     stroke: none;
   }
 
-  .cf-stacked-area-chart__band--s2 { fill: var(--cf-color-dataviz-categorical-2); }
-  .cf-stacked-area-chart__band--s3 { fill: var(--cf-color-dataviz-categorical-3); }
-  .cf-stacked-area-chart__band--s4 { fill: var(--cf-color-dataviz-categorical-4); }
-  .cf-stacked-area-chart__band--s5 { fill: var(--cf-color-dataviz-categorical-5); }
-  .cf-stacked-area-chart__band--s6 { fill: var(--cf-color-dataviz-categorical-6); }
-  .cf-stacked-area-chart__band--s7 { fill: var(--cf-color-dataviz-categorical-7); }
-  .cf-stacked-area-chart__band--s8 { fill: var(--cf-color-dataviz-categorical-8); }
+  .cf-stacked-area-chart__band--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-stacked-area-chart__band--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-stacked-area-chart__band--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-stacked-area-chart__band--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-stacked-area-chart__band--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-stacked-area-chart__band--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-stacked-area-chart__band--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
 
   .cf-stacked-area-chart__tip {
     display: flex;
@@ -56,11 +70,25 @@
     background: var(--cf-color-dataviz-categorical-1);
   }
 
-  .cf-stacked-area-chart__key--s2 { background: var(--cf-color-dataviz-categorical-2); }
-  .cf-stacked-area-chart__key--s3 { background: var(--cf-color-dataviz-categorical-3); }
-  .cf-stacked-area-chart__key--s4 { background: var(--cf-color-dataviz-categorical-4); }
-  .cf-stacked-area-chart__key--s5 { background: var(--cf-color-dataviz-categorical-5); }
-  .cf-stacked-area-chart__key--s6 { background: var(--cf-color-dataviz-categorical-6); }
-  .cf-stacked-area-chart__key--s7 { background: var(--cf-color-dataviz-categorical-7); }
-  .cf-stacked-area-chart__key--s8 { background: var(--cf-color-dataviz-categorical-8); }
+  .cf-stacked-area-chart__key--s2 {
+    background: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-stacked-area-chart__key--s3 {
+    background: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-stacked-area-chart__key--s4 {
+    background: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-stacked-area-chart__key--s5 {
+    background: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-stacked-area-chart__key--s6 {
+    background: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-stacked-area-chart__key--s7 {
+    background: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-stacked-area-chart__key--s8 {
+    background: var(--cf-color-dataviz-categorical-8);
+  }
 }

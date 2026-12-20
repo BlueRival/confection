@@ -11,10 +11,11 @@ export const SMALLEST_BODY = 3;
 const isPrice = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
 
 /** The periods of the chart from its data. A period without all four values has no candle. */
-export const candlesOf = (data: readonly ChartRow[] | null | undefined): Candle[] => (data ?? []).map((row) => {
-  const { label = '', open, high, low, close } = row;
-  return { label, prices: isPrice(open) && isPrice(high) && isPrice(low) && isPrice(close) ? { open, high, low, close } : null };
-});
+export const candlesOf = (data: readonly ChartRow[] | null | undefined): Candle[] =>
+  (data ?? []).map((row) => {
+    const { label = '', open, high, low, close } = row;
+    return { label, prices: isPrice(open) && isPrice(high) && isPrice(low) && isPrice(close) ? { open, high, low, close } : null };
+  });
 
 export const moveOf = ({ open, close }: Prices): Move => {
   if (close === open) return 'unchanged';

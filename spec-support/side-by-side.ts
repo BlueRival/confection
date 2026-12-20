@@ -10,12 +10,14 @@ export interface Ended {
 
 /** Runs all of them and tells whether every one passed. */
 export async function sideBySide(names: readonly string[], run: (name: string) => Promise<Ended>, print: (text: string) => void): Promise<boolean> {
-  const results = await Promise.all(names.map(async (name) => {
-    const { passed, output } = await run(name);
-    print(output);
-    if (!passed) print(`${name} failed\n`);
-    return passed;
-  }));
+  const results = await Promise.all(
+    names.map(async (name) => {
+      const { passed, output } = await run(name);
+      print(output);
+      if (!passed) print(`${name} failed\n`);
+      return passed;
+    }),
+  );
   return results.every((passed) => passed);
 }
 

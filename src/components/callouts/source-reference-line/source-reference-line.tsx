@@ -15,7 +15,10 @@ import { Icon } from '../../../shared/icon/icon';
 @Component({
   tag: 'cf-source-reference-line',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'source-reference-line.css', 'source-reference-line.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'source-reference-line.css',
+    'source-reference-line.host.css',
   ],
   shadow: true,
 })
@@ -35,9 +38,17 @@ export class CfSourceReferenceLine {
     return (
       <p part="base" class={{ 'cf-source-reference-line': true, 'cf-source-reference-line--ruled': this.ruled }}>
         {this.icon ? <Icon name="document" class="cf-source-reference-line__icon" /> : null}
-        <span part="label" class="cf-source-reference-line__label">{this.label}</span>
+        <span part="label" class="cf-source-reference-line__label">
+          {this.label}
+        </span>
         <cite part="reference" class="cf-source-reference-line__reference">
-          {this.href ? <a part="link" href={this.href}>{this.reference}</a> : this.reference}
+          {this.href ? (
+            <a part="link" href={this.href}>
+              {this.reference}
+            </a>
+          ) : (
+            this.reference
+          )}
         </cite>
       </p>
     );

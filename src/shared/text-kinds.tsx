@@ -38,7 +38,9 @@ export const isIdentifier = (text: string): boolean => WHOLE_NAME.test(text);
 export function kindsOf(text: string): TextPart[] {
   const parts: TextPart[] = [];
   let at = 0;
-  const plain = (to: number): void => { if (to > at) parts.push({ kind: 'text', text: text.slice(at, to) }); };
+  const plain = (to: number): void => {
+    if (to > at) parts.push({ kind: 'text', text: text.slice(at, to) });
+  };
   for (const found of text.matchAll(KINDS)) {
     const named = Object.entries(found.groups ?? {}).find(([, group]) => group !== undefined);
     if (named === undefined) continue;
@@ -65,7 +67,13 @@ const draw: Record<TextKind, (text: string) => MarkedPart> = {
   text: (text) => text,
   identifier: piece,
   time: piece,
-  email: (text) => emailPieces(text).map((part, index) => <Fragment>{index > 0 ? <wbr /> : null}{piece(part)}</Fragment>),
+  email: (text) =>
+    emailPieces(text).map((part, index) => (
+      <Fragment>
+        {index > 0 ? <wbr /> : null}
+        {piece(part)}
+      </Fragment>
+    )),
 };
 
 /** The text with each time, identifier, and email address marked so that it never breaks inside itself. A text with none of them comes back as it is. */

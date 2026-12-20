@@ -54,8 +54,18 @@ const submenuClasses = (place: SubmenuPlace | null): Record<string, boolean> => 
 /** An item with its submenu. */
 export const submenuItem = ({ item, id, place, open, enterItem, enterSubmenu, renderEntry }: SubmenuView) => (
   <div role="none" class="cf-dropdown-menu__entry">
-    <button part="item" id={`item-${id}`} type="button" role="menuitem" class={itemClasses(item)} tabindex="-1" aria-haspopup="menu"
-      aria-expanded={place ? 'true' : 'false'} onClick={open} onPointerEnter={enterItem}>
+    <button
+      part="item"
+      id={`item-${id}`}
+      type="button"
+      role="menuitem"
+      class={itemClasses(item)}
+      tabindex="-1"
+      aria-haspopup="menu"
+      aria-expanded={place ? 'true' : 'false'}
+      onClick={open}
+      onPointerEnter={enterItem}
+    >
       {itemContent(item)}
       <Icon name="chevron-right" class="cf-dropdown-menu__more" />
     </button>

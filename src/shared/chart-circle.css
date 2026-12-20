@@ -6,7 +6,9 @@
     stroke-width: var(--cf-border-width-thin);
   }
 
-  .cf-chart-circle__ring--zero { stroke: var(--cf-color-border-strong); }
+  .cf-chart-circle__ring--zero {
+    stroke: var(--cf-color-border-strong);
+  }
 
   .cf-chart-circle__unit {
     fill: var(--cf-color-text-secondary);

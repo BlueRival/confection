@@ -20,10 +20,19 @@ function main(): number {
   const results = path.join(REPORTS, `${stamp}.json`);
   const built = run('npm', ['run', '-s', 'build:all']) === 0;
   const status = built
-    ? run(path.join(ROOT, 'node_modules', '.bin', 'vitest'), ['run', '--config', 'vitest.screen-reader.config.ts', '--reporter=default', '--reporter=json', `--outputFile.json=${results}`])
+    ? run(path.join(ROOT, 'node_modules', '.bin', 'vitest'), [
+        'run',
+        '--config',
+        'vitest.screen-reader.config.ts',
+        '--reporter=default',
+        '--reporter=json',
+        `--outputFile.json=${results}`,
+      ])
     : 1;
   const seconds = (Date.now() - startedAt.getTime()) / 1000;
-  const report = built ? writeReport(readJson(results), { commit, startedAt, seconds }) : `# Screen reader run, ${stamp}\nCommit ${commit}. Failed: the build failed.\n`;
+  const report = built
+    ? writeReport(readJson(results), { commit, startedAt, seconds })
+    : `# Screen reader run, ${stamp}\nCommit ${commit}. Failed: the build failed.\n`;
   fs.writeFileSync(path.join(REPORTS, `${stamp}.md`), report);
   process.stdout.write(`\n${report}`);
   return status;

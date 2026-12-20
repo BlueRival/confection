@@ -16,7 +16,13 @@ export const samples: readonly Sample[] = [
     settings: {
       headingLevel: 4,
       events: [
-        { time: '9:12 a.m.', datetime: '2026-10-30T09:12', heading: 'Sign-in stopped working', status: 'error', detail: 'People who were already signed in were not affected.' },
+        {
+          time: '9:12 a.m.',
+          datetime: '2026-10-30T09:12',
+          heading: 'Sign-in stopped working',
+          status: 'error',
+          detail: 'People who were already signed in were not affected.',
+        },
         { time: '9:20 a.m.', datetime: '2026-10-30T09:20', heading: 'Cause found', status: 'info', detail: 'A certificate had expired.' },
         { time: '9:41 a.m.', datetime: '2026-10-30T09:41', heading: 'Sign-in works again', status: 'success' },
       ],

@@ -10,7 +10,10 @@ export function renamePrefix(text: string, from: string, to: string): string {
   const names = new RegExp(`(?<![A-Za-z0-9])${from}(?=-[a-z]|\\.[a-z])`, 'g');
   const listeners = new RegExp(`\\bon${capitalized(from)}-`, 'g');
   const types = new RegExp(`\\bHTML${capitalized(from)}(?=[A-Z][A-Za-z]*Element\\b)`, 'g');
-  return text.replace(names, to).replace(listeners, `on${capitalized(to)}-`).replace(types, `HTML${capitalized(to)}`);
+  return text
+    .replace(names, to)
+    .replace(listeners, `on${capitalized(to)}-`)
+    .replace(types, `HTML${capitalized(to)}`);
 }
 
 /** True for a file whose text carries the prefix: a script or a stylesheet. Every other file is copied as it is. */

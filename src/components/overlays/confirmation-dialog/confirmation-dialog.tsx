@@ -23,7 +23,12 @@ import { textOf } from '../../../shared/language/language';
  */
 @Component({
   tag: 'cf-confirmation-dialog',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'confirmation-dialog.css', 'confirmation-dialog.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'confirmation-dialog.css',
+    'confirmation-dialog.host.css',
+  ],
   shadow: true,
 })
 export class CfConfirmationDialog {
@@ -112,27 +117,54 @@ export class CfConfirmationDialog {
 
   private renderConfirmText() {
     return (
-      <cf-text-input part="confirm-text" class="cf-confirmation-dialog__confirm-text" label={textOf(this.host, 'typeTextToConfirm', { text: this.requireText })}
-        hint={textOf(this.host, 'typeToConfirm', { button: this.confirmLabel ?? textOf(this.host, 'confirm') })} autocomplete="off" spellcheck="false"
-        value={this.typed} onInput={this.handleTyped} onKeyDown={this.handleKeydown}></cf-text-input>
+      <cf-text-input
+        part="confirm-text"
+        class="cf-confirmation-dialog__confirm-text"
+        label={textOf(this.host, 'typeTextToConfirm', { text: this.requireText })}
+        hint={textOf(this.host, 'typeToConfirm', { button: this.confirmLabel ?? textOf(this.host, 'confirm') })}
+        autocomplete="off"
+        spellcheck="false"
+        value={this.typed}
+        onInput={this.handleTyped}
+        onKeyDown={this.handleKeydown}
+      ></cf-text-input>
     );
   }
 
   render() {
     const warning = this.variant === 'warning';
     return (
-      <cf-modal-dialog part="dialog" size="sm" alert heading={this.heading} open={this.open} persistent={Boolean(this.requireText)}
-        onCf-open={this.handleOpen} onCf-close={this.handleClose}>
+      <cf-modal-dialog
+        part="dialog"
+        size="sm"
+        alert
+        heading={this.heading}
+        open={this.open}
+        persistent={Boolean(this.requireText)}
+        onCf-open={this.handleOpen}
+        onCf-close={this.handleClose}
+      >
         <div class="cf-confirmation-dialog__content">
           <div class="cf-confirmation-dialog__summary">
             {warning ? <Icon name="warning" class="cf-confirmation-dialog__icon" /> : null}
-            <p part="message" class="cf-confirmation-dialog__message">{this.message}</p>
+            <p part="message" class="cf-confirmation-dialog__message">
+              {this.message}
+            </p>
           </div>
           {this.requireText ? this.renderConfirmText() : null}
         </div>
-        <cf-button slot="footer" part="cancel-button" variant="secondary" onClick={this.handleCancel}>{this.cancelLabel ?? textOf(this.host, 'cancel')}</cf-button>
-        <cf-button slot="footer" part="confirm-button" variant={warning ? 'warning' : 'primary'} disabled={!this.canConfirm()}
-          onClick={this.handleConfirm}>{this.confirmLabel ?? textOf(this.host, 'confirm')}</cf-button>
+        <cf-button slot="footer" part="cancel-button" variant="secondary" onClick={this.handleCancel}>
+          {this.cancelLabel ?? textOf(this.host, 'cancel')}
+        </cf-button>
+        <cf-button
+          slot="footer"
+          part="confirm-button"
+          variant={warning ? 'warning' : 'primary'}
+          disabled={!this.canConfirm()}
+          onClick={this.handleConfirm}
+        >
+          {this.confirmLabel ?? textOf(this.host, 'confirm')}
+        </cf-button>
       </cf-modal-dialog>
     );
   }

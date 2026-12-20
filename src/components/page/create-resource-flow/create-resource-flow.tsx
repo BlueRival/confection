@@ -47,8 +47,12 @@ const ERRORS_SLOT = { class: 'cf-create-resource-flow__errors' };
 @Component({
   tag: 'cf-create-resource-flow',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/slotted-container.css', '../../../shared/visually-hidden-text.css', 'create-resource-flow.css',
-    '../../text-styles/section-heading/section-heading.css', 'create-resource-flow.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/slotted-container.css',
+    '../../../shared/visually-hidden-text.css',
+    'create-resource-flow.css',
+    '../../text-styles/section-heading/section-heading.css',
+    'create-resource-flow.host.css',
   ],
   shadow: true,
 })
@@ -204,26 +208,55 @@ export class CfCreateResourceFlow {
   private renderList(): VNode[] {
     const CountTitle = headingTag(Math.min(6, Number(this.headingLevel) + 1), 2);
     return [
-      <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel} lead={this.lead || undefined}>
-        <cf-button slot="actions" part="primary-button" iconStart="plus" onClick={this.handleOpen}>{this.createLabel ?? textOf(this.host, 'create')}</cf-button>
+      <cf-page-header
+        part="header"
+        eyebrow={this.eyebrow || undefined}
+        heading={this.heading}
+        heading-level={this.headingLevel}
+        lead={this.lead || undefined}
+      >
+        <cf-button slot="actions" part="primary-button" iconStart="plus" onClick={this.handleOpen}>
+          {this.createLabel ?? textOf(this.host, 'create')}
+        </cf-button>
       </cf-page-header>,
-      this.countText ? <CountTitle part="count" class="cf-section-heading">{this.countText}</CountTitle> : null,
-      this.slots.has() ? <div part="list" class="cf-create-resource-flow__list"><slot></slot></div> : null,
+      this.countText ? (
+        <CountTitle part="count" class="cf-section-heading">
+          {this.countText}
+        </CountTitle>
+      ) : null,
+      this.slots.has() ? (
+        <div part="list" class="cf-create-resource-flow__list">
+          <slot></slot>
+        </div>
+      ) : null,
     ];
   }
 
   private renderPageForm(): VNode[] {
     // The last level has no address. The breadcrumb takes an empty one for none.
-    const trail: BreadcrumbLevel[] = [...(this.trail ?? []), { text: this.listLabel || this.heading, href: LIST_HREF }, { text: (this.createLabel ?? textOf(this.host, 'create')) }];
+    const trail: BreadcrumbLevel[] = [
+      ...(this.trail ?? []),
+      { text: this.listLabel || this.heading, href: LIST_HREF },
+      { text: this.createLabel ?? textOf(this.host, 'create') },
+    ];
     return [
       <cf-breadcrumb part="breadcrumb" trail={trail} onClick={this.handleBreadcrumbClick}></cf-breadcrumb>,
-      <cf-page-header part="form-header" eyebrow={this.eyebrow || undefined} heading={this.createLabel ?? textOf(this.host, 'create')} heading-level={this.headingLevel}></cf-page-header>,
+      <cf-page-header
+        part="form-header"
+        eyebrow={this.eyebrow || undefined}
+        heading={this.createLabel ?? textOf(this.host, 'create')}
+        heading-level={this.headingLevel}
+      ></cf-page-header>,
       <form part="form" class="cf-create-resource-flow__form" noValidate onSubmit={this.handleSubmit} onKeyDown={this.handleKeydown}>
         <slot name="errors"></slot>
         <slot name="fields" {...FIELDS_SLOT}></slot>
         <div part="actions" class="cf-create-resource-flow__actions">
-          <cf-button part="cancel-button" variant="tertiary" onClick={this.handleCancel}>{this.cancelLabel ?? textOf(this.host, 'cancel')}</cf-button>
-          <cf-button part="submit-button" type="submit" loading={this.busy}>{this.createLabel ?? textOf(this.host, 'create')}</cf-button>
+          <cf-button part="cancel-button" variant="tertiary" onClick={this.handleCancel}>
+            {this.cancelLabel ?? textOf(this.host, 'cancel')}
+          </cf-button>
+          <cf-button part="submit-button" type="submit" loading={this.busy}>
+            {this.createLabel ?? textOf(this.host, 'create')}
+          </cf-button>
         </div>
       </form>,
     ];
@@ -233,12 +266,24 @@ export class CfCreateResourceFlow {
   // and to keep focus inside. The footer button submits for the dialog.
   private renderModal(): VNode {
     return (
-      <cf-modal-dialog part="dialog" class="cf-slotted-container" heading={this.createLabel ?? textOf(this.host, 'create')} size="md" open={this.view === 'form'}
-        onCf-open={this.handleDialogOpen} onCf-close={this.handleDialogClose} onKeyDown={this.handleKeydown}>
+      <cf-modal-dialog
+        part="dialog"
+        class="cf-slotted-container"
+        heading={this.createLabel ?? textOf(this.host, 'create')}
+        size="md"
+        open={this.view === 'form'}
+        onCf-open={this.handleDialogOpen}
+        onCf-close={this.handleDialogClose}
+        onKeyDown={this.handleKeydown}
+      >
         <slot name="errors" {...ERRORS_SLOT}></slot>
         <slot name="fields" {...FIELDS_SLOT}></slot>
-        <cf-button slot="footer" part="cancel-button" variant="tertiary" onClick={this.handleCancel}>{this.cancelLabel ?? textOf(this.host, 'cancel')}</cf-button>
-        <cf-button slot="footer" part="submit-button" loading={this.busy} onClick={this.handleSubmitClick}>{this.createLabel ?? textOf(this.host, 'create')}</cf-button>
+        <cf-button slot="footer" part="cancel-button" variant="tertiary" onClick={this.handleCancel}>
+          {this.cancelLabel ?? textOf(this.host, 'cancel')}
+        </cf-button>
+        <cf-button slot="footer" part="submit-button" loading={this.busy} onClick={this.handleSubmitClick}>
+          {this.createLabel ?? textOf(this.host, 'create')}
+        </cf-button>
       </cf-modal-dialog>
     );
   }
@@ -249,7 +294,9 @@ export class CfCreateResourceFlow {
       <div part="base" class="cf-create-resource-flow">
         {pageForm ? this.renderPageForm() : this.renderList()}
         {this.form === 'page' ? null : this.renderModal()}
-        <p part="status" class="cf-visually-hidden-text" role="status" aria-live="polite">{this.status}</p>
+        <p part="status" class="cf-visually-hidden-text" role="status" aria-live="polite">
+          {this.status}
+        </p>
       </div>
     );
   }

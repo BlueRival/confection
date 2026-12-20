@@ -52,9 +52,15 @@ form.addEventListener('submit', (event) => {
   callout.textContent = `${fields.get('name')} watches ${TEAMS.find(({ value }) => value === fields.get('team'))?.label}. Email is ${fields.has('email') ? 'on' : 'off'}.`;
   saved.replaceChildren(callout);
 });
-find('#ask').addEventListener('click', () => { dialog.open = true; });
-find('#cancel').addEventListener('click', () => { dialog.open = false; });
-dialog.addEventListener('cf-close', () => { dialog.open = false; });
+find('#ask').addEventListener('click', () => {
+  dialog.open = true;
+});
+find('#cancel').addEventListener('click', () => {
+  dialog.open = false;
+});
+dialog.addEventListener('cf-close', () => {
+  dialog.open = false;
+});
 find('#remove').addEventListener('click', () => {
   saved.replaceChildren();
   dialog.open = false;

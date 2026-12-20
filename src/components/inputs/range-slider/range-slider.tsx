@@ -27,8 +27,13 @@ type End = 'start' | 'end';
 @Component({
   tag: 'cf-range-slider',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../slider/slider.css', 'range-slider.css', 'range-slider.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../slider/slider.css',
+    'range-slider.css',
+    'range-slider.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -159,24 +164,46 @@ export class CfRangeSlider extends CfField {
   private renderInput(which: End, n: number): VNode {
     const front = which === 'start' && n > (this.min + this.max) / 2;
     return (
-      <input part={which} id={which === 'start' ? 'control' : 'end'} type="range"
+      <input
+        part={which}
+        id={which === 'start' ? 'control' : 'end'}
+        type="range"
         class={{ 'cf-slider__input': true, 'cf-range-slider__input': true, 'cf-range-slider__input--front': front }}
-        min={this.min} max={this.max} step={this.step} value={String(n)} ref={liveValue(String(n))} disabled={this.disabled}
-        aria-label={`${this.label}, ${which === 'start' ? (this.startLabel ?? textOf(this.host, 'lowest')) : (this.endLabel ?? textOf(this.host, 'highest'))}`} aria-valuetext={withUnit(n, this.unit, languageOf(this.host))}
+        min={this.min}
+        max={this.max}
+        step={this.step}
+        value={String(n)}
+        ref={liveValue(String(n))}
+        disabled={this.disabled}
+        aria-label={`${this.label}, ${which === 'start' ? (this.startLabel ?? textOf(this.host, 'lowest')) : (this.endLabel ?? textOf(this.host, 'highest'))}`}
+        aria-valuetext={withUnit(n, this.unit, languageOf(this.host))}
         aria-invalid={this.shownError ? 'true' : undefined}
-        onInput={(event: Event) => this.handleInput(which, event)} onChange={this.tellChange} />
+        onInput={(event: Event) => this.handleInput(which, event)}
+        onChange={this.tellChange}
+      />
     );
   }
 
   private renderTrack({ start, end }: Record<End, number>): VNode {
     const share = (n: number): string => `${(n / (this.max - this.min || 1)) * 100}%`;
     return (
-      <div part="track" class="cf-slider__track cf-range-slider__track" onPointerDown={this.handlePointerDown} onPointerMove={this.handlePointerMove}
-        onPointerUp={this.handlePointerEnd} onPointerCancel={this.handlePointerEnd}>
-        <span class={{ 'cf-slider__rail': true, 'cf-range-slider__rail': true, 'cf-slider__rail--disabled': this.disabled }} aria-hidden="true"></span>
+      <div
+        part="track"
+        class="cf-slider__track cf-range-slider__track"
+        onPointerDown={this.handlePointerDown}
+        onPointerMove={this.handlePointerMove}
+        onPointerUp={this.handlePointerEnd}
+        onPointerCancel={this.handlePointerEnd}
+      >
+        <span
+          class={{ 'cf-slider__rail': true, 'cf-range-slider__rail': true, 'cf-slider__rail--disabled': this.disabled }}
+          aria-hidden="true"
+        ></span>
         <span class="cf-range-slider__way" aria-hidden="true">
-          <span class={{ 'cf-range-slider__fill': true, 'cf-range-slider__fill--disabled': this.disabled }}
-            style={{ insetInlineStart: share(start - this.min), inlineSize: share(end - start) }}></span>
+          <span
+            class={{ 'cf-range-slider__fill': true, 'cf-range-slider__fill--disabled': this.disabled }}
+            style={{ insetInlineStart: share(start - this.min), inlineSize: share(end - start) }}
+          ></span>
         </span>
         {this.renderInput('start', start)}
         {this.renderInput('end', end)}
@@ -187,11 +214,21 @@ export class CfRangeSlider extends CfField {
   render(): VNode {
     const numbers = this.numbers;
     return (
-      <div part="field" role="group" aria-labelledby="label" aria-describedby={this.describedBy}
-        class={{ 'cf-slider': true, 'cf-slider--error': Boolean(this.error) }}>
+      <div
+        part="field"
+        role="group"
+        aria-labelledby="label"
+        aria-describedby={this.describedBy}
+        class={{ 'cf-slider': true, 'cf-slider--error': Boolean(this.error) }}
+      >
         <div class="cf-slider__header">
           {this.renderLabel()}
-          <output part="value" class="cf-slider__value" htmlFor="control end">{textOf(this.host, 'fromTo', { from: numberText(numbers.start, languageOf(this.host)), to: withUnit(numbers.end, this.unit, languageOf(this.host)) })}</output>
+          <output part="value" class="cf-slider__value" htmlFor="control end">
+            {textOf(this.host, 'fromTo', {
+              from: numberText(numbers.start, languageOf(this.host)),
+              to: withUnit(numbers.end, this.unit, languageOf(this.host)),
+            })}
+          </output>
         </div>
         {this.renderHint()}
         {this.renderError()}
@@ -199,7 +236,8 @@ export class CfRangeSlider extends CfField {
           {this.renderTrack(numbers)}
           {this.hideScale ? null : (
             <div part="scale" class="cf-slider__scale" aria-hidden="true">
-              <span>{withUnit(this.min, this.unit, languageOf(this.host))}</span><span>{withUnit(this.max, this.unit, languageOf(this.host))}</span>
+              <span>{withUnit(this.min, this.unit, languageOf(this.host))}</span>
+              <span>{withUnit(this.max, this.unit, languageOf(this.host))}</span>
             </div>
           )}
         </div>

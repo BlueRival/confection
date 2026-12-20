@@ -5,7 +5,13 @@ import path from 'node:path';
 import type { Browser, Page } from 'playwright';
 
 const ORIGIN = 'http://localhost';
-const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+const TYPES: Readonly<Record<string, string>> = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.woff2': 'font/woff2',
+  '.svg': 'image/svg+xml',
+};
 const VIEW = { width: 1280, height: 900 };
 const EXAMPLE_BUTTONS = ['Save', 'Cancel'] as const;
 
@@ -42,12 +48,13 @@ function collectErrors(page: Page): string[] {
 }
 
 // The family of the title, and the families the browser has loaded a file of.
-const readFonts = (page: Page): Promise<{ titleFont: string; fontsLoaded: string[] }> => page.evaluate(async () => {
-  await document.fonts.ready;
-  const title = document.querySelector('h1');
-  const loaded = [...document.fonts].filter(({ status }) => status === 'loaded').map(({ family }) => family.replaceAll('"', ''));
-  return { titleFont: title === null ? '' : getComputedStyle(title).fontFamily, fontsLoaded: [...new Set(loaded)].sort() };
-});
+const readFonts = (page: Page): Promise<{ titleFont: string; fontsLoaded: string[] }> =>
+  page.evaluate(async () => {
+    await document.fonts.ready;
+    const title = document.querySelector('h1');
+    const loaded = [...document.fonts].filter(({ status }) => status === 'loaded').map(({ family }) => family.replaceAll('"', ''));
+    return { titleFont: title === null ? '' : getComputedStyle(title).fontFamily, fontsLoaded: [...new Set(loaded)].sort() };
+  });
 
 async function saveAlert(page: Page): Promise<string> {
   await page.getByRole('textbox', { name: 'Alert name' }).fill('Spring budget');
@@ -115,14 +122,16 @@ export async function useExample(browser: Browser, folder: string): Promise<Exam
     page.setDefaultTimeout(10_000);
     const errors = collectErrors(page);
     const logged: string[] = [];
-    page.on('console', (message) => { if (message.type() === 'log') logged.push(message.text()); });
+    page.on('console', (message) => {
+      if (message.type() === 'log') logged.push(message.text());
+    });
     await serve(page, folder);
     await page.goto(`${ORIGIN}/example.html`, { waitUntil: 'load' });
     await page.getByRole('button', { name: 'Cancel' }).waitFor();
     const names: string[] = [];
     for (const name of EXAMPLE_BUTTONS) {
       const button = page.getByRole('button', { name, exact: true });
-      if (await button.count() !== 1) continue;
+      if ((await button.count()) !== 1) continue;
       names.push(name);
       await button.click();
     }

@@ -5,7 +5,10 @@ import type { Ended } from './side-by-side.ts';
 // Runs that end only when the test says so, in the order it says.
 function mockRuns() {
   const ends = new Map<string, (ended: Ended) => void>();
-  const run = (name: string): Promise<Ended> => new Promise((resolve) => { ends.set(name, resolve); });
+  const run = (name: string): Promise<Ended> =>
+    new Promise((resolve) => {
+      ends.set(name, resolve);
+    });
   const end = (name: string, passed: boolean): void => ends.get(name)?.({ passed, output: `all of ${name}\n` });
   return { ends, run, end };
 }

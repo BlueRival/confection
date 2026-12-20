@@ -46,7 +46,13 @@ interface Metrics {
  */
 @Component({
   tag: 'cf-onboarding-tour',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'onboarding-tour.css', 'onboarding-tour.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    'onboarding-tour.css',
+    'onboarding-tour.host.css',
+  ],
   shadow: true,
 })
 export class CfOnboardingTour {
@@ -61,7 +67,12 @@ export class CfOnboardingTour {
 
   @State() _centered = false;
   /** When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`, and `step`. */
-  @Event({ eventName: 'cf-step-change', bubbles: true, composed: true, cancelable: false }) cfStepChange!: EventEmitter<{ index: number; previousIndex: number; count: number; step: TourStep | undefined }>;
+  @Event({ eventName: 'cf-step-change', bubbles: true, composed: true, cancelable: false }) cfStepChange!: EventEmitter<{
+    index: number;
+    previousIndex: number;
+    count: number;
+    step: TourStep | undefined;
+  }>;
   /** When the user chooses Done on the last step. */
   @Event({ eventName: 'cf-complete', bubbles: true, composed: true, cancelable: false }) cfComplete!: EventEmitter<{ count: number }>;
   /** When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the step shown. */
@@ -315,18 +326,35 @@ export class CfOnboardingTour {
     return (
       <div class="cf-onboarding-tour">
         <div part="ring" class="cf-onboarding-tour__ring" aria-hidden="true" hidden={this._centered}></div>
-        <div part="panel" class={{ 'cf-onboarding-tour__panel': true, 'cf-onboarding-tour__panel--centered': this._centered }}
-          role="dialog" tabindex="-1" aria-labelledby={`${this.uid}-heading`} aria-describedby={`${this.uid}-body`}>
-          <p part="count" class="cf-onboarding-tour__count" aria-live="polite">{textOf(this.host, 'stepOf', { step: this.index + 1, count })}</p>
-          <h2 part="heading" class="cf-onboarding-tour__heading" id={`${this.uid}-heading`}>{step.heading}</h2>
-          <p part="body" class="cf-onboarding-tour__body" id={`${this.uid}-body`}>{step.body}</p>
+        <div
+          part="panel"
+          class={{ 'cf-onboarding-tour__panel': true, 'cf-onboarding-tour__panel--centered': this._centered }}
+          role="dialog"
+          tabindex="-1"
+          aria-labelledby={`${this.uid}-heading`}
+          aria-describedby={`${this.uid}-body`}
+        >
+          <p part="count" class="cf-onboarding-tour__count" aria-live="polite">
+            {textOf(this.host, 'stepOf', { step: this.index + 1, count })}
+          </p>
+          <h2 part="heading" class="cf-onboarding-tour__heading" id={`${this.uid}-heading`}>
+            {step.heading}
+          </h2>
+          <p part="body" class="cf-onboarding-tour__body" id={`${this.uid}-body`}>
+            {step.body}
+          </p>
           <div part="actions" class="cf-onboarding-tour__actions">
-            <button part="skip" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-onboarding-tour__skip"
-              onClick={this.handleSkip}>{textOf(this.host, 'skipTour')}</button>
+            <button part="skip" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-onboarding-tour__skip" onClick={this.handleSkip}>
+              {textOf(this.host, 'skipTour')}
+            </button>
             {this.index > 0 ? (
-              <button part="back" type="button" class="cf-button cf-button--secondary cf-button--sm" onClick={this.handleBack}>{textOf(this.host, 'back')}</button>
+              <button part="back" type="button" class="cf-button cf-button--secondary cf-button--sm" onClick={this.handleBack}>
+                {textOf(this.host, 'back')}
+              </button>
             ) : null}
-            <button part="next" type="button" class="cf-button cf-button--primary cf-button--sm" onClick={this.handleNext}>{textOf(this.host, last ? 'done' : 'next')}</button>
+            <button part="next" type="button" class="cf-button cf-button--primary cf-button--sm" onClick={this.handleNext}>
+              {textOf(this.host, last ? 'done' : 'next')}
+            </button>
           </div>
         </div>
       </div>

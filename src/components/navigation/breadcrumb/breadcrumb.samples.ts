@@ -4,7 +4,14 @@ export const samples: readonly Sample[] = [
   {
     name: 'Trail as a setting',
     tag: 'cf-breadcrumb',
-    settings: { trail: [{ text: 'Home', href: '#home' }, { text: 'Projects', href: '#projects' }, { text: 'Storefront', href: '#storefront' }, { text: 'Budget' }] },
+    settings: {
+      trail: [
+        { text: 'Home', href: '#home' },
+        { text: 'Projects', href: '#projects' },
+        { text: 'Storefront', href: '#storefront' },
+        { text: 'Budget' },
+      ],
+    },
     html: '',
   },
   {

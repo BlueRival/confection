@@ -58,9 +58,13 @@ const DEFAULTS = {
 @Component({
   tag: 'cf-approval-flow',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'approval-flow.css',
-    '../../status/status-pill/status-pill.css', '../../text-styles/section-heading/section-heading.css',
-    '../../layout-primitives/stack/stack.css', 'approval-flow.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'approval-flow.css',
+    '../../status/status-pill/status-pill.css',
+    '../../text-styles/section-heading/section-heading.css',
+    '../../layout-primitives/stack/stack.css',
+    'approval-flow.host.css',
   ],
   shadow: true,
 })
@@ -70,7 +74,11 @@ export class CfApprovalFlow {
   /** The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`. */
   @Event({ eventName: 'cf-action', bubbles: true, composed: true, cancelable: false }) cfAction!: EventEmitter<{ action: string }>;
   /** The element changed its own state after an action. `detail` is `{ state, previous, action }`. */
-  @Event({ eventName: 'cf-state-change', bubbles: true, composed: true, cancelable: false }) cfStateChange!: EventEmitter<{ state: ApprovalState; previous: ApprovalState; action: string }>;
+  @Event({ eventName: 'cf-state-change', bubbles: true, composed: true, cancelable: false }) cfStateChange!: EventEmitter<{
+    state: ApprovalState;
+    previous: ApprovalState;
+    action: string;
+  }>;
 
   /** The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected. */
   @Prop({ reflect: true, mutable: true }) state: ApprovalState = 'Draft';
@@ -134,11 +142,21 @@ export class CfApprovalFlow {
   private renderStage(stage: Element, index: number, mark: StageMark): VNode {
     const glyph = MARKER_ICON[mark];
     return (
-      <li part="stage" class={{ 'cf-approval-flow__stage': true, [`cf-approval-flow__stage--${mark}`]: true }}
-        aria-current={mark === 'current' || mark === 'returned' || mark === 'rejected' ? 'step' : undefined}>
-        <span part="marker" class="cf-approval-flow__marker" aria-hidden="true">{glyph ? <Icon name={glyph} class="cf-approval-flow__marker-icon" /> : index + 1}</span>
-        <span part="stage-name" class="cf-approval-flow__stage-name">{itemText(stage, 'name')}<span class="cf-visually-hidden-text">: {textOf(this.host, MARKER_WORD[mark])}</span></span>
-        <span part="stage-detail" class="cf-approval-flow__stage-detail">{itemText(stage, 'detail')}</span>
+      <li
+        part="stage"
+        class={{ 'cf-approval-flow__stage': true, [`cf-approval-flow__stage--${mark}`]: true }}
+        aria-current={mark === 'current' || mark === 'returned' || mark === 'rejected' ? 'step' : undefined}
+      >
+        <span part="marker" class="cf-approval-flow__marker" aria-hidden="true">
+          {glyph ? <Icon name={glyph} class="cf-approval-flow__marker-icon" /> : index + 1}
+        </span>
+        <span part="stage-name" class="cf-approval-flow__stage-name">
+          {itemText(stage, 'name')}
+          <span class="cf-visually-hidden-text">: {textOf(this.host, MARKER_WORD[mark])}</span>
+        </span>
+        <span part="stage-detail" class="cf-approval-flow__stage-detail">
+          {itemText(stage, 'detail')}
+        </span>
       </li>
     );
   }
@@ -157,8 +175,16 @@ export class CfApprovalFlow {
         <Icon name={closed ? 'check' : 'clock'} class="cf-approval-flow__next-icon" />
         <div class="cf-approval-flow__next-body">
           <p class="cf-approval-flow__next-label">{textOf(this.host, 'nextStep')}</p>
-          {this.nextWho ? <p part="next-who" class="cf-approval-flow__next-who">{this.nextWho}</p> : null}
-          {this.nextWhen ? <p part="next-when" class="cf-approval-flow__next-when">{this.nextWhen}</p> : null}
+          {this.nextWho ? (
+            <p part="next-who" class="cf-approval-flow__next-who">
+              {this.nextWho}
+            </p>
+          ) : null}
+          {this.nextWhen ? (
+            <p part="next-when" class="cf-approval-flow__next-when">
+              {this.nextWhen}
+            </p>
+          ) : null}
         </div>
       </div>
     );
@@ -168,7 +194,9 @@ export class CfApprovalFlow {
     const Title = headingTag(this.headingLevel, 2);
     return (
       <div part="activity" class="cf-stack">
-        <Title part="activity-title" class="cf-section-heading">{this.activityHeading ?? textOf(this.host, 'activity')}</Title>
+        <Title part="activity-title" class="cf-section-heading">
+          {this.activityHeading ?? textOf(this.host, 'activity')}
+        </Title>
         <ol part="events" class="cf-approval-flow__activity">
           {this.events.map(({ date, text }) => (
             <li part="event" class="cf-approval-flow__event">
@@ -186,7 +214,11 @@ export class CfApprovalFlow {
     if (!actions.length) return null;
     return (
       <div part="actions" class="cf-approval-flow__actions">
-        {actions.map(([variant, label, key]) => <cf-button part="action" variant={variant} onClick={() => void this.act(key)}>{textOf(this.host, label)}</cf-button>)}
+        {actions.map(([variant, label, key]) => (
+          <cf-button part="action" variant={variant} onClick={() => void this.act(key)}>
+            {textOf(this.host, label)}
+          </cf-button>
+        ))}
       </div>
     );
   }
@@ -196,8 +228,14 @@ export class CfApprovalFlow {
     return (
       <section part="flow" class="cf-approval-flow" aria-label={textOf(this.host, 'approvalStatus')}>
         <div part="header" class="cf-approval-flow__header">
-          {this.number ? <span part="number" class="cf-approval-flow__number">{this.number}</span> : null}
-          <span part="status-pill" class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>{stateWord(this.host, this.state)}</span>
+          {this.number ? (
+            <span part="number" class="cf-approval-flow__number">
+              {this.number}
+            </span>
+          ) : null}
+          <span part="status-pill" class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>
+            {stateWord(this.host, this.state)}
+          </span>
         </div>
         {stages.length ? this.renderTracker(stages, MARKS[this.state] ?? MARKS['Draft'] ?? []) : null}
         {this.nextWho || this.nextWhen ? this.renderNext(this.state === 'Rejected') : null}
@@ -216,8 +254,14 @@ export class CfApprovalFlow {
           <cf-card part="card">{this.renderFlow(stages)}</cf-card>
           {this.events?.length ? this.renderActivity() : null}
         </div>
-        {hasSummary ? <div part="summary"><slot></slot></div> : null}
-        <p part="status" class="cf-visually-hidden-text" role="status" aria-live="polite">{this.announcement}</p>
+        {hasSummary ? (
+          <div part="summary">
+            <slot></slot>
+          </div>
+        ) : null}
+        <p part="status" class="cf-visually-hidden-text" role="status" aria-live="polite">
+          {this.announcement}
+        </p>
       </div>
     );
   }

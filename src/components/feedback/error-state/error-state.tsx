@@ -28,8 +28,11 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-error-state',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../empty-state/empty-state.css',
-    'error-state.css', 'error-state.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../empty-state/empty-state.css',
+    'error-state.css',
+    'error-state.host.css',
   ],
   shadow: true,
 })
@@ -70,8 +73,16 @@ export class CfErrorState {
   private renderReference() {
     return (
       <p part="reference" class="cf-error-state__reference">
-        <span>{textOf(this.host, 'referenceCode')}</span>{' '}<span part="code" class="cf-error-state__code">{this.reference}</span>
-        {this.time ? <Fragment>{' '}<span>{textOf(this.host, 'atTime', { time: this.time })}</span></Fragment> : null}
+        <span>{textOf(this.host, 'referenceCode')}</span>{' '}
+        <span part="code" class="cf-error-state__code">
+          {this.reference}
+        </span>
+        {this.time ? (
+          <Fragment>
+            {' '}
+            <span>{textOf(this.host, 'atTime', { time: this.time })}</span>
+          </Fragment>
+        ) : null}
       </p>
     );
   }
@@ -80,14 +91,33 @@ export class CfErrorState {
     const page = this.variant === 'page';
     const Heading = headingTag(this.headingLevel ?? (page ? 1 : 2), page ? 1 : 2);
     return (
-      <section part="base" class={{ 'cf-empty-state': true, 'cf-empty-state--bordered': !page, 'cf-error-state--page': page }}
-        aria-labelledby={this.heading ? 'title' : undefined} role={page ? undefined : 'alert'} aria-busy={this.retrying ? 'true' : undefined}>
-        <span part="art" class="cf-empty-state__art cf-error-state__art" aria-hidden="true"><Icon name="error" class="cf-empty-state__icon" /></span>
-        {this.heading ? <Heading part="title" class="cf-empty-state__title" id="title">{this.heading}</Heading> : null}
-        {this.slots.has() ? <p part="text" class="cf-empty-state__text"><slot></slot></p> : null}
+      <section
+        part="base"
+        class={{ 'cf-empty-state': true, 'cf-empty-state--bordered': !page, 'cf-error-state--page': page }}
+        aria-labelledby={this.heading ? 'title' : undefined}
+        role={page ? undefined : 'alert'}
+        aria-busy={this.retrying ? 'true' : undefined}
+      >
+        <span part="art" class="cf-empty-state__art cf-error-state__art" aria-hidden="true">
+          <Icon name="error" class="cf-empty-state__icon" />
+        </span>
+        {this.heading ? (
+          <Heading part="title" class="cf-empty-state__title" id="title">
+            {this.heading}
+          </Heading>
+        ) : null}
+        {this.slots.has() ? (
+          <p part="text" class="cf-empty-state__text">
+            <slot></slot>
+          </p>
+        ) : null}
         <div part="actions" class="cf-empty-state__actions">
-          <cf-button part="retry" loading={this.retrying} onClick={this.handleRetry}>{textOf(this.host, 'tryAgain')}</cf-button>
-          <cf-button part="status" variant="tertiary" href={this.statusHref}>{textOf(this.host, 'checkServiceStatus')}</cf-button>
+          <cf-button part="retry" loading={this.retrying} onClick={this.handleRetry}>
+            {textOf(this.host, 'tryAgain')}
+          </cf-button>
+          <cf-button part="status" variant="tertiary" href={this.statusHref}>
+            {textOf(this.host, 'checkServiceStatus')}
+          </cf-button>
         </div>
         {this.reference ? this.renderReference() : null}
       </section>

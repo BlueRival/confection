@@ -79,7 +79,8 @@ export class CfSideNavigation {
   private toggleGroup(index: number): void {
     const open = new Set(this.openGroups);
     const opening = !open.has(index);
-    if (opening) open.add(index); else open.delete(index);
+    if (opening) open.add(index);
+    else open.delete(index);
     this.openGroups = open;
     this.cfToggle.emit({ open: opening, label: this.items[index]?.label });
   }
@@ -95,13 +96,18 @@ export class CfSideNavigation {
   private renderLink(item: SideNavigationItem, { child = false, parent = false }: LinkOptions = {}) {
     const showIcon = !child && (item.icon || this.collapsed);
     return (
-      <a part="link" class={{
-        'cf-side-navigation__link': true,
-        'cf-side-navigation__link--child': child,
-        'cf-side-navigation__link--parent': parent,
-        'cf-side-navigation__link--has-current': parent && Boolean(item.children?.some((entry) => entry.current)),
-      }} href={item.href ?? item.children?.[0]?.href ?? '#'} aria-current={item.current ? 'page' : undefined}
-        title={this.collapsed && !child ? item.label : undefined}>
+      <a
+        part="link"
+        class={{
+          'cf-side-navigation__link': true,
+          'cf-side-navigation__link--child': child,
+          'cf-side-navigation__link--parent': parent,
+          'cf-side-navigation__link--has-current': parent && Boolean(item.children?.some((entry) => entry.current)),
+        }}
+        href={item.href ?? item.children?.[0]?.href ?? '#'}
+        aria-current={item.current ? 'page' : undefined}
+        title={this.collapsed && !child ? item.label : undefined}
+      >
         {showIcon ? <Icon name={item.icon ?? 'document'} class="cf-side-navigation__icon" /> : null}
         <span class="cf-side-navigation__label">{item.label}</span>
       </a>
@@ -115,13 +121,22 @@ export class CfSideNavigation {
       <li class="cf-side-navigation__item">
         <div class="cf-side-navigation__row">
           {this.renderLink(item, { parent: true })}
-          <button part="expander" class="cf-side-navigation__expander" type="button" aria-expanded={open ? 'true' : 'false'}
-            aria-controls={id} aria-label={textOf(this.host, 'groupPages', { name: item.label })} onClick={() => this.toggleGroup(index)}>
+          <button
+            part="expander"
+            class="cf-side-navigation__expander"
+            type="button"
+            aria-expanded={open ? 'true' : 'false'}
+            aria-controls={id}
+            aria-label={textOf(this.host, 'groupPages', { name: item.label })}
+            onClick={() => this.toggleGroup(index)}
+          >
             <Icon name={open ? 'chevron-up' : 'chevron-down'} class="cf-side-navigation__icon" />
           </button>
         </div>
         <ul class="cf-side-navigation__sublist" id={id} hidden={!open}>
-          {(item.children ?? []).map((child) => <li>{this.renderLink(child, { child: true })}</li>)}
+          {(item.children ?? []).map((child) => (
+            <li>{this.renderLink(child, { child: true })}</li>
+          ))}
         </ul>
       </li>
     );
@@ -129,7 +144,11 @@ export class CfSideNavigation {
 
   private renderItem(item: SideNavigationItem, index: number) {
     if (!item.children?.length) {
-      return <li class="cf-side-navigation__item"><div class="cf-side-navigation__row">{this.renderLink(item)}</div></li>;
+      return (
+        <li class="cf-side-navigation__item">
+          <div class="cf-side-navigation__row">{this.renderLink(item)}</div>
+        </li>
+      );
     }
     return this.renderGroup(item, index);
   }
@@ -143,8 +162,14 @@ export class CfSideNavigation {
     };
     return (
       <nav part="navigation" class={classes} aria-label={this.label ?? textOf(this.host, 'section')} onKeyDown={this.handleKeydown}>
-        <button part="toggle" class="cf-side-navigation__toggle" type="button" aria-expanded={this.open ? 'true' : 'false'}
-          aria-controls="list" onClick={() => this.setOpen(!this.open)}>
+        <button
+          part="toggle"
+          class="cf-side-navigation__toggle"
+          type="button"
+          aria-expanded={this.open ? 'true' : 'false'}
+          aria-controls="list"
+          onClick={() => this.setOpen(!this.open)}
+        >
           <span>{this.toggleLabel ?? textOf(this.host, 'inThisSection')}</span>
           <Icon name={this.open ? 'chevron-up' : 'chevron-down'} class="cf-side-navigation__icon" />
         </button>

@@ -21,7 +21,12 @@ const has = (file: string): boolean => packed.includes(file) || packed.some((nam
 
 beforeAll(() => {
   // npm lists the files and writes none. Its scripts would build the library again.
-  const printed = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+  const printed = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+    maxBuffer: 64 * 1024 * 1024,
+  });
   const listed: unknown = JSON.parse(printed);
   packed = packSchema.parse(Array.isArray(listed) ? listed : Object.values(Object(listed)))[0]?.files.map((file) => file.path) ?? [];
   manifest = packageSchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
@@ -35,18 +40,35 @@ describe('the file that a user installs', () => {
   });
 
   it('has the command, and what the command builds a library from', () => {
-    expect([manifest.bin.confection, ...SOURCE, 'builder/compiled/stencil.config.js', 'builder/compiled/angular-component-lib', 'builder/compiled/runtimes/react/runtime.js', 'builder/stock'].filter((file) => !has(file))).toEqual([]);
+    expect(
+      [
+        manifest.bin.confection,
+        ...SOURCE,
+        'builder/compiled/stencil.config.js',
+        'builder/compiled/angular-component-lib',
+        'builder/compiled/runtimes/react/runtime.js',
+        'builder/stock',
+      ].filter((file) => !has(file)),
+    ).toEqual([]);
   });
 
   it('has the licenses of the software and of the fonts in it', () => {
     expect(['LICENSE', 'dist/THIRD-PARTY-LICENSES.txt'].filter((file) => !has(file))).toEqual([]);
     const fonts = [...new Set(packed.filter((file) => /\.(?:woff2|ttf|otf)$/.test(file)).map((file) => path.dirname(file)))];
     expect(fonts.length).toBeGreaterThan(0);
-    expect(fonts.filter((folder) => !packed.some((file) => /licen[sc]e|ofl/i.test(path.basename(file)) && folder.startsWith(path.dirname(file))))).toEqual([]);
+    expect(
+      fonts.filter((folder) => !packed.some((file) => /licen[sc]e|ofl/i.test(path.basename(file)) && folder.startsWith(path.dirname(file)))),
+    ).toEqual([]);
   });
 
   it('has no test, no test page and nothing that only the work on Confection needs', () => {
-    expect(packed.filter((file) => /\.(?:test|spec)\.tsx?$|^(?:framework-tests|library-tests|minify-tests|coverage)\/|^src\/generated\/|\/tsconfig\.json$/.test(file) && file !== 'wrappers/angular/tsconfig.json')).toEqual([]);
+    expect(
+      packed.filter(
+        (file) =>
+          /\.(?:test|spec)\.tsx?$|^(?:framework-tests|library-tests|minify-tests|coverage)\/|^src\/generated\/|\/tsconfig\.json$/.test(file) &&
+          file !== 'wrappers/angular/tsconfig.json',
+      ),
+    ).toEqual([]);
   });
 
   it('asks nobody to install a framework that the application does not use', () => {

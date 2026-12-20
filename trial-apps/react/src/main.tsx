@@ -1,7 +1,21 @@
 import { useState } from 'react';
 import type { SubmitEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { CfAppHeader, CfAppShell, CfBarChart, CfButton, CfCard, CfCheckbox, CfDataTable, CfMetricCard, CfModalDialog, CfPrimaryNavigation, CfSelect, CfSuccessCallout, CfTextInput } from 'design-system/react';
+import {
+  CfAppHeader,
+  CfAppShell,
+  CfBarChart,
+  CfButton,
+  CfCard,
+  CfCheckbox,
+  CfDataTable,
+  CfMetricCard,
+  CfModalDialog,
+  CfPrimaryNavigation,
+  CfSelect,
+  CfSuccessCallout,
+  CfTextInput,
+} from 'design-system/react';
 import 'design-system/fonts.css';
 import 'design-system/tokens.css';
 import 'design-system/elements.css';
@@ -35,23 +49,55 @@ function App() {
           <p className="cf-lead-paragraph">A trial app in React. Its components are from a library that one command built from brand.json.</p>
         </div>
         <div className="cf-grid cf-grid--cols-3">
-          <CfMetricCard label="Spend this month" value="$229,580" delta="6.3%" direction="increase" sentiment="negative" context="compared with September" />
-          <CfMetricCard label="Savings found" value="$18,200" delta="$4,100" direction="increase" sentiment="positive" context="compared with September" />
+          <CfMetricCard
+            label="Spend this month"
+            value="$229,580"
+            delta="6.3%"
+            direction="increase"
+            sentiment="negative"
+            context="compared with September"
+          />
+          <CfMetricCard
+            label="Savings found"
+            value="$18,200"
+            delta="$4,100"
+            direction="increase"
+            sentiment="positive"
+            context="compared with September"
+          />
           <CfMetricCard label="Teams over budget" value="1" delta="2" direction="decrease" sentiment="positive" context="compared with September" />
         </div>
         <div className="cf-grid cf-grid--cols-2">
-          <CfBarChart label="Spend by team" format="currency" data={SPEND} references={BUDGET} categoryLabel="Team" valueLabel="Spend" summary="Billing is the only team over the $60,000 monthly budget." />
+          <CfBarChart
+            label="Spend by team"
+            format="currency"
+            data={SPEND}
+            references={BUDGET}
+            categoryLabel="Team"
+            valueLabel="Spend"
+            summary="Billing is the only team over the $60,000 monthly budget."
+          />
           <CfDataTable caption="Largest projects" columns={COLUMNS} rows={PROJECTS} />
         </div>
         <CfCard>
           <form className="cf-stack" onSubmit={save}>
             <h2 className="cf-section-heading">Add a budget alert</h2>
             <CfTextInput label="Alert name" name="name" required value={name} onInput={(event) => setName(event.currentTarget.value)} />
-            <CfSelect label="Team" name="team" placeholder="Select a team" required options={TEAMS} value={team} onChange={(event) => setTeam(event.currentTarget.value)} />
+            <CfSelect
+              label="Team"
+              name="team"
+              placeholder="Select a team"
+              required
+              options={TEAMS}
+              value={team}
+              onChange={(event) => setTeam(event.currentTarget.value)}
+            />
             <CfCheckbox label="Email the project owners" name="email" checked={email} onChange={(event) => setEmail(event.currentTarget.checked)} />
             <div className="cf-cluster">
               <CfButton type="submit">Save alert</CfButton>
-              <CfButton variant="secondary" onClick={() => setAsking(true)}>Delete all alerts</CfButton>
+              <CfButton variant="secondary" onClick={() => setAsking(true)}>
+                Delete all alerts
+              </CfButton>
             </div>
           </form>
         </CfCard>
@@ -59,8 +105,12 @@ function App() {
       </CfAppShell>
       <CfModalDialog heading="Delete all alerts?" open={asking} onCfClose={() => setAsking(false)}>
         <p className="cf-body-text">This removes the budget alerts of every team.</p>
-        <CfButton slot="footer" variant="tertiary" onClick={() => setAsking(false)}>Cancel</CfButton>
-        <CfButton slot="footer" variant="warning" onClick={remove}>Delete alerts</CfButton>
+        <CfButton slot="footer" variant="tertiary" onClick={() => setAsking(false)}>
+          Cancel
+        </CfButton>
+        <CfButton slot="footer" variant="warning" onClick={remove}>
+          Delete alerts
+        </CfButton>
       </CfModalDialog>
     </>
   );

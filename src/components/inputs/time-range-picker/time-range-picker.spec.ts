@@ -9,7 +9,11 @@ import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { enter, heard, inside, leave, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './time-range-picker.samples.ts';
 
-interface RangeHost extends HTMLElement { start: string; end: string; formResetCallback(): void }
+interface RangeHost extends HTMLElement {
+  start: string;
+  end: string;
+  formResetCallback(): void;
+}
 
 // The control, its two pickers, and their text fields.
 async function range(settings: Record<string, unknown> = {}) {
@@ -18,7 +22,16 @@ async function range(settings: Record<string, unknown> = {}) {
   const field = (name: string): HTMLInputElement => inside<HTMLInputElement>(picker(name), 'input');
   const times = (name: string): string[] => textsOf(picker(name), '.cf-combobox__option-label');
   const sent = (): unknown[] => [...(internalsOf(host).value as unknown as FormData)];
-  return { host, picker, field, times, sent, problem: () => internalsOf(host).validationMessage, group: inside(host, '.cf-field-pair__fields'), errors: () => textsOf(host, '.cf-inline-validation-message') };
+  return {
+    host,
+    picker,
+    field,
+    times,
+    sent,
+    problem: () => internalsOf(host).validationMessage,
+    group: inside(host, '.cf-field-pair__fields'),
+    errors: () => textsOf(host, '.cf-inline-validation-message'),
+  };
 }
 
 describe('time-range-picker', () => {
@@ -33,14 +46,20 @@ describe('time-range-picker', () => {
     await enter(field('start'), '9:30 am');
     await enter(field('end'), '5 pm');
     expect([host.start, host.end, inputs.length, changes.length]).toEqual(['09:30', '17:00', 2, 0]);
-    expect(sent()).toEqual([['hours-start', '09:30'], ['hours-end', '17:00']]);
+    expect(sent()).toEqual([
+      ['hours-start', '09:30'],
+      ['hours-end', '17:00'],
+    ]);
     await leave(field('end'));
     expect(changes).toHaveLength(1);
   });
 
   it('sends the two times under names of their own, and nothing without a name', async () => {
     const named = await range({ startName: 'opens', endName: 'closes', start: '08:00', end: '12:00' });
-    expect(named.sent()).toEqual([['opens', '08:00'], ['closes', '12:00']]);
+    expect(named.sent()).toEqual([
+      ['opens', '08:00'],
+      ['closes', '12:00'],
+    ]);
     const unnamed = await range({ name: '', start: '08:00', end: '12:00' });
     expect(internalsOf(unnamed.host).value).toBeNull();
   });
@@ -58,7 +77,12 @@ describe('time-range-picker', () => {
     await enter(field('start'), '11:30 am');
     expect([errors(), problem()]).toEqual([[], 'Enter an end time of 11:30 a.m. or later']);
     await leave(group);
-    expect([host.start, host.end, field('end').value, errors()]).toEqual(['11:30', '10:00', '10:00 a.m.', ['Error: Enter an end time of 11:30 a.m. or later']]);
+    expect([host.start, host.end, field('end').value, errors()]).toEqual([
+      '11:30',
+      '10:00',
+      '10:00 a.m.',
+      ['Error: Enter an end time of 11:30 a.m. or later'],
+    ]);
     await enter(field('start'), '10:00 am');
     expect([errors(), problem()]).toEqual([[], '']);
   });
@@ -85,7 +109,10 @@ describe('time-range-picker', () => {
 
   it('gives its labels and its time zone to the two pickers', async () => {
     const { picker } = await range({ startLabel: 'From', endLabel: 'Until', zone: 'CET', zoneName: 'Central European Time' });
-    for (const [name, label] of [['start', 'From'], ['end', 'Until']] as const) {
+    for (const [name, label] of [
+      ['start', 'From'],
+      ['end', 'Until'],
+    ] as const) {
       expect([textsOf(picker(name), 'label'), textsOf(picker(name), '.cf-time-picker__zone')]).toEqual([[label], ['CET']]);
       expect(textsOf(picker(name), '.cf-form-field__hint')[0]).toContain('Central European Time (CET)');
     }
@@ -109,7 +136,16 @@ describe('time-range-picker', () => {
     const saved = await range({ start: '09:30', end: '17:00' });
     const { host, field, sent } = await range({ start: '08:00', end: '12:00' });
     await restoreForm(host, saved.host);
-    expect([host.start, host.end, field('start').value, field('end').value, sent()]).toEqual(['09:30', '17:00', '9:30 a.m.', '5:00 p.m.', [['hours-start', '09:30'], ['hours-end', '17:00']]]);
+    expect([host.start, host.end, field('start').value, field('end').value, sent()]).toEqual([
+      '09:30',
+      '17:00',
+      '9:30 a.m.',
+      '5:00 p.m.',
+      [
+        ['hours-start', '09:30'],
+        ['hours-end', '17:00'],
+      ],
+    ]);
     await restoreForm(host, '08:00');
     expect([host.start, host.end]).toEqual(['09:30', '17:00']);
   });
@@ -123,6 +159,5 @@ describe('time-range-picker', () => {
 
 checkContract(import.meta.dirname, samples, {
   // The first line is what the two pickers show in their own shadow roots.
-  settings: ['start', 'end', 'startLabel', 'endLabel', 'min', 'max', 'step', 'zone', 'zoneName',
-    'name', 'startName', 'endName', 'optional'],
+  settings: ['start', 'end', 'startLabel', 'endLabel', 'min', 'max', 'step', 'zone', 'zoneName', 'name', 'startName', 'endName', 'optional'],
 });

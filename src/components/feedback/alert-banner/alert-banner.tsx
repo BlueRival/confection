@@ -62,8 +62,17 @@ export class CfAlertBanner {
     const label = <span class="cf-visually-hidden-text">{textOf(this.host, LABELS[variant])}: </span>;
     return (
       <div class="cf-alert-banner__message">
-        {this.heading ? <p part="heading" class="cf-alert-banner__title">{label}{marked(this.heading)}</p> : label}
-        <div part="body" class="cf-alert-banner__body"><slot></slot></div>
+        {this.heading ? (
+          <p part="heading" class="cf-alert-banner__title">
+            {label}
+            {marked(this.heading)}
+          </p>
+        ) : (
+          label
+        )}
+        <div part="body" class="cf-alert-banner__body">
+          <slot></slot>
+        </div>
       </div>
     );
   }

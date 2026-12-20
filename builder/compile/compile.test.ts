@@ -26,9 +26,15 @@ afterAll(() => removeWhole(output));
 
 describe('what is compiled once for every library', () => {
   it('has a command that Node starts by itself and that imports only what is installed with it', () => {
-    const { dependencies } = z.object({ dependencies: z.record(z.string(), z.string()) }).parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
+    const { dependencies } = z
+      .object({ dependencies: z.record(z.string(), z.string()) })
+      .parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
     expect(text('confection.js').startsWith('#!/usr/bin/env node\n')).toBe(true);
-    expect(packagesOf(text('confection.js')).map((name) => NAME.exec(name)?.[0]).filter((name) => !Object.keys(dependencies).includes(name ?? ''))).toEqual([]);
+    expect(
+      packagesOf(text('confection.js'))
+        .map((name) => NAME.exec(name)?.[0])
+        .filter((name) => !Object.keys(dependencies).includes(name ?? '')),
+    ).toEqual([]);
   });
 
   it('has a Stencil config with the generators of the wrappers inside, and the helpers of Angular beside it', () => {

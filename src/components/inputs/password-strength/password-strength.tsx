@@ -50,7 +50,10 @@ export class CfPasswordStrength {
   @State() met: readonly boolean[] = [];
   @State() announcement = '';
 
-  private readonly field = new FollowedField(() => this.host, (typed) => this.check(typed));
+  private readonly field = new FollowedField(
+    () => this.host,
+    (typed) => this.check(typed),
+  );
   private timer = 0;
 
   connectedCallback(): void {
@@ -83,7 +86,9 @@ export class CfPasswordStrength {
     this.met = (this.rules ?? []).map((rule) => password !== '' && meets(password, rule));
     if (!typed) return;
     clearTimeout(this.timer);
-    this.timer = window.setTimeout(() => { this.announcement = this.summary; }, ANNOUNCE_DELAY);
+    this.timer = window.setTimeout(() => {
+      this.announcement = this.summary;
+    }, ANNOUNCE_DELAY);
   }
 
   private get summary(): string {
@@ -98,8 +103,13 @@ export class CfPasswordStrength {
   private renderRule(rule: PasswordRule, met: boolean) {
     return (
       <li part="rule" class={{ 'cf-password-strength__rule': true, 'cf-password-strength__rule--met': met }}>
-        <span class="cf-password-strength__mark" aria-hidden="true">{met ? <Icon name="check" class="cf-password-strength__icon" /> : null}</span>
-        <span>{rule.text}<span class="cf-visually-hidden-text">{met ? ', met' : ', not met yet'}</span></span>
+        <span class="cf-password-strength__mark" aria-hidden="true">
+          {met ? <Icon name="check" class="cf-password-strength__icon" /> : null}
+        </span>
+        <span>
+          {rule.text}
+          <span class="cf-visually-hidden-text">{met ? ', met' : ', not met yet'}</span>
+        </span>
       </li>
     );
   }
@@ -110,13 +120,17 @@ export class CfPasswordStrength {
         <slot onSlotchange={this.handleSlotChange}></slot>
         {this.rules.length > 0 ? (
           <div>
-            <p part="heading" id="heading" class="cf-password-strength__heading">{this.heading ?? textOf(this.host, 'passwordRules')}</p>
+            <p part="heading" id="heading" class="cf-password-strength__heading">
+              {this.heading ?? textOf(this.host, 'passwordRules')}
+            </p>
             <ul part="list" class="cf-password-strength__rules" role="list" aria-labelledby="heading">
               {this.rules.map((rule, i) => this.renderRule(rule, this.met[i] ?? false))}
             </ul>
           </div>
         ) : null}
-        <p class="cf-visually-hidden-text" aria-live="polite">{this.announcement}</p>
+        <p class="cf-visually-hidden-text" aria-live="polite">
+          {this.announcement}
+        </p>
       </div>
     );
   }

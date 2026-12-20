@@ -153,11 +153,26 @@ export class CfHoverCard {
 
   render() {
     return (
-      <div class={{ 'cf-hover-card': true, 'cf-hover-card--open': this.open, 'cf-hover-card--above': this._above }}
-        onPointerEnter={this.handlePointerEnter} onPointerLeave={this.handlePointerLeave} onFocusin={this.handleFocusIn} onFocusout={this.handleFocusOut}>
+      <div
+        class={{ 'cf-hover-card': true, 'cf-hover-card--open': this.open, 'cf-hover-card--above': this._above }}
+        onPointerEnter={this.handlePointerEnter}
+        onPointerLeave={this.handlePointerLeave}
+        onFocusin={this.handleFocusIn}
+        onFocusout={this.handleFocusOut}
+      >
         <slot name="trigger"></slot>
-        <div part="card" class="cf-hover-card__card" role="group" aria-label={this.label || undefined} ref={(card) => { this.card = card; }}>
-          <div part="surface" class="cf-hover-card__surface"><slot></slot></div>
+        <div
+          part="card"
+          class="cf-hover-card__card"
+          role="group"
+          aria-label={this.label || undefined}
+          ref={(card) => {
+            this.card = card;
+          }}
+        >
+          <div part="surface" class="cf-hover-card__surface">
+            <slot></slot>
+          </div>
         </div>
       </div>
     );

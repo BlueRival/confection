@@ -16,8 +16,9 @@ function problemsOf(file: string): readonly string[] {
 
 /** One line for each problem under `componentsDir`, in the order of the paths. An element is a folder with samples. */
 const checkGuidance = (componentsDir: string): readonly string[] =>
-  listFiles(componentsDir, (file) => file.endsWith(GUIDANCE_END) || file.endsWith(SAMPLES_END))
-    .flatMap((file) => problemsOf(file).map((problem) => `${path.relative(componentsDir, file)}: ${problem}`));
+  listFiles(componentsDir, (file) => file.endsWith(GUIDANCE_END) || file.endsWith(SAMPLES_END)).flatMap((file) =>
+    problemsOf(file).map((problem) => `${path.relative(componentsDir, file)}: ${problem}`),
+  );
 
 /** Prints every problem and gives the code that the program ends with: 1 when there is one, else 0. */
 export function reportGuidance(componentsDir: string, print: (line: string) => void): number {

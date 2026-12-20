@@ -8,7 +8,12 @@ import { click, heard, inside, point, send, textsOf } from '../../../../spec-sup
 import { samples } from './toast.samples.ts';
 import { showToast } from './toast.helpers.ts';
 
-interface ToastHost extends HTMLElement { duration: number; variant: string; leaving: boolean; dismiss(reason?: string): Promise<void> }
+interface ToastHost extends HTMLElement {
+  duration: number;
+  variant: string;
+  leaving: boolean;
+  dismiss(reason?: string): Promise<void>;
+}
 
 // A toast that stays until it is told otherwise, with the closes it has told the page about.
 async function toast(settings: Record<string, unknown> = {}): Promise<{ host: ToastHost; closes: unknown[] }> {
@@ -17,7 +22,9 @@ async function toast(settings: Record<string, unknown> = {}): Promise<{ host: To
 }
 
 describe('toast', () => {
-  afterEach(() => { vi.useRealTimers(); });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it('renders cf-toast with its defaults', async () => {
     const host = await mount('<cf-toast></cf-toast>');
@@ -27,7 +34,9 @@ describe('toast', () => {
   // A page built with a framework sets the properties after the toast has joined the page.
   it('closes after a duration that is set once it is on the page', async () => {
     const host = await mount<HTMLElement & { duration: number }>('<cf-toast duration="0"></cf-toast>');
-    const closed = new Promise<string>((resolve) => host.addEventListener('cf-close', (event) => resolve((event as CustomEvent<{ reason: string }>).detail.reason), { once: true }));
+    const closed = new Promise<string>((resolve) =>
+      host.addEventListener('cf-close', (event) => resolve((event as CustomEvent<{ reason: string }>).detail.reason), { once: true }),
+    );
     host.duration = 1;
     expect(await closed).toBe('timeout');
   });
@@ -35,7 +44,9 @@ describe('toast', () => {
   // A page script sets the properties in the same turn in which the toast joins the page, before its first render.
   it('closes after a duration that is set in the turn in which it joins the page', async () => {
     const host = Object.assign(document.createElement('cf-toast'), { duration: 6000 });
-    const closed = new Promise<string>((resolve) => host.addEventListener('cf-close', (event) => resolve((event as CustomEvent<{ reason: string }>).detail.reason), { once: true }));
+    const closed = new Promise<string>((resolve) =>
+      host.addEventListener('cf-close', (event) => resolve((event as CustomEvent<{ reason: string }>).detail.reason), { once: true }),
+    );
     document.body.replaceChildren(host);
     Object.assign(host, { duration: 1 });
     expect(await closed).toBe('timeout');
@@ -73,7 +84,11 @@ describe('toast', () => {
     host.variant = 'error';
     const second = roles();
     host.variant = 'success';
-    expect([first, second, roles()]).toEqual([['status', 'polite', 'true'], ['alert', null, 'true'], ['status', 'polite', 'true']]);
+    expect([first, second, roles()]).toEqual([
+      ['status', 'polite', 'true'],
+      ['alert', null, 'true'],
+      ['status', 'polite', 'true'],
+    ]);
     await send(host, new Event('x'));
     expect(textsOf(host, '.cf-visually-hidden-text')).toEqual(['Success:']);
   });
@@ -150,7 +165,9 @@ describe('toast', () => {
 
   it('removes the oldest toast with the reason limit when a fourth one is shown, and shows an unknown variant as info', async () => {
     document.body.replaceChildren();
-    const shown = ['one', 'two', 'three'].map((message) => showToast({ message, duration: 0, variant: (message === 'one' ? 'odd' : 'info') as 'info' }));
+    const shown = ['one', 'two', 'three'].map((message) =>
+      showToast({ message, duration: 0, variant: (message === 'one' ? 'odd' : 'info') as 'info' }),
+    );
     await Promise.all(shown.map(ready));
     const closes = shown.map((one) => heard(one, 'cf-close'));
     expect(inside(shown[0] as HTMLElement, '.cf-toast').className).toBe('cf-toast');
@@ -161,12 +178,20 @@ describe('toast', () => {
   });
 
   it('stays on the page until its exit motion has ended, also when the motion is cancelled', async () => {
-    const ends: readonly ((motion: PromiseWithResolvers<void>) => void)[] = [(motion) => motion.resolve(), (motion) => motion.reject(new Error('cancelled'))];
+    const ends: readonly ((motion: PromiseWithResolvers<void>) => void)[] = [
+      (motion) => motion.resolve(),
+      (motion) => motion.reject(new Error('cancelled')),
+    ];
     for (const end of ends) {
       const { host } = await toast();
       const motion = Promise.withResolvers<void>();
       const asked = Promise.withResolvers<void>();
-      Object.assign(inside(host, '[part="container"]'), { getAnimations: () => { asked.resolve(); return [{ finished: motion.promise }]; } });
+      Object.assign(inside(host, '[part="container"]'), {
+        getAnimations: () => {
+          asked.resolve();
+          return [{ finished: motion.promise }];
+        },
+      });
       const gone = host.dismiss();
       await asked.promise;
       await rendered();

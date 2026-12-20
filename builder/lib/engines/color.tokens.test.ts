@@ -16,16 +16,30 @@ import { registryOf } from './registry.ts';
 const registry = registryOf(STOCK_FOLDER);
 const roles = parseTokenRoles(registry.text('token-roles.json'));
 const FAMILIES = [
-  { name: 'blue', anchor: '#2557D6' }, { name: 'red', anchor: '#B9473E' }, { name: 'purple', anchor: '#984FA6' }, { name: 'green', anchor: '#05893E' },
-  { name: 'yellow', anchor: '#E6C13B' }, { name: 'pink', anchor: '#D2557F' }, { name: 'cyan', anchor: '#007E9A' }, { name: 'slate' },
+  { name: 'blue', anchor: '#2557D6' },
+  { name: 'red', anchor: '#B9473E' },
+  { name: 'purple', anchor: '#984FA6' },
+  { name: 'green', anchor: '#05893E' },
+  { name: 'yellow', anchor: '#E6C13B' },
+  { name: 'pink', anchor: '#D2557F' },
+  { name: 'cyan', anchor: '#007E9A' },
+  { name: 'slate' },
 ];
 const NEUTRAL = { name: 'slate', hueFrom: 'blue', tint: 'low' } as const;
 const make = (brand: readonly { name: string; hex: string }[], extra: Record<string, unknown> = {}, top: Record<string, unknown> = {}): Config =>
-  parseConfig({ signature: { band: { style: 'gradient', stops: brand.some((b) => b.name === 'blue') ? ['brand:blue', '#112233'] : ['#112233', '#445566'] } }, ...top, color: { brand, families: FAMILIES, neutral: NEUTRAL, ...extra } });
+  parseConfig({
+    signature: { band: { style: 'gradient', stops: brand.some((b) => b.name === 'blue') ? ['brand:blue', '#112233'] : ['#112233', '#445566'] } },
+    ...top,
+    color: { brand, families: FAMILIES, neutral: NEUTRAL, ...extra },
+  });
 const build = (config: Config, stock: Registry = registry) => {
   const cfg = normalizeConfig(config, { templatePrefix: 'tp' }, registry);
   const rampsObj = rampsFile(cfg, buildRamps(cfg), registry);
-  const palette = makePalette(cfg, { rampsObj, brandObj: brandFile(cfg, registry), chartObj: registry.tokens('tokens/primitive/color-chart.tokens.json') });
+  const palette = makePalette(cfg, {
+    rampsObj,
+    brandObj: brandFile(cfg, registry),
+    chartObj: registry.tokens('tokens/primitive/color-chart.tokens.json'),
+  });
   return buildSemanticColor(cfg, palette, { stock, roles });
 };
 
@@ -48,7 +62,11 @@ const ACCENT = { accentAction: 'solid' } as const;
 describe('the brand text and the brand fill of the primary family', () => {
   it('fall back to ramp grades 60 and 70 and say so when the brand has no color of the primary family', () => {
     const result = build(make([{ name: 'other', hex: '#0A2A66' }]));
-    expect(valuesOf(result, 'light', BRAND_PATHS)).toEqual({ 'color.text.brand': '{color.blue.60}', 'color.border.brand': '{color.blue.60}', 'color.background.brand': '{color.blue.70}' });
+    expect(valuesOf(result, 'light', BRAND_PATHS)).toEqual({
+      'color.text.brand': '{color.blue.60}',
+      'color.border.brand': '{color.blue.60}',
+      'color.background.brand': '{color.blue.70}',
+    });
     expect(result.notes).toEqual([
       'The brand has no color named blue, so color.text.brand and color.border.brand use {color.blue.60}.',
       'The brand has no color named blue, so color.background.brand uses {color.blue.70}.',
@@ -58,13 +76,21 @@ describe('the brand text and the brand fill of the primary family', () => {
 
   it('use the brand color itself when it reaches 4.5:1 on the light surfaces and carries text in both themes', () => {
     const result = build(make([NAVY]));
-    expect(valuesOf(result, 'light', BRAND_PATHS)).toEqual({ 'color.text.brand': '{color.brand.blue}', 'color.border.brand': '{color.brand.blue}', 'color.background.brand': '{color.brand.blue}' });
+    expect(valuesOf(result, 'light', BRAND_PATHS)).toEqual({
+      'color.text.brand': '{color.brand.blue}',
+      'color.border.brand': '{color.brand.blue}',
+      'color.background.brand': '{color.brand.blue}',
+    });
     expect(result.notes).toEqual(['The brand has no color named yellow, so warning fills use {color.yellow.20}.']);
   });
 
   it('fall back to ramp grades and report the ratios when the brand color is a mid gray', () => {
     const result = build(make([MID]));
-    expect(valuesOf(result, 'light', BRAND_PATHS)).toEqual({ 'color.text.brand': '{color.blue.60}', 'color.border.brand': '{color.blue.60}', 'color.background.brand': '{color.blue.70}' });
+    expect(valuesOf(result, 'light', BRAND_PATHS)).toEqual({
+      'color.text.brand': '{color.blue.60}',
+      'color.border.brand': '{color.blue.60}',
+      'color.background.brand': '{color.blue.70}',
+    });
     expect(result.notes).toEqual([
       'color.brand.blue has 3.81:1 against the light surfaces, below 4.5:1. color.text.brand and color.border.brand use {color.blue.60} instead.',
       'Neither white nor the dark neutral reaches 4.5:1 on color.brand.blue (best 4.29:1). color.background.brand uses {color.blue.70} instead.',
@@ -72,7 +98,6 @@ describe('the brand text and the brand fill of the primary family', () => {
       'color.brand.blue cannot fill a solid primary action: its text is not readable in every state, or the action does not show on the page. {color.blue.60} fills it instead.',
     ]);
   });
-
 });
 
 describe('the brand fill of the primary family on an ink surface', () => {
@@ -101,24 +126,35 @@ describe('the color that tints an item on the brand background', () => {
 });
 
 describe('the ink label in the description of the brand surface', () => {
-  const inkSurface = (brand: readonly { name: string; hex: string; label?: string }[], extra: Record<string, unknown>, top: Record<string, unknown> = {}) =>
-    descriptionOf(build(make(brand, { roles: { brandSurface: 'ink' }, ...extra }, top)), 'light', 'color.background.brand');
+  const inkSurface = (
+    brand: readonly { name: string; hex: string; label?: string }[],
+    extra: Record<string, unknown>,
+    top: Record<string, unknown> = {},
+  ) => descriptionOf(build(make(brand, { roles: { brandSurface: 'ink' }, ...extra }, top)), 'light', 'color.background.brand');
 
   it('is the label of the brand color named ink', () => {
-    expect(inkSurface([NAVY, { name: 'ink', hex: '#101820', label: 'Deep Ink' }], {}, { name: 'Orbit' })).toBe('Background of brand surfaces such as the header and the footer, which is Deep Ink in both themes.');
+    expect(inkSurface([NAVY, { name: 'ink', hex: '#101820', label: 'Deep Ink' }], {}, { name: 'Orbit' })).toBe(
+      'Background of brand surfaces such as the header and the footer, which is Deep Ink in both themes.',
+    );
   });
 
   it('is the brand name and ink when the brand color named ink has no label', () => {
-    expect(inkSurface([NAVY, { name: 'ink', hex: '#101820' }], {}, { name: 'Orbit' })).toBe('Background of brand surfaces such as the header and the footer, which is Orbit ink in both themes.');
+    expect(inkSurface([NAVY, { name: 'ink', hex: '#101820' }], {}, { name: 'Orbit' })).toBe(
+      'Background of brand surfaces such as the header and the footer, which is Orbit ink in both themes.',
+    );
   });
 
   it('is brand ink when the brand has no name and the ink is set by color.ink', () => {
-    expect(inkSurface([NAVY], { ink: '#101820' })).toBe('Background of brand surfaces such as the header and the footer, which is brand ink in both themes.');
+    expect(inkSurface([NAVY], { ink: '#101820' })).toBe(
+      'Background of brand surfaces such as the header and the footer, which is brand ink in both themes.',
+    );
   });
 
   it('is the neutral grade 95 when the config has no ink, and the surface then uses that grade', () => {
     const result = build(make([NAVY], { roles: { brandSurface: 'ink' } }));
-    expect(descriptionOf(result, 'light', 'color.background.brand')).toBe('Background of brand surfaces such as the header and the footer, which is slate 95 in both themes.');
+    expect(descriptionOf(result, 'light', 'color.background.brand')).toBe(
+      'Background of brand surfaces such as the header and the footer, which is slate 95 in both themes.',
+    );
     expect(valuesOf(result, 'light', ['color.background.brand'])).toEqual({ 'color.background.brand': '{color.slate.95}' });
   });
 });
@@ -126,14 +162,22 @@ describe('the ink label in the description of the brand surface', () => {
 describe('the warning fill', () => {
   it('is the brand color of the warning family when text reaches 4.5:1 on it and on its hover and pressed grades', () => {
     const result = build(make([NAVY, YELLOW('#F2C94C')]));
-    expect(valuesOf(result, 'light', WARNING_PATHS)).toEqual({ 'color.action.warning.background': '{color.brand.yellow}', 'color.status.warning.solid': '{color.brand.yellow}' });
+    expect(valuesOf(result, 'light', WARNING_PATHS)).toEqual({
+      'color.action.warning.background': '{color.brand.yellow}',
+      'color.status.warning.solid': '{color.brand.yellow}',
+    });
     expect(result.notes).toEqual([]);
   });
 
   it('is ramp grade 20 and says so when text cannot reach 4.5:1 on the brand color or its states', () => {
     const result = build(make([NAVY, YELLOW('#8A7A00')]));
-    expect(valuesOf(result, 'light', WARNING_PATHS)).toEqual({ 'color.action.warning.background': '{color.yellow.20}', 'color.status.warning.solid': '{color.yellow.20}' });
-    expect(result.notes).toEqual(['Text on color.brand.yellow and its hover and pressed grades reaches only 3.92:1, below 4.5:1. Warning fills use {color.yellow.20} instead.']);
+    expect(valuesOf(result, 'light', WARNING_PATHS)).toEqual({
+      'color.action.warning.background': '{color.yellow.20}',
+      'color.status.warning.solid': '{color.yellow.20}',
+    });
+    expect(result.notes).toEqual([
+      'Text on color.brand.yellow and its hover and pressed grades reaches only 3.92:1, below 4.5:1. Warning fills use {color.yellow.20} instead.',
+    ]);
   });
 });
 
@@ -166,16 +210,49 @@ describe('the primary action', () => {
   const fillOf = (hex: string, mode: 'light' | 'dark') => Object.values(valuesOf(primary([{ name: 'blue', hex }], 'solid'), mode, FILL));
 
   it('is the brand color itself for a solid action, with no end color', () => {
-    expect(valuesOf(primary([NAVY], 'solid'), 'light', ['color.action.primary.background', 'color.action.primary.background-end'])).toEqual({ 'color.action.primary.background': '{color.brand.blue}', 'color.action.primary.background-end': undefined });
+    expect(valuesOf(primary([NAVY], 'solid'), 'light', ['color.action.primary.background', 'color.action.primary.background-end'])).toEqual({
+      'color.action.primary.background': '{color.brand.blue}',
+      'color.action.primary.background-end': undefined,
+    });
   });
 
   it.each([
-    { name: 'is the brand color with two lighter states when the brand is nearly black', hex: '#0A0A0A', mode: 'light', fill: ['{color.brand.blue}', '{color.blue.80}', '{color.blue.70}'] },
-    { name: 'is the brand color with dark text when the brand is yellow', hex: '#FFE600', mode: 'light', fill: ['{color.brand.blue}', '{color.blue.20}', '{color.blue.30}'] },
-    { name: 'is ramp grade 60 when no text can be read on the brand color', hex: '#7A7A7A', mode: 'light', fill: ['{color.blue.60}', '{color.blue.70}', '{color.blue.80}'] },
-    { name: 'is ramp grade 60 when the brand color does not show on the white page', hex: '#FAFAFA', mode: 'light', fill: ['{color.blue.60}', '{color.blue.70}', '{color.blue.80}'] },
-    { name: 'is the brand color in the dark theme too when it shows there', hex: '#FFE600', mode: 'dark', fill: ['{color.brand.blue}', '{color.blue.20}', '{color.blue.30}'] },
-    { name: 'is ramp grade 30 in the dark theme when the brand color is too dark for it', hex: '#0A2A66', mode: 'dark', fill: ['{color.blue.30}', '{color.blue.20}', '{color.blue.40}'] },
+    {
+      name: 'is the brand color with two lighter states when the brand is nearly black',
+      hex: '#0A0A0A',
+      mode: 'light',
+      fill: ['{color.brand.blue}', '{color.blue.80}', '{color.blue.70}'],
+    },
+    {
+      name: 'is the brand color with dark text when the brand is yellow',
+      hex: '#FFE600',
+      mode: 'light',
+      fill: ['{color.brand.blue}', '{color.blue.20}', '{color.blue.30}'],
+    },
+    {
+      name: 'is ramp grade 60 when no text can be read on the brand color',
+      hex: '#7A7A7A',
+      mode: 'light',
+      fill: ['{color.blue.60}', '{color.blue.70}', '{color.blue.80}'],
+    },
+    {
+      name: 'is ramp grade 60 when the brand color does not show on the white page',
+      hex: '#FAFAFA',
+      mode: 'light',
+      fill: ['{color.blue.60}', '{color.blue.70}', '{color.blue.80}'],
+    },
+    {
+      name: 'is the brand color in the dark theme too when it shows there',
+      hex: '#FFE600',
+      mode: 'dark',
+      fill: ['{color.brand.blue}', '{color.blue.20}', '{color.blue.30}'],
+    },
+    {
+      name: 'is ramp grade 30 in the dark theme when the brand color is too dark for it',
+      hex: '#0A2A66',
+      mode: 'dark',
+      fill: ['{color.blue.30}', '{color.blue.20}', '{color.blue.40}'],
+    },
   ] as const)('$name', ({ hex, mode, fill }) => {
     expect(fillOf(hex, mode)).toEqual(fill);
   });
@@ -190,35 +267,49 @@ describe('the primary action', () => {
   it('keeps the brand color on a checked control where it is strong enough for a shape and too weak for a link', () => {
     const paths = ['color.text.link', 'color.border.focus', 'color.control.selected', 'color.control.selected-hover'];
     expect(valuesOf(primary([{ name: 'blue', hex: '#D7263D' }], 'solid'), 'light', paths)).toEqual({
-      'color.text.link': '{color.blue.60}', 'color.border.focus': '{color.brand.blue}', 'color.control.selected': '{color.brand.blue}', 'color.control.selected-hover': '{color.blue.60}',
+      'color.text.link': '{color.blue.60}',
+      'color.border.focus': '{color.brand.blue}',
+      'color.control.selected': '{color.brand.blue}',
+      'color.control.selected-hover': '{color.blue.60}',
     });
   });
 
   it('has an end color too for a gradient action', () => {
-    expect(valuesOf(primary([NAVY], 'gradient'), 'light', ['color.action.primary.background-end'])).toEqual({ 'color.action.primary.background-end': '{color.cyan.50}' });
+    expect(valuesOf(primary([NAVY], 'gradient'), 'light', ['color.action.primary.background-end'])).toEqual({
+      'color.action.primary.background-end': '{color.cyan.50}',
+    });
   });
 
   it('keeps a light brand color of the primary family for a bright action', () => {
-    expect(valuesOf(primary([{ name: 'blue', hex: '#BFD7FF' }], 'bright'), 'light', ['color.action.primary.background'])).toEqual({ 'color.action.primary.background': '{color.brand.blue}' });
+    expect(valuesOf(primary([{ name: 'blue', hex: '#BFD7FF' }], 'bright'), 'light', ['color.action.primary.background'])).toEqual({
+      'color.action.primary.background': '{color.brand.blue}',
+    });
   });
 
   it('is refused with the ratio when dark gray text does not reach 4.5:1 on the brand color', () => {
-    expect(() => primary([NAVY], 'bright')).toThrow('roles.primaryAction is "bright", but dark gray text reaches only 1.05:1 on color.brand.blue and its hover and pressed grades, below 4.5:1. "bright" needs a light primary color. Use "solid".');
+    expect(() => primary([NAVY], 'bright')).toThrow(
+      'roles.primaryAction is "bright", but dark gray text reaches only 1.05:1 on color.brand.blue and its hover and pressed grades, below 4.5:1. "bright" needs a light primary color. Use "solid".',
+    );
   });
 
   it('is refused when the brand has no color of the primary family', () => {
-    expect(() => primary([{ name: 'other', hex: '#BFD7FF' }], 'bright')).toThrow('roles.primaryAction is "bright", but the brand has no color named blue to fill primary actions with. Use "solid".');
+    expect(() => primary([{ name: 'other', hex: '#BFD7FF' }], 'bright')).toThrow(
+      'roles.primaryAction is "bright", but the brand has no color named blue to fill primary actions with. Use "solid".',
+    );
   });
 });
-
 
 describe('fixed values of the role table', () => {
   const light = build(make([NAVY]));
   const withInk = build(make([NAVY, { name: 'ink', hex: '#101820' }], { roles: { darkCanvas: 'ink' } }));
 
   it('makes the scrim from the shadow color and the alpha of the scrim token, and black with that alpha in the dark theme', () => {
-    expect(valuesOf(light, 'light', ['color.background.overlay'])).toEqual({ 'color.background.overlay': { alpha: 0.6, colorSpace: 'srgb', components: [0.10196, 0.11373, 0.12941], hex: '#1A1D21' } });
-    expect(valuesOf(light, 'dark', ['color.background.overlay'])).toEqual({ 'color.background.overlay': { alpha: 0.6, colorSpace: 'srgb', components: [0, 0, 0], hex: '#000000' } });
+    expect(valuesOf(light, 'light', ['color.background.overlay'])).toEqual({
+      'color.background.overlay': { alpha: 0.6, colorSpace: 'srgb', components: [0.10196, 0.11373, 0.12941], hex: '#1A1D21' },
+    });
+    expect(valuesOf(light, 'dark', ['color.background.overlay'])).toEqual({
+      'color.background.overlay': { alpha: 0.6, colorSpace: 'srgb', components: [0, 0, 0], hex: '#000000' },
+    });
   });
 
   it('gives the dark canvas the ink when roles.darkCanvas is ink, and neutral grade 95 otherwise', () => {
@@ -227,7 +318,10 @@ describe('fixed values of the role table', () => {
   });
 
   it('takes a chart color of the template by its name in the table', () => {
-    expect(valuesOf(light, 'light', ['color.dataviz.categorical.1', 'color.dataviz.categorical.8'])).toEqual({ 'color.dataviz.categorical.1': '{color.chart.light.blue}', 'color.dataviz.categorical.8': '{color.chart.light.green}' });
+    expect(valuesOf(light, 'light', ['color.dataviz.categorical.1', 'color.dataviz.categorical.8'])).toEqual({
+      'color.dataviz.categorical.1': '{color.chart.light.blue}',
+      'color.dataviz.categorical.8': '{color.chart.light.green}',
+    });
     expect(valuesOf(light, 'dark', ['color.dataviz.categorical.1'])).toEqual({ 'color.dataviz.categorical.1': '{color.chart.dark.blue}' });
   });
 });
@@ -237,19 +331,33 @@ describe('the text color on a fill', () => {
   const paths = ['color.text.on-brand', 'color.status.neutral.on-solid', 'color.severity.on-low'];
 
   it('is white on a dark fill and the dark neutral of the theme on a light fill, grade 90 in the light theme', () => {
-    expect(valuesOf(result, 'light', paths)).toEqual({ 'color.text.on-brand': '{color.white}', 'color.status.neutral.on-solid': '{color.white}', 'color.severity.on-low': '{color.slate.90}' });
+    expect(valuesOf(result, 'light', paths)).toEqual({
+      'color.text.on-brand': '{color.white}',
+      'color.status.neutral.on-solid': '{color.white}',
+      'color.severity.on-low': '{color.slate.90}',
+    });
   });
 
   it('is the dark neutral grade 95 on a light fill in the dark theme', () => {
-    expect(valuesOf(result, 'dark', paths)).toEqual({ 'color.text.on-brand': '{color.white}', 'color.status.neutral.on-solid': '{color.slate.95}', 'color.severity.on-low': '{color.white}' });
+    expect(valuesOf(result, 'dark', paths)).toEqual({
+      'color.text.on-brand': '{color.white}',
+      'color.status.neutral.on-solid': '{color.slate.95}',
+      'color.severity.on-low': '{color.white}',
+    });
   });
 
   it('is white or black on a chart series color, which a table entry names as its dark color', () => {
-    expect(valuesOf(result, 'light', ['color.dataviz.on-categorical.1', 'color.dataviz.on-categorical.4'])).toEqual({ 'color.dataviz.on-categorical.1': '{color.white}', 'color.dataviz.on-categorical.4': '{color.black}' });
+    expect(valuesOf(result, 'light', ['color.dataviz.on-categorical.1', 'color.dataviz.on-categorical.4'])).toEqual({
+      'color.dataviz.on-categorical.1': '{color.white}',
+      'color.dataviz.on-categorical.4': '{color.black}',
+    });
   });
 
   it('is judged on the lowest contrast over every fill of the entry', () => {
-    expect(valuesOf(result, 'light', ['color.action.warning.text', 'color.control.on-selected'])).toEqual({ 'color.action.warning.text': '{color.slate.90}', 'color.control.on-selected': '{color.white}' });
+    expect(valuesOf(result, 'light', ['color.action.warning.text', 'color.control.on-selected'])).toEqual({
+      'color.action.warning.text': '{color.slate.90}',
+      'color.control.on-selected': '{color.white}',
+    });
   });
 });
 
@@ -258,20 +366,33 @@ describe('groups of the role table', () => {
   const sequential = ['color.dataviz.sequential.blue.1', 'color.dataviz.sequential.blue.9'];
 
   it('makes a sequential scale per role, lightest to darkest in the light theme and the reverse in the dark theme', () => {
-    expect(valuesOf(result, 'light', sequential)).toEqual({ 'color.dataviz.sequential.blue.1': '{color.blue.5}', 'color.dataviz.sequential.blue.9': '{color.blue.80}' });
-    expect(valuesOf(result, 'dark', sequential)).toEqual({ 'color.dataviz.sequential.blue.1': '{color.blue.80}', 'color.dataviz.sequential.blue.9': '{color.blue.5}' });
+    expect(valuesOf(result, 'light', sequential)).toEqual({
+      'color.dataviz.sequential.blue.1': '{color.blue.5}',
+      'color.dataviz.sequential.blue.9': '{color.blue.80}',
+    });
+    expect(valuesOf(result, 'dark', sequential)).toEqual({
+      'color.dataviz.sequential.blue.1': '{color.blue.80}',
+      'color.dataviz.sequential.blue.9': '{color.blue.5}',
+    });
     expect(descriptionOf(result, 'light', 'color.dataviz.sequential.blue.1')).toBe('Step 1 of 9 in the blue sequential scale, lightest to darkest.');
     expect(descriptionOf(result, 'dark', 'color.dataviz.sequential.blue.1')).toBe('Step 1 of 9 in the blue sequential scale, darkest to lightest.');
   });
 
   it('makes a diverging scale between two families', () => {
-    expect(valuesOf(result, 'light', ['color.dataviz.diverging.red-blue.1', 'color.dataviz.diverging.red-blue.5'])).toEqual({ 'color.dataviz.diverging.red-blue.1': '{color.red.70}', 'color.dataviz.diverging.red-blue.5': '{color.slate.10}' });
-    expect(descriptionOf(result, 'light', 'color.dataviz.diverging.red-blue.1')).toBe('Step 1 of 9 in the red to blue diverging scale, with the neutral midpoint at step 5.');
+    expect(valuesOf(result, 'light', ['color.dataviz.diverging.red-blue.1', 'color.dataviz.diverging.red-blue.5'])).toEqual({
+      'color.dataviz.diverging.red-blue.1': '{color.red.70}',
+      'color.dataviz.diverging.red-blue.5': '{color.slate.10}',
+    });
+    expect(descriptionOf(result, 'light', 'color.dataviz.diverging.red-blue.1')).toBe(
+      'Step 1 of 9 in the red to blue diverging scale, with the neutral midpoint at step 5.',
+    );
   });
 
   it('describes a categorical color and its label by number and name', () => {
     expect(descriptionOf(result, 'light', 'color.dataviz.categorical.2')).toBe('Chart series color 2 (orange), at 3:1 or more against the canvas.');
-    expect(descriptionOf(result, 'light', 'color.dataviz.on-categorical.2')).toBe('Label text inside a fill of chart series color 2 (orange), at 4.5:1 or more.');
+    expect(descriptionOf(result, 'light', 'color.dataviz.on-categorical.2')).toBe(
+      'Label text inside a fill of chart series color 2 (orange), at 4.5:1 or more.',
+    );
   });
 });
 
@@ -281,7 +402,11 @@ describe('the band tokens', () => {
   const paths = ['color.signature.band.1', 'color.signature.band.2', 'color.signature.band.3'];
 
   it('points a stop that names a brand color at it and any other stop at its place in the spectrum', () => {
-    expect(valuesOf(band(['brand:blue', '#112233', '#445566']), 'light', paths)).toEqual({ 'color.signature.band.1': '{color.brand.blue}', 'color.signature.band.2': '{color.brand.spectrum.2}', 'color.signature.band.3': '{color.brand.spectrum.3}' });
+    expect(valuesOf(band(['brand:blue', '#112233', '#445566']), 'light', paths)).toEqual({
+      'color.signature.band.1': '{color.brand.blue}',
+      'color.signature.band.2': '{color.brand.spectrum.2}',
+      'color.signature.band.3': '{color.brand.spectrum.3}',
+    });
   });
 
   it('describes a stop by its place only when a stop of the band has no name', () => {
@@ -289,19 +414,34 @@ describe('the band tokens', () => {
   });
 
   it('adds the names of the stops to the description, with the note of the band after them', () => {
-    const result = band([{ hex: '#112233', name: 'one' }, { hex: '#223344', name: 'two' }, { hex: '#334455', name: 'three' }], { note: 'from left to right' });
-    expect(descriptionOf(result, 'light', 'color.signature.band.1')).toBe('Stop 1 of 3 in the brand band, which runs one, two, and three from left to right.');
+    const result = band(
+      [
+        { hex: '#112233', name: 'one' },
+        { hex: '#223344', name: 'two' },
+        { hex: '#334455', name: 'three' },
+      ],
+      { note: 'from left to right' },
+    );
+    expect(descriptionOf(result, 'light', 'color.signature.band.1')).toBe(
+      'Stop 1 of 3 in the brand band, which runs one, two, and three from left to right.',
+    );
   });
 
   it('joins two names with and', () => {
-    const result = band([{ hex: '#112233', name: 'one' }, { hex: '#223344', name: 'two' }]);
+    const result = band([
+      { hex: '#112233', name: 'one' },
+      { hex: '#223344', name: 'two' },
+    ]);
     expect(descriptionOf(result, 'light', 'color.signature.band.1')).toBe('Stop 1 of 2 in the brand band, which runs one and two.');
   });
 });
 
 type Json = ReturnType<Registry['json']>;
 /** The stock with another role table, as a template author could write one. */
-const stockWith = (tokens: Json[]): Registry => ({ ...registry, json: (file) => (file === 'semantic-roles.json' ? { tokens } : registry.json(file)) });
+const stockWith = (tokens: Json[]): Registry => ({
+  ...registry,
+  json: (file) => (file === 'semantic-roles.json' ? { tokens } : registry.json(file)),
+});
 const failureOf = (tokens: Json[], brand: readonly { name: string; hex: string }[] = [NAVY]): string => {
   try {
     build(make(brand), stockWith(tokens));
@@ -314,7 +454,9 @@ const entry = (path: string, light: Json, desc: Json = 'A token.', dark: Json = 
 
 describe('a role table that does not fit the config', () => {
   it('refuses a role letter that no family has', () => {
-    expect(failureOf([{ group: 'sequential', roles: ['z'], light: [5], dark: [5], desc: 'd', descDark: 'd' }])).toBe('Unknown role in the semantic role table: z');
+    expect(failureOf([{ group: 'sequential', roles: ['z'], light: [5], dark: [5], desc: 'd', descDark: 'd' }])).toBe(
+      'Unknown role in the semantic role table: z',
+    );
   });
 
   it('refuses a value that is no word of the table and no value decided', () => {
@@ -322,11 +464,15 @@ describe('a role table that does not fit the config', () => {
   });
 
   it('refuses a variant with no value for the option that the config has', () => {
-    expect(failureOf([entry('color.a', { variant: 'roles.darkCanvas', ink: 'white' })])).toBe('The semantic role table has no value for roles.darkCanvas as the config has it');
+    expect(failureOf([entry('color.a', { variant: 'roles.darkCanvas', ink: 'white' })])).toBe(
+      'The semantic role table has no value for roles.darkCanvas as the config has it',
+    );
   });
 
   it('refuses a text color on a fill that the table does not have', () => {
-    expect(failureOf([entry('color.fill', 'white'), entry('color.text', { on: ['color.fill', 'color.nowhere'] })])).toContain('color.text is a text color on color.nowhere, which is no token of the table');
+    expect(failureOf([entry('color.fill', 'white'), entry('color.text', { on: ['color.fill', 'color.nowhere'] })])).toContain(
+      'color.text is a text color on color.nowhere, which is no token of the table',
+    );
   });
 
   it.each([
@@ -337,22 +483,30 @@ describe('a role table that does not fit the config', () => {
   });
 
   it('refuses a description variant with no text for the option that the config has', () => {
-    expect(failureOf([entry('color.a', 'white', { variant: 'roles.darkCanvas', ink: 'text' })])).toBe('The semantic role table has no description of color.a for the config');
+    expect(failureOf([entry('color.a', 'white', { variant: 'roles.darkCanvas', ink: 'text' })])).toBe(
+      'The semantic role table has no description of color.a for the config',
+    );
   });
-
 });
 
 describe('a role table that lacks tokens that the builder reads', () => {
   it('refuses a table that lacks a warning action state when the brand has a warning color', () => {
-    expect(failureOf([entry('color.action.warning.background', 'white')], [NAVY, YELLOW('#F2C94C')])).toBe('The semantic role table has no token color.action.warning.background-hover');
+    expect(failureOf([entry('color.action.warning.background', 'white')], [NAVY, YELLOW('#F2C94C')])).toBe(
+      'The semantic role table has no token color.action.warning.background-hover',
+    );
   });
 
   it('refuses a warning action state that is a text color chosen by contrast', () => {
     const states = ['background-hover', 'background-pressed'];
-    const table = [entry('color.a', 'white'), entry('color.action.warning.background', 'white'), ...states.map((name) => entry(`color.action.warning.${name}`, { on: ['color.a'] }))];
-    expect(failureOf(table, [NAVY, YELLOW('#F2C94C')])).toBe('The semantic role table gives color.action.warning.background-hover no color of its own');
+    const table = [
+      entry('color.a', 'white'),
+      entry('color.action.warning.background', 'white'),
+      ...states.map((name) => entry(`color.action.warning.${name}`, { on: ['color.a'] })),
+    ];
+    expect(failureOf(table, [NAVY, YELLOW('#F2C94C')])).toBe(
+      'The semantic role table gives color.action.warning.background-hover no color of its own',
+    );
   });
-
 });
 
 describe('a role table that the config can still fill', () => {
@@ -361,16 +515,19 @@ describe('a role table that the config can still fill', () => {
     const result = build(make([NAVY]), stockWith([entry('color.fill', 'white'), entry('color.text', text)]));
     expect(valuesOf(result, 'light', ['color.text'])).toEqual({ 'color.text': '{color.slate.90}' });
   });
-
 });
 
 describe('a role table with a variant that names no option', () => {
   it('refuses a variant that names no option of the roles with a dot', () => {
-    expect(failureOf([entry('color.a', { variant: 'darkCanvas', ink: 'white' })])).toBe('The semantic role table has no value for darkCanvas as the config has it');
+    expect(failureOf([entry('color.a', { variant: 'darkCanvas', ink: 'white' })])).toBe(
+      'The semantic role table has no value for darkCanvas as the config has it',
+    );
   });
 
   it('refuses a description variant that names no option of the roles with a dot', () => {
-    expect(failureOf([entry('color.a', 'white', { variant: 'darkCanvas', ink: 'text' })])).toBe('The semantic role table has no description of color.a for the config');
+    expect(failureOf([entry('color.a', 'white', { variant: 'darkCanvas', ink: 'text' })])).toBe(
+      'The semantic role table has no description of color.a for the config',
+    );
   });
 
   it('leaves a placeholder of a description that has no value as written', () => {
@@ -383,10 +540,19 @@ describe('a role table with a variant that names no option', () => {
     expect(valuesOf(result, 'light', ['color.text'])).toEqual({ 'color.text': '{color.white}' });
   });
 
-  it.each([['background-hover', 'background-pressed'], ['background-pressed', 'background-hover']])('looks at the %s state of a warning action as well as the %s state', (weak, strong) => {
-    const table = [entry('color.action.warning.background', '$warningBrand'), entry(`color.action.warning.${weak}`, 'n.50'), entry(`color.action.warning.${strong}`, 'white')];
+  it.each([
+    ['background-hover', 'background-pressed'],
+    ['background-pressed', 'background-hover'],
+  ])('looks at the %s state of a warning action as well as the %s state', (weak, strong) => {
+    const table = [
+      entry('color.action.warning.background', '$warningBrand'),
+      entry(`color.action.warning.${weak}`, 'n.50'),
+      entry(`color.action.warning.${strong}`, 'white'),
+    ];
     const result = build(make([NAVY, YELLOW('#F2C94C')]), stockWith(table));
     expect(valuesOf(result, 'light', ['color.action.warning.background'])).toEqual({ 'color.action.warning.background': '{color.yellow.20}' });
-    expect(result.notes).toEqual(['Text on color.brand.yellow and its hover and pressed grades reaches only 3.70:1, below 4.5:1. Warning fills use {color.yellow.20} instead.']);
+    expect(result.notes).toEqual([
+      'Text on color.brand.yellow and its hover and pressed grades reaches only 3.70:1, below 4.5:1. Warning fills use {color.yellow.20} instead.',
+    ]);
   });
 });

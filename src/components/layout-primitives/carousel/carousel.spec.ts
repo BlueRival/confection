@@ -47,7 +47,11 @@ describe('cf-carousel', () => {
 
   beforeEach(() => {
     resized = mockResizes();
-    const layout = placeBoxes({ '.cf-carousel__row': [0, 0, 370, 100], '.cf-carousel__item:nth-child(2)': [110, 0, 100, 100], '.cf-carousel__item': [0, 0, 100, 100] });
+    const layout = placeBoxes({
+      '.cf-carousel__row': [0, 0, 370, 100],
+      '.cf-carousel__item:nth-child(2)': [110, 0, 100, 100],
+      '.cf-carousel__item': [0, 0, 100, 100],
+    });
     ({ places, restore } = layout);
     scrolls = vi.fn<(to: ScrollToOptions) => void>();
     vi.spyOn(Element.prototype, 'scrollTo').mockImplementation(scrolls as unknown as typeof Element.prototype.scrollTo);
@@ -76,11 +80,16 @@ describe('cf-carousel', () => {
   }
 
   const position = (host: HTMLElement): string | null | undefined => host.shadowRoot?.querySelector('[part=position]')?.textContent;
-  const stopped = (host: HTMLElement): (string | null)[] => ['previous', 'next'].map((name) => inside(host, `[part=${name}-button]`).getAttribute('aria-disabled'));
+  const stopped = (host: HTMLElement): (string | null)[] =>
+    ['previous', 'next'].map((name) => inside(host, `[part=${name}-button]`).getAttribute('aria-disabled'));
 
   it('draws each item in a list, in the order of the page, under a name', async () => {
     const host = await withItems(3);
-    expect(allInside(host, 'li slot').map((slot) => (slot as HTMLSlotElement).assignedElements()[0]?.textContent)).toEqual(['Item 1', 'Item 2', 'Item 3']);
+    expect(allInside(host, 'li slot').map((slot) => (slot as HTMLSlotElement).assignedElements()[0]?.textContent)).toEqual([
+      'Item 1',
+      'Item 2',
+      'Item 3',
+    ]);
     expect(inside(host, '[role=group]').getAttribute('aria-label')).toBe('Guides');
     expect(inside(host, 'h2').textContent).toBe('Guides');
     expect(inside(await withItems(3, { label: 'Pictures' }), '[role=group]').getAttribute('aria-label')).toBe('Pictures');
@@ -118,7 +127,10 @@ describe('cf-carousel', () => {
     expect(stopped(host)).toEqual([null, null]);
     await scrolledTo(host, 500);
     expect(stopped(host)).toEqual([null, 'true']);
-    expect(changes).toEqual([{ first: 2, last: 4 }, { first: 6, last: 8 }]);
+    expect(changes).toEqual([
+      { first: 2, last: 4 },
+      { first: 6, last: 8 },
+    ]);
   });
 
   it('scrolls and says what shows after a press, and does nothing at the end', async () => {
@@ -171,6 +183,8 @@ describe('cf-carousel', () => {
 
 checkContract(import.meta.dirname, samples, {
   // The buttons show only where there is a layout to measure, and the label is used only without a heading. Both have tests above.
-  slots: [''], parts: ['icon', 'next-button', 'position', 'previous-button'], settings: ['label'],
+  slots: [''],
+  parts: ['icon', 'next-button', 'position', 'previous-button'],
+  settings: ['label'],
   classes: ['cf-carousel__controls', 'cf-carousel__position'],
 });

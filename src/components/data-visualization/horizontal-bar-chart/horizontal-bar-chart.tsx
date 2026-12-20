@@ -25,10 +25,16 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-horizontal-bar-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'horizontal-bar-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'horizontal-bar-chart.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'horizontal-bar-chart.host.css',
   ],
   shadow: true,
 })
@@ -53,8 +59,12 @@ export class CfHorizontalBarChart extends CfChart {
     const rows = (this.data ?? []).map((d) => ({ label: d.label ?? '', value: d.value }));
     return this.sort === 'none' ? rows : rows.sort((a, b) => (b.value ?? 0) - (a.value ?? 0));
   }
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'category'), this.valueLabel ?? textOf(this.host, 'value')]; }
-  protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value, this.fmt)]); }
+  protected override get tableColumns(): string[] {
+    return [this.categoryLabel ?? textOf(this.host, 'category'), this.valueLabel ?? textOf(this.host, 'value')];
+  }
+  protected override get tableRows(): string[][] {
+    return this.points.map((p) => [p.label, formatValue(p.value, this.fmt)]);
+  }
 
   // The labels need the chart's rows, so the height follows the number of bars.
   override get height(): number {
@@ -103,8 +113,16 @@ export class CfHorizontalBarChart extends CfChart {
   private renderTick(m: HorizontalBarPlot, t: number): VNode {
     return (
       <Fragment>
-        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={Math.round(m.x(t)) + 0.5} x2={Math.round(m.x(t)) + 0.5} y1={TOP} y2={m.plotBottom}></line>
-        <text class="cf-chart-axis__tick" x={m.x(t)} y={m.plotBottom + 18} text-anchor="middle">{m.fmtTick(t)}</text>
+        <line
+          class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'}
+          x1={Math.round(m.x(t)) + 0.5}
+          x2={Math.round(m.x(t)) + 0.5}
+          y1={TOP}
+          y2={m.plotBottom}
+        ></line>
+        <text class="cf-chart-axis__tick" x={m.x(t)} y={m.plotBottom + 18} text-anchor="middle">
+          {m.fmtTick(t)}
+        </text>
       </Fragment>
     );
   }
@@ -120,14 +138,38 @@ export class CfHorizontalBarChart extends CfChart {
     const rowLines = m.lines[i] ?? [];
     return (
       <Fragment>
-        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x="0" y={band.start(i)} width={w} height={band.band}
-          rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x={left - 10} y={band.center(i)} text-anchor="end" pointer-events="none">
-          {rowLines.map((line, n) => <tspan x={left - 10} dy={n ? '1.2em' : rowLines.length > 1 ? '-0.28em' : '0.32em'}>{line}</tspan>)}
+        <rect
+          class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`}
+          x="0"
+          y={band.start(i)}
+          width={w}
+          height={band.band}
+          rx="4"
+          onPointerEnter={() => {
+            this.active = i;
+          }}
+        ></rect>
+        <text
+          class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`}
+          x={left - 10}
+          y={band.center(i)}
+          text-anchor="end"
+          pointer-events="none"
+        >
+          {rowLines.map((line, n) => (
+            <tspan x={left - 10} dy={n ? '1.2em' : rowLines.length > 1 ? '-0.28em' : '0.32em'}>
+              {line}
+            </tspan>
+          ))}
         </text>
-        <path class={`cf-horizontal-bar-chart__bar cf-horizontal-bar-chart__bar--s${this.color} ${active ? 'cf-horizontal-bar-chart__bar--active' : ''}`}
-          d={barPath(left, by, barW, band.mark, { horizontal: true })} pointer-events="none"></path>
-        <text class="cf-chart-axis__value" x={x(v) + 8} y={band.center(i)} dy="0.32em" pointer-events="none">{m.valueText[i]}</text>
+        <path
+          class={`cf-horizontal-bar-chart__bar cf-horizontal-bar-chart__bar--s${this.color} ${active ? 'cf-horizontal-bar-chart__bar--active' : ''}`}
+          d={barPath(left, by, barW, band.mark, { horizontal: true })}
+          pointer-events="none"
+        ></path>
+        <text class="cf-chart-axis__value" x={x(v) + 8} y={band.center(i)} dy="0.32em" pointer-events="none">
+          {m.valueText[i]}
+        </text>
       </Fragment>
     );
   }

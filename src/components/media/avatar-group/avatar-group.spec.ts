@@ -9,7 +9,10 @@ const people = ['Maria Santos', 'James Whitaker', 'Aiko Tanaka'].map((name) => (
 const shown = async (max: number) => {
   const host = await mountSample({ name: '', tag: 'cf-avatar-group', settings: { people, max }, html: '' });
   const root = host.shadowRoot;
-  return { names: [...(root?.querySelectorAll('cf-avatar') ?? [])].map((one) => Reflect.get(one, 'name')), more: root?.querySelector('[part="more"]')?.textContent };
+  return {
+    names: [...(root?.querySelectorAll('cf-avatar') ?? [])].map((one) => Reflect.get(one, 'name')),
+    more: root?.querySelector('[part="more"]')?.textContent,
+  };
 };
 
 describe('avatar-group', () => {

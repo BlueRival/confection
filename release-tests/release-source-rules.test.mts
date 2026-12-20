@@ -22,23 +22,30 @@ interface World {
 }
 
 // A mock of the GitHub API that gh would call: the answer to each path, or undefined where gh fails.
-const mockApi = (world: World) => (address: string): Unchecked => {
-  const answers: Readonly<Record<string, Unchecked>> = {
-    [`repos/${REPO}/commits/v0.3.1`]: { sha: world.tagged },
-    [`repos/${REPO}/commits/v2.0.4`]: { sha: world.tagged },
-    [`repos/${REPO}/commits/${world.tagged}/pulls`]: world.pulls,
-    ...Object.fromEntries(world.branches.map(branch => [`repos/${REPO}/branches/${branch}`, { name: branch }])),
-    ...Object.fromEntries(Object.entries(world.status).map(([branch, status]) => [`repos/${REPO}/compare/${branch}...${world.tagged}`, { status }])),
+const mockApi =
+  (world: World) =>
+  (address: string): Unchecked => {
+    const answers: Readonly<Record<string, Unchecked>> = {
+      [`repos/${REPO}/commits/v0.3.1`]: { sha: world.tagged },
+      [`repos/${REPO}/commits/v2.0.4`]: { sha: world.tagged },
+      [`repos/${REPO}/commits/${world.tagged}/pulls`]: world.pulls,
+      ...Object.fromEntries(world.branches.map((branch) => [`repos/${REPO}/branches/${branch}`, { name: branch }])),
+      ...Object.fromEntries(
+        Object.entries(world.status).map(([branch, status]) => [`repos/${REPO}/compare/${branch}...${world.tagged}`, { status }]),
+      ),
+    };
+    return answers[address];
   };
-  return answers[address];
-};
 
 const mergedInto = (base: string): Pull => ({ number: 12, merge_commit_sha: MERGE, base: { ref: base } });
 
 describe('releaseSource', () => {
   it('releases the merge commit of a pull request into main', () => {
     const world = { tagged: MERGE, branches: ['main'], pulls: [mergedInto('main')], status: { main: 'behind' } };
-    assert.deepEqual(releaseSource('v0.3.1', REPO, mockApi(world)), { released: true, line: 'v0.3.1 is the merge commit of pull request #12 into main.' });
+    assert.deepEqual(releaseSource('v0.3.1', REPO, mockApi(world)), {
+      released: true,
+      line: 'v0.3.1 is the merge commit of pull request #12 into main.',
+    });
   });
 
   it('releases a merge commit with a SHA-256 id, as this repository makes them', () => {
@@ -75,7 +82,10 @@ describe('releaseSource', () => {
 
   it('releases the merge commit of a pull request into the line branch of the major of the tag', () => {
     const world = { tagged: MERGE, branches: ['main', 'main_v2'], pulls: [mergedInto('main_v2')], status: { main_v2: 'behind' } };
-    assert.deepEqual(releaseSource('v2.0.4', REPO, mockApi(world)), { released: true, line: 'v2.0.4 is the merge commit of pull request #12 into main_v2.' });
+    assert.deepEqual(releaseSource('v2.0.4', REPO, mockApi(world)), {
+      released: true,
+      line: 'v2.0.4 is the merge commit of pull request #12 into main_v2.',
+    });
   });
 
   it('does not release the merge commit into the line branch of another major', () => {
@@ -89,7 +99,7 @@ describe('releaseSource', () => {
     assert.equal(releaseSource('v0.3.1', REPO, mockApi({ ...world, branches: [] })).released, false);
     for (const unknown of ['/pulls', '/compare/']) {
       const api = mockApi(world);
-      assert.equal(releaseSource('v0.3.1', REPO, address => (address.includes(unknown) ? undefined : api(address))).released, false, unknown);
+      assert.equal(releaseSource('v0.3.1', REPO, (address) => (address.includes(unknown) ? undefined : api(address))).released, false, unknown);
     }
     assert.throws(() => releaseSource('v0.3.1', REPO, () => ({ sha: 42 })), /not valid/u);
   });

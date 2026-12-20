@@ -7,7 +7,13 @@ import { allInside, inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './echart.samples.ts';
 
 // The chart engine is a mock: it draws nothing and keeps the calls it gets, so the specs do not load the real one. `zoom` is the range a reader has zoomed to.
-const engine = vi.hoisted(() => ({ calls: [] as string[], options: [] as Record<string, unknown>[], themes: [] as { color?: string[] }[], zoom: [] as object[], fails: false }));
+const engine = vi.hoisted(() => ({
+  calls: [] as string[],
+  options: [] as Record<string, unknown>[],
+  themes: [] as { color?: string[] }[],
+  zoom: [] as object[],
+  fails: false,
+}));
 vi.mock('echarts/core', () => ({
   init: (_box: unknown, theme: object) => {
     engine.calls.push('init');
@@ -18,20 +24,43 @@ vi.mock('echarts/core', () => ({
         engine.options.push(option);
         if (engine.fails) throw new Error('The option is not valid');
       },
-      setTheme: (theme: object) => { engine.calls.push('setTheme'); engine.themes.push(theme); },
-      resize: () => { engine.calls.push('resize'); },
-      dispose: () => { engine.calls.push('dispose'); },
+      setTheme: (theme: object) => {
+        engine.calls.push('setTheme');
+        engine.themes.push(theme);
+      },
+      resize: () => {
+        engine.calls.push('resize');
+      },
+      dispose: () => {
+        engine.calls.push('dispose');
+      },
       getOption: () => ({ dataZoom: engine.zoom }),
     };
   },
   use: () => undefined,
 }));
 vi.mock('echarts/charts', () => ({ LineChart: 1, BarChart: 1, SankeyChart: 1, HeatmapChart: 1, GraphChart: 1 }));
-vi.mock('echarts/components', () => ({ GridComponent: 1, TooltipComponent: 1, DataZoomComponent: 1, VisualMapComponent: 1, LegendComponent: 1, AriaComponent: 1, CalendarComponent: 1, TitleComponent: 1 }));
+vi.mock('echarts/components', () => ({
+  GridComponent: 1,
+  TooltipComponent: 1,
+  DataZoomComponent: 1,
+  VisualMapComponent: 1,
+  LegendComponent: 1,
+  AriaComponent: 1,
+  CalendarComponent: 1,
+  TitleComponent: 1,
+}));
 vi.mock('echarts/features', () => ({ LegacyGridContainLabel: 1, LabelLayout: 1 }));
 vi.mock('echarts/renderers', () => ({ SVGRenderer: 1 }));
 
-const TABLE = { columns: ['Service', 'Spend', 'Note'], rows: [['Compute', 1234567, 'high'], ['Storage', 0, ''], ['Network', -5, '']] };
+const TABLE = {
+  columns: ['Service', 'Spend', 'Note'],
+  rows: [
+    ['Compute', 1234567, 'high'],
+    ['Storage', 0, ''],
+    ['Network', -5, ''],
+  ],
+};
 
 describe('echart', () => {
   it('renders cf-echart with its defaults', async () => {
@@ -67,7 +96,12 @@ describe('echart', () => {
 });
 
 describe('the drawing of an echart', () => {
-  const OPTION = { xAxis: { type: 'category', data: ['Jan', 'Feb'] }, yAxis: {}, dataZoom: [{ type: 'slider' }], series: [{ type: 'line', name: 'Spend', data: [1, 2] }] };
+  const OPTION = {
+    xAxis: { type: 'category', data: ['Jan', 'Feb'] },
+    yAxis: {},
+    dataZoom: [{ type: 'slider' }],
+    series: [{ type: 'line', name: 'Spend', data: [1, 2] }],
+  };
   let width = 600;
   let resized: () => void = () => {};
 
@@ -75,7 +109,17 @@ describe('the drawing of an echart', () => {
     width = 600;
     Object.assign(engine, { calls: [], options: [], themes: [], zoom: [], fails: false });
     vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => width);
-    vi.stubGlobal('ResizeObserver', class { constructor(callback: () => void) { resized = callback; } observe(): void {} unobserve(): void {} disconnect(): void {} });
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          resized = callback;
+        }
+        observe(): void {}
+        unobserve(): void {}
+        disconnect(): void {}
+      },
+    );
   });
   afterEach(() => {
     vi.restoreAllMocks();
@@ -91,12 +135,30 @@ describe('the drawing of an echart', () => {
   function mockFonts(loaded: boolean, status = 'loaded'): { asked: string[]; done: () => Promise<void> } {
     const asked: string[] = [];
     let finish = (): void => {};
-    const loading = new Promise<void>((resolve) => { finish = resolve; });
-    const load = (font: string, text: string): Promise<void> => { asked.push(`${font} ${text}`); return loading; };
-    Object.defineProperty(document, 'fonts', { configurable: true, value: { check: () => loaded, load, [Symbol.iterator]: () => [{ status }].values() } });
+    const loading = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    const load = (font: string, text: string): Promise<void> => {
+      asked.push(`${font} ${text}`);
+      return loading;
+    };
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      value: { check: () => loaded, load, [Symbol.iterator]: () => [{ status }].values() },
+    });
     const style = getComputedStyle(document.documentElement);
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue(Object({ fontSize: style.fontSize, getPropertyValue: (name: string) => (name === '--cf-font-family-text' ? 'Brand' : '') }));
-    return { asked, done: async () => { finish(); await new Promise((resolve) => { setTimeout(resolve); }); } };
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(
+      Object({ fontSize: style.fontSize, getPropertyValue: (name: string) => (name === '--cf-font-family-text' ? 'Brand' : '') }),
+    );
+    return {
+      asked,
+      done: async () => {
+        finish();
+        await new Promise((resolve) => {
+          setTimeout(resolve);
+        });
+      },
+    };
   }
 
   // The engine keeps every text width it measured, so a chart drawn before its font is there would keep the widths of another font.
@@ -201,14 +263,18 @@ describe('the drawing of an echart', () => {
     calls();
     engine.zoom = [{ start: 20, end: 60 }];
     document.documentElement.setAttribute('data-theme', 'dark');
-    await vi.waitFor(() => { expect(engine.calls).toContain('setOption'); });
+    await vi.waitFor(() => {
+      expect(engine.calls).toContain('setOption');
+    });
     expect(engine.options.at(-1)?.dataZoom).toMatchObject([{ start: 20, end: 60 }]);
   });
 
   it('starts the colors at the color start, and gives the chart the new colors each time it changes', async () => {
     const colors = ['#000001', '#000002', '#000003', '#000004', '#000005', '#000006', '#000007', '#000008'];
     const host = await mountElement('cf-echart', { option: OPTION });
-    colors.forEach((color, i) => { host.style.setProperty(`--cf-color-dataviz-categorical-${i + 1}`, color); });
+    colors.forEach((color, i) => {
+      host.style.setProperty(`--cf-color-dataviz-categorical-${i + 1}`, color);
+    });
     Reflect.set(host, 'colorStart', 3);
     await rendered();
     expect(engine.themes.at(-1)?.color).toEqual([...colors.slice(2), ...colors.slice(0, 2)]);

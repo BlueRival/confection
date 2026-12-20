@@ -7,16 +7,30 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { enter, heard, inside, leave, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './date-input.samples.ts';
 
-interface DateInputHost extends HTMLElement { value: string }
+interface DateInputHost extends HTMLElement {
+  value: string;
+}
 
 // A date input, and its month, day and year fields.
-async function dateInput(settings: Record<string, unknown> = {}): Promise<{ host: DateInputHost; month: HTMLInputElement; day: HTMLInputElement; year: HTMLInputElement }> {
+async function dateInput(
+  settings: Record<string, unknown> = {},
+): Promise<{ host: DateInputHost; month: HTMLInputElement; day: HTMLInputElement; year: HTMLInputElement }> {
   const host = await mountElement<DateInputHost>('cf-date-input', { label: 'Birth date', ...settings });
-  return { host, month: inside<HTMLInputElement>(host, '#month'), day: inside<HTMLInputElement>(host, '#day'), year: inside<HTMLInputElement>(host, '#year') };
+  return {
+    host,
+    month: inside<HTMLInputElement>(host, '#month'),
+    day: inside<HTMLInputElement>(host, '#day'),
+    year: inside<HTMLInputElement>(host, '#year'),
+  };
 }
 
 // Types a whole date into the three fields, then leaves them.
-async function typeDate(fields: { month: HTMLInputElement; day: HTMLInputElement; year: HTMLInputElement }, month: string, day: string, year: string): Promise<void> {
+async function typeDate(
+  fields: { month: HTMLInputElement; day: HTMLInputElement; year: HTMLInputElement },
+  month: string,
+  day: string,
+  year: string,
+): Promise<void> {
   await enter(fields.month, month);
   await enter(fields.day, day);
   await enter(fields.year, year);
@@ -78,7 +92,11 @@ describe('date-input', () => {
     await enter(month, '2');
     await enter(day, '30');
     await enter(year, '1984');
-    expect([errorOf(host), host.value, internalsOf(host).validationMessage]).toEqual(['Error: Enter a real date, for example 4 27 1984', '', 'Enter a real date, for example 4 27 1984']);
+    expect([errorOf(host), host.value, internalsOf(host).validationMessage]).toEqual([
+      'Error: Enter a real date, for example 4 27 1984',
+      '',
+      'Enter a real date, for example 4 27 1984',
+    ]);
     await enter(day, '28');
     expect([errorOf(host), host.value, internalsOf(host).validationMessage]).toEqual(['', '1984-02-28', '']);
   });
@@ -99,7 +117,10 @@ describe('date-input', () => {
     const { host } = await dateInput({ required: true });
     expect(internalsOf(host).validationMessage).toBe('Enter a date');
     const failed = await dateInput({ error: 'Enter a real date, such as 03 01 2027' });
-    expect([errorOf(failed.host), internalsOf(failed.host).validationMessage]).toEqual(['Error: Enter a real date, such as 03 01 2027', 'Enter a real date, such as 03 01 2027']);
+    expect([errorOf(failed.host), internalsOf(failed.host).validationMessage]).toEqual([
+      'Error: Enter a real date, such as 03 01 2027',
+      'Enter a real date, such as 03 01 2027',
+    ]);
   });
 
   it('tells the page when a field is finished, and does not take typing when it is disabled', async () => {

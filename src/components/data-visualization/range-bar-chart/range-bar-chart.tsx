@@ -23,10 +23,16 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-range-bar-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'range-bar-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'range-bar-chart.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'range-bar-chart.host.css',
   ],
   shadow: true,
 })
@@ -46,10 +52,22 @@ export class CfRangeBarChart extends CfChart {
 
   protected override kind: TextKey = 'rangeBarChart';
 
-  private get rows(): RangeRow[] { return rangeRows(this.data); }
-  protected override get readUnit(): TextKey { return 'unitRange'; }
-  protected override get points(): ChartPoint[] { return this.rows.map(({ label, range }) => ({ label, value: range?.[1] ?? null })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'category'), this.lowLabel ?? textOf(this.host, 'low'), this.highLabel ?? textOf(this.host, 'high')]; }
+  private get rows(): RangeRow[] {
+    return rangeRows(this.data);
+  }
+  protected override get readUnit(): TextKey {
+    return 'unitRange';
+  }
+  protected override get points(): ChartPoint[] {
+    return this.rows.map(({ label, range }) => ({ label, value: range?.[1] ?? null }));
+  }
+  protected override get tableColumns(): string[] {
+    return [
+      this.categoryLabel ?? textOf(this.host, 'category'),
+      this.lowLabel ?? textOf(this.host, 'low'),
+      this.highLabel ?? textOf(this.host, 'high'),
+    ];
+  }
   protected override get tableRows(): string[][] {
     return this.rows.map(({ label, range }) => [label, formatValue(range?.[0], this.fmt), formatValue(range?.[1], this.fmt)]);
   }
@@ -88,7 +106,13 @@ export class CfRangeBarChart extends CfChart {
     const ticks = fitTicks({ min, max, left: start, right: end, fmt: this.fmt, count: Math.max(2, Math.round((end - start) / 90)) });
     const plotBottom = TOP + rows.length * (ROW[this.size] ?? ROW.md);
     return {
-      rows, lines, left, ticks, fmtTick: tickFormat(ticks, this.fmt), fmtEnd, plotBottom,
+      rows,
+      lines,
+      left,
+      ticks,
+      fmtTick: tickFormat(ticks, this.fmt),
+      fmtEnd,
+      plotBottom,
       x: linearScale([nth(ticks, 0), nth(ticks, -1)], [start, end]),
       band: bandScale(rows.length, [TOP, plotBottom], { padding: 0.35 }),
     };
@@ -110,7 +134,9 @@ export class CfRangeBarChart extends CfChart {
     return (
       <Fragment>
         <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={x} x2={x} y1={TOP} y2={m.plotBottom}></line>
-        <text class="cf-chart-axis__tick" x={m.x(t)} y={m.plotBottom + 18} text-anchor="middle">{m.fmtTick(t)}</text>
+        <text class="cf-chart-axis__tick" x={m.x(t)} y={m.plotBottom + 18} text-anchor="middle">
+          {m.fmtTick(t)}
+        </text>
       </Fragment>
     );
   }
@@ -122,10 +148,29 @@ export class CfRangeBarChart extends CfChart {
     const lines = m.lines[i] ?? [];
     return (
       <Fragment>
-        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x="0" y={band.start(i)} width={this.width} height={band.band}
-          rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x={left - 10} y={band.center(i)} text-anchor="end" pointer-events="none">
-          {lines.map((line, n) => <tspan x={left - 10} dy={n ? '1.2em' : lines.length > 1 ? '-0.28em' : '0.32em'}>{line}</tspan>)}
+        <rect
+          class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`}
+          x="0"
+          y={band.start(i)}
+          width={this.width}
+          height={band.band}
+          rx="4"
+          onPointerEnter={() => {
+            this.active = i;
+          }}
+        ></rect>
+        <text
+          class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`}
+          x={left - 10}
+          y={band.center(i)}
+          text-anchor="end"
+          pointer-events="none"
+        >
+          {lines.map((line, n) => (
+            <tspan x={left - 10} dy={n ? '1.2em' : lines.length > 1 ? '-0.28em' : '0.32em'}>
+              {line}
+            </tspan>
+          ))}
         </text>
         {this.renderRange(m, row, i)}
       </Fragment>
@@ -141,14 +186,23 @@ export class CfRangeBarChart extends CfChart {
     const top = band.center(i) - band.mark / 2;
     if (active) this.anchor = { x: middle, y: band.start(i), below: top + band.mark };
     const value = (x: number, anchor: string, text: string): VNode => (
-      <text class="cf-chart-axis__value cf-range-bar-chart__value" x={x} y={band.center(i)} dy="0.32em" text-anchor={anchor} pointer-events="none">{text}</text>
+      <text class="cf-chart-axis__value cf-range-bar-chart__value" x={x} y={band.center(i)} dy="0.32em" text-anchor={anchor} pointer-events="none">
+        {text}
+      </text>
     );
     if (low === null) return value(middle, 'start', formatValue(null));
     const width = Math.max(SMALLEST_BAR, m.x(high) - m.x(low));
     return (
       <Fragment>
-        <rect class={`cf-range-bar-chart__bar cf-range-bar-chart__bar--s${this.color} ${active ? 'cf-range-bar-chart__bar--active' : ''}`}
-          x={middle - width / 2} y={top} width={width} height={band.mark} rx="4" pointer-events="none"></rect>
+        <rect
+          class={`cf-range-bar-chart__bar cf-range-bar-chart__bar--s${this.color} ${active ? 'cf-range-bar-chart__bar--active' : ''}`}
+          x={middle - width / 2}
+          y={top}
+          width={width}
+          height={band.mark}
+          rx="4"
+          pointer-events="none"
+        ></rect>
         {value(middle - width / 2 - VALUE_GAP, 'end', m.fmtEnd(low))}
         {value(middle + width / 2 + VALUE_GAP, 'start', m.fmtEnd(high))}
       </Fragment>

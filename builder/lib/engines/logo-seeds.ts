@@ -25,10 +25,28 @@ const TARGET_SAMPLES = 60000;
 const PNG_SIGNATURE = '89504e470d0a1a0a';
 
 const NAMED_COLORS: Readonly<Record<string, string>> = {
-  black: '#000000', white: '#FFFFFF', red: '#FF0000', green: '#008000', blue: '#0000FF', yellow: '#FFFF00',
-  cyan: '#00FFFF', aqua: '#00FFFF', magenta: '#FF00FF', fuchsia: '#FF00FF', orange: '#FFA500', purple: '#800080',
-  pink: '#FFC0CB', gray: '#808080', grey: '#808080', silver: '#C0C0C0', maroon: '#800000', navy: '#000080',
-  olive: '#808000', teal: '#008080', lime: '#00FF00', brown: '#A52A2A',
+  black: '#000000',
+  white: '#FFFFFF',
+  red: '#FF0000',
+  green: '#008000',
+  blue: '#0000FF',
+  yellow: '#FFFF00',
+  cyan: '#00FFFF',
+  aqua: '#00FFFF',
+  magenta: '#FF00FF',
+  fuchsia: '#FF00FF',
+  orange: '#FFA500',
+  purple: '#800080',
+  pink: '#FFC0CB',
+  gray: '#808080',
+  grey: '#808080',
+  silver: '#C0C0C0',
+  maroon: '#800000',
+  navy: '#000080',
+  olive: '#808000',
+  teal: '#008080',
+  lime: '#00FF00',
+  brown: '#A52A2A',
 };
 
 const UNSUPPORTED = 'Logo colors need an SVG or an 8-bit RGB or RGBA PNG without interlacing. Supply an SVG or convert the PNG.';
@@ -181,6 +199,7 @@ export function seedsFromLogo(buffer: Buffer): LogoColor[] {
   const text = isPng ? '' : buffer.toString('utf8');
   if (!isPng && !/<svg[\s>]/i.test(text)) throw new Error(UNSUPPORTED);
   const clusters = clusterColors(isPng ? pngSamples(buffer) : svgSamples(text));
-  if (clusters.length === 0) throw new Error('The logo has no colored area that is large enough to serve as a key color. List the key colors in seeds.keys instead.');
+  if (clusters.length === 0)
+    throw new Error('The logo has no colored area that is large enough to serve as a key color. List the key colors in seeds.keys instead.');
   return clusters;
 }

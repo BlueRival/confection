@@ -14,8 +14,13 @@ describe('radio-group', () => {
   });
 });
 
-const OPTIONS = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta', disabled: true }, { value: 'c', label: 'Gamma' }];
-const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown => Reflect.apply(Reflect.get(host, name) as (...all: unknown[]) => unknown, host, values);
+const OPTIONS = [
+  { value: 'a', label: 'Alpha' },
+  { value: 'b', label: 'Beta', disabled: true },
+  { value: 'c', label: 'Gamma' },
+];
+const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown =>
+  Reflect.apply(Reflect.get(host, name) as (...all: unknown[]) => unknown, host, values);
 const radios = (host: HTMLElement): HTMLInputElement[] => allInside(host, 'input') as HTMLInputElement[];
 
 describe('how a radio group works in a form', () => {

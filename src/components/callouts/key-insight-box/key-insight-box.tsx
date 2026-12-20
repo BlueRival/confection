@@ -51,15 +51,38 @@ export class CfKeyInsightBox {
   render() {
     const Heading = headingTag(this.headingLevel);
     return (
-      <aside part="base" class={{ 'cf-key-insight-box': true, 'cf-key-insight-box--strong': this.strong }}
-        aria-labelledby={this.heading ? 'title' : undefined}>
-        {this.label ? <p part="label" class="cf-key-insight-box__label">{this.label}</p> : null}
+      <aside
+        part="base"
+        class={{ 'cf-key-insight-box': true, 'cf-key-insight-box--strong': this.strong }}
+        aria-labelledby={this.heading ? 'title' : undefined}
+      >
+        {this.label ? (
+          <p part="label" class="cf-key-insight-box__label">
+            {this.label}
+          </p>
+        ) : null}
         <div part="main" class={{ 'cf-key-insight-box__main': true, 'cf-key-insight-box__main--with-figure': !!this.figure }}>
-          {this.figure ? <p part="figure" class="cf-key-insight-box__figure">{this.figure}</p> : null}
+          {this.figure ? (
+            <p part="figure" class="cf-key-insight-box__figure">
+              {this.figure}
+            </p>
+          ) : null}
           <div part="text" class="cf-key-insight-box__text">
-            {this.heading ? <Heading part="title" id="title" class="cf-key-insight-box__title">{this.heading}</Heading> : null}
-            {this.slots.has() ? <div part="body" class="cf-key-insight-box__body"><slot></slot></div> : null}
-            {this.source ? <p part="source" class="cf-key-insight-box__source">{this.source}</p> : null}
+            {this.heading ? (
+              <Heading part="title" id="title" class="cf-key-insight-box__title">
+                {this.heading}
+              </Heading>
+            ) : null}
+            {this.slots.has() ? (
+              <div part="body" class="cf-key-insight-box__body">
+                <slot></slot>
+              </div>
+            ) : null}
+            {this.source ? (
+              <p part="source" class="cf-key-insight-box__source">
+                {this.source}
+              </p>
+            ) : null}
           </div>
         </div>
       </aside>

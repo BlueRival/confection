@@ -38,15 +38,33 @@ export class CfFloatingActionButton {
   }
 
   private control() {
-    const classes = { 'cf-button': true, 'cf-button--primary': true, 'cf-floating-action-button': true, 'cf-floating-action-button--extended': this.extended };
+    const classes = {
+      'cf-button': true,
+      'cf-button--primary': true,
+      'cf-floating-action-button': true,
+      'cf-floating-action-button--extended': this.extended,
+    };
     const name = this.extended ? undefined : this.label || undefined;
     const content = [<Icon name={this.icon} class="cf-floating-action-button__icon" />, this.extended ? <span>{this.label}</span> : null];
-    if (this.href) return <a part="button" class={classes} href={this.href} aria-label={name}>{content}</a>;
-    return <button part="button" class={classes} type="button" aria-label={name}>{content}</button>;
+    if (this.href)
+      return (
+        <a part="button" class={classes} href={this.href} aria-label={name}>
+          {content}
+        </a>
+      );
+    return (
+      <button part="button" class={classes} type="button" aria-label={name}>
+        {content}
+      </button>
+    );
   }
 
   render() {
     if (this.extended) return this.control();
-    return <cf-tooltip text={this.label} placement="top" decorative>{this.control()}</cf-tooltip>;
+    return (
+      <cf-tooltip text={this.label} placement="top" decorative>
+        {this.control()}
+      </cf-tooltip>
+    );
   }
 }

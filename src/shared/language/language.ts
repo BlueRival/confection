@@ -16,7 +16,9 @@ import { english } from './english';
  * A text: words, or words for each plural rule of the language (zero, one, two, few, many, other), chosen by the value `count`. "other" is always
  * given. A part in braces, {name}, is a value put in.
  */
-export type Text = string | { readonly zero?: string; readonly one?: string; readonly two?: string; readonly few?: string; readonly many?: string; readonly other: string };
+export type Text =
+  | string
+  | { readonly zero?: string; readonly one?: string; readonly two?: string; readonly few?: string; readonly many?: string; readonly other: string };
 /** Texts by their keys. */
 export type Texts = Readonly<Record<string, Text>>;
 /** The values put into a text, by the names in its braces. */
@@ -77,7 +79,8 @@ const remember = (element: Element): void => {
     watching = true;
     page.redraws.add(drawAgain);
     // A server that draws the page has no observer, and its page does not change after it is drawn.
-    if (typeof MutationObserver !== 'undefined') new MutationObserver(drawAgain).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'], subtree: true });
+    if (typeof MutationObserver !== 'undefined')
+      new MutationObserver(drawAgain).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'], subtree: true });
   }
   if (known.has(element)) return;
   known.add(element);
@@ -87,7 +90,8 @@ const remember = (element: Element): void => {
 // The words of a text for the values: the plural form for the count, then each value in its place, a number written the way of the language.
 const words = (text: Text, code: string, values: TextValues): string => {
   const count = values.count;
-  const form = typeof text === 'string' ? text : (typeof count === 'number' ? text[new Intl.PluralRules(code).select(count)] : undefined) ?? text.other;
+  const form =
+    typeof text === 'string' ? text : ((typeof count === 'number' ? text[new Intl.PluralRules(code).select(count)] : undefined) ?? text.other);
   const numbers = new Intl.NumberFormat(code, { maximumFractionDigits: 10 });
   return form.replace(/\{(\w+)\}/g, (part, name: string) => {
     const value = values[name];

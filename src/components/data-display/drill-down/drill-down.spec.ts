@@ -8,18 +8,33 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './drill-down.samples.ts';
 
-const FILTERS = [{ value: 'all', label: 'All teams', text: 'all teams' }, { value: 'data', label: 'Data team' }];
-const FIGURES = '<a id="open-data" href="#data">Data team</a><a id="plain" href="https://example.com/">Elsewhere</a><a id="bare" href="#">Top</a><button id="b">Other</button>';
+const FILTERS = [
+  { value: 'all', label: 'All teams', text: 'all teams' },
+  { value: 'data', label: 'Data team' },
+];
+const FIGURES =
+  '<a id="open-data" href="#data">Data team</a><a id="plain" href="https://example.com/">Elsewhere</a><a id="bare" href="#">Top</a><button id="b">Other</button>';
 
-interface DrillHost extends HTMLElement { level: string; heading: string; filter: string; trail: Array<{ id: string; title: string; filter?: string; scroll?: number }> }
+interface DrillHost extends HTMLElement {
+  level: string;
+  heading: string;
+  filter: string;
+  trail: Array<{ id: string; title: string; filter?: string; scroll?: number }>;
+}
 
 // The drill-down at the level "teams" with links in its figures, and the link by id.
 async function drill(settings: Record<string, unknown> = {}): Promise<{ host: DrillHost; link: (id: string) => HTMLElement }> {
-  const host = await mountElement<DrillHost>('cf-drill-down', { heading: 'Spend', level: 'teams', period: 'November 2026', filters: FILTERS, filter: 'all', ...settings }, FIGURES);
+  const host = await mountElement<DrillHost>(
+    'cf-drill-down',
+    { heading: 'Spend', level: 'teams', period: 'November 2026', filters: FILTERS, filter: 'all', ...settings },
+    FIGURES,
+  );
   return { host, link: (id) => host.querySelector<HTMLElement>(`#${id}`)! };
 }
 
-afterEach(() => { vi.restoreAllMocks(); });
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe('drill-down', () => {
   it('renders cf-drill-down with its defaults', async () => {
@@ -49,7 +64,10 @@ describe('drill-down', () => {
   });
 
   it('returns to a level from the breadcrumb, with its filter, and tells the page', async () => {
-    const trail = [{ id: 'teams', title: 'Spend', filter: 'all' }, { id: 'data', title: 'Data team', filter: 'data' }];
+    const trail = [
+      { id: 'teams', title: 'Spend', filter: 'all' },
+      { id: 'data', title: 'Data team', filter: 'data' },
+    ];
     const { host } = await drill({ heading: 'Compute', level: 'compute', filter: 'data', trail });
     const backs = heard(host, 'cf-drill-back');
     const crumb = inside(inside(host, 'cf-breadcrumb'), 'a[href="#level-0"]');
@@ -68,15 +86,22 @@ describe('drill-down', () => {
     await click(link('open-data'));
     await send(window, new PopStateEvent('popstate'));
     expect([host.level, host.heading, host.trail, backs.length]).toEqual(['teams', 'Spend', [], 1]);
-    host.trail = [{ id: 'a', title: 'A' }, { id: 'b', title: 'B' }];
+    host.trail = [
+      { id: 'a', title: 'A' },
+      { id: 'b', title: 'B' },
+    ];
     await send(window, new PopStateEvent('popstate'));
     expect([host.level, host.trail.map((one) => one.id)]).toEqual(['b', ['a']]);
   });
 
   it('puts the page back at the scroll position of the level it returns to', async () => {
     let scrolled: (top: number) => void = () => undefined;
-    const done = new Promise<number>((resolve) => { scrolled = resolve; });
-    vi.spyOn(window, 'scrollTo').mockImplementation(((_x: number, y: number) => { if (y !== 0) scrolled(y); }) as typeof window.scrollTo);
+    const done = new Promise<number>((resolve) => {
+      scrolled = resolve;
+    });
+    vi.spyOn(window, 'scrollTo').mockImplementation(((_x: number, y: number) => {
+      if (y !== 0) scrolled(y);
+    }) as typeof window.scrollTo);
     const { host } = await drill({ trail: [{ id: 'top', title: 'Top', filter: 'all', scroll: 340 }] });
     await click(inside(inside(host, 'cf-breadcrumb'), 'a[href="#level-0"]'));
     expect(await done).toBe(340);

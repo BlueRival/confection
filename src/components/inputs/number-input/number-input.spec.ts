@@ -9,7 +9,9 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { enter, heard, inside, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './number-input.samples.ts';
 
-interface NumberHost extends HTMLElement { value: string }
+interface NumberHost extends HTMLElement {
+  value: string;
+}
 
 // The number field, and its native input.
 async function field(settings: Record<string, unknown> = {}): Promise<{ host: NumberHost; input: HTMLInputElement }> {
@@ -60,8 +62,12 @@ describe('number-input', () => {
       messages.push(shown(host));
     }
     expect(messages).toEqual([
-      'Error: Enter a number using digits, such as 1,250 or 12.5', '', 'Error: Enter a number that is 10 or more',
-      'Error: Enter a number that is 1,000 or less', '', '',
+      'Error: Enter a number using digits, such as 1,250 or 12.5',
+      '',
+      'Error: Enter a number that is 10 or more',
+      'Error: Enter a number that is 1,000 or less',
+      '',
+      '',
     ]);
     expect(input.getAttribute('aria-invalid')).toBeNull();
   });
@@ -71,7 +77,11 @@ describe('number-input', () => {
     await enter(input, '2.5');
     expect(shown(host)).toBe('');
     await blur(input);
-    expect([shown(host), input.getAttribute('aria-invalid'), input.inputMode]).toEqual(['Error: Enter a whole number with no decimal part', 'true', 'numeric']);
+    expect([shown(host), input.getAttribute('aria-invalid'), input.inputMode]).toEqual([
+      'Error: Enter a whole number with no decimal part',
+      'true',
+      'numeric',
+    ]);
     await enter(input, '3.5');
     expect(shown(host)).not.toBe('');
     await enter(input, '25');
@@ -124,7 +134,12 @@ describe('number-input', () => {
   it('shows the prefix and suffix, blocks typing when read only, and is not editable when disabled', async () => {
     const { host, input } = await field({ prefixText: '$', suffixText: 'USD', size: 'sm', width: '10', readonly: true, placeholder: '0.00' });
     expect(textsOf(host, '.cf-text-input__prefix, .cf-text-input__suffix')).toEqual(['$', 'USD']);
-    expect([input.readOnly, input.placeholder, input.classList.contains('cf-text-input--sm'), input.classList.contains('cf-text-input--width-10')]).toEqual([true, '0.00', true, true]);
+    expect([
+      input.readOnly,
+      input.placeholder,
+      input.classList.contains('cf-text-input--sm'),
+      input.classList.contains('cf-text-input--width-10'),
+    ]).toEqual([true, '0.00', true, true]);
     const off = await field({ disabled: true });
     expect(off.input.disabled).toBe(true);
   });

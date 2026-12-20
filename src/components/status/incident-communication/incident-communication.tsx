@@ -17,7 +17,9 @@ const STATUS_TONES: Readonly<Record<string, string>> = { operational: 'success',
 const DEFAULTS = { updates: [] as IncidentUpdate[], affected: [] as AffectedService[] };
 
 const pill = (tone: string, word: string): VNode => (
-  <span part="status" class={`cf-status-pill${tone ? ` cf-status-pill--${tone}` : ''}`}>{word}</span>
+  <span part="status" class={`cf-status-pill${tone ? ` cf-status-pill--${tone}` : ''}`}>
+    {word}
+  </span>
 );
 
 /**
@@ -47,8 +49,13 @@ const pill = (tone: string, word: string): VNode => (
 @Component({
   tag: 'cf-incident-communication',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../text-styles/eyebrow-label/eyebrow-label.css',
-    '../../layout-primitives/stack/stack.css', '../status-pill/status-pill.css', 'incident-communication.css', 'incident-communication.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../text-styles/eyebrow-label/eyebrow-label.css',
+    '../../layout-primitives/stack/stack.css',
+    '../status-pill/status-pill.css',
+    'incident-communication.css',
+    'incident-communication.host.css',
   ],
   shadow: true,
 })
@@ -91,7 +98,9 @@ export class CfIncidentCommunication {
   private renderUpdates(Label: HeadingTag): VNode {
     return (
       <section class="cf-stack cf-stack--tight" aria-labelledby="updates-heading">
-        <Label class="cf-incident-communication__label" id="updates-heading">{textOf(this.host, 'updatesNewestFirst')}</Label>
+        <Label class="cf-incident-communication__label" id="updates-heading">
+          {textOf(this.host, 'updatesNewestFirst')}
+        </Label>
         <ol part="updates" class="cf-incident-communication__updates">
           {this.updates.map((update, index) => {
             const tone = STAGE_TONES[String(update.stage).toLowerCase()] ?? '';
@@ -100,7 +109,9 @@ export class CfIncidentCommunication {
               <li part="update" class={`cf-incident-communication__update${tone ? ` cf-incident-communication__update--${tone}` : ''}${current}`}>
                 <div class="cf-incident-communication__update-head">
                   {pill(tone, stateWord(this.host, String(update.stage)))}
-                  <span class="cf-incident-communication__time"><time dateTime={update.datetime || undefined}>{update.at}</time></span>
+                  <span class="cf-incident-communication__time">
+                    <time dateTime={update.datetime || undefined}>{update.at}</time>
+                  </span>
                 </div>
                 <p class="cf-incident-communication__text">{update.text}</p>
               </li>
@@ -114,10 +125,15 @@ export class CfIncidentCommunication {
   private renderAffected(Label: HeadingTag): VNode {
     return (
       <section class="cf-stack cf-stack--tight" aria-labelledby="affected-heading">
-        <Label class="cf-incident-communication__label" id="affected-heading">{textOf(this.host, 'affectedServices')}</Label>
+        <Label class="cf-incident-communication__label" id="affected-heading">
+          {textOf(this.host, 'affectedServices')}
+        </Label>
         <ul part="affected" class="cf-incident-communication__affected">
           {this.affected.map((service) => (
-            <li class="cf-incident-communication__service"><span>{service.name}</span>{pill(STATUS_TONES[String(service.status).toLowerCase()] ?? '', stateWord(this.host, String(service.status)))}</li>
+            <li class="cf-incident-communication__service">
+              <span>{service.name}</span>
+              {pill(STATUS_TONES[String(service.status).toLowerCase()] ?? '', stateWord(this.host, String(service.status)))}
+            </li>
           ))}
         </ul>
       </section>
@@ -140,8 +156,14 @@ export class CfIncidentCommunication {
       <article part="base" class="cf-incident-communication" aria-labelledby="title">
         <header part="header" class="cf-incident-communication__header">
           <div class="cf-incident-communication__heading">
-            {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
-            <Title part="title" class="cf-incident-communication__title" id="title">{this.heading}</Title>
+            {this.eyebrow ? (
+              <p part="eyebrow" class="cf-eyebrow-label">
+                {this.eyebrow}
+              </p>
+            ) : null}
+            <Title part="title" class="cf-incident-communication__title" id="title">
+              {this.heading}
+            </Title>
           </div>
           {this.stage ? pill(STAGE_TONES[this.stage.toLowerCase()] ?? '', stateWord(this.host, this.stage)) : null}
         </header>
@@ -152,8 +174,16 @@ export class CfIncidentCommunication {
           </div>
           <aside part="side" class="cf-incident-communication__side">
             {this.affected.length ? this.renderAffected(Inner) : null}
-            {this.nextUpdate ? <p part="next" class="cf-incident-communication__next">{textAround(this.host, 'nextUpdateBy', { time: <time dateTime={this.nextUpdateDatetime || undefined}>{this.nextUpdate}</time> })}</p> : null}
-            {this.slots.has() ? <div part="links"><slot></slot></div> : null}
+            {this.nextUpdate ? (
+              <p part="next" class="cf-incident-communication__next">
+                {textAround(this.host, 'nextUpdateBy', { time: <time dateTime={this.nextUpdateDatetime || undefined}>{this.nextUpdate}</time> })}
+              </p>
+            ) : null}
+            {this.slots.has() ? (
+              <div part="links">
+                <slot></slot>
+              </div>
+            ) : null}
           </aside>
         </div>
       </article>

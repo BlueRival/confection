@@ -5,13 +5,27 @@
     transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .cf-horizontal-bar-chart__bar--s2 { fill: var(--cf-color-dataviz-categorical-2); }
-  .cf-horizontal-bar-chart__bar--s3 { fill: var(--cf-color-dataviz-categorical-3); }
-  .cf-horizontal-bar-chart__bar--s4 { fill: var(--cf-color-dataviz-categorical-4); }
-  .cf-horizontal-bar-chart__bar--s5 { fill: var(--cf-color-dataviz-categorical-5); }
-  .cf-horizontal-bar-chart__bar--s6 { fill: var(--cf-color-dataviz-categorical-6); }
-  .cf-horizontal-bar-chart__bar--s7 { fill: var(--cf-color-dataviz-categorical-7); }
-  .cf-horizontal-bar-chart__bar--s8 { fill: var(--cf-color-dataviz-categorical-8); }
+  .cf-horizontal-bar-chart__bar--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-horizontal-bar-chart__bar--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-horizontal-bar-chart__bar--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-horizontal-bar-chart__bar--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-horizontal-bar-chart__bar--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-horizontal-bar-chart__bar--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-horizontal-bar-chart__bar--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
 
   .cf-horizontal-bar-chart__bar--active {
     opacity: 0.8;

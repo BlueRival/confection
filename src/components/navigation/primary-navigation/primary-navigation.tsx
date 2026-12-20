@@ -79,7 +79,11 @@ export class CfPrimaryNavigation {
   componentDidRender(): void {
     this.watchRow();
     this.placePanel();
-    if (this.focusMoved) this.entries().findLast((_, index) => this.inRow(index))?.querySelector<HTMLElement>('.cf-primary-navigation__link')?.focus();
+    if (this.focusMoved)
+      this.entries()
+        .findLast((_, index) => this.inRow(index))
+        ?.querySelector<HTMLElement>('.cf-primary-navigation__link')
+        ?.focus();
     this.focusMoved = false;
   }
 
@@ -172,8 +176,15 @@ export class CfPrimaryNavigation {
 
   private renderLink(item: PrimaryNavigationLink, child = false) {
     return (
-      <a part="link" class={{ 'cf-primary-navigation__link': true, 'cf-primary-navigation__link--child': child }} href={item.href}
-        aria-current={item.current ? 'page' : undefined} onClick={() => this.closeFloating()}>{item.label}</a>
+      <a
+        part="link"
+        class={{ 'cf-primary-navigation__link': true, 'cf-primary-navigation__link--child': child }}
+        href={item.href}
+        aria-current={item.current ? 'page' : undefined}
+        onClick={() => this.closeFloating()}
+      >
+        {item.label}
+      </a>
     );
   }
 
@@ -184,15 +195,29 @@ export class CfPrimaryNavigation {
       'cf-primary-navigation__group': true,
       'cf-primary-navigation__group--has-current': held.some(holdsCurrent),
     };
-    const panel = { 'cf-primary-navigation__panel': true, 'cf-primary-navigation__panel--open': open, 'cf-primary-navigation__panel--end': this._end };
+    const panel = {
+      'cf-primary-navigation__panel': true,
+      'cf-primary-navigation__panel--open': open,
+      'cf-primary-navigation__panel--end': this._end,
+    };
     return (
       <li class={this.entryClass(index)} onFocusout={this.handleFocusout}>
-        <button part="group" type="button" class={button} aria-expanded={open ? 'true' : 'false'} aria-controls={`panel-${index}`}
-          onClick={() => { this.openGroup = open ? null : index; }}>
+        <button
+          part="group"
+          type="button"
+          class={button}
+          aria-expanded={open ? 'true' : 'false'}
+          aria-controls={`panel-${index}`}
+          onClick={() => {
+            this.openGroup = open ? null : index;
+          }}
+        >
           {label}
           <Icon name="chevron-down" class="cf-primary-navigation__chevron" />
         </button>
-        <ul part="panel" id={`panel-${index}`} class={panel}>{held.map((item, place) => this.renderHeld(item, place))}</ul>
+        <ul part="panel" id={`panel-${index}`} class={panel}>
+          {held.map((item, place) => this.renderHeld(item, place))}
+        </ul>
       </li>
     );
   }
@@ -202,23 +227,35 @@ export class CfPrimaryNavigation {
     if (!isGroup(item)) return <li>{this.renderLink(item, true)}</li>;
     return (
       <li>
-        <span part="heading" class="cf-primary-navigation__heading" id={`heading-${place}`}>{item.label}</span>
-        <ul class="cf-primary-navigation__links" aria-labelledby={`heading-${place}`}>{item.children.map((child) => <li>{this.renderLink(child, true)}</li>)}</ul>
+        <span part="heading" class="cf-primary-navigation__heading" id={`heading-${place}`}>
+          {item.label}
+        </span>
+        <ul class="cf-primary-navigation__links" aria-labelledby={`heading-${place}`}>
+          {item.children.map((child) => (
+            <li>{this.renderLink(child, true)}</li>
+          ))}
+        </ul>
       </li>
     );
   }
 
   render() {
     return (
-      <nav part="navigation" class={{
-        'cf-primary-navigation': true,
-        'cf-primary-navigation--on-brand': this.variant === 'on-brand',
-      }} aria-label={this.label ?? textOf(this.host, 'primary')} onKeyDown={this.handleKeydown}>
+      <nav
+        part="navigation"
+        class={{
+          'cf-primary-navigation': true,
+          'cf-primary-navigation--on-brand': this.variant === 'on-brand',
+        }}
+        aria-label={this.label ?? textOf(this.host, 'primary')}
+        onKeyDown={this.handleKeydown}
+      >
         <ul part="list" class="cf-primary-navigation__list">
-          {this.items.map((item, index) => (isGroup(item)
-            ? this.renderGroup(item.label, index, item.children)
-            : <li class={this.entryClass(index)}>{this.renderLink(item)}</li>))}
-          {this.overflow === 'more' && this.renderGroup(this.moreLabel ?? textOf(this.host, 'more'), this.items.length, this.items.slice(this._fitting ?? this.items.length))}
+          {this.items.map((item, index) =>
+            isGroup(item) ? this.renderGroup(item.label, index, item.children) : <li class={this.entryClass(index)}>{this.renderLink(item)}</li>,
+          )}
+          {this.overflow === 'more' &&
+            this.renderGroup(this.moreLabel ?? textOf(this.host, 'more'), this.items.length, this.items.slice(this._fitting ?? this.items.length))}
         </ul>
       </nav>
     );

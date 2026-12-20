@@ -46,7 +46,9 @@ export const inkSchema = z.object({ hex: z.string(), inBrand: z.boolean(), descr
 const tintSchema = z.enum(['none', 'low', 'medium']);
 
 /** The neutral family in the normalized config: its name, and where its hue comes from (a family, or a hex). */
-export const neutralSchema = z.object({ name: z.string(), hueFrom: z.string().optional(), hueHex: z.string().optional(), tint: tintSchema }).readonly();
+export const neutralSchema = z
+  .object({ name: z.string(), hueFrom: z.string().optional(), hueHex: z.string().optional(), tint: tintSchema })
+  .readonly();
 
 /** A color family: the name of the template for its position, its own name, and where its colors come from. */
 const familySchema = z.object({ tpl: z.string(), name: z.string(), anchor: z.string().optional(), brandHex: z.string().optional() }).readonly();
@@ -106,7 +108,9 @@ const fontSchema = fontEntrySchema.extend({ family: z.string() }).readonly();
 type Font = z.infer<typeof fontSchema>;
 
 /** The type section in the normalized config: the registry, the font of each role, and the icon set. */
-export const typeSchema = z.object({ registry: fontRegistrySchema, display: fontSchema, text: fontSchema, mono: fontSchema, iconStyle: z.string() }).readonly();
+export const typeSchema = z
+  .object({ registry: fontRegistrySchema, display: fontSchema, text: fontSchema, mono: fontSchema, iconStyle: z.string() })
+  .readonly();
 
 /** The elevation of the shape section. */
 export const elevationNameSchema = z.enum(['flat', 'soft', 'layered']);
@@ -199,12 +203,19 @@ function templateFamily(position: number): string {
 }
 
 function normalizeHex(value: string | undefined, path: string): string {
-  if (typeof value !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(value)) fail(path, `expected a 6-digit hex color such as #0052D8, got ${JSON.stringify(value)}`);
+  if (typeof value !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(value))
+    fail(path, `expected a 6-digit hex color such as #0052D8, got ${JSON.stringify(value)}`);
   hexToRgb(value);
   return value.toUpperCase();
 }
 
-function pick<Allowed extends string>(value: string | null | undefined, allowed: readonly Allowed[], path: string, fallback: Allowed, notes: string[]): Allowed {
+function pick<Allowed extends string>(
+  value: string | null | undefined,
+  allowed: readonly Allowed[],
+  path: string,
+  fallback: Allowed,
+  notes: string[],
+): Allowed {
   if (value === undefined || value === null) {
     notes.push(`${path} is not set. The builder used ${JSON.stringify(fallback)}.`);
     return fallback;
@@ -259,14 +270,18 @@ function normalizeNeutral(color: Config['color'], families: readonly Family[]): 
   const names = families.map((f) => f.name);
   const last = familyAt(families, 7).name;
   if (n.name !== last) fail('color.neutral.name', `must be the last family, ${last}. Got ${JSON.stringify(n.name)}`);
-  if (n.hueHex === undefined && (n.hueFrom === undefined || !names.includes(n.hueFrom))) fail('color.neutral.hueFrom', `expected one of the families: ${names.join(', ')}`);
+  if (n.hueHex === undefined && (n.hueFrom === undefined || !names.includes(n.hueFrom)))
+    fail('color.neutral.hueFrom', `expected one of the families: ${names.join(', ')}`);
   const tint = tintSchema.safeParse(n.tint);
   if (!tint.success) fail('color.neutral.tint', 'expected "none", "low", or "medium"');
   const hueHex = n.hueHex === undefined ? undefined : normalizeHex(n.hueHex, 'color.neutral.hueHex');
   return { name: n.name, hueFrom: n.hueFrom, hueHex, tint: tint.data };
 }
 
-function roleFamilies(roles: Config['color']['roles'], families: readonly Family[]): Omit<z.infer<typeof rolesSchema>, 'brandSurface' | 'darkCanvas' | 'primaryAction' | 'accentAction' | 'gradientEnd'> {
+function roleFamilies(
+  roles: Config['color']['roles'],
+  families: readonly Family[],
+): Omit<z.infer<typeof rolesSchema>, 'brandSurface' | 'darkCanvas' | 'primaryAction' | 'accentAction' | 'gradientEnd'> {
   const names = families.map((f) => f.name);
   const family = (role: (typeof ROLE_BY_POSITION)[number], position: number): string => {
     const given = roles?.[role];
@@ -293,10 +308,12 @@ function normalizeRoles(color: Config['color'], families: readonly Family[], not
     darkCanvas: pick(roles?.darkCanvas, darkCanvasSchema.options, 'color.roles.darkCanvas', DEFAULTS.darkCanvas, notes),
     primaryAction: pick(roles?.primaryAction, primaryActionSchema.options, 'color.roles.primaryAction', DEFAULTS.primaryAction, notes),
     // The accent action is a second filled button. A brand turns it on. Left out, there is none, with no note.
-    accentAction: roles?.accentAction === undefined ? 'none' : pick(roles.accentAction, accentActionSchema.options, 'color.roles.accentAction', 'none', notes),
+    accentAction:
+      roles?.accentAction === undefined ? 'none' : pick(roles.accentAction, accentActionSchema.options, 'color.roles.accentAction', 'none', notes),
   } as const;
   const end = roles?.gradientEnd;
-  if (end !== undefined && !families.some((f) => f.name === end)) fail('color.roles.gradientEnd', `expected one of the families: ${families.map((f) => f.name).join(', ')}`);
+  if (end !== undefined && !families.some((f) => f.name === end))
+    fail('color.roles.gradientEnd', `expected one of the families: ${families.map((f) => f.name).join(', ')}`);
   return { ...named, ...choices, gradientEnd: end ?? named.info };
 }
 
@@ -360,7 +377,8 @@ function normalizeFont(spec: Config['type']['display'], role: 'display' | 'text'
 
 function normalizeType(type: Config['type'], notes: string[], stock: Registry): z.infer<typeof typeSchema> {
   const registry = parsed(fontRegistrySchema, stock.json('fonts.json'), stockFileName('fonts.json'));
-  if (Object.entries(type).some(([key, value]) => key === 'sizeScaleOrder' && value !== undefined)) fail('type.sizeScaleOrder', 'moved to compat.fontSizeOrder');
+  if (Object.entries(type).some(([key, value]) => key === 'sizeScaleOrder' && value !== undefined))
+    fail('type.sizeScaleOrder', 'moved to compat.fontSizeOrder');
   const text = normalizeFont(type.text, 'text', registry, notes);
   // The icons follow the typeface of the text, unless the brand names another set.
   const sets = iconSetsOf(stock);

@@ -18,15 +18,21 @@ describe('gantt-chart', () => {
 });
 
 describe('gantt-chart by a person', () => {
-  const TASKS = [{ id: 't1', label: 'Task one', phase: 'P1', start: '2026-10-01', end: '2026-10-11', progress: 50 }, { id: 't2', label: 'Ship', phase: 'P1', start: '2026-10-20', milestone: true }];
+  const TASKS = [
+    { id: 't1', label: 'Task one', phase: 'P1', start: '2026-10-01', end: '2026-10-11', progress: 50 },
+    { id: 't2', label: 'Ship', phase: 'P1', start: '2026-10-20', milestone: true },
+  ];
   const PHASES = [{ label: 'P1' }];
 
   it('reads each task with its dates and progress, a milestone with one date, goes round at the end, and tells the page once for each move', async () => {
     const host = await mountElement('cf-gantt-chart', { tasks: TASKS, phases: PHASES });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'End', 'Home']);
     expect(texts).toEqual([
-      'Task one, P1: October 1, 2026 to October 11, 2026, 50% complete', 'Ship, P1: Milestone, October 20, 2026',
-      'Task one, P1: October 1, 2026 to October 11, 2026, 50% complete', 'Ship, P1: Milestone, October 20, 2026', 'Task one, P1: October 1, 2026 to October 11, 2026, 50% complete',
+      'Task one, P1: October 1, 2026 to October 11, 2026, 50% complete',
+      'Ship, P1: Milestone, October 20, 2026',
+      'Task one, P1: October 1, 2026 to October 11, 2026, 50% complete',
+      'Ship, P1: Milestone, October 20, 2026',
+      'Task one, P1: October 1, 2026 to October 11, 2026, 50% complete',
     ]);
     expect(told.map((t) => Reflect.get(t as object, 'id'))).toEqual(['t1', 't2', 't1', 't2', 't1']);
   });
@@ -51,7 +57,11 @@ describe('gantt-chart compact layout', () => {
     const root = await drawChart('cf-gantt-chart', { tasks: TASKS }, WIDTH);
     const plot = root.querySelector('[part="plot"] svg') as Element;
     expect([...plot.querySelectorAll('.cf-gantt-chart__task-label--outside')].map((t) => t.textContent)).toEqual(['Design', 'Build', 'Launch']);
-    expect([...plot.querySelectorAll('.cf-gantt-chart__range--outside')].map((t) => t.textContent)).toEqual(['Oct 1 to Oct 10', 'Oct 6 to Oct 20', 'Oct 31']);
+    expect([...plot.querySelectorAll('.cf-gantt-chart__range--outside')].map((t) => t.textContent)).toEqual([
+      'Oct 1 to Oct 10',
+      'Oct 6 to Oct 20',
+      'Oct 31',
+    ]);
     expect(plot.querySelectorAll('.cf-gantt-chart__milestone')).toHaveLength(1);
     // One month of 31 days across x 6 to 392: a day is 386 / 31 px, and a bar covers its last day.
     const day = (WIDTH - 14) / 31;
@@ -80,9 +90,16 @@ describe('gantt-chart compact layout', () => {
   it('reads the task in the row under the pointer, and none above the first row', async () => {
     const host = (await drawChart('cf-gantt-chart', { tasks: TASKS }, WIDTH)).host as HTMLElement;
     const hit = inside(host, '.cf-chart-axis__hit');
-    const over = async (clientY: number): Promise<string> => { await point(hit, 'pointermove', { clientX: 50, clientY }); return textsOf(host, '[aria-live="polite"]').join(''); };
+    const over = async (clientY: number): Promise<string> => {
+      await point(hit, 'pointermove', { clientX: 50, clientY });
+      return textsOf(host, '[aria-live="polite"]').join('');
+    };
     const names = allInside(host, '.cf-gantt-chart__task-label--outside').map((label) => Number(label.getAttribute('y')));
-    expect([await over(names[1] ?? 0), await over(names[0] ?? 0), await over(1)]).toEqual(['Build: October 6, 2026 to October 20, 2026', 'Design: October 1, 2026 to October 10, 2026', '']);
+    expect([await over(names[1] ?? 0), await over(names[0] ?? 0), await over(1)]).toEqual([
+      'Build: October 6, 2026 to October 20, 2026',
+      'Design: October 1, 2026 to October 10, 2026',
+      '',
+    ]);
   });
 
   it('marks today with a line in its place, whose label stays in the drawing at both ends, and draws none for a day outside the plan', async () => {
@@ -91,7 +108,7 @@ describe('gantt-chart compact layout', () => {
       return box && [Number(box.getAttribute('x')), Number(box.getAttribute('x')) + Number(box.getAttribute('width'))];
     };
     expect([(await chip('2026-10-01'))?.[0], (await chip('2026-10-31'))?.[1], await chip('2026-12-01')]).toEqual([0, WIDTH, null]);
-    const [x0, x1] = await chip('2026-10-16') ?? [0, 0];
+    const [x0, x1] = (await chip('2026-10-16')) ?? [0, 0];
     // The chip stands on a whole pixel.
     expect(Math.abs((x0 + x1) / 2 - (6 + 15.5 * ((WIDTH - 14) / 31)))).toBeLessThanOrEqual(1);
   });
@@ -101,8 +118,15 @@ checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['emptyHeading', 'emptyText', 'format', 'size', 'unit'],
   classes: [
-    'cf-gantt-chart', 'cf-gantt-chart__group-label--band', 'cf-gantt-chart__range', 'cf-gantt-chart__range--outside', 'cf-gantt-chart__row-active',
-    'cf-gantt-chart__task--s6', 'cf-gantt-chart__task--s7', 'cf-gantt-chart__task--s8',
-    'cf-gantt-chart__task-label--active', 'cf-gantt-chart__task-label--outside',
+    'cf-gantt-chart',
+    'cf-gantt-chart__group-label--band',
+    'cf-gantt-chart__range',
+    'cf-gantt-chart__range--outside',
+    'cf-gantt-chart__row-active',
+    'cf-gantt-chart__task--s6',
+    'cf-gantt-chart__task--s7',
+    'cf-gantt-chart__task--s8',
+    'cf-gantt-chart__task-label--active',
+    'cf-gantt-chart__task-label--outside',
   ],
 });

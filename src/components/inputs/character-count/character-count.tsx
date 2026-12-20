@@ -33,7 +33,10 @@ export class CfCharacterCount {
   @State() fieldLimit: number | null = null;
   @State() announcement = '';
 
-  private readonly field = new FollowedField(() => this.host, (typed) => this.measure(typed));
+  private readonly field = new FollowedField(
+    () => this.host,
+    (typed) => this.measure(typed),
+  );
   private timer = 0;
 
   connectedCallback(): void {
@@ -95,8 +98,12 @@ export class CfCharacterCount {
     return (
       <div part="wrapper" class="cf-character-count__wrapper">
         <slot onSlotchange={this.handleSlotChange}></slot>
-        <p part="count" class={{ 'cf-character-count': true, 'cf-character-count--over': over }} aria-hidden="true">{this.countText}</p>
-        <p class="cf-visually-hidden-text" aria-live="polite">{this.announcement}</p>
+        <p part="count" class={{ 'cf-character-count': true, 'cf-character-count--over': over }} aria-hidden="true">
+          {this.countText}
+        </p>
+        <p class="cf-visually-hidden-text" aria-live="polite">
+          {this.announcement}
+        </p>
       </div>
     );
   }

@@ -29,7 +29,10 @@ export class CfErrorSummary {
   /** The errors to list. Each has the href of its field and the message. Set as a property, not an attribute. */
   @Prop() errors: Array<{ href: string; message: string }> = [];
   /** When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to handle the move to the field yourself. */
-  @Event({ eventName: 'cf-select-error', bubbles: true, composed: true, cancelable: true }) cfSelectError!: EventEmitter<{ href: string; message: string }>;
+  @Event({ eventName: 'cf-select-error', bubbles: true, composed: true, cancelable: true }) cfSelectError!: EventEmitter<{
+    href: string;
+    message: string;
+  }>;
 
   private focusWanted = false;
 
@@ -95,12 +98,17 @@ export class CfErrorSummary {
       <div part="summary" class="cf-error-summary" role="alert" tabindex={-1} aria-labelledby="heading">
         <div class="cf-error-summary__header">
           <Icon name="error" class="cf-error-summary__icon" />
-          <h2 part="heading" class="cf-error-summary__heading" id="heading">{this.heading ?? textOf(this.host, 'problem')}</h2>
+          <h2 part="heading" class="cf-error-summary__heading" id="heading">
+            {this.heading ?? textOf(this.host, 'problem')}
+          </h2>
         </div>
         <ul part="list" class="cf-error-summary__list" role="list">
           {this.errors.map((error) => (
-            <li><a part="link" class="cf-error-summary__link" href={error.href}
-              onClick={(event: Event) => this.handleClick(event, error)}>{error.message}</a></li>
+            <li>
+              <a part="link" class="cf-error-summary__link" href={error.href} onClick={(event: Event) => this.handleClick(event, error)}>
+                {error.message}
+              </a>
+            </li>
           ))}
         </ul>
       </div>

@@ -19,7 +19,9 @@ export function menuTyping(): (items: readonly HTMLElement[], current: number, k
     clearTimeout(timer);
     const { typed, index } = typeahead({ labels: items.map((item) => item.textContent ?? ''), current, key, typed: remembered });
     remembered = typed;
-    timer = window.setTimeout(() => { remembered = ''; }, TYPEAHEAD_MS);
+    timer = window.setTimeout(() => {
+      remembered = '';
+    }, TYPEAHEAD_MS);
     return items[index];
   };
 }

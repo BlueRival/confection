@@ -12,10 +12,11 @@ const write = (file: string, text: string): void => {
   fs.mkdirSync(path.dirname(path.join(folder, file)), { recursive: true });
   fs.writeFileSync(path.join(folder, file), text);
 };
-const filesIn = (sub: string): string[] => (fs.readdirSync(path.join(folder, sub), { recursive: true, withFileTypes: true }) as fs.Dirent[])
-  .filter((entry) => entry.isFile())
-  .map((entry) => path.relative(path.join(folder, sub), path.join(entry.parentPath, entry.name)))
-  .sort();
+const filesIn = (sub: string): string[] =>
+  (fs.readdirSync(path.join(folder, sub), { recursive: true, withFileTypes: true }) as fs.Dirent[])
+    .filter((entry) => entry.isFile())
+    .map((entry) => path.relative(path.join(folder, sub), path.join(entry.parentPath, entry.name)))
+    .sort();
 
 // A mock of the command: it writes a small library whose elements start with the prefix of the brand file, and notes each brand file it was given.
 const built: string[] = [];

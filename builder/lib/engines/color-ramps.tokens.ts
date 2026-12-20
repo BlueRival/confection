@@ -42,7 +42,10 @@ export function buildRamps(cfg: NormalizedConfig): Ramps {
 
 function rampTokens(family: NormalizedConfig['families'][number], ramp: Ramps[string], registry: Registry): TokenTree {
   return Object.fromEntries(
-    GRADES.map((g) => [g, colorToken(ramp[g] ?? '', filled(descriptions(registry).rampGrade, { family: title(family.name), grade: g, luminance: TARGET_Y[g] ?? '' }))]),
+    GRADES.map((g) => [
+      g,
+      colorToken(ramp[g] ?? '', filled(descriptions(registry).rampGrade, { family: title(family.name), grade: g, luminance: TARGET_Y[g] ?? '' })),
+    ]),
   );
 }
 

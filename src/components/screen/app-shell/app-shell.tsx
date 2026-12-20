@@ -31,8 +31,12 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-app-shell',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/slotted-container.css', '../../../shared/visually-hidden-text.css', 'app-shell.css',
-    '../../actions/skip-link/skip-link.css', 'app-shell.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/slotted-container.css',
+    '../../../shared/visually-hidden-text.css',
+    'app-shell.css',
+    '../../actions/skip-link/skip-link.css',
+    'app-shell.host.css',
   ],
   shadow: true,
 })
@@ -94,19 +98,49 @@ export class CfAppShell {
     const classes = { 'cf-app-shell': true, 'cf-app-shell--no-nav': !hasNav };
     return (
       <div part="base" class={classes}>
-        <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>{this.skipLabel ?? textOf(this.host, 'skipToContent')}</a>
-        {this.slots.has('banner') ? <div part="banner" class="cf-app-shell__banner"><slot name="banner"></slot></div> : null}
-        <div part="header" class="cf-app-shell__header" ref={(one) => { this.header = one; }}><slot name="header"></slot></div>
+        <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>
+          {this.skipLabel ?? textOf(this.host, 'skipToContent')}
+        </a>
+        {this.slots.has('banner') ? (
+          <div part="banner" class="cf-app-shell__banner">
+            <slot name="banner"></slot>
+          </div>
+        ) : null}
+        <div
+          part="header"
+          class="cf-app-shell__header"
+          ref={(one) => {
+            this.header = one;
+          }}
+        >
+          <slot name="header"></slot>
+        </div>
         <div part="body" class="cf-app-shell__body">
-          {hasNav ? <div part="nav" class="cf-app-shell__nav"><slot name="nav"></slot></div> : null}
+          {hasNav ? (
+            <div part="nav" class="cf-app-shell__nav">
+              <slot name="nav"></slot>
+            </div>
+          ) : null}
           <div part="work" class="cf-app-shell__work">
             <main part="main" class="cf-app-shell__main" id="main-content" tabindex={-1}>
-              <div class="cf-app-shell__content cf-slotted-container"><slot></slot></div>
+              <div class="cf-app-shell__content cf-slotted-container">
+                <slot></slot>
+              </div>
             </main>
-            {this.slots.has('pane') ? <aside part="pane" class="cf-app-shell__pane cf-slotted-container" aria-label={this.paneLabel ?? textOf(this.host, 'supportingInformation')}><slot name="pane"></slot></aside> : null}
+            {this.slots.has('pane') ? (
+              <aside
+                part="pane"
+                class="cf-app-shell__pane cf-slotted-container"
+                aria-label={this.paneLabel ?? textOf(this.host, 'supportingInformation')}
+              >
+                <slot name="pane"></slot>
+              </aside>
+            ) : null}
           </div>
         </div>
-        <div part="footer" class="cf-app-shell__footer"><slot name="footer"></slot></div>
+        <div part="footer" class="cf-app-shell__footer">
+          <slot name="footer"></slot>
+        </div>
       </div>
     );
   }

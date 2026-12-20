@@ -7,8 +7,25 @@ const ENVIRONMENTS: SampleValue = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Options with one chosen', tag: 'cf-checkbox-group', settings: { label: 'Which environments do you need?', hint: 'Select all that apply.', required: true, options: ENVIRONMENTS, value: ['dev'] }, html: '' },
-  { name: 'Inline, with an error', tag: 'cf-checkbox-group', settings: { label: 'Which environments do you need?', inline: true, required: true, options: ENVIRONMENTS, value: [], error: 'Select at least one environment' }, html: '' },
+  {
+    name: 'Options with one chosen',
+    tag: 'cf-checkbox-group',
+    settings: { label: 'Which environments do you need?', hint: 'Select all that apply.', required: true, options: ENVIRONMENTS, value: ['dev'] },
+    html: '',
+  },
+  {
+    name: 'Inline, with an error',
+    tag: 'cf-checkbox-group',
+    settings: {
+      label: 'Which environments do you need?',
+      inline: true,
+      required: true,
+      options: ENVIRONMENTS,
+      value: [],
+      error: 'Select at least one environment',
+    },
+    html: '',
+  },
   {
     name: 'With select all and hints',
     tag: 'cf-checkbox-group',

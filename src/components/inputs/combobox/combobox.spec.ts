@@ -9,13 +9,23 @@ import { allInside, click, enter, heard, inside, leave, point, press, textsOf } 
 import { samples } from './combobox.samples.ts';
 
 const FRUIT = [
-  { value: 'apple', label: 'Apple' }, { value: 'banana', label: 'Banana', disabled: true }, { value: 'cherry', label: 'Cherry' }, { value: 'citron', label: 'Citron' },
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana', disabled: true },
+  { value: 'cherry', label: 'Cherry' },
+  { value: 'citron', label: 'Citron' },
 ];
 
-interface ComboHost extends HTMLElement { value: string; open: boolean; options: unknown; filter: ((query: string) => unknown) | null }
+interface ComboHost extends HTMLElement {
+  value: string;
+  open: boolean;
+  options: unknown;
+  filter: ((query: string) => unknown) | null;
+}
 
 // The combobox of four fruits, its input, the option that a screen reader is told is active, and what the status region says.
-async function fruit(settings: Record<string, unknown> = {}): Promise<{ host: ComboHost; input: HTMLInputElement; active: () => string | undefined; said: () => string }> {
+async function fruit(
+  settings: Record<string, unknown> = {},
+): Promise<{ host: ComboHost; input: HTMLInputElement; active: () => string | undefined; said: () => string }> {
   const host = await mountElement<ComboHost>('cf-combobox', { label: 'Fruit', options: FRUIT, ...settings });
   const input = inside<HTMLInputElement>(host, 'input');
   const active = (): string | undefined => {
@@ -43,7 +53,12 @@ describe('combobox', () => {
     await enter(input, 'cit');
     expect([textsOf(host, '[role="option"]'), said()]).toEqual([['Citron'], '1 result available']);
     await enter(input, 'zzz');
-    expect([textsOf(host, '[role="option"]'), textsOf(host, '.cf-combobox__message'), said(), active()]).toEqual([[], ['No results found'], 'No results found', undefined]);
+    expect([textsOf(host, '[role="option"]'), textsOf(host, '.cf-combobox__message'), said(), active()]).toEqual([
+      [],
+      ['No results found'],
+      'No results found',
+      undefined,
+    ]);
   });
 
   it('opens and moves with the arrow keys, wraps at the ends, and skips a disabled option', async () => {
@@ -128,7 +143,11 @@ describe('combobox', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const answers = new Map<string, (found: unknown) => void>();
     const asked: string[] = [];
-    const filter = (query: string): Promise<unknown> => new Promise((resolve) => { asked.push(query); answers.set(query, resolve); });
+    const filter = (query: string): Promise<unknown> =>
+      new Promise((resolve) => {
+        asked.push(query);
+        answers.set(query, resolve);
+      });
     const { host, input } = await fruit({ filter, options: [], debounce: 100 });
     await enter(input, 'a');
     await enter(input, 'ap');
@@ -214,7 +233,12 @@ describe('where the list of a combobox opens', () => {
   });
 
   it('shows the hint of an option, and finds the option by it', async () => {
-    const { host, input } = await fruit({ options: [{ value: 'apple', label: 'Apple', hint: 'Grown here' }, { value: 'cherry', label: 'Cherry' }] });
+    const { host, input } = await fruit({
+      options: [
+        { value: 'apple', label: 'Apple', hint: 'Grown here' },
+        { value: 'cherry', label: 'Cherry' },
+      ],
+    });
     await enter(input, 'grown');
     expect([textsOf(host, '.cf-combobox__option-label'), textsOf(host, '.cf-combobox__option-hint')]).toEqual([['Apple'], ['Grown here']]);
   });
@@ -263,7 +287,11 @@ describe('the clear button of a combobox', () => {
 
   it('is there only when it is asked for, the field is enabled, and there is something to clear', async () => {
     const count = async (settings: Record<string, unknown>): Promise<number> => allInside((await fruit(settings)).host, '[part="clear"]').length;
-    expect([await count({ value: 'apple' }), await count({ clearable: true }), await count({ clearable: true, value: 'apple', disabled: true })]).toEqual([0, 0, 0]);
+    expect([
+      await count({ value: 'apple' }),
+      await count({ clearable: true }),
+      await count({ clearable: true, value: 'apple', disabled: true }),
+    ]).toEqual([0, 0, 0]);
   });
 });
 
@@ -286,7 +314,10 @@ describe('a combobox that takes values of its user', () => {
     };
     expect(await left('Mango')).toEqual(['Mango', 'Mango']);
     expect(await left('CHERRY')).toEqual(['cherry', 'Cherry']);
-    host.options = [{ value: 'a1', label: 'Apple' }, { value: 'b1', label: 'Banana', disabled: true }];
+    host.options = [
+      { value: 'a1', label: 'Apple' },
+      { value: 'b1', label: 'Banana', disabled: true },
+    ];
     expect(await left('a1')).toEqual(['a1', 'Apple']);
     expect(await left('b1')).toEqual(['a1', 'Apple']);
   });
@@ -312,14 +343,22 @@ it('rests a floating label in the box only while the field is empty', async () =
     expect(box.querySelector('#control')).not.toBeNull();
     return box.classList.contains('cf-floating-label--resting');
   };
-  expect([await rests({ options: [{ value: 'a', label: 'Apple' }] }), await rests({ value: 'a', options: [{ value: 'a', label: 'Apple' }] })]).toEqual([true, false]);
+  expect([
+    await rests({ options: [{ value: 'a', label: 'Apple' }] }),
+    await rests({ value: 'a', options: [{ value: 'a', label: 'Apple' }] }),
+  ]).toEqual([true, false]);
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['message'],
   settings: ['allowCustom', 'customText', 'debounce', 'filterErrorText', 'loadingText', 'name', 'noResultsText', 'optional', 'valueLabel'],
   classes: [
-    'cf-combobox--above', 'cf-combobox__checkbox', 'cf-combobox__message', 'cf-combobox__option--active', 'cf-combobox__option--multiple',
-    'cf-combobox__option-hint', 'cf-combobox__option--custom',
+    'cf-combobox--above',
+    'cf-combobox__checkbox',
+    'cf-combobox__message',
+    'cf-combobox__option--active',
+    'cf-combobox__option--multiple',
+    'cf-combobox__option-hint',
+    'cf-combobox__option--custom',
   ],
 });

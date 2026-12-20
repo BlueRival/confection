@@ -13,7 +13,19 @@ import { parseConfig } from './config/parse-config.ts';
 import { fixtureConfig } from './fixtures/token-pipeline.ts';
 
 const SOURCE = path.join(import.meta.dirname, '..', 'src');
-const GENERATED = ['custom-media.css', 'elements.css', 'email-templates.ts', 'heatmap-info-scale.css', 'icons.css', 'palette-shadow.css', 'palette.ts', 'tokens.css', 'tokens.d.mts', 'tokens.mjs', 'values.ts'];
+const GENERATED = [
+  'custom-media.css',
+  'elements.css',
+  'email-templates.ts',
+  'heatmap-info-scale.css',
+  'icons.css',
+  'palette-shadow.css',
+  'palette.ts',
+  'tokens.css',
+  'tokens.d.mts',
+  'tokens.mjs',
+  'values.ts',
+];
 
 let base = '';
 const roots = new Map<string, string>();
@@ -25,7 +37,8 @@ const text = (name: string, ...parts: string[]): string => fs.readFileSync(at(na
 async function build(name: string, config: ReturnType<typeof parseConfig>): Promise<void> {
   const root = path.join(base, name);
   fs.mkdirSync(path.join(root, 'src'), { recursive: true });
-  for (const name of fs.readdirSync(SOURCE).filter((one) => one !== 'generated')) fs.symlinkSync(path.join(SOURCE, name), path.join(root, 'src', name));
+  for (const name of fs.readdirSync(SOURCE).filter((one) => one !== 'generated'))
+    fs.symlinkSync(path.join(SOURCE, name), path.join(root, 'src', name));
   // What an earlier build left, which this build must not keep.
   fs.mkdirSync(path.join(root, 'dist'));
   fs.writeFileSync(path.join(root, 'dist', 'old.js'), '');
@@ -34,7 +47,18 @@ async function build(name: string, config: ReturnType<typeof parseConfig>): Prom
 }
 
 // A config with the names of the source: nothing in it asks for a copy of the source.
-const IN_SOURCE_NAMES = { color: { seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }, { hex: '#C2255C', name: 'pink' }] } }, brand: { officialSite: true, site: 'example.gov' } };
+const IN_SOURCE_NAMES = {
+  color: {
+    seeds: {
+      from: 'keys',
+      keys: [
+        { hex: '#2557D6', name: 'blue' },
+        { hex: '#C2255C', name: 'pink' },
+      ],
+    },
+  },
+  brand: { officialSite: true, site: 'example.gov' },
+};
 
 // The four builds share nothing, so they run at the same time. Four builds take about 3 seconds here, more on a small, busy machine, so the
 // setup has a budget of its own above the default of 10 seconds.
@@ -42,7 +66,11 @@ const SETUP_BUDGET = 60_000;
 
 beforeAll(async () => {
   base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'build-library-')));
-  const publicConfig = { minify: false, ...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'public.json'), 'utf8')), brand: { officialSite: false } };
+  const publicConfig = {
+    minify: false,
+    ...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'public.json'), 'utf8')),
+    brand: { officialSite: false },
+  };
   await Promise.all([
     build('source', parseConfig(IN_SOURCE_NAMES)),
     build('lean', { ...fixtureConfig('lean'), sourceMaps: false }),
@@ -59,7 +87,9 @@ describe.each(['source', 'lean', 'public'])('the build of the config %s', (name)
 
   it('writes the fonts and the types of the email module in the work folder', () => {
     expect(fs.existsSync(at(name, '.build', 'fonts', 'fonts.css'))).toBe(true);
-    expect(text(name, '.build', 'email', 'index.d.ts')).toContain('export type EmailLayout = "alert-email" | "announcement-email" | "digest-email" | "single-column-email";');
+    expect(text(name, '.build', 'email', 'index.d.ts')).toContain(
+      'export type EmailLayout = "alert-email" | "announcement-email" | "digest-email" | "single-column-email";',
+    );
   });
 
   it('leaves nothing of an earlier build in the output folder', () => {
@@ -84,7 +114,11 @@ describe('the minified and the obfuscated library', () => {
   it('compiles a copy of the source with no private name in it, for a config that asks for an obfuscated library', () => {
     expect(JSON.parse(text('hidden', '.build', 'source.json'))).toEqual({ srcDir: path.join('.build', 'src'), tsconfig: 'tsconfig.build.json' });
     const scripts = fs.readdirSync(at('hidden', '.build', 'src'), { recursive: true, encoding: 'utf8' }).filter((file) => /\.tsx?$/.test(file));
-    const declared = scripts.flatMap((file) => [...text('hidden', '.build', 'src', file).matchAll(/^\s*(?:@\w+\([^)]*\) )?private (?!static )(?:\w+ )*(\w+)/gm)].map((found) => found[1] ?? ''));
+    const declared = scripts.flatMap((file) =>
+      [...text('hidden', '.build', 'src', file).matchAll(/^\s*(?:@\w+\([^)]*\) )?private (?!static )(?:\w+ )*(\w+)/gm)].map(
+        (found) => found[1] ?? '',
+      ),
+    );
     expect(declared.length).toBeGreaterThan(0);
     expect(declared.filter((name) => !/^_[0-9a-f]{8}$/.test(name))).toEqual([]);
   });
@@ -119,7 +153,8 @@ describe('a config with another prefix and other color families', () => {
   });
 
   it('leaves the spec files and the test files out of the copy', () => {
-    const tests = (folder: string): string[] => fs.readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((file) => /\.(spec|test)\.ts$/.test(file));
+    const tests = (folder: string): string[] =>
+      fs.readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((file) => /\.(spec|test)\.ts$/.test(file));
     expect(tests(at('lean', 'src')).some((file) => file.endsWith('.test.ts'))).toBe(true);
     expect(tests(at('lean', 'src')).some((file) => file.endsWith('.spec.ts'))).toBe(true);
     expect(tests(at('lean', '.build', 'src'))).toEqual([]);
@@ -157,7 +192,12 @@ describe('a config with words of its own', () => {
   });
 
   it('copies the font files of its families', () => {
-    expect(fs.readdirSync(at('public', '.build', 'fonts')).sort()).toEqual(['aleo', 'atkinson-hyperlegible-mono', 'atkinson-hyperlegible-next', 'fonts.css']);
+    expect(fs.readdirSync(at('public', '.build', 'fonts')).sort()).toEqual([
+      'aleo',
+      'atkinson-hyperlegible-mono',
+      'atkinson-hyperlegible-next',
+      'fonts.css',
+    ]);
   });
 });
 
@@ -189,7 +229,11 @@ describe('the items that the step before the build hands on', () => {
     const names = (name: string, id: string): string[] => (itemOf(name, id)?.tokens ?? []).map((token) => token.name);
     expect(itemOf('lean', 'button')?.tokens.find((token) => token.name === 'color.action.primary.background')?.properties).toContain('background');
     const known = new Set(itemsOf('lean').tokens.map((token) => token.name));
-    expect(itemsOf('lean').items.flatMap((item) => item.tokens).filter((token) => !known.has(token.name))).toEqual([]);
+    expect(
+      itemsOf('lean')
+        .items.flatMap((item) => item.tokens)
+        .filter((token) => !known.has(token.name)),
+    ).toEqual([]);
     expect(names('source', 'heatmap').some((token) => token.startsWith('color.dataviz.'))).toBe(true);
     const host = fs.readFileSync(path.join(SOURCE, 'components', 'data-display', 'drill-down', 'drill-down.host.css'), 'utf8');
     const read = [...host.matchAll(/var\(--cf-([\w-]+)/g)].map((found) => found[1]);
@@ -199,7 +243,11 @@ describe('the items that the step before the build hands on', () => {
   it('carry their guidance in the words of the config, every one of them', () => {
     expect(itemOf('public', 'app-footer')?.guidance?.relatedItems).toContain('`county-identifier`');
     expect(itemOf('source', 'app-footer')?.guidance?.relatedItems).toContain('`site-identifier`');
-    expect(itemsOf('source').items.filter((item) => item.guidance === undefined).map((item) => item.id)).toEqual([]);
+    expect(
+      itemsOf('source')
+        .items.filter((item) => item.guidance === undefined)
+        .map((item) => item.id),
+    ).toEqual([]);
   });
 
   it('carry the words of the config in their id and in the settings of their samples', () => {
@@ -213,13 +261,38 @@ describe('the items that the step before the build hands on', () => {
 // The step after the Stencil build, on the root of the config with its own words. What the Stencil build writes is stood in for by the few files that the
 // step reads; the edits it makes to them are tested as text where they are defined.
 describe('the step after the Stencil build', () => {
-  const REACT = ["import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';", 'export const EcButton: StencilReactComponent<EcButtonElement, EcButtonEvents, Components.EcButton> = /*@__PURE__*/ createComponent<EcButtonElement, EcButtonEvents, Components.EcButton>({', "    tagName: 'ec-button',", '    elementClass: EcButtonElement,', '});', ''].join('\n');
-  const DOCS = stencilDocsSchema.parse({ components: [{ filePath: '.build/src/components/actions/button/button.tsx', tag: 'ec-button', docs: 'Starts an action.', props: [], events: [], methods: [], slots: [], parts: [], dependencies: [] }], typeLibrary: {} });
+  const REACT = [
+    "import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';",
+    'export const EcButton: StencilReactComponent<EcButtonElement, EcButtonEvents, Components.EcButton> = /*@__PURE__*/ createComponent<EcButtonElement, EcButtonEvents, Components.EcButton>({',
+    "    tagName: 'ec-button',",
+    '    elementClass: EcButtonElement,',
+    '});',
+    '',
+  ].join('\n');
+  const DOCS = stencilDocsSchema.parse({
+    components: [
+      {
+        filePath: '.build/src/components/actions/button/button.tsx',
+        tag: 'ec-button',
+        docs: 'Starts an action.',
+        props: [],
+        events: [],
+        methods: [],
+        slots: [],
+        parts: [],
+        dependencies: [],
+      },
+    ],
+    typeLibrary: {},
+  });
   const built = new Map([
     ['dist/components/index.d.ts', "export { EcButton, defineCustomElement as defineCustomElementEcButton } from './ec-button.js';\n"],
     ['dist/components/ec-button.d.ts', 'interface EcButton extends Components.EcButton, HTMLElement {}\n'],
     ['dist/types/components.d.ts', '    interface HTMLEcButtonElement extends Components.EcButton, HTMLStencilElement {\n'],
-    ['.build/wrappers/angular/components.ts', "@Component({\n  outputs: ['ec-press'],\n})\nclass A {\n  @Output() ecPress = new EventEmitter();\n}\n"],
+    [
+      '.build/wrappers/angular/components.ts',
+      "@Component({\n  outputs: ['ec-press'],\n})\nclass A {\n  @Output() ecPress = new EventEmitter();\n}\n",
+    ],
     ['.build/wrappers/react/components.ts', REACT],
     ['.build/wrappers/vue/components.ts', "import { defineContainer } from '@stencil/vue-output-target/runtime';\n"],
   ]);
@@ -231,7 +304,10 @@ describe('the step after the Stencil build', () => {
     }
     // The mock of the list of components holds the button, so the items that the step is handed are the button and one that is only classes.
     const { items, ...rest } = itemsOf('public');
-    fs.writeFileSync(at('public', '.build', 'items.json'), JSON.stringify({ ...rest, items: items.filter((item) => ['button', 'heading'].includes(item.id)) }));
+    fs.writeFileSync(
+      at('public', '.build', 'items.json'),
+      JSON.stringify({ ...rest, items: items.filter((item) => ['button', 'heading'].includes(item.id)) }),
+    );
     fs.writeFileSync(at('public', 'dist', 'docs.json'), JSON.stringify(DOCS));
     await finishLibrary(at('public'));
   });
@@ -239,7 +315,10 @@ describe('the step after the Stencil build', () => {
   it('writes the description of the library, with the items and their components', () => {
     const { prefix, items } = libraryDescriptionSchema.parse(JSON.parse(text('public', 'dist', 'library.json')));
     expect(prefix).toBe('ec');
-    expect(items.map((item) => [item.id, item.description, item.components.map((component) => component.tag)])).toEqual([['button', 'Starts an action.', ['ec-button']], ['heading', expect.stringMatching(/^A heading is /), []]]);
+    expect(items.map((item) => [item.id, item.description, item.components.map((component) => component.tag)])).toEqual([
+      ['button', 'Starts an action.', ['ec-button']],
+      ['heading', expect.stringMatching(/^A heading is /), []],
+    ]);
   });
 
   it('writes the module that registers every component, and gives the entry the types of the tags', () => {
@@ -258,7 +337,8 @@ describe('the step after the Stencil build', () => {
 
   it('gives the wrappers the runtimes that are in the library, with their types and licenses', () => {
     expect(text('public', '.build', 'wrappers', 'vue', 'components.ts')).toBe("import { defineContainer } from './runtime.js';\n");
-    for (const framework of ['react', 'vue']) expect(fs.readdirSync(at('public', 'dist', framework))).toEqual(expect.arrayContaining(['runtime.js', 'runtime.d.ts']));
+    for (const framework of ['react', 'vue'])
+      expect(fs.readdirSync(at('public', 'dist', framework))).toEqual(expect.arrayContaining(['runtime.js', 'runtime.d.ts']));
     expect(text('public', 'dist', 'THIRD-PARTY-LICENSES.txt')).toContain('@stencil/core');
   });
 

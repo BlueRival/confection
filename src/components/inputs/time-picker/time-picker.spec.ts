@@ -7,10 +7,15 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { click, enter, heard, inside, leave, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './time-picker.samples.ts';
 
-interface TimeHost extends HTMLElement { value: string; open: boolean }
+interface TimeHost extends HTMLElement {
+  value: string;
+  open: boolean;
+}
 
 // The time picker, its input, and the time that a screen reader is told is active.
-async function picker(settings: Record<string, unknown> = {}): Promise<{ host: TimeHost; input: HTMLInputElement; active: () => string | undefined }> {
+async function picker(
+  settings: Record<string, unknown> = {},
+): Promise<{ host: TimeHost; input: HTMLInputElement; active: () => string | undefined }> {
   const host = await mountElement<TimeHost>('cf-time-picker', { label: 'Start', ...settings });
   const input = inside<HTMLInputElement>(host, 'input');
   const active = (): string | undefined => {
@@ -119,7 +124,9 @@ describe('time-picker', () => {
 
   it('says the time zone in the hint and the field, and is not valid without a time when it is required', async () => {
     const { host } = await picker({ zone: 'CET', zoneName: 'Central European Time', hint: 'Backups run daily.', required: true });
-    expect(textsOf(host, '.cf-form-field__hint')).toEqual(['Backups run daily. Enter a time such as 9:30 a.m. All times are Central European Time (CET).']);
+    expect(textsOf(host, '.cf-form-field__hint')).toEqual([
+      'Backups run daily. Enter a time such as 9:30 a.m. All times are Central European Time (CET).',
+    ]);
     expect(textsOf(host, '.cf-time-picker__zone')).toEqual(['CET']);
     expect(internalsOf(host).validationMessage).toBe('Enter a time');
   });

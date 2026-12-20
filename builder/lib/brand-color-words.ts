@@ -4,7 +4,9 @@
 import { z } from 'zod';
 
 /** The words of a brand color that its token carries. Every one is optional: a brand that wrote none has a token with no extensions. */
-export const brandColorWordsSchema = z.object({ title: z.string().optional(), label: z.string().optional(), role: z.string().optional(), summary: z.string().optional() }).readonly();
+export const brandColorWordsSchema = z
+  .object({ title: z.string().optional(), label: z.string().optional(), role: z.string().optional(), summary: z.string().optional() })
+  .readonly();
 export type BrandColorWords = z.infer<typeof brandColorWordsSchema>;
 
 const WORDS = ['title', 'label', 'role', 'summary'] as const;

@@ -11,9 +11,17 @@ import '../time-picker/time-picker.tsx';
 const FIELDS = `<input slot="search" name="q" aria-label="Search projects">
   <select name="environment" aria-label="Environment"><option value="">All</option><option value="prod">Production</option><option value="test">Test</option></select>
   <div name="team" id="team"></div>`;
-const TEAMS = [{ value: 'records', label: 'Records team' }, { value: 'billing', label: 'Billing team' }];
+const TEAMS = [
+  { value: 'records', label: 'Records team' },
+  { value: 'billing', label: 'Billing team' },
+];
 
-interface Controls { host: HTMLElement; search: HTMLInputElement; environment: HTMLSelectElement; team: HTMLElement }
+interface Controls {
+  host: HTMLElement;
+  search: HTMLInputElement;
+  environment: HTMLSelectElement;
+  team: HTMLElement;
+}
 
 // The bar over a search field, a native select, and a multi-choice control, with the bar's settings.
 async function bar(settings: Record<string, unknown> = {}): Promise<Controls> {
@@ -62,10 +70,12 @@ describe('filter-bar', () => {
     await choose(environment, 'prod');
     expect(tags(host)).toEqual(['Search: storefront', 'Environment: Production']);
     expect(changes).toHaveLength(2);
-    expect(changes[1]).toEqual({ filters: [
-      { name: 'q', label: 'Search', value: 'storefront', text: 'Search: storefront', search: true },
-      { name: 'environment', label: 'Environment', value: 'prod', text: 'Environment: Production', search: false },
-    ] });
+    expect(changes[1]).toEqual({
+      filters: [
+        { name: 'q', label: 'Search', value: 'storefront', text: 'Search: storefront', search: true },
+        { name: 'environment', label: 'Environment', value: 'prod', text: 'Environment: Production', search: false },
+      ],
+    });
     await choose(environment, '');
     expect(tags(host)).toEqual(['Search: storefront']);
     expect(changes[2]).toEqual({ filters: [expect.objectContaining({ name: 'q' })] });
@@ -151,7 +161,17 @@ describe('filter-bar', () => {
 
   it('puts the filters in a drawer behind a Filters button on a narrow container, with the number of tags', async () => {
     let resize: ResizeObserverCallback = () => {};
-    vi.stubGlobal('ResizeObserver', class { constructor(callback: ResizeObserverCallback) { resize = callback; } observe(): void {} unobserve(): void {} disconnect(): void {} });
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: ResizeObserverCallback) {
+          resize = callback;
+        }
+        observe(): void {}
+        unobserve(): void {}
+        disconnect(): void {}
+      },
+    );
     const { host, search } = await bar({ count: 4 });
     const widen = (width: number): Promise<Event> => {
       resize([{ contentRect: { width } } as ResizeObserverEntry], {} as ResizeObserver);
@@ -162,11 +182,19 @@ describe('filter-bar', () => {
     expect(allInside(host, '[part="filters-button"]')).toEqual([]);
     await widen(799);
     const button = inside(host, '[part="filters-button"]');
-    expect([button.textContent?.trim(), button.getAttribute('aria-expanded'), Reflect.get(inside(host, '[part="drawer"]'), 'open')]).toEqual(['Filters', 'false', false]);
+    expect([button.textContent?.trim(), button.getAttribute('aria-expanded'), Reflect.get(inside(host, '[part="drawer"]'), 'open')]).toEqual([
+      'Filters',
+      'false',
+      false,
+    ]);
     await type(search, 'a');
     await click(inside(host, '[part="filters-button"]'));
     const opened = inside(host, '[part="filters-button"]');
-    expect([opened.textContent?.trim(), opened.getAttribute('aria-expanded'), Reflect.get(inside(host, '[part="drawer"]'), 'open')]).toEqual(['Filters (1)', 'true', true]);
+    expect([opened.textContent?.trim(), opened.getAttribute('aria-expanded'), Reflect.get(inside(host, '[part="drawer"]'), 'open')]).toEqual([
+      'Filters (1)',
+      'true',
+      true,
+    ]);
     const done = inside(host, '[slot="footer"]');
     expect(done.textContent).toBe('Show 4 results');
     await click(done);

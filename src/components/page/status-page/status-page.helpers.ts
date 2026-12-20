@@ -9,7 +9,13 @@ const OVERALL: readonly (readonly [string, OverallStatus])[] = [
   ['Operational', { tone: 'success', icon: 'success', title: 'allOperational' }],
 ];
 export const SERVICE_TONE: Readonly<Record<string, string>> = { Operational: 'success', Degraded: 'warning', Outage: 'error', Maintenance: 'info' };
-export const STAGE_TONE: Readonly<Record<string, string>> = { Investigating: 'error', Identified: 'warning', Monitoring: 'warning', Resolved: 'success', 'In progress': 'info' };
+export const STAGE_TONE: Readonly<Record<string, string>> = {
+  Investigating: 'error',
+  Identified: 'warning',
+  Monitoring: 'warning',
+  Resolved: 'success',
+  'In progress': 'info',
+};
 
 // The kind of a notice tag: incident unless it says otherwise.
 export const kindOf = (notice: Element): string => itemText(notice, 'kind') || 'incident';

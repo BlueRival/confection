@@ -34,7 +34,10 @@ export const codeColorChoicesSchema = z
     /** The order in which the kinds take their steps. */
     order: kindsSchema,
     /** The kinds that stand next to each other in code, and so must differ most in hue. */
-    neighbors: z.array(z.tuple([hueKindSchema, hueKindSchema]).readonly()).min(1).readonly(),
+    neighbors: z
+      .array(z.tuple([hueKindSchema, hueKindSchema]).readonly())
+      .min(1)
+      .readonly(),
   })
   .refine((choices) => eachOnce([...choices.primary, ...choices.others]), 'every kind that has a hue is in primary or in others, once')
   .refine((choices) => eachOnce(choices.order), 'every kind that has a hue is in order, once')

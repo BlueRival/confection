@@ -4,7 +4,8 @@ import type { PrimaryNavigationGroup, PrimaryNavigationItem } from './primary-na
 export const isGroup = (item: PrimaryNavigationItem): item is PrimaryNavigationGroup => 'children' in item;
 
 /** Whether the entry is the current page or holds it. */
-export const holdsCurrent = (item: PrimaryNavigationItem): boolean => (isGroup(item) ? item.children.some((child) => child.current) : item.current === true);
+export const holdsCurrent = (item: PrimaryNavigationItem): boolean =>
+  isGroup(item) ? item.children.some((child) => child.current) : item.current === true;
 
 /**
  * How many entries, from the first, fit in a row of the given width. When some do not fit, the row also holds the button for the rest. A button with no

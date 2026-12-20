@@ -14,7 +14,10 @@ describe('menu-button', () => {
   });
 });
 
-const ITEMS = [{ label: 'Import', value: 'import' }, { label: 'Settings', value: 'settings' }];
+const ITEMS = [
+  { label: 'Import', value: 'import' },
+  { label: 'Settings', value: 'settings' },
+];
 
 // The markup of an icon as the page holds it, so that the one drawn and the one expected are written the same way.
 const drawn = (name: keyof typeof ICON_PATHS): string => {

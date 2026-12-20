@@ -29,7 +29,6 @@ describe('print-this-page', () => {
       else Object.defineProperty(window, 'print', original);
     }
   });
-
 });
 
 checkContract(import.meta.dirname, samples);

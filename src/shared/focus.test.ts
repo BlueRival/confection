@@ -9,13 +9,26 @@ const put = (html: string): Element[] => {
 
 describe('what can take focus', () => {
   it('is a control, a link with an address, and an element in the order of the Tab key, and nothing else', () => {
-    expect(put('<button data-it></button><a href="#x" data-it></a><input data-it><div tabindex="0" data-it></div>').map(canFocus)).toEqual([true, true, true, true]);
-    expect(put('<a data-it></a><input type="hidden" data-it><div data-it></div><div tabindex="-1" data-it></div>').map(canFocus)).toEqual([false, false, false, false]);
+    expect(put('<button data-it></button><a href="#x" data-it></a><input data-it><div tabindex="0" data-it></div>').map(canFocus)).toEqual([
+      true,
+      true,
+      true,
+      true,
+    ]);
+    expect(put('<a data-it></a><input type="hidden" data-it><div data-it></div><div tabindex="-1" data-it></div>').map(canFocus)).toEqual([
+      false,
+      false,
+      false,
+      false,
+    ]);
   });
 
   it('is never an element that is disabled, hidden, or inert, itself or through what holds it', () => {
-    expect(put('<button disabled data-it></button><button hidden data-it></button><button inert data-it></button><div inert><p><button data-it></button></p></div>').map(canFocus))
-      .toEqual([false, false, false, false]);
+    expect(
+      put(
+        '<button disabled data-it></button><button hidden data-it></button><button inert data-it></button><div inert><p><button data-it></button></p></div>',
+      ).map(canFocus),
+    ).toEqual([false, false, false, false]);
   });
 
   it('is a component that passes focus on to a control inside it, and is found inside that component', () => {

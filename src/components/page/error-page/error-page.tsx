@@ -72,7 +72,11 @@ export class CfErrorPage {
     if (!this.reference) return null;
     return (
       <p part="reference" class="cf-error-page__reference">
-        <span>{textOf(this.host, 'referenceCode')}</span> <span part="reference-code" class="cf-error-page__reference-code">{this.reference}</span>{this.time ? [' ', <span>{textOf(this.host, 'atTime', { time: this.time })}</span>] : null}
+        <span>{textOf(this.host, 'referenceCode')}</span>{' '}
+        <span part="reference-code" class="cf-error-page__reference-code">
+          {this.reference}
+        </span>
+        {this.time ? [' ', <span>{textOf(this.host, 'atTime', { time: this.time })}</span>] : null}
       </p>
     );
   }
@@ -81,10 +85,24 @@ export class CfErrorPage {
     const Title = headingTag(this.headingLevel, 1);
     return (
       <div part="main" class="cf-error-page__main">
-        {this.code ? <p part="code" class="cf-error-page__code">{this.code}</p> : null}
-        <Title part="title" class="cf-error-page__title" id="title">{this.heading}</Title>
-        {this.slots.has() ? <p part="text" class="cf-error-page__text"><slot></slot></p> : null}
-        {this.slots.has('actions') ? <div part="actions" class="cf-error-page__actions"><slot name="actions"></slot></div> : null}
+        {this.code ? (
+          <p part="code" class="cf-error-page__code">
+            {this.code}
+          </p>
+        ) : null}
+        <Title part="title" class="cf-error-page__title" id="title">
+          {this.heading}
+        </Title>
+        {this.slots.has() ? (
+          <p part="text" class="cf-error-page__text">
+            <slot></slot>
+          </p>
+        ) : null}
+        {this.slots.has('actions') ? (
+          <div part="actions" class="cf-error-page__actions">
+            <slot name="actions"></slot>
+          </div>
+        ) : null}
         {this.renderReference()}
       </div>
     );
@@ -95,13 +113,21 @@ export class CfErrorPage {
     const HelpTitle = headingTag(Math.min(6, (Number(this.headingLevel) || 1) + 1), 2);
     return (
       <aside part="help" class="cf-error-page__help" aria-labelledby="help-title">
-        <HelpTitle part="help-title" class="cf-error-page__help-title" id="help-title">{this.helpHeading ?? textOf(this.host, 'getHelp')}</HelpTitle>
-        {this.helpText ? <p part="help-text" class="cf-error-page__help-text">{this.helpText}</p> : null}
+        <HelpTitle part="help-title" class="cf-error-page__help-title" id="help-title">
+          {this.helpHeading ?? textOf(this.host, 'getHelp')}
+        </HelpTitle>
+        {this.helpText ? (
+          <p part="help-text" class="cf-error-page__help-text">
+            {this.helpText}
+          </p>
+        ) : null}
         <ul part="help-list" class="cf-error-page__help-list">
           {items.map((item, i) => (
             <li part="help-item" class="cf-error-page__help-item">
               <Icon name={helpIcon(itemText(item, 'icon-name'))} class="cf-error-page__help-icon" />
-              <span class="cf-error-page__help-content"><slot name={this.helpItems.slotName(i)}></slot></span>
+              <span class="cf-error-page__help-content">
+                <slot name={this.helpItems.slotName(i)}></slot>
+              </span>
             </li>
           ))}
         </ul>

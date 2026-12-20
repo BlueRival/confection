@@ -17,9 +17,11 @@ type Font = NormalizedConfig['type'][Role];
 
 /** The stored font file, as far as the engines read it: its font group, with the family stacks and the size steps. */
 type FontFile = { font: { family: unknown; size: Record<string, unknown> } };
-const fontFileSchema = z.custom<FontFile>((value) => typeof value === 'object' && value !== null && 'font' in value && typeof value.font === 'object' && value.font !== null && 'size' in value.font, 'expected the font file');
-
-
+const fontFileSchema = z.custom<FontFile>(
+  (value) =>
+    typeof value === 'object' && value !== null && 'font' in value && typeof value.font === 'object' && value.font !== null && 'size' in value.font,
+  'expected the font file',
+);
 
 const ROLES = ['display', 'text', 'mono'] as const;
 // Keywords that CSS font-family text must not quote. -apple-system and ui-monospace are system font keywords.
@@ -57,7 +59,13 @@ export function fontFile(cfg: NormalizedConfig, registry: Registry): string {
   Object.assign(file, iconStyleTokens(iconStyleOf(cfg.type.iconStyle, sets), sets));
   if (cfg.compat.fontSizeOrder === 'ascending') {
     const sizes = file.font.size;
-    Object.assign(file.font, { size: new Map<string, unknown>([['050', sizes['050']], ['075', sizes['075']], ...Object.entries(sizes).filter(([k]) => k !== '050' && k !== '075')]) });
+    Object.assign(file.font, {
+      size: new Map<string, unknown>([
+        ['050', sizes['050']],
+        ['075', sizes['075']],
+        ...Object.entries(sizes).filter(([k]) => k !== '050' && k !== '075'),
+      ]),
+    });
   }
   return toJson(renamePrefix(file, cfg.prefix, cfg.templatePrefix));
 }
@@ -106,7 +114,9 @@ export function typeFile(cfg: NormalizedConfig, registry: Registry): string {
 }
 
 // A role whose family has font files names the folder of them. A system font has no file, so its role has no folder.
-export function fontData(cfg: NormalizedConfig): Record<string, { family: string; category: string; fallback: string[]; stack: string; folder?: string }> {
+export function fontData(
+  cfg: NormalizedConfig,
+): Record<string, { family: string; category: string; fallback: string[]; stack: string; folder?: string }> {
   const data: ReturnType<typeof fontData> = {};
   for (const role of ROLES) {
     const font = cfg.type[role];
@@ -147,7 +157,8 @@ function weightsByRole(registry: Registry, weightPrefix: string): Record<string,
     if (val.$type !== 'typography') continue;
     const name = path.join('.');
     const typography = val.$value;
-    if (typeof typography !== 'object' || !('fontFamily' in typography) || !('fontWeight' in typography)) throw new TypeError(`${name} is no typography token`);
+    if (typeof typography !== 'object' || !('fontFamily' in typography) || !('fontWeight' in typography))
+      throw new TypeError(`${name} is no typography token`);
     const role = captured(/^\{font\.family\.(\w+)\}$/.exec(typography.fontFamily));
     const weight = weights.get(`${weightPrefix}.${captured(weightAlias.exec(typography.fontWeight))}`)?.$value;
     const bucket = used[role];
@@ -166,7 +177,9 @@ export function weightReport(cfg: NormalizedConfig, registry: Registry, roles: T
     for (const [weight, tokens] of [...(used[role] ?? [])].sort((a, b) => a[0] - b[0])) {
       if (font.weights.includes(weight)) continue;
       const shown = renderedWeight(weight, font.weights);
-      lines.push(`${font.family} (${role}) has no weight ${weight}, which ${tokens.slice(0, 3).join(', ')}${tokens.length > 3 ? ' and others' : ''} use. Browsers render weight ${shown}.`);
+      lines.push(
+        `${font.family} (${role}) has no weight ${weight}, which ${tokens.slice(0, 3).join(', ')}${tokens.length > 3 ? ' and others' : ''} use. Browsers render weight ${shown}.`,
+      );
     }
   }
   return lines;

@@ -18,7 +18,10 @@ describe('timeline-slide', () => {
 
 checkContract(import.meta.dirname, samples, {
   classes: [
-    'cf-timeline-slide__phase--span-1', 'cf-timeline-slide__phase--span-5', 'cf-timeline-slide__phases--count-3',
-    'cf-timeline-slide__phases--count-4', 'cf-timeline-slide__track--count-3',
+    'cf-timeline-slide__phase--span-1',
+    'cf-timeline-slide__phase--span-5',
+    'cf-timeline-slide__phases--count-3',
+    'cf-timeline-slide__phases--count-4',
+    'cf-timeline-slide__track--count-3',
   ],
 });

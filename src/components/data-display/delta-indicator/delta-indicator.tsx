@@ -38,7 +38,10 @@ export class CfDeltaIndicator {
     };
     return (
       <span part="base" class={classes}>
-        <span part="direction" class="cf-visually-hidden-text">{HIDDEN[direction]}</span><span part="amount">{this.amount}</span>
+        <span part="direction" class="cf-visually-hidden-text">
+          {HIDDEN[direction]}
+        </span>
+        <span part="amount">{this.amount}</span>
       </span>
     );
   }

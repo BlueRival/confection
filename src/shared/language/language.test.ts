@@ -100,7 +100,14 @@ describe('a text', () => {
     expect([textOf('en', 'rows', { count: 1 }), textOf('en', 'rows', { count: 3 })]).toEqual(['1 row', '3 rows']);
     // Which digits Arabic is written in depends on the version of the language data of the engine, so the numbers are written by the engine.
     const n = (count: number): string => new Intl.NumberFormat('ar').format(count);
-    expect([0, 1, 2, 3, 11, 100].map((count) => textOf('ar', 'rows', { count }))).toEqual(['لا صفوف', 'صف واحد', 'صفان', `${n(3)} صفوف`, `${n(11)} صفًا`, `${n(100)} صف`]);
+    expect([0, 1, 2, 3, 11, 100].map((count) => textOf('ar', 'rows', { count }))).toEqual([
+      'لا صفوف',
+      'صف واحد',
+      'صفان',
+      `${n(3)} صفوف`,
+      `${n(11)} صفًا`,
+      `${n(100)} صف`,
+    ]);
   });
 
   it('leaves a part with no value as it is written', async () => {
@@ -136,8 +143,12 @@ describe('defining a language', () => {
   it('draws again every component that shows a text, and does so when a lang changes', async () => {
     // The second drawing comes from an observer of the page, so the test waits for that call itself, not for time to pass.
     let drawnAgain = (): void => undefined;
-    const second = new Promise<void>((resolve) => { drawnAgain = resolve; });
-    const draw = vi.fn(() => { if (draw.mock.calls.length === 2) drawnAgain(); });
+    const second = new Promise<void>((resolve) => {
+      drawnAgain = resolve;
+    });
+    const draw = vi.fn(() => {
+      if (draw.mock.calls.length === 2) drawnAgain();
+    });
     vi.doMock('@stencil/core', () => ({ forceUpdate: draw }));
     const { defineLanguage, textOf } = await fresh();
     const shown = put('<b data-it></b>');

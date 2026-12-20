@@ -8,7 +8,12 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { inside, point, press, sendThroughSlot } from '../../../../spec-support/user.ts';
 import { samples } from './tooltip.samples.ts';
 
-interface TooltipHost extends HTMLElement { open: boolean; text: string; show: () => Promise<void>; hide: () => Promise<void> }
+interface TooltipHost extends HTMLElement {
+  open: boolean;
+  text: string;
+  show: () => Promise<void>;
+  hide: () => Promise<void>;
+}
 
 // A tooltip around a button, and its container, which hears the pointer.
 async function around(settings: Record<string, unknown> = {}): Promise<{ host: TooltipHost; container: HTMLElement; button: HTMLElement }> {
@@ -119,7 +124,11 @@ describe('using a tooltip', () => {
   });
 
   it('keeps a description that the trigger already has', async () => {
-    const host = await mountElement<TooltipHost>('cf-tooltip', { text: 'Exports the findings' }, '<button aria-description="Own text">Export</button>');
+    const host = await mountElement<TooltipHost>(
+      'cf-tooltip',
+      { text: 'Exports the findings' },
+      '<button aria-description="Own text">Export</button>',
+    );
     await rendered();
     expect(host.querySelector('button')?.getAttribute('aria-description')).toBe('Own text');
   });
@@ -130,8 +139,22 @@ describe('where a tooltip opens', () => {
     { where: 'centered on a trigger with room on both sides', left: 600, width: 80, page: 1280, direction: 'ltr', align: 'center' },
     { where: 'from the left edge of a trigger at the left edge', left: 10, width: 40, page: 1280, direction: 'ltr', align: 'start' },
     { where: 'from the right edge of a trigger at the right edge', left: 1240, width: 30, page: 1280, direction: 'ltr', align: 'end' },
-    { where: 'from the left edge, which is the end of a page that reads from the right', left: 10, width: 40, page: 1280, direction: 'rtl', align: 'end' },
-    { where: 'in a window narrower than the bubble, from the side nearer to the trigger', left: 120, width: 20, page: 150, direction: 'ltr', align: 'end' },
+    {
+      where: 'from the left edge, which is the end of a page that reads from the right',
+      left: 10,
+      width: 40,
+      page: 1280,
+      direction: 'rtl',
+      align: 'end',
+    },
+    {
+      where: 'in a window narrower than the bubble, from the side nearer to the trigger',
+      left: 120,
+      width: 20,
+      page: 150,
+      direction: 'ltr',
+      align: 'end',
+    },
     { where: 'in that window from the left edge of a trigger at the left', left: 20, width: 20, page: 150, direction: 'ltr', align: 'start' },
   ])('opens $where', async ({ left, width, page, direction, align }) => {
     const { restore } = placeBoxes({ '.cf-tooltip': [left, 100, width, 40], '.cf-tooltip__bubble': [0, 0, 200, 30] }, page);
@@ -181,7 +204,8 @@ describe('where a tooltip opens', () => {
     { where: 'near the top of the window, set to open above where it just fits', placement: 'top', top: 310, above: true },
     { where: 'at the top of the window, set to open above where there is no room', placement: 'top', top: 20, above: false },
   ])('opens $where: above is $above', async ({ placement, top, above }) => {
-    const open = (): Promise<HTMLElement> => mount(`<cf-tooltip text="Exports the findings" placement="${placement}" open><button>Export</button></cf-tooltip>`);
+    const open = (): Promise<HTMLElement> =>
+      mount(`<cf-tooltip text="Exports the findings" placement="${placement}" open><button>Export</button></cf-tooltip>`);
     expect(await opensAbove(open, top, { surface: 'cf-tooltip__bubble', above: 'cf-tooltip--above' })).toBe(above);
   });
 });

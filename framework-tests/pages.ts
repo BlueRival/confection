@@ -46,7 +46,8 @@ ${SHEETS.map((sheet) => `<link rel="stylesheet" href="${PACKAGE_PATH}/${sheet}">
 
 // The sheet as HTML. The plain page and the Angular page both write it: in Angular it is the template, where each tag is a wrapper.
 const slotHtml = (slot: string): string => (slot === DEFAULT_SLOT ? 'content' : `<span slot="${slot}">${slot}</span>`);
-const componentHtml = ({ tag, slots, labelled, timed }: SheetComponent): string => `<${tag} data-sheet="component"${labelled ? ` ${LABEL}="${LABEL}"` : ''}${timed ? ` ${DURATION}="0"` : ''}>${slots.map(slotHtml).join('')}</${tag}>`;
+const componentHtml = ({ tag, slots, labelled, timed }: SheetComponent): string =>
+  `<${tag} data-sheet="component"${labelled ? ` ${LABEL}="${LABEL}"` : ''}${timed ? ` ${DURATION}="0"` : ''}>${slots.map(slotHtml).join('')}</${tag}>`;
 /** The id of the component of a sample on a page, by the place of the sample on the sheet. */
 const sampleId = (index: number): string => `sample-${index}`;
 const sampleTitle = (sample: SheetSample): string => `${sample.element}: ${sample.name}`;
@@ -145,7 +146,12 @@ const setInner = (sheet: Sheet): string => `const inner = ${JSON.stringify(sheet
 
 const plainSource = (sheet: Sheet): string => `import { defineAll } from '${PACKAGE}/define-all';
 defineAll();
-document.getElementById('sheet').innerHTML = ${JSON.stringify(sheetHtml(sheet, sampleHtml((sample, index) => `${sample.tag} id="${sampleId(index)}"`, asWritten)))};
+document.getElementById('sheet').innerHTML = ${JSON.stringify(
+  sheetHtml(
+    sheet,
+    sampleHtml((sample, index) => `${sample.tag} id="${sampleId(index)}"`, asWritten),
+  ),
+)};
 const settings = ${JSON.stringify(sheet.samples.map((sample) => sample.settings))};
 settings.forEach((one, index) => Object.assign(document.getElementById('sample-' + index) ?? {}, one));
 ${setInner(sheet)}`;
@@ -153,8 +159,10 @@ ${setInner(sheet)}`;
 // The children of a component in a script: a word for the slot with no name, and an element for each slot with a name. \`make\` is the function of the
 // framework that makes an element.
 // The settings of a component in a script.
-const settings = (one: SheetComponent): string => `{ 'key': '${one.tag}', 'data-sheet': 'component'${one.labelled ? `, '${LABEL}': '${LABEL}'` : ''}${one.timed ? `, '${DURATION}': 0` : ''} }`;
-const slotCalls = (slots: readonly string[], make: string): string => slots.map((slot) => (slot === DEFAULT_SLOT ? "'content'" : `${make}('span', { slot: '${slot}', key: '${slot}' }, '${slot}')`)).join(', ');
+const settings = (one: SheetComponent): string =>
+  `{ 'key': '${one.tag}', 'data-sheet': 'component'${one.labelled ? `, '${LABEL}': '${LABEL}'` : ''}${one.timed ? `, '${DURATION}': 0` : ''} }`;
+const slotCalls = (slots: readonly string[], make: string): string =>
+  slots.map((slot) => (slot === DEFAULT_SLOT ? "'content'" : `${make}('span', { slot: '${slot}', key: '${slot}' }, '${slot}')`)).join(', ');
 
 const reactSource = (sheet: Sheet): string => `import { createElement as e } from 'react';
 import { flushSync } from 'react-dom';
@@ -194,7 +202,8 @@ ${setInner(sheet)}`;
 // In an Angular template each setting of a sample is bound to its value, which the component of the page holds, and the characters that a template
 // reads as its own syntax are written as character references. The template keeps its spaces, as the other pages do: by default Angular takes out
 // the space between two elements.
-const angularOpen: OpenTag = (sample, index) => [sample.tag ?? '', ...Object.keys(sample.settings).map((name) => `[${name}]="settings[${index}]['${name}']"`)].join(' ');
+const angularOpen: OpenTag = (sample, index) =>
+  [sample.tag ?? '', ...Object.keys(sample.settings).map((name) => `[${name}]="settings[${index}]['${name}']"`)].join(' ');
 const ANGULAR_SYNTAX: Readonly<Record<string, string>> = { '{': '&#123;', '}': '&#125;', '@': '&#64;' };
 const angularText = (html: string): string => html.replace(/[{}@]/g, (character) => ANGULAR_SYNTAX[character] ?? character);
 
@@ -211,7 +220,12 @@ const Sheet = Component({ selector: 'main', preserveWhitespaces: true, imports: 
 await bootstrapApplication(Sheet, { providers: [provideZonelessChangeDetection()] });
 ${setInner(sheet)}`;
 
-const SOURCES: Readonly<Record<Target, (sheet: Sheet) => string>> = { plain: plainSource, react: reactSource, vue: vueSource, angular: angularSource };
+const SOURCES: Readonly<Record<Target, (sheet: Sheet) => string>> = {
+  plain: plainSource,
+  react: reactSource,
+  vue: vueSource,
+  angular: angularSource,
+};
 
 /** What the library offers an application by name, as its package.json states it. */
 const packageSchema = z.object({ exports: z.record(z.string(), z.union([z.string(), z.object({ import: z.string() })])) });
@@ -224,7 +238,8 @@ function offeredOrNull(name: string, offered: Readonly<Record<string, string | {
     const file = typeof target === 'string' ? target : target.import;
     const [before, after] = entry.split('*');
     if (entry === wanted) return file;
-    if (after !== undefined && before !== undefined && wanted.startsWith(before) && wanted.endsWith(after) && wanted.length > entry.length - 1) return file.replaceAll('*', wanted.slice(before.length, wanted.length - after.length));
+    if (after !== undefined && before !== undefined && wanted.startsWith(before) && wanted.endsWith(after) && wanted.length > entry.length - 1)
+      return file.replaceAll('*', wanted.slice(before.length, wanted.length - after.length));
   }
   return null;
 }
@@ -250,7 +265,8 @@ export interface PageRoots {
 }
 
 /** Writes the page of one target to the folder `to`: index.html and sheet.js. Each sample on it gets room for everything it draws. */
-export const writePage = (target: Target, sheet: Sheet, to: string, at: PageRoots): Promise<void> => writeFiles(target, SOURCES[target](sheet) + MAKE_ROOM, to, at);
+export const writePage = (target: Target, sheet: Sheet, to: string, at: PageRoots): Promise<void> =>
+  writeFiles(target, SOURCES[target](sheet) + MAKE_ROOM, to, at);
 
 /** Writes the plain page with the samples alone, each as wide as the window allows. A sample gets no extra room, because room would hide what runs off. */
 export const writeNarrowPage = (samples: readonly SheetSample[], to: string, at: PageRoots): Promise<void> =>
@@ -269,6 +285,12 @@ async function writeFiles(target: Target, source: string, to: string, at: PageRo
     logLevel: 'silent',
     nodePaths: [at.angularPackages],
     plugins: [byPackageName(at.root)],
-    define: { 'process.env.NODE_ENV': '"production"', '__VUE_OPTIONS_API__': 'true', '__VUE_PROD_DEVTOOLS__': 'false', '__VUE_PROD_HYDRATION_MISMATCH_DETAILS__': 'false', 'ngDevMode': 'false' },
+    define: {
+      'process.env.NODE_ENV': '"production"',
+      __VUE_OPTIONS_API__: 'true',
+      __VUE_PROD_DEVTOOLS__: 'false',
+      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false',
+      ngDevMode: 'false',
+    },
   });
 }

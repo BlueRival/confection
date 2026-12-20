@@ -11,7 +11,12 @@ import { samples } from './masonry.samples.ts';
 
 describe('placing the items', () => {
   it('puts each item in the shortest column, and in the first one when several are as short', () => {
-    expect(placeItems([100, 50, 80, 20], 3, 10)).toEqual([{ column: 0, top: 0 }, { column: 1, top: 0 }, { column: 2, top: 0 }, { column: 1, top: 60 }]);
+    expect(placeItems([100, 50, 80, 20], 3, 10)).toEqual([
+      { column: 0, top: 0 },
+      { column: 1, top: 0 },
+      { column: 2, top: 0 },
+      { column: 1, top: 60 },
+    ]);
     expect(placeItems([30, 30, 30], 2, 10).map(({ column }) => column)).toEqual([0, 1, 0]);
   });
 
@@ -42,12 +47,19 @@ describe('a masonry on the page', () => {
       return { gridTemplateColumns: Array(all).fill('280px').join(' '), rowGap: '24px' } as unknown as CSSStyleDeclaration;
     });
   };
-  const placesOf = (host: HTMLElement): string[] => allInside(host, '[part=item]').map((item) => `${item.style.getPropertyValue('--_column')} at ${item.style.getPropertyValue('--_top')}`);
+  const placesOf = (host: HTMLElement): string[] =>
+    allInside(host, '[part=item]').map((item) => `${item.style.getPropertyValue('--_column')} at ${item.style.getPropertyValue('--_top')}`);
 
-  async function laidOut(count: number): Promise<{ host: HTMLElement; resized: () => Promise<void>; places: ReturnType<typeof placeBoxes>['places'] }> {
+  async function laidOut(
+    count: number,
+  ): Promise<{ host: HTMLElement; resized: () => Promise<void>; places: ReturnType<typeof placeBoxes>['places'] }> {
     const resized = mockResizes();
     columns(count);
-    const layout = placeBoxes({ '.cf-masonry': [0, 0, 600, 500], '.cf-masonry__item:first-child': [0, 0, 280, 200], '.cf-masonry__item': [0, 0, 280, 100] });
+    const layout = placeBoxes({
+      '.cf-masonry': [0, 0, 600, 500],
+      '.cf-masonry__item:first-child': [0, 0, 280, 200],
+      '.cf-masonry__item': [0, 0, 280, 100],
+    });
     restore = layout.restore;
     return { host: await mountElement('cf-masonry', {}, '<p>One</p><p>Two</p><p>Three</p>'), resized, places: layout.places };
   }

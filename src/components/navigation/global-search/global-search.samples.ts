@@ -8,7 +8,22 @@ const suggestions: SampleValue[] = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Search with suggestions open', tag: 'cf-global-search', settings: { suggestions, value: 'bud', open: true, showLabel: true, label: 'Search the portal' }, html: '' },
-  { name: 'Empty search with a placeholder', tag: 'cf-global-search', settings: { suggestions, placeholder: 'Search reports and projects', action: '#search', name: 'query' }, html: '' },
-  { name: 'Search that is not available', tag: 'cf-global-search', settings: { disabled: true, value: 'quarterly', label: 'Search', showLabel: true }, html: '' },
+  {
+    name: 'Search with suggestions open',
+    tag: 'cf-global-search',
+    settings: { suggestions, value: 'bud', open: true, showLabel: true, label: 'Search the portal' },
+    html: '',
+  },
+  {
+    name: 'Empty search with a placeholder',
+    tag: 'cf-global-search',
+    settings: { suggestions, placeholder: 'Search reports and projects', action: '#search', name: 'query' },
+    html: '',
+  },
+  {
+    name: 'Search that is not available',
+    tag: 'cf-global-search',
+    settings: { disabled: true, value: 'quarterly', label: 'Search', showLabel: true },
+    html: '',
+  },
 ];

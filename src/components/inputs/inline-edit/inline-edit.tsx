@@ -10,7 +10,10 @@ const CLASS: Record<string, string> = { 'table-cell': 'cell', 'key-value-row': '
 let active: CfInlineEdit | null = null;
 let guarded = false;
 const guard = (event: BeforeUnloadEvent): void => {
-  if (active?.dirty) { event.preventDefault(); event.returnValue = ''; }
+  if (active?.dirty) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
 };
 
 // Waits until a Stencil element has drawn itself.
@@ -41,7 +44,13 @@ const ready = async (element: Element): Promise<void> => {
  */
 @Component({
   tag: 'cf-inline-edit',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../text-styles/page-title/page-title.css', 'inline-edit.css', 'inline-edit.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../text-styles/page-title/page-title.css',
+    'inline-edit.css',
+    'inline-edit.host.css',
+  ],
   shadow: true,
 })
 export class CfInlineEdit {
@@ -80,7 +89,10 @@ export class CfInlineEdit {
   private errorChanged = false;
 
   connectedCallback(): void {
-    if (!guarded) { guarded = true; window.addEventListener('beforeunload', guard); }
+    if (!guarded) {
+      guarded = true;
+      window.addEventListener('beforeunload', guard);
+    }
   }
 
   disconnectedCallback(): void {
@@ -169,7 +181,11 @@ export class CfInlineEdit {
   private syncEditor(): void {
     const editor = this.editor;
     if (!editor) return;
-    Reflect.set(editor, 'label', this.fieldLabel && this.rowName ? textOf(this.host, 'fieldFor', { field: this.fieldLabel, row: this.rowName }) : this.fieldLabel);
+    Reflect.set(
+      editor,
+      'label',
+      this.fieldLabel && this.rowName ? textOf(this.host, 'fieldFor', { field: this.fieldLabel, row: this.rowName }) : this.fieldLabel,
+    );
     Reflect.set(editor, 'hideLabel', true);
     Reflect.set(editor, 'error', this.error);
     if (Reflect.has(editor, 'readonly')) Reflect.set(editor, 'readonly', this.saving);
@@ -243,39 +259,84 @@ export class CfInlineEdit {
   private renderValue() {
     if (this.variant === 'heading') {
       const Heading = headingTag(this.headingLevel, 1);
-      return <Heading part="value" class="cf-page-title cf-inline-edit__value">{this.value}</Heading>;
+      return (
+        <Heading part="value" class="cf-page-title cf-inline-edit__value">
+          {this.value}
+        </Heading>
+      );
     }
-    return <span part="value" class="cf-inline-edit__value">{this.value}</span>;
+    return (
+      <span part="value" class="cf-inline-edit__value">
+        {this.value}
+      </span>
+    );
   }
 
   private renderForm() {
     return (
       <form part="form" class="cf-inline-edit__form" noValidate onSubmit={this.handleSubmit} onKeyDownCapture={this.handleKey}>
-        <div part="editor" class="cf-inline-edit__editor"><slot name="editor"></slot></div>
-        <cf-button part="save" class="cf-inline-edit__save" type="submit" size="sm" iconStart="check" label={textOf(this.host, 'save')} title={textOf(this.host, 'save')}
-          loading={this.saving}></cf-button>
-        <cf-button part="cancel" class="cf-inline-edit__cancel" variant="secondary" size="sm" iconStart="close" label={textOf(this.host, 'cancel')}
-          title={textOf(this.host, 'cancel')} disabled={this.saving} onClick={() => this.cancelEditor()}></cf-button>
+        <div part="editor" class="cf-inline-edit__editor">
+          <slot name="editor"></slot>
+        </div>
+        <cf-button
+          part="save"
+          class="cf-inline-edit__save"
+          type="submit"
+          size="sm"
+          iconStart="check"
+          label={textOf(this.host, 'save')}
+          title={textOf(this.host, 'save')}
+          loading={this.saving}
+        ></cf-button>
+        <cf-button
+          part="cancel"
+          class="cf-inline-edit__cancel"
+          variant="secondary"
+          size="sm"
+          iconStart="close"
+          label={textOf(this.host, 'cancel')}
+          title={textOf(this.host, 'cancel')}
+          disabled={this.saving}
+          onClick={() => this.cancelEditor()}
+        ></cf-button>
       </form>
     );
   }
 
   private renderBody() {
-    if (!this.canEdit) return [this.renderValue(), <p part="note" class="cf-inline-edit__note">{this.note}</p>];
+    if (!this.canEdit)
+      return [
+        this.renderValue(),
+        <p part="note" class="cf-inline-edit__note">
+          {this.note}
+        </p>,
+      ];
     if (this.editing) return this.renderForm();
     const label = textOf(this.host, this.rowName ? 'editFieldFor' : 'editField', { field: this.fieldLabel.toLowerCase(), row: this.rowName });
     return [
       this.renderValue(),
-      <cf-button part="edit-action" class="cf-inline-edit__edit-action" variant="tertiary" size="sm" iconStart="edit"
-        label={label} title={label} onClick={() => this.openEditor()}></cf-button>,
+      <cf-button
+        part="edit-action"
+        class="cf-inline-edit__edit-action"
+        variant="tertiary"
+        size="sm"
+        iconStart="edit"
+        label={label}
+        title={label}
+        onClick={() => this.openEditor()}
+      ></cf-button>,
     ];
   }
 
   render() {
     const classes = { 'cf-inline-edit': true, [`cf-inline-edit--${CLASS[this.variant] ?? 'cell'}`]: true };
     return [
-      <div part="base" class={classes}>{this.renderBody()}</div>,
-      <p part="status" class="cf-visually-hidden-text" role="status">{this.announcement || undefined}</p>,
+      <div part="base" class={classes}>
+        {this.renderBody()}
+      </div>,
+      <p part="status" class="cf-visually-hidden-text" role="status">
+        {this.announcement || undefined}
+      </p>,
     ];
   }
 }

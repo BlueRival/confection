@@ -10,7 +10,8 @@ export const SMALLEST_BAR = 2;
 const numberOf = (value: unknown): number | null => (typeof value === 'number' && Number.isFinite(value) ? value : null);
 
 // A share in percent. There is none without both values, or of a whole that is not above zero.
-const shareOf = (part: number | null, whole: number | null): number | null => (part === null || whole === null || whole <= 0 ? null : (part / whole) * 100);
+const shareOf = (part: number | null, whole: number | null): number | null =>
+  part === null || whole === null || whole <= 0 ? null : (part / whole) * 100;
 
 /** The stages of the chart from its data, in the order given, with their shares of the first stage and of the stage before. */
 export const funnelStages = (data: readonly ChartRow[] | null | undefined): FunnelStage[] => {

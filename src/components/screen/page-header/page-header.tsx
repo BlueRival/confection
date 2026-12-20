@@ -20,9 +20,13 @@ import { SlotWatcher } from '../../../shared/slots';
 @Component({
   tag: 'cf-page-header',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../app-shell/app-shell.css',
-    '../../text-styles/eyebrow-label/eyebrow-label.css', '../../text-styles/page-title/page-title.css',
-    '../../text-styles/body-text/body-text.css', 'page-header.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../app-shell/app-shell.css',
+    '../../text-styles/eyebrow-label/eyebrow-label.css',
+    '../../text-styles/page-title/page-title.css',
+    '../../text-styles/body-text/body-text.css',
+    'page-header.host.css',
   ],
   shadow: true,
 })
@@ -53,11 +57,25 @@ export class CfPageHeader {
     return (
       <div part="base" class="cf-app-shell__page-header">
         <div part="titles" class="cf-app-shell__titles">
-          {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
-          <Title part="title" class="cf-page-title">{this.heading}</Title>
-          {this.lead ? <p part="lead" class="cf-body-text">{this.lead}</p> : null}
+          {this.eyebrow ? (
+            <p part="eyebrow" class="cf-eyebrow-label">
+              {this.eyebrow}
+            </p>
+          ) : null}
+          <Title part="title" class="cf-page-title">
+            {this.heading}
+          </Title>
+          {this.lead ? (
+            <p part="lead" class="cf-body-text">
+              {this.lead}
+            </p>
+          ) : null}
         </div>
-        {this.slots.has('actions') ? <div part="actions" class="cf-app-shell__actions"><slot name="actions"></slot></div> : null}
+        {this.slots.has('actions') ? (
+          <div part="actions" class="cf-app-shell__actions">
+            <slot name="actions"></slot>
+          </div>
+        ) : null}
       </div>
     );
   }

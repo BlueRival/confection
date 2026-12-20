@@ -25,8 +25,13 @@ import { SlotWatcher } from '../../../shared/slots';
 @Component({
   tag: 'cf-video-embed',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../content/heading/heading.css', '../../text-styles/caption-text/caption-text.css', '../../actions/link/link.css',
-    'video-embed.css', 'video-embed.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../content/heading/heading.css',
+    '../../text-styles/caption-text/caption-text.css',
+    '../../actions/link/link.css',
+    'video-embed.css',
+    'video-embed.host.css',
   ],
   shadow: true,
 })
@@ -60,7 +65,11 @@ export class CfVideoEmbed {
     return (
       <div part="poster" class="cf-video-embed__poster">
         <span part="play" class="cf-video-embed__play" aria-hidden="true"></span>
-        {this.duration ? <span part="duration" class="cf-video-embed__duration">{this.duration}</span> : null}
+        {this.duration ? (
+          <span part="duration" class="cf-video-embed__duration">
+            {this.duration}
+          </span>
+        ) : null}
       </div>
     );
   }
@@ -73,11 +82,20 @@ export class CfVideoEmbed {
           {this.slots.has() ? <slot></slot> : this.renderPoster()}
         </div>
         <figcaption part="caption" class="cf-video-embed__caption">
-          {this.heading ? <Heading part="title" class="cf-heading cf-heading--title-sm">{this.heading}</Heading> : null}
-          {this.description ? <p part="description" class="cf-caption-text">{this.description}</p> : null}
+          {this.heading ? (
+            <Heading part="title" class="cf-heading cf-heading--title-sm">
+              {this.heading}
+            </Heading>
+          ) : null}
+          {this.description ? (
+            <p part="description" class="cf-caption-text">
+              {this.description}
+            </p>
+          ) : null}
           {this.transcript ? (
             <a part="transcript" class="cf-link cf-video-embed__transcript" href={this.transcriptHref || '#'}>
-              <Icon name="document" class="cf-video-embed__transcript-icon" />{this.transcript}
+              <Icon name="document" class="cf-video-embed__transcript-icon" />
+              {this.transcript}
             </a>
           ) : null}
         </figcaption>

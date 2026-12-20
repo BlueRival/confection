@@ -12,7 +12,13 @@ import { Component, Element, Prop, h } from '@stencil/core';
  */
 @Component({
   tag: 'cf-unordered-list',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../text-styles/body-text/body-text.css', 'unordered-list.css', 'unordered-list.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../text-styles/body-text/body-text.css',
+    'unordered-list.css',
+    'unordered-list.host.css',
+  ],
   shadow: true,
 })
 export class CfUnorderedList {
@@ -32,6 +38,10 @@ export class CfUnorderedList {
       'cf-unordered-list--nested': this.nested,
     };
     // Some screen readers stop announcing a list with no markers, so the plain variant says it is a list.
-    return <ul part="base" class={classes} role={this.variant === 'plain' ? 'list' : undefined}><slot></slot></ul>;
+    return (
+      <ul part="base" class={classes} role={this.variant === 'plain' ? 'list' : undefined}>
+        <slot></slot>
+      </ul>
+    );
   }
 }

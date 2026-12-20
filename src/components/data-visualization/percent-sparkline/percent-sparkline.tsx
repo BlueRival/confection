@@ -20,8 +20,14 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-percent-sparkline',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../sparkline/sparkline.css', '../sparkline/sparkline.host.css', 'percent-sparkline.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'percent-sparkline.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../sparkline/sparkline.css',
+    '../sparkline/sparkline.host.css',
+    'percent-sparkline.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'percent-sparkline.host.css',
   ],
   shadow: true,
 })

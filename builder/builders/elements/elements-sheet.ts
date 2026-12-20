@@ -5,7 +5,8 @@
 export const HOST_SHEET = '.host.css';
 
 /** True for the stylesheet of an item: a css file outside the base folder that is not the host stylesheet of a component. */
-export const isItemStylesheet = (file: string, baseDir: string): boolean => file.endsWith('.css') && !file.endsWith(HOST_SHEET) && !file.startsWith(baseDir);
+export const isItemStylesheet = (file: string, baseDir: string): boolean =>
+  file.endsWith('.css') && !file.endsWith(HOST_SHEET) && !file.startsWith(baseDir);
 
 /** The parts of the stylesheet. `items` are the texts of the item stylesheets, in the order they are joined in. */
 export interface SheetParts {
@@ -16,4 +17,5 @@ export interface SheetParts {
 }
 
 /** The text of the stylesheet: the cascade layers by name, then the tokens, the base, and every item. */
-export const elementsSheet = ({ prefix, tokens, base, items }: SheetParts): string => [`@layer ${prefix}.base, ${prefix}.elements;`, tokens, base, ...items].join('\n');
+export const elementsSheet = ({ prefix, tokens, base, items }: SheetParts): string =>
+  [`@layer ${prefix}.base, ${prefix}.elements;`, tokens, base, ...items].join('\n');

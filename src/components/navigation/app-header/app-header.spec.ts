@@ -6,10 +6,13 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, leave, point, press, sendThroughSlot, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './app-header.samples.ts';
 
-interface HeaderHost extends HTMLElement { menuOpen: boolean }
+interface HeaderHost extends HTMLElement {
+  menuOpen: boolean;
+}
 
 const NAV = '<nav slot="navigation"><a href="#home">Home</a><button type="button">Other</button></nav>';
-const withMenu = (settings: Record<string, unknown> = {}): Promise<HeaderHost> => mountElement<HeaderHost>('cf-app-header', { serviceName: 'Portal', ...settings }, NAV);
+const withMenu = (settings: Record<string, unknown> = {}): Promise<HeaderHost> =>
+  mountElement<HeaderHost>('cf-app-header', { serviceName: 'Portal', ...settings }, NAV);
 const menuButton = (host: HTMLElement): HTMLElement => inside(host, '[part="menu-button"]');
 
 describe('app-header', () => {
@@ -22,7 +25,9 @@ describe('app-header', () => {
     const host = await mountElement<HeaderHost>('cf-app-header', { serviceName: 'Portal', accountName: 'Team' });
     expect(textsOf(host, '[part="identity"] span')).toEqual(['Portal', 'Team']);
     expect(inside(host, '[part="identity"]').localName).toBe('div');
-    expect(allInside(host, '.cf-app-header__search, .cf-app-header__actions, .cf-app-header__logo').map((one) => one.hasAttribute('hidden'))).toEqual([true, true, true]);
+    expect(allInside(host, '.cf-app-header__search, .cf-app-header__actions, .cf-app-header__logo').map((one) => one.hasAttribute('hidden'))).toEqual(
+      [true, true, true],
+    );
     expect(allInside(host, '[part="menu-button"]')).toHaveLength(0);
     Reflect.set(host, 'accountName', '');
     await click(host);

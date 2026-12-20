@@ -5,9 +5,15 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { allInside, click, heard, inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './error-summary.samples.ts';
 
-interface SummaryHost extends HTMLElement { errors: Array<{ href: string; message: string }>; focusSummary(): Promise<void> }
+interface SummaryHost extends HTMLElement {
+  errors: Array<{ href: string; message: string }>;
+  focusSummary(): Promise<void>;
+}
 
-const ERRORS = [{ href: '#name', message: 'Enter a name' }, { href: '#age', message: 'Enter an age' }];
+const ERRORS = [
+  { href: '#name', message: 'Enter a name' },
+  { href: '#age', message: 'Enter an age' },
+];
 
 // A summary of two errors, beside the two fields that they point to. The field is the one the page keeps in the page.
 async function summary(settings: Record<string, unknown> = {}): Promise<SummaryHost> {
@@ -31,8 +37,15 @@ describe('error-summary', () => {
 
   it('lists every error as a link, takes the focus, is an alert, and shows nothing without errors', async () => {
     const host = await summary();
-    expect([textsOf(host, '[part="link"]'), allInside(host, '[part="link"]').map((link) => link.getAttribute('href'))]).toEqual([['Enter a name', 'Enter an age'], ['#name', '#age']]);
-    expect([host.shadowRoot?.activeElement, inside(host, '[part="summary"]').getAttribute('role'), host.hasAttribute('has-errors')]).toEqual([inside(host, '[part="summary"]'), 'alert', true]);
+    expect([textsOf(host, '[part="link"]'), allInside(host, '[part="link"]').map((link) => link.getAttribute('href'))]).toEqual([
+      ['Enter a name', 'Enter an age'],
+      ['#name', '#age'],
+    ]);
+    expect([host.shadowRoot?.activeElement, inside(host, '[part="summary"]').getAttribute('role'), host.hasAttribute('has-errors')]).toEqual([
+      inside(host, '[part="summary"]'),
+      'alert',
+      true,
+    ]);
     expect(textsOf(host, '[part="heading"]')).toEqual(['There is a problem']);
     host.errors = [];
     await vi.waitFor(() => expect(host.shadowRoot?.querySelector('[part="summary"]')).toBeNull());
@@ -71,7 +84,13 @@ describe('error-summary', () => {
     await click(inside(host, '[part="link"]'));
     vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
     await click(inside(host, '[part="link"]'));
-    expect(scrolled.map((one) => one.mock.calls.flat())).toEqual([[], [{ block: 'center', behavior: 'smooth' }, { block: 'center', behavior: 'auto' }]]);
+    expect(scrolled.map((one) => one.mock.calls.flat())).toEqual([
+      [],
+      [
+        { block: 'center', behavior: 'smooth' },
+        { block: 'center', behavior: 'auto' },
+      ],
+    ]);
   });
 
   it('leaves the move to the page when the page cancels the event, and does nothing for a link to no field', async () => {

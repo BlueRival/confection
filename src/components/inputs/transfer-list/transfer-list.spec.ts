@@ -9,9 +9,15 @@ import { samples } from './transfer-list.samples.ts';
 
 checkContract(import.meta.dirname, samples, { settings: ['name', 'required'] });
 
-const ITEMS = [{ value: 'a', label: 'Ana' }, { value: 'b', label: 'Ben' }, { value: 'c', label: 'Chen' }, { value: 'd', label: 'Dana', disabled: true }];
+const ITEMS = [
+  { value: 'a', label: 'Ana' },
+  { value: 'b', label: 'Ben' },
+  { value: 'c', label: 'Chen' },
+  { value: 'd', label: 'Dana', disabled: true },
+];
 
-const panels = (host: HTMLElement): string[][] => allInside(host, '[part="panel"]').map((panel) => [...panel.querySelectorAll('[part="item"]')].map((item) => item.textContent));
+const panels = (host: HTMLElement): string[][] =>
+  allInside(host, '[part="panel"]').map((panel) => [...panel.querySelectorAll('[part="item"]')].map((item) => item.textContent));
 const counts = (host: HTMLElement): string[] => textsOf(host, '[part="count"]');
 const boxes = (host: HTMLElement): HTMLInputElement[] => allInside(host, 'input') as HTMLInputElement[];
 
@@ -26,10 +32,15 @@ describe('transfer-list', () => {
   it('moves the checked items in the order they are added, and gives them to the form', async () => {
     const host = await mountElement('cf-transfer-list', { items: ITEMS, value: ['c'], name: 'people' });
     const sent: unknown[] = [];
-    host.addEventListener('change', () => { sent.push((internalsOf(host).value as FormData).getAll('people')); });
+    host.addEventListener('change', () => {
+      sent.push((internalsOf(host).value as FormData).getAll('people'));
+    });
     await tick(host, '#item-0');
     await click(inside(host, '[part="add"]'));
-    expect(panels(host)).toEqual([['Ben', 'Dana'], ['Chen', 'Ana']]);
+    expect(panels(host)).toEqual([
+      ['Ben', 'Dana'],
+      ['Chen', 'Ana'],
+    ]);
     expect(sent).toEqual([['c', 'a']]);
   });
 
@@ -81,13 +92,22 @@ describe('transfer-list', () => {
     add.focus();
     await click(add);
     await click(add);
-    expect([add.disabled, add.getAttribute('aria-disabled'), host.shadowRoot!.activeElement === add, changes.length]).toEqual([false, 'true', true, 1]);
+    expect([add.disabled, add.getAttribute('aria-disabled'), host.shadowRoot!.activeElement === add, changes.length]).toEqual([
+      false,
+      'true',
+      true,
+      1,
+    ]);
   });
 
   it('does not move a checked item that has become disabled', async () => {
     const host = await mountElement('cf-transfer-list', { items: ITEMS });
     await tick(host, '#item-0');
-    Reflect.set(host, 'items', ITEMS.map((item) => ({ ...item, disabled: true })));
+    Reflect.set(
+      host,
+      'items',
+      ITEMS.map((item) => ({ ...item, disabled: true })),
+    );
     await rendered();
     await click(inside(host, '[part="add"]'));
     expect([panels(host)[1], counts(host)[0]]).toEqual([[], '0 of 4 selected']);
@@ -95,7 +115,11 @@ describe('transfer-list', () => {
 
   it('keeps a disabled item in its list, and blocks everything when the control is disabled', async () => {
     const host = await mountElement('cf-transfer-list', { items: ITEMS });
-    expect(boxes(host).filter((box) => box.disabled).map((box) => box.id)).toEqual(['item-3', 'chosen-all']);
+    expect(
+      boxes(host)
+        .filter((box) => box.disabled)
+        .map((box) => box.id),
+    ).toEqual(['item-3', 'chosen-all']);
     Reflect.set(host, 'disabled', true);
     await rendered();
     expect(boxes(host).every((box) => box.disabled)).toBe(true);
@@ -103,7 +127,11 @@ describe('transfer-list', () => {
   });
 
   it('is invalid while it is required and nothing is chosen, and goes back to its first items on reset', async () => {
-    const host = await mount('<cf-transfer-list required value="b, a"></cf-transfer-list>') as HTMLElement & { items: unknown; value: string[]; formResetCallback(): void };
+    const host = (await mount('<cf-transfer-list required value="b, a"></cf-transfer-list>')) as HTMLElement & {
+      items: unknown;
+      value: string[];
+      formResetCallback(): void;
+    };
     host.items = ITEMS;
     await rendered();
     expect(panels(host)[1]).toEqual(['Ben', 'Ana']);

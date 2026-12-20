@@ -5,19 +5,41 @@
     transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .cf-stacked-bar-chart__segment--s2 { fill: var(--cf-color-dataviz-categorical-2); }
-  .cf-stacked-bar-chart__segment--s3 { fill: var(--cf-color-dataviz-categorical-3); }
-  .cf-stacked-bar-chart__segment--s4 { fill: var(--cf-color-dataviz-categorical-4); }
-  .cf-stacked-bar-chart__segment--s5 { fill: var(--cf-color-dataviz-categorical-5); }
-  .cf-stacked-bar-chart__segment--s6 { fill: var(--cf-color-dataviz-categorical-6); }
-  .cf-stacked-bar-chart__segment--s7 { fill: var(--cf-color-dataviz-categorical-7); }
-  .cf-stacked-bar-chart__segment--s8 { fill: var(--cf-color-dataviz-categorical-8); }
+  .cf-stacked-bar-chart__segment--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-stacked-bar-chart__segment--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-stacked-bar-chart__segment--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-stacked-bar-chart__segment--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-stacked-bar-chart__segment--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-stacked-bar-chart__segment--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-stacked-bar-chart__segment--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
 
   /* A series that is a severity level. Every level is a shade of the error color. */
-  .cf-stacked-bar-chart__segment--severity-critical { fill: var(--cf-color-severity-critical); }
-  .cf-stacked-bar-chart__segment--severity-high { fill: var(--cf-color-severity-high); }
-  .cf-stacked-bar-chart__segment--severity-medium { fill: var(--cf-color-severity-medium); }
-  .cf-stacked-bar-chart__segment--severity-low { fill: var(--cf-color-severity-low); }
+  .cf-stacked-bar-chart__segment--severity-critical {
+    fill: var(--cf-color-severity-critical);
+  }
+  .cf-stacked-bar-chart__segment--severity-high {
+    fill: var(--cf-color-severity-high);
+  }
+  .cf-stacked-bar-chart__segment--severity-medium {
+    fill: var(--cf-color-severity-medium);
+  }
+  .cf-stacked-bar-chart__segment--severity-low {
+    fill: var(--cf-color-severity-low);
+  }
 
   .cf-stacked-bar-chart__segment--active {
     opacity: 0.8;
@@ -32,20 +54,44 @@
   }
 
   /* A label inside a severity segment uses the text color made for that fill. */
-  .cf-stacked-bar-chart__segment-label--severity-critical { fill: var(--cf-color-severity-on-critical); }
-  .cf-stacked-bar-chart__segment-label--severity-high { fill: var(--cf-color-severity-on-high); }
-  .cf-stacked-bar-chart__segment-label--severity-medium { fill: var(--cf-color-severity-on-medium); }
-  .cf-stacked-bar-chart__segment-label--severity-low { fill: var(--cf-color-severity-on-low); }
+  .cf-stacked-bar-chart__segment-label--severity-critical {
+    fill: var(--cf-color-severity-on-critical);
+  }
+  .cf-stacked-bar-chart__segment-label--severity-high {
+    fill: var(--cf-color-severity-on-high);
+  }
+  .cf-stacked-bar-chart__segment-label--severity-medium {
+    fill: var(--cf-color-severity-on-medium);
+  }
+  .cf-stacked-bar-chart__segment-label--severity-low {
+    fill: var(--cf-color-severity-on-low);
+  }
 
   /* A label inside a segment of a series takes the label color that the palette has for that series color, which reaches 4.5:1 on it. */
-  .cf-stacked-bar-chart__segment-label--s1 { fill: var(--cf-color-dataviz-on-categorical-1); }
-  .cf-stacked-bar-chart__segment-label--s2 { fill: var(--cf-color-dataviz-on-categorical-2); }
-  .cf-stacked-bar-chart__segment-label--s3 { fill: var(--cf-color-dataviz-on-categorical-3); }
-  .cf-stacked-bar-chart__segment-label--s4 { fill: var(--cf-color-dataviz-on-categorical-4); }
-  .cf-stacked-bar-chart__segment-label--s5 { fill: var(--cf-color-dataviz-on-categorical-5); }
-  .cf-stacked-bar-chart__segment-label--s6 { fill: var(--cf-color-dataviz-on-categorical-6); }
-  .cf-stacked-bar-chart__segment-label--s7 { fill: var(--cf-color-dataviz-on-categorical-7); }
-  .cf-stacked-bar-chart__segment-label--s8 { fill: var(--cf-color-dataviz-on-categorical-8); }
+  .cf-stacked-bar-chart__segment-label--s1 {
+    fill: var(--cf-color-dataviz-on-categorical-1);
+  }
+  .cf-stacked-bar-chart__segment-label--s2 {
+    fill: var(--cf-color-dataviz-on-categorical-2);
+  }
+  .cf-stacked-bar-chart__segment-label--s3 {
+    fill: var(--cf-color-dataviz-on-categorical-3);
+  }
+  .cf-stacked-bar-chart__segment-label--s4 {
+    fill: var(--cf-color-dataviz-on-categorical-4);
+  }
+  .cf-stacked-bar-chart__segment-label--s5 {
+    fill: var(--cf-color-dataviz-on-categorical-5);
+  }
+  .cf-stacked-bar-chart__segment-label--s6 {
+    fill: var(--cf-color-dataviz-on-categorical-6);
+  }
+  .cf-stacked-bar-chart__segment-label--s7 {
+    fill: var(--cf-color-dataviz-on-categorical-7);
+  }
+  .cf-stacked-bar-chart__segment-label--s8 {
+    fill: var(--cf-color-dataviz-on-categorical-8);
+  }
 
   .cf-stacked-bar-chart__tip {
     display: flex;
@@ -80,17 +126,39 @@
     background: var(--cf-color-dataviz-categorical-1);
   }
 
-  .cf-stacked-bar-chart__key--s2 { background: var(--cf-color-dataviz-categorical-2); }
-  .cf-stacked-bar-chart__key--s3 { background: var(--cf-color-dataviz-categorical-3); }
-  .cf-stacked-bar-chart__key--s4 { background: var(--cf-color-dataviz-categorical-4); }
-  .cf-stacked-bar-chart__key--s5 { background: var(--cf-color-dataviz-categorical-5); }
-  .cf-stacked-bar-chart__key--s6 { background: var(--cf-color-dataviz-categorical-6); }
-  .cf-stacked-bar-chart__key--s7 { background: var(--cf-color-dataviz-categorical-7); }
-  .cf-stacked-bar-chart__key--s8 { background: var(--cf-color-dataviz-categorical-8); }
-  .cf-stacked-bar-chart__key--severity-critical { background: var(--cf-color-severity-critical); }
-  .cf-stacked-bar-chart__key--severity-high { background: var(--cf-color-severity-high); }
-  .cf-stacked-bar-chart__key--severity-medium { background: var(--cf-color-severity-medium); }
-  .cf-stacked-bar-chart__key--severity-low { background: var(--cf-color-severity-low); }
+  .cf-stacked-bar-chart__key--s2 {
+    background: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-stacked-bar-chart__key--s3 {
+    background: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-stacked-bar-chart__key--s4 {
+    background: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-stacked-bar-chart__key--s5 {
+    background: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-stacked-bar-chart__key--s6 {
+    background: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-stacked-bar-chart__key--s7 {
+    background: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-stacked-bar-chart__key--s8 {
+    background: var(--cf-color-dataviz-categorical-8);
+  }
+  .cf-stacked-bar-chart__key--severity-critical {
+    background: var(--cf-color-severity-critical);
+  }
+  .cf-stacked-bar-chart__key--severity-high {
+    background: var(--cf-color-severity-high);
+  }
+  .cf-stacked-bar-chart__key--severity-medium {
+    background: var(--cf-color-severity-medium);
+  }
+  .cf-stacked-bar-chart__key--severity-low {
+    background: var(--cf-color-severity-low);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .cf-stacked-bar-chart__segment {

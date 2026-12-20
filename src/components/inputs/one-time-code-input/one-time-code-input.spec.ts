@@ -7,7 +7,9 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { allInside, enter, heard, inside, press } from '../../../../spec-support/user.ts';
 import { samples } from './one-time-code-input.samples.ts';
 
-interface CodeHost extends HTMLElement { value: string }
+interface CodeHost extends HTMLElement {
+  value: string;
+}
 
 async function codeInput(settings: Record<string, unknown> = {}): Promise<{ host: CodeHost; input: HTMLInputElement }> {
   const host = await mountElement<CodeHost>('cf-one-time-code-input', { label: 'Code', name: 'code', ...settings });
@@ -18,7 +20,11 @@ describe('one-time-code-input', () => {
   it('is one text field that a phone can fill from a message, over one box for each character', async () => {
     const { host, input } = await codeInput();
     expect(allInside(host, 'input')).toHaveLength(1);
-    expect([input.getAttribute('autocomplete'), input.getAttribute('inputmode'), allInside(host, '.cf-one-time-code-input__box').length]).toEqual(['one-time-code', 'numeric', 6]);
+    expect([input.getAttribute('autocomplete'), input.getAttribute('inputmode'), allInside(host, '.cf-one-time-code-input__box').length]).toEqual([
+      'one-time-code',
+      'numeric',
+      6,
+    ]);
     const letters = await codeInput({ characters: 'letters-and-digits', length: 8 });
     expect([letters.input.getAttribute('inputmode'), allInside(letters.host, '.cf-one-time-code-input__box').length]).toEqual(['text', 8]);
   });

@@ -9,7 +9,13 @@ import { samples } from './primary-navigation.samples.ts';
 
 const ITEMS = [
   { href: '#home', label: 'Home' },
-  { label: 'Records', children: [{ href: '#search', label: 'Search' }, { href: '#requests', label: 'Requests', current: true }] },
+  {
+    label: 'Records',
+    children: [
+      { href: '#search', label: 'Search' },
+      { href: '#requests', label: 'Requests', current: true },
+    ],
+  },
   { label: 'Help', children: [{ href: '#guides', label: 'Guides' }] },
 ];
 const GROUP = '.cf-primary-navigation__group';
@@ -124,7 +130,10 @@ describe('primary-navigation', () => {
       const resized = mockResizes();
       const layout = placeBoxes({ [LIST]: [0, 0, width, 48], [MORE]: [0, 0, 80, 48], [ENTRY]: [0, 0, 100, 48] });
       const host = await mountElement('cf-primary-navigation', { items: SECTIONS, ...settings });
-      const resize = async (to: number): Promise<void> => { layout.places[LIST] = [0, 0, to, 48]; await resized(); };
+      const resize = async (to: number): Promise<void> => {
+        layout.places[LIST] = [0, 0, to, 48];
+        await resized();
+      };
       return { host, resize, restore: layout.restore };
     }
 
@@ -135,7 +144,11 @@ describe('primary-navigation', () => {
       { what: 'only the More button, when nothing fits beside it', width: 100, shown: ['More'] },
     ])('keeps in the row $what', async ({ width, shown }) => {
       const { host, restore } = await row(width);
-      try { expect(inRow(host)).toEqual(shown); } finally { restore(); }
+      try {
+        expect(inRow(host)).toEqual(shown);
+      } finally {
+        restore();
+      }
     });
 
     it('moves entries out and back as the row changes size', async () => {
@@ -145,7 +158,9 @@ describe('primary-navigation', () => {
         expect(inRow(host)).toEqual(['Home', 'Reports', 'More']);
         await resize(400);
         expect(inRow(host)).toEqual(['Home', 'Reports', 'Records', 'Help']);
-      } finally { restore(); }
+      } finally {
+        restore();
+      }
     });
 
     it('lists what left the row in its panel, with the links of a group under the name of the group, and marks the current page', async () => {
@@ -154,9 +169,14 @@ describe('primary-navigation', () => {
         await click(inside(host, `${MORE} ${GROUP}`));
         expect(openLinks(host)).toEqual(['Search', 'Requests', 'Guides']);
         const lists = allInside(host, `${PANEL}--open ul`);
-        expect(lists.map((list) => host.shadowRoot?.getElementById(list.getAttribute('aria-labelledby') ?? '')?.textContent)).toEqual(['Records', 'Help']);
+        expect(lists.map((list) => host.shadowRoot?.getElementById(list.getAttribute('aria-labelledby') ?? '')?.textContent)).toEqual([
+          'Records',
+          'Help',
+        ]);
         expect(inside(host, `${MORE} ${GROUP}`).matches(`${GROUP}--has-current`)).toBe(true);
-      } finally { restore(); }
+      } finally {
+        restore();
+      }
     });
 
     it('closes an open panel when its entry leaves the row, and keeps it open while its entry stays', async () => {
@@ -168,7 +188,9 @@ describe('primary-navigation', () => {
         expect(openLinks(host)).toEqual(['Search', 'Requests']);
         await resize(280);
         expect(allInside(host, `${PANEL}--open`)).toEqual([]);
-      } finally { restore(); }
+      } finally {
+        restore();
+      }
     });
 
     it('moves focus to the More button when the entry that has it leaves the row', async () => {
@@ -177,17 +199,27 @@ describe('primary-navigation', () => {
         allInside(host, GROUP)[1]?.focus();
         await resize(280);
         expect(host.shadowRoot?.activeElement).toBe(inside(host, `${MORE} ${GROUP}`));
-      } finally { restore(); }
+      } finally {
+        restore();
+      }
     });
 
     it('wraps the row when overflow is not set, and has no More button', async () => {
       const { host, restore } = await row(100, {});
-      try { expect(inRow(host)).toEqual(['Home', 'Reports', 'Records', 'Help']); } finally { restore(); }
+      try {
+        expect(inRow(host)).toEqual(['Home', 'Reports', 'Records', 'Help']);
+      } finally {
+        restore();
+      }
     });
 
     it('names the More button as the page says', async () => {
       const { host, restore } = await row(100, { overflow: 'more', moreLabel: 'All sections' });
-      try { expect(inRow(host)).toEqual(['All sections']); } finally { restore(); }
+      try {
+        expect(inRow(host)).toEqual(['All sections']);
+      } finally {
+        restore();
+      }
     });
   });
 });
@@ -196,5 +228,10 @@ describe('primary-navigation', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['heading'],
   settings: ['moreLabel'],
-  classes: ['cf-primary-navigation__heading', 'cf-primary-navigation__links', 'cf-primary-navigation__panel--open', 'cf-primary-navigation__panel--end'],
+  classes: [
+    'cf-primary-navigation__heading',
+    'cf-primary-navigation__links',
+    'cf-primary-navigation__panel--open',
+    'cf-primary-navigation__panel--end',
+  ],
 });

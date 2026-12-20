@@ -41,9 +41,13 @@ const toPixels = (text: string): number => {
 @Component({
   tag: 'cf-select',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'select.css',
-    '../../../shared/floating-label.css', 'select.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    'select.css',
+    '../../../shared/floating-label.css',
+    'select.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -101,14 +105,18 @@ export class CfSelect extends CfTextControl {
     this.open = false;
   }
 
-  private get entries(): SelectEntry[] { return entriesOf(this.options, this.placeholder); }
+  private get entries(): SelectEntry[] {
+    return entriesOf(this.options, this.placeholder);
+  }
 
   private get listbox(): HTMLElement | null {
     return this.host.shadowRoot?.querySelector<HTMLElement>('[role="listbox"]') ?? null;
   }
 
   // The entry that the value names, or null.
-  private get chosen(): SelectEntry | null { return this.entries.find((e) => e.value === this.value) ?? null; }
+  private get chosen(): SelectEntry | null {
+    return this.entries.find((e) => e.value === this.value) ?? null;
+  }
 
   // A required select with nothing chosen is invalid. The control is a div, so the validity is the element's own.
   override syncValidity(): void {
@@ -260,7 +268,10 @@ export class CfSelect extends CfTextControl {
     const { key, altKey } = event;
     const last = this.entries.length - 1;
     const at = this._active;
-    if (key === 'Tab') { this.chooseActive(); return; }
+    if (key === 'Tab') {
+      this.chooseActive();
+      return;
+    }
     if (!['ArrowDown', 'ArrowUp', 'Home', 'End', 'PageDown', 'PageUp', 'Enter', ' ', 'Escape'].includes(key)) return;
     event.preventDefault();
     if (key === 'ArrowDown') this.moveFrom(at + 1, 1);
@@ -271,7 +282,10 @@ export class CfSelect extends CfTextControl {
     else if (key === 'PageDown') this.moveFrom(Math.min(last, at + PAGE), -1);
     else if (key === 'PageUp') this.moveFrom(Math.max(0, at - PAGE), 1);
     else if (key === 'Enter' || key === ' ') this.chooseActive();
-    else { event.stopPropagation(); this.close(); }
+    else {
+      event.stopPropagation();
+      this.close();
+    }
   }
 
   // The keys of the pattern. A key that does something has its default stopped, except Tab, which chooses and then moves on.
@@ -302,7 +316,11 @@ export class CfSelect extends CfTextControl {
   private renderOption(entry: SelectEntry): VNode {
     const selected = entry.value === this.value;
     return (
-      <div part="option" role="option" id={`option-${entry.index}`} aria-selected={selected ? 'true' : 'false'}
+      <div
+        part="option"
+        role="option"
+        id={`option-${entry.index}`}
+        aria-selected={selected ? 'true' : 'false'}
         aria-disabled={entry.disabled ? 'true' : undefined}
         class={{
           'cf-select__item': true,
@@ -310,10 +328,16 @@ export class CfSelect extends CfTextControl {
           'cf-select__item--selected': selected,
           'cf-select__item--placeholder': Boolean(entry.placeholder),
         }}
-        onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => this.choose(entry)}
-        onMouseMove={() => { if (!entry.disabled && this._active !== entry.index) this._active = entry.index; }}>
+        onMouseDown={(e: MouseEvent) => e.preventDefault()}
+        onClick={() => this.choose(entry)}
+        onMouseMove={() => {
+          if (!entry.disabled && this._active !== entry.index) this._active = entry.index;
+        }}
+      >
         <span class="cf-select__item-label">{entry.label}</span>
-        <span class="cf-select__check" aria-hidden="true">{selected ? <Icon name="check" class="cf-select__check-icon" /> : null}</span>
+        <span class="cf-select__check" aria-hidden="true">
+          {selected ? <Icon name="check" class="cf-select__check-icon" /> : null}
+        </span>
       </div>
     );
   }
@@ -326,14 +350,18 @@ export class CfSelect extends CfTextControl {
       if (run && run.group === entry.group) run.entries.push(entry);
       else runs.push({ group: entry.group, entries: [entry] });
     }
-    return runs.flatMap((run, number) => (run.group === undefined
-      ? run.entries.map((entry) => this.renderOption(entry))
-      : [(
-        <div role="group" aria-labelledby={`group-${number}`}>
-          <div part="group" class="cf-select__group" id={`group-${number}`}>{run.group}</div>
-          {run.entries.map((entry) => this.renderOption(entry))}
-        </div>
-      )]));
+    return runs.flatMap((run, number) =>
+      run.group === undefined
+        ? run.entries.map((entry) => this.renderOption(entry))
+        : [
+            <div role="group" aria-labelledby={`group-${number}`}>
+              <div part="group" class="cf-select__group" id={`group-${number}`}>
+                {run.group}
+              </div>
+              {run.entries.map((entry) => this.renderOption(entry))}
+            </div>,
+          ],
+    );
   }
 
   private renderControl(): VNode {
@@ -345,12 +373,23 @@ export class CfSelect extends CfTextControl {
       'cf-select__control--empty': showsPlaceholder,
     };
     return (
-      <div part="select" id="control" role="combobox" class={classes} tabindex={this.disabled ? undefined : '0'}
-        aria-labelledby="label" aria-controls="listbox" aria-expanded={this.open ? 'true' : 'false'}
+      <div
+        part="select"
+        id="control"
+        role="combobox"
+        class={classes}
+        tabindex={this.disabled ? undefined : '0'}
+        aria-labelledby="label"
+        aria-controls="listbox"
+        aria-expanded={this.open ? 'true' : 'false'}
         aria-activedescendant={this.open && this._active >= 0 ? `option-${this._active}` : undefined}
-        aria-required={this.required ? 'true' : undefined} aria-disabled={this.disabled ? 'true' : undefined}
-        aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
-        onClick={this.handleClick} onKeyDown={this.handleKeydown}>
+        aria-required={this.required ? 'true' : undefined}
+        aria-disabled={this.disabled ? 'true' : undefined}
+        aria-invalid={this.shownError ? 'true' : undefined}
+        aria-describedby={this.describedBy}
+        onClick={this.handleClick}
+        onKeyDown={this.handleKeydown}
+      >
         <span class="cf-select__value">{this.chosen?.label ?? ''}</span>
       </div>
     );
@@ -364,8 +403,15 @@ export class CfSelect extends CfTextControl {
           <div class={{ 'cf-select': true, 'cf-select--open': this.open }} onFocusout={this.handleFocusout}>
             {this.renderControl()}
             <Icon name="chevron-down" class="cf-select__icon" />
-            <div part="listbox" id="listbox" role="listbox" popover="manual" aria-labelledby="label" hidden={!this.open}
-              class={{ 'cf-select__list': true, 'cf-select__list--sm': this.size === 'sm' }}>
+            <div
+              part="listbox"
+              id="listbox"
+              role="listbox"
+              popover="manual"
+              aria-labelledby="label"
+              hidden={!this.open}
+              class={{ 'cf-select__list': true, 'cf-select__list--sm': this.size === 'sm' }}
+            >
               {this.renderList()}
             </div>
           </div>,

@@ -19,7 +19,10 @@ describe('roadmap-chart', () => {
 
 describe('roadmap-chart by a person', () => {
   const LANES = [{ key: 'l', label: 'Lane' }];
-  const ITEMS = [{ id: 'i1', label: 'First', lane: 'l', start: '2026-Q3', end: '2026-Q4', status: 'done' }, { id: 'i2', label: 'Second', lane: 'l', start: '2027-Q1', end: '2027-Q1' }];
+  const ITEMS = [
+    { id: 'i1', label: 'First', lane: 'l', start: '2026-Q3', end: '2026-Q4', status: 'done' },
+    { id: 'i2', label: 'Second', lane: 'l', start: '2027-Q1', end: '2027-Q1' },
+  ];
 
   it('reads each initiative with its lane, status and quarters, a missing status as Planned, and tells the page once for each move', async () => {
     const host = await mountElement('cf-roadmap-chart', { lanes: LANES, initiatives: ITEMS });
@@ -37,7 +40,10 @@ describe('roadmap-chart by a person', () => {
 });
 
 describe('roadmap-chart compact layout', () => {
-  const LANES = [{ key: 'a', label: 'Alpha' }, { key: 'b', label: 'Beta' }];
+  const LANES = [
+    { key: 'a', label: 'Alpha' },
+    { key: 'b', label: 'Beta' },
+  ];
   const ITEMS = [
     { id: 'i1', label: 'Build', lane: 'a', start: '2026-Q1', end: '2026-Q3', status: 'done' },
     { id: 'i2', label: 'Test', lane: 'a', start: '2026-Q2', end: '2026-Q4', status: 'in-progress' },
@@ -95,7 +101,11 @@ checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['emptyHeading', 'emptyText', 'format', 'size', 'unit'],
   classes: [
-    'cf-roadmap-chart', 'cf-roadmap-chart__bar--active', 'cf-roadmap-chart__lane-band',
-    'cf-roadmap-chart__lane-label--band', 'cf-roadmap-chart__name--outside', 'cf-roadmap-chart__status--outside',
+    'cf-roadmap-chart',
+    'cf-roadmap-chart__bar--active',
+    'cf-roadmap-chart__lane-band',
+    'cf-roadmap-chart__lane-label--band',
+    'cf-roadmap-chart__name--outside',
+    'cf-roadmap-chart__status--outside',
   ],
 });

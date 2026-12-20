@@ -13,8 +13,7 @@ import {
 } from '../.github/scripts/release-rules.mts';
 
 const MISSING =
-  'change_scope: missing. Add one line to the description: ' +
-  '"change_scope: revision", "change_scope: minor" or "change_scope: major".';
+  'change_scope: missing. Add one line to the description: ' + '"change_scope: revision", "change_scope: minor" or "change_scope: major".';
 
 describe('readChangeScope', () => {
   it('reads each allowed value', () => {
@@ -30,15 +29,7 @@ describe('readChangeScope', () => {
   });
 
   it('ignores the field inside comments and code blocks', () => {
-    const body = [
-      '<!--',
-      'change_scope: revision   a fix',
-      '-->',
-      '```',
-      'change_scope: major',
-      '```',
-      'change_scope: minor',
-    ].join('\n');
+    const body = ['<!--', 'change_scope: revision   a fix', '-->', '```', 'change_scope: major', '```', 'change_scope: minor'].join('\n');
 
     assert.equal(readChangeScope(body), 'minor');
   });
@@ -55,8 +46,7 @@ describe('readChangeScope', () => {
 
   it('refuses an unknown value', () => {
     assert.throws(() => readChangeScope('change_scope: patch'), {
-      message:
-        'change_scope: "patch" is not valid. Use revision, minor or major.',
+      message: 'change_scope: "patch" is not valid. Use revision, minor or major.',
     });
   });
 
@@ -73,18 +63,15 @@ describe('readChangeScope', () => {
     assert.equal(readChangeScope('change_scope: minor', 'revision'), 'minor');
   });
 
-  it.each([['anything'], ['']])(
-    'refuses a description without the field when the default is "%s"',
-    defaultScope => {
-      assert.throws(() => readChangeScope('Bump x', defaultScope), {
-        message: MISSING,
-      });
-    },
-  );
+  it.each([['anything'], ['']])('refuses a description without the field when the default is "%s"', (defaultScope) => {
+    assert.throws(() => readChangeScope('Bump x', defaultScope), {
+      message: MISSING,
+    });
+  });
 });
 
 describe('parseScope', () => {
-  it.each([['revision'], ['minor'], ['major']] as const)('reads %s', scope => {
+  it.each([['revision'], ['minor'], ['major']] as const)('reads %s', (scope) => {
     assert.equal(parseScope(scope), scope);
   });
 
@@ -150,9 +137,7 @@ describe('parseManifest', () => {
 
   it('refuses a package.json without a version', () => {
     assert.throws(() => parseManifest('{}'), {
-      message:
-        'package.json is not valid:\n' +
-        '  version: Invalid input: expected string, received undefined',
+      message: 'package.json is not valid:\n' + '  version: Invalid input: expected string, received undefined',
     });
   });
 });
@@ -172,58 +157,24 @@ describe('publishTag', () => {
 
   it('throws for a version that is not X.Y.Z, or the same as the latest', () => {
     assert.throws(() => publishTag('4.1', '4.1.11'), /"4.1" is not X.Y.Z/u);
-    assert.throws(
-      () => publishTag('4.1.12', 'latest'),
-      /"latest" is not X.Y.Z/u,
-    );
-    assert.throws(
-      () => publishTag('4.1.11', '4.1.11'),
-      /4.1.11 is already on npm/u,
-    );
+    assert.throws(() => publishTag('4.1.12', 'latest'), /"latest" is not X.Y.Z/u);
+    assert.throws(() => publishTag('4.1.11', '4.1.11'), /4.1.11 is already on npm/u);
   });
 });
 
 describe('unpublishedPredecessor', () => {
   it('is undefined when the version below this one is on npm', () => {
-    assert.equal(
-      unpublishedPredecessor(
-        '4.1.13',
-        ['4.1.11', '4.1.12', '4.1.13', '4.1.14'],
-        ['4.1.11', '4.1.12'],
-      ),
-      undefined,
-    );
+    assert.equal(unpublishedPredecessor('4.1.13', ['4.1.11', '4.1.12', '4.1.13', '4.1.14'], ['4.1.11', '4.1.12']), undefined);
   });
 
   it('is the version below this one when it has a tag but is not on npm yet', () => {
-    assert.equal(
-      unpublishedPredecessor(
-        '4.1.13',
-        ['4.1.11', '4.1.12', '4.1.13'],
-        ['4.1.11'],
-      ),
-      '4.1.12',
-    );
-    assert.equal(
-      unpublishedPredecessor(
-        '5.0.0',
-        ['4.1.12', '4.10.0', '5.0.0'],
-        ['4.1.12'],
-      ),
-      '4.10.0',
-    );
+    assert.equal(unpublishedPredecessor('4.1.13', ['4.1.11', '4.1.12', '4.1.13'], ['4.1.11']), '4.1.12');
+    assert.equal(unpublishedPredecessor('5.0.0', ['4.1.12', '4.10.0', '5.0.0'], ['4.1.12']), '4.10.0');
   });
 
   it('is undefined for the first version, and skips tags that are not X.Y.Z', () => {
     assert.equal(unpublishedPredecessor('1.0.0', ['1.0.0'], []), undefined);
-    assert.equal(
-      unpublishedPredecessor(
-        '4.1.13',
-        ['4.1.12', '4.1.13-rc.1', '4.1.13'],
-        ['4.1.12'],
-      ),
-      undefined,
-    );
+    assert.equal(unpublishedPredecessor('4.1.13', ['4.1.12', '4.1.13-rc.1', '4.1.13'], ['4.1.12']), undefined);
   });
 });
 
@@ -245,30 +196,17 @@ describe('readChangeLog', () => {
       '- not an entry either',
     ].join('\r\n');
 
-    assert.deepEqual(readChangeLog(body), [
-      'Fixed: a get that never ended.',
-      'Added: `validate`.',
-    ]);
+    assert.deepEqual(readChangeLog(body), ['Fixed: a get that never ended.', 'Added: `validate`.']);
   });
 
   it('joins the lines of an entry that is written over several lines', () => {
     const body = '## Change log\n- One entry\n  on two lines.\n- Another.';
 
-    assert.deepEqual(readChangeLog(body), [
-      'One entry on two lines.',
-      'Another.',
-    ]);
+    assert.deepEqual(readChangeLog(body), ['One entry on two lines.', 'Another.']);
   });
 
   it('ignores comments and code blocks in the section', () => {
-    const body = [
-      '## Change log',
-      '<!-- - an entry of the template -->',
-      '```',
-      '- an example',
-      '```',
-      '- Internal: nothing for users.',
-    ].join('\n');
+    const body = ['## Change log', '<!-- - an entry of the template -->', '```', '- an example', '```', '- Internal: nothing for users.'].join('\n');
 
     assert.deepEqual(readChangeLog(body), ['Internal: nothing for users.']);
   });
@@ -283,18 +221,13 @@ describe('readChangeLog', () => {
 
   it('refuses text in the section that is not a list item', () => {
     assert.throws(() => readChangeLog('## Change log\nFixed a bug.'), {
-      message:
-        'Change log: every entry is a list item. Start each one with "- ".',
+      message: 'Change log: every entry is a list item. Start each one with "- ".',
     });
   });
 
   it('takes the default entry only when the section is missing', () => {
-    assert.deepEqual(readChangeLog('No section.', ' Internal: an update. '), [
-      'Internal: an update.',
-    ]);
-    assert.deepEqual(readChangeLog('## Change log\n- Mine.', 'Internal: x'), [
-      'Mine.',
-    ]);
+    assert.deepEqual(readChangeLog('No section.', ' Internal: an update. '), ['Internal: an update.']);
+    assert.deepEqual(readChangeLog('## Change log\n- Mine.', 'Internal: x'), ['Mine.']);
     assert.throws(() => readChangeLog('## Change log\n', 'Internal: x'), {
       message: NO_LOG,
     });
@@ -318,36 +251,21 @@ describe('withRelease', () => {
   });
 
   it('puts the release under the title and above the older releases', () => {
-    assert.equal(
-      withRelease(`# Change log\n\n${older}\n`, release),
-      `# Change log\n\n${section}\n\n${older}\n`,
-    );
+    assert.equal(withRelease(`# Change log\n\n${older}\n`, release), `# Change log\n\n${section}\n\n${older}\n`);
   });
 
   it('puts the release first in a text that starts with a release', () => {
-    assert.equal(
-      withRelease(`${older}\n`, release),
-      `${section}\n\n${older}\n`,
-    );
+    assert.equal(withRelease(`${older}\n`, release), `${section}\n\n${older}\n`);
   });
 
   it('replaces the newest release when it has the same version', () => {
     const before = `# Change log\n\n## 1.3.0 - 2026-01-01\n\n- Old text.\n\n${older}\n`;
 
-    assert.equal(
-      withRelease(before, release),
-      `# Change log\n\n${section}\n\n${older}\n`,
-    );
-    assert.equal(
-      withRelease(withRelease(before, release), release),
-      withRelease(before, release),
-    );
+    assert.equal(withRelease(before, release), `# Change log\n\n${section}\n\n${older}\n`);
+    assert.equal(withRelease(withRelease(before, release), release), withRelease(before, release));
   });
 
   it('replaces a same version that is the only release', () => {
-    assert.equal(
-      withRelease('## 1.3.0 - 2026-01-01\n\n- Old text.\n', release),
-      `${section}\n`,
-    );
+    assert.equal(withRelease('## 1.3.0 - 2026-01-01\n\n- Old text.\n', release), `${section}\n`);
   });
 });

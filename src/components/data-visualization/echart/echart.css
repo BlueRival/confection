@@ -34,9 +34,15 @@
     border-radius: var(--cf-radius-container);
   }
 
-  .cf-echart__chart--sm { block-size: calc(var(--cf-space-1000) * 2.5); }
-  .cf-echart__chart--md { block-size: calc(var(--cf-space-1000) * 4); }
-  .cf-echart__chart--lg { block-size: calc(var(--cf-space-1000) * 6); }
+  .cf-echart__chart--sm {
+    block-size: calc(var(--cf-space-1000) * 2.5);
+  }
+  .cf-echart__chart--md {
+    block-size: calc(var(--cf-space-1000) * 4);
+  }
+  .cf-echart__chart--lg {
+    block-size: calc(var(--cf-space-1000) * 6);
+  }
 
   .cf-echart__table {
     min-inline-size: 0;

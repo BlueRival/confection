@@ -47,7 +47,9 @@ export abstract class CfMenuButtonBase {
   private focusOnOpen: 'first' | 'last' | null = null;
   private seen: { loading: boolean; open: boolean; align: string } | null = null;
 
-  private readonly placement = placementWatch(() => { this.place(); });
+  private readonly placement = placementWatch(() => {
+    this.place();
+  });
 
   private readonly outsidePointer = (event: PointerEvent): void => {
     if (this.open && !event.composedPath().includes(this.host)) this.open = false;
@@ -160,16 +162,25 @@ export abstract class CfMenuButtonBase {
   private move(target: 'first' | 'last' | 'next' | 'previous'): void {
     const items = this.menuItems();
     const current = this.activeIndex(items);
-    const next = { first: 0, last: items.length - 1, next: (current + 1) % items.length, previous: (current - 1 + items.length) % items.length }[target];
+    const next = { first: 0, last: items.length - 1, next: (current + 1) % items.length, previous: (current - 1 + items.length) % items.length }[
+      target
+    ];
     items[next]?.focus();
   }
 
   private typeahead(key: string): void {
     clearTimeout(this.typedTimer);
     const items = this.menuItems();
-    const { typed, index } = typeahead({ labels: items.map((item) => item.textContent ?? ''), current: this.activeIndex(items), key, typed: this.typed });
+    const { typed, index } = typeahead({
+      labels: items.map((item) => item.textContent ?? ''),
+      current: this.activeIndex(items),
+      key,
+      typed: this.typed,
+    });
     this.typed = typed;
-    this.typedTimer = window.setTimeout(() => { this.typed = ''; }, TYPEAHEAD_MS);
+    this.typedTimer = window.setTimeout(() => {
+      this.typed = '';
+    }, TYPEAHEAD_MS);
     items[index]?.focus();
   }
 
@@ -213,13 +224,37 @@ export abstract class CfMenuButtonBase {
 
   private renderItem(item: MenuItem) {
     const classes = { 'cf-split-button__item': true, 'cf-split-button__item--warning': Boolean(item.warning) };
-    const content = <Fragment>{item.icon ? <Icon name={item.icon} class="cf-split-button__icon" /> : null}<span>{item.label}</span></Fragment>;
+    const content = (
+      <Fragment>
+        {item.icon ? <Icon name={item.icon} class="cf-split-button__icon" /> : null}
+        <span>{item.label}</span>
+      </Fragment>
+    );
     const divider = item.divider ? <div part="divider" class="cf-split-button__divider" role="separator"></div> : null;
-    const entry = item.href && !item.disabled
-      ? <a part="item" role="menuitem" class={classes} href={item.href} tabindex="-1" onClick={(e: MouseEvent) => this.choose(e, item)}>{content}</a>
-      : <button part="item" role="menuitem" type="button" class={classes} tabindex="-1" aria-disabled={item.disabled ? 'true' : undefined}
-        onClick={(e: MouseEvent) => this.choose(e, item)}>{content}</button>;
-    return <Fragment>{divider}{entry}</Fragment>;
+    const entry =
+      item.href && !item.disabled ? (
+        <a part="item" role="menuitem" class={classes} href={item.href} tabindex="-1" onClick={(e: MouseEvent) => this.choose(e, item)}>
+          {content}
+        </a>
+      ) : (
+        <button
+          part="item"
+          role="menuitem"
+          type="button"
+          class={classes}
+          tabindex="-1"
+          aria-disabled={item.disabled ? 'true' : undefined}
+          onClick={(e: MouseEvent) => this.choose(e, item)}
+        >
+          {content}
+        </button>
+      );
+    return (
+      <Fragment>
+        {divider}
+        {entry}
+      </Fragment>
+    );
   }
 
   protected renderMenu() {

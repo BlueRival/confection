@@ -28,7 +28,11 @@ describe('how a fieldset acts on its fields', () => {
   it('names the group by its legend, and describes it with the hint and the error', async () => {
     const host = await mountElement('cf-fieldset', { legend: 'Contact', hint: 'Pick one', error: 'Choose how' });
     const group = inside(host, '[part="base"]');
-    expect([group.getAttribute('role'), group.getAttribute('aria-describedby'), textsOf(host, '[part="error"]')]).toEqual(['group', 'hint error', ['Error: Choose how']]);
+    expect([group.getAttribute('role'), group.getAttribute('aria-describedby'), textsOf(host, '[part="error"]')]).toEqual([
+      'group',
+      'hint error',
+      ['Error: Choose how'],
+    ]);
     Reflect.set(host, 'error', '');
     await rendered();
     expect([group.getAttribute('aria-describedby'), host.shadowRoot?.querySelector('[part="error"]')]).toEqual(['hint', null]);

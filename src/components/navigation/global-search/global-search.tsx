@@ -32,7 +32,13 @@ let nextId = 0;
  */
 @Component({
   tag: 'cf-global-search',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'global-search.css', 'global-search.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    'global-search.css',
+    'global-search.host.css',
+  ],
   shadow: true,
 })
 export class CfGlobalSearch {
@@ -41,7 +47,11 @@ export class CfGlobalSearch {
   /** The query changed. `detail.query` is the text. */
   @Event({ eventName: 'cf-search-input', bubbles: true, composed: true, cancelable: false }) cfSearchInput!: EventEmitter<{ query: string }>;
   /** The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`. */
-  @Event({ eventName: 'cf-search-select', bubbles: true, composed: true, cancelable: true }) cfSearchSelect!: EventEmitter<{ label: string; type: string; href: string }>;
+  @Event({ eventName: 'cf-search-select', bubbles: true, composed: true, cancelable: true }) cfSearchSelect!: EventEmitter<{
+    label: string;
+    type: string;
+    href: string;
+  }>;
   /** The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query. */
   @Event({ eventName: 'cf-search', bubbles: true, composed: true, cancelable: true }) cfSearch!: EventEmitter<{ query: string }>;
 
@@ -204,15 +214,30 @@ export class CfGlobalSearch {
     const selected = index === this._active ? 'true' : 'false';
     if (option.all) {
       return (
-        <div part="option" id={id} role="option" aria-selected={selected} class="cf-global-search__option cf-global-search__all"
-          onPointerDown={this.keepFocus} onClick={() => this.send()}>
-          <Icon name="search" class="cf-global-search__all-icon" /><span>{option.label}</span>
+        <div
+          part="option"
+          id={id}
+          role="option"
+          aria-selected={selected}
+          class="cf-global-search__option cf-global-search__all"
+          onPointerDown={this.keepFocus}
+          onClick={() => this.send()}
+        >
+          <Icon name="search" class="cf-global-search__all-icon" />
+          <span>{option.label}</span>
         </div>
       );
     }
     return (
-      <div part="option" id={id} role="option" aria-selected={selected} class="cf-global-search__option"
-        onPointerDown={this.keepFocus} onClick={() => this.choose(option)}>
+      <div
+        part="option"
+        id={id}
+        role="option"
+        aria-selected={selected}
+        class="cf-global-search__option"
+        onPointerDown={this.keepFocus}
+        onClick={() => this.choose(option)}
+      >
         <span class="cf-global-search__option-title">{option.label}</span>
         {option.description ? <span class="cf-global-search__option-detail">{option.description}</span> : null}
       </div>
@@ -225,7 +250,11 @@ export class CfGlobalSearch {
     let index = -1;
     return types.map((type, g) => (
       <div part="group" class="cf-global-search__group" role="group" aria-labelledby={type ? `${this.uid}-group-${g}` : undefined}>
-        {type ? <div id={`${this.uid}-group-${g}`} class="cf-global-search__group-label" role="presentation">{type}</div> : null}
+        {type ? (
+          <div id={`${this.uid}-group-${g}`} class="cf-global-search__group-label" role="presentation">
+            {type}
+          </div>
+        ) : null}
         {shown.filter((s) => (s.type ?? '') === type).map((s) => this.renderOption(s, ++index))}
       </div>
     ));
@@ -236,24 +265,54 @@ export class CfGlobalSearch {
     const all = this.options[shown.length];
     const activeId = this.open && this._active >= 0 ? `${this.uid}-option-${this._active}` : undefined;
     return (
-      <form part="form" role="search" class={{ 'cf-global-search': true, 'cf-global-search--open': this.open }}
-        onSubmit={this.handleSubmit} onFocusin={this.handleFocusin} onFocusout={this.handleFocusout}>
-        <label part="label" htmlFor="input" class={this.showLabel ? 'cf-global-search__label' : 'cf-visually-hidden-text'}>{this.label ?? textOf(this.host, 'searchService', { name: spaced(values.brand.name, values.brand.serviceName) }).trim()}</label>
+      <form
+        part="form"
+        role="search"
+        class={{ 'cf-global-search': true, 'cf-global-search--open': this.open }}
+        onSubmit={this.handleSubmit}
+        onFocusin={this.handleFocusin}
+        onFocusout={this.handleFocusout}
+      >
+        <label part="label" htmlFor="input" class={this.showLabel ? 'cf-global-search__label' : 'cf-visually-hidden-text'}>
+          {this.label ?? textOf(this.host, 'searchService', { name: spaced(values.brand.name, values.brand.serviceName) }).trim()}
+        </label>
         <div part="field" class="cf-global-search__field">
           <Icon name="search" class="cf-global-search__icon" />
-          <input part="input" id="input" class="cf-global-search__input" type="text" name={this.name} value={this.value}
-            placeholder={this.placeholder ?? textOf(this.host, 'searchPlaceholder')} autocomplete="off" disabled={this.disabled}
-            role="combobox" aria-expanded={this.open ? 'true' : 'false'} aria-controls={`${this.uid}-popup`}
-            aria-autocomplete="list" aria-activedescendant={activeId}
-            onInput={this.handleInput} onKeyDown={this.handleKeydown} />
-          <button part="submit" type="submit" class="cf-button cf-button--primary cf-button--icon-only cf-global-search__submit"
-            aria-label={textOf(this.host, 'search')} disabled={this.disabled}><Icon name="search" class="cf-button__icon" /></button>
+          <input
+            part="input"
+            id="input"
+            class="cf-global-search__input"
+            type="text"
+            name={this.name}
+            value={this.value}
+            placeholder={this.placeholder ?? textOf(this.host, 'searchPlaceholder')}
+            autocomplete="off"
+            disabled={this.disabled}
+            role="combobox"
+            aria-expanded={this.open ? 'true' : 'false'}
+            aria-controls={`${this.uid}-popup`}
+            aria-autocomplete="list"
+            aria-activedescendant={activeId}
+            onInput={this.handleInput}
+            onKeyDown={this.handleKeydown}
+          />
+          <button
+            part="submit"
+            type="submit"
+            class="cf-button cf-button--primary cf-button--icon-only cf-global-search__submit"
+            aria-label={textOf(this.host, 'search')}
+            disabled={this.disabled}
+          >
+            <Icon name="search" class="cf-button__icon" />
+          </button>
         </div>
         <div part="popup" id={`${this.uid}-popup`} class="cf-global-search__popup" role="listbox" aria-label={textOf(this.host, 'suggestions')}>
           {this.renderGroups(shown)}
           {all ? this.renderOption(all, shown.length) : null}
         </div>
-        <div class="cf-visually-hidden-text" role="status" aria-live="polite">{this.status(shown.length)}</div>
+        <div class="cf-visually-hidden-text" role="status" aria-live="polite">
+          {this.status(shown.length)}
+        </div>
       </form>
     );
   }

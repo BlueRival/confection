@@ -12,7 +12,11 @@ const registry = registryOf(STOCK_FOLDER);
 const BASE = parseConfig({
   color: {
     brand: [{ name: 'blue', hex: '#2557d6' }],
-    families: [{ name: 'blue' }, ...['red', 'purple', 'green', 'yellow', 'pink', 'cyan'].map((name) => ({ name, anchor: '#984FA6' })), { name: 'slate' }],
+    families: [
+      { name: 'blue' },
+      ...['red', 'purple', 'green', 'yellow', 'pink', 'cyan'].map((name) => ({ name, anchor: '#984FA6' })),
+      { name: 'slate' },
+    ],
     neutral: { name: 'slate', hueFrom: 'blue', tint: 'low' },
   },
   signature: { band: { style: 'gradient', stops: ['#112233', 'brand:blue'] } },

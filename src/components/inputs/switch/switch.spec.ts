@@ -14,7 +14,8 @@ describe('switch', () => {
   });
 });
 
-const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown => Reflect.apply(Reflect.get(host, name) as (...all: unknown[]) => unknown, host, values);
+const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown =>
+  Reflect.apply(Reflect.get(host, name) as (...all: unknown[]) => unknown, host, values);
 
 describe('how a switch works in a form', () => {
   it('checked by a person, fires input and change once, clears the mixed state, and sends its value only while checked', async () => {

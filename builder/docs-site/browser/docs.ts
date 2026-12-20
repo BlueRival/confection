@@ -26,8 +26,16 @@ function store(value: string): void {
 }
 
 async function register(): Promise<readonly string[]> {
-  const tags = [...new Set(all('body *').map((one) => one.localName).filter((name) => name.startsWith('cf-')))];
-  const modules: readonly { defineCustomElement: () => void }[] = await Promise.all(tags.map((tag) => import(new URL(`library/components/${tag}.js`, document.baseURI).href)));
+  const tags = [
+    ...new Set(
+      all('body *')
+        .map((one) => one.localName)
+        .filter((name) => name.startsWith('cf-')),
+    ),
+  ];
+  const modules: readonly { defineCustomElement: () => void }[] = await Promise.all(
+    tags.map((tag) => import(new URL(`library/components/${tag}.js`, document.baseURI).href)),
+  );
   for (const one of modules) one.defineCustomElement();
   return tags;
 }
@@ -45,13 +53,18 @@ function setSamples(): void {
 async function fillMenu(): Promise<void> {
   const entries: readonly MenuEntry[] = await (await fetch('menu.json')).json();
   const here = document.body.dataset['page'];
-  const groups = [...new Set(entries.map((entry) => entry.category))].map((category) => ({ category, members: entries.filter((entry) => entry.category === category) }));
+  const groups = [...new Set(entries.map((entry) => entry.category))].map((category) => ({
+    category,
+    members: entries.filter((entry) => entry.category === category),
+  }));
   const items = groups.flatMap(({ category, members }, index): object[] => {
     const links = members.map(({ title, file }) => ({ label: title, href: file, current: file === here }));
     return index === 0 ? links : [{ label: category, href: `components.html#${members[0]?.anchor ?? ''}`, children: links }];
   });
   Object.assign(document.getElementById('menu') ?? {}, { items });
-  Object.assign(document.getElementById('search') ?? {}, { suggestions: entries.map(({ title, file, category }) => ({ label: title, type: category, href: file })) });
+  Object.assign(document.getElementById('search') ?? {}, {
+    suggestions: entries.map(({ title, file, category }) => ({ label: title, type: category, href: file })),
+  });
 }
 
 // One choice of framework holds for every sample, on this page and on the next.

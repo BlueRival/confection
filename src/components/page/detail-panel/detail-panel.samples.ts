@@ -13,7 +13,9 @@ export const samples: readonly Sample[] = [
     name: 'Budget with a link and progress',
     tag: 'cf-detail-panel',
     settings: { heading: 'Budget for October 2026' },
-    html: '<cf-link slot="link" href="#budget">View budget details</cf-link><cf-progress-bar label="Spend this month" value="48200" max="60000" value-text="$48,200 of $60,000"></cf-progress-bar>' + `<cf-key-value-list variant="bordered">${row('Forecast for the month', '$57,900')}${row('Alert threshold', '90 percent, $54,000')}</cf-key-value-list>`,
+    html:
+      '<cf-link slot="link" href="#budget">View budget details</cf-link><cf-progress-bar label="Spend this month" value="48200" max="60000" value-text="$48,200 of $60,000"></cf-progress-bar>' +
+      `<cf-key-value-list variant="bordered">${row('Forecast for the month', '$57,900')}${row('Alert threshold', '90 percent, $54,000')}</cf-key-value-list>`,
   },
   {
     name: 'Recent activity',

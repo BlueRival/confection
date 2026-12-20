@@ -23,9 +23,13 @@ import { languageOf, textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-time-range-picker',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../../../shared/field-pair.css',
-    'time-range-picker.css', 'time-range-picker.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../../shared/field-pair.css',
+    'time-range-picker.css',
+    'time-range-picker.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -76,7 +80,8 @@ export class CfTimeRangePicker extends CfFieldPair {
 
   // Times as hh:mm in 24 hours sort as text. A picker with text it cannot read says so itself, so it does not count as empty here.
   protected override get pairProblem(): PairProblem | null {
-    if (this.start && this.end && this.end < this.start) return { text: textOf(this.host, 'endTimeFrom', { time: formatTime(this.start, languageOf(this.host)) }), at: 1, missing: false };
+    if (this.start && this.end && this.end < this.start)
+      return { text: textOf(this.host, 'endTimeFrom', { time: formatTime(this.start, languageOf(this.host)) }), at: 1, missing: false };
     const [noStart, noEnd] = [!this.start && !this._own[0], !this.end && !this._own[1]];
     if (noStart && noEnd) return this.required ? { text: textOf(this.host, 'enterStartAndEndTime'), at: 0, missing: true } : null;
     if (noStart) return { text: textOf(this.host, 'enterStartTime'), at: 0, missing: true };
@@ -106,9 +111,22 @@ export class CfTimeRangePicker extends CfFieldPair {
 
   private renderPicker(which: 'start' | 'end', min: string): VNode {
     return (
-      <cf-time-picker key={`${which}-${this._resets}`} part={which} class="cf-field-pair__field" label={which === 'start' ? this.startLabel ?? textOf(this.host, 'start') : this.endLabel ?? textOf(this.host, 'end')}
-        value={this[which]} min={min} max={this.max} step={this.step} zone={this.zone} zoneName={this.zoneName}
-        required={this.required} disabled={this.disabled} onInput={this.handlePickerInput} onChange={this.handlePickerChange}></cf-time-picker>
+      <cf-time-picker
+        key={`${which}-${this._resets}`}
+        part={which}
+        class="cf-field-pair__field"
+        label={which === 'start' ? (this.startLabel ?? textOf(this.host, 'start')) : (this.endLabel ?? textOf(this.host, 'end'))}
+        value={this[which]}
+        min={min}
+        max={this.max}
+        step={this.step}
+        zone={this.zone}
+        zoneName={this.zoneName}
+        required={this.required}
+        disabled={this.disabled}
+        onInput={this.handlePickerInput}
+        onChange={this.handlePickerChange}
+      ></cf-time-picker>
     );
   }
 

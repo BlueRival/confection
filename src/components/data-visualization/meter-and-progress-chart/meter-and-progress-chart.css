@@ -5,26 +5,54 @@
     fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-1) 18%, transparent);
   }
 
-  .cf-meter-and-progress-chart__track--s2 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-2) 18%, transparent); }
-  .cf-meter-and-progress-chart__track--s3 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-3) 18%, transparent); }
-  .cf-meter-and-progress-chart__track--s4 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-4) 18%, transparent); }
-  .cf-meter-and-progress-chart__track--s5 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-5) 18%, transparent); }
-  .cf-meter-and-progress-chart__track--s6 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-6) 18%, transparent); }
-  .cf-meter-and-progress-chart__track--s7 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-7) 18%, transparent); }
-  .cf-meter-and-progress-chart__track--s8 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-8) 18%, transparent); }
+  .cf-meter-and-progress-chart__track--s2 {
+    fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-2) 18%, transparent);
+  }
+  .cf-meter-and-progress-chart__track--s3 {
+    fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-3) 18%, transparent);
+  }
+  .cf-meter-and-progress-chart__track--s4 {
+    fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-4) 18%, transparent);
+  }
+  .cf-meter-and-progress-chart__track--s5 {
+    fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-5) 18%, transparent);
+  }
+  .cf-meter-and-progress-chart__track--s6 {
+    fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-6) 18%, transparent);
+  }
+  .cf-meter-and-progress-chart__track--s7 {
+    fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-7) 18%, transparent);
+  }
+  .cf-meter-and-progress-chart__track--s8 {
+    fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-8) 18%, transparent);
+  }
 
   .cf-meter-and-progress-chart__fill {
     fill: var(--cf-color-dataviz-categorical-1);
     transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .cf-meter-and-progress-chart__fill--s2 { fill: var(--cf-color-dataviz-categorical-2); }
-  .cf-meter-and-progress-chart__fill--s3 { fill: var(--cf-color-dataviz-categorical-3); }
-  .cf-meter-and-progress-chart__fill--s4 { fill: var(--cf-color-dataviz-categorical-4); }
-  .cf-meter-and-progress-chart__fill--s5 { fill: var(--cf-color-dataviz-categorical-5); }
-  .cf-meter-and-progress-chart__fill--s6 { fill: var(--cf-color-dataviz-categorical-6); }
-  .cf-meter-and-progress-chart__fill--s7 { fill: var(--cf-color-dataviz-categorical-7); }
-  .cf-meter-and-progress-chart__fill--s8 { fill: var(--cf-color-dataviz-categorical-8); }
+  .cf-meter-and-progress-chart__fill--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-meter-and-progress-chart__fill--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-meter-and-progress-chart__fill--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-meter-and-progress-chart__fill--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-meter-and-progress-chart__fill--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-meter-and-progress-chart__fill--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-meter-and-progress-chart__fill--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
 
   .cf-meter-and-progress-chart__fill--active {
     opacity: 0.8;

@@ -14,11 +14,27 @@ describe('heatmap', () => {
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
-  const AXES = { rows: [{ key: 'r1', label: 'Records' }, { key: 'r2', label: 'Orders' }], columns: [{ key: 'jan', label: 'Jan' }, { key: 'feb', label: 'Feb' }] };
+  const AXES = {
+    rows: [
+      { key: 'r1', label: 'Records' },
+      { key: 'r2', label: 'Orders' },
+    ],
+    columns: [
+      { key: 'jan', label: 'Jan' },
+      { key: 'feb', label: 'Feb' },
+    ],
+  };
   const live = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
 
   it('reads each cell with its row, column and value, "No data" for a missing cell, and tells the page the cell once', async () => {
-    const host = await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r1', column: 'jan', value: 5 }, { row: 'r1', column: 'feb', value: 0 }, { row: 'r2', column: 'feb', value: -3 }] });
+    const host = await mountElement('cf-heatmap', {
+      ...AXES,
+      data: [
+        { row: 'r1', column: 'jan', value: 5 },
+        { row: 'r1', column: 'feb', value: 0 },
+        { row: 'r2', column: 'feb', value: -3 },
+      ],
+    });
     const plot = inside(host, '[part="plot"]');
     const told = heard(host, 'cf-point-focus');
     const steps: string[] = [];
@@ -28,8 +44,10 @@ describe('heatmap', () => {
     }
     expect(steps).toEqual(['Records, Jan: 5', 'Records, Feb: 0', 'Orders, Feb: -3', 'Orders, Jan: No data']);
     expect(told).toEqual([
-      { index: 0, row: 'r1', column: 'jan', value: 5 }, { index: 1, row: 'r1', column: 'feb', value: 0 },
-      { index: 3, row: 'r2', column: 'feb', value: -3 }, { index: 2, row: 'r2', column: 'jan', value: null },
+      { index: 0, row: 'r1', column: 'jan', value: 5 },
+      { index: 1, row: 'r1', column: 'feb', value: 0 },
+      { index: 3, row: 'r2', column: 'feb', value: -3 },
+      { index: 2, row: 'r2', column: 'jan', value: null },
     ]);
     await press(plot, 'ArrowLeft');
     expect(told).toHaveLength(4);
@@ -42,16 +60,27 @@ describe('heatmap', () => {
   });
 
   it('names the lowest and highest value on the scale, from the data or from min and max when they are set', async () => {
-    const data = [{ row: 'r1', column: 'jan', value: -4 }, { row: 'r2', column: 'feb', value: 9 }];
+    const data = [
+      { row: 'r1', column: 'jan', value: -4 },
+      { row: 'r2', column: 'feb', value: 9 },
+    ];
     const scale = (host: HTMLElement): string | null => inside(host, '[part="legend"]').getAttribute('aria-label');
     expect(scale(await mountElement('cf-heatmap', { ...AXES, data }))).toBe('Color scale from the lowest value, -4, to the highest value, 9.');
-    expect(scale(await mountElement('cf-heatmap', { ...AXES, data, min: 0, max: 100 }))).toBe('Color scale from the lowest value, 0, to the highest value, 100.');
-    expect(scale(await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r1', column: 'jan', value: 7 }] }))).toBe('Color scale from the lowest value, 7, to the highest value, 7.');
+    expect(scale(await mountElement('cf-heatmap', { ...AXES, data, min: 0, max: 100 }))).toBe(
+      'Color scale from the lowest value, 0, to the highest value, 100.',
+    );
+    expect(scale(await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r1', column: 'jan', value: 7 }] }))).toBe(
+      'Color scale from the lowest value, 7, to the highest value, 7.',
+    );
   });
 
   it('shows the empty state with its own heading and text when there is no data, no rows, or no columns', async () => {
     const data = [{ row: 'r1', column: 'jan', value: 1 }];
-    const states = [{ ...AXES, data: [] }, { ...AXES, rows: [], data }, { ...AXES, columns: [], data }];
+    const states = [
+      { ...AXES, data: [] },
+      { ...AXES, rows: [], data },
+      { ...AXES, columns: [], data },
+    ];
     for (const state of states) {
       const host = await mountElement('cf-heatmap', { ...state, emptyHeading: 'Nothing yet', emptyText: 'Try later.' });
       expect(Reflect.get(inside(host, 'cf-chart-empty-state'), 'heading')).toBe('Nothing yet');
@@ -60,7 +89,13 @@ describe('heatmap', () => {
   });
 
   it('goes to the end or start of the row with End and Home, to the last or first cell with Control, and Escape clears the reading', async () => {
-    const host = await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r1', column: 'jan', value: 1 }, { row: 'r2', column: 'feb', value: 2 }] });
+    const host = await mountElement('cf-heatmap', {
+      ...AXES,
+      data: [
+        { row: 'r1', column: 'jan', value: 1 },
+        { row: 'r2', column: 'feb', value: 2 },
+      ],
+    });
     const plot = inside(host, '[part="plot"]');
     await press(plot, 'End', { ctrlKey: true });
     expect(live(host)).toBe('Orders, Feb: 2');
@@ -88,9 +123,21 @@ describe('heatmap', () => {
   });
 
   it('shortens a column name that has no room to its short name, or to its first letters, and breaks a long row name into two lines', async () => {
-    const columns = [{ key: 'a', label: 'Alexandria harbor north', short: 'AHN' }, { key: 'b', label: 'Barcelona harbor south' }, { key: 'c', label: 'Cork' }];
-    const root = await drawChart('cf-heatmap', { rows: [{ key: 'r', label: 'Containers received on weekdays' }], columns, data: [{ row: 'r', column: 'a', value: 1 }] }, 360);
-    expect([...root.querySelectorAll('svg text[text-anchor="middle"].cf-chart-axis__category')].map((text) => text.textContent)).toEqual(['AHN', 'Bar', 'Cork']);
+    const columns = [
+      { key: 'a', label: 'Alexandria harbor north', short: 'AHN' },
+      { key: 'b', label: 'Barcelona harbor south' },
+      { key: 'c', label: 'Cork' },
+    ];
+    const root = await drawChart(
+      'cf-heatmap',
+      { rows: [{ key: 'r', label: 'Containers received on weekdays' }], columns, data: [{ row: 'r', column: 'a', value: 1 }] },
+      360,
+    );
+    expect([...root.querySelectorAll('svg text[text-anchor="middle"].cf-chart-axis__category')].map((text) => text.textContent)).toEqual([
+      'AHN',
+      'Bar',
+      'Cork',
+    ]);
     expect([...root.querySelectorAll('tspan')].map((line) => line.getAttribute('dy'))).toEqual(['-0.2em', '1.2em']);
   });
 
@@ -100,7 +147,5 @@ describe('heatmap', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['emptyHeading', 'emptyText'],
-  classes: [
-    'cf-heatmap', 'cf-heatmap__cell--active',
-  ],
+  classes: ['cf-heatmap', 'cf-heatmap__cell--active'],
 });

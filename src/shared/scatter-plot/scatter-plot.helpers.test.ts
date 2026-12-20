@@ -13,12 +13,22 @@ describe('the groups of a scatter plot', () => {
   it('draw 3 groups with their own shapes, and fold the rest into Other', () => {
     const groups = ['a', 'b', 'c', 'd', 'e'].map((key) => ({ key, label: key.toUpperCase() }));
     const list = groupListOf(groups, NAMES);
-    expect(list.map((g) => [g.key, g.shape])).toEqual([['a', 'circle'], ['b', 'square'], ['c', 'triangle'], ['_other', 'diamond']]);
+    expect(list.map((g) => [g.key, g.shape])).toEqual([
+      ['a', 'circle'],
+      ['b', 'square'],
+      ['c', 'triangle'],
+      ['_other', 'diamond'],
+    ]);
     expect(groupFor(list, 'e').key).toBe('_other');
     expect(groupFor(list, 'b').key).toBe('b');
     expect(groupFor(list, 'unknown').key).toBe('_other');
     expect(groupFor(list.slice(0, 3), 'unknown').key).toBe('a');
-    expect(legendItemsOf(list).map((l) => [l.shape, l.tone])).toEqual([['dot', undefined], ['square', undefined], ['triangle', undefined], ['diamond', 'neutral']]);
+    expect(legendItemsOf(list).map((l) => [l.shape, l.tone])).toEqual([
+      ['dot', undefined],
+      ['square', undefined],
+      ['triangle', undefined],
+      ['diamond', 'neutral'],
+    ]);
   });
 });
 
@@ -29,12 +39,24 @@ describe('the marks of a scatter plot', () => {
   });
 
   it('find the nearest mark within reach, none beyond it, and none when there are no marks', () => {
-    const marks: [number, number, number][] = [[0, 0, 4], [100, 0, 4]];
+    const marks: [number, number, number][] = [
+      [0, 0, 4],
+      [100, 0, 4],
+    ];
     expect(nearestMark(marks, 90, 5)).toBe(1);
     expect(nearestMark(marks, 30, 0)).toBe(0);
     expect(nearestMark(marks, 50, 100)).toBe(-1);
     expect(nearestMark([], 0, 0)).toBe(-1);
     expect(nearestMark([[0, 0, 40]], 60, 0)).toBe(0);
-    expect(nearestMark([[0, 0, 40], [50, 0, 4]], 40, 0)).toBe(1);
+    expect(
+      nearestMark(
+        [
+          [0, 0, 40],
+          [50, 0, 4],
+        ],
+        40,
+        0,
+      ),
+    ).toBe(1);
   });
 });

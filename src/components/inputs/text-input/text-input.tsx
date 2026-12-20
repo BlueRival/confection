@@ -17,10 +17,14 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-text-input',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
     '../../actions/button/button.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'text-input.css',
-    '../../../shared/floating-label.css', 'text-input.host.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    'text-input.css',
+    '../../../shared/floating-label.css',
+    'text-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -61,7 +65,9 @@ export class CfTextInput extends CfTextControl {
   @Prop() spellcheck?: string;
 
   // A box of a fixed width is sized for its answer, which is shorter than most labels.
-  protected override get hasRoomForLabel(): boolean { return !this.width; }
+  protected override get hasRoomForLabel(): boolean {
+    return !this.width;
+  }
 
   private classes(): Record<string, boolean> {
     return {
@@ -77,13 +83,30 @@ export class CfTextInput extends CfTextControl {
 
   private input() {
     return (
-      <input part="input" id="control" class={this.classes()} type={this.type} name={this.name || undefined}
-        value={this.value ?? ''} ref={liveValue(this.value ?? '')} placeholder={this.placeholder || undefined} autocomplete={this.autocomplete || undefined}
-        inputMode={this.inputmode || undefined} maxLength={this.maxlength} minLength={this.minlength}
-        pattern={this.pattern || undefined} spellcheck={this.spellcheck || undefined}
-        required={this.required} disabled={this.disabled} readOnly={this.readonly}
-        aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
-        onInput={this.handleInput} onChange={this.handleChange} onKeyDown={this.submitOnEnter} />
+      <input
+        part="input"
+        id="control"
+        class={this.classes()}
+        type={this.type}
+        name={this.name || undefined}
+        value={this.value ?? ''}
+        ref={liveValue(this.value ?? '')}
+        placeholder={this.placeholder || undefined}
+        autocomplete={this.autocomplete || undefined}
+        inputMode={this.inputmode || undefined}
+        maxLength={this.maxlength}
+        minLength={this.minlength}
+        pattern={this.pattern || undefined}
+        spellcheck={this.spellcheck || undefined}
+        required={this.required}
+        disabled={this.disabled}
+        readOnly={this.readonly}
+        aria-invalid={this.shownError ? 'true' : undefined}
+        aria-describedby={this.describedBy}
+        onInput={this.handleInput}
+        onChange={this.handleChange}
+        onKeyDown={this.submitOnEnter}
+      />
     );
   }
 
@@ -98,8 +121,13 @@ export class CfTextInput extends CfTextControl {
   private clearButton() {
     if (!this.clearable || !this.value || this.disabled || this.readonly) return null;
     return (
-      <button part="clear" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-button--icon-only cf-text-input__clear"
-        aria-label={textOf(this.host, 'clearField', { field: this.label })} onClick={this.clear}>
+      <button
+        part="clear"
+        type="button"
+        class="cf-button cf-button--tertiary cf-button--sm cf-button--icon-only cf-text-input__clear"
+        aria-label={textOf(this.host, 'clearField', { field: this.label })}
+        onClick={this.clear}
+      >
         <Icon name="close" class="cf-button__icon" />
       </button>
     );
@@ -124,11 +152,21 @@ export class CfTextInput extends CfTextControl {
         {this.renderAbove()}
         {wrapped ? (
           <div class="cf-text-input__wrapper">
-            {this.prefixText && <span class="cf-text-input__prefix" aria-hidden="true">{this.prefixText}</span>}
+            {this.prefixText && (
+              <span class="cf-text-input__prefix" aria-hidden="true">
+                {this.prefixText}
+              </span>
+            )}
             {this.renderBox(this.box())}
-            {this.suffixText && <span class="cf-text-input__suffix" aria-hidden="true">{this.suffixText}</span>}
+            {this.suffixText && (
+              <span class="cf-text-input__suffix" aria-hidden="true">
+                {this.suffixText}
+              </span>
+            )}
           </div>
-        ) : this.renderBox(this.box())}
+        ) : (
+          this.renderBox(this.box())
+        )}
       </div>
     );
   }

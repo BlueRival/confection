@@ -28,7 +28,9 @@ describe.each(Object.entries(LANGUAGES))('the texts in %s', (code, texts) => {
       if (own === undefined) return true;
       const names = new Set(formsOf(text).flatMap(namesOf));
       const others = formsOf(own).flatMap(namesOf);
-      return others.some((name) => !names.has(name) && name !== 'count') || kept(namesOf(otherOf(own))).join() !== kept(namesOf(otherOf(text))).join();
+      return (
+        others.some((name) => !names.has(name) && name !== 'count') || kept(namesOf(otherOf(own))).join() !== kept(namesOf(otherOf(text))).join()
+      );
     });
     expect(wrong.map(([key]) => key)).toEqual([]);
   });

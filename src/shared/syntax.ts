@@ -81,12 +81,32 @@ const ANY = sticky('[\\s\\S]');
 
 // A rule is [expression, what to do, zero]. `what` gets (match, frame, stack, position) and answers the kind of the text, or undefined when the rule does not apply here.
 // A rule with `zero` set may match no text (a lookahead that changes the frames); every other rule that matches no text is skipped.
-const kindIs = (kind: Kind | null): Apply => () => kind;
+const kindIs =
+  (kind: Kind | null): Apply =>
+  () =>
+    kind;
 const plain = kindIs(null);
 
 const frame = (mode: FrameMode, view: string, state: Partial<Frame> = {}): Frame => ({
-  mode, view, depth: 0, braced: false, value: false, dot: false, atRule: false, inValue: false, expectProp: false, jsx: false,
-  noInterpolation: false, fragment: 0, closing: false, name: null, prompted: false, command: false, bol: false, continued: false, ...state,
+  mode,
+  view,
+  depth: 0,
+  braced: false,
+  value: false,
+  dot: false,
+  atRule: false,
+  inValue: false,
+  expectProp: false,
+  jsx: false,
+  noInterpolation: false,
+  fragment: 0,
+  closing: false,
+  name: null,
+  prompted: false,
+  command: false,
+  bol: false,
+  continued: false,
+  ...state,
 });
 const scriptFrame = (view: string, braced: boolean): Frame => frame('script', view, { depth: 0, braced, value: true, dot: false });
 const cssFrame = (view: string): Frame => frame('css', view, { atRule: false, inValue: false, expectProp: true });
@@ -246,7 +266,10 @@ const TEXT: Rule[] = [
   ],
   [sticky('\\}\\}'), (m, f) => (f.jsx ? undefined : 'punctuation')],
   // A line of attributes with no tag (a fence of a written page shows one, such as class="cf-icon"): the name, the equal sign, and the value, at the start of a run of text.
-  [sticky('[A-Za-z_:@#*][\\w:.@#*-]*(?==["\'])'), (m, f, stack, at) => (f.jsx || (at > 0 && !/\s/.test(f.view.charAt(at - 1))) ? undefined : ((f.fragment = 1), 'attribute'))],
+  [
+    sticky('[A-Za-z_:@#*][\\w:.@#*-]*(?==["\'])'),
+    (m, f, stack, at) => (f.jsx || (at > 0 && !/\s/.test(f.view.charAt(at - 1))) ? undefined : ((f.fragment = 1), 'attribute')),
+  ],
   [sticky('=(?=["\'])'), (m, f) => (f.fragment === 1 ? ((f.fragment = 2), 'punctuation') : undefined)],
   [sticky('"[^"\\n]*"?|\'[^\'\\n]*\'?'), (m, f) => (f.fragment === 2 ? ((f.fragment = 0), 'string') : undefined)],
   [sticky('[^<{}]+'), plain],
@@ -416,7 +439,16 @@ const YAML: Rule[] = [
   [ANY, plain],
 ];
 
-const RULES: Record<FrameMode, Rule[]> = { script: SCRIPT, template: TEMPLATE, text: TEXT, tag: TAG, json: JSON_RULES, shell: SHELL, yaml: YAML, css: CSS };
+const RULES: Record<FrameMode, Rule[]> = {
+  script: SCRIPT,
+  template: TEMPLATE,
+  text: TEXT,
+  tag: TAG,
+  json: JSON_RULES,
+  shell: SHELL,
+  yaml: YAML,
+  css: CSS,
+};
 const rulesOf = (f: Frame): Rule[] => (f.mode === 'css' && f.expectProp ? CSS_START : RULES[f.mode]);
 
 const START: Record<ScanMode, (view: string) => Frame> = {
@@ -473,7 +505,11 @@ function scan(code: string, mode: ScanMode): Range[] {
 
 export function syntaxPieces(code: string | null | undefined, language: string | null | undefined): SyntaxPiece[] {
   const text = typeof code === 'string' ? code : String(code ?? '');
-  const mode = MODE_OF.get(String(language ?? '').trim().toLowerCase());
+  const mode = MODE_OF.get(
+    String(language ?? '')
+      .trim()
+      .toLowerCase(),
+  );
   if (mode === undefined) return [{ text, kind: null }];
   return scan(text, mode).map(([start, end, kind]) => ({ text: text.slice(start, end), kind }));
 }

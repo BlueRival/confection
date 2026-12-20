@@ -14,7 +14,13 @@ import { textOf } from '../../../shared/language/language';
  */
 @Component({
   tag: 'cf-footnote-item',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../media/icon/icon.css', 'footnote.css', 'footnote-item.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../media/icon/icon.css',
+    'footnote.css',
+    'footnote-item.host.css',
+  ],
   shadow: true,
 })
 export class CfFootnoteItem {
@@ -34,11 +40,15 @@ export class CfFootnoteItem {
   render() {
     return (
       <div part="base" class="cf-footnote__item">
-        <p part="text" class="cf-footnote__text"><slot></slot>{this.reference ? (
-          <a part="backlink" class="cf-footnote__backlink" href={`#${this.reference}`}>
-            <Icon name="arrow-up" class="cf-icon" /><span class="cf-visually-hidden-text">{textOf(this.host, 'backToReference', { n: this.number || '' })}</span>
-          </a>
-        ) : null}</p>
+        <p part="text" class="cf-footnote__text">
+          <slot></slot>
+          {this.reference ? (
+            <a part="backlink" class="cf-footnote__backlink" href={`#${this.reference}`}>
+              <Icon name="arrow-up" class="cf-icon" />
+              <span class="cf-visually-hidden-text">{textOf(this.host, 'backToReference', { n: this.number || '' })}</span>
+            </a>
+          ) : null}
+        </p>
       </div>
     );
   }

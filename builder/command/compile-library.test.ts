@@ -19,7 +19,8 @@ function install(name: string, command: string, script: string): string {
   fs.writeFileSync(path.join(folder, `${command}.cjs`), script);
   return folder;
 }
-const called = (): Record<string, string> => Object.fromEntries(fs.readdirSync(at('work')).map((file) => [file.split('.')[0] ?? '', fs.readFileSync(at('work', file), 'utf8')]));
+const called = (): Record<string, string> =>
+  Object.fromEntries(fs.readdirSync(at('work')).map((file) => [file.split('.')[0] ?? '', fs.readFileSync(at('work', file), 'utf8')]));
 
 beforeEach(() => {
   base = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'compile-library-'));

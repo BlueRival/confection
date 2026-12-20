@@ -41,7 +41,10 @@ export abstract class CfComboboxBase extends CfTextControl {
   @State() _end = false;
   @State() _announce = '';
   /** When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error. */
-  @Event({ eventName: 'cf-filter-error', bubbles: true, composed: true, cancelable: false }) cfFilterError!: EventEmitter<{ text: string; error: unknown }>;
+  @Event({ eventName: 'cf-filter-error', bubbles: true, composed: true, cancelable: false }) cfFilterError!: EventEmitter<{
+    text: string;
+    error: unknown;
+  }>;
 
   protected editing = false;
   protected chosen: ComboOption | null = null;
@@ -69,19 +72,43 @@ export abstract class CfComboboxBase extends CfTextControl {
   }
 
   // Overridden by subclasses that choose many values.
-  protected get multiple(): boolean { return false; }
-  protected get inputClasses(): Record<string, boolean> { return { 'cf-text-input': true, 'cf-combobox__input': true }; }
-  protected get fieldClass(): string { return ''; }
-  protected get wrapperClass(): string { return ''; }
-  protected get hasValue(): boolean { return this.value !== '' && this.value != null; }
-  protected override get isEmpty(): boolean { return !this.hasValue && !this._text; }
-  protected isSelected(option: ComboOption): boolean { return this.hasValue && option.value === this.value; }
+  protected get multiple(): boolean {
+    return false;
+  }
+  protected get inputClasses(): Record<string, boolean> {
+    return { 'cf-text-input': true, 'cf-combobox__input': true };
+  }
+  protected get fieldClass(): string {
+    return '';
+  }
+  protected get wrapperClass(): string {
+    return '';
+  }
+  protected get hasValue(): boolean {
+    return this.value !== '' && this.value != null;
+  }
+  protected override get isEmpty(): boolean {
+    return !this.hasValue && !this._text;
+  }
+  protected isSelected(option: ComboOption): boolean {
+    return this.hasValue && option.value === this.value;
+  }
   // Overridden by the combobox: an option that is the typed text itself and not one of the options.
-  protected isCustom(_option: ComboOption): boolean { return false; }
-  protected renderTags(): VNode | null { return null; }
-  protected renderSuffix(): VNode | null { return null; }
-  protected renderCount(): VNode | null { return null; }
-  protected renderToggleIcon(): VNode { return <Icon name="chevron-down" class="cf-combobox__toggle-icon" />; }
+  protected isCustom(_option: ComboOption): boolean {
+    return false;
+  }
+  protected renderTags(): VNode | null {
+    return null;
+  }
+  protected renderSuffix(): VNode | null {
+    return null;
+  }
+  protected renderCount(): VNode | null {
+    return null;
+  }
+  protected renderToggleIcon(): VNode {
+    return <Icon name="chevron-down" class="cf-combobox__toggle-icon" />;
+  }
 
   protected get popup(): HTMLElement | null {
     return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-combobox__popup') ?? null;
@@ -191,7 +218,9 @@ export abstract class CfComboboxBase extends CfTextControl {
     if (this.editing) this._active = this.firstEnabled();
     if (this.open && this.editing) {
       const count = this.listed.length;
-      this._announce = count ? textOf(getElement(this), 'resultsAvailable', { count }) : this.noResultsText ?? textOf(getElement(this), 'noResults');
+      this._announce = count
+        ? textOf(getElement(this), 'resultsAvailable', { count })
+        : (this.noResultsText ?? textOf(getElement(this), 'noResults'));
     }
   }
 
@@ -266,8 +295,10 @@ export abstract class CfComboboxBase extends CfTextControl {
     const text = this._text.trim();
     const exact = text ? this.optionFor(text) : undefined;
     if (exact) this.pick(exact);
-    else if (!text) { this.setValue(''); this._text = ''; }
-    else this._text = this.textFor(this.value);
+    else if (!text) {
+      this.setValue('');
+      this._text = '';
+    } else this._text = this.textFor(this.value);
     this._query = '';
   }
 
@@ -280,7 +311,9 @@ export abstract class CfComboboxBase extends CfTextControl {
     if (this.filter) {
       this._loading = true;
       clearTimeout(this.timer);
-      this.timer = window.setTimeout(() => { void this.load(this._query); }, this.debounce);
+      this.timer = window.setTimeout(() => {
+        void this.load(this._query);
+      }, this.debounce);
     } else {
       this.listUpdated();
     }
@@ -359,7 +392,11 @@ export abstract class CfComboboxBase extends CfTextControl {
     const selected = this.isSelected(option);
     const mark = selected ? <Icon name="check" class="cf-combobox__mark-icon" /> : null;
     return (
-      <div part="option" role="option" id={`option-${index}`} aria-selected={selected ? 'true' : 'false'}
+      <div
+        part="option"
+        role="option"
+        id={`option-${index}`}
+        aria-selected={selected ? 'true' : 'false'}
         aria-disabled={option.disabled ? 'true' : undefined}
         class={{
           'cf-combobox__option': true,
@@ -368,14 +405,26 @@ export abstract class CfComboboxBase extends CfTextControl {
           'cf-combobox__option--multiple': this.multiple,
           'cf-combobox__option--custom': this.isCustom(option),
         }}
-        onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => this.choose(option)}
-        onMouseMove={() => { if (this._active !== index) this._active = index; }}>
-        {this.multiple ? <span class="cf-combobox__checkbox" aria-hidden="true">{mark}</span> : null}
+        onMouseDown={(e: MouseEvent) => e.preventDefault()}
+        onClick={() => this.choose(option)}
+        onMouseMove={() => {
+          if (this._active !== index) this._active = index;
+        }}
+      >
+        {this.multiple ? (
+          <span class="cf-combobox__checkbox" aria-hidden="true">
+            {mark}
+          </span>
+        ) : null}
         <span class="cf-combobox__option-text">
           <span class="cf-combobox__option-label">{option.label}</span>
           {option.hint ? <span class="cf-combobox__option-hint">{option.hint}</span> : null}
         </span>
-        {this.multiple ? null : <span class="cf-combobox__check" aria-hidden="true">{mark}</span>}
+        {this.multiple ? null : (
+          <span class="cf-combobox__check" aria-hidden="true">
+            {mark}
+          </span>
+        )}
       </div>
     );
   }
@@ -385,7 +434,11 @@ export abstract class CfComboboxBase extends CfTextControl {
     let group: string | undefined;
     this.listed.forEach((option, index) => {
       if (option.group && option.group !== group) {
-        nodes.push(<div part="group" class="cf-combobox__group" role="presentation">{option.group}</div>);
+        nodes.push(
+          <div part="group" class="cf-combobox__group" role="presentation">
+            {option.group}
+          </div>,
+        );
       }
       group = option.group;
       nodes.push(this.renderOption(option, index));
@@ -397,18 +450,32 @@ export abstract class CfComboboxBase extends CfTextControl {
   private messageText(list: readonly ComboOption[]): string {
     if (this._loading) return this.loadingText ?? textOf(getElement(this), 'loadingResults');
     if (this._failed) return this.filterErrorText ?? textOf(getElement(this), 'resultsFailed');
-    return list.length === 0 ? this.noResultsText ?? textOf(getElement(this), 'noResults') : '';
+    return list.length === 0 ? (this.noResultsText ?? textOf(getElement(this), 'noResults')) : '';
   }
 
   private renderInput(): VNode {
     return (
-      <input part="input" id="control" class={this.inputClasses} type="text" role="combobox" autocomplete="off"
-        aria-autocomplete="list" aria-expanded={this.open ? 'true' : 'false'} aria-controls="listbox"
+      <input
+        part="input"
+        id="control"
+        class={this.inputClasses}
+        type="text"
+        role="combobox"
+        autocomplete="off"
+        aria-autocomplete="list"
+        aria-expanded={this.open ? 'true' : 'false'}
+        aria-controls="listbox"
         aria-activedescendant={this.open && this._active >= 0 ? `option-${this._active}` : undefined}
-        value={this._text} ref={liveValue(this._text)} placeholder={this.placeholder || undefined}
-        aria-required={this.required ? 'true' : undefined} disabled={this.disabled}
-        aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
-        onInput={(e: Event) => this.handleTextInput(e)} onKeyDown={(e: KeyboardEvent) => this.handleKeydown(e)} />
+        value={this._text}
+        ref={liveValue(this._text)}
+        placeholder={this.placeholder || undefined}
+        aria-required={this.required ? 'true' : undefined}
+        disabled={this.disabled}
+        aria-invalid={this.shownError ? 'true' : undefined}
+        aria-describedby={this.describedBy}
+        onInput={(e: Event) => this.handleTextInput(e)}
+        onKeyDown={(e: KeyboardEvent) => this.handleKeydown(e)}
+      />
     );
   }
 
@@ -417,11 +484,22 @@ export abstract class CfComboboxBase extends CfTextControl {
     const message = this.messageText(list);
     return (
       <div part="popup" class="cf-combobox__popup">
-        <div part="listbox" id="listbox" role="listbox" aria-label={this.label}
-          aria-multiselectable={this.multiple ? 'true' : undefined} class="cf-combobox__listbox" hidden={list.length === 0}>
+        <div
+          part="listbox"
+          id="listbox"
+          role="listbox"
+          aria-label={this.label}
+          aria-multiselectable={this.multiple ? 'true' : undefined}
+          class="cf-combobox__listbox"
+          hidden={list.length === 0}
+        >
           {this.renderList()}
         </div>
-        {message ? <p part="message" class="cf-combobox__message" aria-live="off">{message}</p> : null}
+        {message ? (
+          <p part="message" class="cf-combobox__message" aria-live="off">
+            {message}
+          </p>
+        ) : null}
       </div>
     );
   }
@@ -443,9 +521,18 @@ export abstract class CfComboboxBase extends CfTextControl {
               {this.renderTags()}
               {this.renderInput()}
               {this.renderSuffix()}
-              <button part="toggle" type="button" tabindex="-1" class="cf-combobox__toggle" disabled={this.disabled}
-                aria-label={textOf(getElement(this), 'showOptions')} aria-expanded={this.open ? 'true' : 'false'} aria-controls="listbox"
-                onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => this.toggle()}>
+              <button
+                part="toggle"
+                type="button"
+                tabindex="-1"
+                class="cf-combobox__toggle"
+                disabled={this.disabled}
+                aria-label={textOf(getElement(this), 'showOptions')}
+                aria-expanded={this.open ? 'true' : 'false'}
+                aria-controls="listbox"
+                onMouseDown={(e: MouseEvent) => e.preventDefault()}
+                onClick={() => this.toggle()}
+              >
                 {this.renderToggleIcon()}
               </button>
             </div>,
@@ -453,7 +540,9 @@ export abstract class CfComboboxBase extends CfTextControl {
           {this.renderPopup()}
         </div>
         {this.renderCount()}
-        <p class="cf-visually-hidden-text" role="status">{this._announce}</p>
+        <p class="cf-visually-hidden-text" role="status">
+          {this._announce}
+        </p>
       </div>
     );
   }

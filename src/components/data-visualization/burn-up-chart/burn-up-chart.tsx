@@ -22,10 +22,17 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-burn-up-chart',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'burn-up-chart.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'burn-up-chart.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'burn-up-chart.host.css',
   ],
   shadow: true,
 })
@@ -37,11 +44,16 @@ export class CfBurnUpChart extends CfBurnChartBase {
 
   protected override kind: TextKey = 'burnUpChart';
 
-  protected override get prefix(): string { return 'cf-burn-up-chart'; }
+  protected override get prefix(): string {
+    return 'cf-burn-up-chart';
+  }
 
   protected override get lines(): BurnLine[] {
     let scope = 0;
-    const scopes = this.dates.map((d) => { if (typeof d.scope === 'number') scope = d.scope; return scope; });
+    const scopes = this.dates.map((d) => {
+      if (typeof d.scope === 'number') scope = d.scope;
+      return scope;
+    });
     const done = this.dates.map((d) => (typeof d.done === 'number' ? d.done : null));
     return [
       { key: 'done', label: this.doneLabel ?? textOf(this.host, 'completed'), type: 'actual', slot: 1, values: done },

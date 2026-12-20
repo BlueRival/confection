@@ -6,7 +6,10 @@ const color = (index: number): string => `var(--zz-color-signature-band-${index}
 
 describe('the picture of the band', () => {
   it('spreads the colors of a gradient evenly from 0 to 100 percent', () => {
-    expect(bandOf(3, 'gradient')).toEqual({ property: '--zz-signature-band-image', value: `linear-gradient(to right,${color(1)} 0%,${color(2)} 50%,${color(3)} 100%)` });
+    expect(bandOf(3, 'gradient')).toEqual({
+      property: '--zz-signature-band-image',
+      value: `linear-gradient(to right,${color(1)} 0%,${color(2)} 50%,${color(3)} 100%)`,
+    });
   });
 
   it('gives each color of stripes an equal block', () => {

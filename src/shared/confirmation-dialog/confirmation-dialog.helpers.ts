@@ -11,7 +11,9 @@ export function confirmDialog({ heading, message, confirmLabel, cancelLabel, var
     if (variant) Object.assign(dialog, { variant });
     if (requireText) Object.assign(dialog, { requireText });
     let confirmed = false;
-    dialog.addEventListener('cf-confirm', () => { confirmed = true; });
+    dialog.addEventListener('cf-confirm', () => {
+      confirmed = true;
+    });
     dialog.addEventListener('cf-close', () => {
       dialog.remove();
       resolve(confirmed);

@@ -26,7 +26,13 @@ const DEFAULTS = { pictures: [] as GalleryPicture[] };
  */
 @Component({
   tag: 'cf-image-gallery',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'image-gallery.css', 'image-gallery.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    'image-gallery.css',
+    'image-gallery.host.css',
+  ],
   shadow: true,
 })
 export class CfImageGallery {
@@ -81,7 +87,10 @@ export class CfImageGallery {
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     const forward = getComputedStyle(this.host).direction === 'rtl' ? -1 : 1;
     const places: Readonly<Record<string, number>> = {
-      ArrowRight: this.current + forward, ArrowLeft: this.current - forward, Home: 1, End: this.pictures.length,
+      ArrowRight: this.current + forward,
+      ArrowLeft: this.current - forward,
+      Home: 1,
+      End: this.pictures.length,
     };
     const place = places[event.key];
     if (place === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -95,7 +104,11 @@ export class CfImageGallery {
         <button part="button" class="cf-image-gallery__button" type="button" aria-haspopup="dialog" onClick={() => this.change(index + 1)}>
           <img class="cf-image-gallery__thumbnail" src={picture.thumbnail || picture.src} alt={picture.alt} loading="lazy" />
         </button>
-        {this.captions && picture.caption ? <p part="caption" class="cf-image-gallery__caption">{picture.caption}</p> : null}
+        {this.captions && picture.caption ? (
+          <p part="caption" class="cf-image-gallery__caption">
+            {picture.caption}
+          </p>
+        ) : null}
       </li>
     );
   }
@@ -105,11 +118,25 @@ export class CfImageGallery {
     const classes = 'cf-button cf-button--secondary';
     return (
       <div slot="footer" class="cf-image-gallery__buttons">
-        <button part="previous-button" class={classes} type="button" aria-disabled={this.current <= 1 ? 'true' : undefined} onClick={() => this.goTo(this.current - 1)}>
-          <Icon name="chevron-left" class="cf-button__icon cf-image-gallery__arrow" />{textOf(this.host, 'previous')}
+        <button
+          part="previous-button"
+          class={classes}
+          type="button"
+          aria-disabled={this.current <= 1 ? 'true' : undefined}
+          onClick={() => this.goTo(this.current - 1)}
+        >
+          <Icon name="chevron-left" class="cf-button__icon cf-image-gallery__arrow" />
+          {textOf(this.host, 'previous')}
         </button>
-        <button part="next-button" class={classes} type="button" aria-disabled={this.current >= this.pictures.length ? 'true' : undefined} onClick={() => this.goTo(this.current + 1)}>
-          {textOf(this.host, 'next')}<Icon name="chevron-right" class="cf-button__icon cf-image-gallery__arrow" />
+        <button
+          part="next-button"
+          class={classes}
+          type="button"
+          aria-disabled={this.current >= this.pictures.length ? 'true' : undefined}
+          onClick={() => this.goTo(this.current + 1)}
+        >
+          {textOf(this.host, 'next')}
+          <Icon name="chevron-right" class="cf-button__icon cf-image-gallery__arrow" />
         </button>
       </div>
     );
@@ -118,17 +145,34 @@ export class CfImageGallery {
   render() {
     const picture = this.pictures[this.current - 1];
     return [
-      <ul part="list" role="list" class={{ 'cf-image-gallery': true, [`cf-image-gallery--${this.size}`]: this.size !== 'md' }} aria-label={this.label || undefined}>
+      <ul
+        part="list"
+        role="list"
+        class={{ 'cf-image-gallery': true, [`cf-image-gallery--${this.size}`]: this.size !== 'md' }}
+        aria-label={this.label || undefined}
+      >
         {this.pictures.map((one, index) => this.renderThumbnail(one, index))}
       </ul>,
-      <cf-modal-dialog part="dialog" size="lg" open={picture !== undefined} heading={this.position()} onCf-open={this.handleOpen} onCf-close={this.handleClose} onKeyDown={this.handleKeydown}>
+      <cf-modal-dialog
+        part="dialog"
+        size="lg"
+        open={picture !== undefined}
+        heading={this.position()}
+        onCf-open={this.handleOpen}
+        onCf-close={this.handleClose}
+        onKeyDown={this.handleKeydown}
+      >
         {picture ? (
           <figure class="cf-image-gallery__large">
             <img part="picture" class="cf-image-gallery__picture" key={picture.src} src={picture.src} alt={picture.alt} />
-            <figcaption part="caption" class="cf-image-gallery__caption">{picture.caption}</figcaption>
+            <figcaption part="caption" class="cf-image-gallery__caption">
+              {picture.caption}
+            </figcaption>
           </figure>
         ) : null}
-        <p class="cf-visually-hidden-text" role="status">{this.said}</p>
+        <p class="cf-visually-hidden-text" role="status">
+          {this.said}
+        </p>
         {this.renderButtons()}
       </cf-modal-dialog>,
     ];

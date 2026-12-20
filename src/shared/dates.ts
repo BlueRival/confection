@@ -42,18 +42,32 @@ export const daysInMonth = (year: number, month: number): number => new Date(Dat
 
 // Whether the year, month (1 to 12), and day make a real date.
 export const isReal = (year: number, month: number, day: number): boolean =>
-  Number.isInteger(year) && Number.isInteger(month) && Number.isInteger(day)
-  && year >= 1000 && year <= 9999 && month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth(year, month);
+  Number.isInteger(year) &&
+  Number.isInteger(month) &&
+  Number.isInteger(day) &&
+  year >= 1000 &&
+  year <= 9999 &&
+  month >= 1 &&
+  month <= 12 &&
+  day >= 1 &&
+  day <= daysInMonth(year, month);
 
 export const isValidISO = (iso: string | null | undefined): boolean => {
   const p = parts(iso);
   return p !== null && isReal(...p);
 };
 
-const toUTC = (iso: string): Date => { const [y, m, d] = partsOf(iso); return new Date(Date.UTC(y, m - 1, d)); };
+const toUTC = (iso: string): Date => {
+  const [y, m, d] = partsOf(iso);
+  return new Date(Date.UTC(y, m - 1, d));
+};
 const fromUTC = (date: Date): string => toISO(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
 
-export const addDays = (iso: string, days: number): string => { const d = toUTC(iso); d.setUTCDate(d.getUTCDate() + days); return fromUTC(d); };
+export const addDays = (iso: string, days: number): string => {
+  const d = toUTC(iso);
+  d.setUTCDate(d.getUTCDate() + days);
+  return fromUTC(d);
+};
 
 // Adds months and keeps the day of the month, or the last day when the target month is shorter.
 export const addMonths = (iso: string, months: number): string => {
@@ -64,8 +78,14 @@ export const addMonths = (iso: string, months: number): string => {
   return toISO(year, month, Math.min(d, daysInMonth(year, month)));
 };
 
-export const startOfMonth = (iso: string): string => { const [y, m] = partsOf(iso); return toISO(y, m, 1); };
-export const endOfMonth = (iso: string): string => { const [y, m] = partsOf(iso); return toISO(y, m, daysInMonth(y, m)); };
+export const startOfMonth = (iso: string): string => {
+  const [y, m] = partsOf(iso);
+  return toISO(y, m, 1);
+};
+export const endOfMonth = (iso: string): string => {
+  const [y, m] = partsOf(iso);
+  return toISO(y, m, daysInMonth(y, m));
+};
 // The place of a day in its week, from 0, for a week that starts on firstDay (Sunday is 0).
 export const weekday = (iso: string, firstDay = 0): number => (toUTC(iso).getUTCDay() - firstDay + 7) % 7;
 export const startOfWeek = (iso: string, firstDay = 0): string => addDays(iso, -weekday(iso, firstDay));
@@ -77,8 +97,11 @@ export const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1
 
 // The date at `now` in a time zone. With no zone, Intl uses the reader's own, as the browser gives it.
 const dateIn = (timeZone: string | undefined, now: Date): string => {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' })
-    .formatToParts(now).map((x) => [x.type, x.value]));
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(now)
+      .map((x) => [x.type, x.value]),
+  );
   return `${p.year}-${p.month}-${p.day}`;
 };
 
@@ -94,7 +117,8 @@ export const todayIn = (timeZone?: string | null, now: Date = new Date()): strin
 };
 
 // The date a date element counts from: its `today` setting when that is a date, else today in the time zone of its `time-zone` setting.
-export const todayOf = (today: string | null | undefined, timeZone?: string | null): string => (today && isValidISO(today) ? today : todayIn(timeZone));
+export const todayOf = (today: string | null | undefined, timeZone?: string | null): string =>
+  today && isValidISO(today) ? today : todayIn(timeZone);
 
 // A date in the language of the page, or '' when it is not an ISO date. In English: "10/30/2026" in figures, as it is typed.
 export const formatNumeric = (iso: string | null | undefined, language: string): string => (parts(iso) ? dateText(language, iso, 'numeric') : '');
@@ -106,8 +130,10 @@ export const formatFull = (iso: string | null | undefined, language: string): st
 export const formatMonth = (iso: string | null | undefined, language: string): string => (parts(iso) ? dateText(language, iso, 'month') : '');
 
 /** A period in words: "October 1, 2026 to October 30, 2026" in English, and a whole calendar month as the month, "September 2026". */
-export const periodWords = (start: string, end: string, language: string): string => (start === startOfMonth(start) && end === endOfMonth(start)
-  ? formatMonth(start, language) : textOf(language, 'fromTo', { from: formatLong(start, language), to: formatLong(end, language) }));
+export const periodWords = (start: string, end: string, language: string): string =>
+  start === startOfMonth(start) && end === endOfMonth(start)
+    ? formatMonth(start, language)
+    : textOf(language, 'fromTo', { from: formatLong(start, language), to: formatLong(end, language) });
 
 const LETTERS = { year: 'yearLetters', month: 'monthLetters', day: 'dayLetters' } as const;
 
@@ -139,11 +165,16 @@ export interface CheckTextResult {
 
 // Checks typed text against the limits. Returns { value, problem }: the ISO date when the text is acceptable, and a
 // message that states the problem and the fix when it is not. Empty text is neither: value '' and no problem.
-export const checkText = (text: string | null | undefined, { min = '', max = '', isDateDisabled = null, language, example }: CheckTextOptions): CheckTextResult => {
+export const checkText = (
+  text: string | null | undefined,
+  { min = '', max = '', isDateDisabled = null, language, example }: CheckTextOptions,
+): CheckTextResult => {
   if (!String(text ?? '').trim()) return { value: '', problem: '' };
   const value = parseTyped(text, language);
-  const problem = (key: 'dateNotReal' | 'dateTooEarly' | 'dateTooLate' | 'dateNotAvailable', date: string): CheckTextResult =>
-    ({ value: '', problem: textOf(language, key, { format: typedFormat(language), example: example ?? formatNumeric(EXAMPLE_DATE, language), date }) });
+  const problem = (key: 'dateNotReal' | 'dateTooEarly' | 'dateTooLate' | 'dateNotAvailable', date: string): CheckTextResult => ({
+    value: '',
+    problem: textOf(language, key, { format: typedFormat(language), example: example ?? formatNumeric(EXAMPLE_DATE, language), date }),
+  });
   if (!value) return problem('dateNotReal', '');
   if (min && compare(value, min) < 0) return problem('dateTooEarly', formatNumeric(min, language));
   if (max && compare(value, max) > 0) return problem('dateTooLate', formatNumeric(max, language));
@@ -160,7 +191,10 @@ export const blocked = (iso: string, { min = '', max = '', isDateDisabled = null
 const FISCAL_START_MONTH = values.fiscal.startMonthNumber;
 // 1 when the fiscal year runs past December 31, so its name is one more than the year it starts in.
 const FISCAL_YEAR_OFFSET = FISCAL_START_MONTH > 1 ? 1 : 0;
-export const fiscalYearOf = (iso: string): number => { const [y, m] = partsOf(iso); return m >= FISCAL_START_MONTH ? y + FISCAL_YEAR_OFFSET : y - 1 + FISCAL_YEAR_OFFSET; };
+export const fiscalYearOf = (iso: string): number => {
+  const [y, m] = partsOf(iso);
+  return m >= FISCAL_START_MONTH ? y + FISCAL_YEAR_OFFSET : y - 1 + FISCAL_YEAR_OFFSET;
+};
 export const fiscalYearStart = (fiscalYear: number): string => toISO(fiscalYear - FISCAL_YEAR_OFFSET, FISCAL_START_MONTH, 1);
 export const fiscalYearEnd = (fiscalYear: number): string => addDays(toISO(fiscalYear - FISCAL_YEAR_OFFSET + 1, FISCAL_START_MONTH, 1), -1);
 

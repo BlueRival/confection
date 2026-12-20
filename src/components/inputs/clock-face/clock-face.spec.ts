@@ -7,18 +7,22 @@ import { rendered } from '../../../../spec-support/mount.ts';
 import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './clock-face.samples.ts';
 
-interface ClockHost extends HTMLElement { value: string }
+interface ClockHost extends HTMLElement {
+  value: string;
+}
 
 const clock = (settings: Record<string, unknown> = {}): Promise<ClockHost> => mountElement<ClockHost>('cf-clock-face', settings);
 const number = (host: HTMLElement, name: string): HTMLElement => inside(host, `[role="option"][aria-label="${name}"]`);
 const tabStop = (host: HTMLElement): string[] => allInside(host, '[role="option"][tabindex="0"]').map((one) => one.getAttribute('aria-label') ?? '');
-const chosen = (host: HTMLElement): string[] => allInside(host, '[role="option"][aria-selected="true"]').map((one) => one.getAttribute('aria-label') ?? '');
+const chosen = (host: HTMLElement): string[] =>
+  allInside(host, '[role="option"][aria-selected="true"]').map((one) => one.getAttribute('aria-label') ?? '');
 const shown = (host: HTMLElement): string => textsOf(host, '.cf-clock-face__unit').join(':');
 const dial = (host: HTMLElement): string | null => inside(host, '[role="listbox"]').getAttribute('aria-label');
 const focused = (host: HTMLElement): string | null => host.shadowRoot?.activeElement?.getAttribute('aria-label') ?? null;
 const blocked = (host: HTMLElement): string[] => allInside(host, '[role="option"][aria-disabled="true"]').map((one) => one.textContent ?? '');
 const half = (host: HTMLElement): HTMLElement => inside(host, 'cf-segmented-control');
-const chooseHalf = (host: HTMLElement, text: 'a.m.' | 'p.m.'): Promise<MouseEvent> => click(inside(half(host), `[role="radio"]:nth-child(${text === 'a.m.' ? 1 : 2})`));
+const chooseHalf = (host: HTMLElement, text: 'a.m.' | 'p.m.'): Promise<MouseEvent> =>
+  click(inside(half(host), `[role="radio"]:nth-child(${text === 'a.m.' ? 1 : 2})`));
 
 describe('clock-face', () => {
   it('takes the hour, then the minute, and gives a time only when it has both', async () => {
@@ -35,8 +39,10 @@ describe('clock-face', () => {
     const host = await clock({ lang: 'es' });
     const hours = allInside(host, '[role="option"]');
     expect([allInside(host, 'cf-segmented-control').length, hours.length]).toEqual([0, 24]);
-    expect(hours.map((one) => `${one.textContent}${one.classList.contains('cf-clock-face__option--inner') ? 'i' : ''}`))
-      .toEqual([...Array.from({ length: 12 }, (_, i) => String(i)), ...Array.from({ length: 12 }, (_, i) => `${i + 12}i`)]);
+    expect(hours.map((one) => `${one.textContent}${one.classList.contains('cf-clock-face__option--inner') ? 'i' : ''}`)).toEqual([
+      ...Array.from({ length: 12 }, (_, i) => String(i)),
+      ...Array.from({ length: 12 }, (_, i) => `${i + 12}i`),
+    ]);
     await click(number(host, '15'));
     await click(number(host, '15:30'));
     expect([host.value, shown(host)]).toEqual(['15:30', '15:30']);

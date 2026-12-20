@@ -29,8 +29,11 @@ const COPIED_MS = 2000;
 @Component({
   tag: 'cf-code-block',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css',
-    'code-block.css', 'code-block.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    'code-block.css',
+    'code-block.host.css',
   ],
   shadow: true,
 })
@@ -104,7 +107,9 @@ export class CfCodeBlock {
     if (!(await isWritten(dedent(this.host.textContent ?? '')))) return;
     this.copied = true;
     clearTimeout(this.timer);
-    this.timer = window.setTimeout(() => { this.copied = false; }, COPIED_MS);
+    this.timer = window.setTimeout(() => {
+      this.copied = false;
+    }, COPIED_MS);
   }
 
   private readonly handleCopy = (): void => {
@@ -123,7 +128,9 @@ export class CfCodeBlock {
 
   // The code as pieces: a span with the class of its kind for a piece that has a color, and the text itself for the rest. The text of `code` stays the code.
   private pieces(code: string): (string | VNode)[] {
-    return syntaxPieces(code, this.syntax).map(({ text, kind }) => (kind ? <span class={`cf-code-block__syntax cf-code-block__syntax--${kind}`}>{text}</span> : text));
+    return syntaxPieces(code, this.syntax).map(({ text, kind }) =>
+      kind ? <span class={`cf-code-block__syntax cf-code-block__syntax--${kind}`}>{text}</span> : text,
+    );
   }
 
   // Whether the code has more lines than the block shows at first.
@@ -136,9 +143,17 @@ export class CfCodeBlock {
     if (!this.isLong(count)) return null;
     return (
       <div part="more" class="cf-code-block__more">
-        <button part="toggle" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-code-block__toggle" aria-expanded={this.open ? 'true' : 'false'}
-          aria-controls="code" onClick={this.handleToggle}>{this.open ? textOf(this.host, 'showFewerLines') : textOf(this.host, 'showAllLines', { count })}
-          <Icon name={this.open ? 'chevron-up' : 'chevron-down'} class="cf-button__icon" /></button>
+        <button
+          part="toggle"
+          type="button"
+          class="cf-button cf-button--tertiary cf-button--sm cf-code-block__toggle"
+          aria-expanded={this.open ? 'true' : 'false'}
+          aria-controls="code"
+          onClick={this.handleToggle}
+        >
+          {this.open ? textOf(this.host, 'showFewerLines') : textOf(this.host, 'showAllLines', { count })}
+          <Icon name={this.open ? 'chevron-up' : 'chevron-down'} class="cf-button__icon" />
+        </button>
       </div>
     );
   }
@@ -146,8 +161,16 @@ export class CfCodeBlock {
   private copyButton(): VNode | null {
     if (this.noCopy) return null;
     return (
-      <cf-button part="copy" class="cf-code-block__copy" variant="tertiary" size="sm" iconStart={this.copied ? 'check' : 'copy'}
-        label={textOf(this.host, this.copied ? 'copied' : 'copy')} data-copied={this.copied} onClick={this.handleCopy}></cf-button>
+      <cf-button
+        part="copy"
+        class="cf-code-block__copy"
+        variant="tertiary"
+        size="sm"
+        iconStart={this.copied ? 'check' : 'copy'}
+        label={textOf(this.host, this.copied ? 'copied' : 'copy')}
+        data-copied={this.copied}
+        onClick={this.handleCopy}
+      ></cf-button>
     );
   }
 
@@ -156,7 +179,11 @@ export class CfCodeBlock {
     return (
       <figcaption part="header" class="cf-code-block__header">
         {this.fileName ? <span part="file" class="cf-code-block__file"></span> : null}
-        {this.language ? <span part="language" class="cf-code-block__language">{this.language}</span> : null}
+        {this.language ? (
+          <span part="language" class="cf-code-block__language">
+            {this.language}
+          </span>
+        ) : null}
         {copyButton}
       </figcaption>
     );
@@ -169,10 +196,16 @@ export class CfCodeBlock {
     return (
       <figure part="base" class={{ 'cf-code-block': true, 'cf-code-block--bare': this.bare }}>
         {this.renderHeader(copyButton)}
-        <pre part="pre" id="code" class="cf-code-block__pre" tabIndex={0} role="region" aria-label={this.codeLabel()}><code part="code" class="cf-code-block__code">{this.pieces(shown.join('\n'))}</code></pre>
+        <pre part="pre" id="code" class="cf-code-block__pre" tabIndex={0} role="region" aria-label={this.codeLabel()}>
+          <code part="code" class="cf-code-block__code">
+            {this.pieces(shown.join('\n'))}
+          </code>
+        </pre>
         {this.bare ? copyButton : null}
         {this.more(lines.length)}
-        <p part="status" class="cf-code-block__status" role="status">{this.copied ? textOf(this.host, 'copied') : ''}</p>
+        <p part="status" class="cf-code-block__status" role="status">
+          {this.copied ? textOf(this.host, 'copied') : ''}
+        </p>
       </figure>
     );
   }

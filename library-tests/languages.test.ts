@@ -35,24 +35,33 @@ const block = (lang: string): string => {
 };
 
 async function read(page: Page): Promise<Record<Language, Shown>> {
-  const found = await page.evaluate(({ tags, langs }) => Object.fromEntries(langs.map((lang) => {
-    const root = document.querySelector(`[lang="${lang}"]`);
-    const shadow = root?.querySelector(tags.pagination)?.shadowRoot;
-    const box = (selector: string): DOMRect => shadow?.querySelector(selector)?.getBoundingClientRect() ?? new DOMRect();
-    const host = root?.querySelector(tags.pagination);
-    const status = shadow?.querySelector('[part="status"]');
-    const fields = [...(root?.querySelector(tags.dateInput)?.shadowRoot?.querySelectorAll('label') ?? [])];
-    return [lang, {
-      status: status?.textContent.trim() ?? '',
-      previous: shadow?.querySelector('[part="previous"]')?.textContent.trim() ?? '',
-      navName: shadow?.querySelector('nav')?.getAttribute('aria-label') ?? '',
-      previousWidth: shadow?.querySelector('[part="previous"] span')?.getBoundingClientRect().width ?? 0,
-      nextLeftOfPrevious: box('[part="next"]').left < box('[part="previous"]').left,
-      previousIcon: getComputedStyle(shadow?.querySelector('[part="previous"] .cf-pagination__icon') ?? document.body).scale,
-      overflows: host ? host.scrollWidth > host.clientWidth : true,
-      dateFields: fields.map((label) => label.textContent.trim()),
-    }];
-  })), { tags: { pagination, dateInput }, langs: [...LANGUAGES] });
+  const found = await page.evaluate(
+    ({ tags, langs }) =>
+      Object.fromEntries(
+        langs.map((lang) => {
+          const root = document.querySelector(`[lang="${lang}"]`);
+          const shadow = root?.querySelector(tags.pagination)?.shadowRoot;
+          const box = (selector: string): DOMRect => shadow?.querySelector(selector)?.getBoundingClientRect() ?? new DOMRect();
+          const host = root?.querySelector(tags.pagination);
+          const status = shadow?.querySelector('[part="status"]');
+          const fields = [...(root?.querySelector(tags.dateInput)?.shadowRoot?.querySelectorAll('label') ?? [])];
+          return [
+            lang,
+            {
+              status: status?.textContent.trim() ?? '',
+              previous: shadow?.querySelector('[part="previous"]')?.textContent.trim() ?? '',
+              navName: shadow?.querySelector('nav')?.getAttribute('aria-label') ?? '',
+              previousWidth: shadow?.querySelector('[part="previous"] span')?.getBoundingClientRect().width ?? 0,
+              nextLeftOfPrevious: box('[part="next"]').left < box('[part="previous"]').left,
+              previousIcon: getComputedStyle(shadow?.querySelector('[part="previous"] .cf-pagination__icon') ?? document.body).scale,
+              overflows: host ? host.scrollWidth > host.clientWidth : true,
+              dateFields: fields.map((label) => label.textContent.trim()),
+            },
+          ];
+        }),
+      ),
+    { tags: { pagination, dateInput }, langs: [...LANGUAGES] },
+  );
   return z.record(z.enum(LANGUAGES), shownSchema).parse(found);
 }
 
@@ -68,7 +77,10 @@ describe.concurrent.each(ENGINE_NAMES)('the library in other languages in %s', (
     // The languages are defined before the components draw, as an application does when it starts.
     // The script raises a flag when it is done, and the test waits for that flag.
     const define = `defineLanguage('es', spanish); defineLanguage('ar', arabic); defineLanguage('ja', ${JSON.stringify(JAPANESE)}); document.body.dataset.languages = 'defined';`;
-    await page.addScriptTag({ type: 'module', content: `import { arabic, defineLanguage, spanish } from '${new URL(page.url()).origin}/index.js'; ${define}` });
+    await page.addScriptTag({
+      type: 'module',
+      content: `import { arabic, defineLanguage, spanish } from '${new URL(page.url()).origin}/index.js'; ${define}`,
+    });
     await page.locator('body[data-languages="defined"]').waitFor({ state: 'attached' });
     await registerLibrary(page, [pagination, dateInput]);
     shown = await read(page);

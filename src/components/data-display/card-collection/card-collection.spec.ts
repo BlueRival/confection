@@ -24,7 +24,8 @@ const SORTS = [
   { value: 'rank', label: 'Rank, high first', key: 'rank', direction: 'descending' },
   { value: 'updated', label: 'Updated', key: 'updated', direction: 'ascending' },
 ];
-const collection = (settings: Record<string, unknown> = {}): Promise<HTMLElement> => mountElement('cf-card-collection', { cards: CARDS, sortOptions: SORTS, sort: 'title', ...settings });
+const collection = (settings: Record<string, unknown> = {}): Promise<HTMLElement> =>
+  mountElement('cf-card-collection', { cards: CARDS, sortOptions: SORTS, sort: 'title', ...settings });
 const titles = (host: HTMLElement): string[] => textsOf(host, '[part="link"]');
 async function choose(host: HTMLElement, value: string): Promise<void> {
   const select = inside<HTMLSelectElement>(host, '[part="sort"]');
@@ -41,7 +42,10 @@ describe('card-collection behavior', () => {
     expect(titles(host)).toEqual(['alpha 10', 'Beta', 'Gamma', 'Alpha 9']);
     await choose(host, 'updated');
     expect(titles(host)).toEqual(['Alpha 9', 'Beta', 'alpha 10', 'Gamma']);
-    expect(sorts).toEqual([{ value: 'rank', key: 'rank', direction: 'descending' }, { value: 'updated', key: 'updated', direction: 'ascending' }]);
+    expect(sorts).toEqual([
+      { value: 'rank', key: 'rank', direction: 'descending' },
+      { value: 'updated', key: 'updated', direction: 'ascending' },
+    ]);
     expect(host.getAttribute('sort')).toBe('updated');
   });
 

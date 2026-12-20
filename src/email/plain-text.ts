@@ -15,7 +15,10 @@ const decode = (text: string): string =>
 const encode = (text: string): string => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // The words of a piece of HTML, as a person reads them.
-const squash = (text: string): string => decode(text.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const squash = (text: string): string =>
+  decode(text.replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
 
 // Wraps one line at the width. A list item keeps a hanging indent. A word longer than the width stays whole.
 function wrapLine(line: string): string[] {
@@ -74,11 +77,18 @@ const removeAll = (text: string, pattern: RegExp): string => {
 
 // A table row with a row header and one value becomes "Label: value". Then the blocks become line breaks, and the tags go.
 const blocks = (html: string): string =>
-  removeAll(html
-    .replace(/<tr[^>]*>\s*<th[^>]*>([\s\S]*?)<\/th>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<\/tr>/gi, (_match, label: string, value: string) => encode(`\n${squash(label)}: ${squash(value)}`))
-    .replace(/<p[^>]*data-tight[^>]*>([\s\S]*?)<\/p>/gi, '\n$1\n')
-    .replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n\n').replace(/<\/table>/gi, '\n\n').replace(/<\/(div|tr|td|th)>/gi, '\n')
-    , /<[^>]+>/g);
+  removeAll(
+    html
+      .replace(/<tr[^>]*>\s*<th[^>]*>([\s\S]*?)<\/th>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<\/tr>/gi, (_match, label: string, value: string) =>
+        encode(`\n${squash(label)}: ${squash(value)}`),
+      )
+      .replace(/<p[^>]*data-tight[^>]*>([\s\S]*?)<\/p>/gi, '\n$1\n')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/p>/gi, '\n\n')
+      .replace(/<\/table>/gi, '\n\n')
+      .replace(/<\/(div|tr|td|th)>/gi, '\n'),
+    /<[^>]+>/g,
+  );
 
 const withoutHidden = (html: string): string =>
   removeAll(removeAll(removeAll(html, /<!--[\s\S]*?-->/g), /<head[\s\S]*?<\/head>/gi), /<(style|script)[\s\S]*?<\/\1>/gi).replace(/\s+/g, ' ');
@@ -91,7 +101,14 @@ export function toPlainText(html: string): string {
     only.push(decode(body.replace(/^\n|\n$/g, '')));
     return `${only.length - 1}`;
   });
-  const text = decode(blocks(headings(links(lists(withoutHidden(marked)))))).replace(/(\d+)/g, (_match, i: string) => `\n${only[Number(i)] ?? ''}\n`);
+  const text = decode(blocks(headings(links(lists(withoutHidden(marked)))))).replace(
+    /(\d+)/g,
+    (_match, i: string) => `\n${only[Number(i)] ?? ''}\n`,
+  );
   const wrapped = text.split('\n').flatMap((raw) => wrapLine(raw.replace(/[ \t]+/g, ' ').trim()));
-  return `${wrapped.join('\n').replace(/\n{3,}/g, '\n\n').replace(/^\n+/, '').replace(/\s+$/, '')}\n`;
+  return `${wrapped
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .replace(/^\n+/, '')
+    .replace(/\s+$/, '')}\n`;
 }

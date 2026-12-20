@@ -9,6 +9,16 @@ const items: SampleValue[] = [
 
 export const samples: readonly Sample[] = [
   { name: 'Default menu button, open', tag: 'cf-menu-button', settings: { items, open: true }, html: '' },
-  { name: 'Primary button with another icon, open', tag: 'cf-menu-button', settings: { label: 'Account', variant: 'primary', leadingIcon: 'person', open: true, items: items.slice(0, 3) }, html: '' },
-  { name: 'Small tertiary button aligned to the end', tag: 'cf-menu-button', settings: { label: 'Options', variant: 'tertiary', size: 'sm', align: 'end', items }, html: '' },
+  {
+    name: 'Primary button with another icon, open',
+    tag: 'cf-menu-button',
+    settings: { label: 'Account', variant: 'primary', leadingIcon: 'person', open: true, items: items.slice(0, 3) },
+    html: '',
+  },
+  {
+    name: 'Small tertiary button aligned to the end',
+    tag: 'cf-menu-button',
+    settings: { label: 'Options', variant: 'tertiary', size: 'sm', align: 'end', items },
+    html: '',
+  },
 ];

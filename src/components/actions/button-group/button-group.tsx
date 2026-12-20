@@ -36,7 +36,9 @@ export class CfButtonGroup {
   private seen = '';
   private readonly rovingSet = new WeakSet<Element>();
   private readonly resize = resizeObserver(() => this.fit());
-  private readonly mutations = mutationObserver(() => { void this.syncRoving(); });
+  private readonly mutations = mutationObserver(() => {
+    void this.syncRoving();
+  });
 
   connectedCallback(): void {
     this.resize.observe(this.host);
@@ -160,9 +162,15 @@ export class CfButtonGroup {
       'cf-button-group--stacked': this.stacked && !vertical,
     };
     return (
-      <div part="group" class={classes} role={this.toolbar ? 'toolbar' : 'group'} aria-label={this.label || undefined}
+      <div
+        part="group"
+        class={classes}
+        role={this.toolbar ? 'toolbar' : 'group'}
+        aria-label={this.label || undefined}
         aria-orientation={this.toolbar ? (vertical || this.stacked ? 'vertical' : 'horizontal') : undefined}
-        onFocusin={this.handleFocusin} onKeyDown={this.handleKeydown}>
+        onFocusin={this.handleFocusin}
+        onKeyDown={this.handleKeydown}
+      >
         <slot onSlotchange={this.handleSlotChange}></slot>
       </div>
     );

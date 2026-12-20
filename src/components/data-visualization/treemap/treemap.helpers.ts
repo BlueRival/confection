@@ -28,18 +28,29 @@ export function squarify(values: readonly number[], rect: Rect): Rect[] {
     const side = Math.min(r.w, r.h);
     const row = [areas[i] ?? 0];
     let j = i + 1;
-    while (j < areas.length && worst([...row, areas[j] ?? 0], side) <= worst(row, side)) { row.push(areas[j] ?? 0); j += 1; }
+    while (j < areas.length && worst([...row, areas[j] ?? 0], side) <= worst(row, side)) {
+      row.push(areas[j] ?? 0);
+      j += 1;
+    }
     const sum = row.reduce((a, b) => a + b, 0);
     if (r.w >= r.h) {
       const cw = sum / r.h;
       let cy = r.y;
-      for (const a of row) { out.push({ x: r.x, y: cy, w: cw, h: a / cw }); cy += a / cw; }
-      r.x += cw; r.w -= cw;
+      for (const a of row) {
+        out.push({ x: r.x, y: cy, w: cw, h: a / cw });
+        cy += a / cw;
+      }
+      r.x += cw;
+      r.w -= cw;
     } else {
       const rh = sum / r.w;
       let cx = r.x;
-      for (const a of row) { out.push({ x: cx, y: r.y, w: a / rh, h: rh }); cx += a / rh; }
-      r.y += rh; r.h -= rh;
+      for (const a of row) {
+        out.push({ x: cx, y: r.y, w: a / rh, h: rh });
+        cx += a / rh;
+      }
+      r.y += rh;
+      r.h -= rh;
     }
     i = j;
   }
@@ -68,12 +79,16 @@ export function treemapGroups(data: readonly ChartRow[], other: string): Treemap
     })
     .filter((g) => g.leaves.length)
     .sort((a, b) => b.total - a.total);
-  let list: (typeof raw[number] & { other?: boolean })[] = raw;
+  let list: ((typeof raw)[number] & { other?: boolean })[] = raw;
   if (raw.length > MAX_GROUPS) {
-    const leaves = raw.slice(MAX_GROUPS - 1)
+    const leaves = raw
+      .slice(MAX_GROUPS - 1)
       .flatMap((g) => g.leaves.map((l) => ({ label: g.flat ? l.label : `${l.label}, ${g.label}`, value: l.value })))
       .sort((a, b) => b.value - a.value);
-    list = [...raw.slice(0, MAX_GROUPS - 1), { label: other, leaves, total: leaves.reduce((s, l) => s + l.value, 0), flat: false, other: true, slot: 0 }];
+    list = [
+      ...raw.slice(0, MAX_GROUPS - 1),
+      { label: other, leaves, total: leaves.reduce((s, l) => s + l.value, 0), flat: false, other: true, slot: 0 },
+    ];
   }
   return list.map((g, i) => ({ ...g, slot: g.other ? 'other' : i + 1 }));
 }

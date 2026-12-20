@@ -4,7 +4,19 @@ import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
-import { GLYPH, VALUE_FONT, VALUE_GLYPH, bandScale, barPath, colorClass, formatValue, linearScale, swatchClass, tickFormat, wrapLabel } from '../chart.helpers';
+import {
+  GLYPH,
+  VALUE_FONT,
+  VALUE_GLYPH,
+  bandScale,
+  barPath,
+  colorClass,
+  formatValue,
+  linearScale,
+  swatchClass,
+  tickFormat,
+  wrapLabel,
+} from '../chart.helpers';
 import type { BandScale } from '../chart.helpers';
 import { fitTicks, nameChars } from '../chart-parts/chart-parts';
 import { nth } from '../chart-parts/chart-parts.labels';
@@ -34,25 +46,40 @@ export abstract class CfStackedBarChartBase extends CfChart {
   /** The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English. */
   @Prop() categoryLabel?: string;
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | null | undefined; values: Record<string, number | null | undefined> }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
+    index: number;
+    label: string | undefined;
+    value: number | null | undefined;
+    values: Record<string, number | null | undefined>;
+  }>;
 
   protected override kind: TextKey = 'stackedBarChart';
 
   // Each series keeps the color slot it names, or the slot of its position when it names none.
-  protected get parts(): StackPart[] { return partsOf(this.series ?? []); }
+  protected get parts(): StackPart[] {
+    return partsOf(this.series ?? []);
+  }
 
   // The bars in display order, largest total first unless sort is "none".
-  protected override get points(): StackPoint[] { return stackPoints(this.data ?? [], this.parts, this.sort); }
+  protected override get points(): StackPoint[] {
+    return stackPoints(this.data ?? [], this.parts, this.sort);
+  }
 
   /** The header of the first column when `categoryLabel` is not set. */
-  protected get categoryWord(): string { return textOf(getElement(this), 'category'); }
+  protected get categoryWord(): string {
+    return textOf(getElement(this), 'category');
+  }
 
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? this.categoryWord, ...this.parts.map((p) => p.label), textOf(getElement(this), 'total')]; }
+  protected override get tableColumns(): string[] {
+    return [this.categoryLabel ?? this.categoryWord, ...this.parts.map((p) => p.label), textOf(getElement(this), 'total')];
+  }
   protected override get tableRows(): string[][] {
     return this.points.map((p) => [p.label, ...p.segments.map((s) => formatValue(s.value, this.fmt)), formatValue(p.value, this.fmt)]);
   }
 
-  override get height(): number { return TOP + this.points.length * (ROW[this.size] ?? ROW.md) + AXIS_BAND; }
+  override get height(): number {
+    return TOP + this.points.length * (ROW[this.size] ?? ROW.md) + AXIS_BAND;
+  }
 
   // The reading names every segment, then the total.
   protected override reading(i: number = this.active): StackReading | null {
@@ -107,7 +134,9 @@ export abstract class CfStackedBarChartBase extends CfChart {
     );
   }
 
-  protected override get readUnit(): TextKey { return 'unitBar'; }
+  protected override get readUnit(): TextKey {
+    return 'unitBar';
+  }
 
   // Measures the drawing: the room for the names and the totals, the ticks, and the scales.
   private measureBars(w: number, pts: readonly StackPoint[]): BarPlot {
@@ -119,7 +148,13 @@ export abstract class CfStackedBarChartBase extends CfChart {
     // The total is a value label, 14 px semibold, 8 px right of the bar end, so the margin holds its width, the 8 px, and a little room (a short text is wider for its length).
     const totalW = Math.ceil(Math.max(...totalText.map((t) => t.length)) * VALUE_FONT * VALUE_GLYPH) + 12;
     const right = w - Math.max(totalW, 24);
-    const ticks = fitTicks({ max: Math.max(...pts.map((p) => p.value)), left, right, fmt: this.fmt, count: Math.max(2, Math.round((right - left) / 90)) });
+    const ticks = fitTicks({
+      max: Math.max(...pts.map((p) => p.value)),
+      left,
+      right,
+      fmt: this.fmt,
+      count: Math.max(2, Math.round((right - left) / 90)),
+    });
     const x = linearScale([0, nth(ticks, -1)], [left, right]);
     const band = bandScale(pts.length, [TOP, TOP + pts.length * rowH], { padding: 0.35 });
     return { w, left, ticks, fmtTick: tickFormat(ticks, this.fmt), x, band, plotBottom: TOP + pts.length * rowH, lines, totalText };
@@ -136,11 +171,22 @@ export abstract class CfStackedBarChartBase extends CfChart {
     const fits = ex - sx >= text.length * FONT * GLYPH * 1.05 + 2 * SEGMENT_PADDING;
     return (
       <Fragment>
-        <path class={`cf-stacked-bar-chart__segment cf-stacked-bar-chart__segment--${colorClass(s.color)} ${active ? 'cf-stacked-bar-chart__segment--active' : ''}`}
-          d={barPath(sx, by, ex - sx, p.band.mark, { horizontal: true, radius: index === count - 1 ? 4 : 0 })} pointer-events="none"></path>
+        <path
+          class={`cf-stacked-bar-chart__segment cf-stacked-bar-chart__segment--${colorClass(s.color)} ${active ? 'cf-stacked-bar-chart__segment--active' : ''}`}
+          d={barPath(sx, by, ex - sx, p.band.mark, { horizontal: true, radius: index === count - 1 ? 4 : 0 })}
+          pointer-events="none"
+        ></path>
         {fits ? (
-          <text class={`cf-stacked-bar-chart__segment-label cf-stacked-bar-chart__segment-label--${colorClass(s.color)}`}
-            x={(sx + ex) / 2} y={p.band.center(i)} dy="0.32em" text-anchor="middle" pointer-events="none">{text}</text>
+          <text
+            class={`cf-stacked-bar-chart__segment-label cf-stacked-bar-chart__segment-label--${colorClass(s.color)}`}
+            x={(sx + ex) / 2}
+            y={p.band.center(i)}
+            dy="0.32em"
+            text-anchor="middle"
+            pointer-events="none"
+          >
+            {text}
+          </text>
         ) : null}
       </Fragment>
     );
@@ -153,13 +199,34 @@ export abstract class CfStackedBarChartBase extends CfChart {
     if (active) this.anchor = { x: p.x(pt.value), y: p.band.start(i), below: p.band.center(i) - p.band.mark / 2 + p.band.mark };
     return (
       <Fragment>
-        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x="0" y={p.band.start(i)} width={p.w} height={p.band.band}
-          rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x={p.left - 10} y={p.band.center(i)} text-anchor="end" pointer-events="none">
-          {rowLines.map((line, n) => <tspan x={p.left - 10} dy={n ? '1.2em' : rowLines.length > 1 ? '-0.28em' : '0.32em'}>{line}</tspan>)}
+        <rect
+          class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`}
+          x="0"
+          y={p.band.start(i)}
+          width={p.w}
+          height={p.band.band}
+          rx="4"
+          onPointerEnter={() => {
+            this.active = i;
+          }}
+        ></rect>
+        <text
+          class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`}
+          x={p.left - 10}
+          y={p.band.center(i)}
+          text-anchor="end"
+          pointer-events="none"
+        >
+          {rowLines.map((line, n) => (
+            <tspan x={p.left - 10} dy={n ? '1.2em' : rowLines.length > 1 ? '-0.28em' : '0.32em'}>
+              {line}
+            </tspan>
+          ))}
         </text>
         {spansOf(pt).map((span) => this.renderSegment(span, i, p))}
-        <text class="cf-chart-axis__value" x={p.x(pt.value) + 8} y={p.band.center(i)} dy="0.32em" pointer-events="none">{p.totalText[i]}</text>
+        <text class="cf-chart-axis__value" x={p.x(pt.value) + 8} y={p.band.center(i)} dy="0.32em" pointer-events="none">
+          {p.totalText[i]}
+        </text>
       </Fragment>
     );
   }
@@ -172,8 +239,16 @@ export abstract class CfStackedBarChartBase extends CfChart {
       <Fragment>
         {p.ticks.map((t) => (
           <Fragment>
-            <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={Math.round(p.x(t)) + 0.5} x2={Math.round(p.x(t)) + 0.5} y1={TOP} y2={p.plotBottom}></line>
-            <text class="cf-chart-axis__tick" x={p.x(t)} y={p.plotBottom + 18} text-anchor="middle">{p.fmtTick(t)}</text>
+            <line
+              class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'}
+              x1={Math.round(p.x(t)) + 0.5}
+              x2={Math.round(p.x(t)) + 0.5}
+              y1={TOP}
+              y2={p.plotBottom}
+            ></line>
+            <text class="cf-chart-axis__tick" x={p.x(t)} y={p.plotBottom + 18} text-anchor="middle">
+              {p.fmtTick(t)}
+            </text>
           </Fragment>
         ))}
         {pts.map((pt, i) => this.renderBar(pt, i, p))}

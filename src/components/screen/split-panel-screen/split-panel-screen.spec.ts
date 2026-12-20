@@ -8,11 +8,20 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, point, press } from '../../../../spec-support/user.ts';
 import { samples } from './split-panel-screen.samples.ts';
 
-interface PanelHost extends HTMLElement { open: boolean; size: number; loading: boolean }
+interface PanelHost extends HTMLElement {
+  open: boolean;
+  size: number;
+  loading: boolean;
+}
 
 // A test with two panels states the layout twice. The last one is taken away first, so each puts back what it found.
 const restores: Array<() => void> = [];
-afterEach(() => restores.splice(0).reverse().forEach((restore) => restore()));
+afterEach(() =>
+  restores
+    .splice(0)
+    .reverse()
+    .forEach((restore) => restore()),
+);
 
 // A panel of this width in pixels, whose keyboard step is 10 pixels.
 async function panel(settings: Record<string, unknown> = {}, html = ''): Promise<{ host: PanelHost; divider: HTMLElement }> {
@@ -122,7 +131,10 @@ describe('split panel behavior', () => {
     const { host } = await panel({ loading: true, status: 'Showing the details', label: 'Projects', loadingLabel: 'Fetching' });
     expect(Reflect.get(inside(host, '[part="panel-body"] cf-skeleton-loader'), 'label')).toBe('Fetching');
     expect(host.shadowRoot?.querySelector('slot[name="panel"]')).toBeNull();
-    expect([inside(host, '[role="status"]').textContent, inside(host, 'section').getAttribute('aria-label')]).toEqual(['Showing the details', 'Projects']);
+    expect([inside(host, '[role="status"]').textContent, inside(host, 'section').getAttribute('aria-label')]).toEqual([
+      'Showing the details',
+      'Projects',
+    ]);
     host.loading = false;
     await click(host);
     expect(host.shadowRoot?.querySelector('slot[name="panel"]')).not.toBeNull();
@@ -140,7 +152,10 @@ describe('split panel behavior', () => {
 
   it('marks the trigger of the shown record as expanded for a screen reader, and speaks its action', async () => {
     const trigger = await mountElement('cf-split-panel-trigger', { expanded: true, action: 'Show more' }, 'storefront');
-    expect([inside(trigger, 'button').getAttribute('aria-expanded'), inside(trigger, '[part="hidden-text"]').textContent]).toEqual(['true', '. Show more']);
+    expect([inside(trigger, 'button').getAttribute('aria-expanded'), inside(trigger, '[part="hidden-text"]').textContent]).toEqual([
+      'true',
+      '. Show more',
+    ]);
     Reflect.set(trigger, 'expanded', false);
     await click(trigger);
     expect(inside(trigger, 'button').getAttribute('aria-expanded')).toBe('false');

@@ -27,10 +27,17 @@ import type { TextKey } from '../../../shared/language/english';
 @Component({
   tag: 'cf-status-strip',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
-    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../data-display/table/table.css',
+    '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css',
+    '../chart-tooltip/chart-tooltip.css',
+    '../chart-data-table/chart-data-table.css',
     'status-strip.css',
-    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'status-strip.host.css',
+    '../../media/skeleton-shape/skeleton-shape.css',
+    '../../feedback/skeleton-loader/skeleton-loader.css',
+    'status-strip.host.css',
   ],
   shadow: true,
 })
@@ -46,7 +53,9 @@ export class CfStatusStrip extends CfChart {
 
   protected override kind: TextKey = 'statusStrip';
 
-  private get days(): ChartRow[] { return this.data ?? []; }
+  private get days(): ChartRow[] {
+    return this.data ?? [];
+  }
 
   // Days in each row and the number of rows for the current width: the most days that keep blocks 8 px apart or more.
   private get layout(): StripLayout {
@@ -58,23 +67,43 @@ export class CfStatusStrip extends CfChart {
     return { perRow: Math.max(1, perRow), rows: Math.ceil(n / Math.max(1, perRow)) };
   }
 
-  override get height(): number { return this.days.length ? this.layout.rows * STRIDE - 10 : 0; }
+  override get height(): number {
+    return this.days.length ? this.layout.rows * STRIDE - 10 : 0;
+  }
 
-  protected override get points(): ChartPoint[] { return this.days.map((d) => ({ label: dateFormat(this.language, 'long').format(time(d.date)), value: null })); }
-  protected override get tableColumns(): string[] { return [textOf(this.host, 'date'), textOf(this.host, 'status'), textOf(this.host, 'note')]; }
-  protected override get tableRows(): string[][] { return this.days.map((d) => [dateFormat(this.language, 'long').format(time(d.date)), textOf(this.host, statusLabel(d)), String(d.note || textOf(this.host, 'none'))]); }
+  protected override get points(): ChartPoint[] {
+    return this.days.map((d) => ({ label: dateFormat(this.language, 'long').format(time(d.date)), value: null }));
+  }
+  protected override get tableColumns(): string[] {
+    return [textOf(this.host, 'date'), textOf(this.host, 'status'), textOf(this.host, 'note')];
+  }
+  protected override get tableRows(): string[][] {
+    return this.days.map((d) => [
+      dateFormat(this.language, 'long').format(time(d.date)),
+      textOf(this.host, statusLabel(d)),
+      String(d.note || textOf(this.host, 'none')),
+    ]);
+  }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const d = this.days[i];
     if (!d) return null;
-    return { value: `${textOf(this.host, statusLabel(d))}${d.note ? `. ${String(d.note)}` : ''}`, label: dateFormat(this.language, 'long').format(time(d.date)) };
+    return {
+      value: `${textOf(this.host, statusLabel(d))}${d.note ? `. ${String(d.note)}` : ''}`,
+      label: dateFormat(this.language, 'long').format(time(d.date)),
+    };
   }
 
   protected override handleKey(event: KeyboardEvent): void {
     const n = this.days.length;
     const { perRow } = this.layout;
     const at = this.active < 0 ? 0 : this.active;
-    const moves = new Map([['ArrowRight', 1], ['ArrowLeft', -1], ['ArrowDown', perRow], ['ArrowUp', -perRow]]);
+    const moves = new Map([
+      ['ArrowRight', 1],
+      ['ArrowLeft', -1],
+      ['ArrowDown', perRow],
+      ['ArrowUp', -perRow],
+    ]);
     const move = moves.get(event.key);
     if (move !== undefined) this.active = this.active < 0 ? 0 : Math.max(0, Math.min(n - 1, at + move));
     else if (event.key === 'Home') this.active = 0;
@@ -100,7 +129,10 @@ export class CfStatusStrip extends CfChart {
     const { perRow, rows } = this.layout;
     const col = Math.floor(((event.clientX - box.left) / this.width) * perRow);
     const row = Math.floor((event.clientY - box.top) / STRIDE);
-    if (col < 0 || col >= perRow || row < 0 || row >= rows) { this.active = -1; return; }
+    if (col < 0 || col >= perRow || row < 0 || row >= rows) {
+      this.active = -1;
+      return;
+    }
     const i = row * perRow + col;
     this.active = i < this.days.length ? i : -1;
   }
@@ -112,16 +144,25 @@ export class CfStatusStrip extends CfChart {
         {present.map((s) => (
           <li class="cf-legend__item">
             <svg class="cf-status-strip__key" width="10" height="16" viewBox="0 0 10 16" aria-hidden="true">
-              <rect class={`cf-status-strip__block cf-status-strip__block--${s}`} x="1" y="3" width="8" height="10" rx="1"></rect></svg>
+              <rect class={`cf-status-strip__block cf-status-strip__block--${s}`} x="1" y="3" width="8" height="10" rx="1"></rect>
+            </svg>
             <span class="cf-legend__label">{textOf(this.host, STATUS[s]?.label ?? 'noData')}</span>
-          </li>))}
+          </li>
+        ))}
       </ul>
     );
   }
 
   override renderLoaded(): VNode {
     if (!this.days.length) {
-      return <cf-chart-empty-state size="sm" heading={this.emptyHeading ?? textOf(this.host, 'noStatusHistory')} text={this.emptyText} icon="clock"></cf-chart-empty-state>;
+      return (
+        <cf-chart-empty-state
+          size="sm"
+          heading={this.emptyHeading ?? textOf(this.host, 'noStatusHistory')}
+          text={this.emptyText}
+          icon="clock"
+        ></cf-chart-empty-state>
+      );
     }
     return super.renderLoaded();
   }
@@ -146,11 +187,27 @@ export class CfStatusStrip extends CfChart {
     if (this.active >= 0) this.anchor = { x: (this.active % perRow) * pitch + bw / 2, y: Math.floor(this.active / perRow) * STRIDE };
     return (
       <Fragment>
-        <rect class="cf-chart-axis__hit" x="0" y="0" width={w} height={rows * STRIDE - 10}
-          onPointerMove={(e: PointerEvent) => this.pick(e)} onPointerDown={(e: PointerEvent) => this.pick(e)}></rect>
+        <rect
+          class="cf-chart-axis__hit"
+          x="0"
+          y="0"
+          width={w}
+          height={rows * STRIDE - 10}
+          onPointerMove={(e: PointerEvent) => this.pick(e)}
+          onPointerDown={(e: PointerEvent) => this.pick(e)}
+        ></rect>
         {days.map((d, i) => this.renderBlock(d, i, perRow, pitch, bw))}
         {Array.from({ length: rows }, (_, r) => this.renderRowLabels(r, perRow, pitch, w))}
-        {this.active >= 0 ? <rect class="cf-status-strip__active" x={(this.active % perRow) * pitch - 1} y={Math.floor(this.active / perRow) * STRIDE - 3} width={bw + 2} height={BLOCK + 6} rx="3"></rect> : null}
+        {this.active >= 0 ? (
+          <rect
+            class="cf-status-strip__active"
+            x={(this.active % perRow) * pitch - 1}
+            y={Math.floor(this.active / perRow) * STRIDE - 3}
+            width={bw + 2}
+            height={BLOCK + 6}
+            rx="3"
+          ></rect>
+        ) : null}
       </Fragment>
     );
   }
@@ -160,9 +217,25 @@ export class CfStatusStrip extends CfChart {
     const share = STATUS[s]?.share ?? 1;
     const x = (i % perRow) * pitch;
     const y = Math.floor(i / perRow) * STRIDE + BLOCK * (1 - share);
-    return s === 'nodata'
-      ? <rect class="cf-status-strip__block cf-status-strip__block--nodata" x={x + 0.5} y={y + 0.5} width={bw - 1} height={BLOCK * share - 1} rx="1"></rect>
-      : <rect class={`cf-status-strip__block cf-status-strip__block--${s}`} x={x} y={y} width={bw} height={BLOCK * share} rx={Math.min(2, bw / 2)}></rect>;
+    return s === 'nodata' ? (
+      <rect
+        class="cf-status-strip__block cf-status-strip__block--nodata"
+        x={x + 0.5}
+        y={y + 0.5}
+        width={bw - 1}
+        height={BLOCK * share - 1}
+        rx="1"
+      ></rect>
+    ) : (
+      <rect
+        class={`cf-status-strip__block cf-status-strip__block--${s}`}
+        x={x}
+        y={y}
+        width={bw}
+        height={BLOCK * share}
+        rx={Math.min(2, bw / 2)}
+      ></rect>
+    );
   }
 
   // The first and the last date of one row.
@@ -172,8 +245,17 @@ export class CfStatusStrip extends CfChart {
     const last = days[Math.min(days.length, (r + 1) * perRow) - 1];
     return (
       <Fragment>
-        <text class="cf-chart-axis__category" x="0" y={r * STRIDE + BLOCK + 20}>{dateFormat(this.language, 'short').format(time(first?.date))}</text>
-        <text class="cf-chart-axis__category" x={Math.min(w, Math.min(days.length - r * perRow, perRow) * pitch - GAP)} y={r * STRIDE + BLOCK + 20} text-anchor="end">{dateFormat(this.language, 'short').format(time(last?.date))}</text>
+        <text class="cf-chart-axis__category" x="0" y={r * STRIDE + BLOCK + 20}>
+          {dateFormat(this.language, 'short').format(time(first?.date))}
+        </text>
+        <text
+          class="cf-chart-axis__category"
+          x={Math.min(w, Math.min(days.length - r * perRow, perRow) * pitch - GAP)}
+          y={r * STRIDE + BLOCK + 20}
+          text-anchor="end"
+        >
+          {dateFormat(this.language, 'short').format(time(last?.date))}
+        </text>
       </Fragment>
     );
   }

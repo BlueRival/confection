@@ -11,7 +11,10 @@ export class FollowedField {
 
   // `host` is a function because the host does not exist yet when a server draws the element. `onChange` is told whether
   // the user typed, or the field was found or drew itself.
-  constructor(private readonly host: () => HTMLElement, private readonly onChange: (typed: boolean) => void) {}
+  constructor(
+    private readonly host: () => HTMLElement,
+    private readonly onChange: (typed: boolean) => void,
+  ) {}
 
   get value(): string {
     const value: unknown = this.element ? Reflect.get(this.element, 'value') : undefined;

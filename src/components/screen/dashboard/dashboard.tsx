@@ -47,10 +47,20 @@ export class CfDashboard {
     return (
       <div part="base" class="cf-dashboard">
         <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel}>
-          {this.slots.has('controls') ? <div slot="actions" part="controls" class="cf-dashboard__controls"><slot name="controls"></slot></div> : null}
+          {this.slots.has('controls') ? (
+            <div slot="actions" part="controls" class="cf-dashboard__controls">
+              <slot name="controls"></slot>
+            </div>
+          ) : null}
         </cf-page-header>
-        {this.slots.has('kpi') ? <div part="kpi"><slot name="kpi"></slot></div> : null}
-        <div part="grid" class="cf-dashboard__grid"><slot></slot></div>
+        {this.slots.has('kpi') ? (
+          <div part="kpi">
+            <slot name="kpi"></slot>
+          </div>
+        ) : null}
+        <div part="grid" class="cf-dashboard__grid">
+          <slot></slot>
+        </div>
       </div>
     );
   }

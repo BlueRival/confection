@@ -22,8 +22,11 @@ import type { ErrorCalloutEntry } from './error-callout.types';
 @Component({
   tag: 'cf-error-callout',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../callout/callout.css',
-    'error-callout.css', 'error-callout.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../callout/callout.css',
+    'error-callout.css',
+    'error-callout.host.css',
   ],
   shadow: true,
 })
@@ -50,7 +53,13 @@ export class CfErrorCallout {
   private renderErrors(errors: readonly ErrorCalloutEntry[]) {
     return (
       <ul part="list" class="cf-error-callout__list">
-        {errors.map(({ href, text }) => <li><a part="link" class="cf-error-callout__link" href={href}>{text}</a></li>)}
+        {errors.map(({ href, text }) => (
+          <li>
+            <a part="link" class="cf-error-callout__link" href={href}>
+              {text}
+            </a>
+          </li>
+        ))}
       </ul>
     );
   }
@@ -61,10 +70,22 @@ export class CfErrorCallout {
       <div part="base" class="cf-callout cf-error-callout" role={this.live ? 'alert' : 'note'}>
         <Icon name="error" class="cf-callout__icon" />
         <div class="cf-callout__content">
-          {this.heading ? <p part="title" class="cf-callout__title">{this.heading}</p> : null}
-          {this.slots.has() ? <div part="body" class={{ 'cf-callout__body': true, 'cf-callout__body--text': this.slots.hasText() }}><slot></slot></div> : null}
+          {this.heading ? (
+            <p part="title" class="cf-callout__title">
+              {this.heading}
+            </p>
+          ) : null}
+          {this.slots.has() ? (
+            <div part="body" class={{ 'cf-callout__body': true, 'cf-callout__body--text': this.slots.hasText() }}>
+              <slot></slot>
+            </div>
+          ) : null}
           {errors.length ? this.renderErrors(errors) : null}
-          {this.slots.has('actions') ? <div part="actions" class="cf-callout__actions"><slot name="actions"></slot></div> : null}
+          {this.slots.has('actions') ? (
+            <div part="actions" class="cf-callout__actions">
+              <slot name="actions"></slot>
+            </div>
+          ) : null}
         </div>
       </div>
     );

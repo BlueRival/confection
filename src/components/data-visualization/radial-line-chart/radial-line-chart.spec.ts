@@ -15,16 +15,28 @@ const two = [...one, { key: 'b', label: 'Last year' }];
 const rows = (a: unknown[], b: unknown[] = []): object[] => a.map((value, i) => ({ label: `P${i + 1}`, values: { a: value, b: b[i] } }));
 const draw = (a: unknown[], b?: unknown[]): Promise<ShadowRoot> => drawn(TAG, { data: rows(a, b), series: b ? two : one }, [600, 360]);
 
-interface Place { readonly radius: number; readonly turn: number }
+interface Place {
+  readonly radius: number;
+  readonly turn: number;
+}
 const placeOf = (x: number, y: number): Place => ({
   radius: Math.hypot(x - CENTER[0], y - CENTER[1]),
   turn: Math.round((Math.atan2(y - CENTER[1], x - CENTER[0]) * 180) / Math.PI + 450) % 360,
 });
 // The pieces of the first line of the plot, each a list of places around the center.
-const piecesOf = (root: ParentNode): Place[][] => (root.querySelector('[part="plot"] .cf-radial-line-chart__line')?.getAttribute('d') ?? '').split('M').slice(1)
-  .map((piece) => piece.split('L').map((pair) => { const [x = 0, y = 0] = pair.split(',').map(Number); return placeOf(x, y); }));
+const piecesOf = (root: ParentNode): Place[][] =>
+  (root.querySelector('[part="plot"] .cf-radial-line-chart__line')?.getAttribute('d') ?? '')
+    .split('M')
+    .slice(1)
+    .map((piece) =>
+      piece.split('L').map((pair) => {
+        const [x = 0, y = 0] = pair.split(',').map(Number);
+        return placeOf(x, y);
+      }),
+    );
 const ringsOf = (root: ParentNode): number[] => [...root.querySelectorAll('.cf-chart-circle__ring')].map((ring) => Number(ring.getAttribute('r')));
-const dotsOf = (root: ParentNode): Place[] => [...root.querySelectorAll('.cf-radial-line-chart__dot')].map((dot) => placeOf(Number(dot.getAttribute('cx')), Number(dot.getAttribute('cy'))));
+const dotsOf = (root: ParentNode): Place[] =>
+  [...root.querySelectorAll('.cf-radial-line-chart__dot')].map((dot) => placeOf(Number(dot.getAttribute('cx')), Number(dot.getAttribute('cy'))));
 
 describe('radial-line-chart', () => {
   checkReading(samples);
@@ -35,7 +47,10 @@ describe('radial-line-chart', () => {
     expect(texts).toEqual(['P1: This year 10 MWh, Last year 5 MWh', 'P2: This year 20 MWh, Last year No data']);
     Reflect.set(host, 'size', 'lg');
     await rendered();
-    expect(told).toEqual([{ index: 0, label: 'P1', values: { a: 10, b: 5 } }, { index: 1, label: 'P2', values: { a: 20, b: null } }]);
+    expect(told).toEqual([
+      { index: 0, label: 'P1', values: { a: 10, b: 5 } },
+      { index: 1, label: 'P2', values: { a: 20, b: null } },
+    ]);
   });
 
   it('draws one closed line, from the last category back to the first', async () => {
@@ -56,14 +71,21 @@ describe('radial-line-chart', () => {
   it('puts each value at a distance that follows it, between the rings', async () => {
     const root = await draw([0, 10, 20, 5]);
     const [zero = 0, outer = 0] = [Math.min(...ringsOf(root)), Math.max(...ringsOf(root))];
-    const at = (turn: number): number => piecesOf(root).flat().find((place) => place.turn === turn)?.radius ?? 0;
+    const at = (turn: number): number =>
+      piecesOf(root)
+        .flat()
+        .find((place) => place.turn === turn)?.radius ?? 0;
     expect([0, 90, 180, 270].map((turn) => (at(turn) - zero) / (outer - zero))).toEqual([0, 0.5, 1, 0.25].map((share) => expect.closeTo(share, 2)));
   });
 
   it('breaks the line at a missing value, and goes on after it', async () => {
     const pieces = piecesOf(await draw([10, 20, null, 30, 40, Infinity, 15, 25]));
     const ends = pieces.map((piece) => [piece[0]?.turn, piece.at(-1)?.turn]);
-    expect(ends).toEqual([[0, 45], [135, 180], [270, 0]]);
+    expect(ends).toEqual([
+      [0, 45],
+      [135, 180],
+      [270, 0],
+    ]);
   });
 
   it('shows a value with no value beside it as a dot, because no line reaches it', async () => {
@@ -84,7 +106,8 @@ describe('radial-line-chart', () => {
   it('gives each line a pattern of its own, the same in the plot and in the legend', async () => {
     const series = [...two, { key: 'c', label: 'Target' }];
     const host = await mountElement(TAG, { data: rows([1, 2, 3], [3, 2, 1]), series });
-    const patterns = (where: string): string[] => allInside(host, `${where} .cf-radial-line-chart__line`).map((line) => line.getAttribute('class') ?? '');
+    const patterns = (where: string): string[] =>
+      allInside(host, `${where} .cf-radial-line-chart__line`).map((line) => line.getAttribute('class') ?? '');
     expect(new Set(patterns('[part="legend"]')).size).toBe(3);
     expect(patterns('[part="plot"]')).toEqual(patterns('[part="legend"]'));
     expect(textsOf(host, '.cf-legend__label')).toEqual(['This year', 'Last year', 'Target']);
@@ -132,5 +155,10 @@ describe('radial-line-chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['cf-radial-line-chart__dot', ...[5, 6, 7, 8].map((n) => `cf-radial-line-chart__series--s${n}`), 'cf-radial-line-chart__spoke--active', 'cf-radial-line-chart__tooltip-row'],
+  classes: [
+    'cf-radial-line-chart__dot',
+    ...[5, 6, 7, 8].map((n) => `cf-radial-line-chart__series--s${n}`),
+    'cf-radial-line-chart__spoke--active',
+    'cf-radial-line-chart__tooltip-row',
+  ],
 });

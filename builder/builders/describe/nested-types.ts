@@ -17,7 +17,8 @@ export interface NamedType {
 const DECLARATION = /^export (?:declare )?(?:interface|type) (\w+)\b(?:.*;$|.*(?:\n[ \t].*)*\n\}.*$)/gm;
 
 /** The exported types of one types file, by name. */
-export const declarationsIn = (text: string): ReadonlyMap<string, string> => new Map([...text.matchAll(DECLARATION)].map((found) => [found[1] ?? '', found[0]]));
+export const declarationsIn = (text: string): ReadonlyMap<string, string> =>
+  new Map([...text.matchAll(DECLARATION)].map((found) => [found[1] ?? '', found[0]]));
 
 const fileOf = (id: string): string => /(?:^|\/)src\/(.+?)\.tsx?::/.exec(id)?.[1] ?? '';
 

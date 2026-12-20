@@ -18,10 +18,15 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-password-input',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
-    '../../actions/button/button.css', 'password-input.css',
-    '../../../shared/floating-label.css', 'password-input.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../text-input/text-input.css',
+    '../../actions/button/button.css',
+    'password-input.css',
+    '../../../shared/floating-label.css',
+    'password-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -58,20 +63,41 @@ export class CfPasswordInput extends CfTextControl {
 
   private input() {
     return (
-      <input part="input" id="control" class="cf-text-input cf-password-input__input" type={this.shown ? 'text' : 'password'}
-        name={this.name || undefined} value={this.value ?? ''} ref={liveValue(this.value ?? '')}
-        autocomplete={this.autocomplete || undefined} autocapitalize="off" spellcheck={false}
-        minLength={this.minlength ?? undefined} maxLength={this.maxlength ?? undefined}
-        required={this.required} disabled={this.disabled}
-        aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
-        onInput={this.handleInput} onChange={this.handleChange} onKeyDown={this.handleKeydown} />
+      <input
+        part="input"
+        id="control"
+        class="cf-text-input cf-password-input__input"
+        type={this.shown ? 'text' : 'password'}
+        name={this.name || undefined}
+        value={this.value ?? ''}
+        ref={liveValue(this.value ?? '')}
+        autocomplete={this.autocomplete || undefined}
+        autocapitalize="off"
+        spellcheck={false}
+        minLength={this.minlength ?? undefined}
+        maxLength={this.maxlength ?? undefined}
+        required={this.required}
+        disabled={this.disabled}
+        aria-invalid={this.shownError ? 'true' : undefined}
+        aria-describedby={this.describedBy}
+        onInput={this.handleInput}
+        onChange={this.handleChange}
+        onKeyDown={this.handleKeydown}
+      />
     );
   }
 
   private toggleButton() {
     return (
-      <button part="toggle" type="button" class="cf-button cf-button--secondary cf-password-input__toggle"
-        aria-controls="control" aria-label={textOf(this.host, this.shown ? 'hidePassword' : 'showPassword')} disabled={this.disabled} onClick={this.toggle}>
+      <button
+        part="toggle"
+        type="button"
+        class="cf-button cf-button--secondary cf-password-input__toggle"
+        aria-controls="control"
+        aria-label={textOf(this.host, this.shown ? 'hidePassword' : 'showPassword')}
+        disabled={this.disabled}
+        onClick={this.toggle}
+      >
         <span>{textOf(this.host, this.shown ? 'hide' : 'show')}</span>
       </button>
     );
@@ -85,7 +111,9 @@ export class CfPasswordInput extends CfTextControl {
           {this.renderBox(this.input())}
           {this.toggleButton()}
         </div>
-        <p class="cf-visually-hidden-text" role="status">{this.announcement}</p>
+        <p class="cf-visually-hidden-text" role="status">
+          {this.announcement}
+        </p>
       </div>
     );
   }

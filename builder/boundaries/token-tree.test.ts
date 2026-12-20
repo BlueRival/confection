@@ -13,9 +13,17 @@ describe('parseTokenTree', () => {
 
   it.each([
     ['text that is not JSON', '{', 'a.tokens.json: '],
-    ['a member that is neither a token nor a group', JSON.stringify({ color: { red: 3 } }), 'a.tokens.json: color.red: this is neither a token nor a group'],
+    [
+      'a member that is neither a token nor a group',
+      JSON.stringify({ color: { red: 3 } }),
+      'a.tokens.json: color.red: this is neither a token nor a group',
+    ],
     ['a file that is not a group', '3', 'a.tokens.json: the file: this is neither a token nor a group'],
-    ['a token with a value of the wrong kind', JSON.stringify({ color: { red: { $type: 'color', $value: { hex: 3 } } } }), 'a.tokens.json: color.red: '],
+    [
+      'a token with a value of the wrong kind',
+      JSON.stringify({ color: { red: { $type: 'color', $value: { hex: 3 } } } }),
+      'a.tokens.json: color.red: ',
+    ],
     ['a group whose name starts with $', JSON.stringify({ $color: { red: COLOR } }), 'a.tokens.json: '],
   ])('refuses %s and names the place', (_what, text, message) => {
     expect(() => parseTokenTree(text, 'a.tokens.json')).toThrow(message);
@@ -23,7 +31,12 @@ describe('parseTokenTree', () => {
 });
 
 describe('an alias', () => {
-  it.each([['{color.red}', true], ['color.red', false], ['{}', false], [3, false]])('%s is an alias: %s', (value, expected) => {
+  it.each([
+    ['{color.red}', true],
+    ['color.red', false],
+    ['{}', false],
+    [3, false],
+  ])('%s is an alias: %s', (value, expected) => {
     expect(isAlias(value)).toBe(expected);
   });
 

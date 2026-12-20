@@ -12,7 +12,10 @@ export interface ValueAxis {
 }
 
 // The ends of the value axis and its ticks for the values `all`. `min` and `max` fix an end of the axis.
-export function valueAxis(all: readonly number[], { min, max, area, height, fmt }: { min?: number; max?: number; area: boolean; height: number; fmt: FormatOptions }): ValueAxis {
+export function valueAxis(
+  all: readonly number[],
+  { min, max, area, height, fmt }: { min?: number; max?: number; area: boolean; height: number; fmt: FormatOptions },
+): ValueAxis {
   const fixedLo = min !== undefined && Number.isFinite(min);
   const fixedHi = max !== undefined && Number.isFinite(max);
   let lo = fixedLo ? min : Math.min(...all);
@@ -45,7 +48,11 @@ export function lastValuesOf(dates: readonly ChartRow[], series: readonly LineSe
 }
 
 // The room right of the plot for the end labels: the widest one, and 20 px.
-export const endRoom = (last: readonly (LastValue | null)[], labelOf: (v: number) => string): number => Math.max(48, Math.ceil(Math.max(...last.filter((l): l is LastValue => l !== null).map((l) => labelOf(l.v).length)) * VALUE_FONT * VALUE_GLYPH) + 20);
+export const endRoom = (last: readonly (LastValue | null)[], labelOf: (v: number) => string): number =>
+  Math.max(
+    48,
+    Math.ceil(Math.max(...last.filter((l): l is LastValue => l !== null).map((l) => labelOf(l.v).length)) * VALUE_FONT * VALUE_GLYPH) + 20,
+  );
 
 // The scale of the value axis. A value outside a fixed range is drawn at the edge of the plot.
 export function clampedScale(axisLo: number, axisHi: number, [from, to]: readonly [number, number]): (v: number) => number {
@@ -59,12 +66,19 @@ export function pathsOf(dates: readonly ChartRow[], key: string, xs: readonly nu
   let pen: [number, number][] | null = null;
   dates.forEach((row, i) => {
     const v = row.values?.[key];
-    if (typeof v !== 'number') { pen = null; return; }
-    if (!pen) { pen = []; paths.push(pen); }
+    if (typeof v !== 'number') {
+      pen = null;
+      return;
+    }
+    if (!pen) {
+      pen = [];
+      paths.push(pen);
+    }
     pen.push([nth(xs, i), y(v)]);
   });
   return paths;
 }
 
 // The `d` of a series line from its paths.
-export const pathFor = (paths: readonly Path[]): string => paths.map((path) => path.map(([px, py], n) => `${n ? 'L' : 'M'}${px.toFixed(1)},${py.toFixed(1)}`).join('')).join('');
+export const pathFor = (paths: readonly Path[]): string =>
+  paths.map((path) => path.map(([px, py], n) => `${n ? 'L' : 'M'}${px.toFixed(1)},${py.toFixed(1)}`).join('')).join('');

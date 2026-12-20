@@ -172,7 +172,9 @@ export class CfTooltip {
 
   private readonly handleEnter = (): void => this.schedule();
   private readonly handleLeave = (): void => this.hideNow();
-  private readonly handleSlotChange = (): void => { void this.syncDescription(); };
+  private readonly handleSlotChange = (): void => {
+    void this.syncDescription();
+  };
 
   // Keyboard focus shows the tooltip. Focus from a mouse click does not.
   private readonly handleFocusin = (event: FocusEvent): void => {
@@ -189,10 +191,19 @@ export class CfTooltip {
       'cf-tooltip--align-end': this._align === 'end',
     };
     return (
-      <div part="container" class={classes} onMouseEnter={this.handleEnter} onMouseLeave={this.handleLeave}
-        onFocusin={this.handleFocusin} onFocusout={this.handleLeave} onPointerDown={this.handleLeave}>
+      <div
+        part="container"
+        class={classes}
+        onMouseEnter={this.handleEnter}
+        onMouseLeave={this.handleLeave}
+        onFocusin={this.handleFocusin}
+        onFocusout={this.handleLeave}
+        onPointerDown={this.handleLeave}
+      >
         <slot onSlotchange={this.handleSlotChange}></slot>
-        <div part="bubble" class="cf-tooltip__bubble" role="tooltip" aria-hidden="true" style={{ '--_tooltip-shift': `${this._shift}px` }}>{this.text}</div>
+        <div part="bubble" class="cf-tooltip__bubble" role="tooltip" aria-hidden="true" style={{ '--_tooltip-shift': `${this._shift}px` }}>
+          {this.text}
+        </div>
       </div>
     );
   }

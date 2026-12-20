@@ -18,14 +18,16 @@ function read(file: string): string {
 const IMPORT = /(?:^|\n)\s*(?:import|export)\s[^'"]*?from\s+'([^']+)'|(?:^|\n)\s*import\s+'([^']+)'/gu;
 
 // The specifiers of the import and export statements of a file.
-const importsOf = (file: string): string[] =>
-  [...readFileSync(file, 'utf8').matchAll(IMPORT)].map(match => match[1] ?? match[2] ?? '');
+const importsOf = (file: string): string[] => [...readFileSync(file, 'utf8').matchAll(IMPORT)].map((match) => match[1] ?? match[2] ?? '');
 
 // What is wrong with one specifier of a file, or null. A package resolves from the folder of the file that
 // imports it, so only a file in .github/scripts reaches what .github/scripts/package.json installs.
 function faultOf(file: string, specifier: string, listed: ReadonlySet<string>): string | null {
   if (specifier.startsWith('node:') || specifier.startsWith('.')) return null;
-  const name = specifier.split('/').slice(0, specifier.startsWith('@') ? 2 : 1).join('/');
+  const name = specifier
+    .split('/')
+    .slice(0, specifier.startsWith('@') ? 2 : 1)
+    .join('/');
   const inScripts = !relative(SCRIPTS, file).startsWith('..');
   return inScripts && listed.has(name) ? null : `${relative(ROOT, file)} imports ${specifier}`;
 }
@@ -33,7 +35,9 @@ function faultOf(file: string, specifier: string, listed: ReadonlySet<string>): 
 // Every import that the release scripts load, through every file they reach, that their own install
 // does not hold. An explicit stack walks the files.
 function unreachable(listed: ReadonlySet<string>): string[] {
-  const stack = readdirSync(SCRIPTS).filter(name => name.endsWith('.mts')).map(name => join(SCRIPTS, name));
+  const stack = readdirSync(SCRIPTS)
+    .filter((name) => name.endsWith('.mts'))
+    .map((name) => join(SCRIPTS, name));
   const seen = new Set<string>(stack);
   const faults: string[] = [];
   for (let file = stack.pop(); file !== undefined; file = stack.pop()) {
@@ -57,11 +61,7 @@ describe('.github/scripts/package.json', () => {
       JSON.parse(read('.github/scripts/package.json')),
       '.github/scripts/package.json is not valid',
     );
-    const development = parseWith(
-      z.looseObject({ dependencies: zodOf }),
-      JSON.parse(read('package.json')),
-      'package.json is not valid',
-    );
+    const development = parseWith(z.looseObject({ dependencies: zodOf }), JSON.parse(read('package.json')), 'package.json is not valid');
 
     assert.equal(scripts.dependencies.zod, development.dependencies.zod);
   });

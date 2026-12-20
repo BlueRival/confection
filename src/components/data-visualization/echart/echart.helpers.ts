@@ -77,10 +77,15 @@ export function stripColors(node: unknown): { value: unknown; found: boolean } {
   let found = false;
   for (let job = pending.pop(); job; job = pending.pop()) {
     if (job.kind === 'list') {
-      job.src.forEach((item, i) => { job.dst[i] = begin(item, pending); });
+      job.src.forEach((item, i) => {
+        job.dst[i] = begin(item, pending);
+      });
     } else {
       for (const [key, child] of Object.entries(job.src)) {
-        if (COLOR_KEYS.includes(key)) { found = true; continue; }
+        if (COLOR_KEYS.includes(key)) {
+          found = true;
+          continue;
+        }
         job.dst[key] = begin(child, pending);
       }
     }

@@ -15,7 +15,12 @@ const STATES = ['fresh', 'stale', 'failed'];
  */
 @Component({
   tag: 'cf-freshness-timestamp',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'freshness-timestamp.css', 'freshness-timestamp.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    'freshness-timestamp.css',
+    'freshness-timestamp.host.css',
+  ],
   shadow: true,
 })
 export class CfFreshnessTimestamp {
@@ -37,9 +42,17 @@ export class CfFreshnessTimestamp {
     const classes = { 'cf-freshness-timestamp': true, [`cf-freshness-timestamp--${state}`]: state !== 'fresh' };
     return (
       <p part="base" class={classes}>
-        <span part="label" class="cf-freshness-timestamp__label">{this.label}</span>
-        <time part="time" class="cf-freshness-timestamp__time" dateTime={this.datetime || undefined}>{this.time}</time>
-        {state !== 'fresh' && this.note ? <span part="note" class="cf-freshness-timestamp__note">{this.note}</span> : null}
+        <span part="label" class="cf-freshness-timestamp__label">
+          {this.label}
+        </span>
+        <time part="time" class="cf-freshness-timestamp__time" dateTime={this.datetime || undefined}>
+          {this.time}
+        </time>
+        {state !== 'fresh' && this.note ? (
+          <span part="note" class="cf-freshness-timestamp__note">
+            {this.note}
+          </span>
+        ) : null}
       </p>
     );
   }

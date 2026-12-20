@@ -30,7 +30,8 @@ function valueOf(name: string, map: ReadonlyMap<string, string>): string {
 }
 
 /** The html with every token reference replaced by its value. It throws for a token that is not in the map. */
-export const resolveTokens = (html: string, map: ReadonlyMap<string, string>): string => html.replace(REFERENCE, (_match, name: string) => valueOf(name, map));
+export const resolveTokens = (html: string, map: ReadonlyMap<string, string>): string =>
+  html.replace(REFERENCE, (_match, name: string) => valueOf(name, map));
 
 /** The `var(` references that are left in the html. */
 export const findUnresolved = (html: string): readonly string[] => html.match(/var\([^)]*\)?/g) ?? [];

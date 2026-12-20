@@ -62,5 +62,9 @@ export function valuesModule(values: LibraryValues): string {
 
 /** The text of src/generated/palette.ts: the names that the `color` setting of an element may have. */
 export function paletteModule(offered: readonly string[]): string {
-  return ['// The palette names of the config. Written by the builder; do not edit.', `export const PALETTE_NAMES: readonly string[] = ${JSON.stringify(offered)};`, ''].join('\n');
+  return [
+    '// The palette names of the config. Written by the builder; do not edit.',
+    `export const PALETTE_NAMES: readonly string[] = ${JSON.stringify(offered)};`,
+    '',
+  ].join('\n');
 }

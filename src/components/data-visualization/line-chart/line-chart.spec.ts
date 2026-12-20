@@ -35,9 +35,14 @@ describe('what a line chart shows beside its lines', () => {
   });
 
   it('draws every reference line, and no note for a date that is not in the data', async () => {
-    const note = (date: string): Promise<ShadowRoot> => drawChart('cf-line-chart', {
-      data, series, reference: { value: 11, label: 'Goal' }, references: [{ value: 12, label: 'Limit' }], annotations: [{ date, text: 'Launch' }],
-    });
+    const note = (date: string): Promise<ShadowRoot> =>
+      drawChart('cf-line-chart', {
+        data,
+        series,
+        reference: { value: 11, label: 'Goal' },
+        references: [{ value: 12, label: 'Limit' }],
+        annotations: [{ date, text: 'Launch' }],
+      });
     const drawn = await note('2026-10-02');
     expect([...drawn.querySelectorAll('.cf-reference-line__label')].map((one) => one.textContent)).toEqual(['Goal, 11', 'Limit, 12']);
     expect(drawn.querySelectorAll('.cf-chart-annotation__box')).toHaveLength(1);
@@ -47,10 +52,33 @@ describe('what a line chart shows beside its lines', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['cf-line-chart__area--s2', 'cf-line-chart__area--s3', 'cf-line-chart__area--s4', 'cf-line-chart__area--s5',
-    'cf-line-chart__area--s6', 'cf-line-chart__area--s7', 'cf-line-chart__area--s8', 'cf-line-chart__crosshair', 'cf-line-chart__dot--s4', 'cf-line-chart__dot--s5', 'cf-line-chart__dot--s6',
-    'cf-line-chart__dot--s7', 'cf-line-chart__dot--s8', 'cf-line-chart__key--s1', 'cf-line-chart__key--s2', 'cf-line-chart__key--s3',
-    'cf-line-chart__key--s4', 'cf-line-chart__key--s5', 'cf-line-chart__key--s6', 'cf-line-chart__key--s7', 'cf-line-chart__key--s8', 'cf-line-chart__line--s4', 'cf-line-chart__line--s5',
-    'cf-line-chart__line--s6', 'cf-line-chart__line--s7', 'cf-line-chart__line--s8', 'cf-line-chart__tooltip-row',
+  classes: [
+    'cf-line-chart__area--s2',
+    'cf-line-chart__area--s3',
+    'cf-line-chart__area--s4',
+    'cf-line-chart__area--s5',
+    'cf-line-chart__area--s6',
+    'cf-line-chart__area--s7',
+    'cf-line-chart__area--s8',
+    'cf-line-chart__crosshair',
+    'cf-line-chart__dot--s4',
+    'cf-line-chart__dot--s5',
+    'cf-line-chart__dot--s6',
+    'cf-line-chart__dot--s7',
+    'cf-line-chart__dot--s8',
+    'cf-line-chart__key--s1',
+    'cf-line-chart__key--s2',
+    'cf-line-chart__key--s3',
+    'cf-line-chart__key--s4',
+    'cf-line-chart__key--s5',
+    'cf-line-chart__key--s6',
+    'cf-line-chart__key--s7',
+    'cf-line-chart__key--s8',
+    'cf-line-chart__line--s4',
+    'cf-line-chart__line--s5',
+    'cf-line-chart__line--s6',
+    'cf-line-chart__line--s7',
+    'cf-line-chart__line--s8',
+    'cf-line-chart__tooltip-row',
   ],
 });

@@ -52,7 +52,12 @@ export async function buildPackage({ confection, application }: Places, request:
   const name = packageName(request.name ?? path.basename(out));
   const previous = previousLibrary(out);
   const angularCompiler = packageFolder('@angular/compiler-cli', path.join(application, 'package.json'));
-  const packageJson = libraryPackage({ name, confection: JSON.parse(fs.readFileSync(path.join(confection, 'package.json'), 'utf8')), previous, angular: angularCompiler !== undefined });
+  const packageJson = libraryPackage({
+    name,
+    confection: JSON.parse(fs.readFileSync(path.join(confection, 'package.json'), 'utf8')),
+    previous,
+    angular: angularCompiler !== undefined,
+  });
   const work = makeWorkFolder({ confection, packageJson, angularCompiler, isPart: request.isPart ?? (() => true) });
   try {
     await buildLibrary(work, config);

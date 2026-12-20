@@ -12,20 +12,56 @@ export function endMarks(cx: number, cy: number, slot: number): VNode {
 }
 
 // The area under the line, closed down to `floor` at the last and first points, and the line itself.
-export function lineMarks({ d, area, slot, lastX, firstX, floor }: { d: string; area: boolean; slot: number; lastX: number; firstX: number; floor: string }): VNode {
+export function lineMarks({
+  d,
+  area,
+  slot,
+  lastX,
+  firstX,
+  floor,
+}: {
+  d: string;
+  area: boolean;
+  slot: number;
+  lastX: number;
+  firstX: number;
+  floor: string;
+}): VNode {
   return (
     <Fragment>
-      {area ? <path class={`cf-sparkline__area cf-sparkline__area--s${slot}`} d={`${d}L${lastX.toFixed(1)},${floor}L${firstX.toFixed(1)},${floor}Z`}></path> : null}
+      {area ? (
+        <path class={`cf-sparkline__area cf-sparkline__area--s${slot}`} d={`${d}L${lastX.toFixed(1)},${floor}L${firstX.toFixed(1)},${floor}Z`}></path>
+      ) : null}
       <path class={`cf-sparkline__line cf-sparkline__line--s${slot}`} d={d}></path>
     </Fragment>
   );
 }
 
 // The drawing: an image with a name, or hidden from assistive technology when decorative.
-export function sparkSvg({ w, plotH, label, decorative, children }: { w: number; plotH: number; label: string; decorative: boolean; children?: VNode[] }): VNode {
+export function sparkSvg({
+  w,
+  plotH,
+  label,
+  decorative,
+  children,
+}: {
+  w: number;
+  plotH: number;
+  label: string;
+  decorative: boolean;
+  children?: VNode[];
+}): VNode {
   return (
-    <svg class="cf-sparkline__svg" part="svg" width={w} height={plotH} viewBox={children ? `0 0 ${w} ${plotH}` : undefined}
-      role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : label} aria-hidden={decorative ? 'true' : undefined}>
+    <svg
+      class="cf-sparkline__svg"
+      part="svg"
+      width={w}
+      height={plotH}
+      viewBox={children ? `0 0 ${w} ${plotH}` : undefined}
+      role={decorative ? undefined : 'img'}
+      aria-label={decorative ? undefined : label}
+      aria-hidden={decorative ? 'true' : undefined}
+    >
       {children}
     </svg>
   );

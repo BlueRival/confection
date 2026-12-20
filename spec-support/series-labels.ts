@@ -21,7 +21,9 @@ function fillOf(label: Element, labelClass: string): Element | null {
  * in its class. The count of the labels in such fills comes with it, so a test can tell that the drawing has some.
  */
 export function labelsOffTheirFill(root: ShadowRoot, labelClass: string): { readonly inFills: number; readonly off: string[] } {
-  const pairs = [...root.querySelectorAll(`.${labelClass}`)].map((label) => ({ label, series: seriesOf(fillOf(label, labelClass)) })).filter((pair) => pair.series !== undefined);
+  const pairs = [...root.querySelectorAll(`.${labelClass}`)]
+    .map((label) => ({ label, series: seriesOf(fillOf(label, labelClass)) }))
+    .filter((pair) => pair.series !== undefined);
   return { inFills: pairs.length, off: pairs.filter((pair) => seriesOf(pair.label) !== pair.series).map((pair) => pair.label.textContent ?? '') };
 }
 

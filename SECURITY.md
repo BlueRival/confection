@@ -19,8 +19,8 @@ reproduce it.
 
 Every version before 1.0.0 is a pre-release. Only the newest release gets security fixes.
 
-| Version                     | Security fixes |
-| --------------------------- | -------------- |
-| The newest 0.y.z release    | Yes            |
-| Every older 0.y.z release   | No             |
-| 0.1.1 and older on npm      | No. Those versions are an unrelated package from 2012. |
+| Version                   | Security fixes                                         |
+| ------------------------- | ------------------------------------------------------ |
+| The newest 0.y.z release  | Yes                                                    |
+| Every older 0.y.z release | No                                                     |
+| 0.1.1 and older on npm    | No. Those versions are an unrelated package from 2012. |

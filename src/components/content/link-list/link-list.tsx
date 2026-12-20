@@ -79,11 +79,22 @@ export class CfLinkList {
   private renderLink({ text, href, description, external }: DrawnLink): VNode {
     return (
       <li part="item" class="cf-link-list__item">
-        <a part="link" class="cf-link-list__link" href={href || '#'} target={external ? NEW_TAB_TARGET : undefined} rel={external ? NEW_TAB_REL : undefined}>
-          <span>{text}</span><Icon name={external ? NEW_TAB_ICON : 'arrow-right'} class="cf-link-list__icon" />
+        <a
+          part="link"
+          class="cf-link-list__link"
+          href={href || '#'}
+          target={external ? NEW_TAB_TARGET : undefined}
+          rel={external ? NEW_TAB_REL : undefined}
+        >
+          <span>{text}</span>
+          <Icon name={external ? NEW_TAB_ICON : 'arrow-right'} class="cf-link-list__icon" />
           {external ? <span class="cf-visually-hidden-text">{NEW_TAB_TEXT}</span> : null}
         </a>
-        {description ? <p part="description" class="cf-link-list__description">{description}</p> : null}
+        {description ? (
+          <p part="description" class="cf-link-list__description">
+            {description}
+          </p>
+        ) : null}
       </li>
     );
   }
@@ -92,7 +103,11 @@ export class CfLinkList {
     const Heading = headingTag(this.headingLevel, 2);
     return (
       <nav part="base" class={{ 'cf-link-list': true, 'cf-link-list--compact': this.compact }} aria-labelledby={this.heading ? 'title' : undefined}>
-        {this.heading ? <Heading part="title" class="cf-link-list__title" id="title">{this.heading}</Heading> : null}
+        {this.heading ? (
+          <Heading part="title" class="cf-link-list__title" id="title">
+            {this.heading}
+          </Heading>
+        ) : null}
         <ul part="list" class="cf-link-list__list">
           {this.drawnLinks().map((link) => this.renderLink(link))}
         </ul>

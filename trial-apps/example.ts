@@ -13,7 +13,19 @@ const FILES: Readonly<Record<Exclude<Application, 'html'>, readonly string[]>> =
 };
 
 const stylesSchema = z.object({ styles: z.array(z.string().min(1)).min(1) }).strict();
-const workspaceSchema = z.object({ projects: z.object({ trial: z.object({ architect: z.object({ build: z.object({ configurations: z.object({ example: z.object({}).loose() }).loose() }).loose() }).loose() }).loose() }).loose() }).loose();
+const workspaceSchema = z
+  .object({
+    projects: z
+      .object({
+        trial: z
+          .object({
+            architect: z.object({ build: z.object({ configurations: z.object({ example: z.object({}).loose() }).loose() }).loose() }).loose(),
+          })
+          .loose(),
+      })
+      .loose(),
+  })
+  .loose();
 
 /** The plain HTML example, which is the inside of a page, as a whole document. */
 export function examplePage(example: string): string {

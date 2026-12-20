@@ -26,7 +26,10 @@ function placesIn(host: HTMLElement, plot: string): Array<{ mark: HTMLElement; c
 }
 
 /** Three tests: the first sample of a chart is read with the keyboard, and with a pointer, and every sample is drawn with unusual data. */
-export function checkReading(samples: readonly Sample[], { plot = '[part="plot"]', atEnd = 'starts again', keepsPlaces = false }: Reading = {}): void {
+export function checkReading(
+  samples: readonly Sample[],
+  { plot = '[part="plot"]', atEnd = 'starts again', keepsPlaces = false }: Reading = {},
+): void {
   it('reads its values with the arrow keys, and shows none after Escape or when the value is gone', async () => {
     const [sample] = samples;
     if (sample === undefined) throw new Error('The chart has no sample');
@@ -93,7 +96,9 @@ const isRow = (row: unknown): row is Record<string, unknown> => typeof row === '
 // The row with the change made to its value, or to each of its values when it has several.
 function withValues(row: unknown, change: (value: unknown) => unknown): unknown {
   if (!isRow(row)) return typeof row === 'number' ? change(row) : row;
-  const values = isRow(row['values']) ? { values: Object.fromEntries(Object.entries(row['values']).map(([key, value]) => [key, change(value)])) } : {};
+  const values = isRow(row['values'])
+    ? { values: Object.fromEntries(Object.entries(row['values']).map(([key, value]) => [key, change(value)])) }
+    : {};
   return { ...row, ...('value' in row ? { value: change(row['value']) } : {}), ...values };
 }
 

@@ -26,9 +26,7 @@ export interface GanttPhaseSlot {
 }
 
 // A row in drawing order: a group row for a phase, or a task row.
-export type GanttRowKind =
-  | { type: 'group'; phase: GanttPhaseSlot; tasks: GanttTask[] }
-  | { type: 'task'; task: GanttTask; phase: GanttPhaseSlot };
+export type GanttRowKind = { type: 'group'; phase: GanttPhaseSlot; tasks: GanttTask[] } | { type: 'task'; task: GanttTask; phase: GanttPhaseSlot };
 
 // A placed row: its top and height, the lines of its name, where the name starts, its baseline, its date range (compact charts), and its index in reading order (-1 for a group).
 export interface GanttRow {

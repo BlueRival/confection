@@ -13,7 +13,12 @@ export abstract class CfListControl extends CfField {
   // Reads the comma-separated attribute.
   @AttrDeserialize('value')
   parseValue(text: string | null): string[] {
-    return text ? text.split(',').map((v) => v.trim()).filter(Boolean) : [];
+    return text
+      ? text
+          .split(',')
+          .map((v) => v.trim())
+          .filter(Boolean)
+      : [];
   }
 
   connectedCallback(): void {
@@ -33,9 +38,7 @@ export abstract class CfListControl extends CfField {
   }
 
   formStateRestoreCallback(state: FormData | string | null): void {
-    this.value = state instanceof FormData
-      ? state.getAll(this.name).filter((v): v is string => typeof v === 'string')
-      : [];
+    this.value = state instanceof FormData ? state.getAll(this.name).filter((v): v is string => typeof v === 'string') : [];
   }
 
   // The native control is a row of checkboxes, so "required" means that at least one value is chosen.

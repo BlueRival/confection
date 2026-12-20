@@ -17,12 +17,26 @@ describe('the worst contrast of a text color against every color behind it', () 
   });
 
   it('measures light text against the lightest color of a gradient, which is one of its stops', () => {
-    expect(math.worstRatio(WHITE, [[[255, 0, 0, 1], [0, 255, 255, 1]]])).toBeCloseTo(1.2539, 4);
+    expect(
+      math.worstRatio(WHITE, [
+        [
+          [255, 0, 0, 1],
+          [0, 255, 255, 1],
+        ],
+      ]),
+    ).toBeCloseTo(1.2539, 4);
   });
 
   it('measures dark text against the darkest color of a gradient, even where it lies between the stops', () => {
     // The ends give 5.25 and the middle 5.28; the darkest color, between them, gives 4.02.
-    expect(math.worstRatio(BLACK, [[[255, 0, 0, 1], [0, 255, 255, 1]]])).toBeCloseTo(4.0217, 4);
+    expect(
+      math.worstRatio(BLACK, [
+        [
+          [255, 0, 0, 1],
+          [0, 255, 255, 1],
+        ],
+      ]),
+    ).toBeCloseTo(4.0217, 4);
   });
 
   it('gives 1 when the text matches a color somewhere in the gradient', () => {
@@ -30,7 +44,12 @@ describe('the worst contrast of a text color against every color behind it', () 
   });
 
   it('takes the worst of all the parts of a gradient', () => {
-    expect(math.worstRatio(BLACK, [[WHITE, WHITE], [WHITE, [118, 118, 118, 1]]])).toBeCloseTo(4.6233, 3);
+    expect(
+      math.worstRatio(BLACK, [
+        [WHITE, WHITE],
+        [WHITE, [118, 118, 118, 1]],
+      ]),
+    ).toBeCloseTo(4.6233, 3);
   });
 
   it('cannot measure a text that lets a gradient show through', () => {
@@ -40,7 +59,17 @@ describe('the worst contrast of a text color against every color behind it', () 
 
 describe('the colors of a gradient laid over what is behind it', () => {
   it('mixes each stop with the color below', () => {
-    expect(math.compose([[[0, 0, 0, 0.5], [0, 0, 0, 0]]], [point(WHITE)])).toEqual([[[127.5, 127.5, 127.5, 1], WHITE]]);
+    expect(
+      math.compose(
+        [
+          [
+            [0, 0, 0, 0.5],
+            [0, 0, 0, 0],
+          ],
+        ],
+        [point(WHITE)],
+      ),
+    ).toEqual([[[127.5, 127.5, 127.5, 1], WHITE]]);
   });
 
   it('mixes a plain color over each part of a gradient', () => {
@@ -56,14 +85,21 @@ describe('the colors of a gradient laid over what is behind it', () => {
   });
 
   it('splits the stops into the parts between neighbors, and one color into a part of its own', () => {
-    expect(math.segmentsOf([BLACK, WHITE, BLACK])).toEqual([[BLACK, WHITE], [WHITE, BLACK]]);
+    expect(math.segmentsOf([BLACK, WHITE, BLACK])).toEqual([
+      [BLACK, WHITE],
+      [WHITE, BLACK],
+    ]);
     expect(math.segmentsOf([WHITE])).toEqual([point(WHITE)]);
   });
 });
 
 describe('the stop colors of a computed background', () => {
   it('reads the stops of a gradient in order, whatever their positions and hints', () => {
-    expect(math.stopsOf('linear-gradient(135deg, rgb(1, 2, 3), rgba(0, 0, 0, 0.5) 40%, 60%, rgb(4, 5, 6) 90% 100%)')).toEqual(['rgb(1, 2, 3)', 'rgba(0, 0, 0, 0.5)', 'rgb(4, 5, 6)']);
+    expect(math.stopsOf('linear-gradient(135deg, rgb(1, 2, 3), rgba(0, 0, 0, 0.5) 40%, 60%, rgb(4, 5, 6) 90% 100%)')).toEqual([
+      'rgb(1, 2, 3)',
+      'rgba(0, 0, 0, 0.5)',
+      'rgb(4, 5, 6)',
+    ]);
     expect(math.stopsOf('repeating-radial-gradient(circle at center, rgb(1, 2, 3), rgb(4, 5, 6) 10px)')).toEqual(['rgb(1, 2, 3)', 'rgb(4, 5, 6)']);
   });
 

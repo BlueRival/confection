@@ -24,7 +24,11 @@ import type { CardVariant } from '../../../shared/setting-types';
 @Component({
   tag: 'cf-link-card',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../card/card.css', 'link-card.css', 'link-card.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../card/card.css',
+    'link-card.css',
+    'link-card.host.css',
   ],
   shadow: true,
 })
@@ -58,9 +62,21 @@ export class CfLinkCard {
 
   private renderLink(): VNode {
     return (
-      <a part="link" class="cf-link-card__link" href={this.href || undefined} target={this.external ? NEW_TAB_TARGET : undefined} rel={this.external ? NEW_TAB_REL : undefined}>
+      <a
+        part="link"
+        class="cf-link-card__link"
+        href={this.href || undefined}
+        target={this.external ? NEW_TAB_TARGET : undefined}
+        rel={this.external ? NEW_TAB_REL : undefined}
+      >
         {this.heading}
-        {this.external ? [ICON_JOINER, <Icon name={NEW_TAB_ICON} class="cf-link-card__new-tab-icon" />, <span class="cf-visually-hidden-text">{NEW_TAB_TEXT}</span>] : null}
+        {this.external
+          ? [
+              ICON_JOINER,
+              <Icon name={NEW_TAB_ICON} class="cf-link-card__new-tab-icon" />,
+              <span class="cf-visually-hidden-text">{NEW_TAB_TEXT}</span>,
+            ]
+          : null}
       </a>
     );
   }
@@ -70,8 +86,16 @@ export class CfLinkCard {
     const Heading = headingTag(this.headingLevel);
     return (
       <header part="header" class="cf-card__header">
-        {this.eyebrow ? <p part="eyebrow" class="cf-card__eyebrow">{this.eyebrow}</p> : null}
-        {this.heading ? <Heading part="title" class="cf-card__title">{this.renderLink()}</Heading> : null}
+        {this.eyebrow ? (
+          <p part="eyebrow" class="cf-card__eyebrow">
+            {this.eyebrow}
+          </p>
+        ) : null}
+        {this.heading ? (
+          <Heading part="title" class="cf-card__title">
+            {this.renderLink()}
+          </Heading>
+        ) : null}
       </header>
     );
   }
@@ -82,8 +106,17 @@ export class CfLinkCard {
       <article part="base" class={classes}>
         <div class="cf-card__content">
           {this.renderHeader()}
-          {this.slots.has() ? <div part="body" class={{ 'cf-card__body': true, 'cf-card__body--text': this.slots.hasText() }}><slot></slot></div> : null}
-          {this.cue ? <span part="cue" class="cf-link-card__cue" aria-hidden="true">{this.cue}<Icon name="arrow-right" class="cf-link-card__icon" /></span> : null}
+          {this.slots.has() ? (
+            <div part="body" class={{ 'cf-card__body': true, 'cf-card__body--text': this.slots.hasText() }}>
+              <slot></slot>
+            </div>
+          ) : null}
+          {this.cue ? (
+            <span part="cue" class="cf-link-card__cue" aria-hidden="true">
+              {this.cue}
+              <Icon name="arrow-right" class="cf-link-card__icon" />
+            </span>
+          ) : null}
         </div>
       </article>
     );

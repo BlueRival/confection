@@ -62,6 +62,10 @@ export class CfTabsPanel {
   }
 
   render() {
-    return <div part="panel" class={{ 'cf-tabs__panel': true, 'cf-tabs__panel--contained': this.variant === 'contained' }}><slot></slot></div>;
+    return (
+      <div part="panel" class={{ 'cf-tabs__panel': true, 'cf-tabs__panel--contained': this.variant === 'contained' }}>
+        <slot></slot>
+      </div>
+    );
   }
 }

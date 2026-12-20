@@ -22,8 +22,12 @@ import { textOf } from '../../../shared/language/language';
 @Component({
   tag: 'cf-speed-dial',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../button/button.css', '../../navigation/dropdown-menu/dropdown-menu.css',
-    '../floating-action-button/floating-action-button.css', 'speed-dial.css', '../floating-action-button/floating-action-button.host.css',
+    '../../../shared/shadow-base.css',
+    '../button/button.css',
+    '../../navigation/dropdown-menu/dropdown-menu.css',
+    '../floating-action-button/floating-action-button.css',
+    'speed-dial.css',
+    '../floating-action-button/floating-action-button.host.css',
     'speed-dial.host.css',
   ],
   shadow: { delegatesFocus: true },
@@ -54,9 +58,18 @@ export class CfSpeedDial extends CfMenuBase {
     return (
       <div class={{ ...this.wrapperClasses(), 'cf-speed-dial': true }} onFocusout={this.handleFocusout}>
         <cf-tooltip text={this.label ?? textOf(this.host, 'actions')} placement="top" decorative disabled={this.open}>
-          <button part="trigger" id="trigger" type="button" class="cf-button cf-button--primary cf-floating-action-button"
-            aria-label={(this.label ?? textOf(this.host, 'actions')) || undefined} aria-haspopup="menu" aria-expanded={this.open ? 'true' : 'false'} aria-controls={`${this.uid}-menu`}
-            onClick={this.handleTriggerClick} onKeyDown={this.handleTriggerKeydown}>
+          <button
+            part="trigger"
+            id="trigger"
+            type="button"
+            class="cf-button cf-button--primary cf-floating-action-button"
+            aria-label={(this.label ?? textOf(this.host, 'actions')) || undefined}
+            aria-haspopup="menu"
+            aria-expanded={this.open ? 'true' : 'false'}
+            aria-controls={`${this.uid}-menu`}
+            onClick={this.handleTriggerClick}
+            onKeyDown={this.handleTriggerKeydown}
+          >
             <Icon name={this.open ? 'close' : this.icon} class="cf-floating-action-button__icon" />
           </button>
         </cf-tooltip>

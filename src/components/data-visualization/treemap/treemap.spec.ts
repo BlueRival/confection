@@ -40,6 +40,5 @@ describe('the labels inside the fills of cf-treemap', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['cf-treemap__label--other', 'cf-treemap__label--s8', 'cf-treemap__tile--active',
-  ],
+  classes: ['cf-treemap__label--other', 'cf-treemap__label--s8', 'cf-treemap__tile--active'],
 });

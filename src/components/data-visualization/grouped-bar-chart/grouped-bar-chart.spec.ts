@@ -18,13 +18,26 @@ describe('grouped-bar-chart', () => {
 });
 
 describe('grouped-bar-chart by a person', () => {
-  const SERIES = [{ key: 'a', label: 'Alpha' }, { key: 'b', label: 'Beta' }];
-  const DATA = [{ label: 'One', values: { a: 10, b: 5 } }, { label: 'Two', values: { a: 0, b: -4 } }, { label: 'Three', values: { a: 20 } }];
+  const SERIES = [
+    { key: 'a', label: 'Alpha' },
+    { key: 'b', label: 'Beta' },
+  ];
+  const DATA = [
+    { label: 'One', values: { a: 10, b: 5 } },
+    { label: 'Two', values: { a: 0, b: -4 } },
+    { label: 'Three', values: { a: 20 } },
+  ];
 
   it('reads each group with its series, a zero, a negative and a missing value, and tells the page once for each move', async () => {
     const host = await mountElement('cf-grouped-bar-chart', { series: SERIES, data: DATA, format: 'number' });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'End']);
-    expect(texts).toEqual(['One: Alpha 10, Beta 5', 'Two: Alpha 0, Beta -4', 'Three: Alpha 20, Beta No data', 'Two: Alpha 0, Beta -4', 'Three: Alpha 20, Beta No data']);
+    expect(texts).toEqual([
+      'One: Alpha 10, Beta 5',
+      'Two: Alpha 0, Beta -4',
+      'Three: Alpha 20, Beta No data',
+      'Two: Alpha 0, Beta -4',
+      'Three: Alpha 20, Beta No data',
+    ]);
     expect(indexesOf(told)).toEqual([0, 1, 2, 1, 2]);
   });
 
@@ -34,15 +47,19 @@ describe('grouped-bar-chart by a person', () => {
     const [a1, b1, a2, b2, a3] = bars;
     expect(a1?.height).toBeCloseTo(2 * (b1?.height ?? 0), 3);
     expect(a3?.height).toBeCloseTo(2 * (a1?.height ?? 0), 3);
-    expect(b2?.height).toBeCloseTo((b1?.height ?? 0) * 4 / 5, 3);
+    expect(b2?.height).toBeCloseTo(((b1?.height ?? 0) * 4) / 5, 3);
     expect(b2?.y0).toBeCloseTo(a1?.y1 ?? 0, 3);
     expect(a2).toBeNull();
     expect(bars).toHaveLength(5);
   });
 
   it('writes the value on the highest bar, on every bar with room when labels is all, and below a negative bar', async () => {
-    const values = async (settings: object): Promise<(string | null)[]> => [...(await drawn('cf-grouped-bar-chart', { series: SERIES, data: DATA, format: 'number', ...settings }, [600, 300]))
-      .querySelectorAll('.cf-grouped-bar-chart__value')].map((text) => text.textContent);
+    const values = async (settings: object): Promise<(string | null)[]> =>
+      [
+        ...(await drawn('cf-grouped-bar-chart', { series: SERIES, data: DATA, format: 'number', ...settings }, [600, 300])).querySelectorAll(
+          '.cf-grouped-bar-chart__value',
+        ),
+      ].map((text) => text.textContent);
     expect(await values({ labels: 'none' })).toEqual([]);
     expect(await values({ labels: 'auto' })).toEqual(['20']);
     expect(await values({ labels: 'all' })).toEqual(['10', '5', '0', '-4', '20']);
@@ -56,8 +73,16 @@ checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['color', 'valueLabel'],
   classes: [
-    'cf-grouped-bar-chart__key', 'cf-grouped-bar-chart__key--s2', 'cf-grouped-bar-chart__key--s3', 'cf-grouped-bar-chart__key--s4',
-    'cf-grouped-bar-chart__key--s5', 'cf-grouped-bar-chart__key--s6', 'cf-grouped-bar-chart__key--s7', 'cf-grouped-bar-chart__key--s8',
-    'cf-grouped-bar-chart__tip', 'cf-grouped-bar-chart__tip-row', 'cf-grouped-bar-chart__tip-value',
+    'cf-grouped-bar-chart__key',
+    'cf-grouped-bar-chart__key--s2',
+    'cf-grouped-bar-chart__key--s3',
+    'cf-grouped-bar-chart__key--s4',
+    'cf-grouped-bar-chart__key--s5',
+    'cf-grouped-bar-chart__key--s6',
+    'cf-grouped-bar-chart__key--s7',
+    'cf-grouped-bar-chart__key--s8',
+    'cf-grouped-bar-chart__tip',
+    'cf-grouped-bar-chart__tip-row',
+    'cf-grouped-bar-chart__tip-value',
   ],
 });

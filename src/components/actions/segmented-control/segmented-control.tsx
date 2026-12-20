@@ -63,7 +63,13 @@ export class CfSegmentedControl {
   private readonly observer = mutationObserver(() => this.collect());
 
   connectedCallback(): void {
-    this.observer.observe(this.host, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['value', 'icon', 'disabled'] });
+    this.observer.observe(this.host, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['value', 'icon', 'disabled'],
+    });
     this.collect();
   }
 
@@ -151,7 +157,9 @@ export class CfSegmentedControl {
     if (segment.disabled || this.disabled) return;
     const { value } = segment;
     const on = !this.values.includes(value);
-    this.values = this.segments().map((s) => s.value).filter((v) => (v === value ? on : this.values.includes(v)));
+    this.values = this.segments()
+      .map((s) => s.value)
+      .filter((v) => (v === value ? on : this.values.includes(v)));
     this.tell({ value, values: this.values });
   }
 
@@ -192,11 +200,23 @@ export class CfSegmentedControl {
     const off = segment.disabled || this.disabled;
     const narrow = Boolean(segment.icon);
     return (
-      <button part="segment" type="button" {...this.semantics(segment, index, selected, tabStop)} class={{ 'cf-segmented-control__segment': true, 'cf-segmented-control__segment--icon-narrow': narrow }}
-        aria-disabled={off ? 'true' : undefined} aria-label={segment.icon ? segment.label : undefined}
-        onClick={() => (this.multiple ? this.flip(segment) : this.choose(segment.value))}>
+      <button
+        part="segment"
+        type="button"
+        {...this.semantics(segment, index, selected, tabStop)}
+        class={{ 'cf-segmented-control__segment': true, 'cf-segmented-control__segment--icon-narrow': narrow }}
+        aria-disabled={off ? 'true' : undefined}
+        aria-label={segment.icon ? segment.label : undefined}
+        onClick={() => (this.multiple ? this.flip(segment) : this.choose(segment.value))}
+      >
         {isIconName(segment.icon) ? <Icon name={segment.icon} class="cf-segmented-control__icon" /> : null}
-        <span part="label" class={{ 'cf-segmented-control__label': true, 'cf-segmented-control__label--icon-narrow': narrow }} data-text={segment.label}>{segment.label}</span>
+        <span
+          part="label"
+          class={{ 'cf-segmented-control__label': true, 'cf-segmented-control__label--icon-narrow': narrow }}
+          data-text={segment.label}
+        >
+          {segment.label}
+        </span>
       </button>
     );
   }
@@ -213,10 +233,18 @@ export class CfSegmentedControl {
       'cf-segmented-control--full-width': this.fullWidth,
     };
     return (
-      <div part="container" class={classes} role={this.multiple ? 'group' : 'radiogroup'} aria-label={this.label || undefined}
-        aria-disabled={this.disabled ? 'true' : undefined} onKeyDown={this.handleKeydown}>
+      <div
+        part="container"
+        class={classes}
+        role={this.multiple ? 'group' : 'radiogroup'}
+        aria-label={this.label || undefined}
+        aria-disabled={this.disabled ? 'true' : undefined}
+        onKeyDown={this.handleKeydown}
+      >
         {segments.map((segment, i) => this.renderSegment(segment, i, selected, tabStop))}
-        <span hidden><slot></slot></span>
+        <span hidden>
+          <slot></slot>
+        </span>
       </div>
     );
   }

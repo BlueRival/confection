@@ -25,13 +25,27 @@
     transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .cf-donut-chart__segment--s2 { fill: var(--cf-color-dataviz-categorical-2); }
-  .cf-donut-chart__segment--s3 { fill: var(--cf-color-dataviz-categorical-3); }
-  .cf-donut-chart__segment--s4 { fill: var(--cf-color-dataviz-categorical-4); }
-  .cf-donut-chart__segment--s5 { fill: var(--cf-color-dataviz-categorical-5); }
-  .cf-donut-chart__segment--s6 { fill: var(--cf-color-dataviz-categorical-6); }
-  .cf-donut-chart__segment--s7 { fill: var(--cf-color-dataviz-categorical-7); }
-  .cf-donut-chart__segment--s8 { fill: var(--cf-color-dataviz-categorical-8); }
+  .cf-donut-chart__segment--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-donut-chart__segment--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-donut-chart__segment--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-donut-chart__segment--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-donut-chart__segment--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-donut-chart__segment--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-donut-chart__segment--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
 
   .cf-donut-chart__segment--other {
     fill: var(--cf-color-dataviz-status-neutral);

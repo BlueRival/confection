@@ -32,8 +32,12 @@ export interface RadioOption {
 @Component({
   tag: 'cf-radio-group',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'radio-group.css', 'radio-group.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css',
+    'radio-group.css',
+    'radio-group.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
@@ -62,13 +66,29 @@ export class CfRadioGroup extends CfFormControl {
     const id = `option-${index}`;
     return (
       <div part="option" class="cf-radio-group__option">
-        <input part="input" id={id} class="cf-radio-group__input" type="radio" name="group" value={option.value}
-          checked={option.value === this.value} disabled={this.disabled || option.disabled} required={this.required}
+        <input
+          part="input"
+          id={id}
+          class="cf-radio-group__input"
+          type="radio"
+          name="group"
+          value={option.value}
+          checked={option.value === this.value}
+          disabled={this.disabled || option.disabled}
+          required={this.required}
           aria-describedby={option.hint ? `${id}-hint` : undefined}
-          onInput={this.handleInput} onChange={this.handleChange} />
+          onInput={this.handleInput}
+          onChange={this.handleChange}
+        />
         <span part="circle" class="cf-radio-group__circle" aria-hidden="true"></span>
-        <label part="label" class="cf-radio-group__label" htmlFor={id}>{option.label}</label>
-        {option.hint ? <p part="hint" class="cf-radio-group__hint" id={`${id}-hint`}>{option.hint}</p> : null}
+        <label part="label" class="cf-radio-group__label" htmlFor={id}>
+          {option.label}
+        </label>
+        {option.hint ? (
+          <p part="hint" class="cf-radio-group__hint" id={`${id}-hint`}>
+            {option.hint}
+          </p>
+        ) : null}
       </div>
     );
   }
@@ -77,8 +97,12 @@ export class CfRadioGroup extends CfFormControl {
     const options = this.options ?? [];
     const inline = this.inline && options.length <= INLINE_MAX;
     return (
-      <fieldset part="group" class={{ 'cf-radio-group': true, 'cf-radio-group--error': Boolean(this.error) }}
-        disabled={this.disabled} aria-describedby={this.describedBy}>
+      <fieldset
+        part="group"
+        class={{ 'cf-radio-group': true, 'cf-radio-group--error': Boolean(this.error) }}
+        disabled={this.disabled}
+        aria-describedby={this.describedBy}
+      >
         {this.renderLabel('legend')}
         <div class="cf-radio-group__body">
           {this.renderHint()}

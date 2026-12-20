@@ -32,12 +32,21 @@ const dimensionSchema = z.object({ value: z.number(), unit: z.string() }).readon
 type Dimension = z.infer<typeof dimensionSchema>;
 const colorSchema = z.object({ hex: z.string(), alpha: z.number().optional() }).readonly();
 type Color = z.infer<typeof colorSchema>;
-const shadowLayerSchema = z.object({ offsetX: dimensionSchema, offsetY: dimensionSchema, blur: dimensionSchema, spread: dimensionSchema, color: colorSchema }).readonly();
+const shadowLayerSchema = z
+  .object({ offsetX: dimensionSchema, offsetY: dimensionSchema, blur: dimensionSchema, spread: dimensionSchema, color: colorSchema })
+  .readonly();
 const shadowSchema = z.union([shadowLayerSchema, z.array(shadowLayerSchema).readonly()]);
 const fluidSchema = z.object({ min: dimensionSchema, max: dimensionSchema, minViewport: z.string(), maxViewport: z.string() }).readonly();
 type Fluid = z.infer<typeof fluidSchema>;
 /** What the extension of the system on a token may say. */
-const extensionSchema = z.object({ unit: z.string().optional(), textTransform: z.string().optional(), fontVariantNumeric: z.string().optional(), fluid: fluidSchema.optional() }).readonly();
+const extensionSchema = z
+  .object({
+    unit: z.string().optional(),
+    textTransform: z.string().optional(),
+    fontVariantNumeric: z.string().optional(),
+    fluid: fluidSchema.optional(),
+  })
+  .readonly();
 const fontFamilySchema = z.union([z.string(), z.array(z.string()).readonly()]);
 
 /** What names things in the files the step writes: the prefix of the custom properties, and the group of tokens whose dimensions are written in rem (a role of the template). */
@@ -66,7 +75,8 @@ export const num = (value: number): string => String(Number(value.toFixed(4)));
 export const refName = (prefix: string, path: string): string => `--${prefix}-${path.split('.').join('-')}`;
 
 // The value of a token as `schema` reads it. A token file that gives a value of another shape is refused with the file and the token named.
-const valueOf = <Schema extends z.ZodType>(schema: Schema, token: Token): z.infer<Schema> => parsed(schema, token.$value, `${token.filePath}: ${token.path.join('.')}`);
+const valueOf = <Schema extends z.ZodType>(schema: Schema, token: Token): z.infer<Schema> =>
+  parsed(schema, token.$value, `${token.filePath}: ${token.path.join('.')}`);
 
 const extensionOf = (prefix: string, token: Token): z.infer<typeof extensionSchema> =>
   parsed(extensionSchema, token.$extensions?.[prefix] ?? {}, `${token.filePath}: ${token.path.join('.')} ($extensions.${prefix})`);
@@ -82,7 +92,8 @@ function dimensionCss(dimension: Dimension, path: string, space: string): string
   return `${num(dimension.value)}${dimension.unit}`;
 }
 
-const familyCss = (families: readonly string[]): string => families.map((family) => (GENERIC_FAMILIES.has(family) ? family : `"${family}"`)).join(', ');
+const familyCss = (families: readonly string[]): string =>
+  families.map((family) => (GENERIC_FAMILIES.has(family) ? family : `"${family}"`)).join(', ');
 
 // A shadow that nobody sees. The word none is valid only alone: beside another shadow it makes the browser drop the whole list.
 const NO_SHADOW = '0 0 #0000';

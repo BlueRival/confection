@@ -7,6 +7,16 @@ const UPTIME = Array.from({ length: 30 }, (_, i) => Math.round((99.7 + WAVE[(i +
 
 export const samples: readonly Sample[] = [
   { name: 'Spend as a line', tag: 'cf-sparkline', settings: { label: 'Spend, last 30 days', format: 'currency', color: 1, data: SPEND }, html: '' },
-  { name: 'Open findings as an area', tag: 'cf-sparkline', settings: { label: 'Open findings, last 30 days', format: 'number', color: 2, area: true, data: FINDINGS }, html: '' },
-  { name: 'Uptime with a gap', tag: 'cf-sparkline', settings: { label: 'Uptime, last 30 days', format: 'percent', color: 3, data: UPTIME.map((v, i) => (i >= 12 && i <= 14 ? null : v)) }, html: '' },
+  {
+    name: 'Open findings as an area',
+    tag: 'cf-sparkline',
+    settings: { label: 'Open findings, last 30 days', format: 'number', color: 2, area: true, data: FINDINGS },
+    html: '',
+  },
+  {
+    name: 'Uptime with a gap',
+    tag: 'cf-sparkline',
+    settings: { label: 'Uptime, last 30 days', format: 'percent', color: 3, data: UPTIME.map((v, i) => (i >= 12 && i <= 14 ? null : v)) },
+    html: '',
+  },
 ];

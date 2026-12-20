@@ -23,7 +23,10 @@ const markedSchema = z.object({ [MARK]: z.object({ builtWith: z.string() }) });
 const OF_ANGULAR = new Set(['@angular/core', 'rxjs']);
 
 // A package name as npm takes it: lower case, with an optional scope.
-const nameSchema = z.string().max(214).regex(/^(?:@[a-z0-9~-][a-z0-9._~-]*\/)?[a-z0-9~-][a-z0-9._~-]*$/);
+const nameSchema = z
+  .string()
+  .max(214)
+  .regex(/^(?:@[a-z0-9~-][a-z0-9._~-]*\/)?[a-z0-9~-][a-z0-9._~-]*$/);
 
 /** What the package.json of a library is made from. */
 export interface PackageRequest {
@@ -38,7 +41,10 @@ export interface PackageRequest {
 
 /** The name, when npm takes it as the name of a package. */
 export function packageName(name: string): string {
-  if (name === MARK || !nameSchema.safeParse(name).success) throw new BuilderError(`"${name}" cannot be the name of the package. Use lower case letters, digits and hyphens, such as acme-design-system, and not ${MARK}`);
+  if (name === MARK || !nameSchema.safeParse(name).success)
+    throw new BuilderError(
+      `"${name}" cannot be the name of the package. Use lower case letters, digits and hyphens, such as acme-design-system, and not ${MARK}`,
+    );
   return name;
 }
 

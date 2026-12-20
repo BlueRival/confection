@@ -13,11 +13,19 @@ const COLUMNS = [
   { key: 'kind', label: 'Kind', render: (value: unknown) => `<${String(value)}>` },
 ];
 const ROWS = [
-  { id: 'r1', name: 'beta', size: 10, kind: 'x' }, { id: 'r2', name: 'Alpha', size: 9, kind: 'y' },
-  { id: 'r3', name: 'gamma', kind: 'z' }, { id: 'r4', name: 'delta', size: 100, kind: 'x' },
+  { id: 'r1', name: 'beta', size: 10, kind: 'x' },
+  { id: 'r2', name: 'Alpha', size: 9, kind: 'y' },
+  { id: 'r3', name: 'gamma', kind: 'z' },
+  { id: 'r4', name: 'delta', size: 100, kind: 'x' },
 ];
 
-interface TableHost extends HTMLElement { selectedIds: string[]; rows: typeof ROWS; sortDirection: string; sortKey: string; clearSelection: () => Promise<void> }
+interface TableHost extends HTMLElement {
+  selectedIds: string[];
+  rows: typeof ROWS;
+  sortDirection: string;
+  sortKey: string;
+  clearSelection: () => Promise<void>;
+}
 
 // The table of four rows, the names it shows in order, and the live text that a screen reader hears.
 async function table(settings: Record<string, unknown> = {}): Promise<{ host: TableHost; names: () => string[]; live: () => string }> {
@@ -27,7 +35,9 @@ async function table(settings: Record<string, unknown> = {}): Promise<{ host: Ta
 const header = (host: HTMLElement, label: string): HTMLElement => allInside(host, 'thead th').find((one) => (one.textContent ?? '').includes(label))!;
 
 describe('data-table', () => {
-  afterEach(() => { vi.unstubAllGlobals(); });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
 
   it('renders cf-data-table with its defaults', async () => {
     const host = await mount('<cf-data-table></cf-data-table>');
@@ -48,7 +58,11 @@ describe('data-table', () => {
       [['gamma', 'delta', 'beta', 'Alpha'], 'descending', 'Sorted by Name, descending'],
       [['beta', 'Alpha', 'gamma', 'delta'], 'none', 'Sort removed from Name'],
     ]);
-    expect(sorts).toEqual([{ key: 'name', direction: 'ascending' }, { key: 'name', direction: 'descending' }, { key: 'name', direction: 'none' }]);
+    expect(sorts).toEqual([
+      { key: 'name', direction: 'ascending' },
+      { key: 'name', direction: 'descending' },
+      { key: 'name', direction: 'none' },
+    ]);
     expect(header(host, 'Kind').hasAttribute('aria-sort')).toBe(false);
   });
 
@@ -87,7 +101,14 @@ describe('data-table', () => {
     await click(all());
     await click(all());
     expect([host.selectedIds, live()]).toEqual([[], 'Selection cleared']);
-    expect(changes).toEqual([{ ids: ['r2'] }, { ids: ['r1', 'r2', 'r3', 'r4'] }, { ids: ['r2', 'r3', 'r4'] }, { ids: ['r3', 'r4'] }, { ids: ['r1', 'r2', 'r3', 'r4'] }, { ids: [] }]);
+    expect(changes).toEqual([
+      { ids: ['r2'] },
+      { ids: ['r1', 'r2', 'r3', 'r4'] },
+      { ids: ['r2', 'r3', 'r4'] },
+      { ids: ['r3', 'r4'] },
+      { ids: ['r1', 'r2', 'r3', 'r4'] },
+      { ids: [] },
+    ]);
   });
 
   it('shows the bar of actions while rows are selected, and clears the selection from its button and from the method, with the focus on the all checkbox', async () => {
@@ -134,7 +155,11 @@ describe('data-table', () => {
     expect(inside(none.host, '[part="empty"]').getAttribute('colspan')).toBe('4');
     expect(inside<HTMLInputElement>(none.host, '.cf-data-table__select-head input').disabled).toBe(true);
     const busy = await table({ loading: true, selectable: true });
-    expect([inside(busy.host, 'table').getAttribute('aria-busy'), busy.live(), allInside(busy.host, 'tbody tr[data-skeleton-row]').length]).toEqual(['true', 'Loading', 5]);
+    expect([inside(busy.host, 'table').getAttribute('aria-busy'), busy.live(), allInside(busy.host, 'tbody tr[data-skeleton-row]').length]).toEqual([
+      'true',
+      'Loading',
+      5,
+    ]);
   });
 
   it('draws the text of a column that has a render function, names the table, and sets the width of a column', async () => {
@@ -151,7 +176,11 @@ describe('data-table', () => {
     host.insertAdjacentHTML('beforeend', '<p slot="detail-r2">More</p>');
     const toggles = heard(host, 'cf-row-toggle');
     const button = (): HTMLElement => allInside(host, 'tbody button')[1]!;
-    expect([button().getAttribute('aria-label'), button().getAttribute('aria-expanded'), button().hasAttribute('aria-controls')]).toEqual(['Details of Alpha', 'false', false]);
+    expect([button().getAttribute('aria-label'), button().getAttribute('aria-expanded'), button().hasAttribute('aria-controls')]).toEqual([
+      'Details of Alpha',
+      'false',
+      false,
+    ]);
     await click(button());
     const detail = inside(host, '[part="detail-row"]');
     expect([button().getAttribute('aria-expanded'), button().getAttribute('aria-controls')]).toEqual(['true', detail.id]);
@@ -159,7 +188,10 @@ describe('data-table', () => {
     expect([inside(detail, 'td').getAttribute('colspan'), inside(detail, 'slot').getAttribute('name')]).toEqual(['5', 'detail-r2']);
     await click(button());
     expect([allInside(host, '[part="detail-row"]').length, button().getAttribute('aria-expanded')]).toEqual([0, 'false']);
-    expect(toggles).toEqual([{ id: 'r2', open: true }, { id: 'r2', open: false }]);
+    expect(toggles).toEqual([
+      { id: 'r2', open: true },
+      { id: 'r2', open: false },
+    ]);
   });
 
   it('keeps the detail with its row when the table is sorted, and draws as many cells in every row', async () => {
@@ -190,7 +222,8 @@ describe('data-table', () => {
 
   it('gives the toolbar and the footer room only while the page has put something in them', async () => {
     const { host } = await table();
-    const empty = (): boolean[] => ['toolbar', 'footer'].map((part) => inside(host, `.cf-data-table__${part}`).classList.contains(`cf-data-table__${part}--empty`));
+    const empty = (): boolean[] =>
+      ['toolbar', 'footer'].map((part) => inside(host, `.cf-data-table__${part}`).classList.contains(`cf-data-table__${part}--empty`));
     expect(empty()).toEqual([true, true]);
     for (const name of ['toolbar', 'footer']) {
       host.insertAdjacentHTML('beforeend', `<p slot="${name}">Text</p>`);
@@ -214,7 +247,10 @@ describe('data-table', () => {
 checkContract(import.meta.dirname, samples, {
   slots: ['detail-<id>'],
   classes: [
-    'cf-data-table__cell--end', 'cf-data-table__frame--more-end', 'cf-data-table__frame--more-start', 'cf-data-table__skeleton',
+    'cf-data-table__cell--end',
+    'cf-data-table__frame--more-end',
+    'cf-data-table__frame--more-start',
+    'cf-data-table__skeleton',
     'cf-data-table__skeleton--box',
   ],
 });

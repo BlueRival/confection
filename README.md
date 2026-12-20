@@ -72,7 +72,9 @@ React:
 ```jsx
 import { CfButton } from 'design-system/react';
 
-<CfButton variant="secondary" onClick={cancel}>Cancel</CfButton>
+<CfButton variant="secondary" onClick={cancel}>
+  Cancel
+</CfButton>;
 ```
 
 Vue:
@@ -98,10 +100,10 @@ import { CfButton } from 'design-system/angular';
 Plain HTML, with no bundler:
 
 ```html
-<link rel="stylesheet" href="design-system/dist/fonts/fonts.css">
-<link rel="stylesheet" href="design-system/dist/components/tokens.css">
-<link rel="stylesheet" href="design-system/dist/components/elements.css">
-<link rel="stylesheet" href="design-system/dist/components/icons.css">
+<link rel="stylesheet" href="design-system/dist/fonts/fonts.css" />
+<link rel="stylesheet" href="design-system/dist/components/tokens.css" />
+<link rel="stylesheet" href="design-system/dist/components/elements.css" />
+<link rel="stylesheet" href="design-system/dist/components/icons.css" />
 <script type="module">
   import { defineAll } from './design-system/dist/components/define-all.js';
   defineAll();

@@ -28,9 +28,6 @@ describe('releaseSeconds', () => {
   });
 
   it('stops on a time npm gave before the merge', () => {
-    assert.throws(
-      () => releaseSeconds({ version: '0.1.1', mergedAt: '2026-12-20T01:00:00Z', times: TIMES }),
-      /before the merge/u,
-    );
+    assert.throws(() => releaseSeconds({ version: '0.1.1', mergedAt: '2026-12-20T01:00:00Z', times: TIMES }), /before the merge/u);
   });
 });

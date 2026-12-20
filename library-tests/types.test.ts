@@ -37,8 +37,15 @@ let application = '';
 beforeAll(() => {
   application = fs.mkdtempSync(path.join(os.tmpdir(), 'types-'));
   const compilerOptions = {
-    noEmit: true, strict: true, skipLibCheck: false, target: 'es2022', lib: ['es2023', 'dom', 'dom.iterable'], module: 'esnext', moduleResolution: 'bundler',
-    types: ['node'], typeRoots: [path.join(ROOT, 'node_modules', '@types')],
+    noEmit: true,
+    strict: true,
+    skipLibCheck: false,
+    target: 'es2022',
+    lib: ['es2023', 'dom', 'dom.iterable'],
+    module: 'esnext',
+    moduleResolution: 'bundler',
+    types: ['node'],
+    typeRoots: [path.join(ROOT, 'node_modules', '@types')],
     paths: { '@angular/*': [path.join(ANGULAR, '@angular', '*')], rxjs: [path.join(ANGULAR, 'rxjs')] },
   };
   fs.writeFileSync(path.join(application, 'tsconfig.json'), JSON.stringify({ compilerOptions, files: ['application.ts', MISUSE] }));

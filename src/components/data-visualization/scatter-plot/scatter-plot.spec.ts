@@ -14,8 +14,15 @@ describe('scatter-plot', () => {
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
-  const GROUPS = [{ key: 'a', label: 'Alpha' }, { key: 'b', label: 'Beta' }];
-  const DATA = [{ id: '1', label: 'One', x: 10, y: 5, group: 'a' }, { id: '2', label: 'Two', x: 20, y: 9, group: 'b' }, { id: '3', label: 'Three', x: 30, y: 2, group: 'a' }];
+  const GROUPS = [
+    { key: 'a', label: 'Alpha' },
+    { key: 'b', label: 'Beta' },
+  ];
+  const DATA = [
+    { id: '1', label: 'One', x: 10, y: 5, group: 'a' },
+    { id: '2', label: 'Two', x: 20, y: 9, group: 'b' },
+    { id: '3', label: 'Three', x: 30, y: 2, group: 'a' },
+  ];
 
   it('leaves a group that the legend hides out of the drawing, the table, and the reading, and ends the reading', async () => {
     const host = await mountElement('cf-scatter-plot', { groups: GROUPS, data: DATA, interactiveLegend: true });
@@ -38,11 +45,17 @@ describe('scatter-plot', () => {
 
   it('keeps the note of a mark whole and inside the drawing when marks fill the plot and no clear place is left', async () => {
     const data = Array.from({ length: 600 }, (_, i) => ({ id: String(i), label: `Mark ${i}`, x: i % 30, y: Math.floor(i / 30), group: 'a' }));
-    const root = await drawChart('cf-scatter-plot', { groups: GROUPS, data, annotations: [{ id: '29', text: 'Moved to the new site in June' }] }, 600);
+    const root = await drawChart(
+      'cf-scatter-plot',
+      { groups: GROUPS, data, annotations: [{ id: '29', text: 'Moved to the new site in June' }] },
+      600,
+    );
     const box = noteBox(root);
     const [, , width, height] = (root.querySelector('svg:has(.cf-chart-annotation__box)')?.getAttribute('viewBox') ?? '').split(' ').map(Number);
     expect([box.x0 >= 0, box.y0 >= 0, box.x1 <= width!, box.y1 <= height!]).toEqual([true, true, true, true]);
-    expect([...root.querySelectorAll('.cf-chart-annotation__text tspan')].map((line) => line.textContent).join(' ')).toBe('Moved to the new site in June');
+    expect([...root.querySelectorAll('.cf-chart-annotation__text tspan')].map((line) => line.textContent).join(' ')).toBe(
+      'Moved to the new site in June',
+    );
   });
 
   checkReading(samples);
@@ -52,7 +65,12 @@ checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['emptyHeading', 'emptyText'],
   classes: [
-    'cf-scatter-plot', 'cf-scatter-plot__active', 'cf-scatter-plot__mark--s4',
-    'cf-scatter-plot__mark--s5', 'cf-scatter-plot__mark--s6', 'cf-scatter-plot__mark--s7', 'cf-scatter-plot__mark--s8',
+    'cf-scatter-plot',
+    'cf-scatter-plot__active',
+    'cf-scatter-plot__mark--s4',
+    'cf-scatter-plot__mark--s5',
+    'cf-scatter-plot__mark--s6',
+    'cf-scatter-plot__mark--s7',
+    'cf-scatter-plot__mark--s8',
   ],
 });

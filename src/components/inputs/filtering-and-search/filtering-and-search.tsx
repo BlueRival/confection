@@ -43,8 +43,11 @@ interface PendingFocus {
 @Component({
   tag: 'cf-filtering-and-search',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css',
-    'filtering-and-search.css', 'filtering-and-search.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../actions/button/button.css',
+    'filtering-and-search.css',
+    'filtering-and-search.host.css',
   ],
   shadow: true,
 })
@@ -156,11 +159,23 @@ export class CfFilteringAndSearch {
   private renderSearch(hasFilters: boolean, filterCount: number): VNode {
     return (
       <div part="search" class="cf-filtering-and-search__search" role="search">
-        <cf-text-input class="cf-filtering-and-search__search-field" label={this.searchLabel ?? textOf(this.host, 'search')} type="search"
-          placeholder={this.searchPlaceholder || undefined} value={this.q} onInput={this.handleSearch}></cf-text-input>
+        <cf-text-input
+          class="cf-filtering-and-search__search-field"
+          label={this.searchLabel ?? textOf(this.host, 'search')}
+          type="search"
+          placeholder={this.searchPlaceholder || undefined}
+          value={this.q}
+          onInput={this.handleSearch}
+        ></cf-text-input>
         {hasFilters ? (
-          <button part="filters-button" type="button" class="cf-button cf-button--secondary cf-filtering-and-search__filters-button"
-            aria-expanded={this.open ? 'true' : 'false'} aria-controls="filters-panel" onClick={this.handleToggle}>
+          <button
+            part="filters-button"
+            type="button"
+            class="cf-button cf-button--secondary cf-filtering-and-search__filters-button"
+            aria-expanded={this.open ? 'true' : 'false'}
+            aria-controls="filters-panel"
+            onClick={this.handleToggle}
+          >
             <Icon name="filter" class="cf-button__icon" />
             {filterCount ? textOf(this.host, 'filtersCount', { count: filterCount }) : textOf(this.host, 'filters')}
           </button>
@@ -173,7 +188,9 @@ export class CfFilteringAndSearch {
     return (
       <div part="panel" class="cf-filtering-and-search__panel" id="filters-panel" onKeyDown={this.handlePanelKeydown}>
         <slot name="filters" {...FILTERS_SLOT}></slot>
-        <cf-button part="done" class="cf-filtering-and-search__panel-done" onClick={this.handleDone}>{this.doneLabel ?? textOf(this.host, 'closeFilters')}</cf-button>
+        <cf-button part="done" class="cf-filtering-and-search__panel-done" onClick={this.handleDone}>
+          {this.doneLabel ?? textOf(this.host, 'closeFilters')}
+        </cf-button>
       </div>
     );
   }
@@ -183,15 +200,24 @@ export class CfFilteringAndSearch {
       <ul part="applied" class="cf-filtering-and-search__applied" aria-label={textOf(this.host, 'appliedFilters')}>
         {applied.map((tag, index) => (
           <li key={tag.key}>
-            <button part="tag" type="button" class="cf-filtering-and-search__tag" aria-label={textOf(this.host, 'removeFilter', { filter: tag.label })}
-              onClick={() => this.removeTag(tag.key, index)}>
+            <button
+              part="tag"
+              type="button"
+              class="cf-filtering-and-search__tag"
+              aria-label={textOf(this.host, 'removeFilter', { filter: tag.label })}
+              onClick={() => this.removeTag(tag.key, index)}
+            >
               <span class="cf-filtering-and-search__tag-label">{tag.label}</span>
               <Icon name="close" class="cf-filtering-and-search__tag-icon" />
             </button>
           </li>
         ))}
         {applied.length > 1 ? (
-          <li><cf-button part="clear-all" variant="tertiary" size="sm" onClick={this.handleClearAll}>{textOf(this.host, 'clearAll')}</cf-button></li>
+          <li>
+            <cf-button part="clear-all" variant="tertiary" size="sm" onClick={this.handleClearAll}>
+              {textOf(this.host, 'clearAll')}
+            </cf-button>
+          </li>
         ) : null}
       </ul>
     );
@@ -209,8 +235,16 @@ export class CfFilteringAndSearch {
           {hasFilters ? this.renderPanel() : null}
         </div>
         {applied.length ? this.renderApplied(applied) : null}
-        {this.countText ? <p part="count" class="cf-filtering-and-search__count" role="status">{this.countText}</p> : null}
-        {this.slots.has() ? <div part="results" class="cf-filtering-and-search__results"><slot></slot></div> : null}
+        {this.countText ? (
+          <p part="count" class="cf-filtering-and-search__count" role="status">
+            {this.countText}
+          </p>
+        ) : null}
+        {this.slots.has() ? (
+          <div part="results" class="cf-filtering-and-search__results">
+            <slot></slot>
+          </div>
+        ) : null}
       </div>
     );
   }

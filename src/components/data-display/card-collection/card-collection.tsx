@@ -47,8 +47,13 @@ function compareCards(a: { card: CollectionCard; index: number }, b: { card: Col
 @Component({
   tag: 'cf-card-collection',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../cards/card/card.css', '../../inputs/select/select.css',
-    '../../status/status-pill/status-pill.css', 'card-collection.css', 'card-collection.host.css',
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../cards/card/card.css',
+    '../../inputs/select/select.css',
+    '../../status/status-pill/status-pill.css',
+    'card-collection.css',
+    'card-collection.host.css',
   ],
   shadow: true,
 })
@@ -73,7 +78,11 @@ export class CfCardCollection {
   @Prop() label = '';
 
   /** The user chose a sort option. `detail` is `{ value, key, direction }`. */
-  @Event({ eventName: 'cf-sort', bubbles: true, composed: true, cancelable: false }) cfSort!: EventEmitter<{ value: string; key: string | undefined; direction: SortOrder | undefined }>;
+  @Event({ eventName: 'cf-sort', bubbles: true, composed: true, cancelable: false }) cfSort!: EventEmitter<{
+    value: string;
+    key: string | undefined;
+    direction: SortOrder | undefined;
+  }>;
 
   componentWillRender(): void {
     applyDefaults<CfCardCollection>(this, DEFAULTS);
@@ -118,9 +127,17 @@ export class CfCardCollection {
           <div class="cf-card__content">
             <div class="cf-card__header">
               {card.eyebrow ? <p class="cf-card__eyebrow">{card.eyebrow}</p> : null}
-              <h3 class="cf-card__title"><a part="link" class="cf-card-collection__link" href={card.href ?? '#'}>{card.title}</a></h3>
+              <h3 class="cf-card__title">
+                <a part="link" class="cf-card-collection__link" href={card.href ?? '#'}>
+                  {card.title}
+                </a>
+              </h3>
             </div>
-            {card.description ? <div class="cf-card__body"><p>{card.description}</p></div> : null}
+            {card.description ? (
+              <div class="cf-card__body">
+                <p>{card.description}</p>
+              </div>
+            ) : null}
             {this.renderFooter(card)}
           </div>
         </article>
@@ -132,10 +149,16 @@ export class CfCardCollection {
     if (this.sortOptions.length <= 1) return null;
     return (
       <div class="cf-card-collection__sort">
-        <label class="cf-card-collection__sort-label" htmlFor="sort">{textOf(this.host, 'sortBy')}</label>
+        <label class="cf-card-collection__sort-label" htmlFor="sort">
+          {textOf(this.host, 'sortBy')}
+        </label>
         <div class="cf-select cf-card-collection__sort-field">
           <select part="sort" id="sort" class="cf-select__control cf-select__control--sm" onChange={this.handleSort}>
-            {this.sortOptions.map((o) => <option class="cf-select__option" value={o.value} selected={o.value === this.sort}>{o.label}</option>)}
+            {this.sortOptions.map((o) => (
+              <option class="cf-select__option" value={o.value} selected={o.value === this.sort}>
+                {o.label}
+              </option>
+            ))}
           </select>
           <Icon name="chevron-down" class="cf-select__icon" />
         </div>
@@ -148,12 +171,20 @@ export class CfCardCollection {
     return (
       <div class="cf-card-collection">
         <div part="header" class="cf-card-collection__header">
-          <p part="count" class="cf-card-collection__count" role="status" aria-live="polite">{this.countText()}</p>
+          <p part="count" class="cf-card-collection__count" role="status" aria-live="polite">
+            {this.countText()}
+          </p>
           {this.renderSort()}
         </div>
-        {cards.length
-          ? <ul part="list" class="cf-card-collection__list" aria-label={this.label || undefined}>{cards.map((c) => this.renderCard(c))}</ul>
-          : <p part="empty" class="cf-card-collection__empty">{this.emptyMessage ?? textOf(this.host, 'nothingToShow')}</p>}
+        {cards.length ? (
+          <ul part="list" class="cf-card-collection__list" aria-label={this.label || undefined}>
+            {cards.map((c) => this.renderCard(c))}
+          </ul>
+        ) : (
+          <p part="empty" class="cf-card-collection__empty">
+            {this.emptyMessage ?? textOf(this.host, 'nothingToShow')}
+          </p>
+        )}
       </div>
     );
   }

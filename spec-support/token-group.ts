@@ -33,12 +33,16 @@ function tokensOf(tree: TokenTree, file: string): GroupToken[] {
 /** The files of a group: `<name>.tokens.json`, or one file for each theme, `<name>.light.tokens.json` and `<name>.dark.tokens.json`. */
 export function groupFiles(tier: Tier, name: string): string[] {
   const folder = path.join(SPEC_TOKEN_FILES, tier);
-  return fs.readdirSync(folder).filter((file) => file === `${name}.tokens.json` || file === `${name}.light.tokens.json` || file === `${name}.dark.tokens.json`);
+  return fs
+    .readdirSync(folder)
+    .filter((file) => file === `${name}.tokens.json` || file === `${name}.light.tokens.json` || file === `${name}.dark.tokens.json`);
 }
 
 /** The tokens of every file of a group. */
 export function groupTokens(tier: Tier, name: string): GroupToken[] {
-  return groupFiles(tier, name).flatMap((file) => tokensOf(parseTokenTree(fs.readFileSync(path.join(SPEC_TOKEN_FILES, tier, file), 'utf8'), file), file));
+  return groupFiles(tier, name).flatMap((file) =>
+    tokensOf(parseTokenTree(fs.readFileSync(path.join(SPEC_TOKEN_FILES, tier, file), 'utf8'), file), file),
+  );
 }
 
 /** The tokens with no custom property: neither one of their name nor, for a token of several values, ones that start with it. */
