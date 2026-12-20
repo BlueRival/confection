@@ -1,3 +1,7 @@
+## 0.2.7 - 2026-12-20
+
+- Internal: the type check refuses comments that switch a check off, and a test keeps wrong uses of the library's types refused.
+
 ## 0.2.6 - 2026-12-20
 
 - Internal: metrics.json holds the OpenSSF Scorecard score.
