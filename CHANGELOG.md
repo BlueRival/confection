@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.11 - 2026-12-20
+
+- Internal: a release that cannot publish yet no longer holds the release line while its tests run.
+
 ## 0.2.10 - 2026-12-20
 
 - Fixed: `match:font` ranks a font whose letters draw no ink, rather than giving it no difference.
