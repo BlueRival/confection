@@ -26,8 +26,8 @@
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
     "testTime": ".github/test-time.json",
-    "lintWarnings": "not measured: there is no linter yet (issue #20); the type check allows no error",
+    "lintWarnings": ".oxlintrc.json: denyWarnings makes every warning fail the check, so the count is held at 0",
     "bestPracticesLevel": "not measured: the project has no OpenSSF Best Practices badge yet",
-    "releaseTime": "not measured: no release has reached npm yet (issue #73)"
+    "releaseTime": "not measured: no run of the release workflow has finished yet (issue #73); the limit is in .github/release-time.json"
   }
 }
