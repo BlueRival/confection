@@ -1,3 +1,8 @@
+## 0.2.10 - 2026-12-20
+
+- Fixed: `match:font` ranks a font whose letters draw no ink, rather than giving it no difference.
+- Internal: property tests with fast-check on the config, the command line and the font ranking.
+
 ## 0.2.9 - 2026-12-20
 
 - Internal: Bump the npm group across 4 directories with 6 updates

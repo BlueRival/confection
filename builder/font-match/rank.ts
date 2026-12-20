@@ -57,10 +57,12 @@ export function kindOf({ narrow, wide, foot }: Measurement): Kind {
 
 const sumOf = (values: readonly number[]): number => values.reduce((sum, value) => sum + value, 0);
 
-// The share of the ink of two fonts that does not lie on top of each other, from 0 (all of it does) to 1 (none of it does).
+// The share of the ink of two fonts that does not lie on top of each other, from 0 (all of it does) to 1 (none of it does). Two fonts that draw
+// no ink at all have none apart.
 function pictureDifference(a: Measurement, b: Measurement): number {
   const apart = a.pictures.map((picture, letter) => sumOf(picture.map((ink, point) => Math.abs(ink - (b.pictures[letter]?.[point] ?? 0)))));
-  return sumOf(apart) / sumOf([...a.pictures, ...b.pictures].map(sumOf));
+  const ink = sumOf([...a.pictures, ...b.pictures].map(sumOf));
+  return ink === 0 ? 0 : sumOf(apart) / ink;
 }
 
 const ratioDifference = (a: number, b: number): number => Math.abs(Math.log(a / b));
