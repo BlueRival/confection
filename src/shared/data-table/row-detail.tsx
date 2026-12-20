@@ -7,6 +7,7 @@ import { textOf } from '../language/language';
 
 /** What the button of one row needs: the row, the name a screen reader says, whether it is open, and what a press does. */
 interface RowToggle {
+  readonly host: Element;
   readonly id: DataRow['id'];
   readonly name: string;
   readonly open: boolean;
@@ -22,9 +23,9 @@ export const toggleHead = (host: Element): VNode => (
 );
 
 /** The cell with the button that opens and closes the detail of a row. */
-export const toggleCell = ({ id, name, open, onToggle }: RowToggle): VNode => (
+export const toggleCell = ({ host, id, name, open, onToggle }: RowToggle): VNode => (
   <td class="cf-table__cell cf-data-table__cell cf-data-table__toggle-cell">
-    <button type="button" part="row-toggle" class="cf-data-table__toggle" aria-label={`Details of ${name}`}
+    <button type="button" part="row-toggle" class="cf-data-table__toggle" aria-label={textOf(host, 'detailsOf', { name })}
       aria-expanded={open ? 'true' : 'false'} aria-controls={open ? detailId(id) : undefined} onClick={onToggle}>
       <Icon name="chevron-right" class={open ? 'cf-data-table__toggle-icon cf-data-table__toggle-icon--open' : 'cf-data-table__toggle-icon'} />
     </button>

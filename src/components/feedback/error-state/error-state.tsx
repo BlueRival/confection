@@ -71,7 +71,7 @@ export class CfErrorState {
     return (
       <p part="reference" class="cf-error-state__reference">
         <span>{textOf(this.host, 'referenceCode')}</span>{' '}<span part="code" class="cf-error-state__code">{this.reference}</span>
-        {this.time ? <Fragment>{' '}<span>at {this.time}</span></Fragment> : null}
+        {this.time ? <Fragment>{' '}<span>{textOf(this.host, 'atTime', { time: this.time })}</span></Fragment> : null}
       </p>
     );
   }

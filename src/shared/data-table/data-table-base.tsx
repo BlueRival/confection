@@ -164,7 +164,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
 
   private toggleRow(id: string | number, checked: boolean): void {
     const next = checked ? [...this.selectedIds, id] : this.selectedIds.filter((x) => x !== id);
-    this.setSelection(next, `${next.length} selected`);
+    this.setSelection(next, textOf(this.host, 'numberSelected', { count: next.length }));
   }
 
   private toggleAll(checked: boolean): void {
@@ -292,7 +292,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
     return (
       <tr key={row.id} part="row" class={classes}>
         {this.renderSelectCell(row, name, selected)}
-        {this.expandable ? toggleCell({ id: row.id, name, open, onToggle: () => this.toggleDetail(row.id) }) : null}
+        {this.expandable ? toggleCell({ host: getElement(this), id: row.id, name, open, onToggle: () => this.toggleDetail(row.id) }) : null}
         {this.columns.map((column, index) => this.renderCell(row, column, index))}
       </tr>
     );
@@ -440,7 +440,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
           <slot name="toolbar" onSlotchange={this.handleToolbarSlot}></slot>
         </div>
         {this.renderBulkBar()}
-        <div key="status" class="cf-visually-hidden-text" role="status" aria-live="polite">{this.loading ? 'Loading' : this.status}</div>
+        <div key="status" class="cf-visually-hidden-text" role="status" aria-live="polite">{this.loading ? textOf(getElement(this), 'loading') : this.status}</div>
         <div key="frame" class={frameClasses} part="frame">
           <div class="cf-data-table__scroller" part="scroller" role="region" tabindex={0}
             aria-labelledby={this.caption ? this.captionId : undefined}

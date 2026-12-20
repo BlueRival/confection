@@ -76,10 +76,6 @@
     transform: rotate(0.25turn);
   }
 
-  .cf-tree-view__toggle:dir(rtl) {
-    scale: -1 1;
-  }
-
   /* A leaf has no toggle, and keeps the space so labels line up. */
   .cf-tree-view__toggle-space {
     inline-size: 1.25em;

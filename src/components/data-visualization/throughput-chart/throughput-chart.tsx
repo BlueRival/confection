@@ -5,7 +5,7 @@ import type { FormatOptions } from '../../../shared/chart.helpers';
 import { CfBarLineChartBase } from '../../../shared/combo-chart/bar-line-chart-base';
 import type { BarLinePart, BarLineRow } from '../../../shared/combo-chart/combo-chart.types';
 import { axisText, longText, throughputRows, throughputSeries } from './throughput-chart.helpers';
-import { textOf } from '../../../shared/language/language';
+import { languageOf, textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
 /**
@@ -39,7 +39,7 @@ export class CfThroughputChart extends CfBarLineChartBase {
   /** The name of the item column in the table of the data. Without it, the text `itemsCompleted` of the language of the page: "Items completed" in English. */
   @Prop() itemLabel?: string;
   /** The name of the week column in the table of the data. */
-  @Prop() override categoryLabel = 'Week';
+  protected override get categoryWord(): string { return textOf(this.host, 'week'); }
 
   protected override kind: TextKey = 'throughputChart';
 
@@ -48,8 +48,8 @@ export class CfThroughputChart extends CfBarLineChartBase {
   // The average can have a decimal place; whole counts stay whole.
   protected override get fmt(): FormatOptions { return { format: this.format, unit: this.unit, digits: 1 }; }
 
-  protected override get seriesList(): BarLinePart[] { return throughputSeries(this.itemLabel ?? textOf(this.host, 'itemsCompleted'), this.averageWeeks); }
+  protected override get seriesList(): BarLinePart[] { return throughputSeries(this.itemLabel ?? textOf(this.host, 'itemsCompleted'), this.averageWeeks, languageOf(this.host)); }
   protected override get rows(): BarLineRow[] { return throughputRows(this.data ?? [], this.averageWeeks); }
-  protected override axisText(label: unknown): string { return axisText(label); }
-  protected override longText(label: unknown): string { return longText(label); }
+  protected override axisText(label: unknown): string { return axisText(label, languageOf(this.host)); }
+  protected override longText(label: unknown): string { return longText(label, languageOf(this.host)); }
 }

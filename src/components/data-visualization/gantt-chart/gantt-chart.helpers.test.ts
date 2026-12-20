@@ -9,14 +9,14 @@ describe('the dates of a Gantt chart', () => {
   it('write a milestone as one day, and a task with no end as one day', () => {
     expect(endOf(task('m', '2026-03-05', '2026-04-01', { milestone: true }))).toBe('2026-03-05');
     expect(endOf(task('t', '2026-03-05'))).toBe('2026-03-05');
-    expect(rangeOf(task('m', '2026-03-05', undefined, { milestone: true }))).toBe('Mar 5');
-    expect(rangeOf(task('t', '2026-12-30', '2027-01-02'))).toBe('Dec 30 to Jan 2');
+    expect(rangeOf(task('m', '2026-03-05', undefined, { milestone: true }), 'en')).toBe('Mar 5');
+    expect(rangeOf(task('t', '2026-12-30', '2027-01-02'), 'en')).toBe('Dec 30 to Jan 2');
   });
 
   it('describe a task by its dates, its progress, and what it waits for', () => {
     const name = (id: string): string => id.toUpperCase();
-    expect(describeTask(task('t', '2026-12-30', '2027-01-02', { progress: 50, dependsOn: ['a', 'b'] }), name)).toBe('December 30, 2026 to January 2, 2027, 50% complete. Depends on A and B');
-    expect(describeTask(task('m', '2026-02-28', undefined, { milestone: true, progress: 100, dependsOn: [] }), name)).toBe('Milestone, February 28, 2026');
+    expect(describeTask(task('t', '2026-12-30', '2027-01-02', { progress: 50, dependsOn: ['a', 'b'] }), name, 'en')).toBe('December 30, 2026 to January 2, 2027, 50% complete. Depends on A and B');
+    expect(describeTask(task('m', '2026-02-28', undefined, { milestone: true, progress: 100, dependsOn: [] }), name, 'en')).toBe('Milestone, February 28, 2026');
   });
 
   it('cover every month from the first start to the end of the last month, across a year end', () => {
@@ -50,14 +50,14 @@ describe('the rows of a Gantt chart', () => {
   it('give each row a height from its lines, and end below the last one; a name that wraps makes its row taller', () => {
     const long = task('l', '2026-01-01', undefined, { label: 'A very long name for a task that cannot stay on one line of the name column' });
     const rows = rowList([task('s', '2026-01-01'), long], []);
-    const wide = layoutFor(rows, false, 800);
+    const wide = layoutFor(rows, 800, { grouped: false, language: 'en' });
     expect(wide.compact).toBe(false);
     const [short, tall] = wide.rows;
     expect(tall?.lines.length).toBe(2);
     expect((tall?.height ?? 0) - (short?.height ?? 0)).toBe(16);
     expect(wide.end).toBe((short?.height ?? 0) + (tall?.height ?? 0) + 64);
-    expect(layoutFor(rows, false, 400).compact).toBe(true);
-    expect(layoutFor([], false, 800).end).toBe(64);
+    expect(layoutFor(rows, 400, { grouped: false, language: 'en' }).compact).toBe(true);
+    expect(layoutFor([], 800, { grouped: false, language: 'en' }).end).toBe(64);
   });
 
   it('join the points of a connector, and cut a vertical run where a label stands in the way', () => {

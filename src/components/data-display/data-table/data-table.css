@@ -293,10 +293,6 @@
     transform: rotate(0.25turn);
   }
 
-  .cf-data-table__toggle-icon:dir(rtl) {
-    scale: -1 1;
-  }
-
   /* An open row and its detail are one block, so no line stands between them. The detail starts where the text of the first column starts. */
   .cf-data-table .cf-data-table__row--open {
     border-block-end: 0;

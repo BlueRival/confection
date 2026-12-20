@@ -41,7 +41,7 @@ describe('the places of a roadmap', () => {
   });
 
   it('place the Today line by the day inside its quarter, and not at all outside the range', () => {
-    const layout = layoutOf(lanes, [item('a', 'a', '2026-Q1', '2026-Q4')], [quarter('2026-Q1'), quarter('2026-Q4')], 800);
+    const layout = layoutOf(lanes, [item('a', 'a', '2026-Q1', '2026-Q4')], { range: [quarter('2026-Q1'), quarter('2026-Q4')], w: 800, words: { planned: 'Planned', 'in-progress': 'In progress', done: 'Done' } });
     const startOfQ4 = layout.x(quarter('2026-Q4'));
     expect(todayX('2026-10-01', layout)).toBeCloseTo(startOfQ4, 5);
     expect(todayX('2026-12-31', layout)).toBeGreaterThan(startOfQ4 + layout.colW * 0.98);

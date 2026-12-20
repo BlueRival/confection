@@ -195,7 +195,7 @@ export class CfPagination {
             <ul class="cf-pagination__list">
               <li class="cf-pagination__item">{this.renderControl('previous', current - 1)}</li>
               {pageEntries(pages, current).map((entry) => this.renderEntry(entry))}
-              <li part="status" class="cf-pagination__item cf-pagination__item--status">Page {current} of {pages}</li>
+              <li part="status" class="cf-pagination__item cf-pagination__item--status">{textOf(this.host, 'pageOfPages', { page: current, pages })}</li>
               <li class="cf-pagination__item">{this.renderControl('next', current + 1)}</li>
             </ul>
           </nav>

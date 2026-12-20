@@ -65,6 +65,7 @@ export interface GanttTimeline {
 // What the parts of the drawing share.
 export interface GanttFrame {
   w: number;
+  language: string;
   compact: boolean;
   x0: number;
   x1: number;

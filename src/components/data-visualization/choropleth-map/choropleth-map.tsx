@@ -81,7 +81,7 @@ export class CfChoroplethMap extends CfChart {
     return READING.map((c) => ({ label: c.name, value: byState.get(c.name) ?? null, state: c }));
   }
 
-  protected override get tableColumns(): string[] { return ['State', this.valueLabel ?? textOf(this.host, 'value')]; }
+  protected override get tableColumns(): string[] { return [textOf(this.host, 'state'), this.valueLabel ?? textOf(this.host, 'value')]; }
   protected override get tableRows(): string[][] {
     const byState = this.valueByState;
     return BY_NAME.map((c) => [c.name, formatValue(byState.get(c.name) ?? null, this.fmt)]);
@@ -132,7 +132,7 @@ export class CfChoroplethMap extends CfChart {
     if (!edges.length) return null;
     const missing = this.points.some((p) => p.value === null);
     const edgeText = tickFormat(edges, this.fmt);
-    const range = (k: number): string => `${edgeText(edges[k] ?? Number.NaN)} to ${edgeText(edges[k + 1] ?? Number.NaN)}`;
+    const range = (k: number): string => textOf(this.host, 'fromTo', { from: edgeText(edges[k] ?? Number.NaN), to: edgeText(edges[k + 1] ?? Number.NaN) });
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'valueClasses')}>
         {steps.map((step, k) => <li class="cf-legend__item">

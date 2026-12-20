@@ -26,7 +26,7 @@ describe('how a person chooses a period', () => {
     const changes = heard(host, 'cf-period-change');
     await choose(host, 'last-month');
     expect(changes).toEqual([{ start: '2026-02-01', end: '2026-02-28', label: 'February 2026 (last month)', period: 'last-month' }]);
-    expect([textsOf(host, '[part="statement"]'), textsOf(host, '[part="status"]')]).toEqual([['February 2026 (last month)'], ['Showing February 2026 (last month)']]);
+    expect([textsOf(host, '[part="statement"]'), textsOf(host, '[part="status"]')]).toEqual([['February 2026 (last month)'], ['Showing February 2026 (last month).']]);
     await choose(host, 'last-month');
     expect(changes).toHaveLength(1);
   });
@@ -44,7 +44,7 @@ describe('how a person chooses a period', () => {
     await enter(inside(host, '#period-to'), '01/20/2026');
     await submit(host);
     expect(changes).toEqual([{ start: '2026-01-05', end: '2026-01-20', label: 'January 5, 2026 to January 20, 2026', period: 'custom' }]);
-    expect([allInside(host, '[part="error-summary"]'), textsOf(host, '[part="status"]')]).toEqual([[], ['Showing January 5, 2026 to January 20, 2026']]);
+    expect([allInside(host, '[part="error-summary"]'), textsOf(host, '[part="status"]')]).toEqual([[], ['Showing January 5, 2026 to January 20, 2026.']]);
   });
 
   it('shows the problem of a range given by the page, and forgets the dates when a preset is chosen', async () => {

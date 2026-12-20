@@ -50,7 +50,7 @@ export class CfGlobalSearch {
   /** The text typed in the field. */
   @Prop({ mutable: true }) value = '';
   /** The accessible name of the item, read by a screen reader. */
-  @Prop() label = spaced('Search', values.brand.name, values.brand.serviceName);
+  @Prop() label?: string;
   /** Example text shown while the field is empty. Without it, the text `searchPlaceholder` of the language of the page: "Projects, budgets" in English. */
   @Prop() placeholder?: string;
   /** The address of the results page. The search is sent to it. */
@@ -238,7 +238,7 @@ export class CfGlobalSearch {
     return (
       <form part="form" role="search" class={{ 'cf-global-search': true, 'cf-global-search--open': this.open }}
         onSubmit={this.handleSubmit} onFocusin={this.handleFocusin} onFocusout={this.handleFocusout}>
-        <label part="label" htmlFor="input" class={this.showLabel ? 'cf-global-search__label' : 'cf-visually-hidden-text'}>{this.label}</label>
+        <label part="label" htmlFor="input" class={this.showLabel ? 'cf-global-search__label' : 'cf-visually-hidden-text'}>{this.label ?? textOf(this.host, 'searchService', { name: spaced(values.brand.name, values.brand.serviceName) }).trim()}</label>
         <div part="field" class="cf-global-search__field">
           <Icon name="search" class="cf-global-search__icon" />
           <input part="input" id="input" class="cf-global-search__input" type="text" name={this.name} value={this.value}

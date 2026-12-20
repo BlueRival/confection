@@ -2,15 +2,17 @@
 import { describe, expect, it } from 'vitest';
 import { groupFor, groupListOf, itemsOf, legendItemsOf, nearestMark } from './scatter-plot.helpers.ts';
 
+const NAMES = { all: 'All', other: 'Other' };
+
 describe('the groups of a scatter plot', () => {
   it('draw one group for all marks when there are no groups, and skip empty entries', () => {
-    expect(groupListOf([], 'All').map((g) => [g.key, g.label])).toEqual([['_all', 'All']]);
-    expect(groupListOf([null, undefined], 'All')[0]?.key).toBe('_all');
+    expect(groupListOf([], NAMES).map((g) => [g.key, g.label])).toEqual([['_all', 'All']]);
+    expect(groupListOf([null, undefined], NAMES)[0]?.key).toBe('_all');
   });
 
   it('draw 3 groups with their own shapes, and fold the rest into Other', () => {
     const groups = ['a', 'b', 'c', 'd', 'e'].map((key) => ({ key, label: key.toUpperCase() }));
-    const list = groupListOf(groups, 'All');
+    const list = groupListOf(groups, NAMES);
     expect(list.map((g) => [g.key, g.shape])).toEqual([['a', 'circle'], ['b', 'square'], ['c', 'triangle'], ['_other', 'diamond']]);
     expect(groupFor(list, 'e').key).toBe('_other');
     expect(groupFor(list, 'b').key).toBe('b');

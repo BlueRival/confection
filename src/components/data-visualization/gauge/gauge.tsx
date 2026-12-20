@@ -68,7 +68,7 @@ export class CfGauge extends CfChart {
   override get height(): number { return Math.round(this.radius + TOP + BELOW); }
 
   private get ranges(): GaugeBand[] {
-    const list: readonly GaugeBand[] = (this.bands ?? []).length ? this.bands : [{ from: this.min, to: this.max, label: 'Range', tone: 'neutral' }];
+    const list: readonly GaugeBand[] = (this.bands ?? []).length ? this.bands : [{ from: this.min, to: this.max, label: textOf(this.host, 'range'), tone: 'neutral' }];
     return list.map((b) => ({ ...b, tone: toneNamed(b.tone) }));
   }
 
@@ -76,12 +76,12 @@ export class CfGauge extends CfChart {
   private get banded(): boolean { return (this.bands ?? []).length > 0; }
 
   // The name of a band in the text, or of the whole range when there are no bands.
-  private nameOf(b: GaugeBand): string { return this.banded ? `${b.label} band` : b.label; }
+  private nameOf(b: GaugeBand): string { return this.banded ? textOf(this.host, 'namedBand', { label: b.label }) : b.label; }
 
   // The band that holds the value. A value on the edge of two bands belongs to the higher one.
   private get current(): GaugeBand {
     const r = this.ranges;
-    return r.findLast((b) => this.value >= b.from) ?? r[0] ?? { from: this.min, to: this.max, label: 'Range', tone: 'neutral' };
+    return r.findLast((b) => this.value >= b.from) ?? r[0] ?? { from: this.min, to: this.max, label: textOf(this.host, 'range'), tone: 'neutral' };
   }
 
   private rangeText(b: GaugeBand): string { return textOf(this.host, 'fromTo', { from: formatValue(b.from, this.fmt), to: formatValue(b.to, this.fmt) }); }

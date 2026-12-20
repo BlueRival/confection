@@ -191,7 +191,7 @@ export class CfAddressEntry {
         <cf-error-summary part="error-summary" errors={this.summary}></cf-error-summary>
         <fieldset part="group" class="cf-form-field" disabled={this.disabled} onInput={this.handleField} onChange={this.handleChange}>
           <legend part="legend" class="cf-form-field__label cf-address-entry__legend">{this.legend ?? textOf(this.host, 'mailingAddress')}{this.optionalAddress
-            ? [' ', <span class="cf-form-field__optional">(optional)</span>] : null}</legend>
+            ? [' ', <span class="cf-form-field__optional">{textOf(this.host, 'optionalMark')}</span>] : null}</legend>
           <div class="cf-address-entry__fields">
             {FIELDS.map((field) => this.renderField(field))}
           </div>

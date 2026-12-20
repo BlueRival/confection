@@ -1,7 +1,7 @@
 import { textOf } from '../../../shared/language/language';
 import { Fragment, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { MONTH, DAY, time } from '../../../shared/chart-parts/chart-parts';
+import { DAY, time } from '../../../shared/chart-parts/chart-parts';
 import { NAME_LINE, barEnd, connectorPath, endOf, isYearStart, monthText, yearOf } from './gantt-chart.helpers';
 import type { GanttFrame, GanttRow, GanttTask } from './gantt-chart.types';
 
@@ -33,7 +33,7 @@ export function headerLabels(f: GanttFrame): VNode {
       {line.cells.map((m, i) => (
         <Fragment>
           {isYearStart(m, i) ? <text class="cf-gantt-chart__year" x={line.x(m) + 4} y="36">{yearOf(m)}</text> : null}
-          <text class="cf-gantt-chart__month" x={(line.x(m) + line.x(line.cellEnd(m))) / 2} y="52" text-anchor="middle">{monthText(line, m, MONTH)}</text>
+          <text class="cf-gantt-chart__month" x={(line.x(m) + line.x(line.cellEnd(m))) / 2} y="52" text-anchor="middle">{monthText(line, m, f.language)}</text>
         </Fragment>))}
     </Fragment>
   );

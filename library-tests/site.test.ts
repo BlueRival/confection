@@ -1,0 +1,111 @@
+// The folder site, which bluerival.com reads for the page of this project: what the page says is true of the built library, its examples use only what
+// the library offers, and its demo works in each engine as a visitor uses it.
+import fs from 'node:fs';
+import path from 'node:path';
+import type { Browser, BrowserContext } from 'playwright';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { z } from 'zod';
+import { parseConfig } from '../builder/config/parse-config.ts';
+import { ENGINE_NAMES, launch } from './engines.ts';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const PAGE = path.join(ROOT, 'site', 'pages', 'overview');
+const PUBLIC = path.join(PAGE, 'public');
+const read = (...parts: string[]): string => fs.readFileSync(path.join(...parts), 'utf8');
+const libraryJson = z.object({ items: z.array(z.object({ components: z.array(z.object({ tag: z.string() })) })) }).parse(JSON.parse(read(ROOT, 'dist', 'library.json')));
+const tags = new Set(libraryJson.items.flatMap((item) => item.components.map((component) => component.tag)));
+const exportsOf = z.object({ exports: z.record(z.string(), z.unknown()) }).parse(JSON.parse(read(ROOT, 'package.json'))).exports;
+const EXAMPLES = ['html/index.html', 'react/main.jsx', 'vue/main.js', 'vue/App.vue', 'angular/main.ts', 'angular/angular.json'].map((file) => read(PUBLIC, file));
+const DEMO_PAGES = fs.readdirSync(path.join(PUBLIC, 'demo')).filter((file) => file.endsWith('.html'));
+
+// Each brand of the demo as the page lists it: its name, its file, and the sentence that says what the file holds.
+const demoBrands = Array.from(read(PAGE, 'examples', '1-try.md').matchAll(/says: (?<says>.+)\n\s+file: brands\/(?<file>[a-z]+\.json)/g), (match) => ({ says: match.groups?.['says'] ?? '', file: match.groups?.['file'] ?? '' }));
+
+describe('what the page says', () => {
+  it('names the package, its license, its repository and the Node.js it needs as package.json does', () => {
+    const own = z.object({ name: z.string(), license: z.string(), repository: z.object({ url: z.string() }), engines: z.object({ node: z.string() }) }).parse(JSON.parse(read(ROOT, 'package.json')));
+    const project = read(ROOT, 'site', 'project.yaml');
+    expect(project).toContain(`\nname: ${own.name}\n`);
+    expect(project).toContain(`\nlicense: ${own.license}\n`);
+    expect(project).toContain(`\nrepository: ${own.repository.url.replace(/^git\+/, '').replace(/\.git$/, '')}\n`);
+    expect(project).toContain(`\n  Node.js: ${own.engines.node.replace(/^>=([\d.]+)$/, '$1 or newer')}\n`);
+  });
+
+  it('counts the components and layouts of the library', () => {
+    expect(read(PAGE, 'overview.md')).toContain(`There are ${libraryJson.items.length} components and layouts.`);
+  });
+
+  it('describes the corners and lines of each brand of the demo as its file sets them', () => {
+    expect(demoBrands.map(({ file }) => file).sort()).toEqual(fs.readdirSync(path.join(PUBLIC, 'brands')).sort());
+    for (const { says, file } of demoBrands) {
+      const { shape } = parseConfig(JSON.parse(read(PUBLIC, 'brands', file)));
+      expect(says).toContain(shape.corners === 0 ? 'square corners' : `corners of ${shape.corners} pixels`);
+      expect(says).toContain(`${shape.lines} lines`);
+    }
+  });
+
+  it('shows a brand.json in the guide that the command takes', () => {
+    const [, block = ''] = /```javascript brand\.json\n(.*?)```/s.exec(read(PAGE, 'examples', '2-use.md')) ?? [];
+    expect(() => parseConfig(JSON.parse(block))).not.toThrow();
+  });
+});
+
+describe('the examples of the page', () => {
+  it('load only files and entries that the built library offers', () => {
+    const named = EXAMPLES.flatMap((code) => Array.from(code.matchAll(/['"]\.?\/?design-system\/([^'"]+)['"]/g), (match) => match[1] ?? ''));
+    const missing = named.filter((entry) => (entry.startsWith('dist/') ? !fs.existsSync(path.join(ROOT, entry)) : !(`./${entry}` in exportsOf)));
+    expect(named.length).toBeGreaterThan(10);
+    expect(missing).toEqual([]);
+  });
+
+  it('use only elements of the library, in the examples and in each demo page', () => {
+    const used = [...EXAMPLES, ...DEMO_PAGES.map((file) => read(PUBLIC, 'demo', file))].flatMap((code) => [
+      ...Array.from(code.matchAll(/<(cf-[a-z0-9-]+)/g), (match) => match[1] ?? ''),
+      ...Array.from(code.matchAll(/\bCf([A-Z][A-Za-z]*)\b/g), (match) => `cf-${(match[1] ?? '').replaceAll(/(?<!^)([A-Z])/g, '-$1').toLowerCase()}`),
+    ]);
+    expect(used.filter((tag) => !tags.has(tag))).toEqual([]);
+  });
+});
+
+const ORIGIN = 'https://site.test';
+const ASSETS = '/oss/confection/overview/_assets/';
+const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+
+// The engines do not wait for each other, so each test has an `expect` of its own.
+describe.concurrent.each(ENGINE_NAMES)('a visitor of the demo in %s', (engine) => {
+  let browser: Browser;
+  let context: BrowserContext;
+
+  beforeAll(async () => {
+    browser = await launch(engine);
+    context = await browser.newContext({ viewport: { width: 1000, height: 900 }, reducedMotion: 'reduce' });
+    await context.route(`${ORIGIN}/**`, (route) => {
+      const { pathname } = new URL(route.request().url());
+      const file = path.join(PUBLIC, pathname.slice(ASSETS.length));
+      if (!pathname.startsWith(ASSETS) || !fs.existsSync(file)) return route.fulfill({ status: 404 });
+      return route.fulfill({ contentType: TYPES[path.extname(file)] ?? 'text/plain', body: fs.readFileSync(file) });
+    });
+  });
+  afterAll(() => browser.close());
+
+  it.for(DEMO_PAGES)('fills in and saves the form of %s, with no fault on the page', async (file, { expect }) => {
+    const faults: string[] = [];
+    const page = await context.newPage();
+    page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) faults.push(message.text()); });
+    page.on('pageerror', (error) => faults.push(error.message));
+    page.on('requestfailed', (request) => faults.push(`${request.url()} failed`));
+    page.on('response', (response) => { if (!response.ok()) faults.push(`${response.url()} ${response.status()}`); });
+    // A file that does not load leaves its elements undefined for good, so the test waits for the elements or for the first fault, whichever comes.
+    const fault = new Promise<void>((resolve) => { page.on('pageerror', () => resolve()); page.on('response', (response) => { if (!response.ok()) resolve(); }); });
+    await page.goto(`${ORIGIN}${ASSETS}demo/${file}`);
+    await Promise.race([page.waitForFunction(() => ['cf-select', 'cf-button', 'cf-success-callout'].every((tag) => customElements.get(tag))), fault]);
+    expect(faults).toEqual([]);
+    await page.locator('cf-select').evaluate((select) => Object.assign(select, { value: 'chat' }));
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect.poll(() => page.locator('#saved').textContent()).toBe('"Long waits" goes out in team chat, once an hour, when a customer waits longer than 30 minutes.');
+    const undefinedTags = await page.evaluate(() => [...new Set([...document.querySelectorAll('*')].map((node) => node.localName))].filter((name) => name.startsWith('cf-') && !customElements.get(name)));
+    expect(undefinedTags).toEqual([]);
+    expect(faults).toEqual([]);
+    await page.close();
+  });
+});

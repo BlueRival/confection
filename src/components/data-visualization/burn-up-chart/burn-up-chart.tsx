@@ -45,8 +45,8 @@ export class CfBurnUpChart extends CfBurnChartBase {
     const done = this.dates.map((d) => (typeof d.done === 'number' ? d.done : null));
     return [
       { key: 'done', label: this.doneLabel ?? textOf(this.host, 'completed'), type: 'actual', slot: 1, values: done },
-      { key: 'scope', label: 'Scope', type: 'actual', slot: 2, values: scopes },
-      { key: 'ideal', label: 'Ideal', type: 'ideal', slot: 0, values: this.ideal(0, scopes.at(-1) ?? 0) },
+      { key: 'scope', label: textOf(this.host, 'scope'), type: 'actual', slot: 2, values: scopes },
+      { key: 'ideal', label: textOf(this.host, 'ideal'), type: 'ideal', slot: 0, values: this.ideal(0, scopes.at(-1) ?? 0) },
     ];
   }
 }

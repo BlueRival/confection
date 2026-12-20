@@ -132,7 +132,7 @@ export class CfFormPage {
   private renderAside(): VNode {
     return (
       <aside part="aside" class="cf-form-page__aside" ref={this.takeAside} tabindex={this.asideScrolls ? '0' : undefined}
-        aria-labelledby={(this.asideHeading ?? textOf(this.host, 'getHelp')) ? 'aside-title' : undefined} aria-label={(this.asideHeading ?? textOf(this.host, 'getHelp')) ? undefined : 'Help'}>
+        aria-labelledby={(this.asideHeading ?? textOf(this.host, 'getHelp')) ? 'aside-title' : undefined} aria-label={(this.asideHeading ?? textOf(this.host, 'getHelp')) ? undefined : textOf(this.host, 'help')}>
         {(this.asideHeading ?? textOf(this.host, 'getHelp')) ? <h2 part="aside-title" class="cf-form-page__aside-title" id="aside-title">{this.asideHeading ?? textOf(this.host, 'getHelp')}</h2> : null}
         <slot name="aside"></slot>
       </aside>

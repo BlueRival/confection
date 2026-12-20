@@ -30,6 +30,16 @@ describe('unspoken', () => {
   it('asks for a field with a value, and not for an empty one', () => {
     expect(unspoken(reading('', part('textbox', 'Name', { value: 'Ada' }), part('textbox', 'Age')))).toEqual(['textbox "Name"']);
   });
+
+  it('does not ask for a field whose value is hidden, as a password is', () => {
+    expect(unspoken(reading('', part('textbox', 'Password', { value: '\u2022\u2022\u2022' })))).toEqual([]);
+  });
+
+  it('does not ask for the name of a radio group inside a group, and asks for it alone', () => {
+    const inner = part('radiogroup', 'Half of the day', { inside: ['group'] });
+    expect(unspoken(reading('', inner))).toEqual([]);
+    expect(unspoken(reading('', part('radiogroup', 'Size')))).toEqual(['radiogroup "Size"']);
+  });
 });
 
 describe('wrongKind', () => {
@@ -45,6 +55,11 @@ describe('wrongKind', () => {
 
   it('accepts a name that is said once as text and once as the control', () => {
     expect(wrongKind(reading(`Save. ${'other words '.repeat(9)} Save. button`, part('button', 'Save')))).toEqual([]);
+  });
+
+  it('accepts a picture inside a button that is said as the button', () => {
+    expect(wrongKind(reading('A barn. button', part('image', 'A barn', { inside: ['button'] })))).toEqual([]);
+    expect(wrongKind(reading('A barn.', part('image', 'A barn')))).toEqual(['image "A barn" without "image"']);
   });
 
   it('leaves a name that was not said to the other check', () => {

@@ -155,8 +155,8 @@ export class CfTransferList extends CfListControl {
     return (
       <div part="panel" class="cf-transfer-list__panel" role="group" aria-labelledby={`${side}-heading`}>
         <div class="cf-transfer-list__header">
-          <span part="heading" id={`${side}-heading`} class="cf-transfer-list__heading">{this.headingOf(side)}</span>
-          <span part="count" class="cf-transfer-list__count">{checkedIn(list, this.checked).length} of {list.length} selected</span>
+          <div part="heading" id={`${side}-heading`} class="cf-transfer-list__heading">{this.headingOf(side)}</div>
+          <div part="count" class="cf-transfer-list__count">{checkedIn(list, this.checked).length} of {list.length} selected</div>
         </div>
         {this.renderSelectAll(side)}
         <div part="list" class="cf-transfer-list__list">

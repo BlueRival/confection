@@ -103,6 +103,14 @@
     user-select: none;
   }
 
+  /* In a language that counts 24 hours, the hours from 12 sit on a smaller ring inside the first, in smaller circles so twelve fit. */
+  .cf-clock-face__option--inner {
+    left: calc(50% + 25% * sin(var(--_turn)));
+    top: calc(50% - 25% * cos(var(--_turn)));
+    inline-size: var(--cf-size-control-sm);
+    block-size: var(--cf-size-control-sm);
+  }
+
   .cf-clock-face__option:hover {
     background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }

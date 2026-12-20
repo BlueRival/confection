@@ -8,7 +8,8 @@ import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
 import { GLYPH, formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../chart.helpers';
-import { LONG, SHORT, dateAxisLabels, tickColumn, time } from '../chart-parts/chart-parts';
+import { dateAxisLabels, tickColumn, time } from '../chart-parts/chart-parts';
+import { dateFormat } from '../language/formats';
 import { nth } from '../chart-parts/chart-parts.labels';
 import { FONT, burnPath, burnRuns, idealValues, labelEnds, lastEnd } from './burn-chart.helpers';
 import type { BurnFrame, BurnLine } from './burn-chart.types';
@@ -29,16 +30,16 @@ export abstract class CfBurnChartBase extends CfChart {
   // An ideal line moves in equal steps on each weekday and stays level on Saturday and Sunday.
   protected ideal(from: number, to: number): number[] { return idealValues(this.dates.map((d) => time(d.date)), from, to); }
 
-  protected override get points(): ChartPoint[] { return this.dates.map((d) => ({ label: LONG.format(time(d.date)), value: null })); }
+  protected override get points(): ChartPoint[] { return this.dates.map((d) => ({ label: dateFormat(this.language, 'long').format(time(d.date)), value: null })); }
   protected override get tableColumns(): string[] { return [this.dateLabel ?? textOf(getElement(this), 'date'), ...this.lines.map((l) => l.label)]; }
   protected override get tableRows(): string[][] {
-    return this.dates.map((d, i) => [LONG.format(time(d.date)), ...this.lines.map((l) => formatValue(l.values[i], this.fmt))]);
+    return this.dates.map((d, i) => [dateFormat(this.language, 'long').format(time(d.date)), ...this.lines.map((l) => formatValue(l.values[i], this.fmt))]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const d = this.dates[i];
     if (!d) return null;
-    return { value: this.lines.map((l) => `${l.label} ${formatValue(l.values[i], this.fmt)}`).join(', '), label: LONG.format(time(d.date)) };
+    return { value: this.lines.map((l) => `${l.label} ${formatValue(l.values[i], this.fmt)}`).join(', '), label: dateFormat(this.language, 'long').format(time(d.date)) };
   }
 
   override componentDidRender(): void {
@@ -90,7 +91,7 @@ export abstract class CfBurnChartBase extends CfChart {
     const p = this.prefix;
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="cf-chart-tooltip__label">{LONG.format(time(d.date))}</span>
+        <span class="cf-chart-tooltip__label">{dateFormat(this.language, 'long').format(time(d.date))}</span>
         {this.lines.map((l) => (
           <div class={`${p}__tooltip-row`}>
             <span class={`cf-chart-tooltip__key ${l.type === 'ideal' ? `${p}__key--ideal` : `${p}__key--s${l.slot}`}`}></span>
@@ -141,7 +142,7 @@ export abstract class CfBurnChartBase extends CfChart {
   }
 
   private renderDates(f: BurnFrame): VNode[] {
-    const labels = dateAxisLabels({ ts: f.ts, room: f.w - f.right - f.left, x: f.x, text: (t) => SHORT.format(t), start: f.left, y: f.plotH - f.bottom + 20 });
+    const labels = dateAxisLabels({ ts: f.ts, room: f.w - f.right - f.left, x: f.x, text: (t) => dateFormat(this.language, 'short').format(t), start: f.left, y: f.plotH - f.bottom + 20 });
     return labels.map(({ text, x: lx, anchor }) => <text class="cf-chart-axis__category" x={lx} y={f.plotH - f.bottom + 20} text-anchor={anchor}>{text}</text>);
   }
 

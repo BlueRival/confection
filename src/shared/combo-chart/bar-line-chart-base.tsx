@@ -31,7 +31,10 @@ export abstract class CfBarLineChartBase extends CfChart {
   protected longText(label: unknown): string { return String(label); }
 
   protected override get points(): ChartPoint[] { return this.rows.map((r) => ({ label: this.longText(r.label), value: null })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(getElement(this), 'period'), ...this.seriesList.map((s) => s.label)]; }
+  /** The header of the first column when `categoryLabel` is not set. */
+  protected get categoryWord(): string { return textOf(getElement(this), 'period'); }
+
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? this.categoryWord, ...this.seriesList.map((s) => s.label)]; }
   protected override get tableRows(): string[][] {
     return this.rows.map((r) => [this.longText(r.label), ...this.seriesList.map((s) => formatValue(r.values?.[s.key] ?? null, this.fmt))]);
   }

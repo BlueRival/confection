@@ -43,7 +43,7 @@ describe('period-picker', () => {
     const changes = heard(host, 'cf-period-change');
     expect([host.preset, host.start, host.end, statement(host), changes.length]).toEqual(['last-30-days', '2026-09-15', '2026-10-14', 'September 15, 2026 to October 14, 2026 (last 30 days)', 0]);
     await choosePreset(host, 'last-7-days');
-    expect([host.start, host.end, statement(host), announced(host)]).toEqual(['2026-10-08', '2026-10-14', 'October 8, 2026 to October 14, 2026 (last 7 days)', 'Showing October 8, 2026 to October 14, 2026 (last 7 days)']);
+    expect([host.start, host.end, statement(host), announced(host)]).toEqual(['2026-10-08', '2026-10-14', 'October 8, 2026 to October 14, 2026 (last 7 days)', 'Showing October 8, 2026 to October 14, 2026 (last 7 days).']);
     expect(changes).toEqual([{ start: '2026-10-08', end: '2026-10-14', label: 'October 8, 2026 to October 14, 2026 (last 7 days)', preset: 'last-7-days' }]);
     expect([...(internalsOf(host).value as FormData).entries()]).toEqual([['span-start', '2026-10-08'], ['span-end', '2026-10-14']]);
   });

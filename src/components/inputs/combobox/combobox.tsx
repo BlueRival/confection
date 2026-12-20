@@ -91,7 +91,7 @@ export class CfCombobox extends CfComboboxBase {
   protected override renderSuffix(): VNode | null {
     if (!this.clearable || this.disabled || this.isEmpty) return null;
     return (
-      <button part="clear" type="button" tabindex="-1" class="cf-combobox__toggle cf-combobox__clear" aria-label={`Clear ${this.label}`}
+      <button part="clear" type="button" tabindex="-1" class="cf-combobox__toggle cf-combobox__clear" aria-label={textOf(this.host, 'clearField', { field: this.label })}
         onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => { this.clear(); this.control?.focus(); }}>
         <Icon name="close" class="cf-combobox__clear-icon" />
       </button>

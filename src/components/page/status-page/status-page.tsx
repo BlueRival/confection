@@ -7,6 +7,7 @@ import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { SERVICE_TONE, STAGE_TONE, kindOf, overallOf } from './status-page.helpers';
 import type { NoticeSection, OverallStatus, StatusHeadings } from './status-page.types';
 import { textOf } from '../../../shared/language/language';
+import { stateWord } from '../../../shared/language/state-words';
 
 interface IndexedNotice {
   readonly item: Element;
@@ -106,7 +107,7 @@ export class CfStatusPage {
       <article part="notice" class="cf-status-page__notice">
         <div class="cf-status-page__notice-head">
           <NoticeTitle part="notice-title" class="cf-status-page__notice-title">{heading}</NoticeTitle>
-          {stage ? pill('notice-stage', STAGE_TONE[stage] ?? 'neutral', stage) : null}
+          {stage ? pill('notice-stage', STAGE_TONE[stage] ?? 'neutral', stateWord(this.host, stage)) : null}
         </div>
         <p part="notice-text" class="cf-status-page__notice-text"><slot name={this.noticeItems.slotName(index)}></slot></p>
         <p part="notice-meta" class="cf-caption-text">{incident ? ['Started ', time, '.'] : [time, '.']}{' '}
@@ -146,7 +147,7 @@ export class CfStatusPage {
           <p part="service-name" class="cf-status-page__service-name">{itemText(service, 'name')}</p>
           {itemText(service, 'description') ? <p part="service-description" class="cf-status-page__service-description">{itemText(service, 'description')}</p> : null}
         </div>
-        {pill('service-state', SERVICE_TONE[state] ?? 'neutral', state)}
+        {pill('service-state', SERVICE_TONE[state] ?? 'neutral', stateWord(this.host, state))}
       </li>
     );
   }

@@ -1,16 +1,21 @@
 // Loads one page of the contact sheet in a browser and reports what happened: every error of any kind, and what each thing on the sheet came to.
 // The page has an address of its own that no server answers: each request is answered here, from the folder of the page or from the built library.
 import fs from 'node:fs';
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { errors as playwrightErrors } from 'playwright';
-import type { Browser, BrowserContext, Page, Route } from 'playwright';
+import type { Browser, BrowserContext, BrowserContextOptions, Page, Route } from 'playwright';
 import { z } from 'zod';
 import { PACKAGE_PATH } from './pages.ts';
+import { atOnce, inTime, pagesAtOnce } from './at-once.ts';
+import { readShow } from './show.ts';
+import { ENGINE_NAMES } from '../library-tests/engines.ts';
 import { SAMPLES_OUT_OF_ROOM } from './room.ts';
 import { textsBelowContrast } from './contrast.ts';
 import { contrastMath } from './contrast-math.ts';
 import { brokenSentences } from './broken-sentences.ts';
 import { wordsReadAsOne } from './joined-words.ts';
+import { arrowsNotTurned } from './arrows.ts';
 import { slotsWithWrongWidth } from './container-width.ts';
 import { drawingSchema, readDrawings } from './drawing.ts';
 
@@ -42,6 +47,8 @@ export const pageReportSchema = z.object({
   wordsReadAsOne: z.array(z.string()),
   /** How many slots were asked for the width around them, and the ones that see another width. */
   slotWidths: z.object({ asked: z.number(), wrong: z.array(z.string()) }),
+  /** How many arrows to the left or right were read, and the ones that point the same way when the page is written right to left. */
+  arrows: z.object({ checked: z.number(), notTurned: z.array(z.string()) }),
   /** Every sample as this page draws it. Not read in the dark theme, which changes colors only. */
   drawings: z.array(drawingSchema).readonly(),
   /** The background color of the page, which says which theme it shows. */
@@ -75,15 +82,22 @@ function fileOrNull(address: string, at: PageFolders): string | null {
   return (at.brand === undefined ? null : fileIn(at.brand, inLibrary)) ?? fileIn(at.dist, inLibrary);
 }
 
-const answer = (at: PageFolders) => async (route: Route): Promise<void> => {
-  const file = fileOrNull(route.request().url(), at);
-  if (file === null) return route.fulfill({ status: 404, body: 'Not found' });
-  return route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
+// A request that this handler leaves unanswered would hold the page's load event forever, so a fault in reading the file is answered too, and
+// goes on the list of errors of the page.
+const answer = (at: PageFolders, errors: string[]) => async (route: Route): Promise<void> => {
+  const address = route.request().url();
+  try {
+    const file = fileOrNull(address, at);
+    if (file === null) return await route.fulfill({ status: 404, body: 'Not found' });
+    return await route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
+  } catch (error) {
+    errors.push(`no answer for ${address}: ${error instanceof Error ? error.message : String(error)}`);
+    return route.fulfill({ status: 500, body: 'The test could not answer this request' });
+  }
 };
 
 // Every error a page can have: an exception, a message of the console that is an error or a warning, a request that failed, an answer that is an error.
-function collectErrors(page: Page): string[] {
-  const errors: string[] = [];
+function collectErrors(page: Page, errors: string[]): void {
   page.on('pageerror', (error) => errors.push(`exception: ${error.message}`));
   page.on('console', (message) => {
     if (message.type() === 'error' || message.type() === 'warning') errors.push(`console ${message.type()}: ${message.text()}`);
@@ -92,7 +106,15 @@ function collectErrors(page: Page): string[] {
   page.on('response', (response) => {
     if (response.status() >= 400) errors.push(`status ${response.status()}: ${response.url()}`);
   });
-  return errors;
+}
+
+// The requests a page has made that have not finished yet.
+function openRequests(page: Page): ReadonlySet<string> {
+  const open = new Set<string>();
+  page.on('request', (request) => open.add(request.url()));
+  page.on('requestfinished', (request) => open.delete(request.url()));
+  page.on('requestfailed', (request) => open.delete(request.url()));
+  return open;
 }
 
 // Runs in the page, after its script has run. Resolves when every component on the sheet that is defined has rendered, which each marks with a
@@ -276,14 +298,56 @@ export interface PageToLoad extends PageFolders {
   readonly scheme: 'light' | 'dark';
 }
 
-/** Opens the page of the folder `at.page` in the tab of a context, waits until it is drawn, and gives the tab and the list its errors go to. */
-export async function openPage(context: BrowserContext, at: PageFolders): Promise<{ readonly page: Page; readonly errors: readonly string[] }> {
-  await context.route(`${ORIGIN}/**`, answer(at));
+// One page at a time for each share of the processors, in every file that loads pages: the two files of pages, in each of the engines.
+const FILES_OF_PAGES = 2;
+const pageSlot = atOnce(pagesAtOnce({ processors: availableParallelism(), files: FILES_OF_PAGES * ENGINE_NAMES.length }));
+
+// The limit on one page, from its tab opening to the last thing read from it. It ends a page that hangs, before the limit on the whole file. A
+// page takes a few seconds on a fast machine, and the heaviest came close to 60 s on a GitHub runner with 4 processors, so the limit is three
+// times that. There is none while a person watches, who ends the page.
+const PAGE_LIMIT_MS = readShow(process.env).watched ? 0 : 180_000;
+
+// Opens the page of the folder `at.page` in the tab of a context, waits until it is drawn, and gives the tab and the list its errors go to.
+async function openPage(context: BrowserContext, at: PageFolders): Promise<{ readonly page: Page; readonly errors: readonly string[] }> {
+  const errors: string[] = [];
+  await context.route(`${ORIGIN}/**`, answer(at, errors));
   const page = await context.newPage();
-  const errors = collectErrors(page);
-  await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+  collectErrors(page, errors);
+  const open = openRequests(page);
+  try {
+    await page.goto(`${ORIGIN}/`, { waitUntil: 'load', timeout: PAGE_LIMIT_MS });
+  } catch (error) {
+    if (!(error instanceof playwrightErrors.TimeoutError)) throw error;
+    const state = await page.evaluate(() => `${document.readyState} at ${location.href}`).catch((reason: unknown) => String(reason));
+    throw new Error(`The page ${path.basename(at.page)} did not load (${state}). Requests not finished: ${[...open].join(', ') || 'none'}. Errors: ${errors.join('; ') || 'none'}`, { cause: error });
+  }
   await page.evaluate(drawn);
   return { page, errors };
+}
+
+/** Where a page is and how its tab is set: the motion is always reduced. */
+export interface PageInTab {
+  readonly folders: PageFolders;
+  readonly tab: BrowserContextOptions;
+}
+
+/** What reads a page: it gets the tab, the errors of the page, and a function to say which step it is in, for the message when it is late. */
+export type ReadPage<T> = (page: Page, errors: readonly string[], step: (name: string) => void) => Promise<T>;
+
+/** Opens a page in a tab of its own when a place is free, gives the tab and its errors to `read`, and closes the tab when `read` ends. */
+export async function inTab<T>(browser: Browser, { folders, tab }: PageInTab, read: ReadPage<T>): Promise<T> {
+  return pageSlot(async () => {
+    const context = await browser.newContext({ ...tab, reducedMotion: 'reduce' });
+    try {
+      const work = (step: (name: string) => void): Promise<T> => {
+        step('opening the page');
+        return openPage(context, folders).then(({ page, errors }) => { step('reading the page'); return read(page, errors, step); });
+      };
+      return await inTime(work, { limitMs: PAGE_LIMIT_MS, name: path.basename(folders.page) });
+    } finally {
+      await context.close();
+    }
+  });
 }
 
 const readContrast = async (page: Page): Promise<z.infer<typeof contrastSchema>> => contrastSchema.parse(await page.evaluate(MEASURE_CONTRAST));
@@ -304,36 +368,32 @@ const loadedFamilies = (): string[] => [...new Set([...document.fonts].filter((f
 export const readFonts = async (page: Page): Promise<readonly string[]> => z.array(z.string()).parse(await page.evaluate(loadedFamilies));
 
 /** Loads the page in the look of its brand, in a tab of its own, and reads the contrast of its texts. */
-export async function loadBrandPage(browser: Browser, at: PageFolders, scheme: 'light' | 'dark'): Promise<BrandReport> {
-  const context = await browser.newContext({ reducedMotion: 'reduce', colorScheme: scheme });
-  try {
-    const { page, errors } = await openPage(context, at);
-    return { ...(await readContrast(page)), errors, fonts: await readFonts(page) };
-  } finally {
-    await context.close();
-  }
-}
+export const loadBrandPage = (browser: Browser, at: PageFolders, scheme: 'light' | 'dark'): Promise<BrandReport> =>
+  inTab(browser, { folders: at, tab: { colorScheme: scheme } }, async (page, errors) => ({ ...(await readContrast(page)), errors, fonts: await readFonts(page) }));
 
 /** Loads the page in a tab of its own and reports what it came to. */
-export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> {
+export function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> {
   // A part that turns or slides is in a new place in every frame, and so is how far it reaches. The page is read with motion reduced, which
   // every component honors by standing still, so what is measured does not depend on the frame it is measured in.
-  const context = await browser.newContext({ reducedMotion: 'reduce', colorScheme: at.scheme });
-  try {
-    const { page, errors } = await openPage(context, at);
+  return inTab(browser, { folders: at, tab: { colorScheme: at.scheme } }, async (page, errors, step) => {
     const read: unknown = await page.evaluate(readPage, at.samples);
+    step('showing the modal windows');
     const modals = await showModals(page, at);
+    step('reading the rooms and the drawings');
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
     const drawings: unknown = at.scheme === 'light' ? JSON.parse(await page.evaluate(readDrawings)) : [];
     if (at.watched) await walk(page);
+    step('reading the texts');
     const contrast = at.alone ? await readContrast(page) : { checked: 0, below: [] };
     const joined: unknown = at.alone ? await page.evaluate(wordsReadAsOne) : [];
     const broken: unknown = at.alone ? await page.evaluate(brokenSentences) : [];
     const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    step('measuring the slots');
     // Last, because it puts an element in the slots for a moment, and a component that watches its content draws itself again after that.
     const slotWidths = at.alone && at.scheme === 'light' ? await page.evaluate(slotsWithWrongWidth) : { asked: 0, wrong: [] };
-    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, wordsReadAsOne: joined, brokenSentences: broken, slotWidths, drawings, background, errors });
-  } finally {
-    await context.close();
-  }
+    step('turning the page right to left');
+    // After the rest, because it turns the page right to left for a moment.
+    const arrows = at.alone && at.scheme === 'light' ? await page.evaluate(arrowsNotTurned) : { checked: 0, notTurned: [] };
+    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, wordsReadAsOne: joined, brokenSentences: broken, slotWidths, arrows, drawings, background, errors });
+  });
 }

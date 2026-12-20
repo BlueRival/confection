@@ -4,7 +4,8 @@ import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/co
 import { CfFormControl } from '../../../shared/form-control';
 import { liveValue } from '../../../shared/live';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
-import { textOf } from '../../../shared/language/language';
+import { languageOf, textOf } from '../../../shared/language/language';
+import { numberFormat, readNumber } from '../../../shared/language/formats';
 
 /**
  * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
@@ -65,8 +66,13 @@ export class CfSlider extends CfFormControl {
     return String(this.number);
   }
 
+  // The number as a person types it in the language of the page: its decimal mark, and no groups of thousands.
+  private typed(n: number): string {
+    return numberFormat(languageOf(this.host), { useGrouping: false, maximumFractionDigits: 20 }).format(n);
+  }
+
   private text(n: number): string {
-    return withUnit(n, this.unit ?? '');
+    return withUnit(n, this.unit ?? '', languageOf(this.host));
   }
 
   override formResetCallback(): void {
@@ -84,8 +90,8 @@ export class CfSlider extends CfFormControl {
   // hears the native input event of the field, so this sends no second one.
   private readonly handleNumberInput = (event: Event): void => {
     this.draft = (event.target as HTMLInputElement).value;
-    const n = Number(this.draft.replaceAll(',', ''));
-    if (this.draft.trim() && !Number.isNaN(n) && n >= this.min && n <= this.max) {
+    const n = readNumber(languageOf(this.host), this.draft);
+    if (!Number.isNaN(n) && n >= this.min && n <= this.max) {
       this.value = String(n);
       this.internals.setFormValue(this.formValue);
     }
@@ -94,11 +100,11 @@ export class CfSlider extends CfFormControl {
   // On commit the entry is kept inside the range and on a step, and the field shows the number the slider holds.
   private readonly handleNumberChange = (event: Event): void => {
     const input = event.target as HTMLInputElement;
-    const n = Number(input.value.replaceAll(',', ''));
-    if (input.value.trim() && !Number.isNaN(n)) this.value = String(n);
+    const n = readNumber(languageOf(this.host), input.value);
+    if (!Number.isNaN(n)) this.value = String(n);
     this.draft = null;
     this.internals.setFormValue(this.formValue);
-    input.value = String(this.number);
+    input.value = this.typed(this.number);
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
   };
 
@@ -107,7 +113,7 @@ export class CfSlider extends CfFormControl {
     const input = (
       <input part="number" class={{ 'cf-text-input': true, 'cf-slider__number': !this.unit, 'cf-text-input--has-suffix': Boolean(this.unit) }}
         type="text" inputMode="decimal" autocomplete="off" aria-label={textOf(this.host, 'exactValue', { field: this.label })}
-        value={this.draft ?? String(this.number)} ref={liveValue(this.draft ?? String(this.number))} disabled={this.disabled}
+        value={this.draft ?? this.typed(this.number)} ref={liveValue(this.draft ?? this.typed(this.number))} disabled={this.disabled}
         aria-invalid={this.shownError ? 'true' : undefined}
         onInput={this.handleNumberInput} onChange={this.handleNumberChange} />
     );

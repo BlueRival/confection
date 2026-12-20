@@ -4,19 +4,12 @@ import { textOf } from '../../../shared/language/language';
 import { Component, Element, Prop, h } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { SlotWatcher } from '../../../shared/slots';
-import { values } from '../../../generated/values';
-import { spaced } from '../../../shared/words';
+import { identifierLinks, officialStatement } from '../../../shared/identifier-links';
 import type { FooterLink, FooterSection } from './app-footer.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
   sections: [] as FooterSection[],
-  metaLinks: [
-    { label: 'Accessibility', href: '/accessibility' },
-    { label: 'Privacy', href: '/privacy' },
-    { label: values.brand.footerLink, href: '/terms' },
-    { label: 'Contact', href: '/contact' },
-  ] as FooterLink[],
 };
 
 /**
@@ -44,8 +37,8 @@ export class CfAppFooter {
 
   /** The columns of links, each with a heading. */
   @Prop({ mutable: true }) sections: FooterSection[] = [];
-  /** The standard links in the identifier row, each with an address and a label. */
-  @Prop({ mutable: true }) metaLinks: FooterLink[] = structuredClone(DEFAULTS.metaLinks);
+  /** The standard links in the identifier row, each with an address and a label. Without it, the links to accessibility, privacy, terms and contact, in the language of the page. */
+  @Prop() metaLinks?: FooterLink[];
   /** The name of the account. */
   @Prop() accountName = '';
   /** The copyright line. */
@@ -100,9 +93,9 @@ export class CfAppFooter {
                 <p class="cf-site-identifier__account">{this.accountName}</p>
               </div>
               <ul class="cf-site-identifier__links">
-                {this.metaLinks.map((link) => <li><a class="cf-site-identifier__link" href={link.href}>{link.label}</a></li>)}
+                {(this.metaLinks ?? identifierLinks(this.host, '/terms')).map((link) => <li><a class="cf-site-identifier__link" href={link.href}>{link.label}</a></li>)}
               </ul>
-              {values.brand.officialSite ? <p class="cf-site-identifier__statement">{spaced('An official', values.brand.officialWebsite)}</p> : null}
+              {officialStatement(this.host) ? <p class="cf-site-identifier__statement">{officialStatement(this.host)}</p> : null}
             </div>
           </div>
         </section>

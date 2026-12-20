@@ -80,8 +80,10 @@ export class CfMeterAndProgressChart extends CfChart {
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
     if (!p) return null;
-    const target = p.target ? `target ${formatValue(p.target, this.fmt)}, ${this.status(p).replace(/^On/, 'on')}` : 'no target';
-    return { value: formatValue(p.value, this.fmt), label: `${p.label}, ${target}` };
+    const label = p.target
+      ? textOf(this.host, 'targetReading', { label: p.label, target: formatValue(p.target, this.fmt), status: this.status(p).replace(/^On/, 'on') })
+      : textOf(this.host, 'noTargetReading', { label: p.label });
+    return { value: formatValue(p.value, this.fmt), label };
   }
 
   // The tooltip opens under the row, because the rows are too close to the top of the plot to hold it above. The base class placement is not used.
@@ -108,7 +110,7 @@ export class CfMeterAndProgressChart extends CfChart {
     const maxChars = Math.max(6, Math.min(LABEL_CHARS, Math.floor((w * 0.4 - 12) / glyph)));
     const lines = pts.map((p) => wrapLabel(p.label, maxChars));
     const left = Math.ceil(Math.max(...lines.flat().map((l) => l.length)) * glyph) + 12;
-    const valueW = Math.ceil(Math.max(...pts.flatMap((p) => [text(p.value).length, `Target ${text(p.target)}`.length * 0.9])) * glyph * 1.05) + 8;
+    const valueW = Math.ceil(Math.max(...pts.flatMap((p) => [text(p.value).length, textOf(this.host, 'targetValue', { value: text(p.target) }).length * 0.9])) * glyph * 1.05) + 8;
     const right = w - valueW - 12;
     const x = (v: number): number => left + (Math.min(v, max) / max) * (right - left);
     return { w, rowH: ROW[this.size] ?? ROW.md, mark: MARK[this.size] ?? MARK.md, lines, left, right, x, text };
@@ -142,7 +144,7 @@ export class CfMeterAndProgressChart extends CfChart {
           d={barPath(left, by, x(p.value) - left, mark, { horizontal: true })} pointer-events="none"></path>
         {p.target ? this.renderTarget(m, p, by) : null}
         <text class="cf-chart-axis__value" x={right + 12} y={cy - 2} text-anchor="start" pointer-events="none">{m.text(p.value)}</text>
-        {p.target ? <text class="cf-meter-and-progress-chart__target-label" x={right + 12} y={cy + 14} pointer-events="none">{`Target ${m.text(p.target)}`}</text> : null}
+        {p.target ? <text class="cf-meter-and-progress-chart__target-label" x={right + 12} y={cy + 14} pointer-events="none">{textOf(this.host, 'targetValue', { value: m.text(p.target) })}</text> : null}
       </Fragment>
     );
   }

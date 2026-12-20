@@ -1,4 +1,7 @@
 // Pure helpers of the file upload: the words for sizes and file types, and the comparison of two files.
+import { numberFormat } from '../../../shared/language/formats';
+import { textOf } from '../../../shared/language/language';
+
 export const MB = 1024 * 1024;
 
 // Names for the file types that people use. An unlisted type is named by its extension in capital letters.
@@ -15,10 +18,12 @@ const TYPE_NAMES: Record<string, string> = {
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'XLSX',
 };
 
-export const sizeText = (bytes: number): string => {
-  if (bytes < 1024) return `${bytes} bytes`;
-  if (Math.round(bytes / 1024) < 1024) return `${Math.round(bytes / 1024)} KB`;
-  return `${(bytes / MB).toFixed(bytes < 10 * MB ? 1 : 0)} MB`;
+// The size of a file in the language: 512 bytes, 34 KB, 2.5 MB.
+export const sizeText = (bytes: number, language: string): string => {
+  if (bytes < 1024) return textOf(language, 'bytes', { count: bytes });
+  const kb = Math.round(bytes / 1024);
+  if (kb < 1024) return `${numberFormat(language).format(kb)} KB`;
+  return `${numberFormat(language, { maximumFractionDigits: bytes < 10 * MB ? 1 : 0, minimumFractionDigits: bytes < 10 * MB ? 1 : 0 }).format(bytes / MB)} MB`;
 };
 
 // The name of one accepted type as a person reads it: a listed name, else the extension or the second part of the type in capitals (MP4), else the
@@ -37,6 +42,7 @@ export const articleFor = (name: string): string => {
   return (spelled ? /^[AEFHILMNORSX]/ : /^[aeiou]/i).test(name) ? 'an' : 'a';
 };
 
-export const list = (items: string[]): string => (items.length < 3 ? items.join(' or ') : `${items.slice(0, -1).join(', ')}, or ${items.at(-1)}`);
+// Names joined as choices in the language: "PDF or PNG", "PDF, PNG, or JPG".
+export const list = (items: string[], language: string): string => new Intl.ListFormat(language, { type: 'disjunction' }).format(items);
 
 export const sameFile = (a: File, b: File): boolean => a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;

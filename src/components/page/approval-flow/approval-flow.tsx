@@ -9,6 +9,7 @@ import { confirmDialog } from '../../../shared/confirmation-dialog/confirmation-
 import { ACTIONS, MARKER_ICON, MARKER_WORD, MARKS, RESULT, TONES } from './approval-flow.helpers';
 import type { ApprovalEvent, ApprovalState, StageMark } from './approval-flow.types';
 import { textOf } from '../../../shared/language/language';
+import { stateWord } from '../../../shared/language/state-words';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -196,7 +197,7 @@ export class CfApprovalFlow {
       <section part="flow" class="cf-approval-flow" aria-label={textOf(this.host, 'approvalStatus')}>
         <div part="header" class="cf-approval-flow__header">
           {this.number ? <span part="number" class="cf-approval-flow__number">{this.number}</span> : null}
-          <span part="status-pill" class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>{this.state}</span>
+          <span part="status-pill" class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>{stateWord(this.host, this.state)}</span>
         </div>
         {stages.length ? this.renderTracker(stages, MARKS[this.state] ?? MARKS['Draft'] ?? []) : null}
         {this.nextWho || this.nextWhen ? this.renderNext(this.state === 'Rejected') : null}

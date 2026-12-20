@@ -3,6 +3,7 @@ import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and
@@ -71,7 +72,7 @@ export class CfTag {
       <span part="base" class={classes} data-color={this.color || undefined}>
         {this.renderContent()}
         {this.removable ? (
-          <button part="remove" type="button" class="cf-tag__remove" aria-label={`Remove ${this.label}`} onClick={this.remove}>
+          <button part="remove" type="button" class="cf-tag__remove" aria-label={textOf(this.host, 'removeItem', { name: this.label })} onClick={this.remove}>
             <Icon name="close" class="cf-tag__remove-icon" />
           </button>
         ) : null}

@@ -6,7 +6,8 @@ import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
-import { referenceLine, time, todayString, LONG, MONTH, DAY } from '../../../shared/chart-parts/chart-parts';
+import { referenceLine, time, todayString, DAY } from '../../../shared/chart-parts/chart-parts';
+import { dateFormat } from '../../../shared/language/formats';
 import {
   HEADER, barHeightOf, barYOf, describeTask, endOf, headerBoxes, layoutFor, nameBoxes, phaseList, phaseOf, rowList, timelineOf,
 } from './gantt-chart.helpers';
@@ -69,14 +70,14 @@ export class CfGanttChart extends CfChart {
   private get ordered(): GanttTask[] { return this.rowKinds.flatMap((r) => (r.type === 'task' ? [r.task] : [])); }
   private phaseFor(task: GanttTask): GanttPhaseSlot { return phaseOf(this.phaseSlots, task); }
   private nameOf(id: string): string { return this.taskList.find((t) => t.id === id)?.label ?? id; }
-  private layout(w: number): GanttLayout { return layoutFor(this.rowKinds, (this.phases ?? []).length > 0, w); }
+  private layout(w: number): GanttLayout { return layoutFor(this.rowKinds, w, { grouped: (this.phases ?? []).length > 0, language: this.language }); }
 
   override get height(): number { return this.hasData ? this.layout(this.width).end + 8 : 0; }
 
   protected override get points(): ChartPoint[] { return this.ordered.map((t) => ({ label: t.label, value: null })); }
   protected override get tableColumns(): string[] { return (['task', 'phase', 'start', 'end', 'complete', 'dependsOn'] as const).map((key) => textOf(this.host, key)); }
   protected override get tableRows(): string[][] {
-    return this.ordered.map((t) => [t.label, this.phaseFor(t).label || 'None', LONG.format(time(t.start)), t.milestone ? 'Milestone' : LONG.format(time(endOf(t))),
+    return this.ordered.map((t) => [t.label, this.phaseFor(t).label || textOf(this.host, 'none'), dateFormat(this.language, 'long').format(time(t.start)), t.milestone ? textOf(this.host, 'milestone') : dateFormat(this.language, 'long').format(time(endOf(t))),
       t.milestone || t.progress == null ? textOf(this.host, 'none') : formatValue(t.progress, { format: 'percent' }), (t.dependsOn ?? []).map((id) => this.nameOf(id)).join(', ') || textOf(this.host, 'none')]);
   }
 
@@ -84,7 +85,7 @@ export class CfGanttChart extends CfChart {
     const t = this.ordered[i];
     if (!t) return null;
     const phase = this.phaseFor(t).label;
-    return { value: describeTask(t, (id) => this.nameOf(id)), label: phase ? `${t.label}, ${phase}` : t.label };
+    return { value: describeTask(t, (id) => this.nameOf(id), this.language), label: phase ? `${t.label}, ${phase}` : t.label };
   }
 
   override componentDidRender(): void {
@@ -122,7 +123,7 @@ export class CfGanttChart extends CfChart {
     const geo: Record<string, GanttRow> = {};
     for (const g of rows) if (g.r.type === 'task') geo[g.r.task.id] = g;
     return {
-      w, compact, x0, x1, line, geo, bottom: end + 4, barY: barYOf(compact), barH: barHeightOf(compact), activeIndex: this.active,
+      w, language: this.language, compact, x0, x1, line, geo, bottom: end + 4, barY: barYOf(compact), barH: barHeightOf(compact), activeIndex: this.active,
       boxes: nameBoxes(rows, w, compact),
     };
   }
@@ -138,7 +139,7 @@ export class CfGanttChart extends CfChart {
   private renderToday(f: GanttFrame): VNode | null {
     const todayTime = time(this.today || todayString());
     if (!(todayTime >= f.line.first && todayTime < f.line.last)) return null;
-    return referenceLine({ axis: 'x', at: f.line.x(todayTime + DAY / 2), from: 24, to: f.bottom, label: 'Today', variant: 'today', bounds: [0, f.w], taken: [...f.boxes, ...headerBoxes(f.line, MONTH)] });
+    return referenceLine({ axis: 'x', at: f.line.x(todayTime + DAY / 2), from: 24, to: f.bottom, label: textOf(this.host, 'today'), variant: 'today', bounds: [0, f.w], taken: [...f.boxes, ...headerBoxes(f.line, this.language)] });
   }
 
   private renderRow(g: GanttRow, f: GanttFrame): VNode {

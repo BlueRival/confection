@@ -1,6 +1,8 @@
 // Shared code for every chart component: scales, ticks, number formats, and the sizes the drawing is measured with. The base class of the charts
 // is in chart.tsx. Each chart renders its own marks and styles them with its own stylesheet; the axis, tooltip, and data table use the
 // chart-axis, chart-tooltip, and chart-data-table classes.
+import { numberFormat } from './language/formats';
+import { textOf } from './language/language';
 import type { Box } from './label-boxes';
 import type { NumberFormat } from './setting-types';
 
@@ -59,21 +61,9 @@ export interface FormatOptions {
   compact?: boolean;
   unit?: string;
   digits?: number;
+  // The language the number is written in. English when none is given.
+  language?: string;
 }
-
-// One number formatter per distinct set of options. Making a formatter is slow, and a chart formats hundreds of labels, so each formatter is made
-// once and reused. A formatter is fixed once made (it holds no state between calls), so reusing it cannot change a text. The entries of this map
-// are never changed or removed.
-const formatters = new Map<string, Intl.NumberFormat>();
-const formatterFor = (options: Intl.NumberFormatOptions): Intl.NumberFormat => {
-  const key = JSON.stringify(options);
-  let formatter = formatters.get(key);
-  if (formatter === undefined) {
-    formatter = new Intl.NumberFormat('en-US', options);
-    formatters.set(key, formatter);
-  }
-  return formatter;
-};
 
 // The cents of one US dollar, as digits (ISO 4217). formatValue writes US dollars only.
 const CURRENCY_DIGITS = 2;
@@ -92,18 +82,20 @@ function valueDigits(value: number, format: NumberFormat): number {
   return Math.min(VALUE_DIGITS, SMALL_NUMBER_DIGITS - 1 - Math.floor(Math.log10(size)));
 }
 
+// The style of each format. A percent is written the way the language writes one: 87% in English, 87 % in French.
+const STYLE: Readonly<Record<NumberFormat, Intl.NumberFormatOptions>> = { number: {}, currency: { style: 'currency', currency: 'USD' }, percent: { style: 'percent' } };
+
 // Formats a value for labels, tooltips, and tables. format: number, currency (US dollars), or percent (the value is
 // already in percent). compact uses 12.4K and $4.2M. unit is appended with a space.
-export function formatValue(value: number | null | undefined, { format = 'number', compact = false, unit = '', digits }: FormatOptions = {}): string {
-  if (value === null || value === undefined || Number.isNaN(value)) return 'No data';
+export function formatValue(value: number | null | undefined, { format = 'number', compact = false, unit = '', digits, language = 'en' }: FormatOptions = {}): string {
+  if (value === null || value === undefined || Number.isNaN(value)) return textOf(language, 'noData');
   const max = digits ?? (compact || format === 'percent' ? 1 : valueDigits(value, format));
   // The minimum fraction digits are always given. Left out, the engine takes them from the style and the notation, and engines of different
   // ages differ for a compact currency ($20.0K or $20K). Dollars in standard notation show their cents up to `max` ($5.0 with 1 digit, $5.00
   // with 2). Every other text shows only the digits it has, so a compact figure reads $20K and 4.2M.
   const min = format === 'currency' && !compact ? Math.min(CURRENCY_DIGITS, max) : 0;
   const opts: Intl.NumberFormatOptions = { minimumFractionDigits: min, maximumFractionDigits: max, notation: compact ? 'compact' : 'standard' };
-  const formatter = formatterFor(format === 'currency' ? { ...opts, style: 'currency', currency: 'USD' } : opts);
-  const out = formatter.format(value) + (format === 'percent' ? '%' : '');
+  const out = numberFormat(language, { ...opts, ...STYLE[format] }).format(format === 'percent' ? value / 100 : value);
   return unit ? `${out} ${unit}` : out;
 }
 
@@ -178,8 +170,13 @@ export function barBox({ center, mark, zero, end }: { center: number; mark: numb
 
 // ---- what the base class needs -------------------------------------------------------------------------------------
 
-// A formatted number: 1,234 or -5.2 or $4.2M or 12.4K or 87% or 12 ms, each with an optional sign, and "No data".
-export const NUMERIC_CELL = /^(No data|[-+]?\$?\d[\d,]*(\.\d+)?[KMBT]?%?( [^\s\d][^\s]*)?)$/;
+// A formatted number in any language: 1,234 or -5.2 or $4.2M or 12.4K or 87% or 12 ms or 1,2 mil. It may start with a sign or a currency
+// symbol, its figures may be any digits with the marks that group them, and what follows the figures holds no digit. A date such as 10/30/2026
+// is not one.
+const NUMBER_CELL = /^[^\p{L}\p{Nd}]{0,3}\p{Nd}[\p{Nd}.,'\u00a0\u202f\u066b\u066c]*[^\p{Nd}]*$/u;
+
+/** Whether a table cell holds one formatted number, or the words for no data. */
+export const isNumberCell = (cell: string, noData: string): boolean => cell === noData || NUMBER_CELL.test(cell);
 
 export const HEIGHTS: { readonly [size: string]: number | undefined; readonly md: number } = { sm: 200, md: 280, lg: 360 };
 

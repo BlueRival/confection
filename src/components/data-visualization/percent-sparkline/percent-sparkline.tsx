@@ -4,10 +4,11 @@ import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { formatValue } from '../../../shared/chart.helpers';
 import { CfSparklineBase } from '../../../shared/sparkline/sparkline-base';
-import { PAD, lastNumber, linePath } from '../../../shared/sparkline/sparkline.helpers';
+import { PAD, lastNumber, linePath, numbersOf } from '../../../shared/sparkline/sparkline.helpers';
 import { endMarks, lineMarks } from '../../../shared/sparkline/sparkline.parts';
 import type { SparkValue } from '../../../shared/sparkline/sparkline.types';
 import type { NumberFormat } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A tiny line with no axes that shows a percentage over time. The scale always runs from 0 to 100, so the line's height
@@ -39,7 +40,7 @@ export class CfPercentSparkline extends CfSparklineBase {
     const base = super.accessibleName;
     if (typeof this.target !== 'number') return base;
     const f = formatValue(this.target, { format: 'percent', unit: this.unit });
-    return base.endsWith('no data') ? base : `${base}, target ${f}`;
+    return numbersOf(this.data ?? []).length ? textOf(this.host, 'withTarget', { text: base, target: f }) : base;
   }
 
   protected override renderMarks(w: number, plotH: number, values: readonly SparkValue[], slot: number): VNode[] {

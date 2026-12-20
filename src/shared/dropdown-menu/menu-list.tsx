@@ -66,7 +66,7 @@ export class MenuList {
     const [item, submenu] = [this.byRole(`#item-${index}`), this.byRole(`#submenu-${index}`)];
     // A submenu inside its menu takes the width of the menu, so its size no longer says whether it fits at the side. It stays inside until it closes.
     if (!item || !submenu || side === 'inside') return;
-    const place = placeSubmenu(item.getBoundingClientRect(), submenu.offsetWidth, submenu.offsetHeight);
+    const place = placeSubmenu(item.getBoundingClientRect(), submenu);
     if (place.side !== side || place.up !== up) this.owner._submenu = { index, ...place };
   }
 

@@ -14,7 +14,7 @@
 ## Content rules
 
 1. Name the clock for the time it sets: "Start time", "Reminder".
-2. Times read with a.m. and p.m.: "2:30 p.m." In code they are hh:mm in 24 hours: "14:30".
+2. Times read the way the language of the page writes them: "2:30 p.m." in American English, "14:30" in Spanish. A language that counts 24 hours has no a.m. or p.m. choice; its dial shows 0 to 11 on the outer ring and 12 to 23 on the inner ring. In code times are always hh:mm in 24 hours: "14:30".
 3. A page that limits the times says why in text near the clock: "Visits are from 8:30 a.m. to 5:00 p.m."
 4. Show the time zone in text near the clock when people in other time zones use the page.
 

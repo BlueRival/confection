@@ -1,6 +1,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { Size } from '../../../shared/setting-types';
 import type { GroupPerson } from './avatar-group.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * An avatar group shows several people in one short row of overlapping circles, such as the members of a team. When
@@ -31,7 +32,7 @@ export class CfAvatarGroup {
     return (
       <li part="more" class="cf-avatar-group__more">
         <span aria-hidden="true">{`+${count}`}</span>
-        <span class="cf-visually-hidden-text">{`and ${count} more`}</span>
+        <span class="cf-visually-hidden-text">{textOf(this.host, 'andMore', { count })}</span>
       </li>
     );
   }

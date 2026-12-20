@@ -5,6 +5,7 @@ import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { marked } from '../../../shared/text-kinds';
 import type { CardVariant } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
@@ -66,7 +67,7 @@ export class CfContactCard {
     return (
       <li part="method" class="cf-contact-card__method">
         <Icon name="mail" class="cf-contact-card__icon" />
-        <span><span class="cf-visually-hidden-text">Email: </span><a part="link" class="cf-contact-card__link" href={`mailto:${this.email}`}>{marked(this.email)}</a></span>
+        <span><span class="cf-visually-hidden-text">{textOf(this.host, 'emailPrefix')}</span><a part="link" class="cf-contact-card__link" href={`mailto:${this.email}`}>{marked(this.email)}</a></span>
       </li>
     );
   }
@@ -76,7 +77,7 @@ export class CfContactCard {
     return (
       <li part="method" class="cf-contact-card__method">
         <Icon name="phone" class="cf-contact-card__icon" />
-        <span><span class="cf-visually-hidden-text">Phone: </span><a part="link" class="cf-contact-card__link" href={`tel:${this.phone.replace(/[^0-9+]/g, '')}`}>{this.phone}</a></span>
+        <span><span class="cf-visually-hidden-text">{textOf(this.host, 'phonePrefix')}</span><a part="link" class="cf-contact-card__link" href={`tel:${this.phone.replace(/[^0-9+]/g, '')}`}>{this.phone}</a></span>
       </li>
     );
   }

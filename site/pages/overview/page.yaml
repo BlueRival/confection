@@ -1,0 +1,4 @@
+schema: 2
+type: overview
+scripts: [theme.js]
+styles: [theme.css]

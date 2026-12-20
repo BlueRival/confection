@@ -4,6 +4,7 @@ import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { statBlockTemplate } from '../../../shared/stat-block/stat-block.helpers';
 import type { StatBlockData } from '../../../shared/stat-block/stat-block.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -52,7 +53,7 @@ export class CfKpiStrip {
 
   render(): VNode {
     return (
-      <section part="base" class="cf-kpi-strip" aria-label={this.period || 'Key figures'}>
+      <section part="base" class="cf-kpi-strip" aria-label={this.period || textOf(this.host, 'keyFigures')}>
         {this.period ? <p part="period" class="cf-kpi-strip__period">{this.period}</p> : null}
         <ul part="items" class="cf-kpi-strip__items" role="list">
           {this.items.map((item) => (

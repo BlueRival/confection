@@ -3,8 +3,9 @@
 // setting), or in the reader's own time zone.
 
 import { values } from '../generated/values';
-export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+import { dateOrder, dateText, plainDigits } from './language/formats';
+import type { DatePart } from './language/formats';
+import { textOf } from './language/language';
 
 export type DateParts = [year: number, month: number, day: number];
 
@@ -15,6 +16,8 @@ export interface DateLimits {
 }
 
 export interface CheckTextOptions extends DateLimits {
+  // The language the text is typed in, and its messages written in.
+  language: string;
   example?: string;
 }
 
@@ -63,9 +66,10 @@ export const addMonths = (iso: string, months: number): string => {
 
 export const startOfMonth = (iso: string): string => { const [y, m] = partsOf(iso); return toISO(y, m, 1); };
 export const endOfMonth = (iso: string): string => { const [y, m] = partsOf(iso); return toISO(y, m, daysInMonth(y, m)); };
-export const weekday = (iso: string): number => toUTC(iso).getUTCDay();
-export const startOfWeek = (iso: string): string => addDays(iso, -weekday(iso));
-export const endOfWeek = (iso: string): string => addDays(iso, 6 - weekday(iso));
+// The place of a day in its week, from 0, for a week that starts on firstDay (Sunday is 0).
+export const weekday = (iso: string, firstDay = 0): number => (toUTC(iso).getUTCDay() - firstDay + 7) % 7;
+export const startOfWeek = (iso: string, firstDay = 0): string => addDays(iso, -weekday(iso, firstDay));
+export const endOfWeek = (iso: string, firstDay = 0): string => addDays(iso, 6 - weekday(iso, firstDay));
 export const daysBetween = (a: string, b: string): number => Math.round((toUTC(b).getTime() - toUTC(a).getTime()) / 86400000);
 
 // ISO dates compare as text.
@@ -92,27 +96,41 @@ export const todayIn = (timeZone?: string | null, now: Date = new Date()): strin
 // The date a date element counts from: its `today` setting when that is a date, else today in the time zone of its `time-zone` setting.
 export const todayOf = (today: string | null | undefined, timeZone?: string | null): string => (today && isValidISO(today) ? today : todayIn(timeZone));
 
-// "10/30/2026"
-export const formatUS = (iso: string | null | undefined): string => { const p = parts(iso); return p ? `${pad(p[1])}/${pad(p[2])}/${pad(p[0], 4)}` : ''; };
+// A date in the language of the page, or '' when it is not an ISO date. In English: "10/30/2026" in figures, as it is typed.
+export const formatNumeric = (iso: string | null | undefined, language: string): string => (parts(iso) ? dateText(language, iso, 'numeric') : '');
 // "October 30, 2026"
-export const formatLong = (iso: string | null | undefined): string => { const p = parts(iso); return p ? `${MONTHS[p[1] - 1]} ${p[2]}, ${p[0]}` : ''; };
+export const formatLong = (iso: string | null | undefined, language: string): string => (parts(iso) ? dateText(language, iso, 'long') : '');
 // "Friday, October 30, 2026"
-export const formatFull = (iso: string | null | undefined): string => (parts(iso) && iso ? `${WEEKDAYS[weekday(iso)]}, ${formatLong(iso)}` : '');
+export const formatFull = (iso: string | null | undefined, language: string): string => (parts(iso) ? dateText(language, iso, 'full') : '');
 // "October 2026"
-export const formatMonth = (iso: string | null | undefined): string => { const p = parts(iso); return p ? `${MONTHS[p[1] - 1]} ${p[0]}` : ''; };
+export const formatMonth = (iso: string | null | undefined, language: string): string => (parts(iso) ? dateText(language, iso, 'month') : '');
 
-// Reads MM/DD/YYYY. Also reads one-digit months and days, "-" or "." as separators, and an ISO date.
-// Returns the ISO date, or '' when the text is not a real date.
-export const parseUS = (text: string | null | undefined): string => {
-  const value = String(text ?? '').trim();
-  if (isValidISO(value)) return value;
-  const m = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(value);
-  if (!m) return '';
-  const [month, day, year] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  return isReal(year, month, day) ? toISO(year, month, day) : '';
+/** A period in words: "October 1, 2026 to October 30, 2026" in English, and a whole calendar month as the month, "September 2026". */
+export const periodWords = (start: string, end: string, language: string): string => (start === startOfMonth(start) && end === endOfMonth(start)
+  ? formatMonth(start, language) : textOf(language, 'fromTo', { from: formatLong(start, language), to: formatLong(end, language) }));
+
+const LETTERS = { year: 'yearLetters', month: 'monthLetters', day: 'dayLetters' } as const;
+
+// The format a date is typed in, written with the letters of the language: MM/DD/YYYY in English.
+export const typedFormat = (language: string): string => {
+  const { order, separator } = dateOrder(language);
+  return order.map((part) => textOf(language, LETTERS[part])).join(separator);
 };
 
-const FORMAT_EXAMPLE = '07/01/2026';
+// Reads a date typed in figures, in the order of the language: MM/DD/YYYY in English, DD/MM/YYYY in Spanish. Also reads one-digit months and
+// days, the digits of the language, any marks between the figures, and an ISO date. Returns the ISO date, or '' when the text is not a real date.
+export const parseTyped = (text: string | null | undefined, language: string): string => {
+  const value = plainDigits(String(text ?? '').trim());
+  if (isValidISO(value)) return value;
+  const m = /^(\d{1,4})\D+(\d{1,4})\D+(\d{1,4})$/.exec(value);
+  if (!m) return '';
+  const found = new Map<DatePart, string>(dateOrder(language).order.map((part, i) => [part, m[i + 1] ?? '']));
+  const [year, month, day] = [found.get('year') ?? '', Number(found.get('month')), Number(found.get('day'))];
+  return year.length === 4 && isReal(Number(year), month, day) ? toISO(Number(year), month, day) : '';
+};
+
+// The date the messages show as an example of the format.
+const EXAMPLE_DATE = '2026-07-01';
 
 export interface CheckTextResult {
   value: string;
@@ -121,13 +139,15 @@ export interface CheckTextResult {
 
 // Checks typed text against the limits. Returns { value, problem }: the ISO date when the text is acceptable, and a
 // message that states the problem and the fix when it is not. Empty text is neither: value '' and no problem.
-export const checkText = (text: string | null | undefined, { min = '', max = '', isDateDisabled = null, example = FORMAT_EXAMPLE }: CheckTextOptions = {}): CheckTextResult => {
+export const checkText = (text: string | null | undefined, { min = '', max = '', isDateDisabled = null, language, example }: CheckTextOptions): CheckTextResult => {
   if (!String(text ?? '').trim()) return { value: '', problem: '' };
-  const value = parseUS(text);
-  if (!value) return { value: '', problem: `Enter a real date in the format MM/DD/YYYY, for example ${example}` };
-  if (min && compare(value, min) < 0) return { value: '', problem: `Enter a date on or after ${formatUS(min)}` };
-  if (max && compare(value, max) > 0) return { value: '', problem: `Enter a date on or before ${formatUS(max)}` };
-  if (isDateDisabled?.(value)) return { value: '', problem: `${formatLong(value)} is not available. Enter a different date.` };
+  const value = parseTyped(text, language);
+  const problem = (key: 'dateNotReal' | 'dateTooEarly' | 'dateTooLate' | 'dateNotAvailable', date: string): CheckTextResult =>
+    ({ value: '', problem: textOf(language, key, { format: typedFormat(language), example: example ?? formatNumeric(EXAMPLE_DATE, language), date }) });
+  if (!value) return problem('dateNotReal', '');
+  if (min && compare(value, min) < 0) return problem('dateTooEarly', formatNumeric(min, language));
+  if (max && compare(value, max) > 0) return problem('dateTooLate', formatNumeric(max, language));
+  if (isDateDisabled?.(value)) return problem('dateNotAvailable', formatLong(value, language));
   return { value, problem: '' };
 };
 
@@ -143,6 +163,13 @@ const FISCAL_YEAR_OFFSET = FISCAL_START_MONTH > 1 ? 1 : 0;
 export const fiscalYearOf = (iso: string): number => { const [y, m] = partsOf(iso); return m >= FISCAL_START_MONTH ? y + FISCAL_YEAR_OFFSET : y - 1 + FISCAL_YEAR_OFFSET; };
 export const fiscalYearStart = (fiscalYear: number): string => toISO(fiscalYear - FISCAL_YEAR_OFFSET, FISCAL_START_MONTH, 1);
 export const fiscalYearEnd = (fiscalYear: number): string => addDays(toISO(fiscalYear - FISCAL_YEAR_OFFSET + 1, FISCAL_START_MONTH, 1), -1);
+
+/** The sentence that says on which day the fiscal year starts, with the brand when the config names one. */
+export const fiscalStartHint = (language: string): string => {
+  const date = dateText(language, toISO(2026, FISCAL_START_MONTH, 1), 'monthDay');
+  const brand = values.brand.adjective;
+  return brand ? textOf(language, 'brandFiscalYearStarts', { brand, date }) : textOf(language, 'fiscalYearStarts', { date });
+};
 
 let nextId = 0;
 export const uid = (prefix: string): string => `${prefix}-${++nextId}`;

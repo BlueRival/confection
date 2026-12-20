@@ -34,6 +34,17 @@ describe('calendar', () => {
     expect(title(host)).toBe('October 2026');
   });
 
+  it('starts the week on the day the language starts it, in the columns and for Home and End', async () => {
+    const host = await mount('<cf-calendar lang="es" today="2026-10-14" view="2026-10"></cf-calendar>');
+    expect(textsOf(host, '.cf-calendar__weekday')[0]).toBe('lun');
+    const firstRow = allInside(host, 'tbody tr')[0];
+    expect([...(firstRow?.children ?? [])].map((td) => (td as HTMLElement).dataset['date'] ?? '')).toEqual(['', '', '', '2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04']);
+    await press(cell(host, '2026-10-14'), 'Home');
+    expect(tabStops(host)).toEqual(['2026-10-12']);
+    await press(cell(host, '2026-10-12'), 'End');
+    expect(tabStops(host)).toEqual(['2026-10-18']);
+  });
+
   it('tells a screen reader the month after a month change, from the buttons and from the keys', async () => {
     const host = await october();
     expect(inside(host, '.cf-calendar__title').getAttribute('aria-live')).toBe('polite');

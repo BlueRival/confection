@@ -1,0 +1,18 @@
+body {
+  margin: 0;
+  background: var(--cf-color-background-canvas);
+  color: var(--cf-color-text-primary);
+}
+.demo {
+  padding: 24px;
+}
+.demo__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.demo__top h1 {
+  margin: 0;
+}

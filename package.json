@@ -1,7 +1,6 @@
 {
   "name": "confection",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.1",
   "description": "Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.",
   "keywords": [
     "web-components",
@@ -26,7 +25,7 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=26"
+    "node": ">=22.18.0"
   },
   "bin": {
     "confection": "builder/compiled/confection.js"
@@ -148,6 +147,8 @@
     "build": "npm run -s build:before && stencil build && npm run -s build:after && npm run -s check:guidance",
     "match:font": "node builder/font-match/match-font.ts",
     "sizes:write": "node library-tests/write-download-sizes.ts",
+    "metrics:write": "node spec-support/write-metrics.ts",
+    "metrics:check": "node spec-support/write-metrics.ts --check",
     "check": "tsc -p builder && tsc -p spec-support",
     "check:release": "node spec-support/release-check.ts",
     "check:guidance": "node builder/builders/describe/check-guidance.ts",
@@ -162,6 +163,7 @@
     "test:minify": "vitest run --config vitest.minify.config.ts",
     "test:trial": "vitest run --config vitest.trial.config.ts",
     "test:screen-reader": "vitest run --config vitest.screen-reader.config.ts",
+    "test:screen-reader:report": "node screen-reader-tests/run.ts",
     "test:elements": "npm run -s build:before && npm run -s test:specs",
     "test:specs": "vitest run --config vitest.spec.config.ts",
     "test:elements:coverage": "npm run -s build:before && vitest run --config vitest.spec.config.ts --coverage",
@@ -171,6 +173,7 @@
     "build:compile": "stencil build --config stencil.hydrate.config.ts && npm run -s build:after",
     "build:after": "node builder/after-build.ts && tsc -p wrappers.tsconfig.json && wrappers/angular/node_modules/.bin/ngc -p wrappers/angular/tsconfig.json",
     "build:docs": "node builder/docs-site/build-docs.ts",
+    "build:site-demo": "node builder/site-demo/build-site-demo.ts",
     "compile": "node builder/compile/compile.ts",
     "prepack": "npm run -s build:all"
   }

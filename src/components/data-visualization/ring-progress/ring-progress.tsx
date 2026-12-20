@@ -4,6 +4,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import { formatValue } from '../../../shared/chart.helpers';
 import { SIZES, DEFAULT_SIZE } from './ring-progress.helpers';
 import type { Size } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * One value of a whole as a ring that fills clockwise from the top, with the percent in the center and the name of
@@ -47,7 +48,7 @@ export class CfRingProgress {
     const c = d / 2;
     const slot = Math.min(8, Math.max(1, this.color));
     return (
-      <div class="cf-ring-progress__ring" part="ring" role="progressbar" aria-label={this.label || 'Progress'}
+      <div class="cf-ring-progress__ring" part="ring" role="progressbar" aria-label={this.label || textOf(this.host, 'progress')}
         aria-valuemin="0" aria-valuemax="100" aria-valuenow={pct} aria-valuetext={this.caption ? `${text}, ${this.caption}` : text}>
         <svg class="cf-ring-progress__svg" width={d} height={d} viewBox={`0 0 ${d} ${d}`} aria-hidden="true">
           <circle class={`cf-ring-progress__track cf-ring-progress__track--s${slot}`} cx={c} cy={c} r={r} stroke-width={stroke}></circle>

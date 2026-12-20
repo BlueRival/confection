@@ -5,6 +5,7 @@ import type { VNode } from '@stencil/core';
 import { CfDropdownMenuBase } from '../../../shared/dropdown-menu/dropdown-menu-base';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring Practices and works like `cf-dropdown-menu`.
@@ -37,16 +38,16 @@ import type { IconName } from '../../../shared/icon/icon-paths';
 export class CfMenuButton extends CfDropdownMenuBase {
   @Element() host!: HTMLElement;
 
-  /** The text of the button that opens the menu. */
-  @Prop() override label = 'Menu';
   /** The icon before the label. */
   @Prop() leadingIcon: IconName = 'menu';
+
+  protected override get labelWord(): string { return textOf(this.host, 'menu'); }
 
   protected override renderTriggerContent(): VNode[] {
     const glyph: IconName = this.open && this.leadingIcon === 'menu' ? 'close' : this.leadingIcon;
     return [
       <Icon name={glyph} class="cf-button__icon cf-menu-button__icon" />,
-      this.iconOnly ? null : <span>{this.label}</span>,
+      this.iconOnly ? null : <span>{this.label ?? this.labelWord}</span>,
     ];
   }
 }

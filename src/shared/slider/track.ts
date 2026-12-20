@@ -21,7 +21,7 @@ export function numberOf(value: string, otherwise: number): number {
   return text === '' || Number.isNaN(Number(text)) ? otherwise : Number(text);
 }
 
-/** Text for a number, such as "30 days" or "75%". A unit that starts with a letter follows a space. */
-export function withUnit(n: number, unit: string): string {
-  return `${numberText(n)}${/^[A-Za-z]/.test(unit) ? ' ' : ''}${unit}`;
+/** Text for a number in the language, such as "30 days" or "75%". A unit that starts with a letter follows a space. */
+export function withUnit(n: number, unit: string, language: string): string {
+  return `${numberText(n, language)}${/^[A-Za-z]/.test(unit) ? ' ' : ''}${unit}`;
 }

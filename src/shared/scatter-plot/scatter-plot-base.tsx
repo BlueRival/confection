@@ -63,7 +63,7 @@ export abstract class CfScatterPlotBase extends CfChart {
 
   protected get xFmt(): FormatOptions { return { format: this.xFormat, unit: this.xUnit }; }
 
-  protected get groupList(): ScatterGroup[] { return groupListOf(this.groups ?? [], this.groupLabel ?? textOf(getElement(this), 'group')); }
+  protected get groupList(): ScatterGroup[] { return groupListOf(this.groups ?? [], { all: this.groupLabel ?? textOf(getElement(this), 'group'), other: textOf(getElement(this), 'other') }); }
   protected groupOf(p: ScatterItem): ScatterGroup { return groupFor(this.groupList, p.group); }
 
   protected get visible(): ScatterItem[] {
@@ -78,12 +78,12 @@ export abstract class CfScatterPlotBase extends CfChart {
   protected override get points(): ChartPoint[] { return this.visible.map((p) => ({ label: p.label, value: p.y, series: this.groupOf(p).label })); }
   protected override get tableColumns(): string[] {
     const notes = (this.annotations ?? []).length > 0;
-    return [this.nameLabel ?? textOf(getElement(this), 'name'), this.groupLabel ?? textOf(getElement(this), 'group'), this.xLabel ?? textOf(getElement(this), 'xAxis'), this.yLabel ?? textOf(getElement(this), 'yAxis'), ...this.extras(null).map(([l]) => l), ...(notes ? ['Note'] : [])];
+    return [this.nameLabel ?? textOf(getElement(this), 'name'), this.groupLabel ?? textOf(getElement(this), 'group'), this.xLabel ?? textOf(getElement(this), 'xAxis'), this.yLabel ?? textOf(getElement(this), 'yAxis'), ...this.extras(null).map(([l]) => l), ...(notes ? [textOf(getElement(this), 'note')] : [])];
   }
   protected override get tableRows(): string[][] {
     const notes = (this.annotations ?? []).length > 0;
     return this.visible.map((p) => [p.label, this.groupOf(p).label, formatValue(p.x, this.xFmt), formatValue(p.y, this.fmt),
-      ...this.extras(p).map(([, v]) => v), ...(notes ? [this.noteOf(p) || 'None'] : [])]);
+      ...this.extras(p).map(([, v]) => v), ...(notes ? [this.noteOf(p) || textOf(getElement(this), 'none')] : [])]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {

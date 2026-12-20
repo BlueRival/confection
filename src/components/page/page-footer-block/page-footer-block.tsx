@@ -4,15 +4,15 @@ import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
 import { values } from '../../../generated/values';
-import { spaced } from '../../../shared/words';
-import type { FooterGroup, FooterGroupLink } from './page-footer-block.types';
+import { identifierLinks, officialStatement } from '../../../shared/identifier-links';
+import type { FooterGroup } from './page-footer-block.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { groups: [] as FooterGroup[] };
 
 // The standard links of the site identifier when the consumer does not put one in the `identifier` slot.
 const slug = (text: string): string => `/${text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
-const IDENTIFIER_LINKS: FooterGroupLink[] = ['Accessibility', 'Privacy', values.brand.footerLink, 'Contact'].map((label) => ({ label, href: slug(label) }));
+
 
 /**
  * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
@@ -91,12 +91,12 @@ export class CfPageFooterBlock {
   }
 
   render() {
-    const statement = values.brand.officialSite ? spaced('An official', values.brand.officialWebsite) : undefined;
+    const statement = officialStatement(this.host);
     return (
       <footer part="base" class="cf-page-footer-block">
         {this.renderColumns()}
         <slot name="identifier">
-          <cf-site-identifier part="identifier" account={this.account} statement={statement} links={IDENTIFIER_LINKS}></cf-site-identifier>
+          <cf-site-identifier part="identifier" account={this.account} statement={statement} links={identifierLinks(this.host, slug(values.brand.footerLink))}></cf-site-identifier>
         </slot>
         {this.legal || this.slots.has('legal') ? (
           <div part="legal" class="cf-page-footer-block__legal">

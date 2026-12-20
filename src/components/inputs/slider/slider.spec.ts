@@ -61,7 +61,7 @@ describe('slider', () => {
     const { host, range, shown } = await slider({ showInput: true, unit: 'kg' });
     const field = typeIn(host);
     const inputs = heard(host, 'input');
-    await enter(field, '1,0');
+    await enter(field, '10');
     expect([range.value, shown(), inputs.length]).toEqual(['10', '10 kg', 1]);
     await enter(field, '250');
     await enter(field, '');
@@ -75,13 +75,22 @@ describe('slider', () => {
     const field = typeIn(host);
     const changes = heard(host, 'change');
     const seen: string[] = [];
-    for (const text of ['62', '250', '-4', '1,0', 'abc']) {
+    for (const text of ['62', '250', '-4', '1,0', '10', 'abc']) {
       await enter(field, text);
       await send(field, new Event('change', { bubbles: true }));
       seen.push(`${range.value}/${field.value}/${internalsOf(host).value}`);
     }
-    expect(seen).toEqual(['60/60/60', '100/100/100', '0/0/0', '10/10/10', '10/10/10']);
-    expect(changes).toHaveLength(5);
+    expect(seen).toEqual(['60/60/60', '100/100/100', '0/0/0', '0/0/0', '10/10/10', '10/10/10']);
+    expect(changes).toHaveLength(6);
+  });
+
+  it('reads and writes the number in the field with the decimal mark of the language', async () => {
+    const { host, range } = await slider({ showInput: true, min: 0, max: 100, step: 0.5, lang: 'es' });
+    const field = typeIn(host);
+    await enter(field, '12,5');
+    expect(range.value).toBe('12.5');
+    await send(field, new Event('change', { bubbles: true }));
+    expect([field.value, internalsOf(host).value]).toEqual(['12,5', '12.5']);
   });
 
   it('goes back to the first value when the form is reset, and cannot be moved when disabled', async () => {

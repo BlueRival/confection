@@ -21,4 +21,4 @@ export const moveOf = ({ open, close }: Prices): Move => {
   return close > open ? 'rise' : 'fall';
 };
 
-export const MOVES: ReadonlyArray<readonly [Move, string]> = [['rise', 'Rise'], ['fall', 'Fall'], ['unchanged', 'Unchanged']];
+export const MOVES: readonly Move[] = ['rise', 'fall', 'unchanged'];

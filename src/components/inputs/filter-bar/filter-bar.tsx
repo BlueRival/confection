@@ -139,7 +139,7 @@ export class CfFilterBar {
 
   private entryFor(control: Element, search: boolean, value: unknown, text: string, key: string): ActiveFilter {
     const name = attributeOf(control, 'name') || (control.getAttribute('name') ?? '');
-    const label = search ? 'Search' : attributeOf(control, 'label') || control.getAttribute('aria-label') || name;
+    const label = search ? textOf(this.host, 'search') : attributeOf(control, 'label') || control.getAttribute('aria-label') || name;
     return { name, label, value, text: `${label}: ${text}`, search, control, key };
   }
 

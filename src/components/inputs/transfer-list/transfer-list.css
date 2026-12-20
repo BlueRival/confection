@@ -100,11 +100,13 @@
     justify-content: center;
   }
 
+  /* One list above the other: the arrows point down and up, in every language. */
   .cf-transfer-list__arrow {
     flex: none;
     inline-size: 1.25em;
     block-size: 1.25em;
     rotate: 90deg;
+    scale: none;
   }
 
   @container (min-width: 600px) {
@@ -116,12 +118,10 @@
       flex-direction: column;
     }
 
+    /* Beside each other, the lists are in the reading order, and the arrows turn around with it. */
     .cf-transfer-list__arrow {
       rotate: none;
-    }
-
-    .cf-transfer-list__arrow:dir(rtl) {
-      rotate: 180deg;
+      scale: revert-layer;
     }
   }
 }

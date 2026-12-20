@@ -4,7 +4,8 @@ import { Component, Element, Fragment, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartReading, ChartRow } from '../../../shared/chart.helpers';
-import { AXIS_GLYPH, FONT as LABEL_FONT, LONG, NAME_SHARE, SHORT, dateAxisLabels, tickColumn, time, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
+import { AXIS_GLYPH, FONT as LABEL_FONT, NAME_SHARE, dateAxisLabels, tickColumn, time, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
+import { dateFormat } from '../../../shared/language/formats';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { CfLineChartBase } from '../../../shared/line-chart/line-chart-base';
 import type { LineSeries } from '../../../shared/line-chart/line-chart.types';
@@ -68,7 +69,7 @@ export class CfStackedAreaChart extends CfLineChartBase {
 
   private total(row: ChartRow): number { return this.series.reduce((sum, s) => sum + this.num(row, s), 0); }
 
-  protected override get tableColumns(): string[] { return [...super.tableColumns, 'Total']; }
+  protected override get tableColumns(): string[] { return [...super.tableColumns, textOf(this.host, 'total')]; }
   protected override get tableRows(): string[][] { return super.tableRows.map((row, i) => [...row, formatValue(this.total(this.dates[i] ?? {}), this.fmt)]); }
 
   protected override reading(i: number = this.active): ChartReading | null {
@@ -100,7 +101,7 @@ export class CfStackedAreaChart extends CfLineChartBase {
     const rows = this.series.map((s, i) => ({ s, i })).reverse();
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="cf-chart-tooltip__label">{LONG.format(time(d.date))}</span>
+        <span class="cf-chart-tooltip__label">{dateFormat(this.language, 'long').format(time(d.date))}</span>
         <div class="cf-stacked-area-chart__tip">
           {rows.map(({ s, i }) => (
             <div class="cf-stacked-area-chart__tip-row">
@@ -162,7 +163,7 @@ export class CfStackedAreaChart extends CfLineChartBase {
   }
 
   private renderStackDates(p: Stack, plotH: number): VNode[] {
-    const labels = dateAxisLabels({ ts: p.ts, room: p.w - p.right - p.left, x: p.x, text: (t) => SHORT.format(t), start: p.left, y: plotH - p.bottom + 20 });
+    const labels = dateAxisLabels({ ts: p.ts, room: p.w - p.right - p.left, x: p.x, text: (t) => dateFormat(this.language, 'short').format(t), start: p.left, y: plotH - p.bottom + 20 });
     return labels.map(({ text, x: lx, anchor }) => <text class="cf-chart-axis__category" x={lx} y={plotH - p.bottom + 20} text-anchor={anchor}>{text}</text>);
   }
 

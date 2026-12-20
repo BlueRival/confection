@@ -1,6 +1,7 @@
 // Implements components/back-link/spec.md, spec version 0.2.0. Renders the css-elements back link inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
@@ -25,7 +26,7 @@ export class CfBackLink {
 
   render() {
     return (
-      <a part="base" class="cf-back-link" href={this.href || '#'}><Icon name="arrow-left" class="cf-back-link__icon" /><span part="text" class="cf-back-link__text">{this.parent ? `Back to ${this.parent}` : 'Back'}</span></a>
+      <a part="base" class="cf-back-link" href={this.href || '#'}><Icon name="arrow-left" class="cf-back-link__icon" /><span part="text" class="cf-back-link__text">{this.parent ? textOf(this.host, 'backTo', { page: this.parent }) : textOf(this.host, 'back')}</span></a>
     );
   }
 }

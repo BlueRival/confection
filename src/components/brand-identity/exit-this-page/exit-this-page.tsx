@@ -76,7 +76,7 @@ export class CfExitThisPage {
     }
     this.presses = 0;
     this.shown = '';
-    this.announcement = 'Exiting';
+    this.announcement = textOf(this.host, 'exiting');
     this.navigate(this.href);
     return true;
   }

@@ -47,7 +47,7 @@ export class CfFunnelChart extends CfChart {
   private get stages(): FunnelStage[] { return funnelStages(this.data); }
   protected override get readUnit(): TextKey { return 'unitStage'; }
   protected override get points(): ChartPoint[] { return this.stages.map(({ label, value }) => ({ label, value })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'stage'), this.valueLabel ?? textOf(this.host, 'value'), 'Share of the first stage', 'Share of the stage before']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'stage'), this.valueLabel ?? textOf(this.host, 'value'), textOf(this.host, 'shareOfFirstStage'), textOf(this.host, 'shareOfStageBefore')]; }
   protected override get tableRows(): string[][] {
     const share = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'): string => (i ? shareText(stage[part]) : '');
     return this.stages.map((stage, i) => [stage.label, formatValue(stage.value, this.fmt), share(stage, i, 'ofFirst'), share(stage, i, 'ofBefore')]);
@@ -106,7 +106,7 @@ export class CfFunnelChart extends CfChart {
     return { stages, lines, left, right, text, width, center: (left + right) / 2, band: bandScale(stages.length, [TOP, this.height - TOP], { padding: 0.36, maxMark: 48 }) };
   }
 
-  private ofFirstText(share: number | null): string { return share === null ? '' : `${shareText(share)} of first`; }
+  private ofFirstText(share: number | null): string { return share === null ? '' : textOf(this.host, 'shareOfFirst', { share: shareText(share) }); }
 
   protected override renderPlot(w: number): VNode | null {
     if (!this.stages.length) return null;

@@ -1,9 +1,9 @@
-import { textOf } from '../../../shared/language/language';
+import { languageOf, textOf } from '../../../shared/language/language';
 // A text field for a date, with a button that opens a calendar. It renders the form field, text input, button, and date picker inside its shadow root, and the calendar inside its popup.
 import { AttachInternals, Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfTextControl } from '../../../shared/text-control';
-import { blocked, checkText, formatLong, formatUS, isValidISO, todayOf } from '../../../shared/dates';
+import { blocked, checkText, formatLong, formatNumeric, isValidISO, todayOf, typedFormat } from '../../../shared/dates';
 import type { CheckTextOptions } from '../../../shared/dates';
 import { Icon } from '../../../shared/icon/icon';
 import { liveValue } from '../../../shared/live';
@@ -49,8 +49,8 @@ export class CfDatePicker extends CfTextControl {
   @Prop() today = '';
   /** The time zone that decides which day is today, as an IANA name. */
   @Prop() timeZone = '';
-  /** An example of a valid date, shown as a hint. */
-  @Prop() example = '07/01/2026';
+  /** An example of a valid date, shown as a hint. The default is July 1, 2026 in the format of the page's language: 07/01/2026 in English. */
+  @Prop() example?: string;
   /** Makes the field fill the width of its container. */
   @Prop({ reflect: true }) fullWidth = false;
   /** A function that says whether a date cannot be chosen. */
@@ -81,7 +81,7 @@ export class CfDatePicker extends CfTextControl {
   }
 
   get limits(): CheckTextOptions {
-    return { min: this.min, max: this.max, isDateDisabled: this.isDateDisabled, example: this.example };
+    return { min: this.min, max: this.max, isDateDisabled: this.isDateDisabled, language: languageOf(this.host), example: this.example };
   }
 
   get todayDate(): string {
@@ -99,7 +99,7 @@ export class CfDatePicker extends CfTextControl {
   // A date the consumer sets fills the text. A date the user typed does not rewrite what was typed.
   componentWillRender(): void {
     if (this.value === this.textOf) return;
-    this._text = isValidISO(this.value) ? formatUS(this.value) : '';
+    this._text = isValidISO(this.value) ? formatNumeric(this.value, languageOf(this.host)) : '';
     this.textOf = this.value;
   }
 
@@ -116,7 +116,8 @@ export class CfDatePicker extends CfTextControl {
   }
 
   override renderHint(): VNode {
-    const format = `Use the format MM/DD/YYYY, for example ${this.example}.`;
+    const language = languageOf(this.host);
+    const format = textOf(language, 'dateFormatHint', { format: typedFormat(language), example: this.example ?? formatNumeric('2026-07-01', language) });
     return <p class="cf-form-field__hint" id="hint">{this.hint ? `${this.hint} ` : ''}{format}</p>;
   }
 
@@ -125,7 +126,7 @@ export class CfDatePicker extends CfTextControl {
     return message ? (
       <p role="paragraph" class="cf-inline-validation-message" id="error">
         <Icon name="error" class="cf-inline-validation-message__icon" />
-        <span class="cf-visually-hidden-text">Error: </span>{message}
+        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>{message}
       </p>
     ) : null;
   }
@@ -135,7 +136,7 @@ export class CfDatePicker extends CfTextControl {
     if (!control) return;
     const problem = this.error || this.problem;
     if (problem) this.internals.setValidity({ customError: true }, problem, control);
-    else if (this.required && !this.value) this.internals.setValidity({ valueMissing: true }, 'Enter a date', control);
+    else if (this.required && !this.value) this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'enterDate'), control);
     else this.internals.setValidity({});
   }
 
@@ -255,7 +256,7 @@ export class CfDatePicker extends CfTextControl {
 
   // The user chose a date in the calendar.
   private pick(date: string): void {
-    this._text = formatUS(date);
+    this._text = formatNumeric(date, languageOf(this.host));
     this.value = date;
     this.textOf = date;
     this._touched = true;
@@ -277,7 +278,7 @@ export class CfDatePicker extends CfTextControl {
           onKeyDown={this.handleInputKeydown} />
         <button part="button" type="button" class="cf-date-picker__button" disabled={this.disabled}
           aria-haspopup="dialog" aria-expanded={this.open ? 'true' : 'false'} aria-controls="popup"
-          aria-label={this.value ? `Change date, ${formatLong(this.value)}` : 'Choose date'} onClick={this.handleToggle}>
+          aria-label={this.value ? textOf(this.host, 'changeDate', { date: formatLong(this.value, languageOf(this.host)) }) : textOf(this.host, 'chooseDate')} onClick={this.handleToggle}>
           <Icon name="calendar" class="cf-date-picker__icon" />
         </button>
       </div>

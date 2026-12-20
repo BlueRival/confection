@@ -5,7 +5,7 @@ import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { MB, articleFor, list, sameFile, sizeText, typeName } from './file-upload.helpers';
 import type { FileEntry } from './file-upload.types';
-import { textOf } from '../../../shared/language/language';
+import { languageOf, textOf } from '../../../shared/language/language';
 
 /**
  * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
@@ -67,8 +67,8 @@ export class CfFileUpload extends CfFormControl {
   private get limitsText(): string {
     const parts: string[] = [];
     const names = this.typeNames;
-    if (names.length) parts.push(list(names));
-    if (this.maxSize) parts.push(`Up to ${this.maxSize} MB${this.multiple ? ' each' : ''}`);
+    if (names.length) parts.push(list(names, languageOf(this.host)));
+    if (this.maxSize) parts.push(textOf(this.host, this.multiple ? 'upToSizeEach' : 'upToSize', { size: this.maxSize }));
     return parts.join('. ') + (parts.length ? '.' : '');
   }
 
@@ -85,10 +85,10 @@ export class CfFileUpload extends CfFormControl {
   private problem(file: File): string {
     if (!this.accepts(file)) {
       const names = this.typeNames;
-      return textOf(this.host, 'typeNotAccepted', { article: articleFor(names[0] ?? ''), types: list(names) });
+      return textOf(this.host, 'typeNotAccepted', { article: articleFor(names[0] ?? ''), types: list(names, languageOf(this.host)) });
     }
     if (this.maxSize && file.size > this.maxSize * MB) {
-      return textOf(this.host, 'fileTooLarge', { size: sizeText(file.size), limit: this.maxSize });
+      return textOf(this.host, 'fileTooLarge', { size: sizeText(file.size, languageOf(this.host)), limit: this.maxSize });
     }
     return '';
   }
@@ -124,7 +124,7 @@ export class CfFileUpload extends CfFormControl {
   // Not named remove: that is the method every element has to take itself off the page.
   private removeFile(entry: FileEntry): void {
     this.entries = this.entries.filter((e) => e.id !== entry.id);
-    this.announcement = `${entry.file.name} removed`;
+    this.announcement = textOf(this.host, 'nameRemoved', { name: entry.file.name });
     this.commit();
     this.control?.focus();
   }
@@ -206,7 +206,7 @@ export class CfFileUpload extends CfFormControl {
         <Icon name="document" class="cf-file-upload__file-icon" />
         <div class="cf-file-upload__file-text">
           <span class="cf-file-upload__file-name">{name}</span>
-          <span class="cf-file-upload__file-size">{sizeText(entry.file.size)}</span>
+          <span class="cf-file-upload__file-size">{sizeText(entry.file.size, languageOf(this.host))}</span>
         </div>
         <button part="remove" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-file-upload__remove"
           disabled={this.disabled} onClick={() => this.removeFile(entry)}>
@@ -215,7 +215,7 @@ export class CfFileUpload extends CfFormControl {
         {entry.error ? (
           <p role="paragraph" class="cf-inline-validation-message cf-file-upload__file-error">
             <Icon name="error" class="cf-inline-validation-message__icon" />
-            <span class="cf-visually-hidden-text">Error: </span>{entry.error}
+            <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>{entry.error}
           </p>
         ) : null}
       </li>
@@ -235,7 +235,7 @@ export class CfFileUpload extends CfFormControl {
       <div part="zone" class={zone} onDragEnter={this.handleDragEnter} onDragOver={this.handleDragOver}
         onDragLeave={this.handleDragLeave} onDrop={this.handleDrop}>
         <Icon name="upload" class="cf-file-upload__icon" />
-        <p class="cf-file-upload__prompt">{this.dragging ? 'Drop to add the files' : multiple}</p>
+        <p class="cf-file-upload__prompt">{this.dragging ? textOf(this.host, 'dropFiles') : multiple}</p>
         <input part="input" id="control" class="cf-file-upload__input" type="file" multiple={this.multiple}
           accept={this.accept || undefined} disabled={this.disabled}
           aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}

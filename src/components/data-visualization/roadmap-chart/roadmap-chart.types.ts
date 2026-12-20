@@ -7,6 +7,9 @@ export interface RoadmapLane {
 /** How far an initiative is. */
 export type RoadmapStatus = 'planned' | 'in-progress' | 'done';
 
+// Each status in words, in the language of the page.
+export type RoadmapWords = Readonly<Record<RoadmapStatus, string>>;
+
 // One bar: `start` and `end` are quarters such as `2026-Q4`, and a bar without a `status` is planned.
 export interface RoadmapInitiative {
   id: string;
@@ -42,6 +45,8 @@ export interface RoadmapBar {
   y: number;
   i: number;
   status: RoadmapStatus;
+  // The status in words, in the language of the page.
+  word: string;
   lines: string[];
   showStatus: boolean;
   textTop: number;

@@ -69,7 +69,7 @@ export class CfCandlestickChart extends CfChart {
     if (!candle) return null;
     const { label, prices } = candle;
     if (!prices) return { label, value: formatValue(null) };
-    return { label: `${label}, ${moveOf(prices)}`, value: this.named(prices).map(([name, text]) => `${name} ${text}`).join(', ') };
+    return { label: `${label}, ${textOf(this.host, moveOf(prices))}`, value: this.named(prices).map(([name, text]) => `${name} ${text}`).join(', ') };
   }
 
   override componentDidRender(): void {
@@ -83,14 +83,14 @@ export class CfCandlestickChart extends CfChart {
   // The key names only the kinds of candles that the chart has.
   protected override renderLegend(): VNode | null {
     const has = new Set(this.candles.map(({ prices }) => prices && moveOf(prices)));
-    const shown = MOVES.filter(([move]) => has.has(move));
+    const shown = MOVES.filter((move) => has.has(move));
     if (!shown.length) return null;
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'legendKey')}>
-        {shown.map(([move, name]) => (
+        {shown.map((move) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch cf-candlestick-chart__key cf-candlestick-chart__key--${move}`} aria-hidden="true"></span>
-            <span class="cf-legend__label">{name}</span>
+            <span class="cf-legend__label">{textOf(this.host, move)}</span>
           </li>))}
       </ul>
     );

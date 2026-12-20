@@ -31,6 +31,19 @@ describe('clock-face', () => {
     expect([host.value, shown(host), heardTimes]).toEqual(['09:35', '9:35', [{ value: '09:35' }]]);
   });
 
+  it('counts 24 hours on two rings and has no a.m. or p.m. where the language counts the day that way', async () => {
+    const host = await clock({ lang: 'es' });
+    const hours = allInside(host, '[role="option"]');
+    expect([allInside(host, 'cf-segmented-control').length, hours.length]).toEqual([0, 24]);
+    expect(hours.map((one) => `${one.textContent}${one.classList.contains('cf-clock-face__option--inner') ? 'i' : ''}`))
+      .toEqual([...Array.from({ length: 12 }, (_, i) => String(i)), ...Array.from({ length: 12 }, (_, i) => `${i + 12}i`)]);
+    await click(number(host, '15'));
+    await click(number(host, '15:30'));
+    expect([host.value, shown(host)]).toEqual(['15:30', '15:30']);
+    await click(inside(host, '.cf-clock-face__unit'));
+    expect([chosen(host), tabStop(host)]).toEqual([['15'], ['15']]);
+  });
+
   it('moves around the dial with the keys, chooses with Enter and Space, and takes the focus to the minutes', async () => {
     const host = await clock();
     const steps: string[] = [];
@@ -154,4 +167,6 @@ describe('clock-face', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, { settings: ['max', 'min', 'step'] });
+// The inner ring shows only in a language that counts 24 hours. A sample cannot set the language, which is not a setting, so the test of the
+// 24-hour dial above checks it.
+checkContract(import.meta.dirname, samples, { settings: ['max', 'min', 'step'], classes: ['cf-clock-face__option--inner'] });

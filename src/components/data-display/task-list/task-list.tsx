@@ -6,6 +6,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import type { TaskItem, TaskSection } from './task-list.types';
 import { textOf } from '../../../shared/language/language';
+import { stateWord } from '../../../shared/language/state-words';
 
 const TONE: Record<string, string> = { 'Not started': 'neutral', 'In progress': 'info', Completed: 'success' };
 
@@ -116,8 +117,8 @@ export class CfTaskList {
           <p part="hint" class="cf-task-list__hint">{blocked ? task.needsText : task.hint}</p>
         </div>
         {blocked
-          ? <span part="status" class="cf-task-list__status">{status}</span>
-          : <span part="status" class="cf-task-list__status"><span class={pill}>{status}</span></span>}
+          ? <span part="status" class="cf-task-list__status">{stateWord(this.host, status)}</span>
+          : <span part="status" class="cf-task-list__status"><span class={pill}>{stateWord(this.host, status)}</span></span>}
       </li>
     );
   }

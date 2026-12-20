@@ -45,7 +45,7 @@ export class CfBurnDownChart extends CfBurnChartBase {
     const start = this.total ?? values.find((v) => v !== null) ?? 0;
     return [
       { key: 'remaining', label: this.remainingLabel ?? textOf(this.host, 'remaining'), type: 'actual', slot: 1, values },
-      { key: 'ideal', label: 'Ideal', type: 'ideal', slot: 0, values: this.ideal(start, 0) },
+      { key: 'ideal', label: textOf(this.host, 'ideal'), type: 'ideal', slot: 0, values: this.ideal(start, 0) },
     ];
   }
 }

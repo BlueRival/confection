@@ -83,7 +83,7 @@ export class CfHistogram extends CfChartFrame {
 
   private range(b: HistogramBin): string {
     const f = (v: number): string => formatValue(v, { format: this.format, digits: 2 });
-    return `${f(b.from)} to ${f(b.to)}${this.unit ? ` ${this.unit}` : ''}`;
+    return `${textOf(this.host, 'fromTo', { from: f(b.from), to: f(b.to) })}${this.unit ? ` ${this.unit}` : ''}`;
   }
 
   protected override get points(): HistogramPoint[] { return this.bins.map((b) => ({ label: this.range(b), ...b, value: b.count })); }

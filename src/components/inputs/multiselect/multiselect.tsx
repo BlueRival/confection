@@ -125,7 +125,7 @@ export class CfMultiselect extends CfComboboxBase {
   }
 
   private announceChange(message: string): void {
-    this._announce = `${message} ${this.values.length} selected.`;
+    this._announce = textOf(this.host, 'thenSelected', { message, count: this.values.length });
     this.internals.setFormValue(this.formValue);
     this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
@@ -146,7 +146,7 @@ export class CfMultiselect extends CfComboboxBase {
   private removeValue(value: string): void {
     const label = this.labelFor(value);
     this.values = this.values.filter((v) => v !== value);
-    this.announceChange(`${label} removed.`);
+    this.announceChange(textOf(this.host, 'optionRemoved', { option: label }));
   }
 
   // Leaving the field drops text that was not chosen. Choosing an option is the only way to add one.

@@ -1,8 +1,9 @@
 // Implements components/confidential-label/spec.md, spec version 0.2.0. Renders the css-elements confidential label inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
+import { textOf } from '../../../shared/language/language';
 
-const LEVELS: Readonly<Record<string, string>> = { confidential: 'Confidential', restricted: 'Restricted' };
+const LEVELS: ReadonlySet<string> = new Set(['confidential', 'restricted']);
 
 /**
  * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
@@ -30,7 +31,7 @@ export class CfConfidentialLabel {
   @Prop({ reflect: true }) block = false;
 
   render() {
-    const level = LEVELS[this.level] ? this.level : 'confidential';
+    const level = LEVELS.has(this.level) ? this.level : 'confidential';
     const classes = {
       'cf-confidential-label': true,
       [`cf-confidential-label--${level}`]: level !== 'confidential',
@@ -39,7 +40,7 @@ export class CfConfidentialLabel {
     return (
       <p part="base" class={classes}>
         <Icon name="lock" class="cf-confidential-label__icon" />
-        <span part="level" class="cf-confidential-label__level">{LEVELS[level]}</span>
+        <span part="level" class="cf-confidential-label__level">{textOf(this.host, level)}</span>
         {this.note ? <span part="note" class="cf-confidential-label__note">{this.note}</span> : null}
       </p>
     );

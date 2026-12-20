@@ -1,5 +1,9 @@
 # Confection
 
+[![Tests](https://github.com/BlueRival/confection/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/tests.yml)
+[![Security](https://github.com/BlueRival/confection/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/security.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.
 
 Home page: https://bluerival.com/oss/confection
@@ -17,11 +21,12 @@ styling of its own.
 
 ## Status
 
-Confection is not published in this form yet. The `confection` versions on npm up to 0.1.1 are an earlier, unrelated tool.
+Confection is in pre-release. Every version before 1.0.0 is a beta, and a version that raises the second number, as in 0.2.0 to 0.3.0, may need a
+change in your application; `CHANGELOG.md` says which. The `confection` versions on npm up to 0.1.1 are an earlier, unrelated tool.
 
 ## Use it with your brand
 
-Node 26 or later is needed.
+Node.js 22.18.0 or later is needed, on Linux or macOS.
 
 Write a config. Every section is optional, and a section you leave out has a default. `type` names all three fonts when it is given.
 
@@ -107,30 +112,37 @@ Plain HTML, with no bundler:
 
 `trial-apps/` holds a small complete application for each of the four.
 
-## Work on Confection itself
+## Languages
 
-```sh
-npm ci
-npm run install:angular-tools
-npx playwright install chromium firefox webkit
-npm run build:all
-npm test
+Each element writes its words, dates, times and numbers in the language of the page: the `lang` of the element or of the nearest element above it
+that has one. English is built in. The library also comes with Spanish, Mandarin Chinese, Hindi and Arabic. Add each one the application shows,
+once, where the application starts:
+
+```js
+import { arabic, defineLanguage, spanish } from 'design-system';
+
+defineLanguage('es', spanish);
+defineLanguage('ar', arabic);
 ```
 
-The tests open the library in three browser engines: Chromium (Chrome and Edge), Firefox, and WebKit (Safari). Playwright downloads them once.
+A page in Arabic also sets `dir="rtl"`.
 
-The library is written to `dist/`, in the default brand.
+The same call adds any other language, from a table of your own with the keys of the English texts. A key the table leaves out is shown in
+English. It also changes texts of a language, or adds them for one region:
 
-`npm run build:docs` writes the documentation site to `.docs/`: every component with its samples, its settings and its code for each framework. Open
-`.docs/index.html` in a browser. It needs no server.
+```js
+defineLanguage('ja', { save: '保存', cancel: 'キャンセル' });
+defineLanguage('en-GB', { zipCode: 'Postcode' });
+```
 
-`npm run test:trial` packs Confection, installs the package into each application of `trial-apps/`, and uses each one in all three. npm stays offline in
-that test, so the packages of the four applications must be in the npm cache. To fill it the first time, run
-`npm_config_offline=false npm run test:trial`.
+A text that depends on a number gives words for each plural rule of the language, with `other` among them:
+`{ one: '{count} file', other: '{count} files' }`. `textOf(element, key, values)` reads a text in the language of an element, for words of your
+own that sit beside the elements.
 
-GitHub runs all of this on every push to `main` and on every pull request, together with the type check and the coverage (`.github/workflows/tests.yml`).
+## Work on Confection itself
 
-`RELEASING.md` says how a version gets to npm, and `CHANGELOG.md` what changed in each.
+`CONTRIBUTING.md` says how to build and test Confection and how to open a pull request. `RELEASING.md` says how a version gets to npm,
+and `CHANGELOG.md` what changed in each.
 
 Is the font of a brand not in the stock? This finds the closest one that is, and prints the setting for the config:
 

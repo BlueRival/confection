@@ -172,5 +172,5 @@ describe('cf-carousel', () => {
 checkContract(import.meta.dirname, samples, {
   // The buttons show only where there is a layout to measure, and the label is used only without a heading. Both have tests above.
   slots: [''], parts: ['icon', 'next-button', 'position', 'previous-button'], settings: ['label'],
-  classes: ['cf-carousel__arrow', 'cf-carousel__controls', 'cf-carousel__position'],
+  classes: ['cf-carousel__controls', 'cf-carousel__position'],
 });

@@ -41,14 +41,6 @@
     transform: translateX(calc(var(--cf-space-050) * -1));
   }
 
-  .cf-back-link:dir(rtl):hover .cf-back-link__icon {
-    transform: translateX(var(--cf-space-050)) scaleX(-1);
-  }
-
-  .cf-back-link:dir(rtl) .cf-back-link__icon {
-    transform: scaleX(-1);
-  }
-
   .cf-back-link:active {
     background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }

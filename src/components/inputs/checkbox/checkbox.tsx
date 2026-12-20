@@ -2,6 +2,7 @@
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
@@ -84,7 +85,7 @@ export class CfCheckbox extends CfFormControl {
   }
 
   render() {
-    const optional = this.optional && !this.required ? [' ', <span class="cf-checkbox__optional">(optional)</span>] : null;
+    const optional = this.optional && !this.required ? [' ', <span class="cf-checkbox__optional">{textOf(this.host, 'optionalMark')}</span>] : null;
     return (
       <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderError()}

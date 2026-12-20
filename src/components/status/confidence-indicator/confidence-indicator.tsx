@@ -1,7 +1,8 @@
 // Implements components/confidence-indicator/spec.md, spec version 0.2.0. Renders the css-elements confidence indicator inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
+import { textOf } from '../../../shared/language/language';
 
-const LEVELS: Readonly<Record<string, string>> = { high: 'High', medium: 'Medium', low: 'Low' };
+const LEVELS: ReadonlySet<string> = new Set(['high', 'medium', 'low']);
 
 /**
  * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
@@ -28,8 +29,7 @@ export class CfConfidenceIndicator {
   @Prop() detail = '';
 
   render() {
-    const word = LEVELS[this.level];
-    const level = word ? this.level : 'medium';
+    const level = LEVELS.has(this.level) ? this.level : 'medium';
     return (
       <span part="base" class={{ 'cf-confidence-indicator': true, [`cf-confidence-indicator--${level}`]: true }}>
         <span part="segments" class="cf-confidence-indicator__segments" aria-hidden="true">
@@ -37,7 +37,7 @@ export class CfConfidenceIndicator {
           <span part="segment" class="cf-confidence-indicator__segment"></span>
           <span part="segment" class="cf-confidence-indicator__segment"></span>
         </span>
-        <span part="label" class="cf-confidence-indicator__label">{`${word ?? 'Medium'} confidence`}</span>
+        <span part="label" class="cf-confidence-indicator__label">{textOf(this.host, 'levelConfidence', { level: textOf(this.host, level) })}</span>
         {this.detail ? <span part="detail" class="cf-confidence-indicator__detail">{this.detail}</span> : null}
       </span>
     );

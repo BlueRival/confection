@@ -13,3 +13,4 @@ export { defineLanguage } from './shared/language/define-language';
 export { languageOf, textOf } from './shared/language/language';
 export type { Text, Texts, TextValues } from './shared/language/language';
 export type { TextKey } from './shared/language/english';
+export { arabic, chinese, hindi, spanish } from './shared/language/languages';
