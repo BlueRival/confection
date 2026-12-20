@@ -1,5 +1,15 @@
 # The tests, on every push to main, on every pull request and in every release. Each job starts from a clean machine with the locked versions of the packages.
 # The actions are pinned to a commit, because a tag can be moved. Nothing here can write to the repository.
+#
+# Which systems, processors and browsers are tested, and why (F6 of the open-source standard):
+# - Browser engine: it can change the result, because each engine lays out and runs the components its own way. Every test of the components runs in
+#   Chromium, Firefox and WebKit, the three engines the library supports.
+# - Operating system and processor: they can change the result. The builder starts processes (child_process) and runs esbuild and Rollup, whose
+#   binaries are built for each system and processor and are installed with the package. The package is tested on Linux x64 and arm64 and on macOS
+#   arm64 and Intel, the systems the README names (job node-lines). A draft leaves out macOS; a pull request that is ready, and every release, runs all four.
+# - FreeBSD: not tested. The library is built on a developer's machine or in CI, never run as a server.
+# - Linux distributions (Alpine, Debian, Ubuntu): not tested apart. The builder uses the file system and processes only, not the system's own setup,
+#   so Ubuntu stands for Linux.
 name: Tests
 
 on:
