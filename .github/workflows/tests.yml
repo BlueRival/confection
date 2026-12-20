@@ -47,6 +47,7 @@ jobs:
         run: |
           nproc; free -m
           npm run -s build:before
+          npm run -s build:compile
           time npm run test:frameworks || true
           time npm run test:packaging || true
 
