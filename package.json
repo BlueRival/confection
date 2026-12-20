@@ -135,6 +135,7 @@
     "@stencil/vue-output-target": "0.15.2",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "5.0.1",
     "happy-dom": "21.0.4",
     "playwright": "1.66.0",
     "react": "19.3.1",
