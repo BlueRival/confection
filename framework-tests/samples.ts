@@ -17,6 +17,18 @@ const sheetSampleSchema = z
   .readonly();
 /** One sample on the sheet, with the element it belongs to. */
 export type SheetSample = z.infer<typeof sheetSampleSchema>;
+/** A value that JSON can hold, as the settings of a sample are. Interfaces, so that types built over it, such as Playwright's, stop. */
+export type JsonValue = string | number | boolean | null | JsonList | SettingValues;
+export interface JsonList extends ReadonlyArray<JsonValue> {}
+/** The settings of one component, by name. */
+export interface SettingValues {
+  readonly [name: string]: JsonValue;
+}
+/** The settings of one sample: of its own component, and of the components inside it by name. */
+export interface SampleSettings {
+  readonly settings: SettingValues;
+  readonly inner: { readonly [inner: string]: SettingValues };
+}
 export const sheetSamplesSchema = z.array(sheetSampleSchema).readonly();
 
 const moduleSchema = z.object({ samples: samplesSchema });

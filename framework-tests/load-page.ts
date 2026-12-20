@@ -18,6 +18,9 @@ import { wordsReadAsOne } from './joined-words.ts';
 import { arrowsNotTurned } from './arrows.ts';
 import { slotsWithWrongWidth } from './container-width.ts';
 import { drawingSchema, readDrawings } from './drawing.ts';
+import { readPage } from './read-page.ts';
+import { modalStep, type ModalState, type ModalStep } from './modal-step.ts';
+import type { JsonValue, SampleSettings } from './samples.ts';
 
 const ORIGIN = 'http://localhost';
 const TYPES: Readonly<Record<string, string>> = {
@@ -27,12 +30,6 @@ const TYPES: Readonly<Record<string, string>> = {
   '.woff2': 'font/woff2',
   '.json': 'application/json',
 };
-
-/** The settings of one sample: of its own component, and of the components inside it by name. */
-export interface SampleSettings {
-  readonly settings: Readonly<Record<string, unknown>>;
-  readonly inner: Readonly<Record<string, Readonly<Record<string, unknown>>>>;
-}
 
 /** What a page came to. Each list names the things that failed, so an empty list is a pass. */
 export const pageReportSchema = z.object({
@@ -155,142 +152,13 @@ async function drawn(): Promise<void> {
   await document.fonts.ready;
 }
 
-// Runs in the page once it is drawn, and reads the sheet.
-function readPage(samples: readonly SampleSettings[]): unknown {
-  const all = (kind: string): HTMLElement[] => [...document.querySelectorAll<HTMLElement>(`[data-sheet="${kind}"]`)];
-  const defined = (one: HTMLElement): boolean => customElements.get(one.localName) !== undefined;
-  // Every component on the page: the ones of the sheet, and the ones in the samples, which may be inside one another.
-  const components = (): HTMLElement[] =>
-    [...document.querySelectorAll<HTMLElement>('[data-sheet="component"], [data-sheet="sample"] *')].filter((one) => one.localName.includes('-'));
-  // An element that takes room, wherever it is: one that is kept off the page until it has the focus still counts.
-  const hasSize = (one: Element): boolean => one.getBoundingClientRect().width > 0 && one.getBoundingClientRect().height > 0;
-  // Every element inside one, with what each component draws inside itself.
-  const within = (top: Element): Element[] => {
-    const found: Element[] = [];
-    const left: (Element | ShadowRoot)[] = [top];
-    for (let at = left.pop(); at !== undefined; at = left.pop()) {
-      const below = [...at.querySelectorAll('*')];
-      found.push(...below);
-      left.push(...below.flatMap((one) => (one.shadowRoot === null ? [] : [one.shadowRoot])));
-    }
-    return found;
-  };
-  const hasBox = (one: HTMLElement): boolean =>
-    one.getClientRects().length > 0 || getComputedStyle(one).display === 'none' || getComputedStyle(one).display === 'contents';
-  return {
-    counts: { token: all('token').length, component: all('component').length, class: all('class').length, sample: all('sample').length },
-    tokensWithNoValue: all('token')
-      .filter((one) => getComputedStyle(one).getPropertyValue('--applied').trim() === '')
-      .map((one) => one.textContent ?? ''),
-    componentsNotDefined: components()
-      .filter((one) => !defined(one))
-      .map((one) => one.localName),
-    componentsNotRendered: components()
-      .filter((one) => defined(one) && !one.classList.contains('hydrated'))
-      .map((one) => one.localName),
-    classesWithNoBox: all('class')
-      .filter((one) => !hasBox(one))
-      .map((one) => one.className),
-    // The settings of each sample that its component does not hold: the section of a sample holds its component first, and a component inside is
-    // found by its attribute data-inner.
-    settingsNotSet: all('sample').flatMap((section, index) =>
-      [['', samples[index]?.settings ?? {}] as const, ...Object.entries(samples[index]?.inner ?? {})].flatMap(([inner, settings]) => {
-        const component = inner === '' ? section.firstElementChild : section.querySelector(`[data-inner="${inner}"]`);
-        return Object.entries(settings)
-          .filter(([name, value]) => JSON.stringify(Object(component)[name]) !== JSON.stringify(value))
-          .map(([name]) => `${section.title}: ${inner === '' ? '' : `${inner}: `}${name}`);
-      }),
-    ),
-    samplesThatDrawNothing: all('sample')
-      .filter((one) => !within(one).some(hasSize))
-      .map((one) => one.title),
-  };
-}
-
-/** One step with the modal windows of the samples: which components have one, by place, and which of them is to show it. */
-interface ModalStep {
-  /** The settings of every sample, given only for the first answer, which searches the page. */
-  readonly samples: readonly SampleSettings[];
-  readonly hosts: readonly number[];
-  readonly shown: number | null;
-  /** The settings that open the window of the component at the place `shown`. */
-  readonly opens: Readonly<Record<string, unknown>>;
-  /**
-   * What the step does: `open` gives the component at the place `shown` the settings that open its window, `opened` tells whether that window is
-   * there, `close` closes every other window, and `read` tells whether the page is in the state asked for.
-   */
-  readonly act: 'open' | 'opened' | 'close' | 'read';
-}
-interface ModalState {
-  readonly places: number[];
-  /** For each place, the settings that open its window. */
-  readonly opens: Readonly<Record<string, unknown>>[];
-  /** The name of the sample of each place. */
-  readonly titles: string[];
-  readonly shown: boolean;
-}
-
-// Runs in the page. The components of the samples at the places `hosts` each show a modal window, which a component inside them may draw. The one
-// at the place `shown` is to show its window and every other is to have none. To close a window it is cancelled, the way the Escape key does; to
-// open one, its component gets the settings of its sample again. The answer is null until the page is in the state that the step asks for. With
-// no `hosts` nothing changes, and the answer tells which places show a modal window.
-function modalStep(to: ModalStep): ModalState | null {
-  const modalIn = (host: HTMLElement | undefined): HTMLDialogElement | null => {
-    const left: (ShadowRoot | null)[] = [host?.shadowRoot ?? null];
-    for (let at = left.pop(); at !== undefined; at = left.pop()) {
-      const modal = at?.querySelector<HTMLDialogElement>('dialog:modal') ?? null;
-      if (modal !== null) {
-        return modal;
-      }
-      left.push(...[...(at?.querySelectorAll('*') ?? [])].flatMap((one) => (one.shadowRoot === null ? [] : [one.shadowRoot])));
-    }
-    return null;
-  };
-  // The whole page is searched once, for the first answer, which marks each component that shows a modal window. Later steps read the marks.
-  const MARK = 'data-sheet-modal';
-  if (to.hosts.length === 0) {
-    const open = [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"] *')].filter(
-      (one) => one.shadowRoot !== null && modalIn(one) !== null,
-    );
-    open.forEach((one) => one.setAttribute(MARK, ''));
-  }
-  const holders = [...document.querySelectorAll<HTMLElement>(`[${MARK}]`)];
-  const sectionOf = (holder: HTMLElement | undefined): HTMLElement | null => holder?.closest<HTMLElement>('[data-sheet="sample"]') ?? null;
-  // The settings a component has in its sample. One that the HTML of the sample opens by an attribute is opened by its setting `open`.
-  const settingsOf = (holder: HTMLElement): Readonly<Record<string, unknown>> => {
-    const section = sectionOf(holder);
-    const sample = to.samples[[...document.querySelectorAll('[data-sheet="sample"]')].indexOf(Object(section))];
-    if (section?.firstElementChild === holder && Object.keys(sample?.settings ?? {}).length > 0) {
-      return sample?.settings ?? {};
-    }
-    return sample?.inner[holder.dataset['inner'] ?? ''] ?? { open: true };
-  };
-  const cancel = (modal: HTMLDialogElement | null): void => {
-    if (modal?.dispatchEvent(new Event('cancel', { cancelable: true })) === true) {
-      modal.close();
-    }
-  };
-  const others = to.hosts.filter((place) => place !== to.shown);
-  if (to.act === 'open' && to.shown !== null) {
-    Object.assign(holders[to.shown] ?? {}, to.opens);
-  }
-  if (to.act === 'close') {
-    others.forEach((place) => cancel(modalIn(holders[place])));
-  }
-  if (to.shown !== null && modalIn(holders[to.shown]) === null) {
-    return null;
-  }
-  if (to.act !== 'opened' && others.some((place) => modalIn(holders[place]) !== null)) {
-    return null;
-  }
-  const box = to.shown === null ? null : (modalIn(holders[to.shown])?.getBoundingClientRect() ?? null);
-  return {
-    places: holders.map((_holder, place) => place),
-    opens: to.hosts.length === 0 ? holders.map(settingsOf) : [],
-    titles: holders.map((holder) => sectionOf(holder)?.title ?? ''),
-    shown: box !== null && box.width > 0 && box.height > 0 && box.top >= 0 && box.left >= 0 && box.bottom <= innerHeight && box.right <= innerWidth,
-  };
-}
+// What a step with the modal windows answers, once the page is in the state it asks for.
+const modalStateSchema = z.object({
+  places: z.array(z.number()),
+  opens: z.array(z.record(z.string(), z.json())),
+  titles: z.array(z.string()),
+  shown: z.boolean(),
+}) satisfies z.ZodType<ModalState>;
 
 // Tells which samples show a modal window when the page has loaded, and closes those windows. Where the page is the one that shows each of them
 // alone, it opens each in turn and tells which ones were not drawn inside the window of the browser. A window that does not open or close is a
@@ -307,7 +175,7 @@ async function showModals(page: Page, at: PageToLoad): Promise<Pick<PageReport, 
     if (step.hosts.length > 0) {
       await page.evaluate(modalStep, doing('close'));
     }
-    return Object(await (await page.waitForFunction(modalStep, doing('read'))).jsonValue());
+    return modalStateSchema.parse(await (await page.waitForFunction(modalStep, doing('read'))).jsonValue());
   };
   const { places, opens, titles } = await set({ samples: at.samples, hosts: [], shown: null, opens: {} });
   const modalsNotShown: string[] = [];
@@ -376,7 +244,7 @@ async function openPage(context: BrowserContext, at: PageFolders): Promise<{ rea
     if (!(error instanceof playwrightErrors.TimeoutError)) {
       throw error;
     }
-    const state = await page.evaluate(() => `${document.readyState} at ${location.href}`).catch((reason: unknown) => String(reason));
+    const state = await page.evaluate(() => `${document.readyState} at ${location.href}`).catch(String);
     throw new Error(
       `The page ${path.basename(at.page)} did not load (${state}). Requests not finished: ${[...open].join(', ') || 'none'}. Errors: ${errors.join('; ') || 'none'}`,
       { cause: error },
@@ -445,19 +313,19 @@ export function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> 
   // A part that turns or slides is in a new place in every frame, and so is how far it reaches. The page is read with motion reduced, which
   // every component honors by standing still, so what is measured does not depend on the frame it is measured in.
   return inTab(browser, { folders: at, tab: { colorScheme: at.scheme } }, async (page, errors, step) => {
-    const read: unknown = await page.evaluate(readPage, at.samples);
+    const read = await page.evaluate(readPage, at.samples);
     step('showing the modal windows');
     const modals = await showModals(page, at);
     step('reading the rooms and the drawings');
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
-    const drawings: unknown = at.scheme === 'light' ? JSON.parse(await page.evaluate(readDrawings)) : [];
+    const drawings: JsonValue = at.scheme === 'light' ? JSON.parse(await page.evaluate(readDrawings)) : [];
     if (at.watched) {
       await walk(page);
     }
     step('reading the texts');
     const contrast = at.alone ? await readContrast(page) : { checked: 0, below: [] };
-    const joined: unknown = at.alone ? await page.evaluate(wordsReadAsOne) : [];
-    const broken: unknown = at.alone ? await page.evaluate(brokenSentences) : [];
+    const joined = at.alone ? await page.evaluate(wordsReadAsOne) : [];
+    const broken = at.alone ? await page.evaluate(brokenSentences) : [];
     const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     step('measuring the slots');
     // Last, because it puts an element in the slots for a moment, and a component that watches its content draws itself again after that.
@@ -466,7 +334,7 @@ export function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> 
     // After the rest, because it turns the page right to left for a moment.
     const arrows = at.alone && at.scheme === 'light' ? await page.evaluate(arrowsNotTurned) : { checked: 0, notTurned: [] };
     return pageReportSchema.parse({
-      ...Object(read),
+      ...read,
       ...modals,
       samplesThatLeaveTheirRoom,
       textsChecked: contrast.checked,
