@@ -29,7 +29,7 @@ export function groupListOf(groups: readonly (ScatterGroupInput | null | undefin
 }
 
 // The group that draws a mark: the one it names, the "Other" that holds it, or the first.
-export function groupFor(list: readonly ScatterGroup[], group: unknown): ScatterGroup {
+export function groupFor(list: readonly ScatterGroup[], group: ChartRow[string]): ScatterGroup {
   const found =
     list.find((g) => g.key === group) ??
     list.find((g) => typeof group === 'string' && g.members?.includes(group)) ??
@@ -38,7 +38,7 @@ export function groupFor(list: readonly ScatterGroup[], group: unknown): Scatter
   return found ?? { key: '_all', label: '', shape: 'circle' };
 }
 
-const num = (value: unknown): number => (typeof value === 'number' ? value : Number(value));
+const num = (value: ChartRow[string]): number => (typeof value === 'number' ? value : Number(value));
 
 // The marks of the rows, with their numbers read from the row.
 export const itemsOf = (rows: readonly ChartRow[]): ScatterItem[] =>

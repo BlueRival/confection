@@ -27,8 +27,8 @@ beforeAll(() => {
     stdio: ['ignore', 'pipe', 'ignore'],
     maxBuffer: 64 * 1024 * 1024,
   });
-  const listed: unknown = JSON.parse(printed);
-  packed = packSchema.parse(Array.isArray(listed) ? listed : Object.values(Object(listed)))[0]?.files.map((file) => file.path) ?? [];
+  const listed = z.union([z.array(z.json()), z.record(z.string(), z.json())]).parse(JSON.parse(printed));
+  packed = packSchema.parse(Array.isArray(listed) ? listed : Object.values(listed))[0]?.files.map((file) => file.path) ?? [];
   manifest = packageSchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
 });
 

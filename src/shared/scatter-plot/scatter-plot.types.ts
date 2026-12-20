@@ -35,12 +35,12 @@ export interface ScatterNote {
 
 // One mark: its numbers, and the row it came from.
 export interface ScatterItem {
-  id: unknown;
+  id: ChartRow[string];
   label: string;
   x: number;
   y: number;
   size?: number;
-  group?: unknown;
+  group?: ChartRow[string];
   row: ChartRow;
 }
 

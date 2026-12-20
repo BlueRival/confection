@@ -19,7 +19,9 @@ const renderedSchema = z.object({
   components: z.array(z.object({ tag: z.string() })),
 });
 const hydrateSchema = z.object({
-  renderToString: z.custom<(html: string, options: { fullDocument: boolean }) => Promise<unknown>>((value) => typeof value === 'function'),
+  renderToString: z.custom<(html: string, options: { fullDocument: boolean }) => Promise<z.input<typeof renderedSchema>>>(
+    (value) => typeof value === 'function',
+  ),
 });
 const packageSchema = z.object({ exports: z.record(z.string(), z.union([z.string(), z.record(z.string(), z.string())])) });
 

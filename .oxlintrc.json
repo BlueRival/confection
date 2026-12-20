@@ -30,8 +30,6 @@
       // longer needs to be here, and the rule holds for every file not listed. Issue #81 removes the rest.
       "files": [
         "builder/config/structure.ts",
-        "library-tests/built-library.test.ts",
-        "library-tests/packed-file.test.ts",
         "src/components/data-display/card-collection/card-collection.types.ts",
         "src/components/data-visualization/echart/echart.types.ts",
         "src/components/data-visualization/grouped-bar-chart/grouped-bar-chart.tsx",
@@ -44,9 +42,7 @@
         "src/shared/bar-chart/bar-chart-base.tsx",
         "src/shared/chart.helpers.ts",
         "src/shared/combobox/combobox-base.tsx",
-        "src/shared/donut-chart/donut-chart.helpers.ts",
         "src/shared/scatter-plot/scatter-plot-base.tsx",
-        "src/shared/scatter-plot/scatter-plot.helpers.ts",
         "src/shared/scatter-plot/scatter-plot.types.ts",
         "framework-tests/load-page.ts"
       ],
