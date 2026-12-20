@@ -1,3 +1,11 @@
+## 0.2.12 - 2026-12-20
+
+- Internal: the code is formatted by Prettier and linted by oxlint with zero findings, and a pre-commit hook runs both with the type check.
+- Internal: lint rules of our own forbid recursion and the type `unknown` in new code.
+- Internal: real types and zod schemas in place of `unknown` in the builder, shared code, test helpers and components.
+- Internal: the element coverage maps each function of a compiled component to its own line.
+- Internal: guards that no input can reach are removed, and the ones an input can reach are tested, so line coverage is back above its floors.
+
 ## 0.2.11 - 2026-12-20
 
 - Internal: a release that cannot publish yet no longer holds the release line while its tests run.
