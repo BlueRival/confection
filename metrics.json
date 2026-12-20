@@ -1,10 +1,10 @@
 {
   "coverage": {
     "builder": {
-      "lines": 99.27,
+      "lines": 99.28,
       "functions": 99.37,
-      "statements": 97.98,
-      "branches": 92.81
+      "statements": 97.99,
+      "branches": 92.91
     },
     "elements": {
       "lines": 99.78,
@@ -14,7 +14,7 @@
     }
   },
   "testDefinitions": {
-    "test:units": 642,
+    "test:units": 651,
     "test:specs": 1714,
     "test:minify": 4,
     "test:match-font": 4,
