@@ -76,10 +76,14 @@ export class CfFormPage {
     this.asideScrolls = this.aside !== undefined && this.aside.scrollHeight > this.aside.clientHeight;
   });
   private readonly takeAside = (aside?: HTMLElement): void => {
-    if (aside === this.aside) return;
+    if (aside === this.aside) {
+      return;
+    }
     this.asideResize.disconnect();
     this.aside = aside;
-    if (aside) this.asideResize.observe(aside);
+    if (aside) {
+      this.asideResize.observe(aside);
+    }
   };
   private readonly onActionsChange = (): void => this.fitActions();
 
@@ -102,10 +106,14 @@ export class CfFormPage {
   // outside its own shadow root through its `full-width` attribute.
   private fitActions(): void {
     const slot = this.host.shadowRoot?.querySelector('slot[name="actions"]');
-    if (!isSlot(slot)) return;
+    if (!isSlot(slot)) {
+      return;
+    }
     const narrow = this.host.getBoundingClientRect().width < NARROW;
     for (const button of slot.assignedElements({ flatten: true })) {
-      if (button.localName !== 'cf-button') continue;
+      if (button.localName !== 'cf-button') {
+        continue;
+      }
       if (narrow && !button.hasAttribute('full-width')) {
         button.setAttribute('full-width', '');
         this.widened.add(button);
@@ -120,7 +128,9 @@ export class CfFormPage {
   @Method()
   async focusHeading(): Promise<void> {
     const title = this.host.shadowRoot?.querySelector('[part="title"]');
-    if (title instanceof HTMLElement) title.focus();
+    if (title instanceof HTMLElement) {
+      title.focus();
+    }
   }
 
   private renderHeadingGroup(): VNode {

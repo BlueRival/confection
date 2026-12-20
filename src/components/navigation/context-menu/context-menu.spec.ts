@@ -28,7 +28,9 @@ interface ContextHost extends HTMLElement {
 // An element of the page that the menu surrounds.
 const light = (host: HTMLElement, selector: string): HTMLElement => {
   const found = host.querySelector<HTMLElement>(selector);
-  if (found === null) throw new Error(`The menu surrounds no ${selector}`);
+  if (found === null) {
+    throw new Error(`The menu surrounds no ${selector}`);
+  }
   return found;
 };
 

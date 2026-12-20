@@ -37,8 +37,9 @@ const text = (name: string, ...parts: string[]): string => fs.readFileSync(at(na
 async function build(name: string, config: ReturnType<typeof parseConfig>): Promise<void> {
   const root = path.join(base, name);
   fs.mkdirSync(path.join(root, 'src'), { recursive: true });
-  for (const name of fs.readdirSync(SOURCE).filter((one) => one !== 'generated'))
+  for (const name of fs.readdirSync(SOURCE).filter((one) => one !== 'generated')) {
     fs.symlinkSync(path.join(SOURCE, name), path.join(root, 'src', name));
+  }
   // What an earlier build left, which this build must not keep.
   fs.mkdirSync(path.join(root, 'dist'));
   fs.writeFileSync(path.join(root, 'dist', 'old.js'), '');
@@ -337,8 +338,9 @@ describe('the step after the Stencil build', () => {
 
   it('gives the wrappers the runtimes that are in the library, with their types and licenses', () => {
     expect(text('public', '.build', 'wrappers', 'vue', 'components.ts')).toBe("import { defineContainer } from './runtime.js';\n");
-    for (const framework of ['react', 'vue'])
+    for (const framework of ['react', 'vue']) {
       expect(fs.readdirSync(at('public', 'dist', framework))).toEqual(expect.arrayContaining(['runtime.js', 'runtime.d.ts']));
+    }
     expect(text('public', 'dist', 'THIRD-PARTY-LICENSES.txt')).toContain('@stencil/core');
   });
 

@@ -60,7 +60,9 @@ export class CfChartPage {
   // The first statement is the page as it loads. A later statement is a change that the user made, so it is announced.
   @Watch('statement')
   statementChanged(next: string, previous: string | undefined): void {
-    if (previous !== undefined && next) this.announcement = textOf(this.host, 'showingPeriod', { period: next });
+    if (previous !== undefined && next) {
+      this.announcement = textOf(this.host, 'showingPeriod', { period: next });
+    }
   }
 
   render(): VNode {

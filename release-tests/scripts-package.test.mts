@@ -23,7 +23,9 @@ const importsOf = (file: string): string[] => [...readFileSync(file, 'utf8').mat
 // What is wrong with one specifier of a file, or null. A package resolves from the folder of the file that
 // imports it, so only a file in .github/scripts reaches what .github/scripts/package.json installs.
 function faultOf(file: string, specifier: string, listed: ReadonlySet<string>): string | null {
-  if (specifier.startsWith('node:') || specifier.startsWith('.')) return null;
+  if (specifier.startsWith('node:') || specifier.startsWith('.')) {
+    return null;
+  }
   const name = specifier
     .split('/')
     .slice(0, specifier.startsWith('@') ? 2 : 1)
@@ -43,7 +45,9 @@ function unreachable(listed: ReadonlySet<string>): string[] {
   for (let file = stack.pop(); file !== undefined; file = stack.pop()) {
     for (const specifier of importsOf(file)) {
       const fault = faultOf(file, specifier, listed);
-      if (fault !== null) faults.push(fault);
+      if (fault !== null) {
+        faults.push(fault);
+      }
       const next = specifier.startsWith('.') ? resolve(dirname(file), specifier) : '';
       if (next !== '' && !seen.has(next)) {
         seen.add(next);

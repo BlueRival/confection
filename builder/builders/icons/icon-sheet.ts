@@ -25,7 +25,9 @@ const unitless = (value: string): string => value.replace(/px$/, '');
 export function readIconStyle(tokens: TokenValues): IconStyle {
   const one = (name: string): string => {
     const value = tokens[`icon.${name}`];
-    if (value === undefined) throw new BuilderError(`the token icon.${name} is missing`);
+    if (value === undefined) {
+      throw new BuilderError(`the token icon.${name} is missing`);
+    }
     return value;
   };
   return {
@@ -45,7 +47,9 @@ const SHAPE_TOKENS: Readonly<Record<string, keyof IconStyle>> = { 'corner-radius
 function withShapeValues(markup: string, style: IconStyle): string {
   return markup.replace(SHAPE_STYLE, (_whole, property: string, token: string) => {
     const key = SHAPE_TOKENS[token];
-    if (key === undefined) throw new BuilderError(`an icon shape reads the token icon.${token}, which a standalone drawing cannot hold`);
+    if (key === undefined) {
+      throw new BuilderError(`an icon shape reads the token icon.${token}, which a standalone drawing cannot hold`);
+    }
     return `${property}="${style[key]}"`;
   });
 }
@@ -71,7 +75,9 @@ const ESCAPED: Readonly<Record<string, string>> = { '%': '%25', '#': '%23', '<':
  * breaks are dropped, and the characters of ESCAPED are escaped. A single quote in the drawing is an error, because the swap would break the address.
  */
 export function encodeSvg(svg: string): string {
-  if (svg.includes("'")) throw new BuilderError('an icon drawing holds a single quote, which a data address cannot take');
+  if (svg.includes("'")) {
+    throw new BuilderError('an icon drawing holds a single quote, which a data address cannot take');
+  }
   return svg
     .replace(/\r?\n/g, '')
     .replace(/"/g, "'")

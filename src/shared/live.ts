@@ -6,11 +6,15 @@ type ValueControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 export const liveValue =
   (value: string) =>
   (control?: ValueControl): void => {
-    if (control && control.value !== value) control.value = value;
+    if (control && control.value !== value) {
+      control.value = value;
+    }
   };
 
 export const liveChecked =
   (checked: boolean) =>
   (control?: HTMLInputElement): void => {
-    if (control && control.checked !== checked) control.checked = checked;
+    if (control && control.checked !== checked) {
+      control.checked = checked;
+    }
   };

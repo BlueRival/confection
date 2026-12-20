@@ -94,7 +94,9 @@ export class CfTreemap extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     return {
       value: formatValue(p.value, this.fmt),
       label: textOf(this.host, 'shareOfAll', { label: p.label, share: formatValue(p.share, { format: 'percent' }) }),
@@ -105,13 +107,17 @@ export class CfTreemap extends CfChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (p) this.cfPointFocus.emit({ index: this.active, label: p.name, group: p.group, value: p.value, share: p.share });
+      if (p) {
+        this.cfPointFocus.emit({ index: this.active, label: p.name, group: p.group, value: p.value, share: p.share });
+      }
     }
   }
 
   protected override renderLegend(): VNode | null {
     const groups = this.groups;
-    if (groups.length < 2 || groups.every((g) => g.flat)) return null;
+    if (groups.length < 2 || groups.every((g) => g.flat)) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'groups')}>
         {groups.map((g) => (
@@ -152,7 +158,9 @@ export class CfTreemap extends CfChart {
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const pts = this.points;
-    if (!pts.length) return null;
+    if (!pts.length) {
+      return null;
+    }
     const rects = this.tiles(w, plotH);
     return <Fragment>{pts.map((p, i) => this.renderTile(p, i, rects[i] ?? { x: 0, y: 0, w: 0, h: 0 }))}</Fragment>;
   }
@@ -160,7 +168,9 @@ export class CfTreemap extends CfChart {
   // One tile, with its name and its amount when they fit.
   private renderTile(p: TreemapPoint, i: number, r: Rect): VNode {
     const active = i === this.active;
-    if (active) this.anchor = { x: r.x + r.w / 2, y: r.y + Math.min(r.h, 40) };
+    if (active) {
+      this.anchor = { x: r.x + r.w / 2, y: r.y + Math.min(r.h, 40) };
+    }
     const label = `cf-treemap__label cf-treemap__label--${p.slot === 'other' ? 'other' : `s${p.slot}`}`;
     // A name shows whole in at most 2 lines or not at all: its value stays in the data table. The amount shows below the name when the tile is tall enough for it
     // and it fits the width.

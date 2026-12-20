@@ -53,7 +53,9 @@ export class CfDashboardCard {
   @Prop() linkHref = '#';
 
   private renderFooter(): VNode | null {
-    if (!this.linkLabel) return null;
+    if (!this.linkLabel) {
+      return null;
+    }
     return (
       <div part="footer" class="cf-dashboard__card-footer">
         <a part="link" class="cf-summary-card__link" href={this.linkHref}>

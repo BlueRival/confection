@@ -33,7 +33,9 @@ describe('what can take focus', () => {
 
   it('is a component that passes focus on to a control inside it, and is found inside that component', () => {
     const [first, second] = put('<x-one data-it></x-one><x-two data-it></x-two>');
-    if (!first || !second) throw new Error('The page has no elements');
+    if (!first || !second) {
+      throw new Error('The page has no elements');
+    }
     const root = first.attachShadow({ mode: 'open', delegatesFocus: true });
     // The mock page has the method and not this property of its result.
     Object.defineProperty(root, 'delegatesFocus', { value: true });

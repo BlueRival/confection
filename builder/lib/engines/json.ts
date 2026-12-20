@@ -3,19 +3,27 @@
 
 function scalar(value: unknown): string {
   const text = JSON.stringify(value);
-  if (text === undefined) throw new Error(`Cannot write a ${typeof value} as JSON`);
+  if (text === undefined) {
+    throw new Error(`Cannot write a ${typeof value} as JSON`);
+  }
   return text;
 }
 
 function write(value: unknown, indent: string): string {
-  if (value === null || typeof value !== 'object') return scalar(value);
+  if (value === null || typeof value !== 'object') {
+    return scalar(value);
+  }
   const inner = `${indent}  `;
   if (Array.isArray(value)) {
-    if (value.length === 0) return '[]';
+    if (value.length === 0) {
+      return '[]';
+    }
     return `[\n${value.map((v) => inner + write(v, inner)).join(',\n')}\n${indent}]`;
   }
   const entries: [string, unknown][] = value instanceof Map ? [...value] : Object.entries(value);
-  if (entries.length === 0) return '{}';
+  if (entries.length === 0) {
+    return '{}';
+  }
   return `{\n${entries.map(([k, v]) => `${inner}${JSON.stringify(k)}: ${write(v, inner)}`).join(',\n')}\n${indent}}`;
 }
 

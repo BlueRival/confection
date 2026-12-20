@@ -161,7 +161,9 @@ describe('the colors of code', () => {
   it('come to an end for code that is cut off anywhere, in every language', () => {
     const code = '<a b="{{ c }}">{`${<i x={y}>{z}</i>}`}</a><script>"\\\n/*</script><style>@a{b:c(--d;}</style>$ e\\\n- "f": |\n';
     for (const language of ['html', 'tsx', 'css', 'json', 'shell', 'yaml']) {
-      for (let end = 0; end <= code.length; end++) painted(code.slice(0, end), language);
+      for (let end = 0; end <= code.length; end++) {
+        painted(code.slice(0, end), language);
+      }
     }
   });
 

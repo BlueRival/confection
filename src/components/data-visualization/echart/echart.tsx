@@ -142,7 +142,9 @@ export class CfEchart {
   }
 
   componentDidRender(): void {
-    if (!this.redraw) return;
+    if (!this.redraw) {
+      return;
+    }
     this.redraw = false;
     this.draw();
   }
@@ -161,18 +163,24 @@ export class CfEchart {
   // Draws the chart when the box has a width, and fits it to the box afterward.
   private fit(): void {
     const box = this.box;
-    if (!box || !box.clientWidth) return;
+    if (!box || !box.clientWidth) {
+      return;
+    }
     if (!this.chart) {
       this.draw();
       return;
     }
     this.chart.resize();
-    if (this.legendTop !== legendRoom(this.baseOption(), readTokens(this.host), box.clientWidth)) this.retheme();
+    if (this.legendTop !== legendRoom(this.baseOption(), readTokens(this.host), box.clientWidth)) {
+      this.retheme();
+    }
   }
 
   // The theme changed. The chart is drawn again with the colors of the new theme and keeps its zoom range.
   private retheme(): void {
-    if (!this.chart) return;
+    if (!this.chart) {
+      return;
+    }
     this.keepZoom();
     this.draw();
   }
@@ -188,10 +196,15 @@ export class CfEchart {
       this.dispose();
       return;
     }
-    if (this.fonts === 'coming') return;
+    if (this.fonts === 'coming') {
+      return;
+    }
     const fonts = this.fonts === 'late' ? null : fontsOnTheirWay(this.option, readTokens(this.host));
-    if (fonts) void this.drawWith(fonts, this.option);
-    else this.show();
+    if (fonts) {
+      void this.drawWith(fonts, this.option);
+    } else {
+      this.show();
+    }
   }
 
   // Draws the chart when the fonts that this option needs are there. An option that was set in the meantime may need others, so it is drawn anew.
@@ -199,14 +212,21 @@ export class CfEchart {
     this.fonts = 'coming';
     if (!(await inTime(fonts))) {
       this.fonts = 'late';
-      if (this.host.isConnected) this.show();
+      if (this.host.isConnected) {
+        this.show();
+      }
       await fonts;
       this.keepZoom();
     }
     this.fonts = 'there';
-    if (!this.host.isConnected) return;
-    if (this.option === option) this.show();
-    else this.draw();
+    if (!this.host.isConnected) {
+      return;
+    }
+    if (this.option === option) {
+      this.show();
+    } else {
+      this.draw();
+    }
   }
 
   // Makes the chart show the option, in the colors of the tokens now. The chart is made once and keeps its instance after that: a new option
@@ -232,8 +252,11 @@ export class CfEchart {
     this.legendTop = built.room;
     const option = withZoom(built.option, this.zoom ?? []);
     this.zoom = null;
-    if (!this.chart) this.chart = init(box, theme, { renderer: 'svg' });
-    else if (key !== this.themed) this.chart.setTheme(theme);
+    if (!this.chart) {
+      this.chart = init(box, theme, { renderer: 'svg' });
+    } else if (key !== this.themed) {
+      this.chart.setTheme(theme);
+    }
     this.themed = key;
     try {
       this.chart.setOption(option, { notMerge: true });
@@ -262,7 +285,9 @@ export class CfEchart {
 
   private renderTable(): VNode | null {
     const table = this.table;
-    if (!table?.columns?.length) return null;
+    if (!table?.columns?.length) {
+      return null;
+    }
     const numeric = this.numericColumns(table);
     const end = (i: number): string => (numeric[i] ? 'cf-chart-data-table__number' : '');
     const show = (cell: string | number | undefined): string | number | undefined =>
@@ -306,7 +331,9 @@ export class CfEchart {
   // The data table has a row for every row of the data, so it is built again only when what it shows changed (a new table or heading), not for a height or a color start.
   private guardedTable(): VNode | null {
     const drawn = this.tableDrawn;
-    if (drawn && drawn.table === this.table && drawn.heading === this.heading) return drawn.node;
+    if (drawn && drawn.table === this.table && drawn.heading === this.heading) {
+      return drawn.node;
+    }
     const node = this.renderTable();
     this.tableDrawn = { table: this.table, heading: this.heading, node };
     return node;

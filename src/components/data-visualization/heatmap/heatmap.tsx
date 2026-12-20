@@ -119,7 +119,9 @@ export class CfHeatmap extends CfChart {
 
   protected override handleKey(event: KeyboardEvent): void {
     const i = gridIndex(event, this.active, this.rowList.length, this.columnList.length);
-    if (i === undefined) return;
+    if (i === undefined) {
+      return;
+    }
     this.active = i;
     event.preventDefault();
   }
@@ -128,7 +130,9 @@ export class CfHeatmap extends CfChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (!p) return;
+      if (!p) {
+        return;
+      }
       this.cfPointFocus.emit({ index: this.active, row: p.row, column: p.column, value: p.value });
     }
   }
@@ -142,7 +146,9 @@ export class CfHeatmap extends CfChart {
 
   private pick(event: PointerEvent): void {
     const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
-    if (!svgEl) return;
+    if (!svgEl) {
+      return;
+    }
     const box = svgEl.getBoundingClientRect();
     const { labelW, colW } = this.layout(this.width);
     const col = Math.floor((event.clientX - box.left - labelW) / colW);
@@ -159,7 +165,9 @@ export class CfHeatmap extends CfChart {
   }
 
   protected override renderLegend(): VNode | null {
-    if (!this.hasData) return null;
+    if (!this.hasData) {
+      return null;
+    }
     const [lo, hi] = this.domain;
     const text = (v: number): string => formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
     return (
@@ -198,7 +206,9 @@ export class CfHeatmap extends CfChart {
     const labelChars = Math.max(4, Math.floor((labelW - 12) / (FONT * GLYPH)));
     const activeRow = this.active >= 0 ? Math.floor(this.active / cols.length) : -1;
     const activeCol = this.active >= 0 ? this.active % cols.length : -1;
-    if (this.active >= 0) this.anchor = { x: labelW + activeCol * colW + colW / 2, y: HEADER + activeRow * ch };
+    if (this.active >= 0) {
+      this.anchor = { x: labelW + activeCol * colW + colW / 2, y: HEADER + activeRow * ch };
+    }
 
     // A column label that does not fit its column uses its short text, then its first 3 letters. When even that does not leave the label gap to the next
     // label, every nth label shows, evenly (the others stay in the table of the data).

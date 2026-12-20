@@ -59,7 +59,9 @@ export function partsOf(data: readonly ChartRow[], { limit, keep, other }: Fold)
     .sort((a, b) => b.value - a.value);
   const folded = rows.length > limit;
   const kept = folded ? rows.slice(0, keep) : rows;
-  if (folded) kept.push({ label: other, value: rows.slice(keep).reduce((sum, r) => sum + r.value, 0), color: undefined, other: true });
+  if (folded) {
+    kept.push({ label: other, value: rows.slice(keep).reduce((sum, r) => sum + r.value, 0), color: undefined, other: true });
+  }
   const total = kept.reduce((sum, r) => sum + r.value, 0);
   return kept.map((r, i) => ({ ...r, color: r.color ?? i + 1, share: total ? (r.value / total) * 100 : 0 }));
 }

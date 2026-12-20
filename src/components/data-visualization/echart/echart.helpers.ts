@@ -7,7 +7,9 @@ export const CATEGORICAL = [1, 2, 3, 4, 5, 6, 7, 8];
 export const SEQUENTIAL = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 export const list = (v: unknown): unknown[] => {
-  if (Array.isArray(v)) return v;
+  if (Array.isArray(v)) {
+    return v;
+  }
   return v ? [v] : [];
 };
 
@@ -24,7 +26,9 @@ const canvas = typeof document === 'undefined' ? null : document.createElement('
 
 // Turns any CSS color the browser understands into #rrggbb or rgba(...), which ECharts can parse.
 export const normalize = (value: string): string => {
-  if (!canvas) return value;
+  if (!canvas) {
+    return value;
+  }
   // A value the browser cannot read leaves the drawing color as it was: black, the color restore() returns to.
   canvas.save();
   canvas.fillStyle = value;
@@ -35,7 +39,9 @@ export const normalize = (value: string): string => {
 
 // The width of a text in the legend type (a font of the theme), measured on the page's own drawing surface.
 export const legendTextWidth = (text: string, t: Tokens): number => {
-  if (!canvas) return String(text).length * t.sizeSm * 0.6;
+  if (!canvas) {
+    return String(text).length * t.sizeSm * 0.6;
+  }
   canvas.font = `${t.weightMd} ${t.sizeSm}px ${t.family}`;
   return canvas.measureText(String(text)).width;
 };
@@ -43,7 +49,9 @@ export const legendTextWidth = (text: string, t: Tokens): number => {
 // Returns a color at the given opacity.
 export const withAlpha = (value: string, alpha: number): string => {
   const c = normalize(value);
-  if (!c.startsWith('#')) return c;
+  if (!c.startsWith('#')) {
+    return c;
+  }
   const n = parseInt(c.slice(1), 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
 };
@@ -56,7 +64,9 @@ function begin(value: unknown, pending: Copy[]): unknown {
   if (Array.isArray(value)) {
     const items: unknown[] = value;
     const first = items[0];
-    if (!items.length || typeof first !== 'object' || Array.isArray(first) || first === null) return value;
+    if (!items.length || typeof first !== 'object' || Array.isArray(first) || first === null) {
+      return value;
+    }
     const dst: unknown[] = [];
     pending.push({ kind: 'list', src: items, dst });
     return dst;

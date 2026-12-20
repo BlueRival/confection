@@ -22,7 +22,9 @@ vi.mock('echarts/core', () => ({
       setOption: (option: Record<string, unknown>) => {
         engine.calls.push('setOption');
         engine.options.push(option);
-        if (engine.fails) throw new Error('The option is not valid');
+        if (engine.fails) {
+          throw new Error('The option is not valid');
+        }
       },
       setTheme: (theme: object) => {
         engine.calls.push('setTheme');

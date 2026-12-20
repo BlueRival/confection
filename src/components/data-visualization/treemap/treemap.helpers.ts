@@ -15,7 +15,9 @@ export const NAME_LINES = 2;
 // aspect ratios as close to 1 as the order allows.
 export function squarify(values: readonly number[], rect: Rect): Rect[] {
   const total = values.reduce((sum, v) => sum + v, 0);
-  if (!total || rect.w <= 0 || rect.h <= 0) return values.map(() => ({ x: rect.x, y: rect.y, w: 0, h: 0 }));
+  if (!total || rect.w <= 0 || rect.h <= 0) {
+    return values.map(() => ({ x: rect.x, y: rect.y, w: 0, h: 0 }));
+  }
   const areas = values.map((v) => (v / total) * rect.w * rect.h);
   const out: Rect[] = [];
   const r = { ...rect };
@@ -64,7 +66,9 @@ function leavesOf(g: ChartRow): TreemapLeaf[] {
   const children: readonly unknown[] = Array.isArray(g.children) ? g.children : [{ label: g.label, value: g.value }];
   const leaves: TreemapLeaf[] = [];
   for (const l of children) {
-    if (isRecord(l) && typeof l.value === 'number' && l.value > 0) leaves.push({ label: String(l.label ?? ''), value: l.value });
+    if (isRecord(l) && typeof l.value === 'number' && l.value > 0) {
+      leaves.push({ label: String(l.label ?? ''), value: l.value });
+    }
   }
   return leaves.sort((a, b) => b.value - a.value);
 }

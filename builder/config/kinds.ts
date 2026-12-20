@@ -23,7 +23,9 @@ type Rule = z.infer<typeof ruleSchema>;
 function form(rules: readonly Rule[]) {
   return text().check((context) => {
     const failed = rules.find(([passes]) => !passes(context.value));
-    if (failed) context.issues.push({ code: 'custom', input: context.value, message: failed[1](context.value) });
+    if (failed) {
+      context.issues.push({ code: 'custom', input: context.value, message: failed[1](context.value) });
+    }
   });
 }
 

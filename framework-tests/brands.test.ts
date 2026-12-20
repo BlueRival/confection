@@ -32,7 +32,9 @@ interface Reports {
 const reports = new Map<Brand, Reports>();
 const reportOf = (brand: Brand): Reports => {
   const report = reports.get(brand);
-  if (report === undefined) throw new Error(`The pages of the brand ${brand} were not loaded`);
+  if (report === undefined) {
+    throw new Error(`The pages of the brand ${brand} were not loaded`);
+  }
   return report;
 };
 

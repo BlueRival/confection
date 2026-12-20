@@ -67,13 +67,17 @@ describe('roadmap-chart compact layout', () => {
     }
     // Items that overlap in time are in separate rows: a one-line initiative has a row of 56 px, so the names are at least that far apart.
     const nameYs = [...plot.querySelectorAll('.cf-roadmap-chart__name--outside')].map((t) => Number(t.getAttribute('y')));
-    for (let i = 1; i < nameYs.length; i += 1) expect((nameYs[i] ?? 0) - (nameYs[i - 1] ?? 0)).toBeGreaterThanOrEqual(56);
+    for (let i = 1; i < nameYs.length; i += 1) {
+      expect((nameYs[i] ?? 0) - (nameYs[i - 1] ?? 0)).toBeGreaterThanOrEqual(56);
+    }
   });
 
   it('puts each name at the left and each status word at the right edge, and sets bars by quarter', async () => {
     const root = await drawChart('cf-roadmap-chart', { lanes: LANES, initiatives: ITEMS, from: '2026-Q1', to: '2026-Q4' }, WIDTH);
     const plot = root.querySelector('[part="plot"] svg') as Element;
-    for (const name of plot.querySelectorAll('.cf-roadmap-chart__name--outside')) expect(name.getAttribute('x')).toBe('8');
+    for (const name of plot.querySelectorAll('.cf-roadmap-chart__name--outside')) {
+      expect(name.getAttribute('x')).toBe('8');
+    }
     for (const word of plot.querySelectorAll('.cf-roadmap-chart__status--outside')) {
       expect(word.getAttribute('x')).toBe(String(WIDTH - 8));
       expect(word.getAttribute('text-anchor')).toBe('end');

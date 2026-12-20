@@ -69,7 +69,9 @@ export class CfErrorPage {
   }
 
   private renderReference(): VNode | null {
-    if (!this.reference) return null;
+    if (!this.reference) {
+      return null;
+    }
     return (
       <p part="reference" class="cf-error-page__reference">
         <span>{textOf(this.host, 'referenceCode')}</span>{' '}
@@ -109,7 +111,9 @@ export class CfErrorPage {
   }
 
   private renderHelp(items: Element[]): VNode | null {
-    if (!(this.helpText || items.length)) return null;
+    if (!(this.helpText || items.length)) {
+      return null;
+    }
     const HelpTitle = headingTag(Math.min(6, (Number(this.headingLevel) || 1) + 1), 2);
     return (
       <aside part="help" class="cf-error-page__help" aria-labelledby="help-title">

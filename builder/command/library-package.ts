@@ -41,10 +41,11 @@ export interface PackageRequest {
 
 /** The name, when npm takes it as the name of a package. */
 export function packageName(name: string): string {
-  if (name === MARK || !nameSchema.safeParse(name).success)
+  if (name === MARK || !nameSchema.safeParse(name).success) {
     throw new BuilderError(
       `"${name}" cannot be the name of the package. Use lower case letters, digits and hyphens, such as acme-design-system, and not ${MARK}`,
     );
+  }
   return name;
 }
 

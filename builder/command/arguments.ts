@@ -42,10 +42,16 @@ function parse(args: readonly string[]) {
 /** The request in the words given. Words that make no request throw, with how the command is used. */
 export function readArguments(args: readonly string[]): Request {
   const { values, positionals } = parse(args);
-  if (values.help || args.length === 0) return { command: 'help' };
-  if (values.version) return { command: 'version' };
+  if (values.help || args.length === 0) {
+    return { command: 'help' };
+  }
+  if (values.version) {
+    return { command: 'version' };
+  }
   const [command, config, ...more] = positionals;
   const request = requestSchema.safeParse({ command, config, out: values.out, name: values.name });
-  if (!request.success || more.length > 0 || command !== 'build') throw new BuilderError(`Give the command build and one config file.\n\n${USAGE}`);
+  if (!request.success || more.length > 0 || command !== 'build') {
+    throw new BuilderError(`Give the command build and one config file.\n\n${USAGE}`);
+  }
   return request.data;
 }

@@ -30,7 +30,9 @@ type EngineData = z.infer<typeof engineDataSchema>;
 function valueOrNothing(tree: z.infer<typeof colorTree>, tokenPath: string): string | undefined {
   let node: unknown = tree;
   for (const key of tokenPath.split('.')) {
-    if (typeof node !== 'object' || node === null || Array.isArray(node)) return undefined;
+    if (typeof node !== 'object' || node === null || Array.isArray(node)) {
+      return undefined;
+    }
     node = Reflect.get(node, key);
   }
   return typeof node === 'string' ? node : undefined;
@@ -49,7 +51,9 @@ const hexOfData =
   (mode: Mode, tokenPath: string) => {
     const found =
       valueOrNothing(mode === 'light' ? data.hexLight : data.hexDark, tokenPath) ?? valueOrNothing(data.hex, rampPath(tokenPath, data.families));
-    if (found === undefined) throw new BuilderError(`The palette needs the color ${tokenPath}, and the tokens do not have it`);
+    if (found === undefined) {
+      throw new BuilderError(`The palette needs the color ${tokenPath}, and the tokens do not have it`);
+    }
     return found;
   };
 
@@ -77,7 +81,9 @@ function colorsOf({ rules }: Palette): PaletteColor[] {
   const dark = new Map(rules.dark.map(({ name, colors }) => [name, colors]));
   return rules.light.map(({ name, colors }) => {
     const inDark = dark.get(name);
-    if (inDark === undefined) throw new BuilderError(`The dark theme has no palette color ${name}`);
+    if (inDark === undefined) {
+      throw new BuilderError(`The dark theme has no palette color ${name}`);
+    }
     return { name, light: partsOf(colors), dark: partsOf(inDark) };
   });
 }

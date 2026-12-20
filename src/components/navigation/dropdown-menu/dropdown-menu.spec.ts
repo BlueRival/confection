@@ -178,7 +178,9 @@ describe('the groups and the checked items of a dropdown menu', () => {
     const { host, trigger } = await menu({ items: VIEW });
     const chosen = heard(host, 'cf-select');
     await click(trigger);
-    for (const item of allInside(host, '[role="menuitemcheckbox"]')) await click(item);
+    for (const item of allInside(host, '[role="menuitemcheckbox"]')) {
+      await click(item);
+    }
     expect([chosen, checked(host), host.open]).toEqual([
       [
         { value: 'totals', checked: true },
@@ -388,7 +390,9 @@ describe('where a dropdown menu opens', () => {
       const host = await mountElement('cf-dropdown-menu', { items: ITEMS });
       const sides: number[] = [];
       host.shadowRoot?.addEventListener('focusin', (event) => {
-        if (event.target !== inside(host, '[part="trigger"]')) sides.push(allInside(host, '.cf-dropdown-menu--above').length);
+        if (event.target !== inside(host, '[part="trigger"]')) {
+          sides.push(allInside(host, '.cf-dropdown-menu--above').length);
+        }
       });
       await click(inside(host, '[part="trigger"]'));
       await rendered();

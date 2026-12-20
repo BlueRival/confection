@@ -31,7 +31,9 @@ export function syntaxPaletteOf(
   const families = new Map<string, SyntaxFamily['steps'][number][]>();
   for (const [path, hex] of Object.entries(tokens)) {
     const [, family, step] = RAMP_STEP.exec(path) ?? [];
-    if (family === undefined || step === undefined) continue;
+    if (family === undefined || step === undefined) {
+      continue;
+    }
     families.set(family, [...(families.get(family) ?? []), { step, hex }]);
   }
   return { families: [...families].map(([name, steps]) => ({ name, steps })), neutral: roles.neutral, primary: roles.primary };
@@ -125,11 +127,15 @@ function chooseFamilies(primary: Family, others: readonly Family[], choices: Cod
  */
 export function syntaxColors(palette: SyntaxPalette, surface: string, choices: CodeColorChoices): SyntaxColors {
   const neutralFamily = palette.families.find((family) => family.name === palette.neutral);
-  if (neutralFamily === undefined) throw new BuilderError(`The palette has no neutral family named ${palette.neutral}.`);
+  if (neutralFamily === undefined) {
+    throw new BuilderError(`The palette has no neutral family named ${palette.neutral}.`);
+  }
   const neutral = neutralFamily.steps.map(candidateOf(neutralFamily.name, surface));
   const byRatio = [...neutral].sort((a, b) => a.ratio - b.ratio);
   const strongest = byRatio.at(-1);
-  if (strongest === undefined) throw new BuilderError(`The neutral family ${palette.neutral} has no steps.`);
+  if (strongest === undefined) {
+    throw new BuilderError(`The neutral family ${palette.neutral} has no steps.`);
+  }
   const comment = byRatio.find((one) => one.ratio >= choices.readable) ?? strongest;
   const punctuation =
     byRatio.find((one) => one.ratio >= choices.punctuationReadable && one.ratio > comment.ratio && one.ratio < strongest.ratio) ??
@@ -141,7 +147,9 @@ export function syntaxColors(palette: SyntaxPalette, surface: string, choices: C
     .flatMap((family) => readableFamily(family, surface, choices.readable) ?? []);
   const primary = colored.find((family) => family.name === palette.primary) ?? colored[0];
   const hues: Record<HueKind, SyntaxToken> = (() => {
-    if (primary === undefined) return Object.fromEntries(choices.order.map((kind) => [kind, tokenOf(strongest)])) as Record<HueKind, SyntaxToken>;
+    if (primary === undefined) {
+      return Object.fromEntries(choices.order.map((kind) => [kind, tokenOf(strongest)])) as Record<HueKind, SyntaxToken>;
+    }
     const handOut = chooseFamilies(
       primary,
       colored.filter((family) => family !== primary),

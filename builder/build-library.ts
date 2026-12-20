@@ -83,7 +83,9 @@ const renamed = (text: string, names: Names): string =>
 // source. Any other config, and one that asks for an obfuscated library, compiles a copy of it, in the work folder, in its own names, and with the
 // tsconfig that takes the copy. The generated files are written in the names of the config, so they are copied as they are.
 function prepareSource(at: Folders, names: Names, obfuscate: boolean): void {
-  if (!obfuscate && names.prefix === SOURCE_PREFIX && !hasRenames(names.families) && !hasTermRenames(names.terms)) return;
+  if (!obfuscate && names.prefix === SOURCE_PREFIX && !hasRenames(names.families) && !hasTermRenames(names.terms)) {
+    return;
+  }
   const copy = path.join(at.work, 'src');
   copySource(at.source, copy, {
     rename: (text) => (obfuscate ? hideNames(renamed(text, names)) : renamed(text, names)),

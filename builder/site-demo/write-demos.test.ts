@@ -39,7 +39,9 @@ const build: BuildLibrary = async (brandFile, out) => {
     LICENSE: '',
   };
   await Promise.resolve();
-  for (const [file, text] of Object.entries(files)) write(path.relative(folder, path.join(out, file)), text);
+  for (const [file, text] of Object.entries(files)) {
+    write(path.relative(folder, path.join(out, file)), text);
+  }
 };
 
 beforeEach(() => {

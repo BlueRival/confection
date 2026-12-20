@@ -460,7 +460,9 @@ describe('normalizeConfig type', () => {
   });
 
   it('stops on the removed size scale order', () => {
-    const type: Config['type'] = { ...base.type, ...{ sizeScaleOrder: 'trailing' } };
+    // A key the type no longer has, as an old config file holds it.
+    const removed = { sizeScaleOrder: 'trailing' };
+    const type: Config['type'] = { ...base.type, ...removed };
     expect(failure({ ...base, type })).toBe('config.type.sizeScaleOrder: moved to compat.fontSizeOrder');
   });
 });

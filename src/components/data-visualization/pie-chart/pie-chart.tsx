@@ -52,7 +52,9 @@ export class CfPieChart extends CfDonutChartBase {
   }
 
   private renderWedge(p: DonutPart, i: number, span: Span, d: number, visible: number): VNode | null {
-    if (p.value <= 0) return null;
+    if (p.value <= 0) {
+      return null;
+    }
     const c = d / 2;
     const r = d / 2 - 2;
     const { a0, a1 } = span;

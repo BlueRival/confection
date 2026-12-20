@@ -67,7 +67,9 @@ export class CfAppFooter {
   }
 
   private renderSections() {
-    if (!this.sections.length) return null;
+    if (!this.sections.length) {
+      return null;
+    }
     return (
       <div part="sections" class="cf-app-footer__sections">
         <div class="cf-app-footer__inner">

@@ -21,7 +21,9 @@ export function statesOf(rest: string, ramp: readonly string[], { first, fits }:
   const lighter = usable.filter((hex) => !isDarker(hex, rest));
   const sides = first === 'darker' ? [darker, lighter] : [lighter, darker];
   for (const [hover, pressed] of sides) {
-    if (hover !== undefined && pressed !== undefined) return [hover, pressed];
+    if (hover !== undefined && pressed !== undefined) {
+      return [hover, pressed];
+    }
   }
   return null;
 }

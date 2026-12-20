@@ -10,7 +10,9 @@ import { filled } from '../../boundaries/filled.ts';
 function spectrumTokens(band: NormalizedConfig['band'], registry: Registry): TokenTree {
   return Object.fromEntries(
     band.stops.flatMap((stop, i) => {
-      if (stop.ref) return [];
+      if (stop.ref) {
+        return [];
+      }
       const tail = band.description ? `, ${band.description}` : '';
       return [[i + 1, colorToken(stop.hex, `${stopLead(band, i, registry)}${tail}.`)]];
     }),
@@ -28,12 +30,16 @@ function brandColorTokens(cfg: NormalizedConfig, registry: Registry): TokenTree 
 }
 
 function inkTokens(cfg: NormalizedConfig, registry: Registry): TokenTree {
-  if (!cfg.ink || cfg.ink.inBrand) return {};
+  if (!cfg.ink || cfg.ink.inBrand) {
+    return {};
+  }
   return { ink: colorToken(cfg.ink.hex, cfg.ink.description ?? descriptions(registry).ink) };
 }
 
 function officialTokens(cfg: NormalizedConfig, registry: Registry): TokenTree {
-  if (cfg.official.length === 0) return {};
+  if (cfg.official.length === 0) {
+    return {};
+  }
   return {
     official: Object.fromEntries(
       cfg.official.map((o) => [o.name, colorToken(o.hex, o.description ?? filled(descriptions(registry).official, { name: o.name }))]),

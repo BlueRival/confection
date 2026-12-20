@@ -131,7 +131,9 @@ export class CfRatingInput extends CfFormControl {
 
   render() {
     const rating = ratingOf(this.value, this.stars.length);
-    if (this.readonly) return this.renderShown(rating);
+    if (this.readonly) {
+      return this.renderShown(rating);
+    }
     return (
       <fieldset
         part="group"

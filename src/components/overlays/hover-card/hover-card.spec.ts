@@ -43,7 +43,9 @@ const focus = (from: HTMLElement, frame: HTMLElement, visible: boolean): void =>
 
 // The renders that wait on the mock clock are drawn before the real clock is back. Without it they are lost, and no later test draws anything.
 afterEach(async () => {
-  if (vi.isFakeTimers()) await pass(100);
+  if (vi.isFakeTimers()) {
+    await pass(100);
+  }
   vi.useRealTimers();
 });
 

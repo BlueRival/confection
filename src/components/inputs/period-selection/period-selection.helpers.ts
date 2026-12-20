@@ -71,16 +71,22 @@ export function checkRange(
       return '';
     }
     const date = parseTyped(text, language);
-    if (!date) errors.push(problem(id, textOf(language, 'dateNotReal', { format, example })));
+    if (!date) {
+      errors.push(problem(id, textOf(language, 'dateNotReal', { format, example })));
+    }
     return date;
   };
   const start = one(from, 'from', 'enterStartDateFormat');
   const end = one(to, 'to', 'enterEndDateFormat');
   const afterToday = textOf(language, 'endAfterToday', { date: formatLong(today, language) });
   if (start && end) {
-    if (compare(start, end) > 0) errors.push(problem('from', textOf(language, 'startAfterEnd')));
-    else if (compare(end, today) > 0) errors.push(problem('to', afterToday));
-    else if (daysBetween(start, end) + 1 > 366) errors.push(problem('to', textOf(language, 'rangeTooLong', { days: 366 })));
+    if (compare(start, end) > 0) {
+      errors.push(problem('from', textOf(language, 'startAfterEnd')));
+    } else if (compare(end, today) > 0) {
+      errors.push(problem('to', afterToday));
+    } else if (daysBetween(start, end) + 1 > 366) {
+      errors.push(problem('to', textOf(language, 'rangeTooLong', { days: 366 })));
+    }
   } else if (end && compare(end, today) > 0) {
     errors.push(problem('to', afterToday));
   }

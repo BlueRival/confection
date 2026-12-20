@@ -109,7 +109,9 @@ describe('global-search', () => {
     await press(input, 'Enter');
     await press(input, ['ArrowDown', 'ArrowDown', 'Enter']);
     expect(assign.mock.calls.map(([url]) => String(url).replace(window.location.origin, ''))).toEqual(['/find?q=budget', '#quarterly']);
-    for (const name of ['cf-search', 'cf-search-select']) host.addEventListener(name, (event) => event.preventDefault());
+    for (const name of ['cf-search', 'cf-search-select']) {
+      host.addEventListener(name, (event) => event.preventDefault());
+    }
     await press(input, 'Enter');
     await press(input, ['ArrowDown', 'Enter']);
     expect(assign).toHaveBeenCalledTimes(2);

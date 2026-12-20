@@ -53,7 +53,9 @@ describe('the page of an item with several components', () => {
   });
 
   it('names a slot, a part, a method and the detail of an event', () => {
-    for (const name of ['footer', 'body']) expect(content).toContain(`<tr><th scope="row">${code(name)}</th>`);
+    for (const name of ['footer', 'body']) {
+      expect(content).toContain(`<tr><th scope="row">${code(name)}</th>`);
+    }
     expect(content).toContain('<td>Chooses a tab.</td>');
     expect(content).toContain(`<td>${code('number')}</td><td>After a choice.</td>`);
   });

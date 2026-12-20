@@ -70,7 +70,9 @@ export class CfMetricCard {
   }
 
   private renderChange(direction: string): VNode | null {
-    if (!(this.delta || this.context)) return null;
+    if (!(this.delta || this.context)) {
+      return null;
+    }
     const deltaClasses = {
       'cf-stat-block__delta': true,
       [`cf-stat-block__delta--${direction}`]: true,
@@ -94,7 +96,9 @@ export class CfMetricCard {
   }
 
   private renderFooter(): VNode | null {
-    if (!this.linkText) return null;
+    if (!this.linkText) {
+      return null;
+    }
     return (
       <footer part="footer" class="cf-metric-card__footer">
         <a part="link" class="cf-metric-card__link" href={this.href || undefined}>

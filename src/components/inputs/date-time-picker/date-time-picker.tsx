@@ -73,7 +73,9 @@ export class CfDateTimePicker extends CfFieldPair {
 
   // A value the consumer sets fills both pickers. A value the user made leaves them as they are.
   componentWillRender(): void {
-    if (this.value === this.synced) return;
+    if (this.value === this.synced) {
+      return;
+    }
     const { date, time } = splitDateTime(this.value);
     this._date = date;
     this._time = time;
@@ -87,19 +89,31 @@ export class CfDateTimePicker extends CfFieldPair {
   // What is wrong with a date and a time that are both there.
   private get limitProblem(): string {
     const chosen = joinDateTime({ date: this._date, time: this._time });
-    if (!chosen) return '';
+    if (!chosen) {
+      return '';
+    }
     const language = languageOf(this.host);
-    if (this.min && chosen < this.min) return textOf(language, 'dateTimeTooEarly', { date: formatDateTime(splitDateTime(this.min), language) });
-    if (this.max && chosen > this.max) return textOf(language, 'dateTimeTooLate', { date: formatDateTime(splitDateTime(this.max), language) });
+    if (this.min && chosen < this.min) {
+      return textOf(language, 'dateTimeTooEarly', { date: formatDateTime(splitDateTime(this.min), language) });
+    }
+    if (this.max && chosen > this.max) {
+      return textOf(language, 'dateTimeTooLate', { date: formatDateTime(splitDateTime(this.max), language) });
+    }
     return '';
   }
 
   // A picker with text it cannot read says so itself, so it does not count as empty here.
   protected override get pairProblem(): PairProblem | null {
-    if (this.limitProblem) return { text: this.limitProblem, at: this._date === splitDateTime(this.min || this.max).date ? 1 : 0, missing: false };
+    if (this.limitProblem) {
+      return { text: this.limitProblem, at: this._date === splitDateTime(this.min || this.max).date ? 1 : 0, missing: false };
+    }
     const [noDate, noTime] = [!this._date && !this._own[0], !this._time && !this._own[1]];
-    if (noDate && noTime) return this.required ? { text: textOf(this.host, 'enterDateAndTime'), at: 0, missing: true } : null;
-    if (noDate) return { text: textOf(this.host, 'enterDateWithTime'), at: 0, missing: true };
+    if (noDate && noTime) {
+      return this.required ? { text: textOf(this.host, 'enterDateAndTime'), at: 0, missing: true } : null;
+    }
+    if (noDate) {
+      return { text: textOf(this.host, 'enterDateWithTime'), at: 0, missing: true };
+    }
     return noTime ? { text: textOf(this.host, 'enterTimeWithDate'), at: 1, missing: true } : null;
   }
 

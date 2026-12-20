@@ -87,11 +87,15 @@ export class CfOnboardingTour {
   private placeWaits = false;
 
   private readonly reposition = (): void => {
-    if (this.open && this.shown) this.place();
+    if (this.open && this.shown) {
+      this.place();
+    }
   };
 
   private readonly escape = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape' || !this.open || event.defaultPrevented) return;
+    if (event.key !== 'Escape' || !this.open || event.defaultPrevented) {
+      return;
+    }
     event.preventDefault();
     this.skipFor('escape');
   };
@@ -119,9 +123,14 @@ export class CfOnboardingTour {
     }
     const before = this.seen;
     this.seen = { open: this.open, index: this.index };
-    if (before && before.open === this.open && before.index === this.index) return;
-    if (this.open && this.step()) this.showStep();
-    else if (!this.open && this.shown) this.hideTour();
+    if (before && before.open === this.open && before.index === this.index) {
+      return;
+    }
+    if (this.open && this.step()) {
+      this.showStep();
+    } else if (!this.open && this.shown) {
+      this.hideTour();
+    }
   }
 
   private step(): TourStep | undefined {
@@ -135,7 +144,9 @@ export class CfOnboardingTour {
   /** Starts the tour at a step. The previously focused element gets focus back when the tour ends. */
   @Method()
   async start(index = 0): Promise<void> {
-    if (!this.steps.length) return;
+    if (!this.steps.length) {
+      return;
+    }
     this.previous = -1;
     this.index = Math.min(Math.max(index, 0), this.steps.length - 1);
     this.open = true;
@@ -179,15 +190,18 @@ export class CfOnboardingTour {
   }
 
   private goNext(): void {
-    if (this.index >= this.steps.length - 1) this.finishTour();
-    else {
+    if (this.index >= this.steps.length - 1) {
+      this.finishTour();
+    } else {
       this.previous = this.index;
       this.index += 1;
     }
   }
 
   private goBack(): void {
-    if (this.index <= 0) return;
+    if (this.index <= 0) {
+      return;
+    }
     this.previous = this.index;
     this.index -= 1;
   }
@@ -207,19 +221,24 @@ export class CfOnboardingTour {
   private resolveTarget(step: TourStep | undefined): Element | null {
     const target = step?.target;
     let element: Element | null = null;
-    if (target instanceof globalThis.Element) element = target;
-    else if (typeof target === 'string' && target) {
+    if (target instanceof globalThis.Element) {
+      element = target;
+    } else if (typeof target === 'string' && target) {
       const root = this.host.getRootNode();
       const inRoot = root instanceof Document || root instanceof ShadowRoot ? root.querySelector(target) : null;
       element = inRoot ?? document.querySelector(target);
     }
-    if (!element || (element.checkVisibility && !element.checkVisibility())) return null;
+    if (!element || (element.checkVisibility && !element.checkVisibility())) {
+      return null;
+    }
     return element;
   }
 
   // The panel is placed after the render that follows a change of `_centered`, so it is measured as it is drawn.
   private showStep(): void {
-    if (!this.shown) this.returnTo = deepActiveElement();
+    if (!this.shown) {
+      this.returnTo = deepActiveElement();
+    }
     this.shown = true;
     this.targetElement = this.resolveTarget(this.step());
     const centered = !this.targetElement;
@@ -244,7 +263,9 @@ export class CfOnboardingTour {
     this.previous = -1;
     const returnTo = this.returnTo;
     this.returnTo = null;
-    if (returnTo?.isConnected && returnTo instanceof HTMLElement) returnTo.focus({ preventScroll: true });
+    if (returnTo?.isConnected && returnTo instanceof HTMLElement) {
+      returnTo.focus({ preventScroll: true });
+    }
   }
 
   // The room on each side of the target, inside the edges of the layer.
@@ -271,7 +292,9 @@ export class CfOnboardingTour {
     const panel = this.panel();
     const ring = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-onboarding-tour__ring');
     const wrapper = this.host.shadowRoot?.querySelector('.cf-onboarding-tour');
-    if (!panel || !ring || !wrapper) return;
+    if (!panel || !ring || !wrapper) {
+      return;
+    }
     const style = getComputedStyle(wrapper);
     const frame = wrapper.getBoundingClientRect();
     const metrics: Metrics = {
@@ -284,7 +307,9 @@ export class CfOnboardingTour {
     panel.style.setProperty('--_max-inline', `${metrics.width - 2 * metrics.edge}px`);
     panel.style.setProperty('--_max-block', `${metrics.height - 2 * metrics.edge}px`);
     const target = this.targetElement;
-    if (!target) return;
+    if (!target) {
+      return;
+    }
     const box = within(frame, target.getBoundingClientRect());
     ring.style.setProperty('--_ring-top', `${box.top}px`);
     ring.style.setProperty('--_ring-left', `${box.left}px`);
@@ -320,7 +345,9 @@ export class CfOnboardingTour {
 
   render() {
     const step = this.step();
-    if (!this.open || !step) return null;
+    if (!this.open || !step) {
+      return null;
+    }
     const count = this.steps.length;
     const last = this.index === count - 1;
     return (

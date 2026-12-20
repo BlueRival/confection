@@ -12,12 +12,18 @@ export function atOnce(limit: number): <T>(step: () => Promise<T>) => Promise<T>
   // A step that ends hands its place to the first step waiting, so a step that comes in between cannot take it.
   const next = (): void => {
     const first = waiting.shift();
-    if (first === undefined) running -= 1;
-    else first();
+    if (first === undefined) {
+      running -= 1;
+    } else {
+      first();
+    }
   };
   return async <T>(step: () => Promise<T>): Promise<T> => {
-    if (running >= limit) await new Promise<void>((resolve) => waiting.push(resolve));
-    else running += 1;
+    if (running >= limit) {
+      await new Promise<void>((resolve) => waiting.push(resolve));
+    } else {
+      running += 1;
+    }
     try {
       return await step();
     } finally {
@@ -42,7 +48,9 @@ export async function inTime<T>(work: (step: (name: string) => void) => Promise<
   const running = work((step) => {
     current = step;
   });
-  if (limitMs === 0) return running;
+  if (limitMs === 0) {
+    return running;
+  }
   let timer: NodeJS.Timeout | undefined;
   const late = new Promise<never>((_, reject) => {
     timer = setTimeout(() => reject(new Error(`The page ${name} took more than ${limitMs / 1000} s, in the step ${current}`)), limitMs);

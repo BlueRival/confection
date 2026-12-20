@@ -98,7 +98,9 @@ describe('tabs', () => {
   it('stays as it is for every key when no tab can be chosen', async () => {
     const host = (await mountSample(sampleOf([panel('One', ' disabled'), panel('Two', ' disabled')]))) as TabsHost;
     const changes = heard(host, 'change');
-    for (const key of ['ArrowRight', 'ArrowLeft', 'Home', 'End']) await press(tabsOf(host)[0]!, key);
+    for (const key of ['ArrowRight', 'ArrowLeft', 'Home', 'End']) {
+      await press(tabsOf(host)[0]!, key);
+    }
     expect([host.selected, changes]).toEqual([0, []]);
   });
 
@@ -158,7 +160,9 @@ describe('tabs', () => {
     const list = inside(host, '.cf-tabs__list');
     const faded = (): string[] => [...list.classList].filter((name) => name.includes('fade'));
     const size = { scrollWidth: 300, clientWidth: 300, scrollLeft: 0 };
-    for (const name of ['scrollWidth', 'clientWidth', 'scrollLeft'] as const) Object.defineProperty(list, name, { get: () => size[name] });
+    for (const name of ['scrollWidth', 'clientWidth', 'scrollLeft'] as const) {
+      Object.defineProperty(list, name, { get: () => size[name] });
+    }
     await resized();
     expect(faded()).toEqual([]);
     size.clientWidth = 200;

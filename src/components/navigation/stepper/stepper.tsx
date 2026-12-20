@@ -55,20 +55,28 @@ export class CfStepper {
 
   // The steps: the `steps` property when it is set, otherwise the child tags.
   private levels(): readonly StepperStep[] {
-    if (this.steps?.length) return this.steps;
+    if (this.steps?.length) {
+      return this.steps;
+    }
     return [...this.host.children]
       .filter((child) => child.localName === 'cf-stepper-step')
       .map((child) => ({ label: (child.textContent ?? '').trim(), href: child.getAttribute('href') ?? '' }));
   }
 
   private stateOf(n: number): string {
-    if (n === this.errorStep) return 'error';
-    if (n < this.current) return 'done';
+    if (n === this.errorStep) {
+      return 'error';
+    }
+    if (n < this.current) {
+      return 'done';
+    }
     return n === this.current ? 'current' : 'upcoming';
   }
 
   private marker(state: string, n: number) {
-    if (state === 'done') return <Icon name="check" class="cf-stepper__marker-icon" />;
+    if (state === 'done') {
+      return <Icon name="check" class="cf-stepper__marker-icon" />;
+    }
     return state === 'error' ? <Icon name="error" class="cf-stepper__marker-icon" /> : n;
   }
 

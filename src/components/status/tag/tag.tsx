@@ -58,18 +58,20 @@ export class CfTag {
         {this.label}
       </span>,
     ];
-    if (this.href)
+    if (this.href) {
       return (
         <a part="control" class="cf-tag__control" href={this.href}>
           {content}
         </a>
       );
-    if (this.clickable)
+    }
+    if (this.clickable) {
       return (
         <button part="control" type="button" class="cf-tag__control">
           {content}
         </button>
       );
+    }
     return content;
   }
 

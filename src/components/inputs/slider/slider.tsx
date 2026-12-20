@@ -106,7 +106,9 @@ export class CfSlider extends CfFormControl {
   private readonly handleNumberChange = (event: Event): void => {
     const input = event.target as HTMLInputElement;
     const n = readNumber(languageOf(this.host), input.value);
-    if (!Number.isNaN(n)) this.value = String(n);
+    if (!Number.isNaN(n)) {
+      this.value = String(n);
+    }
     this.draft = null;
     this.internals.setFormValue(this.formValue);
     input.value = this.typed(this.number);
@@ -114,7 +116,9 @@ export class CfSlider extends CfFormControl {
   };
 
   private renderNumber() {
-    if (!this.showInput) return null;
+    if (!this.showInput) {
+      return null;
+    }
     const input = (
       <input
         part="number"

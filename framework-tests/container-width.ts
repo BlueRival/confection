@@ -14,8 +14,12 @@ export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
   };
   const widthAround = (one: Element): number | null => {
     let at: Element | null = one;
-    while (at !== null && !isContainer(at)) at = flatParent(at);
-    if (at === null) return null;
+    while (at !== null && !isContainer(at)) {
+      at = flatParent(at);
+    }
+    if (at === null) {
+      return null;
+    }
     const style = getComputedStyle(at);
     const edges = [style.paddingLeft, style.paddingRight, style.borderLeftWidth, style.borderRightWidth].map(Number.parseFloat);
     return Number.parseFloat(style.width) - (style.boxSizing === 'border-box' ? edges.reduce((sum, edge) => sum + edge, 0) : 0);
@@ -24,7 +28,9 @@ export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
     const found: HTMLSlotElement[] = [];
     const left = [top];
     for (let at = left.pop(); at !== undefined; at = left.pop()) {
-      if (at instanceof HTMLSlotElement && at.getRootNode() instanceof ShadowRoot) found.push(at);
+      if (at instanceof HTMLSlotElement && at.getRootNode() instanceof ShadowRoot) {
+        found.push(at);
+      }
       left.push(...at.children, ...(at.shadowRoot?.children ?? []));
     }
     return found;
@@ -56,9 +62,13 @@ export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
       `@container (min-width: ${(width ?? 0) * (1 - TOLERANCE)}px) and (max-width: ${(width ?? 0) * (1 + TOLERANCE)}px) { b { order: 1; } }`;
   }
   const seen = measured.map(({ name, probe, width }) => ({ name, sees: width === null ? null : getComputedStyle(partsOf(probe)[1]).order === '1' }));
-  for (const { probe } of asked) probe.remove();
+  for (const { probe } of asked) {
+    probe.remove();
+  }
   // One answer for each name of a slot in each component: that of its first slot that could be asked.
   const answers = new Map<string, boolean>();
-  for (const { name, sees } of seen) if (sees !== null && !answers.has(name)) answers.set(name, sees);
+  for (const { name, sees } of seen) {
+    if (sees !== null && !answers.has(name)) answers.set(name, sees);
+  }
   return { asked: answers.size, wrong: [...answers].filter(([, sees]) => !sees).map(([name]) => name) };
 }

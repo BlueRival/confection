@@ -7,8 +7,12 @@ const build = (incidents: Record<string, [string, string]>, gaps: string[] = [])
   Array.from({ length: 90 }, (_, i) => {
     const date = dayOf(i);
     const hit = incidents[date];
-    if (hit) return { date, status: hit[0], note: hit[1] };
-    if (gaps.includes(date)) return { date, status: 'nodata', note: 'The health check did not report.' };
+    if (hit) {
+      return { date, status: hit[0], note: hit[1] };
+    }
+    if (gaps.includes(date)) {
+      return { date, status: 'nodata', note: 'The health check did not report.' };
+    }
     return { date, status: 'operational', note: '' };
   });
 const PLATFORM = build({

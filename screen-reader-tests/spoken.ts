@@ -76,7 +76,9 @@ export function wrongKind({ speech, parts }: Reading): string[] {
   const isRight = (name: string, kind: string): boolean => {
     for (let at = said.indexOf(name); at !== -1; at = said.indexOf(name, at + 1)) {
       const after = at + name.length;
-      if (said.slice(after, after + BETWEEN + kind.length).includes(kind)) return true;
+      if (said.slice(after, after + BETWEEN + kind.length).includes(kind)) {
+        return true;
+      }
     }
     return false;
   };
@@ -100,8 +102,12 @@ export function saysInOrder(speech: string, words: readonly string[]): boolean {
   let from = 0;
   for (const word of words) {
     let at = speech.indexOf(word, from);
-    while (at !== -1 && speech.slice(0, at).endsWith(NOT)) at = speech.indexOf(word, at + 1);
-    if (at === -1) return false;
+    while (at !== -1 && speech.slice(0, at).endsWith(NOT)) {
+      at = speech.indexOf(word, at + 1);
+    }
+    if (at === -1) {
+      return false;
+    }
     from = at + word.length;
   }
   return true;

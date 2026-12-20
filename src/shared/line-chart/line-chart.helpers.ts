@@ -21,13 +21,21 @@ export function valueAxis(
   let lo = fixedLo ? min : Math.min(...all);
   let hi = fixedHi ? max : Math.max(...all);
   // A line may start above zero. It starts at zero when the lowest value is a small share of the highest, or for an area.
-  if (!fixedLo && (area || (lo >= 0 && lo <= 0.4 * hi))) lo = Math.min(0, lo);
-  if (hi <= lo) hi = lo + 1;
+  if (!fixedLo && (area || (lo >= 0 && lo <= 0.4 * hi))) {
+    lo = Math.min(0, lo);
+  }
+  if (hi <= lo) {
+    hi = lo + 1;
+  }
   let ticks = niceTicks(lo, hi, Math.max(2, Math.round(height / 64)));
   // A fixed end is the end of the axis itself; the ticks are the clean numbers between the ends.
-  if (fixedLo || fixedHi) ticks = ticks.filter((t) => (!fixedLo || t >= lo) && (!fixedHi || t <= hi));
+  if (fixedLo || fixedHi) {
+    ticks = ticks.filter((t) => (!fixedLo || t >= lo) && (!fixedHi || t <= hi));
+  }
   // One number alone gives no scale.
-  if (ticks.length < 2) ticks = [lo, hi];
+  if (ticks.length < 2) {
+    ticks = [lo, hi];
+  }
   return { ticks, axisLo: fixedLo ? lo : nth(ticks, 0), axisHi: fixedHi ? hi : nth(ticks, -1), fmtTick: tickFormat(ticks, fmt) };
 }
 
@@ -41,7 +49,9 @@ export function lastValuesOf(dates: readonly ChartRow[], series: readonly LineSe
   return series.map((s) => {
     for (let i = dates.length - 1; i >= 0; i--) {
       const v = dates[i]?.values?.[s.key];
-      if (typeof v === 'number') return { i, v };
+      if (typeof v === 'number') {
+        return { i, v };
+      }
     }
     return null;
   });

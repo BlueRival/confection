@@ -42,7 +42,9 @@ describe('form page behavior', () => {
       buttons: [...host.querySelectorAll('cf-button')],
       resizeTo: async (next) => {
         width = next;
-        for (const notify of callbacks) notify([], {} as ResizeObserver);
+        for (const notify of callbacks) {
+          notify([], {} as ResizeObserver);
+        }
         await rendered();
       },
     };

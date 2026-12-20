@@ -41,6 +41,8 @@ function problemsOf(html: string): string[] {
 export function renderEmail(layout: EmailLayout, data: Readonly<Record<string, unknown>>): RenderedEmail {
   const html = resolveTokens(renderTemplate(EMAIL_TEMPLATES[layout], data), TOKENS);
   const left = findUnresolved(html);
-  if (left.length > 0) throw new Error(`${layout}: ${left.length} var( reference(s) remain, first: ${left[0] ?? ''}`);
+  if (left.length > 0) {
+    throw new Error(`${layout}: ${left.length} var( reference(s) remain, first: ${left[0] ?? ''}`);
+  }
   return { html, text: toPlainText(html), problems: problemsOf(html) };
 }

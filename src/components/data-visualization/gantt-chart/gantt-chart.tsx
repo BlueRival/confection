@@ -130,7 +130,9 @@ export class CfGanttChart extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const t = this.ordered[i];
-    if (!t) return null;
+    if (!t) {
+      return null;
+    }
     const phase = this.phaseFor(t).label;
     return { value: describeTask(t, (id) => this.nameOf(id), this.language), label: phase ? `${t.label}, ${phase}` : t.label };
   }
@@ -144,11 +146,15 @@ export class CfGanttChart extends CfChart {
 
   private pick(event: PointerEvent): void {
     const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
-    if (!svgEl) return;
+    if (!svgEl) {
+      return;
+    }
     const y = event.clientY - svgEl.getBoundingClientRect().top;
     const hit = this.layout(this.width).rows.find((row) => y >= row.top && y < row.top + row.height);
     const next = hit && hit.index >= 0 ? hit.index : -1;
-    if (next !== this.active) this.active = next;
+    if (next !== this.active) {
+      this.active = next;
+    }
   }
 
   protected override renderLegend(): VNode | null {
@@ -179,7 +185,9 @@ export class CfGanttChart extends CfChart {
     const { compact, x0, x1, rows, end } = this.layout(w);
     const line = timelineOf(this.taskList, x0, x1);
     const geo: Record<string, GanttRow> = {};
-    for (const g of rows) if (g.r.type === 'task') geo[g.r.task.id] = g;
+    for (const g of rows) {
+      if (g.r.type === 'task') geo[g.r.task.id] = g;
+    }
     return {
       w,
       language: this.language,
@@ -199,14 +207,18 @@ export class CfGanttChart extends CfChart {
   private placeAnchor(f: GanttFrame): void {
     const active = this.active >= 0 ? this.ordered[this.active] : null;
     const g = active ? f.geo[active.id] : undefined;
-    if (!active || !g) return;
+    if (!active || !g) {
+      return;
+    }
     const endX = active.milestone ? f.line.x(time(active.start)) : f.line.x(time(endOf(active)) + DAY);
     this.anchor = { x: Math.min(endX, f.x1 - 20), y: g.top };
   }
 
   private renderToday(f: GanttFrame): VNode | null {
     const todayTime = time(this.today || todayString());
-    if (!(todayTime >= f.line.first && todayTime < f.line.last)) return null;
+    if (!(todayTime >= f.line.first && todayTime < f.line.last)) {
+      return null;
+    }
     return referenceLine({
       axis: 'x',
       at: f.line.x(todayTime + DAY / 2),

@@ -55,7 +55,9 @@ export class CfAlertBanner {
   @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: true }) cfClose!: EventEmitter<{ reason: 'close-button' }>;
 
   private readonly dismiss = (): void => {
-    if (!this.cfClose.emit({ reason: 'close-button' }).defaultPrevented) this.host.hidden = true;
+    if (!this.cfClose.emit({ reason: 'close-button' }).defaultPrevented) {
+      this.host.hidden = true;
+    }
   };
 
   private message(variant: Variant) {

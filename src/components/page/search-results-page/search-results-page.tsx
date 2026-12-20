@@ -139,7 +139,9 @@ export class CfSearchResultsPage {
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key === 'Enter') this.handleSearch(event);
+    if (event.key === 'Enter') {
+      this.handleSearch(event);
+    }
   };
 
   private renderEmpty(level: number): VNode {

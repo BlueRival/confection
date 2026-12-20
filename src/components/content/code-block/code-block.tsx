@@ -82,7 +82,9 @@ export class CfCodeBlock {
   // The text is written here and not by the template, because the box is measured with each text that is tried; the template draws the box empty and never touches its text.
   private fitFile(): void {
     const file = this.host.shadowRoot?.querySelector('[part="file"]');
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     const shown = shortenStart(this.fileName, (text) => {
       file.textContent = text;
       return file.scrollWidth <= file.clientWidth;
@@ -104,7 +106,9 @@ export class CfCodeBlock {
   }
 
   private async copyCode(): Promise<void> {
-    if (!(await isWritten(dedent(this.host.textContent ?? '')))) return;
+    if (!(await isWritten(dedent(this.host.textContent ?? '')))) {
+      return;
+    }
     this.copied = true;
     clearTimeout(this.timer);
     this.timer = window.setTimeout(() => {
@@ -122,7 +126,9 @@ export class CfCodeBlock {
 
   // The name of the box for assistive technology: the file when there is one, else the language.
   private codeLabel(): string {
-    if (this.fileName) return textOf(this.host, 'codeOfFile', { file: this.fileName });
+    if (this.fileName) {
+      return textOf(this.host, 'codeOfFile', { file: this.fileName });
+    }
     return this.bare || !this.language ? textOf(this.host, 'code') : textOf(this.host, 'codeOfLanguage', { language: this.language });
   }
 
@@ -140,7 +146,9 @@ export class CfCodeBlock {
 
   // The row under the code with the button that shows all `count` lines, and then the first lines again. Nothing for code that is not long.
   private more(count: number): VNode | null {
-    if (!this.isLong(count)) return null;
+    if (!this.isLong(count)) {
+      return null;
+    }
     return (
       <div part="more" class="cf-code-block__more">
         <button
@@ -159,7 +167,9 @@ export class CfCodeBlock {
   }
 
   private copyButton(): VNode | null {
-    if (this.noCopy) return null;
+    if (this.noCopy) {
+      return null;
+    }
     return (
       <cf-button
         part="copy"
@@ -175,7 +185,9 @@ export class CfCodeBlock {
   }
 
   private renderHeader(copyButton: VNode | null): VNode | null {
-    if (this.bare || !(this.fileName || this.language || !this.noCopy)) return null;
+    if (this.bare || !(this.fileName || this.language || !this.noCopy)) {
+      return null;
+    }
     return (
       <figcaption part="header" class="cf-code-block__header">
         {this.fileName ? <span part="file" class="cf-code-block__file"></span> : null}

@@ -60,8 +60,12 @@ export function missingExports(exports: unknown, paths: readonly string[]): stri
           .join('.+')}$`,
         'u',
       );
-      if (!paths.some((file) => pattern.test(file))) missing.push(entry);
-    } else if (entry !== null && typeof entry === 'object') stack.push(...Object.values(entry));
+      if (!paths.some((file) => pattern.test(file))) {
+        missing.push(entry);
+      }
+    } else if (entry !== null && typeof entry === 'object') {
+      stack.push(...Object.values(entry));
+    }
   }
   return missing.sort();
 }

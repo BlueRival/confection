@@ -97,7 +97,9 @@ export interface AnnotationSpot extends AnnotationPlace {
  * point by the leader. Returns { side: 'free', cf, by, away, fits, inside, covers } where `away` is the distance from the point to the box, or null when no place is clear.
  */
 export function annotationSpot({ x, y, w, h, bounds, ring, avoid = [], taken = [] }: PlaceOptions): AnnotationSpot | null {
-  if (!bounds.every(Number.isFinite)) return null;
+  if (!bounds.every(Number.isFinite)) {
+    return null;
+  }
   const [x0, y0, x1, y1] = bounds;
   const covered = coverage({ x, y, w, h, ring, avoid, taken });
   const along = (lo: number, hi: number): number[] =>
@@ -106,8 +108,9 @@ export function annotationSpot({ x, y, w, h, bounds, ring, avoid = [], taken = [
   let best: AnnotationSpot | null = null;
   for (const by of along(y0, y1 - h)) {
     for (const cf of along(x0, x1 - w)) {
-      if (covered({ cf, by }) === 0 && (best === null || away(cf, by) < best.away))
+      if (covered({ cf, by }) === 0 && (best === null || away(cf, by) < best.away)) {
         best = { side: 'free', cf, by, away: away(cf, by), fits: true, inside: true, covers: 0 };
+      }
     }
   }
   return best;

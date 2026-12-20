@@ -32,7 +32,9 @@ export function checkReading(
 ): void {
   it('reads its values with the arrow keys, and shows none after Escape or when the value is gone', async () => {
     const [sample] = samples;
-    if (sample === undefined) throw new Error('The chart has no sample');
+    if (sample === undefined) {
+      throw new Error('The chart has no sample');
+    }
     const host = await mountSample(sample);
     const told = heard(host, 'cf-point-focus');
     const reading = (): string => textsOf(host, '[aria-live="polite"]').join('');
@@ -54,7 +56,9 @@ export function checkReading(
     expect(await after('Escape')).toBe('');
     expect(allInside(host, '[part="tooltip"]')).toHaveLength(0);
     expect(told.length > 0).toBe(true);
-    if (keepsPlaces || !Array.isArray(sample.settings?.['data'])) return;
+    if (keepsPlaces || !Array.isArray(sample.settings?.['data'])) {
+      return;
+    }
     expect(await after('End')).toBe(last);
     Reflect.set(host, 'data', []);
     await rendered();
@@ -63,30 +67,42 @@ export function checkReading(
 
   it('reads the value under the pointer until the pointer leaves, and the value that a finger touches', async () => {
     const [sample] = samples;
-    if (sample === undefined) throw new Error('The chart has no sample');
+    if (sample === undefined) {
+      throw new Error('The chart has no sample');
+    }
     const host = await mountSample(sample);
     const reading = (): string => textsOf(host, '[aria-live="polite"]').join('');
     const found: ReturnType<typeof placesIn> = [];
     for (const { mark, clientX, clientY } of placesIn(host, plot)) {
       for (const name of ['pointerenter', 'pointermove']) {
-        if (reading() !== '') continue;
+        if (reading() !== '') {
+          continue;
+        }
         await point(mark, name, { clientX, clientY });
-        if (reading() !== '') found.push({ mark, clientX, clientY });
+        if (reading() !== '') {
+          found.push({ mark, clientX, clientY });
+        }
       }
     }
     const [place] = found;
-    if (place === undefined) throw new Error('No place of the chart gives a reading');
+    if (place === undefined) {
+      throw new Error('No place of the chart gives a reading');
+    }
     const read = reading();
     await point(inside(host, plot), 'pointerleave');
     expect(reading()).toBe('');
     // A finger enters and goes down in one place, and sends no move.
-    for (const name of ['pointerenter', 'pointerdown']) await point(place.mark, name, place);
+    for (const name of ['pointerenter', 'pointerdown']) {
+      await point(place.mark, name, place);
+    }
     expect(reading()).toBe(read);
   });
 
   it('draws data with a missing, zero or negative value, and a single row', async () => {
     const broken: string[] = [];
-    for (const sample of samples) broken.push(...(await brokenBy(sample, plot)).map((found) => `${sample.name}: ${found}`));
+    for (const sample of samples) {
+      broken.push(...(await brokenBy(sample, plot)).map((found) => `${sample.name}: ${found}`));
+    }
     expect(broken).toEqual([]);
   });
 }
@@ -95,7 +111,9 @@ const isRow = (row: unknown): row is Record<string, unknown> => typeof row === '
 
 // The row with the change made to its value, or to each of its values when it has several.
 function withValues(row: unknown, change: (value: unknown) => unknown): unknown {
-  if (!isRow(row)) return typeof row === 'number' ? change(row) : row;
+  if (!isRow(row)) {
+    return typeof row === 'number' ? change(row) : row;
+  }
   const values = isRow(row['values'])
     ? { values: Object.fromEntries(Object.entries(row['values']).map(([key, value]) => [key, change(value)])) }
     : {};
@@ -120,17 +138,23 @@ const BROKEN = /.{0,40}(?:\bNaN\b|\bundefined\b|\bInfinity\b).{0,10}/;
 /** The unusual data that the chart of the sample does not draw, or draws with a place or a text that could not be computed, also while its first value is read. */
 export async function brokenBy(sample: Sample, plot: string): Promise<string[]> {
   const data = sample.settings?.['data'];
-  if (!Array.isArray(data)) return [];
+  if (!Array.isArray(data)) {
+    return [];
+  }
   const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
   const broken: string[] = [];
   for (const [name, change] of Object.entries(UNUSUAL)) {
     errors.mockClear();
     const host = await mountSample(sample, { data: change(data) });
     const area = allInside(host, plot)[0];
-    if (area !== undefined) await press(area, 'ArrowRight');
+    if (area !== undefined) {
+      await press(area, 'ArrowRight');
+    }
     const [error] = errors.mock.calls;
     const found = error === undefined ? BROKEN.exec(host.shadowRoot?.innerHTML ?? '')?.[0] : String(error);
-    if (found !== undefined) broken.push(`${name}: ${found}`);
+    if (found !== undefined) {
+      broken.push(`${name}: ${found}`);
+    }
   }
   errors.mockRestore();
   return broken;

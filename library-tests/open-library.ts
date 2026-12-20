@@ -16,7 +16,9 @@ export async function openLibraryPage(browser: Browser, body: string): Promise<P
   const page = await browser.newPage();
   await page.route(`${ORIGIN}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
-    if (pathname === '/') return route.fulfill({ contentType: 'text/html', body: `<!doctype html><body style="margin:0">${body}` });
+    if (pathname === '/') {
+      return route.fulfill({ contentType: 'text/html', body: `<!doctype html><body style="margin:0">${body}` });
+    }
     return route.fulfill({
       contentType: TYPES[path.extname(pathname)] ?? 'text/plain',
       body: fs.readFileSync(path.join(DIST, 'components', path.basename(pathname))),
@@ -29,13 +31,16 @@ export async function openLibraryPage(browser: Browser, body: string): Promise<P
 // Loads the styles of the library, runs a script that takes `register` from a module of it, and waits until every one of these elements has drawn itself,
 // those in a shadow root too.
 async function register(page: Page, from: { readonly module: string; readonly name: string }, elements: readonly string[]): Promise<void> {
-  for (const file of ['tokens.css', 'elements.css']) await page.addStyleTag({ url: `${ORIGIN}/${file}` });
+  for (const file of ['tokens.css', 'elements.css']) {
+    await page.addStyleTag({ url: `${ORIGIN}/${file}` });
+  }
   await page.addScriptTag({ type: 'module', content: `import { ${from.name} as register } from '${ORIGIN}/${from.module}'; register();` });
-  for (const element of elements)
+  for (const element of elements) {
     await page
       .locator(`${element}.hydrated`)
       .nth((await page.locator(element).count()) - 1)
       .waitFor();
+  }
 }
 
 /** Registers every component with `defineAll`, and waits until each of these elements has drawn itself. */

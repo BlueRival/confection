@@ -53,7 +53,9 @@ describe('primary-navigation', () => {
   it('keeps one group open at a time', async () => {
     const host = await opened();
     const [, help] = allInside(host, GROUP);
-    if (help) await click(help);
+    if (help) {
+      await click(help);
+    }
     expect(expanded(host)).toEqual(['false', 'true']);
     expect(openLinks(host)).toEqual(['Guides']);
   });

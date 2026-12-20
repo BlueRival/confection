@@ -58,12 +58,16 @@ export class CfThemeToggle {
   }
 
   private resolved(): 'light' | 'dark' {
-    if (this.value === 'light' || this.value === 'dark') return this.value;
+    if (this.value === 'light' || this.value === 'dark') {
+      return this.value;
+    }
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
   private choose(value: ThemeChoice): void {
-    if (value === this.value) return;
+    if (value === this.value) {
+      return;
+    }
     this.value = value;
     applyTheme(value);
     isStored(this.storageKey, value);

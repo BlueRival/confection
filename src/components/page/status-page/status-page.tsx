@@ -190,7 +190,9 @@ export class CfStatusPage {
   }
 
   private renderServices(services: Element[], SectionTitle: StatusHeadings['section']): VNode | null {
-    if (!services.length) return null;
+    if (!services.length) {
+      return null;
+    }
     return (
       <section part="services" class="cf-status-page__section" aria-labelledby="services-title">
         <SectionTitle part="section-title" class="cf-section-heading" id="services-title">
@@ -204,7 +206,9 @@ export class CfStatusPage {
   }
 
   private renderHistory(SectionTitle: StatusHeadings['section']): VNode | null {
-    if (!this.slots.has('history')) return null;
+    if (!this.slots.has('history')) {
+      return null;
+    }
     return (
       <section part="history" class="cf-status-page__section" aria-labelledby="history-title">
         <SectionTitle part="section-title" class="cf-section-heading" id="history-title">

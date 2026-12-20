@@ -3,7 +3,9 @@
 // The focused element, looking through shadow roots.
 export const deepActiveElement = (): Element | null => {
   let active = document.activeElement;
-  while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+  while (active?.shadowRoot?.activeElement) {
+    active = active.shadowRoot.activeElement;
+  }
   return active;
 };
 

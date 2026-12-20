@@ -151,7 +151,9 @@ export class CfCheckboxGroup extends CfListControl {
   }
 
   private renderSelectAll(): VNode | null {
-    if (!this.selectAll) return null;
+    if (!this.selectAll) {
+      return null;
+    }
     const enabled = this.enabledOptions.map((o) => o.value);
     const checked = enabled.length > 0 && enabled.every((v) => this.value.includes(v));
     return (

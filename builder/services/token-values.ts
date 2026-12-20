@@ -11,7 +11,9 @@ export const isAlias = (value: unknown): value is string => typeof value === 'st
 /** The token path inside the braces of an alias. */
 export function aliasTarget(alias: string): string {
   const target = ALIAS.exec(alias)?.[1];
-  if (target === undefined) throw new BuilderError(`Not an alias: ${alias}`);
+  if (target === undefined) {
+    throw new BuilderError(`Not an alias: ${alias}`);
+  }
   return target;
 }
 

@@ -27,7 +27,9 @@ const fileName = (name: string): string => path.join(path.basename(path.dirname(
 
 // A list of at most SHOWN lines under a heading, with how many more there are. No heading for an empty list.
 function section(heading: string, lines: readonly string[]): string[] {
-  if (lines.length === 0) return [];
+  if (lines.length === 0) {
+    return [];
+  }
   const more = lines.length > SHOWN ? ['', `And ${lines.length - SHOWN} more.`] : [];
   return ['', `## ${heading}`, '', ...lines.slice(0, SHOWN).map((line) => `- ${line}`), ...more];
 }

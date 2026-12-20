@@ -25,7 +25,9 @@ const jsonText = z.string().transform((text, context) => {
 // Of these, code has no value here, and neither has a default of nothing.
 function defaultOf(text: string | undefined): z.infer<ReturnType<typeof z.json>> | undefined {
   const quoted = /^'([^'\\]*)'$/.exec(text ?? '')?.[1];
-  if (quoted !== undefined) return quoted;
+  if (quoted !== undefined) {
+    return quoted;
+  }
   const asJson = (text ?? '')
     .replace(/([{,]\s*)(\w+):/g, '$1"$2":')
     .replaceAll("'", '"')
@@ -37,7 +39,9 @@ function defaultOf(text: string | undefined): z.infer<ReturnType<typeof z.json>>
 function valuesOf(prop: DocsProp, library: TypeLibrary): readonly string[] | undefined {
   const given = prop.values.filter((one) => one.type !== 'undefined');
   const values = given.flatMap((one) => (one.value === undefined ? [] : [one.value]));
-  if (values.length === 0 || values.length < given.length) return undefined;
+  if (values.length === 0 || values.length < given.length) {
+    return undefined;
+  }
   const source = [
     prop.complexType.original,
     ...Object.values(prop.complexType.references).map((one) => library[one.id ?? '']?.declaration ?? ''),
@@ -95,7 +99,9 @@ export function describeLibrary({ items, ...library }: SourceItems, docs: Stenci
   const byFolder = Map.groupBy(docs.components, folderOf);
   const folders = new Set(items.map(({ category, id }) => `${category}/${id}`));
   const lost = docs.components.filter((component) => !folders.has(folderOf(component))).map((component) => component.tag);
-  if (lost.length > 0) throw new BuilderError(`These components are in the folder of no item: ${lost.join(', ')}`);
+  if (lost.length > 0) {
+    throw new BuilderError(`These components are in the folder of no item: ${lost.join(', ')}`);
+  }
   const describeItem = (item: SourceItem) => {
     const all = byFolder.get(`${item.category}/${item.id}`) ?? [];
     const isMain = (component: DocsComponent): boolean => component.tag === `${library.prefix}-${item.id}`;
@@ -103,7 +109,9 @@ export function describeLibrary({ items, ...library }: SourceItems, docs: Stenci
       componentOf(component, docs.typeLibrary, files),
     );
     const description = components[0]?.description ?? item.description;
-    if (description === undefined) throw new BuilderError(`The item ${item.id} has no component and no description in its stylesheet`);
+    if (description === undefined) {
+      throw new BuilderError(`The item ${item.id} has no component and no description in its stylesheet`);
+    }
     return { ...item, description, components };
   };
   return libraryDescriptionSchema.parse({ ...library, items: items.map(describeItem) });

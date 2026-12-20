@@ -114,7 +114,9 @@ describe('pyramid-chart', () => {
   it('reads the level under the pointer, and outlines it', async () => {
     const root = await drawn(TAG, { data: levels(10, 30, 60) }, [600, 280]);
     const shape = root.querySelectorAll('.cf-pyramid-chart__level')[1];
-    if (shape) await point(shape, 'pointerenter');
+    if (shape) {
+      await point(shape, 'pointerenter');
+    }
     expect(textsOf(root.host, '[part="tooltip"] span')).toEqual(['30', 'Level 2', '30% of the total']);
     expect(root.querySelectorAll('.cf-pyramid-chart__level')[1]?.classList).toContain('cf-pyramid-chart__level--active');
     expect(root.querySelectorAll('.cf-pyramid-chart__level--active')).toHaveLength(1);

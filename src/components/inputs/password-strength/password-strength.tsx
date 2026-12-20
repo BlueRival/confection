@@ -84,7 +84,9 @@ export class CfPasswordStrength {
   private check(typed: boolean): void {
     const password = this.field.value;
     this.met = (this.rules ?? []).map((rule) => password !== '' && meets(password, rule));
-    if (!typed) return;
+    if (!typed) {
+      return;
+    }
     clearTimeout(this.timer);
     this.timer = window.setTimeout(() => {
       this.announcement = this.summary;

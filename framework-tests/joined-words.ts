@@ -5,13 +5,17 @@
 export function wordsReadAsOne(): string[] {
   const parentOf = (one: Node): Element | null => {
     if (one instanceof Element || one instanceof Text) {
-      if (one.assignedSlot !== null) return one.assignedSlot;
+      if (one.assignedSlot !== null) {
+        return one.assignedSlot;
+      }
     }
     return one.parentElement ?? (one.parentNode instanceof ShadowRoot ? one.parentNode.host : null);
   };
   const nearest = (from: Node, found: (one: Element) => boolean): Element | null => {
     let at = parentOf(from);
-    while (at !== null && !found(at)) at = parentOf(at);
+    while (at !== null && !found(at)) {
+      at = parentOf(at);
+    }
     return at;
   };
   const isInline = (one: Element): boolean => ['inline', 'contents'].includes(getComputedStyle(one).display);
@@ -20,7 +24,9 @@ export function wordsReadAsOne(): string[] {
     return display === 'none' || visibility === 'hidden' || one.getAttribute('aria-hidden') === 'true' || one instanceof SVGElement;
   };
   const childrenOf = (one: Element): Node[] => {
-    if (one.shadowRoot !== null) return [...one.shadowRoot.childNodes];
+    if (one.shadowRoot !== null) {
+      return [...one.shadowRoot.childNodes];
+    }
     const given = one instanceof HTMLSlotElement ? one.assignedNodes() : [];
     return given.length > 0 ? given : [...one.childNodes];
   };
@@ -29,8 +35,11 @@ export function wordsReadAsOne(): string[] {
     const found: Text[] = [];
     const left = childrenOf(sample).toReversed();
     for (let at = left.pop(); at !== undefined; at = left.pop()) {
-      if (at instanceof Text) found.push(at);
-      else if (at instanceof Element && !isHidden(at)) left.push(...childrenOf(at).toReversed());
+      if (at instanceof Text) {
+        found.push(at);
+      } else if (at instanceof Element && !isHidden(at)) {
+        left.push(...childrenOf(at).toReversed());
+      }
     }
     return found;
   };
@@ -41,7 +50,9 @@ export function wordsReadAsOne(): string[] {
   };
   const isGap = (first: Text, second: Text): boolean => {
     const [before, after] = [boxes(first).at(-1), boxes(second)[0]];
-    if (before === undefined || after === undefined) return false;
+    if (before === undefined || after === undefined) {
+      return false;
+    }
     return before.top < after.bottom && after.top < before.bottom && after.left - before.right >= 1;
   };
   // Two links or two buttons are two things to a screen reader, which speaks each on its own.
@@ -54,9 +65,13 @@ export function wordsReadAsOne(): string[] {
     const texts = textsOf(sample);
     return texts.flatMap((second, index) => {
       const first = texts[index - 1];
-      if (first === undefined || /\s$/.test(first.data) || /^\s/.test(second.data) || belongsToWordBefore(second)) return [];
+      if (first === undefined || /\s$/.test(first.data) || /^\s/.test(second.data) || belongsToWordBefore(second)) {
+        return [];
+      }
       const line = nearest(first, (one) => !isInline(one));
-      if (line !== nearest(second, (one) => !isInline(one)) || areTwoControls(first, second) || !isGap(first, second)) return [];
+      if (line !== nearest(second, (one) => !isInline(one)) || areTwoControls(first, second) || !isGap(first, second)) {
+        return [];
+      }
       return [`${sample.title}: ${first.data.slice(-30)}|${second.data.slice(0, 30)}`];
     });
   });

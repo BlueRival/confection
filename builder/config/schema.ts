@@ -50,14 +50,16 @@ export const configSchema = section(keys, { notAMap: 'the config must be a map o
       });
     }
   });
-  if (config.obfuscate && config.sourceMaps)
+  if (config.obfuscate && config.sourceMaps) {
     context.addIssue({ code: 'custom', path: ['obfuscate'], message: 'obfuscate needs sourceMaps: false, because a source map holds the source' });
-  if (config.obfuscate && !config.minify)
+  }
+  if (config.obfuscate && !config.minify) {
     context.addIssue({
       code: 'custom',
       path: ['obfuscate'],
       message: 'obfuscate needs minify: true, because a script that is not minified keeps its names',
     });
+  }
 }, whenValid);
 
 /** A config, after its defaults are filled in. */

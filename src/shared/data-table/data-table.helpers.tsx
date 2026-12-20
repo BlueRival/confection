@@ -16,9 +16,15 @@ export function sortRows(rows: readonly DataRow[], key: string, direction: strin
     .sort((a, b) => {
       const x = a.row[key];
       const y = b.row[key];
-      if (isMissing(x) && isMissing(y)) return a.index - b.index;
-      if (isMissing(x)) return 1;
-      if (isMissing(y)) return -1;
+      if (isMissing(x) && isMissing(y)) {
+        return a.index - b.index;
+      }
+      if (isMissing(x)) {
+        return 1;
+      }
+      if (isMissing(y)) {
+        return -1;
+      }
       const order = typeof x === 'number' && typeof y === 'number' ? x - y : collator.compare(String(x), String(y));
       return order * sign || a.index - b.index;
     })
@@ -69,6 +75,8 @@ export function dataTableCheckbox({ label, checked, indeterminate = false, disab
 // What a cell holds for the result of a column's own drawing. An element the page made is placed inside a holder that takes no room of its own,
 // and is placed again whenever the cell is drawn, because the page may return a new element each time.
 export function drawnCell(content: ReturnType<CellRender>): VNode | VNode[] | string {
-  if (!(content instanceof Node)) return content;
+  if (!(content instanceof Node)) {
+    return content;
+  }
   return <span style={{ display: 'contents' }} ref={(holder) => holder?.replaceChildren(content)}></span>;
 }

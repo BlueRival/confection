@@ -111,7 +111,9 @@ export class CfFilteringAndSearch {
     this.appliedChanged = false;
     this.pendingFocus = null;
     emit();
-    if (this.appliedChanged) this.pendingFocus = target;
+    if (this.appliedChanged) {
+      this.pendingFocus = target;
+    }
   }
 
   private removeTag(key: string, index: number): void {
@@ -124,7 +126,9 @@ export class CfFilteringAndSearch {
 
   private readonly handleToggle = (): void => {
     this.open = !this.open;
-    if (this.open) this.panelFocusWanted = true;
+    if (this.open) {
+      this.panelFocusWanted = true;
+    }
   };
 
   private closePanel(): void {
@@ -148,12 +152,17 @@ export class CfFilteringAndSearch {
       this.panelFocusWanted = false;
       this.host.querySelector<HTMLElement>(':scope > [slot="filters"]')?.focus();
     }
-    if (!this.pendingFocus || !this.appliedChanged) return;
+    if (!this.pendingFocus || !this.appliedChanged) {
+      return;
+    }
     const { index = 0, search } = this.pendingFocus;
     this.pendingFocus = null;
     const tags = [...(this.host.shadowRoot?.querySelectorAll<HTMLElement>('[part="tag"]') ?? [])];
-    if (search || !tags.length) void this.focusSearch();
-    else tags[Math.min(index, tags.length - 1)]?.focus();
+    if (search || !tags.length) {
+      void this.focusSearch();
+    } else {
+      tags[Math.min(index, tags.length - 1)]?.focus();
+    }
   }
 
   private renderSearch(hasFilters: boolean, filterCount: number): VNode {

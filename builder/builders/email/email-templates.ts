@@ -16,7 +16,9 @@ const bandCell = (percent: string, number: number): string =>
 
 /** The shared part that draws the signature band: one cell for each of its `count` colors. A system without a band has an empty part. */
 export function bandPartial(count: number): string {
-  if (count === 0) return '<!--text:skip--><!--/text:skip-->\n';
+  if (count === 0) {
+    return '<!--text:skip--><!--/text:skip-->\n';
+  }
   const percent = String(Math.floor((100 / count) * 100) / 100);
   const cells = Array.from({ length: count }, (_item, index) => bandCell(percent, index + 1));
   return [
@@ -32,10 +34,14 @@ export function bandPartial(count: number): string {
 function withPartials(id: string, source: string, partials: TemplateFiles): string {
   let text = source;
   for (let round = 0; round <= MOST_ROUNDS; round++) {
-    if (!PARTIAL.test(text)) return text;
+    if (!PARTIAL.test(text)) {
+      return text;
+    }
     text = text.replace(PARTIAL, (_match, name: string) => {
       const partial = partials[name];
-      if (partial === undefined) throw new Error(`${id}: unknown partial ${name}`);
+      if (partial === undefined) {
+        throw new Error(`${id}: unknown partial ${name}`);
+      }
       return partial;
     });
   }
@@ -48,7 +54,9 @@ export function layoutTemplates(files: TemplateFiles, count: number): TemplateFi
   const ids = Object.keys(files)
     .filter((name) => LAYOUT.test(name))
     .sort();
-  if (ids.length === 0) throw new Error('there is no email layout');
+  if (ids.length === 0) {
+    throw new Error('there is no email layout');
+  }
   return Object.fromEntries(ids.map((id) => [id, withPartials(id, files[id] ?? '', partials)]));
 }
 

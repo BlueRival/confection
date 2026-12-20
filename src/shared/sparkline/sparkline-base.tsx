@@ -37,7 +37,9 @@ export abstract class CfSparklineBase extends CfSkeletonElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.resizeObserver = resizeObserver(([entry]) => {
-      if (!entry) return;
+      if (!entry) {
+        return;
+      }
       this.width = Math.floor(entry.contentRect.width);
       this.height = Math.floor(entry.contentRect.height);
     });
@@ -52,7 +54,9 @@ export abstract class CfSparklineBase extends CfSkeletonElement {
   // "Spend, last 30 days: from $1,210 to $1,980, low $1,050, high $2,140"
   protected get accessibleName(): string {
     const values = numbersOf(this.data ?? []);
-    if (!values.length) return this.label ? textOf(this.host, 'labelNoData', { label: this.label }) : textOf(this.host, 'noData');
+    if (!values.length) {
+      return this.label ? textOf(this.host, 'labelNoData', { label: this.label }) : textOf(this.host, 'noData');
+    }
     const f = (v: number): string => formatValue(v, { format: this.format, unit: this.unit });
     const text = textOf(this.host, 'trend', {
       first: f(values[0] ?? 0),
@@ -83,7 +87,9 @@ export abstract class CfSparklineBase extends CfSkeletonElement {
     const values = this.data ?? [];
     const slot = Math.min(8, Math.max(1, this.color));
     const label = this.accessibleName;
-    if (!w || !plotH || numbersOf(values).length < 2) return sparkSvg({ w, plotH, label, decorative: this.decorative });
+    if (!w || !plotH || numbersOf(values).length < 2) {
+      return sparkSvg({ w, plotH, label, decorative: this.decorative });
+    }
     return sparkSvg({ w, plotH, label, decorative: this.decorative, children: this.renderMarks(w, plotH, values, slot) });
   }
 }

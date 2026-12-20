@@ -64,7 +64,9 @@ export async function buildPackage({ confection, application }: Places, request:
     await compileComponents(confection, work);
     await finishLibrary(work);
     await compileWrappers(confection, work, angularCompiler);
-    for (const file of NOT_DELIVERED) removeInside(work, path.join(work, file));
+    for (const file of NOT_DELIVERED) {
+      removeInside(work, path.join(work, file));
+    }
     replaceLibrary(work, out);
   } finally {
     removeWhole(work);

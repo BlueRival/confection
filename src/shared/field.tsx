@@ -56,7 +56,9 @@ export abstract class CfField {
   syncValidity(): void {
     const control = this.control;
     // The control of a page drawn on a server has no validity to copy.
-    if (!control?.validity) return;
+    if (!control?.validity) {
+      return;
+    }
     if (this.error) {
       this.internals.setValidity({ customError: true }, this.error, control);
     } else if (!control.validity.valid) {

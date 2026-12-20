@@ -34,7 +34,9 @@ export function writeDemo(demoFolder: string, brandFile: string, library: string
   const target = path.join(demoFolder, brand);
   removeInside(demoFolder, target);
   fs.mkdirSync(path.join(target, 'components'), { recursive: true });
-  for (const name of [...scripts, ...STYLES]) fs.copyFileSync(path.join(components, name), path.join(target, 'components', name));
+  for (const name of [...scripts, ...STYLES]) {
+    fs.copyFileSync(path.join(components, name), path.join(target, 'components', name));
+  }
   fs.cpSync(path.join(dist, 'fonts'), path.join(target, 'fonts'), { recursive: true });
   fs.copyFileSync(path.join(dist, 'THIRD-PARTY-LICENSES.txt'), path.join(target, 'THIRD-PARTY-LICENSES.txt'));
   fs.copyFileSync(path.join(library, 'LICENSE'), path.join(target, 'LICENSE'));

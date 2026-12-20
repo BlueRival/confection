@@ -62,7 +62,9 @@ export class CfSiteIdentifier {
   }
 
   private renderLinks() {
-    if (!this.links.length) return null;
+    if (!this.links.length) {
+      return null;
+    }
     return (
       <ul part="links" class="cf-site-identifier__links">
         {this.links.map((link) => (

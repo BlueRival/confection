@@ -38,7 +38,9 @@ export const placePopup = (popup: HTMLElement, anchor: Element, align: MenuAlign
  */
 export const placeMenu = (menu: HTMLElement, anchor: Element, align: MenuAlign): PopupPlacement | null => {
   const parent = menu.offsetParent;
-  if (!(parent instanceof HTMLElement)) return null;
+  if (!(parent instanceof HTMLElement)) {
+    return null;
+  }
   const gap = menu.offsetTop < 0 ? -(menu.offsetTop + menu.offsetHeight) : menu.offsetTop - parent.offsetHeight;
   return placePopup(menu, anchor, align, gap);
 };

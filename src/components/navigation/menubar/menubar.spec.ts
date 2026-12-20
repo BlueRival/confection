@@ -33,7 +33,9 @@ async function bar() {
   const host = await mountElement('cf-menubar', { menus: MENUS, label: 'Document' }, '');
   const active = (): HTMLElement => {
     const found = host.shadowRoot?.activeElement;
-    if (!(found instanceof HTMLElement)) throw new Error('Nothing in the bar has the focus');
+    if (!(found instanceof HTMLElement)) {
+      throw new Error('Nothing in the bar has the focus');
+    }
     return found;
   };
   const focused = (): string | undefined =>
@@ -42,11 +44,15 @@ async function bar() {
       .replace(/(Export as).*/, '$1');
   const opened = (): string[] => textsOf(host, '[aria-expanded="true"]');
   const keys = async (...list: string[]): Promise<void> => {
-    for (const key of list) await press(active(), key);
+    for (const key of list) {
+      await press(active(), key);
+    }
   };
   const name = (label: string): HTMLElement => {
     const found = allInside(host, '[role="menuitem"]').find((one) => one.textContent?.trim() === label);
-    if (!found) throw new Error(`The bar has no ${label}`);
+    if (!found) {
+      throw new Error(`The bar has no ${label}`);
+    }
     return found;
   };
   name('File').focus();

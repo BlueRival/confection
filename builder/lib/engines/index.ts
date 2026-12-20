@@ -79,7 +79,9 @@ function assembleFiles(cfg: NormalizedConfig, parts: Parts, from: { readonly sem
   const { semantic, registry } = from;
   const files = new Map<string, string>();
   const put = (name: string, text: string) => files.set(`${DIR}/${name}.tokens.json`, text);
-  for (const name of STATIC_FILES) put(name, registry.text(`tokens/${name}.tokens.json`));
+  for (const name of STATIC_FILES) {
+    put(name, registry.text(`tokens/${name}.tokens.json`));
+  }
   put('primitive/border', toJson(borderFile(cfg, registry)));
   put('primitive/color-ramps', toJson(parts.rampsObj));
   put('primitive/color-brand', toJson(parts.brandObj));
@@ -104,7 +106,9 @@ function expandDerivedForm(config: Config, context: TokenContext, registry: Regi
   const color = config?.color;
   if (color?.seeds === undefined) {
     const stray = (['fit', 'harmony'] as const).find((k) => color?.[k] !== undefined);
-    if (stray) throw new Error(`config.color.${stray}: this key belongs to the derived form and needs color.seeds`);
+    if (stray) {
+      throw new Error(`config.color.${stray}: this key belongs to the derived form and needs color.seeds`);
+    }
     return withFilledFamilies(config, registry);
   }
   const derived = deriveExplicit(color, { ...context, logoReference: context.seedLogoReference }, registry);

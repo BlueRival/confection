@@ -79,23 +79,31 @@ export class CfAppHeader {
   };
 
   private readonly handleOutside = (event: PointerEvent): void => {
-    if (this.menuOpen && !event.composedPath().includes(this.host)) this.setMenu(false);
+    if (this.menuOpen && !event.composedPath().includes(this.host)) {
+      this.setMenu(false);
+    }
   };
 
   private readonly handleFocusOut = (event: FocusEvent): void => {
     const next = event.relatedTarget;
-    if (this.menuOpen && next instanceof Node && !this.host.contains(next)) this.setMenu(false);
+    if (this.menuOpen && next instanceof Node && !this.host.contains(next)) {
+      this.setMenu(false);
+    }
   };
 
   private setMenu(open: boolean): void {
-    if (open === this.menuOpen) return;
+    if (open === this.menuOpen) {
+      return;
+    }
     this.menuOpen = open;
     this.cfToggle.emit({ open });
   }
 
   // A click on a link in the panel closes it, for single-page applications that do not reload.
   private readonly handleNavigationClick = (event: MouseEvent): void => {
-    if (this.menuOpen && event.composedPath().some((node) => node instanceof HTMLAnchorElement)) this.setMenu(false);
+    if (this.menuOpen && event.composedPath().some((node) => node instanceof HTMLAnchorElement)) {
+      this.setMenu(false);
+    }
   };
 
   private renderIdentity() {

@@ -46,7 +46,9 @@ export abstract class CfFieldPair extends CfField {
   // A picker that a page drawn on a server has not started yet has no problem to give.
   private async askPickers(): Promise<void> {
     const own = await Promise.all(this.pickers.map(async (picker) => (await picker.getProblem?.()) ?? ''));
-    if (own.join('\n') !== this._own.join('\n')) this._own = own;
+    if (own.join('\n') !== this._own.join('\n')) {
+      this._own = own;
+    }
   }
 
   override syncValidity(): void {
@@ -54,9 +56,13 @@ export abstract class CfFieldPair extends CfField {
     const wrong = this._own.findIndex(Boolean);
     const text = this.error || pairProblem?.text || this._own[wrong] || '';
     const anchor = pickers[this.error ? 0 : (pairProblem?.at ?? Math.max(wrong, 0))];
-    if (!text || !anchor) this.internals.setValidity({});
-    else if (!this.error && pairProblem?.missing) this.internals.setValidity({ valueMissing: true }, text, anchor);
-    else this.internals.setValidity({ customError: true }, text, anchor);
+    if (!text || !anchor) {
+      this.internals.setValidity({});
+    } else if (!this.error && pairProblem?.missing) {
+      this.internals.setValidity({ valueMissing: true }, text, anchor);
+    } else {
+      this.internals.setValidity({ customError: true }, text, anchor);
+    }
   }
 
   formResetCallback(): void {
@@ -66,7 +72,9 @@ export abstract class CfFieldPair extends CfField {
 
   protected readonly handlePickerInput = (): void => {
     const [first, second] = this.pickers;
-    if (!first || !second) return;
+    if (!first || !second) {
+      return;
+    }
     this.readPickers(first, second);
     this.internals.setFormValue(this.formValue);
     void this.askPickers();
@@ -81,7 +89,9 @@ export abstract class CfFieldPair extends CfField {
   // Enter in a text field submits the form. Enter that chose a time in the list, or pressed a button, does not.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     const typing = event.composedPath()[0] instanceof HTMLInputElement;
-    if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing || !typing || !this.form) return;
+    if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing || !typing || !this.form) {
+      return;
+    }
     event.preventDefault();
     this._left = true;
     this.syncValidity();
@@ -90,7 +100,9 @@ export abstract class CfFieldPair extends CfField {
 
   private readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
-    if (!(next instanceof Node && this.host.shadowRoot?.contains(next))) this._left = true;
+    if (!(next instanceof Node && this.host.shadowRoot?.contains(next))) {
+      this._left = true;
+    }
   };
 
   protected renderPair(first: VNode, second: VNode): VNode {

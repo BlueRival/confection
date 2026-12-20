@@ -85,7 +85,9 @@ export class CfDetailPage {
   @Watch('tab')
   syncTabs(): void {
     const tabs = this.tabs();
-    if (tabs && Reflect.get(tabs, 'selected') !== this.tab) Reflect.set(tabs, 'selected', this.tab);
+    if (tabs && Reflect.get(tabs, 'selected') !== this.tab) {
+      Reflect.set(tabs, 'selected', this.tab);
+    }
   }
 
   private readonly handleSlotChange = (): void => {
@@ -94,7 +96,9 @@ export class CfDetailPage {
 
   // Only the tabs of this page set `tab`, not tabs that sit inside one of its panels.
   private readonly onTabChange = (event: CustomEvent<{ index: number }>): void => {
-    if (event.target === this.tabs()) this.tab = event.detail.index;
+    if (event.target === this.tabs()) {
+      this.tab = event.detail.index;
+    }
   };
 
   private header() {

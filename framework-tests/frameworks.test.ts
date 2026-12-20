@@ -39,7 +39,9 @@ let sheet: Sheet;
 const reports = new Map<Target, PageReport>();
 const reportOf = (target: Target): PageReport => {
   const report = reports.get(target);
-  if (report === undefined) throw new Error(`The ${target} page was not loaded`);
+  if (report === undefined) {
+    throw new Error(`The ${target} page was not loaded`);
+  }
   return report;
 };
 
@@ -59,7 +61,9 @@ beforeAll(async () => {
     const load = (target: Target, scheme: 'light' | 'dark' = 'light'): Promise<PageReport> =>
       loadPage(browser, { page: path.join(PAGES, target), dist: DIST, samples, watched: show.watched, alone: target === ALONE, scheme });
     if (show.watched) {
-      for (const target of TARGETS) reports.set(target, await load(target));
+      for (const target of TARGETS) {
+        reports.set(target, await load(target));
+      }
       dark = await load(ALONE, 'dark');
       widths = await loadNarrowPage(browser, { page: narrow, dist: DIST });
     } else {
@@ -79,7 +83,9 @@ beforeAll(async () => {
 });
 
 const given = (target: Target | undefined): Target => {
-  if (target === undefined) throw new Error('A report has no page');
+  if (target === undefined) {
+    throw new Error('A report has no page');
+  }
   return target;
 };
 

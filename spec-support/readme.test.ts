@@ -20,7 +20,9 @@ it('opens with the badges whose sources exist, in the order of the open-source s
 it('shows the status of workflows that this repository has', () => {
   const workflows = badges.flatMap(({ image }) => [...image.matchAll(/actions\/workflows\/([\w.-]+)\/badge\.svg/gu)].map(([, file]) => file));
   expect(workflows).toEqual(['tests.yml', 'security.yml']);
-  for (const file of workflows) expect(fs.existsSync(path.join(ROOT, '.github/workflows', file ?? ''))).toBe(true);
+  for (const file of workflows) {
+    expect(fs.existsSync(path.join(ROOT, '.github/workflows', file ?? ''))).toBe(true);
+  }
   expect(badges.map(({ link }) => link.replace(/^https:\/\/github\.com\/BlueRival\/confection\//u, ''))).toEqual([
     ...workflows.map((file) => `actions/workflows/${file}`),
     'LICENSE',

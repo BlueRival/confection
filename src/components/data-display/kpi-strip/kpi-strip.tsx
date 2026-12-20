@@ -56,7 +56,9 @@ export class CfKpiStrip {
   // A stat block between the tags is a list item for assistive technology.
   private readonly markItems = (): void => {
     [...this.host.children].forEach((child) => {
-      if (!child.hasAttribute('role')) child.setAttribute('role', 'listitem');
+      if (!child.hasAttribute('role')) {
+        child.setAttribute('role', 'listitem');
+      }
     });
   };
 

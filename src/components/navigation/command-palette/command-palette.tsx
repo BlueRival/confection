@@ -79,10 +79,15 @@ export class CfCommandPalette {
 
   private readonly handleHotkey = (event: KeyboardEvent): void => {
     const pressed = (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === this.hotkey.toLowerCase();
-    if (!this.hotkey || !pressed) return;
+    if (!this.hotkey || !pressed) {
+      return;
+    }
     event.preventDefault();
-    if (this.open) this.closeFor('hotkey');
-    else this.open = true;
+    if (this.open) {
+      this.closeFor('hotkey');
+    } else {
+      this.open = true;
+    }
   };
 
   // The position in another list is another command, so the first one is active again.
@@ -95,7 +100,9 @@ export class CfCommandPalette {
   connectedCallback(): void {
     document.addEventListener('keydown', this.handleHotkey);
     // A palette that moves to another place in the page opens there again.
-    if (this.open) this.sync();
+    if (this.open) {
+      this.sync();
+    }
   }
 
   disconnectedCallback(): void {
@@ -110,7 +117,9 @@ export class CfCommandPalette {
 
   componentDidRender(): void {
     this.sync();
-    if (this.open) this.byId(`option-${this._active}`)?.scrollIntoView({ block: 'nearest' });
+    if (this.open) {
+      this.byId(`option-${this._active}`)?.scrollIntoView({ block: 'nearest' });
+    }
   }
 
   private byId(id: string): HTMLElement | null {
@@ -120,7 +129,9 @@ export class CfCommandPalette {
   // Brings the native dialog to the state of `open`.
   private sync(): void {
     const dialog = this.host.shadowRoot?.querySelector('dialog');
-    if (!dialog || !this.host.isConnected || this.open === (this.release !== null)) return;
+    if (!dialog || !this.host.isConnected || this.open === (this.release !== null)) {
+      return;
+    }
     if (this.open) {
       this.release = showOverPage(dialog);
       this.byId('input')?.focus();
@@ -139,18 +150,26 @@ export class CfCommandPalette {
   }
 
   private choose(command: PaletteCommand | undefined): void {
-    if (!command) return;
+    if (!command) {
+      return;
+    }
     this.closeFor('select');
     const proceed = !this.cfSelect.emit({ value: command.value ?? command.label }).defaultPrevented;
-    if (proceed && command.href) window.location.assign(command.href);
+    if (proceed && command.href) {
+      window.location.assign(command.href);
+    }
   }
 
   private move(step: number, count: number): void {
-    if (count > 0) this._active = (this._active + step + count) % count;
+    if (count > 0) {
+      this._active = (this._active + step + count) % count;
+    }
   }
 
   private readonly handleInput = (event: Event): void => {
-    if (event.target instanceof HTMLInputElement) this._query = event.target.value;
+    if (event.target instanceof HTMLInputElement) {
+      this._query = event.target.value;
+    }
   };
 
   // The arrow keys move through the commands while the focus stays in the field, so typing goes on at any time.
@@ -163,14 +182,18 @@ export class CfCommandPalette {
     };
     const action = actions[event.key];
     // Enter and the arrows also belong to an input method that is open, as for Japanese text.
-    if (!action || event.isComposing) return;
+    if (!action || event.isComposing) {
+      return;
+    }
     event.preventDefault();
     action();
   };
 
   // The field and the close button are the two stops of Tab, so Tab goes from each to the other, and never behind the window.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Tab') return;
+    if (event.key !== 'Tab') {
+      return;
+    }
     event.preventDefault();
     this.byId(this.host.shadowRoot?.activeElement?.id === 'input' ? 'close' : 'input')?.focus();
   };
@@ -181,12 +204,16 @@ export class CfCommandPalette {
   };
 
   private readonly handleBackdrop = (event: PointerEvent): void => {
-    if (event.target === event.currentTarget) this.closeFor('backdrop');
+    if (event.target === event.currentTarget) {
+      this.closeFor('backdrop');
+    }
   };
 
   // A press on anything but the field leaves the focus where it is, so the next typed letter still reaches the field.
   private readonly keepFocus = (event: MouseEvent): void => {
-    if (!(event.target instanceof HTMLInputElement)) event.preventDefault();
+    if (!(event.target instanceof HTMLInputElement)) {
+      event.preventDefault();
+    }
   };
 
   private renderOption(command: PaletteCommand, index: number) {

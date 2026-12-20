@@ -28,7 +28,9 @@ async function bar(settings: Record<string, unknown> = {}): Promise<Controls> {
   const host = await mountElement('cf-filter-bar', settings, FIELDS);
   const found = (selector: string): HTMLElement => {
     const element = host.querySelector<HTMLElement>(selector);
-    if (element === null) throw new Error(`No ${selector}`);
+    if (element === null) {
+      throw new Error(`No ${selector}`);
+    }
     return element;
   };
   const [search, environment, team] = [found('[name="q"]'), found('select'), found('#team')];
@@ -141,7 +143,9 @@ describe('filter-bar', () => {
     const { host, environment } = await bar({ noun: 'projects' });
     expect(allInside(host, '[part="count"]')).toEqual([]);
     const count = async (settings: Record<string, unknown>): Promise<string[]> => {
-      for (const [name, value] of Object.entries(settings)) Reflect.set(host, name, value);
+      for (const [name, value] of Object.entries(settings)) {
+        Reflect.set(host, name, value);
+      }
       await send(host, new Event('x'));
       return textsOf(host, '[part="count"]');
     };

@@ -72,7 +72,9 @@ export class CfClockFace {
 
   // Whether the dial shows the afternoon. With nothing chosen it shows the first half of the day that has a free time.
   private get late(): boolean {
-    if (this.hour !== null) return this.hour >= 12;
+    if (this.hour !== null) {
+      return this.hour >= 12;
+    }
     return this.draftLate ?? !this.hasTimes(false);
   }
 
@@ -100,7 +102,9 @@ export class CfClockFace {
   }
 
   componentDidRender(): void {
-    if (!this.pendingFocus) return;
+    if (!this.pendingFocus) {
+      return;
+    }
     this.pendingFocus = false;
     this.host.shadowRoot?.querySelector<HTMLElement>('[role="option"][tabindex="0"]')?.focus();
   }
@@ -111,20 +115,27 @@ export class CfClockFace {
   }
 
   private setTime(time: number | null): void {
-    if (time === null) return;
+    if (time === null) {
+      return;
+    }
     this.value = textOf(time);
     this.cfSelect.emit({ value: this.value });
   }
 
   private choose(option: ClockOption | undefined): void {
-    if (!option || option.blocked) return;
+    if (!option || option.blocked) {
+      return;
+    }
     if (this.view === 'minute') {
       this.setTime((this.hour ?? (this.late ? 12 : 0)) * 60 + option.value);
       return;
     }
     const from = option.value * 60;
-    if (this.time === null) this.draftHour = option.value;
-    else this.setTime(nearest(from + (this.time % 60), from, 60, this.limits));
+    if (this.time === null) {
+      this.draftHour = option.value;
+    } else {
+      this.setTime(nearest(from + (this.time % 60), from, 60, this.limits));
+    }
     this.show('minute');
     this.pendingFocus = true;
   }
@@ -133,10 +144,13 @@ export class CfClockFace {
   private chooseHalf(late: boolean): void {
     const from = late ? HALF_DAY : 0;
     this.focusIndex = null;
-    if (this.time !== null) this.setTime(nearest((this.time % HALF_DAY) + from, from, HALF_DAY, this.limits));
-    else {
+    if (this.time !== null) {
+      this.setTime(nearest((this.time % HALF_DAY) + from, from, HALF_DAY, this.limits));
+    } else {
       this.draftLate = late;
-      if (this.draftHour !== null) this.draftHour = (this.draftHour % 12) + (late ? 12 : 0);
+      if (this.draftHour !== null) {
+        this.draftHour = (this.draftHour % 12) + (late ? 12 : 0);
+      }
     }
   }
 
@@ -154,7 +168,9 @@ export class CfClockFace {
   // The second click of a double click on an hour would land on the minute that took its place.
   private readonly handleClick = (event: MouseEvent): void => {
     const index = this.indexOf(event);
-    if (index < 0 || event.detail > 1) return;
+    if (index < 0 || event.detail > 1) {
+      return;
+    }
     this.moveFocus(index);
     this.choose(this.options[index]);
   };
@@ -165,7 +181,9 @@ export class CfClockFace {
   }
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (this.indexOf(event) < 0) return;
+    if (this.indexOf(event) < 0) {
+      return;
+    }
     const { options } = this;
     // Until the next drawing the focus still sits on the old number, so the key counts for the number it moves to.
     const index = this.pendingFocus ? this.tabStop : this.indexOf(event);
@@ -179,9 +197,13 @@ export class CfClockFace {
       ['End', count - 1],
     ]);
     const target = moves.get(event.key);
-    if (target !== undefined) this.moveFocus((target + count) % count);
-    else if (event.key !== 'Enter' && event.key !== ' ') return;
-    else if (!event.repeat) this.choose(options[index]);
+    if (target !== undefined) {
+      this.moveFocus((target + count) % count);
+    } else if (event.key !== 'Enter' && event.key !== ' ') {
+      return;
+    } else if (!event.repeat) {
+      this.choose(options[index]);
+    }
     event.preventDefault();
   };
 
@@ -234,7 +256,9 @@ export class CfClockFace {
   // The hand points at the chosen hour or minute, also at a minute between two numbers.
   private renderHand(): VNode | null {
     const at = this.view === 'hour' ? this.hour : this.time;
-    if (at === null) return null;
+    if (at === null) {
+      return null;
+    }
     const angle = (this.view === 'hour' ? (at % 12) / 12 : (at % 60) / 60) * 2 * Math.PI;
     // The rings sit at 40% and 25% of the width of the dial, as in the styles; the box of the hand is 100 wide.
     const length = this.view === 'hour' && !this.halfDays && at >= 12 ? 25 : 40;

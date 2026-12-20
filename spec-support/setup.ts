@@ -46,7 +46,9 @@ function mockOf(host: HTMLElement): InternalsMock {
 /** The mock of the form internals that an element attached. */
 export function internalsOf(host: HTMLElement): InternalsMock {
   const mock = mocks.get(host);
-  if (mock === undefined) throw new Error(`<${host.localName}> attached no form internals`);
+  if (mock === undefined) {
+    throw new Error(`<${host.localName}> attached no form internals`);
+  }
   return mock;
 }
 
@@ -75,8 +77,11 @@ function putBack(proto: object, before: PropertyDescriptorMap): string[] {
   );
   for (const name of left) {
     const descriptor = before[name];
-    if (descriptor) Object.defineProperty(proto, name, descriptor);
-    else Reflect.deleteProperty(proto, name);
+    if (descriptor) {
+      Object.defineProperty(proto, name, descriptor);
+    } else {
+      Reflect.deleteProperty(proto, name);
+    }
   }
   return left;
 }
@@ -87,5 +92,7 @@ afterEach(() => {
 
 afterAll(() => {
   const left = SHARED.flatMap((proto, index) => putBack(proto, atStart[index] ?? {}));
-  if (left.length > 0) throw new Error(`This file leaves a mock on the DOM classes that the next file uses: ${left.join(', ')}`);
+  if (left.length > 0) {
+    throw new Error(`This file leaves a mock on the DOM classes that the next file uses: ${left.join(', ')}`);
+  }
 });

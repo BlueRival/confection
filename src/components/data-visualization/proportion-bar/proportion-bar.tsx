@@ -108,7 +108,9 @@ export class CfProportionBar extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     return {
       value: formatValue(p.value, this.fmt),
       label: textOf(this.host, 'shareOfWhole', { label: p.label, share: pct(p.share), total: formatValue(this.total, this.fmt) }),
@@ -127,13 +129,17 @@ export class CfProportionBar extends CfChart {
     }
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (p) this.cfPointFocus.emit({ index: this.active, label: p.label, value: p.value, share: p.share });
+      if (p) {
+        this.cfPointFocus.emit({ index: this.active, label: p.label, value: p.value, share: p.share });
+      }
     }
   }
 
   protected override renderLegend(): VNode | null {
     const pts = this.points;
-    if (pts.length < 2 || this.hideLegend) return null;
+    if (pts.length < 2 || this.hideLegend) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'partsOfWhole')}>
         {pts.map((p) => (
@@ -152,7 +158,9 @@ export class CfProportionBar extends CfChart {
   protected override renderPlot(w: number): VNode | null {
     const pts = this.points;
     const total = this.total;
-    if (!pts.length || !total) return null;
+    if (!pts.length || !total) {
+      return null;
+    }
     const visible = pts.filter((p) => p.value > 0);
     let cum = 0;
     return (
@@ -180,7 +188,9 @@ export class CfProportionBar extends CfChart {
     const text = `${Math.round(p.share)}%`;
     const fits = !this.thin && p.share >= 1 && ex - sx >= text.length * FONT * GLYPH * 1.05 + 14;
     const color = p.color ?? 1;
-    if (active) this.anchor = { x: (sx + ex) / 2, y: y + bh };
+    if (active) {
+      this.anchor = { x: (sx + ex) / 2, y: y + bh };
+    }
     return (
       <Fragment>
         <rect

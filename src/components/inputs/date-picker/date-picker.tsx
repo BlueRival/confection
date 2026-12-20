@@ -73,7 +73,9 @@ export class CfDatePicker extends CfTextControl {
   private focusWanted = false;
 
   private readonly outsidePointer = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) this.closePopup();
+    if (this.open && !event.composedPath().includes(this.host)) {
+      this.closePopup();
+    }
   };
 
   override connectedCallback(): void {
@@ -103,7 +105,9 @@ export class CfDatePicker extends CfTextControl {
 
   // A date the consumer sets fills the text. A date the user typed does not rewrite what was typed.
   componentWillRender(): void {
-    if (this.value === this.textOf) return;
+    if (this.value === this.textOf) {
+      return;
+    }
     this._text = isValidISO(this.value) ? formatNumeric(this.value, languageOf(this.host)) : '';
     this.textOf = this.value;
   }
@@ -147,16 +151,24 @@ export class CfDatePicker extends CfTextControl {
 
   override syncValidity(): void {
     const control = this.control;
-    if (!control) return;
+    if (!control) {
+      return;
+    }
     const problem = this.error || this.problem;
-    if (problem) this.internals.setValidity({ customError: true }, problem, control);
-    else if (this.required && !this.value) this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'enterDate'), control);
-    else this.internals.setValidity({});
+    if (problem) {
+      this.internals.setValidity({ customError: true }, problem, control);
+    } else if (this.required && !this.value) {
+      this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'enterDate'), control);
+    } else {
+      this.internals.setValidity({});
+    }
   }
 
   @Watch('open')
   onOpenChange(): void {
-    if (this.open) this.placeWanted = true;
+    if (this.open) {
+      this.placeWanted = true;
+    }
   }
 
   override componentDidRender(): void {
@@ -165,7 +177,9 @@ export class CfDatePicker extends CfTextControl {
       this.placeWanted = false;
       const popup = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-date-picker__popup');
       const field = this.host.shadowRoot?.querySelector('.cf-date-picker__field');
-      if (popup && field) ({ above: this._above, end: this._end } = placePopup(popup, field));
+      if (popup && field) {
+        ({ above: this._above, end: this._end } = placePopup(popup, field));
+      }
     }
     if (this.focusWanted) {
       this.focusWanted = false;
@@ -200,16 +214,22 @@ export class CfDatePicker extends CfTextControl {
   }
 
   private async showPopup(): Promise<void> {
-    if (this.disabled || this.open) return;
+    if (this.disabled || this.open) {
+      return;
+    }
     await this.calendar?.reveal(this.value || undefined);
     this.open = true;
     this.focusWanted = true;
   }
 
   private closePopup({ restoreFocus = false }: { restoreFocus?: boolean } = {}): void {
-    if (!this.open) return;
+    if (!this.open) {
+      return;
+    }
     this.open = false;
-    if (restoreFocus) this.button?.focus();
+    if (restoreFocus) {
+      this.button?.focus();
+    }
   }
 
   private readonly handleFieldInput = (event: Event): void => {
@@ -248,12 +268,17 @@ export class CfDatePicker extends CfTextControl {
   // The calendar closes when the focus moves to another element of the page. Focus that goes to nothing, as when a screen reader moves on, leaves it open.
   private readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
-    if (this.open && next instanceof Node && !this.host.shadowRoot?.contains(next)) this.closePopup();
+    if (this.open && next instanceof Node && !this.host.shadowRoot?.contains(next)) {
+      this.closePopup();
+    }
   };
 
   private readonly handleToggle = (): void => {
-    if (this.open) this.closePopup();
-    else void this.showPopup();
+    if (this.open) {
+      this.closePopup();
+    } else {
+      void this.showPopup();
+    }
   };
 
   private readonly handleClose = (): void => {

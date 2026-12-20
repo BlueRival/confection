@@ -22,7 +22,9 @@ const squash = (text: string): string =>
 
 // Wraps one line at the width. A list item keeps a hanging indent. A word longer than the width stays whole.
 function wrapLine(line: string): string[] {
-  if (line.length <= WIDTH) return [line];
+  if (line.length <= WIDTH) {
+    return [line];
+  }
   const marker = /^(\s*)(\d+\.\s+|-\s+)/.exec(line);
   const indent = marker ? ' '.repeat(marker[0].length) : '';
   const out: string[] = [];
@@ -53,7 +55,9 @@ const links = (html: string): string =>
   html.replace(/<a\s([^>]*?)href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/gi, (_match, before: string, href: string, after: string, inner: string) => {
     const text = squash(inner);
     const url = decode(href).replace(/^mailto:/i, '');
-    if (/data-button/.test(before + after)) return encode(`\n${text}:\n${url}\n\n`);
+    if (/data-button/.test(before + after)) {
+      return encode(`\n${text}:\n${url}\n\n`);
+    }
     return encode(!text || text === url ? url : `${text} (${url})`);
   });
 

@@ -33,7 +33,9 @@ const HAD_A_FAULT: Readonly<Record<string, string>> = {
 /** The samples of the elements that have had a fault. An element on the list that has no sample is an error, so a renamed element is noticed. */
 export function samplesWithFaults(samples: readonly SheetSample[]): readonly SheetSample[] {
   const missing = Object.keys(HAD_A_FAULT).filter((element) => !samples.some((sample) => sample.element === element));
-  if (missing.length > 0) throw new Error(`No samples of ${missing.join(', ')}, which HAD_A_FAULT names`);
+  if (missing.length > 0) {
+    throw new Error(`No samples of ${missing.join(', ')}, which HAD_A_FAULT names`);
+  }
   return samples.filter((sample) => sample.element in HAD_A_FAULT);
 }
 
@@ -58,7 +60,9 @@ function readFaults(): string[] {
   const ROUNDING = 1;
   const nameOf = (part: Element): string => [part.localName, ...[...part.classList].filter((name) => name !== 'hydrated').slice(0, 1)].join('.');
   const below = (part: Element): Element[] => {
-    if (part.shadowRoot !== null) return [...part.shadowRoot.children];
+    if (part.shadowRoot !== null) {
+      return [...part.shadowRoot.children];
+    }
     return part instanceof HTMLSlotElement && part.assignedElements().length > 0 ? part.assignedElements() : [...part.children];
   };
   const isPlaced = (part: Element, style: CSSStyleDeclaration): boolean =>
@@ -66,7 +70,9 @@ function readFaults(): string[] {
   const runsOff = (part: Element, style: CSSStyleDeclaration, limit: Step['limit']): boolean => {
     const box = part.getBoundingClientRect();
     // A part of one pixel is there for a screen reader alone.
-    if (limit === null || box.width <= 1 || box.height <= 1) return false;
+    if (limit === null || box.width <= 1 || box.height <= 1) {
+      return false;
+    }
     // The text of a part can be wider than the part itself.
     const right =
       style.overflowX === 'visible' && style.display !== 'inline' && part instanceof HTMLElement
@@ -101,14 +107,22 @@ function readFaults(): string[] {
     for (let at = left.pop(); at !== undefined; at = left.pop()) {
       const { part } = at;
       const style = getComputedStyle(part);
-      if (!isDrawn(part, style)) continue;
+      if (!isDrawn(part, style)) {
+        continue;
+      }
       const placed = isPlaced(part, style) && (at.limit !== null || part.matches(':popover-open'));
       const limit = placed ? { left: 0, right: innerWidth } : at.limit;
-      if (runsOff(part, style, limit)) faults.push(`${section.title}: ${nameOf(part)} runs off`);
+      if (runsOff(part, style, limit)) {
+        faults.push(`${section.title}: ${nameOf(part)} runs off`);
+      }
       const edges = part.getBoundingClientRect();
-      if (edges.width > 40 && edges.height > 24 && hasBorder(style)) boxes.push({ name: nameOf(part), edges });
+      if (edges.width > 40 && edges.height > 24 && hasBorder(style)) {
+        boxes.push({ name: nameOf(part), edges });
+      }
       const inside = ['auto', 'scroll'].includes(style.overflowX) ? null : placed ? edges : limit;
-      if (!(part instanceof SVGElement)) left.push(...below(part).map((one) => ({ part: one, limit: inside })));
+      if (!(part instanceof SVGElement)) {
+        left.push(...below(part).map((one) => ({ part: one, limit: inside })));
+      }
     }
     const pairs = boxes.flatMap((one, index) =>
       boxes

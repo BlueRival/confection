@@ -8,7 +8,9 @@ export const resolveTarget = (element: Element | null): Element | null => {
   for (;;) {
     const root = target?.shadowRoot;
     const inner = root?.delegatesFocus ? root.querySelector(FOCUSABLE) : null;
-    if (!inner) return target;
+    if (!inner) {
+      return target;
+    }
     target = inner;
   }
 };

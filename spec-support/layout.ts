@@ -11,8 +11,11 @@ function define(target: object, name: string, descriptor: PropertyDescriptor): R
   const before = Object.getOwnPropertyDescriptor(target, name);
   Object.defineProperty(target, name, { ...descriptor, configurable: true });
   return () => {
-    if (before) Object.defineProperty(target, name, before);
-    else Reflect.deleteProperty(target, name);
+    if (before) {
+      Object.defineProperty(target, name, before);
+    } else {
+      Reflect.deleteProperty(target, name);
+    }
   };
 }
 

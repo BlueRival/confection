@@ -59,14 +59,18 @@ export class CfUserMenu extends CfDropdownMenuBase {
   @Prop({ reflect: true }) avatarOnly = false;
 
   componentWillLoad(): void {
-    if (this.items === DEFAULT_ITEMS) this.items = DEFAULT_ITEMS.map((item) => ({ ...item, label: textOf(this.host, item.label as TextKey) }));
+    if (this.items === DEFAULT_ITEMS) {
+      this.items = DEFAULT_ITEMS.map((item) => ({ ...item, label: textOf(this.host, item.label as TextKey) }));
+    }
   }
 
   private initials(): string {
     const words = this.name.trim().split(/\s+/).filter(Boolean);
     const first = words[0];
     const last = words.at(-1);
-    if (!first || !last) return '';
+    if (!first || !last) {
+      return '';
+    }
     return (first.charAt(0) + (words.length > 1 ? last.charAt(0) : '')).toUpperCase();
   }
 

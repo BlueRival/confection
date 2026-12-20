@@ -13,7 +13,9 @@ const isWeekday = (t: number): boolean => {
 export function idealValues(ts: readonly number[], from: number, to: number): number[] {
   let worked = 0;
   const done = ts.map((t, i) => {
-    if (i && isWeekday(t)) worked += 1;
+    if (i && isWeekday(t)) {
+      worked += 1;
+    }
     return worked;
   });
   const total = done.at(-1) || 1;
@@ -82,7 +84,9 @@ export function labelEnds(ends: readonly { l: BurnLine; end: BurnEnd }[], { xs, 
         const box = valueBox({ ...p, text: labelOf(e.end.v) });
         return inside(box, bounds) && keepClear([box], { paths, taken })[0] === true;
       }) ?? null;
-    if (place !== null) taken.push(valueBox({ ...place, text: labelOf(e.end.v) }));
+    if (place !== null) {
+      taken.push(valueBox({ ...place, text: labelOf(e.end.v) }));
+    }
     return { ...e, ly, place };
   });
 }

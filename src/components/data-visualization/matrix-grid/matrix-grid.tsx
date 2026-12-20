@@ -78,7 +78,9 @@ export class CfMatrixGrid extends CfChart {
     return this.columns ?? [];
   }
   componentWillLoad(): void {
-    if (this.statuses === DEFAULT_LIST) this.statuses = this.defaults();
+    if (this.statuses === DEFAULT_LIST) {
+      this.statuses = this.defaults();
+    }
   }
 
   // The default statuses in the language of the page.
@@ -99,8 +101,9 @@ export class CfMatrixGrid extends CfChart {
     const colW = this.layout(w).colW;
     const chars = Math.floor((colW - GAP * 2) / (LABEL_FONT * AXIS_GLYPH));
     const wrapped = this.columnList.map((col) => fitLines(col.label, chars, 2));
-    if (!w || wrapped.every(Boolean))
+    if (!w || wrapped.every(Boolean)) {
       return { turned: false, lines: wrapped.map((lines, c) => lines ?? [this.columnList[c]?.label ?? '']), height: HEADER, every: 1 };
+    }
     const longest = Math.max(...this.columnList.map((col) => textWidth(col.label, LABEL_FONT, AXIS_GLYPH)));
     return { turned: true, lines: [], height: Math.max(HEADER, longest + 16), every: thinEvery([LABEL_FONT], colW) };
   }
@@ -126,7 +129,9 @@ export class CfMatrixGrid extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     const item = this.itemAt(p.r, p.c);
     const s = this.statusOf(p.r, p.c);
     return { value: `${s?.label ?? textOf(this.host, 'noStatus')}${item?.note ? `. ${String(item.note)}` : ''}`, label: `${p.series}, ${p.label}` };
@@ -141,7 +146,9 @@ export class CfMatrixGrid extends CfChart {
 
   protected override handleKey(event: KeyboardEvent): void {
     const i = gridIndex(event, this.active, this.rowList.length, this.columnList.length);
-    if (i === undefined) return;
+    if (i === undefined) {
+      return;
+    }
     this.active = i;
     event.preventDefault();
   }
@@ -150,7 +157,9 @@ export class CfMatrixGrid extends CfChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (!p) return;
+      if (!p) {
+        return;
+      }
       const item = this.itemAt(p.r, p.c);
       this.cfPointFocus.emit({
         index: this.active,
@@ -171,7 +180,9 @@ export class CfMatrixGrid extends CfChart {
   // The cell under the pointer, from its place in the grid.
   private pick(event: PointerEvent): void {
     const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
-    if (!svgEl) return;
+    if (!svgEl) {
+      return;
+    }
     const box = svgEl.getBoundingClientRect();
     const { labelW, colW } = this.layout(this.width);
     const col = Math.floor((event.clientX - box.left - labelW) / colW);
@@ -184,7 +195,9 @@ export class CfMatrixGrid extends CfChart {
   }
 
   protected override renderLegend(): VNode | null {
-    if (!this.hasData) return null;
+    if (!this.hasData) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'status')}>
         {this.statusList.map((s) => (
@@ -221,7 +234,9 @@ export class CfMatrixGrid extends CfChart {
     const top = head.height;
     const activeRow = this.active >= 0 ? Math.floor(this.active / cols.length) : -1;
     const activeCol = this.active >= 0 ? this.active % cols.length : -1;
-    if (this.active >= 0) this.anchor = { x: labelW + activeCol * colW + colW / 2, y: top + activeRow * ROW };
+    if (this.active >= 0) {
+      this.anchor = { x: labelW + activeCol * colW + colW / 2, y: top + activeRow * ROW };
+    }
     return (
       <Fragment>
         <rect

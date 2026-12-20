@@ -79,12 +79,16 @@ export class CfRadialBarChart extends CfChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const point = this.activeChanged() ? this.categories[this.active] : undefined;
-    if (point) this.cfPointFocus.emit({ index: this.active, label: point.label, value: point.value });
+    if (point) {
+      this.cfPointFocus.emit({ index: this.active, label: point.label, value: point.value });
+    }
   }
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const points = this.categories;
-    if (!points.length) return null;
+    if (!points.length) {
+      return null;
+    }
     const circle = circleOf({
       w,
       h: plotH,
@@ -111,7 +115,9 @@ export class CfRadialBarChart extends CfChart {
   }
 
   private renderBar(circle: Circle, value: number | null, i: number): VNode | null {
-    if (!hasBar(value)) return null;
+    if (!hasBar(value)) {
+      return null;
+    }
     const { cx, cy, hole, labels, radius } = circle;
     const mark = barWidth(hole, labels.length);
     return (

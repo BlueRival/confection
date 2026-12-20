@@ -28,21 +28,28 @@ function templatePath(path: string, cfg: NormalizedConfig): string {
   const tpl = (name: string | undefined): string | undefined => (name === undefined ? undefined : toTpl.get(name));
   const seg = path.split('.');
   const second = tpl(seg[1]);
-  if (seg[0] === 'color' && second !== undefined) seg[1] = second;
+  if (seg[0] === 'color' && second !== undefined) {
+    seg[1] = second;
+  }
   const fourth = tpl(seg[3]);
-  if (seg[1] === 'dataviz' && seg[2] === 'sequential' && fourth !== undefined) seg[3] = fourth;
-  if (seg[1] === 'dataviz' && seg[2] === 'diverging')
+  if (seg[1] === 'dataviz' && seg[2] === 'sequential' && fourth !== undefined) {
+    seg[3] = fourth;
+  }
+  if (seg[1] === 'dataviz' && seg[2] === 'diverging') {
     seg[3] = (seg[3] ?? '')
       .split('-')
       .map((n) => toTpl.get(n) ?? n)
       .join('-');
+  }
   return seg.join('.');
 }
 
 function nestedHex(map: ReadonlyMap<string, Token>, cfg: NormalizedConfig, filter: (path: string) => boolean): Tree {
   const out: Tree = {};
   for (const path of map.keys()) {
-    if (filter(path)) setPath(out, templatePath(path, cfg), resolveColor(path, map).hex);
+    if (filter(path)) {
+      setPath(out, templatePath(path, cfg), resolveColor(path, map).hex);
+    }
   }
   return out;
 }
@@ -52,7 +59,9 @@ function nestedHex(map: ReadonlyMap<string, Token>, cfg: NormalizedConfig, filte
 function nestedNotes(map: ReadonlyMap<string, Token>, cfg: NormalizedConfig): Tree {
   const out: Tree = {};
   for (const [path, token] of map) {
-    if (typeof token.$description === 'string' && token.$description !== '') setPath(out, templatePath(path, cfg), token.$description);
+    if (typeof token.$description === 'string' && token.$description !== '') {
+      setPath(out, templatePath(path, cfg), token.$description);
+    }
   }
   return out;
 }
@@ -67,12 +76,18 @@ function groupIn(tree: Tree, name: string): Tree | undefined {
 function addTemplateBrandNames(hex: Tree, cfg: NormalizedConfig): Tree {
   const renamed = cfg.families.filter((f) => f.name !== f.tpl);
   const brand = groupIn(groupIn(hex, 'color') ?? {}, 'brand');
-  if (brand === undefined) throw new TypeError('The primitive colors have no color.brand group');
+  if (brand === undefined) {
+    throw new TypeError('The primitive colors have no color.brand group');
+  }
   for (const group of [brand, groupIn(brand, 'official')]) {
-    if (!group) continue;
+    if (!group) {
+      continue;
+    }
     for (const f of renamed) {
       const own = group[f.name];
-      if (own !== undefined && !(f.tpl in group)) group[f.tpl] = own;
+      if (own !== undefined && !(f.tpl in group)) {
+        group[f.tpl] = own;
+      }
     }
   }
   return hex;
@@ -85,7 +100,9 @@ function brandColorFacts(cfg: NormalizedConfig, semantic: Semantic, roles: Token
   const light = flatten(treeOf(semantic.light));
   const isBrand = (path: string): boolean => String(light.get(path)?.$value ?? '').startsWith('{color.brand.');
   const [first] = cfg.families;
-  if (first === undefined) throw new TypeError('The config has no color family');
+  if (first === undefined) {
+    throw new TypeError('The config has no color family');
+  }
   return {
     primary: first.brandHex !== undefined,
     anchor: (first.anchor ?? first.brandHex ?? '').replace('#', ''),
@@ -133,9 +150,13 @@ export function buildData(
   const inLight = semanticPaths(treeOf(semantic.light));
   const inDark = semanticPaths(treeOf(semantic.dark));
   const fam: Record<string, { name: string; nameCap: string }> = {};
-  for (const role of ROLES) fam[role] = { name: cfg.roles[role], nameCap: cap(cfg.roles[role]) };
+  for (const role of ROLES) {
+    fam[role] = { name: cfg.roles[role], nameCap: cap(cfg.roles[role]) };
+  }
   const families: Record<string, string> = {};
-  for (const f of cfg.families) if (f.name !== f.tpl) families[f.tpl] = f.name;
+  for (const f of cfg.families) {
+    if (f.name !== f.tpl) families[f.tpl] = f.name;
+  }
   const stops = cfg.band.stops.map((s) => s.hex);
   return {
     hex: addTemplateBrandNames(

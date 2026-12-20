@@ -91,7 +91,9 @@ describe.concurrent.each(ENGINE_NAMES)('a visitor of the demo in %s', (engine) =
     await context.route(`${ORIGIN}/**`, (route) => {
       const { pathname } = new URL(route.request().url());
       const file = path.join(PUBLIC, pathname.slice(ASSETS.length));
-      if (!pathname.startsWith(ASSETS) || !fs.existsSync(file)) return route.fulfill({ status: 404 });
+      if (!pathname.startsWith(ASSETS) || !fs.existsSync(file)) {
+        return route.fulfill({ status: 404 });
+      }
       return route.fulfill({ contentType: TYPES[path.extname(file)] ?? 'text/plain', body: fs.readFileSync(file) });
     });
   });
@@ -101,18 +103,24 @@ describe.concurrent.each(ENGINE_NAMES)('a visitor of the demo in %s', (engine) =
     const faults: string[] = [];
     const page = await context.newPage();
     page.on('console', (message) => {
-      if (['error', 'warning'].includes(message.type())) faults.push(message.text());
+      if (['error', 'warning'].includes(message.type())) {
+        faults.push(message.text());
+      }
     });
     page.on('pageerror', (error) => faults.push(error.message));
     page.on('requestfailed', (request) => faults.push(`${request.url()} failed`));
     page.on('response', (response) => {
-      if (!response.ok()) faults.push(`${response.url()} ${response.status()}`);
+      if (!response.ok()) {
+        faults.push(`${response.url()} ${response.status()}`);
+      }
     });
     // A file that does not load leaves its elements undefined for good, so the test waits for the elements or for the first fault, whichever comes.
     const fault = new Promise<void>((resolve) => {
       page.on('pageerror', () => resolve());
       page.on('response', (response) => {
-        if (!response.ok()) resolve();
+        if (!response.ok()) {
+          resolve();
+        }
       });
     });
     await page.goto(`${ORIGIN}${ASSETS}demo/${file}`);

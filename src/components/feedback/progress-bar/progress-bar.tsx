@@ -42,7 +42,9 @@ export class CfProgressBar {
   // The filled share of the track, from 0 to 100.
   private percent(): number {
     const span = this.max - this.min;
-    if (!isNumber(this.value) || span <= 0) return 0;
+    if (!isNumber(this.value) || span <= 0) {
+      return 0;
+    }
     return Math.min(100, Math.max(0, ((this.value - this.min) / span) * 100));
   }
 
@@ -51,8 +53,12 @@ export class CfProgressBar {
   }
 
   private marker() {
-    if (this.variant === 'success') return <Icon name="success" class="cf-progress-bar__value-icon" label={textOf(this.host, 'complete')} />;
-    if (this.variant === 'error') return <Icon name="error" class="cf-progress-bar__value-icon" label={textOf(this.host, 'failed')} />;
+    if (this.variant === 'success') {
+      return <Icon name="success" class="cf-progress-bar__value-icon" label={textOf(this.host, 'complete')} />;
+    }
+    if (this.variant === 'error') {
+      return <Icon name="error" class="cf-progress-bar__value-icon" label={textOf(this.host, 'failed')} />;
+    }
     return null;
   }
 

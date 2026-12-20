@@ -125,11 +125,15 @@ export class CfApprovalFlow {
         cancelLabel: textOf(this.host, 'keepRequest'),
         variant: 'default',
       });
-      if (confirmed) this.change('Draft', action);
+      if (confirmed) {
+        this.change('Draft', action);
+      }
       return;
     }
     const next = RESULT[action];
-    if (next) this.change(next, action);
+    if (next) {
+      this.change(next, action);
+    }
   }
 
   private change(state: ApprovalState, action: string): void {
@@ -211,7 +215,9 @@ export class CfApprovalFlow {
 
   private renderActions(): VNode | null {
     const actions = ACTIONS[this.state] ?? [];
-    if (!actions.length) return null;
+    if (!actions.length) {
+      return null;
+    }
     return (
       <div part="actions" class="cf-approval-flow__actions">
         {actions.map(([variant, label, key]) => (

@@ -44,7 +44,9 @@ export class CfPercentSparkline extends CfSparklineBase {
   // "Backup success, last 30 days: from 96.4% to 99.1%, low 94.2%, high 99.9%, target 98%"
   protected override get accessibleName(): string {
     const base = super.accessibleName;
-    if (typeof this.target !== 'number') return base;
+    if (typeof this.target !== 'number') {
+      return base;
+    }
     const f = formatValue(this.target, { format: 'percent', unit: this.unit });
     return numbersOf(this.data ?? []).length ? textOf(this.host, 'withTarget', { text: base, target: f }) : base;
   }

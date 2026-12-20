@@ -78,11 +78,16 @@ function lineTouchesBox([[x1, y1], [x2, y2]]: readonly [Point, Point], box: Box,
   ] as const;
   for (const [move, room] of sides) {
     if (move === 0) {
-      if (room <= 0) return false;
+      if (room <= 0) {
+        return false;
+      }
     } else {
       const at = room / move;
-      if (move < 0) enter = Math.max(enter, at);
-      else leave = Math.min(leave, at);
+      if (move < 0) {
+        enter = Math.max(enter, at);
+      } else {
+        leave = Math.min(leave, at);
+      }
     }
   }
   return enter < leave;
@@ -92,7 +97,9 @@ function lineTouchesBox([[x1, y1], [x2, y2]]: readonly [Point, Point], box: Box,
 export function pathTouchesBox(points: Path, box: Box, gap: number = LABEL_GAP): boolean {
   let previous: Point | undefined;
   for (const point of points) {
-    if (previous && lineTouchesBox([previous, point], box, gap)) return true;
+    if (previous && lineTouchesBox([previous, point], box, gap)) {
+      return true;
+    }
     previous = point;
   }
   return false;
@@ -113,7 +120,9 @@ export function keepClear(boxes: readonly Box[], { paths = [], taken = [] }: { p
   const shown = [...taken];
   return boxes.map((box) => {
     const clear = !shown.some((other) => boxesTouch(box, other)) && !paths.some((path) => pathTouchesBox(path, box));
-    if (clear) shown.push(box);
+    if (clear) {
+      shown.push(box);
+    }
     return clear;
   });
 }
@@ -180,7 +189,9 @@ export function fitTicks({
   count: number;
 }): number[] {
   const fits = (ticks: readonly number[]): boolean => {
-    if (ticks.length < 3) return true;
+    if (ticks.length < 3) {
+      return true;
+    }
     const format = tickFormat(ticks, fmt);
     return (
       thinEvery(
@@ -190,7 +201,9 @@ export function fitTicks({
     );
   };
   let ticks = niceTicks(min, max, count);
-  for (let n = count - 1; n >= 1 && !fits(ticks); n--) ticks = niceTicks(min, max, n);
+  for (let n = count - 1; n >= 1 && !fits(ticks); n--) {
+    ticks = niceTicks(min, max, n);
+  }
   return ticks;
 }
 
@@ -203,11 +216,18 @@ export function fitLines(text: unknown, chars: number, maxLines = 2): string[] |
   for (const word of String(text).split(/\s+/).filter(Boolean)) {
     const at = lines.length - 1;
     const line = lines[at] ?? '';
-    if (word.length > chars) return null;
-    if (!line) lines[at] = word;
-    else if (`${line} ${word}`.length <= chars) lines[at] = `${line} ${word}`;
-    else if (lines.length < maxLines) lines.push(word);
-    else return null;
+    if (word.length > chars) {
+      return null;
+    }
+    if (!line) {
+      lines[at] = word;
+    } else if (`${line} ${word}`.length <= chars) {
+      lines[at] = `${line} ${word}`;
+    } else if (lines.length < maxLines) {
+      lines.push(word);
+    } else {
+      return null;
+    }
   }
   return lines;
 }
@@ -218,7 +238,9 @@ export function fitLines(text: unknown, chars: number, maxLines = 2): string[] |
  */
 export function wrapOrCut(text: unknown, chars: number, maxLines = 2): string[] {
   const whole = fitLines(text, chars, maxLines);
-  if (whole) return whole;
+  if (whole) {
+    return whole;
+  }
   return wrapLabel(text, chars, maxLines).map((line) => (line.length > chars ? `${line.slice(0, Math.max(1, chars - 3))}...` : line));
 }
 
@@ -235,10 +257,14 @@ export function clearSpans(x: number, [y0, y1]: readonly [number, number], boxes
   const spans: [number, number][] = [];
   let at = y0;
   for (const [from, to] of blocked) {
-    if (from > at) spans.push([at, from]);
+    if (from > at) {
+      spans.push([at, from]);
+    }
     at = Math.max(at, to);
   }
-  if (at < y1) spans.push([at, y1]);
+  if (at < y1) {
+    spans.push([at, y1]);
+  }
   return spans;
 }
 
@@ -259,7 +285,9 @@ export function spreadLabels(ys: readonly number[], { gap, lo, hi }: { gap: numb
   down();
   if (placed.length && nth(placed, -1) > hi) {
     placed[placed.length - 1] = hi;
-    for (let k = placed.length - 2; k >= 0; k--) placed[k] = Math.min(nth(placed, k), nth(placed, k + 1) - gap);
+    for (let k = placed.length - 2; k >= 0; k--) {
+      placed[k] = Math.min(nth(placed, k), nth(placed, k + 1) - gap);
+    }
     down();
   }
   const out = new Array<number>(ys.length);

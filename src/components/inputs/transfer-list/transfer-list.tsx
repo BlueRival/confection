@@ -99,7 +99,9 @@ export class CfTransferList extends CfListControl {
 
   private move(from: Side): void {
     const moving = checkedIn(this.lists[from], this.checked);
-    if (this.disabled || moving.length === 0) return;
+    if (this.disabled || moving.length === 0) {
+      return;
+    }
     this.setValue(from === 'available' ? [...this.value, ...moving] : this.value.filter((value) => !moving.includes(value)));
     this.check(moving, false);
     const to: Side = from === 'available' ? 'chosen' : 'available';

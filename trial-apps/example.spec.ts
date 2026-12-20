@@ -29,11 +29,15 @@ describe('the styles of the Angular example', () => {
 describe('the example placed into an application', () => {
   let folder = '';
   afterEach(() => {
-    if (folder !== '') removeWhole(folder);
+    if (folder !== '') {
+      removeWhole(folder);
+    }
   });
   const made = (files: Readonly<Record<string, string>>): string => {
     folder = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'example-')));
-    for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(folder, name), text);
+    for (const [name, text] of Object.entries(files)) {
+      fs.writeFileSync(path.join(folder, name), text);
+    }
     return folder;
   };
 

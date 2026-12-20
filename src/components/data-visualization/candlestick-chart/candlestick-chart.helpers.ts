@@ -18,7 +18,9 @@ export const candlesOf = (data: readonly ChartRow[] | null | undefined): Candle[
   });
 
 export const moveOf = ({ open, close }: Prices): Move => {
-  if (close === open) return 'unchanged';
+  if (close === open) {
+    return 'unchanged';
+  }
   return close > open ? 'rise' : 'fall';
 };
 

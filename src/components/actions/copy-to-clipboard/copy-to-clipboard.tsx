@@ -18,7 +18,9 @@ const hide = (slot?: HTMLSlotElement): void => slot?.setAttribute('hidden', '');
 // permission, a page that is not in focus) did not write it.
 const isWritten = async (text: string, legacy: (text: string) => boolean): Promise<boolean> => {
   try {
-    if (!navigator.clipboard?.writeText) return legacy(text);
+    if (!navigator.clipboard?.writeText) {
+      return legacy(text);
+    }
     await navigator.clipboard.writeText(text);
     return true;
   } catch {
@@ -99,9 +101,13 @@ export class CfCopyToClipboard {
 
   // The text to copy: `value`, then the element `target` selects, then the element's own text.
   private source(): string {
-    if (this.value) return this.value;
+    if (this.value) {
+      return this.value;
+    }
     const node = this.target ? this.targetNode() : null;
-    if (node) return ('value' in node && typeof node.value === 'string' ? node.value : (node.textContent ?? '')).trim();
+    if (node) {
+      return ('value' in node && typeof node.value === 'string' ? node.value : (node.textContent ?? '')).trim();
+    }
     return (this.host.textContent ?? '').trim();
   }
 
@@ -129,7 +135,9 @@ export class CfCopyToClipboard {
   }
 
   private async performCopy(): Promise<void> {
-    if (this.disabled) return;
+    if (this.disabled) {
+      return;
+    }
     const text = this.source();
     const copied = await isWritten(text, (value) => this.legacyCopy(value));
     clearTimeout(this.resetTimer);

@@ -15,7 +15,9 @@ const STOCK_FONTS = path.resolve(import.meta.dirname, '..', 'stock', 'fonts');
 function regularOf(folder: string): FontSource {
   const { family, faces } = facesFileSchema.parse(JSON.parse(fs.readFileSync(path.join(folder, 'faces.json'), 'utf8')));
   const regular = faces.find(({ style, subset, weight }) => style === 'normal' && subset === 'latin' && Number(weight.split(' ')[0]) <= 400);
-  if (regular === undefined) throw new BuilderError(`The font family "${family}" of the stock has no regular Latin face`);
+  if (regular === undefined) {
+    throw new BuilderError(`The font family "${family}" of the stock has no regular Latin face`);
+  }
   return { name: family, bytes: fs.readFileSync(path.join(folder, regular.file)) };
 }
 
@@ -31,11 +33,15 @@ type Measure = (fonts: readonly FontSource[]) => Promise<readonly Measurement[]>
 
 /** The report about the font in `file`. */
 export async function matchFont(file: string | undefined, measure: Measure): Promise<readonly string[]> {
-  if (file === undefined || !fs.existsSync(file)) throw new BuilderError('Give the path of a font file: npm run -s match:font -- <font file>');
+  if (file === undefined || !fs.existsSync(file)) {
+    throw new BuilderError('Give the path of a font file: npm run -s match:font -- <font file>');
+  }
   const name = path.basename(file);
   const stock = stockFonts();
   const [brand, ...rest] = await measure([{ name, bytes: fs.readFileSync(file) }, ...stock]);
-  if (brand === undefined) throw new BuilderError(`${name} was not measured`);
+  if (brand === undefined) {
+    throw new BuilderError(`${name} was not measured`);
+  }
   return reportLines(
     name,
     brand,
@@ -54,4 +60,6 @@ export async function runMatch(file: string | undefined, measure: Measure, print
   }
 }
 
-if (import.meta.main) process.exitCode = await runMatch(process.argv[2], measureFonts, console.log);
+if (import.meta.main) {
+  process.exitCode = await runMatch(process.argv[2], measureFonts, console.log);
+}

@@ -50,7 +50,9 @@ type Spec = z.infer<typeof specSchema>;
 /** The fills that a value names for its text color. */
 const fillsOfWord = (word: string | OnSpec): readonly string[] => (typeof word === 'string' ? [] : word.on);
 const fillsOf = (spec: Spec): readonly string[] => {
-  if (typeof spec === 'string') return [];
+  if (typeof spec === 'string') {
+    return [];
+  }
   return 'variant' in spec ? Object.values(spec).flatMap(fillsOfWord) : fillsOfWord(spec);
 };
 
@@ -119,8 +121,9 @@ const registrySchema = z
     const paths = new Set(entries.map((entry) => entry.path));
     for (const entry of entries) {
       for (const fill of [entry.light, entry.dark].flatMap(fillsOf)) {
-        if (!paths.has(fill))
+        if (!paths.has(fill)) {
           context.addIssue({ code: 'custom', message: `${entry.path} is a text color on ${fill}, which is no token of the table` });
+        }
       }
     }
   })
@@ -164,7 +167,9 @@ const alphasOf = (registry: Registry) => {
 };
 
 function listWords(words: readonly string[]): string {
-  if (words.length <= 2) return words.join(' and ');
+  if (words.length <= 2) {
+    return words.join(' and ');
+  }
   return `${words.slice(0, -1).join(', ')}, and ${words.at(-1)}`;
 }
 
@@ -180,14 +185,18 @@ function optionOf(cfg: NormalizedConfig, reference: string): string | undefined 
 
 function familyOf(fam: Context['fam'], role: string): string {
   const family = new Map(Object.entries(fam)).get(role);
-  if (family === undefined) throw new Error(`Unknown role in the semantic role table: ${role}`);
+  if (family === undefined) {
+    throw new Error(`Unknown role in the semantic role table: ${role}`);
+  }
   return family;
 }
 
 function inkLabel(cfg: NormalizedConfig): string {
   const inBrand = cfg.brand.find((b) => b.name === 'ink');
   const fromName = cfg.brandName ? `${cfg.brandName} ink` : 'brand ink';
-  if (inBrand) return inBrand.label ?? fromName;
+  if (inBrand) {
+    return inBrand.label ?? fromName;
+  }
   return cfg.ink ? fromName : `${cfg.neutral.name} 95`;
 }
 
@@ -238,22 +247,40 @@ const GRADE_WORD = /^([a-z])\.(\d+)$/;
 
 // The words of the table that stand for one value whatever the config says.
 function fixedWord(word: string, ctx: Context): Value | undefined {
-  if (isAlias(word)) return word;
-  if (word === 'white' || word === 'black') return `{color.${word}}`;
-  if (`color.${word}`.startsWith(`${roleToken(ctx, 'engines.chart-colors')}.`)) return `{color.${word}}`;
-  if (word === 'black@scrim') return dtcgColor('#000000', ctx.scrimAlpha);
-  if (word === '$ink') return ctx.inkAlias;
-  if (word === '$scrim') return dtcgColor(ctx.shadowHex, ctx.scrimAlpha);
+  if (isAlias(word)) {
+    return word;
+  }
+  if (word === 'white' || word === 'black') {
+    return `{color.${word}}`;
+  }
+  if (`color.${word}`.startsWith(`${roleToken(ctx, 'engines.chart-colors')}.`)) {
+    return `{color.${word}}`;
+  }
+  if (word === 'black@scrim') {
+    return dtcgColor('#000000', ctx.scrimAlpha);
+  }
+  if (word === '$ink') {
+    return ctx.inkAlias;
+  }
+  if (word === '$scrim') {
+    return dtcgColor(ctx.shadowHex, ctx.scrimAlpha);
+  }
   return undefined;
 }
 
 function resolveWord(word: string, ctx: Context): Value {
   const fixed = fixedWord(word, ctx);
-  if (fixed !== undefined) return fixed;
+  if (fixed !== undefined) {
+    return fixed;
+  }
   const [, role, grade] = GRADE_WORD.exec(word) ?? [];
-  if (role !== undefined && grade !== undefined) return ctx.ramp(role, grade);
+  if (role !== undefined && grade !== undefined) {
+    return ctx.ramp(role, grade);
+  }
   const decided = Object.hasOwn(ctx.decided, word) ? ctx.decided[word] : undefined;
-  if (decided !== undefined) return decided;
+  if (decided !== undefined) {
+    return decided;
+  }
   throw new Error(`Unknown value in the semantic role table: ${word}`);
 }
 
@@ -261,10 +288,16 @@ const isOn = (spec: Value | OnSpec): spec is OnSpec => typeof spec !== 'string' 
 
 // The value of a table entry for the config: a variant takes the words of the option that the config has.
 function resolveSpec(spec: Spec, ctx: Context): Value | OnSpec {
-  if (typeof spec === 'string') return resolveWord(spec, ctx);
-  if (!('variant' in spec)) return spec;
+  if (typeof spec === 'string') {
+    return resolveWord(spec, ctx);
+  }
+  if (!('variant' in spec)) {
+    return spec;
+  }
   const chosen = spec[optionOf(ctx.cfg, spec.variant) ?? ''];
-  if (chosen === undefined) throw new Error(`The semantic role table has no value for ${spec.variant} as the config has it`);
+  if (chosen === undefined) {
+    throw new Error(`The semantic role table has no value for ${spec.variant} as the config has it`);
+  }
   return typeof chosen === 'string' ? resolveWord(chosen, ctx) : chosen;
 }
 
@@ -288,7 +321,9 @@ function decideBrandText(ctx: Context): string {
     return fallback;
   }
   const worst = Math.min(...surfaces.map((s) => contrast(ctx.hexOfAlias(alias), s)));
-  if (worst >= MIN_TEXT) return alias;
+  if (worst >= MIN_TEXT) {
+    return alias;
+  }
   ctx.notes.push(
     `color.brand.${ctx.fam.p} has ${worst.toFixed(2)}:1 against the light surfaces, below ${MIN_TEXT}:1. ${roleToken(ctx, 'engines.brand-text')} and ${roleToken(ctx, 'engines.brand-border')} use ${fallback} instead.`,
   );
@@ -298,14 +333,18 @@ function decideBrandText(ctx: Context): string {
 function decideBrandFill(ctx: Context): string {
   const alias = brandAliasFor(ctx, 'p');
   const fallback = ctx.ramp('p', 70);
-  if (ctx.cfg.roles.brandSurface !== 'primary') return fallback;
+  if (ctx.cfg.roles.brandSurface !== 'primary') {
+    return fallback;
+  }
   if (!alias) {
     ctx.notes.push(`The brand has no color named ${ctx.fam.p}, so ${roleToken(ctx, 'engines.brand-fill')} uses ${fallback}.`);
     return fallback;
   }
   const hex = ctx.hexOfAlias(alias);
   const worst = Math.min(...MODES.map((m) => bestScore(ctx, m, [hex])));
-  if (worst >= MIN_TEXT) return alias;
+  if (worst >= MIN_TEXT) {
+    return alias;
+  }
   ctx.notes.push(
     `Neither white nor the dark neutral reaches ${MIN_TEXT}:1 on color.brand.${ctx.fam.p} (best ${worst.toFixed(2)}:1). ${roleToken(ctx, 'engines.brand-fill')} uses ${fallback} instead.`,
   );
@@ -327,14 +366,18 @@ function decideBrandTint(ctx: Context, brandFill: string): string {
 // The entry of the table at a token path.
 function entryAt(table: ReadonlyMap<string, Entry>, path: string): Entry {
   const entry = table.get(path);
-  if (entry === undefined) throw new Error(`The semantic role table has no token ${path}`);
+  if (entry === undefined) {
+    throw new Error(`The semantic role table has no token ${path}`);
+  }
   return entry;
 }
 
 // The hex of a state of an action, as the table gives it for a theme. A text color that is chosen by contrast has no hex of its own.
 function stateHex(ctx: Context, entry: Entry, mode: Mode): string {
   const value = resolveSpec(entry[mode], ctx);
-  if (isOn(value)) throw new Error(`The semantic role table gives ${entry.path} no color of its own`);
+  if (isOn(value)) {
+    throw new Error(`The semantic role table gives ${entry.path} no color of its own`);
+  }
   return hexOf(ctx, value);
 }
 
@@ -351,7 +394,9 @@ function decideWarning(ctx: Context, table: ReadonlyMap<string, Entry>): string 
   const worst = Math.min(
     ...MODES.map((m) => bestScore(ctx, m, [ctx.hexOfAlias(alias), state(m, 'background-hover'), state(m, 'background-pressed')])),
   );
-  if (worst >= MIN_TEXT) return alias;
+  if (worst >= MIN_TEXT) {
+    return alias;
+  }
   ctx.notes.push(
     `Text on color.brand.${ctx.fam.w} and its hover and pressed grades reaches only ${worst.toFixed(2)}:1, below ${MIN_TEXT}:1. Warning fills use ${fallback} instead.`,
   );
@@ -426,7 +471,9 @@ const applies = (entry: Entry, ctx: Context): boolean =>
 
 function expandTable(table: z.infer<typeof registrySchema>['tokens'], ctx: Context): Entry[] {
   return table.flatMap((raw) => {
-    if ('group' in raw) return expandGroup(raw, ctx);
+    if ('group' in raw) {
+      return expandGroup(raw, ctx);
+    }
     return applies(raw, ctx) ? [raw] : [];
   });
 }
@@ -434,14 +481,18 @@ function expandTable(table: z.infer<typeof registrySchema>['tokens'], ctx: Conte
 function describe(entry: Entry, mode: Mode, ctx: Context): string {
   const text = mode === 'dark' && entry.descDark ? entry.descDark : entry.desc;
   const chosen = typeof text === 'string' ? text : text[optionOf(ctx.cfg, text.variant) ?? ''];
-  if (chosen === undefined) throw new Error(`The semantic role table has no description of ${entry.path} for the config`);
+  if (chosen === undefined) {
+    throw new Error(`The semantic role table has no description of ${entry.path} for the config`);
+  }
   return fill(chosen, { inkLabel: ctx.label });
 }
 
 // The value of a token that was settled, by its path.
 function settled(values: ReadonlyMap<string, Value>, path: string): Value {
   const value = values.get(path);
-  if (value === undefined) throw new Error(`The semantic role table has no value for ${path}`);
+  if (value === undefined) {
+    throw new Error(`The semantic role table has no value for ${path}`);
+  }
   return value;
 }
 
@@ -464,12 +515,19 @@ function buildMode(mode: Mode, entries: readonly Entry[], ctx: Context): Record<
   const texts: { readonly path: string; readonly on: OnSpec }[] = [];
   for (const e of entries) {
     const v = resolveSpec(e[mode], ctx);
-    if (isOn(v)) texts.push({ path: e.path, on: v });
-    else values.set(e.path, v);
+    if (isOn(v)) {
+      texts.push({ path: e.path, on: v });
+    } else {
+      values.set(e.path, v);
+    }
   }
-  for (const { path, on } of texts) values.set(path, pickOn(ctx, inksOf(on, mode, ctx), fillHexes(on, values, ctx)));
+  for (const { path, on } of texts) {
+    values.set(path, pickOn(ctx, inksOf(on, mode, ctx), fillHexes(on, values, ctx)));
+  }
   const root: Record<string, Token | TokenTree> = {};
-  for (const e of entries) setPath(root, e.path, { $type: 'color', $value: settled(values, e.path), $description: describe(e, mode, ctx) });
+  for (const e of entries) {
+    setPath(root, e.path, { $type: 'color', $value: settled(values, e.path), $description: describe(e, mode, ctx) });
+  }
   return root;
 }
 
@@ -479,16 +537,20 @@ function buildMode(mode: Mode, entries: readonly Entry[], ctx: Context): Record<
 const BRIGHT_TEXT_GRADE = 80;
 function decidePrimaryBright(ctx: Context): string {
   const fallback = ctx.ramp('p', 30);
-  if (ctx.cfg.roles.primaryAction !== 'bright') return fallback;
+  if (ctx.cfg.roles.primaryAction !== 'bright') {
+    return fallback;
+  }
   const alias = brandAliasFor(ctx, 'p');
-  if (!alias)
+  if (!alias) {
     throw new Error(`roles.primaryAction is "bright", but the brand has no color named ${ctx.fam.p} to fill primary actions with. Use "solid".`);
+  }
   const gray = ctx.hexOfAlias(ctx.ramp('n', BRIGHT_TEXT_GRADE));
   const worst = Math.min(...[alias, ctx.ramp('p', 20), ctx.ramp('p', 30)].map((fillAlias) => contrast(gray, ctx.hexOfAlias(fillAlias))));
-  if (worst < MIN_TEXT)
+  if (worst < MIN_TEXT) {
     throw new Error(
       `roles.primaryAction is "bright", but dark gray text reaches only ${worst.toFixed(2)}:1 on color.brand.${ctx.fam.p} and its hover and pressed grades, below ${MIN_TEXT}:1. "bright" needs a light primary color. Use "solid".`,
     );
+  }
   return alias;
 }
 
@@ -506,10 +568,14 @@ type States = readonly [rest: string, hover: string, pressed: string];
 // The brand color of the primary family with its states, when text can be read on all three. Null when it cannot be used.
 function brandStates(ctx: Context, first: 'darker' | 'lighter', fits: (hex: string) => boolean): States | null {
   const alias = brandAliasFor(ctx, 'p');
-  if (!alias || !fits(ctx.hexOfAlias(alias))) return null;
+  if (!alias || !fits(ctx.hexOfAlias(alias))) {
+    return null;
+  }
   const aliasOf = new Map(GRADES.map((grade) => [ctx.hexOfAlias(ctx.ramp('p', grade)), ctx.ramp('p', grade)]));
   const states = statesOf(ctx.hexOfAlias(alias), [...aliasOf.keys()], { first, fits });
-  if (!states) return null;
+  if (!states) {
+    return null;
+  }
   const [hover, pressed] = states.map((hex) => aliasOf.get(hex) ?? alias);
   return hover === undefined || pressed === undefined ? null : [alias, hover, pressed];
 }
@@ -520,14 +586,17 @@ function decidePrimaryFill(ctx: Context, mode: Mode): States {
   const [rest, hover, pressed] = PRIMARY_GRADES[mode];
   const fallback: States = [ctx.ramp('p', rest), ctx.ramp('p', hover), ctx.ramp('p', pressed)];
   const alias = brandAliasFor(ctx, 'p');
-  if (!alias) return fallback;
+  if (!alias) {
+    return fallback;
+  }
   const page = ctx.hexOfAlias(mode === 'light' ? '{color.white}' : ctx.ramp('n', 95));
   const ink = hexOf(ctx, pickOn(ctx, neutralInks(ctx, mode), [ctx.hexOfAlias(alias)]));
   const own = brandStates(ctx, FIRST_STATE[mode], (hex) => contrast(ink, hex) >= MIN_TEXT && contrast(page, hex) >= MIN_FILL[mode]);
-  if (!own && mode === 'light')
+  if (!own && mode === 'light') {
     ctx.notes.push(
       `color.brand.${ctx.fam.p} cannot fill a solid primary action: its text is not readable in every state, or the action does not show on the page. ${fallback[0]} fills it instead.`,
     );
+  }
   return own ?? fallback;
 }
 
@@ -566,7 +635,9 @@ function decideActions(ctx: Context): Record<string, string> {
 function decideAccentFill(ctx: Context, table: ReadonlyMap<string, Entry>): string {
   const fallback = ctx.ramp('a', 60);
   const alias = ctx.cfg.roles.accentAction === 'solid' ? brandAliasFor(ctx, 'a') : null;
-  if (!alias) return fallback;
+  if (!alias) {
+    return fallback;
+  }
   const state = (name: string) => stateHex(ctx, entryAt(table, `${roleToken(ctx, 'engines.accent-actions')}.${name}`), 'light');
   const worst = bestScore(ctx, 'light', [ctx.hexOfAlias(alias), state('background-hover'), state('background-pressed')]);
   return worst >= MIN_TEXT ? alias : fallback;

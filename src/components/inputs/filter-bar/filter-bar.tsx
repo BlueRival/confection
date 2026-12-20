@@ -22,7 +22,9 @@ interface OptionEntry {
 }
 
 const entries = (list: unknown): OptionEntry[] => {
-  if (!Array.isArray(list)) return [];
+  if (!Array.isArray(list)) {
+    return [];
+  }
   const items: unknown[] = list;
   return items.filter((item): item is OptionEntry => typeof item === 'object' && item !== null);
 };
@@ -44,11 +46,17 @@ const asked = (control: Element, method: string, value: unknown): string | undef
 
 // The words for a value of a control: the label of its option when it has options, else the value.
 const wordsFor = (control: Element, value: unknown): string => {
-  if (control instanceof HTMLSelectElement) return nativeWords(control, value) ?? String(value);
+  if (control instanceof HTMLSelectElement) {
+    return nativeWords(control, value) ?? String(value);
+  }
   const named = asked(control, 'labelFor', value);
-  if (named) return named;
+  if (named) {
+    return named;
+  }
   const option = flatOptions(Reflect.get(control, 'options')).find((o) => o.value === value);
-  if (option) return String(option.label);
+  if (option) {
+    return String(option.label);
+  }
   return asked(control, 'labelOf', value) ?? String(value);
 };
 
@@ -130,7 +138,9 @@ export class CfFilterBar {
     this.host.addEventListener('change', this.handleControl);
     this.host.addEventListener(FIELD_DRAWN, this.refresh);
     this.resizeObserver = resizeObserver(([entry]) => {
-      if (entry) this._wide = entry.contentRect.width >= WIDE;
+      if (entry) {
+        this._wide = entry.contentRect.width >= WIDE;
+      }
     });
     this.resizeObserver.observe(this.host);
   }
@@ -173,7 +183,9 @@ export class CfFilterBar {
       const name = attributeOf(control, 'name') || (control.getAttribute('name') ?? '');
       if (Array.isArray(values)) {
         const list: unknown[] = values;
-        for (const v of list) filters.push(this.entryFor(control, search, v, wordsFor(control, v), `${name}:${String(v)}`));
+        for (const v of list) {
+          filters.push(this.entryFor(control, search, v, wordsFor(control, v), `${name}:${String(v)}`));
+        }
       } else if (value !== undefined && value !== '' && value !== null) {
         filters.push(this.entryFor(control, search, value, search ? String(value) : wordsFor(control, value), name));
       }
@@ -190,33 +202,41 @@ export class CfFilterBar {
   private reset(filter: ActiveFilter): void {
     const { control, value } = filter;
     const values: unknown = Reflect.get(control, 'values');
-    if (Array.isArray(values))
+    if (Array.isArray(values)) {
       Reflect.set(
         control,
         'values',
         values.filter((v) => v !== value),
       );
-    else Reflect.set(control, 'value', '');
+    } else {
+      Reflect.set(control, 'value', '');
+    }
     control.dispatchEvent(new globalThis.Event('input', { bubbles: true, composed: true }));
     control.dispatchEvent(new globalThis.Event('change', { bubbles: true }));
   }
 
   private focusSearch(): void {
     const first = this.controls[0]?.control;
-    if (first instanceof HTMLElement) first.focus();
+    if (first instanceof HTMLElement) {
+      first.focus();
+    }
   }
 
   // Focus moves once the bar has drawn the new list of tags, which the forced render guarantees.
   private removeFilter(index: number): void {
     const filter = this._filters[index];
-    if (!filter) return;
+    if (!filter) {
+      return;
+    }
     this.reset(filter);
     this.focusAfter = index;
     forceUpdate(this.host);
   }
 
   private clearAll(): void {
-    for (const filter of [...this._filters]) this.reset(filter);
+    for (const filter of [...this._filters]) {
+      this.reset(filter);
+    }
     this.focusAfter = 'search';
     forceUpdate(this.host);
   }
@@ -224,20 +244,31 @@ export class CfFilterBar {
   componentDidRender(): void {
     const target = this.focusAfter;
     this.focusAfter = null;
-    if (target === null) return;
+    if (target === null) {
+      return;
+    }
     const tags = Array.from(this.host.shadowRoot?.querySelectorAll<HTMLElement>('.cf-filter-bar__tag') ?? []);
     const tag = typeof target === 'number' ? tags[Math.min(target, tags.length - 1)] : undefined;
-    if (tag) tag.focus();
-    else this.focusSearch();
+    if (tag) {
+      tag.focus();
+    } else {
+      this.focusSearch();
+    }
   }
 
   // "12 of 36 projects", "36 projects", or "No projects match".
   get countText(): string {
     const { count, total } = this;
     const noun = this.noun ?? textOf(this.host, 'results');
-    if (total === undefined && count === undefined) return '';
-    if (count === 0 && this._filters.length) return textOf(this.host, 'noneMatch', { noun });
-    if (count === undefined || total === undefined || count === total) return textOf(this.host, 'countOfNoun', { count: count ?? total ?? 0, noun });
+    if (total === undefined && count === undefined) {
+      return '';
+    }
+    if (count === 0 && this._filters.length) {
+      return textOf(this.host, 'noneMatch', { noun });
+    }
+    if (count === undefined || total === undefined || count === total) {
+      return textOf(this.host, 'countOfNoun', { count: count ?? total ?? 0, noun });
+    }
     return textOf(this.host, 'countOfTotal', { count: count ?? 0, total, noun });
   }
 
@@ -247,7 +278,9 @@ export class CfFilterBar {
   }
 
   private renderTags() {
-    if (!this._filters.length) return null;
+    if (!this._filters.length) {
+      return null;
+    }
     const showClear = this._filters.length >= 2 || this._filters.some((f) => f.search);
     return (
       <div class="cf-filter-bar__summary">
@@ -298,7 +331,9 @@ export class CfFilterBar {
   }
 
   private renderDrawer() {
-    if (this._wide) return null;
+    if (this._wide) {
+      return null;
+    }
     const count = this.count;
     const results = count === undefined ? textOf(this.host, 'showResults') : textOf(this.host, 'showCountResults', { count });
     return (

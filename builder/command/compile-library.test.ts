@@ -24,7 +24,9 @@ const called = (): Record<string, string> =>
 
 beforeEach(() => {
   base = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'compile-library-'));
-  for (const folder of ['confection', 'work']) fs.mkdirSync(at(folder));
+  for (const folder of ['confection', 'work']) {
+    fs.mkdirSync(at(folder));
+  }
   fs.writeFileSync(at('confection', 'package.json'), '{}');
 });
 afterEach(() => removeWhole(base));

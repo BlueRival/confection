@@ -130,7 +130,9 @@ const tokensHtml = (item: Item, tokens: Library['tokens']): string => {
 };
 
 const guidanceHtml = ({ guidance }: Item, addressOf: AddressOf): string => {
-  if (guidance === undefined) return '';
+  if (guidance === undefined) {
+    return '';
+  }
   const { whenToUse, whenNotToUse, contentRules, accessibility, relatedItems } = guidance;
   const parts = [
     ['When to use it', whenToUse],

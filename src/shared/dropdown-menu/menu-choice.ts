@@ -26,7 +26,9 @@ export const choiceOf = (item: DropdownMenuEntry): MenuChoice => {
 const listAfter = <Item extends DropdownMenuEntry>(items: readonly Item[], chosen: DropdownMenuEntry): Item[] => {
   const group = menuSections(items).find((section) => section.items.some((item) => item === chosen))?.items ?? [];
   return items.map((item) => {
-    if (item === chosen) return item.type ? { ...item, checked: checkedAfter(item) } : item;
+    if (item === chosen) {
+      return item.type ? { ...item, checked: checkedAfter(item) } : item;
+    }
     return chosen.type === 'radio' && item.type === 'radio' && group.includes(item) ? { ...item, checked: false } : item;
   });
 };

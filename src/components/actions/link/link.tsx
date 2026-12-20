@@ -31,7 +31,9 @@ export class CfLink {
   @Prop({ reflect: true }) arrow = false;
 
   private trailingIcon() {
-    if (this.external) return [ICON_JOINER, <Icon name={NEW_TAB_ICON} class="cf-link__icon" />];
+    if (this.external) {
+      return [ICON_JOINER, <Icon name={NEW_TAB_ICON} class="cf-link__icon" />];
+    }
     return this.arrow ? [ICON_JOINER, <Icon name="arrow-right" class="cf-link__icon" />] : null;
   }
 

@@ -19,7 +19,9 @@ export function constantsOf(tokens: readonly SampleToken[]): Constant[] {
   const settings = tokens.filter(isComponent).flatMap((token) => token.settings.map((setting) => ({ tag: token.tag, setting })));
   for (const { tag, setting } of settings) {
     const { value, property } = setting;
-    if (!isList(value) || constantFor(setting, constants) !== null) continue;
+    if (!isList(value) || constantFor(setting, constants) !== null) {
+      continue;
+    }
     const taken = constants.filter((one) => one.setting === property.name).length;
     constants.push({ name: taken === 0 ? property.name : `${property.name}${taken + 1}`, value, tag, setting: property.name });
   }

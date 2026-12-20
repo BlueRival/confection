@@ -102,7 +102,9 @@ export class CfPeriodSelection {
   componentWillLoad(): void {
     this.applied = appliedFor(DEFAULT_PERIOD, this.todayDate(), this.language);
     // A custom range that is set in the markup is checked at once, so an invalid one shows its errors.
-    if (this.period === 'custom' && (this.from || this.to)) this.submit();
+    if (this.period === 'custom' && (this.from || this.to)) {
+      this.submit();
+    }
     this.recompute();
   }
 
@@ -110,7 +112,9 @@ export class CfPeriodSelection {
   @Watch('today')
   @Watch('timeZone')
   recompute(): void {
-    if (this.period === 'custom') return;
+    if (this.period === 'custom') {
+      return;
+    }
     this.applied = appliedFor(this.period, this.todayDate(), this.language);
     this.errors = [];
   }
@@ -118,7 +122,9 @@ export class CfPeriodSelection {
   // Tells the page about a new range, once for each range.
   componentDidRender(): void {
     const { start, end, preset } = this.applied;
-    if (this.fired === `${start}|${end}`) return;
+    if (this.fired === `${start}|${end}`) {
+      return;
+    }
     this.fired = `${start}|${end}`;
     this.cfPeriodChange.emit({ start, end, label: this.statement(), period: preset });
   }
@@ -127,21 +133,27 @@ export class CfPeriodSelection {
   private submit(): boolean {
     const { errors, start, end } = checkRange({ from: this.from, to: this.to }, this.todayDate(), this.language);
     this.errors = errors;
-    if (errors.length) return false;
+    if (errors.length) {
+      return false;
+    }
     this.applied = { start, end, note: '', preset: 'custom' };
     return true;
   }
 
   private readonly handleSubmit = (event: Event): void => {
     event.preventDefault();
-    if (this.submit()) this.announcement = textOf(this.host, 'showingPeriod', { period: this.statement() });
+    if (this.submit()) {
+      this.announcement = textOf(this.host, 'showingPeriod', { period: this.statement() });
+    }
   };
 
   // A preset applies at once and clears the custom dates. "Custom range" keeps the previous period until Apply.
   private readonly handlePeriod = (event: Event): void => {
     this.period = (event.target as HTMLInputElement).value;
     this.errors = [];
-    if (this.period === 'custom') return;
+    if (this.period === 'custom') {
+      return;
+    }
     this.from = '';
     this.to = '';
     this.announcement = textOf(this.host, 'showingPeriod', { period: this.statement() });

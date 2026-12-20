@@ -24,7 +24,9 @@ export function readDrawings(): string {
   const partOf = (one: Element, origin: DOMRect): Part[] => {
     const box = one.getBoundingClientRect();
     // A browser adds the body of a table where the HTML has none, and the template of a framework does not. It draws nothing of its own.
-    if ((box.width < 0.5 && box.height < 0.5) || one.localName === 'tbody') return [];
+    if ((box.width < 0.5 && box.height < 0.5) || one.localName === 'tbody') {
+      return [];
+    }
     const style = getComputedStyle(one);
     const place = [box.left - origin.left, box.top - origin.top, box.width, box.height].map(tenth);
     return [

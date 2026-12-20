@@ -13,7 +13,9 @@ export const holdsCurrent = (item: PrimaryNavigationItem): boolean =>
  */
 export function entriesThatFit(row: number, entries: readonly number[], button: number): number {
   const total = entries.reduce((sum, width) => sum + width, 0);
-  if (button === 0 || total <= row) return entries.length;
+  if (button === 0 || total <= row) {
+    return entries.length;
+  }
   let left = row - button;
   const firstOut = entries.findIndex((width) => {
     left -= width;

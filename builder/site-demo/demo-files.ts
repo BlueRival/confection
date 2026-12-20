@@ -13,7 +13,9 @@ export function elementsOf(page: string, prefix: string): string[] {
 export function importsOf(code: string): string[] {
   return Array.from(code.matchAll(IMPORT), (match) => {
     const specifier = match[1] ?? '';
-    if (!/^\.\/[^/]+$/u.test(specifier)) throw new Error(`A demo serves one folder, and a script imports ${specifier}.`);
+    if (!/^\.\/[^/]+$/u.test(specifier)) {
+      throw new Error(`A demo serves one folder, and a script imports ${specifier}.`);
+    }
     return specifier.slice(2);
   });
 }
@@ -23,7 +25,9 @@ export function filesNeeded(elements: readonly string[], read: (name: string) =>
   const found = new Set<string>();
   const waiting = elements.map((element) => `${element}.js`);
   for (let name = waiting.pop(); name !== undefined; name = waiting.pop()) {
-    if (found.has(name)) continue;
+    if (found.has(name)) {
+      continue;
+    }
     found.add(name);
     waiting.push(...importsOf(read(name)));
   }

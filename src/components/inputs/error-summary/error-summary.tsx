@@ -63,7 +63,9 @@ export class CfErrorSummary {
   componentDidRender(): void {
     const wanted = this.focusWanted;
     this.focusWanted = false;
-    if (wanted && this.hasErrors) void this.focusSummary();
+    if (wanted && this.hasErrors) {
+      void this.focusSummary();
+    }
   }
 
   // The element an error link points to, found by id in the same tree as the summary, then in the document.
@@ -83,9 +85,13 @@ export class CfErrorSummary {
   private handleClick(event: Event, error: { href: string; message: string }): void {
     const proceed = !this.cfSelectError.emit({ href: error.href, message: error.message }).defaultPrevented;
     event.preventDefault();
-    if (!proceed) return;
+    if (!proceed) {
+      return;
+    }
     const target = this.findTarget(error.href);
-    if (!target) return;
+    if (!target) {
+      return;
+    }
     // A cf-* control delegates focus to the control inside it. Its host holds the label, so the host is scrolled to.
     target.focus({ preventScroll: true });
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -93,7 +99,9 @@ export class CfErrorSummary {
   }
 
   render() {
-    if (!this.hasErrors) return null;
+    if (!this.hasErrors) {
+      return null;
+    }
     return (
       <div part="summary" class="cf-error-summary" role="alert" tabindex={-1} aria-labelledby="heading">
         <div class="cf-error-summary__header">

@@ -209,7 +209,9 @@ describe('data-table', () => {
     const scroller = inside(host, '.cf-data-table__scroller');
     const more = (): string[] => [...inside(host, '.cf-data-table__frame').classList].filter((name) => name.includes('more'));
     const size = { scrollWidth: 300, clientWidth: 300, scrollLeft: 0 };
-    for (const name of ['scrollWidth', 'clientWidth', 'scrollLeft'] as const) Object.defineProperty(scroller, name, { get: () => size[name] });
+    for (const name of ['scrollWidth', 'clientWidth', 'scrollLeft'] as const) {
+      Object.defineProperty(scroller, name, { get: () => size[name] });
+    }
     await resized();
     expect(more()).toEqual([]);
     size.clientWidth = 200;
@@ -231,7 +233,9 @@ describe('data-table', () => {
     }
     expect(empty()).toEqual([false, false]);
     host.replaceChildren();
-    for (const name of ['toolbar', 'footer']) await send(inside(host, `slot[name="${name}"]`), new Event('slotchange'));
+    for (const name of ['toolbar', 'footer']) {
+      await send(inside(host, `slot[name="${name}"]`), new Event('slotchange'));
+    }
     expect(empty()).toEqual([true, true]);
   });
 

@@ -22,7 +22,9 @@ function cssPropertiesOf(start: string, reads: readonly Read[]): string[] {
   const seen = new Set([start]);
   // A set gives the members that are added to it while it is gone through.
   for (const property of seen) {
-    if (property.startsWith('--')) for (const { name, by } of reads) if (name === property) seen.add(by);
+    if (property.startsWith('--')) {
+      for (const { name, by } of reads) if (name === property) seen.add(by);
+    }
   }
   return [...seen].filter((property) => !property.startsWith('--'));
 }

@@ -66,18 +66,24 @@ export class CfChoroplethMap extends CfChart {
   // Value by state name.
   private get valueByState(): Map<string, number> {
     const found = new Map<string, number>();
-    for (const d of this.data ?? []) if (typeof d.state === 'string' && typeof d.value === 'number') found.set(d.state, d.value);
+    for (const d of this.data ?? []) {
+      if (typeof d.state === 'string' && typeof d.value === 'number') found.set(d.state, d.value);
+    }
     return found;
   }
 
   // The class edges, from clean ticks, and the ramp step of each class.
   private get classes(): ValueClasses {
     const vals = [...this.valueByState.values()];
-    if (!vals.length) return { edges: [], steps: [] };
+    if (!vals.length) {
+      return { edges: [], steps: [] };
+    }
     let edges: number[] = [];
     for (const count of [6, 5, 4, 3, 2]) {
       edges = niceTicks(Math.min(0, ...vals), Math.max(...vals), count);
-      if (edges.length - 1 <= MAX_BINS) break;
+      if (edges.length - 1 <= MAX_BINS) {
+        break;
+      }
     }
     const m = Math.max(1, edges.length - 1);
     return { edges, steps: [...(STEPS[m] ?? STEPS[MAX_BINS] ?? [])] };
@@ -85,9 +91,13 @@ export class CfChoroplethMap extends CfChart {
 
   private stepOf(value: number | null): number | null {
     const { edges, steps } = this.classes;
-    if (typeof value !== 'number' || !edges.length) return null;
+    if (typeof value !== 'number' || !edges.length) {
+      return null;
+    }
     let k = 0;
-    while (k < steps.length - 1 && value >= (edges[k + 1] ?? Infinity)) k += 1;
+    while (k < steps.length - 1 && value >= (edges[k + 1] ?? Infinity)) {
+      k += 1;
+    }
     return steps[k] ?? null;
   }
 
@@ -134,7 +144,9 @@ export class CfChoroplethMap extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     return { value: formatValue(p.value, this.fmt), label: p.label };
   }
 
@@ -142,14 +154,18 @@ export class CfChoroplethMap extends CfChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (!p) return;
+      if (!p) {
+        return;
+      }
       this.cfPointFocus.emit({ index: this.active, state: p.state.name, value: p.value });
     }
   }
 
   protected override renderLegend(): VNode | null {
     const { edges, steps } = this.classes;
-    if (!edges.length) return null;
+    if (!edges.length) {
+      return null;
+    }
     const missing = this.points.some((p) => p.value === null);
     const edgeText = tickFormat(edges, this.fmt);
     const range = (k: number): string =>
@@ -174,14 +190,18 @@ export class CfChoroplethMap extends CfChart {
 
   protected override renderPlot(w: number): VNode | null {
     const cell = this.cell;
-    if (!cell) return null;
+    if (!cell) {
+      return null;
+    }
     const x0 = Math.floor((w - cell * COLS) / 2);
     const gap = cell >= 40 ? 2 : 1;
     const pts = this.points;
     const at = (c: StateTile): { x: number; y: number; s: number } => ({ x: x0 + c.col * cell + gap, y: c.row * cell + gap, s: cell - 2 * gap });
     const activePoint = this.active >= 0 ? pts[this.active] : undefined;
     const outline = activePoint ? at(activePoint.state) : null;
-    if (outline) this.anchor = { x: outline.x + outline.s / 2, y: outline.y };
+    if (outline) {
+      this.anchor = { x: outline.x + outline.s / 2, y: outline.y };
+    }
     return (
       <Fragment>
         {pts.map((p, i) => this.renderTile(p, i, at(p.state), cell >= 46))}

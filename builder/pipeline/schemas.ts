@@ -15,7 +15,9 @@ export const functionOf = <Signature extends (...args: never[]) => unknown>() =>
 /** The value as `schema` reads it. A value that does not fit is a builder error: what the value is (a file, or a token of a file), then what is wrong and where. */
 export function parsed<Schema extends z.ZodType>(schema: Schema, value: unknown, what: string): z.infer<Schema> {
   const result = schema.safeParse(value);
-  if (!result.success) throw new BuilderError(`${what}: ${z.prettifyError(result.error)}`);
+  if (!result.success) {
+    throw new BuilderError(`${what}: ${z.prettifyError(result.error)}`);
+  }
   return result.data;
 }
 

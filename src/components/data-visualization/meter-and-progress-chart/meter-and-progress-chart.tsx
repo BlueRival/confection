@@ -71,8 +71,12 @@ export class CfMeterAndProgressChart extends CfChart {
 
   // The end of the track.
   private get scaleMax(): number {
-    if (this.max > 0) return this.max;
-    if (this.format === 'percent') return 100;
+    if (this.max > 0) {
+      return this.max;
+    }
+    if (this.format === 'percent') {
+      return 100;
+    }
     const top = Math.max(0, ...this.points.flatMap((p) => [p.value, p.target]));
     return nth(niceTicks(0, top, 4), -1);
   }
@@ -84,7 +88,9 @@ export class CfMeterAndProgressChart extends CfChart {
   // "On target" or how far below or above, in the unit of the value. A percent measure counts in points.
   private status(p: MeterPoint): string {
     const gap = Math.abs(p.value - p.target);
-    if (gap === 0) return textOf(this.host, 'onTarget');
+    if (gap === 0) {
+      return textOf(this.host, 'onTarget');
+    }
     const amount =
       this.format === 'percent'
         ? textOf(this.host, 'points', { amount: formatValue(gap, { format: 'number', digits: 1 }) })
@@ -112,7 +118,9 @@ export class CfMeterAndProgressChart extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     const label = p.target
       ? textOf(this.host, 'targetReading', { label: p.label, target: formatValue(p.target, this.fmt), status: this.status(p).replace(/^On/, 'on') })
       : textOf(this.host, 'noTargetReading', { label: p.label });
@@ -156,7 +164,9 @@ export class CfMeterAndProgressChart extends CfChart {
 
   protected override renderPlot(w: number): VNode | null {
     const pts = this.points;
-    if (!pts.length) return null;
+    if (!pts.length) {
+      return null;
+    }
     const m = this.measure(w);
     return <Fragment>{pts.map((p, i) => this.renderRow(m, p, i))}</Fragment>;
   }
@@ -169,7 +179,9 @@ export class CfMeterAndProgressChart extends CfChart {
     const by = cy - mark / 2;
     const rowLines = m.lines[i] ?? [];
     const slot = Math.min(8, Math.max(1, p.color));
-    if (active) this.anchor = { x: x(p.value), y: by + mark + TICK_OVERHANG + 6 };
+    if (active) {
+      this.anchor = { x: x(p.value), y: by + mark + TICK_OVERHANG + 6 };
+    }
     return (
       <Fragment>
         <rect

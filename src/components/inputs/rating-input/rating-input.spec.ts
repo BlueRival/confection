@@ -77,7 +77,9 @@ describe('rating-input', () => {
     };
     expect(await shown('9')).toEqual([['100%', '100%'], ['2 out of 2']]);
     expect(await shown('-1')).toEqual([['0%', '0%'], ['0 out of 2']]);
-    for (const none of ['', 'many']) expect(await shown(none)).toEqual([['0%', '0%'], ['Not rated yet']]);
+    for (const none of ['', 'many']) {
+      expect(await shown(none)).toEqual([['0%', '0%'], ['Not rated yet']]);
+    }
   });
 
   it('has from 2 to 10 stars, and 5 when the number makes no sense', async () => {

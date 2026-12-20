@@ -24,8 +24,12 @@ export function placeSubmenu(item: DOMRect, submenu: HTMLElement): SubmenuPlace 
   const up = item.top + height > window.innerHeight && item.bottom - height >= 0;
   const [right, left] = [item.right + width <= window.innerWidth, item.left - width >= 0];
   const [after, before] = getComputedStyle(submenu).direction === 'rtl' ? [left, right] : [right, left];
-  if (after) return { side: 'after', up };
-  if (before) return { side: 'before', up };
+  if (after) {
+    return { side: 'after', up };
+  }
+  if (before) {
+    return { side: 'before', up };
+  }
   return { side: 'inside', up: false };
 }
 

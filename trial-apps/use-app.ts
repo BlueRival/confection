@@ -29,7 +29,9 @@ async function serve(page: Page, folder: string): Promise<void> {
   await page.route(`${ORIGIN}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     const file = path.join(folder, pathname === '/' ? 'index.html' : pathname);
-    if (!file.startsWith(folder + path.sep) || !fs.existsSync(file)) return route.fulfill({ status: 404, body: 'Not found' });
+    if (!file.startsWith(folder + path.sep) || !fs.existsSync(file)) {
+      return route.fulfill({ status: 404, body: 'Not found' });
+    }
     return route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
   });
 }
@@ -38,11 +40,15 @@ function collectErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(`exception: ${error.message}`));
   page.on('console', (message) => {
-    if (message.type() === 'error' || message.type() === 'warning') errors.push(`console ${message.type()}: ${message.text()}`);
+    if (message.type() === 'error' || message.type() === 'warning') {
+      errors.push(`console ${message.type()}: ${message.text()}`);
+    }
   });
   page.on('requestfailed', (request) => errors.push(`request failed: ${request.url()}`));
   page.on('response', (response) => {
-    if (response.status() >= 400) errors.push(`status ${response.status()}: ${response.url()}`);
+    if (response.status() >= 400) {
+      errors.push(`status ${response.status()}: ${response.url()}`);
+    }
   });
   return errors;
 }
@@ -123,7 +129,9 @@ export async function useExample(browser: Browser, folder: string): Promise<Exam
     const errors = collectErrors(page);
     const logged: string[] = [];
     page.on('console', (message) => {
-      if (message.type() === 'log') logged.push(message.text());
+      if (message.type() === 'log') {
+        logged.push(message.text());
+      }
     });
     await serve(page, folder);
     await page.goto(`${ORIGIN}/example.html`, { waitUntil: 'load' });
@@ -131,7 +139,9 @@ export async function useExample(browser: Browser, folder: string): Promise<Exam
     const names: string[] = [];
     for (const name of EXAMPLE_BUTTONS) {
       const button = page.getByRole('button', { name, exact: true });
-      if ((await button.count()) !== 1) continue;
+      if ((await button.count()) !== 1) {
+        continue;
+      }
       names.push(name);
       await button.click();
     }

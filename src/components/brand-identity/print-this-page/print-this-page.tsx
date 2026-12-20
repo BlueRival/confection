@@ -34,7 +34,9 @@ export class CfPrintThisPage {
 
   private readonly handleClick = (): void => {
     const proceed = !this.cfPrint.emit().defaultPrevented;
-    if (proceed) this.print();
+    if (proceed) {
+      this.print();
+    }
   };
 
   render() {

@@ -56,7 +56,9 @@ export class CfSideNavigation {
   itemsChanged(): void {
     const open = new Set(this.openGroups);
     (this.items ?? []).forEach((item, index) => {
-      if (item.children?.some((child) => child.current)) open.add(index);
+      if (item.children?.some((child) => child.current)) {
+        open.add(index);
+      }
     });
     this.openGroups = open;
   }
@@ -71,7 +73,9 @@ export class CfSideNavigation {
   }
 
   private setOpen(open: boolean): void {
-    if (open === this.open) return;
+    if (open === this.open) {
+      return;
+    }
     this.open = open;
     this.cfToggle.emit({ open });
   }
@@ -79,8 +83,11 @@ export class CfSideNavigation {
   private toggleGroup(index: number): void {
     const open = new Set(this.openGroups);
     const opening = !open.has(index);
-    if (opening) open.add(index);
-    else open.delete(index);
+    if (opening) {
+      open.add(index);
+    } else {
+      open.delete(index);
+    }
     this.openGroups = open;
     this.cfToggle.emit({ open: opening, label: this.items[index]?.label });
   }

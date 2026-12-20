@@ -31,6 +31,8 @@ if (import.meta.main) {
     changes: read('CHANGELOG.md'),
     readme: read('README.md'),
   });
-  for (const problem of problems) console.error(problem);
+  for (const problem of problems) {
+    console.error(problem);
+  }
   process.exitCode = problems.length === 0 ? 0 : 1;
 }

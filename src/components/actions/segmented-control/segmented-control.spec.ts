@@ -106,7 +106,9 @@ describe('segmented-control', () => {
     const host = await mountElement<SegmentedHost>('cf-segmented-control', { label: 'Period', multiple: true, name: 'p' }, OPTIONS);
     const segments = allInside(host, '[part="segment"]');
     const changes = heard(host, 'change');
-    for (const index of [1, 0, 2, 1]) await click(segments[index]!);
+    for (const index of [1, 0, 2, 1]) {
+      await click(segments[index]!);
+    }
     expect(changes).toEqual([
       { value: 'week', values: ['week'] },
       { value: 'day', values: ['day', 'week'] },

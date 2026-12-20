@@ -223,7 +223,9 @@ describe('where the list of a combobox opens', () => {
   it('keeps the focus in the field while the toggle button or an option is pressed', async () => {
     const { host } = await fruit({ open: true });
     const pressed = [inside(host, '.cf-combobox__toggle'), allInside(host, '[role="option"]')[0]!];
-    for (const target of pressed) expect((await point(target, 'mousedown')).defaultPrevented).toBe(true);
+    for (const target of pressed) {
+      expect((await point(target, 'mousedown')).defaultPrevented).toBe(true);
+    }
   });
 
   it('makes no option active when every option is disabled', async () => {

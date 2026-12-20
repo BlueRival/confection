@@ -148,7 +148,9 @@ export class CfTable extends CfSkeletonElement {
   }
 
   private renderCaption(): VNode | null {
-    if (!this.caption) return null;
+    if (!this.caption) {
+      return null;
+    }
     return (
       <caption part="caption" class={this.captionClasses()}>
         <span part="caption-title" class="cf-table-caption__title">

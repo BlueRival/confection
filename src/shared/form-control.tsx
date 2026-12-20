@@ -33,7 +33,9 @@ export abstract class CfFormControl extends CfField {
   // Enter submits the form, as it does in a native single-line input. A native input inside a shadow root does not
   // reach its host's form, so the host submits it.
   readonly submitOnEnter = (event: KeyboardEvent): void => {
-    if (event.key !== 'Enter' || event.isComposing || !this.form) return;
+    if (event.key !== 'Enter' || event.isComposing || !this.form) {
+      return;
+    }
     event.preventDefault();
     this.internals.setFormValue(this.formValue);
     this.form.requestSubmit();

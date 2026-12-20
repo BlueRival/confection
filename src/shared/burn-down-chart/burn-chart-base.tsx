@@ -57,7 +57,9 @@ export abstract class CfBurnChartBase extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const d = this.dates[i];
-    if (!d) return null;
+    if (!d) {
+      return null;
+    }
     return {
       value: this.lines.map((l) => `${l.label} ${formatValue(l.values[i], this.fmt)}`).join(', '),
       label: dateFormat(this.language, 'long').format(time(d.date)),
@@ -86,13 +88,19 @@ export abstract class CfBurnChartBase extends CfChart {
   // The nearest date to a pointer position becomes the active reading.
   private pick(event: PointerEvent, xs: readonly number[]): void {
     const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
-    if (!svgEl || !xs.length) return;
+    if (!svgEl || !xs.length) {
+      return;
+    }
     const x = event.clientX - svgEl.getBoundingClientRect().left;
     let best = 0;
     xs.forEach((px, i) => {
-      if (Math.abs(px - x) < Math.abs(nth(xs, best) - x)) best = i;
+      if (Math.abs(px - x) < Math.abs(nth(xs, best) - x)) {
+        best = i;
+      }
     });
-    if (best !== this.active) this.active = best;
+    if (best !== this.active) {
+      this.active = best;
+    }
   }
 
   protected override renderLegend(): VNode {
@@ -114,7 +122,9 @@ export abstract class CfBurnChartBase extends CfChart {
 
   protected override renderTooltip(): VNode | null {
     const d = this.dates[this.active];
-    if (!d) return null;
+    if (!d) {
+      return null;
+    }
     const p = this.prefix;
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
@@ -139,7 +149,9 @@ export abstract class CfBurnChartBase extends CfChart {
   private measure(w: number, plotH: number): BurnFrame | null {
     const dates = this.dates;
     const lines = this.lines;
-    if (dates.length < 2 || !lines.length) return null;
+    if (dates.length < 2 || !lines.length) {
+      return null;
+    }
     const ts = dates.map((d) => time(d.date));
     const all = lines.flatMap((l) => l.values).filter((v): v is number => typeof v === 'number');
     const ticks = niceTicks(0, Math.max(1, ...all), Math.max(2, Math.round(plotH / 64)));
@@ -237,9 +249,13 @@ export abstract class CfBurnChartBase extends CfChart {
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const f = this.measure(w, plotH);
-    if (!f) return null;
+    if (!f) {
+      return null;
+    }
     const p = f.prefix;
-    if (this.active >= 0) this.anchor = { x: nth(f.xs, this.active), y: f.top };
+    if (this.active >= 0) {
+      this.anchor = { x: nth(f.xs, this.active), y: f.top };
+    }
     const hit = Math.round(nth(f.xs, this.active)) + 0.5;
     return (
       <Fragment>

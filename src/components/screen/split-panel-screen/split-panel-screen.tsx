@@ -78,7 +78,9 @@ export class CfSplitPanelScreen {
 
   @Watch('open')
   openChanged(next: boolean, previous: boolean): void {
-    if (next && previous === false) this.opened = true;
+    if (next && previous === false) {
+      this.opened = true;
+    }
   }
 
   componentDidRender(): void {
@@ -92,7 +94,9 @@ export class CfSplitPanelScreen {
     // Closing the panel gives focus back to the control that opened it, once the main content is drawn again.
     const opener = this.returnTo;
     this.returnTo = null;
-    if (opener?.isConnected) opener.focus();
+    if (opener?.isConnected) {
+      opener.focus();
+    }
   }
 
   private get horizontal(): boolean {
@@ -112,7 +116,9 @@ export class CfSplitPanelScreen {
 
   private focusTitle(): void {
     const title = this.host.shadowRoot?.querySelector('[part="title"]');
-    if (title instanceof HTMLElement) title.focus();
+    if (title instanceof HTMLElement) {
+      title.focus();
+    }
   }
 
   // The control the reader used last in the main content gets focus back when the panel closes.
@@ -129,19 +135,25 @@ export class CfSplitPanelScreen {
 
   private setSize(size: number): void {
     const next = clamp(size);
-    if (next === this.size) return;
+    if (next === this.size) {
+      return;
+    }
     this.size = next;
     this.cfResize.emit({ size: next });
   }
 
   private readonly handlePointerDown = (event: PointerEvent): void => {
-    if (event.currentTarget instanceof HTMLElement) event.currentTarget.setPointerCapture(event.pointerId);
+    if (event.currentTarget instanceof HTMLElement) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
     this.dragging = true;
   };
 
   private readonly handlePointerMove = (event: PointerEvent): void => {
     const body = this.body();
-    if (!this.dragging || !body) return;
+    if (!this.dragging || !body) {
+      return;
+    }
     const rect = body.getBoundingClientRect();
     const rtl = getComputedStyle(this.host).direction === 'rtl';
     const horizontalShare = (rect.bottom - event.clientY) / rect.height;
@@ -169,12 +181,19 @@ export class CfSplitPanelScreen {
     const step = box ? (tokenPx(this.host, '--cf-space-200') / (this.horizontal ? box.height : box.width)) * 100 : 0;
     const grow = this.horizontal ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft';
     const shrink = this.horizontal ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight';
-    if (event.key === grow) this.setSize(this.size + step);
-    else if (event.key === shrink) this.setSize(this.size - step);
-    else if (event.key === 'Home') this.setSize(MIN);
-    else if (event.key === 'End') this.setSize(MAX);
-    else if (event.key === 'Enter') this.toggleSmallest();
-    else return;
+    if (event.key === grow) {
+      this.setSize(this.size + step);
+    } else if (event.key === shrink) {
+      this.setSize(this.size - step);
+    } else if (event.key === 'Home') {
+      this.setSize(MIN);
+    } else if (event.key === 'End') {
+      this.setSize(MAX);
+    } else if (event.key === 'Enter') {
+      this.toggleSmallest();
+    } else {
+      return;
+    }
     event.preventDefault();
   };
 

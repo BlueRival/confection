@@ -134,27 +134,39 @@ export class CfCreateResourceFlow {
   }
 
   private openForm(): void {
-    if (this.view === 'form') return;
+    if (this.view === 'form') {
+      return;
+    }
     this.view = 'form';
     this.cfOpen.emit();
-    if (this.form === 'page') void this.focusFormHeading();
+    if (this.form === 'page') {
+      void this.focusFormHeading();
+    }
   }
 
   private async closeForm(): Promise<void> {
-    if (this.view !== 'form') return;
+    if (this.view !== 'form') {
+      return;
+    }
     this.view = 'list';
     this.cfClose.emit();
     await this.nextDraw();
     const button = this.host.shadowRoot?.querySelector('[part="primary-button"]');
-    if (button instanceof HTMLElement) button.focus();
+    if (button instanceof HTMLElement) {
+      button.focus();
+    }
   }
 
   private async focusFormHeading(): Promise<void> {
     await this.nextDraw();
     const header = this.host.shadowRoot?.querySelector('[part="form-header"]');
-    if (header) await whenDrawn(header);
+    if (header) {
+      await whenDrawn(header);
+    }
     const title = header?.shadowRoot?.querySelector('[part="title"]');
-    if (!(title instanceof HTMLElement)) return;
+    if (!(title instanceof HTMLElement)) {
+      return;
+    }
     title.tabIndex = -1;
     title.focus();
   }
@@ -162,12 +174,17 @@ export class CfCreateResourceFlow {
   // The page may cancel this event to keep the form open. A modal that the reader already closed opens again.
   private requestCancel(fromDialog = false): void {
     const proceed = !this.cfCancel.emit().defaultPrevented;
-    if (proceed) void this.closeForm();
-    else if (fromDialog) callMethod(this.host.shadowRoot?.querySelector('[part="dialog"]'), 'show');
+    if (proceed) {
+      void this.closeForm();
+    } else if (fromDialog) {
+      callMethod(this.host.shadowRoot?.querySelector('[part="dialog"]'), 'show');
+    }
   }
 
   private submit(): void {
-    if (this.busy) return;
+    if (this.busy) {
+      return;
+    }
     this.cfSubmit.emit();
   }
 
@@ -182,7 +199,9 @@ export class CfCreateResourceFlow {
 
   // The fields are slotted, so the form does not own them and does not submit on Enter by itself.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (!submitsOnEnter(event)) return;
+    if (!submitsOnEnter(event)) {
+      return;
+    }
     event.preventDefault();
     this.submit();
   };
@@ -196,11 +215,15 @@ export class CfCreateResourceFlow {
   // view already on the list.
   private readonly handleDialogClose = (event: Event): void => {
     event.stopPropagation();
-    if (this.view === 'form') this.requestCancel(true);
+    if (this.view === 'form') {
+      this.requestCancel(true);
+    }
   };
 
   private readonly handleBreadcrumbClick = (event: Event): void => {
-    if (!isListLink(event)) return;
+    if (!isListLink(event)) {
+      return;
+    }
     event.preventDefault();
     this.requestCancel();
   };

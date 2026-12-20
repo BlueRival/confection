@@ -59,7 +59,9 @@ const LINE_KINDS: readonly (readonly [RegExp, Block['kind']])[] = [
 function startedBy(line: string): Block {
   for (const [pattern, kind] of LINE_KINDS) {
     const match = pattern.exec(line);
-    if (match !== null) return { kind, detail: String(match[1]?.length ?? ''), text: match[2] ?? '' };
+    if (match !== null) {
+      return { kind, detail: String(match[1]?.length ?? ''), text: match[2] ?? '' };
+    }
   }
   return { kind: 'paragraph', detail: '', text: line.trim() };
 }
@@ -71,17 +73,21 @@ function blocksOf(markdown: string): Block[] {
   let open = false;
   for (const line of markdown.split('\n')) {
     const fence = /^```(\w*)$/.exec(line);
-    if (code !== null && fence === null) code.lines.push(line);
-    else if (code !== null) {
+    if (code !== null && fence === null) {
+      code.lines.push(line);
+    } else if (code !== null) {
       blocks.push({ kind: 'code', detail: code.language, text: code.lines.join('\n') });
       code = null;
-    } else if (fence !== null) code = { language: fence[1] ?? '', lines: [] };
-    else {
+    } else if (fence !== null) {
+      code = { language: fence[1] ?? '', lines: [] };
+    } else {
       const block = startedBy(line);
       const last = blocks.at(-1);
-      if (open && block.kind === 'paragraph' && line.trim() !== '' && last !== undefined)
+      if (open && block.kind === 'paragraph' && line.trim() !== '' && last !== undefined) {
         blocks[blocks.length - 1] = { ...last, text: `${last.text} ${block.text}` };
-      else if (line.trim() !== '') blocks.push(block);
+      } else if (line.trim() !== '') {
+        blocks.push(block);
+      }
     }
     open = code === null && fence === null && line.trim() !== '';
   }
@@ -115,10 +121,18 @@ const listKind = (block: Block | undefined): ListKind | null => (block !== undef
 
 // The end of an item and of the lists that end with it, when `next` comes after it. A list inside an item keeps that item open.
 function afterItem(kind: ListKind, outer: ListKind | null, next: ListKind | null): string {
-  if (next === kind) return '</li>';
-  if (next === 'nested') return '<ul>';
-  if (kind !== 'nested') return `</li></${LIST[kind]}>`;
-  if (outer === null) return '</li></ul>';
+  if (next === kind) {
+    return '</li>';
+  }
+  if (next === 'nested') {
+    return '<ul>';
+  }
+  if (kind !== 'nested') {
+    return `</li></${LIST[kind]}>`;
+  }
+  if (outer === null) {
+    return '</li></ul>';
+  }
   return next === outer ? '</li></ul></li>' : `</li></ul></li></${LIST[outer]}>`;
 }
 
@@ -129,15 +143,24 @@ export function textHtml(markdown: string, addressOf: AddressOf = NOWHERE): stri
   return blocks
     .map((block, index) => {
       const kind = listKind(block);
-      if (block.kind === 'heading') return heading(Number(block.detail), block.text);
-      if (block.kind === 'code') return codeBlock(block.text, block.detail);
-      if (kind === null) return `<p>${inlineHtml(block.text, addressOf)}</p>`;
+      if (block.kind === 'heading') {
+        return heading(Number(block.detail), block.text);
+      }
+      if (block.kind === 'code') {
+        return codeBlock(block.text, block.detail);
+      }
+      if (kind === null) {
+        return `<p>${inlineHtml(block.text, addressOf)}</p>`;
+      }
       const before = listKind(blocks[index - 1]);
       // After a nested list the list around it goes on, when there is one.
       const open = before === 'nested' ? outer : before;
       const start = before === null || (kind !== 'nested' && open !== kind) ? `<${LIST[kind]}>` : '';
-      if (kind !== 'nested') outer = kind;
-      else if (before === null) outer = null;
+      if (kind !== 'nested') {
+        outer = kind;
+      } else if (before === null) {
+        outer = null;
+      }
       return `${start}<li>${inlineHtml(block.text, addressOf)}${afterItem(kind, outer, listKind(blocks[index + 1]))}`;
     })
     .join('\n');

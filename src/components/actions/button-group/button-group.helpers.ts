@@ -8,7 +8,9 @@ export const focusable = (element: Element): Element => {
   for (;;) {
     const root = target.shadowRoot;
     const inner = root?.delegatesFocus ? root.querySelector(INNER_FOCUSABLE) : null;
-    if (!inner) return target;
+    if (!inner) {
+      return target;
+    }
     target = inner;
   }
 };
@@ -16,7 +18,9 @@ export const focusable = (element: Element): Element => {
 /** Waits until a custom element has drawn, when it can say so. Any other element is ready at once. */
 export const whenReady = async (element: Element): Promise<void> => {
   const ready: unknown = Reflect.get(element, 'componentOnReady');
-  if (typeof ready !== 'function') return;
+  if (typeof ready !== 'function') {
+    return;
+  }
   const done: unknown = ready.call(element);
   await done;
 };

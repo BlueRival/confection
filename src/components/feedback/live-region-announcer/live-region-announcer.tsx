@@ -75,7 +75,9 @@ export class CfLiveRegionAnnouncer {
 
   private write(level: Politeness, text: string): void {
     const region = this.region(level);
-    if (region) region.textContent = text;
+    if (region) {
+      region.textContent = text;
+    }
   }
 
   /**
@@ -86,7 +88,9 @@ export class CfLiveRegionAnnouncer {
   async announce(message: string, politeness = 'polite'): Promise<void> {
     const level: Politeness = politeness === 'assertive' ? 'assertive' : 'polite';
     this.queues[level].push(message);
-    if (!this.draining[level]) void this.drain(level);
+    if (!this.draining[level]) {
+      void this.drain(level);
+    }
   }
 
   private async drain(level: Politeness): Promise<void> {

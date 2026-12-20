@@ -26,8 +26,11 @@ function readErrors(output: string): { readonly misuse: readonly number[]; reado
   const elsewhere: string[] = [];
   for (const line of output.split('\n').filter((one) => / error TS\d+:/u.test(one))) {
     const at = ERROR.exec(line)?.groups;
-    if (at?.['file']?.endsWith(MISUSE) === true) misuse.add(Number(at['line']));
-    else elsewhere.push(line);
+    if (at?.['file']?.endsWith(MISUSE) === true) {
+      misuse.add(Number(at['line']));
+    } else {
+      elsewhere.push(line);
+    }
   }
   return { misuse: [...misuse].toSorted((a, b) => a - b), elsewhere };
 }

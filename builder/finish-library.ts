@@ -40,7 +40,9 @@ const ownRuntime = (source: string): string => source.replace(RUNTIME_PACKAGE, "
 function writeRegister(output: string): void {
   const entry = path.join(output, 'index.d.ts');
   const names = defineNames(fs.readFileSync(entry, 'utf8'));
-  if (names.length === 0) throw new Error(`The built library in ${output} exports no component`);
+  if (names.length === 0) {
+    throw new Error(`The built library in ${output} exports no component`);
+  }
   fs.writeFileSync(path.join(output, 'define-all.js'), defineAllModule(names));
   fs.writeFileSync(path.join(output, 'define-all.d.ts'), DEFINE_ALL_TYPES);
   rewrite(entry, (text) => (text.includes(TAG_TYPES) ? text : text + TAG_TYPES));
@@ -51,7 +53,9 @@ function writeTypes(root: string, output: string): void {
   // The Angular wrappers: every output is named after its event.
   rewrite(path.join(root, '.build', 'wrappers', 'angular', 'components.ts'), namedOutputs);
   // The types file of each tag: the settings of the tag come before the HTML properties of the same name.
-  for (const file of fs.readdirSync(output).filter((name) => /^[a-z]+-.*\.d\.ts$/.test(name))) rewrite(path.join(output, file), elementInterface);
+  for (const file of fs.readdirSync(output).filter((name) => /^[a-z]+-.*\.d\.ts$/.test(name))) {
+    rewrite(path.join(output, file), elementInterface);
+  }
   rewrite(path.join(output, '..', 'types', 'components.d.ts'), globalElementInterfaces);
   // The React wrappers: the element of every tag is typed as an HTML element.
   rewrite(path.join(root, '.build', 'wrappers', 'react', 'components.ts'), htmlElementTypes);
@@ -62,7 +66,9 @@ function writeRuntimes(root: string): void {
   const runtimes = path.join(COMPILED_FOLDER, RUNTIMES_FOLDER);
   for (const framework of fs.readdirSync(runtimes)) {
     const wrappers = path.join(root, '.build', 'wrappers', framework);
-    for (const to of [wrappers, path.join(root, 'dist', framework)]) fs.cpSync(path.join(runtimes, framework), to, { recursive: true });
+    for (const to of [wrappers, path.join(root, 'dist', framework)]) {
+      fs.cpSync(path.join(runtimes, framework), to, { recursive: true });
+    }
     rewrite(path.join(wrappers, 'components.ts'), ownRuntime);
   }
 }

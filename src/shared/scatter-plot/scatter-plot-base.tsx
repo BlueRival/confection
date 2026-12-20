@@ -122,7 +122,9 @@ export abstract class CfScatterPlotBase extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.visible[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     const parts = [
       `${this.xLabel ?? textOf(getElement(this), 'xAxis')} ${formatValue(p.x, this.xFmt)}`,
       `${this.yLabel ?? textOf(getElement(this), 'yAxis')} ${formatValue(p.y, this.fmt)}`,
@@ -142,10 +144,14 @@ export abstract class CfScatterPlotBase extends CfChart {
   // The nearest mark within reach becomes the active reading.
   private pick(event: PointerEvent): void {
     const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
-    if (!svgEl || !this.marks.length) return;
+    if (!svgEl || !this.marks.length) {
+      return;
+    }
     const box = svgEl.getBoundingClientRect();
     const best = nearestMark(this.marks, event.clientX - box.left, event.clientY - box.top);
-    if (best !== this.active) this.active = best;
+    if (best !== this.active) {
+      this.active = best;
+    }
   }
 
   private readonly onToggleGroup = (event: CustomEvent<{ hidden: string[] }>): void => {
@@ -161,7 +167,9 @@ export abstract class CfScatterPlotBase extends CfChart {
   protected override renderLegend(): VNode | null {
     const key = this.renderSizeKey();
     const groups = this.groupList;
-    if (groups.length < 2 && !key) return null;
+    if (groups.length < 2 && !key) {
+      return null;
+    }
     if (this.interactiveLegend && groups.length > 1) {
       // The list of hidden groups goes in by spread: the typing of a tag takes `hidden` as the boolean of every HTML element.
       const hiddenGroups: Record<string, unknown> = { hidden: this.hidden };
@@ -196,7 +204,9 @@ export abstract class CfScatterPlotBase extends CfChart {
 
   protected override renderTooltip(): VNode | null {
     const p = this.visible[this.active];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     const g = this.groupOf(p);
     const note = this.noteOf(p);
     return (
@@ -340,12 +350,16 @@ export abstract class CfScatterPlotBase extends CfChart {
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const pts = this.visible;
-    if (!pts.length) return null;
+    if (!pts.length) {
+      return null;
+    }
     const f = this.measure(w, plotH, pts);
     const refs = this.references ?? [];
     this.marks = pts.map((p): MarkAt => [f.x(p.x), f.y(p.y), this.radius(p)]);
     const active = this.active >= 0 ? pts[this.active] : undefined;
-    if (active) this.anchor = { x: f.x(active.x), y: f.y(active.y) - this.radius(active) - 6 };
+    if (active) {
+      this.anchor = { x: f.x(active.x), y: f.y(active.y) - this.radius(active) - 6 };
+    }
     const order = this.drawOrder(pts.map((p, i) => ({ p, i }))).filter(({ i }) => i !== this.active);
     // The labels of a reference line keep the label gap from every mark and every other label: the boxes of the marks and the tick labels.
     const tickBoxes = this.tickBoxes(f);

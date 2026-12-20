@@ -65,7 +65,9 @@ export class CfTextarea extends CfTextControl {
 
   private get countText(): string {
     const left = this.remaining;
-    if (left === null) return '';
+    if (left === null) {
+      return '';
+    }
     const n = Math.abs(left);
     return textOf(this.host, left >= 0 ? 'charactersRemaining' : 'charactersTooMany', { count: n });
   }
@@ -80,7 +82,9 @@ export class CfTextarea extends CfTextControl {
   };
 
   private renderCount() {
-    if (!this.characterCount || !this.maxlength) return null;
+    if (!this.characterCount || !this.maxlength) {
+      return null;
+    }
     const over = (this.remaining ?? 0) < 0;
     return [
       <p part="count" class={{ 'cf-textarea__count': true, 'cf-textarea__count--over': over }} aria-hidden="true">

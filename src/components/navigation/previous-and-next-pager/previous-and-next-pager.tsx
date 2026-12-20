@@ -43,7 +43,9 @@ export class CfPreviousAndNextPager {
   @Prop() label?: string;
 
   private renderPrevious() {
-    if (!this.previous) return null;
+    if (!this.previous) {
+      return null;
+    }
     return (
       <a
         part="link previous"
@@ -63,7 +65,9 @@ export class CfPreviousAndNextPager {
   }
 
   private renderNext() {
-    if (!this.next) return null;
+    if (!this.next) {
+      return null;
+    }
     return (
       <a part="link next" class="cf-previous-and-next-pager__link cf-previous-and-next-pager__link--next" href={this.nextHref || '#'} rel="next">
         <span part="direction" class="cf-previous-and-next-pager__direction">

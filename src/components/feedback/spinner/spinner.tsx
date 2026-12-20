@@ -26,7 +26,9 @@ export class CfSpinner {
   @Prop({ reflect: true }) showLabel = false;
 
   connectedCallback(): void {
-    if (!this.host.hasAttribute('role')) this.host.setAttribute('role', 'status');
+    if (!this.host.hasAttribute('role')) {
+      this.host.setAttribute('role', 'status');
+    }
   }
 
   render() {

@@ -55,7 +55,9 @@ export class CfHoverCard {
   private readonly watch = placementWatch(() => this.place());
 
   private readonly handleEscape = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape' || !this.open) return;
+    if (event.key !== 'Escape' || !this.open) {
+      return;
+    }
     event.preventDefault();
     event.stopPropagation();
     this.returnFocus();
@@ -73,15 +75,22 @@ export class CfHoverCard {
   }
 
   componentDidRender(): void {
-    if (this.open === this.wasOpen) return;
+    if (this.open === this.wasOpen) {
+      return;
+    }
     this.wasOpen = this.open;
-    if (this.open) this.didOpen();
-    else this.didClose();
+    if (this.open) {
+      this.didOpen();
+    } else {
+      this.didClose();
+    }
   }
 
   private didOpen(): void {
     this.place();
-    if (this.card) this.watch.start([this.card]);
+    if (this.card) {
+      this.watch.start([this.card]);
+    }
     this.cfOpen.emit();
   }
 
@@ -110,13 +119,17 @@ export class CfHoverCard {
   // Focus that is in the card goes back to the link before the card closes, so it is not lost.
   private returnFocus(): void {
     const trigger = this.host.querySelector<HTMLElement>(':scope > [slot="trigger"]');
-    if (this.card?.matches(':focus-within')) trigger?.focus();
+    if (this.card?.matches(':focus-within')) {
+      trigger?.focus();
+    }
   }
 
   // Opens below the link, or above it when there is no room below and more above, and moves sideways until the card fits the window.
   private place(): void {
     const box = this.card?.parentElement?.getBoundingClientRect();
-    if (!this.card || !box) return;
+    if (!this.card || !box) {
+      return;
+    }
     const width = this.card.offsetWidth;
     const wanted = getComputedStyle(this.card).direction === 'rtl' ? box.right - width : box.left;
     this.card.style.setProperty('--_left', `${Math.round(leftInWindow(wanted, width, EDGE) - box.left)}px`);
@@ -127,11 +140,15 @@ export class CfHoverCard {
   private settle(): void {
     clearTimeout(this.timer);
     const wanted = this.hasPointer || this.hasFocus;
-    if (wanted !== this.open) this.timer = window.setTimeout(() => this.setOpen(wanted), wanted ? this.delay : CLOSE_DELAY);
+    if (wanted !== this.open) {
+      this.timer = window.setTimeout(() => this.setOpen(wanted), wanted ? this.delay : CLOSE_DELAY);
+    }
   }
 
   private readonly handlePointerEnter = (event: PointerEvent): void => {
-    if (event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch') {
+      return;
+    }
     this.hasPointer = true;
     this.settle();
   };

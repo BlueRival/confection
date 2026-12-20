@@ -53,7 +53,9 @@ const plainAttributes = (tag: OpenTag): string[] => tag.attributes.map(writeAttr
 // An attribute holds a text, a number, and yes or no. Everything else is set on the element by a script.
 const needsScript = ({ property, value }: Setting): boolean => property.attribute === undefined || isList(value) || value === null;
 const htmlSetting = (setting: Setting): string | null => {
-  if (needsScript(setting)) return null;
+  if (needsScript(setting)) {
+    return null;
+  }
   const name = setting.property.attribute ?? '';
   return setting.value === true ? name : `${name}="${inAttribute(String(setting.value))}"`;
 };
@@ -67,11 +69,15 @@ function scripted(tokens: readonly SampleToken[]): Scripted {
   const seen = new Map<string, number>();
   const scripts: string[] = [];
   const withIds = tokens.map((token) => {
-    if (!isComponent(token)) return token;
+    if (!isComponent(token)) {
+      return token;
+    }
     const place = (seen.get(token.tag) ?? 0) + 1;
     seen.set(token.tag, place);
     const settings = token.settings.filter(needsScript);
-    if (settings.length === 0) return token;
+    if (settings.length === 0) {
+      return token;
+    }
     const [, ...words] = token.tag.split('-');
     const alone = tokens.filter((one) => isComponent(one) && one.tag === token.tag).length === 1;
     const name = `${pascal(words.join('-')).replace(/^./, (letter) => letter.toLowerCase())}${alone ? '' : place}`;
@@ -98,7 +104,9 @@ const expression = (setting: Setting, constants: readonly Constant[]): string =>
 function reactFiles(tokens: readonly SampleToken[]): CodeFile[] {
   const constants = constantsOf(tokens);
   const setting = (one: Setting): string => {
-    if (one.value === true) return one.property.name;
+    if (one.value === true) {
+      return one.property.name;
+    }
     return typeof one.value === 'string'
       ? `${one.property.name}="${inAttribute(one.value)}"`
       : `${one.property.name}={${expression(one, constants)}}`;
@@ -125,9 +133,15 @@ function isOneElement(tokens: readonly SampleToken[]): boolean {
   let depth = 0;
   let tops = 0;
   for (const token of tokens) {
-    if (depth === 0 && token.kind !== 'close' && !(token.kind === 'text' && token.text.trim() === '')) tops += token.kind === 'text' ? 2 : 1;
-    if (token.kind === 'open' && !token.alone) depth += 1;
-    if (token.kind === 'close') depth -= 1;
+    if (depth === 0 && token.kind !== 'close' && !(token.kind === 'text' && token.text.trim() === '')) {
+      tops += token.kind === 'text' ? 2 : 1;
+    }
+    if (token.kind === 'open' && !token.alone) {
+      depth += 1;
+    }
+    if (token.kind === 'close') {
+      depth -= 1;
+    }
   }
   return tops === 1;
 }
@@ -136,7 +150,9 @@ function vueFiles(tokens: readonly SampleToken[]): CodeFile[] {
   const constants = constantsOf(tokens);
   const setting = (one: Setting): string => {
     const name = kebab(one.property.name);
-    if (one.value === true) return name;
+    if (one.value === true) {
+      return name;
+    }
     return typeof one.value === 'string' ? `${name}="${inAttribute(one.value)}"` : `:${name}="${expression(one, constants)}"`;
   };
   const dialect: Dialect = { tag: asIs, attributes: attributesWith(setting, plainAttributes), text: asIs, voidEnd: '>' };

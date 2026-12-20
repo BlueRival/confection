@@ -55,7 +55,9 @@ describe('toast', () => {
   it('stays when it becomes an error once it is on the page', async () => {
     await mount('<cf-toast duration="0"></cf-toast><cf-toast duration="0"></cf-toast>');
     const [first, second] = [...document.querySelectorAll<HTMLElement & { duration: number; variant: string }>('cf-toast')];
-    if (first === undefined || second === undefined) throw new Error('The page has no two toasts');
+    if (first === undefined || second === undefined) {
+      throw new Error('The page has no two toasts');
+    }
     const closed: Element[] = [];
     first.addEventListener('cf-close', () => closed.push(first));
     const secondClosed = new Promise<void>((resolve) => second.addEventListener('cf-close', () => resolve(), { once: true }));
@@ -72,7 +74,9 @@ describe('toast', () => {
     const toast = showToast({ message: 'Project deleted', actionLabel: 'Undo', duration: 0, onAction: () => pressed.push('undo') });
     await ready(toast);
     const button = toast.shadowRoot?.querySelector<HTMLButtonElement>('[part="action"]');
-    if (!button) throw new Error('The toast has no action button');
+    if (!button) {
+      throw new Error('The toast has no action button');
+    }
     button.click();
     expect(pressed).toEqual(['undo']);
   });

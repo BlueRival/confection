@@ -30,7 +30,9 @@ export abstract class CfTextControl extends CfFormControl {
 
   // The box, with the label inside it when the label floats.
   protected renderBox(box: VNode): VNode {
-    if (!this.floats) return box;
+    if (!this.floats) {
+      return box;
+    }
     return (
       <div class={{ 'cf-floating-label': true, 'cf-floating-label--resting': this.isEmpty }}>
         {this.renderLabel()}

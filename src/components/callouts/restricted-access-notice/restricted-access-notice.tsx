@@ -139,8 +139,12 @@ export class CfRestrictedAccessNotice {
 
   render() {
     const variant = VARIANTS.includes(this.variant) ? this.variant : 'page';
-    if (variant === 'document') return this.renderDocument();
-    if (variant === 'marker') return this.renderMarker();
+    if (variant === 'document') {
+      return this.renderDocument();
+    }
+    if (variant === 'marker') {
+      return this.renderMarker();
+    }
     return this.renderNotice(variant === 'export' ? 'section' : variant);
   }
 }

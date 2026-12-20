@@ -77,7 +77,9 @@ export class CfAddressEntry {
   private formData(): FormData {
     const data = new FormData();
     const current = this.current();
-    for (const field of FIELDS) data.append(this.name ? `${this.name}-${field.name}` : field.name, String(current[field.name] ?? '').trim());
+    for (const field of FIELDS) {
+      data.append(this.name ? `${this.name}-${field.name}` : field.name, String(current[field.name] ?? '').trim());
+    }
     return data;
   }
 
@@ -111,7 +113,9 @@ export class CfAddressEntry {
 
   formStateRestoreCallback(state: unknown): void {
     const saved = savedEntries(state);
-    if (saved?.length === FIELDS.length) this.values = Object.fromEntries(FIELDS.map((field, index) => [field.name, saved[index]]));
+    if (saved?.length === FIELDS.length) {
+      this.values = Object.fromEntries(FIELDS.map((field, index) => [field.name, saved[index]]));
+    }
   }
 
   formDisabledCallback(disabled: boolean): void {
@@ -139,7 +143,9 @@ export class CfAddressEntry {
     if (started || !this.optionalAddress) {
       for (const field of FIELDS) {
         const message = this.problem(field, String(current[field.name] ?? ''));
-        if (message) errors[field.name] = message;
+        if (message) {
+          errors[field.name] = message;
+        }
       }
     }
     this.show(errors);
@@ -154,7 +160,9 @@ export class CfAddressEntry {
 
   private readonly handleSubmit = (event: Event): void => {
     const form = this.internals.form;
-    if (!form || event.target !== form || this.check()) return;
+    if (!form || event.target !== form || this.check()) {
+      return;
+    }
     event.preventDefault();
     event.stopPropagation();
     this.cfAddressInvalid.emit({ errors: { ...this.shownErrors } });
@@ -165,11 +173,17 @@ export class CfAddressEntry {
   private readonly handleField = (event: Event): void => {
     const target = event.target as HTMLInputElement;
     const field = FIELDS.find((candidate) => candidate.name === target.name);
-    if (!field) return;
+    if (!field) {
+      return;
+    }
     this.values = { ...this.current(), [field.name]: target.value };
-    if (!this.shownErrors[field.name]) return;
+    if (!this.shownErrors[field.name]) {
+      return;
+    }
     this.shownErrors = { ...this.shownErrors, [field.name]: this.problem(field, target.value) };
-    if (!FIELDS.some((candidate) => this.shownErrors[candidate.name])) this.summary = [];
+    if (!FIELDS.some((candidate) => this.shownErrors[candidate.name])) {
+      this.summary = [];
+    }
   };
 
   // The change event of a field stays inside the shadow root, so the element fires its own.

@@ -27,8 +27,12 @@ export function showOverPage(dialog: HTMLDialogElement): () => void {
   dialog.showModal();
   lockScroll();
   return () => {
-    if (dialog.open) dialog.close();
+    if (dialog.open) {
+      dialog.close();
+    }
     unlockScroll();
-    if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+    if (opener instanceof HTMLElement && opener.isConnected) {
+      opener.focus();
+    }
   };
 }

@@ -102,9 +102,13 @@ export class CfMultiselect extends CfComboboxBase {
 
   // One entry for each chosen value, or none when the control has no name.
   override get formValue(): FormData | null {
-    if (!this.name) return null;
+    if (!this.name) {
+      return null;
+    }
     const data = new FormData();
-    for (const v of this.values) data.append(this.name, v);
+    for (const v of this.values) {
+      data.append(this.name, v);
+    }
     return data;
   }
 
@@ -114,14 +118,18 @@ export class CfMultiselect extends CfComboboxBase {
 
   override componentWillRender(): void {
     applyDefaults<CfMultiselect>(this, DEFAULTS);
-    if (this.value !== this.seenValue && this.value) this.values = this.listOf(this.value);
+    if (this.value !== this.seenValue && this.value) {
+      this.values = this.listOf(this.value);
+    }
     super.componentWillRender();
   }
 
   override componentDidRender(): void {
     super.componentDidRender();
     const index = this.tagFocus;
-    if (index === null) return;
+    if (index === null) {
+      return;
+    }
     this.tagFocus = null;
     (this.tagButtons()[Math.min(index, this.values.length - 1)] ?? this.control)?.focus();
   }
@@ -133,7 +141,9 @@ export class CfMultiselect extends CfComboboxBase {
 
   override formStateRestoreCallback(state: unknown): void {
     const values = savedEntries(state);
-    if (values) this.values = values;
+    if (values) {
+      this.values = values;
+    }
   }
 
   private get countText(): string {
@@ -183,7 +193,9 @@ export class CfMultiselect extends CfComboboxBase {
     if (event.key === 'Backspace' && !this._text && this.values.length) {
       event.preventDefault();
       const last = this.values.at(-1);
-      if (last !== undefined) this.removeValue(last);
+      if (last !== undefined) {
+        this.removeValue(last);
+      }
       return;
     }
     if (event.key === 'ArrowLeft' && !this._text && input.selectionStart === 0 && this.values.length) {
@@ -198,14 +210,22 @@ export class CfMultiselect extends CfComboboxBase {
     const buttons = this.tagButtons();
     const { key } = event;
     const value = this.values[index];
-    if (key === 'ArrowLeft') buttons[Math.max(index - 1, 0)]?.focus();
-    else if (key === 'ArrowRight') (buttons[index + 1] ?? this.control)?.focus();
-    else if (key === 'Backspace' || key === 'Delete' || key === 'Enter' || key === ' ') {
-      if (value !== undefined) this.removeValue(value);
+    if (key === 'ArrowLeft') {
+      buttons[Math.max(index - 1, 0)]?.focus();
+    } else if (key === 'ArrowRight') {
+      (buttons[index + 1] ?? this.control)?.focus();
+    } else if (key === 'Backspace' || key === 'Delete' || key === 'Enter' || key === ' ') {
+      if (value !== undefined) {
+        this.removeValue(value);
+      }
       this.tagFocus = index;
-    } else if (key === 'Escape' || key === 'Tab') return;
-    else if (key.length === 1) this.control?.focus();
-    else return;
+    } else if (key === 'Escape' || key === 'Tab') {
+      return;
+    } else if (key.length === 1) {
+      this.control?.focus();
+    } else {
+      return;
+    }
     event.preventDefault();
   }
 
@@ -235,7 +255,9 @@ export class CfMultiselect extends CfComboboxBase {
   }
 
   protected override renderTags(): VNode | null {
-    if (!this.values.length) return null;
+    if (!this.values.length) {
+      return null;
+    }
     return (
       <ul part="tags" class="cf-multiselect__tags" aria-label={`Selected: ${this.label}`}>
         {this.values.map((value, index) => this.renderTag(value, index))}

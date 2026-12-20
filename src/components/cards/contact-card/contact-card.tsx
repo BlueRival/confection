@@ -56,7 +56,9 @@ export class CfContactCard {
   @Prop() hours = '';
 
   private renderHeader(): VNode | null {
-    if (!(this.eyebrow || this.heading)) return null;
+    if (!(this.eyebrow || this.heading)) {
+      return null;
+    }
     const Heading = headingTag(this.headingLevel);
     return (
       <header part="header" class="cf-card__header">
@@ -75,7 +77,9 @@ export class CfContactCard {
   }
 
   private renderEmail(): VNode | null {
-    if (!this.email) return null;
+    if (!this.email) {
+      return null;
+    }
     return (
       <li part="method" class="cf-contact-card__method">
         <Icon name="mail" class="cf-contact-card__icon" />
@@ -90,7 +94,9 @@ export class CfContactCard {
   }
 
   private renderPhone(): VNode | null {
-    if (!this.phone) return null;
+    if (!this.phone) {
+      return null;
+    }
     return (
       <li part="method" class="cf-contact-card__method">
         <Icon name="phone" class="cf-contact-card__icon" />

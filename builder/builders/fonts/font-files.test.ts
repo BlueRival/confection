@@ -43,7 +43,9 @@ describe('writeFonts', () => {
     expect(files).toContain('LICENSE.txt');
     expect(sheet.match(/@font-face/g)?.length).toBeGreaterThan(0);
     expect(sheet).toContain('font-family: "Fira Code"');
-    for (const address of sheet.matchAll(/url\("([^"]+)"\)/g)) expect(fs.existsSync(path.join(to, address[1] ?? ''))).toBe(true);
+    for (const address of sheet.matchAll(/url\("([^"]+)"\)/g)) {
+      expect(fs.existsSync(path.join(to, address[1] ?? ''))).toBe(true);
+    }
   });
 
   it('writes the stylesheet alone for a build with system fonts only', () => {

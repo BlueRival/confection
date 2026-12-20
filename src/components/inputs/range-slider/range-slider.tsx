@@ -83,7 +83,9 @@ export class CfRangeSlider extends CfField {
   override get formValue(): FormData | null {
     const startName = this.startName || (this.name && `${this.name}-start`);
     const endName = this.endName || (this.name && `${this.name}-end`);
-    if (!startName || !endName) return null;
+    if (!startName || !endName) {
+      return null;
+    }
     const data = new FormData();
     data.append(startName, String(this.numbers.start));
     data.append(endName, String(this.numbers.end));
@@ -97,7 +99,9 @@ export class CfRangeSlider extends CfField {
 
   formStateRestoreCallback(state: unknown): void {
     const [start, end] = savedEntries(state) ?? [];
-    if (start === undefined || end === undefined) return;
+    if (start === undefined || end === undefined) {
+      return;
+    }
     this.start = start;
     this.end = end;
   }
@@ -113,7 +117,9 @@ export class CfRangeSlider extends CfField {
 
   // The native input has moved its thumb already, so a thumb that went past the other one is put back here.
   private readonly handleInput = (which: End, event: Event): void => {
-    if (!(event.target instanceof HTMLInputElement)) return;
+    if (!(event.target instanceof HTMLInputElement)) {
+      return;
+    }
     const n = this.move(which, Number(event.target.value));
     liveValue(String(n))(event.target);
   };
@@ -132,7 +138,9 @@ export class CfRangeSlider extends CfField {
   }
 
   private pull(event: PointerEvent, track: HTMLElement): void {
-    if (!this.pulled) return;
+    if (!this.pulled) {
+      return;
+    }
     this.move(this.pulled, this.numberAt(event, track));
     this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
   }
@@ -140,7 +148,9 @@ export class CfRangeSlider extends CfField {
   // The two inputs lie on each other, so only their thumbs take the pointer. A press beside the thumbs comes here.
   private readonly handlePointerDown = (event: PointerEvent): void => {
     const track = event.currentTarget;
-    if (this.disabled || event.button !== 0 || event.target instanceof HTMLInputElement || !(track instanceof HTMLElement)) return;
+    if (this.disabled || event.button !== 0 || event.target instanceof HTMLInputElement || !(track instanceof HTMLElement)) {
+      return;
+    }
     event.preventDefault();
     const { start, end } = this.numbers;
     const n = this.numberAt(event, track);
@@ -151,11 +161,15 @@ export class CfRangeSlider extends CfField {
   };
 
   private readonly handlePointerMove = (event: PointerEvent): void => {
-    if (event.currentTarget instanceof HTMLElement) this.pull(event, event.currentTarget);
+    if (event.currentTarget instanceof HTMLElement) {
+      this.pull(event, event.currentTarget);
+    }
   };
 
   private readonly handlePointerEnd = (): void => {
-    if (!this.pulled) return;
+    if (!this.pulled) {
+      return;
+    }
     this.pulled = null;
     this.tellChange();
   };

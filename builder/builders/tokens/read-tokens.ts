@@ -35,8 +35,12 @@ interface PlacedToken {
 function placesInside({ path, members }: Place): Place[] {
   const inside = new Map<string, Member[]>();
   for (const { file, member } of members) {
-    if (isToken(member)) continue;
-    for (const [name, child] of Object.entries(member)) inside.set(name, [...(inside.get(name) ?? []), { file, member: child }]);
+    if (isToken(member)) {
+      continue;
+    }
+    for (const [name, child] of Object.entries(member)) {
+      inside.set(name, [...(inside.get(name) ?? []), { file, member: child }]);
+    }
   }
   return [...inside].map(([name, found]) => ({ path: [...path, name], members: found }));
 }
@@ -44,8 +48,9 @@ function placesInside({ path, members }: Place): Place[] {
 // The token at a place, or nothing when the place is a group. Only one file can have a token.
 function tokenAt({ path, members }: Place): PlacedToken | undefined {
   const [first, second] = members;
-  if (second !== undefined && first !== undefined && members.some(({ member }) => isToken(member)))
+  if (second !== undefined && first !== undefined && members.some(({ member }) => isToken(member))) {
     throw new BuilderError(`${second.file}: ${path.join('.')} is already in ${first.file}`);
+  }
   return first !== undefined && isToken(first.member) ? { path, file: first.file, token: first.member } : undefined;
 }
 
@@ -55,9 +60,13 @@ function placedTokens(files: readonly TokenFile[]): PlacedToken[] {
   const pending: Place[] = [{ path: [], members: files.map(({ path, text }) => ({ file: path, member: parseTokenTree(text, path) })) }];
   for (let place = pending.pop(); place !== undefined; place = pending.pop()) {
     const token = tokenAt(place);
-    if (token !== undefined) tokens.push(token);
+    if (token !== undefined) {
+      tokens.push(token);
+    }
     // The stack gives the last one pushed first, so the places go on it from the end.
-    else pending.push(...placesInside(place).reverse());
+    else {
+      pending.push(...placesInside(place).reverse());
+    }
   }
   return tokens;
 }
@@ -73,9 +82,13 @@ function followerOf(from: PlacedToken, byName: ReadonlyMap<string, WrittenToken>
     let value = written;
     while (isAlias(value)) {
       const name = aliasTarget(value);
-      if (passed.has(name)) throw new BuilderError(`${place} points back at itself: ${[...passed, name].join(', ')}`);
+      if (passed.has(name)) {
+        throw new BuilderError(`${place} points back at itself: ${[...passed, name].join(', ')}`);
+      }
       const target = byName.get(name);
-      if (target === undefined) throw new BuilderError(`${place} points at ${name}, which is not a token`);
+      if (target === undefined) {
+        throw new BuilderError(`${place} points at ${name}, which is not a token`);
+      }
       passed.add(name);
       value = target.$value;
     }

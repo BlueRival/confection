@@ -21,9 +21,15 @@ const DEFAULTS = {
 function compareCards(a: { card: CollectionCard; index: number }, b: { card: CollectionCard; index: number }, option: SortOption): number {
   const x = a.card[option.key];
   const y = b.card[option.key];
-  if ((x === null || x === undefined) && (y === null || y === undefined)) return a.index - b.index;
-  if (x === null || x === undefined) return 1;
-  if (y === null || y === undefined) return -1;
+  if ((x === null || x === undefined) && (y === null || y === undefined)) {
+    return a.index - b.index;
+  }
+  if (x === null || x === undefined) {
+    return 1;
+  }
+  if (y === null || y === undefined) {
+    return -1;
+  }
   const order = typeof x === 'number' && typeof y === 'number' ? x - y : collator.compare(String(x), String(y));
   return order * (option.direction === 'descending' ? -1 : 1) || a.index - b.index;
 }
@@ -90,7 +96,9 @@ export class CfCardCollection {
 
   private ordered(): CollectionCard[] {
     const option = this.sortOptions.find((o) => o.value === this.sort);
-    if (this.serverSide || !option) return this.cards;
+    if (this.serverSide || !option) {
+      return this.cards;
+    }
     return this.cards
       .map((card, index) => ({ card, index }))
       .sort((a, b) => compareCards(a, b, option))
@@ -110,7 +118,9 @@ export class CfCardCollection {
   };
 
   private renderFooter(card: CollectionCard): VNode | null {
-    if (!(card.status || card.meta)) return null;
+    if (!(card.status || card.meta)) {
+      return null;
+    }
     const tone = card.status?.tone;
     return (
       <div class="cf-card__footer">
@@ -146,7 +156,9 @@ export class CfCardCollection {
   }
 
   private renderSort(): VNode | null {
-    if (this.sortOptions.length <= 1) return null;
+    if (this.sortOptions.length <= 1) {
+      return null;
+    }
     return (
       <div class="cf-card-collection__sort">
         <label class="cf-card-collection__sort-label" htmlFor="sort">

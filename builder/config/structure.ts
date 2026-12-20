@@ -53,8 +53,12 @@ export function list<Item extends z.ZodType>(item: Item, { min, max }: Size = {}
         : `allows ${exactly ? 'exactly' : 'at most'} ${items(max)}, has ${count}`;
     };
   let schema = z.array(item, { error: wrongKind('a list') });
-  if (min !== undefined) schema = schema.min(min, { error: bound('needs') });
-  if (max !== undefined) schema = schema.max(max, { error: bound('allows') });
+  if (min !== undefined) {
+    schema = schema.min(min, { error: bound('needs') });
+  }
+  if (max !== undefined) {
+    schema = schema.max(max, { error: bound('allows') });
+  }
   return schema;
 }
 
@@ -66,8 +70,12 @@ const byKindSchema = z.object({ text: schemaOfAny.optional(), map: schemaOfAny.o
 type ByKind = z.infer<typeof byKindSchema>;
 
 const kindOf = (value: unknown, emptyIsText: boolean): Kind | undefined => {
-  if (typeof value === 'string' || (emptyIsText && value === null)) return 'text';
-  if (Array.isArray(value)) return 'list';
+  if (typeof value === 'string' || (emptyIsText && value === null)) {
+    return 'text';
+  }
+  if (Array.isArray(value)) {
+    return 'list';
+  }
   return isMap(value) ? 'map' : undefined;
 };
 

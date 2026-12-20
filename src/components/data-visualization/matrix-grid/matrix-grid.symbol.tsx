@@ -6,7 +6,9 @@ import type { MatrixStatus } from './matrix-grid.types';
 // The symbol of a status, centered at (cx, cy). Each shape has its own silhouette and a mark inside, so the status reads
 // without color.
 export function symbol({ shape, tone }: Pick<MatrixStatus, 'shape' | 'tone'>, cx: number, cy: number): VNode {
-  if (shape === 'dash') return <path class="cf-matrix-grid__mark cf-matrix-grid__mark--neutral" d={`M${cx - 6},${cy}h12`}></path>;
+  if (shape === 'dash') {
+    return <path class="cf-matrix-grid__mark cf-matrix-grid__mark--neutral" d={`M${cx - 6},${cy}h12`}></path>;
+  }
   if (shape === 'triangle') {
     return (
       <Fragment>

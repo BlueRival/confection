@@ -74,11 +74,15 @@ export class CfContextMenu {
 
   private readonly outside = (event: Event): void => {
     const menu = this.menuElement();
-    if (this.open && !(menu && event.composedPath().includes(menu))) this.close();
+    if (this.open && !(menu && event.composedPath().includes(menu))) {
+      this.close();
+    }
   };
 
   private readonly dismiss = (): void => {
-    if (this.open) this.close();
+    if (this.open) {
+      this.close();
+    }
   };
 
   connectedCallback(): void {
@@ -104,17 +108,25 @@ export class CfContextMenu {
 
   // The menu is placed after the render that opened it.
   private placeAtPointer(): void {
-    if (!this.open || !this.pending) return;
+    if (!this.open || !this.pending) {
+      return;
+    }
     const { clientX, clientY } = this.pending;
     this.pending = null;
     const menu = this.menuElement();
-    if (!menu) return;
+    if (!menu) {
+      return;
+    }
     const host = this.host.getBoundingClientRect();
     // The menu is positioned against the host. It moves left or up when it would run past the window.
     let x = clientX - host.left;
     let y = clientY - host.top;
-    if (clientX + menu.offsetWidth > window.innerWidth) x = Math.max(0, clientX - menu.offsetWidth - host.left);
-    if (clientY + menu.offsetHeight > window.innerHeight) y = Math.max(0, clientY - menu.offsetHeight - host.top);
+    if (clientX + menu.offsetWidth > window.innerWidth) {
+      x = Math.max(0, clientX - menu.offsetWidth - host.left);
+    }
+    if (clientY + menu.offsetHeight > window.innerHeight) {
+      y = Math.max(0, clientY - menu.offsetHeight - host.top);
+    }
     menu.style.setProperty('--_x', `${x}px`);
     menu.style.setProperty('--_y', `${y}px`);
     this.list.focus('first');
@@ -131,15 +143,21 @@ export class CfContextMenu {
   private readonly handleContextMenu = (event: MouseEvent): void => {
     const target = event.target as DomElement;
     const selection = window.getSelection?.()?.toString();
-    if (selection || target.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (selection || target.closest?.('input, textarea, select, [contenteditable]')) {
+      return;
+    }
     event.preventDefault();
     this.show(target, event.clientX, event.clientY);
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (!(event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey))) return;
+    if (!(event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey))) {
+      return;
+    }
     const target = event.composedPath()[0];
-    if (!(target instanceof globalThis.Element)) return;
+    if (!(target instanceof globalThis.Element)) {
+      return;
+    }
     event.preventDefault();
     const box = target.getBoundingClientRect();
     this.show(target, box.left + Math.min(box.width / 4, 48), box.bottom);
@@ -148,14 +166,18 @@ export class CfContextMenu {
   private show(target: DomElement, clientX: number, clientY: number): void {
     this.origin = target;
     this.context = this.contextOf(target);
-    if (this.cfContextOpen.emit({ context: this.context }).defaultPrevented) return;
+    if (this.cfContextOpen.emit({ context: this.context }).defaultPrevented) {
+      return;
+    }
     this.pending = { clientX, clientY };
     this.open = true;
   }
 
   private close(restoreFocus = false): void {
     this.open = false;
-    if (restoreFocus && this.origin instanceof HTMLElement) this.origin.focus();
+    if (restoreFocus && this.origin instanceof HTMLElement) {
+      this.origin.focus();
+    }
   }
 
   render() {

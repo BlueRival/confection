@@ -82,7 +82,9 @@ export function pickInk(
   const candidates = choices.ink.map((token) => hexOf(mode, filled(token, { neutral })));
   const scored = candidates.map((c) => ({ c, r: contrast(c, background) }));
   const best = scored.reduce((a, b) => (b.r > a.r ? b : a));
-  if (best.r < min) throw new BuilderError(`No ink reaches ${min}:1 on ${background}`);
+  if (best.r < min) {
+    throw new BuilderError(`No ink reaches ${min}:1 on ${background}`);
+  }
   return best;
 }
 
@@ -116,7 +118,9 @@ export function choosePalette(hues: readonly string[], context: PaletteContext):
         continue;
       }
       offered.push(name);
-      for (const mode of MODES) rules[mode].push({ name, colors: colors[mode] });
+      for (const mode of MODES) {
+        rules[mode].push({ name, colors: colors[mode] });
+      }
     }
   }
   return { offered, excluded, rules };

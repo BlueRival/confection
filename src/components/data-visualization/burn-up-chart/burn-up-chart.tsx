@@ -51,7 +51,9 @@ export class CfBurnUpChart extends CfBurnChartBase {
   protected override get lines(): BurnLine[] {
     let scope = 0;
     const scopes = this.dates.map((d) => {
-      if (typeof d.scope === 'number') scope = d.scope;
+      if (typeof d.scope === 'number') {
+        scope = d.scope;
+      }
       return scope;
     });
     const done = this.dates.map((d) => (typeof d.done === 'number' ? d.done : null));

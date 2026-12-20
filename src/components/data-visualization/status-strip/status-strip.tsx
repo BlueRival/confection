@@ -61,7 +61,9 @@ export class CfStatusStrip extends CfChart {
   private get layout(): StripLayout {
     const n = this.days.length;
     // Before the width is known the strip is one row, the fewest it can have, so the plot area reserves that height from the first render.
-    if (!this.width) return { perRow: Math.max(1, n), rows: 1 };
+    if (!this.width) {
+      return { perRow: Math.max(1, n), rows: 1 };
+    }
     const w = Math.max(1, this.width);
     const perRow = w / n >= PITCH ? n : Math.ceil(n / Math.ceil((n * PITCH) / w));
     return { perRow: Math.max(1, perRow), rows: Math.ceil(n / Math.max(1, perRow)) };
@@ -87,7 +89,9 @@ export class CfStatusStrip extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const d = this.days[i];
-    if (!d) return null;
+    if (!d) {
+      return null;
+    }
     return {
       value: `${textOf(this.host, statusLabel(d))}${d.note ? `. ${String(d.note)}` : ''}`,
       label: dateFormat(this.language, 'long').format(time(d.date)),
@@ -105,11 +109,17 @@ export class CfStatusStrip extends CfChart {
       ['ArrowUp', -perRow],
     ]);
     const move = moves.get(event.key);
-    if (move !== undefined) this.active = this.active < 0 ? 0 : Math.max(0, Math.min(n - 1, at + move));
-    else if (event.key === 'Home') this.active = 0;
-    else if (event.key === 'End') this.active = n - 1;
-    else if (event.key === 'Escape') this.active = -1;
-    else return;
+    if (move !== undefined) {
+      this.active = this.active < 0 ? 0 : Math.max(0, Math.min(n - 1, at + move));
+    } else if (event.key === 'Home') {
+      this.active = 0;
+    } else if (event.key === 'End') {
+      this.active = n - 1;
+    } else if (event.key === 'Escape') {
+      this.active = -1;
+    } else {
+      return;
+    }
     event.preventDefault();
   }
 
@@ -124,7 +134,9 @@ export class CfStatusStrip extends CfChart {
   // The day under the pointer, from its place in the strip.
   private pick(event: PointerEvent): void {
     const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
-    if (!svgEl) return;
+    if (!svgEl) {
+      return;
+    }
     const box = svgEl.getBoundingClientRect();
     const { perRow, rows } = this.layout;
     const col = Math.floor(((event.clientX - box.left) / this.width) * perRow);
@@ -169,7 +181,9 @@ export class CfStatusStrip extends CfChart {
 
   protected override renderTooltip(): VNode | null {
     const d = this.days[this.active];
-    if (!d) return null;
+    if (!d) {
+      return null;
+    }
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__value">{textOf(this.host, statusLabel(d))}</span>
@@ -184,7 +198,9 @@ export class CfStatusStrip extends CfChart {
     const { perRow, rows } = this.layout;
     const pitch = w / perRow;
     const bw = Math.max(2, pitch - GAP);
-    if (this.active >= 0) this.anchor = { x: (this.active % perRow) * pitch + bw / 2, y: Math.floor(this.active / perRow) * STRIDE };
+    if (this.active >= 0) {
+      this.anchor = { x: (this.active % perRow) * pitch + bw / 2, y: Math.floor(this.active / perRow) * STRIDE };
+    }
     return (
       <Fragment>
         <rect

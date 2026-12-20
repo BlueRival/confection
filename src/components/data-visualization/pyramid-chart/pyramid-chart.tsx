@@ -72,14 +72,18 @@ export class CfPyramidChart extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const level = this.levels[i];
-    if (!level) return null;
+    if (!level) {
+      return null;
+    }
     const value = formatValue(level.value, this.fmt);
     return { label: level.label, value: level.share === null ? value : textOf(this.host, 'ofTotal', { value, share: shareText(level.share) }) };
   }
 
   protected override renderTooltip(): VNode | null {
     const level = this.levels[this.active];
-    if (!level) return null;
+    if (!level) {
+      return null;
+    }
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__value">{formatValue(level.value, this.fmt)}</span>
@@ -92,7 +96,9 @@ export class CfPyramidChart extends CfChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const level = this.activeChanged() ? this.levels[this.active] : undefined;
-    if (level) this.cfPointFocus.emit({ index: this.active, label: level.label, value: level.value });
+    if (level) {
+      this.cfPointFocus.emit({ index: this.active, label: level.label, value: level.value });
+    }
   }
 
   private measure(w: number): PyramidPlot {
@@ -125,7 +131,9 @@ export class CfPyramidChart extends CfChart {
   }
 
   protected override renderPlot(w: number): VNode | null {
-    if (!this.levels.length) return null;
+    if (!this.levels.length) {
+      return null;
+    }
     const m = this.measure(w);
     return (
       <g transform={`translate(${m.shift},0)`}>
@@ -164,8 +172,12 @@ export class CfPyramidChart extends CfChart {
   ): VNode | null {
     const active = i === this.active;
     const [middle, half] = [(y0 + y1) / 2, (half0 + half1) / 2];
-    if (active) this.anchor = { x: center + shift, y: y0, below: y1, half };
-    if (y1 === y0) return null;
+    if (active) {
+      this.anchor = { x: center + shift, y: y0, below: y1, half };
+    }
+    if (y1 === y0) {
+      return null;
+    }
     const name = Math.max(...(lines[i] ?? []).map((line) => textWidth(line))) + 6;
     const bend = Math.max(name, center - base / 2 - SIDE_GAP / 2);
     return (

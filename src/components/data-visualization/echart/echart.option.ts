@@ -8,7 +8,9 @@ const hasFilledMarks = (series: readonly unknown[]): boolean => series.some((s) 
 // starts below all of it, also when its items wrap onto a second row. 0 when there is no such legend.
 export function legendRoom(option: OptionObject, t: Tokens, boxWidth: number): number {
   const legend = option.legend;
-  if (!isRecord(legend) || legend.show === false || legend.top !== undefined || legend.bottom !== undefined || Array.isArray(option.grid)) return 0;
+  if (!isRecord(legend) || legend.show === false || legend.top !== undefined || legend.bottom !== undefined || Array.isArray(option.grid)) {
+    return 0;
+  }
   return legendHeight({
     names: legendNames(legend, list(option.series)),
     width: boxWidth,
@@ -63,7 +65,9 @@ function colorSankey(s: OptionObject, t: Tokens, palette: readonly string[]): Op
   let next = 0;
   const data = list(s.data).map((n) => {
     const node = rec(n);
-    if (targets.has(node.name)) return n;
+    if (targets.has(node.name)) {
+      return n;
+    }
     const color = palette[next % palette.length];
     next += 1;
     return { ...node, itemStyle: { ...rec(node.itemStyle), color } };
@@ -92,7 +96,9 @@ export function prepareOption(clean: OptionObject, ctx: DrawContext, full: boole
   }
   // A legend of 2 rows or more is taller than the room the theme leaves above the plot, so the grid starts below it.
   const room = full ? legendRoom(out, t, ctx.boxWidth) : 0;
-  if (room + t.s150 > t.s400 + t.s150) out.grid = { top: room + t.s150, ...rec(out.grid) };
+  if (room + t.s150 > t.s400 + t.s150) {
+    out.grid = { top: room + t.s150, ...rec(out.grid) };
+  }
   // A data zoom slider sits under the axis, so the grid leaves room for it.
   if (list(out.dataZoom).some((z) => rec(z).type === 'slider')) {
     out.grid = { bottom: t.s300 + t.s200 + t.s100, ...rec(out.grid) };
@@ -133,7 +139,9 @@ export function buildOption(raw: OptionObject | null, ctx: DrawContext): BuiltOp
 export function withZoom(option: OptionObject, zoom: readonly OptionObject[]): OptionObject {
   const base = option.baseOption;
   const target = isRecord(base) ? base : option;
-  if (!zoom.length || !target.dataZoom) return option;
-  const next = { ...target, dataZoom: list(target.dataZoom).map((z, i) => ({ ...rec(z), ...(zoom[i] ?? {}) })) };
+  if (!zoom.length || !target.dataZoom) {
+    return option;
+  }
+  const next = { ...target, dataZoom: list(target.dataZoom).map((z, i) => ({ ...rec(z), ...zoom[i] })) };
   return isRecord(base) ? { ...option, baseOption: next } : next;
 }

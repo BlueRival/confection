@@ -52,7 +52,9 @@ const escapeHtml = (value: unknown): string =>
 
 function openSection(body: string, stack: SectionNode[], top: SectionNode): void {
   const [kind = '', ...rest] = body.split(/\s+/);
-  if (!isSectionKind(kind)) throw new Error(`Unknown section: ${body}`);
+  if (!isSectionKind(kind)) {
+    throw new Error(`Unknown section: ${body}`);
+  }
   const node = section(kind, rest.join(' '));
   target(top).push(node);
   stack.push(node);
@@ -63,11 +65,17 @@ function placeTag(sigil: string, body: string, stack: SectionNode[], top: Sectio
   if (sigil === '#') {
     openSection(body, stack, top);
   } else if (sigil === '/') {
-    if (stack.length === 1) throw new Error(`Unexpected {{/${body}}}`);
-    if (top.type !== body) throw new Error(`{{/${body}}} closes {{#${top.type}}}`);
+    if (stack.length === 1) {
+      throw new Error(`Unexpected {{/${body}}}`);
+    }
+    if (top.type !== body) {
+      throw new Error(`{{/${body}}} closes {{#${top.type}}}`);
+    }
     stack.pop();
   } else if (body === 'else') {
-    if (top.type !== 'if') throw new Error('{{else}} outside {{#if}}');
+    if (top.type !== 'if') {
+      throw new Error('{{else}} outside {{#if}}');
+    }
     top.inElse = true;
   } else {
     target(top).push({ type: 'var', name: body });
@@ -80,29 +88,44 @@ function parse(source: string): SectionNode {
   let last = 0;
   for (const match of source.matchAll(/\{\{\{\s*([^}]+?)\s*\}\}\}|\{\{\s*([#/]?)\s*([^}]*?)\s*\}\}/g)) {
     const top = stack[stack.length - 1] ?? root;
-    if (match.index > last) target(top).push({ type: 'text', value: source.slice(last, match.index) });
+    if (match.index > last) {
+      target(top).push({ type: 'text', value: source.slice(last, match.index) });
+    }
     last = match.index + match[0].length;
-    if (match[1] !== undefined) target(top).push({ type: 'raw', name: match[1] });
-    else placeTag(match[2] ?? '', match[3] ?? '', stack, top);
+    if (match[1] !== undefined) {
+      target(top).push({ type: 'raw', name: match[1] });
+    } else {
+      placeTag(match[2] ?? '', match[3] ?? '', stack, top);
+    }
   }
   const open = stack[stack.length - 1] ?? root;
-  if (stack.length !== 1) throw new Error(`Unclosed {{#${open.type}}}`);
-  if (last < source.length) root.children.push({ type: 'text', value: source.slice(last) });
+  if (stack.length !== 1) {
+    throw new Error(`Unclosed {{#${open.type}}}`);
+  }
+  if (last < source.length) {
+    root.children.push({ type: 'text', value: source.slice(last) });
+  }
   return root;
 }
 
 function nested(value: unknown, parts: readonly string[]): unknown {
   let current = value;
-  for (const part of parts) current = isRecord(current) ? current[part] : undefined;
+  for (const part of parts) {
+    current = isRecord(current) ? current[part] : undefined;
+  }
   return current;
 }
 
 function lookup(name: string, scopes: Scopes): unknown {
-  if (name === '.') return scopes[scopes.length - 1];
+  if (name === '.') {
+    return scopes[scopes.length - 1];
+  }
   const [first = '', ...rest] = name.split('.');
   for (let i = scopes.length - 1; i >= 0; i--) {
     const scope = scopes[i];
-    if (isRecord(scope) && first in scope) return nested(scope[first], rest);
+    if (isRecord(scope) && first in scope) {
+      return nested(scope[first], rest);
+    }
   }
   return undefined;
 }
@@ -112,7 +135,9 @@ const truthy = (value: unknown): boolean =>
 
 function valueText(node: ValueNode, scopes: Scopes): string {
   const value = lookup(node.name, scopes);
-  if (value === undefined || value === null) throw new Error(`Template value is missing: ${node.name}`);
+  if (value === undefined || value === null) {
+    throw new Error(`Template value is missing: ${node.name}`);
+  }
   return node.type === 'raw' ? String(value) : escapeHtml(value);
 }
 
@@ -120,7 +145,9 @@ const withScope = (nodes: readonly TemplateNode[], scopes: Scopes): Work[] => no
 
 function eachWork(node: SectionNode, scopes: Scopes): Work[] {
   const list = lookup(node.name, scopes);
-  if (!Array.isArray(list)) return [];
+  if (!Array.isArray(list)) {
+    return [];
+  }
   return list.flatMap((item: unknown, i) => {
     const scope = isRecord(item) ? { ...item, '@first': i === 0, '@last': i === list.length - 1 } : item;
     return withScope(node.children, [...scopes, scope]);
@@ -149,9 +176,13 @@ function render(root: SectionNode, scopes: Scopes): string {
   const todo: Work[] = [{ node: root, scopes }];
   for (let work = todo.pop(); work !== undefined; work = todo.pop()) {
     const { node } = work;
-    if (node.type === 'text') out.push(node.value);
-    else if ('children' in node) todo.push(...sectionWork(node, work.scopes).reverse());
-    else out.push(valueText(node, work.scopes));
+    if (node.type === 'text') {
+      out.push(node.value);
+    } else if ('children' in node) {
+      todo.push(...sectionWork(node, work.scopes).reverse());
+    } else {
+      out.push(valueText(node, work.scopes));
+    }
   }
   return out.join('');
 }

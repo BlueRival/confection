@@ -102,7 +102,9 @@ export class CfRadarChart extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const r = this.axes[i];
-    if (!r) return null;
+    if (!r) {
+      return null;
+    }
     return { value: this.series.map((s) => `${s.label} ${formatValue(this.cellOf(r, s), this.fmt)}`).join(', '), label: r.label ?? '' };
   }
 
@@ -110,12 +112,16 @@ export class CfRadarChart extends CfChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const r = this.axes[this.active];
-      if (r) this.cfPointFocus.emit({ index: this.active, label: r.label, values: r.values });
+      if (r) {
+        this.cfPointFocus.emit({ index: this.active, label: r.label, values: r.values });
+      }
     }
   }
 
   protected override renderLegend(): VNode | null {
-    if (this.series.length < 2) return null;
+    if (this.series.length < 2) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.series.map((s, i) => (
@@ -130,7 +136,9 @@ export class CfRadarChart extends CfChart {
 
   protected override renderTooltip(): VNode | null {
     const r = this.axes[this.active];
-    if (!r) return null;
+    if (!r) {
+      return null;
+    }
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__label">{r.label}</span>
@@ -148,7 +156,9 @@ export class CfRadarChart extends CfChart {
   // The nearest axis to the pointer, by angle from the center.
   private pick(event: PointerEvent, cx: number, cy: number, n: number): void {
     const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
-    if (!svgEl) return;
+    if (!svgEl) {
+      return;
+    }
     const box = svgEl.getBoundingClientRect();
     this.active = nearestSpoke(event.clientX - box.left - cx, event.clientY - box.top - cy, n);
   }
@@ -165,7 +175,9 @@ export class CfRadarChart extends CfChart {
     const choices = [24, 18, 14, 11, 9].map((chars) => {
       const lines = this.axes.map((r) => wrapOrCut(r.label ?? '', chars, chars < 14 ? 3 : 2));
       let R = Math.floor(Math.min(w, plotH) / 2) - 2;
-      while (R > MIN_RADIUS && !boxesOf(R, lines).every(inside)) R -= 2;
+      while (R > MIN_RADIUS && !boxesOf(R, lines).every(inside)) {
+        R -= 2;
+      }
       return { R: Math.max(R, MIN_RADIUS), lines, cut: lines.some((l) => l.some((line) => line.endsWith('...'))) };
     });
     const whole = choices.filter((c) => !c.cut);
@@ -225,7 +237,9 @@ export class CfRadarChart extends CfChart {
   }
 
   protected override renderPlot(w: number, plotH: number): VNode {
-    if (!this.valid) return this.renderNote(w, plotH);
+    if (!this.valid) {
+      return this.renderNote(w, plotH);
+    }
     const rows = this.axes;
     const m = this.measure(w, plotH);
     const { cx, cy, at, radius } = m;

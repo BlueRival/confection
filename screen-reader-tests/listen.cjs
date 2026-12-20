@@ -20,7 +20,9 @@ const WINDOW = { width: 1280, height: 32000 };
 const hearUntil = async (words) => {
   for (let silent = 0; silent < SILENT;) {
     const said = await orca.spokenPhraseLog();
-    if (said.some((one) => one.includes(words))) return said.filter(Boolean).join('. ');
+    if (said.some((one) => one.includes(words))) {
+      return said.filter(Boolean).join('. ');
+    }
     const { spokenPhrase } = await orca.capture(() => undefined, { capture: true });
     silent = spokenPhrase === '' ? silent + 1 : 0;
   }
@@ -28,7 +30,9 @@ const hearUntil = async (words) => {
 };
 
 const fileOf = (page, name) => {
-  if (name.startsWith('/package/')) return `/dist/${name.slice('/package/'.length)}`;
+  if (name.startsWith('/package/')) {
+    return `/dist/${name.slice('/package/'.length)}`;
+  }
   return `/pages/${page}/${name === '/' ? 'index.html' : name.slice(1)}`;
 };
 
@@ -38,7 +42,9 @@ const open = async (browser, page) => {
   tab.on('pageerror', (error) => errors.push(error.message));
   await tab.route(`${HOST}/**`, (route) => {
     const file = fileOf(page, new URL(route.request().url()).pathname);
-    if (!fs.existsSync(file)) return route.fulfill({ status: 404 });
+    if (!fs.existsSync(file)) {
+      return route.fulfill({ status: 404 });
+    }
     return route.fulfill({ contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
   });
   await tab.goto(`${HOST}/`);
@@ -55,15 +61,21 @@ const findModals = (tab) =>
   tab.evaluate(() => {
     const sampleOf = (element) => {
       let at = element;
-      while (!at.closest('[data-sheet="sample"]')) at = at.getRootNode().host;
+      while (!at.closest('[data-sheet="sample"]')) {
+        at = at.getRootNode().host;
+      }
       return at.closest('[data-sheet="sample"]');
     };
     const left = [document];
     const found = new Set();
     for (let root = left.pop(); root; root = left.pop()) {
       for (const one of root.querySelectorAll('*')) {
-        if (one.shadowRoot) left.push(one.shadowRoot);
-        if (one.matches('dialog:modal')) found.add(sampleOf(one));
+        if (one.shadowRoot) {
+          left.push(one.shadowRoot);
+        }
+        if (one.matches('dialog:modal')) {
+          found.add(sampleOf(one));
+        }
       }
     }
     return [...document.querySelectorAll('[data-sheet="sample"]')].flatMap((one, index) => (found.has(one) ? [index] : []));
@@ -78,21 +90,32 @@ const prepare = (tab, keep, inModal) =>
       document.documentElement.style.setProperty('pointer-events', 'none');
       const samples = [...document.querySelectorAll('[data-sheet="sample"]')];
       samples.forEach((one, index) => {
-        if (!keep.includes(index)) one.remove();
-        else one.removeAttribute('title');
+        if (!keep.includes(index)) {
+          one.remove();
+        } else {
+          one.removeAttribute('title');
+        }
       });
       let frame = document.querySelector('main');
       if (inModal) {
         const left = [samples[keep[0]]];
         for (let root = left.pop(); root; root = left.pop()) {
           for (const one of root.querySelectorAll('*')) {
-            if (one.shadowRoot) left.push(one.shadowRoot);
-            if (one.matches('dialog:modal')) frame = one;
+            if (one.shadowRoot) {
+              left.push(one.shadowRoot);
+            }
+            if (one.matches('dialog:modal')) {
+              frame = one;
+            }
           }
         }
         frame.prepend(line('p', `${MARK} ${keep[0]}.`));
-      } else for (const index of keep) samples[index].before(line('p', `${MARK} ${index}.`));
-      for (const id of ['reading-start-1', 'reading-start-0']) frame.prepend(Object.assign(line('p', START), { tabIndex: -1, id }));
+      } else {
+        for (const index of keep) samples[index].before(line('p', `${MARK} ${index}.`));
+      }
+      for (const id of ['reading-start-1', 'reading-start-0']) {
+        frame.prepend(Object.assign(line('p', START), { tabIndex: -1, id }));
+      }
       frame.append(line('p', END));
     },
     { keep, inModal, START, END, MARK },
@@ -154,7 +177,9 @@ const settle = async (tab) => {
     }
     return document.documentElement.scrollHeight;
   });
-  if (height > WINDOW.height) throw new Error(`The page is ${height} pixels tall, and the window ${WINDOW.height}. Put fewer samples on it.`);
+  if (height > WINDOW.height) {
+    throw new Error(`The page is ${height} pixels tall, and the window ${WINDOW.height}. Put fewer samples on it.`);
+  }
 };
 
 const focusStart = (tab, id) =>
@@ -162,8 +187,12 @@ const focusStart = (tab, id) =>
     const left = [document];
     for (let root = left.pop(); root; root = left.pop()) {
       for (const one of root.querySelectorAll('*')) {
-        if (one.shadowRoot) left.push(one.shadowRoot);
-        if (one.id === id) one.focus();
+        if (one.shadowRoot) {
+          left.push(one.shadowRoot);
+        }
+        if (one.id === id) {
+          one.focus();
+        }
       }
     }
   }, id);
@@ -177,7 +206,9 @@ const goToStart = async (tab) => {
     await orca.clearSpokenPhraseLog();
     await orca.capture(() => focusStart(tab, `reading-start-${turn % 2}`), { capture: true });
     said = (await orca.spokenPhraseLog()).join('. ');
-    if (AT_START.test(said)) return;
+    if (AT_START.test(said)) {
+      return;
+    }
   }
   throw new Error(`Orca did not stay at the start. The last it said: ${said.slice(-300)}`);
 };
@@ -188,7 +219,9 @@ const startReading = async (tab) => {
     await goToStart(tab);
     await orca.clearSpokenPhraseLog();
     await orca.perform(orca.keyboardCommands.SayAllPresenter.SayAll, { capture: true });
-    if ((await orca.spokenPhraseLog()).join('. ').includes(START)) return;
+    if ((await orca.spokenPhraseLog()).join('. ').includes(START)) {
+      return;
+    }
   }
   throw new Error('Orca never read from the start.');
 };
@@ -223,8 +256,11 @@ const useKeys = async (browser, page, { index, keys }) => {
   const said = [];
   for (const key of keys) {
     await orca.clearSpokenPhraseLog();
-    if (typeof key === 'string') await orca.press(key, { capture: true });
-    else await orca.capture(() => change(tab, key.set), { capture: true });
+    if (typeof key === 'string') {
+      await orca.press(key, { capture: true });
+    } else {
+      await orca.capture(() => change(tab, key.set), { capture: true });
+    }
     said.push((await orca.spokenPhraseLog()).filter(Boolean).join('. '));
   }
   await tab.close();
@@ -233,13 +269,17 @@ const useKeys = async (browser, page, { index, keys }) => {
 
 const usePage = async (browser, page, walks) => {
   const heard = [];
-  for (const walk of walks) heard.push(await useKeys(browser, page, walk));
+  for (const walk of walks) {
+    heard.push(await useKeys(browser, page, walk));
+  }
   fs.writeFileSync(`/heard/${page}.json`, JSON.stringify(heard));
 };
 
 const readPage = async (browser, page) => {
   const keys = `/pages/${page}/keys.json`;
-  if (fs.existsSync(keys)) return usePage(browser, page, JSON.parse(fs.readFileSync(keys, 'utf8')));
+  if (fs.existsSync(keys)) {
+    return usePage(browser, page, JSON.parse(fs.readFileSync(keys, 'utf8')));
+  }
   const first = await open(browser, page);
   const errors = [...first.errors];
   const count = await first.tab.locator('[data-sheet="sample"]').count();

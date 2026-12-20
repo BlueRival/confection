@@ -32,6 +32,8 @@ if (import.meta.main) {
   const found = codeFiles(root).flatMap((file) =>
     suppressionLines(fs.readFileSync(path.join(root, file), 'utf8')).map((line) => `${file}:${String(line)}`),
   );
-  for (const place of found) console.error(`${place}: ${FOUND}`);
+  for (const place of found) {
+    console.error(`${place}: ${FOUND}`);
+  }
   process.exitCode = found.length === 0 ? 0 : 1;
 }

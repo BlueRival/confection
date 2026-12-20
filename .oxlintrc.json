@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // The built-in plugins the linter turns on by itself, and "import" for import cycles.
+  "plugins": ["typescript", "unicorn", "oxc", "import"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "options": { "denyWarnings": true, "reportUnusedDisableDirectives": "error" },
+  // Files that a build writes: the built demos of the site, the proven token builds, and the types Stencil writes.
+  "ignorePatterns": ["site/pages/overview/public/demo/**", "builder/fixtures/proven/**", "src/components.d.ts"],
+  "rules": {
+    "curly": "error",
+    "eqeqeq": "error",
+    "no-throw-literal": "error",
+    "no-var": "error",
+    "import/no-cycle": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/ban-ts-comment": "error",
+    // A leading underscore marks the inner state of a component (`@State() _active`), so that it is never taken for one of its public properties.
+    "no-underscore-dangle": "off",
+    // An import for its effect is how a component library works: it defines the custom elements of a module, or loads a style sheet.
+    "import/no-unassigned-import": "off"
+  }
+}

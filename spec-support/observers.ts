@@ -25,7 +25,9 @@ export function mockResizes(): (width?: number) => Promise<void> {
     },
   );
   return async (width = 0) => {
-    for (const callback of callbacks) callback([{ contentRect: { width } } as ResizeObserverEntry], {} as ResizeObserver);
+    for (const callback of callbacks) {
+      callback([{ contentRect: { width } } as ResizeObserverEntry], {} as ResizeObserver);
+    }
     await rendered();
     await rendered();
   };

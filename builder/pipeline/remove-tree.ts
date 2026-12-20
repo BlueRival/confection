@@ -19,61 +19,95 @@ const found = (at: string): fs.Stats | null => fs.lstatSync(at, { throwIfNoEntry
 
 // The real path of a base folder, or null when it is not there. Stops when it is empty, not deep enough, or not a folder.
 function baseOf(base: string, what: string): string | null {
-  if (base === '') throw new Error(`${what} is empty`);
+  if (base === '') {
+    throw new Error(`${what} is empty`);
+  }
   const stated = path.resolve(base);
-  if (levelsOf(stated) < LEVELS) throw new Error(`${what} ${stated} is not at least ${LEVELS} levels below the root`);
-  if (!fs.existsSync(stated)) return null;
+  if (levelsOf(stated) < LEVELS) {
+    throw new Error(`${what} ${stated} is not at least ${LEVELS} levels below the root`);
+  }
+  if (!fs.existsSync(stated)) {
+    return null;
+  }
   const real = fs.realpathSync(stated);
-  if (levelsOf(real) < LEVELS) throw new Error(`${what} ${stated} is ${real}, which is not at least ${LEVELS} levels below the root`);
-  if (!fs.statSync(real).isDirectory()) throw new Error(`${what} ${stated} is not a folder`);
+  if (levelsOf(real) < LEVELS) {
+    throw new Error(`${what} ${stated} is ${real}, which is not at least ${LEVELS} levels below the root`);
+  }
+  if (!fs.statSync(real).isDirectory()) {
+    throw new Error(`${what} ${stated} is not a folder`);
+  }
   return real;
 }
 
 // The real path of a target inside the base folder, or null when nothing is there to remove. Stops when the target is not inside the base folder.
 function targetOf(base: string, target: string): string | null {
-  if (target === '') throw new Error('the path to remove is empty');
+  if (target === '') {
+    throw new Error('the path to remove is empty');
+  }
   const real = baseOf(base, 'the base folder of a removal');
   const stated = path.resolve(target);
-  if (real === null || !fs.existsSync(path.dirname(stated))) return null;
+  if (real === null || !fs.existsSync(path.dirname(stated))) {
+    return null;
+  }
   const resolved = path.join(fs.realpathSync(path.dirname(stated)), path.basename(stated));
-  if (!resolved.startsWith(`${real}${path.sep}`)) throw new Error(`the path to remove, ${stated}, is not inside the base folder ${real}`);
+  if (!resolved.startsWith(`${real}${path.sep}`)) {
+    throw new Error(`the path to remove, ${stated}, is not inside the base folder ${real}`);
+  }
   return resolved;
 }
 
 // The real path of a folder that is removed whole, or null when it is not there. Stops when it is a file or a link.
 function wholeOf(folder: string): string | null {
-  if (folder === '') throw new Error('the folder to remove is empty');
+  if (folder === '') {
+    throw new Error('the folder to remove is empty');
+  }
   const stated = path.resolve(folder);
   const real = baseOf(stated, 'the folder to remove');
-  if (real === null) return null;
-  if (found(stated)?.isDirectory() !== true) throw new Error(`the path to remove whole, ${stated}, is not a folder`);
+  if (real === null) {
+    return null;
+  }
+  if (found(stated)?.isDirectory() !== true) {
+    throw new Error(`the path to remove whole, ${stated}, is not a folder`);
+  }
   return real;
 }
 
 /** Removes `target`, a file or a folder with all that is in it, when it is inside the folder `base`. Stops, and removes nothing, when it is not. */
 export function removeInside(base: string, target: string): void {
   const resolved = targetOf(base, target);
-  if (resolved !== null) fs.rmSync(resolved, { recursive: true, force: true });
+  if (resolved !== null) {
+    fs.rmSync(resolved, { recursive: true, force: true });
+  }
 }
 
 /** `removeInside` that does not hold the process up while it removes. */
 export async function removeInsideAsync(base: string, target: string): Promise<void> {
   const resolved = targetOf(base, target);
-  if (resolved !== null) await fsp.rm(resolved, { recursive: true, force: true });
+  if (resolved !== null) {
+    await fsp.rm(resolved, { recursive: true, force: true });
+  }
 }
 
 /** Removes a folder that the caller made for itself, with all that is in it. Stops, and removes nothing, when it is a file, a link, or not at least 2 levels below the root. */
 export function removeWhole(folder: string): void {
   const real = wholeOf(folder);
-  if (real === null) return;
-  for (const name of fs.readdirSync(real)) removeInside(real, path.join(real, name));
+  if (real === null) {
+    return;
+  }
+  for (const name of fs.readdirSync(real)) {
+    removeInside(real, path.join(real, name));
+  }
   fs.rmdirSync(real);
 }
 
 /** `removeWhole` that does not hold the process up while it removes. */
 export async function removeWholeAsync(folder: string): Promise<void> {
   const real = wholeOf(folder);
-  if (real === null) return;
-  for (const name of await fsp.readdir(real)) await removeInsideAsync(real, path.join(real, name));
+  if (real === null) {
+    return;
+  }
+  for (const name of await fsp.readdir(real)) {
+    await removeInsideAsync(real, path.join(real, name));
+  }
   await fsp.rmdir(real);
 }

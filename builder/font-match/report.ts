@@ -19,7 +19,9 @@ const settingFor = (kind: Kind, family: string): string => {
 };
 
 function adviceLines(kind: Kind, best: Match | undefined): readonly string[] {
-  if (best === undefined) return [`The stock has no ${kind} font.`];
+  if (best === undefined) {
+    return [`The stock has no ${kind} font.`];
+  }
   const setting = `Config for ${best.family}: ${settingFor(kind, best.family)}`;
   return best.likeness === 'different' ? [`No font of the stock is close to this one. ${best.family} is the nearest.`, setting] : [setting];
 }

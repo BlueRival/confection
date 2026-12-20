@@ -18,7 +18,9 @@ export interface Contrast {
  */
 export function textsBelowContrast(math: ContrastMath): Contrast {
   const paint = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
-  if (paint === null) throw new Error('The page has no canvas to read colors with');
+  if (paint === null) {
+    throw new Error('The page has no canvas to read colors with');
+  }
   const colors = new Map<string, Color>();
   // Any color the browser can draw, in any notation, as red, green, and blue from 0 to 255 and an alpha from 0 to 1.
   const colorOf = (css: string, opacity = 1): Color => {
@@ -42,8 +44,9 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
   const SKIPPED = '[aria-hidden="true"], :disabled, [disabled], [aria-disabled="true"], [inert]';
   const isSkipped = (one: Element): boolean => {
     // The label of a control that is not available is part of that control.
-    for (let at: Element | null = one; at !== null; at = behind(at))
+    for (let at: Element | null = one; at !== null; at = behind(at)) {
       if (at.matches(SKIPPED) || (at instanceof HTMLLabelElement && at.control?.matches(':disabled') === true)) return true;
+    }
     return false;
   };
   // The layers behind an element, from the element down, until a plain opaque color covers all. A reason in place of the layers when one cannot be read.
@@ -52,27 +55,40 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
     for (let at = one; at !== null; at = behind(at)) {
       const style = getComputedStyle(at);
       const stops = style.backgroundImage === 'none' ? [] : math.stopsOf(style.backgroundImage);
-      if (stops === null) return `a background it cannot read: ${style.backgroundImage.slice(0, 80)}`;
-      if (stops.length > 0) layers.push(math.segmentsOf(stops.map((stop) => colorOf(stop))));
+      if (stops === null) {
+        return `a background it cannot read: ${style.backgroundImage.slice(0, 80)}`;
+      }
+      if (stops.length > 0) {
+        layers.push(math.segmentsOf(stops.map((stop) => colorOf(stop))));
+      }
       const color = colorOf(style.backgroundColor);
-      if (color[3] > 0) layers.push(plain(color));
-      if (color[3] === 1) return layers;
+      if (color[3] > 0) {
+        layers.push(plain(color));
+      }
+      if (color[3] === 1) {
+        return layers;
+      }
     }
     return layers.concat([plain([255, 255, 255, 1])]);
   };
   // What a shape of a drawing paints: a plain color, the parts of a gradient, or each color of a pattern and its gaps.
   const paintOf = (shape: Element, fill: string, opacity: number): Segment[] | string => {
-    if (!fill.startsWith('url(')) return plain(colorOf(fill, opacity));
+    if (!fill.startsWith('url(')) {
+      return plain(colorOf(fill, opacity));
+    }
     const root = shape.getRootNode();
     const id = /#([^"')]+)/.exec(fill)?.[1] ?? '';
     const source = root instanceof Document || root instanceof ShadowRoot ? root.getElementById(id) : null;
-    if (source instanceof SVGGradientElement)
+    if (source instanceof SVGGradientElement) {
       return math.segmentsOf(
         [...source.querySelectorAll('stop')].map((stop) =>
           colorOf(getComputedStyle(stop).stopColor, opacity * parseFloat(getComputedStyle(stop).stopOpacity)),
         ),
       );
-    if (!(source instanceof SVGPatternElement)) return `a drawing paint it cannot read: ${fill}`;
+    }
+    if (!(source instanceof SVGPatternElement)) {
+      return `a drawing paint it cannot read: ${fill}`;
+    }
     return [...source.querySelectorAll('*')]
       .flatMap((part) => inksOf(part, opacity))
       .concat([[0, 0, 0, 0]])
@@ -95,11 +111,17 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
     )) {
       const place = shape.getBoundingClientRect();
       const style = getComputedStyle(shape);
-      if (x < place.left || x > place.right || y < place.top || y > place.bottom || style.fill === 'none') continue;
+      if (x < place.left || x > place.right || y < place.top || y > place.bottom || style.fill === 'none') {
+        continue;
+      }
       const layer = paintOf(shape, style.fill, parseFloat(style.fillOpacity));
-      if (typeof layer === 'string') return layer;
+      if (typeof layer === 'string') {
+        return layer;
+      }
       layers.push(layer);
-      if (layer.length === 1 && layer[0]?.[0][3] === 1 && layer[0][1][3] === 1) return layers;
+      if (layer.length === 1 && layer[0]?.[0][3] === 1 && layer[0][1][3] === 1) {
+        return layers;
+      }
     }
     return layers;
   };
@@ -108,10 +130,16 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
     const drawing = one instanceof SVGGraphicsElement && one.ownerSVGElement !== null;
     const top = drawing ? shapesUnder(one) : [];
     const below = layersBehind(drawing ? one.ownerSVGElement : one);
-    if (typeof top === 'string') return top;
-    if (typeof below === 'string') return below;
+    if (typeof top === 'string') {
+      return top;
+    }
+    if (typeof below === 'string') {
+      return below;
+    }
     let backdrop: Segment[] | null = plain([255, 255, 255, 1]);
-    for (const layer of top.concat(below).reverse()) backdrop = backdrop === null ? null : math.compose(layer, backdrop);
+    for (const layer of top.concat(below).reverse()) {
+      backdrop = backdrop === null ? null : math.compose(layer, backdrop);
+    }
     return backdrop ?? 'a gradient over a gradient';
   };
   // Every element that draws a text of its own, at any depth inside the samples, with the text it draws.
@@ -119,40 +147,53 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
   const open: ParentNode[] = [...document.querySelectorAll('[data-sheet="sample"]')];
   for (let from = open.pop(); from !== undefined; from = open.pop()) {
     for (const one of from.querySelectorAll('*')) {
-      if (one.shadowRoot !== null) open.push(one.shadowRoot);
+      if (one.shadowRoot !== null) {
+        open.push(one.shadowRoot);
+      }
       const own = [...one.childNodes]
         .filter((node) => node.nodeType === Node.TEXT_NODE)
         .map((node) => node.textContent ?? '')
         .join('')
         .trim();
       const value = one instanceof HTMLInputElement || one instanceof HTMLTextAreaElement ? one.value.trim() : '';
-      if (own !== '' || value !== '') texts.push([one, own === '' ? value : own]);
+      if (own !== '' || value !== '') {
+        texts.push([one, own === '' ? value : own]);
+      }
     }
   }
   const sampleOf = (one: Element): string => {
-    for (let at: Element | null = one; at !== null; at = behind(at))
+    for (let at: Element | null = one; at !== null; at = behind(at)) {
       if (at instanceof HTMLElement && at.dataset['sheet'] === 'sample') return at.title;
+    }
     return '';
   };
   const below: string[] = [];
   const measured = new Set<string>();
   for (const [one, text] of texts) {
     const box = one.getBoundingClientRect();
-    if (box.width === 0 || box.height === 0 || !one.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || isSkipped(one)) continue;
+    if (box.width === 0 || box.height === 0 || !one.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || isSkipped(one)) {
+      continue;
+    }
     const style = getComputedStyle(one);
     const ink = colorOf(one instanceof SVGElement ? style.fill : style.color);
-    if (ink[3] === 0) continue;
+    if (ink[3] === 0) {
+      continue;
+    }
     const size = parseFloat(style.fontSize);
     const need = size >= 24 || (size >= 18.66 && parseFloat(style.fontWeight) >= 700) ? 3 : 4.5;
     const backdrop = backdropOf(one);
     const kind = JSON.stringify([ink, need, backdrop]);
-    if (measured.has(kind)) continue;
+    if (measured.has(kind)) {
+      continue;
+    }
     measured.add(kind);
     const ratio = typeof backdrop === 'string' ? null : math.worstRatio(ink, backdrop);
     const label = `${sampleOf(one)}: "${text.slice(0, 40)}"`;
-    if (ratio === null)
+    if (ratio === null) {
       below.push(`${label} cannot be measured: ${typeof backdrop === 'string' ? backdrop : 'text that lets a gradient show through'}`);
-    else if (ratio < need) below.push(`${label} ${ratio.toFixed(2)} of ${need}`);
+    } else if (ratio < need) {
+      below.push(`${label} ${ratio.toFixed(2)} of ${need}`);
+    }
   }
   return { checked: measured.size, below };
 }

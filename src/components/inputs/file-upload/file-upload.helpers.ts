@@ -20,9 +20,13 @@ const TYPE_NAMES: Record<string, string> = {
 
 // The size of a file in the language: 512 bytes, 34 KB, 2.5 MB.
 export const sizeText = (bytes: number, language: string): string => {
-  if (bytes < 1024) return textOf(language, 'bytes', { count: bytes });
+  if (bytes < 1024) {
+    return textOf(language, 'bytes', { count: bytes });
+  }
   const kb = Math.round(bytes / 1024);
-  if (kb < 1024) return `${numberFormat(language).format(kb)} KB`;
+  if (kb < 1024) {
+    return `${numberFormat(language).format(kb)} KB`;
+  }
   return `${numberFormat(language, { maximumFractionDigits: bytes < 10 * MB ? 1 : 0, minimumFractionDigits: bytes < 10 * MB ? 1 : 0 }).format(bytes / MB)} MB`;
 };
 
@@ -30,8 +34,12 @@ export const sizeText = (bytes: number, language: string): string => {
 // first part of a type that takes every kind of it (video).
 export const typeName = (token: string): string => {
   const listed = Object.hasOwn(TYPE_NAMES, token) ? TYPE_NAMES[token] : undefined;
-  if (listed) return listed;
-  if (token.startsWith('.')) return token.slice(1).toUpperCase();
+  if (listed) {
+    return listed;
+  }
+  if (token.startsWith('.')) {
+    return token.slice(1).toUpperCase();
+  }
   const [group = '', kind = ''] = token.split('/');
   return kind === '*' || kind === '' ? group : kind.toUpperCase();
 };

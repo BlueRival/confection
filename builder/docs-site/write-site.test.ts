@@ -91,8 +91,9 @@ describe('the documentation site', () => {
   beforeAll(async () => {
     base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'docs-site-')));
     put('dist/library.json', JSON.stringify(LIBRARY));
-    for (const file of ['components/cf-modal-dialog.js', 'components/cf-modal-dialog.js.map', 'components/cf-modal-dialog.d.ts', 'fonts/fonts.css'])
+    for (const file of ['components/cf-modal-dialog.js', 'components/cf-modal-dialog.js.map', 'components/cf-modal-dialog.d.ts', 'fonts/fonts.css']) {
       put(`dist/${file}`, '');
+    }
     put('README.md', README);
     put('site/removed-item.html', 'from an earlier build');
     count = await writeSite({ dist: path.join(base, 'dist'), readme: path.join(base, 'README.md'), out: path.join(base, 'site') });

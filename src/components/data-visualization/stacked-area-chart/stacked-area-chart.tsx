@@ -101,7 +101,9 @@ export class CfStackedAreaChart extends CfLineChartBase {
   }
 
   protected override renderLegend(): VNode | null {
-    if (this.series.length < 2 || this.hideLegend) return null;
+    if (this.series.length < 2 || this.hideLegend) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.series.map((s, i) => (
@@ -117,7 +119,9 @@ export class CfStackedAreaChart extends CfLineChartBase {
   // The tooltip lists the series in the order of the stack, top band first, then the total.
   protected override renderTooltip(): VNode | null {
     const d = this.dates[this.active];
-    if (!d) return null;
+    if (!d) {
+      return null;
+    }
     const rows = this.series.map((s, i) => ({ s, i })).reverse();
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
@@ -143,7 +147,9 @@ export class CfStackedAreaChart extends CfLineChartBase {
   private measureStack(w: number, plotH: number): Stack | null {
     const dates = this.dates;
     const series = this.series;
-    if (!dates.length || !series.length) return null;
+    if (!dates.length || !series.length) {
+      return null;
+    }
     const ts = dates.map((d) => time(d.date));
     // tops[s][d] is the upper edge of band s at date d.
     const tops: number[][] = series.map(() => []);
@@ -255,9 +261,13 @@ export class CfStackedAreaChart extends CfLineChartBase {
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const p = this.measureStack(w, plotH);
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     const activeRow = this.active >= 0 ? this.dates[this.active] : undefined;
-    if (activeRow) this.anchor = { x: nth(p.xs, this.active), y: p.top };
+    if (activeRow) {
+      this.anchor = { x: nth(p.xs, this.active), y: p.top };
+    }
     const hit = Math.round(nth(p.xs, this.active)) + 0.5;
     return (
       <Fragment>

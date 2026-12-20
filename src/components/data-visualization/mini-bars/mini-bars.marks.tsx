@@ -18,7 +18,9 @@ export interface BarsLayout {
 
 // One bar with its title. A gap in the data draws nothing.
 export function barMark(b: MiniBar, i: number, last: number, g: BarsLayout): VNode | null {
-  if (typeof b.value !== 'number') return null;
+  if (typeof b.value !== 'number') {
+    return null;
+  }
   const bh = (Math.abs(b.value) / g.span) * g.plotH;
   const by = b.value >= 0 ? g.zero - bh : g.zero;
   const muted = g.emphasizeLast && i !== last;

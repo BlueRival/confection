@@ -59,7 +59,9 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     // The width is read at once, so the first drawing already has it (a drawing whose height follows its width does not change height when the resize report comes).
     this.width = this.width || this.host.clientWidth;
     this.resizeObserver = resizeObserver(([entry]) => {
-      if (entry) this.width = Math.floor(entry.contentRect.width);
+      if (entry) {
+        this.width = Math.floor(entry.contentRect.width);
+      }
     });
     this.resizeObserver.observe(this.host);
   }
@@ -72,7 +74,9 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   // `active` is an index into `points`. When the data changes (a new list, fewer bands) and the index is past the end of the new points, it is
   // cleared here, once for every chart, before anything draws: no render reads a point that is not there. An index that is still in range stays.
   componentWillRender(): void {
-    if (this.active >= 0 && this.active >= this.points.length) this.active = -1;
+    if (this.active >= 0 && this.active >= this.points.length) {
+      this.active = -1;
+    }
   }
 
   // True once for each change of `active` since the last call. A subclass that reacts to a new reading calls it from componentDidRender.
@@ -116,7 +120,9 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   // Arrow keys move through the values in reading order; Home and End jump; Escape hides the reading.
   protected handleKey(event: KeyboardEvent): void {
     const n = this.points.length;
-    if (!n) return;
+    if (!n) {
+      return;
+    }
     const moves = new Map([
       ['ArrowRight', 1],
       ['ArrowDown', 1],
@@ -124,18 +130,26 @@ export abstract class CfChartFrame extends CfSkeletonElement {
       ['ArrowUp', -1],
     ]);
     const move = moves.get(event.key);
-    if (move !== undefined) this.active = this.active < 0 ? 0 : (this.active + move + n) % n;
-    else if (event.key === 'Home') this.active = 0;
-    else if (event.key === 'End') this.active = n - 1;
-    else if (event.key === 'Escape') this.active = -1;
-    else return;
+    if (move !== undefined) {
+      this.active = this.active < 0 ? 0 : (this.active + move + n) % n;
+    } else if (event.key === 'Home') {
+      this.active = 0;
+    } else if (event.key === 'End') {
+      this.active = n - 1;
+    } else if (event.key === 'Escape') {
+      this.active = -1;
+    } else {
+      return;
+    }
     event.preventDefault();
   }
 
   // The reading of the active point, for the tooltip and the live announcement.
   protected reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     return { value: formatValue(p.value, this.fmt), label: p.series ? `${p.series}, ${p.label}` : p.label };
   }
 
@@ -179,7 +193,9 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   }
 
   protected renderTable(): VNode | null {
-    if (this.hideTable) return null;
+    if (this.hideTable) {
+      return null;
+    }
     const numeric = this.tableNumeric;
     const end = (i: number): Record<string, boolean> => ({ 'cf-chart-data-table__number': numeric[i] === true });
     return (

@@ -23,8 +23,11 @@ function tokensOf(tree: TokenTree, file: string): GroupToken[] {
   for (let next = open.pop(); next !== undefined; next = open.pop()) {
     for (const [name, member] of Object.entries(next.group)) {
       const at = [...next.path, name];
-      if (isToken(member)) found.push({ path: at.join('.'), token: member, file });
-      else open.push({ path: at, group: member });
+      if (isToken(member)) {
+        found.push({ path: at.join('.'), token: member, file });
+      } else {
+        open.push({ path: at, group: member });
+      }
     }
   }
   return found.sort((a, b) => (a.path < b.path ? -1 : 1));
@@ -57,7 +60,9 @@ export function themeColors(theme: 'light' | 'dark'): (tokenPath: string) => str
   const files = new Map<string, string>();
   for (const tier of ['primitive', 'semantic']) {
     const folder = path.join(SPEC_TOKEN_FILES, tier);
-    for (const file of fs.readdirSync(folder)) files.set(`${tier}/${file}`, fs.readFileSync(path.join(folder, file), 'utf8'));
+    for (const file of fs.readdirSync(folder)) {
+      files.set(`${tier}/${file}`, fs.readFileSync(path.join(folder, file), 'utf8'));
+    }
   }
   const tokens = loadMode(files, theme);
   return (tokenPath) => resolveColor(tokenPath, tokens).hex;

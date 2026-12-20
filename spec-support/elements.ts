@@ -48,7 +48,9 @@ const filesIn = (folder: string): string[] =>
 function tokenGroupsIn(folder: string, pattern: RegExp): LibraryElement[] {
   return filesIn(folder).flatMap((file) => {
     const name = pattern.exec(file)?.[1];
-    if (name === undefined) return [];
+    if (name === undefined) {
+      return [];
+    }
     return [
       {
         kind: 'tokens' as const,

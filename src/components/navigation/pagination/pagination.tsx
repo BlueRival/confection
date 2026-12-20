@@ -74,10 +74,14 @@ export class CfPagination {
   // The keyed list moves page controls when the numbers change, which drops focus. Focus returns to the control the
   // user used.
   componentDidRender(): void {
-    if (!this.restoreKey) return;
+    if (!this.restoreKey) {
+      return;
+    }
     const root = this.host.shadowRoot;
     const target = root?.querySelector<HTMLElement>(`[data-key="${this.restoreKey}"]`);
-    if (target && root?.activeElement !== target) target.focus();
+    if (target && root?.activeElement !== target) {
+      target.focus();
+    }
     this.restoreKey = '';
   }
 
@@ -86,7 +90,9 @@ export class CfPagination {
   }
 
   private pageCount(): number {
-    if (this.hasTotal()) return Math.max(1, Math.ceil((this.totalItems ?? 0) / (this.pageSize ?? 1)));
+    if (this.hasTotal()) {
+      return Math.max(1, Math.ceil((this.totalItems ?? 0) / (this.pageSize ?? 1)));
+    }
     return Math.max(1, this.totalPages || 1);
   }
 
@@ -99,7 +105,9 @@ export class CfPagination {
   }
 
   private go(page: number, key: string): void {
-    if (page < 1 || page > this.pageCount() || page === this.currentPage()) return;
+    if (page < 1 || page > this.pageCount() || page === this.currentPage()) {
+      return;
+    }
     this.restoreKey = key;
     this.page = page;
     this.cfPageChange.emit({ page });
@@ -186,12 +194,13 @@ export class CfPagination {
   }
 
   private renderEntry(entry: PageEntry) {
-    if (entry.type === 'page')
+    if (entry.type === 'page') {
       return (
         <li key={`p${entry.n}`} class="cf-pagination__item cf-pagination__item--page">
           {this.renderPage(entry.n)}
         </li>
       );
+    }
     return (
       <li key={entry.key} class="cf-pagination__item cf-pagination__item--ellipsis" aria-hidden="true">
         <span part="ellipsis" class="cf-pagination__ellipsis">
@@ -202,7 +211,9 @@ export class CfPagination {
   }
 
   private renderSummary() {
-    if (!this.hasTotal()) return null;
+    if (!this.hasTotal()) {
+      return null;
+    }
     const total = this.totalItems ?? 0;
     const size = this.pageSize ?? 0;
     const current = this.currentPage();
@@ -224,7 +235,9 @@ export class CfPagination {
   private renderPageSize() {
     const options = pageSizeList(this.pageSizeOptions);
     const size = this.pageSize ?? 0;
-    if (!options.length || !(size > 0)) return null;
+    if (!options.length || !(size > 0)) {
+      return null;
+    }
     const sizes = options.includes(size) ? options : [...options, size].sort((a, b) => a - b);
     return (
       <div class="cf-pagination__page-size">

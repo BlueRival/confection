@@ -21,10 +21,14 @@ const isThere = (font: string, characters: string): boolean =>
 /** Starts to load the fonts that the texts of the option need. Resolves when each is there or failed; null when nothing is to load. */
 export function fontsOnTheirWay(option: OptionObject, t: Tokens): Promise<unknown> | null {
   // The font list of a page without the tokens of the library is empty, and an empty one is a syntax error.
-  if (!t.family || !document.fonts?.check) return null;
+  if (!t.family || !document.fonts?.check) {
+    return null;
+  }
   const characters = charactersOf(option);
   const missing = ['normal', t.weightMd].map((weight) => `${weight} ${t.sizeSm}px ${t.family}`).filter((font) => !isThere(font, characters));
-  if (missing.length === 0) return null;
+  if (missing.length === 0) {
+    return null;
+  }
   return Promise.allSettled(missing.map((font) => document.fonts.load(font, characters)));
 }
 

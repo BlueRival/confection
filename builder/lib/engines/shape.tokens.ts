@@ -24,7 +24,9 @@ function radiusToken(step: string, description: string): Token {
 
 function radiusStep(index: number, steps: readonly string[] = RADIUS_STEPS): string {
   const step = steps[index];
-  if (step === undefined) throw new Error(`shape.corners: there is no radius step at position ${index}`);
+  if (step === undefined) {
+    throw new Error(`shape.corners: there is no radius step at position ${index}`);
+  }
   return step;
 }
 
@@ -34,8 +36,9 @@ export function shapeFile(cfg: NormalizedConfig, notes: string[], registry: Regi
   let container = control;
   if (cfg.shape.containers === 'rounder') {
     container = radiusStep(Math.min(index + 1, RADIUS_STEPS.length - 1));
-    if (container === control)
+    if (container === control) {
       notes.push(`shape.containers is "rounder", but corners ${cfg.shape.corners} is the largest radius step. Containers keep ${control}.`);
+    }
   }
   const badge = cfg.shape.badges === 'pill' ? 'pill' : control;
   const words = descriptions(registry).radius;

@@ -33,7 +33,9 @@ export const timesIn = (from: number, length: number, limits: TimeLimits): numbe
 
 /** The wanted time when it can be chosen, else the nearest time in the stretch that can. Null when there is none. */
 export const nearest = (wanted: number, from: number, length: number, limits: TimeLimits): number | null => {
-  if (isInside(wanted, limits)) return wanted;
+  if (isInside(wanted, limits)) {
+    return wanted;
+  }
   const times = timesIn(from, length, limits);
   return times.length > 0 ? times.reduce((best, time) => (Math.abs(time - wanted) < Math.abs(best - wanted) ? time : best)) : null;
 };

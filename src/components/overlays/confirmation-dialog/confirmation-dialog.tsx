@@ -72,7 +72,9 @@ export class CfConfirmationDialog {
   private closeModal(): void {
     const modal = this.host.shadowRoot?.querySelector('cf-modal-dialog');
     const close: unknown = modal ? Reflect.get(modal, 'close') : undefined;
-    if (modal && typeof close === 'function') void close.call(modal, 'method');
+    if (modal && typeof close === 'function') {
+      void close.call(modal, 'method');
+    }
   }
 
   private canConfirm(): boolean {
@@ -80,7 +82,9 @@ export class CfConfirmationDialog {
   }
 
   private readonly handleConfirm = (): void => {
-    if (!this.canConfirm()) return;
+    if (!this.canConfirm()) {
+      return;
+    }
     this.decided = true;
     this.cfConfirm.emit();
     this.closeModal();
@@ -90,16 +94,22 @@ export class CfConfirmationDialog {
 
   private readonly handleOpen = async (): Promise<void> => {
     // A decision with no text to type starts on the safe choice.
-    if (this.requireText) return;
+    if (this.requireText) {
+      return;
+    }
     const cancel = this.host.shadowRoot?.querySelector<HTMLElement>('[part="cancel-button"]');
-    if (!cancel) return;
+    if (!cancel) {
+      return;
+    }
     await whenDrawn(cancel);
     cancel.focus();
   };
 
   private readonly handleClose = (): void => {
     this.open = false;
-    if (!this.decided) this.cfCancel.emit();
+    if (!this.decided) {
+      this.cfCancel.emit();
+    }
     this.decided = false;
     this.typed = '';
   };

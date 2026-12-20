@@ -34,7 +34,9 @@ export abstract class CfDropdownMenuBase extends CfMenuBase {
 
   // What the trigger button holds. The menu button replaces it.
   protected renderTriggerContent(): VNode | VNode[] {
-    if (this.iconOnly) return <Icon name="more-horizontal" class="cf-button__icon cf-dropdown-menu__dots" />;
+    if (this.iconOnly) {
+      return <Icon name="more-horizontal" class="cf-button__icon cf-dropdown-menu__dots" />;
+    }
     return [<span>{this.label ?? this.labelWord}</span>, <Icon name="chevron-down" class="cf-button__icon cf-dropdown-menu__chevron" />];
   }
 

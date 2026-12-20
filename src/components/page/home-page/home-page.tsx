@@ -124,7 +124,9 @@ export class CfHomePage {
   private readonly markFigures = (event: Event): void => {
     const slot = event.target as HTMLSlotElement;
     slot.assignedElements().forEach((el) => {
-      if (!el.hasAttribute('role')) el.setAttribute('role', 'listitem');
+      if (!el.hasAttribute('role')) {
+        el.setAttribute('role', 'listitem');
+      }
     });
   };
 

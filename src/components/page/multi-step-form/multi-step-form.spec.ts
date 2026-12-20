@@ -133,7 +133,9 @@ describe('multi-step form behavior', () => {
 
   it('sends the reader to the step of a changed answer, and returns to the review with Continue or Back', async () => {
     const { host, submit, back } = await steps();
-    for (let step = 0; step < 3; step += 1) await submit();
+    for (let step = 0; step < 3; step += 1) {
+      await submit();
+    }
     const change = (name: string): Promise<Event> =>
       send(inside(host, 'slot[name="review"]'), new CustomEvent('cf-change', { bubbles: true, detail: { name } }));
     await change('nothing');

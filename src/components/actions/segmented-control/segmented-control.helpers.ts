@@ -20,7 +20,9 @@ export const segmentsOf = (options: readonly SegmentOption[]): Segment[] =>
 export const stepIndex = (segments: readonly Segment[], from: number, step: number): number => {
   for (let n = 1; n <= segments.length; n++) {
     const index = (((from + step * n) % segments.length) + segments.length) % segments.length;
-    if (!segments[index]?.disabled) return index;
+    if (!segments[index]?.disabled) {
+      return index;
+    }
   }
   return -1;
 };

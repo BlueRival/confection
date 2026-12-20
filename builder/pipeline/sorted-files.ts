@@ -14,8 +14,12 @@ export function listFiles(dir: string, accept: (file: string) => boolean): strin
   for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
     if (fs.statSync(next).isDirectory()) {
       // The stack gives the last one pushed first, so the names go on it from the end.
-      for (const name of fs.readdirSync(next).sort().reverse()) pending.push(path.join(next, name));
-    } else if (accept(next)) files.push(next);
+      for (const name of fs.readdirSync(next).sort().reverse()) {
+        pending.push(path.join(next, name));
+      }
+    } else if (accept(next)) {
+      files.push(next);
+    }
   }
   return files;
 }

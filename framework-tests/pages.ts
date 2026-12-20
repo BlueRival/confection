@@ -237,9 +237,12 @@ function offeredOrNull(name: string, offered: Readonly<Record<string, string | {
   for (const [entry, target] of Object.entries(offered)) {
     const file = typeof target === 'string' ? target : target.import;
     const [before, after] = entry.split('*');
-    if (entry === wanted) return file;
-    if (after !== undefined && before !== undefined && wanted.startsWith(before) && wanted.endsWith(after) && wanted.length > entry.length - 1)
+    if (entry === wanted) {
+      return file;
+    }
+    if (after !== undefined && before !== undefined && wanted.startsWith(before) && wanted.endsWith(after) && wanted.length > entry.length - 1) {
       return file.replaceAll('*', wanted.slice(before.length, wanted.length - after.length));
+    }
   }
   return null;
 }

@@ -91,12 +91,18 @@ export class CfExitThisPage {
   private readonly handleKey = (event: KeyboardEvent): void => {
     // Any other key resets the count, so typing capital letters does not exit.
     if (event.key !== 'Shift') {
-      if (this.presses) this.resetCount();
+      if (this.presses) {
+        this.resetCount();
+      }
       return;
     }
-    if (event.repeat) return;
+    if (event.repeat) {
+      return;
+    }
     this.presses += 1;
-    if (this.presses === 1) this.timer = window.setTimeout(() => this.resetCount(), WINDOW_MS);
+    if (this.presses === 1) {
+      this.timer = window.setTimeout(() => this.resetCount(), WINDOW_MS);
+    }
     if (this.presses >= PRESSES) {
       this.leave('keyboard');
       return;
@@ -106,7 +112,9 @@ export class CfExitThisPage {
   };
 
   private readonly handleClick = (event: MouseEvent): void => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
     event.preventDefault();
     this.leave('click');
   };

@@ -10,7 +10,9 @@ export interface MarkBox {
 
 /** The box of a path, or null for an empty path. */
 export function boxOfPath(d: string | null | undefined): MarkBox | null {
-  if (!d) return null;
+  if (!d) {
+    return null;
+  }
   const xs: number[] = [];
   const ys: number[] = [];
   let x = 0;
@@ -20,13 +22,16 @@ export function boxOfPath(d: string | null | undefined): MarkBox | null {
       .split(/[\s,]+/)
       .filter((n) => n !== '')
       .map(Number);
-    if (command === 'H') x = numbers[0] ?? x;
-    else if (command === 'V') y = numbers[0] ?? y;
-    else
+    if (command === 'H') {
+      x = numbers[0] ?? x;
+    } else if (command === 'V') {
+      y = numbers[0] ?? y;
+    } else {
       for (let i = 0; i + 1 < numbers.length; i += 2) {
         x = numbers[i] ?? x;
         y = numbers[i + 1] ?? y;
       }
+    }
     xs.push(x);
     ys.push(y);
   }

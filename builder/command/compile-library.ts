@@ -10,9 +10,13 @@ const binSchema = z.object({ bin: z.record(z.string(), z.string()) });
 
 // The script of a command that the package in the folder has.
 function scriptOf(folder: string | undefined, command: string): string {
-  if (folder === undefined) throw new Error(`The package with the command ${command} is not installed`);
+  if (folder === undefined) {
+    throw new Error(`The package with the command ${command} is not installed`);
+  }
   const script = binSchema.parse(JSON.parse(fs.readFileSync(path.join(folder, 'package.json'), 'utf8'))).bin[command];
-  if (script === undefined) throw new Error(`The package in ${folder} has no command ${command}`);
+  if (script === undefined) {
+    throw new Error(`The package in ${folder} has no command ${command}`);
+  }
   return path.join(folder, script);
 }
 
@@ -22,8 +26,11 @@ const MOST_OUTPUT = 64 * 1024 * 1024;
 const run = (script: string, args: readonly string[], work: string): Promise<void> =>
   new Promise((resolve, reject) => {
     execFile(process.execPath, [script, ...args], { cwd: work, maxBuffer: MOST_OUTPUT }, (error, stdout, stderr) => {
-      if (error === null) resolve();
-      else reject(new BuilderError([`${path.basename(script)} failed:`, stdout.trim(), stderr.trim()].filter((text) => text !== '').join('\n')));
+      if (error === null) {
+        resolve();
+      } else {
+        reject(new BuilderError([`${path.basename(script)} failed:`, stdout.trim(), stderr.trim()].filter((text) => text !== '').join('\n')));
+      }
     });
   });
 

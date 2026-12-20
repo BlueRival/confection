@@ -31,9 +31,12 @@ function reportOf({ name, out, prefix, angular }: BuiltPackage, application: str
 type Build = typeof buildPackage;
 
 async function answer(request: Request, places: Places, build: Build, print: (line: string) => void): Promise<void> {
-  if (request.command === 'help') return print(USAGE);
-  if (request.command === 'version')
+  if (request.command === 'help') {
+    return print(USAGE);
+  }
+  if (request.command === 'version') {
     return print(versionSchema.parse(JSON.parse(fs.readFileSync(path.join(places.confection, 'package.json'), 'utf8'))).version);
+  }
   print('Building. This takes about half a minute.');
   reportOf(await build(places, request), places.application).forEach((line) => print(line));
 }

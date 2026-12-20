@@ -88,8 +88,11 @@ export class CfSegmentedControl {
 
   formStateRestoreCallback(state: unknown): void {
     const values = savedEntries(state);
-    if (values) this.values = values;
-    else if (typeof state === 'string') this.value = state;
+    if (values) {
+      this.values = values;
+    } else if (typeof state === 'string') {
+      this.value = state;
+    }
   }
 
   componentWillLoad(): void {
@@ -102,7 +105,9 @@ export class CfSegmentedControl {
   }
 
   componentDidRender(): void {
-    if (this.pendingFocus === null) return;
+    if (this.pendingFocus === null) {
+      return;
+    }
     this.buttons()[this.pendingFocus]?.focus();
     this.pendingFocus = null;
   }
@@ -116,9 +121,13 @@ export class CfSegmentedControl {
 
   // Each chosen value under the same name, as a group of checkboxes sends them.
   private formData(): FormData | null {
-    if (!this.name) return null;
+    if (!this.name) {
+      return null;
+    }
     const data = new FormData();
-    for (const value of this.values) data.append(this.name, value);
+    for (const value of this.values) {
+      data.append(this.name, value);
+    }
     return data;
   }
 
@@ -143,18 +152,27 @@ export class CfSegmentedControl {
     const segments = this.segments();
     const index = segments.findIndex((s) => s.value === value);
     const segment = segments[index];
-    if (!segment || segment.disabled || this.disabled) return;
+    if (!segment || segment.disabled || this.disabled) {
+      return;
+    }
     const changed = value !== this.value;
     this.value = value;
     // A changed value draws again first, so focus moves after that drawing.
-    if (focus && changed) this.pendingFocus = index;
-    else if (focus) this.buttons()[index]?.focus();
-    if (changed) this.tell({ value });
+    if (focus && changed) {
+      this.pendingFocus = index;
+    } else if (focus) {
+      this.buttons()[index]?.focus();
+    }
+    if (changed) {
+      this.tell({ value });
+    }
   }
 
   // Turns one option on or off. The values keep the order of the segments.
   private flip(segment: Segment): void {
-    if (segment.disabled || this.disabled) return;
+    if (segment.disabled || this.disabled) {
+      return;
+    }
     const { value } = segment;
     const on = !this.values.includes(value);
     this.values = this.segments()
@@ -170,7 +188,9 @@ export class CfSegmentedControl {
 
   // The arrow keys belong to the radio group. With `multiple` each segment is a button of its own, reached with Tab.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (this.multiple) return;
+    if (this.multiple) {
+      return;
+    }
     const rtl = getComputedStyle(this.host).direction === 'rtl';
     const hit = (event.target as Element).closest('[role="radio"]');
     const current = hit instanceof HTMLElement ? this.buttons().indexOf(hit) : -1;
@@ -178,14 +198,22 @@ export class CfSegmentedControl {
     const back = [rtl ? 'ArrowRight' : 'ArrowLeft', 'ArrowUp'];
     const segments = this.segments();
     let next = -1;
-    if (forward.includes(event.key)) next = stepIndex(segments, current, 1);
-    else if (back.includes(event.key)) next = stepIndex(segments, current, -1);
-    else if (event.key === 'Home') next = stepIndex(segments, -1, 1);
-    else if (event.key === 'End') next = stepIndex(segments, segments.length, -1);
-    else return;
+    if (forward.includes(event.key)) {
+      next = stepIndex(segments, current, 1);
+    } else if (back.includes(event.key)) {
+      next = stepIndex(segments, current, -1);
+    } else if (event.key === 'Home') {
+      next = stepIndex(segments, -1, 1);
+    } else if (event.key === 'End') {
+      next = stepIndex(segments, segments.length, -1);
+    } else {
+      return;
+    }
     event.preventDefault();
     const target = segments[next];
-    if (next >= 0 && target) this.choose(target.value, true);
+    if (next >= 0 && target) {
+      this.choose(target.value, true);
+    }
   };
 
   // The role and the state of a segment: a toggle button, or a radio button of which one is the Tab stop.

@@ -82,7 +82,9 @@ export class CfLinkCard {
   }
 
   private renderHeader(): VNode | null {
-    if (!(this.eyebrow || this.heading)) return null;
+    if (!(this.eyebrow || this.heading)) {
+      return null;
+    }
     const Heading = headingTag(this.headingLevel);
     return (
       <header part="header" class="cf-card__header">

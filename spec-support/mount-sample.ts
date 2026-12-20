@@ -7,10 +7,14 @@ export async function mountSample(sample: Sample, changes: Readonly<Record<strin
   const html = sample.tag === undefined ? `<div>${sample.html}</div>` : `<${sample.tag}>${sample.html}</${sample.tag}>`;
   const host = await mount(html, (holder) => {
     const top = holder.firstElementChild;
-    for (const [name, value] of Object.entries({ ...sample.settings, ...changes })) if (top !== null) Reflect.set(top, name, value);
+    for (const [name, value] of Object.entries({ ...sample.settings, ...changes })) {
+      if (top !== null) Reflect.set(top, name, value);
+    }
     for (const [inner, settings] of Object.entries(sample.inner ?? {})) {
       const component = holder.querySelector(`[data-inner="${inner}"]`);
-      for (const [name, value] of Object.entries(settings)) if (component !== null) Reflect.set(component, name, value);
+      for (const [name, value] of Object.entries(settings)) {
+        if (component !== null) Reflect.set(component, name, value);
+      }
     }
   });
   await rendered();

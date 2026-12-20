@@ -50,7 +50,9 @@ export const roadmapCounts = (
   initiatives: readonly RoadmapInitiative[] | null | undefined,
 ): Record<string, number> => {
   const counts: Record<string, number> = { done: 0, 'in-progress': 0, planned: 0 };
-  for (const item of drawnInitiatives(lanes, initiatives)) counts[statusOf(item)] = (counts[statusOf(item)] ?? 0) + 1;
+  for (const item of drawnInitiatives(lanes, initiatives)) {
+    counts[statusOf(item)] = (counts[statusOf(item)] ?? 0) + 1;
+  }
   return counts;
 };
 
@@ -75,7 +77,9 @@ export function laneRowsOf(lanes: readonly RoadmapLane[], ordered: readonly Road
         if (row) {
           row.items.push(item);
           row.end = quarter(item.end);
-        } else rows.push({ items: [item], end: quarter(item.end) });
+        } else {
+          rows.push({ items: [item], end: quarter(item.end) });
+        }
       }
       return { lane, rows };
     })
@@ -122,7 +126,9 @@ function blocksOf(laneRows: readonly RoadmapLaneRows[], { w, compact, laneW, wor
     } else {
       top += PAD;
       for (const r of rows) {
-        for (const item of r.items) items.push({ item, y: top, h: BAR });
+        for (const item of r.items) {
+          items.push({ item, y: top, h: BAR });
+        }
         top += BAR + PAD;
       }
       top += 4;
@@ -188,7 +194,9 @@ export function todayX(today: string, layout: RoadmapLayout): number | null {
   const tq = d.getUTCFullYear() * 4 + Math.floor(d.getUTCMonth() / 3);
   const qStart = Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3, 1);
   const qEnd = Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3 + 3, 1);
-  if (tq < layout.q0 || tq > layout.q0 + layout.count - 1) return null;
+  if (tq < layout.q0 || tq > layout.q0 + layout.count - 1) {
+    return null;
+  }
   return layout.x(tq + (t - qStart) / (qEnd - qStart));
 }
 

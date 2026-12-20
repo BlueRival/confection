@@ -73,8 +73,9 @@ describe('the values that an element had before it became a component', () => {
   it('refuses a runtime of Stencil that no longer has a place it edits', () => {
     const runtime = readFileSync(new URL('../../node_modules/@stencil/core/internal/client/index.js', import.meta.url), 'utf8');
     expect(() => keepEarlyValues(runtime)).not.toThrow();
-    for (const part of ['var H = win.HTMLElement', 'registerHost(this, cmpMeta);'])
+    for (const part of ['var H = win.HTMLElement', 'registerHost(this, cmpMeta);']) {
       expect(() => keepEarlyValues(runtime.replace(part, ''))).toThrow('The runtime of Stencil has changed');
+    }
   });
 });
 

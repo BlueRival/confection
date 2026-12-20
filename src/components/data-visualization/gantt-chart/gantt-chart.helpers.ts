@@ -39,7 +39,9 @@ export const rangeOf = (t: GanttTask, language: string): string =>
     : textOf(language, 'fromTo', { from: shortDate(time(t.start), language), to: shortDate(time(endOf(t)), language) });
 
 export function phaseList(phases: readonly GanttPhase[]): GanttPhaseSlot[] {
-  if (phases.length) return phases.map((p, i) => ({ ...p, slot: Math.min(8, Math.max(1, p.slot ?? i + 1)) }));
+  if (phases.length) {
+    return phases.map((p, i) => ({ ...p, slot: Math.min(8, Math.max(1, p.slot ?? i + 1)) }));
+  }
   return [{ key: undefined, label: '', slot: 1 }];
 }
 
@@ -54,9 +56,15 @@ export function rowList(tasks: readonly GanttTask[], phases: readonly GanttPhase
   const grouped = phases.length > 0;
   for (const p of list) {
     const own = tasks.filter((t) => (grouped ? phaseOf(list, t).key === p.key : true));
-    if (!own.length) continue;
-    if (grouped) rows.push({ type: 'group', phase: p, tasks: own });
-    for (const task of own) rows.push({ type: 'task', task, phase: p });
+    if (!own.length) {
+      continue;
+    }
+    if (grouped) {
+      rows.push({ type: 'group', phase: p, tasks: own });
+    }
+    for (const task of own) {
+      rows.push({ type: 'task', task, phase: p });
+    }
   }
   return rows;
 }
@@ -109,7 +117,9 @@ export function timelineOf(tasks: readonly GanttTask[], x0: number, x1: number):
   const first = monthStart(Math.min(...tasks.map((t) => time(t.start))));
   const last = addMonths(monthStart(Math.max(...tasks.map((t) => time(endOf(t))))), 1);
   const months: number[] = [];
-  for (let m = first; m < last; m = addMonths(m, 1)) months.push(m);
+  for (let m = first; m < last; m = addMonths(m, 1)) {
+    months.push(m);
+  }
   const perMonth = (x1 - x0) / months.length;
   const step = perMonth >= 40 ? 1 : perMonth >= 16 ? 3 : 6;
   return {
@@ -159,7 +169,9 @@ export function connectorPath(points: readonly (readonly [number, number])[], bo
   let d = '';
   let pen: readonly [number, number] | null = null;
   const moveTo = (x: number, y: number): void => {
-    if (!pen || pen[0] !== x || pen[1] !== y) d += `M${x},${y}`;
+    if (!pen || pen[0] !== x || pen[1] !== y) {
+      d += `M${x},${y}`;
+    }
   };
   for (let i = 1; i < points.length; i += 1) {
     const [x = 0, y = 0] = points[i] ?? [];
@@ -190,7 +202,9 @@ export function describeTask(t: GanttTask, nameOf: (id: string) => string, langu
   const percent = formatValue(t.progress, { format: 'percent', language });
   const done = !t.milestone && t.progress != null ? textOf(language, 'withProgress', { when, percent }) : when;
   const after = t.dependsOn ?? [];
-  if (!after.length) return done;
+  if (!after.length) {
+    return done;
+  }
   return textOf(language, 'taskDependsOn', {
     sentence: done,
     names: new Intl.ListFormat(language, { type: 'conjunction' }).format(after.map(nameOf)),

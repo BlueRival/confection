@@ -44,7 +44,9 @@ export class CfSpeedDial extends CfMenuBase {
 
   override componentWillRender(): void {
     super.componentWillRender();
-    if ((this.label ?? textOf(this.host, 'actions')) || this.warned) return;
+    if ((this.label ?? textOf(this.host, 'actions')) || this.warned) {
+      return;
+    }
     this.warned = true;
     console.warn('cf-speed-dial needs a label: it is the accessible name of the button.', this.host);
   }

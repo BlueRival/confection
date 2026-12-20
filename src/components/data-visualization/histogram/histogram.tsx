@@ -116,7 +116,9 @@ export class CfHistogram extends CfChartFrame {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (p) this.cfPointFocus.emit({ index: this.active, from: p.from, to: p.to, count: p.value });
+      if (p) {
+        this.cfPointFocus.emit({ index: this.active, from: p.from, to: p.to, count: p.value });
+      }
     }
   }
 
@@ -150,7 +152,9 @@ export class CfHistogram extends CfChartFrame {
   }
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
-    if (!this.bins.length) return null;
+    if (!this.bins.length) {
+      return null;
+    }
     const m = this.measure(w, plotH);
     return (
       <Fragment>
@@ -192,7 +196,9 @@ export class CfHistogram extends CfChartFrame {
     const boxX = x0 + (i > 0 ? GAP / 2 : 0);
     const bw = x1 - boxX - (i < m.bins.length - 1 ? GAP / 2 : 0);
     const by = m.y(b.count);
-    if (active) this.anchor = { x: (x0 + x1) / 2, y: by - (b.count === m.max ? 22 : 0) };
+    if (active) {
+      this.anchor = { x: (x0 + x1) / 2, y: by - (b.count === m.max ? 22 : 0) };
+    }
     return (
       <Fragment>
         <rect

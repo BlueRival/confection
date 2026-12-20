@@ -47,9 +47,13 @@ export class FollowedField {
       return host.isConnected ? (host.getRootNode() as Document | ShadowRoot).getElementById(id) : null;
     }
     for (const el of host.shadowRoot?.querySelector('slot')?.assignedElements({ flatten: true }) ?? []) {
-      if (el.matches(`${FIELDS}, [name]`)) return el;
+      if (el.matches(`${FIELDS}, [name]`)) {
+        return el;
+      }
       const inner = el.querySelector(FIELDS);
-      if (inner) return inner;
+      if (inner) {
+        return inner;
+      }
     }
     return null;
   }

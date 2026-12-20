@@ -63,14 +63,18 @@ export class CfImageGallery {
   }
 
   private change(current: number): void {
-    if (current === this.current) return;
+    if (current === this.current) {
+      return;
+    }
     this.current = current;
     this.cfPictureChange.emit({ current });
   }
 
   private goTo(wanted: number): void {
     const next = Math.min(Math.max(wanted, 1), this.pictures.length);
-    if (next === this.current) return;
+    if (next === this.current) {
+      return;
+    }
     this.change(next);
     this.said = `${this.position()}: ${this.pictures[next - 1]?.alt ?? ''}`;
   }
@@ -93,7 +97,9 @@ export class CfImageGallery {
       End: this.pictures.length,
     };
     const place = places[event.key];
-    if (place === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (place === undefined || event.altKey || event.ctrlKey || event.metaKey) {
+      return;
+    }
     event.preventDefault();
     this.goTo(place);
   };

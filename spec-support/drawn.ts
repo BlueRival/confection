@@ -21,7 +21,9 @@ export async function drawn(tag: string, settings: object, size: [number, number
     Object.assign(host, settings);
     resize([{ contentRect: { width: size[0], height: size[1] } } as ResizeObserverEntry], {} as ResizeObserver);
     await rendered();
-    if (host.shadowRoot === null) throw new Error(`${tag} has no shadow root`);
+    if (host.shadowRoot === null) {
+      throw new Error(`${tag} has no shadow root`);
+    }
     return host.shadowRoot;
   } finally {
     vi.unstubAllGlobals();

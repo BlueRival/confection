@@ -32,7 +32,9 @@ export class CfFloatingActionButton {
   private warned = false;
 
   componentWillRender(): void {
-    if (this.label || this.warned) return;
+    if (this.label || this.warned) {
+      return;
+    }
     this.warned = true;
     console.warn('cf-floating-action-button needs a label: it is the accessible name of the button.', this.host);
   }
@@ -46,12 +48,13 @@ export class CfFloatingActionButton {
     };
     const name = this.extended ? undefined : this.label || undefined;
     const content = [<Icon name={this.icon} class="cf-floating-action-button__icon" />, this.extended ? <span>{this.label}</span> : null];
-    if (this.href)
+    if (this.href) {
       return (
         <a part="button" class={classes} href={this.href} aria-label={name}>
           {content}
         </a>
       );
+    }
     return (
       <button part="button" class={classes} type="button" aria-label={name}>
         {content}
@@ -60,7 +63,9 @@ export class CfFloatingActionButton {
   }
 
   render() {
-    if (this.extended) return this.control();
+    if (this.extended) {
+      return this.control();
+    }
     return (
       <cf-tooltip text={this.label} placement="top" decorative>
         {this.control()}

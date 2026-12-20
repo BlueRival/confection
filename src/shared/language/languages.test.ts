@@ -25,7 +25,9 @@ describe.each(Object.entries(LANGUAGES))('the texts in %s', (code, texts) => {
   it('put in the values English puts in, and no other', () => {
     const wrong = Object.entries(ENGLISH).filter(([key, text]) => {
       const own = texts[key];
-      if (own === undefined) return true;
+      if (own === undefined) {
+        return true;
+      }
       const names = new Set(formsOf(text).flatMap(namesOf));
       const others = formsOf(own).flatMap(namesOf);
       return (

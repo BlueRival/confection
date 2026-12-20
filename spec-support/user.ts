@@ -7,7 +7,9 @@ export const rootOf = (host: Element): Element | ShadowRoot => host.shadowRoot ?
 /** The first element that the selector finds in what the host renders. There must be one. */
 export function inside<Found extends HTMLElement = HTMLElement>(host: Element, selector: string): Found {
   const found = rootOf(host).querySelector<Found>(selector);
-  if (found === null) throw new Error(`<${host.localName}> renders no ${selector}`);
+  if (found === null) {
+    throw new Error(`<${host.localName}> renders no ${selector}`);
+  }
   return found;
 }
 
@@ -31,7 +33,9 @@ const PERSON = { bubbles: true, cancelable: true, composed: true };
 /** Presses keys one after the other on an element. Gives the event of the last one. */
 export async function press(target: EventTarget, keys: string | readonly string[], more: KeyboardEventInit = {}): Promise<KeyboardEvent> {
   let last = new KeyboardEvent('keydown');
-  for (const key of [keys].flat()) last = await send(target, new KeyboardEvent('keydown', { ...PERSON, key, ...more }));
+  for (const key of [keys].flat()) {
+    last = await send(target, new KeyboardEvent('keydown', { ...PERSON, key, ...more }));
+  }
   return last;
 }
 

@@ -122,7 +122,9 @@ export class CfColumnChart extends CfChart {
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const pts = this.points;
-    if (!pts.length) return null;
+    if (!pts.length) {
+      return null;
+    }
     const m = this.measure(w, plotH);
     const referenceText = (r: ChartReference): string => `${r.label}, ${m.valueText(r.value)}`;
     // The label of a reference line keeps clear of the columns and of the value labels that show. An annotation keeps clear of those and of the labels of the reference lines.
@@ -176,7 +178,9 @@ export class CfColumnChart extends CfChart {
     const height = Math.abs(zero - y(v));
     const active = i === this.active;
     // The tooltip clears the value label above a column.
-    if (active) this.anchor = { x: x.center(i), y: cy - (m.shown(i) && v >= 0 ? 22 : 0) };
+    if (active) {
+      this.anchor = { x: x.center(i), y: cy - (m.shown(i) && v >= 0 ? 22 : 0) };
+    }
     const at = m.valueAt(i);
     return (
       <Fragment>
@@ -218,7 +222,9 @@ export class CfColumnChart extends CfChart {
 
   private renderAnnotation(m: ColumnPlot, a: ColumnAnnotation, taken: ReturnType<typeof labelBoxes>): VNode | null {
     const i = (this.data ?? []).findIndex((d) => d.label === a.label);
-    if (i < 0) return null;
+    if (i < 0) {
+      return null;
+    }
     const vy = m.y(nth(m.values, i));
     return chartAnnotation({
       x: m.x.center(i),

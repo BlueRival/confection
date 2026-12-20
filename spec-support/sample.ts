@@ -41,6 +41,8 @@ export const samplesSchema = z
   .superRefine((samples, context) => {
     const ids = idsIn(samples);
     const repeated = new Set(ids.filter((id, index) => ids.indexOf(id) !== index));
-    for (const id of repeated) context.addIssue({ code: 'custom', message: `more than one element of the samples has the id "${id}"` });
+    for (const id of repeated) {
+      context.addIssue({ code: 'custom', message: `more than one element of the samples has the id "${id}"` });
+    }
   })
   .readonly();

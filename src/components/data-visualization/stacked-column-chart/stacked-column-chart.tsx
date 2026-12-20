@@ -85,7 +85,9 @@ export class CfStackedColumnChart extends CfStackedBarChartBase {
     const active = i === this.active;
     const colTop = c.y(p.value);
     const showsTotal = c.count <= 8 || p.value === c.max;
-    if (active) this.anchor = { x: c.x.center(i), y: colTop - (showsTotal ? 22 : 0) };
+    if (active) {
+      this.anchor = { x: c.x.center(i), y: colTop - (showsTotal ? 22 : 0) };
+    }
     return (
       <Fragment>
         <rect
@@ -128,7 +130,9 @@ export class CfStackedColumnChart extends CfStackedBarChartBase {
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const pts = this.points;
-    if (!pts.length) return null;
+    if (!pts.length) {
+      return null;
+    }
     const max = Math.max(...pts.map((p) => p.value));
     const ticks = niceTicks(0, max, Math.max(2, Math.round(plotH / 64)));
     const fmtTick = tickFormat(ticks, this.fmt);

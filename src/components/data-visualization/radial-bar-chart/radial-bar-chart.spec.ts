@@ -108,7 +108,9 @@ describe('radial-bar-chart', () => {
       [10, 180],
       [290, 10],
     ]) {
-      if (area) await point(area, 'pointermove', { clientX, clientY });
+      if (area) {
+        await point(area, 'pointermove', { clientX, clientY });
+      }
       read.push(textsOf(root.host, '[part="tooltip"] .cf-chart-tooltip__label').join(''));
     }
     expect(read).toEqual(['P1', 'P2', 'P3', 'P4', 'P1']);

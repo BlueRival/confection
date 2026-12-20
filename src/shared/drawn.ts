@@ -2,7 +2,9 @@
 // measure until it has. An element that is not a library component is drawn already.
 export const whenDrawn = async (element: Element): Promise<void> => {
   const whenReady: unknown = Reflect.get(element, 'componentOnReady');
-  if (typeof whenReady === 'function') await whenReady.call(element);
+  if (typeof whenReady === 'function') {
+    await whenReady.call(element);
+  }
 };
 
 // The name of the event that a form control of the library sends from itself each time it has drawn itself. A value or a list of options that the

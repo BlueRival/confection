@@ -64,7 +64,9 @@ export class CfFeedbackWidget {
   componentDidRender(): void {
     const selector = this.pendingFocus;
     this.pendingFocus = '';
-    if (selector) this.host.shadowRoot?.querySelector<HTMLElement>(selector)?.focus();
+    if (selector) {
+      this.host.shadowRoot?.querySelector<HTMLElement>(selector)?.focus();
+    }
   }
 
   private choose(answer: 'yes' | 'no'): void {

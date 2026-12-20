@@ -101,7 +101,9 @@ function oklabDistance(hexA: string, hexB: string): number {
 }
 
 function normalizeHexInput(value: unknown, path: string): string {
-  if (typeof value !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(value)) fail(path, `expected a 6-digit hex color, got ${JSON.stringify(value)}`);
+  if (typeof value !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(value)) {
+    fail(path, `expected a 6-digit hex color, got ${JSON.stringify(value)}`);
+  }
   return value.toUpperCase();
 }
 
@@ -122,7 +124,9 @@ const hueZonesSchema = z
 
 // A zone of the file of the hue zones. The file covers the whole circle and holds every zone that the roles name, so a zone that is missing is a fault of the file.
 function found(zone: Zone | undefined, what: string): Zone {
-  if (zone === undefined) throw new TypeError(`The file of the hue zones has no zone for ${what}`);
+  if (zone === undefined) {
+    throw new TypeError(`The file of the hue zones has no zone for ${what}`);
+  }
   return zone;
 }
 
@@ -158,31 +162,53 @@ function checkInput(color: ColorSection): { fit: Fit; harmony: Harmony; tint: Ti
     fail('seeds', 'the config has both the derived form (seeds) and the explicit form (brand, families). Use one');
   }
   for (const key of Object.keys(color)) {
-    if (!DERIVED_KEYS.includes(key) && key !== 'official') fail(key, 'this key is not part of the derived form');
+    if (!DERIVED_KEYS.includes(key) && key !== 'official') {
+      fail(key, 'this key is not part of the derived form');
+    }
   }
   const fit = color.fit ?? 'keep';
   const harmony = color.harmony ?? 'analogous';
-  if (!FITS.includes(fit)) fail('fit', `expected one of ${FITS.join(', ')}`);
-  if (!HARMONIES.includes(harmony)) fail('harmony', `expected one of ${HARMONIES.join(', ')}`);
+  if (!FITS.includes(fit)) {
+    fail('fit', `expected one of ${FITS.join(', ')}`);
+  }
+  if (!HARMONIES.includes(harmony)) {
+    fail('harmony', `expected one of ${HARMONIES.join(', ')}`);
+  }
   const tint = color.neutral?.tint ?? 'low';
   const hue = color.neutral?.hue ?? 'primary';
-  if (!NEUTRAL_TINTS.includes(tint)) fail('neutral.tint', `expected one of ${NEUTRAL_TINTS.join(', ')}`);
-  if (!NEUTRAL_HUES.includes(hue)) fail('neutral.hue', `expected one of ${NEUTRAL_HUES.join(', ')}`);
+  if (!NEUTRAL_TINTS.includes(tint)) {
+    fail('neutral.tint', `expected one of ${NEUTRAL_TINTS.join(', ')}`);
+  }
+  if (!NEUTRAL_HUES.includes(hue)) {
+    fail('neutral.hue', `expected one of ${NEUTRAL_HUES.join(', ')}`);
+  }
   return { fit, harmony, tint, hue };
 }
 
 function readSeeds(spec: ColorSection['seeds'], context: Context, report: string[]): { hex: string; name?: string | undefined }[] {
-  if (spec === null || typeof spec !== 'object') return fail('seeds', 'expected a mapping with from and keys');
-  if (spec.from === 'logo') return seedsFromLogoFile(spec, context, report);
-  if (spec.from !== 'keys') return fail('seeds.from', 'expected "keys" or "logo"');
-  if (!Array.isArray(spec.keys) || spec.keys.length < 1 || spec.keys.length > 8) fail('seeds.keys', 'expected 1 to 8 key colors');
+  if (spec === null || typeof spec !== 'object') {
+    return fail('seeds', 'expected a mapping with from and keys');
+  }
+  if (spec.from === 'logo') {
+    return seedsFromLogoFile(spec, context, report);
+  }
+  if (spec.from !== 'keys') {
+    return fail('seeds.from', 'expected "keys" or "logo"');
+  }
+  if (!Array.isArray(spec.keys) || spec.keys.length < 1 || spec.keys.length > 8) {
+    fail('seeds.keys', 'expected 1 to 8 key colors');
+  }
   return spec.keys.map((k, i) => ({ hex: normalizeHexInput(k?.hex, `seeds.keys[${i}].hex`), name: k?.name }));
 }
 
 function seedsFromLogoFile(spec: NonNullable<ColorSection['seeds']>, context: Context, report: string[]): { hex: string }[] {
   const reference = spec.logo ?? context.logoReference;
-  if (!reference) return fail('seeds.logo', 'no logo file. Supply logo/mark in the images folder (the key images), or set seeds.logo');
-  if (typeof context.readReference !== 'function') return fail('seeds.logo', 'the logo cannot be read because no reader was given');
+  if (!reference) {
+    return fail('seeds.logo', 'no logo file. Supply logo/mark in the images folder (the key images), or set seeds.logo');
+  }
+  if (typeof context.readReference !== 'function') {
+    return fail('seeds.logo', 'the logo cannot be read because no reader was given');
+  }
   const clusters = seedsFromLogo(context.readReference(reference));
   const list = clusters.map((c, i) => `${i + 1}. ${c.hex} (${(c.share * 100).toFixed(1)} percent)`).join(', ');
   report.push(`Key colors read from the logo ${reference}, strongest first: ${list}.`);
@@ -204,7 +230,9 @@ function makeNamer(): Namer {
       return free;
     }
     let n = 2;
-    while (used.has(`${valid[0]}${n}`)) n++;
+    while (used.has(`${valid[0]}${n}`)) {
+      n++;
+    }
     used.add(`${valid[0]}${n}`);
     return `${valid[0]}${n}`;
   };
@@ -224,7 +252,9 @@ function functionalChroma(seeds: readonly Described[]): number {
 // A functional color at a hue. The warning color is light. The others are mid, and darkened until white text
 // reaches 4.5:1 on them.
 function functionalHex(role: string, hue: number, chroma: number): string {
-  if (role === 'warning') return hexFromOklch(WARNING_LIGHTNESS, chroma, hue);
+  if (role === 'warning') {
+    return hexFromOklch(WARNING_LIGHTNESS, chroma, hue);
+  }
   let l = MID_LIGHTNESS;
   let hex = hexFromOklch(l, chroma, hue);
   while (contrast(hex, '#FFFFFF') < MIN_TEXT && l > 0.3) {
@@ -254,14 +284,24 @@ function readChosen(color: ColorSection, seeds: readonly Seed[]): Map<string, Se
   const chosen = new Map<string, Seed>();
   for (const role of CHOSEN_ROLES) {
     const value = roles?.[role];
-    if (typeof value !== 'string') continue;
+    if (typeof value !== 'string') {
+      continue;
+    }
     const seed = value.startsWith('seed:') ? seedByNumber(value, seeds, role) : seeds.find((s) => s.name !== undefined && String(s.name) === value);
-    if (!seed) continue;
+    if (!seed) {
+      continue;
+    }
     const at = `roles.${role}`;
-    if (seed.i === 1) fail(at, `${value} is the primary key color, which cannot also be the ${role}`);
-    if (seed.brandOnly) fail(at, `${value} has no hue to anchor a family (chroma below ${MIN_ACHROMATIC}, or named ink)`);
+    if (seed.i === 1) {
+      fail(at, `${value} is the primary key color, which cannot also be the ${role}`);
+    }
+    if (seed.brandOnly) {
+      fail(at, `${value} has no hue to anchor a family (chroma below ${MIN_ACHROMATIC}, or named ink)`);
+    }
     const twin = [...chosen].find(([, other]) => other === seed);
-    if (twin) fail(at, `${value} is already the ${twin[0]} color`);
+    if (twin) {
+      fail(at, `${value} is already the ${twin[0]} color`);
+    }
     chosen.set(role, seed);
   }
   return chosen;
@@ -270,12 +310,16 @@ function readChosen(color: ColorSection, seeds: readonly Seed[]): Map<string, Se
 function seedByNumber(value: string, seeds: readonly Seed[], role: string): Seed | undefined {
   const n = Number(value.slice(5));
   const seed = Number.isInteger(n) ? seeds.find((s) => s.i === n) : undefined;
-  if (!seed) return fail(`roles.${role}`, `${value} is not a key color: expected seed:1 to seed:${seeds.length}`);
+  if (!seed) {
+    return fail(`roles.${role}`, `${value} is not a key color: expected seed:1 to seed:${seeds.length}`);
+  }
   return seed;
 }
 
 function withoutChosen(passed: Passed, chosen: ReadonlyMap<string, Seed>): Passed {
-  if (!passed.roles || chosen.size === 0) return passed;
+  if (!passed.roles || chosen.size === 0) {
+    return passed;
+  }
   const roles = Object.fromEntries(Object.entries(passed.roles).filter(([role]) => !chosen.has(role)));
   return { ...passed, roles };
 }
@@ -287,7 +331,9 @@ function describeSeed({ s, seed, role }: { s: string; seed: number; role: string
 // Assigns the 7 colored families: the primary, the 5 roles in hue zones, and the accent.
 function assignFamilies(seeds: readonly Seed[], harmony: Harmony, zones: Zones, name: Namer, chosen: ReadonlyMap<string, Seed>): Map<string, Family> {
   const primary = seeds[0];
-  if (primary === undefined) throw new TypeError('There is no key color');
+  if (primary === undefined) {
+    throw new TypeError('There is no key color');
+  }
   const families = new Map<string, Family>();
   const taken = new Set([primary.zone.name]);
   const chroma = functionalChroma(seeds);
@@ -314,7 +360,9 @@ function assignFamilies(seeds: readonly Seed[], harmony: Harmony, zones: Zones, 
     taken.add(seed.zone.name);
   }
   for (const role of ROLE_ORDER) {
-    if (chosen.has(role)) continue;
+    if (chosen.has(role)) {
+      continue;
+    }
     const zone = zones.named(role === 'visited' ? visitedZone : (ROLE_ZONE[role] ?? role));
     const anchors: Anchor[] = [{ label: 'primary', seed: primary }, ...[...chosen].map(([r, seed]) => ({ label: r, seed }))].filter(
       (a) => a.seed.zone.name === zone.name,
@@ -346,9 +394,13 @@ function assignFamilies(seeds: readonly Seed[], harmony: Harmony, zones: Zones, 
     const how = `functional color ${hex} at hue ${Math.round(hue)}, chroma ${chroma.toFixed(3)}, because no other key color lies in the ${zone.name} zone`;
     families.set(role, { name: label, hex, functional: true, zone, note: `${role}: ${label}, ${how}.` });
     const made = families.get(role);
-    if (collides && made !== undefined) made.collision = collisionLine(role, label, hue, zone, anchors);
+    if (collides && made !== undefined) {
+      made.collision = collisionLine(role, label, hue, zone, anchors);
+    }
   }
-  if (!chosen.has('accent')) families.set('accent', pickAccent({ seeds, primary, taken, harmony, zones, name, claim }));
+  if (!chosen.has('accent')) {
+    families.set('accent', pickAccent({ seeds, primary, taken, harmony, zones, name, claim }));
+  }
   return families;
 }
 
@@ -392,7 +444,9 @@ function pickAccent({
   }
   const step = HARMONY_STEP[harmony];
   let hue = norm(primary.h + step);
-  if (harmony === 'analogous' && taken.has(zones.of(hue).name) && !taken.has(zones.of(norm(primary.h - step)).name)) hue = norm(primary.h - step);
+  if (harmony === 'analogous' && taken.has(zones.of(hue).name) && !taken.has(zones.of(norm(primary.h - step)).name)) {
+    hue = norm(primary.h - step);
+  }
   const zone = zones.of(hue);
   const chroma = harmony === 'monochromatic' ? primary.c * 0.6 : primary.c;
   // A primary that is nearly gray has no color to turn, so its accent is a functional color.
@@ -408,14 +462,20 @@ function pickAccent({
 }
 
 function neutralSpec(tint: Tint, hue: NeutralHue, primaryFamily: Family, primarySeed: Seed): Neutral {
-  if (tint === 'none' || hue === 'none') return { tint: 'none', hueFrom: primaryFamily.name, hueHex: primarySeed.hex, hue: primarySeed.h };
-  if (hue === 'primary') return { tint, hueFrom: primaryFamily.name, hueHex: primarySeed.hex, hue: primarySeed.h };
+  if (tint === 'none' || hue === 'none') {
+    return { tint: 'none', hueFrom: primaryFamily.name, hueHex: primarySeed.hex, hue: primarySeed.h };
+  }
+  if (hue === 'primary') {
+    return { tint, hueFrom: primaryFamily.name, hueHex: primarySeed.hex, hue: primarySeed.h };
+  }
   const h = hue === 'cool' ? COOL_HUE : WARM_HUE;
   return { tint, hueFrom: primaryFamily.name, hueHex: hexFromOklch(0.5, 0.05, h), hue: h, explicitHue: true };
 }
 
 function neutralName(spec: Neutral, name: Namer): string {
-  if (spec.tint === 'none') return name('gray', 'slate', 'stone');
+  if (spec.tint === 'none') {
+    return name('gray', 'slate', 'stone');
+  }
   const warm = spec.hue < 110 || spec.hue >= 330;
   return warm ? name('stone', 'slate', 'gray') : name('slate', 'stone', 'gray');
 }
@@ -429,29 +489,36 @@ function fitProblems(seeds: readonly Seed[], ramp: Ramp): Problem[] {
     if (s.i === 1) {
       const onWhite = contrast(s.hex, white);
       const onSurface = contrast(s.hex, ramp[5]);
-      if (Math.min(onWhite, onSurface) < MIN_TEXT)
+      if (Math.min(onWhite, onSurface) < MIN_TEXT) {
         problems.push({
           seed: s,
           text: `${onWhite.toFixed(2)}:1 on white and ${onSurface.toFixed(2)}:1 on the lightest neutral, needs ${MIN_TEXT}:1 on both`,
           job: 'primary',
         });
+      }
     } else {
       const best = Math.max(contrast(s.hex, white), contrast(s.hex, ramp[90]));
-      if (best < MIN_TEXT) problems.push({ seed: s, text: `${best.toFixed(2)}:1 with white or the dark neutral, needs ${MIN_TEXT}:1`, job: 'text' });
+      if (best < MIN_TEXT) {
+        problems.push({ seed: s, text: `${best.toFixed(2)}:1 with white or the dark neutral, needs ${MIN_TEXT}:1`, job: 'text' });
+      }
     }
   }
   return problems;
 }
 
 function jobDone(hex: string, primary: boolean, ramp: Ramp): boolean {
-  if (primary) return Math.min(contrast(hex, '#FFFFFF'), contrast(hex, ramp[5])) >= MIN_TEXT;
+  if (primary) {
+    return Math.min(contrast(hex, '#FFFFFF'), contrast(hex, ramp[5])) >= MIN_TEXT;
+  }
   return Math.max(contrast(hex, '#FFFFFF'), contrast(hex, ramp[90])) >= MIN_TEXT;
 }
 
 function snapSeed(seed: Seed, ramp: Ramp): Snapped | null {
   const own = colorRamp(seed.hex);
   const candidates = GRADES.filter((g) => jobDone(own[g], seed.i === 1, ramp));
-  if (candidates.length === 0) return null;
+  if (candidates.length === 0) {
+    return null;
+  }
   const grade = candidates.reduce((best, g) => (oklabDistance(own[g], seed.hex) < oklabDistance(own[best], seed.hex) ? g : best));
   return { grade, hex: own[grade], distance: oklabDistance(own[grade], seed.hex) };
 }
@@ -492,12 +559,16 @@ function bandStops(
   primary: Described,
 ): string[] {
   const stops = seeds.slice(0, 6).map((s) => `brand:${brandNameOf.get(s.i)}`);
-  if (seeds.length >= 3) return stops;
+  if (seeds.length >= 3) {
+    return stops;
+  }
   const ordered = [...families.values()]
     .filter((f) => !stops.includes(`brand:${f.brandName}`))
     .sort((a, b) => norm(describeColor(a.hex).h - primary.h) - norm(describeColor(b.hex).h - primary.h));
   for (const f of ordered) {
-    if (stops.length >= 4) break;
+    if (stops.length >= 4) {
+      break;
+    }
     stops.push(`brand:${f.brandName}`);
   }
   return stops;
@@ -533,18 +604,24 @@ export function deriveExplicit(
   const families = assignFamilies(seeds, harmony, zones, name, chosen);
   const primaryFamily = families.get('primary');
   const [firstSeed] = seeds;
-  if (primaryFamily === undefined || firstSeed === undefined) throw new TypeError('There is no primary family');
+  if (primaryFamily === undefined || firstSeed === undefined) {
+    throw new TypeError('There is no primary family');
+  }
   const spec = neutralSpec(tint, hue, primaryFamily, firstSeed);
   const neutral = neutralName(spec, name);
   const ramp = neutralRamp(spec.hueHex, spec.tint);
-  for (const f of families.values()) f.brandName = f.name;
+  for (const f of families.values()) {
+    f.brandName = f.name;
+  }
   const moved = applyFit(fit, seeds, ramp, report);
   const brand: { name: string; hex: string; description: string }[] = [];
   const brandNameOf = new Map<number | string, string>();
   const official: { name: string; hex: string; description: string }[] = [];
   const familyOf = (role: string): Family => {
     const family = families.get(role);
-    if (family === undefined) throw new TypeError(`There is no family for ${role}`);
+    if (family === undefined) {
+      throw new TypeError(`There is no family for ${role}`);
+    }
     return family;
   };
   const words = descriptions(registry).derived;
@@ -559,12 +636,16 @@ export function deriveExplicit(
       hex: snap ? snap.hex : s.hex,
       description: snap ? filled(words.moved, { description, grade: snap.grade }) : description,
     });
-    if (snap) official.push({ name: brandName, hex: s.hex, description: filled(words.source, { name: brandName, grade: snap.grade }) });
+    if (snap) {
+      official.push({ name: brandName, hex: s.hex, description: filled(words.source, { name: brandName, grade: snap.grade }) });
+    }
   }
   const order = ['primary', 'error', 'visited', 'success', 'warning', 'accent', 'info'];
   for (const role of order) {
     const f = familyOf(role);
-    if (f.seed) continue;
+    if (f.seed) {
+      continue;
+    }
     brand.push({
       name: f.name,
       hex: f.hex,
@@ -573,14 +654,18 @@ export function deriveExplicit(
     });
     brandNameOf.set(`fn:${role}`, f.name);
   }
-  for (const role of order) report.push(...[familyOf(role).note, familyOf(role).collision].filter(Boolean).map((l) => cap(String(l))));
+  for (const role of order) {
+    report.push(...[familyOf(role).note, familyOf(role).collision].filter(Boolean).map((l) => cap(String(l))));
+  }
   const famList = order.map((role) => {
     const f = familyOf(role);
     return { name: f.name, anchor: f.seed ? f.seed.hex : f.hex };
   });
   report.push(`Neutral: ${neutral}, tint ${spec.tint}${spec.tint === 'none' ? '' : `, hue from ${hue === 'primary' ? 'the primary' : hue}`}.`);
   const [firstFamily] = famList;
-  if (firstFamily === undefined) throw new TypeError('There is no family');
+  if (firstFamily === undefined) {
+    throw new TypeError('There is no family');
+  }
   const color = {
     brand,
     ...(official.length > 0 || colorSection.official ? { official: [...official, ...(colorSection.official ?? [])] } : {}),
@@ -625,7 +710,9 @@ function givenFamilies(color: Explicit): Given[] {
 // any other in the part of the hue circle of its role, away from the colors that the config gives there.
 function madeColor(role: string, colors: readonly (Described & { readonly hex: string })[], zones: Zones): { hex: string; how: string } {
   const [primary] = colors;
-  if (primary === undefined) throw new TypeError('There is no first family color');
+  if (primary === undefined) {
+    throw new TypeError('There is no first family color');
+  }
   if (role === 'accent') {
     const hue = norm(primary.h + HARMONY_STEP[FILL_HARMONY]);
     return {
@@ -671,13 +758,19 @@ export function fillFamilies<Section extends Fillable>(
   registry: Registry,
 ): { readonly color: Section; readonly report: string[] };
 export function fillFamilies(color: Fillable, registry: Registry): { readonly color: Fillable; readonly report: string[] } {
-  if (!isExplicitForm(color)) return { color, report: [] };
+  if (!isExplicitForm(color)) {
+    return { color, report: [] };
+  }
   const given = givenFamilies(color).filter((family): family is Given & { readonly name: string } => typeof family.name === 'string');
-  if (given[0]?.color == null) return { color, report: [] };
+  if (given[0]?.color == null) {
+    return { color, report: [] };
+  }
   const colors = given.flatMap((family) => (family.color === null ? [] : [family.color]));
   const made = { zones: new Zones(registry), words: descriptions(registry).derived };
   const additions = given.filter((family) => family.color === null).map((family) => additionFor(family, colors, made));
-  if (additions.length === 0) return { color, report: [] };
+  if (additions.length === 0) {
+    return { color, report: [] };
+  }
   const families = color.families.map((family, i) => {
     const anchor = additions.find((each) => each.i === i)?.anchor;
     return anchor === undefined ? family : { ...family, anchor };

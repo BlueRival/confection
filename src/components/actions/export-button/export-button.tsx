@@ -66,7 +66,9 @@ export class CfExportButton extends CfMenuButtonBase {
     super.componentDidRender();
     const before = this.wasLoading;
     this.wasLoading = this.loading;
-    if (this.loading && before === false) announce(textOf(this.host, 'preparingExport'));
+    if (this.loading && before === false) {
+      announce(textOf(this.host, 'preparingExport'));
+    }
   }
 
   protected override entries(): MenuItem[] {
@@ -86,7 +88,9 @@ export class CfExportButton extends CfMenuButtonBase {
       return;
     }
     event.stopPropagation();
-    if (!this.disabled && !this.loading && only) this.select(only);
+    if (!this.disabled && !this.loading && only) {
+      this.select(only);
+    }
   }
 
   render() {

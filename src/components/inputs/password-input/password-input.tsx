@@ -48,7 +48,9 @@ export class CfPasswordInput extends CfTextControl {
 
   // The user's attempt to submit hides the password again, so it is not left on screen after the page changes.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Enter' || event.isComposing || !this.form) return;
+    if (event.key !== 'Enter' || event.isComposing || !this.form) {
+      return;
+    }
     event.preventDefault();
     this.shown = false;
     this.internals.setFormValue(this.formValue);

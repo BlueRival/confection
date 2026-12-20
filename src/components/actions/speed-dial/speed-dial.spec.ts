@@ -62,7 +62,9 @@ describe('speed-dial', () => {
     const { resolve, promise } = Promise.withResolvers<boolean>();
     const watch = new MutationObserver(() => {
       const drawn = host.shadowRoot?.querySelector('.cf-speed-dial');
-      if (!drawn) return;
+      if (!drawn) {
+        return;
+      }
       watch.disconnect();
       resolve(drawn.classList.contains('cf-dropdown-menu--end'));
     });

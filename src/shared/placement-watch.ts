@@ -17,7 +17,9 @@ export function placementWatch(place: () => void): PlacementWatch {
   };
   const start = (parts: readonly Element[]): void => {
     stop();
-    for (const part of parts) sizes.observe(part);
+    for (const part of parts) {
+      sizes.observe(part);
+    }
     window.addEventListener('resize', place);
   };
   return { start, stop };

@@ -72,9 +72,13 @@ export class CfCombobox extends CfComboboxBase {
   // Text that names an option by its label or its value is that option. Any other text is an option of its own.
   protected override optionFor(text: string): ComboOption | undefined {
     const named = super.optionFor(text);
-    if (named || !this.allowCustom) return named;
+    if (named || !this.allowCustom) {
+      return named;
+    }
     const same = this.known.find((o) => o.value === text || o.label.toLowerCase() === text.toLowerCase());
-    if (same) return same.disabled ? undefined : same;
+    if (same) {
+      return same.disabled ? undefined : same;
+    }
     return { value: text, label: text };
   }
 
@@ -96,7 +100,9 @@ export class CfCombobox extends CfComboboxBase {
   }
 
   protected override renderSuffix(): VNode | null {
-    if (!this.clearable || this.disabled || this.isEmpty) return null;
+    if (!this.clearable || this.disabled || this.isEmpty) {
+      return null;
+    }
     return (
       <button
         part="clear"

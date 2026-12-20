@@ -18,7 +18,9 @@ export async function drawChart(tag: string, settings: object, width = 900): Pro
   Object.assign(host, settings);
   await rendered();
   wide.mockRestore();
-  if (host.shadowRoot === null) throw new Error(`${tag} has no shadow root`);
+  if (host.shadowRoot === null) {
+    throw new Error(`${tag} has no shadow root`);
+  }
   return host.shadowRoot;
 }
 
@@ -86,7 +88,9 @@ export function valueLabelBoxes(root: ShadowRoot): DrawnBox[] {
 function passesThrough([ax, ay]: DrawnPoint, [cf, by]: DrawnPoint, box: DrawnBox): boolean {
   const from = Math.max(ax, box.x0);
   const to = Math.min(cf, box.x1);
-  if (from > to) return false;
+  if (from > to) {
+    return false;
+  }
   const yAt = (x: number): number => (cf === ax ? ay : ay + ((by - ay) * (x - ax)) / (cf - ax));
   return Math.min(yAt(from), yAt(to)) < box.y1 && Math.max(yAt(from), yAt(to)) > box.y0;
 }

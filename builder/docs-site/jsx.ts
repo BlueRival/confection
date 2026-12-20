@@ -24,7 +24,9 @@ const FIRST_VALUES: Readonly<Record<string, string>> = { value: 'defaultValue', 
 
 const camel = (name: string): string => name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
 const jsxName = (name: string, tag: string): string => {
-  if (/^(aria|data)-/.test(name)) return name;
+  if (/^(aria|data)-/.test(name)) {
+    return name;
+  }
   return (tag === 'input' ? FIRST_VALUES[name] : undefined) ?? NAMES[name] ?? camel(name);
 };
 
@@ -38,7 +40,9 @@ function styleObject(style: string): string {
 }
 
 export function jsxAttribute({ name, value }: Attribute, tag: string): string {
-  if (value === null) return jsxName(name, tag);
+  if (value === null) {
+    return jsxName(name, tag);
+  }
   return name === 'style' ? `style=${styleObject(value)}` : `${jsxName(name, tag)}="${value}"`;
 }
 

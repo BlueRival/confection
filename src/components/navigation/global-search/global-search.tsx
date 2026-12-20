@@ -85,9 +85,13 @@ export class CfGlobalSearch {
   // The suggestions shown now, in display order: grouped by type, types in order of first appearance.
   private get shown(): SearchSuggestion[] {
     const query = this.value.trim().toLowerCase();
-    if (query.length < this.minChars) return [];
+    if (query.length < this.minChars) {
+      return [];
+    }
     let list = this.suggestions ?? [];
-    if (this.filter) list = list.filter((s) => `${s.label} ${s.description ?? ''}`.toLowerCase().includes(query));
+    if (this.filter) {
+      list = list.filter((s) => `${s.label} ${s.description ?? ''}`.toLowerCase().includes(query));
+    }
     const types = [...new Set(list.map((s) => s.type ?? ''))];
     return types.flatMap((type) => list.filter((s) => (s.type ?? '') === type)).slice(0, MAX_SUGGESTIONS);
   }
@@ -103,7 +107,9 @@ export class CfGlobalSearch {
 
   // What a screen reader hears about the list: how many suggestions it shows, and nothing while it is closed.
   private status(count: number): string {
-    if (!this.open) return '';
+    if (!this.open) {
+      return '';
+    }
     return textOf(this.host, count ? 'suggestionsAvailable' : 'noSuggestions', { count });
   }
 
@@ -118,7 +124,9 @@ export class CfGlobalSearch {
   private move(step: number): void {
     const count = this.options.length;
     if (!this.open) {
-      if (!this.canOpen) return;
+      if (!this.canOpen) {
+        return;
+      }
       this.open = true;
     }
     // The positions are -1 (the input text), then each option.
@@ -130,12 +138,16 @@ export class CfGlobalSearch {
     this.open = false;
     this._active = -1;
     const proceed = !this.cfSearchSelect.emit({ label: option.label, type: option.type ?? '', href: option.href ?? '' }).defaultPrevented;
-    if (proceed && option.href) window.location.assign(option.href);
+    if (proceed && option.href) {
+      window.location.assign(option.href);
+    }
   }
 
   private send(): void {
     const query = this.value.trim();
-    if (!query) return;
+    if (!query) {
+      return;
+    }
     this.open = false;
     this._active = -1;
     const proceed = !this.cfSearch.emit({ query }).defaultPrevented;
@@ -154,8 +166,11 @@ export class CfGlobalSearch {
 
   private pressEnter(): void {
     const option = this.options[this._active];
-    if (option && !option.all) this.choose(option);
-    else this.send();
+    if (option && !option.all) {
+      this.choose(option);
+    } else {
+      this.send();
+    }
   }
 
   private pressEscape(): void {
@@ -194,7 +209,9 @@ export class CfGlobalSearch {
   };
 
   private readonly handleFocusin = (): void => {
-    if (this.canOpen) this.open = true;
+    if (this.canOpen) {
+      this.open = true;
+    }
   };
 
   private readonly handleFocusout = (event: FocusEvent): void => {
@@ -245,7 +262,9 @@ export class CfGlobalSearch {
   }
 
   private renderGroups(shown: SearchSuggestion[]) {
-    if (!shown.length) return <div class="cf-global-search__empty">{textOf(this.host, 'noSuggestionsHint')}</div>;
+    if (!shown.length) {
+      return <div class="cf-global-search__empty">{textOf(this.host, 'noSuggestionsHint')}</div>;
+    }
     const types = [...new Set(shown.map((s) => s.type ?? ''))];
     let index = -1;
     return types.map((type, g) => (

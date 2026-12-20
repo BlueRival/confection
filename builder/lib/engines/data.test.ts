@@ -85,14 +85,18 @@ const build = (inputs: Inputs, cfg: NormalizedConfig = inputs.cfg) => buildData(
 /** The members of a data object by these names. */
 const members = (data: unknown, names: readonly string[]): unknown => {
   const found: Record<string, unknown> = {};
-  if (typeof data === 'object' && data !== null) for (const [key, value] of Object.entries(data)) if (names.includes(key)) found[key] = value;
+  if (typeof data === 'object' && data !== null) {
+    for (const [key, value] of Object.entries(data)) if (names.includes(key)) found[key] = value;
+  }
   return found;
 };
 /** The value at a dotted path of a data tree, or undefined. */
 const at = (data: unknown, path: string): unknown => {
   let node = data;
   for (const name of path.split('.')) {
-    if (typeof node !== 'object' || node === null) return undefined;
+    if (typeof node !== 'object' || node === null) {
+      return undefined;
+    }
     node = Object.entries(node).find(([key]) => key === name)?.[1];
   }
   return node;

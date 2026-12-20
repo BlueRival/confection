@@ -15,7 +15,9 @@ const isToast = (element: Element): element is HTMLElement & ToastApi =>
 
 function regionOfPage(): Element {
   const found = document.querySelector('cf-toast-region');
-  if (found) return found;
+  if (found) {
+    return found;
+  }
   const region = document.createElement('cf-toast-region');
   document.body.append(region);
   priming.set(
@@ -48,11 +50,18 @@ export function showToast({ message, variant = 'info', actionLabel = '', onActio
   ToastApi {
   const toast = Object.assign(document.createElement('cf-toast'), { variant, actionLabel, duration });
   toast.textContent = message ?? '';
-  if (onAction) toast.addEventListener('cf-action', () => onAction());
-  if (!isToast(toast)) throw new Error('cf-toast is not defined on this page');
+  if (onAction) {
+    toast.addEventListener('cf-action', () => onAction());
+  }
+  if (!isToast(toast)) {
+    throw new Error('cf-toast is not defined on this page');
+  }
   const region = regionOfPage();
   const waiting = priming.get(region);
-  if (waiting) void waiting.then(() => place(region, toast));
-  else place(region, toast);
+  if (waiting) {
+    void waiting.then(() => place(region, toast));
+  } else {
+    place(region, toast);
+  }
   return toast;
 }

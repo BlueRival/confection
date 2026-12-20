@@ -58,7 +58,9 @@ export class CfOneTimeCodeInput extends CfFormControl {
       input.setSelectionRange(caret, caret);
     }
     this.handleInput(event);
-    if (code !== last && code.length === this.boxes) this.sayComplete(code);
+    if (code !== last && code.length === this.boxes) {
+      this.sayComplete(code);
+    }
   };
 
   // The validity is brought up to date first, not at the next render, so a page can submit its form on this event.
@@ -69,22 +71,27 @@ export class CfOneTimeCodeInput extends CfFormControl {
 
   override syncValidity(): void {
     const control = this.control;
-    if (!control) return;
+    if (!control) {
+      return;
+    }
     const letters = this.characters === 'letters-and-digits';
-    if (this.error) this.internals.setValidity({ customError: true }, this.error, control);
-    else if (this.required && !this.value)
+    if (this.error) {
+      this.internals.setValidity({ customError: true }, this.error, control);
+    } else if (this.required && !this.value) {
       this.internals.setValidity(
         { valueMissing: true },
         textOf(this.host, letters ? 'enterCharacterCode' : 'enterDigitCode', { count: this.boxes }),
         control,
       );
-    else if (this.value && this.value.length < this.boxes)
+    } else if (this.value && this.value.length < this.boxes) {
       this.internals.setValidity(
         { tooShort: true },
         textOf(this.host, letters ? 'enterAllCharacters' : 'enterAllDigits', { count: this.boxes }),
         control,
       );
-    else this.internals.setValidity({});
+    } else {
+      this.internals.setValidity({});
+    }
   }
 
   private renderBoxes() {

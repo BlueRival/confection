@@ -19,7 +19,9 @@ const guard = (event: BeforeUnloadEvent): void => {
 // Waits until a Stencil element has drawn itself.
 const ready = async (element: Element): Promise<void> => {
   const whenReady: unknown = Reflect.get(element, 'componentOnReady');
-  if (typeof whenReady === 'function') await whenReady.call(element);
+  if (typeof whenReady === 'function') {
+    await whenReady.call(element);
+  }
 };
 
 /**
@@ -96,7 +98,9 @@ export class CfInlineEdit {
   }
 
   disconnectedCallback(): void {
-    if (active === this) active = null;
+    if (active === this) {
+      active = null;
+    }
   }
 
   // The control in the editor slot.
@@ -136,7 +140,9 @@ export class CfInlineEdit {
 
   // The edit action opens the editor. A second editor with unsaved text asks the user to deal with the first one.
   private openEditor(): void {
-    if (!this.canEdit || this.editing) return;
+    if (!this.canEdit || this.editing) {
+      return;
+    }
     if (active && active !== this && active.dirty) {
       active.error = textOf(this.host, 'saveOrCancelFirst', { field: active.fieldLabel.toLowerCase() });
       return;
@@ -145,23 +151,31 @@ export class CfInlineEdit {
   }
 
   private cancelEditor(): void {
-    if (!this.editing || this.saving) return;
+    if (!this.editing || this.saving) {
+      return;
+    }
     this.cancelled = true;
-    if (this.editor) Reflect.set(this.editor, 'value', this.original);
+    if (this.editor) {
+      Reflect.set(this.editor, 'value', this.original);
+    }
     this.error = '';
     this.editing = false;
     this.cfCancel.emit();
   }
 
   private saveEditor(): void {
-    if (!this.editing || this.saving) return;
+    if (!this.editing || this.saving) {
+      return;
+    }
     this.cfSave.emit({ value: this.draft });
   }
 
   // Enter saves and Escape cancels. The listener runs before the editor sees the key, so Enter never submits a form
   // that holds this element.
   private readonly handleKey = (event: KeyboardEvent): void => {
-    if (event.isComposing) return;
+    if (event.isComposing) {
+      return;
+    }
     if (event.key === 'Enter' && event.target === this.editor) {
       event.preventDefault();
       event.stopPropagation();
@@ -180,7 +194,9 @@ export class CfInlineEdit {
   // The editor takes its label, size, error, and read-only state from this element.
   private syncEditor(): void {
     const editor = this.editor;
-    if (!editor) return;
+    if (!editor) {
+      return;
+    }
     Reflect.set(
       editor,
       'label',
@@ -188,14 +204,20 @@ export class CfInlineEdit {
     );
     Reflect.set(editor, 'hideLabel', true);
     Reflect.set(editor, 'error', this.error);
-    if (Reflect.has(editor, 'readonly')) Reflect.set(editor, 'readonly', this.saving);
-    if (Reflect.has(editor, 'size')) Reflect.set(editor, 'size', this.variant === 'table-cell' ? 'sm' : 'md');
+    if (Reflect.has(editor, 'readonly')) {
+      Reflect.set(editor, 'readonly', this.saving);
+    }
+    if (Reflect.has(editor, 'size')) {
+      Reflect.set(editor, 'size', this.variant === 'table-cell' ? 'sm' : 'md');
+    }
   }
 
   // Focus goes to the edit action once its button has drawn its inner button.
   private async focusEditAction(): Promise<void> {
     const action = this.host.shadowRoot?.querySelector<HTMLElement>('[part="edit-action"]');
-    if (!action) return;
+    if (!action) {
+      return;
+    }
     await ready(action);
     action.focus();
   }
@@ -203,18 +225,25 @@ export class CfInlineEdit {
   // Focus goes to the native control of the editor, and its text is selected.
   private async focusEditor(): Promise<void> {
     const editor = this.editor;
-    if (!(editor instanceof HTMLElement)) return;
+    if (!(editor instanceof HTMLElement)) {
+      return;
+    }
     await ready(editor);
     const control = editor.shadowRoot?.querySelector<HTMLElement>('#control') ?? editor;
     control.focus();
-    if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement) control.select();
+    if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement) {
+      control.select();
+    }
   }
 
   @Watch('editing')
   onEditingChange(now: boolean, was: boolean): void {
     this.editingChanged = true;
-    if (now && !was) this.beginEditing();
-    else if (!now && was) this.endEditing();
+    if (now && !was) {
+      this.beginEditing();
+    } else if (!now && was) {
+      this.endEditing();
+    }
   }
 
   @Watch('error')
@@ -230,16 +259,24 @@ export class CfInlineEdit {
   }
 
   private endEditing(): void {
-    if (active === this) active = null;
-    if (!this.cancelled) this.announcement = textOf(this.host, 'fieldUpdated', { field: this.fieldLabel });
+    if (active === this) {
+      active = null;
+    }
+    if (!this.cancelled) {
+      this.announcement = textOf(this.host, 'fieldUpdated', { field: this.fieldLabel });
+    }
   }
 
   componentWillLoad(): void {
-    if (this.editing) this.beginEditing();
+    if (this.editing) {
+      this.beginEditing();
+    }
   }
 
   componentDidLoad(): void {
-    if (this.editing) void this.focusEditor();
+    if (this.editing) {
+      void this.focusEditor();
+    }
   }
 
   componentDidRender(): void {
@@ -247,10 +284,15 @@ export class CfInlineEdit {
     const errorChanged = this.errorChanged;
     this.editingChanged = false;
     this.errorChanged = false;
-    if (this.editing) this.syncEditor();
+    if (this.editing) {
+      this.syncEditor();
+    }
     if (editingChanged) {
-      if (this.editing) void this.focusEditor();
-      else void this.focusEditAction();
+      if (this.editing) {
+        void this.focusEditor();
+      } else {
+        void this.focusEditAction();
+      }
     } else if (errorChanged && this.error && this.editing) {
       void this.focusEditor();
     }
@@ -304,14 +346,17 @@ export class CfInlineEdit {
   }
 
   private renderBody() {
-    if (!this.canEdit)
+    if (!this.canEdit) {
       return [
         this.renderValue(),
         <p part="note" class="cf-inline-edit__note">
           {this.note}
         </p>,
       ];
-    if (this.editing) return this.renderForm();
+    }
+    if (this.editing) {
+      return this.renderForm();
+    }
     const label = textOf(this.host, this.rowName ? 'editFieldFor' : 'editField', { field: this.fieldLabel.toLowerCase(), row: this.rowName });
     return [
       this.renderValue(),

@@ -102,7 +102,9 @@ export class CfCellGrid {
   private placeOf(item: Element): [number, number] {
     const number = count(item, 'number');
     // A cell with no `row` is in row 1, and one with no `column` is in column 1.
-    if (!number) return [(count(item, 'row') || 1) - 1, (count(item, 'column') || 1) - 1];
+    if (!number) {
+      return [(count(item, 'row') || 1) - 1, (count(item, 'column') || 1) - 1];
+    }
     return this.byColumn
       ? [(number - 1) % this.rows, Math.floor((number - 1) / this.rows)]
       : [Math.floor((number - 1) / this.columns), (number - 1) % this.columns];
@@ -126,7 +128,9 @@ export class CfCellGrid {
   }
 
   private cellContent(data: CellInfo | undefined): VNode | null {
-    if (data?.participant) return <span class={`cf-marker cf-marker--participant-${data.participant}`} aria-hidden="true"></span>;
+    if (data?.participant) {
+      return <span class={`cf-marker cf-marker--participant-${data.participant}`} aria-hidden="true"></span>;
+    }
     return data?.content ? <slot name={data.slot}></slot> : null;
   }
 
@@ -136,18 +140,20 @@ export class CfCellGrid {
     const current = data?.current ? 'true' : undefined;
     const content = this.cellContent(data);
     // A cell with a name states what is in it, so a marker inside is hidden from assistive technology.
-    if (data?.label)
+    if (data?.label) {
       return (
         <div part="cell" class={classes} role="img" aria-label={data.label} aria-current={current}>
           {content}
         </div>
       );
-    if (this.available === 'columns')
+    }
+    if (this.available === 'columns') {
       return (
         <span part="cell" class={classes} aria-current={current}>
           {content}
         </span>
       );
+    }
     if (this.available === 'cells' && content === null) {
       return (
         <button

@@ -42,7 +42,9 @@ let docs: ReadonlyMap<string, Component> | undefined;
 function componentOf(tag: string): Component {
   docs ??= new Map(docsSchema.parse(JSON.parse(fs.readFileSync(path.join(SPEC_ROOT, 'docs.json'), 'utf8'))).components.map((one) => [one.tag, one]));
   const found = docs.get(tag);
-  if (found === undefined) throw new Error(`The docs declare no component <${tag}>`);
+  if (found === undefined) {
+    throw new Error(`The docs declare no component <${tag}>`);
+  }
   return found;
 }
 
@@ -53,7 +55,9 @@ const words = (value: string | null): string[] => (value ?? '').split(/\s+/).fil
 function ownerOf(node: Element, host: Element): Element | null {
   const renders = (one: Element): boolean => one === host || (one.localName.includes('-') && one.shadowRoot === null);
   let at = node.parentElement;
-  while (at !== null && !renders(at)) at = at.parentElement;
+  while (at !== null && !renders(at)) {
+    at = at.parentElement;
+  }
   return at;
 }
 
@@ -82,10 +86,18 @@ function shown(host: HTMLElement, without = ''): Shown {
 export function otherValues(setting: Setting, now: unknown): unknown[] {
   const types = new Set(setting.values.map((one) => one.type));
   const listed = setting.values.flatMap((one) => (one.value === undefined ? [] : [one.value]));
-  if (listed.length > 0) return listed.filter((value) => value !== now);
-  if (types.has('boolean')) return [now !== true];
-  if (types.has('number')) return [typeof now === 'number' ? now + 1 : 1];
-  if (types.has('string')) return [`${typeof now === 'string' ? now : ''} changed`];
+  if (listed.length > 0) {
+    return listed.filter((value) => value !== now);
+  }
+  if (types.has('boolean')) {
+    return [now !== true];
+  }
+  if (types.has('number')) {
+    return [typeof now === 'number' ? now + 1 : 1];
+  }
+  if (types.has('string')) {
+    return [`${typeof now === 'string' ? now : ''} changed`];
+  }
   return [];
 }
 
@@ -110,7 +122,9 @@ async function settingResult(sample: Sample, setting: Setting): Promise<SettingR
   const before = shown(host, setting.attr);
   const values = otherValues(setting, Reflect.get(host, setting.name));
   const after: Shown[] = [];
-  for (const value of values) after.push(await changedBy(sample, setting, value));
+  for (const value of values) {
+    after.push(await changedBy(sample, setting, value));
+  }
   return { before, after };
 }
 
@@ -118,7 +132,9 @@ const holdsData = (setting: Setting): boolean => setting.values.every((one) => !
 
 // The values a page can give a setting that the setting does not list: no data before the data has come, and a word outside the fixed set, which an attribute can hold.
 function unlistedValues(setting: Setting): unknown[] {
-  if (holdsData(setting)) return [undefined, null];
+  if (holdsData(setting)) {
+    return [undefined, null];
+  }
   return setting.values.some((one) => one.value !== undefined) ? ['unlisted'] : [];
 }
 
@@ -134,7 +150,9 @@ async function failuresWithUnlistedValues(sample: Sample, settings: readonly Set
       await rendered();
       const [error] = errors.mock.calls;
       const [broken] = shown(host).text.match(BROKEN) ?? [];
-      if (error !== undefined || broken !== undefined) failed.push(`${setting.name} as ${String(value)}: ${broken ?? String(error)}`);
+      if (error !== undefined || broken !== undefined) {
+        failed.push(`${setting.name} as ${String(value)}: ${broken ?? String(error)}`);
+      }
     }
   }
   errors.mockRestore();
@@ -155,8 +173,9 @@ async function see(samples: readonly Sample[]): Promise<Seen> {
     seen.byTag.set(tag, [...(seen.byTag.get(tag) ?? []), shown(await mountSample(sample))]);
   }
   for (const sample of firstOfEachTag(samples)) {
-    for (const setting of componentOf(sample.tag ?? '').props)
+    for (const setting of componentOf(sample.tag ?? '').props) {
       seen.settings.set(`${sample.tag ?? ''} ${setting.name}`, await settingResult(sample, setting));
+    }
     seen.failures.set(sample.tag ?? '', await failuresWithUnlistedValues(sample, componentOf(sample.tag ?? '').props));
   }
   return seen;
@@ -233,7 +252,9 @@ export function checkContract(folder: string, samples: readonly Sample[], except
       it(`<${tag}> renders the parts and the slots it declares, and no other part`, () => {
         checkNames(component, seen.byTag.get(tag) ?? [], exceptions);
       });
-      if (component.props.length === 0) continue;
+      if (component.props.length === 0) {
+        continue;
+      }
       it(`<${tag}> renders each value of each setting differently, and draws with no data or an unknown value`, () => {
         expect(seen.failures.get(tag)).toEqual([]);
         checkSettings(component, (name) => seen.settings.get(`${tag} ${name}`) ?? emptyResult(), exceptions);

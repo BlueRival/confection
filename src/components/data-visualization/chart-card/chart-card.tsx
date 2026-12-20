@@ -44,7 +44,9 @@ export class CfChartCard {
   @Prop() source = '';
 
   private renderFreshness() {
-    if (!this.asOf) return null;
+    if (!this.asOf) {
+      return null;
+    }
     return (
       <p class="cf-card__footer cf-chart-card__freshness" part="freshness">
         {textOf(this.host, 'dataAsOf', { time: this.asOf })}

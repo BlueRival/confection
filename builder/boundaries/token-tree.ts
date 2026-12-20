@@ -114,8 +114,12 @@ type Place = z.infer<typeof placeSchema>;
 function inspect({ place, member }: Place): { readonly problem?: string; readonly inside: Place[] } {
   const name = place.length === 0 ? 'the file' : place.join('.');
   const object = objectSchema.safeParse(member);
-  if (!object.success) return { problem: `${name}: this is neither a token nor a group`, inside: [] };
-  if (!('$value' in object.data)) return { inside: Object.entries(object.data).map(([key, child]) => ({ place: [...place, key], member: child })) };
+  if (!object.success) {
+    return { problem: `${name}: this is neither a token nor a group`, inside: [] };
+  }
+  if (!('$value' in object.data)) {
+    return { inside: Object.entries(object.data).map(([key, child]) => ({ place: [...place, key], member: child })) };
+  }
   const token = tokenSchema.safeParse(object.data);
   return token.success ? { inside: [] } : { problem: `${name}: ${z.prettifyError(token.error)}`, inside: [] };
 }
@@ -126,7 +130,9 @@ function firstProblem(root: Json): string | undefined {
   const pending: Place[] = [{ place: [], member: root }];
   for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
     const { problem, inside } = inspect(next);
-    if (problem !== undefined) return problem;
+    if (problem !== undefined) {
+      return problem;
+    }
     // The stack gives the last one pushed first, so the members go on it from the end.
     pending.push(...inside.reverse());
   }
@@ -138,7 +144,9 @@ function safeParsed(data: ReturnType<typeof jsonValue>, file: string) {
   try {
     return tokenTreeSchema.safeParse(data);
   } catch (error) {
-    if (error instanceof RangeError) throw new BuilderError(`${file}: the groups are nested too deep to read`);
+    if (error instanceof RangeError) {
+      throw new BuilderError(`${file}: the groups are nested too deep to read`);
+    }
     throw error;
   }
 }
@@ -147,6 +155,8 @@ function safeParsed(data: ReturnType<typeof jsonValue>, file: string) {
 export function parseTokenTree(text: string, file: string): TokenTree {
   const data = jsonValue(text, file);
   const result = safeParsed(data, file);
-  if (result.success) return result.data;
+  if (result.success) {
+    return result.data;
+  }
   throw new BuilderError(`${file}: ${firstProblem(jsonSchema.parse(data)) ?? z.prettifyError(result.error)}`);
 }

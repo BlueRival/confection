@@ -59,7 +59,9 @@ export class CfMiniBars extends CfSkeletonElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.resizeObserver = resizeObserver(([entry]) => {
-      if (!entry) return;
+      if (!entry) {
+        return;
+      }
       this.width = Math.floor(entry.contentRect.width);
       this.height = Math.floor(entry.contentRect.height);
     });
@@ -76,7 +78,9 @@ export class CfMiniBars extends CfSkeletonElement {
     const bars = barsOf(this.data);
     const f = (v: number | null): string => formatValue(v, { format: this.format, unit: this.unit });
     const list = bars.map((b) => (b.label ? `${b.label} ${f(b.value)}` : f(b.value))).join(', ');
-    if (!bars.length) return this.label ? textOf(this.host, 'labelNoData', { label: this.label }) : textOf(this.host, 'noData');
+    if (!bars.length) {
+      return this.label ? textOf(this.host, 'labelNoData', { label: this.label }) : textOf(this.host, 'noData');
+    }
     return this.label ? `${this.label}: ${list}` : list;
   }
 

@@ -111,7 +111,9 @@ describe('calendar', () => {
   it('does not choose a date before the minimum, after the maximum, or that is disabled, and stops the focus at the limits', async () => {
     const host = await october({ min: '2026-10-10', max: '2026-10-20', isDateDisabled: (iso: string) => iso === '2026-10-15' });
     const chosen = heard(host, 'cf-select');
-    for (const date of ['2026-10-09', '2026-10-15', '2026-10-21']) await click(cell(host, date));
+    for (const date of ['2026-10-09', '2026-10-15', '2026-10-21']) {
+      await click(cell(host, date));
+    }
     expect([chosen, host.value]).toEqual([[], '']);
     expect(cell(host, '2026-10-15').getAttribute('aria-disabled')).toBe('true');
     await press(cell(host, '2026-10-14'), 'PageDown');

@@ -97,8 +97,11 @@ export class CfListAndDetail {
   componentDidRender(): void {
     const task = this.pendingFocus;
     this.pendingFocus = null;
-    if (task === 'selected') this.focusSelected();
-    else if (task === 'detail' && this.listHidden()) this.focusDetailTitle();
+    if (task === 'selected') {
+      this.focusSelected();
+    } else if (task === 'detail' && this.listHidden()) {
+      this.focusDetailTitle();
+    }
   }
 
   private listHidden(): boolean {
@@ -109,12 +112,16 @@ export class CfListAndDetail {
   private focusSelected(): void {
     const options = [...(this.host.shadowRoot?.querySelectorAll('[role="option"]') ?? [])];
     const selected = options.find((option) => option.getAttribute('aria-selected') === 'true');
-    if (selected instanceof HTMLElement) selected.focus();
+    if (selected instanceof HTMLElement) {
+      selected.focus();
+    }
   }
 
   private focusDetailTitle(): void {
     const title = this.host.shadowRoot?.querySelector('#detail-title');
-    if (title instanceof HTMLElement) title.focus();
+    if (title instanceof HTMLElement) {
+      title.focus();
+    }
   }
 
   // The focus moves after the next draw. A draw is asked for, so it happens even when nothing else changed.
@@ -124,13 +131,17 @@ export class CfListAndDetail {
   }
 
   private setView(view: ListAndDetailView): void {
-    if (view === this.view) return;
+    if (view === this.view) {
+      return;
+    }
     this.view = view;
     this.cfViewChange.emit({ view });
   }
 
   private select(value: string): void {
-    if (value === this.selected) return;
+    if (value === this.selected) {
+      return;
+    }
     this.selected = value;
     this.cfSelect.emit({ value });
   }
@@ -156,7 +167,9 @@ export class CfListAndDetail {
       event.preventDefault();
       const values = this.items.elements.map((item) => itemText(item, 'value'));
       const target = targetValue(values, this.selected, event.key);
-      if (target !== undefined) this.select(target);
+      if (target !== undefined) {
+        this.select(target);
+      }
       this.focusAfterRender('selected');
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
@@ -217,12 +230,13 @@ export class CfListAndDetail {
   }
 
   private renderDetail(found: Element | undefined): VNode | (VNode | null)[] {
-    if (!found)
+    if (!found) {
       return (
         <p part="empty" class="cf-list-and-detail__empty" id="detail-title">
           {this.emptyText ?? textOf(this.host, 'selectItem')}
         </p>
       );
+    }
     const Title = headingTag(this.headingLevel, 2);
     const heading = itemText(found, 'heading');
     return [

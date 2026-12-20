@@ -105,13 +105,17 @@ export class CfTimePicker extends CfComboboxBase {
 
   // The index of the time in the list that is closest to a value, or -1 when there is no value.
   private nearest(value: string): number {
-    if (!value) return -1;
+    if (!value) {
+      return -1;
+    }
     const target = toMinutes(value);
     const times = this.times;
     let best = -1;
     times.forEach((o, i) => {
       const current = times[best];
-      if (!current || Math.abs(toMinutes(o.value) - target) < Math.abs(toMinutes(current.value) - target)) best = i;
+      if (!current || Math.abs(toMinutes(o.value) - target) < Math.abs(toMinutes(current.value) - target)) {
+        best = i;
+      }
     });
     return best;
   }
@@ -153,19 +157,28 @@ export class CfTimePicker extends CfComboboxBase {
 
   override syncValidity(): void {
     const control = this.control;
-    if (!control) return;
+    if (!control) {
+      return;
+    }
     const problem = this.error || this._problem || this.currentProblem;
-    if (problem) this.internals.setValidity({ customError: true }, problem, control);
-    else if (this.required && !this.value) this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'enterTime'), control);
-    else this.internals.setValidity({});
+    if (problem) {
+      this.internals.setValidity({ customError: true }, problem, control);
+    } else if (this.required && !this.value) {
+      this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'enterTime'), control);
+    } else {
+      this.internals.setValidity({});
+    }
   }
 
   // What is wrong with the text now, even before the user has left the field.
   private get currentProblem(): string {
     const { value, problem } = parseTime(this._text, this.language);
-    if (problem) return problem;
-    if (value && !this.inRange(value))
+    if (problem) {
+      return problem;
+    }
+    if (value && !this.inRange(value)) {
       return textOf(this.language, 'timeBetween', { from: formatTime(this.min, this.language), to: formatTime(this.max, this.language) });
+    }
     return '';
   }
 
@@ -176,15 +189,23 @@ export class CfTimePicker extends CfComboboxBase {
   }
 
   override componentWillRender(): void {
-    if (this.value !== this.seenValue && !this.editing && this.value !== this.committed) this.committed = this.value;
+    if (this.value !== this.seenValue && !this.editing && this.value !== this.committed) {
+      this.committed = this.value;
+    }
     super.componentWillRender();
   }
 
   protected override show(active: ActiveStart = 'selected'): void {
     super.show('none');
-    if (active !== 'none') this._active = this.nearest(this.value);
-    if (active === 'first' || (active === 'selected' && this._active < 0)) this._active = 0;
-    if (active === 'last') this._active = this.times.length - 1;
+    if (active !== 'none') {
+      this._active = this.nearest(this.value);
+    }
+    if (active === 'first' || (active === 'selected' && this._active < 0)) {
+      this._active = 0;
+    }
+    if (active === 'last') {
+      this._active = this.times.length - 1;
+    }
   }
 
   // Typing sets the value as soon as the text is a time in range, and moves the highlight to the nearest time.
@@ -201,7 +222,9 @@ export class CfTimePicker extends CfComboboxBase {
   }
 
   private commitValue(value: string): void {
-    if (value === this.committed) return;
+    if (value === this.committed) {
+      return;
+    }
     this.committed = value;
     this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
@@ -219,11 +242,15 @@ export class CfTimePicker extends CfComboboxBase {
 
   // Focus leaves the field: a time that reads correctly is written in full, and anything else is a problem to fix.
   protected override commit(): void {
-    if (!this.editing) return;
+    if (!this.editing) {
+      return;
+    }
     this.editing = false;
     this._query = '';
     this._problem = this.currentProblem;
-    if (this.value && !this._problem) this._text = formatTime(this.value, this.language);
+    if (this.value && !this._problem) {
+      this._text = formatTime(this.value, this.language);
+    }
     this.commitValue(this.value);
   }
 

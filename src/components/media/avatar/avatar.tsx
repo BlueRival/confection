@@ -50,7 +50,7 @@ export class CfAvatar {
   }
 
   private renderContent() {
-    if (this.showsPhoto())
+    if (this.showsPhoto()) {
       return (
         <img
           part="image"
@@ -62,7 +62,10 @@ export class CfAvatar {
           }}
         />
       );
-    if (this.neutral) return <Icon name="person" class="cf-avatar__icon" />;
+    }
+    if (this.neutral) {
+      return <Icon name="person" class="cf-avatar__icon" />;
+    }
     return (
       <span part="initials" class="cf-avatar__initials">
         {initialsOf(this.name)}

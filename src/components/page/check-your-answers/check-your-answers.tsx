@@ -80,15 +80,21 @@ export class CfCheckYourAnswers {
   @Method()
   async focusHeading(): Promise<void> {
     const page = this.host.shadowRoot?.querySelector('cf-form-page');
-    if (!page) return;
+    if (!page) {
+      return;
+    }
     await whenDrawn(page);
     const focus: unknown = Reflect.get(page, 'focusHeading');
-    if (typeof focus === 'function') await focus.call(page);
+    if (typeof focus === 'function') {
+      await focus.call(page);
+    }
   }
 
   private readonly handleDeclare = (event: Event): void => {
     this.declared = targetChecked(event);
-    if (this.declared) this.showError = false;
+    if (this.declared) {
+      this.showError = false;
+    }
   };
 
   private readonly handleBack = (): void => {
@@ -98,7 +104,9 @@ export class CfCheckYourAnswers {
   // The form is drawn here, around the form page, so Submit and Enter submit it. Only a submit that may go on is passed to the page.
   private readonly handleSubmit = (event: Event): void => {
     event.preventDefault();
-    if (this.busy) return;
+    if (this.busy) {
+      return;
+    }
     if (this.declarationLabel && !this.declared) {
       this.showError = true;
       return;
@@ -107,7 +115,9 @@ export class CfCheckYourAnswers {
   };
 
   private renderDeclaration(): VNode | null {
-    if (!this.declarationLabel) return null;
+    if (!this.declarationLabel) {
+      return null;
+    }
     return (
       <div part="declaration" class="cf-check-your-answers__declaration">
         <cf-checkbox

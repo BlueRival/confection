@@ -84,7 +84,9 @@ export abstract class CfStackedBarChartBase extends CfChart {
   // The reading names every segment, then the total.
   protected override reading(i: number = this.active): StackReading | null {
     const p = this.points[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     const parts = p.segments.map((s) => `${s.label} ${formatValue(s.value, this.fmt)}`).join(', ');
     return { value: `${parts}. Total ${formatValue(p.value, this.fmt)}`, label: p.label, total: formatValue(p.value, this.fmt) };
   }
@@ -101,7 +103,9 @@ export abstract class CfStackedBarChartBase extends CfChart {
   protected override renderTooltip(): VNode | null {
     const r = this.reading();
     const p = this.points[this.active];
-    if (!r || !p) return null;
+    if (!r || !p) {
+      return null;
+    }
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__value">{r.total}</span>
@@ -121,7 +125,9 @@ export abstract class CfStackedBarChartBase extends CfChart {
 
   protected override renderLegend(): VNode | null {
     const parts = this.parts;
-    if (parts.length < 2) return null;
+    if (parts.length < 2) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {parts.map((p) => (
@@ -196,7 +202,9 @@ export abstract class CfStackedBarChartBase extends CfChart {
   private renderBar(pt: StackPoint, i: number, p: BarPlot): VNode {
     const active = i === this.active;
     const rowLines = p.lines[i] ?? [];
-    if (active) this.anchor = { x: p.x(pt.value), y: p.band.start(i), below: p.band.center(i) - p.band.mark / 2 + p.band.mark };
+    if (active) {
+      this.anchor = { x: p.x(pt.value), y: p.band.start(i), below: p.band.center(i) - p.band.mark / 2 + p.band.mark };
+    }
     return (
       <Fragment>
         <rect
@@ -233,7 +241,9 @@ export abstract class CfStackedBarChartBase extends CfChart {
 
   protected override renderPlot(w: number, _plotH: number): VNode | null {
     const pts = this.points;
-    if (!pts.length) return null;
+    if (!pts.length) {
+      return null;
+    }
     const p = this.measureBars(w, pts);
     return (
       <Fragment>

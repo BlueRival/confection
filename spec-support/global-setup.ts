@@ -33,8 +33,9 @@ function copySource(): void {
 function sourceMark(): string {
   const hash = createHash('sha256').update(fs.readFileSync(path.join(ROOT, COMPILER_CONFIG)));
   const files = fs.readdirSync(SPEC_SOURCE, { recursive: true, encoding: 'utf8' }).sort();
-  for (const file of files.filter((one) => fs.statSync(path.join(SPEC_SOURCE, one)).isFile()))
+  for (const file of files.filter((one) => fs.statSync(path.join(SPEC_SOURCE, one)).isFile())) {
     hash.update(file).update(fs.readFileSync(path.join(SPEC_SOURCE, file)));
+  }
   return hash.digest('hex');
 }
 
@@ -66,5 +67,7 @@ export default async function setup(): Promise<void> {
   const config: unknown = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'config.json'), 'utf8'));
   await buildLibrary(SPEC_ROOT, parseConfig(config));
   const mark = sourceMark();
-  if (textOrNothing(COMPILED_FROM) !== mark) await compile(mark);
+  if (textOrNothing(COMPILED_FROM) !== mark) {
+    await compile(mark);
+  }
 }

@@ -29,7 +29,9 @@ export class CfFootnote {
   // Each note knows its number, which its backlink names for assistive technology.
   private readonly numberNotes = (event: Event): void => {
     const slot = event.target;
-    if (!isSlot(slot)) return;
+    if (!isSlot(slot)) {
+      return;
+    }
     slot
       .assignedElements()
       .filter((note) => 'number' in note)

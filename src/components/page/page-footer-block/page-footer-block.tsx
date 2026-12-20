@@ -94,7 +94,9 @@ export class CfPageFooterBlock {
   }
 
   private renderColumns() {
-    if (!this.groups.length) return null;
+    if (!this.groups.length) {
+      return null;
+    }
     return (
       <div part="links" class="cf-page-footer-block__links">
         <div class="cf-container">

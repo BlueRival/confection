@@ -55,7 +55,9 @@ export class CfListPage {
   }
 
   private renderResults(hasFilters: boolean, hasEmpty: boolean): VNode | null {
-    if (!(hasEmpty || this.slots.has())) return null;
+    if (!(hasEmpty || this.slots.has())) {
+      return null;
+    }
     return (
       <div part="results" class="cf-list-page__results">
         {hasFilters || this.countText ? (

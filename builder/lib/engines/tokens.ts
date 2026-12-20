@@ -9,7 +9,9 @@ export const isAlias = (v: unknown): v is string => typeof v === 'string' && ALI
 
 export const aliasTarget = (v: string): string => {
   const match = ALIAS.exec(v);
-  if (match === null) throw new TypeError(`Not an alias: ${v}`);
+  if (match === null) {
+    throw new TypeError(`Not an alias: ${v}`);
+  }
   return String(match[1]);
 };
 
@@ -25,8 +27,11 @@ export function tokenEntries(root: TokenTree, start: readonly string[] = []): [r
   const stack = childrenOf(root, start);
   for (let next = stack.pop(); next !== undefined; next = stack.pop()) {
     const [path, val] = next;
-    if (isToken(val)) found.push([path, val]);
-    else stack.push(...childrenOf(val, path));
+    if (isToken(val)) {
+      found.push([path, val]);
+    } else {
+      stack.push(...childrenOf(val, path));
+    }
   }
   return found;
 }
@@ -40,8 +45,12 @@ export function loadMode(files: ReadonlyMap<string, string>, mode: 'light' | 'da
   const other = mode === 'light' ? 'dark' : 'light';
   const map = new Map<string, Token>();
   for (const [path, text] of files) {
-    if (!path.endsWith('.tokens.json') || path.endsWith(`.${other}.tokens.json`)) continue;
-    for (const [k, v] of flatten(parseTokenTree(text, path))) map.set(k, v);
+    if (!path.endsWith('.tokens.json') || path.endsWith(`.${other}.tokens.json`)) {
+      continue;
+    }
+    for (const [k, v] of flatten(parseTokenTree(text, path))) {
+      map.set(k, v);
+    }
   }
   return map;
 }
@@ -52,9 +61,13 @@ function resolveValue(start: Token['$value'], map: ReadonlyMap<string, Token>): 
   let value = start;
   while (isAlias(value)) {
     const target = aliasTarget(value);
-    if (trail.includes(target)) throw new Error(`Alias cycle: ${[...trail, target].join(' -> ')}`);
+    if (trail.includes(target)) {
+      throw new Error(`Alias cycle: ${[...trail, target].join(' -> ')}`);
+    }
     const t = map.get(target);
-    if (!t) throw new Error(`Alias target not found: ${target}`);
+    if (!t) {
+      throw new Error(`Alias target not found: ${target}`);
+    }
     trail.push(target);
     value = t.$value;
   }
@@ -64,9 +77,13 @@ function resolveValue(start: Token['$value'], map: ReadonlyMap<string, Token>): 
 /** The color of a token of a theme, with every alias followed. */
 export function resolveColor(path: string, map: ReadonlyMap<string, Token>): { readonly hex: string } {
   const t = map.get(path);
-  if (!t) throw new Error(`Token not found: ${path}`);
+  if (!t) {
+    throw new Error(`Token not found: ${path}`);
+  }
   const v = resolveValue(t.$value, map);
-  if (!v || typeof v !== 'object' || !('hex' in v) || !v.hex) throw new Error(`Token is not a color: ${path}`);
+  if (!v || typeof v !== 'object' || !('hex' in v) || !v.hex) {
+    throw new Error(`Token is not a color: ${path}`);
+  }
   return v;
 }
 
@@ -80,7 +97,9 @@ export function setPath<Member>(root: { [name: string]: Member }, path: string, 
   for (const p of parts.slice(0, -1)) {
     const next = (node[p] ??= {});
     // A name on the way that holds a value that is no group cannot be written into: assigning into it is a TypeError.
-    if (!isGroup(next)) throw new TypeError(`Cannot make a group at ${p}`);
+    if (!isGroup(next)) {
+      throw new TypeError(`Cannot make a group at ${p}`);
+    }
     node = next;
   }
   node[String(parts.at(-1))] = value;

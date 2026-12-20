@@ -59,7 +59,9 @@ describe.concurrent.each(ENGINE_NAMES)('a reader in %s', (engine) => {
       return route.fulfill({ contentType: TYPES[path.extname(file)] ?? 'text/plain', body: fs.readFileSync(file) });
     });
     context.on('console', (message) => {
-      if (['error', 'warning'].includes(message.type())) faults.push(message.text());
+      if (['error', 'warning'].includes(message.type())) {
+        faults.push(message.text());
+      }
     });
     context.on('weberror', (error) => faults.push(error.error().message));
   });
@@ -112,7 +114,9 @@ describe.concurrent.each(ENGINE_NAMES)('a reader in %s', (engine) => {
     const lists = await page.locator('.docs-room').evaluateAll((rooms) =>
       rooms.map((room) => {
         const list = room.querySelector('cf-combobox')?.shadowRoot?.querySelector('[role="listbox"]')?.getBoundingClientRect();
-        if (list === undefined || list.height === 0) return 'closed';
+        if (list === undefined || list.height === 0) {
+          return 'closed';
+        }
         return list.bottom <= room.getBoundingClientRect().bottom + 1 ? 'has room' : 'covers the code';
       }),
     );

@@ -38,7 +38,9 @@ describe('button', () => {
   it('does nothing when it is disabled or loading, and says that it is busy', async () => {
     for (const settings of [{ disabled: true }, { loading: true }]) {
       const form = await mount('<form><cf-button type="submit">Send</cf-button></form>', (holder) => {
-        for (const [name, value] of Object.entries(settings)) Reflect.set(holder.querySelector('cf-button')!, name, value);
+        for (const [name, value] of Object.entries(settings)) {
+          Reflect.set(holder.querySelector('cf-button')!, name, value);
+        }
       });
       const submits: number[] = [];
       form.addEventListener('submit', (event) => {

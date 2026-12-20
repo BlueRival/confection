@@ -27,9 +27,13 @@ export abstract class CfListControl extends CfField {
 
   // Every value is submitted under the one name, as a row of native checkboxes with the same name would.
   override get formValue(): FormData | null {
-    if (!this.name) return null;
+    if (!this.name) {
+      return null;
+    }
     const data = new FormData();
-    for (const v of this.value) data.append(this.name, v);
+    for (const v of this.value) {
+      data.append(this.name, v);
+    }
     return data;
   }
 
@@ -44,7 +48,9 @@ export abstract class CfListControl extends CfField {
   // The native control is a row of checkboxes, so "required" means that at least one value is chosen.
   override syncValidity(): void {
     const control = this.control;
-    if (!control) return;
+    if (!control) {
+      return;
+    }
     if (this.error) {
       this.internals.setValidity({ customError: true }, this.error, control);
     } else if (this.required && !this.value.length) {

@@ -47,6 +47,8 @@ export class CfAreaChart extends CfLineChartBase {
   override componentWillRender(): void {
     super.componentWillRender();
     this.area = true;
-    if ((this.series?.length ?? 0) > 1) this.series = this.series.slice(0, 1);
+    if ((this.series?.length ?? 0) > 1) {
+      this.series = this.series.slice(0, 1);
+    }
   }
 }

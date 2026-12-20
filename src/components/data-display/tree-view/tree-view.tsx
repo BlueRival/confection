@@ -66,7 +66,9 @@ export class CfTreeView {
   }
 
   componentDidRender(): void {
-    if (!this.pendingFocus) return;
+    if (!this.pendingFocus) {
+      return;
+    }
     const id = this.pendingFocus;
     this.pendingFocus = '';
     this.host.shadowRoot?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`)?.focus();
@@ -78,8 +80,12 @@ export class CfTreeView {
 
   private tabStop(): string {
     const ids = visibleNodes(this.nodes, this.expanded).map((n) => n.id);
-    if (ids.includes(this.focusId)) return this.focusId;
-    if (ids.includes(this.selected)) return this.selected;
+    if (ids.includes(this.focusId)) {
+      return this.focusId;
+    }
+    if (ids.includes(this.selected)) {
+      return this.selected;
+    }
     return ids[0] ?? '';
   }
 
@@ -92,7 +98,9 @@ export class CfTreeView {
   }
 
   private setExpanded(node: TreeNode, expanded: boolean): void {
-    if (!this.isBranch(node) || this.expanded.includes(node.id) === expanded) return;
+    if (!this.isBranch(node) || this.expanded.includes(node.id) === expanded) {
+      return;
+    }
     this.expanded = expanded ? [...this.expanded, node.id] : this.expanded.filter((id) => id !== node.id);
     this.cfToggle.emit({ id: node.id, expanded });
   }
@@ -119,14 +127,20 @@ export class CfTreeView {
     const start = visible.findIndex((n) => n.id === current.id);
     const order = [...visible.slice(start + 1), ...visible.slice(0, start + 1)];
     const hit = order.find((n) => n.label.toLowerCase().startsWith(this.typed));
-    if (hit) this.focusNode(hit.id);
+    if (hit) {
+      this.focusNode(hit.id);
+    }
   }
 
   // Moves focus along the visible list. Returns whether the key was one of the movement keys.
   private moveFocus(key: string, visible: TreeNode[], at: number): boolean {
     const target = { ArrowDown: visible[at + 1], ArrowUp: visible[at - 1], Home: visible[0], End: visible[visible.length - 1] }[key];
-    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) return false;
-    if (target) this.focusNode(target.id);
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) {
+      return false;
+    }
+    if (target) {
+      this.focusNode(target.id);
+    }
     return true;
   }
 
@@ -134,14 +148,22 @@ export class CfTreeView {
     const open = this.expanded.includes(node.id);
     const first = node.children?.[0];
     if (key === 'ArrowRight') {
-      if (this.isBranch(node) && !open) this.setExpanded(node, true);
-      else if (first) this.focusNode(first.id);
+      if (this.isBranch(node) && !open) {
+        this.setExpanded(node, true);
+      } else if (first) {
+        this.focusNode(first.id);
+      }
       return true;
     }
-    if (key !== 'ArrowLeft') return false;
+    if (key !== 'ArrowLeft') {
+      return false;
+    }
     const parent = indexNodes(this.nodes).get(node.id)?.parent;
-    if (this.isBranch(node) && open) this.setExpanded(node, false);
-    else if (parent) this.focusNode(parent.id);
+    if (this.isBranch(node) && open) {
+      this.setExpanded(node, false);
+    } else if (parent) {
+      this.focusNode(parent.id);
+    }
     return true;
   }
 
@@ -159,17 +181,23 @@ export class CfTreeView {
       event.preventDefault();
       return;
     }
-    if (key === 'Enter' || key === ' ') this.select(node);
-    else if (key === '*') (indexNodes(this.nodes).get(node.id)?.siblings ?? []).forEach((n) => this.setExpanded(n, true));
-    else if (key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    if (key === 'Enter' || key === ' ') {
+      this.select(node);
+    } else if (key === '*') {
+      (indexNodes(this.nodes).get(node.id)?.siblings ?? []).forEach((n) => this.setExpanded(n, true));
+    } else if (key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
       this.typeahead(key, visible, node);
       return;
-    } else return;
+    } else {
+      return;
+    }
     event.preventDefault();
   }
 
   private renderToggle(node: TreeNode, open: boolean) {
-    if (!this.isBranch(node)) return <span class="cf-tree-view__toggle-space"></span>;
+    if (!this.isBranch(node)) {
+      return <span class="cf-tree-view__toggle-space"></span>;
+    }
     return (
       <span
         part="toggle"

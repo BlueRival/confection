@@ -60,7 +60,9 @@ export class CfFormField {
   // The native controls between the tags.
   get controls(): NativeControl[] {
     const slot = this.host.shadowRoot?.querySelector('slot');
-    if (!slot) return [];
+    if (!slot) {
+      return [];
+    }
     return slot.assignedElements({ flatten: true }).flatMap((el) => (isControl(el) ? [el] : [...el.querySelectorAll<NativeControl>(CONTROLS)]));
   }
 
@@ -78,7 +80,9 @@ export class CfFormField {
       }
       return;
     }
-    if (control.hasAttribute(name) && !mine.has(name)) return;
+    if (control.hasAttribute(name) && !mine.has(name)) {
+      return;
+    }
     control.setAttribute(name, value);
     mine.add(name);
     this.owned.set(control, mine);
@@ -99,7 +103,9 @@ export class CfFormField {
   }
 
   private unwire(): void {
-    for (const [control, names] of this.owned) for (const name of names) control.removeAttribute(name);
+    for (const [control, names] of this.owned) {
+      for (const name of names) control.removeAttribute(name);
+    }
     this.owned.clear();
   }
 
@@ -110,9 +116,13 @@ export class CfFormField {
   // A click on the label puts the user in the control, as a native label does. A checkbox or radio also toggles.
   private readonly focusControl = (): void => {
     const [control] = this.controls;
-    if (this.group || !control) return;
+    if (this.group || !control) {
+      return;
+    }
     control.focus();
-    if (control.type === 'checkbox' || control.type === 'radio') control.click();
+    if (control.type === 'checkbox' || control.type === 'radio') {
+      control.click();
+    }
   };
 
   private renderError() {

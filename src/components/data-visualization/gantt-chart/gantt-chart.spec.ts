@@ -72,7 +72,9 @@ describe('gantt-chart compact layout', () => {
     expect(first[1]).toBeCloseTo(10 * day - 1, 6);
     expect(second[0]).toBeCloseTo(6 + 5 * day + 0.5, 6);
     expect(second[1]).toBeCloseTo(15 * day - 1, 6);
-    for (const [x = 0, width = 0] of bars) expect(x + width).toBeLessThanOrEqual(WIDTH - 8);
+    for (const [x = 0, width = 0] of bars) {
+      expect(x + width).toBeLessThanOrEqual(WIDTH - 8);
+    }
   });
 
   it.each([
@@ -83,8 +85,11 @@ describe('gantt-chart compact layout', () => {
   ])('lists only what is drawn in the legend: %s', async (_name, phases, tasks, expected) => {
     const root = await drawChart('cf-gantt-chart', { tasks, phases }, 400);
     const legend = root.querySelector('[part="legend"]');
-    if (expected === null) expect(legend).toBeNull();
-    else expect([...(legend?.querySelectorAll('.cf-legend__label') ?? [])].map((l) => l.textContent)).toEqual(expected);
+    if (expected === null) {
+      expect(legend).toBeNull();
+    } else {
+      expect([...(legend?.querySelectorAll('.cf-legend__label') ?? [])].map((l) => l.textContent)).toEqual(expected);
+    }
   });
 
   it('reads the task in the row under the pointer, and none above the first row', async () => {

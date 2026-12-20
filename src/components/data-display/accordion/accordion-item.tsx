@@ -43,9 +43,13 @@ export class CfAccordionItem {
   }
 
   private applyOpen(open: boolean, emit: boolean): void {
-    if (this.open === open) return;
+    if (this.open === open) {
+      return;
+    }
     this.open = open;
-    if (emit) this.cfToggle.emit({ open });
+    if (emit) {
+      this.cfToggle.emit({ open });
+    }
   }
 
   // The heading level, read from the parent accordion.

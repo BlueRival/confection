@@ -85,7 +85,9 @@ export class CfGroupedBarChart extends CfBarChartBase {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     return { value: this.parts.map((s) => `${s.label} ${formatValue(p.values[s.key] ?? null, this.fmt)}`).join(', '), label: p.label };
   }
 
@@ -96,7 +98,9 @@ export class CfGroupedBarChart extends CfBarChartBase {
 
   protected override renderLegend(): VNode | null {
     const parts = this.parts;
-    if (parts.length < 2) return null;
+    if (parts.length < 2) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {parts.map((p) => (
@@ -111,7 +115,9 @@ export class CfGroupedBarChart extends CfBarChartBase {
 
   protected override renderTooltip(): VNode | null {
     const p = this.points[this.active];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__label">{p.label}</span>
@@ -140,7 +146,9 @@ export class CfGroupedBarChart extends CfBarChartBase {
   // The drawing is taller by what the names of the categories need beyond the usual room.
   protected override get plotSize(): [number, number] {
     const [w, plotH] = [this.width, this.height];
-    if (!w || !this.points.length) return [w, plotH];
+    if (!w || !this.points.length) {
+      return [w, plotH];
+    }
     const { bottom, usual } = this.groupFrame(w);
     return [w, plotH + bottom - usual];
   }
@@ -166,7 +174,9 @@ export class CfGroupedBarChart extends CfBarChartBase {
     let tip = zero;
     const bars = parts.map((s, j) => {
       const v = this.num(p, s);
-      if (v === null) return null;
+      if (v === null) {
+        return null;
+      }
       const by = Math.min(y(v), zero);
       const bh = Math.abs(zero - y(v));
       const boxX = gx + j * (mark + GAP);
@@ -193,7 +203,9 @@ export class CfGroupedBarChart extends CfBarChartBase {
         </Fragment>
       );
     });
-    if (active) this.anchor = { x: x.center(i), y: tip };
+    if (active) {
+      this.anchor = { x: x.center(i), y: tip };
+    }
     return (
       <Fragment>
         <rect
@@ -215,7 +227,9 @@ export class CfGroupedBarChart extends CfBarChartBase {
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const pts = this.points;
-    if (!pts.length || !this.parts.length) return null;
+    if (!pts.length || !this.parts.length) {
+      return null;
+    }
     const f = this.groupFrame(w);
     const { values, ticks, fmtTick, left, bottom } = f;
     const y = linearScale([nth(ticks, 0), nth(ticks, -1)], [plotH - bottom, 24]);

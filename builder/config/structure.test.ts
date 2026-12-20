@@ -58,7 +58,9 @@ describe('section', () => {
 
 describe('whenValid', () => {
   const rule = section({ a: text().optional(), b: text().optional() }).superRefine((value, context) => {
-    if (value.a === 'x') context.addIssue({ code: 'custom', path: ['a'], message: 'a may not be x' });
+    if (value.a === 'x') {
+      context.addIssue({ code: 'custom', path: ['a'], message: 'a may not be x' });
+    }
   }, whenValid);
 
   it('runs the rule when no key has a problem', () => {

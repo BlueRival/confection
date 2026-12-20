@@ -21,7 +21,9 @@ const shapes =
   (name: IconName) =>
   (element?: SVGElement): void => {
     const markup = MARKUP[name] ?? '';
-    if (element && element.innerHTML !== markup) element.innerHTML = markup;
+    if (element && element.innerHTML !== markup) {
+      element.innerHTML = markup;
+    }
   };
 
 /** Keeps an icon on the line of the last word before it. It has no width, so a line under the text ends with the text; the distance is the margin of the icon. */

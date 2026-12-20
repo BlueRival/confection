@@ -80,7 +80,9 @@ export class CfDrawer {
   }
 
   private closeFor(reason: string): void {
-    if (!this.open) return;
+    if (!this.open) {
+      return;
+    }
     this.reason = reason;
     this.open = false;
   }
@@ -95,7 +97,9 @@ export class CfDrawer {
 
   disconnectedCallback(): void {
     this.resizeObserver?.disconnect();
-    if (!this.locked) return;
+    if (!this.locked) {
+      return;
+    }
     this.locked = false;
     unlockScroll();
   }
@@ -104,9 +108,13 @@ export class CfDrawer {
     if (!this.resizeObserver) {
       this.resizeObserver = resizeObserver(() => this.measure());
       const body = this.query('.cf-drawer__body');
-      if (body) this.resizeObserver.observe(body);
+      if (body) {
+        this.resizeObserver.observe(body);
+      }
     }
-    if (this.seenOpen === this.open) return;
+    if (this.seenOpen === this.open) {
+      return;
+    }
     this.seenOpen = this.open;
     this.syncDialog();
   }
@@ -114,9 +122,12 @@ export class CfDrawer {
   // Brings the native dialog to the state of `open`.
   private syncDialog(): void {
     const dialog = this.dialog();
-    if (!dialog) return;
-    if (this.open && !dialog.open) void this.openDialog(dialog);
-    else if (!this.open && dialog.open) {
+    if (!dialog) {
+      return;
+    }
+    if (this.open && !dialog.open) {
+      void this.openDialog(dialog);
+    } else if (!this.open && dialog.open) {
       dialog.close();
       // The native close event is not reliable after an earlier Escape close, so closing finishes here as well.
       this.finishClose();
@@ -139,7 +150,9 @@ export class CfDrawer {
   // Focus goes to the first focusable element in the body, or to the heading when the body has none.
   private async moveFocusIn(): Promise<void> {
     const target = this.focusableIn('slot:not([name])')[0] ?? this.query<HTMLElement>('.cf-drawer__heading');
-    if (!target) return;
+    if (!target) {
+      return;
+    }
     await whenDrawn(target);
     target.focus();
   }
@@ -152,7 +165,9 @@ export class CfDrawer {
 
   // Tab and Shift+Tab wrap inside the dialog, in the order close button, body, footer.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Tab' || event.defaultPrevented) return;
+    if (event.key !== 'Tab' || event.defaultPrevented) {
+      return;
+    }
     const order = [
       this.query<HTMLElement>('.cf-drawer__close'),
       ...(this.scrolls ? [this.query<HTMLElement>('.cf-drawer__body')] : []),
@@ -172,7 +187,9 @@ export class CfDrawer {
 
   private measure(): void {
     const body = this.query('.cf-drawer__body');
-    if (body) this.scrolls = body.scrollHeight > body.clientHeight;
+    if (body) {
+      this.scrolls = body.scrollHeight > body.clientHeight;
+    }
   }
 
   // Escape. When the browser lets the event be canceled, the drawer closes itself so that close always fires
@@ -184,19 +201,25 @@ export class CfDrawer {
       this.closeFor('escape');
     } else {
       setTimeout(() => {
-        if (this.shown && !this.dialog()?.open) this.finishClose();
+        if (this.shown && !this.dialog()?.open) {
+          this.finishClose();
+        }
       }, 0);
     }
   };
 
   // A late native close event from an earlier close must not close a drawer that has opened again.
   private readonly handleClose = (): void => {
-    if (!this.dialog()?.open) this.finishClose();
+    if (!this.dialog()?.open) {
+      this.finishClose();
+    }
   };
 
   // Runs once for each close, whether the native close event or the property change comes first.
   private finishClose(): void {
-    if (!this.shown) return;
+    if (!this.shown) {
+      return;
+    }
     this.shown = false;
     this.open = false;
     if (this.locked) {
@@ -207,7 +230,9 @@ export class CfDrawer {
     this.reason = '';
     const opener = this.opener;
     this.opener = null;
-    if (opener?.isConnected && opener instanceof HTMLElement) opener.focus();
+    if (opener?.isConnected && opener instanceof HTMLElement) {
+      opener.focus();
+    }
     this.cfClose.emit({ reason });
   }
 
@@ -217,7 +242,9 @@ export class CfDrawer {
 
   private readonly handleBackdropClick = (event: MouseEvent): void => {
     const frame = event.currentTarget;
-    if (event.target === frame && this.pointerDownTarget === frame && !this.persistent) this.closeFor('backdrop');
+    if (event.target === frame && this.pointerDownTarget === frame && !this.persistent) {
+      this.closeFor('backdrop');
+    }
     this.pointerDownTarget = null;
   };
 

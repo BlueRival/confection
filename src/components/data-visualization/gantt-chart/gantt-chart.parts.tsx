@@ -7,7 +7,9 @@ import type { GanttFrame, GanttRow, GanttTask } from './gantt-chart.types';
 
 // The legend: a swatch for each phase (when there are 2 or more) and one for milestones.
 export function legendOf(phases: readonly { slot: number; label: string }[], hasMilestones: boolean, host: Element): VNode | null {
-  if (!phases.length && !hasMilestones) return null;
+  if (!phases.length && !hasMilestones) {
+    return null;
+  }
   return (
     <ul class="cf-legend" part="legend" role="list" aria-label={textOf(host, 'phases')}>
       {phases.map((p) => (
@@ -135,7 +137,9 @@ export function taskRow(g: GanttRow, f: GanttFrame, t: GanttTask, slot: number):
 export function dependency(task: GanttTask, pred: GanttTask, f: GanttFrame): VNode | null {
   const a = f.geo[pred.id];
   const b = f.geo[task.id];
-  if (!a || !b) return null;
+  if (!a || !b) {
+    return null;
+  }
   const { x } = f.line;
   const xe = pred.milestone ? x(time(pred.start)) + 6 : barEnd(pred, x);
   const xs = x(time(task.start)) - (task.milestone ? 6 : 0);

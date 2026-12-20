@@ -96,7 +96,9 @@ export class CfSignInPage {
   private readonly skip = (event: MouseEvent): void => {
     event.preventDefault();
     const main = this.host.shadowRoot?.querySelector('main');
-    if (!main) return;
+    if (!main) {
+      return;
+    }
     main.focus();
     main.scrollIntoView({ block: 'start' });
   };

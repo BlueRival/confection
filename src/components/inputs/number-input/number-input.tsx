@@ -74,15 +74,23 @@ export class CfNumberInput extends CfTextControl {
   // The first problem with the text, or an empty string. Empty text is a problem only when the field is required.
   get problem(): string {
     const text = (this.value ?? '').trim();
-    if (!text) return this.required ? textOf(this.host, 'enterNumber') : '';
+    if (!text) {
+      return this.required ? textOf(this.host, 'enterNumber') : '';
+    }
     const [n, language] = [this.valueAsNumber, languageOf(this.host)];
     const examples = { whole: format(1250, language), decimal: format(12.5, language) };
-    if (Number.isNaN(n)) return textOf(this.host, this.integer ? 'enterWholeNumberDigits' : 'enterNumberDigits', examples);
-    if (this.integer && !Number.isInteger(n)) return textOf(this.host, 'enterWholeNumber');
-    if (this.min !== undefined && !Number.isNaN(this.min) && n < this.min)
+    if (Number.isNaN(n)) {
+      return textOf(this.host, this.integer ? 'enterWholeNumberDigits' : 'enterNumberDigits', examples);
+    }
+    if (this.integer && !Number.isInteger(n)) {
+      return textOf(this.host, 'enterWholeNumber');
+    }
+    if (this.min !== undefined && !Number.isNaN(this.min) && n < this.min) {
       return textOf(this.host, 'enterAtLeast', { min: format(this.min, language) });
-    if (this.max !== undefined && !Number.isNaN(this.max) && n > this.max)
+    }
+    if (this.max !== undefined && !Number.isNaN(this.max) && n > this.max) {
       return textOf(this.host, 'enterAtMost', { max: format(this.max, language) });
+    }
     return '';
   }
 
@@ -98,7 +106,9 @@ export class CfNumberInput extends CfTextControl {
 
   override syncValidity(): void {
     const control = this.control;
-    if (!control) return;
+    if (!control) {
+      return;
+    }
     const problem = this.error || this.problem;
     if (problem) {
       const flags = this.error ? { customError: true } : (this.value ?? '').trim() ? { customError: true } : { valueMissing: true };
@@ -121,11 +131,15 @@ export class CfNumberInput extends CfTextControl {
 
   private readonly handleNumberInput = (event: Event): void => {
     this.handleInput(event);
-    if (this.touched && !this.problem) this.touched = false;
+    if (this.touched && !this.problem) {
+      this.touched = false;
+    }
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Enter' || event.isComposing || !this.form) return;
+    if (event.key !== 'Enter' || event.isComposing || !this.form) {
+      return;
+    }
     event.preventDefault();
     this.touched = Boolean(this.problem);
     this.internals.setFormValue(this.formValue);

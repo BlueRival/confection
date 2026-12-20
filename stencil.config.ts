@@ -13,7 +13,9 @@ import { keepEarlyValues } from './builder/builders/register/early-values';
 // written before it is compiled.
 function packageName(): string {
   const name: unknown = Reflect.get(Object(JSON.parse(fs.readFileSync('package.json', 'utf8'))), 'name');
-  if (typeof name !== 'string') throw new Error('package.json does not name the package');
+  if (typeof name !== 'string') {
+    throw new Error('package.json does not name the package');
+  }
   return name;
 }
 const PACKAGE = packageName();
@@ -25,11 +27,15 @@ const SOURCE_CHOICE = '.build/source.json';
 const textOrNothing = (file: string): string | undefined => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : undefined);
 function chosenSource(): { srcDir: string; tsconfig?: string } {
   const text = textOrNothing(SOURCE_CHOICE);
-  if (text === undefined) return { srcDir: 'src' };
+  if (text === undefined) {
+    return { srcDir: 'src' };
+  }
   const choice: unknown = JSON.parse(text);
   const srcDir: unknown = Reflect.get(Object(choice), 'srcDir');
   const tsconfig: unknown = Reflect.get(Object(choice), 'tsconfig');
-  if (typeof srcDir !== 'string' || typeof tsconfig !== 'string') throw new Error(`${SOURCE_CHOICE} does not name a source folder and a tsconfig`);
+  if (typeof srcDir !== 'string' || typeof tsconfig !== 'string') {
+    throw new Error(`${SOURCE_CHOICE} does not name a source folder and a tsconfig`);
+  }
   return { srcDir, tsconfig };
 }
 
@@ -49,7 +55,9 @@ const isStylesheet = (id: string): boolean => (id.split('?')[0] ?? '').endsWith(
 const minifyCss = {
   name: 'minify-css',
   transform: async (sourceText: string, id: string) => {
-    if (!isStylesheet(id)) return null;
+    if (!isStylesheet(id)) {
+      return null;
+    }
     const { code, map } = await transform(sourceText, { loader: 'css', minify: true, sourcemap: 'external', sourcefile: id });
     return { code, map, id };
   },

@@ -14,7 +14,9 @@ const isAnnouncer = (element: Element | null): element is Announcer =>
 // the compiler reads it there to define the announcer with every component that announces.
 function announcerOfPage(): Element {
   const found = document.querySelector(TAG);
-  if (found) return found;
+  if (found) {
+    return found;
+  }
   const created = document.createElement('cf-live-region-announcer');
   document.body.append(created);
   return created;
@@ -23,7 +25,11 @@ function announcerOfPage(): Element {
 /** Finds the page's announcer, or places a new one at the end of the body, and queues the message on it. */
 export function announce(message: unknown, options: { politeness?: Politeness } = {}): void {
   const text = String(message ?? '').trim();
-  if (!text) return;
+  if (!text) {
+    return;
+  }
   const announcer = announcerOfPage();
-  if (isAnnouncer(announcer)) void announcer.announce(text, options.politeness ?? 'polite');
+  if (isAnnouncer(announcer)) {
+    void announcer.announce(text, options.politeness ?? 'polite');
+  }
 }

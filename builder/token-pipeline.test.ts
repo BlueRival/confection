@@ -36,13 +36,17 @@ let base = '';
 const runs = new Map<string, TokenRun>();
 const runOf = (name: string): TokenRun => {
   const run = runs.get(name);
-  if (run === undefined) throw new Error(`no run for ${name}`);
+  if (run === undefined) {
+    throw new Error(`no run for ${name}`);
+  }
   return run;
 };
 
 beforeAll(() => {
   base = fs.mkdtempSync(path.join(os.tmpdir(), 'token-pipeline-'));
-  for (const one of CASES) runs.set(one.name, runTokens(fixtureConfig(one.fixture), path.join(base, one.prefix)));
+  for (const one of CASES) {
+    runs.set(one.name, runTokens(fixtureConfig(one.fixture), path.join(base, one.prefix)));
+  }
 });
 afterAll(() => {
   fs.rmSync(base, { recursive: true });

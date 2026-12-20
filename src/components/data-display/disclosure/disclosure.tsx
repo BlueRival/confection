@@ -46,7 +46,9 @@ export class CfDisclosure {
   // Fires `toggle` with `detail.open` as the new state.
   private readonly handleToggle = (event: Event): void => {
     const open = (event.target as HTMLDetailsElement).open;
-    if (open === this.open) return;
+    if (open === this.open) {
+      return;
+    }
     this.open = open;
     this.host.dispatchEvent(new CustomEvent('toggle', { detail: { open }, bubbles: true, composed: true }));
   };

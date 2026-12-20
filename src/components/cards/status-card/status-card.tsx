@@ -78,7 +78,9 @@ export class CfStatusCard {
   }
 
   private renderHeader(): VNode | null {
-    if (!(this.eyebrow || this.heading)) return null;
+    if (!(this.eyebrow || this.heading)) {
+      return null;
+    }
     const Heading = headingTag(this.headingLevel);
     return (
       <header part="header" class="cf-card__header">
@@ -113,7 +115,9 @@ export class CfStatusCard {
   }
 
   private renderFooter(): VNode | null {
-    if (!this.freshness) return null;
+    if (!this.freshness) {
+      return null;
+    }
     return (
       <footer part="footer" class="cf-card__footer">
         <p part="freshness" class={{ 'cf-status-card__freshness': true, 'cf-status-card__freshness--stale': this.stale }}>

@@ -79,11 +79,15 @@ export class CfSelect extends CfTextControl {
   private seenActive = -1;
 
   private readonly outsidePointer = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) this.close();
+    if (this.open && !event.composedPath().includes(this.host)) {
+      this.close();
+    }
   };
 
   private readonly reposition = (): void => {
-    if (this.open) this.place();
+    if (this.open) {
+      this.place();
+    }
   };
 
   // A scroll may come after the page above the control grew, so the list takes its place again: in the frame that follows, before it is painted.
@@ -121,10 +125,16 @@ export class CfSelect extends CfTextControl {
   // A required select with nothing chosen is invalid. The control is a div, so the validity is the element's own.
   override syncValidity(): void {
     const control = this.control;
-    if (!control) return;
-    if (this.error) this.internals.setValidity({ customError: true }, this.error, control);
-    else if (this.required && !this.value) this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'chooseAnOption'), control);
-    else this.internals.setValidity({});
+    if (!control) {
+      return;
+    }
+    if (this.error) {
+      this.internals.setValidity({ customError: true }, this.error, control);
+    } else if (this.required && !this.value) {
+      this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'chooseAnOption'), control);
+    } else {
+      this.internals.setValidity({});
+    }
   }
 
   // Without a placeholder the first enabled option is chosen at the start, and the value follows it.
@@ -148,13 +158,18 @@ export class CfSelect extends CfTextControl {
     this.seenOpen = this.open;
     this.seenActive = this._active;
     // The list is shown and hidden with the open state. The first drawing, with the list closed, has nothing to hide.
-    if (toggled) this.togglePopover();
-    else if (moved && this.open) this.scrollToActive();
+    if (toggled) {
+      this.togglePopover();
+    } else if (moved && this.open) {
+      this.scrollToActive();
+    }
   }
 
   private togglePopover(): void {
     const listbox = this.listbox;
-    if (!listbox) return;
+    if (!listbox) {
+      return;
+    }
     if (this.open) {
       listbox.showPopover?.();
       this.place();
@@ -171,7 +186,9 @@ export class CfSelect extends CfTextControl {
     const listbox = this.listbox;
     const control = this.control;
     const field = this.host.shadowRoot?.querySelector('.cf-select');
-    if (!listbox || !control || !field) return;
+    if (!listbox || !control || !field) {
+      return;
+    }
     const box = control.getBoundingClientRect();
     const style = getComputedStyle(field);
     const gap = toPixels(style.getPropertyValue('--_gap'));
@@ -192,16 +209,21 @@ export class CfSelect extends CfTextControl {
   private scrollToActive(): void {
     const option = this.host.shadowRoot?.getElementById(`option-${this._active}`);
     const listbox = this.listbox;
-    if (!option || !listbox) return;
-    if (option.offsetTop < listbox.scrollTop) listbox.scrollTop = option.offsetTop;
-    else if (option.offsetTop + option.offsetHeight > listbox.scrollTop + listbox.clientHeight) {
+    if (!option || !listbox) {
+      return;
+    }
+    if (option.offsetTop < listbox.scrollTop) {
+      listbox.scrollTop = option.offsetTop;
+    } else if (option.offsetTop + option.offsetHeight > listbox.scrollTop + listbox.clientHeight) {
       listbox.scrollTop = option.offsetTop + option.offsetHeight - listbox.clientHeight;
     }
   }
 
   // Opens the list on the chosen option, or on the first enabled one when nothing is chosen.
   private show(): void {
-    if (this.disabled || this.open) return;
+    if (this.disabled || this.open) {
+      return;
+    }
     const chosen = this.chosen;
     this._active = chosen ? chosen.index : nearestEnabled(this.entries, 0, 1);
     this.open = true;
@@ -215,9 +237,13 @@ export class CfSelect extends CfTextControl {
 
   // Makes the entry the one the value names. Nothing happens for the value that is chosen already.
   private choose(entry: SelectEntry): void {
-    if (entry.disabled) return;
+    if (entry.disabled) {
+      return;
+    }
     this.close();
-    if (entry.value === this.value) return;
+    if (entry.value === this.value) {
+      return;
+    }
     this.value = entry.value;
     this.internals.setFormValue(this.formValue);
     this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
@@ -226,14 +252,19 @@ export class CfSelect extends CfTextControl {
 
   private chooseActive(): void {
     const entry = this.entries[this._active];
-    if (entry) this.choose(entry);
-    else this.close();
+    if (entry) {
+      this.choose(entry);
+    } else {
+      this.close();
+    }
   }
 
   // Moves the active option to the nearest enabled one from `from` toward `step`. The list stays as it is when there is none.
   private moveFrom(from: number, step: number): void {
     const index = nearestEnabled(this.entries, from, step);
-    if (index >= 0) this._active = index;
+    if (index >= 0) {
+      this._active = index;
+    }
   }
 
   // Moves the active option to the entry that the typed text asks for. Opens the list first when it is closed.
@@ -243,13 +274,20 @@ export class CfSelect extends CfTextControl {
     this.typedAt = now;
     this.show();
     const index = matchIndex(this.entries, this.typed, this._active);
-    if (index >= 0) this._active = index;
+    if (index >= 0) {
+      this._active = index;
+    }
   }
 
   private readonly handleClick = (): void => {
-    if (this.disabled) return;
-    if (this.open) this.close();
-    else this.show();
+    if (this.disabled) {
+      return;
+    }
+    if (this.open) {
+      this.close();
+    } else {
+      this.show();
+    }
   };
 
   private keyWhenClosed(event: KeyboardEvent): void {
@@ -272,17 +310,27 @@ export class CfSelect extends CfTextControl {
       this.chooseActive();
       return;
     }
-    if (!['ArrowDown', 'ArrowUp', 'Home', 'End', 'PageDown', 'PageUp', 'Enter', ' ', 'Escape'].includes(key)) return;
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End', 'PageDown', 'PageUp', 'Enter', ' ', 'Escape'].includes(key)) {
+      return;
+    }
     event.preventDefault();
-    if (key === 'ArrowDown') this.moveFrom(at + 1, 1);
-    else if (key === 'ArrowUp' && altKey) this.chooseActive();
-    else if (key === 'ArrowUp') this.moveFrom(at - 1, -1);
-    else if (key === 'Home') this.moveFrom(0, 1);
-    else if (key === 'End') this.moveFrom(last, -1);
-    else if (key === 'PageDown') this.moveFrom(Math.min(last, at + PAGE), -1);
-    else if (key === 'PageUp') this.moveFrom(Math.max(0, at - PAGE), 1);
-    else if (key === 'Enter' || key === ' ') this.chooseActive();
-    else {
+    if (key === 'ArrowDown') {
+      this.moveFrom(at + 1, 1);
+    } else if (key === 'ArrowUp' && altKey) {
+      this.chooseActive();
+    } else if (key === 'ArrowUp') {
+      this.moveFrom(at - 1, -1);
+    } else if (key === 'Home') {
+      this.moveFrom(0, 1);
+    } else if (key === 'End') {
+      this.moveFrom(last, -1);
+    } else if (key === 'PageDown') {
+      this.moveFrom(Math.min(last, at + PAGE), -1);
+    } else if (key === 'PageUp') {
+      this.moveFrom(Math.max(0, at - PAGE), 1);
+    } else if (key === 'Enter' || key === ' ') {
+      this.chooseActive();
+    } else {
       event.stopPropagation();
       this.close();
     }
@@ -290,27 +338,36 @@ export class CfSelect extends CfTextControl {
 
   // The keys of the pattern. A key that does something has its default stopped, except Tab, which chooses and then moves on.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (this.disabled) return;
+    if (this.disabled) {
+      return;
+    }
     const { key, altKey, ctrlKey, metaKey } = event;
     if (key.length === 1 && key !== ' ' && !altKey && !ctrlKey && !metaKey) {
       event.preventDefault();
       this.type(key);
-    } else if (this.open) this.keyWhenOpen(event);
-    else this.keyWhenClosed(event);
+    } else if (this.open) {
+      this.keyWhenOpen(event);
+    } else {
+      this.keyWhenClosed(event);
+    }
   };
 
   // Focus that leaves the control chooses the active option and closes the list, as the pattern says. Focus that stays inside
   // the element changes nothing.
   private readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
-    if (!this.open || (next instanceof Node && this.host.shadowRoot?.contains(next))) return;
+    if (!this.open || (next instanceof Node && this.host.shadowRoot?.contains(next))) {
+      return;
+    }
     this.chooseActive();
   };
 
   // The label is not a native label of the control, which is a div, so it moves the focus itself.
   private readonly handleFieldClick = (event: MouseEvent): void => {
     const target = event.target;
-    if (target instanceof window.Element && target.closest('label')) this.control?.focus();
+    if (target instanceof window.Element && target.closest('label')) {
+      this.control?.focus();
+    }
   };
 
   private renderOption(entry: SelectEntry): VNode {
@@ -331,7 +388,9 @@ export class CfSelect extends CfTextControl {
         onMouseDown={(e: MouseEvent) => e.preventDefault()}
         onClick={() => this.choose(entry)}
         onMouseMove={() => {
-          if (!entry.disabled && this._active !== entry.index) this._active = entry.index;
+          if (!entry.disabled && this._active !== entry.index) {
+            this._active = entry.index;
+          }
         }}
       >
         <span class="cf-select__item-label">{entry.label}</span>
@@ -347,8 +406,11 @@ export class CfSelect extends CfTextControl {
     const runs: { group: string | undefined; entries: SelectEntry[] }[] = [];
     for (const entry of this.entries) {
       const run = runs.at(-1);
-      if (run && run.group === entry.group) run.entries.push(entry);
-      else runs.push({ group: entry.group, entries: [entry] });
+      if (run && run.group === entry.group) {
+        run.entries.push(entry);
+      } else {
+        runs.push({ group: entry.group, entries: [entry] });
+      }
     }
     return runs.flatMap((run, number) =>
       run.group === undefined

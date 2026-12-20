@@ -124,7 +124,9 @@ describe('confirmDialog', () => {
       const words = { heading: 'Delete project', message: 'This cannot be undone.', confirmLabel: 'Delete', cancelLabel: 'Keep' };
       const answered = confirmDialog(words);
       const dialog = document.body.querySelector<ConfirmHost>('cf-confirmation-dialog');
-      if (!dialog) throw new Error('no dialog on the page');
+      if (!dialog) {
+        throw new Error('no dialog on the page');
+      }
       await vi.waitFor(() => expect(inside(inside(dialog, 'cf-modal-dialog'), 'dialog').hasAttribute('open')).toBe(true));
       expect([...textsOf(dialog, '[part="confirm-button"]'), ...textsOf(dialog, '[part="cancel-button"]')]).toEqual(['Delete', 'Keep']);
       expect([Reflect.get(dialog, 'heading'), Reflect.get(dialog, 'message')]).toEqual([words.heading, words.message]);
@@ -137,7 +139,9 @@ describe('confirmDialog', () => {
   it('passes on the variant and the text that the user has to type', async () => {
     const answered = confirmDialog({ heading: 'Delete project', variant: 'warning', requireText: 'delete' });
     const dialog = document.body.querySelector<ConfirmHost>('cf-confirmation-dialog');
-    if (!dialog) throw new Error('no dialog on the page');
+    if (!dialog) {
+      throw new Error('no dialog on the page');
+    }
     expect([Reflect.get(dialog, 'variant'), Reflect.get(dialog, 'requireText')]).toEqual(['warning', 'delete']);
     await vi.waitFor(() => expect(inside(inside(dialog, 'cf-modal-dialog'), 'dialog').hasAttribute('open')).toBe(true));
     await click(part(dialog, 'cancel-button'));

@@ -14,7 +14,9 @@ export function indexNodes(nodes: readonly TreeNode[]): Map<string, TreeInfo> {
     const { list, parent, level } = next;
     list.forEach((node, i) => {
       map.set(node.id, { node, parent, level, position: i + 1, siblings: list });
-      if (node.children?.length) stack.push({ list: node.children, parent: node, level: level + 1 });
+      if (node.children?.length) {
+        stack.push({ list: node.children, parent: node, level: level + 1 });
+      }
     });
   }
   return map;
@@ -26,7 +28,9 @@ export function visibleNodes(nodes: readonly TreeNode[], expanded: readonly stri
   const stack: TreeNode[] = [...nodes].reverse();
   for (let node = stack.pop(); node; node = stack.pop()) {
     out.push(node);
-    if (node.children?.length && expanded.includes(node.id)) stack.push(...[...node.children].reverse());
+    if (node.children?.length && expanded.includes(node.id)) {
+      stack.push(...[...node.children].reverse());
+    }
   }
   return out;
 }
@@ -46,7 +50,9 @@ export function buildRows<Row>(nodes: readonly TreeNode[], expanded: readonly st
   push(nodes, 1, null);
   for (let entry = stack.pop(); entry; entry = stack.pop()) {
     entries.push(entry);
-    if (entry.node.children?.length && expanded.includes(entry.node.id)) push(entry.node.children, entry.level + 1, entry);
+    if (entry.node.children?.length && expanded.includes(entry.node.id)) {
+      push(entry.node.children, entry.level + 1, entry);
+    }
   }
   const top: Row[] = [];
   [...entries].reverse().forEach((entry) => {

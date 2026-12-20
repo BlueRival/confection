@@ -32,8 +32,9 @@ try {
     'TAG or REPO is not valid',
   );
   const source = releaseSource(input.TAG, input.REPO, api);
-  if (source.released) console.log(source.line);
-  else {
+  if (source.released) {
+    console.log(source.line);
+  } else {
     console.error(`::error::${source.line}`);
     process.exitCode = 1;
   }

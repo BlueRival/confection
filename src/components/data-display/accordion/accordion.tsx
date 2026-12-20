@@ -71,7 +71,9 @@ export class CfAccordion {
 
   // With `single`, the item that opened last keeps its section open and the others close.
   private enforceSingle(keep?: ItemElement): void {
-    if (!this.single) return;
+    if (!this.single) {
+      return;
+    }
     const open = this.items().filter((item) => item.open);
     const winner = keep ?? open[0];
     open
@@ -109,7 +111,9 @@ export class CfAccordion {
   };
 
   private renderControls(): VNode | null {
-    if (!this.showAll || this.single) return null;
+    if (!this.showAll || this.single) {
+      return null;
+    }
     return (
       <div class="cf-accordion__controls" part="controls">
         <button

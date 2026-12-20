@@ -30,13 +30,17 @@ const loadInPage = async ({ id, data }: { readonly id: string; readonly data: st
     () => true,
     () => false,
   );
-  if (loaded) document.fonts.add(face);
+  if (loaded) {
+    document.fonts.add(face);
+  }
   return loaded;
 };
 
 const metricsInPage = ({ id, letters, text }: { readonly id: string; readonly letters: string; readonly text: string }) => {
   const pen = document.createElement('canvas').getContext('2d');
-  if (pen === null) throw new Error('the browser has no canvas');
+  if (pen === null) {
+    throw new Error('the browser has no canvas');
+  }
   const widthWith = (fallback: string, letter: string): number => {
     pen.font = `400 1000px "${id}", ${fallback}`;
     return pen.measureText(letter).width;
@@ -66,7 +70,9 @@ const drawInPage = ({ id, letters, size }: { readonly id: string; readonly lette
   const STEP = 4;
   const canvas = Object.assign(document.createElement('canvas'), { width: SIDE, height: SIDE });
   const pen = canvas.getContext('2d', { willReadFrequently: true });
-  if (pen === null) throw new Error('the browser has no canvas');
+  if (pen === null) {
+    throw new Error('the browser has no canvas');
+  }
   pen.font = `400 ${size}px "${id}"`;
   const inkOf = (letter: string): ((row: number, column: number) => number) => {
     pen.clearRect(0, 0, SIDE, SIDE);
@@ -91,10 +97,13 @@ const drawInPage = ({ id, letters, size }: { readonly id: string; readonly lette
 };
 
 async function measureOne(page: Page, { name, bytes }: FontSource, id: string): Promise<Measurement> {
-  if (!(await page.evaluate(loadInPage, { id, data: bytes.toString('base64') })))
+  if (!(await page.evaluate(loadInPage, { id, data: bytes.toString('base64') }))) {
     throw new BuilderError(`${name} is not a font file that a browser reads (TTF, OTF, WOFF or WOFF2)`);
+  }
   const { xHeight, missing, ...metrics } = metricsSchema.parse(await page.evaluate(metricsInPage, { id, letters: LETTERS, text: TEXT }));
-  if (missing !== '') throw new BuilderError(`${name} lacks these characters, so it cannot be compared: ${missing}`);
+  if (missing !== '') {
+    throw new BuilderError(`${name} lacks these characters, so it cannot be compared: ${missing}`);
+  }
   return { ...metrics, ...drawingSchema.parse(JSON.parse(await page.evaluate(drawInPage, { id, letters: LETTERS, size: 100 / xHeight }))) };
 }
 
@@ -104,7 +113,9 @@ export async function measureFonts(fonts: readonly FontSource[]): Promise<readon
   try {
     const page = await browser.newPage();
     const measurements: Measurement[] = [];
-    for (const [index, font] of fonts.entries()) measurements.push(await measureOne(page, font, `font-${index}`));
+    for (const [index, font] of fonts.entries()) {
+      measurements.push(await measureOne(page, font, `font-${index}`));
+    }
     return measurements;
   } finally {
     await browser.close();

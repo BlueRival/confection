@@ -53,7 +53,9 @@ export class CfSettingsSection {
   @Method()
   async focusHeading(): Promise<void> {
     const title = this.host.shadowRoot?.querySelector('[part="title"]');
-    if (title instanceof HTMLElement) title.focus({ preventScroll: true });
+    if (title instanceof HTMLElement) {
+      title.focus({ preventScroll: true });
+    }
   }
 
   render(): VNode {

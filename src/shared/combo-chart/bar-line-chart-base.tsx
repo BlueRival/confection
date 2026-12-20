@@ -72,7 +72,9 @@ export abstract class CfBarLineChartBase extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const r = this.rows[i];
-    if (!r) return null;
+    if (!r) {
+      return null;
+    }
     return {
       value: this.seriesList.map((s) => `${s.label} ${formatValue(r.values?.[s.key] ?? null, this.fmt)}`).join(', '),
       label: this.longText(r.label),
@@ -88,7 +90,9 @@ export abstract class CfBarLineChartBase extends CfChart {
   }
 
   protected override renderLegend(): VNode | null {
-    if (this.seriesList.length < 2) return null;
+    if (this.seriesList.length < 2) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.seriesList.map((s) => (
@@ -106,7 +110,9 @@ export abstract class CfBarLineChartBase extends CfChart {
 
   protected override renderTooltip(): VNode | null {
     const r = this.rows[this.active];
-    if (!r) return null;
+    if (!r) {
+      return null;
+    }
     const p = this.prefix;
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
@@ -153,11 +159,15 @@ export abstract class CfBarLineChartBase extends CfChart {
   private measure(w: number, plotH: number): BarLineFrame | null {
     const rows = this.rows;
     const list = this.seriesList;
-    if (!rows.length || !list.length) return null;
+    if (!rows.length || !list.length) {
+      return null;
+    }
     const bars = list.filter((s) => s.type === 'bar');
     const lines = list.filter((s) => s.type === 'line');
     const all = rows.flatMap((r) => list.map((s) => valueOf(r, s))).filter((v): v is number => v !== null);
-    if (!all.length) return null;
+    if (!all.length) {
+      return null;
+    }
     const ticks = niceTicks(Math.min(0, ...all), Math.max(0, ...all), Math.max(2, Math.round(plotH / 64)));
     const fmtTick = tickFormat(ticks, this.fmt);
     const labelOf = (v: number): string => formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
@@ -215,7 +225,9 @@ export abstract class CfBarLineChartBase extends CfChart {
 
   private renderBar(s: BarLinePart, n: number, r: BarLineRow, i: number, active: boolean, f: BarLineFrame): VNode | null {
     const v = valueOf(r, s);
-    if (v === null) return null;
+    if (v === null) {
+      return null;
+    }
     const p = f.prefix;
     const zero = f.y(0);
     const boxX = f.x.center(i) - f.groupW / 2 + n * (f.markW + BAR_GAP);
@@ -314,7 +326,9 @@ export abstract class CfBarLineChartBase extends CfChart {
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const f = this.measure(w, plotH);
-    if (!f) return null;
+    if (!f) {
+      return null;
+    }
     const rows = this.rows;
     const list = this.seriesList;
     const activeRow = this.active >= 0 ? rows[this.active] : undefined;

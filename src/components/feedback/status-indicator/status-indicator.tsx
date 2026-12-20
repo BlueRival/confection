@@ -72,7 +72,9 @@ export class CfStatusIndicator {
 
   @Watch('status')
   onStatusChange(): void {
-    if (!this.ready) return;
+    if (!this.ready) {
+      return;
+    }
     this.announcement = `${this.name ? `${this.name}: ` : ''}${this.word()}`;
     this.changed = true;
     clearTimeout(this.pulseTimer);

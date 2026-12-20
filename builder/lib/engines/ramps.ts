@@ -65,9 +65,14 @@ function solveLightness(targetY: number, c: number, h: number | undefined): numb
   for (let i = 0; i < 80; i++) {
     const mid = (lo + hi) / 2;
     const settled = mid === lo || mid === hi;
-    if (exactY({ mode: 'oklch', l: mid, c, h }) < targetY) lo = mid;
-    else hi = mid;
-    if (settled) break;
+    if (exactY({ mode: 'oklch', l: mid, c, h }) < targetY) {
+      lo = mid;
+    } else {
+      hi = mid;
+    }
+    if (settled) {
+      break;
+    }
   }
   return (lo + hi) / 2;
 }
@@ -76,7 +81,9 @@ function solveLightness(targetY: number, c: number, h: number | undefined): numb
 // Search the 27 neighbouring byte triples for the closest luminance, in a fixed order.
 function fitBytes(bytes: Bytes, targetY: number): Bytes {
   const within = (b: Bytes): boolean => Math.abs(luminanceRgb(b) - targetY) <= TOLERANCE * targetY;
-  if (within(bytes)) return bytes;
+  if (within(bytes)) {
+    return bytes;
+  }
   let best: Bytes = bytes;
   let bestErr = Infinity;
   for (let dr = -1; dr <= 1; dr++) {
@@ -111,7 +118,9 @@ function anchorGradeIndex(anchorHex: string): number {
 
 // 1 at the anchor's grade, 0.25 at grades 5 and 95, smooth cosine in between.
 function bell(i: number, peak: number): number {
-  if (i === peak) return 1;
+  if (i === peak) {
+    return 1;
+  }
   const t = i < peak ? (peak - i) / peak : (i - peak) / (GRADES.length - 1 - peak);
   return 0.25 + 0.75 * Math.cos((Math.PI * t) / 2) ** 2;
 }

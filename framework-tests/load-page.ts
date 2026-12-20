@@ -83,7 +83,9 @@ function fileIn(folder: string, name: string): string | null {
 // The file that an address names, or null when there is none.
 function fileOrNull(address: string, at: PageFolders): string | null {
   const name = decodeURIComponent(new URL(address).pathname);
-  if (!name.startsWith(`${PACKAGE_PATH}/`)) return fileIn(at.page, name === '/' ? 'index.html' : name.slice(1));
+  if (!name.startsWith(`${PACKAGE_PATH}/`)) {
+    return fileIn(at.page, name === '/' ? 'index.html' : name.slice(1));
+  }
   const inLibrary = name.slice(PACKAGE_PATH.length + 1);
   return (at.brand === undefined ? null : fileIn(at.brand, inLibrary)) ?? fileIn(at.dist, inLibrary);
 }
@@ -96,7 +98,9 @@ const answer =
     const address = route.request().url();
     try {
       const file = fileOrNull(address, at);
-      if (file === null) return await route.fulfill({ status: 404, body: 'Not found' });
+      if (file === null) {
+        return await route.fulfill({ status: 404, body: 'Not found' });
+      }
       return await route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
     } catch (error) {
       errors.push(`no answer for ${address}: ${error instanceof Error ? error.message : String(error)}`);
@@ -108,11 +112,15 @@ const answer =
 function collectErrors(page: Page, errors: string[]): void {
   page.on('pageerror', (error) => errors.push(`exception: ${error.message}`));
   page.on('console', (message) => {
-    if (message.type() === 'error' || message.type() === 'warning') errors.push(`console ${message.type()}: ${message.text()}`);
+    if (message.type() === 'error' || message.type() === 'warning') {
+      errors.push(`console ${message.type()}: ${message.text()}`);
+    }
   });
   page.on('requestfailed', (request) => errors.push(`request failed: ${request.url()}`));
   page.on('response', (response) => {
-    if (response.status() >= 400) errors.push(`status ${response.status()}: ${response.url()}`);
+    if (response.status() >= 400) {
+      errors.push(`status ${response.status()}: ${response.url()}`);
+    }
   });
 }
 
@@ -135,7 +143,9 @@ async function drawn(): Promise<void> {
   if (pending()) {
     await new Promise<void>((resolve) => {
       const observer = new MutationObserver(() => {
-        if (pending()) return;
+        if (pending()) {
+          return;
+        }
         observer.disconnect();
         resolve();
       });
@@ -229,7 +239,9 @@ function modalStep(to: ModalStep): ModalState | null {
     const left: (ShadowRoot | null)[] = [host?.shadowRoot ?? null];
     for (let at = left.pop(); at !== undefined; at = left.pop()) {
       const modal = at?.querySelector<HTMLDialogElement>('dialog:modal') ?? null;
-      if (modal !== null) return modal;
+      if (modal !== null) {
+        return modal;
+      }
       left.push(...[...(at?.querySelectorAll('*') ?? [])].flatMap((one) => (one.shadowRoot === null ? [] : [one.shadowRoot])));
     }
     return null;
@@ -248,17 +260,29 @@ function modalStep(to: ModalStep): ModalState | null {
   const settingsOf = (holder: HTMLElement): Readonly<Record<string, unknown>> => {
     const section = sectionOf(holder);
     const sample = to.samples[[...document.querySelectorAll('[data-sheet="sample"]')].indexOf(Object(section))];
-    if (section?.firstElementChild === holder && Object.keys(sample?.settings ?? {}).length > 0) return sample?.settings ?? {};
+    if (section?.firstElementChild === holder && Object.keys(sample?.settings ?? {}).length > 0) {
+      return sample?.settings ?? {};
+    }
     return sample?.inner[holder.dataset['inner'] ?? ''] ?? { open: true };
   };
   const cancel = (modal: HTMLDialogElement | null): void => {
-    if (modal?.dispatchEvent(new Event('cancel', { cancelable: true })) === true) modal.close();
+    if (modal?.dispatchEvent(new Event('cancel', { cancelable: true })) === true) {
+      modal.close();
+    }
   };
   const others = to.hosts.filter((place) => place !== to.shown);
-  if (to.act === 'open' && to.shown !== null) Object.assign(holders[to.shown] ?? {}, to.opens);
-  if (to.act === 'close') others.forEach((place) => cancel(modalIn(holders[place])));
-  if (to.shown !== null && modalIn(holders[to.shown]) === null) return null;
-  if (to.act !== 'opened' && others.some((place) => modalIn(holders[place]) !== null)) return null;
+  if (to.act === 'open' && to.shown !== null) {
+    Object.assign(holders[to.shown] ?? {}, to.opens);
+  }
+  if (to.act === 'close') {
+    others.forEach((place) => cancel(modalIn(holders[place])));
+  }
+  if (to.shown !== null && modalIn(holders[to.shown]) === null) {
+    return null;
+  }
+  if (to.act !== 'opened' && others.some((place) => modalIn(holders[place]) !== null)) {
+    return null;
+  }
   const box = to.shown === null ? null : (modalIn(holders[to.shown])?.getBoundingClientRect() ?? null);
   return {
     places: holders.map((_holder, place) => place),
@@ -280,14 +304,18 @@ async function showModals(page: Page, at: PageToLoad): Promise<Pick<PageReport, 
       await page.evaluate(modalStep, doing('open'));
       await page.waitForFunction(modalStep, doing('opened'));
     }
-    if (step.hosts.length > 0) await page.evaluate(modalStep, doing('close'));
+    if (step.hosts.length > 0) {
+      await page.evaluate(modalStep, doing('close'));
+    }
     return Object(await (await page.waitForFunction(modalStep, doing('read'))).jsonValue());
   };
   const { places, opens, titles } = await set({ samples: at.samples, hosts: [], shown: null, opens: {} });
   const modalsNotShown: string[] = [];
   for (const place of at.alone ? places : []) {
     const state = await set({ samples: [], hosts: places, shown: place, opens: opens[place] ?? {} });
-    if (!state.shown) modalsNotShown.push(titles[place] ?? '');
+    if (!state.shown) {
+      modalsNotShown.push(titles[place] ?? '');
+    }
   }
   await set({ samples: [], hosts: places, shown: null, opens: {} });
   return { modals: titles, modalsNotShown };
@@ -300,7 +328,9 @@ async function hasRooms(page: Page): Promise<boolean> {
     await page.waitForFunction(`${SAMPLES_OUT_OF_ROOM}.length === 0`);
     return true;
   } catch (error) {
-    if (error instanceof playwrightErrors.TimeoutError) return false;
+    if (error instanceof playwrightErrors.TimeoutError) {
+      return false;
+    }
     throw error;
   }
 }
@@ -309,7 +339,9 @@ async function hasRooms(page: Page): Promise<boolean> {
 async function walk(page: Page): Promise<void> {
   const samples = page.locator('[data-sheet="sample"]');
   const count = await samples.count();
-  for (let index = 0; index < count; index += 1) await samples.nth(index).scrollIntoViewIfNeeded();
+  for (let index = 0; index < count; index += 1) {
+    await samples.nth(index).scrollIntoViewIfNeeded();
+  }
 }
 
 /** One page to load: its folders, the settings of each sample of the sheet in its order, and whether a person watches. */
@@ -341,7 +373,9 @@ async function openPage(context: BrowserContext, at: PageFolders): Promise<{ rea
   try {
     await page.goto(`${ORIGIN}/`, { waitUntil: 'load', timeout: PAGE_LIMIT_MS });
   } catch (error) {
-    if (!(error instanceof playwrightErrors.TimeoutError)) throw error;
+    if (!(error instanceof playwrightErrors.TimeoutError)) {
+      throw error;
+    }
     const state = await page.evaluate(() => `${document.readyState} at ${location.href}`).catch((reason: unknown) => String(reason));
     throw new Error(
       `The page ${path.basename(at.page)} did not load (${state}). Requests not finished: ${[...open].join(', ') || 'none'}. Errors: ${errors.join('; ') || 'none'}`,
@@ -417,7 +451,9 @@ export function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> 
     step('reading the rooms and the drawings');
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
     const drawings: unknown = at.scheme === 'light' ? JSON.parse(await page.evaluate(readDrawings)) : [];
-    if (at.watched) await walk(page);
+    if (at.watched) {
+      await walk(page);
+    }
     step('reading the texts');
     const contrast = at.alone ? await readContrast(page) : { checked: 0, below: [] };
     const joined: unknown = at.alone ? await page.evaluate(wordsReadAsOne) : [];

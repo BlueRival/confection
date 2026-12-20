@@ -95,12 +95,13 @@ export class CfRadialLineChart extends CfChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const row = this.activeChanged() ? this.rows[this.active] : undefined;
-    if (row)
+    if (row) {
       this.cfPointFocus.emit({
         index: this.active,
         label: row.label ?? '',
         values: Object.fromEntries(this.series.map((one) => [one.key, this.cellOf(row, one)])),
       });
+    }
   }
 
   private colorClass({ slot }: RadialLineSeries, place: number): string {
@@ -147,7 +148,9 @@ export class CfRadialLineChart extends CfChart {
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const { rows, series } = this;
-    if (!rows.length) return null;
+    if (!rows.length) {
+      return null;
+    }
     const lines = series.map((one) => rows.map((row) => this.cellOf(row, one)));
     const circle = circleOf({ w, h: plotH, labels: rows.map(({ label }) => label ?? ''), values: lines.flat(), fmt: this.fmt });
     if (this.active >= 0) {
@@ -186,7 +189,9 @@ export class CfRadialLineChart extends CfChart {
       <g class={this.colorClass(one, place)} pointer-events="none">
         <path class={`cf-radial-line-chart__line cf-radial-line-chart__line--${patternOf(place)}`} d={linePath(circle, values)}></path>
         {values.map((value, i) => {
-          if (value === null || (i !== this.active && !standsAlone(values, i))) return null;
+          if (value === null || (i !== this.active && !standsAlone(values, i))) {
+            return null;
+          }
           const [cx, cy] = circle.at(i, circle.radius(value));
           return <circle class="cf-radial-line-chart__dot" cx={cx} cy={cy} r={DOT}></circle>;
         })}

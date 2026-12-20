@@ -80,7 +80,9 @@ export class CfCheckbox extends CfFormControl {
   // The native indeterminate state is a property only, so it is set after each render.
   override componentDidRender(): void {
     const control = this.control;
-    if (control instanceof HTMLInputElement) control.indeterminate = this.indeterminate;
+    if (control instanceof HTMLInputElement) {
+      control.indeterminate = this.indeterminate;
+    }
     super.componentDidRender();
   }
 

@@ -26,7 +26,9 @@ export function roomNeeded(section: HTMLElement): Room {
   // A part is in a modal window also when a component passes it through a slot into a window of its own.
   const inModal = (part: Element): boolean => {
     for (let at: Element | null = part; at !== null;) {
-      if (at.matches('dialog:modal')) return true;
+      if (at.matches('dialog:modal')) {
+        return true;
+      }
       const root: Node = at.getRootNode();
       at = at.assignedSlot ?? at.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
     }
@@ -37,7 +39,9 @@ export function roomNeeded(section: HTMLElement): Room {
   const open: ParentNode[] = [section];
   for (let from = open.pop(); from !== undefined; from = open.pop()) {
     for (const one of from.querySelectorAll('*')) {
-      if (one.shadowRoot === null) continue;
+      if (one.shadowRoot === null) {
+        continue;
+      }
       roots.push(one.shadowRoot);
       open.push(one.shadowRoot);
     }
@@ -50,7 +54,9 @@ export function roomNeeded(section: HTMLElement): Room {
     const moving: Node[] = [];
     for (const motion of root instanceof ShadowRoot ? root.getAnimations() : root.getAnimations({ subtree: true })) {
       const part = motion.effect instanceof KeyframeEffect ? motion.effect.target : null;
-      if (part !== null) moving.push(part);
+      if (part !== null) {
+        moving.push(part);
+      }
     }
     for (const one of root.querySelectorAll('*')) {
       // An open popover is drawn over the whole page, at its anchor, so it counts like what is placed outside the flow.
@@ -60,11 +66,14 @@ export function roomNeeded(section: HTMLElement): Room {
         moving.some((part) => part.contains(one)) ||
         !one.checkVisibility({ visibilityProperty: true, opacityProperty: true }) ||
         inModal(one)
-      )
+      ) {
         continue;
+      }
       const at = one.getBoundingClientRect();
       // What a component parks above or beside the page until it has the focus, such as a skip link, cannot be seen and covers nothing.
-      if (at.width <= 1 || at.height <= 1 || at.bottom + scrollY < 0 || at.right + scrollX < 0) continue;
+      if (at.width <= 1 || at.height <= 1 || at.bottom + scrollY < 0 || at.right + scrollX < 0) {
+        continue;
+      }
       need.top = Math.max(need.top, room.top - at.top);
       need.left = Math.max(need.left, room.left - at.left);
       need.right = Math.max(need.right, at.right - room.right);

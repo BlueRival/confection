@@ -24,7 +24,9 @@ export function namedOutputs(source: string): string {
   const names = eventNames(source);
   const fields = source.replace(OUTPUT_FIELD, (_match, property: string) => {
     const name = names.get(property);
-    if (name === undefined) throw new Error(`The Angular wrappers have an output ${property} with no event name`);
+    if (name === undefined) {
+      throw new Error(`The Angular wrappers have an output ${property} with no event name`);
+    }
     return `@Output('${name}') ${property} = `;
   });
   return fields.replace(OUTPUT_LIST, '');

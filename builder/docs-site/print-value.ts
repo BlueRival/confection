@@ -13,7 +13,9 @@ export const quoted = (text: string): string => `'${JSON.stringify(text).slice(1
 const word = (json: string): string => (json.startsWith('"') ? quoted(String(JSON.parse(json))) : json);
 function writeLine(line: string): string {
   const [, indent = '', name, value = '', comma = ''] = JSON_LINE.exec(line) ?? [];
-  if (name === undefined) return `${indent}${word(value)}${comma}`;
+  if (name === undefined) {
+    return `${indent}${word(value)}${comma}`;
+  }
   const bare = String(JSON.parse(name));
   return `${indent}${PLAIN_NAME.test(bare) ? bare : quoted(bare)}: ${word(value)}${comma}`;
 }
@@ -34,11 +36,17 @@ export function printValue(value: SampleValue, used = 0, indent = ''): string {
   const groups: number[] = [];
   for (const line of JSON.stringify(value, null, 2).split('\n').map(writeLine)) {
     lines.push(line);
-    if (/[[{]$/.test(line)) groups.push(lines.length - 1);
-    if (!/^ *[\]}],?$/.test(line)) continue;
+    if (/[[{]$/.test(line)) {
+      groups.push(lines.length - 1);
+    }
+    if (!/^ *[\]}],?$/.test(line)) {
+      continue;
+    }
     const from = groups.pop() ?? 0;
     const line1 = joined(lines.slice(from), indent.length + (from === 0 ? used : 0));
-    if (line1 !== null) lines.splice(from, lines.length - from, line1);
+    if (line1 !== null) {
+      lines.splice(from, lines.length - from, line1);
+    }
   }
   return lines.join(`\n${indent}`);
 }

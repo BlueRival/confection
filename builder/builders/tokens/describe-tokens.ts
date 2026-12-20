@@ -20,7 +20,9 @@ interface Member {
 // What the file of the token wrote for a member: the value of the token, or that of one part of a text style. The parts that come from the extensions point at no token.
 function writtenValue(token: Token, part: string | undefined): unknown {
   const written = token.original.$value;
-  if (part === undefined) return written;
+  if (part === undefined) {
+    return written;
+  }
   const key = TYPE_PROPS.find(([, property]) => property === part)?.[0];
   return key === undefined ? undefined : partsSchema.parse(written)[key];
 }
@@ -47,7 +49,9 @@ export function describeTokens(names: TokenNames, light: readonly Token[], dark:
   const inDark = membersOf(names, dark);
   return [...membersOf(names, light)].map(([name, { token, part, value }]) => {
     const other = inDark.get(name);
-    if (other === undefined) throw new BuilderError(`The dark theme has no token ${name}`);
+    if (other === undefined) {
+      throw new BuilderError(`The dark theme has no token ${name}`);
+    }
     const { $description: description } = token;
     const ownInDark = other.token.$description;
     return describedTokenSchema.parse({

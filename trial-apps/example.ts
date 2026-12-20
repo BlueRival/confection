@@ -46,7 +46,9 @@ export function placeExample(name: Application, folder: string): void {
     return;
   }
   fs.mkdirSync(path.join(folder, 'example'), { recursive: true });
-  for (const file of FILES[name]) fs.copyFileSync(path.join(PAGE, file), path.join(folder, 'example', path.basename(file)));
+  for (const file of FILES[name]) {
+    fs.copyFileSync(path.join(PAGE, file), path.join(folder, 'example', path.basename(file)));
+  }
   if (name === 'angular') {
     const file = path.join(folder, 'angular.json');
     const workspace = workspaceSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')));

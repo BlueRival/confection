@@ -14,7 +14,9 @@ export function arrowsNotTurned(): ArrowReport {
   const arrows: SVGElement[] = [];
   const left: Element[] = [document.body];
   for (let at = left.pop(); at !== undefined; at = left.pop()) {
-    if (at instanceof SVGElement && SIDEWAYS.includes(at.dataset['icon'] ?? '') && at.getClientRects().length > 0) arrows.push(at);
+    if (at instanceof SVGElement && SIDEWAYS.includes(at.dataset['icon'] ?? '') && at.getClientRects().length > 0) {
+      arrows.push(at);
+    }
     left.push(...at.children, ...(at.shadowRoot?.children ?? []));
   }
   // The way the arrow points on the screen: the effect of its own turn, scale and transform, in the order CSS applies them, on a step to the right.
@@ -39,12 +41,16 @@ export function arrowsNotTurned(): ArrowReport {
   const dir = root.getAttribute('dir');
   root.setAttribute('dir', 'rtl');
   const after = arrows.map(way);
-  if (dir === null) root.removeAttribute('dir');
-  else root.setAttribute('dir', dir);
+  if (dir === null) {
+    root.removeAttribute('dir');
+  } else {
+    root.setAttribute('dir', dir);
+  }
   const sampleOf = (arrow: Element): string => {
     let at: Node | null = arrow;
-    while (at !== null && !(at instanceof HTMLElement && at.dataset['sheet'] === 'sample'))
+    while (at !== null && !(at instanceof HTMLElement && at.dataset['sheet'] === 'sample')) {
       at = at.parentNode instanceof ShadowRoot ? at.parentNode.host : at.parentNode;
+    }
     return at instanceof HTMLElement ? at.title : '(no sample)';
   };
   const notTurned = arrows.flatMap((arrow, index) =>

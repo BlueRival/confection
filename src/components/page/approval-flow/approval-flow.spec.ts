@@ -22,7 +22,9 @@ const flow = (settings: Record<string, unknown> = {}): Promise<HTMLElement> =>
   mountElement('cf-approval-flow', { number: 'REQ-1', ...settings }, STAGES);
 const actionButton = (host: HTMLElement, label: string): HTMLElement => {
   const found = allInside(host, '[part="action"]').find((button) => button.textContent?.trim() === label);
-  if (!found) throw new Error(`no action ${label}`);
+  if (!found) {
+    throw new Error(`no action ${label}`);
+  }
   return found;
 };
 const markers = (host: HTMLElement): string[] =>
@@ -77,7 +79,9 @@ describe('approval-flow behavior', () => {
       expect(dialog).not.toBeNull();
       expect(Reflect.get(dialog!, 'heading')).toBe('Withdraw this request?');
       expect(Reflect.get(dialog!, 'message')).toContain('REQ-1');
-      if (confirm) await send(dialog!, new CustomEvent('cf-confirm'));
+      if (confirm) {
+        await send(dialog!, new CustomEvent('cf-confirm'));
+      }
       await send(dialog!, new CustomEvent('cf-close'));
       expect(changes.length).toBe(confirm ? 1 : 0);
       expect(document.body.querySelector('cf-confirmation-dialog')).toBeNull();

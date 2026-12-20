@@ -43,8 +43,9 @@ let prefix = '';
 let render: (html: string) => Promise<z.infer<typeof renderedSchema>> = () => Promise.reject(new Error('The library is not loaded'));
 
 beforeAll(async () => {
-  if (!fs.existsSync(path.join(DIST, 'hydrate', 'index.mjs')))
+  if (!fs.existsSync(path.join(DIST, 'hydrate', 'index.mjs'))) {
     throw new Error('There is no built library in dist. Build it first: npm run build:all');
+  }
   const docs = docsSchema.parse(JSON.parse(read(path.join(DIST, 'docs.json'))));
   tags = docs.components.map((component) => component.tag);
   prefix = (tags[0] ?? '').split('-')[0] ?? '';

@@ -63,9 +63,13 @@ export class CfButton {
       return;
     }
     const form = this.internals.form;
-    if (!form || this.href) return;
+    if (!form || this.href) {
+      return;
+    }
     if (this.type === 'submit') {
-      if (this.name) this.internals.setFormValue(this.value ?? '');
+      if (this.name) {
+        this.internals.setFormValue(this.value ?? '');
+      }
       form.requestSubmit();
     } else if (this.type === 'reset') {
       form.reset();

@@ -17,21 +17,31 @@ const title = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 // Hex of the brand color of that name, or the anchor of the family of that name when there is none.
 function hueSource(cfg: NormalizedConfig, name: string | undefined): string {
   const brand = cfg.brand.find((b) => b.name === name);
-  if (brand) return brand.hex;
+  if (brand) {
+    return brand.hex;
+  }
   const family = cfg.families.find((f) => f.name === name);
-  if (family?.anchor) return family.anchor;
+  if (family?.anchor) {
+    return family.anchor;
+  }
   throw new Error(`config.color.neutral.hueFrom: ${name} has no brand color and no anchor`);
 }
 
 function colorFamilyRamp(family: NormalizedConfig['families'][number]): Ramps[string] {
   const anchor = family.anchor ?? family.brandHex;
-  if (anchor === undefined) throw new Error(`config.color.families: family ${family.name} has no anchor and no brand color of that name`);
+  if (anchor === undefined) {
+    throw new Error(`config.color.families: family ${family.name} has no anchor and no brand color of that name`);
+  }
   return colorRamp(anchor);
 }
 
 function familyRamp(cfg: NormalizedConfig, family: NormalizedConfig['families'][number]): Ramps[string] {
-  if (family.name !== cfg.neutral.name) return colorFamilyRamp(family);
-  if (cfg.neutral.hueFrom === family.name) throw new Error('config.color.neutral.hueFrom: the neutral family cannot take its hue from itself');
+  if (family.name !== cfg.neutral.name) {
+    return colorFamilyRamp(family);
+  }
+  if (cfg.neutral.hueFrom === family.name) {
+    throw new Error('config.color.neutral.hueFrom: the neutral family cannot take its hue from itself');
+  }
   return neutralRamp(cfg.neutral.hueHex ?? hueSource(cfg, cfg.neutral.hueFrom), cfg.neutral.tint);
 }
 

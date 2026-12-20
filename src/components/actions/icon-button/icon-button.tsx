@@ -65,17 +65,25 @@ export class CfIconButton {
   private warned = false;
 
   componentWillRender(): void {
-    if (this.warned) return;
+    if (this.warned) {
+      return;
+    }
     const missing = this.missing();
-    if (!missing) return;
+    if (!missing) {
+      return;
+    }
     this.warned = true;
     console.warn(`cf-icon-button needs a ${missing}`, this.host);
   }
 
   // What a screen reader user would not be told.
   private missing(): string | null {
-    if (!this.label) return 'label: it is the accessible name of the button.';
-    if (this.dot && !this.badge && !this.badgeLabel) return 'badge-label: it says what the dot means.';
+    if (!this.label) {
+      return 'label: it is the accessible name of the button.';
+    }
+    if (this.dot && !this.badge && !this.badgeLabel) {
+      return 'badge-label: it says what the dot means.';
+    }
     return null;
   }
 
@@ -86,12 +94,13 @@ export class CfIconButton {
   }
 
   private mark() {
-    if (this.badge)
+    if (this.badge) {
       return (
         <span part="badge" class="cf-icon-button__badge" aria-hidden="true">
           {this.badge}
         </span>
       );
+    }
     return this.dot ? <span part="badge" class="cf-icon-button__badge cf-icon-button__badge--dot" aria-hidden="true"></span> : null;
   }
 
@@ -158,7 +167,9 @@ export class CfIconButton {
 
   render() {
     const control = this.control();
-    if (this.noTooltip) return control;
+    if (this.noTooltip) {
+      return control;
+    }
     return (
       <cf-tooltip text={this.name()} placement={this.tooltipPlacement} decorative>
         {control}

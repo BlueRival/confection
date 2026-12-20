@@ -18,7 +18,9 @@ const fresh = async (): Promise<Library> => {
 const put = (html: string): HTMLElement => {
   document.body.innerHTML = html;
   const found = document.querySelector<HTMLElement>('[data-it]');
-  if (found === null) throw new Error('The markup has no element marked data-it');
+  if (found === null) {
+    throw new Error('The markup has no element marked data-it');
+  }
   return found;
 };
 
@@ -147,7 +149,9 @@ describe('defining a language', () => {
       drawnAgain = resolve;
     });
     const draw = vi.fn(() => {
-      if (draw.mock.calls.length === 2) drawnAgain();
+      if (draw.mock.calls.length === 2) {
+        drawnAgain();
+      }
     });
     vi.doMock('@stencil/core', () => ({ forceUpdate: draw }));
     const { defineLanguage, textOf } = await fresh();

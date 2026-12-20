@@ -63,7 +63,9 @@ const RUNTIMES: readonly Runtime[] = [
 /** The text with every replacement made. Stops when one finds nothing, which means that the package changed. */
 export function replaceAll(text: string, replacements: TypesFile['replace'], file: string): string {
   return replacements.reduce((current, [from, to]) => {
-    if (!current.includes(from)) throw new Error(`${file} does not contain ${from}`);
+    if (!current.includes(from)) {
+      throw new Error(`${file} does not contain ${from}`);
+    }
     return current.replaceAll(from, to);
   }, text);
 }
@@ -81,7 +83,8 @@ export async function writeRuntimes(packages: string, output: string): Promise<v
       outfile: path.join(folder, 'runtime.js'),
       logLevel: 'warning',
     });
-    for (const { from, to, replace } of types)
+    for (const { from, to, replace } of types) {
       fs.writeFileSync(path.join(folder, to), replaceAll(fs.readFileSync(path.join(packages, from), 'utf8'), replace, from));
+    }
   }
 }

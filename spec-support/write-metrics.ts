@@ -26,7 +26,9 @@ const CHECK = process.argv.includes('--check');
 
 function readCoverage(file: string): Coverage {
   const at = path.join(ROOT, file);
-  if (!fs.existsSync(at)) throw new Error(`${file} is missing: run the coverage first (see the top of write-metrics.ts).`);
+  if (!fs.existsSync(at)) {
+    throw new Error(`${file} is missing: run the coverage first (see the top of write-metrics.ts).`);
+  }
   const { total } = summarySchema.parse(JSON.parse(fs.readFileSync(at, 'utf8')));
   return { lines: total.lines.pct, functions: total.functions.pct, statements: total.statements.pct, branches: total.branches.pct };
 }
@@ -61,7 +63,9 @@ async function fetchScorecard(): Promise<number> {
   const { repository } = repositorySchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
   const name = (/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?$/u.exec(repository.url) ?? [])[1] ?? '';
   const response = await fetch(`https://api.securityscorecards.dev/projects/github.com/${name}`);
-  if (!response.ok) throw new Error(`The Scorecard API answered ${String(response.status)} for ${name}.`);
+  if (!response.ok) {
+    throw new Error(`The Scorecard API answered ${String(response.status)} for ${name}.`);
+  }
   return scorecardSchema.parse(await response.json()).score;
 }
 
@@ -76,8 +80,12 @@ async function measure(): Promise<Measured> {
 
 const recorded = metricsSchema.parse(JSON.parse(fs.readFileSync(FILE, 'utf8')));
 const { metrics, worse } = nextMetrics(recorded, await measure());
-if (!CHECK) fs.writeFileSync(FILE, `${JSON.stringify(metrics, null, 2)}\n`);
-for (const line of worse) console.error(`Worse than metrics.json: ${line}`);
+if (!CHECK) {
+  fs.writeFileSync(FILE, `${JSON.stringify(metrics, null, 2)}\n`);
+}
+for (const line of worse) {
+  console.error(`Worse than metrics.json: ${line}`);
+}
 console.log(
   `Coverage, ${String(Object.values(metrics.testDefinitions).reduce((sum, n) => sum + n, 0))} test definitions and ${String(metrics.vulnerabilities)} vulnerabilities checked.`,
 );

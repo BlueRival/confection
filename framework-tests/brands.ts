@@ -64,7 +64,9 @@ const propertiesOf = (css: string): ReadonlySet<string> => new Set([...css.match
 function refuseMissing(name: Brand, css: string, built: string): void {
   const has = propertiesOf(css);
   const missing = [...propertiesOf(built)].filter((property) => !has.has(property));
-  if (missing.length > 0) throw new Error(`The brand ${name} has no ${missing.join(', ')}`);
+  if (missing.length > 0) {
+    throw new Error(`The brand ${name} has no ${missing.join(', ')}`);
+  }
 }
 
 /** Writes the stylesheets and the fonts of each brand, each in a folder of its own under `to`, in the names of the library as it is built without a config. */

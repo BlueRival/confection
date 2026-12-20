@@ -92,9 +92,13 @@ export class CfCandlestickChart extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const candle = this.candles[i];
-    if (!candle) return null;
+    if (!candle) {
+      return null;
+    }
     const { label, prices } = candle;
-    if (!prices) return { label, value: formatValue(null) };
+    if (!prices) {
+      return { label, value: formatValue(null) };
+    }
     return {
       label: `${label}, ${textOf(this.host, moveOf(prices))}`,
       value: this.named(prices)
@@ -106,7 +110,9 @@ export class CfCandlestickChart extends CfChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const candle = this.activeChanged() ? this.candles[this.active] : undefined;
-    if (!candle) return;
+    if (!candle) {
+      return;
+    }
     const { open = null, high = null, low = null, close = null } = candle.prices ?? {};
     this.cfPointFocus.emit({ index: this.active, label: candle.label, open, high, low, close });
   }
@@ -115,7 +121,9 @@ export class CfCandlestickChart extends CfChart {
   protected override renderLegend(): VNode | null {
     const has = new Set(this.candles.map(({ prices }) => prices && moveOf(prices)));
     const shown = MOVES.filter((move) => has.has(move));
-    if (!shown.length) return null;
+    if (!shown.length) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'legendKey')}>
         {shown.map((move) => (
@@ -131,7 +139,9 @@ export class CfCandlestickChart extends CfChart {
   protected override renderTooltip(): VNode | null {
     const prices = this.candles[this.active]?.prices;
     const reading = this.reading();
-    if (!prices || !reading) return super.renderTooltip();
+    if (!prices || !reading) {
+      return super.renderTooltip();
+    }
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__label">{reading.label}</span>
@@ -163,7 +173,9 @@ export class CfCandlestickChart extends CfChart {
   }
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
-    if (!this.candles.length) return null;
+    if (!this.candles.length) {
+      return null;
+    }
     const m = this.measure(w, plotH);
     return (
       <Fragment>
@@ -189,7 +201,9 @@ export class CfCandlestickChart extends CfChart {
   private renderPeriod(m: CandlestickPlot, { prices }: Candle, i: number): VNode {
     const { x, names } = m;
     const active = i === this.active;
-    if (active) this.anchor = prices ? { x: x.center(i), y: m.y(prices.high), below: m.y(prices.low), half: x.mark / 2 } : { x: x.center(i), y: TOP };
+    if (active) {
+      this.anchor = prices ? { x: x.center(i), y: m.y(prices.high), below: m.y(prices.low), half: x.mark / 2 } : { x: x.center(i), y: TOP };
+    }
     return (
       <Fragment>
         <rect

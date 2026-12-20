@@ -86,7 +86,9 @@ export class CfDivergingBarChart extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     const v = p.value ?? 0;
     const side =
       v > 0
@@ -101,7 +103,9 @@ export class CfDivergingBarChart extends CfChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (p) this.cfPointFocus.emit({ index: this.active, label: p.label, value: p.value });
+      if (p) {
+        this.cfPointFocus.emit({ index: this.active, label: p.label, value: p.value });
+      }
     }
   }
 
@@ -155,7 +159,9 @@ export class CfDivergingBarChart extends CfChart {
   }
 
   protected override renderPlot(w: number): VNode | null {
-    if (!this.points.length) return null;
+    if (!this.points.length) {
+      return null;
+    }
     const m = this.measure(w);
     return (
       <Fragment>
@@ -190,7 +196,9 @@ export class CfDivergingBarChart extends CfChart {
     const by = band.center(i) - band.mark / 2;
     const rowLines = m.lines[i] ?? [];
     const tip = m.x(v);
-    if (active) this.anchor = { x: tip, y: band.start(i) };
+    if (active) {
+      this.anchor = { x: tip, y: band.start(i) };
+    }
     const kind = v < 0 ? 'negative' : 'positive';
     return (
       <Fragment>

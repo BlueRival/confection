@@ -116,7 +116,9 @@ const tagFrame = (view: string, jsx: boolean, closing: boolean): Frame => frame(
 // The frame on top of the stack. A stack is never empty while the code is scanned.
 const topOf = (stack: readonly Frame[]): Frame => {
   const top = stack.at(-1);
-  if (top === undefined) throw new TypeError('The stack of frames is empty');
+  if (top === undefined) {
+    throw new TypeError('The stack of frames is empty');
+  }
   return top;
 };
 
@@ -147,7 +149,9 @@ const SCRIPT: Rule[] = [
   [
     sticky('(?=<(?:[A-Za-z>]|/(?=[A-Za-z>])))'),
     (m, f, stack) => {
-      if (!f.value) return undefined;
+      if (!f.value) {
+        return undefined;
+      }
       stack.push(textFrame(f.view, true));
       return null;
     },
@@ -177,8 +181,11 @@ const SCRIPT: Rule[] = [
   [
     sticky('\\}'),
     (m, f, stack) => {
-      if (f.depth > 0) f.depth -= 1;
-      else if (f.braced) stack.pop();
+      if (f.depth > 0) {
+        f.depth -= 1;
+      } else if (f.braced) {
+        stack.pop();
+      }
       scriptValue(f, false);
       return 'punctuation';
     },
@@ -256,10 +263,14 @@ const TEXT: Rule[] = [
   [
     sticky('\\{\\{'),
     (m, f, stack, at) => {
-      if (f.jsx || f.noInterpolation) return undefined;
+      if (f.jsx || f.noInterpolation) {
+        return undefined;
+      }
       const end = f.view.indexOf('}}', at + 2);
       f.noInterpolation = end < 0;
-      if (end < 0) return undefined;
+      if (end < 0) {
+        return undefined;
+      }
       stack.push(scriptFrame(f.view.slice(0, end), false));
       return 'punctuation';
     },
@@ -288,7 +299,9 @@ const TAG: Rule[] = [
   [
     sticky('\\{'),
     (m, f, stack) => {
-      if (!f.jsx) return undefined;
+      if (!f.jsx) {
+        return undefined;
+      }
       stack.push(scriptFrame(f.view, true));
       return 'punctuation';
     },
@@ -397,7 +410,9 @@ const SHELL: Rule[] = [
   [
     sticky('\\$ '),
     (m, f) => {
-      if (!f.bol) return undefined;
+      if (!f.bol) {
+        return undefined;
+      }
       shellEnds(f, true);
       return 'punctuation';
     },
@@ -470,8 +485,11 @@ function scan(code: string, mode: ScanMode): Range[] {
   const ranges: Range[] = [];
   const paint = (start: number, end: number, kind: Kind | null): void => {
     const last = ranges.at(-1);
-    if (last && last[2] === kind) last[1] = end;
-    else ranges.push([start, end, kind]);
+    if (last && last[2] === kind) {
+      last[1] = end;
+    } else {
+      ranges.push([start, end, kind]);
+    }
   };
   const stack = [START[mode](code)];
   // Every step either moves on or changes the stack, and a frame that opens another one without moving on ends with a step that moves. This limit is the net under that
@@ -492,10 +510,16 @@ function scan(code: string, mode: ScanMode): Range[] {
     for (const [expression, apply, zero] of rulesOf(top)) {
       expression.lastIndex = pos;
       const m = expression.exec(top.view);
-      if (!m || (m[0].length === 0 && !zero)) continue;
+      if (!m || (m[0].length === 0 && !zero)) {
+        continue;
+      }
       const kind = apply(m, top, stack, pos);
-      if (kind === undefined) continue;
-      if (m[0].length > 0) paint(pos, pos + m[0].length, kind);
+      if (kind === undefined) {
+        continue;
+      }
+      if (m[0].length > 0) {
+        paint(pos, pos + m[0].length, kind);
+      }
       pos += m[0].length;
       break;
     }
@@ -510,6 +534,8 @@ export function syntaxPieces(code: string | null | undefined, language: string |
       .trim()
       .toLowerCase(),
   );
-  if (mode === undefined) return [{ text, kind: null }];
+  if (mode === undefined) {
+    return [{ text, kind: null }];
+  }
   return scan(text, mode).map(([start, end, kind]) => ({ text: text.slice(start, end), kind }));
 }

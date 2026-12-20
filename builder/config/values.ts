@@ -8,9 +8,15 @@ export const joinPath = (parent: string, key: string | number): string => (paren
 
 /** What a value is, in the words a message uses. */
 export function describe(value: unknown): string {
-  if (value === null) return 'an empty value';
-  if (value === undefined) return 'nothing';
-  if (Array.isArray(value)) return 'a list';
+  if (value === null) {
+    return 'an empty value';
+  }
+  if (value === undefined) {
+    return 'nothing';
+  }
+  if (Array.isArray(value)) {
+    return 'a list';
+  }
   switch (typeof value) {
     case 'object':
       return 'a map';
@@ -28,8 +34,12 @@ export function describe(value: unknown): string {
 
 /** A value as a message shows it: text in quotes, a number or true or false as it is, anything else by its kind. */
 export function show(value: unknown): string {
-  if (typeof value === 'string') return JSON.stringify(value);
-  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+  if (typeof value === 'string') {
+    return JSON.stringify(value);
+  }
+  if (typeof value === 'number' || typeof value === 'boolean') {
+    return String(value);
+  }
   return describe(value);
 }
 
@@ -60,7 +70,9 @@ export function nearest(word: string, candidates: readonly string[]): string | n
   for (const candidate of candidates) {
     const lengthGap = Math.abs(candidate.length - word.length);
     // Two words differ by at least the difference of their lengths: a candidate this far is never close enough, and is not compared.
-    if (lengthGap > limit) continue;
+    if (lengthGap > limit) {
+      continue;
+    }
     const distance = editDistance(word, candidate);
     if (distance < bestDistance || (distance === bestDistance && lengthGap < bestLengthGap)) {
       best = candidate;

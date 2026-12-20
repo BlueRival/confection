@@ -58,7 +58,9 @@ export abstract class CfComboboxBase extends CfTextControl {
   private timer = 0;
 
   private readonly outsidePointer = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) this.dismiss();
+    if (this.open && !event.composedPath().includes(this.host)) {
+      this.dismiss();
+    }
   };
 
   override connectedCallback(): void {
@@ -123,7 +125,9 @@ export abstract class CfComboboxBase extends CfTextControl {
   protected get listed(): ComboOption[] {
     let list = this.filter ? flatten(this._results) : flatten(this.options);
     const query = this._query.trim().toLowerCase();
-    if (!this.filter && query) list = list.filter((o) => `${o.label} ${o.hint ?? ''}`.toLowerCase().includes(query));
+    if (!this.filter && query) {
+      list = list.filter((o) => `${o.label} ${o.hint ?? ''}`.toLowerCase().includes(query));
+    }
     return gather(list);
   }
 
@@ -138,7 +142,9 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   componentWillRender(): void {
     const changed = this.value !== this.seenValue || this.options !== this.seenOptions || this.valueLabel !== this.seenValueLabel;
-    if (!this.editing && changed) this._text = this.textFor(this.value);
+    if (!this.editing && changed) {
+      this._text = this.textFor(this.value);
+    }
     this.seenValue = this.value;
     this.seenOptions = this.options;
     this.seenValueLabel = this.valueLabel;
@@ -146,10 +152,16 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   override syncValidity(): void {
     const control = this.control;
-    if (!control) return;
-    if (this.error) this.internals.setValidity({ customError: true }, this.error, control);
-    else if (this.required && !this.hasValue) this.internals.setValidity({ valueMissing: true }, textOf(getElement(this), 'chooseOption'), control);
-    else this.internals.setValidity({});
+    if (!control) {
+      return;
+    }
+    if (this.error) {
+      this.internals.setValidity({ customError: true }, this.error, control);
+    } else if (this.required && !this.hasValue) {
+      this.internals.setValidity({ valueMissing: true }, textOf(getElement(this), 'chooseOption'), control);
+    } else {
+      this.internals.setValidity({});
+    }
   }
 
   override componentDidRender(): void {
@@ -158,14 +170,20 @@ export abstract class CfComboboxBase extends CfTextControl {
     const moved = this._active !== this.seenActive;
     this.seenOpen = this.open;
     this.seenActive = this._active;
-    if (opened && this.open) this.placeList();
-    if ((opened || moved) && this.open && this._active >= 0) this.scrollToActive(opened);
+    if (opened && this.open) {
+      this.placeList();
+    }
+    if ((opened || moved) && this.open && this._active >= 0) {
+      this.scrollToActive(opened);
+    }
   }
 
   private placeList(): void {
     const popup = this.popup;
     const anchor = this.host.shadowRoot?.querySelector('.cf-combobox__control');
-    if (!popup || !anchor) return;
+    if (!popup || !anchor) {
+      return;
+    }
     ({ above: this._above, end: this._end } = placePopup(popup, anchor));
   }
 
@@ -175,8 +193,11 @@ export abstract class CfComboboxBase extends CfTextControl {
     const root = this.host.shadowRoot;
     const option = root?.getElementById(`option-${this._active}`);
     const list = root?.getElementById('listbox');
-    if (option && list && centered) list.scrollTop = option.offsetTop - list.offsetTop - (list.clientHeight - option.offsetHeight) / 2;
-    else option?.scrollIntoView({ block: 'nearest' });
+    if (option && list && centered) {
+      list.scrollTop = option.offsetTop - list.offsetTop - (list.clientHeight - option.offsetHeight) / 2;
+    } else {
+      option?.scrollIntoView({ block: 'nearest' });
+    }
   }
 
   protected firstEnabled(): number {
@@ -186,7 +207,9 @@ export abstract class CfComboboxBase extends CfTextControl {
   // Loads the options for the typed text from the consumer's `filter` function. A newer request replaces an older one.
   protected async load(query: string): Promise<void> {
     const filter = this.filter;
-    if (!filter) return;
+    if (!filter) {
+      return;
+    }
     const request = ++this.request;
     this._loading = true;
     this._failed = false;
@@ -198,11 +221,16 @@ export abstract class CfComboboxBase extends CfTextControl {
       console.error('cf-combobox: the filter function failed.', error);
       failure = { error };
     }
-    if (request !== this.request) return;
+    if (request !== this.request) {
+      return;
+    }
     this._results = failure ? [] : results;
     this._loading = false;
-    if (failure) this.fail(failure.error);
-    else this.listUpdated();
+    if (failure) {
+      this.fail(failure.error);
+    } else {
+      this.listUpdated();
+    }
   }
 
   // The filter function failed: the popup says so, the status region announces it, and the page is told.
@@ -215,7 +243,9 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   // Runs after the list changed: highlights the first match while the user types, and announces the count.
   protected listUpdated(): void {
-    if (this.editing) this._active = this.firstEnabled();
+    if (this.editing) {
+      this._active = this.firstEnabled();
+    }
     if (this.open && this.editing) {
       const count = this.listed.length;
       this._announce = count
@@ -226,16 +256,26 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   // Opens the list. `active` is the option to highlight: 'selected', 'first', 'last', or nothing.
   protected show(active: ActiveStart = 'selected'): void {
-    if (this.disabled) return;
+    if (this.disabled) {
+      return;
+    }
     if (!this.open) {
-      if (!this.editing) this._query = '';
+      if (!this.editing) {
+        this._query = '';
+      }
       this.open = true;
-      if (this.filter) void this.load(this._query);
+      if (this.filter) {
+        void this.load(this._query);
+      }
     }
     const list = this.listed;
-    if (active === 'first') this._active = this.firstEnabled();
-    else if (active === 'last') this._active = list.findLastIndex((o) => !o.disabled);
-    else if (active === 'selected') this._active = list.findIndex((o) => this.isSelected(o));
+    if (active === 'first') {
+      this._active = this.firstEnabled();
+    } else if (active === 'last') {
+      this._active = list.findLastIndex((o) => !o.disabled);
+    } else if (active === 'selected') {
+      this._active = list.findIndex((o) => this.isSelected(o));
+    }
   }
 
   protected close(): void {
@@ -251,11 +291,15 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   private move(step: number): void {
     const list = this.listed;
-    if (!list.some((o) => !o.disabled)) return;
+    if (!list.some((o) => !o.disabled)) {
+      return;
+    }
     let next = this._active;
     do {
       next = (next + step + list.length) % list.length;
-      if (next === this._active) break;
+      if (next === this._active) {
+        break;
+      }
     } while (list[next]?.disabled);
     this._active = next;
   }
@@ -266,7 +310,9 @@ export abstract class CfComboboxBase extends CfTextControl {
   }
 
   private setValue(value: string): void {
-    if (value === this.value) return;
+    if (value === this.value) {
+      return;
+    }
     this.value = value;
     this.internals.setFormValue(this.formValue);
     this.host.dispatchEvent(new globalThis.Event('input', { bubbles: true, composed: true }));
@@ -284,21 +330,28 @@ export abstract class CfComboboxBase extends CfTextControl {
   }
 
   private choose(option: ComboOption): void {
-    if (!option.disabled) this.pick(option);
+    if (!option.disabled) {
+      this.pick(option);
+    }
   }
 
   // Focus leaves the field: text that names an option chooses it, empty text clears the value, and any other text goes
   // back to the chosen option's name.
   protected commit(): void {
-    if (!this.editing) return;
+    if (!this.editing) {
+      return;
+    }
     this.editing = false;
     const text = this._text.trim();
     const exact = text ? this.optionFor(text) : undefined;
-    if (exact) this.pick(exact);
-    else if (!text) {
+    if (exact) {
+      this.pick(exact);
+    } else if (!text) {
       this.setValue('');
       this._text = '';
-    } else this._text = this.textFor(this.value);
+    } else {
+      this._text = this.textFor(this.value);
+    }
     this._query = '';
   }
 
@@ -321,25 +374,36 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   private keyArrowDown(event: KeyboardEvent): void {
     event.preventDefault();
-    if (event.altKey) this.show('none');
-    else if (!this.open) {
+    if (event.altKey) {
+      this.show('none');
+    } else if (!this.open) {
       this.show('selected');
-      if (this._active < 0) this._active = this.firstEnabled();
-    } else this.move(1);
+      if (this._active < 0) {
+        this._active = this.firstEnabled();
+      }
+    } else {
+      this.move(1);
+    }
   }
 
   private keyArrowUp(event: KeyboardEvent): void {
     event.preventDefault();
-    if (event.altKey) this.dismiss();
-    else if (!this.open) this.show('last');
-    else this.move(-1);
+    if (event.altKey) {
+      this.dismiss();
+    } else if (!this.open) {
+      this.show('last');
+    } else {
+      this.move(-1);
+    }
   }
 
   private keyEnter(event: KeyboardEvent): void {
     if (this.open && this._active >= 0) {
       event.preventDefault();
       const option = this.listed[this._active];
-      if (option) this.choose(option);
+      if (option) {
+        this.choose(option);
+      }
     } else if (!event.isComposing && this.form) {
       event.preventDefault();
       this.commit();
@@ -369,22 +433,33 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   protected handleKeydown(event: KeyboardEvent): void {
     const { key } = event;
-    if (key === 'ArrowDown') this.keyArrowDown(event);
-    else if (key === 'ArrowUp') this.keyArrowUp(event);
-    else if (key === 'Enter') this.keyEnter(event);
-    else if (key === 'Escape') this.keyEscape(event);
-    else if (key === 'Tab') this.dismiss();
+    if (key === 'ArrowDown') {
+      this.keyArrowDown(event);
+    } else if (key === 'ArrowUp') {
+      this.keyArrowUp(event);
+    } else if (key === 'Enter') {
+      this.keyEnter(event);
+    } else if (key === 'Escape') {
+      this.keyEscape(event);
+    } else if (key === 'Tab') {
+      this.dismiss();
+    }
   }
 
   private handleFocusout(event: FocusEvent): void {
     const next = event.relatedTarget;
-    if (next instanceof Node && this.host.shadowRoot?.contains(next)) return;
+    if (next instanceof Node && this.host.shadowRoot?.contains(next)) {
+      return;
+    }
     this.dismiss();
   }
 
   private toggle(): void {
-    if (this.open) this.close();
-    else this.show('selected');
+    if (this.open) {
+      this.close();
+    } else {
+      this.show('selected');
+    }
     this.control?.focus();
   }
 
@@ -408,7 +483,9 @@ export abstract class CfComboboxBase extends CfTextControl {
         onMouseDown={(e: MouseEvent) => e.preventDefault()}
         onClick={() => this.choose(option)}
         onMouseMove={() => {
-          if (this._active !== index) this._active = index;
+          if (this._active !== index) {
+            this._active = index;
+          }
         }}
       >
         {this.multiple ? (
@@ -448,8 +525,12 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   // Loading comes first, then a failure, then an empty list.
   private messageText(list: readonly ComboOption[]): string {
-    if (this._loading) return this.loadingText ?? textOf(getElement(this), 'loadingResults');
-    if (this._failed) return this.filterErrorText ?? textOf(getElement(this), 'resultsFailed');
+    if (this._loading) {
+      return this.loadingText ?? textOf(getElement(this), 'loadingResults');
+    }
+    if (this._failed) {
+      return this.filterErrorText ?? textOf(getElement(this), 'resultsFailed');
+    }
     return list.length === 0 ? (this.noResultsText ?? textOf(getElement(this), 'noResults')) : '';
   }
 

@@ -71,7 +71,9 @@ export class CfNoResultsState {
   };
 
   private fixes(): string[] {
-    if (this.suggestions.length) return this.suggestions;
+    if (this.suggestions.length) {
+      return this.suggestions;
+    }
     const filters = this.filters.length;
     return [...(this.query ? SUGGESTIONS.query.slice(0, filters ? 1 : 3) : []), ...(filters ? SUGGESTIONS.filters.slice(0, this.query ? 1 : 3) : [])]
       .slice(0, 3)

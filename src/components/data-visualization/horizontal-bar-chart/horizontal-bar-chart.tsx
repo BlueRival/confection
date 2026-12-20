@@ -100,7 +100,9 @@ export class CfHorizontalBarChart extends CfChart {
   }
 
   protected override renderPlot(w: number): VNode | null {
-    if (!this.points.length) return null;
+    if (!this.points.length) {
+      return null;
+    }
     const m = this.measure(w);
     return (
       <Fragment>
@@ -134,7 +136,9 @@ export class CfHorizontalBarChart extends CfChart {
     const active = i === this.active;
     const barW = x(v) - left;
     const by = band.center(i) - band.mark / 2;
-    if (active) this.anchor = { x: x(v), y: band.start(i), below: by + band.mark };
+    if (active) {
+      this.anchor = { x: x(v), y: band.start(i), below: by + band.mark };
+    }
     const rowLines = m.lines[i] ?? [];
     return (
       <Fragment>

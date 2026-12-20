@@ -12,7 +12,9 @@ const TONE: Record<string, string> = { 'Not started': 'neutral', 'In progress': 
 
 /** What the submit part says: what is left to do, or that everything is done. */
 function submitText(host: HTMLElement, total: number, remaining: number): string {
-  if (total === 1) return textOf(host, remaining ? 'completeTheTask' : 'taskComplete');
+  if (total === 1) {
+    return textOf(host, remaining ? 'completeTheTask' : 'taskComplete');
+  }
   return remaining
     ? `${textOf(host, 'completeAllTasks', { count: total })} ${textOf(host, 'tasksRemain', { count: remaining })}`
     : textOf(host, 'allTasksComplete', { count: total });
@@ -90,7 +92,9 @@ export class CfTaskList {
 
   // The stored status, except that a task that has not started and has tasks to wait for is Cannot start yet.
   private statusOf(task: TaskItem): string {
-    if (task.status !== 'Not started' || !task.needs?.length) return task.status;
+    if (task.status !== 'Not started' || !task.needs?.length) {
+      return task.status;
+    }
     const tasks = this.allTasks();
     return task.needs.every((id) => tasks.find((t) => t.id === id)?.status === 'Completed') ? 'Not started' : 'Cannot start yet';
   }

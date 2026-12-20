@@ -93,7 +93,9 @@ export class CfToast {
   }
 
   componentDidRender(): void {
-    if (!this.leaving || !this.leavingDrawn) return;
+    if (!this.leaving || !this.leavingDrawn) {
+      return;
+    }
     const done = this.leavingDrawn;
     this.leavingDrawn = null;
     done();
@@ -113,7 +115,9 @@ export class CfToast {
 
   private arm(): void {
     clearTimeout(this.timer);
-    if (!this.autoDismiss || this.hovered || this.focused || this.leaving) return;
+    if (!this.autoDismiss || this.hovered || this.focused || this.leaving) {
+      return;
+    }
     this.startedAt = Date.now();
     this.timer = window.setTimeout(() => {
       void this.leave('timeout');
@@ -121,7 +125,9 @@ export class CfToast {
   }
 
   private pause(): void {
-    if (!this.timer) return;
+    if (!this.timer) {
+      return;
+    }
     clearTimeout(this.timer);
     this.timer = 0;
     this.remaining = Math.max(0, this.remaining - (Date.now() - this.startedAt));
@@ -143,7 +149,9 @@ export class CfToast {
     // The focused element has not changed yet when focusout fires, so check on the next turn.
     setTimeout(() => {
       this.focused = this.host.matches(':focus-within');
-      if (!this.focused) this.arm();
+      if (!this.focused) {
+        this.arm();
+      }
     });
   };
 
@@ -154,7 +162,9 @@ export class CfToast {
   }
 
   private async leave(reason: string): Promise<void> {
-    if (this.leaving) return;
+    if (this.leaving) {
+      return;
+    }
     const drawn = new Promise<void>((resolve) => {
       this.leavingDrawn = resolve;
     });

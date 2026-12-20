@@ -18,9 +18,13 @@ export interface GroupNames {
 // The groups as drawn: the first 3, then one "Other" for the rest. Without groups, one group holds every mark.
 export function groupListOf(groups: readonly (ScatterGroupInput | null | undefined)[], names: GroupNames): ScatterGroup[] {
   const given = groups.filter((g): g is ScatterGroupInput => Boolean(g));
-  if (!given.length) return [{ key: '_all', label: names.all, slot: 1, shape: 'circle', single: true }];
+  if (!given.length) {
+    return [{ key: '_all', label: names.all, slot: 1, shape: 'circle', single: true }];
+  }
   const list: ScatterGroup[] = given.slice(0, 3).map((g, i) => ({ ...g, slot: g.slot ?? i + 1, shape: SHAPES[i] ?? 'circle' }));
-  if (given.length > 3) list.push({ key: '_other', label: names.other, shape: 'diamond', other: true, members: given.slice(3).map((g) => g.key) });
+  if (given.length > 3) {
+    list.push({ key: '_other', label: names.other, shape: 'diamond', other: true, members: given.slice(3).map((g) => g.key) });
+  }
   return list;
 }
 

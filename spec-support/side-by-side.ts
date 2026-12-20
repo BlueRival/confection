@@ -14,7 +14,9 @@ export async function sideBySide(names: readonly string[], run: (name: string) =
     names.map(async (name) => {
       const { passed, output } = await run(name);
       print(output);
-      if (!passed) print(`${name} failed\n`);
+      if (!passed) {
+        print(`${name} failed\n`);
+      }
       return passed;
     }),
   );
@@ -31,4 +33,6 @@ const runScript = (name: string): Promise<Ended> =>
     child.on('close', (code) => resolve({ passed: code === 0, output: Buffer.concat(parts).toString('utf8') }));
   });
 
-if (import.meta.main) process.exitCode = (await sideBySide(process.argv.slice(2), runScript, (text) => process.stdout.write(text))) ? 0 : 1;
+if (import.meta.main) {
+  process.exitCode = (await sideBySide(process.argv.slice(2), runScript, (text) => process.stdout.write(text))) ? 0 : 1;
+}

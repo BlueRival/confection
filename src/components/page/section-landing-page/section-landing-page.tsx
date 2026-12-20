@@ -142,9 +142,13 @@ export class CfSectionLandingPage {
     const { grouped, list } = setsOf(this.host, this.groups, this.cards);
     const GroupTitle = headingTag(this.headingLevel + 1);
     const CardTitle = headingTag(this.headingLevel + (grouped ? 2 : 1));
-    if (grouped) return list.map((group, index) => this.renderGroup(group, index, GroupTitle, CardTitle));
+    if (grouped) {
+      return list.map((group, index) => this.renderGroup(group, index, GroupTitle, CardTitle));
+    }
     const cards = list[0]?.cards ?? [];
-    if (!cards.length) return null;
+    if (!cards.length) {
+      return null;
+    }
     return (
       <section aria-label={this.label ?? textOf(this.host, 'pagesInSection')}>
         <div part="grid" class="cf-grid cf-grid--cols-3">

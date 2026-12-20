@@ -81,7 +81,9 @@ export abstract class CfBarChartBase extends CfChart {
   // The drawing is taller by what the names of the categories need beyond the usual room, so long names never take the height of the plot.
   protected override get plotSize(): [number, number] {
     const [w, plotH] = super.plotSize;
-    if (!w || !this.points.length) return [w, plotH];
+    if (!w || !this.points.length) {
+      return [w, plotH];
+    }
     const { bottom, usual } = this.frame(w);
     return [w, plotH + bottom - usual];
   }
@@ -104,7 +106,9 @@ export abstract class CfBarChartBase extends CfChart {
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const pts = this.points;
-    if (!pts.length) return null;
+    if (!pts.length) {
+      return null;
+    }
     const f = this.frame(w);
     const { values, refs, ticks, fmtTick, left, x, bottom } = f;
     const y = linearScale([nth(ticks, 0), nth(ticks, -1)], [plotH - bottom, 24]);
@@ -166,7 +170,9 @@ export abstract class CfBarChartBase extends CfChart {
     const height = Math.abs(zero - y(v));
     const active = i === this.active;
     // The tooltip sits above the value label so it never covers the number it repeats.
-    if (active) this.anchor = { x: x.center(i), y: showValue && v >= 0 ? top - 22 : top };
+    if (active) {
+      this.anchor = { x: x.center(i), y: showValue && v >= 0 ? top - 22 : top };
+    }
     const text = this.valueText(v);
     return (
       <Fragment>
@@ -211,7 +217,9 @@ export abstract class CfBarChartBase extends CfChart {
     taken: ReturnType<typeof labelBoxes>,
   ): VNode | null {
     const i = this.points.findIndex((p) => p.label === a.label);
-    if (i < 0) return null;
+    if (i < 0) {
+      return null;
+    }
     const zero = y(0);
     const vy = y(nth(f.values, i));
     return chartAnnotation({

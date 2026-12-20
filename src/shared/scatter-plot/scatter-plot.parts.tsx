@@ -5,10 +5,15 @@ import type { ScatterGroup } from './scatter-plot.types';
 // One mark at (x, y). The circle, square, triangle, and diamond are the same size to the eye.
 export function scatterMark(g: ScatterGroup, r: number, x: number, y: number): VNode {
   const cls = `cf-scatter-plot__mark cf-scatter-plot__mark--${g.other ? 'other' : `s${g.slot}`}`;
-  if (g.shape === 'square') return <rect class={cls} x={x - r + 0.5} y={y - r + 0.5} width={2 * r - 1} height={2 * r - 1} rx="1"></rect>;
-  if (g.shape === 'triangle') return <polygon class={cls} points={`${x},${y - r - 1} ${x + r + 1},${y + r} ${x - r - 1},${y + r}`}></polygon>;
-  if (g.shape === 'diamond')
+  if (g.shape === 'square') {
+    return <rect class={cls} x={x - r + 0.5} y={y - r + 0.5} width={2 * r - 1} height={2 * r - 1} rx="1"></rect>;
+  }
+  if (g.shape === 'triangle') {
+    return <polygon class={cls} points={`${x},${y - r - 1} ${x + r + 1},${y + r} ${x - r - 1},${y + r}`}></polygon>;
+  }
+  if (g.shape === 'diamond') {
     return <polygon class={cls} points={`${x},${y - r - 2} ${x + r + 2},${y} ${x},${y + r + 2} ${x - r - 2},${y}`}></polygon>;
+  }
   return <circle class={cls} cx={x} cy={y} r={r}></circle>;
 }
 

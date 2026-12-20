@@ -24,9 +24,13 @@ const HEADER = 'This library contains code of the software below. The license of
 // The folder of a package under `packages`, or where the package that it is installed for finds it.
 function folderOf(packages: string, name: string): string {
   const user = INSTALLED_FOR.get(name);
-  if (user === undefined) return path.join(packages, name);
+  if (user === undefined) {
+    return path.join(packages, name);
+  }
   const file = findPackageJSON(name, pathToFileURL(path.join(packages, user, 'package.json')));
-  if (file === undefined) throw new Error(`${user} does not find its package ${name}`);
+  if (file === undefined) {
+    throw new Error(`${user} does not find its package ${name}`);
+  }
   return path.dirname(file);
 }
 

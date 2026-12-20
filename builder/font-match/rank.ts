@@ -51,7 +51,9 @@ const SIMILAR = 0.42;
 const CONTRAST_WEIGHT = 0.15;
 
 export function kindOf({ narrow, wide, foot }: Measurement): Kind {
-  if (Math.abs(narrow - wide) < SAME_WIDTH) return 'monospace';
+  if (Math.abs(narrow - wide) < SAME_WIDTH) {
+    return 'monospace';
+  }
   return foot >= SERIF_FOOT ? 'serif' : 'sans serif';
 }
 
@@ -72,7 +74,9 @@ const differenceOf = (a: Measurement, b: Measurement): number =>
   pictureDifference(a, b) + ratioDifference(a.width, b.width) + CONTRAST_WEIGHT * ratioDifference(a.contrast, b.contrast);
 
 function likenessOf(difference: number): Likeness {
-  if (difference <= CLOSE) return 'close';
+  if (difference <= CLOSE) {
+    return 'close';
+  }
   return difference <= SIMILAR ? 'similar' : 'different';
 }
 

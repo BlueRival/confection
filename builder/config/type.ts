@@ -6,7 +6,9 @@ import { kindUnion, section, whenValid } from './structure.ts';
 
 // A role needs a category or a family. With only a family the engines read the category.
 const fontRole = section({ category: choice(CATEGORIES).optional(), family: text().optional() }).superRefine((role, context) => {
-  if (role.category === undefined && role.family === undefined) context.addIssue({ code: 'custom', message: 'needs a category, a family, or both' });
+  if (role.category === undefined && role.family === undefined) {
+    context.addIssue({ code: 'custom', message: 'needs a category, a family, or both' });
+  }
 }, whenValid);
 
 export const type = section(

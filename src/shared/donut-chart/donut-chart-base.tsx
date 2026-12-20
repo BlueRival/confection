@@ -61,7 +61,9 @@ export abstract class CfDonutChartBase extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     return {
       value: formatValue(p.value, this.fmt),
       label: textOf(this.host, 'shareOfWhole', { label: p.label, share: pct(p.share), total: this.fmtTotal() }),
@@ -77,7 +79,9 @@ export abstract class CfDonutChartBase extends CfChart {
   }
 
   private renderSegment(p: DonutPart, i: number, span: Span, d: number, visible: number): VNode | null {
-    if (p.value <= 0) return null;
+    if (p.value <= 0) {
+      return null;
+    }
     const cx = d / 2;
     const outer = d / 2 - 2;
     const inner = outer - RING;
@@ -88,7 +92,9 @@ export abstract class CfDonutChartBase extends CfChart {
       const [ax, ay] = point(cx, cx, outer, (a0 + a1) / 2);
       this.anchor = { x: ax, y: ay };
     }
-    if (a1 - a0 - 2 * half <= 0) return null;
+    if (a1 - a0 - 2 * half <= 0) {
+      return null;
+    }
     return (
       <path
         class={`cf-donut-chart__segment cf-donut-chart__segment--${p.other ? 'other' : `s${p.color}`} ${active ? 'cf-donut-chart__segment--active' : ''}`}

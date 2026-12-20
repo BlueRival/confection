@@ -10,7 +10,9 @@ const SAMPLES_END = '.samples.ts';
 
 /** The problems of one file: the problems of its text for a file of guidance, and for the samples of an element that has no guidance, that line. */
 function problemsOf(file: string): readonly string[] {
-  if (file.endsWith(GUIDANCE_END)) return guidanceProblems(fs.readFileSync(file, 'utf8'));
+  if (file.endsWith(GUIDANCE_END)) {
+    return guidanceProblems(fs.readFileSync(file, 'utf8'));
+  }
   return fs.existsSync(file.slice(0, -SAMPLES_END.length) + GUIDANCE_END) ? [] : ['the element has no guidance'];
 }
 
@@ -27,4 +29,6 @@ export function reportGuidance(componentsDir: string, print: (line: string) => v
   return Math.min(problems.length, 1);
 }
 
-if (import.meta.main) process.exitCode = reportGuidance(path.resolve(import.meta.dirname, '..', '..', '..', 'src', 'components'), console.error);
+if (import.meta.main) {
+  process.exitCode = reportGuidance(path.resolve(import.meta.dirname, '..', '..', '..', 'src', 'components'), console.error);
+}

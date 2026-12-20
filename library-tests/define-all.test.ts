@@ -24,13 +24,14 @@ describe.concurrent.each(ENGINE_NAMES)('a page of plain HTML in %s', (engine) =>
         const tag = `<${select} label="From the page"></${select}>`;
         const page = await openLibraryPage(browser, `${tag}<div><template shadowrootmode="open">${tag}</template></div>`);
         await page.evaluate((name) => {
-          for (const root of [document, document.querySelector('div')?.shadowRoot])
+          for (const root of [document, document.querySelector('div')?.shadowRoot]) {
             Object.assign(root?.querySelector(name) ?? {}, {
               options: [
                 { value: 'a', label: 'First' },
                 { value: 'b', label: 'Second' },
               ],
             });
+          }
         }, select);
         await register(page);
         shown.set(

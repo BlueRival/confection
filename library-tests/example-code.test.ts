@@ -55,7 +55,9 @@ it('is code that Vue takes, with every name declared', () => {
 it('is code that Angular takes, with every value of the type of its setting', () => {
   for (const { name, code } of examples) {
     fs.mkdirSync(path.join(work, name));
-    for (const file of code.Angular) fs.writeFileSync(path.join(work, name, file.name), file.code);
+    for (const file of code.Angular) {
+      fs.writeFileSync(path.join(work, name, file.name), file.code);
+    }
   }
   const compilerOptions = {
     noEmit: true,

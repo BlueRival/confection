@@ -102,7 +102,9 @@ export class CfReviewDecision {
   componentDidRender(): void {
     const wanted = this.focusWanted;
     this.focusWanted = false;
-    if (wanted && this.result) this.host.shadowRoot?.querySelector<HTMLElement>('[part="result-title"]')?.focus();
+    if (wanted && this.result) {
+      this.host.shadowRoot?.querySelector<HTMLElement>('[part="result-title"]')?.focus();
+    }
   }
 
   private renderCheck(check: ReviewCheck) {
@@ -179,7 +181,9 @@ export class CfReviewDecision {
   }
 
   private renderDecision(Heading: HeadingTag) {
-    if (this.result) return this.renderResult(Heading);
+    if (this.result) {
+      return this.renderResult(Heading);
+    }
     return this.slots.has('decision') ? (
       <div part="decision" class="cf-review-decision__decision">
         <Heading part="decision-heading" class="cf-section-heading">

@@ -21,7 +21,9 @@ export const dedent = (text: string): string => {
  * (a search by halves). A loop, no recursion.
  */
 export function shortenStart(name: string, fits: (text: string) => boolean): string {
-  if (name.length <= 1 || fits(name)) return name;
+  if (name.length <= 1 || fits(name)) {
+    return name;
+  }
   let low = 1;
   let high = name.length - 1;
   let best = 1;

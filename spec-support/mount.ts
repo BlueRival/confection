@@ -5,10 +5,14 @@ const READY = 'hydrated';
 
 // Resolves when the element has rendered for the first time, which it marks with a class on itself.
 export function ready(host: Element): Promise<void> {
-  if (host.classList.contains(READY)) return Promise.resolve();
+  if (host.classList.contains(READY)) {
+    return Promise.resolve();
+  }
   return new Promise((resolve) => {
     const observer = new MutationObserver(() => {
-      if (!host.classList.contains(READY)) return;
+      if (!host.classList.contains(READY)) {
+        return;
+      }
       observer.disconnect();
       resolve();
     });
@@ -28,7 +32,9 @@ export async function mount<Host extends HTMLElement = HTMLElement>(html: string
   const defined = [...document.body.children].filter((child) => customElements.get(child.localName) !== undefined);
   await Promise.all(defined.map(ready));
   const first = document.body.firstElementChild;
-  if (first === null) throw new Error('The HTML has no element');
+  if (first === null) {
+    throw new Error('The HTML has no element');
+  }
   return first as Host;
 }
 

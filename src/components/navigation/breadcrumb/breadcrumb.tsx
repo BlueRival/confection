@@ -44,7 +44,9 @@ export class CfBreadcrumb {
 
   // The trail: the `trail` property when it is set, otherwise the child tags.
   private levels(): readonly BreadcrumbLevel[] {
-    if (this.trail?.length) return this.trail;
+    if (this.trail?.length) {
+      return this.trail;
+    }
     return [...this.host.children]
       .filter((child) => child.localName === 'cf-breadcrumb-item')
       .map((child) => ({ text: (child.textContent ?? '').trim(), href: child.getAttribute('href') ?? '' }));

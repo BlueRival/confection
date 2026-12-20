@@ -16,7 +16,9 @@ export interface BinOptions {
 // also holds the value at its end.
 export function histogramBins(data: readonly unknown[], { binWidth, binCount, min, max }: BinOptions): HistogramBin[] {
   const values = data.filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
-  if (!values.length) return [];
+  if (!values.length) {
+    return [];
+  }
   const lo = min ?? Math.min(...values);
   const hi = max ?? Math.max(...values);
   let edges: number[];
@@ -29,9 +31,13 @@ export function histogramBins(data: readonly unknown[], { binWidth, binCount, mi
   }
   const bins = edges.slice(0, -1).map((from, i) => ({ from, to: nth(edges, i + 1), count: 0 }));
   for (const v of values) {
-    if (v < nth(edges, 0) || v > nth(edges, -1)) continue;
+    if (v < nth(edges, 0) || v > nth(edges, -1)) {
+      continue;
+    }
     const bin = bins.find((b, n) => v >= b.from && (v < b.to || n === bins.length - 1));
-    if (bin) bin.count += 1;
+    if (bin) {
+      bin.count += 1;
+    }
   }
   return bins;
 }

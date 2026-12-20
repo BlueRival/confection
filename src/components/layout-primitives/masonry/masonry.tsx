@@ -44,7 +44,9 @@ export class CfMasonry {
   // not watched: it changes its height when its items are placed, and that would be reported as a change again.
   componentDidRender(): void {
     this.sizes.disconnect();
-    for (const item of this.items()) this.sizes.observe(item);
+    for (const item of this.items()) {
+      this.sizes.observe(item);
+    }
     this.place();
   }
 
@@ -56,7 +58,9 @@ export class CfMasonry {
   // browser also counts the columns that the items were put in before, and a grid that became narrower would keep them.
   private place(): void {
     // There is nothing to measure while the element is hidden, and where a page is drawn on a server.
-    if (!this.grid?.offsetWidth) return;
+    if (!this.grid?.offsetWidth) {
+      return;
+    }
     this.grid.classList.remove('cf-masonry--placed');
     const style = getComputedStyle(this.grid);
     const columns = style.gridTemplateColumns.split(' ').length;

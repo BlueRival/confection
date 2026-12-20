@@ -79,7 +79,9 @@ export class CfRangeBarChart extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const row = this.rows[i];
-    if (!row) return null;
+    if (!row) {
+      return null;
+    }
     const value = row.range ? row.range.map((end) => formatValue(end, this.fmt)).join(' to ') : formatValue(null);
     return { value, label: row.label };
   }
@@ -87,7 +89,9 @@ export class CfRangeBarChart extends CfChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const row = this.activeChanged() ? this.rows[this.active] : undefined;
-    if (row) this.cfPointFocus.emit({ index: this.active, label: row.label, from: row.range?.[0] ?? null, to: row.range?.[1] ?? null });
+    if (row) {
+      this.cfPointFocus.emit({ index: this.active, label: row.label, from: row.range?.[0] ?? null, to: row.range?.[1] ?? null });
+    }
   }
 
   private measure(w: number): RangeBarPlot {
@@ -119,7 +123,9 @@ export class CfRangeBarChart extends CfChart {
   }
 
   protected override renderPlot(w: number): VNode | null {
-    if (!this.rows.length) return null;
+    if (!this.rows.length) {
+      return null;
+    }
     const m = this.measure(w);
     return (
       <Fragment>
@@ -184,13 +190,17 @@ export class CfRangeBarChart extends CfChart {
     const [low, high] = range ?? [null, null];
     const middle = low === null ? m.x(nth(m.ticks, 0)) : (m.x(low) + m.x(high)) / 2;
     const top = band.center(i) - band.mark / 2;
-    if (active) this.anchor = { x: middle, y: band.start(i), below: top + band.mark };
+    if (active) {
+      this.anchor = { x: middle, y: band.start(i), below: top + band.mark };
+    }
     const value = (x: number, anchor: string, text: string): VNode => (
       <text class="cf-chart-axis__value cf-range-bar-chart__value" x={x} y={band.center(i)} dy="0.32em" text-anchor={anchor} pointer-events="none">
         {text}
       </text>
     );
-    if (low === null) return value(middle, 'start', formatValue(null));
+    if (low === null) {
+      return value(middle, 'start', formatValue(null));
+    }
     const width = Math.max(SMALLEST_BAR, m.x(high) - m.x(low));
     return (
       <Fragment>

@@ -56,18 +56,24 @@ export class CfSearchInput extends CfFormControl {
 
   override componentDidRender(): void {
     super.componentDidRender();
-    if (!this.focusAfterRender) return;
+    if (!this.focusAfterRender) {
+      return;
+    }
     this.focusAfterRender = false;
     this.control?.focus();
   }
 
   // Enter runs the search. If nothing cancels the event and the field sits in a form, Enter submits the form.
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.isComposing) return;
+    if (event.isComposing) {
+      return;
+    }
     if (event.key === 'Enter') {
       event.preventDefault();
       this.internals.setFormValue(this.formValue);
-      if (!this.cfSearch.emit({ value: this.value }).defaultPrevented && this.form) this.form.requestSubmit();
+      if (!this.cfSearch.emit({ value: this.value }).defaultPrevented && this.form) {
+        this.form.requestSubmit();
+      }
     } else if (event.key === 'Escape' && this.value) {
       event.preventDefault();
       this.clear();
@@ -109,7 +115,9 @@ export class CfSearchInput extends CfFormControl {
   }
 
   private clearButton() {
-    if (!this.value || this.disabled) return null;
+    if (!this.value || this.disabled) {
+      return null;
+    }
     return (
       <button
         part="clear"

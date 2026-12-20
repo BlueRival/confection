@@ -38,7 +38,9 @@ export function packageFolder(name: string, from: string): string | undefined {
 function linkPackages(names: readonly string[], from: string, project: string): void {
   for (const name of names) {
     const folder = packageFolder(name, from);
-    if (folder === undefined) throw new Error(`The package ${name} is not installed beside ${from}`);
+    if (folder === undefined) {
+      throw new Error(`The package ${name} is not installed beside ${from}`);
+    }
     const link = path.join(project, 'node_modules', name);
     fs.mkdirSync(path.dirname(link), { recursive: true });
     fs.symlinkSync(folder, link, 'junction');
@@ -61,12 +63,17 @@ function fill(work: string, { confection, packageJson, angularCompiler, isPart }
   const generated = path.join(confection, 'src', 'generated');
   const copy = (from: string, name: string): void =>
     fs.cpSync(path.join(from, name), path.join(work, name), { recursive: true, filter: (file) => file !== generated && isPart(file) });
-  for (const name of SOURCE) copy(confection, name);
-  for (const name of COMPILED) copy(COMPILED_FOLDER, name);
+  for (const name of SOURCE) {
+    copy(confection, name);
+  }
+  for (const name of COMPILED) {
+    copy(COMPILED_FOLDER, name);
+  }
   fs.writeFileSync(path.join(work, 'package.json'), `${JSON.stringify(packageJson, null, 2)}\n`);
   linkPackages(PACKAGES, path.join(confection, 'package.json'), work);
-  if (angularCompiler !== undefined)
+  if (angularCompiler !== undefined) {
     linkPackages(ANGULAR_PACKAGES, path.join(angularCompiler, 'package.json'), path.join(work, 'wrappers', 'angular'));
+  }
 }
 
 /** Makes the folder and gives its path. The caller removes it. Nothing is left of a folder that could not be filled. */

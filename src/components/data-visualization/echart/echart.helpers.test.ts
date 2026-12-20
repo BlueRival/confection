@@ -11,7 +11,9 @@ const mockContext = (): Record<string, unknown> => {
       return fill;
     },
     set fillStyle(value: string) {
-      if (/^#[0-9a-f]{6}$/i.test(value)) fill = value.toLowerCase();
+      if (/^#[0-9a-f]{6}$/i.test(value)) {
+        fill = value.toLowerCase();
+      }
     },
     save: (): void => {
       saved.push(fill);

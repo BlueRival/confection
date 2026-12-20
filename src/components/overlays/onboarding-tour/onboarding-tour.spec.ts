@@ -157,7 +157,9 @@ describe('onboarding-tour', () => {
   it('places the ring from the corner of the frame that holds what the tour fixes', async () => {
     const box = (top: number, left: number, width: number, height: number): DOMRect => new DOMRect(left, top, width, height);
     const measure = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function measured(this: Element) {
-      if (this.classList.contains('cf-onboarding-tour')) return box(500, 40, 800, 600);
+      if (this.classList.contains('cf-onboarding-tour')) {
+        return box(500, 40, 800, 600);
+      }
       return this.id === 'target' ? box(620, 140, 100, 40) : box(0, 0, 0, 0);
     });
     const host = await mount<HTMLElement & { steps: object[]; open: boolean }>(

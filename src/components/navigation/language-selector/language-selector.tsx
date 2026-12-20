@@ -78,7 +78,9 @@ export class CfLanguageSelector {
     const language = this.languages.find((l) => l.code === code);
     this.value = code;
     document.documentElement.lang = code;
-    if (this.storageKey) isStored(this.storageKey, code);
+    if (this.storageKey) {
+      isStored(this.storageKey, code);
+    }
     this.cfLanguageChange.emit({ code, label: language?.label ?? code });
   };
 

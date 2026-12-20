@@ -31,10 +31,13 @@ export type CodeColorsSource = z.infer<typeof codeColorsSourceSchema>;
  */
 export function surfaceTokenOf(css: string, prefix: string, tokenPaths: Iterable<string>): string {
   const name = new RegExp(`\\.${prefix}-code-block\\s*\\{[^}]*?background:\\s*var\\(--${prefix}-([a-z0-9-]+)\\)`).exec(css)?.[1];
-  if (name === undefined)
+  if (name === undefined) {
     throw new BuilderError(`The stylesheet of the code block has no background that is a token, so the surface of the code is not known.`);
+  }
   const found = [...tokenPaths].find((path) => path.split('.').join('-') === name);
-  if (found === undefined) throw new BuilderError(`The background of the code block, --${prefix}-${name}, is not a token of the system.`);
+  if (found === undefined) {
+    throw new BuilderError(`The background of the code block, --${prefix}-${name}, is not a token of the system.`);
+  }
   return found;
 }
 
@@ -45,14 +48,18 @@ const properties = (prefix: string, colors: SyntaxColors): string[] =>
 
 function colorsOn(source: CodeColorsSource, tokens: TokenValues): SyntaxColors {
   const surface = tokens[source.surface];
-  if (surface === undefined) throw new BuilderError(`The tokens have no ${source.surface}, the surface of the code block.`);
+  if (surface === undefined) {
+    throw new BuilderError(`The tokens have no ${source.surface}, the surface of the code block.`);
+  }
   return syntaxColors(syntaxPaletteOf(tokens, source.roles), surface, source.choices);
 }
 
 function valueIn(tokens: TokenValues, { family, step }: SyntaxToken): CodeColor['light'] {
   const alias = `color.${family}.${step}`;
   const value = tokens[alias];
-  if (value === undefined) throw new BuilderError(`The tokens have no ${alias}, a color of the code.`);
+  if (value === undefined) {
+    throw new BuilderError(`The tokens have no ${alias}, a color of the code.`);
+  }
   return { value, alias };
 }
 

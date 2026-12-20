@@ -44,7 +44,9 @@ describe('the files a page needs', () => {
   };
   const read = (name: string): string => {
     const code = library[name];
-    if (code === undefined) throw new Error(`no file ${name}`);
+    if (code === undefined) {
+      throw new Error(`no file ${name}`);
+    }
     return code;
   };
 

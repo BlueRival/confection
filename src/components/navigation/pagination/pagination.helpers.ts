@@ -1,6 +1,8 @@
 // Turns the setting "10, 20, 50" into [10, 20, 50]. A list is returned as it is, without the entries that are not above 0.
 export const pageSizeList = (value: string | readonly number[] | null | undefined): number[] => {
-  if (value === null || value === undefined) return [];
+  if (value === null || value === undefined) {
+    return [];
+  }
   const numbers = typeof value === 'string' ? value.split(',').map((part) => Number(part.trim())) : [...value];
   return numbers.filter((n) => n > 0);
 };
@@ -22,8 +24,11 @@ export const pageEntries = (last: number, current: number): PageEntry[] => {
   const entries: PageEntry[] = [];
   numbers.forEach((n, i) => {
     const before = numbers[i - 1];
-    if (before !== undefined && n - before === 2) entries.push({ type: 'page', n: before + 1 });
-    else if (before !== undefined && n - before > 2) entries.push({ type: 'gap', key: `gap-${before}` });
+    if (before !== undefined && n - before === 2) {
+      entries.push({ type: 'page', n: before + 1 });
+    } else if (before !== undefined && n - before > 2) {
+      entries.push({ type: 'gap', key: `gap-${before}` });
+    }
     entries.push({ type: 'page', n });
   });
   return entries;

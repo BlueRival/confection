@@ -72,7 +72,9 @@ export const FIELDS: AddressField[] = [
     inputmode: 'numeric',
     autocomplete: 'postal-code',
     check: (v) => {
-      if (!v.trim()) return 'enterZip';
+      if (!v.trim()) {
+        return 'enterZip';
+      }
       return /^\d{5}(-\d{4})?$/.test(v.trim()) ? '' : 'enterZipDigits';
     },
   },

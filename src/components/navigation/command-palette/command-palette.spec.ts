@@ -201,7 +201,9 @@ describe('command-palette', () => {
   it('opens and closes by its hotkey with Ctrl or Command, and by nothing else', async () => {
     const { isOpen, host } = await palette({ open: false, hotkey: 'k' });
     const others = [{ key: 'k' }, { key: 'k', ctrlKey: true, shiftKey: true }, { key: 'j', ctrlKey: true }];
-    for (const other of others) expect([await hotkey(other), isOpen()]).toEqual([false, false]);
+    for (const other of others) {
+      expect([await hotkey(other), isOpen()]).toEqual([false, false]);
+    }
     expect([await hotkey({ key: 'K', metaKey: true }), isOpen()]).toEqual([true, true]);
     expect([await hotkey({ key: 'k', ctrlKey: true }), isOpen()]).toEqual([true, false]);
     host.remove();

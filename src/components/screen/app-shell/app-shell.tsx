@@ -56,7 +56,9 @@ export class CfAppShell {
 
   connectedCallback(): void {
     this.slots.connect();
-    if (this.header) this.headerSize.observe(this.header);
+    if (this.header) {
+      this.headerSize.observe(this.header);
+    }
   }
 
   disconnectedCallback(): void {
@@ -65,7 +67,9 @@ export class CfAppShell {
   }
 
   componentDidLoad(): void {
-    if (this.header) this.headerSize.observe(this.header);
+    if (this.header) {
+      this.headerSize.observe(this.header);
+    }
   }
 
   // The header stays at the top of the window, so the navigation and the main region keep below it.
@@ -80,15 +84,20 @@ export class CfAppShell {
   // The density is read by the base styles on the element that holds `data-density`, so the host carries it.
   @Watch('density')
   applyDensity(): void {
-    if (this.density === 'compact') this.host.setAttribute('data-density', 'compact');
-    else this.host.removeAttribute('data-density');
+    if (this.density === 'compact') {
+      this.host.setAttribute('data-density', 'compact');
+    } else {
+      this.host.removeAttribute('data-density');
+    }
   }
 
   // The skip link names a region inside the shadow root, which a fragment link cannot reach, so it moves focus itself.
   private readonly skip = (event: MouseEvent): void => {
     event.preventDefault();
     const main = this.host.shadowRoot?.querySelector('main');
-    if (!main) return;
+    if (!main) {
+      return;
+    }
     main.focus();
     main.scrollIntoView({ block: 'start' });
   };

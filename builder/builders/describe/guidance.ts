@@ -36,8 +36,12 @@ function split(text: string): { readonly isPreceded: boolean; readonly sections:
 /** What is wrong with the section `heading` of `sections`, which must be there once and with text. */
 function problemOf(heading: string, sections: readonly Section[]): string | undefined {
   const found = sections.filter((section) => section.heading === heading);
-  if (found.length === 0) return `the section "${heading}" is missing`;
-  if (found.length > 1) return `the section "${heading}" is there ${found.length} times`;
+  if (found.length === 0) {
+    return `the section "${heading}" is missing`;
+  }
+  if (found.length > 1) {
+    return `the section "${heading}" is there ${found.length} times`;
+  }
   return found.some(({ body }) => body === '') ? `the section "${heading}" is empty` : undefined;
 }
 
@@ -54,7 +58,9 @@ export function guidanceProblems(text: string): readonly string[] {
 
 /** The guidance in the text of a file, or nothing when the text has a problem. `rename` gives a text of the source in the names of a config. */
 export function parseGuidance(text: string, rename: (text: string) => string): Guidance | undefined {
-  if (guidanceProblems(text).length > 0) return undefined;
+  if (guidanceProblems(text).length > 0) {
+    return undefined;
+  }
   const { sections } = split(text);
   const named = Object.entries(HEADINGS).flatMap(([name, heading]) =>
     sections.filter((section) => section.heading === heading).map(({ body }) => [name, rename(body)]),

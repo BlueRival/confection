@@ -75,7 +75,9 @@ export class CfColumnChooser {
   private placedFor = '';
 
   private readonly outside = (event: Event): void => {
-    if (this.open && !event.composedPath().includes(this.host)) this.open = false;
+    if (this.open && !event.composedPath().includes(this.host)) {
+      this.open = false;
+    }
   };
 
   connectedCallback(): void {
@@ -93,11 +95,15 @@ export class CfColumnChooser {
   // An open panel is measured once for each opening and each `align`, because a closed panel has no size.
   componentDidRender(): void {
     const wanted = this.open ? this.align : '';
-    if (wanted === this.placedFor) return;
+    if (wanted === this.placedFor) {
+      return;
+    }
     this.placedFor = wanted;
     const panel = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-column-chooser__panel');
     const trigger = this.host.shadowRoot?.querySelector('.cf-button');
-    if (this.open && panel && trigger) this._end = placePopup(panel, trigger, this.align).end;
+    if (this.open && panel && trigger) {
+      this._end = placePopup(panel, trigger, this.align).end;
+    }
   }
 
   private visibleKeys(): string[] {
@@ -119,7 +125,9 @@ export class CfColumnChooser {
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape' || !this.open) return;
+    if (event.key !== 'Escape' || !this.open) {
+      return;
+    }
     event.stopPropagation();
     this.open = false;
     this.host.shadowRoot?.querySelector<HTMLElement>('.cf-button')?.focus();
@@ -127,7 +135,9 @@ export class CfColumnChooser {
 
   private readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
-    if (this.open && next instanceof Node && !this.host.shadowRoot?.contains(next)) this.open = false;
+    if (this.open && next instanceof Node && !this.host.shadowRoot?.contains(next)) {
+      this.open = false;
+    }
   };
 
   private readonly handleTrigger = (): void => {

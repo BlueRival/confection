@@ -102,22 +102,32 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   private watchSize(): void {
     const root = this.host.shadowRoot;
     const scroller = root?.querySelector('.cf-data-table__scroller') ?? null;
-    if (scroller === this.watched) return;
+    if (scroller === this.watched) {
+      return;
+    }
     this.watched = scroller;
     this.resizer?.disconnect();
-    if (!scroller) return;
+    if (!scroller) {
+      return;
+    }
     this.resizer?.observe(scroller);
     const table = root?.querySelector('.cf-data-table__table');
-    if (table) this.resizer?.observe(table);
+    if (table) {
+      this.resizer?.observe(table);
+    }
   }
 
   // A selected id whose row is no longer in `rows` leaves the selection.
   @Watch('rows')
   pruneSelection(): void {
-    if (!this.selectedIds.length) return;
+    if (!this.selectedIds.length) {
+      return;
+    }
     const present = new Set(this.rows.map((row) => row.id));
     const kept = this.selectedIds.filter((id) => present.has(id));
-    if (kept.length === this.selectedIds.length) return;
+    if (kept.length === this.selectedIds.length) {
+      return;
+    }
     this.selectedIds = kept;
     this.selectionChanged = true;
   }
@@ -149,12 +159,18 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
 
   private readonly measure = (): void => {
     const scroller = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-data-table__scroller');
-    if (!scroller) return;
+    if (!scroller) {
+      return;
+    }
     const offset = Math.abs(scroller.scrollLeft);
     const moreStart = offset > 1;
     const moreEnd = offset + scroller.clientWidth < scroller.scrollWidth - 1;
-    if (moreStart !== this.moreStart) this.moreStart = moreStart;
-    if (moreEnd !== this.moreEnd) this.moreEnd = moreEnd;
+    if (moreStart !== this.moreStart) {
+      this.moreStart = moreStart;
+    }
+    if (moreEnd !== this.moreEnd) {
+      this.moreEnd = moreEnd;
+    }
   };
 
   private emitSelection(): void {
@@ -227,7 +243,9 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   };
 
   private renderSelectHead(): VNode | null {
-    if (!this.selectable) return null;
+    if (!this.selectable) {
+      return null;
+    }
     const all = this.rows.length > 0 && this.selectedIds.length === this.rows.length;
     const some = this.selectedIds.length > 0 && !all;
     return (
@@ -283,7 +301,9 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   }
 
   private renderSelectCell(row: DataRow, name: string, selected: boolean): VNode | null {
-    if (!this.selectable) return null;
+    if (!this.selectable) {
+      return null;
+    }
     return (
       <td class="cf-table__cell cf-data-table__cell cf-data-table__cell--lead cf-data-table__select-cell">
         <label class="cf-data-table__select-label">
@@ -425,14 +445,20 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   }
 
   private renderBody(): VNode[] | VNode {
-    if (this.loading) return this.renderSkeletonRows(DEFAULT_SKELETON_ROWS, this.columns);
-    if (this.sortedRows.length === 0) return this.renderEmpty();
+    if (this.loading) {
+      return this.renderSkeletonRows(DEFAULT_SKELETON_ROWS, this.columns);
+    }
+    if (this.sortedRows.length === 0) {
+      return this.renderEmpty();
+    }
     return this.sortedRows.flatMap((row) => this.renderRows(row));
   }
 
   private renderBulkBar(): VNode | null {
     const count = this.selectedIds.length;
-    if (!this.selectable || count === 0) return null;
+    if (!this.selectable || count === 0) {
+      return null;
+    }
     return (
       <div key="bulk" class="cf-data-table__bulk" part="bulk-bar">
         <span class="cf-data-table__bulk-count">{count} selected</span>

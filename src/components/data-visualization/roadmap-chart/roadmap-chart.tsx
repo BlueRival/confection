@@ -90,7 +90,9 @@ export class CfRoadmapChart extends CfChart {
   }
 
   override get height(): number {
-    if (!this.hasData) return 0;
+    if (!this.hasData) {
+      return 0;
+    }
     return this.layout(this.width).bottom + 4;
   }
 
@@ -113,7 +115,9 @@ export class CfRoadmapChart extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const item = this.ordered[i];
-    if (!item) return null;
+    if (!item) {
+      return null;
+    }
     const lane = this.laneList.find((l) => l.key === item.lane)?.label ?? '';
     const span =
       quarter(item.start) === quarter(item.end)
@@ -132,7 +136,9 @@ export class CfRoadmapChart extends CfChart {
   // The initiative nearest the pointer, within 24 px of its bar.
   private pick(event: PointerEvent): void {
     const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
-    if (!svgEl) return;
+    if (!svgEl) {
+      return;
+    }
     const box = svgEl.getBoundingClientRect();
     const x = event.clientX - box.left;
     const y = event.clientY - box.top;
@@ -145,7 +151,9 @@ export class CfRoadmapChart extends CfChart {
         bestD = d;
       }
     }
-    if (best !== this.active) this.active = best;
+    if (best !== this.active) {
+      this.active = best;
+    }
   }
 
   protected override renderLegend(): VNode | null {
@@ -185,7 +193,9 @@ export class CfRoadmapChart extends CfChart {
   protected override renderPlot(w: number): VNode {
     const l = this.layout(w);
     const active = l.bars.find((bar) => bar.i === this.active);
-    if (active) this.anchor = { x: Math.min(active.boxX + active.bw / 2, l.x1 - 30), y: active.by };
+    if (active) {
+      this.anchor = { x: Math.min(active.boxX + active.bw / 2, l.x1 - 30), y: active.by };
+    }
     return (
       <Fragment>
         <rect

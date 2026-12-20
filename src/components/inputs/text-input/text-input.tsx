@@ -119,7 +119,9 @@ export class CfTextInput extends CfTextControl {
   };
 
   private clearButton() {
-    if (!this.clearable || !this.value || this.disabled || this.readonly) return null;
+    if (!this.clearable || !this.value || this.disabled || this.readonly) {
+      return null;
+    }
     return (
       <button
         part="clear"
@@ -135,7 +137,9 @@ export class CfTextInput extends CfTextControl {
 
   // The input, with the icon and the clear button that a page asks for inside its box.
   private box() {
-    if (!this.iconStart && !this.clearable) return this.input();
+    if (!this.iconStart && !this.clearable) {
+      return this.input();
+    }
     return (
       <div class="cf-text-input__box">
         {this.input()}

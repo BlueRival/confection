@@ -79,14 +79,18 @@ export class CfDateInput extends CfFormControl {
 
   // A date the consumer sets fills the fields. A date the fields produce does not rewrite what the user typed.
   componentWillRender(): void {
-    if (this.value === this.emitted) return;
+    if (this.value === this.emitted) {
+      return;
+    }
     const p = parts(this.value);
     [this._year, this._month, this._day] = p ? [String(p[0]), String(p[1]), String(p[2])] : ['', '', ''];
     this.emitted = this.value;
   }
 
   private fieldText(name: FieldName): string {
-    if (name === 'month') return this._month;
+    if (name === 'month') {
+      return this._month;
+    }
     return name === 'day' ? this._day : this._year;
   }
 
@@ -99,9 +103,13 @@ export class CfDateInput extends CfFormControl {
   // What is wrong with the fields now, in words that state the fix. '' when nothing is wrong.
   get problem(): string {
     const missing = FIELD_NAMES.filter((name) => !this.fieldText(name));
-    if (missing.length === 3) return '';
+    if (missing.length === 3) {
+      return '';
+    }
     const language = languageOf(this.host);
-    if (missing.length) return textOf(language, NEEDS[missing.join(' ')] ?? 'enterDate');
+    if (missing.length) {
+      return textOf(language, NEEDS[missing.join(' ')] ?? 'enterDate');
+    }
     if (!this.fieldDate) {
       return this._year.length !== 4
         ? textOf(language, 'yearNeedsFourDigits', { year: EXAMPLE.year })
@@ -111,8 +119,12 @@ export class CfDateInput extends CfFormControl {
               .join(' '),
           });
     }
-    if (this.min && compare(this.fieldDate, this.min) < 0) return textOf(language, 'dateTooEarly', { date: formatNumeric(this.min, language) });
-    if (this.max && compare(this.fieldDate, this.max) > 0) return textOf(language, 'dateTooLate', { date: formatNumeric(this.max, language) });
+    if (this.min && compare(this.fieldDate, this.min) < 0) {
+      return textOf(language, 'dateTooEarly', { date: formatNumeric(this.min, language) });
+    }
+    if (this.max && compare(this.fieldDate, this.max) > 0) {
+      return textOf(language, 'dateTooLate', { date: formatNumeric(this.max, language) });
+    }
     return '';
   }
 
@@ -123,18 +135,28 @@ export class CfDateInput extends CfFormControl {
 
   override syncValidity(): void {
     const control = this.control;
-    if (!control) return;
+    if (!control) {
+      return;
+    }
     const problem = this.error || this.problem;
-    if (problem) this.internals.setValidity({ customError: true }, problem, control);
-    else if (this.required && !this.fieldDate) this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'enterDate'), control);
-    else this.internals.setValidity({});
+    if (problem) {
+      this.internals.setValidity({ customError: true }, problem, control);
+    } else if (this.required && !this.fieldDate) {
+      this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'enterDate'), control);
+    } else {
+      this.internals.setValidity({});
+    }
   }
 
   private setField(name: FieldName, text: string): void {
     const clean = digits(text);
-    if (name === 'month') this._month = clean;
-    else if (name === 'day') this._day = clean;
-    else this._year = clean;
+    if (name === 'month') {
+      this._month = clean;
+    } else if (name === 'day') {
+      this._day = clean;
+    } else {
+      this._year = clean;
+    }
     this.value = this.fieldDate;
     this.emitted = this.value;
     this.internals.setFormValue(this.formValue);
@@ -153,11 +175,15 @@ export class CfDateInput extends CfFormControl {
   // The group is finished when focus leaves all 3 fields. Problems show only then.
   private readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
-    if (!(next instanceof Node) || !this.host.shadowRoot?.contains(next)) this._touched = true;
+    if (!(next instanceof Node) || !this.host.shadowRoot?.contains(next)) {
+      this._touched = true;
+    }
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Enter' || event.isComposing || !this.form) return;
+    if (event.key !== 'Enter' || event.isComposing || !this.form) {
+      return;
+    }
     event.preventDefault();
     this._touched = true;
     this.internals.setFormValue(this.formValue);

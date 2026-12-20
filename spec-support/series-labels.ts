@@ -12,7 +12,9 @@ const seriesOf = (element: Element | null): string | undefined => SERIES.exec(el
 // The fill that a label lies in: the nearest element before the label that is not a label itself. A chart draws a fill and then its labels.
 function fillOf(label: Element, labelClass: string): Element | null {
   let before = label.previousElementSibling;
-  while (before !== null && before.classList.contains(labelClass)) before = before.previousElementSibling;
+  while (before !== null && before.classList.contains(labelClass)) {
+    before = before.previousElementSibling;
+  }
   return before;
 }
 

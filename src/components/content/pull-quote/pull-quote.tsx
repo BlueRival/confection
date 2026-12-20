@@ -30,7 +30,9 @@ export class CfPullQuote {
   @Prop() detail = '';
 
   private renderSource(): VNode | null {
-    if (!this.name) return null;
+    if (!this.name) {
+      return null;
+    }
     return (
       <figcaption part="source" class="cf-pull-quote__source">
         <cite part="cite" class="cf-pull-quote__cite">

@@ -109,7 +109,9 @@ export abstract class CfLineChartBase extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const d = this.dates[i];
-    if (!d) return null;
+    if (!d) {
+      return null;
+    }
     const text = this.series.map((s) => `${s.label} ${formatValue(d.values?.[s.key] ?? null, this.fmt)}`).join(', ');
     return { value: text, label: dateFormat(this.language, 'long').format(time(d.date)) };
   }
@@ -136,17 +138,25 @@ export abstract class CfLineChartBase extends CfChart {
   // The nearest date to a pointer position becomes the active reading.
   protected pick(event: PointerEvent, xs: readonly number[]): void {
     const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
-    if (!svgEl || !xs.length) return;
+    if (!svgEl || !xs.length) {
+      return;
+    }
     const x = event.clientX - svgEl.getBoundingClientRect().left;
     let best = 0;
     xs.forEach((px, i) => {
-      if (Math.abs(px - x) < Math.abs(nth(xs, best) - x)) best = i;
+      if (Math.abs(px - x) < Math.abs(nth(xs, best) - x)) {
+        best = i;
+      }
     });
-    if (best !== this.active) this.active = best;
+    if (best !== this.active) {
+      this.active = best;
+    }
   }
 
   protected override renderLegend(): VNode | null {
-    if (this.series.length < 2 || this.hideLegend) return null;
+    if (this.series.length < 2 || this.hideLegend) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.series.map((s, i) => (
@@ -168,7 +178,9 @@ export abstract class CfLineChartBase extends CfChart {
 
   protected override renderTooltip(): VNode | null {
     const d = this.dates[this.active];
-    if (!d) return null;
+    if (!d) {
+      return null;
+    }
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__label">{dateFormat(this.language, 'long').format(time(d.date))}</span>
@@ -186,12 +198,16 @@ export abstract class CfLineChartBase extends CfChart {
   // Measures the drawing: the ends of the axis, the room at its sides, and the pixel of every date and value. Null when there is nothing to draw.
   private measure(w: number, plotH: number): Plot | null {
     const dates = this.dates;
-    if (!dates.length || !this.series.length) return null;
+    if (!dates.length || !this.series.length) {
+      return null;
+    }
     const ts = dates.map((d) => time(d.date));
     const all = dates.flatMap((d) => this.series.map((s) => d.values?.[s.key])).filter((v): v is number => typeof v === 'number');
     const refs = [...(this.reference ? [this.reference] : []), ...(this.references ?? [])];
     all.push(...refs.map((r) => r.value));
-    if (!all.length) return null;
+    if (!all.length) {
+      return null;
+    }
     const { ticks, axisLo, axisHi, fmtTick } = valueAxis(all, { min: this.min, max: this.max, area: this.area, height: plotH, fmt: this.fmt });
     const left = tickColumn(ticks, fmtTick);
     const labelOf = (v: number): string => formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
@@ -281,7 +297,9 @@ export abstract class CfLineChartBase extends CfChart {
 
   private renderArea(p: Plot): VNode | null {
     const first = this.series[0];
-    if (!(this.area && this.series.length === 1 && first)) return null;
+    if (!(this.area && this.series.length === 1 && first)) {
+      return null;
+    }
     const d = `${pathFor(p.paths[0] ?? [])}L${nth(p.xs, -1).toFixed(1)},${p.base}L${nth(p.xs, 0).toFixed(1)},${p.base}Z`;
     return <path class={`cf-line-chart__area cf-line-chart__area--s${this.slotOf(first, 0)}`} d={d}></path>;
   }
@@ -328,9 +346,13 @@ export abstract class CfLineChartBase extends CfChart {
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const p = this.measure(w, plotH);
-    if (!p) return null;
+    if (!p) {
+      return null;
+    }
     const activeRow = this.active >= 0 ? this.dates[this.active] : undefined;
-    if (activeRow) this.anchor = { x: nth(p.xs, this.active), y: p.top };
+    if (activeRow) {
+      this.anchor = { x: nth(p.xs, this.active), y: p.top };
+    }
     const hit = Math.round(nth(p.xs, this.active)) + 0.5;
     return (
       <Fragment>

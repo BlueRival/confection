@@ -51,7 +51,9 @@ export class SlotWatcher {
 /** Gives each child the slot name of its place, and leaves a child that has it alone, so that naming again changes nothing. */
 export const nameSlots = (children: readonly Element[], nameOf: (index: number) => string): void => {
   children.forEach((child, index) => {
-    if (child.getAttribute('slot') !== nameOf(index)) child.setAttribute('slot', nameOf(index));
+    if (child.getAttribute('slot') !== nameOf(index)) {
+      child.setAttribute('slot', nameOf(index));
+    }
   });
 };
 
@@ -68,7 +70,9 @@ export class ChildItems {
   // Two observers, because a second observe() on the same target replaces the options of the first.
   private readonly children = mutationObserver(() => forceUpdate(this.hostOf()));
   private readonly attributes = mutationObserver((records) => {
-    if (records.some((record) => record.attributeName !== 'slot' && this.isItem(record.target))) forceUpdate(this.hostOf());
+    if (records.some((record) => record.attributeName !== 'slot' && this.isItem(record.target))) {
+      forceUpdate(this.hostOf());
+    }
   });
 
   constructor(hostOf: () => HTMLElement, tag: string, prefix = 'item') {
@@ -107,7 +111,9 @@ export class ChildItems {
 // item, and puts the content between the child's tags where it belongs. Such a component has no shadow root, returns
 // nothing from render(), and calls this in componentDidRender, so the parent draws again when one of its settings changes.
 export const redrawParent = (item: HTMLElement): void => {
-  if (item.parentElement) forceUpdate(item.parentElement);
+  if (item.parentElement) {
+    forceUpdate(item.parentElement);
+  }
 };
 
 // The text of a setting of a child tag, from its property when the tag is defined, and from the attribute when it is not yet.

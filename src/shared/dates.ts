@@ -34,7 +34,9 @@ export const parts = (iso: string | null | undefined): DateParts | null => {
 // The parts of a date that must be an ISO date. Text that is not one throws, as it always did.
 const partsOf = (iso: string): DateParts => {
   const p = parts(iso);
-  if (p === null) throw new TypeError(`Not an ISO date: ${iso}`);
+  if (p === null) {
+    throw new TypeError(`Not an ISO date: ${iso}`);
+  }
   return p;
 };
 
@@ -111,7 +113,9 @@ export const todayIn = (timeZone?: string | null, now: Date = new Date()): strin
   try {
     return dateIn(timeZone || undefined, now);
   } catch (error) {
-    if (error instanceof RangeError) return dateIn(undefined, now);
+    if (error instanceof RangeError) {
+      return dateIn(undefined, now);
+    }
     throw error;
   }
 };
@@ -147,9 +151,13 @@ export const typedFormat = (language: string): string => {
 // days, the digits of the language, any marks between the figures, and an ISO date. Returns the ISO date, or '' when the text is not a real date.
 export const parseTyped = (text: string | null | undefined, language: string): string => {
   const value = plainDigits(String(text ?? '').trim());
-  if (isValidISO(value)) return value;
+  if (isValidISO(value)) {
+    return value;
+  }
   const m = /^(\d{1,4})\D+(\d{1,4})\D+(\d{1,4})$/.exec(value);
-  if (!m) return '';
+  if (!m) {
+    return '';
+  }
   const found = new Map<DatePart, string>(dateOrder(language).order.map((part, i) => [part, m[i + 1] ?? '']));
   const [year, month, day] = [found.get('year') ?? '', Number(found.get('month')), Number(found.get('day'))];
   return year.length === 4 && isReal(Number(year), month, day) ? toISO(Number(year), month, day) : '';
@@ -169,16 +177,26 @@ export const checkText = (
   text: string | null | undefined,
   { min = '', max = '', isDateDisabled = null, language, example }: CheckTextOptions,
 ): CheckTextResult => {
-  if (!String(text ?? '').trim()) return { value: '', problem: '' };
+  if (!String(text ?? '').trim()) {
+    return { value: '', problem: '' };
+  }
   const value = parseTyped(text, language);
   const problem = (key: 'dateNotReal' | 'dateTooEarly' | 'dateTooLate' | 'dateNotAvailable', date: string): CheckTextResult => ({
     value: '',
     problem: textOf(language, key, { format: typedFormat(language), example: example ?? formatNumeric(EXAMPLE_DATE, language), date }),
   });
-  if (!value) return problem('dateNotReal', '');
-  if (min && compare(value, min) < 0) return problem('dateTooEarly', formatNumeric(min, language));
-  if (max && compare(value, max) > 0) return problem('dateTooLate', formatNumeric(max, language));
-  if (isDateDisabled?.(value)) return problem('dateNotAvailable', formatLong(value, language));
+  if (!value) {
+    return problem('dateNotReal', '');
+  }
+  if (min && compare(value, min) < 0) {
+    return problem('dateTooEarly', formatNumeric(min, language));
+  }
+  if (max && compare(value, max) > 0) {
+    return problem('dateTooLate', formatNumeric(max, language));
+  }
+  if (isDateDisabled?.(value)) {
+    return problem('dateNotAvailable', formatLong(value, language));
+  }
   return { value, problem: '' };
 };
 

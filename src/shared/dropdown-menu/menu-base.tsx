@@ -42,7 +42,9 @@ export abstract class CfMenuBase {
   });
 
   private readonly outsidePointer = (event: PointerEvent): void => {
-    if (this.open && !event.composedPath().includes(this.host)) this.open = false;
+    if (this.open && !event.composedPath().includes(this.host)) {
+      this.open = false;
+    }
   };
 
   /** The edge of the button that the menu lines up with. */
@@ -66,21 +68,29 @@ export abstract class CfMenuBase {
   componentWillRender(): void {
     applyDefaults<CfMenuBase>(this, DEFAULTS);
     // Until its place is measured, the menu is at the edge it asks for, so it does not jump there from the other one.
-    if (this.seen === null) this._end = this.edge() === 'end';
+    if (this.seen === null) {
+      this._end = this.edge() === 'end';
+    }
   }
 
   componentDidRender(): void {
     const before = this.seen;
     this.seen = { open: this.open, align: this.edge() };
     const changed = !before || before.open !== this.open || before.align !== this.edge();
-    if (changed) this.watchPlacement();
+    if (changed) {
+      this.watchPlacement();
+    }
     // A menu that has to move takes the focus once it is drawn on its side: before that, the page would scroll to the place the menu leaves.
-    if (this.open && !(changed && this.place())) this.moveFocusIn();
+    if (this.open && !(changed && this.place())) {
+      this.moveFocusIn();
+    }
     this.list.afterRender(this.open);
   }
 
   private moveFocusIn(): void {
-    if (this.focusOnOpen === null) return;
+    if (this.focusOnOpen === null) {
+      return;
+    }
     this.list.focus(this.focusOnOpen);
     this.focusOnOpen = null;
   }
@@ -92,8 +102,11 @@ export abstract class CfMenuBase {
   // Runs when the menu opens or closes, and when an element with an open menu joins the page again.
   private watchPlacement(): void {
     const parts = [this.trigger(), this.host.shadowRoot?.querySelector('.cf-dropdown-menu__menu')];
-    if (this.open) this.placement.start(parts.filter((part) => part instanceof Element));
-    else this.placement.stop();
+    if (this.open) {
+      this.placement.start(parts.filter((part) => part instanceof Element));
+    } else {
+      this.placement.stop();
+    }
   }
 
   // Opens below and at the start edge. Flips above when there is no room below and more room above, for a trigger that is in the window. Aligns to the end
@@ -102,28 +115,39 @@ export abstract class CfMenuBase {
     const menu = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-dropdown-menu__menu');
     const anchor = this.trigger();
     const placed = menu && anchor ? placeMenu(menu, anchor, this.edge()) : null;
-    if (placed === null || (placed.above === this._above && placed.end === this._end)) return false;
+    if (placed === null || (placed.above === this._above && placed.end === this._end)) {
+      return false;
+    }
     this._above = placed.above;
     this._end = placed.end;
     return true;
   }
 
   private show(focus: 'first' | 'last'): void {
-    if (this.blocked()) return;
+    if (this.blocked()) {
+      return;
+    }
     this.focusOnOpen = focus;
     // A menu that is open already is not drawn again, so it takes the focus here.
-    if (this.open) this.moveFocusIn();
+    if (this.open) {
+      this.moveFocusIn();
+    }
     this.open = true;
   }
 
   private close(restoreFocus = false): void {
     this.open = false;
-    if (restoreFocus) this.trigger()?.focus();
+    if (restoreFocus) {
+      this.trigger()?.focus();
+    }
   }
 
   protected readonly handleTriggerClick = (): void => {
-    if (this.open) this.close();
-    else this.show('first');
+    if (this.open) {
+      this.close();
+    } else {
+      this.show('first');
+    }
   };
 
   protected readonly handleTriggerKeydown = (event: KeyboardEvent): void => {
@@ -141,7 +165,9 @@ export abstract class CfMenuBase {
   protected readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
     const root = this.host.shadowRoot;
-    if (this.open && next instanceof Node && root && !root.contains(next)) this.open = false;
+    if (this.open && next instanceof Node && root && !root.contains(next)) {
+      this.open = false;
+    }
   };
 
   protected wrapperClasses(): Record<string, boolean> {

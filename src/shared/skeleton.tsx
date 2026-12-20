@@ -40,9 +40,13 @@ interface Flag {
 const isCapable = (element: Element): boolean => Reflect.get(element, CAPABLE) === true;
 
 function flagOf(element: Element): Flag | null {
-  if (!isCapable(element) || !element.hasAttribute('skeleton')) return null;
+  if (!isCapable(element) || !element.hasAttribute('skeleton')) {
+    return null;
+  }
   const value = element.getAttribute('skeleton');
-  if (value === 'off') return { on: false, cascade: true };
+  if (value === 'off') {
+    return { on: false, cascade: true };
+  }
   return { on: true, cascade: value === 'cascade' };
 }
 
@@ -51,21 +55,29 @@ const hostOf = (node: Node): Element | null => (node.nodeType === SHADOW_ROOT &&
 // True when the element is a skeleton right now: by its own flag, or by the nearest flag above that reaches it.
 export function skeletonStateOf(element: Element): boolean {
   const own = flagOf(element);
-  if (own) return own.on;
+  if (own) {
+    return own.on;
+  }
   let node: Node = element;
   for (;;) {
     const parent = node.parentNode;
-    if (!parent) return false;
+    if (!parent) {
+      return false;
+    }
     const host = hostOf(parent);
     if (host) {
       // The walk left a shadow root: the host drew this element, so the element follows the host.
       const flag = flagOf(host);
-      if (flag) return flag.on;
+      if (flag) {
+        return flag.on;
+      }
       node = host;
       continue;
     }
     const flag = parent instanceof Element ? flagOf(parent) : null;
-    if (flag?.cascade) return flag.on;
+    if (flag?.cascade) {
+      return flag.on;
+    }
     node = parent;
   }
 }
@@ -118,7 +130,9 @@ export const skeletonOf = (kind: SkeletonKind, height?: unknown): VNode => (
 const rowCount = (value: unknown): number => (typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : DEFAULT_SKELETON_ROWS);
 
 function refresh(): void {
-  for (const apply of attached.values()) apply();
+  for (const apply of attached.values()) {
+    apply();
+  }
 }
 
 // The base class of a component of the library that has skeleton mode. The subclass is the component, and declares the
@@ -149,7 +163,9 @@ export abstract class CfSkeletonElement {
 
   // A click on a skeleton reaches no listener: not one of the component, and not one that the application put on it.
   private readonly stopWhileSkeleton = (event: Event): void => {
-    if (!this.skeletonActive) return;
+    if (!this.skeletonActive) {
+      return;
+    }
     event.stopImmediatePropagation();
     event.preventDefault();
   };
@@ -162,9 +178,13 @@ export abstract class CfSkeletonElement {
    */
   @Method()
   async skeleton(on: boolean, options: { cascade?: boolean } = {}): Promise<void> {
-    if (on) this.host.setAttribute('skeleton', options.cascade ? 'cascade' : 'on');
-    else if (options.cascade) this.host.setAttribute('skeleton', 'off');
-    else this.host.removeAttribute('skeleton');
+    if (on) {
+      this.host.setAttribute('skeleton', options.cascade ? 'cascade' : 'on');
+    } else if (options.cascade) {
+      this.host.setAttribute('skeleton', 'off');
+    } else {
+      this.host.removeAttribute('skeleton');
+    }
   }
 
   connectedCallback(): void {
@@ -173,8 +193,11 @@ export abstract class CfSkeletonElement {
     this.flagWatcher.observe(this.host, { attributes: true, attributeFilter: ['skeleton'] });
     attached.set(this.host, () => this.applySkeleton());
     // A component that arrives with a flag changes what the components inside it must show.
-    if (this.host.hasAttribute('skeleton')) refresh();
-    else this.applySkeleton();
+    if (this.host.hasAttribute('skeleton')) {
+      refresh();
+    } else {
+      this.applySkeleton();
+    }
   }
 
   disconnectedCallback(): void {
@@ -185,14 +208,21 @@ export abstract class CfSkeletonElement {
 
   private applySkeleton(): void {
     const active = skeletonStateOf(this.host);
-    if (active === this.skeletonActive) return;
+    if (active === this.skeletonActive) {
+      return;
+    }
     this.skeletonActive = active;
-    if (active) this.host.setAttribute('aria-busy', 'true');
-    else this.host.removeAttribute('aria-busy');
+    if (active) {
+      this.host.setAttribute('aria-busy', 'true');
+    } else {
+      this.host.removeAttribute('aria-busy');
+    }
   }
 
   render(): VNode | VNode[] | null {
-    if (!this.skeletonActive) return this.renderLoaded();
+    if (!this.skeletonActive) {
+      return this.renderLoaded();
+    }
     return this.renderSkeleton ? this.renderSkeleton(rowCount(this.skeletonRows)) : skeletonOf(this.skeletonKind, this.statedHeight);
   }
 }

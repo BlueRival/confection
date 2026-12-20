@@ -79,8 +79,12 @@ export class CfWaterfallChart extends CfChart {
 
   protected override reading(i: number = this.active): ChartReading | null {
     const s = this.steps[i];
-    if (!s) return null;
-    if (s.kind === 'total') return { value: formatValue(s.end, this.fmt), label: textOf(this.host, 'labelTotal', { label: s.label }) };
+    if (!s) {
+      return null;
+    }
+    if (s.kind === 'total') {
+      return { value: formatValue(s.end, this.fmt), label: textOf(this.host, 'labelTotal', { label: s.label }) };
+    }
     return {
       value: signed(s.change, this.fmt),
       label: textOf(this.host, s.kind === 'decrease' ? 'stepDecrease' : 'stepIncrease', { label: s.label, total: formatValue(s.end, this.fmt) }),
@@ -91,7 +95,9 @@ export class CfWaterfallChart extends CfChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const s = this.steps[this.active];
-      if (s) this.cfPointFocus.emit({ index: this.active, label: s.label, value: s.change, total: s.end });
+      if (s) {
+        this.cfPointFocus.emit({ index: this.active, label: s.label, value: s.change, total: s.end });
+      }
     }
   }
 
@@ -144,7 +150,9 @@ export class CfWaterfallChart extends CfChart {
   }
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
-    if (!this.steps.length) return null;
+    if (!this.steps.length) {
+      return null;
+    }
     const m = this.measure(w, plotH);
     return (
       <Fragment>
@@ -176,7 +184,9 @@ export class CfWaterfallChart extends CfChart {
     const { x, y } = m;
     const active = i === this.active;
     const { barTop, barH, labelUp, labelY } = m.place(s);
-    if (active) this.anchor = { x: x.center(i), y: labelUp ? barTop - 22 : barTop };
+    if (active) {
+      this.anchor = { x: x.center(i), y: labelUp ? barTop - 22 : barTop };
+    }
     const next = m.steps[i + 1];
     return (
       <Fragment>

@@ -118,7 +118,9 @@ export class CfPeriodPicker extends CfFormControl {
   }
 
   override get formValue(): FormData | null {
-    if (!this.name) return null;
+    if (!this.name) {
+      return null;
+    }
     const data = new FormData();
     data.append(`${this.name}-start`, this.start);
     data.append(`${this.name}-end`, this.end);
@@ -136,7 +138,9 @@ export class CfPeriodPicker extends CfFormControl {
   // The preset is saved with the dates, so a period such as "this month" stays that preset when the browser gives it back.
   override formStateRestoreCallback(state: unknown): void {
     const [preset, start, end] = savedEntries(state) ?? [];
-    if (preset === undefined || start === undefined || end === undefined) return;
+    if (preset === undefined || start === undefined || end === undefined) {
+      return;
+    }
     this.start = start;
     this.end = end;
     this.preset = presetNamed(preset);
@@ -147,7 +151,9 @@ export class CfPeriodPicker extends CfFormControl {
 
   private saveForm(): void {
     const state = new FormData();
-    for (const entry of [this.preset, this.start, this.end]) state.append('period', entry);
+    for (const entry of [this.preset, this.start, this.end]) {
+      state.append('period', entry);
+    }
     this.internals.setFormValue(this.formValue, state);
   }
 
@@ -155,7 +161,9 @@ export class CfPeriodPicker extends CfFormControl {
     super.componentDidRender();
     this.saveForm();
     const select = this.control;
-    if (select && select.value !== this.preset) select.value = this.preset;
+    if (select && select.value !== this.preset) {
+      select.value = this.preset;
+    }
   }
 
   protected override get shownLabel(): string {
@@ -170,7 +178,9 @@ export class CfPeriodPicker extends CfFormControl {
   // is not a real date (a typo, or no date) states no period.
   private statement(): string {
     const { start, end } = this;
-    if (!isValidISO(start) || !isValidISO(end)) return '';
+    if (!isValidISO(start) || !isValidISO(end)) {
+      return '';
+    }
     const language = languageOf(this.host);
     const words = periodWords(start, end, language);
     const note = presetNote(this.applied, fiscalYearOf(end), language);
@@ -191,12 +201,16 @@ export class CfPeriodPicker extends CfFormControl {
     const preset = presetNamed((event.target as HTMLSelectElement).value);
     this.preset = preset;
     this.value = preset;
-    if (preset !== 'custom') this.apply();
+    if (preset !== 'custom') {
+      this.apply();
+    }
   };
 
   private readonly handleApply = async (): Promise<void> => {
     const range = this.host.shadowRoot?.querySelector('cf-date-range-picker');
-    if (!range) return;
+    if (!range) {
+      return;
+    }
     if (!(await range.validate())) {
       const { start, end } = await range.getProblems();
       const errors = [

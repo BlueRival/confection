@@ -373,7 +373,9 @@ const NONE = 0;
 const START = 1;
 const WHOLE = 2;
 const wordMatch = (queryWord: string, word: string): number => {
-  if (queryWord === word || stem(queryWord) === stem(word)) return WHOLE;
+  if (queryWord === word || stem(queryWord) === stem(word)) {
+    return WHOLE;
+  }
   return queryWord.length >= 2 && word.startsWith(queryWord) ? START : NONE;
 };
 
@@ -411,7 +413,9 @@ const matchOf = (queryWords: readonly string[], name: string, terms: readonly st
   const termWords = terms.map(wordsOf);
   const nameMatches = queryWords.map((word) => bestMatch(word, nameWords));
   const restWords = queryWords.filter((word, i) => nameMatches[i] === NONE);
-  if (!restWords.every((word) => termWords.some((words) => bestMatch(word, words) > NONE))) return null;
+  if (!restWords.every((word) => termWords.some((words) => bestMatch(word, words) > NONE))) {
+    return null;
+  }
   const named = queryWords.length - restWords.length;
   if (restWords.length === 0) {
     const equals = nameWords.join(' ') === queryWords.join(' ');
@@ -419,7 +423,9 @@ const matchOf = (queryWords: readonly string[], name: string, terms: readonly st
     return { named, rank, at: 0 };
   }
   const equalAt = termWords.findIndex((words) => termEquals(words, queryWords, restWords));
-  if (equalAt >= 0) return { named, rank: RANK_TERM_EQUALS, at: equalAt };
+  if (equalAt >= 0) {
+    return { named, rank: RANK_TERM_EQUALS, at: equalAt };
+  }
   return { named, rank: RANK_TERM, at: termWords.findIndex((words) => restWords.some((word) => bestMatch(word, words) > NONE)) };
 };
 
@@ -436,7 +442,9 @@ export const searchIcons = (
   terms: Readonly<Record<string, readonly string[]>> = ICON_TERMS,
 ): string[] => {
   const queryWords = wordsOf(query);
-  if (queryWords.length === 0) return [...names];
+  if (queryWords.length === 0) {
+    return [...names];
+  }
   return names
     .map((name, position) => ({ name, position, match: matchOf(queryWords, name, terms[name] ?? []) }))
     .filter((entry): entry is Entry => entry.match !== null)

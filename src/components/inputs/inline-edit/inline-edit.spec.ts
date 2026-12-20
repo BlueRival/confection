@@ -29,7 +29,9 @@ const keyInForm = (host: HTMLElement, key: string): Promise<KeyboardEvent> => pr
 
 // Waits for the focus that follows an opened or closed editor.
 const settled = async (): Promise<void> => {
-  for (let step = 0; step < 4; step++) await rendered();
+  for (let step = 0; step < 4; step++) {
+    await rendered();
+  }
 };
 
 describe('inline-edit', () => {
@@ -101,8 +103,9 @@ describe('inline-edit', () => {
     for (const [name, value] of [
       ['readonly', false],
       ['size', 'lg'],
-    ] as const)
+    ] as const) {
       Object.defineProperty(editor, name, { value, writable: true });
+    }
     Object.assign(host, { editing: true, saving: true });
     await settled();
     expect([Reflect.get(editor, 'readonly'), Reflect.get(editor, 'size')]).toEqual([true, size]);

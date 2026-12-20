@@ -84,7 +84,9 @@ export class CfDrillDown {
 
   private readonly handleClick = (event: Event): void => this.figureClick(event);
   private readonly handlePop = (): void => {
-    if (this.trail.length) this.back(this.trail.length - 1, false);
+    if (this.trail.length) {
+      this.back(this.trail.length - 1, false);
+    }
   };
 
   connectedCallback(): void {
@@ -117,12 +119,16 @@ export class CfDrillDown {
   // A link in the figures whose address is an id after # opens that level.
   private figureClick(event: Event): void {
     const path = event.composedPath();
-    if (!path.some((node) => node instanceof Node && node.parentNode === this.host)) return;
+    if (!path.some((node) => node instanceof Node && node.parentNode === this.host)) {
+      return;
+    }
     const link = path.find(
       (node): node is HTMLAnchorElement =>
         node instanceof HTMLAnchorElement && (node.getAttribute('href') ?? '').length > 1 && (node.getAttribute('href') ?? '').startsWith('#'),
     );
-    if (!link) return;
+    if (!link) {
+      return;
+    }
     event.preventDefault();
     this.open((link.getAttribute('href') ?? '').slice(1), (link.textContent ?? '').trim());
   }
@@ -143,21 +149,27 @@ export class CfDrillDown {
 
   private back(index: number, push = true): void {
     const target = this.trail[index];
-    if (!target) return;
+    if (!target) {
+      return;
+    }
     this.trail = this.trail.slice(0, index);
     this.level = target.id;
     this.heading = target.title;
     this.filter = target.filter ?? '';
     this.focusTitle = true;
     this.scrollTo = target.scroll ?? 0;
-    if (push) history.pushState({ depth: this.trail.length }, '');
+    if (push) {
+      history.pushState({ depth: this.trail.length }, '');
+    }
     this.cfDrillBack.emit(this.levelDetail);
   }
 
   private readonly handleCrumbClick = (event: Event): void => {
     const link = event.composedPath().find((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement);
     const index = Number(/^#level-(\d+)$/.exec(link?.getAttribute('href') ?? '')?.[1]);
-    if (!link || Number.isNaN(index)) return;
+    if (!link || Number.isNaN(index)) {
+      return;
+    }
     event.preventDefault();
     this.back(index);
   };
@@ -168,7 +180,9 @@ export class CfDrillDown {
   };
 
   private renderContext(chosen: DrillFilter | undefined): VNode | null {
-    if (!(this.period || chosen)) return null;
+    if (!(this.period || chosen)) {
+      return null;
+    }
     return (
       <div part="context" class="cf-drill-down__context">
         <p class="cf-drill-down__context-text">

@@ -77,7 +77,9 @@ export class CfCarousel {
   // Watching again reports the size again, so a new item and a new item width are counted too.
   componentDidRender(): void {
     this.sizes.disconnect();
-    if (this.row) this.sizes.observe(this.row);
+    if (this.row) {
+      this.sizes.observe(this.row);
+    }
   }
 
   private items(): readonly HTMLElement[] {
@@ -86,7 +88,9 @@ export class CfCarousel {
 
   private measures(): Measures | null {
     const [one, two] = this.items();
-    if (!this.row?.offsetWidth || !one) return null;
+    if (!this.row?.offsetWidth || !one) {
+      return null;
+    }
     const item = one.getBoundingClientRect().width;
     const step = two ? Math.abs(two.getBoundingClientRect().left - one.getBoundingClientRect().left) : item;
     const ring = parseFloat(getComputedStyle(this.row).paddingInlineStart) || 0;
@@ -102,13 +106,19 @@ export class CfCarousel {
     const measures = this.measures();
     const next = measures && rangeAt(this.scrolled(), measures);
     const before = this.range;
-    if (next?.first === before?.first && next?.last === before?.last) return;
+    if (next?.first === before?.first && next?.last === before?.last) {
+      return;
+    }
     this.range = next;
-    if (next && before) this.cfItemsChange.emit({ ...next });
+    if (next && before) {
+      this.cfItemsChange.emit({ ...next });
+    }
   }
 
   private readonly handleScroll = (): void => {
-    if (this.aim !== null && Math.abs(this.scrolled() - this.aim) < 1) this.aim = null;
+    if (this.aim !== null && Math.abs(this.scrolled() - this.aim) < 1) {
+      this.aim = null;
+    }
     this.measure();
   };
 
@@ -118,10 +128,14 @@ export class CfCarousel {
 
   private move(direction: 'next' | 'previous'): void {
     const measures = this.measures();
-    if (!this.row || !measures) return;
+    if (!this.row || !measures) {
+      return;
+    }
     const from = this.aim ?? this.scrolled();
     const to = moveFrom(from, direction, measures);
-    if (Math.abs(to - from) < 1) return;
+    if (Math.abs(to - from) < 1) {
+      return;
+    }
     this.aim = to;
     this.said = this.describe(rangeAt(to, measures), measures.count);
     this.row.scrollTo({ left: isRightToLeft(this.row) ? -to : to });

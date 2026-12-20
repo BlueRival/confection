@@ -65,7 +65,9 @@ describe('radial-line-chart', () => {
     const ring = Math.max(...ringsOf(root));
     const line = piecesOf(root).flat();
     expect(line.length).toBeGreaterThan(4 * 10);
-    for (const { radius } of line) expect(radius).toBeCloseTo(ring, 1);
+    for (const { radius } of line) {
+      expect(radius).toBeCloseTo(ring, 1);
+    }
   });
 
   it('puts each value at a distance that follows it, between the rings', async () => {
@@ -146,7 +148,9 @@ describe('radial-line-chart', () => {
   it('reads the category in the direction of the pointer, with a dot on each line', async () => {
     const root = await draw([10, 20, 30, 40], [40, 30, 20, 10]);
     const area = root.querySelector('.cf-chart-axis__hit');
-    if (area) await point(area, 'pointermove', { clientX: 590, clientY: 190 });
+    if (area) {
+      await point(area, 'pointermove', { clientX: 590, clientY: 190 });
+    }
     expect(dotsOf(root).map(({ turn }) => turn)).toEqual([90, 90]);
     expect(textsOf(root.host, '[part="tooltip"] .cf-chart-tooltip__value')).toEqual(['20', '30']);
     expect(textsOf(root.host, '[part="tooltip"] .cf-chart-tooltip__label')).toEqual(['P2', 'This year', 'Last year']);

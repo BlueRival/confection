@@ -74,7 +74,9 @@ describe.each(ENGINE_NAMES)('a side region that stays in view in %s', (engine) =
     await page.evaluate(
       ({ html, list, items }) => {
         const main = document.querySelector('main');
-        if (!main) throw new Error('The page has no main region');
+        if (!main) {
+          throw new Error('The page has no main region');
+        }
         main.innerHTML = html;
         Object.assign(main.querySelector(list) ?? {}, { items });
       },
@@ -89,7 +91,9 @@ describe.each(ENGINE_NAMES)('a side region that stays in view in %s', (engine) =
       ([tag, name]) => {
         const host = document.querySelector(tag);
         const region = name === 'host' ? host : host?.shadowRoot?.querySelector(`[part="${name}"]`);
-        if (!region) throw new Error(`No ${name} in ${tag}`);
+        if (!region) {
+          throw new Error(`No ${name} in ${tag}`);
+        }
         window.scrollTo(0, 1000);
         region.scrollTop = region.scrollHeight;
         return {

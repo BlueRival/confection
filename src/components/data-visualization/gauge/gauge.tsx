@@ -124,12 +124,15 @@ export class CfGauge extends CfChart {
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
-    if (i < 0 || i >= this.points.length) return null;
-    if (i === 0)
+    if (i < 0 || i >= this.points.length) {
+      return null;
+    }
+    if (i === 0) {
       return {
         value: formatValue(this.value, this.fmt),
         label: this.banded ? textOf(this.host, 'currentValueInBand', { band: this.current.label }) : textOf(this.host, 'currentValue'),
       };
+    }
     const b = this.ranges[i - 1];
     return b ? { value: this.rangeText(b), label: this.nameOf(b) } : null;
   }
@@ -145,7 +148,9 @@ export class CfGauge extends CfChart {
 
   protected override renderLegend(): VNode | null {
     const r = this.ranges;
-    if (r.length < 2) return null;
+    if (r.length < 2) {
+      return null;
+    }
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'bands')}>
         {r.map((b) => (
@@ -214,10 +219,13 @@ export class CfGauge extends CfChart {
   }
 
   private placeAnchor(d: GaugeDial, ranges: GaugeBand[], mx: number, my: number): void {
-    if (this.active === 0) this.anchor = { x: mx, y: my - 8 };
-    else if (this.active > 0) {
+    if (this.active === 0) {
+      this.anchor = { x: mx, y: my - 8 };
+    } else if (this.active > 0) {
       const b = ranges[this.active - 1];
-      if (!b) return;
+      if (!b) {
+        return;
+      }
       const [boxX, by] = d.at(d.radius, (d.angle(b.from) + d.angle(b.to)) / 2);
       this.anchor = { x: boxX, y: by };
     }

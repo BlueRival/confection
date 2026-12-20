@@ -3,7 +3,9 @@ const NO_ENTER = new Set(['button', 'checkbox', 'radio', 'file', 'reset', 'submi
 
 // True when the key event comes from a single-line field, so Enter in it submits the form.
 export const submitsOnEnter = (event: KeyboardEvent): boolean => {
-  if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing) return false;
+  if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing) {
+    return false;
+  }
   const origin = event.composedPath()[0];
   return origin instanceof HTMLInputElement && !NO_ENTER.has(origin.type);
 };
@@ -18,9 +20,13 @@ export const changedName = (event: Event): string => {
 // Calls a method of a library element, such as `focusHeading`, when the element has it.
 export const callMethod = (element: Element | null | undefined, name: string): void => {
   const method: unknown = element ? Reflect.get(element, name) : undefined;
-  if (element && typeof method === 'function') void method.call(element);
+  if (element && typeof method === 'function') {
+    void method.call(element);
+  }
 };
 
 export const focusIn = (element: Element | null | undefined): void => {
-  if (element instanceof HTMLElement) element.focus();
+  if (element instanceof HTMLElement) {
+    element.focus();
+  }
 };

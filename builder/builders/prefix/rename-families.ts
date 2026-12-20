@@ -44,13 +44,17 @@ const GROUPS = 3;
  */
 export function renameFamilies(text: string, renames: Renames): string {
   const pairs = Object.entries(renames).filter(([from, to]) => from !== to);
-  if (pairs.length === 0) return text;
+  if (pairs.length === 0) {
+    return text;
+  }
   const swap = (family: string): string => renames[family] ?? family;
   const forms = formsOf(pairs.map(([from]) => from).join('|'));
   const pattern = new RegExp(forms.join('|'), 'g');
   return text.replace(pattern, (match: string, ...found: (string | undefined)[]) => {
     const form = forms.findIndex((_, index) => found[index * GROUPS] !== undefined);
-    if (form < 0) return match;
+    if (form < 0) {
+      return match;
+    }
     const [before = '', name = '', after = ''] = found.slice(form * GROUPS, form * GROUPS + GROUPS);
     return form === DIVERGING ? `${before}${swap(name)}-${swap(after)}` : `${before}${swap(name)}${after}`;
   });

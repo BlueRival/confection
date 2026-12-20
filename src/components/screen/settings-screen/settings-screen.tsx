@@ -37,7 +37,9 @@ export class CfSettingsScreen {
 
   private readonly handleNav = (event: Event): void => {
     const link = event.composedPath().find((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement);
-    if (!link) return;
+    if (!link) {
+      return;
+    }
     event.preventDefault();
     event.stopPropagation();
     this.showSection((link.getAttribute('href') ?? '').slice(1));
@@ -62,7 +64,9 @@ export class CfSettingsScreen {
     this.cfGroupChange.emit({ group: name });
     const section = this.items.elements.find((item) => sectionName(item) === name);
     section?.scrollIntoView({ block: 'start' });
-    if (section) focusSectionHeading(section);
+    if (section) {
+      focusSectionHeading(section);
+    }
   }
 
   render(): VNode {

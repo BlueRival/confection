@@ -6,7 +6,9 @@ const TEXT_LIKE = new Set(['text', 'search', 'email', 'tel', 'url', 'password', 
 
 // True when the key event is an Enter in a text field, which submits the form.
 export const submitsOnEnter = (event: KeyboardEvent): boolean => {
-  if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing) return false;
+  if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing) {
+    return false;
+  }
   const target = event.composedPath()[0];
   return target instanceof HTMLInputElement && TEXT_LIKE.has(target.type);
 };
@@ -20,5 +22,7 @@ export const isListLink = (event: Event): boolean => {
 // Calls a method of a library element, such as `show`, when the element has it.
 export const callMethod = (element: Element | null | undefined, name: string): void => {
   const method: unknown = element ? Reflect.get(element, name) : undefined;
-  if (element && typeof method === 'function') void method.call(element);
+  if (element && typeof method === 'function') {
+    void method.call(element);
+  }
 };

@@ -85,7 +85,9 @@ export class CfFieldset {
         }
       }
     } else {
-      for (const control of this.disabledHere) control.disabled = false;
+      for (const control of this.disabledHere) {
+        control.disabled = false;
+      }
       this.disabledHere.clear();
     }
   };

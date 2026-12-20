@@ -79,14 +79,18 @@ export class CfFunnelChart extends CfChart {
 
   // The shares of a stage in words, or null when it has none. The second stage has only one, because the stage before it is the first.
   private shares({ ofFirst, ofBefore }: FunnelStage, i: number): string | null {
-    if (ofFirst === null) return null;
+    if (ofFirst === null) {
+      return null;
+    }
     const first = textOf(this.host, 'ofFirstStage', { share: shareText(ofFirst) });
     return i > 1 && ofBefore !== null ? textOf(this.host, 'ofStageBefore', { first, share: shareText(ofBefore) }) : first;
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const stage = this.stages[i];
-    if (!stage) return null;
+    if (!stage) {
+      return null;
+    }
     const value = formatValue(stage.value, this.fmt);
     const shares = this.shares(stage, i);
     return { label: stage.label, value: shares ? `${value}, ${shares}` : value };
@@ -94,7 +98,9 @@ export class CfFunnelChart extends CfChart {
 
   protected override renderTooltip(): VNode | null {
     const stage = this.stages[this.active];
-    if (!stage) return null;
+    if (!stage) {
+      return null;
+    }
     const shares = this.shares(stage, this.active);
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
@@ -108,7 +114,9 @@ export class CfFunnelChart extends CfChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const stage = this.activeChanged() ? this.stages[this.active] : undefined;
-    if (stage) this.cfPointFocus.emit({ index: this.active, label: stage.label, value: stage.value });
+    if (stage) {
+      this.cfPointFocus.emit({ index: this.active, label: stage.label, value: stage.value });
+    }
   }
 
   private measure(w: number): FunnelPlot {
@@ -123,7 +131,9 @@ export class CfFunnelChart extends CfChart {
     });
     const width = (i: number): number | null => {
       const value = values[i] ?? null;
-      if (value === null) return null;
+      if (value === null) {
+        return null;
+      }
       return value > 0 ? Math.max(SMALLEST_BAR, (value / largest) * Math.max(0, right - left)) : 0;
     };
     return {
@@ -143,7 +153,9 @@ export class CfFunnelChart extends CfChart {
   }
 
   protected override renderPlot(w: number): VNode | null {
-    if (!this.stages.length) return null;
+    if (!this.stages.length) {
+      return null;
+    }
     const m = this.measure(w);
     return <Fragment>{m.stages.map((stage, i) => this.renderStage(m, stage, i))}</Fragment>;
   }
@@ -156,7 +168,9 @@ export class CfFunnelChart extends CfChart {
     const middle = band.center(i);
     const top = middle - band.mark / 2;
     const share = this.ofFirstText(stage.ofFirst);
-    if (active) this.anchor = { x: m.center, y: top, below: top + band.mark, half: (width ?? 0) / 2 };
+    if (active) {
+      this.anchor = { x: m.center, y: top, below: top + band.mark, half: (width ?? 0) / 2 };
+    }
     return (
       <Fragment>
         <rect
@@ -191,7 +205,9 @@ export class CfFunnelChart extends CfChart {
   // The slope joins a bar to the bar of the next stage, so the eye follows the loss between them.
   private renderSlope({ band, center, width }: FunnelPlot, i: number): VNode | null {
     const [upper, lower] = [width(i), width(i + 1)];
-    if (upper === null || lower === null || i + 1 >= this.stages.length) return null;
+    if (upper === null || lower === null || i + 1 >= this.stages.length) {
+      return null;
+    }
     const [y0, y1] = [band.center(i) + band.mark / 2, band.center(i + 1) - band.mark / 2];
     return (
       <path

@@ -60,7 +60,9 @@ export class CfSummaryCard extends CfSkeletonElement {
 
   // The eyebrow and the title, which the page gives the card before its data arrives. The skeleton draws them too.
   private renderHeader(): VNode | null {
-    if (!(this.eyebrow || this.heading)) return null;
+    if (!(this.eyebrow || this.heading)) {
+      return null;
+    }
     const Heading = headingTag(this.headingLevel);
     return (
       <header part="header" class="cf-card__header">
@@ -107,7 +109,9 @@ export class CfSummaryCard extends CfSkeletonElement {
   }
 
   private renderRows(rows: readonly SummaryRow[]): VNode | null {
-    if (!rows.length) return null;
+    if (!rows.length) {
+      return null;
+    }
     return (
       <dl part="rows" class="cf-summary-card__rows">
         {rows.map((row) => (
@@ -125,7 +129,9 @@ export class CfSummaryCard extends CfSkeletonElement {
   }
 
   private renderLink(): VNode | null {
-    if (!this.linkText) return null;
+    if (!this.linkText) {
+      return null;
+    }
     return (
       <div part="footer" class="cf-summary-card__footer">
         <a part="link" class="cf-summary-card__link" href={this.href || undefined}>

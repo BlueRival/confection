@@ -111,14 +111,17 @@ export function categoryText({
   lineHeight?: number;
   turned?: boolean;
 }): VNode | null {
-  if (!lines) return null;
+  if (!lines) {
+    return null;
+  }
   const cls = `cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`;
-  if (turned)
+  if (turned) {
     return (
       <text class={cls} x={x} y={y} text-anchor="end" transform={`rotate(-45 ${x} ${y})`} pointer-events="none">
         {lines[0]}
       </text>
     );
+  }
   return (
     <text class={cls} x={x} y={y} text-anchor="middle" pointer-events="none">
       {lines.map((line, n) => (
@@ -162,7 +165,9 @@ export function dateAxisLabels({
   const last = nth(ts, -1);
   const every = Math.ceil(((last - nth(ts, 0)) / DAY + 1) / Math.max(2, Math.floor(room / 80)));
   const wanted = ts.filter((_, i) => i % every === 0);
-  if (wanted.at(-1) !== last) wanted.push(last);
+  if (wanted.at(-1) !== last) {
+    wanted.push(last);
+  }
   const placed = wanted.map((t): DateLabel => {
     const label = text(t);
     const edge = x(t) - textWidth(label, size, AXIS_GLYPH) / 2 < start + LABEL_GAP / 2;
@@ -208,7 +213,9 @@ export function endLabel({
 // last cell). Returns the new index, -1 for Escape, or undefined when the key is not a grid key. The edges do not wrap.
 export function gridIndex(event: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey'>, active: number, rows: number, cols: number): number | undefined {
   const n = rows * cols;
-  if (!n) return undefined;
+  if (!n) {
+    return undefined;
+  }
   const at = active < 0 ? 0 : active;
   const r = Math.floor(at / cols);
   const c = at % cols;
