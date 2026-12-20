@@ -59,6 +59,8 @@ async function read(page: Page): Promise<Record<Language, Shown>> {
 describe.concurrent.each(ENGINE_NAMES)('the library in other languages in %s', (engine) => {
   let browser: Browser;
   let shown: Record<Language, Shown>;
+  // 2 and 5 as this browser writes them in Arabic. Locale data differs between builds: some write 2, some write the Arabic-Indic digit.
+  let arabicNumbers: string[];
 
   beforeAll(async () => {
     browser = await launch(engine);
@@ -70,6 +72,7 @@ describe.concurrent.each(ENGINE_NAMES)('the library in other languages in %s', (
     await page.locator('body[data-languages="defined"]').waitFor({ state: 'attached' });
     await registerLibrary(page, [pagination, dateInput]);
     shown = await read(page);
+    arabicNumbers = z.array(z.string()).parse(await page.evaluate(() => [2, 5].map((n) => new Intl.NumberFormat('ar').format(n))));
   });
 
   afterAll(() => browser.close());
@@ -88,7 +91,7 @@ describe.concurrent.each(ENGINE_NAMES)('the library in other languages in %s', (
   });
 
   it('writes Arabic, mirrors the row of pages, and turns the arrow of Previous to point at the start of the line', () => {
-    expect([shown.ar.status, shown.ar.previous, shown.ar.navName]).toEqual(['الصفحة 2 من 5', 'السابق', 'ترقيم الصفحات']);
+    expect([shown.ar.status, shown.ar.previous, shown.ar.navName]).toEqual([`الصفحة ${arabicNumbers.join(' من ')}`, 'السابق', 'ترقيم الصفحات']);
     expect([shown.ar.nextLeftOfPrevious, shown.es.nextLeftOfPrevious]).toEqual([true, false]);
     expect(shown.ar.previousIcon).toBe('-1 1');
   });

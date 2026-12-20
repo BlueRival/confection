@@ -26,7 +26,7 @@ change in your application; `CHANGELOG.md` says which. The `confection` versions
 
 ## Use it with your brand
 
-Node 26 or later is needed.
+Node.js 22.18.0 or later is needed, on Linux or macOS.
 
 Write a config. Every section is optional, and a section you leave out has a default. `type` names all three fonts when it is given.
 

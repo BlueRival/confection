@@ -5,8 +5,10 @@
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, it } from 'vitest';
+import { z } from 'zod';
 import { type GitEnvironment } from '../.github/scripts/git.mts';
 import { makeRepo, removeRepo } from './repo.mts';
 
@@ -237,6 +239,45 @@ describe('a release script that reads no repository, run as a command', () => {
       stdout: '',
       stderr:
         'set-version: usage: set-version.mts [--preview] <revision|minor|major>\n',
+    });
+  });
+});
+
+describe('release-time, run as a command at the root of the repository', () => {
+  const ROOT = fileURLToPath(new URL('../', import.meta.url));
+  const { limitMinutes } = z
+    .object({ limitMinutes: z.number() })
+    .parse(JSON.parse(readFileSync(`${ROOT}.github/release-time.json`, 'utf8')));
+
+  it('warns when the release took longer than the limit, and exits 0', () => {
+    const ran = run('release-time.mts', [], {
+      cwd: ROOT,
+      environment: {
+        VERSION: '0.2.0',
+        MERGED_AT: '2026-12-19T08:00:00-07:00',
+        TIMES: JSON.stringify({ created: '2012-12-01T16:49:15.384Z', '0.2.0': '2026-12-20T01:00:00.000Z' }),
+      },
+    });
+
+    assert.deepEqual(ran, {
+      status: 0,
+      stdout: `::warning::The release, from the merge to npm, took 600.0 minutes, over the limit of ${String(limitMinutes)} minutes in .github/release-time.json.\n`,
+      stderr: '',
+    });
+  });
+
+  it('only warns, and exits 0, when its input is not valid: the package is already published', () => {
+    const ran = run('release-time.mts', [], {
+      cwd: ROOT,
+      environment: { VERSION: '0.2.0', MERGED_AT: 'yesterday', TIMES: '{}' },
+    });
+
+    assert.deepEqual(ran, {
+      status: 0,
+      stdout:
+        '::warning::The release time was not measured: VERSION, MERGED_AT or TIMES is not valid:\n' +
+        '  MERGED_AT: Invalid ISO datetime\n',
+      stderr: '',
     });
   });
 });
