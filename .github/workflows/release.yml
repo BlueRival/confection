@@ -60,3 +60,28 @@ jobs:
       # npm builds the library first (the script "prepack").
       - name: Upload the package
         run: npm stage publish
+
+  # The website pulls site/ from main every day; this signal makes it pull now. A failure here does not fail the release.
+  deploy-website:
+    name: Ask bluerival.com to deploy
+    needs: upload
+    if: ${{ !cancelled() && needs.upload.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    continue-on-error: true
+    permissions: {}
+    steps:
+      - name: Get the release bot's token for the website only
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: website
+          permission-contents: write
+      - name: Send the signal
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          WEBSITE: ${{ github.repository_owner }}/website
+        run: gh api --method POST "repos/$WEBSITE/dispatches" -f event_type=deploy
