@@ -302,10 +302,10 @@ export async function openPage(context: BrowserContext, at: PageFolders): Promis
   collectErrors(page, errors);
   const open = openRequests(page);
   try {
-    await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+    await page.goto(`${ORIGIN}/`, { waitUntil: 'load', timeout: 25_000 });
   } catch (error) {
     if (!(error instanceof playwrightErrors.TimeoutError)) throw error;
-    const state = await page.evaluate(() => `${document.readyState} at ${location.href}`).catch((reason: unknown) => String(reason));
+    const state = await page.evaluate(() => `${document.readyState} at ${location.href}, rounds of room ${String(Reflect.get(window, 'roomRounds'))}, last ${String(Reflect.get(window, 'roomLast'))}`).catch((reason: unknown) => String(reason));
     throw new Error(`The page ${path.basename(at.page)} did not load (${state}). Requests not finished: ${[...open].join(', ') || 'none'}. Errors: ${errors.join('; ') || 'none'}`, { cause: error });
   }
   await page.evaluate(drawn);
