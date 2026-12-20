@@ -43,8 +43,7 @@
         "src/shared/chart.helpers.ts",
         "src/shared/combobox/combobox-base.tsx",
         "src/shared/scatter-plot/scatter-plot-base.tsx",
-        "src/shared/scatter-plot/scatter-plot.types.ts",
-        "framework-tests/load-page.ts"
+        "src/shared/scatter-plot/scatter-plot.types.ts"
       ],
       "rules": { "confection/no-unknown": "off" }
     },
@@ -53,6 +52,8 @@
       // have it, so a helper inside such a function is right here.
       "files": [
         "framework-tests/load-page.ts",
+        "framework-tests/read-page.ts",
+        "framework-tests/modal-step.ts",
         "framework-tests/contrast-math.ts",
         "framework-tests/widths.ts",
         "framework-tests/container-width.ts",
