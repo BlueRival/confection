@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.4 - 2026-12-20
+
+- Internal: the label `release` starts the release queue again, through a `pull_request` workflow.
+
 ## 0.2.3 - 2026-12-20
 
 - Internal: the release queue waits until GitHub has its own push before it reads the head of the pull request.

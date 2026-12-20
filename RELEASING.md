@@ -8,7 +8,8 @@ Every merge into `main` is a release. Nobody sets a version or a tag by hand, an
    with nothing for users has one entry that starts with `Internal:`), and `## Change scope` holds one line, `change_scope: revision`, `minor` or `major`.
    The checks "Change scope" and "Change log" read both and show the version the pull request would get now.
 2. An admin of the repository approves the current head commit. For a pull request an admin opened, which GitHub does not let its author approve, the admin
-   adds the label `release`. A push after the approval needs a new approval. A `major` change needs the maintainer's own approval.
+   adds the label `release` (`release-label.yml` passes it on to the queue). A push after the approval needs a new approval. A `major` change needs the
+   maintainer's own approval.
 3. The release queue (`release-queue.yml`) takes one pull request at a time. It puts the branch on top of `main`, adds one commit that sets the version and
    writes the change log entries into `CHANGELOG.md` and `site/pages/overview/history.md`, waits for every required check, and merges.
 4. `main.yml` tags the merge `v<version>`.
