@@ -29,27 +29,30 @@ export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
     return found;
   };
   // An element in the slot that takes no room, with a line that is drawn only when the engine sees the width around it.
-  const seesWidth = (slot: HTMLSlotElement, host: Element): boolean | null => {
+  const probeIn = (slot: HTMLSlotElement, host: Element): HTMLDivElement => {
     const probe = document.createElement('div');
     probe.slot = slot.name;
     probe.style.cssText = 'position: absolute; inline-size: 100%';
-    const style = document.createElement('style');
-    const line = document.createElement('b');
-    probe.attachShadow({ mode: 'open' }).append(style, line);
+    probe.attachShadow({ mode: 'open' }).append(document.createElement('style'), document.createElement('b'));
     host.append(probe);
-    const width = probe.assignedSlot === slot && line.getClientRects().length > 0 ? widthAround(probe) : null;
-    style.textContent = `@container (min-width: ${(width ?? 0) * (1 - TOLERANCE)}px) and (max-width: ${(width ?? 0) * (1 + TOLERANCE)}px) { b { order: 1; } }`;
-    const sees = width === null ? null : getComputedStyle(line).order === '1';
-    probe.remove();
-    return sees;
+    return probe;
   };
-  const answers = new Map<string, boolean>();
-  for (const slot of [...document.querySelectorAll('[data-sheet="sample"]')].flatMap(slotsOf)) {
+  const partsOf = (probe: HTMLDivElement): [HTMLStyleElement, HTMLElement] => [...(probe.shadowRoot?.children ?? [])] as [HTMLStyleElement, HTMLElement];
+  const slots = [...document.querySelectorAll('[data-sheet="sample"]')].flatMap(slotsOf);
+  // Every slot gets its probe before any is measured, so the page is laid out once for all of them, not twice for each. A probe takes no room, so it
+  // does not change the width around another.
+  const asked = slots.flatMap((slot) => {
     const root = slot.getRootNode();
-    if (!(root instanceof ShadowRoot)) continue;
-    const name = `${root.host.localName} [${slot.name}]`;
-    const sees = answers.has(name) ? null : seesWidth(slot, root.host);
-    if (sees !== null) answers.set(name, sees);
+    return root instanceof ShadowRoot ? [{ slot, name: `${root.host.localName} [${slot.name}]`, probe: probeIn(slot, root.host) }] : [];
+  });
+  const measured = asked.map((one) => ({ ...one, width: one.probe.assignedSlot === one.slot && partsOf(one.probe)[1].getClientRects().length > 0 ? widthAround(one.probe) : null }));
+  for (const { probe, width } of measured) {
+    partsOf(probe)[0].textContent = `@container (min-width: ${(width ?? 0) * (1 - TOLERANCE)}px) and (max-width: ${(width ?? 0) * (1 + TOLERANCE)}px) { b { order: 1; } }`;
   }
+  const seen = measured.map(({ name, probe, width }) => ({ name, sees: width === null ? null : getComputedStyle(partsOf(probe)[1]).order === '1' }));
+  for (const { probe } of asked) probe.remove();
+  // One answer for each name of a slot in each component: that of its first slot that could be asked.
+  const answers = new Map<string, boolean>();
+  for (const { name, sees } of seen) if (sees !== null && !answers.has(name)) answers.set(name, sees);
   return { asked: answers.size, wrong: [...answers].filter(([, sees]) => !sees).map(([name]) => name) };
 }
