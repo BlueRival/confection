@@ -26,8 +26,9 @@ const mockApi =
   (world: World) =>
   (address: string): Unchecked => {
     const answers: Readonly<Record<string, Unchecked>> = {
-      [`repos/${REPO}/commits/v0.3.1`]: { sha: world.tagged },
-      [`repos/${REPO}/commits/v2.0.4`]: { sha: world.tagged },
+      // One file per page: the commit's own data is on every page, and its file list can be larger than gh's output may be.
+      [`repos/${REPO}/commits/tags/v0.3.1?per_page=1`]: { sha: world.tagged },
+      [`repos/${REPO}/commits/tags/v2.0.4?per_page=1`]: { sha: world.tagged },
       [`repos/${REPO}/commits/${world.tagged}/pulls`]: world.pulls,
       ...Object.fromEntries(world.branches.map((branch) => [`repos/${REPO}/branches/${branch}`, { name: branch }])),
       ...Object.fromEntries(

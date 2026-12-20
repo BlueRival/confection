@@ -1,3 +1,7 @@
+## 0.2.20 - 2026-12-20
+
+- Internal: the release check works on a tag whose commit changed many files.
+
 ## 0.2.19 - 2026-12-20
 
 - Internal: README badges for Scorecard and npm; the screen reader test image is pinned to its digest.

@@ -14,7 +14,7 @@
     }
   },
   "testDefinitions": {
-    "test:units": 713,
+    "test:units": 714,
     "test:specs": 1834,
     "test:minify": 4,
     "test:match-font": 4,
@@ -22,7 +22,7 @@
     "test:frameworks": 81
   },
   "vulnerabilities": 0,
-  "scorecard": 8.5,
+  "scorecard": 8.6,
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
     "testTime": ".github/test-time.json",
