@@ -41,6 +41,13 @@ describe('releaseSource', () => {
     assert.deepEqual(releaseSource('v0.3.1', REPO, mockApi(world)), { released: true, line: 'v0.3.1 is the merge commit of pull request #12 into main.' });
   });
 
+  it('releases a merge commit with a SHA-256 id, as this repository makes them', () => {
+    const merge = 'c'.repeat(64);
+    const pull = { number: 12, merge_commit_sha: merge, base: { ref: 'main' } };
+    const world = { tagged: merge, branches: ['main'], pulls: [pull], status: { main: 'behind' } };
+    assert.equal(releaseSource('v0.3.1', REPO, mockApi(world)).released, true);
+  });
+
   it('releases the merge commit at the tip of main', () => {
     const world = { tagged: MERGE, branches: ['main'], pulls: [mergedInto('main')], status: { main: 'identical' } };
     assert.equal(releaseSource('v0.3.1', REPO, mockApi(world)).released, true);

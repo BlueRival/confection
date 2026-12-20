@@ -4,6 +4,7 @@
 // asked through `api`, which the caller gives, so every case is tested with a mock of it.
 
 import { z } from 'zod';
+import { commitIdSchema } from './commit-id.mts';
 import { parseWith, type Unchecked } from './parse.mts';
 
 /** Asks the GitHub API for a path, such as repos/owner/name/branches/main. Undefined when GitHub has nothing there. */
@@ -19,7 +20,7 @@ const MAX_TEXT = 1000;
 const MAX_PULLS = 100;
 
 const tagSchema = z.string().max(MAX_TEXT).regex(/^v(\d+)\.\d+\.\d+$/u, 'not a version tag');
-const commitSchema = z.object({ sha: z.string().regex(/^[0-9a-f]{40}$/u) });
+const commitSchema = z.object({ sha: commitIdSchema });
 const pullsSchema = z.array(z.object({ number: z.int(), merge_commit_sha: z.string().max(MAX_TEXT).nullable(), base: z.object({ ref: z.string().max(MAX_TEXT) }) })).max(MAX_PULLS);
 const compareSchema = z.object({ status: z.string().max(MAX_TEXT) });
 
