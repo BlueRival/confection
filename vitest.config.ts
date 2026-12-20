@@ -10,6 +10,6 @@ export default defineConfig({
   test: {
     include: ['builder/**/*.test.ts', 'release-tests/**/*.test.mts'],
     env: { TMPDIR: '/tmp' },
-    coverage: { provider: 'v8', include: ['builder/**/*.ts', '.github/scripts/*.mts'], exclude: ['builder/**/*.test.ts', 'builder/**/*.spec.ts', 'builder/compiled/**', 'builder/font-match/measure-fonts.ts', 'builder/docs-site/browser/**', '.github/scripts/change-scope.mts', '.github/scripts/publish-tag.mts', '.github/scripts/release-order.mts'], reporter: ['text-summary', 'json-summary'], thresholds: { lines: 99.25, functions: 99.35, statements: 97.9, branches: 92.7 } },
+    coverage: { provider: 'v8', include: ['builder/**/*.ts', '.github/scripts/*.mts'], exclude: ['builder/**/*.test.ts', 'builder/**/*.spec.ts', 'builder/compiled/**', 'builder/font-match/measure-fonts.ts', 'builder/docs-site/browser/**', '.github/scripts/change-scope.mts', '.github/scripts/publish-tag.mts', '.github/scripts/release-order.mts', '.github/scripts/rerun.mts'], reporter: ['text-summary', 'json-summary'], thresholds: { lines: 99.25, functions: 99.35, statements: 97.9, branches: 92.7 } },
   },
 });

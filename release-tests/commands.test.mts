@@ -42,6 +42,57 @@ function run(script: string, args: readonly string[], place: Place): Ran {
 const ANYWHERE = SCRIPTS;
 
 describe('a release script that reads no repository, run as a command', () => {
+  it('rerun prints rerun, and why, when GitHub found no runner for every failed job', () => {
+    const ran = run('rerun.mts', [], {
+      cwd: ANYWHERE,
+      environment: {
+        ATTEMPT: '1',
+        JOBS: JSON.stringify([
+          {
+            name: 'Real run / macOS arm64, Node 22',
+            annotations: [
+              'The job was not acquired by Runner of type hosted even after multiple attempts',
+            ],
+          },
+        ]),
+      },
+    });
+
+    assert.deepEqual(ran, {
+      status: 0,
+      stdout:
+        'rerun: GitHub found no runner for: Real run / macOS arm64, Node 22\n',
+      stderr: '',
+    });
+  });
+
+  it('rerun prints stop, and why, when a job failed on its own', () => {
+    const ran = run('rerun.mts', [], {
+      cwd: ANYWHERE,
+      environment: {
+        ATTEMPT: '1',
+        JOBS: '[{"name":"Lint","annotations":["Process completed with exit code 1."]}]',
+      },
+    });
+
+    assert.deepEqual(ran, {
+      status: 0,
+      stdout: 'stop: Lint failed on its own\n',
+      stderr: '',
+    });
+  });
+
+  it('rerun fails, and says why, when JOBS is not a list of jobs', () => {
+    const ran = run('rerun.mts', [], {
+      cwd: ANYWHERE,
+      environment: { ATTEMPT: '1', JOBS: '{"name":"Lint"}' },
+    });
+
+    assert.equal(ran.status, 1);
+    assert.equal(ran.stdout, '');
+    assert.match(ran.stderr, /^JOBS is not a list of jobs:\n /u);
+  });
+
   it('publish-tag prints latest for a version above the latest on npm', () => {
     const ran = run('publish-tag.mts', [], {
       cwd: ANYWHERE,
