@@ -11,7 +11,10 @@ export const samples: readonly Sample[] = [
   {
     name: 'Four series with last values',
     tag: 'cf-interactive-legend',
-    settings: { label: 'Projects', items: PROJECTS.map((p, i) => ({ ...p, slot: i + 1, value: ['$2,330', '$1,930', '$1,880', '$1,420'][i]! })) },
+    settings: {
+      label: 'Projects',
+      items: PROJECTS.map((p, i) => ({ ...p, slot: i + 1, value: ['$2,330', '$1,930', '$1,880', '$1,420'].at(i) ?? '' })),
+    },
     html: '',
   },
   {

@@ -122,7 +122,7 @@ export class CfStackedAreaChart extends CfLineChartBase {
     if (!d) {
       return null;
     }
-    const rows = this.series.map((s, i) => ({ s, i })).reverse();
+    const rows = this.series.map((s, i) => ({ s, i })).toReversed();
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__label">{dateFormat(this.language, 'long').format(time(d.date))}</span>
@@ -230,7 +230,7 @@ export class CfStackedAreaChart extends CfLineChartBase {
     return this.series.map((s, i) => (
       <path
         class={`cf-stacked-area-chart__band cf-stacked-area-chart__band--s${this.slotOf(s, i)}`}
-        d={`M${this.edge(p, i).join('L')}L${this.lower(p, i).reverse().join('L')}Z`}
+        d={`M${this.edge(p, i).join('L')}L${this.lower(p, i).toReversed().join('L')}Z`}
       ></path>
     ));
   }

@@ -30,7 +30,7 @@ function problemsOf(html: string): string[] {
   const bytes = new TextEncoder().encode(html).length;
   return [
     ...(bytes > MAX_HTML_BYTES ? [`${bytes} bytes of HTML is over the ${MAX_HTML_BYTES / 1024} KB limit`] : []),
-    ...(/[^\x00-\x7F]/.test(html) ? ['the HTML has a non-ASCII character'] : []),
+    ...(/[\u0080-\uFFFF]/.test(html) ? ['the HTML has a non-ASCII character'] : []),
   ];
 }
 

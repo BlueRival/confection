@@ -183,7 +183,7 @@ export function connectorPath(points: readonly (readonly [number, number])[], bo
       continue;
     }
     const pieces = clearSpans(x, [Math.min(py, y), Math.max(py, y)], boxes);
-    const ordered = y > py ? pieces : pieces.map(([from, to]): [number, number] => [to, from]).reverse();
+    const ordered = y > py ? pieces : pieces.map(([from, to]): [number, number] => [to, from]).toReversed();
     for (const [from, to] of ordered) {
       moveTo(x, from);
       d += `V${to}`;
@@ -200,7 +200,7 @@ export function describeTask(t: GanttTask, nameOf: (id: string) => string, langu
     ? textOf(language, 'milestoneOn', { date: start })
     : textOf(language, 'fromTo', { from: start, to: longDate(time(endOf(t)), language) });
   const percent = formatValue(t.progress, { format: 'percent', language });
-  const done = !t.milestone && t.progress != null ? textOf(language, 'withProgress', { when, percent }) : when;
+  const done = !t.milestone && t.progress !== null && t.progress !== undefined ? textOf(language, 'withProgress', { when, percent }) : when;
   const after = t.dependsOn ?? [];
   if (!after.length) {
     return done;

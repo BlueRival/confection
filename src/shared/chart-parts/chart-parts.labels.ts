@@ -140,9 +140,9 @@ export interface ValueLabel {
  * Returns one boolean for each item, in the order of the items.
  */
 export function keepValuesClear(items: readonly ValueLabel[]): boolean[] {
-  const ranked = items.map((item, i) => ({ item, i })).sort((a, b) => b.item.priority - a.item.priority);
+  const ranked = items.map((item, i) => ({ item, i })).toSorted((a, b) => b.item.priority - a.item.priority);
   const kept = keepClear(ranked.map(({ item }) => valueBox({ x: item.x, y: item.y, text: item.text, anchor: 'middle' })));
-  const shown = new Array<boolean>(items.length).fill(false);
+  const shown = Array.from<boolean>({ length: items.length }).fill(false);
   ranked.forEach(({ i }, k) => {
     shown[i] = kept[k] ?? false;
   });
@@ -253,7 +253,7 @@ export function clearSpans(x: number, [y0, y1]: readonly [number, number], boxes
     .filter((box) => box.x0 - gap < x && x < box.x1 + gap)
     .map((box): [number, number] => [Math.max(y0, box.y0 - gap), Math.min(y1, box.y1 + gap)])
     .filter(([from, to]) => to > from)
-    .sort((a, b) => a[0] - b[0]);
+    .toSorted((a, b) => a[0] - b[0]);
   const spans: [number, number][] = [];
   let at = y0;
   for (const [from, to] of blocked) {
@@ -276,7 +276,7 @@ export const valueRow = Math.ceil(valueBox({ x: 0, y: 0, text: '' }).y1 - valueB
  * Returns a new list in the order of the input.
  */
 export function spreadLabels(ys: readonly number[], { gap, lo, hi }: { gap: number; lo: number; hi: number }): number[] {
-  const order = ys.map((_, i) => i).sort((a, b) => nth(ys, a) - nth(ys, b));
+  const order = ys.map((_, i) => i).toSorted((a, b) => nth(ys, a) - nth(ys, b));
   const placed = order.map((i) => nth(ys, i));
   const down = (): void =>
     placed.forEach((y, k) => {
@@ -290,7 +290,7 @@ export function spreadLabels(ys: readonly number[], { gap, lo, hi }: { gap: numb
     }
     down();
   }
-  const out = new Array<number>(ys.length);
+  const out = Array.from<number>({ length: ys.length });
   order.forEach((i, k) => {
     out[i] = nth(placed, k);
   });

@@ -10,7 +10,7 @@ export const NAME_LINE = 15.6;
  */
 export function spreadNames(ys: readonly number[], rows: readonly number[], { lo, hi }: { lo: number; hi: number }): number[] {
   const at = (list: readonly number[], i: number): number => list.at(i) ?? Number.NaN;
-  const order = ys.map((_, i) => i).sort((a, b) => at(ys, a) - at(ys, b));
+  const order = ys.map((_, i) => i).toSorted((a, b) => at(ys, a) - at(ys, b));
   const above: number[] = [];
   let room = 0;
   order.forEach((i, k) => {

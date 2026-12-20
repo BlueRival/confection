@@ -58,7 +58,7 @@ export const roadmapCounts = (
 
 // Initiatives in reading order: by lane, then by start.
 export function orderedOf(lanes: readonly RoadmapLane[], initiatives: readonly RoadmapInitiative[]): RoadmapInitiative[] {
-  return [...drawnInitiatives(lanes, initiatives)].sort(
+  return [...drawnInitiatives(lanes, initiatives)].toSorted(
     (a, b) =>
       lanes.findIndex((l) => l.key === a.lane) - lanes.findIndex((l) => l.key === b.lane) ||
       quarter(a.start) - quarter(b.start) ||

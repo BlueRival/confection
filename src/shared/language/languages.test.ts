@@ -13,13 +13,13 @@ const ENGLISH: Texts = english;
 const GRAMMAR_ONLY = new Set(['article']);
 
 const formsOf = (text: Text): string[] => (typeof text === 'string' ? [text] : Object.values(text).filter((words) => words !== undefined));
-const namesOf = (words: string): string[] => [...words.matchAll(/\{(\w+)\}/g)].flatMap((match) => (match[1] ? [match[1]] : [])).sort();
+const namesOf = (words: string): string[] => [...words.matchAll(/\{(\w+)\}/g)].flatMap((match) => (match[1] ? [match[1]] : [])).toSorted();
 const otherOf = (text: Text): string => (typeof text === 'string' ? text : text.other);
 const kept = (names: string[]): string[] => [...new Set(names.filter((name) => !GRAMMAR_ONLY.has(name)))];
 
 describe.each(Object.entries(LANGUAGES))('the texts in %s', (code, texts) => {
   it('have every key of English, and no other', () => {
-    expect(Object.keys(texts).sort()).toEqual(Object.keys(ENGLISH).sort());
+    expect(Object.keys(texts).toSorted()).toEqual(Object.keys(ENGLISH).toSorted());
   });
 
   it('put in the values English puts in, and no other', () => {

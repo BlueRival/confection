@@ -92,7 +92,7 @@ function assembleFiles(cfg: NormalizedConfig, parts: Parts, from: { readonly sem
   put('semantic/elevation.dark', toJson(parts.elevationDark));
   put('semantic/shape', toJson(parts.shape));
   put('semantic/type', typeFile(cfg, registry));
-  return new Map([...files].sort(([a], [b]) => (a < b ? -1 : 1)));
+  return new Map([...files].toSorted(([a], [b]) => (a < b ? -1 : 1)));
 }
 
 // The explicit form may give fewer colors than it has families: the families with none get one. A config that needs none is given back as it is.

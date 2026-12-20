@@ -45,7 +45,7 @@ describe('what the page says', () => {
   });
 
   it('describes the corners and lines of each brand of the demo as its file sets them', () => {
-    expect(demoBrands.map(({ file }) => file).sort()).toEqual(fs.readdirSync(path.join(PUBLIC, 'brands')).sort());
+    expect(demoBrands.map(({ file }) => file).toSorted()).toEqual(fs.readdirSync(path.join(PUBLIC, 'brands')).toSorted());
     for (const { says, file } of demoBrands) {
       const { shape } = parseConfig(JSON.parse(read(PUBLIC, 'brands', file)));
       expect(says).toContain(shape.corners === 0 ? 'square corners' : `corners of ${shape.corners} pixels`);

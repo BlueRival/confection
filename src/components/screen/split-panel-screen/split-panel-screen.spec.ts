@@ -19,7 +19,7 @@ const restores: Array<() => void> = [];
 afterEach(() =>
   restores
     .splice(0)
-    .reverse()
+    .toReversed()
     .forEach((restore) => restore()),
 );
 

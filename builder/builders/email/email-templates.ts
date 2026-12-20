@@ -53,7 +53,7 @@ export function layoutTemplates(files: TemplateFiles, count: number): TemplateFi
   const partials = { ...files, 'brand-band': bandPartial(count) };
   const ids = Object.keys(files)
     .filter((name) => LAYOUT.test(name))
-    .sort();
+    .toSorted();
   if (ids.length === 0) {
     throw new Error('there is no email layout');
   }

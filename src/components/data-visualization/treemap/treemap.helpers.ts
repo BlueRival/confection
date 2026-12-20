@@ -70,7 +70,7 @@ function leavesOf(g: ChartRow): TreemapLeaf[] {
       leaves.push({ label: String(l.label ?? ''), value: l.value });
     }
   }
-  return leaves.sort((a, b) => b.value - a.value);
+  return leaves.toSorted((a, b) => b.value - a.value);
 }
 
 // Groups, largest first, each with its leaves, largest first and with a slot. A flat list makes each item a group. More than MAX_GROUPS groups
@@ -82,13 +82,13 @@ export function treemapGroups(data: readonly ChartRow[], other: string): Treemap
       return { label: g.label ?? '', leaves, flat: !g.children, total: leaves.reduce((sum, l) => sum + l.value, 0), slot: 0 as number | 'other' };
     })
     .filter((g) => g.leaves.length)
-    .sort((a, b) => b.total - a.total);
+    .toSorted((a, b) => b.total - a.total);
   let list: ((typeof raw)[number] & { other?: boolean })[] = raw;
   if (raw.length > MAX_GROUPS) {
     const leaves = raw
       .slice(MAX_GROUPS - 1)
       .flatMap((g) => g.leaves.map((l) => ({ label: g.flat ? l.label : `${l.label}, ${g.label}`, value: l.value })))
-      .sort((a, b) => b.value - a.value);
+      .toSorted((a, b) => b.value - a.value);
     list = [
       ...raw.slice(0, MAX_GROUPS - 1),
       { label: other, leaves, total: leaves.reduce((s, l) => s + l.value, 0), flat: false, other: true, slot: 0 },

@@ -38,7 +38,7 @@ export function measureDownloads(folder: string, prefix = 'cf'): DownloadSizes {
   const scripts = fs
     .readdirSync(folder)
     .filter((file) => file.endsWith('.js'))
-    .sort();
+    .toSorted();
   const entries = scripts.filter((file) => file.startsWith(`${prefix}-`));
   const components = Object.fromEntries(
     entries.map((file) => [file.slice(0, -3), kb(reached(folder, file).reduce((sum, name) => sum + gzipped(name), 0))]),

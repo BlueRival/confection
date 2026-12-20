@@ -427,7 +427,7 @@ export interface BrandReport {
 
 // Runs in the page: the families of which a face loaded. The browser loads a face only for text that is drawn in it.
 const loadedFamilies = (): string[] =>
-  [...new Set([...document.fonts].filter((face) => face.status === 'loaded').map((face) => face.family.replace(/^"|"$/g, '')))].sort();
+  [...new Set([...document.fonts].filter((face) => face.status === 'loaded').map((face) => face.family.replace(/^"|"$/g, '')))].toSorted();
 
 /** The font families that the page drew text in. */
 export const readFonts = async (page: Page): Promise<readonly string[]> => z.array(z.string()).parse(await page.evaluate(loadedFamilies));

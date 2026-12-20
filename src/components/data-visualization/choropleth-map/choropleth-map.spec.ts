@@ -102,7 +102,7 @@ describe('choropleth-map', () => {
     expect(rows).toHaveLength(50);
     expect([rows[0], rows[1], rows[49]]).toEqual(['AlabamaNo data', 'Alaska10', 'WyomingNo data']);
     expect(rows).toContain('Maine0');
-    expect(rows).toContain('Texas' + 'No data');
+    expect(rows).toContain('TexasNo data');
     expect(rows).toContain('Wisconsin20');
   });
 

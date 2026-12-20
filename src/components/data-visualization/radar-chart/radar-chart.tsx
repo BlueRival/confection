@@ -209,7 +209,7 @@ export class CfRadarChart extends CfChart {
     const fmtTick = tickFormat(ticks, this.fmt);
     // The scale numbers start beside the top spoke at the height of their rings, clear of the points on the spoke, over the shapes, with a halo. The outer ones come
     // first, and one that would touch another is left out.
-    const outerFirst = [...ticks].reverse();
+    const outerFirst = [...ticks].toReversed();
     const keep = keepClear(
       outerFirst.map((t) =>
         labelBox({ x: cx + RING_VALUE_START, y: cy - radius(t) + 0.32 * FONT, text: fmtTick(t), size: FONT, glyph: AXIS_GLYPH, anchor: 'start' }),

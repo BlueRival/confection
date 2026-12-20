@@ -35,7 +35,7 @@ export const DURATION = 'duration';
 /** The slot of a component that has no name. */
 export const DEFAULT_SLOT = '';
 
-const unique = (names: readonly string[]): string[] => [...new Set(names)].sort();
+const unique = (names: readonly string[]): string[] => [...new Set(names)].toSorted();
 
 // The custom properties that a stylesheet sets on the root of the document, which is where the tokens are. A property that a rule sets on some
 // other element belongs to that element and is no token.
@@ -51,7 +51,7 @@ function rootProperties(css: string, prefix: string): string[] {
 export function readSheet(dist: string, samples: readonly SheetSample[]): Sheet {
   const read = (file: string): string => fs.readFileSync(path.join(dist, file), 'utf8');
   const { prefix, items } = libraryDescriptionSchema.parse(JSON.parse(read(DESCRIPTION_FILE)));
-  const components = items.flatMap((item) => item.components).sort((one, other) => (one.tag < other.tag ? -1 : 1));
+  const components = items.flatMap((item) => item.components).toSorted((one, other) => (one.tag < other.tag ? -1 : 1));
   const tags = new Set(components.map((component) => component.tag));
   const tokens = rootProperties(read(path.join('components', 'tokens.css')), prefix);
   // A class of the stylesheet that is the class of a whole element: not a part of one, not a variant of one, and not the tag of a component.

@@ -179,7 +179,7 @@ function render(root: SectionNode, scopes: Scopes): string {
     if (node.type === 'text') {
       out.push(node.value);
     } else if ('children' in node) {
-      todo.push(...sectionWork(node, work.scopes).reverse());
+      todo.push(...sectionWork(node, work.scopes).toReversed());
     } else {
       out.push(valueText(node, work.scopes));
     }

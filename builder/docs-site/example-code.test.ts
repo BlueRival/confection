@@ -32,10 +32,10 @@ const COMPONENTS = new Map(
   ].map((one) => [one.tag, one]),
 );
 
-const codeOf = (sample: Partial<Sample>, framework: Framework): string =>
-  exampleCode({ name: 'A sample', html: '', ...sample }, COMPONENTS)
-    [framework].map((file) => `${file.name}\n${file.code}`)
-    .join('\n\n');
+const codeOf = (sample: Partial<Sample>, framework: Framework): string => {
+  const files = exampleCode({ name: 'A sample', html: '', ...sample }, COMPONENTS)[framework];
+  return files.map((file) => `${file.name}\n${file.code}`).join('\n\n');
+};
 const TABLE: Partial<Sample> = { tag: 'cf-data-table', settings: { caption: 'The "best"', rows: [{ id: 'a' }], page: null } };
 const TWO_TABLES: Partial<Sample> = {
   html: '<cf-data-table data-inner="one"></cf-data-table><cf-data-table data-inner="two"></cf-data-table>',

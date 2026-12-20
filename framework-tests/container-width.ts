@@ -68,7 +68,9 @@ export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
   // One answer for each name of a slot in each component: that of its first slot that could be asked.
   const answers = new Map<string, boolean>();
   for (const { name, sees } of seen) {
-    if (sees !== null && !answers.has(name)) answers.set(name, sees);
+    if (sees !== null && !answers.has(name)) {
+      answers.set(name, sees);
+    }
   }
   return { asked: answers.size, wrong: [...answers].filter(([, sees]) => !sees).map(([name]) => name) };
 }

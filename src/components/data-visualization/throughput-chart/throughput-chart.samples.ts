@@ -18,7 +18,7 @@ const WEEKS = [
 ];
 const COUNTS = [9, 12, 7, 11, 14, 10, 8, 13, 15, 12, 9, 16, 14, 17];
 const rows = (count: number): { label: string; value: number }[] =>
-  WEEKS.slice(-count).map((label, i) => ({ label, value: COUNTS.slice(-count)[i]! }));
+  WEEKS.slice(-count).map((label, i) => ({ label, value: COUNTS.slice(-count).at(i) ?? 0 }));
 
 export const samples: readonly Sample[] = [
   {

@@ -108,7 +108,7 @@ async function changedBy(sample: Sample, setting: Setting, value: unknown): Prom
   return shown(host, setting.attr);
 }
 
-const missing = (wanted: Iterable<string>, have: ReadonlySet<string>): string[] => [...wanted].filter((name) => !have.has(name)).sort();
+const missing = (wanted: Iterable<string>, have: ReadonlySet<string>): string[] => [...wanted].filter((name) => !have.has(name)).toSorted();
 const union = (sets: readonly ReadonlySet<string>[]): Set<string> => new Set(sets.flatMap((one) => [...one]));
 
 /** What one setting does to the first sample of its component: what it renders after each other value. */
@@ -191,7 +191,7 @@ const SHEET_CLASS = /\.(cf-[a-z0-9_-]+)/g;
 export function sheetClasses(folder: string): string[] {
   const sheets = fs.readdirSync(folder).filter((name) => name.endsWith('.css') && !name.endsWith('.host.css'));
   const text = sheets.map((name) => fs.readFileSync(path.join(folder, name), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')).join('\n');
-  return [...new Set([...text.matchAll(SHEET_CLASS)].map((found) => found[1] ?? ''))].sort();
+  return [...new Set([...text.matchAll(SHEET_CLASS)].map((found) => found[1] ?? ''))].toSorted();
 }
 
 function allShown(seen: Seen): Shown[] {
@@ -199,7 +199,7 @@ function allShown(seen: Seen): Shown[] {
 }
 
 const declaredOnly = (names: readonly string[] | undefined, declared: readonly string[]): string[] =>
-  (names ?? []).filter((name) => declared.includes(name)).sort();
+  (names ?? []).filter((name) => declared.includes(name)).toSorted();
 
 // What a missing value looks like once it is written into the page.
 const BROKEN = /.{0,30}(?:\bNaN\b|\bundefined\b|\[object Object\]|\bInfinity\b|\bInvalid Date\b).{0,10}/g;
@@ -227,7 +227,7 @@ function checkNames(component: Component, seen: readonly Shown[], exceptions: Ex
 function checkSettings(component: Component, resultOf: (name: string) => SettingResult, exceptions: Exceptions): void {
   const names = component.props.map((setting) => setting.name);
   const changesNothing = names.filter((name) => resultOf(name).after.some((one) => one.text === resultOf(name).before.text));
-  expect({ changesNothing: changesNothing.sort() }).toEqual({ changesNothing: declaredOnly(exceptions.settings, names) });
+  expect({ changesNothing: changesNothing.toSorted() }).toEqual({ changesNothing: declaredOnly(exceptions.settings, names) });
 }
 
 /**
@@ -263,7 +263,7 @@ export function checkContract(folder: string, samples: readonly Sample[], except
     it('has stylesheets whose classes are all used and whose custom properties all exist', () => {
       const classesNotUsed = missing(sheetClasses(folder), union(allShown(seen).map((one) => one.classes)));
       expect({ classesNotUsed, propertiesNotDefined: undefinedProperties(folder) }).toEqual({
-        classesNotUsed: [...(exceptions.classes ?? [])].sort(),
+        classesNotUsed: [...(exceptions.classes ?? [])].toSorted(),
         propertiesNotDefined: [],
       });
     });

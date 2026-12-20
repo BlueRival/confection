@@ -234,7 +234,7 @@ export class CfFilterBar {
   }
 
   private clearAll(): void {
-    for (const filter of [...this._filters]) {
+    for (const filter of this._filters) {
       this.reset(filter);
     }
     this.focusAfter = 'search';

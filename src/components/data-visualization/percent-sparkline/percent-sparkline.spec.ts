@@ -23,7 +23,7 @@ describe('percent-sparkline by a person', () => {
   it('puts the lines for 0 and 100 at the ends of the scale, and the target line at its place between them', async () => {
     const root = await drawn('cf-percent-sparkline', { data: [10, 50, 90], target: 75 }, [120, 40]);
     const y = (selector: string): number[] => [...root.querySelectorAll(selector)].map((line) => Number(line.getAttribute('y1')));
-    const [top, bottom] = y('.cf-percent-sparkline__scale').sort((a, b) => a - b);
+    const [top, bottom] = y('.cf-percent-sparkline__scale').toSorted((a, b) => a - b);
     const [target] = y('.cf-percent-sparkline__target');
     expect(((bottom ?? 0) - (target ?? 0)) / ((bottom ?? 0) - (top ?? 0))).toBeCloseTo(0.75, 1);
     expect(root.querySelectorAll('.cf-percent-sparkline__target')).toHaveLength(1);

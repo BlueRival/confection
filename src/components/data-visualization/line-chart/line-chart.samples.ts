@@ -3,18 +3,18 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 const WAVE = [0, 38, -22, 61, 14, -47, 29, -8, 52, -31, 17, 44, -19, 6];
 const day = (n: number): string => `2026-10-${String(n).padStart(2, '0')}`;
 const make = (base: number, growth: number, phase: number): number[] =>
-  Array.from({ length: 30 }, (_, i) => Math.round(base + growth * i + WAVE[(i + phase) % WAVE.length]! * 2));
+  Array.from({ length: 30 }, (_, i) => Math.round(base + growth * i + (WAVE.at((i + phase) % WAVE.length) ?? 0) * 2));
 const STOREFRONT = make(2230, 6, 0);
 const BOOKING = make(1830, 4, 5);
 const RECORDS = make(1620, 9, 9);
 const THREE = Array.from({ length: 30 }, (_, i) => ({
   date: day(i + 1),
-  values: { storefront: STOREFRONT[i]!, booking: BOOKING[i]!, records: RECORDS[i]! },
+  values: { storefront: STOREFRONT.at(i) ?? 0, booking: BOOKING.at(i) ?? 0, records: RECORDS.at(i) ?? 0 },
 }));
-const ONE = Array.from({ length: 30 }, (_, i) => ({ date: day(i + 1), values: { storefront: STOREFRONT[i]! } }));
+const ONE = Array.from({ length: 30 }, (_, i) => ({ date: day(i + 1), values: { storefront: STOREFRONT.at(i) ?? 0 } }));
 const GAP = Array.from({ length: 30 }, (_, i) => ({
   date: day(i + 1),
-  values: { storefront: STOREFRONT[i]!, booking: i >= 12 && i <= 14 ? null : BOOKING[i]! },
+  values: { storefront: STOREFRONT.at(i) ?? 0, booking: i >= 12 && i <= 14 ? null : (BOOKING.at(i) ?? 0) },
 }));
 
 export const samples: readonly Sample[] = [

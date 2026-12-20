@@ -23,7 +23,7 @@ export function tokenEntries(root: TokenTree, start: readonly string[] = []): [r
     Object.entries(node)
       .filter(([key]) => !key.startsWith('$'))
       .map(([key, val]): [readonly string[], Token | TokenTree] => [[...path, key], val])
-      .reverse();
+      .toReversed();
   const stack = childrenOf(root, start);
   for (let next = stack.pop(); next !== undefined; next = stack.pop()) {
     const [path, val] = next;

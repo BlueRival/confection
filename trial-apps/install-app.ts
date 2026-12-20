@@ -67,7 +67,7 @@ export function missingExports(exports: unknown, paths: readonly string[]): stri
       stack.push(...Object.values(entry));
     }
   }
-  return missing.sort();
+  return missing.toSorted();
 }
 
 /** Makes one application in a folder and returns the folder to serve. */

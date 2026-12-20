@@ -167,7 +167,7 @@ function svgSamples(text: string): Sample[] {
 
 function mergeClusters(clusters: readonly Cluster[]): Cluster[] {
   const merged: Cluster[] = [];
-  for (const c of [...clusters].sort((p, q) => q.n - p.n)) {
+  for (const c of [...clusters].toSorted((p, q) => q.n - p.n)) {
     const m = merged.find((k) => Math.hypot(k.l - c.l, k.a - c.a, k.b - c.b) < MERGE_DISTANCE);
     if (!m) {
       merged.push({ ...c });
@@ -208,7 +208,7 @@ export function clusterColors(samples: readonly Sample[]): LogoColor[] {
   return mergeClusters(clusters)
     .map((c) => ({ ...c, share: c.n / total, chroma: Math.hypot(c.a, c.b) }))
     .filter((c) => c.share >= MIN_SHARE)
-    .sort((p, q) => q.share * q.chroma - p.share * p.chroma)
+    .toSorted((p, q) => q.share * q.chroma - p.share * p.chroma)
     .slice(0, MAX_CLUSTERS)
     .map((c) => {
       const rgb = toRgb({ mode: 'oklab', l: c.l, a: c.a, b: c.b });

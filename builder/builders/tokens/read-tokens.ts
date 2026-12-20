@@ -65,7 +65,7 @@ function placedTokens(files: readonly TokenFile[]): PlacedToken[] {
     }
     // The stack gives the last one pushed first, so the places go on it from the end.
     else {
-      pending.push(...placesInside(place).reverse());
+      pending.push(...placesInside(place).toReversed());
     }
   }
   return tokens;

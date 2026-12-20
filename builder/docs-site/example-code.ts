@@ -32,7 +32,7 @@ const inAttribute = (text: string): string => text.replaceAll('&', '&amp;').repl
 const kebab = (name: string): string => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
 const usedComponents = (tokens: readonly SampleToken[]): string[] =>
-  [...new Set(tokens.filter(isComponent).map((token) => pascal(token.tag)))].sort();
+  [...new Set(tokens.filter(isComponent).map((token) => pascal(token.tag)))].toSorted();
 const importOf = (names: readonly string[], framework: string): string[] =>
   names.length === 0 ? [] : [`import { ${names.join(', ')} } from '${PACKAGE}/${framework}';`];
 const declared = (constants: readonly Constant[]): string =>

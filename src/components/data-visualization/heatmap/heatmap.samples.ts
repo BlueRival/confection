@@ -20,14 +20,14 @@ const SPEND = PROJECTS.flatMap((p) =>
   MONTHS.map((m, i) => ({
     row: p.key,
     column: m.key,
-    value: Math.round((p.base * (1 + p.growth * i) * (1 + WAVE[(i + p.shift) % WAVE.length]! / 100)) / 10) * 10,
+    value: Math.round((p.base * (1 + p.growth * i) * (1 + (WAVE.at((i + p.shift) % WAVE.length) ?? 0) / 100)) / 10) * 10,
   })),
 );
 const FINDINGS = PROJECTS.slice(0, 5).flatMap((p, n) =>
   MONTHS.slice(4).map((m, i) => ({
     row: p.key,
     column: m.key,
-    value: Math.max(2, Math.round(40 - n * 5 - i * (2 + (n % 3)) + WAVE[(i + p.shift) % WAVE.length]! * 2)),
+    value: Math.max(2, Math.round(40 - n * 5 - i * (2 + (n % 3)) + (WAVE.at((i + p.shift) % WAVE.length) ?? 0) * 2)),
   })),
 );
 const UNBILLED = SPEND.filter(

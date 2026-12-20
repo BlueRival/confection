@@ -33,12 +33,12 @@ describe('writeFonts', () => {
   it('writes the stylesheet of the faces and a whole copy of the folder of each family', () => {
     writeFonts([FIRA], STOCK_FONTS, to);
     const sheet = fs.readFileSync(path.join(to, FONTS_SHEET), 'utf8');
-    const files = fs.readdirSync(path.join(to, 'fira-code')).sort();
+    const files = fs.readdirSync(path.join(to, 'fira-code')).toSorted();
     expect(files).toEqual(
       fs
         .readdirSync(path.join(STOCK_FONTS, 'fira-code'))
         .filter((file) => !file.endsWith('.spec.ts'))
-        .sort(),
+        .toSorted(),
     );
     expect(files).toContain('LICENSE.txt');
     expect(sheet.match(/@font-face/g)?.length).toBeGreaterThan(0);

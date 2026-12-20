@@ -68,7 +68,7 @@ const candidateOf =
 const tokenOf = ({ family, step }: Candidate): SyntaxToken => ({ family, step });
 
 // The steps of a family with the most chroma first. The sort is stable, so equal chroma keeps the order of the palette.
-const livelyFirst = (steps: readonly Candidate[]): Candidate[] => [...steps].sort((a, b) => b.chroma - a.chroma);
+const livelyFirst = (steps: readonly Candidate[]): Candidate[] => [...steps].toSorted((a, b) => b.chroma - a.chroma);
 
 const hueDistance = (a: number, b: number): number => {
   const apart = Math.abs(a - b) % 360;
@@ -110,7 +110,7 @@ const better = (a: readonly [number, number], b: readonly [number, number]): boo
 // primary joins the pool and a family serves more than one kind. The pool is in the order of hue, so a tie goes to the first hand-out in that order.
 function chooseFamilies(primary: Family, others: readonly Family[], choices: CodeColorChoices): Family[] {
   const injective = others.length >= choices.others.length;
-  const byHue = [...(injective ? others : [primary, ...others])].sort((a, b) => a.hue - b.hue);
+  const byHue = [...(injective ? others : [primary, ...others])].toSorted((a, b) => a.hue - b.hue);
   const found = assignments(byHue, choices.others.length, !injective).reduce<
     { readonly handOut: Family[]; readonly spread: readonly [number, number] } | undefined
   >((best, handOut) => {
@@ -131,7 +131,7 @@ export function syntaxColors(palette: SyntaxPalette, surface: string, choices: C
     throw new BuilderError(`The palette has no neutral family named ${palette.neutral}.`);
   }
   const neutral = neutralFamily.steps.map(candidateOf(neutralFamily.name, surface));
-  const byRatio = [...neutral].sort((a, b) => a.ratio - b.ratio);
+  const byRatio = [...neutral].toSorted((a, b) => a.ratio - b.ratio);
   const strongest = byRatio.at(-1);
   if (strongest === undefined) {
     throw new BuilderError(`The neutral family ${palette.neutral} has no steps.`);

@@ -26,7 +26,7 @@ export async function readSamples(source: string): Promise<readonly SheetSample[
   const files = fs
     .readdirSync(source, { recursive: true, encoding: 'utf8' })
     .filter((file) => file.endsWith(SAMPLES_END))
-    .sort();
+    .toSorted();
   const read = await Promise.all(
     files.map(async (file) => ({ file, module: moduleSchema.parse(await import(pathToFileURL(path.join(source, file)).href)) })),
   );

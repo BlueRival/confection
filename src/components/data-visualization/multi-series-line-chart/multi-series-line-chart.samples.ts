@@ -15,7 +15,10 @@ const rows = (n: number) =>
   Array.from({ length: 30 }, (_, i) => ({
     date: day(i + 1),
     values: Object.fromEntries(
-      PROJECTS.slice(0, n).map((p, k) => [p.key, Math.min(99.5, Math.round((p.start + p.rise * i + WAVE[(i + 3 * k) % WAVE.length]!) * 10) / 10)]),
+      PROJECTS.slice(0, n).map((p, k) => [
+        p.key,
+        Math.min(99.5, Math.round((p.start + p.rise * i + (WAVE.at((i + 3 * k) % WAVE.length) ?? 0)) * 10) / 10),
+      ]),
     ),
   }));
 

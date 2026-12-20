@@ -51,5 +51,5 @@ export function typesNamedBy(types: readonly NamedType[], files: Declarations): 
       pending.push({ file, declaration });
     }
   }
-  return [...found].map(([name, declaration]) => ({ name, declaration })).sort((a, b) => (a.name < b.name ? -1 : 1));
+  return [...found].map(([name, declaration]) => ({ name, declaration })).toSorted((a, b) => (a.name < b.name ? -1 : 1));
 }

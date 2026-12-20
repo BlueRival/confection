@@ -83,7 +83,7 @@ afterAll(() => removeWhole(base));
 
 describe.each(['source', 'lean', 'public'])('the build of the config %s', (name) => {
   it('writes what the components import, and nothing else there', () => {
-    expect(fs.readdirSync(at(name, 'src', 'generated')).sort()).toEqual(GENERATED);
+    expect(fs.readdirSync(at(name, 'src', 'generated')).toSorted()).toEqual(GENERATED);
   });
 
   it('writes the fonts and the types of the email module in the work folder', () => {
@@ -193,7 +193,7 @@ describe('a config with words of its own', () => {
   });
 
   it('copies the font files of its families', () => {
-    expect(fs.readdirSync(at('public', '.build', 'fonts')).sort()).toEqual([
+    expect(fs.readdirSync(at('public', '.build', 'fonts')).toSorted()).toEqual([
       'aleo',
       'atkinson-hyperlegible-mono',
       'atkinson-hyperlegible-next',
@@ -356,7 +356,7 @@ describe('the step after the Stencil build', () => {
   });
 
   it('delivers the fonts and the token values', () => {
-    expect(fs.readdirSync(at('public', 'dist', 'fonts')).sort()).toEqual(fs.readdirSync(at('public', '.build', 'fonts')).sort());
+    expect(fs.readdirSync(at('public', 'dist', 'fonts')).toSorted()).toEqual(fs.readdirSync(at('public', '.build', 'fonts')).toSorted());
     expect(text('public', 'dist', 'components', 'tokens.js')).toBe(text('public', 'src', 'generated', 'tokens.mjs'));
     expect(text('public', 'dist', 'components', 'tokens.d.ts')).toBe(text('public', 'src', 'generated', 'tokens.d.mts'));
   });

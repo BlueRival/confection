@@ -70,7 +70,7 @@ export class CfDivergingBarChart extends CfChart {
   // The bars in display order: largest increase first, largest decrease last, unless sort is "none".
   protected override get points(): ChartPoint[] {
     const rows = (this.data ?? []).map((d) => ({ label: d.label ?? '', value: d.value }));
-    return this.sort === 'none' ? rows : rows.sort((a, b) => (b.value ?? 0) - (a.value ?? 0));
+    return this.sort === 'none' ? rows : rows.toSorted((a, b) => (b.value ?? 0) - (a.value ?? 0));
   }
 
   protected override get tableColumns(): string[] {

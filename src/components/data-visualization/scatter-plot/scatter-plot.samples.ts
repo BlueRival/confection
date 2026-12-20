@@ -16,7 +16,7 @@ const build = (keys: string[]): { id: string; label: string; x: number; y: numbe
     (BASES[group] ?? []).flatMap((base, p) =>
       ENVS.map((env, e) => {
         const x = Math.round((base * FACTOR[env]) / 10) * 10;
-        const y = Math.max(1, Math.round(x / 380 + BONUS[env]! + ((g + p + e) % 4) * 2 - 2));
+        const y = Math.max(1, Math.round(x / 380 + (BONUS[env] ?? 0) + ((g + p + e) % 4) * 2 - 2));
         const label = `${group}-app${p + 1}-${env}`;
         return { id: label, label, x, y, group };
       }),
@@ -43,7 +43,7 @@ export const samples: readonly Sample[] = [
       groups: GROUPS,
       data: THREE,
       references: [{ axis: 'y', value: 25, label: 'Finding limit, 25', variant: 'threshold' }],
-      annotations: [{ id: THREE[0]!.id, text: `${THREE[0]!.label}: ${THREE[0]!.y} findings` }],
+      annotations: THREE.slice(0, 1).map((point) => ({ id: point.id, text: `${point.label}: ${point.y} findings` })),
       summary: 'Projects with more spend tend to have more open findings.',
     },
     html: '',

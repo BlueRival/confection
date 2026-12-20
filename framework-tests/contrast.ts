@@ -45,7 +45,9 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
   const isSkipped = (one: Element): boolean => {
     // The label of a control that is not available is part of that control.
     for (let at: Element | null = one; at !== null; at = behind(at)) {
-      if (at.matches(SKIPPED) || (at instanceof HTMLLabelElement && at.control?.matches(':disabled') === true)) return true;
+      if (at.matches(SKIPPED) || (at instanceof HTMLLabelElement && at.control?.matches(':disabled') === true)) {
+        return true;
+      }
     }
     return false;
   };
@@ -104,7 +106,7 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
   const shapesUnder = (text: SVGGraphicsElement): Segment[][] | string => {
     const box = text.getBoundingClientRect();
     const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
-    const shapes = [...(text.ownerSVGElement?.querySelectorAll('rect, circle, ellipse, path, polygon') ?? [])].reverse();
+    const shapes = [...(text.ownerSVGElement?.querySelectorAll('rect, circle, ellipse, path, polygon') ?? [])].toReversed();
     const layers: Segment[][] = [];
     for (const shape of shapes.filter(
       (one) => one.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING && !one.closest('pattern, defs'),
@@ -137,7 +139,7 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
       return below;
     }
     let backdrop: Segment[] | null = plain([255, 255, 255, 1]);
-    for (const layer of top.concat(below).reverse()) {
+    for (const layer of top.concat(below).toReversed()) {
       backdrop = backdrop === null ? null : math.compose(layer, backdrop);
     }
     return backdrop ?? 'a gradient over a gradient';
@@ -163,7 +165,9 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
   }
   const sampleOf = (one: Element): string => {
     for (let at: Element | null = one; at !== null; at = behind(at)) {
-      if (at instanceof HTMLElement && at.dataset['sheet'] === 'sample') return at.title;
+      if (at instanceof HTMLElement && at.dataset['sheet'] === 'sample') {
+        return at.title;
+      }
     }
     return '';
   };

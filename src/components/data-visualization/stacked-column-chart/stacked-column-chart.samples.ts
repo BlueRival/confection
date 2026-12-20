@@ -5,10 +5,10 @@ const day = (n: number): string => `2026-10-${String(n).padStart(2, '0')}`;
 const SPEND = Array.from({ length: 14 }, (_, i) => ({
   label: day(i + 1),
   values: {
-    compute: Math.round(980 + 7 * i + WAVE[i % WAVE.length]!),
-    storage: Math.round(340 + 2 * i + WAVE[(i + 4) % WAVE.length]! / 3),
-    network: Math.round(190 + WAVE[(i + 7) % WAVE.length]! / 4),
-    analytics: Math.round(360 + 5 * i + WAVE[(i + 9) % WAVE.length]! / 2),
+    compute: Math.round(980 + 7 * i + (WAVE.at(i % WAVE.length) ?? 0)),
+    storage: Math.round(340 + 2 * i + (WAVE.at((i + 4) % WAVE.length) ?? 0) / 3),
+    network: Math.round(190 + (WAVE.at((i + 7) % WAVE.length) ?? 0) / 4),
+    analytics: Math.round(360 + 5 * i + (WAVE.at((i + 9) % WAVE.length) ?? 0) / 2),
   },
 }));
 const FINDINGS: [string, number, number, number, number][] = [
@@ -24,7 +24,7 @@ const FINDINGS: [string, number, number, number, number][] = [
 ];
 const TICKETS = ['Aug 31', 'Sep 7', 'Sep 14', 'Sep 21', 'Sep 28', 'Oct 5', 'Oct 12', 'Oct 19'].map((label, i) => ({
   label,
-  values: { opened: 42 + [0, 6, -4, 9, 3, -2, 5, 1][i]!, closed: 38 + [2, 4, 1, 8, 6, 3, 7, 5][i]! },
+  values: { opened: 42 + ([0, 6, -4, 9, 3, -2, 5, 1].at(i) ?? 0), closed: 38 + ([2, 4, 1, 8, 6, 3, 7, 5].at(i) ?? 0) },
 }));
 
 export const samples: readonly Sample[] = [

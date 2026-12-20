@@ -82,7 +82,7 @@ beforeAll(async () => {
 describe('the contact sheet read aloud', () => {
   it('has every sample read, with no error on the page', () => {
     expect(errors).toEqual([]);
-    expect(readings.map(keyOf).sort()).toEqual(samples.map(({ element, name }) => `${element}: ${name}`).sort());
+    expect(readings.map(keyOf).toSorted()).toEqual(samples.map(({ element, name }) => `${element}: ${name}`).toSorted());
   });
 
   it('has no silent sample but the ones that have nothing to say', () => {
@@ -90,8 +90,8 @@ describe('the contact sheet read aloud', () => {
       readings
         .filter(({ speech }) => speech === '')
         .map(keyOf)
-        .sort(),
-    ).toEqual(Object.keys(SAYS_NOTHING).sort());
+        .toSorted(),
+    ).toEqual(Object.keys(SAYS_NOTHING).toSorted());
   });
 
   it('has every name and every text said', () => {

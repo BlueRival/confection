@@ -16,7 +16,7 @@ const isDarker = (hex: string, than: string): boolean => contrast(WHITE, hex) > 
 
 /** The hover and the pressed color of a fill: the two nearest colors of the ramp on one side of it, or null when neither side has two that fit. */
 export function statesOf(rest: string, ramp: readonly string[], { first, fits }: StateRules): readonly [string, string] | null {
-  const usable = ramp.filter((hex) => contrast(rest, hex) >= SEEN && fits(hex)).sort((one, other) => contrast(rest, one) - contrast(rest, other));
+  const usable = ramp.filter((hex) => contrast(rest, hex) >= SEEN && fits(hex)).toSorted((one, other) => contrast(rest, one) - contrast(rest, other));
   const darker = usable.filter((hex) => isDarker(hex, rest));
   const lighter = usable.filter((hex) => !isDarker(hex, rest));
   const sides = first === 'darker' ? [darker, lighter] : [lighter, darker];

@@ -175,7 +175,7 @@ describe('a release script that reads no repository, run as a command', () => {
     assert.deepEqual(ran, {
       status: 1,
       stdout: '',
-      stderr: '4.1.12 is not on npm yet. Releases are published in order: run the release of ' + 'v4.1.12 first, then run this one again.\n',
+      stderr: '4.1.12 is not on npm yet. Releases are published in order: run the release of v4.1.12 first, then run this one again.\n',
     });
   });
 
@@ -233,8 +233,7 @@ describe('a release script that reads no repository, run as a command', () => {
     assert.deepEqual(ran, {
       status: 1,
       stdout: '',
-      stderr:
-        'change_scope: missing. Add one line to the description: ' + '"change_scope: revision", "change_scope: minor" or "change_scope: major".\n',
+      stderr: 'change_scope: missing. Add one line to the description: "change_scope: revision", "change_scope: minor" or "change_scope: major".\n',
     });
   });
 
@@ -247,7 +246,7 @@ describe('a release script that reads no repository, run as a command', () => {
     assert.deepEqual(ran, {
       status: 1,
       stdout: '',
-      stderr: 'BODY or DEFAULT_SCOPE is not valid:\n' + '  BODY: Too big: expected string to have <=100000 characters\n',
+      stderr: 'BODY or DEFAULT_SCOPE is not valid:\n  BODY: Too big: expected string to have <=100000 characters\n',
     });
   });
 
@@ -291,7 +290,7 @@ describe('release-time, run as a command at the root of the repository', () => {
 
     assert.deepEqual(ran, {
       status: 0,
-      stdout: '::warning::The release time was not measured: VERSION, MERGED_AT or TIMES is not valid:\n' + '  MERGED_AT: Invalid ISO datetime\n',
+      stdout: '::warning::The release time was not measured: VERSION, MERGED_AT or TIMES is not valid:\n  MERGED_AT: Invalid ISO datetime\n',
       stderr: '',
     });
   });

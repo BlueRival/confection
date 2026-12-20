@@ -39,9 +39,11 @@ export const parseTime = (text: string | null | undefined, language: string): Ti
     return { value: '', problem: '' };
   }
   // Longest word first, so a short word inside a longer one (the Arabic a.m. inside its midnight) does not break the longer one.
-  const words = WORDS.map((key) => ({ key, word: plain(language, textOf(language, key)) })).sort((a, b) => b.word.length - a.word.length);
+  const words = WORDS.map((key) => ({ key, word: plain(language, textOf(language, key)) })).toSorted((a, b) => b.word.length - a.word.length);
   for (const { key, word } of words) {
-    if (word) t = t.replace(word, key);
+    if (word) {
+      t = t.replace(word, key);
+    }
   }
   if (t === 'noon') {
     return { value: '12:00', problem: '' };

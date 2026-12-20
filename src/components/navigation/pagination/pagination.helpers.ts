@@ -20,7 +20,7 @@ export type PageEntry = PageNumber | PageGap;
 // The page numbers to show: first, last, current, 1 neighbor each side. A gap of exactly 1 page shows that page.
 export const pageEntries = (last: number, current: number): PageEntry[] => {
   const wanted = new Set([1, last, current - 1, current, current + 1].filter((n) => n >= 1 && n <= last));
-  const numbers = [...wanted].sort((a, b) => a - b);
+  const numbers = [...wanted].toSorted((a, b) => a - b);
   const entries: PageEntry[] = [];
   numbers.forEach((n, i) => {
     const before = numbers[i - 1];

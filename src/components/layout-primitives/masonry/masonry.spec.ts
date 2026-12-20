@@ -22,7 +22,7 @@ describe('placing the items', () => {
 
   it('never starts an item above the one before it', () => {
     const tops = placeItems([300, 20, 180, 20, 20, 400, 90, 10, 10, 60], 4, 16).map(({ top }) => top);
-    expect(tops).toEqual([...tops].sort((a, b) => a - b));
+    expect(tops).toEqual([...tops].toSorted((a, b) => a - b));
   });
 
   it('puts the items under each other, with the gap between them, when there is one column', () => {

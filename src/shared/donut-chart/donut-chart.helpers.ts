@@ -56,7 +56,7 @@ export interface Fold {
 export function partsOf(data: readonly ChartRow[], { limit, keep, other }: Fold): DonutPart[] {
   const rows = data
     .map((d) => ({ label: d.label ?? '', value: Math.max(0, d.value ?? 0), color: colorOf(d.color), other: false }))
-    .sort((a, b) => b.value - a.value);
+    .toSorted((a, b) => b.value - a.value);
   const folded = rows.length > limit;
   const kept = folded ? rows.slice(0, keep) : rows;
   if (folded) {

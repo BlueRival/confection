@@ -9,7 +9,7 @@ export function readEmailTemplates(folder: string): TemplateFiles {
   const names = fs
     .readdirSync(folder)
     .filter((file) => file.endsWith('.html'))
-    .sort();
+    .toSorted();
   return templateFilesSchema.parse(
     Object.fromEntries(names.map((file) => [path.basename(file, '.html'), fs.readFileSync(path.join(folder, file), 'utf8')])),
   );

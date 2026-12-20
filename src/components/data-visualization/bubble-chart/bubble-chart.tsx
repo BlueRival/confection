@@ -78,7 +78,7 @@ export class CfBubbleChart extends CfScatterPlotBase {
       : [[this.sizeLabel ?? textOf(this.host, 'size'), '']];
   }
   protected override drawOrder(items: { p: ScatterItem; i: number }[]): { p: ScatterItem; i: number }[] {
-    return [...items].sort((a, b) => (b.p.size ?? 0) - (a.p.size ?? 0));
+    return [...items].toSorted((a, b) => (b.p.size ?? 0) - (a.p.size ?? 0));
   }
 
   protected override mark(p: ScatterItem, x: number, y: number): VNode {

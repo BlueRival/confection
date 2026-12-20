@@ -72,5 +72,5 @@ export const STEPS: Readonly<Record<number, readonly number[] | undefined>> = {
 };
 
 // Row by row, west to east: the order of the arrow keys.
-export const READING: StateTile[] = [...STATES].sort((a, b) => a.row - b.row || a.col - b.col);
-export const BY_NAME: StateTile[] = [...STATES].sort((a, b) => a.name.localeCompare(b.name));
+export const READING: StateTile[] = [...STATES].toSorted((a, b) => a.row - b.row || a.col - b.col);
+export const BY_NAME: StateTile[] = [...STATES].toSorted((a, b) => a.name.localeCompare(b.name));

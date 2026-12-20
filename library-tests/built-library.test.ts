@@ -61,7 +61,7 @@ describe('the files of the package', () => {
 
   it('registers every component in the module that registers all, and no other', () => {
     const calls = [...read(path.join(COMPONENTS, 'define-all.js')).matchAll(/^ {2}defineCustomElement(\w+)\(\);$/gm)].map((found) => found[1]);
-    expect(calls.sort()).toEqual(tags.map(pascal).sort());
+    expect(calls.toSorted()).toEqual(tags.map(pascal).toSorted());
   });
 
   it('has every file that the package offers to an application', () => {
@@ -111,7 +111,7 @@ describe('the description of the library', () => {
   it('holds every component of the library once, under an item, with the prefix of the library', () => {
     const { prefix: stated, items } = described();
     expect(stated).toBe(prefix);
-    expect(items.flatMap((item) => item.components.map((component) => component.tag)).sort()).toEqual([...tags].sort());
+    expect(items.flatMap((item) => item.components.map((component) => component.tag)).toSorted()).toEqual([...tags].toSorted());
   });
 
   it('holds every class that a page can use: each class of the stylesheet of the elements belongs to an item or to the base styles', () => {
@@ -132,7 +132,7 @@ describe('the description of the library', () => {
     // The four properties with no name of a color are what the attribute data-color sets on one element.
     const onElement = ['background', 'foreground', 'border', 'icon'].map((part) => `--${prefix}-palette-${part}`);
     const set = [...read(path.join(COMPONENTS, 'tokens.css')).matchAll(/(?<=[{;])(--[\w-]+):/g)].map((found) => found[1] ?? '');
-    expect([...held, ...parts, ...onElement].sort()).toEqual([...new Set(set)].sort());
+    expect([...held, ...parts, ...onElement].toSorted()).toEqual([...new Set(set)].toSorted());
   });
 
   it('holds the declaration of every type that a declaration in it names, but for those of the browser and of TypeScript', () => {
@@ -195,7 +195,7 @@ describe('the library rendered on a server', () => {
   it('renders every component, with no error', async () => {
     const rendered = await render(tags.map((tag) => `<${tag}></${tag}>`).join(''));
     expect(rendered.diagnostics).toEqual([]);
-    expect(rendered.components.map((component) => component.tag).sort()).toEqual([...tags].sort());
+    expect(rendered.components.map((component) => component.tag).toSorted()).toEqual([...tags].toSorted());
     expect(tags.filter((tag) => !new RegExp(`<${tag} [^>]*class="[^"]*hydrated`).test(rendered.html))).toEqual([]);
   });
 

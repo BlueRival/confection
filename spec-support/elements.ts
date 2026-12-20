@@ -36,14 +36,14 @@ const foldersIn = (folder: string): string[] =>
     .readdirSync(path.join(ROOT, folder), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .sort();
+    .toSorted();
 
 const filesIn = (folder: string): string[] =>
   fs
     .readdirSync(path.join(ROOT, folder), { withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => entry.name)
-    .sort();
+    .toSorted();
 
 function tokenGroupsIn(folder: string, pattern: RegExp): LibraryElement[] {
   return filesIn(folder).flatMap((file) => {

@@ -123,7 +123,7 @@ export class CfGanttChart extends CfChart {
       this.phaseFor(t).label || textOf(this.host, 'none'),
       dateFormat(this.language, 'long').format(time(t.start)),
       t.milestone ? textOf(this.host, 'milestone') : dateFormat(this.language, 'long').format(time(endOf(t))),
-      t.milestone || t.progress == null ? textOf(this.host, 'none') : formatValue(t.progress, { format: 'percent' }),
+      t.milestone || t.progress === null || t.progress === undefined ? textOf(this.host, 'none') : formatValue(t.progress, { format: 'percent' }),
       (t.dependsOn ?? []).map((id) => this.nameOf(id)).join(', ') || textOf(this.host, 'none'),
     ]);
   }
@@ -186,7 +186,9 @@ export class CfGanttChart extends CfChart {
     const line = timelineOf(this.taskList, x0, x1);
     const geo: Record<string, GanttRow> = {};
     for (const g of rows) {
-      if (g.r.type === 'task') geo[g.r.task.id] = g;
+      if (g.r.type === 'task') {
+        geo[g.r.task.id] = g;
+      }
     }
     return {
       w,

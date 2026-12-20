@@ -13,7 +13,7 @@ export function sortRows(rows: readonly DataRow[], key: string, direction: strin
   const sign = direction === 'descending' ? -1 : 1;
   return rows
     .map((row, index) => ({ row, index }))
-    .sort((a, b) => {
+    .toSorted((a, b) => {
       const x = a.row[key];
       const y = b.row[key];
       if (isMissing(x) && isMissing(y)) {

@@ -86,7 +86,11 @@ const build = (inputs: Inputs, cfg: NormalizedConfig = inputs.cfg) => buildData(
 const members = (data: unknown, names: readonly string[]): unknown => {
   const found: Record<string, unknown> = {};
   if (typeof data === 'object' && data !== null) {
-    for (const [key, value] of Object.entries(data)) if (names.includes(key)) found[key] = value;
+    for (const [key, value] of Object.entries(data)) {
+      if (names.includes(key)) {
+        found[key] = value;
+      }
+    }
   }
   return found;
 };

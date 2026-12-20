@@ -41,8 +41,10 @@ describe.concurrent.each(ENGINE_NAMES)('the open list of a select in %s', (engin
       await frame();
       await frame();
       const root = document.querySelector('.hydrated')?.shadowRoot;
-      const [field, list] = ['combobox', 'listbox'].map((role) => root?.querySelector(`[role="${role}"]`)?.getBoundingClientRect() ?? new DOMRect());
-      return { left: Math.round(list!.left - field!.left), below: Math.round(list!.top - field!.bottom), scrolled: scrollY };
+      const [field = new DOMRect(), list = new DOMRect()] = ['combobox', 'listbox'].map(
+        (role) => root?.querySelector(`[role="${role}"]`)?.getBoundingClientRect() ?? new DOMRect(),
+      );
+      return { left: Math.round(list.left - field.left), below: Math.round(list.top - field.bottom), scrolled: scrollY };
     });
 
   it('stays at its field when the page scrolls, and no script moves it', async () => {

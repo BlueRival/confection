@@ -218,7 +218,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   }
 
   // Cycles ascending, descending, none.
-  private sort(column: DataColumn): void {
+  private cycleSort(column: DataColumn): void {
     const current = this.sortKey === column.key ? this.sortDirection : 'none';
     const next: Readonly<Record<SortDirection, SortDirection>> = { none: 'ascending', ascending: 'descending', descending: 'none' };
     const direction = next[current] ?? 'ascending';
@@ -289,7 +289,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
     return (
       <th scope="col" part="header-cell" class={classes} aria-sort={ariaSort}>
         {column.sortable ? (
-          <button type="button" class="cf-data-table__sort" part="sort-button" onClick={() => this.sort(column)}>
+          <button type="button" class="cf-data-table__sort" part="sort-button" onClick={() => this.cycleSort(column)}>
             <span>{column.label}</span>
             <Icon name={iconName} class={`cf-data-table__sort-icon${sorted ? ' cf-data-table__sort-icon--active' : ''}`} />
           </button>

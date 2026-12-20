@@ -104,7 +104,9 @@ export class CfFormField {
 
   private unwire(): void {
     for (const [control, names] of this.owned) {
-      for (const name of names) control.removeAttribute(name);
+      for (const name of names) {
+        control.removeAttribute(name);
+      }
     }
     this.owned.clear();
   }

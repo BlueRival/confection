@@ -16,7 +16,9 @@ export const entriesOf = (options: readonly SelectItem[] | null | undefined, pla
 // The index of the nearest enabled entry from `from` going toward `step` (1 or -1), or -1 when there is none. A loop, not a recursion.
 export const nearestEnabled = (entries: readonly SelectEntry[], from: number, step: number): number => {
   for (let i = from; i >= 0 && i < entries.length; i += step) {
-    if (!entries[i]?.disabled) return i;
+    if (!entries[i]?.disabled) {
+      return i;
+    }
   }
   return -1;
 };

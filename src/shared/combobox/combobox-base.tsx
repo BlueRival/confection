@@ -87,7 +87,7 @@ export abstract class CfComboboxBase extends CfTextControl {
     return '';
   }
   protected get hasValue(): boolean {
-    return this.value !== '' && this.value != null;
+    return this.value !== '' && this.value !== null && this.value !== undefined;
   }
   protected override get isEmpty(): boolean {
     return !this.hasValue && !this._text;

@@ -30,7 +30,7 @@ function tokensOf(tree: TokenTree, file: string): GroupToken[] {
       }
     }
   }
-  return found.sort((a, b) => (a.path < b.path ? -1 : 1));
+  return found.toSorted((a, b) => (a.path < b.path ? -1 : 1));
 }
 
 /** The files of a group: `<name>.tokens.json`, or one file for each theme, `<name>.light.tokens.json` and `<name>.dark.tokens.json`. */

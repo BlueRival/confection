@@ -26,5 +26,5 @@ export const generatedProperties = (): ReadonlySet<string> => new Set(names(shee
 export function undefinedProperties(folder: string): string[] {
   const own = sheetsIn(folder);
   const defined = new Set([...generatedProperties(), ...names(own, DEFINED)]);
-  return [...new Set(names(own, READ))].filter((name) => !defined.has(name)).sort();
+  return [...new Set(names(own, READ))].filter((name) => !defined.has(name)).toSorted();
 }

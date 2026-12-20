@@ -147,7 +147,7 @@ export function fontData(
 
 // The weight a browser renders when the family has no face for the requested one (CSS font matching).
 function renderedWeight(wanted: number, available: readonly number[]): number | undefined {
-  const sorted = [...available].sort((a, b) => a - b);
+  const sorted = [...available].toSorted((a, b) => a - b);
   if (wanted > 500) {
     return sorted.find((w) => w >= wanted) ?? sorted.filter((w) => w < wanted).at(-1);
   }
@@ -201,7 +201,7 @@ export function weightReport(cfg: NormalizedConfig, registry: Registry, roles: T
   const lines: string[] = [];
   for (const role of ROLES) {
     const font = cfg.type[role];
-    for (const [weight, tokens] of [...(used[role] ?? [])].sort((a, b) => a[0] - b[0])) {
+    for (const [weight, tokens] of [...(used[role] ?? [])].toSorted((a, b) => a[0] - b[0])) {
       if (font.weights.includes(weight)) {
         continue;
       }

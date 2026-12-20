@@ -55,7 +55,7 @@ function unreachable(listed: ReadonlySet<string>): string[] {
       }
     }
   }
-  return faults.sort();
+  return faults.toSorted();
 }
 
 describe('.github/scripts/package.json', () => {

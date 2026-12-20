@@ -238,7 +238,7 @@ export class CfPagination {
     if (!options.length || !(size > 0)) {
       return null;
     }
-    const sizes = options.includes(size) ? options : [...options, size].sort((a, b) => a - b);
+    const sizes = options.includes(size) ? options : [...options, size].toSorted((a, b) => a - b);
     return (
       <div class="cf-pagination__page-size">
         <label class="cf-pagination__page-size-label" htmlFor={`${this.uid}-size`}>

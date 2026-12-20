@@ -70,7 +70,7 @@ describe('seedsFromLogo', () => {
 
   it('reads a PNG with no opacity', () => {
     const colors = seedsFromLogo(png({ width: 2, colorType: 2, rows: [[0, 45, 106, 79, 173, 47, 34]] }));
-    expect(colors.map((color) => color.hex).sort()).toEqual(['#2D6A4F', '#AD2F22']);
+    expect(colors.map((color) => color.hex).toSorted()).toEqual(['#2D6A4F', '#AD2F22']);
   });
 
   it.each([

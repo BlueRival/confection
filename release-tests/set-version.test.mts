@@ -271,7 +271,7 @@ describe('set-version command line', () => {
 
   it('refuses a target branch that is set and empty', () => {
     assert.throws(() => main(['minor'], { ...env, BASE_REF: '' }, { repo, now }), {
-      message: 'BASE_REF is not valid. Name the target branch as this clone knows it, ' + 'or leave BASE_REF out for origin/main.',
+      message: 'BASE_REF is not valid. Name the target branch as this clone knows it, or leave BASE_REF out for origin/main.',
     });
   });
 

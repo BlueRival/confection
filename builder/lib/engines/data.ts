@@ -155,7 +155,9 @@ export function buildData(
   }
   const families: Record<string, string> = {};
   for (const f of cfg.families) {
-    if (f.name !== f.tpl) families[f.tpl] = f.name;
+    if (f.name !== f.tpl) {
+      families[f.tpl] = f.name;
+    }
   }
   const stops = cfg.band.stops.map((s) => s.hex);
   return {

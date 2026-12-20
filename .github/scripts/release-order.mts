@@ -33,7 +33,7 @@ try {
   const published = parseWith(z.array(z.string()), JSON.parse(input.PUBLISHED), 'PUBLISHED is not a list of versions');
   const first = unpublishedPredecessor(input.VERSION, tagged, published);
   if (first !== undefined) {
-    throw new Error(`${first} is not on npm yet. Releases are published in order: run the release of ` + `v${first} first, then run this one again.`);
+    throw new Error(`${first} is not on npm yet. Releases are published in order: run the release of v${first} first, then run this one again.`);
   }
 } catch (caught) {
   if (!(caught instanceof Error)) {

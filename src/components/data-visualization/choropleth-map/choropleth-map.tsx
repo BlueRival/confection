@@ -67,7 +67,9 @@ export class CfChoroplethMap extends CfChart {
   private get valueByState(): Map<string, number> {
     const found = new Map<string, number>();
     for (const d of this.data ?? []) {
-      if (typeof d.state === 'string' && typeof d.value === 'number') found.set(d.state, d.value);
+      if (typeof d.state === 'string' && typeof d.value === 'number') {
+        found.set(d.state, d.value);
+      }
     }
     return found;
   }

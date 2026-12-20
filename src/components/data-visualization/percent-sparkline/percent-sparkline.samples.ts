@@ -1,9 +1,11 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
 const WAVE = [0, 38, -22, 61, 14, -47, 29, -8, 52, -31, 17, 44, -19, 6];
-const BACKUP = Array.from({ length: 30 }, (_, i) => Math.min(99.5, Math.round((71 + 0.95 * i + WAVE[(i + 2) % WAVE.length]! / 12) * 10) / 10));
-const PATCHED = Array.from({ length: 30 }, (_, i) => Math.round((41 + 1.7 * i + WAVE[(i + 5) % WAVE.length]! / 12) * 10) / 10);
-const MFA = Array.from({ length: 30 }, (_, i) => Math.round((55 + 1.3 * i + WAVE[(i + 8) % WAVE.length]! / 12) * 10) / 10);
+const BACKUP = Array.from({ length: 30 }, (_, i) =>
+  Math.min(99.5, Math.round((71 + 0.95 * i + (WAVE.at((i + 2) % WAVE.length) ?? 0) / 12) * 10) / 10),
+);
+const PATCHED = Array.from({ length: 30 }, (_, i) => Math.round((41 + 1.7 * i + (WAVE.at((i + 5) % WAVE.length) ?? 0) / 12) * 10) / 10);
+const MFA = Array.from({ length: 30 }, (_, i) => Math.round((55 + 1.3 * i + (WAVE.at((i + 8) % WAVE.length) ?? 0) / 12) * 10) / 10);
 
 export const samples: readonly Sample[] = [
   {

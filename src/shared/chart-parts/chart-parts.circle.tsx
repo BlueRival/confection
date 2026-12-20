@@ -131,7 +131,7 @@ export const circleRings = ({ cx, cy, ticks, radius }: Circle): VNode => (
 
 /** The numbers of the rings, halfway between the last category and the first, and the names of the categories around the circle. */
 export function circleTexts({ ticks, labels, tickText, unit, at, radius }: Circle, active: number): VNode {
-  const numbers = [...ticks].reverse().map((tick) => {
+  const numbers = [...ticks].toReversed().map((tick) => {
     const [x, y] = at(-0.5, radius(tick));
     return { text: tickText(tick), x, y: y + FONT * 0.32, anchor: 'middle' as const };
   });

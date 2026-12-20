@@ -239,7 +239,7 @@ function makeNamer(): Namer {
 }
 
 function median(values: readonly number[]): number {
-  const sorted = [...values].sort((a, b) => a - b);
+  const sorted = [...values].toSorted((a, b) => a - b);
   const mid = sorted.length >> 1;
   return sorted.length % 2 ? (sorted[mid] ?? 0) : ((sorted[mid - 1] ?? 0) + (sorted[mid] ?? 0)) / 2;
 }
@@ -270,7 +270,7 @@ function placeAway(zones: Zones, zone: Zone, anchorHues: readonly number[]): num
   const center = zones.center(zone);
   const clear = (h: number): boolean => anchorHues.every((a) => hueDistance(h, a) >= MIN_COLLISION_DISTANCE - 1e-9);
   const candidates = [center, ...anchorHues.flatMap((a) => [norm(a + MIN_COLLISION_DISTANCE), norm(a - MIN_COLLISION_DISTANCE)])];
-  const free = candidates.filter(clear).sort((a, b) => hueDistance(a, center) - hueDistance(b, center));
+  const free = candidates.filter(clear).toSorted((a, b) => hueDistance(a, center) - hueDistance(b, center));
   return free[0] ?? center;
 }
 
@@ -564,7 +564,7 @@ function bandStops(
   }
   const ordered = [...families.values()]
     .filter((f) => !stops.includes(`brand:${f.brandName}`))
-    .sort((a, b) => norm(describeColor(a.hex).h - primary.h) - norm(describeColor(b.hex).h - primary.h));
+    .toSorted((a, b) => norm(describeColor(a.hex).h - primary.h) - norm(describeColor(b.hex).h - primary.h));
   for (const f of ordered) {
     if (stops.length >= 4) {
       break;
@@ -762,7 +762,7 @@ export function fillFamilies(color: Fillable, registry: Registry): { readonly co
     return { color, report: [] };
   }
   const given = givenFamilies(color).filter((family): family is Given & { readonly name: string } => typeof family.name === 'string');
-  if (given[0]?.color == null) {
+  if (given[0]?.color === undefined || given[0].color === null) {
     return { color, report: [] };
   }
   const colors = given.flatMap((family) => (family.color === null ? [] : [family.color]));

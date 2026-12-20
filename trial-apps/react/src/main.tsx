@@ -116,4 +116,8 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('app')!).render(<App />);
+const mount = document.getElementById('app');
+if (mount === null) {
+  throw new Error('The page has no element with the id app.');
+}
+createRoot(mount).render(<App />);

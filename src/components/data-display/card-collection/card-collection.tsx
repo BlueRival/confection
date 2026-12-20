@@ -101,7 +101,7 @@ export class CfCardCollection {
     }
     return this.cards
       .map((card, index) => ({ card, index }))
-      .sort((a, b) => compareCards(a, b, option))
+      .toSorted((a, b) => compareCards(a, b, option))
       .map(({ card }) => card);
   }
 

@@ -14,10 +14,10 @@ export function readDrawings(): string {
   // The elements below one, in the order they are drawn, with what each component draws inside itself.
   const within = (top: Element): Element[] => {
     const found: Element[] = [];
-    const left: Element[] = [...top.children].reverse();
+    const left: Element[] = [...top.children].toReversed();
     for (let at = left.pop(); at !== undefined; at = left.pop()) {
       found.push(at);
-      left.push(...[...(at.shadowRoot?.children ?? []), ...at.children].reverse());
+      left.push(...[...(at.shadowRoot?.children ?? []), ...at.children].toReversed());
     }
     return found;
   };

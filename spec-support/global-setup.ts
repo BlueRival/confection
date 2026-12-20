@@ -32,7 +32,7 @@ function copySource(): void {
 // One value for the whole copy: the name and the content of every file in it, and the config of the compile.
 function sourceMark(): string {
   const hash = createHash('sha256').update(fs.readFileSync(path.join(ROOT, COMPILER_CONFIG)));
-  const files = fs.readdirSync(SPEC_SOURCE, { recursive: true, encoding: 'utf8' }).sort();
+  const files = fs.readdirSync(SPEC_SOURCE, { recursive: true, encoding: 'utf8' }).toSorted();
   for (const file of files.filter((one) => fs.statSync(path.join(SPEC_SOURCE, one)).isFile())) {
     hash.update(file).update(fs.readFileSync(path.join(SPEC_SOURCE, file)));
   }

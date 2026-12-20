@@ -8,6 +8,9 @@ const CLASS: Record<string, string> = { 'table-cell': 'cell', 'key-value-row': '
 
 // The editor that has unsaved text. Only one editor is open at a time, and the page asks before it closes with unsaved text.
 let active: CfInlineEdit | null = null;
+const claim = (edit: CfInlineEdit): void => {
+  active = edit;
+};
 let guarded = false;
 const guard = (event: BeforeUnloadEvent): void => {
   if (active?.dirty) {
@@ -255,7 +258,7 @@ export class CfInlineEdit {
     this.original = this.draft;
     this.cancelled = false;
     this.announcement = '';
-    active = this;
+    claim(this);
   }
 
   private endEditing(): void {

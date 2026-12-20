@@ -2,15 +2,18 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 const WAVE = [0, 38, -22, 61, 14, -47, 29, -8, 52, -31, 17, 44, -19, 6];
 const day = (n: number): string => `2026-10-${String(n).padStart(2, '0')}`;
-const SPEND = Array.from({ length: 30 }, (_, i) => ({ date: day(i + 1), values: { spend: Math.round(2230 + 6 * i + WAVE[i % WAVE.length]! * 2) } }));
+const SPEND = Array.from({ length: 30 }, (_, i) => ({
+  date: day(i + 1),
+  values: { spend: Math.round(2230 + 6 * i + (WAVE.at(i % WAVE.length) ?? 0) * 2) },
+}));
 const STORED = Array.from({ length: 30 }, (_, i) => ({
   date: day(i + 1),
-  values: { tb: Math.round((412 + 3.2 * i + WAVE[(i + 5) % WAVE.length]! / 40) * 10) / 10 },
+  values: { tb: Math.round((412 + 3.2 * i + (WAVE.at((i + 5) % WAVE.length) ?? 0) / 40) * 10) / 10 },
 }));
 // October 17, 2026 is a Saturday, so the first two days of each week of this data are the weekend.
 const SESSIONS = Array.from({ length: 14 }, (_, i) => ({
   date: day(i + 17),
-  values: { sessions: Math.round(5200 + WAVE[i % WAVE.length]! * 10 - (i % 7 < 2 ? 2600 : 0)) },
+  values: { sessions: Math.round(5200 + (WAVE.at(i % WAVE.length) ?? 0) * 10 - (i % 7 < 2 ? 2600 : 0)) },
 }));
 
 export const samples: readonly Sample[] = [

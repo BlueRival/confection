@@ -84,7 +84,7 @@ function scopeWithoutField(defaultScope?: string): Scope {
   const scope = scopeSchema.safeParse(defaultScope);
   if (!scope.success) {
     throw new Error(
-      'change_scope: missing. Add one line to the description: ' + '"change_scope: revision", "change_scope: minor" or "change_scope: major".',
+      'change_scope: missing. Add one line to the description: "change_scope: revision", "change_scope: minor" or "change_scope: major".',
     );
   }
   return scope.data;

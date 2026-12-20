@@ -191,7 +191,7 @@ export class CfGauge extends CfChart {
     const [mx, my] = d.at(d.mid, d.angle(this.value));
     this.placeAnchor(d, ranges, mx, my);
     // Boundary labels: the ends sit under the arc ends, the others outside the arc.
-    const edges = [...new Set([this.min, ...ranges.flatMap((b) => [b.from, b.to]), this.max])].sort((a, b) => a - b);
+    const edges = [...new Set([this.min, ...ranges.flatMap((b) => [b.from, b.to]), this.max])].toSorted((a, b) => a - b);
     return (
       <Fragment>
         {ranges.map((b, i) => this.renderBand(d, ranges, b, i))}

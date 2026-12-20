@@ -21,7 +21,7 @@ describe('the icons', () => {
   });
 
   it('each have search terms, and no terms are for an icon that is not there', () => {
-    expect(Object.keys(ICON_TERMS).sort()).toEqual(Object.keys(ICON_PATHS).sort());
+    expect(Object.keys(ICON_TERMS).toSorted()).toEqual(Object.keys(ICON_PATHS).toSorted());
   });
 });
 

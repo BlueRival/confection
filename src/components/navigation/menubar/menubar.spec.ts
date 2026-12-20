@@ -236,7 +236,7 @@ describe('menubar', () => {
     ['after its item, to the left, in a page written right to left', [], 1280, [1000, 100, 200, 40], 'rtl'],
     ['before its item when the window ends on the left, in a page written right to left', ['before'], 1280, [100, 100, 200, 40], 'rtl'],
   ];
-  it.for(sides)('opens a submenu %s', async ([_, classes, width, item, direction = '']) => {
+  it.for(sides)('opens a submenu %s', async ([, classes, width, item, direction = '']) => {
     const { restore } = placeBoxes(
       { '#item-0-1': item, '#submenu-0-1': [0, 0, 200, 120], '#menu-0': [0, 0, 200, 120], '#name-0': [100, 60, 60, 40] },
       width,

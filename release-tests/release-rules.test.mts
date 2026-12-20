@@ -12,8 +12,7 @@ import {
   withRelease,
 } from '../.github/scripts/release-rules.mts';
 
-const MISSING =
-  'change_scope: missing. Add one line to the description: ' + '"change_scope: revision", "change_scope: minor" or "change_scope: major".';
+const MISSING = 'change_scope: missing. Add one line to the description: "change_scope: revision", "change_scope: minor" or "change_scope: major".';
 
 describe('readChangeScope', () => {
   it('reads each allowed value', () => {
@@ -137,7 +136,7 @@ describe('parseManifest', () => {
 
   it('refuses a package.json without a version', () => {
     assert.throws(() => parseManifest('{}'), {
-      message: 'package.json is not valid:\n' + '  version: Invalid input: expected string, received undefined',
+      message: 'package.json is not valid:\n  version: Invalid input: expected string, received undefined',
     });
   });
 });

@@ -21,7 +21,7 @@ export function stackPoints(data: readonly ChartRow[], parts: readonly StackPart
     });
     return { label: d.label ?? '', value: segments.reduce((sum, s) => sum + (s.value ?? 0), 0), segments };
   });
-  return sort === 'none' ? rows : rows.sort((a, b) => b.value - a.value);
+  return sort === 'none' ? rows : rows.toSorted((a, b) => b.value - a.value);
 }
 
 // The parts of a bar that have a value, each with the values it runs from and to, from the start of the bar.

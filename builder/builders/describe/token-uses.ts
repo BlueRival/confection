@@ -23,7 +23,11 @@ function cssPropertiesOf(start: string, reads: readonly Read[]): string[] {
   // A set gives the members that are added to it while it is gone through.
   for (const property of seen) {
     if (property.startsWith('--')) {
-      for (const { name, by } of reads) if (name === property) seen.add(by);
+      for (const { name, by } of reads) {
+        if (name === property) {
+          seen.add(by);
+        }
+      }
     }
   }
   return [...seen].filter((property) => !property.startsWith('--'));
@@ -32,7 +36,7 @@ function cssPropertiesOf(start: string, reads: readonly Read[]): string[] {
 const byCountThenName = (a: readonly [string, number], b: readonly [string, number]): number => b[1] - a[1] || (a[0] < b[0] ? -1 : 1);
 
 const counted = (names: readonly string[]): [string, number][] =>
-  [...Map.groupBy(names, (name) => name)].map(([name, all]): [string, number] => [name, all.length]).sort(byCountThenName);
+  [...Map.groupBy(names, (name) => name)].map(([name, all]): [string, number] => [name, all.length]).toSorted(byCountThenName);
 
 /** The tokens that the stylesheets of one item read, the most used first. `tokens` gives the name of each token by its custom property. */
 export function tokenUsesOf(sheets: readonly string[], tokens: ReadonlyMap<string, string>): TokenUse[] {

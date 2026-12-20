@@ -80,7 +80,7 @@ export abstract class CfScatterPlotBase extends CfChart {
   protected get visible(): ScatterItem[] {
     return itemsOf(this.data ?? [])
       .filter((p) => !this.hidden.includes(this.groupOf(p).key))
-      .sort((a, b) => a.x - b.x || a.y - b.y);
+      .toSorted((a, b) => a.x - b.x || a.y - b.y);
   }
 
   protected get hasData(): boolean {

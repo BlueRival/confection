@@ -316,7 +316,9 @@ export function flatOf(names: TokenNames, tokens: readonly Token[]): TokenValues
   const byPath = index(tokens);
   const out: Record<string, string> = {};
   for (const token of tokens) {
-    for (const [segments, value] of entries(names, token, byPath, false)) out[segments.join('.')] = value;
+    for (const [segments, value] of entries(names, token, byPath, false)) {
+      out[segments.join('.')] = value;
+    }
   }
   return out;
 }

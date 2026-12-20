@@ -1,7 +1,7 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
 const PROJECTS = ['Records team', 'Orders', 'Storefront', 'Booking', 'Platform'];
-const rows = (values: Array<Record<string, number>>) => PROJECTS.map((label, i) => ({ label, values: values[i]! }));
+const rows = (values: Array<Record<string, number>>) => PROJECTS.map((label, i) => ({ label, values: values.at(i) ?? {} }));
 
 export const samples: readonly Sample[] = [
   {

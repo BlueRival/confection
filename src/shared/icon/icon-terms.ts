@@ -448,6 +448,6 @@ export const searchIcons = (
   return names
     .map((name, position) => ({ name, position, match: matchOf(queryWords, name, terms[name] ?? []) }))
     .filter((entry): entry is Entry => entry.match !== null)
-    .sort((a, b) => b.match.named - a.match.named || a.match.rank - b.match.rank || a.match.at - b.match.at || a.position - b.position)
+    .toSorted((a, b) => b.match.named - a.match.named || a.match.rank - b.match.rank || a.match.at - b.match.at || a.position - b.position)
     .map((entry) => entry.name);
 };

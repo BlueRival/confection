@@ -6,7 +6,7 @@ const IMPORT = /(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/gu;
 /** The elements with the prefix that a page names, the ones in templates included, each once, in order of name. */
 export function elementsOf(page: string, prefix: string): string[] {
   const tag = new RegExp(`<(${prefix}-[a-z0-9-]+)[\\s>/]`, 'gu');
-  return [...new Set(Array.from(page.matchAll(tag), (match) => match[1] ?? ''))].sort();
+  return [...new Set(Array.from(page.matchAll(tag), (match) => match[1] ?? ''))].toSorted();
 }
 
 /** The files of the same folder that a script imports. An import from anywhere else throws: the demo serves one folder. */
@@ -31,5 +31,5 @@ export function filesNeeded(elements: readonly string[], read: (name: string) =>
     found.add(name);
     waiting.push(...importsOf(read(name)));
   }
-  return [...found].sort();
+  return [...found].toSorted();
 }

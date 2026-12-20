@@ -1,7 +1,7 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const named = (labels: string[], values: Array<number | null>) => values.map((value, i) => ({ label: labels[i]!, value }));
+const named = (labels: string[], values: Array<number | null>) => values.map((value, i) => ({ label: labels.at(i) ?? '', value }));
 
 export const samples: readonly Sample[] = [
   {

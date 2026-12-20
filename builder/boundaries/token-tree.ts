@@ -134,7 +134,7 @@ function firstProblem(root: Json): string | undefined {
       return problem;
     }
     // The stack gives the last one pushed first, so the members go on it from the end.
-    pending.push(...inside.reverse());
+    pending.push(...inside.toReversed());
   }
   return undefined;
 }

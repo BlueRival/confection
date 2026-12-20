@@ -59,7 +59,7 @@ const readFonts = (page: Page): Promise<{ titleFont: string; fontsLoaded: string
     await document.fonts.ready;
     const title = document.querySelector('h1');
     const loaded = [...document.fonts].filter(({ status }) => status === 'loaded').map(({ family }) => family.replaceAll('"', ''));
-    return { titleFont: title === null ? '' : getComputedStyle(title).fontFamily, fontsLoaded: [...new Set(loaded)].sort() };
+    return { titleFont: title === null ? '' : getComputedStyle(title).fontFamily, fontsLoaded: [...new Set(loaded)].toSorted() };
   });
 
 async function saveAlert(page: Page): Promise<string> {

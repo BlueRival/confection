@@ -11,19 +11,19 @@ const SERVICES = [
 const SPEND = Array.from({ length: 30 }, (_, i) => ({
   date: day(i + 1),
   values: {
-    compute: Math.round(980 + 7 * i + WAVE[i % WAVE.length]!),
-    analytics: Math.round(360 + 5 * i + WAVE[(i + 9) % WAVE.length]! / 2),
-    storage: Math.round(340 + 2 * i + WAVE[(i + 4) % WAVE.length]! / 3),
-    network: Math.round(190 + WAVE[(i + 7) % WAVE.length]! / 4),
+    compute: Math.round(980 + 7 * i + (WAVE.at(i % WAVE.length) ?? 0)),
+    analytics: Math.round(360 + 5 * i + (WAVE.at((i + 9) % WAVE.length) ?? 0) / 2),
+    storage: Math.round(340 + 2 * i + (WAVE.at((i + 4) % WAVE.length) ?? 0) / 3),
+    network: Math.round(190 + (WAVE.at((i + 7) % WAVE.length) ?? 0) / 4),
   },
 }));
 // October 17, 2026 is a Saturday, so the first two days of each week of this data are the weekend.
 const SESSIONS = Array.from({ length: 14 }, (_, i) => ({
   date: day(i + 17),
   values: {
-    desktop: Math.round(3300 + WAVE[i % WAVE.length]! * 8 - (i % 7 < 2 ? 1700 : 0)),
-    phone: Math.round(1500 + WAVE[(i + 3) % WAVE.length]! * 4 - (i % 7 < 2 ? 600 : 0)),
-    tablet: Math.round(380 + WAVE[(i + 6) % WAVE.length]! * 2),
+    desktop: Math.round(3300 + (WAVE.at(i % WAVE.length) ?? 0) * 8 - (i % 7 < 2 ? 1700 : 0)),
+    phone: Math.round(1500 + (WAVE.at((i + 3) % WAVE.length) ?? 0) * 4 - (i % 7 < 2 ? 600 : 0)),
+    tablet: Math.round(380 + (WAVE.at((i + 6) % WAVE.length) ?? 0) * 2),
   },
 }));
 const GAP = Array.from({ length: 12 }, (_, i) => ({

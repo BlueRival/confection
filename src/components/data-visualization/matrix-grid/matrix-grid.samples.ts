@@ -47,7 +47,7 @@ const cells = (controls: typeof CONTROLS, projects: typeof PROJECTS) =>
     projects.map((p) => ({
       row: c.key,
       column: p.key,
-      status: CODE[c.pattern[PROJECTS.findIndex((x) => x.key === p.key)]!]!,
+      status: CODE[c.pattern.charAt(PROJECTS.findIndex((x) => x.key === p.key))] ?? '',
       note: (c as { notes?: Record<string, string> }).notes?.[p.key] ?? '',
     })),
   );

@@ -142,7 +142,7 @@ export abstract class CfBarLineChartBase extends CfChart {
     const wanted = rows
       .map((_, i) => i)
       .filter((i) => barValues[i] !== null && (rows.length <= FEW_BARS || barValues[i] === maxBar))
-      .sort((a, b) => Math.abs(barValues[b] ?? 0) - Math.abs(barValues[a] ?? 0));
+      .toSorted((a, b) => Math.abs(barValues[b] ?? 0) - Math.abs(barValues[a] ?? 0));
     const wantedBoxes = wanted.map((i) => {
       const v = barValues[i] ?? 0;
       return valueBox({ x: x.center(i), y: v >= 0 ? y(v) - 6 : y(v) + 16, text: labelOf(v), anchor: 'middle' });

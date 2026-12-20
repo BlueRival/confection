@@ -65,7 +65,7 @@ export function gitSucceeds(repo: string, args: readonly string[]): boolean {
 export function baseRefOf(environment: Environment): string {
   const parsed = baseRefEnvironmentSchema.safeParse(environment);
   if (!parsed.success) {
-    throw new Error('BASE_REF is not valid. Name the target branch as this clone knows it, ' + 'or leave BASE_REF out for origin/main.');
+    throw new Error('BASE_REF is not valid. Name the target branch as this clone knows it, or leave BASE_REF out for origin/main.');
   }
   return parsed.data.BASE_REF;
 }

@@ -2,8 +2,9 @@
 // Started as: node listen.cjs <page>,<page>,... with the pages in /pages/<page>/, the library in /dist and the answers in /heard/<page>.json.
 const fs = require('node:fs');
 const path = require('node:path');
-const { orca } = require('/opt/guidepup/node_modules/@guidepup/guidepup');
-const { chromium } = require('/opt/guidepup/node_modules/playwright');
+const installed = require('node:module').createRequire('/opt/guidepup/package.json');
+const { orca } = installed('@guidepup/guidepup');
+const { chromium } = installed('playwright');
 
 const HOST = 'http://sheet.test';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
@@ -111,7 +112,9 @@ const prepare = (tab, keep, inModal) =>
         }
         frame.prepend(line('p', `${MARK} ${keep[0]}.`));
       } else {
-        for (const index of keep) samples[index].before(line('p', `${MARK} ${index}.`));
+        for (const index of keep) {
+          samples[index].before(line('p', `${MARK} ${index}.`));
+        }
       }
       for (const id of ['reading-start-1', 'reading-start-0']) {
         frame.prepend(Object.assign(line('p', START), { tabIndex: -1, id }));
@@ -150,7 +153,7 @@ const exposed = async (tab) => {
         });
       }
       const around = role === '' || role === 'generic' ? inside : [...inside, role];
-      left.push(...[...(node.childIds ?? [])].reverse().flatMap((id) => (byId.has(id) ? [{ node: byId.get(id), inside: around }] : [])));
+      left.push(...[...(node.childIds ?? [])].toReversed().flatMap((id) => (byId.has(id) ? [{ node: byId.get(id), inside: around }] : [])));
     }
     return parts;
   };
@@ -303,7 +306,7 @@ const readPage = async (browser, page) => {
     errors.push(...found);
     await tab.close();
   }
-  fs.writeFileSync(`/heard/${page}.json`, JSON.stringify({ count, errors, samples: samples.sort((a, b) => a.index - b.index) }));
+  fs.writeFileSync(`/heard/${page}.json`, JSON.stringify({ count, errors, samples: samples.toSorted((a, b) => a.index - b.index) }));
 };
 
 const main = async () => {
