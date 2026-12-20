@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.19 - 2026-12-20
+
+- Internal: README badges for Scorecard and npm; the screen reader test image is pinned to its digest.
+
 ## 0.2.18 - 2026-12-20
 
 - Internal: the Node.js lines are tested on Linux x64 only.
