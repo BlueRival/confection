@@ -1,0 +1,16 @@
+name: Feature request
+description: Something Confection should do that it does not do yet.
+type: Feature
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: What you are trying to build, and what stops you today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+      description: A component, setting, slot, event or token that would solve it, if you have an idea.
