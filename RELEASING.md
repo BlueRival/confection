@@ -33,11 +33,14 @@ request has `change_scope: major`.
 4. The release bot is installed on the repository, with the Actions variable `RELEASE_BOT_CLIENT_ID` and the secret `RELEASE_BOT_PRIVATE_KEY`, and it can
    bypass the rule set "main review".
 5. The rule set "release tags" blocks creating, moving and deleting `v*` tags, and only the release bot may bypass it. `release.yml` also stops unless
-   the tagged commit is on `main`.
+   the tagged commit is the merge commit of a pull request into `main`, or into `main_v<major>` for an older major line.
 
 ## Once, after the first release
 
 Set `released: true` in `site/project.yaml`, so the home page shows the releases of `site/pages/overview/history.md`.
+
+The summary of each release run says how long the release took, from its merge to npm, against the limit in `.github/release-time.json`. The limit
+starts at 20 minutes, a guess. When the summary says the limit can come down, lower it to that number in a pull request.
 
 ## A fault in a published version
 
