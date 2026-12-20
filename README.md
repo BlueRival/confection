@@ -1,5 +1,9 @@
 # Confection
 
+[![Tests](https://github.com/BlueRival/confection/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/tests.yml)
+[![Security](https://github.com/BlueRival/confection/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/security.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.
 
 Home page: https://bluerival.com/oss/confection
@@ -22,7 +26,7 @@ change in your application; `CHANGELOG.md` says which. The `confection` versions
 
 ## Use it with your brand
 
-Node 26 or later is needed.
+Node.js 22.18.0 or later is needed, on Linux or macOS.
 
 Write a config. Every section is optional, and a section you leave out has a default. `type` names all three fonts when it is given.
 

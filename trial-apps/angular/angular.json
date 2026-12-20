@@ -26,6 +26,14 @@
               "design-system/elements.css",
               "design-system/icons.css"
             ]
+          },
+          "configurations": {
+            "example": {
+              "browser": "example/main.ts",
+              "index": "example.html",
+              "deleteOutputPath": false,
+              "outputHashing": "all"
+            }
           }
         },
         "serve": {

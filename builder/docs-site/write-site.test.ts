@@ -42,7 +42,7 @@ const LIBRARY = {
   prefix: 'cf', baseClasses: NO_CLASSES, icons: ['add', 'info'], items: ITEMS, palette: [], codeColors: [{ kind: 'keyword', property: '--cf-code-keyword', light: { value: '#111111' }, dark: { value: '#eeeeee' } }],
   tokens: [{ name: 'color.text', property: '--cf-color-text', type: 'color', light: { value: '#111111' }, dark: { value: '#eeeeee' }, description: 'All text.' }],
 } satisfies LibraryDescription;
-const README = '# Confection\n\nComponents for any brand.\n\n## Use it\n\nInstall it.\n\n## Work on Confection itself\n\nRun the tests.\n';
+const README = '# Confection\n\n[![Tests](https://example.com/badge.svg)](https://example.com/tests)\n\nComponents for any brand.\n\n## Use it\n\nInstall it.\n\n## Work on Confection itself\n\nRun the tests.\n';
 
 describe('the documentation site', () => {
   let base: string;
@@ -78,9 +78,9 @@ describe('the documentation site', () => {
     ]);
   });
 
-  it('starts with the README, without the part for those who work on Confection', () => {
+  it('starts with the README, without its badges, which need the network, and without the part for those who work on Confection', () => {
     expect(read('index.html')).toContain('<meta name="description" content="Components for any brand.">');
-    expect([read('index.html').includes('Install it.'), read('index.html').includes('Run the tests.')]).toEqual([true, false]);
+    expect([read('index.html').includes('Install it.'), read('index.html').includes('Run the tests.'), read('index.html').includes('badge.svg')]).toEqual([true, false, false]);
   });
 
   it('gives each setting its type, its default and its attribute in HTML', () => {

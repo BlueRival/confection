@@ -14,10 +14,14 @@ const START = 'Start here';
 /** The pages about the whole library, in the order of the menu. */
 const GENERAL = { start: 'index.html', components: 'components.html', icons: 'icons.html', tokens: 'tokens.html' } as const;
 
-/** The start page: the README without the part about work on Confection itself, and without the license, which the foot of every page names. */
+/**
+ * The start page: the README without its badges, which need the network, without the part about work on Confection itself, and without the license,
+ * which the foot of every page names.
+ */
 export function startPage(readme: string): Page {
-  const [body = ''] = readme.split(/^## Work on Confection itself$/m);
-  const description = /^# .*\n+(.+)$/m.exec(readme)?.[1] ?? '';
+  const offline = readme.replace(/^\[!\[.*\n/gmu, '');
+  const [body = ''] = offline.split(/^## Work on Confection itself$/m);
+  const description = /^# .*\n+(.+)$/m.exec(offline)?.[1] ?? '';
   return { file: GENERAL.start, title: 'Confection', description, content: textHtml(body) };
 }
 
