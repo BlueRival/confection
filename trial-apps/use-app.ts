@@ -7,6 +7,7 @@ import type { Browser, Page } from 'playwright';
 const ORIGIN = 'http://localhost';
 const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const VIEW = { width: 1280, height: 900 };
+const EXAMPLE_BUTTONS = ['Save', 'Cancel'] as const;
 
 /** What an application showed while it was used. */
 export interface Visit {
@@ -94,6 +95,38 @@ export async function useApp(browser: Browser, folder: string, pictures: string)
     await page.screenshot({ path: `${pictures}.png`, fullPage: true });
     const windowShown = await useWindow(page, `${pictures}-window.png`);
     return { errors, ...fonts, saved, windowShown, savedAfterDelete: await page.locator('cf-success-callout').count() };
+  } finally {
+    await context.close();
+  }
+}
+
+/** What the example of the project page showed: the names of its buttons, what it logged when each was pressed, and every error of any kind. */
+export interface ExampleVisit {
+  readonly errors: readonly string[];
+  readonly buttons: readonly string[];
+  readonly logged: readonly string[];
+}
+
+/** Opens example.html in the folder of an application and presses its Save and Cancel buttons, each found once by its name. */
+export async function useExample(browser: Browser, folder: string): Promise<ExampleVisit> {
+  const context = await browser.newContext({ viewport: VIEW, reducedMotion: 'reduce' });
+  try {
+    const page = await context.newPage();
+    page.setDefaultTimeout(10_000);
+    const errors = collectErrors(page);
+    const logged: string[] = [];
+    page.on('console', (message) => { if (message.type() === 'log') logged.push(message.text()); });
+    await serve(page, folder);
+    await page.goto(`${ORIGIN}/example.html`, { waitUntil: 'load' });
+    await page.getByRole('button', { name: 'Cancel' }).waitFor();
+    const names: string[] = [];
+    for (const name of EXAMPLE_BUTTONS) {
+      const button = page.getByRole('button', { name, exact: true });
+      if (await button.count() !== 1) continue;
+      names.push(name);
+      await button.click();
+    }
+    return { errors, buttons: names, logged };
   } finally {
     await context.close();
   }

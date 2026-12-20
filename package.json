@@ -25,7 +25,7 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=26"
+    "node": ">=22.18.0"
   },
   "bin": {
     "confection": "builder/compiled/confection.js"
@@ -147,6 +147,8 @@
     "build": "npm run -s build:before && stencil build && npm run -s build:after && npm run -s check:guidance",
     "match:font": "node builder/font-match/match-font.ts",
     "sizes:write": "node library-tests/write-download-sizes.ts",
+    "metrics:write": "node spec-support/write-metrics.ts",
+    "metrics:check": "node spec-support/write-metrics.ts --check",
     "check": "tsc -p builder && tsc -p spec-support",
     "check:release": "node spec-support/release-check.ts",
     "check:guidance": "node builder/builders/describe/check-guidance.ts",
