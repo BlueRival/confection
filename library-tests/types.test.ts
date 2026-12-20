@@ -1,5 +1,6 @@
 // The types of the library, read the way the strictest application reads them: with `skipLibCheck` off, so each types file of the library is checked
-// too. With it on, a name that a types file uses and never defines is a silent `any` for the user.
+// too. With it on, a name that a types file uses and never defines is a silent `any` for the user. The same run compiles library-tests/misuse.ts, the
+// wrong uses that the types must refuse.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -10,6 +11,26 @@ import { removeWhole } from '../builder/pipeline/remove-tree.ts';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const ANGULAR = path.join(ROOT, 'wrappers', 'angular', 'node_modules');
 const ENTRIES = ['', '/define-all', '/react', '/vue', '/angular', '/email', '/tokens', '/hydrate'];
+const MISUSE = 'misuse.ts';
+const MARK = /\/\/ does not compile: \S/u;
+
+/** The number of each line that says it does not compile. The first line is 1. */
+const markedLines = (text: string): readonly number[] => text.split('\n').flatMap((line, index) => (MARK.test(line) ? [index + 1] : []));
+
+// The output of `tsc --pretty false` has one line for each error, as `<file>(<line>,<column>): error TS<code>: <message>`.
+const ERROR = /^(?<file>[^(]+)\((?<line>\d+),\d+\): error /u;
+
+/** The lines of the wrong uses that the compiler refused, each once, and every error elsewhere, whole. */
+function readErrors(output: string): { readonly misuse: readonly number[]; readonly elsewhere: readonly string[] } {
+  const misuse = new Set<number>();
+  const elsewhere: string[] = [];
+  for (const line of output.split('\n').filter((one) => / error TS\d+:/u.test(one))) {
+    const at = ERROR.exec(line)?.groups;
+    if (at?.['file']?.endsWith(MISUSE) === true) misuse.add(Number(at['line']));
+    else elsewhere.push(line);
+  }
+  return { misuse: [...misuse].toSorted((a, b) => a - b), elsewhere };
+}
 
 let application = '';
 
@@ -20,7 +41,8 @@ beforeAll(() => {
     types: ['node'], typeRoots: [path.join(ROOT, 'node_modules', '@types')],
     paths: { '@angular/*': [path.join(ANGULAR, '@angular', '*')], rxjs: [path.join(ANGULAR, 'rxjs')] },
   };
-  fs.writeFileSync(path.join(application, 'tsconfig.json'), JSON.stringify({ compilerOptions, files: ['application.ts'] }));
+  fs.writeFileSync(path.join(application, 'tsconfig.json'), JSON.stringify({ compilerOptions, files: ['application.ts', MISUSE] }));
+  fs.copyFileSync(path.join(import.meta.dirname, MISUSE), path.join(application, MISUSE));
   fs.writeFileSync(path.join(application, 'application.ts'), ENTRIES.map((entry) => `import 'confection${entry}';\n`).join(''));
   fs.mkdirSync(path.join(application, 'node_modules'));
   fs.symlinkSync(ROOT, path.join(application, 'node_modules', 'confection'));
@@ -28,8 +50,17 @@ beforeAll(() => {
 
 afterAll(() => removeWhole(application));
 
+let errors: ReturnType<typeof readErrors>;
+
+beforeAll(() => {
+  const checked = spawnSync(path.join(ROOT, 'node_modules', '.bin', 'tsc'), ['-p', application, '--pretty', 'false'], { encoding: 'utf8' });
+  errors = readErrors(checked.stdout);
+});
+
 it('has no error in the types of any entry', () => {
-  const checked = spawnSync(path.join(ROOT, 'node_modules', '.bin', 'tsc'), ['-p', application], { encoding: 'utf8' });
-  expect(checked.stdout).toBe('');
-  expect(checked.status).toBe(0);
+  expect(errors.elsewhere).toEqual([]);
+});
+
+it('refuses each wrong use of its types, and nothing else in that file', () => {
+  expect(errors.misuse).toEqual(markedLines(fs.readFileSync(path.join(import.meta.dirname, MISUSE), 'utf8')));
 });

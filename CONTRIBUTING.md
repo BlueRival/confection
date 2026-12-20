@@ -39,8 +39,12 @@ GitHub runs all of this on every push to `main` and on every pull request, toget
 minutes, so it is not part of `npm test`; run it on demand or on a schedule. It prints a short report and writes it to `.screen-reader/reports/`, and it
 ends with a failure status when a test fails.
 
-`npm run -s check` type checks the builder and the tests. `npm test` builds and runs every test, in Chromium, Firefox and WebKit, and stays under 60
-seconds. A fault in one engine is a fault of the library.
+`npm run -s check` type checks the builder and the tests, and fails on any comment that switches a lint rule or the type check off: fix the code
+it would hide. `npm test` builds and runs every test, in Chromium, Firefox and WebKit, and stays under 60 seconds. A fault in one engine is a fault of
+the library.
+
+`library-tests/misuse.ts` holds wrong uses of the library's types. Each line that ends with `// does not compile: <why>` must be refused by the
+compiler, and no other line in it; `library-tests/types.test.ts` checks that. A setting, value or event that the types should refuse gets a line there.
 
 New code comes with its tests, written first. A test that passes only some of the time is a bug.
 

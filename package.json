@@ -149,7 +149,7 @@
     "sizes:write": "node library-tests/write-download-sizes.ts",
     "metrics:write": "node spec-support/write-metrics.ts",
     "metrics:check": "node spec-support/write-metrics.ts --check",
-    "check": "tsc -p builder && tsc -p spec-support",
+    "check": "tsc -p builder && tsc -p spec-support && node spec-support/suppressions.ts",
     "check:release": "node spec-support/release-check.ts",
     "check:guidance": "node builder/builders/describe/check-guidance.ts",
     "test": "npm run -s build:before && node spec-support/side-by-side.ts build:compile check test:units test:specs test:minify test:match-font && node spec-support/side-by-side.ts test:packaging test:frameworks check:guidance",

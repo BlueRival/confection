@@ -25,7 +25,7 @@
       "node"
     ]
   },
-  "exclude": ["compiled"],
+  "exclude": ["compiled", "../library-tests/misuse.ts"],
   "include": [
     "**/*.ts",
     "../library-tests/**/*.ts", "../framework-tests/**/*.ts", "../screen-reader-tests/**/*.ts", "../minify-tests/**/*.ts", "../trial-apps/*.ts", "../.github/scripts/*.mts", "../release-tests/*.mts"
