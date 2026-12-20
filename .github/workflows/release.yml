@@ -1,7 +1,11 @@
-# A version tag tests that version and uploads it to npm, which holds it until a maintainer approves it (RELEASING.md). npm trusts this workflow by its
-# file name, so no npm token is stored anywhere.
 name: Release
 
+# A version tag tests that version, publishes it to npm with its build provenance, and creates
+# the GitHub release. main.yml makes the tag when the release queue (release-queue.yml) has
+# merged a pull request. npm trusts this workflow file by name (trusted publishing), so no npm
+# token is stored anywhere. See RELEASING.md.
+#
+# Versions before 1.0.0 are pre-releases: their GitHub release is marked as one.
 on:
   push:
     tags: ['v*']
@@ -9,10 +13,13 @@ on:
 permissions:
   contents: read
 
-# One release at a time. A running one is never ended by the next.
+# One release at a time, in the order the tags were made: each release waits in line until
+# the one before it has finished, and a release finishes only once npm shows its version.
+# So versions reach npm in order, and npm's latest tag only moves up.
 concurrency:
   group: release
   cancel-in-progress: false
+  queue: max
 
 defaults:
   run:
@@ -24,19 +31,25 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - &checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - &node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+          fetch-depth: 0 # the whole history, to see whether the tag is on main
+      # Only the release queue's merges are released. The rule set "release tags" lets
+      # only the release bot create a v* tag; this step holds even if that rule set changes.
+      - name: The tagged commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF_NAME is not on main, so it is not released."
+            exit 1
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: package.json
-          registry-url: https://registry.npmjs.org
+          node-version-file: .nvmrc
           package-manager-cache: false
       - name: Install the locked packages
         run: npm ci
-      - name: Check the version, the list of changes and the README
+      - name: Check the version, the change log and the README
         run: npm run check:release -- "$GITHUB_REF_NAME"
 
   tests:
@@ -44,30 +57,129 @@ jobs:
     needs: ready
     uses: ./.github/workflows/tests.yml
 
-  upload:
-    name: Upload to npm, for approval
-    needs: tests
+  # GitHub does not guarantee the order of the line, so this checks it: the version below this
+  # one must be on npm already. npm refuses to publish a version below its latest tag without
+  # another tag, so such a version gets the tag previous, and latest stays.
+  npm-tag:
+    name: Release order and npm tag
+    needs: ready
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    permissions:
-      contents: read
-      id-token: write # proves to npm which workflow uploads the package
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
     steps:
-      - *checkout
-      - *node
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      # The scripts check what they read with zod. Only zod is installed, from the lock file
+      # of .github/scripts: no development package, and no script of a package runs.
+      - name: Install what the scripts need
+        run: npm ci --prefix .github/scripts --ignore-scripts
+      - name: The version below is published
+        # One command a line, so that a failing one fails the step.
+        run: |
+          TAGS="$(git ls-remote --tags --refs origin 'v*')"
+          PUBLISHED="$(npm view confection versions --json --prefer-online)"
+          export PUBLISHED
+          VERSION="${GITHUB_REF_NAME#v}" TAGS="$(printf '%s\n' "$TAGS" | sed 's|.*refs/tags/||')" \
+            node .github/scripts/release-order.mts
+      - name: Decide the tag
+        id: tag
+        # One command a line, so that a failing one fails the step.
+        run: |
+          latest="$(npm view confection@latest version --prefer-online)"
+          tag="$(VERSION="${GITHUB_REF_NAME#v}" LATEST="$latest" node .github/scripts/publish-tag.mts)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Publish to npm
+    needs: [tests, npm-tag]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # creates the GitHub release
+      id-token: write # proves to npm and to Sigstore which workflow is publishing
+      attestations: write # stores the build provenance of the package
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
       - name: Install the locked packages
         run: npm ci && npm run install:angular-tools
       # npm builds the library first (the script "prepack").
-      - name: Upload the package
-        run: npm stage publish
+      - name: Pack
+        run: npm pack
+      # Signs, with Sigstore, a statement of which workflow built the package from which
+      # commit (SLSA build provenance), and stores it with GitHub. Anyone can check it with
+      #   gh attestation verify confection-<version>.tgz --repo BlueRival/confection
+      - name: Build provenance
+        id: provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: confection-*.tgz
+      # The release gets the Sigstore bundle as it is, and the signed in-toto statement of
+      # the provenance on its own (the DSSE envelope of the bundle), as an .intoto.jsonl file.
+      - name: Provenance files for the release
+        env:
+          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+        run: |
+          package="$(ls confection-*.tgz)"
+          cp "$BUNDLE" "$package.sigstore.json"
+          jq -ec 'select(.dsseEnvelope.payloadType == "application/vnd.in-toto+json") | .dsseEnvelope' \
+            "$BUNDLE" > "$package.intoto.jsonl"
+      - name: Publish that package
+        env:
+          NPM_TAG: ${{ needs.npm-tag.outputs.tag }}
+        run: npm publish --tag "$NPM_TAG" ./confection-*.tgz
+      # npm takes minutes before it shows a new version. The next release checks that this
+      # one is on npm, so this release ends only once npm shows it: up to 15 minutes, then it
+      # fails.
+      - name: npm shows the version
+        timeout-minutes: 15
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          until npm view "confection@$version" version --prefer-online >/dev/null 2>&1; do
+            sleep 15
+          done
+          echo "npm shows confection@$version."
+      # The notes are the change log entries of this version. A version before 1.0.0 is a
+      # pre-release, and a pre-release is never GitHub's latest release.
+      - name: GitHub release, with the package and its provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LATEST: ${{ needs.npm-tag.outputs.tag == 'latest' }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v heading="## $version - " \
+            'index($0, heading) == 1 { found = 1; next } found && /^## / { exit } found { print }' \
+            CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if [ "${version%%.*}" = 0 ]; then
+            kind=(--prerelease --latest=false)
+          else
+            kind=(--latest="$LATEST")
+          fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" "${kind[@]}" \
+            confection-*.tgz confection-*.tgz.sigstore.json confection-*.tgz.intoto.jsonl
 
-  # The website pulls site/ from main every day; this signal makes it pull now. A failure here does not fail the release.
+  # The release is on npm. Ask bluerival.com to deploy, so its pages show this version now and
+  # not at the next daily deploy. Only a signal is sent: the website reads site/ itself.
   deploy-website:
     name: Ask bluerival.com to deploy
-    needs: upload
-    if: ${{ !cancelled() && needs.upload.result == 'success' }}
+    needs: publish
+    if: ${{ !cancelled() && needs.publish.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 3
+    # The release is done. A signal that fails must not fail it: the daily deploy catches up.
     continue-on-error: true
     permissions: {}
     steps:

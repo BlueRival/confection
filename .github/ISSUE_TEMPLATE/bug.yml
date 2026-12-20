@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in Confection does not work as its guidance says.
+type: Bug
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version of the confection package.
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and framework
+      description: The browser and its version, and the framework if any (Angular, React, Vue, or none).
+      placeholder: Firefox 150, React 20
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What goes wrong
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest markup and config that show the fault.
+      render: html
+  - type: markdown
+    attributes:
+      value: A vulnerability is never reported here. Use the private report in SECURITY.md.

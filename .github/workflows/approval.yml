@@ -1,0 +1,19 @@
+name: Approval
+
+# Rings the release queue when someone approves a pull request. It holds no token and runs
+# no code: the release queue (release-queue.yml) runs from main, reads the reviews itself,
+# and takes the pull request only when a maintainer approved its current head commit.
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions: {}
+
+jobs:
+  approved:
+    name: Approved
+    if: github.event.review.state == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ring the release queue
+        run: echo "Approved. The release queue checks who approved, and which commit."
