@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.15 - 2026-12-20
+
+- Internal: metrics.json says where the lint count is held and why the release time is not measured.
+
 ## 0.2.14 - 2026-12-20
 
 - Internal: the test workflow says which systems, processors and browsers are tested, and why.
