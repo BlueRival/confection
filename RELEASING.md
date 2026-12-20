@@ -35,9 +35,9 @@ request has `change_scope: major`.
 5. The rule set "release tags" blocks creating, moving and deleting `v*` tags, and only the release bot may bypass it. `release.yml` also stops unless
    the tagged commit is the merge commit of a pull request into `main`, or into `main_v<major>` for an older major line.
 
-## Once, after the first release
+## The first release
 
-Set `released: true` in `site/project.yaml`, so the home page shows the releases of `site/pages/overview/history.md`.
+`released: true` in `site/project.yaml` makes the home page show the releases of `site/pages/overview/history.md`. It is set in the pull request of the first release, so the page and the package change together.
 
 The summary of each release run says how long the release took, from its merge to npm, against the limit in `.github/release-time.json`. The limit
 starts at 20 minutes, a guess. When the summary says the limit can come down, lower it to that number in a pull request.
