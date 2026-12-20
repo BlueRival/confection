@@ -1,3 +1,7 @@
+## 0.2.8 - 2026-12-20
+
+- Internal: Bump the actions group across 1 directory with 5 updates
+
 ## 0.2.7 - 2026-12-20
 
 - Internal: the type check refuses comments that switch a check off, and a test keeps wrong uses of the library's types refused.
