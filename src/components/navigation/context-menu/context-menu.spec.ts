@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { layOut } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import './context-menu.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -37,7 +38,7 @@ const light = (host: HTMLElement, selector: string): HTMLElement => {
 
 // A menu around two rows, the row that a person acts on, and the text of the item that has the focus.
 async function rows(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: ContextHost; row: HTMLElement; plain: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
   const html = '<button data-context="file-1">File 1</button><p>Plain text</p><input type="text">';
   const host = await mountElement<ContextHost>('cf-context-menu', { items: ITEMS, label: 'File actions', ...settings }, html);

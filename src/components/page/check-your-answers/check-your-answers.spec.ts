@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './check-your-answers-row.tsx';
 import './check-your-answers-section.tsx';
 import './check-your-answers.tsx';
@@ -19,7 +20,7 @@ const ROWS =
 
 // The page with one section of two answers, one of them empty.
 async function answers(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
   html = ROWS,
 ): Promise<{ host: PageHost; submit: () => Promise<Event>; box: () => HTMLElement }> {
   const host = await mountElement<PageHost>('cf-check-your-answers', { heading: 'Check', ...settings }, html);

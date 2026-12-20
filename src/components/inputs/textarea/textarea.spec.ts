@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './textarea.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './textarea.samples.ts';
@@ -45,7 +46,7 @@ describe('how a textarea counts what is typed', () => {
 });
 
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
-const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
+const rests = async (settings: Record<string, SettingValue>): Promise<boolean> => {
   const box = inside(await mountElement('cf-textarea', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
   expect(box.querySelector('#control')).not.toBeNull();
   return box.classList.contains('cf-floating-label--resting');

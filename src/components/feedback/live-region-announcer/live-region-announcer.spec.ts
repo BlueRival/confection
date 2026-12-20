@@ -20,7 +20,11 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-async function announcer(): Promise<{ host: AnnouncerHost; pass: (ms: number) => Promise<unknown>; regions: () => string[] }> {
+async function announcer(): Promise<{
+  host: AnnouncerHost;
+  pass: (ms: number) => ReturnType<typeof vi.advanceTimersByTimeAsync>;
+  regions: () => string[];
+}> {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   const host = await mount<AnnouncerHost>('<cf-live-region-announcer></cf-live-region-announcer>');
   return { host, pass: (ms) => vi.advanceTimersByTimeAsync(ms), regions: () => textsOf(host, '[part]') };

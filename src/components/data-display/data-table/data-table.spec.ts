@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './data-table.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -11,7 +12,7 @@ import { samples } from './data-table.samples.ts';
 const COLUMNS = [
   { key: 'name', label: 'Name', sortable: true, width: '12rem' },
   { key: 'size', label: 'Size', sortable: true, numeric: true },
-  { key: 'kind', label: 'Kind', render: (value: unknown) => `<${String(value)}>` },
+  { key: 'kind', label: 'Kind', render: (value: SettingValue) => `<${String(value)}>` },
 ];
 const ROWS = [
   { id: 'r1', name: 'beta', size: 10, kind: 'x' },
@@ -29,7 +30,7 @@ interface TableHost extends HTMLElement {
 }
 
 // The table of four rows, the names it shows in order, and the live text that a screen reader hears.
-async function table(settings: Record<string, unknown> = {}): Promise<{ host: TableHost; names: () => string[]; live: () => string }> {
+async function table(settings: Record<string, SettingValue> = {}): Promise<{ host: TableHost; names: () => string[]; live: () => string }> {
   const host = await mountElement<TableHost>('cf-data-table', { columns: COLUMNS, rows: ROWS, caption: 'Files', ...settings });
   return { host, names: () => textsOf(host, 'tbody th[scope="row"]'), live: () => textsOf(host, '[role="status"]')[0] ?? '' };
 }
@@ -52,7 +53,7 @@ describe('data-table', () => {
     const { host, names, live } = await table();
     const sorts = heard(host, 'cf-sort');
     const press = (label: string): Promise<MouseEvent> => click(inside(header(host, label), 'button'));
-    const steps: unknown[] = [];
+    const steps: SettingValue[] = [];
     for (let i = 0; i < 3; i += 1) {
       await press('Name');
       steps.push([names(), header(host, 'Name').getAttribute('aria-sort'), live()]);

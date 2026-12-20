@@ -6,6 +6,7 @@ import { liveValue } from '../../../shared/live';
 import { numberText } from '../../../shared/number-text';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
 import { savedEntries } from '../../../shared/form-state';
+import type { FormValue } from '../../../shared/form-state';
 import { languageOf, textOf } from '../../../shared/language/language';
 
 type End = 'start' | 'end';
@@ -97,7 +98,7 @@ export class CfRangeSlider extends CfField {
     this.end = this.defaults.end;
   }
 
-  formStateRestoreCallback(state: unknown): void {
+  formStateRestoreCallback(state: FormValue): void {
     const [start, end] = savedEntries(state) ?? [];
     if (start === undefined || end === undefined) {
       return;

@@ -6,11 +6,12 @@ import { drawn } from '../../../../spec-support/drawn.ts';
 import { boxesOf } from '../../../../spec-support/mark-box.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './funnel-chart.samples.ts';
 
 const TAG = 'cf-funnel-chart';
-const stages = (...values: unknown[]): object[] => values.map((value, i) => ({ label: `Stage ${i + 1}`, value }));
+const stages = (...values: SettingValue[]): Record<string, SettingValue>[] => values.map((value, i) => ({ label: `Stage ${i + 1}`, value }));
 
 interface Bar {
   readonly middle: number;

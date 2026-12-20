@@ -12,14 +12,14 @@ export const submitsOnEnter = (event: KeyboardEvent): boolean => {
 
 // The name of the field that a Change link of the review page names, as a text.
 export const changedName = (event: Event): string => {
-  const detail: unknown = event instanceof CustomEvent ? event.detail : undefined;
-  const name: unknown = typeof detail === 'object' && detail !== null ? Reflect.get(detail, 'name') : undefined;
+  const detail = event instanceof CustomEvent ? event.detail : undefined;
+  const name = typeof detail === 'object' && detail !== null ? Reflect.get(detail, 'name') : undefined;
   return String(name);
 };
 
 // Calls a method of a library element, such as `focusHeading`, when the element has it.
 export const callMethod = (element: Element | null | undefined, name: string): void => {
-  const method: unknown = element ? Reflect.get(element, name) : undefined;
+  const method = element ? Reflect.get(element, name) : undefined;
   if (element && typeof method === 'function') {
     void method.call(element);
   }

@@ -77,7 +77,7 @@ export class CfErrorSummary {
   }
 
   private scrollTarget(target: HTMLElement): HTMLElement {
-    const labels: unknown = Reflect.get(target, 'labels');
+    const labels = Reflect.get(target, 'labels');
     const first = labels instanceof NodeList ? labels[0] : undefined;
     return first instanceof HTMLElement ? first : target;
   }

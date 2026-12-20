@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import { click, inside, rootOf, send } from '../../../../spec-support/user.ts';
@@ -26,7 +27,7 @@ function mockClipboard(writeText: (text: string) => Promise<void>): void {
 
 const fits = (text: string): boolean => text.length <= 10;
 
-const nameWith = async (settings: Record<string, unknown>): Promise<string | null> =>
+const nameWith = async (settings: Record<string, SettingValue>): Promise<string | null> =>
   inside(await mountElement('cf-code-block', settings, 'a'), '[part="pre"]').getAttribute('aria-label');
 
 describe('a code block', () => {

@@ -5,6 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { DEFAULT_STATE, FIELDS, STATES } from './address-entry.helpers';
 import type { AddressErrors, AddressField, AddressValues } from './address-entry.types';
 import { savedEntries } from '../../../shared/form-state';
+import type { FormValue } from '../../../shared/form-state';
 import { textOf } from '../../../shared/language/language';
 import { values } from '../../../generated/values';
 
@@ -111,7 +112,7 @@ export class CfAddressEntry {
     this.show({});
   }
 
-  formStateRestoreCallback(state: unknown): void {
+  formStateRestoreCallback(state: FormValue): void {
     const saved = savedEntries(state);
     if (saved?.length === FIELDS.length) {
       this.values = Object.fromEntries(FIELDS.map((field, index) => [field.name, saved[index]]));

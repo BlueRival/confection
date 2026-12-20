@@ -24,7 +24,7 @@ describe('placeTooltip', () => {
 
   it('goes above the mark when labels leave no free place, and below it when there is no room above', () => {
     const labels = [{ x0: 0, y0: 0, x1: 400, y1: 300 }];
-    const at = (y: number): unknown => placeTooltip({ anchor: { x: 200, y }, size: SIZE, bounds: BOUNDS, labels });
+    const at = (y: number) => placeTooltip({ anchor: { x: 200, y }, size: SIZE, bounds: BOUNDS, labels });
     expect([at(50), at(49)]).toEqual([
       { x: 150, y: 0 },
       { x: 150, y: 63 },

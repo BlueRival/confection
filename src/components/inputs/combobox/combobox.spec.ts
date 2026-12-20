@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './combobox.tsx';
 import { placePopup } from '../../../shared/popup';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -19,13 +20,13 @@ const FRUIT = [
 interface ComboHost extends HTMLElement {
   value: string;
   open: boolean;
-  options: unknown;
-  filter: ((query: string) => unknown) | null;
+  options: SettingValue;
+  filter: ((query: string) => SettingValue) | null;
 }
 
 // The combobox of four fruits, its input, the option that a screen reader is told is active, and what the status region says.
 async function fruit(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: ComboHost; input: HTMLInputElement; active: () => string | undefined; said: () => string }> {
   const host = await mountElement<ComboHost>('cf-combobox', { label: 'Fruit', options: FRUIT, ...settings });
   const input = inside<HTMLInputElement>(host, 'input');
@@ -142,9 +143,9 @@ describe('combobox', () => {
 
   it('asks the filter function once after the delay, shows loading, and the newest request wins', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    const answers = new Map<string, (found: unknown) => void>();
+    const answers = new Map<string, (found: SettingValue) => void>();
     const asked: string[] = [];
-    const filter = (query: string): Promise<unknown> =>
+    const filter = (query: string): Promise<SettingValue> =>
       new Promise((resolve) => {
         asked.push(query);
         answers.set(query, resolve);
@@ -172,7 +173,7 @@ describe('combobox', () => {
     const error = new Error('offline');
     const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     let down = true;
-    const filter = (): Promise<unknown> => (down ? Promise.reject(error) : Promise.resolve([{ value: 'apple', label: 'Apple' }]));
+    const filter = (): Promise<SettingValue> => (down ? Promise.reject(error) : Promise.resolve([{ value: 'apple', label: 'Apple' }]));
     const { host, input, said } = await fruit({ filter, options: [], debounce: 10 });
     const failures = heard(host, 'cf-filter-error');
     await enter(input, 'a');
@@ -274,7 +275,7 @@ describe('where the list of a combobox opens', () => {
   });
 });
 
-const count = async (settings: Record<string, unknown>): Promise<number> => allInside((await fruit(settings)).host, '[part="clear"]').length;
+const count = async (settings: Record<string, SettingValue>): Promise<number> => allInside((await fruit(settings)).host, '[part="clear"]').length;
 
 describe('the clear button of a combobox', () => {
   it('clears the value and the typed text, tells the page once, and keeps the focus in the field', async () => {
@@ -341,7 +342,7 @@ describe('a combobox that takes values of its user', () => {
 });
 
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
-const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
+const rests = async (settings: Record<string, SettingValue>): Promise<boolean> => {
   const box = inside(await mountElement('cf-combobox', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
   expect(box.querySelector('#control')).not.toBeNull();
   return box.classList.contains('cf-floating-label--resting');

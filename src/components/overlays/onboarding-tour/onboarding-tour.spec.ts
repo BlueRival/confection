@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './onboarding-tour.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -29,8 +30,8 @@ const STEPS = [
 
 // A tour of three steps beside the button that its first step points at, and what it tells the page.
 async function tour(
-  settings: Record<string, unknown> = {},
-): Promise<{ host: TourHost; steps: unknown[]; completes: unknown[]; skips: unknown[]; button: (part: string) => HTMLElement }> {
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: TourHost; steps: SettingValue[]; completes: SettingValue[]; skips: SettingValue[]; button: (part: string) => HTMLElement }> {
   const host = await mountElement<TourHost>('cf-onboarding-tour', { steps: STEPS, ...settings });
   document.body.insertAdjacentHTML('beforeend', '<button id="find">Find</button>');
   return {
@@ -225,11 +226,13 @@ describe('onboarding-tour', () => {
       '.cf-onboarding-tour__panel': [0, 0, 300, 200],
       '#find': [left, top, width, height],
     });
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue({
-      direction,
-      fontSize: '16px',
-      getPropertyValue: () => '8px',
-    } as unknown as CSSStyleDeclaration);
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(
+      Object.assign(Object.create(null), {
+        direction,
+        fontSize: '16px',
+        getPropertyValue: () => '8px',
+      }),
+    );
     try {
       const { host } = await tour();
       host.steps = [{ target: document.querySelector('#find'), heading: 'Find', body: 'Search the projects.', placement }];

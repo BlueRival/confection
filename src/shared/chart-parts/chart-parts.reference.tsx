@@ -3,12 +3,13 @@ import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { LABEL_GAP, FONT, ASCENT, DESCENT, boxesTouch, textWidth, labelBox, valueBox, pathTouchesBox, clearSpans } from './chart-parts.labels';
 import type { Box, Path, Anchor } from './chart-parts.labels';
+import type { Printable } from '../printable';
 
 // The distance between the baselines of the 2 lines of a reference label, in px.
 const REFERENCE_STEP = 15;
 
 // A label split into 2 lines at the space that makes the longer line the shortest, or null when it is one word.
-function splitInTwo(text: unknown): [string, string] | null {
+function splitInTwo(text: Printable): [string, string] | null {
   const words = String(text).split(/\s+/).filter(Boolean);
   const cuts = words.slice(1).map((_, k): [string, string] => [words.slice(0, k + 1).join(' '), words.slice(k + 1).join(' ')]);
   return cuts.reduce<[string, string] | null>(
@@ -47,7 +48,7 @@ export function referenceLabelAt({
   at: number;
   from: number;
   to: number;
-  text: unknown;
+  text: Printable;
   avoid?: readonly Path[];
   taken?: readonly Box[];
 }): ReferenceLabel {
@@ -73,8 +74,8 @@ export function referenceLabelAt({
 }
 
 export interface LabelBoxesOptions {
-  values?: readonly { x: number; y: number; text: unknown }[];
-  references?: readonly { at: number; from: number; to: number; text: unknown }[];
+  values?: readonly { x: number; y: number; text: Printable }[];
+  references?: readonly { at: number; from: number; to: number; text: Printable }[];
   marks?: readonly Box[];
 }
 

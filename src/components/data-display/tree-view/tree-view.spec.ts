@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './tree-view.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -27,7 +28,7 @@ interface TreeHost extends HTMLElement {
 
 // The tree of three top nodes, its rows by node id, and the id of the row that has the focus.
 async function tree(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: TreeHost; row: (id: string) => HTMLElement; focused: () => string | undefined }> {
   const host = await mountElement<TreeHost>('cf-tree-view', { nodes: TREE, ...settings });
   return {

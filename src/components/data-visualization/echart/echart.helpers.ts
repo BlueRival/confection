@@ -6,7 +6,7 @@ const COLOR_KEYS = ['color'];
 export const CATEGORICAL = [1, 2, 3, 4, 5, 6, 7, 8];
 export const SEQUENTIAL = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
-export const list = (v: unknown): unknown[] => {
+export const list = <Item>(v: Item | Item[]): Item[] => {
   if (Array.isArray(v)) {
     return v;
   }
@@ -14,13 +14,14 @@ export const list = (v: unknown): unknown[] => {
 };
 
 // True for a plain object: one made by an object literal or JSON, not an array, a class instance, or a typed array.
-export const isPlain = (v: unknown): v is OptionObject => typeof v === 'object' && v !== null && Object.getPrototypeOf(v) === Object.prototype;
+export const isPlain = <Value>(v: Value): v is Value & OptionObject =>
+  typeof v === 'object' && v !== null && Object.getPrototypeOf(v) === Object.prototype;
 
 // True for any object that is not an array, so its fields can be read.
-export const isRecord = (v: unknown): v is OptionObject => typeof v === 'object' && v !== null && !Array.isArray(v);
+export const isRecord = <Value>(v: Value): v is Value & OptionObject => typeof v === 'object' && v !== null && !Array.isArray(v);
 
 // A value as an object whose fields can be read: the value itself when it is an object, else an empty object.
-export const rec = (v: unknown): OptionObject => (isRecord(v) ? v : {});
+export const rec = <Value>(v: Value): OptionObject => (isRecord(v) ? v : {});
 
 const canvas = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
 
@@ -56,18 +57,20 @@ export const withAlpha = (value: string, alpha: number): string => {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
 };
 
-type Copy = { kind: 'list'; src: unknown[]; dst: unknown[] } | { kind: 'object'; src: OptionObject; dst: OptionObject };
+// What begin makes of a value: the value itself, or the empty copy that the loop fills.
+type Copied<Value> = Value | OptionObject | Array<Copied<Value>>;
+type Copy<Value> = { kind: 'list'; src: readonly Value[]; dst: Array<Copied<Value>> } | { kind: 'object'; src: OptionObject; dst: OptionObject };
 
 // A copy of one value, to be filled by the loop of stripColors: an empty list or object for a list of objects or an object, or the value itself.
 // An array of numbers or of [x, y] pairs is data. It holds no color setting, so it is not copied.
-function begin(value: unknown, pending: Copy[]): unknown {
+function begin<Value>(value: Value, pending: Array<Copy<Value>>): Copied<Value> {
   if (Array.isArray(value)) {
-    const items: unknown[] = value;
+    const items: Value[] = value;
     const first = items[0];
     if (!items.length || typeof first !== 'object' || Array.isArray(first) || first === null) {
       return value;
     }
-    const dst: unknown[] = [];
+    const dst: Array<Copied<Value>> = [];
     pending.push({ kind: 'list', src: items, dst });
     return dst;
   }
@@ -81,8 +84,8 @@ function begin(value: unknown, pending: Copy[]): unknown {
 
 // Removes every color key from the option, copying objects and leaving large numeric data arrays as they are. The copy is made with a stack of
 // the objects still to copy, so a deep option needs no recursion. `found` tells whether anything was removed.
-export function stripColors(node: unknown): { value: unknown; found: boolean } {
-  const pending: Copy[] = [];
+export function stripColors<Node>(node: Node): { value: Copied<Node>; found: boolean } {
+  const pending: Array<Copy<Node>> = [];
   const value = begin(node, pending);
   let found = false;
   for (let job = pending.pop(); job; job = pending.pop()) {

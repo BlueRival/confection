@@ -14,8 +14,8 @@ export interface BinOptions {
 
 // The bins of a list of values: { from, to, count }. A value belongs to the bin that starts at or below it. The last bin
 // also holds the value at its end.
-export function histogramBins(data: readonly unknown[], { binWidth, binCount, min, max }: BinOptions): HistogramBin[] {
-  const values = data.filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+export function histogramBins<Value>(data: readonly Value[], { binWidth, binCount, min, max }: BinOptions): HistogramBin[] {
+  const values = data.filter((v): v is Value & number => typeof v === 'number' && Number.isFinite(v));
   if (!values.length) {
     return [];
   }

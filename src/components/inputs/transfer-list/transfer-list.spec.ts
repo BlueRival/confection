@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './transfer-list.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
@@ -32,7 +33,7 @@ async function tick(host: HTMLElement, id: string, on = true): Promise<void> {
 describe('transfer-list', () => {
   it('moves the checked items in the order they are added, and gives them to the form', async () => {
     const host = await mountElement('cf-transfer-list', { items: ITEMS, value: ['c'], name: 'people' });
-    const sent: unknown[] = [];
+    const sent: FormDataEntryValue[][] = [];
     host.addEventListener('change', () => {
       sent.push((internalsOf(host).value as FormData).getAll('people'));
     });
@@ -129,7 +130,7 @@ describe('transfer-list', () => {
 
   it('is invalid while it is required and nothing is chosen, and goes back to its first items on reset', async () => {
     const host = (await mount('<cf-transfer-list required value="b, a"></cf-transfer-list>')) as HTMLElement & {
-      items: unknown;
+      items: SettingValue;
       value: string[];
       formResetCallback(): void;
     };

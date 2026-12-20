@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './column-chooser.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
@@ -20,11 +21,11 @@ interface ChooserHost extends HTMLElement {
 }
 
 // The hidden keys. The setting is named like the hidden attribute of every element, so it is read by name.
-const hiddenOf = (host: HTMLElement): unknown => Reflect.get(host, 'hidden');
+const hiddenOf = (host: HTMLElement): SettingValue => Reflect.get(host, 'hidden');
 
 // The chooser of four columns, its trigger button, and its checkboxes.
 async function chooser(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: ChooserHost; trigger: HTMLElement; boxes: () => HTMLInputElement[] }> {
   const host = await mountElement<ChooserHost>('cf-column-chooser', { columns: COLUMNS, ...settings });
   return { host, trigger: inside(host, '[part="trigger"]'), boxes: () => allInside(host, 'input[type="checkbox"]') as HTMLInputElement[] };

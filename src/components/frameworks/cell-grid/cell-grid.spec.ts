@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './cell-grid-cell.tsx';
 import './cell-grid.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -30,7 +31,7 @@ const cells = (byColumn: boolean): Promise<HTMLElement> =>
       .join(''),
   );
 
-const names = async (settings: Record<string, unknown>): Promise<Array<string | null>> =>
+const names = async (settings: Record<string, SettingValue>): Promise<Array<string | null>> =>
   allInside(await mountElement('cf-cell-grid', { rows: 2, columns: 3, available: 'cells', ...settings }), 'button').map((cell) =>
     cell.getAttribute('aria-label'),
   );

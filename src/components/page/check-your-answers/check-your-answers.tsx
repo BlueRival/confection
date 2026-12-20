@@ -84,7 +84,7 @@ export class CfCheckYourAnswers {
       return;
     }
     await whenDrawn(page);
-    const focus: unknown = Reflect.get(page, 'focusHeading');
+    const focus = Reflect.get(page, 'focusHeading');
     if (typeof focus === 'function') {
       await focus.call(page);
     }

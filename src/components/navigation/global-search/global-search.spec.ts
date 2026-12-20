@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './global-search.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -21,7 +22,7 @@ interface SearchHost extends HTMLElement {
 
 // The search field with its suggestions, its input, and the option that a screen reader is told is active.
 async function search(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: SearchHost; input: HTMLInputElement; active: () => string | undefined }> {
   const host = await mountElement<SearchHost>('cf-global-search', { suggestions: FOUND, ...settings });
   const input = inside<HTMLInputElement>(host, 'input');
@@ -76,7 +77,7 @@ describe('global-search', () => {
       'See all results for "budget"',
       'Budget review',
     ]);
-    expect(inside(input.getRootNode() as unknown as HTMLElement, '[aria-selected="true"]').textContent).toBe('Budget review');
+    expect(inside(input.getRootNode() as HTMLElement, '[aria-selected="true"]').textContent).toBe('Budget review');
   });
 
   it('chooses the active suggestion with Enter, once, and goes nowhere when the page cancels it', async () => {
@@ -172,7 +173,7 @@ describe('global-search', () => {
   it('follows what the page changes while the list is open: the count read aloud, and no option stays active', async () => {
     const { host, input, active } = await search({ value: 'budget', open: true });
     const status = (): string | undefined => textsOf(host, '[role="status"]')[0];
-    const change = async (name: string, value: unknown): Promise<string | undefined> => {
+    const change = async (name: string, value: SettingValue): Promise<string | undefined> => {
       await press(input, 'ArrowDown');
       Reflect.set(host, name, value);
       await rendered();

@@ -37,7 +37,7 @@ afterAll(async () => {
 });
 
 it('packs every file that exports names', () => {
-  const { exports } = z.object({ exports: z.unknown() }).parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
+  const { exports } = z.object({ exports: z.json() }).parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
   expect(missingExports(exports, packed.paths)).toEqual([]);
 });
 

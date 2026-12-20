@@ -5,6 +5,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape } from '../../../shared/skeleton';
 import { ChildItems, itemText } from '../../../shared/slots';
 import { isIdentifier, marked } from '../../../shared/text-kinds';
+import type { MarkedPart } from '../../../shared/text-kinds';
 import type { KeyValueRow } from './key-value-list.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -83,7 +84,7 @@ export class CfKeyValueList extends CfSkeletonElement {
   }
 
   // A value that is one identifier keeps one line and ends with an ellipsis when it is too narrow, and its full text is its title.
-  private renderRow(key: string, value: unknown, text: string): VNode {
+  private renderRow(key: string, value: MarkedPart | MarkedPart[], text: string): VNode {
     const whole = isIdentifier(text);
     return (
       <div part="row" class="cf-key-value-list__row">

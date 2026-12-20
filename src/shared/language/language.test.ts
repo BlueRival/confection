@@ -13,7 +13,7 @@ const copy = async (): Promise<Library> => {
 
 // Each test starts from a fresh page and a fresh module, so no language one test defines is seen by another.
 const fresh = async (): Promise<Library> => {
-  delete (globalThis as Record<symbol, unknown>)[Symbol.for('confection.languages')];
+  Reflect.deleteProperty(globalThis, Symbol.for('confection.languages'));
   return copy();
 };
 

@@ -71,7 +71,7 @@ export class CfConfirmationDialog {
 
   private closeModal(): void {
     const modal = this.host.shadowRoot?.querySelector('cf-modal-dialog');
-    const close: unknown = modal ? Reflect.get(modal, 'close') : undefined;
+    const close = modal ? Reflect.get(modal, 'close') : undefined;
     if (modal && typeof close === 'function') {
       void close.call(modal, 'method');
     }

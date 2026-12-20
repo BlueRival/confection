@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './app-header.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -12,7 +13,7 @@ interface HeaderHost extends HTMLElement {
 }
 
 const NAV = '<nav slot="navigation"><a href="#home">Home</a><button type="button">Other</button></nav>';
-const withMenu = (settings: Record<string, unknown> = {}): Promise<HeaderHost> =>
+const withMenu = (settings: Record<string, SettingValue> = {}): Promise<HeaderHost> =>
   mountElement<HeaderHost>('cf-app-header', { serviceName: 'Portal', ...settings }, NAV);
 const menuButton = (host: HTMLElement): HTMLElement => inside(host, '[part="menu-button"]');
 

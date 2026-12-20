@@ -1,6 +1,6 @@
 import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 
-const TASKS: SampleValue = [
+const TASKS: SampleValue[] = [
   {
     icon: 'cloud',
     heading: 'Request a project',
@@ -13,7 +13,7 @@ const TASKS: SampleValue = [
   { icon: 'document', heading: 'Read the landing zone guide', text: 'Learn how projects are named, networked, and secured.', href: '#guide' },
   { icon: 'help', heading: 'Get support', text: 'Ask the platform support team a question or report a problem.', href: '#support' },
 ];
-const NEWS: SampleValue = [
+const NEWS: SampleValue[] = [
   {
     date: 'October 28, 2026',
     heading: 'Budget alerts now go to project owner groups',
@@ -67,7 +67,7 @@ export const samples: readonly Sample[] = [
     settings: {
       heading: 'Cloud platform',
       lead: 'Request and manage cloud projects.',
-      tasks: (TASKS as unknown[]).slice(0, 3) as SampleValue,
+      tasks: TASKS.slice(0, 3),
       tasksHeading: 'Start here',
       headingLevel: 2,
     },
@@ -81,11 +81,11 @@ export const samples: readonly Sample[] = [
       heading: 'Records portal',
       lead: 'Find, request, and review records.',
       tasksHeading: 'Common requests',
-      tasks: (TASKS as unknown[]).slice(3) as SampleValue,
+      tasks: TASKS.slice(3),
       newsHeading: 'Latest news',
       newsLinkLabel: 'All news',
       newsLinkHref: '#all-news',
-      news: (NEWS as unknown[]).slice(0, 2) as SampleValue,
+      news: NEWS.slice(0, 2),
       helpHeading: 'Contact us',
     },
     html: '<cf-button icon-start="search">Search records</cf-button>' + help,

@@ -5,11 +5,12 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { drawn } from '../../../../spec-support/drawn.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { point, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './pyramid-chart.samples.ts';
 
 const TAG = 'cf-pyramid-chart';
-const levels = (...values: unknown[]): object[] => values.map((value, i) => ({ label: `Level ${i + 1}`, value }));
+const levels = (...values: SettingValue[]): Record<string, SettingValue>[] => values.map((value, i) => ({ label: `Level ${i + 1}`, value }));
 
 interface Level {
   readonly top: number;

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './segmented-control-option.tsx';
 import './segmented-control.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -20,7 +21,7 @@ const OPTIONS =
   '<cf-segmented-control-option value="day">Day</cf-segmented-control-option><cf-segmented-control-option value="week">Week</cf-segmented-control-option><cf-segmented-control-option value="month" disabled>Month</cf-segmented-control-option>';
 
 // The control of three periods, the last one off, and its segments.
-async function period(settings: Record<string, unknown> = {}): Promise<{ host: SegmentedHost; segments: HTMLElement[] }> {
+async function period(settings: Record<string, SettingValue> = {}): Promise<{ host: SegmentedHost; segments: HTMLElement[] }> {
   const host = await mountElement<SegmentedHost>('cf-segmented-control', { label: 'Period', ...settings }, OPTIONS);
   await rendered();
   return { host, segments: allInside(host, '[role="radio"]') };
@@ -130,7 +131,7 @@ describe('segmented-control', () => {
       { label: 'Period', multiple: true, name: 'p', values: ['day', 'week'] },
       OPTIONS,
     );
-    const sent = (): unknown => (internalsOf(host).value as FormData).getAll('p');
+    const sent = (): FormDataEntryValue[] => (internalsOf(host).value as FormData).getAll('p');
     expect(sent()).toEqual(['day', 'week']);
     await click(present(allInside(host, '[part="segment"]')[0]));
     expect(sent()).toEqual(['week']);

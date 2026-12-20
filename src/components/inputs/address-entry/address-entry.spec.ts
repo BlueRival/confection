@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './address-entry.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { values } from '../../../generated/values';
@@ -10,6 +11,8 @@ import { allInside, heard, inside, send } from '../../../../spec-support/user.ts
 import { samples } from './address-entry.samples.ts';
 
 interface AddressHost extends HTMLElement {
+  formResetCallback(): void;
+  formDisabledCallback(disabled: boolean): void;
   values: Record<string, string>;
   errors: Record<string, string>;
   validate(): Promise<boolean>;
@@ -18,7 +21,7 @@ interface AddressHost extends HTMLElement {
 const FULL = { street: ' 120 Main Street ', unit: '', city: 'Springfield', state: 'CO', zip: '80104' };
 const ZIP_HELP = `Enter a ZIP code with 5 digits, such as ${values.place.postalCode}`;
 
-const address = (settings: Record<string, unknown> = {}): Promise<AddressHost> => mountElement<AddressHost>('cf-address-entry', settings);
+const address = (settings: Record<string, SettingValue> = {}): Promise<AddressHost> => mountElement<AddressHost>('cf-address-entry', settings);
 const field = (host: HTMLElement, name: string): HTMLElement => inside(host, `[part="${name}"]`);
 const errorsShown = (host: HTMLElement): Record<string, string> =>
   Object.fromEntries(
@@ -26,7 +29,7 @@ const errorsShown = (host: HTMLElement): Record<string, string> =>
       .map((name) => [name, String(Reflect.get(field(host, name), 'error'))])
       .filter(([, message]) => message !== ''),
   );
-const summary = (host: HTMLElement): unknown => Reflect.get(inside(host, '[part="error-summary"]'), 'errors');
+const summary = (host: HTMLElement): SettingValue => Reflect.get(inside(host, '[part="error-summary"]'), 'errors');
 
 // A person types in a field of the address, as the field inside it reports it.
 const typeIn = (host: HTMLElement, name: string, text: string): Promise<Event> => {
@@ -36,7 +39,7 @@ const typeIn = (host: HTMLElement, name: string, text: string): Promise<Event> =
 };
 
 // The form that holds the address, and the submit events its listeners hear.
-function inForm(host: HTMLElement): { form: HTMLFormElement; submits: unknown[]; submit: () => Event } {
+function inForm(host: HTMLElement): { form: HTMLFormElement; submits: SettingValue[]; submit: () => Event } {
   const form = document.createElement('form');
   document.body.replaceChildren(form);
   form.append(host);
@@ -149,7 +152,7 @@ describe('address-entry', () => {
     host.errors = { zip: 'Wrong' };
     await send(host, new Event('x'));
     expect([errorsShown(host), summary(host)]).toEqual([{ zip: 'Wrong' }, [{ href: '#f-zip', message: 'Wrong' }]]);
-    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    host.formResetCallback();
     await send(host, new Event('x'));
     expect([host.values, errorsShown(host), Reflect.get(field(host, 'street'), 'value')]).toEqual([{}, {}, '']);
   });
@@ -177,7 +180,7 @@ describe('address-entry', () => {
         .filter((one) => Reflect.get(one, 'disabled') === true)
         .map((one) => one.getAttribute('part')),
     ).toEqual(['group', 'street', 'unit', 'city', 'state', 'zip']);
-    (host as unknown as { formDisabledCallback(disabled: boolean): void }).formDisabledCallback(false);
+    host.formDisabledCallback(false);
     await send(host, new Event('x'));
     expect(host.hasAttribute('disabled')).toBe(false);
   });

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './text-input.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './text-input.samples.ts';
@@ -14,8 +15,8 @@ describe('text-input', () => {
   });
 });
 
-const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown =>
-  Reflect.apply(Reflect.get(host, name) as (...all: unknown[]) => unknown, host, values);
+const call = (host: HTMLElement, name: string, ...values: SettingValue[]): SettingValue =>
+  Reflect.apply(Reflect.get(host, name) as (...all: SettingValue[]) => SettingValue, host, values);
 
 // The text input stands for every control whose value is one text: all of them take this from the same base class.
 describe('how a text field works in a form', () => {
@@ -115,7 +116,7 @@ describe('the icon and the clear button of a text input', () => {
 // The text input stands for every field that can take a floating label: all of them draw it in the same base class.
 const rests = (host: HTMLElement): boolean => inside(host, '.cf-floating-label').classList.contains('cf-floating-label--resting');
 
-const floating = (settings: Record<string, unknown> = {}): Promise<HTMLElement> =>
+const floating = (settings: Record<string, SettingValue> = {}): Promise<HTMLElement> =>
   mountElement('cf-text-input', { label: 'City', floatingLabel: true, ...settings });
 
 describe('a floating label', () => {

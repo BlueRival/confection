@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { opensAbove, placeBoxes, type Place } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './popover.tsx';
@@ -21,8 +22,8 @@ const CONTENT = '<a href="/owner">Owner page</a><button slot="footer">Copy</butt
 
 // A closed popover with its default trigger, and the events that it sends.
 async function closed(
-  settings: Record<string, unknown> = {},
-): Promise<{ host: PopoverHost; trigger: HTMLElement; panel: HTMLElement; opened: unknown[]; closes: unknown[] }> {
+  settings: Record<string, SettingValue> = {},
+): Promise<{ host: PopoverHost; trigger: HTMLElement; panel: HTMLElement; opened: SettingValue[]; closes: SettingValue[] }> {
   const host = await mountElement<PopoverHost>('cf-popover', { heading: 'Project owner', ...settings }, CONTENT);
   return {
     host,
@@ -136,11 +137,13 @@ describe('using a popover', () => {
 
 // The page of a spec file loads no stylesheet, so the lengths that the popover reads from its styles are given here: every length it asks for is 8 pixels.
 const styled = (direction: string): void => {
-  vi.spyOn(window, 'getComputedStyle').mockReturnValue({
-    direction,
-    fontSize: '16px',
-    getPropertyValue: () => '8px',
-  } as unknown as CSSStyleDeclaration);
+  vi.spyOn(window, 'getComputedStyle').mockReturnValue(
+    Object.assign(Object.create(null), {
+      direction,
+      fontSize: '16px',
+      getPropertyValue: () => '8px',
+    }),
+  );
 };
 
 describe('where a popover opens', () => {

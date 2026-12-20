@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './search-input.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -13,7 +14,7 @@ interface SearchHost extends HTMLElement {
 
 // A search field with this setting, its native input, and the clear button when there is one.
 async function field(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: SearchHost; input: HTMLInputElement; clearButton: () => HTMLElement | null }> {
   const host = await mountElement<SearchHost>('cf-search-input', { label: 'Search', ...settings });
   return {

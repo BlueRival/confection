@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './tooltip.tsx';
@@ -18,7 +19,7 @@ interface TooltipHost extends HTMLElement {
 }
 
 // A tooltip around a button, and its container, which hears the pointer.
-async function around(settings: Record<string, unknown> = {}): Promise<{ host: TooltipHost; container: HTMLElement; button: HTMLElement }> {
+async function around(settings: Record<string, SettingValue> = {}): Promise<{ host: TooltipHost; container: HTMLElement; button: HTMLElement }> {
   const host = await mountElement<TooltipHost>('cf-tooltip', { text: 'Exports the findings', delay: 300, ...settings }, '<button>Export</button>');
   return { host, container: inside(host, '.cf-tooltip'), button: present(host.querySelector('button')) };
 }
@@ -160,7 +161,7 @@ describe('where a tooltip opens', () => {
     { where: 'in that window from the left edge of a trigger at the left', left: 20, width: 20, page: 150, direction: 'ltr', align: 'start' },
   ])('opens $where', async ({ left, width, page, direction, align }) => {
     const { restore } = placeBoxes({ '.cf-tooltip': [left, 100, width, 40], '.cf-tooltip__bubble': [0, 0, 200, 30] }, page);
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, getPropertyValue: () => '' } as unknown as CSSStyleDeclaration);
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(Object.assign(Object.create(null), { direction, getPropertyValue: () => '' }));
     try {
       const { host } = await around({ open: true });
       await rendered();

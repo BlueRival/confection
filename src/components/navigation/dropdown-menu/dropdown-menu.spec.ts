@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './dropdown-menu.tsx';
@@ -25,12 +26,12 @@ const ITEMS = [
 
 interface MenuHost extends HTMLElement {
   open: boolean;
-  items: unknown[];
+  items: SettingValue[];
 }
 
 // The menu with its trigger, and the text of the item that has the focus.
 async function menu(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: MenuHost; trigger: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
   const host = await mountElement<MenuHost>('cf-dropdown-menu', { label: 'Actions', items: ITEMS, ...settings });
   const focused = (): string | undefined => host.shadowRoot?.activeElement?.textContent?.trim();

@@ -1,6 +1,7 @@
 // Dates, times and numbers in the language of the page, written by the Intl formats of the browser. A date is an ISO string, "2026-10-30",
 // read as a UTC day, so the reader's time zone never moves it. A language the browser has no formats for is written in English.
 import { textOf } from './language';
+import type { Printable } from '../printable';
 
 const ENGLISH = 'en';
 
@@ -66,7 +67,7 @@ export function numberFormat(language: string, options: Intl.NumberFormatOptions
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /** A date in a style, or the text itself when it is not an ISO date: "2026-10-30" is "October 30, 2026" in English. */
-export function dateText(language: string, date: unknown, style: DateStyle): string {
+export function dateText(language: string, date: Printable, style: DateStyle): string {
   const m = ISO_DATE.exec(String(date ?? ''));
   if (!m) {
     return String(date ?? '');

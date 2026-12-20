@@ -12,6 +12,7 @@ import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../cal
 
 import type { RangeEnd } from './date-range-picker.types';
 import { savedEntries } from '../../../shared/form-state';
+import type { FormValue } from '../../../shared/form-state';
 import { languageOf, textOf } from '../../../shared/language/language';
 
 interface Problems {
@@ -308,7 +309,7 @@ export class CfDateRangePicker extends CfField {
     this._touched = false;
   }
 
-  formStateRestoreCallback(state: unknown): void {
+  formStateRestoreCallback(state: FormValue): void {
     const [start, end] = savedEntries(state) ?? [];
     if (start === undefined || end === undefined) {
       return;

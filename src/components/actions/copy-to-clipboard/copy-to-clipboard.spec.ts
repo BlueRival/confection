@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './copy-to-clipboard.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -21,7 +22,7 @@ function clipboard(refuse = false): string[] {
   });
   return written;
 }
-const copier = (settings: Record<string, unknown> = {}, html = ''): Promise<CopyHost> =>
+const copier = (settings: Record<string, SettingValue> = {}, html = ''): Promise<CopyHost> =>
   mountElement<CopyHost>('cf-copy-to-clipboard', settings, html);
 // A screen reader announcer on the page, which records what it is told.
 function listener(): Array<[string, string | undefined]> {

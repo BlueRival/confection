@@ -5,12 +5,13 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { drawn } from '../../../../spec-support/drawn.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { point, textsOf } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './radial-bar-chart.samples.ts';
 
 const TAG = 'cf-radial-bar-chart';
-const parts = (...values: unknown[]): object[] => values.map((value, i) => ({ label: `P${i + 1}`, value }));
+const parts = (...values: SettingValue[]): Record<string, SettingValue>[] => values.map((value, i) => ({ label: `P${i + 1}`, value }));
 const numberOf = (element: Element | null | undefined, name: string): number => Number(element?.getAttribute(name));
 
 interface Bar {

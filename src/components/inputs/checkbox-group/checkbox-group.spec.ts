@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './checkbox-group.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
@@ -20,7 +21,7 @@ interface GroupHost extends HTMLElement {
 }
 
 // The group of three environments with these settings, and its checkboxes.
-async function envs(settings: Record<string, unknown>): Promise<{ host: GroupHost; boxes: HTMLElement[] }> {
+async function envs(settings: Record<string, SettingValue>): Promise<{ host: GroupHost; boxes: HTMLElement[] }> {
   const host = await mountElement<GroupHost>('cf-checkbox-group', { label: 'Environments', options: OPTIONS, ...settings });
   return { host, boxes: allInside(host, 'input[data-option]') };
 }

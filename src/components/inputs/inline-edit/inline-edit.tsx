@@ -21,7 +21,7 @@ const guard = (event: BeforeUnloadEvent): void => {
 
 // Waits until a Stencil element has drawn itself.
 const ready = async (element: Element): Promise<void> => {
-  const whenReady: unknown = Reflect.get(element, 'componentOnReady');
+  const whenReady = Reflect.get(element, 'componentOnReady');
   if (typeof whenReady === 'function') {
     await whenReady.call(element);
   }
@@ -114,7 +114,7 @@ export class CfInlineEdit {
   // The text in the editor.
   get draft(): string {
     const editor = this.editor;
-    const text: unknown = editor ? Reflect.get(editor, 'value') : '';
+    const text = editor ? Reflect.get(editor, 'value') : '';
     return typeof text === 'string' ? text : '';
   }
 

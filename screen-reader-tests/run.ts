@@ -4,13 +4,14 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import type { JsonValue } from '../builder/pipeline/schemas.ts';
 import { writeReport } from './report.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const REPORTS = path.join(ROOT, '.screen-reader', 'reports');
 
 const run = (command: string, args: readonly string[]): number => spawnSync(command, args, { cwd: ROOT, stdio: 'inherit' }).status ?? 1;
-const readJson = (file: string): unknown => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { testResults: [] });
+const readJson = (file: string): JsonValue => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { testResults: [] });
 
 function main(): number {
   const startedAt = new Date();

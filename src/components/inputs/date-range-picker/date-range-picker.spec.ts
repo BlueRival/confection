@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './date-range-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -21,7 +22,7 @@ interface RangeHost extends HTMLElement {
 }
 
 // A range picker with a fixed today, and the parts of it that a person uses.
-async function range(settings: Record<string, unknown> = {}): Promise<{ host: RangeHost; start: HTMLInputElement; end: HTMLInputElement }> {
+async function range(settings: Record<string, SettingValue> = {}): Promise<{ host: RangeHost; start: HTMLInputElement; end: HTMLInputElement }> {
   const host = await mountElement<RangeHost>('cf-date-range-picker', { label: 'Stay', today: '2026-10-14', ...settings });
   return { host, start: inside<HTMLInputElement>(host, '#start'), end: inside<HTMLInputElement>(host, '#end') };
 }

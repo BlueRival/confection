@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './button-group.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -12,7 +13,7 @@ import { focusable, whenReady } from './button-group.helpers.ts';
 const THREE = '<button id="a">One</button><button id="b" disabled>Two</button><button id="c">Three</button><button id="d">Four</button>';
 
 // The group of buttons as a toolbar, and the buttons that it holds.
-async function toolbar(settings: Record<string, unknown> = {}, html = THREE): Promise<{ host: HTMLElement; buttons: HTMLElement[] }> {
+async function toolbar(settings: Record<string, SettingValue> = {}, html = THREE): Promise<{ host: HTMLElement; buttons: HTMLElement[] }> {
   const host = await mountElement('cf-button-group', { label: 'Tools', toolbar: true, ...settings }, html);
   await rendered();
   await rendered();

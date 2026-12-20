@@ -6,6 +6,7 @@ import { drawn } from '../../../../spec-support/drawn.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './candlestick-chart.samples.ts';
 
@@ -20,7 +21,7 @@ const bodies = (root: ParentNode): number[][] =>
 const kinds = (root: ParentNode): string[] =>
   [...root.querySelectorAll('.cf-candlestick-chart__candle')].map((candle) => /candle--(\w+)/.exec(candle.getAttribute('class') ?? '')?.[1] ?? '');
 
-const names = async (data: object[]): Promise<string[]> => textsOf(await mountElement(TAG, { data }), '.cf-legend__label');
+const names = async (data: Record<string, SettingValue>[]): Promise<string[]> => textsOf(await mountElement(TAG, { data }), '.cf-legend__label');
 
 describe('candlestick-chart', () => {
   checkReading(samples);

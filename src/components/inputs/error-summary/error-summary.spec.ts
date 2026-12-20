@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './error-summary.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { allInside, click, heard, inside, textsOf } from '../../../../spec-support/user.ts';
@@ -17,7 +18,7 @@ const ERRORS = [
 ];
 
 // A summary of two errors, beside the two fields that they point to. The field is the one the page keeps in the page.
-async function summary(settings: Record<string, unknown> = {}): Promise<SummaryHost> {
+async function summary(settings: Record<string, SettingValue> = {}): Promise<SummaryHost> {
   const field = document.createElement('input');
   field.id = 'name';
   document.body.replaceChildren(field);

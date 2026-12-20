@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './drawer.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -17,7 +18,7 @@ interface DrawerHost extends HTMLElement {
 const BODY = '<input id="name" /><button slot="footer">Save</button>';
 
 // A drawer with a field in its body, the closes it has told the page about, and its native dialog.
-async function drawer(settings: Record<string, unknown> = {}): Promise<{ host: DrawerHost; closes: unknown[]; dialog: HTMLDialogElement }> {
+async function drawer(settings: Record<string, SettingValue> = {}): Promise<{ host: DrawerHost; closes: SettingValue[]; dialog: HTMLDialogElement }> {
   const host = await mountElement<DrawerHost>('cf-drawer', { heading: 'Filters', ...settings }, BODY);
   return { host, closes: heard(host, 'cf-close'), dialog: inside<HTMLDialogElement>(host, 'dialog') };
 }
@@ -48,7 +49,7 @@ describe('drawer', () => {
 
   it('closes with Escape, the close button, and a click on the backdrop, and says which one it was', async () => {
     const { host, closes, dialog } = await drawer({ open: true });
-    const reasons = async (act: () => Promise<unknown>): Promise<void> => {
+    const reasons = async <Settled>(act: () => Promise<Settled>): Promise<void> => {
       await host.show();
       await vi.waitFor(() => expect(dialog.open).toBe(true));
       await act();

@@ -15,6 +15,6 @@ export const splitByQuery = (text: string, query: string): QueryPart[] => {
 
 // The value of the control that sent the event, as a text.
 export const targetValue = (event: Event): string => {
-  const value: unknown = event.target === null ? undefined : Reflect.get(event.target, 'value');
+  const value = event.target === null ? undefined : Reflect.get(event.target, 'value');
   return typeof value === 'string' ? value : '';
 };

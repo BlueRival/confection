@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './accordion-item.tsx';
 import './accordion.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -80,7 +81,7 @@ describe('accordion', () => {
 
   it('takes in the items that the page adds later', async () => {
     const NEW = '<cf-accordion-item heading="D" open><p>d</p></cf-accordion-item>';
-    const added = async (settings: Record<string, unknown>, html: string): Promise<HTMLElement> => {
+    const added = async (settings: Record<string, SettingValue>, html: string): Promise<HTMLElement> => {
       const host = await mountElement('cf-accordion', settings, html);
       host.insertAdjacentHTML('beforeend', NEW);
       await ready(present(itemsOf(host).at(-1)));

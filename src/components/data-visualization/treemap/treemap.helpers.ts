@@ -1,5 +1,6 @@
 import type { ChartRow } from '../../../shared/chart.helpers';
 import type { Rect, TreemapGroup, TreemapLeaf } from './treemap.types';
+import type { Printable } from '../../../shared/printable';
 
 export const FONT = 12;
 export const HEIGHTS: { readonly [size: string]: number | undefined; readonly md: number } = { sm: 260, md: 380, lg: 500 };
@@ -60,14 +61,14 @@ export function squarify(values: readonly number[], rect: Rect): Rect[] {
   return out;
 }
 
-const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
+const isLeaf = <Value>(v: Value): v is Value & { label?: Printable; value?: Printable } => typeof v === 'object' && v !== null;
 
 // The items of a group with a value above zero, largest first.
 function leavesOf(g: ChartRow): TreemapLeaf[] {
-  const children: readonly unknown[] = Array.isArray(g.children) ? g.children : [{ label: g.label, value: g.value }];
+  const children = Array.isArray(g.children) ? g.children : [{ label: g.label, value: g.value }];
   const leaves: TreemapLeaf[] = [];
   for (const l of children) {
-    if (isRecord(l) && typeof l.value === 'number' && l.value > 0) {
+    if (isLeaf(l) && typeof l.value === 'number' && l.value > 0) {
       leaves.push({ label: String(l.label ?? ''), value: l.value });
     }
   }

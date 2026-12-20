@@ -6,6 +6,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { MB, articleFor, list, sameFile, sizeText, typeName } from './file-upload.helpers';
 import type { FileEntry } from './file-upload.types';
 import { languageOf, textOf } from '../../../shared/language/language';
+import type { FormValue } from '../../../shared/form-state';
 
 /**
  * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
@@ -171,7 +172,7 @@ export class CfFileUpload extends CfFormControl {
   }
 
   // The files that the browser kept, which are the ones that had no error.
-  override formStateRestoreCallback(state: unknown): void {
+  override formStateRestoreCallback(state: FormValue): void {
     if (!(state instanceof FormData)) {
       return;
     }

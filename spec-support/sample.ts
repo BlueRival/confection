@@ -31,6 +31,16 @@ export const sampleSchema = z
   .readonly();
 export type Sample = z.infer<typeof sampleSchema>;
 
+/** What a spec may give a setting of a component: data, and also what data cannot hold, a missing value, a function, a date or a DOM node. */
+export type SettingValue =
+  | SampleValue
+  | undefined
+  | Date
+  | Node
+  | ((...given: never[]) => SettingValue | Promise<SettingValue>)
+  | readonly SettingValue[]
+  | { readonly [key: string]: SettingValue };
+
 const ID = /\sid="([^"]+)"/g;
 const idsIn = (samples: readonly Sample[]): string[] => samples.flatMap(({ html }) => [...html.matchAll(ID)].map(([, id = '']) => id));
 

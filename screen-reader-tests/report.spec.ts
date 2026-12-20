@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { writeReport } from './report.ts';
 
 const test = (fullName: string, status: string, failureMessages: string[] | null = null) => ({ fullName, status, failureMessages });
-const file = (status: string, assertionResults: unknown[], message = '') => ({
+const file = (status: string, assertionResults: ReturnType<typeof test>[], message = '') => ({
   name: '/repo/screen-reader-tests/screen-reader.test.ts',
   status,
   message,
   assertionResults,
 });
-const results = (testResults: unknown[]) => ({ testResults });
+const results = (testResults: ReturnType<typeof file>[]) => ({ testResults });
 const RUN = { commit: 'abc1234', startedAt: new Date('2026-12-16T18:00:00Z'), seconds: 312.4 };
 
 describe('the report of a screen reader run', () => {

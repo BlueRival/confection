@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './exit-this-page.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -10,7 +11,7 @@ interface ExitHost extends HTMLElement {
   exit: (reason?: string) => Promise<boolean>;
 }
 
-const bar = (settings: Record<string, unknown> = {}): Promise<ExitHost> =>
+const bar = (settings: Record<string, SettingValue> = {}): Promise<ExitHost> =>
   mountElement<ExitHost>('cf-exit-this-page', { href: '#safe', ...settings });
 const hint = (host: HTMLElement): string => textsOf(host, '[part="hint"]')[0] ?? '';
 const status = (host: HTMLElement): string => textsOf(host, '[part="status"]')[0] ?? '';

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './split-button.tsx';
@@ -25,12 +26,12 @@ const ITEMS = [
 
 interface SplitHost extends HTMLElement {
   open: boolean;
-  items: unknown[];
+  items: SettingValue[];
 }
 
 // The split button with its main button, toggle and menu, and the text of the item that has the focus.
 async function split(
-  settings: Record<string, unknown> = {},
+  settings: Record<string, SettingValue> = {},
 ): Promise<{ host: SplitHost; main: HTMLElement; toggle: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
   const host = await mountElement<SplitHost>('cf-split-button', { items: ITEMS, ...settings }, 'Save');
   const focused = (): string | undefined => host.shadowRoot?.activeElement?.textContent?.trim();

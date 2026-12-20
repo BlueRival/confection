@@ -17,8 +17,8 @@ export class FollowedField {
   ) {}
 
   get value(): string {
-    const value: unknown = this.element ? Reflect.get(this.element, 'value') : undefined;
-    return typeof value === 'string' ? value : '';
+    const field = this.element;
+    return field && 'value' in field && typeof field.value === 'string' ? field.value : '';
   }
 
   attach(id?: string): void {

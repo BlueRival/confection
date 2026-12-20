@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import './card-collection.tsx';
@@ -25,7 +26,7 @@ const SORTS = [
   { value: 'rank', label: 'Rank, high first', key: 'rank', direction: 'descending' },
   { value: 'updated', label: 'Updated', key: 'updated', direction: 'ascending' },
 ];
-const collection = (settings: Record<string, unknown> = {}): Promise<HTMLElement> =>
+const collection = (settings: Record<string, SettingValue> = {}): Promise<HTMLElement> =>
   mountElement('cf-card-collection', { cards: CARDS, sortOptions: SORTS, sort: 'title', ...settings });
 const titles = (host: HTMLElement): string[] => textsOf(host, '[part="link"]');
 async function choose(host: HTMLElement, value: string): Promise<void> {

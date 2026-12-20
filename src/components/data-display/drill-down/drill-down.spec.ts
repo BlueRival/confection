@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './drill-down.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import '../../navigation/breadcrumb/breadcrumb.tsx';
@@ -26,7 +27,7 @@ interface DrillHost extends HTMLElement {
 }
 
 // The drill-down at the level "teams" with links in its figures, and the link by id.
-async function drill(settings: Record<string, unknown> = {}): Promise<{ host: DrillHost; link: (id: string) => HTMLElement }> {
+async function drill(settings: Record<string, SettingValue> = {}): Promise<{ host: DrillHost; link: (id: string) => HTMLElement }> {
   const host = await mountElement<DrillHost>(
     'cf-drill-down',
     { heading: 'Spend', level: 'teams', period: 'November 2026', filters: FILTERS, filter: 'all', ...settings },

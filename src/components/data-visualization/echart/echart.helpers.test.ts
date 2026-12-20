@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Tokens } from './echart.types.ts';
 
 // A mock of the browser's 2D drawing context: it keeps a color it can read, ignores one it cannot, and saves and restores its state.
-const mockContext = (): Record<string, unknown> => {
+const mockContext = () => {
   const saved: string[] = [];
   let fill = '#000000';
   return {

@@ -3,7 +3,8 @@ import { forceUpdate } from '@stencil/core';
 import { mutationObserver } from './observers';
 
 /** True for a slot tag. A page drawn on a server has no slot tags of this kind, so the answer there is no. */
-export const isSlot = (node: unknown): node is HTMLSlotElement => typeof HTMLSlotElement !== 'undefined' && node instanceof HTMLSlotElement;
+export const isSlot = (node: EventTarget | null | undefined): node is HTMLSlotElement =>
+  typeof HTMLSlotElement !== 'undefined' && node instanceof HTMLSlotElement;
 
 const ELEMENT = 1;
 const TEXT = 3;
@@ -118,9 +119,7 @@ export const redrawParent = (item: HTMLElement): void => {
 
 // The text of a setting of a child tag, from its property when the tag is defined, and from the attribute when it is not yet.
 export const itemText = (element: Element, name: string): string => {
-  const value: unknown = Reflect.get(
-    element,
-    name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase()),
-  );
+  const property = name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());
+  const value = property in element ? Reflect.get(element, property) : undefined;
   return typeof value === 'string' ? value : (element.getAttribute(name) ?? '');
 };

@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { drawn } from '../../../../spec-support/drawn.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { allInside, point, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './radial-line-chart.samples.ts';
 
@@ -12,8 +13,9 @@ const TAG = 'cf-radial-line-chart';
 const CENTER = [300, 180] as const;
 const one = [{ key: 'a', label: 'This year' }];
 const two = [...one, { key: 'b', label: 'Last year' }];
-const rows = (a: unknown[], b: unknown[] = []): object[] => a.map((value, i) => ({ label: `P${i + 1}`, values: { a: value, b: b[i] } }));
-const draw = (a: unknown[], b?: unknown[]): Promise<ShadowRoot> => drawn(TAG, { data: rows(a, b), series: b ? two : one }, [600, 360]);
+const rows = (a: SettingValue[], b: SettingValue[] = []): Record<string, SettingValue>[] =>
+  a.map((value, i) => ({ label: `P${i + 1}`, values: { a: value, b: b[i] } }));
+const draw = (a: SettingValue[], b?: SettingValue[]): Promise<ShadowRoot> => drawn(TAG, { data: rows(a, b), series: b ? two : one }, [600, 360]);
 
 interface Place {
   readonly radius: number;

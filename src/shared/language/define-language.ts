@@ -8,7 +8,7 @@ import type { Text, Texts } from './language';
 const FORMS: ReadonlySet<string> = new Set(['zero', 'one', 'two', 'few', 'many', 'other']);
 
 // Words, or words for each plural rule with "other" among them, and no other key.
-const isText = (text: unknown): text is Text => {
+const isText = (text: Text): boolean => {
   if (typeof text === 'string') {
     return true;
   }

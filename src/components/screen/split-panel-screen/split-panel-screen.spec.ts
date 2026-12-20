@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './split-panel-screen.tsx';
 import './split-panel-trigger.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -24,7 +25,7 @@ afterEach(() =>
 );
 
 // A panel of this width in pixels, whose keyboard step is 10 pixels.
-async function panel(settings: Record<string, unknown> = {}, html = ''): Promise<{ host: PanelHost; divider: HTMLElement }> {
+async function panel(settings: Record<string, SettingValue> = {}, html = ''): Promise<{ host: PanelHost; divider: HTMLElement }> {
   restores.push(layOut(0, 'none'));
   const host = await mountElement<PanelHost>('cf-split-panel-screen', { open: true, panelHeading: 'Details', size: 30, ...settings }, html);
   host.style.setProperty('--cf-space-200', '10px');

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount, ready, rendered } from '../../../../spec-support/mount.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, inside } from '../../../../spec-support/user.ts';
 import './key-value-list-row.tsx';
@@ -53,7 +54,7 @@ describe('skeleton mode, through key-value-list', () => {
 
   it('is set by the method: on, cascading, loaded for everything inside, and removed', async () => {
     const host = await mountElement(LIST);
-    const set = async (...args: unknown[]): Promise<string | null> => {
+    const set = async (...args: SettingValue[]): Promise<string | null> => {
       await Reflect.get(host, 'skeleton').call(host, ...args);
       return host.getAttribute('skeleton');
     };
