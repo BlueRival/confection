@@ -1,7 +1,7 @@
 schema: 2
 name: confection
 type: npm-package
-released: false
+released: true
 categories: [design-systems]
 mascot: peacock
 tag_line: confection generates enterprise-grade component libraries from a brand and style specification, and packages them for vanilla JavaScript, Vue, React and Angular.

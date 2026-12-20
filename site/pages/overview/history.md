@@ -1,0 +1,8 @@
+## 0.2.0 - 2026-12-20
+
+- Added: the first release on npm. Confection builds a web component library from one config of fonts, colors, corners and lines, for plain JavaScript, Vue, React and Angular. Every version before 1.0.0 is a pre-release.
+- Added: arrows turn around in pages written right to left.
+- Added: the first day of the week, the 24-hour clock and the decimal mark follow the language of the page.
+- Added: Confection runs on Node.js 22.18.0 and newer, on Linux and macOS, x64 and arm64.
+- Added: the README shows the status of the tests and the security checks, and the license.
+- Added: Confection's page at bluerival.com/oss/confection, with demos built from the library as it is, and its release history.
