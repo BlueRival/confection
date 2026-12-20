@@ -25,9 +25,12 @@ const canvas = typeof document === 'undefined' ? null : document.createElement('
 // Turns any CSS color the browser understands into #rrggbb or rgba(...), which ECharts can parse.
 export const normalize = (value: string): string => {
   if (!canvas) return value;
-  canvas.fillStyle = '#000000';
+  // A value the browser cannot read leaves the drawing color as it was: black, the color restore() returns to.
+  canvas.save();
   canvas.fillStyle = value;
-  return String(canvas.fillStyle);
+  const color = String(canvas.fillStyle);
+  canvas.restore();
+  return color;
 };
 
 // The width of a text in the legend type (a font of the theme), measured on the page's own drawing surface.

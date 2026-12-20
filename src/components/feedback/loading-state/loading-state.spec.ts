@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './loading-state.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';

@@ -3,7 +3,7 @@ import { mount } from '../../../../spec-support/mount.ts';
 import './create-resource-flow.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { click, heard, inside, press, send } from '../../../../spec-support/user.ts';
+import { click, heard, inside, send } from '../../../../spec-support/user.ts';
 import { samples } from './create-resource-flow.samples.ts';
 
 interface FlowHost extends HTMLElement { view: string; close: () => Promise<void>; open: () => Promise<void> }

@@ -61,16 +61,27 @@ const headings = (html: string): string =>
     return `\n\n${encode(lines.join('\n'))}\n${'-'.repeat(Math.max(...lines.map((line) => line.length)))}\n\n`;
   });
 
+// Removes every match of `pattern` until none is left, so a comment or a tag that removing another one puts together goes too.
+const removeAll = (text: string, pattern: RegExp): string => {
+  let before: string;
+  let after = text;
+  do {
+    before = after;
+    after = before.replace(pattern, '');
+  } while (after !== before);
+  return after;
+};
+
 // A table row with a row header and one value becomes "Label: value". Then the blocks become line breaks, and the tags go.
 const blocks = (html: string): string =>
-  html
+  removeAll(html
     .replace(/<tr[^>]*>\s*<th[^>]*>([\s\S]*?)<\/th>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<\/tr>/gi, (_match, label: string, value: string) => encode(`\n${squash(label)}: ${squash(value)}`))
     .replace(/<p[^>]*data-tight[^>]*>([\s\S]*?)<\/p>/gi, '\n$1\n')
     .replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n\n').replace(/<\/table>/gi, '\n\n').replace(/<\/(div|tr|td|th)>/gi, '\n')
-    .replace(/<[^>]+>/g, '');
+    , /<[^>]+>/g);
 
 const withoutHidden = (html: string): string =>
-  html.replace(/<!--[\s\S]*?-->/g, '').replace(/<head[\s\S]*?<\/head>/i, '').replace(/<(style|script)[\s\S]*?<\/\1>/gi, '').replace(/\s+/g, ' ');
+  removeAll(removeAll(removeAll(html, /<!--[\s\S]*?-->/g), /<head[\s\S]*?<\/head>/gi), /<(style|script)[\s\S]*?<\/\1>/gi).replace(/\s+/g, ' ');
 
 /** The text/plain version of the email `html`, wrapped at 72 characters. */
 export function toPlainText(html: string): string {

@@ -5,7 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './checkbox.samples.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { heard, inside, send } from '../../../../spec-support/user.ts';
 
 describe('checkbox', () => {
   it('renders cf-checkbox with its defaults', async () => {

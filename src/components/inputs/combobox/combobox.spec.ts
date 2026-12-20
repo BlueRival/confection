@@ -111,7 +111,7 @@ describe('combobox', () => {
   });
 
   it('chooses a clicked option but not a disabled one, and does not open when it is disabled', async () => {
-    const { host, input } = await fruit({ required: true });
+    const { host } = await fruit({ required: true });
     expect(internalsOf(host).validationMessage).toBe('Choose an option');
     await click(inside(host, '.cf-combobox__toggle'));
     const [, banana, cherry] = [...host.shadowRoot!.querySelectorAll<HTMLElement>('[role="option"]')];
