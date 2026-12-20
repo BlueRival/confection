@@ -1,3 +1,7 @@
+## 0.2.18 - 2026-12-20
+
+- Internal: the Node.js lines are tested on Linux x64 only.
+
 ## 0.2.17 - 2026-12-20
 
 - Internal: the limit of `npm test` is 3 minutes.

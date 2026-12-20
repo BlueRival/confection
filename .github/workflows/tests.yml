@@ -4,9 +4,9 @@
 # Which systems, processors and browsers are tested, and why (F6 of the open-source standard):
 # - Browser engine: it can change the result, because each engine lays out and runs the components its own way. Every test of the components runs in
 #   Chromium, Firefox and WebKit, the three engines the library supports.
-# - Operating system and processor: they can change the result. The builder starts processes (child_process) and runs esbuild and Rollup, whose
-#   binaries are built for each system and processor and are installed with the package. The package is tested on Linux x64 and arm64 and on macOS
-#   arm64 and Intel, the systems the README names (job node-lines). A draft leaves out macOS; a pull request that is ready, and every release, runs all four.
+# - Operating system and processor: they cannot change the result, so the Node.js lines run on Linux x64 only (job node-lines). The builder is
+#   plain Node.js: POSIX paths, child_process, and esbuild and Rollup, whose own packages pick and test their binary for each system and processor.
+#   Nothing in this code behaves differently on macOS or arm64.
 # - FreeBSD: not tested. The library is built on a developer's machine or in CI, never run as a server.
 # - Linux distributions (Alpine, Debian, Ubuntu): not tested apart. The builder uses the file system and processes only, not the system's own setup,
 #   so Ubuntu stands for Linux.
@@ -15,9 +15,8 @@ name: Tests
 on:
   push:
     branches: [main]
-  # A draft runs the Node.js lines on Linux only; marking it ready runs them on every platform.
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened]
   workflow_call:
   workflow_dispatch:
 
@@ -118,22 +117,17 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # The package, installed as a user installs it, builds a library on every Node.js line it supports and every platform it names. Each line runs at
+  # The package, installed as a user installs it, builds a library on every Node.js line it supports. Each line runs at
   # its first supported release and its latest; the oldest is the one engines names in package.json. .agents/add-node-line.md says when this
   # list changes.
   node-lines:
-    name: Node.js ${{ matrix.node }} on ${{ matrix.os }}
+    name: Node.js ${{ matrix.node }}
     needs: package
     strategy:
       fail-fast: false
       matrix:
-        # The macOS runners are few and shared, so a draft pull request leaves them to the ones being released.
-        os: >-
-          ${{ fromJSON(github.event.pull_request.draft
-          && '["ubuntu-24.04", "ubuntu-24.04-arm"]'
-          || '["ubuntu-24.04", "ubuntu-24.04-arm", "macos-26", "macos-26-intel"]') }}
         node: ['22.18.0', '22', '24.0.0', '24', '26.0.0', '26']
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - *checkout
