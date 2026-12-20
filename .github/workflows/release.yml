@@ -57,9 +57,11 @@ jobs:
       - name: Check the version, the change log and the README
         run: npm run check:release -- "$GITHUB_REF_NAME"
 
+  # The tests wait for the order check: a release that cannot publish yet ends at once and frees
+  # the release line, without waiting for test runners whose result could not matter.
   tests:
     name: Tests
-    needs: ready
+    needs: [ready, npm-tag]
     # A called workflow gets no more than its caller grants: these are what the jobs of
     # tests.yml ask for. release-tests/workflow-permissions.test.mts checks it.
     permissions:
