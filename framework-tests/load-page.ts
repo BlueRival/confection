@@ -305,7 +305,8 @@ export async function openPage(context: BrowserContext, at: PageFolders): Promis
     await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
   } catch (error) {
     if (!(error instanceof playwrightErrors.TimeoutError)) throw error;
-    throw new Error(`The page did not load. Requests not finished: ${[...open].join(', ') || 'none'}. Errors: ${errors.join('; ') || 'none'}`, { cause: error });
+    const state = await page.evaluate(() => `${document.readyState} at ${location.href}`).catch((reason: unknown) => String(reason));
+    throw new Error(`The page ${path.basename(at.page)} did not load (${state}). Requests not finished: ${[...open].join(', ') || 'none'}. Errors: ${errors.join('; ') || 'none'}`, { cause: error });
   }
   await page.evaluate(drawn);
   return { page, errors };
