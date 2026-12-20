@@ -51,7 +51,8 @@ function mergedInto(base: string, sha: string, ask: (address: string) => Uncheck
 export function releaseSource(tag: string, repo: string, api: Api): ReleaseSource {
   const major = parseWith(tagSchema, tag, 'The tag is not valid').replace(/^v(\d+)\..*$/u, '$1');
   const ask = (address: string): Unchecked => api(`repos/${repo}/${address}`);
-  const commit = ask(`commits/${tag}`);
+  // One file per page: every page holds the commit itself, and the whole file list of a large commit is more than gh's output may be.
+  const commit = ask(`commits/tags/${tag}?per_page=1`);
   const sha = commit === undefined ? 'unknown' : parseWith(commitSchema, commit, 'The commit of the tag is not valid').sha;
   for (const base of commit === undefined ? [] : ['main', `main_v${major}`]) {
     const pull = mergedInto(base, sha, ask);
