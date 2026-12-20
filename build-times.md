@@ -165,3 +165,4 @@ The estimates use the same experience as the section above.
 | Issues | #40 | the Arabic page count test expects the digits the browser writes for ar | 15 | 2026-12-19 17:40 | 2026-12-19 17:41 | 1 | -93% | the cause was read from the CI log and the fix is one expectation; CI on Linux WebKit will prove it |
 | Issues | #39 | the framework pages load in CI on Linux | 60 | 2026-12-19 17:41 | | | | |
 | Issues | #29 | the release workflow publishes only the merge commit of a pull request into main | 40 | 2026-12-19 17:43 | 2026-12-19 17:46 | 3 | -93% | the issue held the full design and the five cases; a real call on another repository proved the positive case at once |
+| Issues | #44 | the release scripts load only what their own install holds | 30 | 2026-12-19 17:49 | | | | |
