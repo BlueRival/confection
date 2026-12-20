@@ -1,3 +1,7 @@
+## 0.2.5 - 2026-12-20
+
+- Internal: a draft pull request runs the Node.js lines on Linux only.
+
 ## 0.2.4 - 2026-12-20
 
 - Internal: the label `release` starts the release queue again, through a `pull_request` workflow.
