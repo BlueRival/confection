@@ -162,5 +162,5 @@ The estimates use the same experience as the section above.
 | Issues | #11 | the trial applications compile the snippets of the usage page | 60 | 2026-12-19 16:48 | 2026-12-19 17:06 | 18 | -70% | the trial apps already built and visited pages; each needed only a second page and one browser check |
 | Issues | #24 | the badge row, with every badge whose source exists | 15 | 2026-12-19 17:06 | 2026-12-19 17:08 | 2 | -87% | three badges from the pattern of another project; the one surprise, the docs start page reading the badge row as its description, was found by reading the code |
 | Issues | #23 | every maintained Node.js line and the listed platforms in CI | 120 | 2026-12-19 17:08 | 2026-12-19 17:40 | 32 | -73% | nvm already held older 22 and 24 releases, so the two faults showed in minutes; most of the time was waiting for the macOS runners |
-| Issues | #40 | the Arabic page count test expects the digits the browser writes for ar | 15 | 2026-12-19 17:40 | | | | |
-| Issues | #39 | the framework pages load in CI on Linux | 60 | | | | | |
+| Issues | #40 | the Arabic page count test expects the digits the browser writes for ar | 15 | 2026-12-19 17:40 | 2026-12-19 17:41 | 1 | -93% | the cause was read from the CI log and the fix is one expectation; CI on Linux WebKit will prove it |
+| Issues | #39 | the framework pages load in CI on Linux | 60 | 2026-12-19 17:41 | | | | |
