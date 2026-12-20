@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.14 - 2026-12-20
+
+- Internal: the test workflow says which systems, processors and browsers are tested, and why.
+
 ## 0.2.13 - 2026-12-20
 
 - Internal: the code that runs in the test page has its own typed files.
