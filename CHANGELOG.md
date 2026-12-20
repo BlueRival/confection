@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.16 - 2026-12-20
+
+- Internal: each release publishes its documentation to GitHub Pages.
+
 ## 0.2.15 - 2026-12-20
 
 - Internal: metrics.json says where the lint count is held and why the release time is not measured.
