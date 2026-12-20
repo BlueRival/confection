@@ -15,19 +15,19 @@
   },
   "testDefinitions": {
     "test:units": 675,
-    "test:specs": 1727,
+    "test:specs": 1729,
     "test:minify": 4,
     "test:match-font": 4,
     "test:packaging": 53,
     "test:frameworks": 81
   },
   "vulnerabilities": 0,
+  "scorecard": 7.4,
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
     "testTime": ".github/test-time.json",
     "lintWarnings": "not measured: there is no linter yet (issue #20); the type check allows no error",
-    "scorecardScore": "not measured: the Scorecard workflow publishes it once the repository is public",
     "bestPracticesLevel": "not measured: the project has no OpenSSF Best Practices badge yet",
-    "releaseTime": "not measured: no release has run yet"
+    "releaseTime": "not measured: no release has reached npm yet (issue #73)"
   }
 }
