@@ -5,7 +5,7 @@ import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
-import { GLYPH, VALUE_FONT, VALUE_GLYPH, bandScale, barPath, formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
+import { VALUE_FONT, VALUE_GLYPH, bandScale, barPath, formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
 import type { ChartPoint, ChartReading } from '../chart.helpers';
 import { AXIS_GLYPH, endLabel, keepClear, labelBox, spreadLabels, textWidth, thinEvery, tickColumn, valueBox, valueRow } from '../chart-parts/chart-parts';
 import { BAR_GAP, FEW_BARS, FONT, lastOf, partsOf, pathText, pathsOf, valueOf } from './combo-chart.helpers';

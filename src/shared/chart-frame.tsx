@@ -2,7 +2,7 @@
 // Each chart renders its own marks and styles them with its own stylesheet; the axis, tooltip, and data table use the chart-axis,
 // chart-tooltip, and chart-data-table classes. The scales, ticks, and number formats are in chart.helpers.ts. The class is in a file of its
 // own because Stencil reads a base class only through an import.
-import { Prop, State, Watch, h } from '@stencil/core';
+import { Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfSkeletonElement } from './skeleton';
 import { marked } from './text-kinds';

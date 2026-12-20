@@ -4,7 +4,7 @@ import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
-import { GLYPH, VALUE_FONT, VALUE_GLYPH, bandScale, barPath, colorClass, formatValue, isSeverity, linearScale, swatchClass, tickFormat, wrapLabel } from '../chart.helpers';
+import { GLYPH, VALUE_FONT, VALUE_GLYPH, bandScale, barPath, colorClass, formatValue, linearScale, swatchClass, tickFormat, wrapLabel } from '../chart.helpers';
 import type { BandScale } from '../chart.helpers';
 import { fitTicks, nameChars } from '../chart-parts/chart-parts';
 import { nth } from '../chart-parts/chart-parts.labels';

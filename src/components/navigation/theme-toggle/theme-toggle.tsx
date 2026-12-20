@@ -7,6 +7,9 @@ import { THEME_OPTIONS, applyTheme, isStored, storedOrNull, themeNamed } from '.
 import type { ThemeChoice } from '../../../shared/theme-toggle/theme-toggle.helpers';
 import { textOf } from '../../../shared/language/language';
 
+// How many theme toggles the page has made. Each takes the next number, so the name of its radio group is its own.
+let toggles = 0;
+
 /**
  * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
  * the `html` element (and removes it for "System") and saves the choice in `localStorage`.
@@ -38,7 +41,7 @@ export class CfThemeToggle {
   /** The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is `light` or `dark`, the theme in effect. */
   @Event({ eventName: 'cf-theme-change', bubbles: true, composed: true, cancelable: false }) cfThemeChange!: EventEmitter<{ value: ThemeChoice; resolved: 'light' | 'dark' }>;
 
-  private readonly uid = `cf-theme-toggle-${Math.random().toString(36).slice(2, 8)}`;
+  private readonly uid = `cf-theme-toggle-${++toggles}`;
 
   connectedCallback(): void {
     const stored = themeNamed(storedOrNull(this.storageKey));

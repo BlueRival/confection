@@ -224,7 +224,7 @@ function offeredOrNull(name: string, offered: Readonly<Record<string, string | {
     const file = typeof target === 'string' ? target : target.import;
     const [before, after] = entry.split('*');
     if (entry === wanted) return file;
-    if (after !== undefined && before !== undefined && wanted.startsWith(before) && wanted.endsWith(after) && wanted.length > entry.length - 1) return file.replace('*', wanted.slice(before.length, wanted.length - after.length));
+    if (after !== undefined && before !== undefined && wanted.startsWith(before) && wanted.endsWith(after) && wanted.length > entry.length - 1) return file.replaceAll('*', wanted.slice(before.length, wanted.length - after.length));
   }
   return null;
 }

@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './error-summary.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
-import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './error-summary.samples.ts';
 
