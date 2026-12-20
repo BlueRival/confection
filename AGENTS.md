@@ -38,7 +38,7 @@ The library achieves compatibility with as many valid, polished corporate brands
 ## Work in this repository
 
 - An element is one folder with its source, styles, guidance, three samples and one spec file. `ELEMENTS.md` says how elements are listed and tested.
-- `npm test` runs every test. It stays under 60 seconds.
+- `npm test` runs every test. It stays under 3 minutes; above that, work stops until it is fast again.
 - The tests of brands, frameworks and the built library run in Chromium, Firefox and WebKit. A fault in one engine is a fault of the library.
 
 ## Build, test and pull requests
