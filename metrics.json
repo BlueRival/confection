@@ -15,14 +15,14 @@
   },
   "testDefinitions": {
     "test:units": 675,
-    "test:specs": 1729,
+    "test:specs": 1732,
     "test:minify": 4,
     "test:match-font": 4,
-    "test:packaging": 53,
+    "test:packaging": 54,
     "test:frameworks": 81
   },
   "vulnerabilities": 0,
-  "scorecard": 7.4,
+  "scorecard": 7.5,
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
     "testTime": ".github/test-time.json",

@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.7 - 2026-12-20
+
+- Internal: the type check refuses comments that switch a check off, and a test keeps wrong uses of the library's types refused.
+
 ## 0.2.6 - 2026-12-20
 
 - Internal: metrics.json holds the OpenSSF Scorecard score.
