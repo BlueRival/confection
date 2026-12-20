@@ -1,5 +1,9 @@
 # Confection
 
+[![Tests](https://github.com/BlueRival/confection/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/tests.yml)
+[![Security](https://github.com/BlueRival/confection/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/security.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.
 
 Home page: https://bluerival.com/oss/confection

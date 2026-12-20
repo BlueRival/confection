@@ -160,5 +160,5 @@ The estimates use the same experience as the section above.
 | Issues | #16 | the pull request process in AGENTS.md, and .agents/ | 30 | 2026-12-19 16:40 | 2026-12-19 16:42 | 2 | -93% | TICKETS.md, RELEASING.md and CONTRIBUTING.md already held the facts; the procedures only point to them in order. |
 | Issues | #22 | one metrics file, written by one command, checked in CI | 60 | 2026-12-19 16:42 | 2026-12-19 16:48 | 6 | -90% | the test time files came from asc unchanged; the metrics file follows the pattern of the download sizes |
 | Issues | #11 | the trial applications compile the snippets of the usage page | 60 | 2026-12-19 16:48 | 2026-12-19 17:06 | 18 | -70% | the trial apps already built and visited pages; each needed only a second page and one browser check |
-| Issues | #24 | the badge row, with every badge whose source exists | 15 | 2026-12-19 17:06 | | | | |
-| Issues | #23 | every maintained Node.js line and the listed platforms in CI | 120 | | | | | |
+| Issues | #24 | the badge row, with every badge whose source exists | 15 | 2026-12-19 17:06 | 2026-12-19 17:08 | 2 | -87% | three badges from the pattern of another project; the one surprise, the docs start page reading the badge row as its description, was found by reading the code |
+| Issues | #23 | every maintained Node.js line and the listed platforms in CI | 120 | 2026-12-19 17:08 | | | | |
