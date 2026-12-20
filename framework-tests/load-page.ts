@@ -78,15 +78,22 @@ function fileOrNull(address: string, at: PageFolders): string | null {
   return (at.brand === undefined ? null : fileIn(at.brand, inLibrary)) ?? fileIn(at.dist, inLibrary);
 }
 
-const answer = (at: PageFolders) => async (route: Route): Promise<void> => {
-  const file = fileOrNull(route.request().url(), at);
-  if (file === null) return route.fulfill({ status: 404, body: 'Not found' });
-  return route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
+// A request that this handler leaves unanswered would hold the page's load event forever, so a fault in reading the file is answered too, and
+// goes on the list of errors of the page.
+const answer = (at: PageFolders, errors: string[]) => async (route: Route): Promise<void> => {
+  const address = route.request().url();
+  try {
+    const file = fileOrNull(address, at);
+    if (file === null) return await route.fulfill({ status: 404, body: 'Not found' });
+    return await route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
+  } catch (error) {
+    errors.push(`no answer for ${address}: ${error instanceof Error ? error.message : String(error)}`);
+    return route.fulfill({ status: 500, body: 'The test could not answer this request' });
+  }
 };
 
 // Every error a page can have: an exception, a message of the console that is an error or a warning, a request that failed, an answer that is an error.
-function collectErrors(page: Page): string[] {
-  const errors: string[] = [];
+function collectErrors(page: Page, errors: string[]): void {
   page.on('pageerror', (error) => errors.push(`exception: ${error.message}`));
   page.on('console', (message) => {
     if (message.type() === 'error' || message.type() === 'warning') errors.push(`console ${message.type()}: ${message.text()}`);
@@ -95,7 +102,15 @@ function collectErrors(page: Page): string[] {
   page.on('response', (response) => {
     if (response.status() >= 400) errors.push(`status ${response.status()}: ${response.url()}`);
   });
-  return errors;
+}
+
+// The requests a page has made that have not finished yet.
+function openRequests(page: Page): ReadonlySet<string> {
+  const open = new Set<string>();
+  page.on('request', (request) => open.add(request.url()));
+  page.on('requestfinished', (request) => open.delete(request.url()));
+  page.on('requestfailed', (request) => open.delete(request.url()));
+  return open;
 }
 
 // Runs in the page, after its script has run. Resolves when every component on the sheet that is defined has rendered, which each marks with a
@@ -281,10 +296,17 @@ export interface PageToLoad extends PageFolders {
 
 /** Opens the page of the folder `at.page` in the tab of a context, waits until it is drawn, and gives the tab and the list its errors go to. */
 export async function openPage(context: BrowserContext, at: PageFolders): Promise<{ readonly page: Page; readonly errors: readonly string[] }> {
-  await context.route(`${ORIGIN}/**`, answer(at));
+  const errors: string[] = [];
+  await context.route(`${ORIGIN}/**`, answer(at, errors));
   const page = await context.newPage();
-  const errors = collectErrors(page);
-  await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+  collectErrors(page, errors);
+  const open = openRequests(page);
+  try {
+    await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+  } catch (error) {
+    if (!(error instanceof playwrightErrors.TimeoutError)) throw error;
+    throw new Error(`The page did not load. Requests not finished: ${[...open].join(', ') || 'none'}. Errors: ${errors.join('; ') || 'none'}`, { cause: error });
+  }
   await page.evaluate(drawn);
   return { page, errors };
 }
