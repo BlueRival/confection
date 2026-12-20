@@ -7,6 +7,7 @@ import { iconSetOf } from '../../config/icon-styles.ts';
 import { iconSetsOf } from './icon-sets.ts';
 import type { Config } from '../../config/schema.ts';
 import { parsed } from '../../pipeline/schemas.ts';
+import { known } from '../../pipeline/known.ts';
 import { hexToRgb } from './color.ts';
 import type { Registry } from './registry.ts';
 import { stockFileName } from '../../pipeline/stock-folder.ts';
@@ -167,7 +168,6 @@ export const ROLES = [...ROLE_BY_POSITION, 'neutral'] as const;
 
 // The names of groups in the token files, which no color family may be named. The config schema refuses them too, and keeps the list (config/names.ts).
 export const RESERVED = new Set<string>(RESERVED_TOKEN_NAMES);
-const CORNERS = [0, 2, 4, 8, 12, 16, 24];
 const DEFAULTS = { brandSurface: 'primary', darkCanvas: 'neutral', primaryAction: 'solid' } as const;
 const SHAPE_DEFAULTS = { corners: 4, lines: 'regular', containers: 'same', badges: 'pill', elevation: 'soft', shadowColor: 'neutral' } as const;
 const DERIVED_KEYS = ['seeds', 'fit', 'harmony'] as const;
@@ -184,28 +184,9 @@ function isList<Item>(value: readonly Item[] | undefined): value is readonly Ite
   return Array.isArray(value);
 }
 
-function section<Value>(value: Value, name: string): Extract<Value, object> {
-  if (!isObject(value)) {
-    fail(name, 'this section is required and must be a mapping');
-  }
-  return value;
-}
-
 // The family at a position of the list. The list has 8 families once normalizeFamilies has checked it.
 function familyAt(families: readonly Family[], position: number): Family {
-  const family = families[position];
-  if (family === undefined) {
-    throw new Error(`color.families: there is no family at position ${position}`);
-  }
-  return family;
-}
-
-function templateFamily(position: number): string {
-  const name = TEMPLATE_FAMILIES[position];
-  if (name === undefined) {
-    throw new Error(`color.families: there is no template family at position ${position}`);
-  }
-  return name;
+  return known(families[position], `color.families: there is no family at position ${position}`);
 }
 
 function normalizeHex(value: string | undefined, path: string): string {
@@ -216,37 +197,21 @@ function normalizeHex(value: string | undefined, path: string): string {
   return value.toUpperCase();
 }
 
-function pick<Allowed extends string>(
-  value: string | null | undefined,
-  allowed: readonly Allowed[],
-  path: string,
-  fallback: Allowed,
-  notes: string[],
-): Allowed {
+function pick<Allowed extends string>(value: Allowed | null | undefined, path: string, fallback: Allowed, notes: string[]): Allowed {
   if (value === undefined || value === null) {
     notes.push(`${path} is not set. The builder used ${JSON.stringify(fallback)}.`);
     return fallback;
   }
-  const found = allowed.find((option) => option === value);
-  if (found === undefined) {
-    fail(path, `expected one of ${allowed.map((a) => JSON.stringify(a)).join(', ')}, got ${JSON.stringify(value)}`);
-  }
-  return found;
+  return value;
 }
 
 function normalizeColorList(list: readonly BrandColor[] | undefined, path: string, reserved: readonly string[] = []): BrandColor[] {
   if (list === undefined) {
     return [];
   }
-  if (!isList(list)) {
-    fail(path, 'expected a list');
-  }
   const seen = new Set<string>();
   return list.map((entry, i) => {
     const at = `${path}[${i}]`;
-    if (!isObject(entry)) {
-      fail(at, 'expected a mapping with name and hex');
-    }
     if (typeof entry.name !== 'string' || !/^[a-z][a-z0-9-]*$/.test(entry.name)) {
       fail(`${at}.name`, 'expected a lower case name');
     }
@@ -277,9 +242,6 @@ function normalizeFamilies(color: Config['color'], brand: readonly BrandColor[])
   const names = new Set<string>();
   return list.map((entry, i) => {
     const at = `color.families[${i}]`;
-    if (!isObject(entry) || typeof entry.name !== 'string') {
-      fail(at, 'expected a mapping with a name');
-    }
     if (!/^[a-z][a-z0-9]*$/.test(entry.name)) {
       fail(`${at}.name`, 'expected a lower case name of letters and digits');
     }
@@ -291,7 +253,12 @@ function normalizeFamilies(color: Config['color'], brand: readonly BrandColor[])
     }
     names.add(entry.name);
     const anchor = entry.anchor === undefined ? undefined : normalizeHex(entry.anchor, `${at}.anchor`);
-    return { tpl: templateFamily(i), name: entry.name, anchor, brandHex: brand.find((b) => b.name === entry.name)?.hex };
+    return {
+      tpl: known(TEMPLATE_FAMILIES[i], `color.families: there is no template family at position ${i}`),
+      name: entry.name,
+      anchor,
+      brandHex: brand.find((b) => b.name === entry.name)?.hex,
+    };
   });
 }
 
@@ -344,12 +311,11 @@ function normalizeRoles(color: Config['color'], families: readonly Family[], not
   const roles = isObject(color.roles) ? color.roles : undefined;
   const named = roleFamilies(roles, families);
   const choices = {
-    brandSurface: pick(roles?.brandSurface, brandSurfaceSchema.options, 'color.roles.brandSurface', DEFAULTS.brandSurface, notes),
-    darkCanvas: pick(roles?.darkCanvas, darkCanvasSchema.options, 'color.roles.darkCanvas', DEFAULTS.darkCanvas, notes),
-    primaryAction: pick(roles?.primaryAction, primaryActionSchema.options, 'color.roles.primaryAction', DEFAULTS.primaryAction, notes),
+    brandSurface: pick(roles?.brandSurface, 'color.roles.brandSurface', DEFAULTS.brandSurface, notes),
+    darkCanvas: pick(roles?.darkCanvas, 'color.roles.darkCanvas', DEFAULTS.darkCanvas, notes),
+    primaryAction: pick(roles?.primaryAction, 'color.roles.primaryAction', DEFAULTS.primaryAction, notes),
     // The accent action is a second filled button. A brand turns it on. Left out, there is none, with no note.
-    accentAction:
-      roles?.accentAction === undefined ? 'none' : pick(roles.accentAction, accentActionSchema.options, 'color.roles.accentAction', 'none', notes),
+    accentAction: roles?.accentAction === undefined ? 'none' : pick(roles.accentAction, 'color.roles.accentAction', 'none', notes),
   } as const;
   const end = roles?.gradientEnd;
   if (end !== undefined && !families.some((f) => f.name === end)) {
@@ -385,10 +351,7 @@ function normalizeStop(stop: NonNullable<Stop>[number], i: number, brand: readon
   if (typeof stop === 'string') {
     return { hex: normalizeHex(stop, at) };
   }
-  if (isObject(stop)) {
-    return { hex: normalizeHex(stop.hex, `${at}.hex`), name: stop.name };
-  }
-  return fail(at, 'expected a hex, brand:<name>, or a mapping with hex and name');
+  return { hex: normalizeHex(stop.hex, `${at}.hex`), name: stop.name };
 }
 
 function normalizeBand(signature: NonNullable<Config['signature']>, brand: readonly BrandColor[]): z.infer<typeof bandSchema> {
@@ -417,9 +380,6 @@ function normalizeBand(signature: NonNullable<Config['signature']>, brand: reado
 
 function normalizeFont(spec: Config['type']['display'], role: 'display' | 'text' | 'mono', registry: FontRegistry, notes: string[]): Font {
   const at = `type.${role}`;
-  if (!isObject(spec)) {
-    fail(at, 'expected a mapping with category and family');
-  }
   let family = spec.family;
   if (family === undefined) {
     family = Object.entries(registry.families).find(([, f]) => f.tested && f.category === spec.category)?.[0];
@@ -470,21 +430,11 @@ function normalizeType(type: Config['type'], notes: string[], stock: Registry): 
 
 // Settings that exist only to reproduce a reference file byte for byte.
 function normalizeCompat(compat: Config['compat'] = {}): z.infer<typeof compatSchema> {
-  if (!isObject(compat)) {
-    fail('compat', 'expected a mapping');
-  }
-  const fontSizeOrder = compat.fontSizeOrder ?? 'ascending';
-  if (!['ascending', 'trailing'].includes(fontSizeOrder)) {
-    fail('compat.fontSizeOrder', 'expected "ascending" or "trailing"');
-  }
-  return { fontSizeOrder };
+  return { fontSizeOrder: compat.fontSizeOrder ?? 'ascending' };
 }
 
 function normalizeCorners(shape: NonNullable<Config['shape']>, notes: string[]): number {
   const corners = shape.corners === undefined ? undefined : Number(shape.corners);
-  if (corners !== undefined && !CORNERS.includes(corners)) {
-    fail('shape.corners', `expected one of ${CORNERS.join(', ')}`);
-  }
   if (corners === undefined) {
     notes.push(`shape.corners is not set. The builder used ${SHAPE_DEFAULTS.corners}.`);
   }
@@ -494,11 +444,11 @@ function normalizeCorners(shape: NonNullable<Config['shape']>, notes: string[]):
 function normalizeShape(shape: NonNullable<Config['shape']>, notes: string[]): z.infer<typeof shapeSchema> {
   return {
     corners: normalizeCorners(shape, notes),
-    lines: pick(shape.lines, linesNameSchema.options, 'shape.lines', SHAPE_DEFAULTS.lines, notes),
-    containers: pick(shape.containers, ['same', 'rounder'], 'shape.containers', SHAPE_DEFAULTS.containers, notes),
-    badges: pick(shape.badges, ['pill', 'same'], 'shape.badges', SHAPE_DEFAULTS.badges, notes),
-    elevation: pick(shape.elevation, elevationNameSchema.options, 'shape.elevation', SHAPE_DEFAULTS.elevation, notes),
-    shadowColor: pick(shape.shadowColor, ['ink', 'neutral'], 'shape.shadowColor', SHAPE_DEFAULTS.shadowColor, notes),
+    lines: pick(shape.lines, 'shape.lines', SHAPE_DEFAULTS.lines, notes),
+    containers: pick(shape.containers, 'shape.containers', SHAPE_DEFAULTS.containers, notes),
+    badges: pick(shape.badges, 'shape.badges', SHAPE_DEFAULTS.badges, notes),
+    elevation: pick(shape.elevation, 'shape.elevation', SHAPE_DEFAULTS.elevation, notes),
+    shadowColor: pick(shape.shadowColor, 'shape.shadowColor', SHAPE_DEFAULTS.shadowColor, notes),
   };
 }
 
@@ -518,16 +468,10 @@ function rejectDerivedForm(color: Config['color']): void {
 }
 
 export function normalizeConfig(config: Config, context: ConfigContext, stock: Registry): NormalizedConfig {
-  if (!isObject(config)) {
-    throw new Error('config: expected a mapping');
-  }
   const notes: string[] = [];
-  const color = section(config.color, 'color');
+  const color = config.color;
   rejectDerivedForm(color);
-  const theme = section(config.theme, 'theme');
-  if (!['dark', 'light'].includes(theme.default)) {
-    fail('theme.default', 'expected "dark" or "light"');
-  }
+  const theme = config.theme;
   const brand = normalizeColorList(color.brand, 'color.brand', ['spectrum', 'official']);
   if (brand.length === 0) {
     fail('color.brand', 'expected at least one brand color');
@@ -544,9 +488,6 @@ export function normalizeConfig(config: Config, context: ConfigContext, stock: R
   if ((color.ramp?.hueDrift ?? 'none') !== 'none') {
     fail('color.ramp.hueDrift', 'only "none" is built so far');
   }
-  if ((color.chart ?? 'default') !== 'default') {
-    fail('color.chart', 'only "default" is built so far');
-  }
   return {
     prefix: checkPrefix(context.prefix ?? config.prefix ?? context.templatePrefix),
     templatePrefix: context.templatePrefix,
@@ -558,10 +499,10 @@ export function normalizeConfig(config: Config, context: ConfigContext, stock: R
     neutral: normalizeNeutral(color, families),
     ink: normalizeInk(color, brand),
     roles: normalizeRoles(color, families, notes),
-    band: normalizeBand(section(config.signature, 'signature'), brand),
-    type: normalizeType(section(config.type, 'type'), notes, stock),
+    band: normalizeBand(config.signature, brand),
+    type: normalizeType(config.type, notes, stock),
     compat: normalizeCompat(config.compat),
-    shape: normalizeShape(section(config.shape, 'shape'), notes),
+    shape: normalizeShape(config.shape, notes),
     notes,
   };
 }

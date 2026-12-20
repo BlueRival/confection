@@ -174,16 +174,15 @@ export class CfAddressEntry {
   private readonly handleField = (event: Event): void => {
     const target = event.target as HTMLInputElement;
     const field = FIELDS.find((candidate) => candidate.name === target.name);
-    if (!field) {
-      return;
-    }
-    this.values = { ...this.current(), [field.name]: target.value };
-    if (!this.shownErrors[field.name]) {
-      return;
-    }
-    this.shownErrors = { ...this.shownErrors, [field.name]: this.problem(field, target.value) };
-    if (!FIELDS.some((candidate) => this.shownErrors[candidate.name])) {
-      this.summary = [];
+    if (field) {
+      this.values = { ...this.current(), [field.name]: target.value };
+      if (!this.shownErrors[field.name]) {
+        return;
+      }
+      this.shownErrors = { ...this.shownErrors, [field.name]: this.problem(field, target.value) };
+      if (!FIELDS.some((candidate) => this.shownErrors[candidate.name])) {
+        this.summary = [];
+      }
     }
   };
 

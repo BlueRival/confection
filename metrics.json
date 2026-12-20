@@ -1,21 +1,21 @@
 {
   "coverage": {
     "builder": {
-      "lines": 99.31,
-      "functions": 99.38,
-      "statements": 98.1,
-      "branches": 93.22
+      "lines": 99.32,
+      "functions": 99.45,
+      "statements": 99.28,
+      "branches": 95.17
     },
     "elements": {
-      "lines": 99.82,
+      "lines": 99.97,
       "functions": 99.46,
-      "statements": 99.21,
-      "branches": 92.19
+      "statements": 99.95,
+      "branches": 93.1
     }
   },
   "testDefinitions": {
-    "test:units": 695,
-    "test:specs": 1766,
+    "test:units": 713,
+    "test:specs": 1834,
     "test:minify": 4,
     "test:match-font": 4,
     "test:packaging": 54,

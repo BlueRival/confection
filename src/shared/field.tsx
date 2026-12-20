@@ -52,11 +52,19 @@ export abstract class CfField {
     this.host.dispatchEvent(new Event(FIELD_DRAWN, { bubbles: true }));
   }
 
-  // Copies the native control's validity to the host. A consumer error message makes the control invalid.
+  // Copies the validity of the native control to the host, once the control is drawn. A control whose validity has
+  // its own rules overrides copyValidity; one with no native control, such as a pair of pickers, overrides this.
   syncValidity(): void {
     const control = this.control;
+    if (control) {
+      this.copyValidity(control);
+    }
+  }
+
+  // A consumer error message makes the control invalid.
+  protected copyValidity(control: NativeControl): void {
     // The control of a page drawn on a server has no validity to copy.
-    if (!control?.validity) {
+    if (!control.validity) {
       return;
     }
     if (this.error) {

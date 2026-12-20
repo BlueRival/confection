@@ -447,6 +447,22 @@ describe('fillFamilies of a role that has a color in its zone', () => {
     ]);
   });
 
+  it('darkens a made color until white text reaches 4.5:1 on it, as a vivid green does at mid lightness', () => {
+    const families = [
+      { name: 'blue', anchor: '#0051E3' },
+      { name: 'red', anchor: '#F00012' },
+      { name: 'purple', anchor: '#952EE2' },
+      { name: 'green' },
+      { name: 'yellow', anchor: '#F2CB00' },
+      { name: 'mint', anchor: '#00DF9A' },
+      { name: 'cyan', anchor: '#009FC1' },
+      { name: 'slate' },
+    ];
+    const filled = fillFamilies({ brand: [], families }, registry);
+    expect(filled.report[0]).toContain('a functional color at hue 144, in the green zone, #008318');
+    expect(contrast('#008318', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('leaves the section it was given as it was', () => {
     const before = structuredClone(given);
     fillFamilies(given, registry);

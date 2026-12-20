@@ -100,9 +100,6 @@ const along = (lo: number, hi: number): number[] =>
  * point by the leader. Returns { side: 'free', cf, by, away, fits, inside, covers } where `away` is the distance from the point to the box, or null when no place is clear.
  */
 export function annotationSpot({ x, y, w, h: height, bounds, ring, avoid = [], taken = [] }: PlaceOptions): AnnotationSpot | null {
-  if (!bounds.every(Number.isFinite)) {
-    return null;
-  }
   const [x0, y0, x1, y1] = bounds;
   const covered = coverage({ x, y, w, h: height, ring, avoid, taken });
   const away = (cf: number, by: number): number => Math.hypot(x - Math.max(cf, Math.min(cf + w, x)), y - Math.max(by, Math.min(by + height, y)));
@@ -130,7 +127,7 @@ export interface AnnotationOptions {
   x: number;
   y: number;
   text: string;
-  bounds?: Bounds;
+  bounds: Bounds;
   chars?: number;
   ring?: number;
   avoid?: readonly Mark[];
@@ -138,16 +135,7 @@ export interface AnnotationOptions {
 }
 
 // The wrap of the text, the box it makes, and the side that annotationPlace gives it, for each width tried.
-function shapesOf({
-  x,
-  y,
-  text,
-  bounds = [0, 0, Infinity, Infinity],
-  chars = 24,
-  ring = 10,
-  avoid = [],
-  taken = [],
-}: AnnotationOptions): [Shaped, ...Shaped[]] {
+function shapesOf({ x, y, text, bounds, chars = 24, ring = 10, avoid = [], taken = [] }: AnnotationOptions): [Shaped, ...Shaped[]] {
   const longest = Math.max(
     ...String(text)
       .split(/\s+/)
@@ -164,10 +152,7 @@ function shapesOf({
 
 // The shape to draw: the first wrap that has a side with room; with none, the clear place nearest to the point (annotationSpot) for the widest wrap that has one;
 // with none, the wrap and side that stay inside the bounds and cover the fewest.
-function chosenShape(
-  shapes: readonly [Shaped, ...Shaped[]],
-  { x, y, bounds = [0, 0, Infinity, Infinity], ring = 10, avoid = [], taken = [] }: AnnotationOptions,
-): Shaped {
+function chosenShape(shapes: readonly [Shaped, ...Shaped[]], { x, y, bounds, ring = 10, avoid = [], taken = [] }: AnnotationOptions): Shaped {
   const [primary] = shapes;
   const spots = (): (Shaped & AnnotationSpot)[] =>
     shapes.flatMap((one) => {

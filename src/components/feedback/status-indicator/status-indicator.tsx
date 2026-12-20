@@ -72,15 +72,14 @@ export class CfStatusIndicator {
 
   @Watch('status')
   onStatusChange(): void {
-    if (!this.ready) {
-      return;
+    if (this.ready) {
+      this.announcement = `${this.name ? `${this.name}: ` : ''}${this.word()}`;
+      this.changed = true;
+      clearTimeout(this.pulseTimer);
+      this.pulseTimer = window.setTimeout(() => {
+        this.changed = false;
+      }, PULSE_MS);
     }
-    this.announcement = `${this.name ? `${this.name}: ` : ''}${this.word()}`;
-    this.changed = true;
-    clearTimeout(this.pulseTimer);
-    this.pulseTimer = window.setTimeout(() => {
-      this.changed = false;
-    }, PULSE_MS);
   }
 
   disconnectedCallback(): void {

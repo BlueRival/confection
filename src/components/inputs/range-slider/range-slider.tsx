@@ -118,11 +118,10 @@ export class CfRangeSlider extends CfField {
 
   // The native input has moved its thumb already, so a thumb that went past the other one is put back here.
   private readonly handleInput = (which: End, event: Event): void => {
-    if (!(event.target instanceof HTMLInputElement)) {
-      return;
+    if (event.target instanceof HTMLInputElement) {
+      const n = this.move(which, Number(event.target.value));
+      liveValue(String(n))(event.target);
     }
-    const n = this.move(which, Number(event.target.value));
-    liveValue(String(n))(event.target);
   };
 
   // The change event of an input stays inside the shadow root, so the host fires its own.

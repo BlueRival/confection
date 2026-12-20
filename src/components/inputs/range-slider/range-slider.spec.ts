@@ -95,6 +95,14 @@ describe('range slider', () => {
     expect([await front('40'), await front('100')]).toEqual([false, true]);
   });
 
+  it('tells the page of no change when the pointer is released on the track without a press', async () => {
+    const { host, track, at } = await range({ start: '20', end: '60' });
+    const changes = heard(host, 'change');
+    await point(track, 'pointerup', { clientX: 50 });
+    await point(track, 'pointercancel', { clientX: 50 });
+    expect([at(), changes]).toEqual([['20', '60'], []]);
+  });
+
   it('moves the closer thumb to a press on the track, and follows the pointer until it lets go', async () => {
     const { host, track, at } = await range({ start: '20', end: '60' });
     const [inputs, changes] = [heard(host, 'input'), heard(host, 'change')];

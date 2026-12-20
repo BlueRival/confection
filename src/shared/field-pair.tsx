@@ -72,12 +72,11 @@ export abstract class CfFieldPair extends CfField {
 
   protected readonly handlePickerInput = (): void => {
     const [first, second] = this.pickers;
-    if (!first || !second) {
-      return;
+    if (first && second) {
+      this.readPickers(first, second);
+      this.internals.setFormValue(this.formValue);
+      void this.askPickers();
     }
-    this.readPickers(first, second);
-    this.internals.setFormValue(this.formValue);
-    void this.askPickers();
   };
 
   // The change event of a picker stays inside the shadow root, so the host fires its own.

@@ -1,4 +1,5 @@
 // Writes the token files of the shape: the semantic radii, and the widths of lines.
+import { known } from '../../pipeline/known.ts';
 import { descriptions } from './descriptions.ts';
 import type { Registry } from './registry.ts';
 import { flatten } from './tokens.ts';
@@ -23,11 +24,7 @@ function radiusToken(step: string, description: string): Token {
 }
 
 function radiusStep(index: number, steps: readonly string[] = RADIUS_STEPS): string {
-  const step = steps[index];
-  if (step === undefined) {
-    throw new Error(`shape.corners: there is no radius step at position ${index}`);
-  }
-  return step;
+  return known(steps[index], `shape.corners: there is no radius step at position ${index}`);
 }
 
 export function shapeFile(cfg: NormalizedConfig, notes: string[], registry: Registry): TokenTree {

@@ -170,12 +170,11 @@ export class CfPopover {
 
   private syncTrigger(): void {
     const trigger = this.trigger();
-    if (!trigger) {
-      return;
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', this.open ? 'true' : 'false');
+      trigger.setAttribute('aria-controls', `${this.uid}-panel`);
+      trigger.setAttribute('aria-haspopup', 'dialog');
     }
-    trigger.setAttribute('aria-expanded', this.open ? 'true' : 'false');
-    trigger.setAttribute('aria-controls', `${this.uid}-panel`);
-    trigger.setAttribute('aria-haspopup', 'dialog');
   }
 
   private finishClose(): void {
@@ -195,27 +194,26 @@ export class CfPopover {
   private place(): void {
     const panel = this.panel();
     const wrapper = this.host.shadowRoot?.querySelector('.cf-popover');
-    if (!panel || !wrapper) {
-      return;
+    if (panel && wrapper) {
+      const style = getComputedStyle(wrapper);
+      const edge = toPixels(style.getPropertyValue('--_edge'));
+      const gap = toPixels(style.getPropertyValue('--_gap'));
+      panel.style.setProperty('--_max-inline', `${window.innerWidth - 2 * edge}px`);
+      panel.style.removeProperty('--_shift');
+      panel.style.removeProperty('--_max-block');
+      const box = wrapper.getBoundingClientRect();
+      const width = panel.offsetWidth;
+      const height = panel.offsetHeight;
+      this.lastSize = `${width}x${height}`;
+      const rtl = style.direction === 'rtl';
+      const alignLeft = (this.placement === 'start') !== rtl;
+      const ideal = this.placement === 'center' ? box.left + (box.width - width) / 2 : alignLeft ? box.left : box.right - width;
+      panel.style.setProperty('--_shift', `${Math.round(leftInWindow(ideal, width, edge) - ideal)}px`);
+      const below = window.innerHeight - box.bottom - gap - edge;
+      const above = box.top - gap - edge;
+      this._above = opensAbove(box, height + gap + edge);
+      panel.style.setProperty('--_max-block', `${Math.max(MIN_BLOCK, this._above ? above : below)}px`);
     }
-    const style = getComputedStyle(wrapper);
-    const edge = toPixels(style.getPropertyValue('--_edge'));
-    const gap = toPixels(style.getPropertyValue('--_gap'));
-    panel.style.setProperty('--_max-inline', `${window.innerWidth - 2 * edge}px`);
-    panel.style.removeProperty('--_shift');
-    panel.style.removeProperty('--_max-block');
-    const box = wrapper.getBoundingClientRect();
-    const width = panel.offsetWidth;
-    const height = panel.offsetHeight;
-    this.lastSize = `${width}x${height}`;
-    const rtl = style.direction === 'rtl';
-    const alignLeft = (this.placement === 'start') !== rtl;
-    const ideal = this.placement === 'center' ? box.left + (box.width - width) / 2 : alignLeft ? box.left : box.right - width;
-    panel.style.setProperty('--_shift', `${Math.round(leftInWindow(ideal, width, edge) - ideal)}px`);
-    const below = window.innerHeight - box.bottom - gap - edge;
-    const above = box.top - gap - edge;
-    this._above = opensAbove(box, height + gap + edge);
-    panel.style.setProperty('--_max-block', `${Math.max(MIN_BLOCK, this._above ? above : below)}px`);
   }
 
   // Focus moves in when the panel is drawn. A panel that is opened again in the frame in which its close transition ended is drawn one frame later,
@@ -223,16 +221,15 @@ export class CfPopover {
   // size was reported last.
   private async moveFocusIn(): Promise<void> {
     const panel = this.panel();
-    if (!panel) {
-      return;
+    if (panel) {
+      this.focusWaits = !hasBox(panel);
+      if (!this.focusWaits) {
+        await this.focusFirst(panel);
+        return;
+      }
+      this.resizeObserver?.unobserve(panel);
+      this.resizeObserver?.observe(panel);
     }
-    this.focusWaits = !hasBox(panel);
-    if (!this.focusWaits) {
-      await this.focusFirst(panel);
-      return;
-    }
-    this.resizeObserver?.unobserve(panel);
-    this.resizeObserver?.observe(panel);
   }
 
   // Focus goes to the first focusable control in the content or footer, or to the panel itself.

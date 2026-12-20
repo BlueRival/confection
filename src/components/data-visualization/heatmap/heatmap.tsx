@@ -132,11 +132,8 @@ export class CfHeatmap extends CfChart {
 
   override componentDidRender(): void {
     super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      const p = this.points[this.active];
-      if (!p) {
-        return;
-      }
+    const p = this.activeChanged() ? this.points[this.active] : undefined;
+    if (p) {
       this.cfPointFocus.emit({ index: this.active, row: p.row, column: p.column, value: p.value });
     }
   }
@@ -168,10 +165,8 @@ export class CfHeatmap extends CfChart {
     return scaleNameOf(this.scale);
   }
 
+  // Called only from super.renderLoaded, which renderLoaded reaches only with data.
   protected override renderLegend(): VNode | null {
-    if (!this.hasData) {
-      return null;
-    }
     const [lo, hi] = this.domain;
     const text = (v: number): string => formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
     return (

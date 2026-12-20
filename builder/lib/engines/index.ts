@@ -105,10 +105,6 @@ function withFilledFamilies(config: Config, registry: Registry): { readonly conf
 function expandDerivedForm(config: Config, context: TokenContext, registry: Registry): { readonly config: Config; readonly report: string[] } {
   const color = config?.color;
   if (color?.seeds === undefined) {
-    const stray = (['fit', 'harmony'] as const).find((k) => color?.[k] !== undefined);
-    if (stray) {
-      throw new Error(`config.color.${stray}: this key belongs to the derived form and needs color.seeds`);
-    }
     return withFilledFamilies(config, registry);
   }
   const derived = deriveExplicit(color, { ...context, logoReference: context.seedLogoReference }, registry);

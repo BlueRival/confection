@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { describe, expect, it, vi } from 'vitest';
+import { mockResizes } from '../../../../spec-support/observers.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './heatmap.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
@@ -157,6 +158,44 @@ describe('the keys of heatmap', () => {
     await press(plot, 'ArrowRight');
     const event = await press(plot, 'x');
     expect([event.defaultPrevented, live(host)]).toEqual([false, 'Records, Jan: 5']);
+  });
+});
+
+describe('heatmap when the data changes under the reader', () => {
+  const AXES = {
+    rows: [
+      { key: 'r1', label: 'Records' },
+      { key: 'r2', label: 'Orders' },
+    ],
+    columns: [{ key: 'jan', label: 'Jan' }],
+  };
+
+  it('reads no cell when the cell the reader was on is gone after a row is taken away, and does not tell the page', async () => {
+    const host = await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r2', column: 'jan', value: 2 }] });
+    const plot = inside(host, '[part="plot"]');
+    await press(plot, ['ArrowRight', 'ArrowDown']);
+    expect(live(host)).toBe('Orders, Jan: 2');
+    const told = heard(host, 'cf-point-focus');
+    const before = told.length;
+    Reflect.set(host, 'rows', [{ key: 'r1', label: 'Records' }]);
+    await rendered();
+    expect(live(host)).toBe('');
+    expect(told).toHaveLength(before);
+  });
+
+  it('ignores a pointer move that arrives after the drawing was taken away because the chart has no width', async () => {
+    const resize = mockResizes();
+    try {
+      const host = await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r2', column: 'jan', value: 2 }] });
+      await resize(900);
+      const area = inside(host, '.cf-chart-axis__hit');
+      await resize(0);
+      expect(allInside(host, '.cf-chart-axis__svg')).toHaveLength(0);
+      await point(area, 'pointermove', { clientX: 500, clientY: 50 });
+      expect(live(host)).toBe('');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

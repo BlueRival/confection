@@ -119,6 +119,13 @@ describe('clock-face', () => {
     expect(tabStop(host)).toEqual(['1 p.m.']);
   });
 
+  it('ignores a key pressed on the dial where there is no number', async () => {
+    const host = await clock();
+    const before = tabStop(host);
+    await press(inside(host, '[role="listbox"]'), 'ArrowRight');
+    expect(tabStop(host)).toEqual(before);
+  });
+
   it('shows a minute between two numbers of the dial, with the hand on it and no number chosen', async () => {
     const host = await clock({ value: '21:37' });
     expect([shown(host), chosen(host)]).toEqual(['9:37', ['9 p.m.']]);

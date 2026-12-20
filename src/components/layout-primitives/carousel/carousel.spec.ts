@@ -168,6 +168,14 @@ describe('cf-carousel', () => {
     expect(scrolls).toHaveBeenLastCalledWith({ left: 440 });
   });
 
+  it('does nothing on a press when the row has lost its size since it was drawn', async () => {
+    const host = await withItems(8);
+    places['.cf-carousel__row'] = [0, 0, 0, 100];
+    await click(inside(host, '[part=next-button]'));
+    expect(scrolls).not.toHaveBeenCalled();
+    expect(inside(host, '[role=status]').textContent).toBe('');
+  });
+
   it('scrolls the other way in a page that reads from right to left', async () => {
     const host = await withItems(8);
     inside(host, '[part=row]').style.direction = 'rtl';

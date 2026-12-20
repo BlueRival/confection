@@ -8,6 +8,16 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { boxesOf } from '../../../../spec-support/mark-box.ts';
 import { drawn } from '../../../../spec-support/drawn.ts';
 
+// The x of the first bar of a chart of 8 steps, the first of them named `first` and the others by long names that turn.
+const firstBar = async (first: string): Promise<number> => {
+  const data = [first, ...Array.from({ length: 7 }, (_, i) => `Reserved capacity of tier ${i + 2}`)].map((label, i) => ({
+    label,
+    value: 10 + i,
+  }));
+  const root = await drawn('cf-waterfall-chart', { data, format: 'number' }, [420, 300]);
+  return boxesOf(root, '.cf-waterfall-chart__bar')[0]?.x0 ?? Number.NaN;
+};
+
 describe('waterfall-chart', () => {
   it('renders cf-waterfall-chart with its defaults', async () => {
     const host = await mount('<cf-waterfall-chart></cf-waterfall-chart>');
@@ -48,6 +58,17 @@ describe('waterfall-chart by a person', () => {
     expect(up?.y1).toBeCloseTo(start?.y0 ?? 0, 3);
     expect(down?.y0).toBeCloseTo(up?.y0 ?? 0, 3);
     expect(end?.y0).toBeCloseTo(down?.y1 ?? 0, 3);
+  });
+
+  it('starts the plot further right when the turned name of the first step would reach beyond the left edge of the drawing', async () => {
+    expect(await firstBar('Reserved capacity of the archive tier 1')).toBeGreaterThan(await firstBar('Tier 1'));
+  });
+
+  it('names only some of the steps when there are too many to name each one, and still draws every bar', async () => {
+    const data = Array.from({ length: 40 }, (_, i) => ({ label: `Week ${i + 1}`, value: 5 + (i % 3) }));
+    const root = await drawn('cf-waterfall-chart', { data, format: 'number' }, [400, 300]);
+    const names = root.querySelectorAll('.cf-chart-axis__category').length;
+    expect([boxesOf(root, '.cf-waterfall-chart__bar').length, names > 0, names < 40]).toEqual([40, true, true]);
   });
 });
 

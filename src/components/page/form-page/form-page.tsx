@@ -76,13 +76,12 @@ export class CfFormPage {
     this.asideScrolls = this.aside !== undefined && this.aside.scrollHeight > this.aside.clientHeight;
   });
   private readonly takeAside = (aside?: HTMLElement): void => {
-    if (aside === this.aside) {
-      return;
-    }
-    this.asideResize.disconnect();
-    this.aside = aside;
-    if (aside) {
-      this.asideResize.observe(aside);
+    if (aside !== this.aside) {
+      this.asideResize.disconnect();
+      this.aside = aside;
+      if (aside) {
+        this.asideResize.observe(aside);
+      }
     }
   };
   private readonly onActionsChange = (): void => this.fitActions();

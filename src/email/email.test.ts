@@ -87,6 +87,12 @@ describe('the emails', () => {
     expect(() => renderEmail('alert-email', { ...message, title: undefined })).toThrow('Template value is missing: title');
     expect(() => renderEmail('alert-email', { ...message, tone: 'loud' })).toThrow('Unknown token: color-status-loud-background');
   });
+
+  it('refuse a message whose raw value leaves a token reference that has no value', () => {
+    expect(() => renderEmail('alert-email', { ...message, preheaderPad: 'var(--x, 1px)' })).toThrow(
+      'alert-email: 1 var( reference(s) remain, first: var(--x, 1px)',
+    );
+  });
 });
 
 describe('the token values of an email', () => {

@@ -134,6 +134,17 @@ describe('filter-bar', () => {
     expect(allInside(host, '[part="clear-all"]')).toEqual([]);
   });
 
+  it('removes one tag when its button is clicked twice before the bar has drawn again', async () => {
+    const { host, search, environment } = await bar();
+    await type(search, 'storefront');
+    await choose(environment, 'prod');
+    const last = allInside(host, '[part="tag"]')[1] as HTMLElement;
+    last.click();
+    last.click();
+    await settle(Promise.resolve());
+    expect([search.value, environment.value, tags(host)]).toEqual(['storefront', '', ['Search: storefront']]);
+  });
+
   it('shows Clear all for one search tag and not for one other filter', async () => {
     const { host, search, environment } = await bar();
     await choose(environment, 'prod');

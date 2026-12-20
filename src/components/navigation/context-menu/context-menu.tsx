@@ -114,22 +114,21 @@ export class CfContextMenu {
     const { clientX, clientY } = this.pending;
     this.pending = null;
     const menu = this.menuElement();
-    if (!menu) {
-      return;
+    if (menu) {
+      const host = this.host.getBoundingClientRect();
+      // The menu is positioned against the host. It moves left or up when it would run past the window.
+      let x = clientX - host.left;
+      let y = clientY - host.top;
+      if (clientX + menu.offsetWidth > window.innerWidth) {
+        x = Math.max(0, clientX - menu.offsetWidth - host.left);
+      }
+      if (clientY + menu.offsetHeight > window.innerHeight) {
+        y = Math.max(0, clientY - menu.offsetHeight - host.top);
+      }
+      menu.style.setProperty('--_x', `${x}px`);
+      menu.style.setProperty('--_y', `${y}px`);
+      this.list.focus('first');
     }
-    const host = this.host.getBoundingClientRect();
-    // The menu is positioned against the host. It moves left or up when it would run past the window.
-    let x = clientX - host.left;
-    let y = clientY - host.top;
-    if (clientX + menu.offsetWidth > window.innerWidth) {
-      x = Math.max(0, clientX - menu.offsetWidth - host.left);
-    }
-    if (clientY + menu.offsetHeight > window.innerHeight) {
-      y = Math.max(0, clientY - menu.offsetHeight - host.top);
-    }
-    menu.style.setProperty('--_x', `${x}px`);
-    menu.style.setProperty('--_y', `${y}px`);
-    this.list.focus('first');
   }
 
   private menuElement(): HTMLElement | null {
@@ -155,12 +154,11 @@ export class CfContextMenu {
       return;
     }
     const target = event.composedPath()[0];
-    if (!(target instanceof globalThis.Element)) {
-      return;
+    if (target instanceof globalThis.Element) {
+      event.preventDefault();
+      const box = target.getBoundingClientRect();
+      this.show(target, box.left + Math.min(box.width / 4, 48), box.bottom);
     }
-    event.preventDefault();
-    const box = target.getBoundingClientRect();
-    this.show(target, box.left + Math.min(box.width / 4, 48), box.bottom);
   };
 
   private show(target: DomElement, clientX: number, clientY: number): void {

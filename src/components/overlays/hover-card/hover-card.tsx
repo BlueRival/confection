@@ -127,13 +127,12 @@ export class CfHoverCard {
   // Opens below the link, or above it when there is no room below and more above, and moves sideways until the card fits the window.
   private place(): void {
     const box = this.card?.parentElement?.getBoundingClientRect();
-    if (!this.card || !box) {
-      return;
+    if (this.card && box) {
+      const width = this.card.offsetWidth;
+      const wanted = getComputedStyle(this.card).direction === 'rtl' ? box.right - width : box.left;
+      this.card.style.setProperty('--_left', `${Math.round(leftInWindow(wanted, width, EDGE) - box.left)}px`);
+      this._above = opensAbove(box, this.card.offsetHeight);
     }
-    const width = this.card.offsetWidth;
-    const wanted = getComputedStyle(this.card).direction === 'rtl' ? box.right - width : box.left;
-    this.card.style.setProperty('--_left', `${Math.round(leftInWindow(wanted, width, EDGE) - box.left)}px`);
-    this._above = opensAbove(box, this.card.offsetHeight);
   }
 
   // Opens or closes the card a moment after the pointer or the focus arrives or is gone.

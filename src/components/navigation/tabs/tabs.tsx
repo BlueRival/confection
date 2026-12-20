@@ -190,12 +190,11 @@ export class CfTabs {
 
   private readonly updateFades = (): void => {
     const list = this.list();
-    if (!list) {
-      return;
+    if (list) {
+      const distance = Math.abs(list.scrollLeft);
+      this._fadeStart = distance > 1;
+      this._fadeEnd = list.scrollWidth - list.clientWidth - distance > 1;
     }
-    const distance = Math.abs(list.scrollLeft);
-    this._fadeStart = distance > 1;
-    this._fadeEnd = list.scrollWidth - list.clientWidth - distance > 1;
   };
 
   private revealSelected(animate: boolean): void {

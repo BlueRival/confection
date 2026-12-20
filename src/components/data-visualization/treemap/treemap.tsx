@@ -107,11 +107,9 @@ export class CfTreemap extends CfChart {
 
   override componentDidRender(): void {
     super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      const p = this.points[this.active];
-      if (p) {
-        this.cfPointFocus.emit({ index: this.active, label: p.name, group: p.group, value: p.value, share: p.share });
-      }
+    const p = this.activeChanged() ? this.points[this.active] : undefined;
+    if (p) {
+      this.cfPointFocus.emit({ index: this.active, label: p.name, group: p.group, value: p.value, share: p.share });
     }
   }
 

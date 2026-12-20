@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { lockScroll, unlockScroll } from '../../../shared/scroll-lock.ts';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import './modal-dialog.tsx';
@@ -68,6 +68,22 @@ describe('modal-dialog', () => {
       await click(frame);
     });
     expect(closes).toEqual([{ reason: 'escape' }, { reason: 'close-button' }, { reason: 'backdrop' }]);
+  });
+
+  it('opens when it comes back to the page after the page set it open while it was away', async () => {
+    const { host, dialog } = await dialogWith();
+    host.remove();
+    Reflect.set(host, 'open', true);
+    document.body.append(host);
+    await vi.waitFor(() => expect(dialog.open).toBe(true));
+  });
+
+  it('does not open while it is away from the page', async () => {
+    const { host, dialog } = await dialogWith();
+    host.remove();
+    Reflect.set(host, 'open', true);
+    await rendered();
+    expect(dialog.open).toBe(false);
   });
 
   it('stays open on a backdrop click when it is persistent, and when the press began inside the panel', async () => {

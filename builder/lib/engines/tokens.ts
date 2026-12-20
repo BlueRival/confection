@@ -1,4 +1,5 @@
 // Reads token files held in memory: flattens them and resolves aliases, with no build tool.
+import { known } from '../../pipeline/known.ts';
 import { isToken, parseTokenTree } from '../../boundaries/token-tree.ts';
 import type { Token, TokenTree } from '../../boundaries/token-tree.ts';
 
@@ -7,13 +8,8 @@ const ALIAS = /^\{([^}]+)\}$/;
 /** True for a value that is an alias: a token path in braces, such as {color.white}. */
 export const isAlias = (v: Token['$value']): v is string => typeof v === 'string' && ALIAS.test(v);
 
-export const aliasTarget = (v: string): string => {
-  const match = ALIAS.exec(v);
-  if (match === null) {
-    throw new TypeError(`Not an alias: ${v}`);
-  }
-  return String(match[1]);
-};
+/** The path in the braces of an alias. Every caller has checked the value with isAlias. */
+export const aliasTarget = (v: string): string => known(ALIAS.exec(v)?.[1], `Not an alias: ${v}`);
 
 const childrenOf = (node: TokenTree, path: readonly string[]): [readonly string[], Token | TokenTree][] =>
   Object.entries(node)

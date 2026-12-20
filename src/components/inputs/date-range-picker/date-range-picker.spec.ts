@@ -137,6 +137,12 @@ describe('date-range-picker', () => {
     expect(internalsOf(host).value).toBeNull();
   });
 
+  it('keeps its dates when it is told to close while it is already closed', async () => {
+    const { host } = await range({ start: '2026-10-05', end: '2026-10-08' });
+    await host.close();
+    expect([host.open, host.start, host.end]).toEqual([false, '2026-10-05', '2026-10-08']);
+  });
+
   it('puts the dates back when it closes before an end date is chosen, and does not open when it is disabled', async () => {
     const { host, start } = await range({ start: '2026-10-05', end: '2026-10-08' });
     await host.show();

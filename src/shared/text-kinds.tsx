@@ -44,11 +44,8 @@ export function kindsOf(text: string): TextPart[] {
     }
   };
   for (const found of text.matchAll(KINDS)) {
-    const named = Object.entries(found.groups ?? {}).find(([, group]) => group !== undefined);
-    if (named === undefined) {
-      continue;
-    }
-    const [kind, value] = named;
+    // Each match fills exactly one named group of KINDS.
+    const [kind = '', value = ''] = Object.entries(found.groups ?? {}).find(([, group]) => group !== undefined) ?? [];
     if (!isNamedKind(kind) || (kind === 'identifier' && !isNameInText(value))) {
       continue;
     }

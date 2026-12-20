@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import './gantt-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -136,6 +137,25 @@ describe('the top of a bar of gantt-chart', () => {
   it('is centered in its row, or below the name lines in a compact chart', () => {
     expect(barYOf(false)(row)).toBe(100 + (40 - BAR) / 2);
     expect(barYOf(true)(row)).toBe(100 + 28 + NAME_LINE);
+  });
+});
+
+describe('gantt-chart without width', () => {
+  it('ignores a pointer move that arrives after the drawing was taken away because the chart has no width', async () => {
+    const resize = mockResizes();
+    try {
+      const host = await mountElement('cf-gantt-chart', {
+        tasks: [{ id: 't1', label: 'Task one', start: '2026-10-01', end: '2026-10-11' }],
+      });
+      await resize(900);
+      const area = inside(host, '.cf-chart-axis__hit');
+      await resize(0);
+      expect(allInside(host, '.cf-chart-axis__svg')).toHaveLength(0);
+      await point(area, 'pointermove', { clientX: 50, clientY: 30 });
+      expect(textsOf(host, '[aria-live="polite"]').join('')).toBe('');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

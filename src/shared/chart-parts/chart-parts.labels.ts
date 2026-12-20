@@ -189,10 +189,8 @@ export function fitTicks({
   fmt?: FormatOptions;
   count: number;
 }): number[] {
+  // niceTicks gives at least three ticks for a count of two or more, the only counts the loop below tries.
   const fits = (ticks: readonly number[]): boolean => {
-    if (ticks.length < 3) {
-      return true;
-    }
     const format = tickFormat(ticks, fmt);
     return (
       thinEvery(

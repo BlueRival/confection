@@ -49,7 +49,9 @@ interface Frame {
 }
 
 // What a rule answers: the kind of the text, null for no kind, or undefined when the rule does not apply here.
-type Apply = (match: RegExpExecArray, frame: Frame, stack: Frame[], position: number) => Kind | null | undefined;
+// The frames open at a point of the code. The first is the frame of the whole code, which is never taken off.
+type Stack = [Frame, ...Frame[]];
+type Apply = (match: RegExpExecArray, frame: Frame, stack: Stack, position: number) => Kind | null | undefined;
 type Rule = [expression: RegExp, apply: Apply, zero?: boolean];
 
 // The names of the languages, and the way each is scanned. A name no one lists is plain.
@@ -113,14 +115,8 @@ const cssFrame = (view: string): Frame => frame('css', view, { atRule: false, in
 const textFrame = (view: string, jsx: boolean): Frame => frame('text', view, { jsx, depth: 0, noInterpolation: false, fragment: 0 });
 const tagFrame = (view: string, jsx: boolean, closing: boolean): Frame => frame('tag', view, { jsx, closing, name: null });
 
-// The frame on top of the stack. A stack is never empty while the code is scanned.
-const topOf = (stack: readonly Frame[]): Frame => {
-  const top = stack.at(-1);
-  if (top === undefined) {
-    throw new TypeError('The stack of frames is empty');
-  }
-  return top;
-};
+// The frame on top of the stack.
+const topOf = (stack: Readonly<Stack>): Frame => stack.at(-1) ?? stack[0];
 
 // ---- script
 const WORD = '[\\p{ID_Start}$_][\\p{ID_Continue}$\\u200c\\u200d]*';
@@ -225,7 +221,7 @@ const endOf = (name: 'script' | 'style', view: string, from: number): number => 
 };
 
 // The end of a tag: the frame of the tag goes, and its parent learns what the tag was. In JSX the element ends when its tags are balanced.
-function endTag(m: RegExpExecArray, f: Frame, stack: Frame[], at: number): Kind {
+function endTag(m: RegExpExecArray, f: Frame, stack: Stack, at: number): Kind {
   stack.pop();
   const parent = topOf(stack);
   const selfClosing = m[0] !== '>';
@@ -491,7 +487,7 @@ function scan(code: string, mode: ScanMode): Range[] {
       ranges.push([start, end, kind]);
     }
   };
-  const stack = [START[mode](code)];
+  const stack: Stack = [START[mode](code)];
   // Every step either moves on or changes the stack, and a frame that opens another one without moving on ends with a step that moves. This limit is the net under that
   // argument: input that would still stall is cut off as plain text, so nothing loops.
   let steps = 0;

@@ -1,11 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { drawChart, noteBox } from '../../../../spec-support/chart-drawing.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import './scatter-plot.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { inside, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
+import { allInside, inside, point, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './scatter-plot.samples.ts';
 
@@ -60,6 +61,45 @@ describe('scatter-plot', () => {
   });
 
   checkReading(samples);
+});
+
+describe('a scatter plot that loses its width', () => {
+  it('ignores a pointer move that arrives after the drawing was taken away because the chart has no width', async () => {
+    const resize = mockResizes();
+    try {
+      const host = await mountElement('cf-scatter-plot', {
+        groups: [{ key: 'a', label: 'Alpha' }],
+        data: [{ id: '1', label: 'One', x: 10, y: 5, group: 'a' }],
+      });
+      await resize(900);
+      const area = inside(host, '.cf-chart-axis__hit');
+      await resize(0);
+      expect(allInside(host, '.cf-chart-axis__svg')).toHaveLength(0);
+      await point(area, 'pointermove', { clientX: 500, clientY: 50 });
+      expect(textsOf(host, '[aria-live="polite"]').join('')).toBe('');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+describe('a scatter plot whose groups are all hidden', () => {
+  it('draws no marks, and reads no value, while the data stays in the table', async () => {
+    const host = await mountElement('cf-scatter-plot', {
+      groups: [
+        { key: 'a', label: 'Alpha' },
+        { key: 'b', label: 'Beta' },
+      ],
+      data: [
+        { id: '1', label: 'One', x: 10, y: 5, group: 'a' },
+        { id: '2', label: 'Two', x: 20, y: 9, group: 'b' },
+      ],
+      interactiveLegend: true,
+    });
+    await send(inside(host, 'cf-interactive-legend'), new CustomEvent('cf-series-toggle', { detail: { hidden: ['a', 'b'] } }));
+    await press(inside(host, '[part="plot"]'), 'ArrowRight');
+    expect([allInside(host, '.cf-chart-axis__svg circle').length, textsOf(host, '[aria-live="polite"]').join('')]).toEqual([0, '']);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

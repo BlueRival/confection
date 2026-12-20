@@ -3,7 +3,7 @@ import { mount } from '../../../../spec-support/mount.ts';
 import './donut-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
-import { mountSample } from '../../../../spec-support/mount-sample.ts';
+import { mountElement, mountSample } from '../../../../spec-support/mount-sample.ts';
 import { allInside, inside, point } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './donut-chart.samples.ts';
@@ -15,6 +15,17 @@ describe('donut-chart', () => {
   });
 
   checkReading(samples);
+
+  it('draws no ring segment for a part that is too thin to show beside the gap, and still lists it in the legend', async () => {
+    const host = await mountElement('cf-donut-chart', {
+      label: 'Findings by project',
+      data: [
+        { label: 'Orders', value: 100000 },
+        { label: 'Archive', value: 1 },
+      ],
+    });
+    expect([allInside(host, '.cf-donut-chart__segment').length, allInside(host, '.cf-donut-chart__item').length]).toEqual([1, 2]);
+  });
 
   it('marks the part whose entry in the legend is under the pointer, until the pointer leaves the legend', async () => {
     const host = await mountSample(present(samples[0]));

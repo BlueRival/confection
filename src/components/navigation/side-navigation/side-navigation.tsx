@@ -72,10 +72,8 @@ export class CfSideNavigation {
     applyDefaults<CfSideNavigation>(this, DEFAULTS);
   }
 
+  // Every caller asks for the state the element is not in.
   private setOpen(open: boolean): void {
-    if (open === this.open) {
-      return;
-    }
     this.open = open;
     this.cfToggle.emit({ open });
   }
