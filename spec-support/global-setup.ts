@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { buildLibrary } from '../builder/build-library.ts';
 import { parseConfig } from '../builder/config/parse-config.ts';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
+import { oneMapComment } from './map-comment.ts';
 import { SAMPLES_END } from './sample.ts';
 import { ROOT, SOURCE, SPEC_COMPILED, SPEC_END, SPEC_ROOT, SPEC_SOURCE, TEST_END } from './spec-root.ts';
 
@@ -43,6 +44,7 @@ const textOrNothing = (file: string): string | undefined => (fs.existsSync(file)
 
 // The source map of a compiled file names each source by its path from the root of the project, in the copy. A reader of the map takes a path from the
 // folder of the map, so each is rewritten as the path from there to the file of the source that was copied. Coverage then counts the source itself.
+// Each module keeps one source map comment (map-comment.ts).
 const mapSchema = z.looseObject({ sources: z.array(z.string()) });
 function pointMapsAtSource(): void {
   const copy = `${path.relative(ROOT, SPEC_SOURCE)}/`;
@@ -51,6 +53,8 @@ function pointMapsAtSource(): void {
     const file = path.join(SPEC_COMPILED, name);
     const map = mapSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')));
     fs.writeFileSync(file, JSON.stringify({ ...map, sources: map.sources.map((one) => one.replace(copy, source)) }));
+    const module = file.slice(0, -'.map'.length);
+    fs.writeFileSync(module, oneMapComment(fs.readFileSync(module, 'utf8')));
   }
 }
 

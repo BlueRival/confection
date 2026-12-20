@@ -8,14 +8,14 @@
     },
     "elements": {
       "lines": 99.82,
-      "functions": 99.44,
-      "statements": 99.14,
-      "branches": 92.09
+      "functions": 99.46,
+      "statements": 99.21,
+      "branches": 92.19
     }
   },
   "testDefinitions": {
     "test:units": 695,
-    "test:specs": 1762,
+    "test:specs": 1766,
     "test:minify": 4,
     "test:match-font": 4,
     "test:packaging": 54,
