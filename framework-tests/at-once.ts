@@ -28,3 +28,25 @@ export function atOnce(limit: number): <T>(step: () => Promise<T>) => Promise<T>
 
 /** The number of pages one file loads at once: its share of the processors, when `files` files load pages side by side, and at least one. */
 export const pagesAtOnce = ({ processors, files }: { readonly processors: number; readonly files: number }): number => Math.max(1, Math.floor(processors / files));
+
+/** The time one page may take, and the name of the page for the message when it takes longer. A limit of 0 is none. */
+export interface Limit {
+  readonly limitMs: number;
+  readonly name: string;
+}
+
+/** Runs `work` and rejects when it runs past the limit. `work` says which step it is in, and the message names the last one. */
+export async function inTime<T>(work: (step: (name: string) => void) => Promise<T>, { limitMs, name }: Limit): Promise<T> {
+  let current = 'starting';
+  const running = work((step) => { current = step; });
+  if (limitMs === 0) return running;
+  let timer: NodeJS.Timeout | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`The page ${name} took more than ${limitMs / 1000} s, in the step ${current}`)), limitMs);
+  });
+  try {
+    return await Promise.race([running, late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}

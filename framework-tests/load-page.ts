@@ -7,7 +7,7 @@ import { errors as playwrightErrors } from 'playwright';
 import type { Browser, BrowserContext, BrowserContextOptions, Page, Route } from 'playwright';
 import { z } from 'zod';
 import { PACKAGE_PATH } from './pages.ts';
-import { atOnce, pagesAtOnce } from './at-once.ts';
+import { atOnce, inTime, pagesAtOnce } from './at-once.ts';
 import { readShow } from './show.ts';
 import { ENGINE_NAMES } from '../library-tests/engines.ts';
 import { SAMPLES_OUT_OF_ROOM } from './room.ts';
@@ -302,9 +302,10 @@ export interface PageToLoad extends PageFolders {
 const FILES_OF_PAGES = 2;
 const pageSlot = atOnce(pagesAtOnce({ processors: availableParallelism(), files: FILES_OF_PAGES * ENGINE_NAMES.length }));
 
-// The limit on one page, from its tab opening to the last thing read from it. It ends a page that hangs; a page takes a few seconds. There is
-// none while a person watches, who ends the page.
-const PAGE_LIMIT_MS = readShow(process.env).watched ? 0 : 60_000;
+// The limit on one page, from its tab opening to the last thing read from it. It ends a page that hangs, before the limit on the whole file. A
+// page takes a few seconds on a fast machine, and the heaviest came close to 60 s on a GitHub runner with 4 processors, so the limit is three
+// times that. There is none while a person watches, who ends the page.
+const PAGE_LIMIT_MS = readShow(process.env).watched ? 0 : 180_000;
 
 // Opens the page of the folder `at.page` in the tab of a context, waits until it is drawn, and gives the tab and the list its errors go to.
 async function openPage(context: BrowserContext, at: PageFolders): Promise<{ readonly page: Page; readonly errors: readonly string[] }> {
@@ -324,33 +325,25 @@ async function openPage(context: BrowserContext, at: PageFolders): Promise<{ rea
   return { page, errors };
 }
 
-// Rejects when the limit on a page passes before `work` ends.
-async function inTime<T>(work: Promise<T>, name: string): Promise<T> {
-  if (PAGE_LIMIT_MS === 0) return work;
-  let timer: NodeJS.Timeout | undefined;
-  const late = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`The page ${name} took more than ${PAGE_LIMIT_MS / 1000} s`)), PAGE_LIMIT_MS);
-  });
-  try {
-    return await Promise.race([work, late]);
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 /** Where a page is and how its tab is set: the motion is always reduced. */
 export interface PageInTab {
   readonly folders: PageFolders;
   readonly tab: BrowserContextOptions;
 }
 
+/** What reads a page: it gets the tab, the errors of the page, and a function to say which step it is in, for the message when it is late. */
+export type ReadPage<T> = (page: Page, errors: readonly string[], step: (name: string) => void) => Promise<T>;
+
 /** Opens a page in a tab of its own when a place is free, gives the tab and its errors to `read`, and closes the tab when `read` ends. */
-export async function inTab<T>(browser: Browser, { folders, tab }: PageInTab, read: (page: Page, errors: readonly string[]) => Promise<T>): Promise<T> {
+export async function inTab<T>(browser: Browser, { folders, tab }: PageInTab, read: ReadPage<T>): Promise<T> {
   return pageSlot(async () => {
     const context = await browser.newContext({ ...tab, reducedMotion: 'reduce' });
     try {
-      const work = openPage(context, folders).then(({ page, errors }) => read(page, errors));
-      return await inTime(work, path.basename(folders.page));
+      const work = (step: (name: string) => void): Promise<T> => {
+        step('opening the page');
+        return openPage(context, folders).then(({ page, errors }) => { step('reading the page'); return read(page, errors, step); });
+      };
+      return await inTime(work, { limitMs: PAGE_LIMIT_MS, name: path.basename(folders.page) });
     } finally {
       await context.close();
     }
@@ -382,18 +375,23 @@ export const loadBrandPage = (browser: Browser, at: PageFolders, scheme: 'light'
 export function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> {
   // A part that turns or slides is in a new place in every frame, and so is how far it reaches. The page is read with motion reduced, which
   // every component honors by standing still, so what is measured does not depend on the frame it is measured in.
-  return inTab(browser, { folders: at, tab: { colorScheme: at.scheme } }, async (page, errors) => {
+  return inTab(browser, { folders: at, tab: { colorScheme: at.scheme } }, async (page, errors, step) => {
     const read: unknown = await page.evaluate(readPage, at.samples);
+    step('showing the modal windows');
     const modals = await showModals(page, at);
+    step('reading the rooms and the drawings');
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
     const drawings: unknown = at.scheme === 'light' ? JSON.parse(await page.evaluate(readDrawings)) : [];
     if (at.watched) await walk(page);
+    step('reading the texts');
     const contrast = at.alone ? await readContrast(page) : { checked: 0, below: [] };
     const joined: unknown = at.alone ? await page.evaluate(wordsReadAsOne) : [];
     const broken: unknown = at.alone ? await page.evaluate(brokenSentences) : [];
     const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    step('measuring the slots');
     // Last, because it puts an element in the slots for a moment, and a component that watches its content draws itself again after that.
     const slotWidths = at.alone && at.scheme === 'light' ? await page.evaluate(slotsWithWrongWidth) : { asked: 0, wrong: [] };
+    step('turning the page right to left');
     // After the rest, because it turns the page right to left for a moment.
     const arrows = at.alone && at.scheme === 'light' ? await page.evaluate(arrowsNotTurned) : { checked: 0, notTurned: [] };
     return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, wordsReadAsOne: joined, brokenSentences: broken, slotWidths, arrows, drawings, background, errors });
