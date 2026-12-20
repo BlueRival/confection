@@ -1,11 +1,12 @@
 // Writes how long a CI run took into the summary of the run, and a warning or a notice with
 // the limit of .github/test-time.json. JOBS is a JSON list of the completed jobs of the run,
-// each with its name and GitHub's times of it. See test-time-rules.mts.
+// each with its name and GitHub's times of it. See test-time-rules.mts and ratchet.mts.
 
 import { appendFileSync, readFileSync } from 'node:fs';
 import { z } from 'zod';
 import { parseWith } from './parse.mts';
-import { LIMIT_FILE, ratchetReport, testTime } from './test-time-rules.mts';
+import { ratchetReport } from './ratchet.mts';
+import { LIMIT_FILE, testTime } from './test-time-rules.mts';
 
 const MAX_TEXT = 1000;
 const MAX_JOBS = 256;
@@ -55,7 +56,7 @@ try {
     `${LIMIT_FILE} is not valid`,
   );
   const time = testTime(jobs);
-  const report = ratchetReport(time, limitMinutes);
+  const report = ratchetReport({ what: 'The tests', seconds: time.wallSeconds, limitMinutes, file: LIMIT_FILE });
   console.log(`::${report.level}::${report.text}`);
   if (input.GITHUB_STEP_SUMMARY !== undefined) {
     appendFileSync(
