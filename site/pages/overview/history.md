@@ -1,3 +1,7 @@
+## 0.2.16 - 2026-12-20
+
+- Internal: each release publishes its documentation to GitHub Pages.
+
 ## 0.2.15 - 2026-12-20
 
 - Internal: metrics.json says where the lint count is held and why the release time is not measured.
