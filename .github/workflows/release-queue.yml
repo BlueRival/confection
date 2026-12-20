@@ -243,8 +243,11 @@ jobs:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
           PULL_REQUEST: ${{ steps.which.outputs.number }}
           TIP: ${{ steps.version.outputs.tip }}
+          OLD: ${{ steps.pr.outputs.old }}
           BY: ${{ steps.approved.outputs.by }}
+          TOOLS: ${{ github.workspace }}/tools/.github/scripts
         run: |
+          seen=false
           while true; do
             now="$(gh pr view "$PULL_REQUEST" --repo "$REPO" --json state,headRefOid --jq '.state + " " + .headRefOid')"
             case "$now" in
@@ -258,10 +261,20 @@ jobs:
                 exit 0
                 ;;
             esac
-            if [ "${now#* }" != "$TIP" ]; then
-              echo "The branch moved: it needs a new approval."
-              exit 0
-            fi
+            # GitHub gives the pushed commit as the head a little after the push. Until it
+            # does, the head from before the push means "not yet", and its checks are not read.
+            head="$(READ="${now#* }" PUSHED="$TIP" BEFORE="$OLD" SEEN="$seen" node "$TOOLS/queue-head.mts")"
+            case "$head" in
+              moved)
+                echo "The branch moved: it needs a new approval."
+                exit 0
+                ;;
+              wait)
+                sleep 5
+                continue
+                ;;
+            esac
+            seen=true
             # Before the first check reports, gh fails with "no checks reported": that waits.
             buckets="$(gh pr checks "$PULL_REQUEST" --repo "$REPO" --required --json name,bucket 2>/dev/null || echo '[]')"
             failed="$(jq -r '[.[] | select(.bucket == "fail" or .bucket == "cancel") | .name] | join(", ")' <<< "$buckets")"

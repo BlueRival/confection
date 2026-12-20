@@ -1,3 +1,7 @@
+## 0.2.3 - 2026-12-20
+
+- Internal: the release queue waits until GitHub has its own push before it reads the head of the pull request.
+
 ## 0.2.2 - 2026-12-20
 
 - Fixed: the release workflow accepts the commit ids of this repository, so versions reach npm. 0.2.0 and 0.2.1 were never published.
