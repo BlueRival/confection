@@ -42,6 +42,18 @@ request has `change_scope: major`.
 The summary of each release run says how long the release took, from its merge to npm, against the limit in `.github/release-time.json`. The limit
 starts at 20 minutes, a guess. When the summary says the limit can come down, lower it to that number in a pull request.
 
+## A release that does not start
+
+A tag runs `release.yml` as the tagged commit has it, and a re-run of that run uses the same file. When that file cannot start (GitHub shows
+`startup_failure`), the version can never be published, and every later release stops at the check that the version below it is on npm. Then:
+
+1. Fix `release.yml` in a pull request. Its merge makes no release yet.
+2. An admin adds the role "Repository admin" to the bypass list of the rule set "release tags", deletes the tag, and removes the role from the list again.
+3. The next merge releases the next version, with every change of the deleted one. The deleted version keeps its entry in `CHANGELOG.md` and the history
+   page, and never reaches npm.
+
+0.2.0 went this way: its tag started no release, so 0.2.1 is the first version on npm.
+
 ## A fault in a published version
 
 It is fixed in a new version. `npm deprecate confection@<version> "<what is wrong, and the version to use>"` warns everybody who installs the old one.

@@ -60,6 +60,11 @@ jobs:
   tests:
     name: Tests
     needs: ready
+    # A called workflow gets no more than its caller grants: these are what the jobs of
+    # tests.yml ask for. release-tests/workflow-permissions.test.mts checks it.
+    permissions:
+      contents: read
+      actions: read
     uses: ./.github/workflows/tests.yml
 
   # GitHub does not guarantee the order of the line, so this checks it: the version below this
