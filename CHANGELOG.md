@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.9 - 2026-12-20
+
+- Internal: Bump the npm group across 4 directories with 6 updates
+
 ## 0.2.8 - 2026-12-20
 
 - Internal: Bump the actions group across 1 directory with 5 updates
