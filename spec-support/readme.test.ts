@@ -14,7 +14,7 @@ const badges = [...row.matchAll(/\[!\[([^\]]+)\]\(([^)]+)\)\]\(([^)]+)\)/gu)].ma
 
 it('opens with the badges whose sources exist, in the order of the open-source standard', () => {
   expect(readme.split('\n').slice(0, 2)).toEqual(['# Confection', '']);
-  expect(badges.map(({ name }) => name)).toEqual(['Tests', 'Security', 'License: MIT']);
+  expect(badges.map(({ name }) => name)).toEqual(['Tests', 'Security', 'OpenSSF Scorecard', 'npm', 'License: MIT']);
 });
 
 it('shows the status of workflows that this repository has', () => {
@@ -25,6 +25,8 @@ it('shows the status of workflows that this repository has', () => {
   }
   expect(badges.map(({ link }) => link.replace(/^https:\/\/github\.com\/BlueRival\/confection\//u, ''))).toEqual([
     ...workflows.map((file) => `actions/workflows/${file}`),
+    'https://scorecard.dev/viewer/?uri=github.com/BlueRival/confection',
+    'https://www.npmjs.com/package/confection',
     'LICENSE',
   ]);
 });
