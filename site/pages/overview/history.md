@@ -1,3 +1,7 @@
+## 0.2.6 - 2026-12-20
+
+- Internal: metrics.json holds the OpenSSF Scorecard score.
+
 ## 0.2.5 - 2026-12-20
 
 - Internal: a draft pull request runs the Node.js lines on Linux only.

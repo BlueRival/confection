@@ -1,6 +1,6 @@
 // The health numbers of the project, in metrics.json: the coverage floors, the tests of each suite as written and the open vulnerabilities. A test
 // written once over a table of cases counts once, so the count can be lower than the number of tests a run reports. The floors only go up, and
-// the vitest configs read them from that file. `npm run -s metrics:write` measures and writes them (write-metrics.ts). `elsewhere` says where each
+// the vitest configs read them from that file. The OpenSSF Scorecard score is held the same way. `npm run -s metrics:write` measures and writes them (write-metrics.ts). `elsewhere` says where each
 // other number is kept, or why it is not measured yet.
 import { z } from 'zod';
 
@@ -12,14 +12,16 @@ export const metricsSchema = z.strictObject({
   coverage: z.strictObject({ builder: coverageSchema, elements: coverageSchema }),
   testDefinitions: countsSchema,
   vulnerabilities: z.number().int().min(0),
+  /** The OpenSSF Scorecard score of the repository, from 0 to 10. */
+  scorecard: z.number().min(0).max(10),
   elsewhere: z.record(z.string(), z.string()),
 });
 
 /** The numbers of metrics.json. */
 export type Metrics = z.infer<typeof metricsSchema>;
 export type Coverage = z.infer<typeof coverageSchema>;
-/** The numbers of one measurement. */
-export type Measured = Omit<Metrics, 'elsewhere'>;
+/** The numbers of one measurement. The Scorecard score is null when it was not fetched, as in the check that CI runs. */
+export type Measured = Omit<Metrics, 'elsewhere' | 'scorecard'> & { readonly scorecard: number | null };
 
 export interface NextMetrics {
   readonly metrics: Metrics;
@@ -47,10 +49,13 @@ export function nextMetrics(recorded: Metrics, measured: Measured): NextMetrics 
   if (measured.vulnerabilities > recorded.vulnerabilities) {
     worse.push(`vulnerabilities: ${String(measured.vulnerabilities)}, more than ${String(recorded.vulnerabilities)}`);
   }
+  const scorecard = measured.scorecard ?? recorded.scorecard;
+  if (scorecard < recorded.scorecard) worse.push(`OpenSSF Scorecard: ${String(scorecard)}, below ${String(recorded.scorecard)}`);
   const metrics: Metrics = {
     coverage: { builder: builder ?? recorded.coverage.builder, elements: elements ?? recorded.coverage.elements },
     testDefinitions: { ...measured.testDefinitions },
     vulnerabilities: Math.min(recorded.vulnerabilities, measured.vulnerabilities),
+    scorecard: Math.max(recorded.scorecard, scorecard),
     elsewhere: { ...recorded.elsewhere },
   };
   return { metrics, worse };

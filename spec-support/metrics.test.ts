@@ -7,16 +7,31 @@ const recorded: Metrics = {
   coverage: { builder: floors, elements: { lines: 99.7, functions: 99.4, statements: 99, branches: 91.8 } },
   testDefinitions: { 'test:units': 900 },
   vulnerabilities: 0,
+  scorecard: 7,
   elsewhere: { testTime: '.github/test-time.json' },
 };
 const measured = (change: Partial<Measured> = {}): Measured => ({
   coverage: { builder: { lines: 99.27, functions: 99.37, statements: 97.97, branches: 92.79 }, elements: recorded.coverage.elements },
   testDefinitions: { 'test:units': 909 },
   vulnerabilities: 0,
+  scorecard: 7,
   ...change,
 });
 
 describe('the next metrics', () => {
+  it('record a higher Scorecard score, and name a lower one without recording it', () => {
+    expect(nextMetrics(recorded, measured({ scorecard: 7.4 })).metrics.scorecard).toBe(7.4);
+    const lower = nextMetrics(recorded, measured({ scorecard: 6.8 }));
+    expect(lower.metrics.scorecard).toBe(7);
+    expect(lower.worse).toEqual(['OpenSSF Scorecard: 6.8, below 7']);
+  });
+
+  it('keep the recorded Scorecard score when it was not measured, as the check in CI does not fetch it', () => {
+    const next = nextMetrics(recorded, measured({ scorecard: null }));
+    expect(next.metrics.scorecard).toBe(7);
+    expect(next.worse).toEqual([]);
+  });
+
   it('raise a coverage floor to the measured value, cut to two decimals', () => {
     const next = nextMetrics(recorded, measured({ coverage: { builder: { ...floors, lines: 99.278 }, elements: recorded.coverage.elements } }));
     expect(next.metrics.coverage.builder.lines).toBe(99.27);

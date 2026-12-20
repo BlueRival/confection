@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.6 - 2026-12-20
+
+- Internal: metrics.json holds the OpenSSF Scorecard score.
+
 ## 0.2.5 - 2026-12-20
 
 - Internal: a draft pull request runs the Node.js lines on Linux only.

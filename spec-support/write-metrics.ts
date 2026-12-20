@@ -1,7 +1,8 @@
 // Measures the health numbers and records them in metrics.json (metrics.ts says what it holds). Run the coverage of the builder and of the elements
 // first (`npm run -s test:coverage` and `npm run -s test:elements:coverage`), because this reads their summaries.
 //
-// `node spec-support/write-metrics.ts` writes the file. With `--check` it writes nothing. Either way it fails when a number got worse than the file says.
+// `node spec-support/write-metrics.ts` writes the file. With `--check` it writes nothing and does not fetch the OpenSSF Scorecard score, which is
+// measured on main and which no pull request changes. Either way it fails when a number got worse than the file says.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +19,10 @@ const summarySchema = z.object({ total: z.object({ lines: pct, functions: pct, s
 const auditSchema = z.object({ metadata: z.object({ vulnerabilities: z.object({ total: z.number().int().min(0) }) }) });
 const listSchema = z.array(z.unknown());
 const scriptsSchema = z.object({ scripts: z.record(z.string(), z.string()) });
+const repositorySchema = z.object({ repository: z.object({ url: z.string().regex(/github\.com\/[\w.-]+\/[\w.-]+?(?:\.git)?$/u) }) });
+// https://api.securityscorecards.dev/ gives the latest score of a public repository as { score, checks, ... }.
+const scorecardSchema = z.object({ score: z.number().min(0).max(10) });
+const CHECK = process.argv.includes('--check');
 
 function readCoverage(file: string): Coverage {
   const at = path.join(ROOT, file);
@@ -48,17 +53,27 @@ function countVulnerabilities(): number {
   return total;
 }
 
-function measure(): Measured {
+/** The latest OpenSSF Scorecard score of the repository that package.json names. */
+async function fetchScorecard(): Promise<number> {
+  const { repository } = repositorySchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
+  const name = (/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?$/u.exec(repository.url) ?? [])[1] ?? '';
+  const response = await fetch(`https://api.securityscorecards.dev/projects/github.com/${name}`);
+  if (!response.ok) throw new Error(`The Scorecard API answered ${String(response.status)} for ${name}.`);
+  return scorecardSchema.parse(await response.json()).score;
+}
+
+async function measure(): Promise<Measured> {
   return {
     coverage: { builder: readCoverage(SUMMARIES.builder), elements: readCoverage(SUMMARIES.elements) },
     testDefinitions: countTests(),
     vulnerabilities: countVulnerabilities(),
+    scorecard: CHECK ? null : await fetchScorecard(),
   };
 }
 
 const recorded = metricsSchema.parse(JSON.parse(fs.readFileSync(FILE, 'utf8')));
-const { metrics, worse } = nextMetrics(recorded, measure());
-if (!process.argv.includes('--check')) fs.writeFileSync(FILE, `${JSON.stringify(metrics, null, 2)}\n`);
+const { metrics, worse } = nextMetrics(recorded, await measure());
+if (!CHECK) fs.writeFileSync(FILE, `${JSON.stringify(metrics, null, 2)}\n`);
 for (const line of worse) console.error(`Worse than metrics.json: ${line}`);
 console.log(`Coverage, ${String(Object.values(metrics.testDefinitions).reduce((sum, n) => sum + n, 0))} test definitions and ${String(metrics.vulnerabilities)} vulnerabilities checked.`);
 process.exitCode = worse.length > 0 ? 1 : 0;
