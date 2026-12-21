@@ -40,6 +40,12 @@ describe('what the page says', () => {
     expect(project).toContain(`\n  Node.js: ${own.engines.node.replace(/^>=([\d.]+)$/, '$1 or newer')}\n`);
   });
 
+  // Each release publishes the documentation of its version there (the job docs in release.yml).
+  it('links to the full documentation as the way on from the overview', () => {
+    expect(read(PAGE, 'overview.md')).toMatch(/\n\n\[[^\]]+\]\(https:\/\/bluerival\.github\.io\/confection\/\)\n$/u);
+    expect(read(ROOT, '.github', 'workflows', 'release.yml')).toContain('uses: actions/deploy-pages@');
+  });
+
   it('counts the components and layouts of the library', () => {
     expect(read(PAGE, 'overview.md')).toContain(`There are ${libraryJson.items.length} components and layouts.`);
   });
