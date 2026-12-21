@@ -36,6 +36,9 @@ export function commitAll(repo: string, message: string): string {
 export function makeRepo(version: string): string {
   const repo = mkdtempSync(join(tmpdir(), 'release-repo-'));
   git(repo, ['init', '-q', '-b', 'main']);
+  // No maintenance in the background, which would write into .git while removeRepo removes it.
+  git(repo, ['config', 'gc.auto', '0']);
+  git(repo, ['config', 'maintenance.auto', 'false']);
   const manifest = { name: 'sample', version };
   const lock = {
     name: 'sample',
