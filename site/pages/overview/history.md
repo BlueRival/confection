@@ -1,3 +1,7 @@
+## 0.2.24 - 2026-12-21
+
+- Changed: the README follows the layout of the open-source standard, with a section for the command and for each function.
+
 ## 0.2.23 - 2026-12-21
 
 - Internal: the test jobs stop a slow install of the browser engines after 4 minutes and try again.
