@@ -36,7 +36,7 @@ jobs:
   test:
     name: All tests in three engines
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - &checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,9 +51,13 @@ jobs:
       - &install
         name: Install the locked packages
         run: npm ci && npm run install:angular-tools
+      # The engines and the system packages they need come from mirrors that are sometimes slow
+      # for many minutes. It takes about a minute; an attempt that runs past 4 minutes is stopped
+      # and started again, 3 attempts in all, so a slow mirror does not use up the time of the job.
       - &engines
         name: Install the three engines
-        run: node_modules/.bin/playwright install --with-deps chromium firefox webkit
+        timeout-minutes: 13
+        run: node .github/scripts/retry.mts 4 3 -- node_modules/.bin/playwright install --with-deps chromium firefox webkit
       - name: Run every test
         run: npm test
 
@@ -76,7 +80,7 @@ jobs:
   applications:
     name: Trial applications
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - *checkout
       - *node
