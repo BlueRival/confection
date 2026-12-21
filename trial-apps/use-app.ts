@@ -91,9 +91,10 @@ async function useWindow(page: Page, picture: string): Promise<boolean[]> {
   return shown;
 }
 
-/** Uses the application in a folder, and writes two pictures of it: `<pictures>.png`, the whole page, and `<pictures>-window.png`. */
+/** Uses the application in a folder, and writes two pictures of it: `<pictures>.png`, the whole page, and `<pictures>-window.png`. A use that fails writes `<pictures>-trace.zip`. */
 export async function useApp(browser: Browser, folder: string, pictures: string): Promise<Visit> {
   const context = await browser.newContext({ viewport: VIEW, reducedMotion: 'reduce', colorScheme: 'light' });
+  await context.tracing.start({ screenshots: true, snapshots: true });
   try {
     const page = await context.newPage();
     page.setDefaultTimeout(10_000);
@@ -107,7 +108,13 @@ export async function useApp(browser: Browser, folder: string, pictures: string)
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({ path: `${pictures}.png`, fullPage: true });
     const windowShown = await useWindow(page, `${pictures}-window.png`);
-    return { errors, ...fonts, saved, windowShown, savedAfterDelete: await page.locator('cf-success-callout').count() };
+    const visit = { errors, ...fonts, saved, windowShown, savedAfterDelete: await page.locator('cf-success-callout').count() };
+    await context.tracing.stop();
+    return visit;
+  } catch (error) {
+    // A use that failed keeps its trace beside its pictures, for the trace viewer of Playwright.
+    await context.tracing.stop({ path: `${pictures}-trace.zip` });
+    throw error;
   } finally {
     await context.close();
   }
