@@ -1,3 +1,7 @@
+## 0.2.25 - 2026-12-21
+
+- Internal: a release test no longer fails now and then while it removes its temporary repository.
+
 ## 0.2.24 - 2026-12-21
 
 - Changed: the README follows the layout of the open-source standard, with a section for the command and for each function.

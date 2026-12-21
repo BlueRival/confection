@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.25 - 2026-12-21
+
+- Internal: a release test no longer fails now and then while it removes its temporary repository.
+
 ## 0.2.24 - 2026-12-21
 
 - Changed: the README follows the layout of the open-source standard, with a section for the command and for each function.
