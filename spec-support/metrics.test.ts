@@ -8,6 +8,7 @@ const recorded: Metrics = {
   testDefinitions: { 'test:units': 900 },
   vulnerabilities: 0,
   scorecard: 7,
+  release: { version: '0.2.15', minutes: 18.5 },
   elsewhere: { testTime: '.github/test-time.json' },
 };
 const measured = (change: Partial<Measured> = {}): Measured => ({
@@ -15,10 +16,27 @@ const measured = (change: Partial<Measured> = {}): Measured => ({
   testDefinitions: { 'test:units': 909 },
   vulnerabilities: 0,
   scorecard: 7,
+  release: null,
   ...change,
 });
 
 describe('the next metrics', () => {
+  it('record the time of the latest release as measured, and warn of one over its limit without failing, as it is already published', () => {
+    const next = nextMetrics(recorded, measured({ release: { version: '0.2.16', minutes: 12.25, limitMinutes: 20 } }));
+    expect(next.metrics.release).toEqual({ version: '0.2.16', minutes: 12.25 });
+    expect(next.warnings).toEqual([]);
+    const slow = nextMetrics(recorded, measured({ release: { version: '0.2.17', minutes: 25.5, limitMinutes: 20 } }));
+    expect(slow.metrics.release).toEqual({ version: '0.2.17', minutes: 25.5 });
+    expect(slow.worse).toEqual([]);
+    expect(slow.warnings).toEqual(['release time of 0.2.17: 25.5 minutes, over the limit of 20 in .github/release-time.json']);
+  });
+
+  it('keep the recorded release time when it was not measured, as the check in CI does not fetch it', () => {
+    const next = nextMetrics(recorded, measured());
+    expect(next.metrics.release).toEqual(recorded.release);
+    expect(next.worse).toEqual([]);
+  });
+
   it('record a higher Scorecard score, and name a lower one without recording it', () => {
     expect(nextMetrics(recorded, measured({ scorecard: 7.4 })).metrics.scorecard).toBe(7.4);
     const lower = nextMetrics(recorded, measured({ scorecard: 6.8 }));

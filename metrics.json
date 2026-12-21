@@ -15,7 +15,7 @@
   },
   "testDefinitions": {
     "test:units": 730,
-    "test:specs": 1837,
+    "test:specs": 1839,
     "test:minify": 4,
     "test:match-font": 4,
     "test:packaging": 55,
@@ -23,11 +23,14 @@
   },
   "vulnerabilities": 0,
   "scorecard": 8.9,
+  "release": {
+    "version": "0.2.20",
+    "minutes": 1204
+  },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
     "testTime": ".github/test-time.json",
     "lintWarnings": ".oxlintrc.json: denyWarnings makes every warning fail the check, so the count is held at 0",
-    "bestPracticesLevel": "not measured: the project has no OpenSSF Best Practices badge yet",
-    "releaseTime": "not measured: no run of the release workflow has finished yet (issue #73); the limit is in .github/release-time.json"
+    "bestPracticesLevel": "not measured: the project has no OpenSSF Best Practices badge yet"
   }
 }
