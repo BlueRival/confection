@@ -58,3 +58,51 @@ jobs:
           case "$decision" in
             rerun:*) gh run rerun "$RUN" --failed --repo "$REPO" ;;
           esac
+
+  next-release:
+    name: Run the release that waited for this one
+    if: github.event.workflow_run.name == 'Release' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Install what the scripts need
+        run: npm ci --prefix .github/scripts --ignore-scripts
+      - name: Run the release above again when it waited for this one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -eu
+          export VERSION="${TAG#v}"
+          TAGS="$(gh api "repos/$REPO/tags" --paginate --jq '[.[].name]' | jq -cs 'add // []')"
+          export TAGS
+          next="$(node .github/scripts/version-above.mts)"
+          if [ -z "$next" ]; then
+            echo "No version is tagged above $VERSION."
+            exit 0
+          fi
+          read -r run conclusion attempt <<RUN
+          $(gh api "repos/$REPO/actions/workflows/release.yml/runs?branch=$next&per_page=1" \
+            --jq '.workflow_runs[0] // {} | [.id // 0, .conclusion // "none", .run_attempt // 0] | @tsv')
+          RUN
+          if [ "$conclusion" != failure ]; then
+            echo "The release of $next has not failed ($conclusion), so it needs nothing."
+            exit 0
+          fi
+          FAILED="$(gh api "repos/$REPO/actions/runs/$run/attempts/$attempt/jobs" --paginate \
+            --jq '[.jobs[] | select(.conclusion == "failure") | .name]' | jq -cs 'add // []')"
+          export FAILED
+          decision="$(node .github/scripts/waited-for-order.mts)"
+          echo "The release of $next: $decision"
+          case "$decision" in
+            rerun:*) gh run rerun "$run" --failed --repo "$REPO" ;;
+          esac

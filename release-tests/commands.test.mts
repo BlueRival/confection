@@ -58,9 +58,32 @@ describe('a release script that reads no repository, run as a command', () => {
 
     assert.deepEqual(ran, {
       status: 0,
-      stdout: 'rerun: GitHub found no runner for: Real run / macOS arm64, Node 22\n',
+      stdout: 'rerun: GitHub found no runner, or lost it, for: Real run / macOS arm64, Node 22\n',
       stderr: '',
     });
+  });
+
+  it('version-above prints the lowest tag above a version, or nothing when there is none', () => {
+    const tags = JSON.stringify(['v0.2.13', 'v0.2.14', 'v0.2.20', 'v0.2.15', 'latest']);
+
+    assert.deepEqual(run('version-above.mts', [], { cwd: ANYWHERE, environment: { VERSION: '0.2.14', TAGS: tags } }), {
+      status: 0,
+      stdout: 'v0.2.15\n',
+      stderr: '',
+    });
+    assert.deepEqual(run('version-above.mts', [], { cwd: ANYWHERE, environment: { VERSION: '0.2.20', TAGS: tags } }), {
+      status: 0,
+      stdout: '',
+      stderr: '',
+    });
+  });
+
+  it('waited-for-order prints rerun only when the release stopped to wait for the version below', () => {
+    const waited = run('waited-for-order.mts', [], { cwd: ANYWHERE, environment: { FAILED: '["Release order and npm tag"]' } });
+    const failed = run('waited-for-order.mts', [], { cwd: ANYWHERE, environment: { FAILED: '["Tests / Lint"]' } });
+
+    assert.deepEqual(waited, { status: 0, stdout: 'rerun: it waited for the version below\n', stderr: '' });
+    assert.deepEqual(failed, { status: 0, stdout: 'stop: it failed for another reason\n', stderr: '' });
   });
 
   it('rerun prints stop, and why, when a job failed on its own', () => {

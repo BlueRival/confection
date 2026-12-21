@@ -1,3 +1,7 @@
+## 0.2.21 - 2026-12-21
+
+- Internal: releases publish in order by themselves. A published release reruns the release above it that waited, and a job whose runner was lost runs again.
+
 ## 0.2.20 - 2026-12-20
 
 - Internal: the release check works on a tag whose commit changed many files.
