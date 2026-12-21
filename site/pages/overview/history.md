@@ -1,3 +1,7 @@
+## 0.2.23 - 2026-12-21
+
+- Internal: the test jobs stop a slow install of the browser engines after 4 minutes and try again.
+
 ## 0.2.22 - 2026-12-21
 
 - Added: the README shows a Socket badge with the supply-chain score of the latest release.
