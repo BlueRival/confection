@@ -9,6 +9,7 @@ import {
   readChangeLog,
   readChangeScope,
   unpublishedPredecessor,
+  versionAbove,
   withRelease,
 } from '../.github/scripts/release-rules.mts';
 
@@ -266,5 +267,17 @@ describe('withRelease', () => {
 
   it('replaces a same version that is the only release', () => {
     assert.equal(withRelease('## 1.3.0 - 2026-01-01\n\n- Old text.\n', release), `${section}\n`);
+  });
+});
+
+describe('versionAbove', () => {
+  it('is the lowest tagged version above this one', () => {
+    assert.equal(versionAbove('0.2.14', ['0.2.11', '0.2.13', '0.2.14', '0.2.20', '0.2.15']), '0.2.15');
+    assert.equal(versionAbove('4.9.0', ['4.9.0', '4.10.0', '5.0.0']), '4.10.0');
+  });
+
+  it('skips tags that are not X.Y.Z, and is undefined when no version is above', () => {
+    assert.equal(versionAbove('0.2.14', ['0.2.14', '0.2.15-rc.1', '0.2.16']), '0.2.16');
+    assert.equal(versionAbove('0.2.20', ['0.2.19', '0.2.20']), undefined);
   });
 });

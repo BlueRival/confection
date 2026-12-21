@@ -294,3 +294,18 @@ export function unpublishedPredecessor(version: string, tagged: readonly string[
   );
   return below === '0.0.0' || published.includes(below) ? undefined : below;
 }
+
+/**
+ * The lowest tagged version above `version`, skipping tags that are not X.Y.Z. When a release
+ * is published, this is the one that may have waited for it. Undefined when none is above.
+ */
+export function versionAbove(version: string, tagged: readonly string[]): string | undefined {
+  const current = parseVersion(version);
+  const above = tagged
+    .flatMap((tag) => {
+      const parsed = versionSchema.safeParse(tag);
+      return parsed.success && compare(parsed.data, current) > 0 ? [parsed.data] : [];
+    })
+    .toSorted(compare);
+  return above[0]?.join('.');
+}
