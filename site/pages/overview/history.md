@@ -1,3 +1,7 @@
+## 0.2.26 - 2026-12-21
+
+- Added: the project's page links to the full documentation of every component.
+
 ## 0.2.25 - 2026-12-21
 
 - Internal: a release test no longer fails now and then while it removes its temporary repository.
