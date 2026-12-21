@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.29 - 2026-12-21
+
+- Internal: a failed use of a trial application keeps a Playwright trace.
+
 ## 0.2.28 - 2026-12-21
 
 - Internal: Bump the npm group across 1 directory with 4 updates
