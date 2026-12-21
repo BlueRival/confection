@@ -1,3 +1,7 @@
+## 0.2.28 - 2026-12-21
+
+- Internal: Bump the npm group across 1 directory with 4 updates
+
 ## 0.2.27 - 2026-12-21
 
 - Internal: `metrics.json` records the time of the latest release.
