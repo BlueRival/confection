@@ -4,6 +4,7 @@
 [![Security](https://github.com/BlueRival/confection/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/security.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/BlueRival/confection/badge)](https://scorecard.dev/viewer/?uri=github.com/BlueRival/confection)
 [![npm](https://img.shields.io/npm/v/confection)](https://www.npmjs.com/package/confection)
+[![Socket Badge](https://badge.socket.dev/npm/package/confection)](https://badge.socket.dev/npm/package/confection)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.
