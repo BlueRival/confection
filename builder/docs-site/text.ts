@@ -1,5 +1,5 @@
 // The texts of the library and of its README as HTML. They are written in a small part of Markdown: headings, paragraphs, lists with one level inside,
-// blocks of code, code between backticks, links and addresses. Anything else is shown as it is written.
+// blocks of code, code between backticks, bold words between two pairs of stars (as plain text inside), links and addresses. Anything else is shown as it is written.
 
 /** A text as HTML shows it, also between the quotes of an attribute. */
 export const escaped = (text: string): string =>
@@ -15,16 +15,20 @@ export const outsideLink = (address: string, text: string): string =>
 
 export const inlineCode = (text: string): string => `<code class="cf-inline-code">${escaped(text)}</code>`;
 
-const CODE_LINK_OR_ADDRESS = /`([^`]+)`|\[([^\]]+)\]\((https?:[^)\s]+)\)|(https?:\/\/[^\s)]+[^\s).,])/g;
+const CODE_LINK_OR_ADDRESS = /`([^`]+)`|\[([^\]]+)\]\((https?:[^)\s]+)\)|(https?:\/\/[^\s)]+[^\s).,])|\*\*([^*]+)\*\*/g;
 
 /** One line of text as HTML. */
 export function inlineHtml(text: string, addressOf: AddressOf = NOWHERE): string {
   const parts: string[] = [];
   let from = 0;
   for (const match of text.matchAll(CODE_LINK_OR_ADDRESS)) {
-    const [whole, code, label, target, address] = match;
+    const [whole, code, label, target, address, strong] = match;
     parts.push(escaped(text.slice(from, match.index)));
     from = match.index + whole.length;
+    if (strong !== undefined) {
+      parts.push(`<strong>${escaped(strong)}</strong>`);
+      continue;
+    }
     if (code === undefined) {
       parts.push(outsideLink(target ?? address ?? '', escaped(label ?? address ?? '')));
       continue;

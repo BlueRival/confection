@@ -14,14 +14,18 @@ const START = 'Start here';
 /** The pages about the whole library, in the order of the menu. */
 const GENERAL = { start: 'index.html', components: 'components.html', icons: 'icons.html', tokens: 'tokens.html' } as const;
 
+// The parts of the README that the start page leaves out: the badges, which need the network, the mascot and the line that ends its float, which are for
+// npm and GitHub, and the table of the command and functions, whose sections follow it.
+const NOT_ON_START_PAGE = [/^\[!\[.*\n/gmu, /^<(?:img|br) .*\n/gmu, /^## Command and functions\n[\s\S]*?(?=^## )/mu];
+
 /**
- * The start page: the README without its badges, which need the network, without the part about work on Confection itself, and without the license,
- * which the foot of every page names.
+ * The start page: the README up to its usage and the sections of the functions, without the parts above, and without the versions, the work on
+ * Confection itself and the license, which the foot of every page names.
  */
 export function startPage(readme: string): Page {
-  const offline = readme.replace(/^\[!\[.*\n/gmu, '');
-  const [body = ''] = offline.split(/^## Work on Confection itself$/m);
-  const description = /^# .*\n+(.+)$/m.exec(offline)?.[1] ?? '';
+  const offline = NOT_ON_START_PAGE.reduce((text, part) => text.replace(part, ''), readme);
+  const [body = ''] = offline.split(/^## Versions and Support$/m);
+  const description = (/^# .*\n+(.+)$/m.exec(offline)?.[1] ?? '').replaceAll('**', '');
   return { file: GENERAL.start, title: 'Confection', description, content: textHtml(body) };
 }
 

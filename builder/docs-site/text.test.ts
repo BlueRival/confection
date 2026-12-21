@@ -24,6 +24,11 @@ describe('a text as HTML', () => {
     expect(inlineHtml('See https://a.test/b.')).toBe(`See ${link('https://a.test/b')}.`);
     expect(inlineHtml('[the page](https://a.test/b)')).toBe(link('the page'));
   });
+  it('shows the words between two pairs of stars in bold', () => {
+    expect(inlineHtml('- **Typed:** each <one>, and `code`')).toBe(
+      '- <strong>Typed:</strong> each &lt;one&gt;, and <code class="cf-inline-code">code</code>',
+    );
+  });
   it('puts each kind of list in a list of its own', () => {
     expect(flat(textHtml('- a\n- b\n  goes on\n1. c\n\nd'))).toBe('<ul><li>a</li><li>b goes on</li></ul><ol><li>c</li></ol><p>d</p>');
   });
