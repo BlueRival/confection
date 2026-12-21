@@ -1,3 +1,7 @@
+## 0.2.27 - 2026-12-21
+
+- Internal: `metrics.json` records the time of the latest release.
+
 ## 0.2.26 - 2026-12-21
 
 - Added: the project's page links to the full documentation of every component.
