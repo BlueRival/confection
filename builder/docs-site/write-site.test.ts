@@ -76,8 +76,50 @@ const LIBRARY = {
     },
   ],
 } satisfies LibraryDescription;
-const README =
-  '# Confection\n\n[![Tests](https://example.com/badge.svg)](https://example.com/tests)\n\nComponents for any brand.\n\n## Use it\n\nInstall it.\n\n## Work on Confection itself\n\nRun the tests.\n';
+const README = [
+  '# confection',
+  '',
+  '<img src="https://example.com/mascot.png" alt="The mascot" width="180" align="right">',
+  '',
+  '[![Tests](https://example.com/badge.svg)](https://example.com/tests)',
+  '',
+  '**Components for any brand.**',
+  '',
+  '- **Typed:** each wrapper.',
+  '',
+  '<br clear="right">',
+  '',
+  '## Install',
+  '',
+  'Install it.',
+  '',
+  '## Command and functions',
+  '',
+  '| Function | What it does |',
+  '| --- | --- |',
+  '| [`a`](#a) | Does a. |',
+  '',
+  '## Usage',
+  '',
+  'Use it.',
+  '',
+  '```html',
+  '<cf-button>Save</cf-button>',
+  '```',
+  '',
+  '## Versions and Support',
+  '',
+  '| Version | Branch |',
+  '',
+  '## Contribute',
+  '',
+  'Run the tests.',
+  '',
+  '## License',
+  '',
+  'MIT.',
+  '',
+].join('\n');
 
 const code = (text: string): string => `<code class="cf-inline-code">${text}</code>`;
 
@@ -131,13 +173,16 @@ describe('the documentation site', () => {
     ]);
   });
 
-  it('starts with the README, without its badges, which need the network, and without the part for those who work on Confection', () => {
+  it('starts with the README, without its badges, which need the network, its mascot, its tables, and the parts after the usage', () => {
     expect(read('index.html')).toContain('<meta name="description" content="Components for any brand.">');
-    expect([
-      read('index.html').includes('Install it.'),
-      read('index.html').includes('Run the tests.'),
-      read('index.html').includes('badge.svg'),
-    ]).toEqual([true, false, false]);
+    expect(read('index.html')).toContain('<strong>Typed:</strong> each wrapper.');
+    expect(
+      ['Install it.', 'Use it.', 'Run the tests.', 'badge.svg', 'mascot.png', 'clear=', 'Does a.', 'Branch'].map((text) =>
+        read('index.html').includes(text),
+      ),
+    ).toEqual([true, true, false, false, false, false, false, false]);
+    expect(titles('index.html')).toEqual(['Install', 'Usage']);
+    expect(read('index.html')).toContain('&lt;cf-button&gt;Save&lt;/cf-button&gt;');
   });
 
   it('gives each setting its type, its default and its attribute in HTML', () => {

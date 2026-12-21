@@ -1,65 +1,91 @@
-# Confection
+# confection
+
+<img src="https://bluerival.com/oss/confection/_assets/_mascot/icon_center_300.png" alt="The confection peacock" width="180" align="right">
 
 [![Tests](https://github.com/BlueRival/confection/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/tests.yml)
 [![Security](https://github.com/BlueRival/confection/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/security.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/BlueRival/confection/badge)](https://scorecard.dev/viewer/?uri=github.com/BlueRival/confection)
 [![npm](https://img.shields.io/npm/v/confection)](https://www.npmjs.com/package/confection)
 [![Socket Badge](https://badge.socket.dev/npm/package/confection)](https://badge.socket.dev/npm/package/confection)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/BlueRival/confection/blob/main/LICENSE)
 
-Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.
+**Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.**
 
-Home page: https://bluerival.com/oss/confection
+[Documentation and examples](https://bluerival.com/oss/confection) · [Change log](https://github.com/BlueRival/confection/blob/main/CHANGELOG.md)
 
-You describe a brand once: its colors, fonts, corners and line thickness. Confection builds a component library that fits it. No component needs
-styling of its own.
+You describe a brand once: its colors, fonts, corners and line thickness. confection builds a component library that fits it, and no
+component needs styling of its own. It is for teams that build web applications, sites and emails and want one set of components in their
+brand.
 
-## What a build contains
+- **About 350 elements:** buttons and form fields up to data tables, charts, email parts and slides.
+- **Four frameworks:** custom elements for plain HTML, and typed wrappers for React, Vue and Angular.
+- **Light and dark:** every other color is worked out from the brand colors, for a light and a dark theme.
+- **Five languages built in:** English, Spanish, Mandarin Chinese, Hindi and Arabic, and any other one you add.
+- **Tested in three engines:** Chromium, Firefox and WebKit.
 
-- About 350 components and layouts, from buttons and form fields to data tables, charts, email parts and slides.
-- The same elements as custom elements for plain HTML, and as typed wrappers for React, Vue and Angular.
-- Design tokens as CSS custom properties and as a JavaScript module, in a light and a dark theme.
-- The web fonts and icons that the brand uses.
-- `library.json`: a description of every element, for tools that generate documentation.
+<br clear="right">
 
-## Status
+## Install
 
-Confection is in pre-release. Every version before 1.0.0 is a beta, and a version that raises the second number, as in 0.2.0 to 0.3.0, may need a
-change in your application; `CHANGELOG.md` says which. The `confection` versions on npm up to 0.1.1 are an earlier, unrelated tool.
+```sh
+npm install --save-dev confection
+```
 
-## Use it with your brand
+confection runs on Node.js 22.18.0 and newer, on Linux and macOS.
 
-Node.js 22.18.0 or later is needed, on Linux or macOS.
+## Quick start
 
-Write a config. Every section is optional, and a section you leave out has a default. `type` names all three fonts when it is given.
+Write the brand in `brand.json`:
 
 ```json
 {
   "schema": 1,
   "prefix": "acme",
-  "name": "Acme",
   "color": { "seeds": { "from": "keys", "keys": [{ "hex": "#0B2545" }, { "hex": "#B8860B" }] } },
   "type": { "display": { "family": "Source Serif 4" }, "text": { "family": "Work Sans" }, "mono": { "family": "JetBrains Mono" } },
   "shape": { "corners": 4, "lines": "fine" }
 }
 ```
 
-`prefix` is the start of every element name, 2 to 4 lower case letters, so `acme` gives `<acme-button>`. Without it the prefix is `cf`.
-
-Install Confection, build the library from the config, and install the library into your application:
+Build the library and install it into your application:
 
 ```sh
-npm install --save-dev confection
-npx confection build brand.json
-npm install ./design-system
+npx confection build brand.json # writes the library to the folder design-system
+npm install ./design-system      # your application can now import design-system
 ```
 
-The library is written to the folder `design-system`. `--out` names another folder, and `--name` sets the package name of the library, which is otherwise
-the name of the folder. Run the build again after each change to the config.
+Use an element, here in React:
 
-## Use the elements
+```jsx
+import 'design-system/fonts.css';
+import 'design-system/tokens.css';
+import 'design-system/elements.css';
+import 'design-system/icons.css';
+import { AcmeButton } from 'design-system/react';
 
-Every framework needs the same four style files once, in the file where the application starts. The examples use the default prefix, `cf`.
+<AcmeButton variant="secondary" onClick={cancel}>
+  Cancel
+</AcmeButton>; // a button in the colors, fonts, corners and lines of brand.json
+```
+
+## Command and functions
+
+| Command or function                                   | What it does                                                           |
+| ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| [`confection build`](#confection-build)               | Builds the library from the config of a brand.                         |
+| [`defineAll`](#defineall)                             | Registers every element of the library, for pages without a framework. |
+| [`showToast`](#showtoast)                             | Shows a short message that closes by itself.                           |
+| [`confirmDialog`](#confirmdialog)                     | Asks the user to confirm an action, and resolves to the answer.        |
+| [`announce`](#announce)                               | Has a screen reader say a message.                                     |
+| [`defineLanguage` and the languages](#definelanguage) | Adds a language, or changes texts of one.                              |
+| [`textOf` and `languageOf`](#textof-and-languageof)   | Reads a text in the language of an element, and that language.         |
+| [`h`](#h)                                             | Makes markup, for a table that draws its own cells.                    |
+
+The elements themselves are listed, with examples, in the [documentation](https://bluerival.com/oss/confection).
+
+## Usage
+
+Every framework needs the same four style files once, in the file where the application starts:
 
 ```js
 import 'design-system/fonts.css';
@@ -70,37 +96,56 @@ import 'design-system/icons.css';
 
 An application of the Angular CLI lists the same four under `styles` in `angular.json`, and does not import them.
 
-React:
+The elements come from the entry of each framework. The examples here use the default prefix, `cf`.
 
 ```jsx
 import { CfButton } from 'design-system/react';
-
-<CfButton variant="secondary" onClick={cancel}>
-  Cancel
-</CfButton>;
 ```
-
-Vue:
 
 ```js
 import { CfButton } from 'design-system/vue';
 ```
 
-```html
-<cf-button variant="secondary" @click="cancel">Cancel</cf-button>
-```
-
-Angular, with `CfButton` in the `imports` of the component that uses it:
-
 ```ts
 import { CfButton } from 'design-system/angular';
 ```
 
-```html
-<cf-button variant="secondary" (click)="cancel()">Cancel</cf-button>
+Vue and Angular write the elements by their tag, as in `<cf-button>`. Angular lists `CfButton` in the `imports` of the component that uses it.
+
+The functions come from the main entry, with `import` only:
+
+```js
+import { confirmDialog, defineLanguage, showToast } from 'design-system';
 ```
 
-Plain HTML, with no bundler:
+The types are exported too: `ToastOptions`, `ConfirmationOptions`, `Politeness`, `Text`, `Texts`, `TextValues`, `TextKey` and the types of
+the columns of a data table.
+
+The folder `trial-apps` in the repository holds a small complete application for each framework.
+
+### confection build
+
+```sh
+npx confection build brand.json --out design-system --name design-system
+```
+
+Builds the library from the config of a brand and writes it, as a package, to a folder. `--out` names the folder, `design-system` when it is
+left out. `--name` sets the package name of the library, the name of the folder when it is left out. Run it again after each change to the
+config.
+
+Every section of the config is optional, and a section you leave out has a default. `type` names all three fonts when it is given. `prefix`
+is the start of every element name, 2 to 4 lower case letters, so `acme` gives `<acme-button>`. Without it the prefix is `cf`.
+
+A config that does not fit the schema stops the build with a message that names each wrong setting.
+
+A brand whose own font is not in the stock uses the closest one that is. In a clone of the repository, this finds it and prints the setting
+for the config:
+
+```sh
+npm run -s match:font -- path/to/font.ttf
+```
+
+### defineAll()
 
 ```html
 <link rel="stylesheet" href="design-system/dist/fonts/fonts.css" />
@@ -115,46 +160,111 @@ Plain HTML, with no bundler:
 <cf-button>Save</cf-button>
 ```
 
-`trial-apps/` holds a small complete application for each of the four.
+Registers every element of the library, for a page with no bundler and no framework. An element that is registered already is left as it is.
+A bundler imports it from `design-system/define-all`.
 
-## Languages
+### showToast()
 
-Each element writes its words, dates, times and numbers in the language of the page: the `lang` of the element or of the nearest element above it
-that has one. English is built in. The library also comes with Spanish, Mandarin Chinese, Hindi and Arabic. Add each one the application shows,
-once, where the application starts:
+```js
+const toast = showToast({ message: 'Saved', variant: 'success' });
+showToast({ message: 'Deleted', actionLabel: 'Undo', onAction: undo, duration: 10000 });
+```
+
+Shows a toast and returns its element. `variant` is `info` (the default), `success`, `warning` or `error`. `duration` is in milliseconds, 6000
+when it is left out; 0 keeps the toast until the user closes it. An error toast never closes by itself. `onAction` runs when the user presses
+the action button. Toasts shown before the page is ready wait, and arrive in the order they were shown.
+
+### confirmDialog()
+
+```js
+const confirmed = await confirmDialog({
+  heading: 'Delete the project?',
+  message: 'This cannot be undone.',
+  confirmLabel: 'Delete',
+  variant: 'warning',
+  requireText: 'storefront',
+});
+// true when the user confirmed, false when they cancelled or closed the dialog
+```
+
+Opens a confirmation dialog and resolves when it closes. It never rejects. `requireText` makes the user type that text before the confirm
+button works. The labels are in the language of the page when they are left out.
+
+### announce()
+
+```js
+announce('3 results');
+announce('The connection was lost', { politeness: 'assertive' });
+```
+
+Has a screen reader say a message, without changing what the page shows. `politeness` is `polite` (the default), which waits for the screen
+reader to finish, or `assertive`, which interrupts it. An empty message is ignored.
+
+### defineLanguage()
 
 ```js
 import { arabic, defineLanguage, spanish } from 'design-system';
 
 defineLanguage('es', spanish);
 defineLanguage('ar', arabic);
-```
-
-A page in Arabic also sets `dir="rtl"`.
-
-The same call adds any other language, from a table of your own with the keys of the English texts. A key the table leaves out is shown in
-English. It also changes texts of a language, or adds them for one region:
-
-```js
 defineLanguage('ja', { save: '保存', cancel: 'キャンセル' });
 defineLanguage('en-GB', { zipCode: 'Postcode' });
 ```
 
-A text that depends on a number gives words for each plural rule of the language, with `other` among them:
-`{ one: '{count} file', other: '{count} files' }`. `textOf(element, key, values)` reads a text in the language of an element, for words of your
-own that sit beside the elements.
+Each element writes its words, dates, times and numbers in the language of the page: the `lang` of the element or of the nearest element
+above it that has one. English is built in. `spanish`, `chinese`, `hindi` and `arabic` come with the library; add each one the application
+shows, once, where it starts. A page in Arabic also sets `dir="rtl"`.
 
-## Work on Confection itself
+The same call adds any other language, from a table with the keys of the English texts, and changes texts of a language or adds them for one
+region. A key the table leaves out is shown in English. Each element on the page is drawn again in the new texts. A text that depends on a
+number gives words for each plural rule of the language, with `other` among them:
 
-`CONTRIBUTING.md` says how to build and test Confection and how to open a pull request. `RELEASING.md` says how a version gets to npm,
-and `CHANGELOG.md` what changed in each.
-
-Is the font of a brand not in the stock? This finds the closest one that is, and prints the setting for the config:
-
-```sh
-npm run -s match:font -- path/to/font.ttf
+```js
+defineLanguage('en', { files: { one: '{count} file', other: '{count} files' } });
 ```
+
+It throws a `TypeError` when the code is not a language code, or when a text is neither words nor words for each plural rule with `other`.
+
+### textOf() and languageOf()
+
+```js
+textOf(element, 'save'); // 'Guardar' when the element is in a page with lang="es"
+textOf('en', 'files', { count: 3 }); // '3 files', after the defineLanguage call above
+languageOf(element); // 'es'
+```
+
+`textOf` reads a text by its key, from an element or a language code, for words of your own that sit beside the elements. With no language
+that has the key, the text is the key itself. `languageOf` gives the language of an element in its standard form, English when no element
+above it has a `lang`.
+
+### h()
+
+```js
+import { h } from 'design-system';
+```
+
+Makes markup, for a data table whose columns draw their own cells. It is the function of the Stencil compiler, and the documentation of the
+data table shows how a column uses it.
+
+## Versions and Support
+
+| Version | Branch                                                    | What it gets                |
+| ------- | --------------------------------------------------------- | --------------------------- |
+| 0.x     | [main](https://github.com/BlueRival/confection/tree/main) | New features and every fix. |
+
+confection is in pre-release. Every version before 1.0.0 is a beta, and a version that raises the second number, as in 0.2.0 to 0.3.0, may
+need a change in your application; the change log says which. The `confection` versions on npm up to 0.1.1 are an earlier, unrelated tool.
+
+## Contribute
+
+[CONTRIBUTING.md](https://github.com/BlueRival/confection/blob/main/CONTRIBUTING.md) says how to build and test confection and how to open a
+pull request, and [RELEASING.md](https://github.com/BlueRival/confection/blob/main/RELEASING.md) how a version gets to npm.
+
+## Security
+
+[SECURITY.md](https://github.com/BlueRival/confection/blob/main/SECURITY.md) says how to report a vulnerability privately.
 
 ## License
 
-MIT. The fonts in `builder/stock/fonts` are under the SIL Open Font License 1.1. Each has its license text beside it.
+MIT, in [LICENSE](https://github.com/BlueRival/confection/blob/main/LICENSE). The fonts in `builder/stock/fonts` are under the SIL Open Font
+License 1.1, each with its license text beside it.
