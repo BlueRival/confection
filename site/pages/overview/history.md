@@ -1,3 +1,7 @@
+## 0.2.29 - 2026-12-21
+
+- Internal: a failed use of a trial application keeps a Playwright trace.
+
 ## 0.2.28 - 2026-12-21
 
 - Internal: Bump the npm group across 1 directory with 4 updates
