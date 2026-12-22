@@ -1,6 +1,6 @@
 {
   "name": "confection",
-  "version": "0.2.34",
+  "version": "0.2.35",
   "description": "Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.",
   "keywords": [
     "web-components",
@@ -106,7 +106,7 @@
     "culori": "4.0.2",
     "echarts": "6.1.0",
     "esbuild": "0.28.2",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "zod": "4.6.7"
   },
   "peerDependencies": {
@@ -137,7 +137,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "fast-check": "5.0.1",
     "happy-dom": "21.0.4",
-    "oxlint": "1.98.0",
+    "oxlint": "1.99.0",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
     "react": "19.3.1",
