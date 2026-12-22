@@ -81,6 +81,32 @@ describe('describeLibrary', () => {
     expect(describeWith(docsOf(component)).items[1]).toEqual({ ...items.items[1], components: [] });
   });
 
+  it('describes the events, methods, slots and parts of a component, each text on one line', () => {
+    const complexType = { original: 'void', references: {} };
+    const event = {
+      event: 'zzChange',
+      detail: 'string\n| null',
+      bubbles: true,
+      cancelable: false,
+      composed: true,
+      docs: 'A tab\nopened.',
+      complexType,
+    };
+    const method = { name: 'open', signature: 'open(id: string)\n=> Promise<void>', docs: 'Opens\na tab.', complexType };
+    const changes = {
+      events: [event],
+      methods: [method],
+      slots: [{ name: 'end', docs: 'After\nthe tabs.' }],
+      parts: [{ name: 'row', docs: 'The\nrow.' }],
+    };
+    expect(describeTabs(changes)?.components[0]).toMatchObject({
+      events: [{ name: 'zzChange', detail: 'string | null', bubbles: true, cancelable: false, composed: true, description: 'A tab opened.' }],
+      methods: [{ name: 'open', signature: 'open(id: string) => Promise<void>', description: 'Opens a tab.' }],
+      slots: [{ name: 'end', description: 'After the tabs.' }],
+      parts: [{ name: 'row', description: 'The row.' }],
+    });
+  });
+
   it('gives a setting its values in the order of the source, with its type and the declaration of that type', () => {
     expect(describeTabs({})?.components[0]).toMatchObject({
       properties: [{ name: 'size', attribute: 'size', type: 'Size', values: ['sm', 'md', 'lg'], default: 'md', description: 'The size.' }],

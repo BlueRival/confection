@@ -25,9 +25,6 @@ The tests open the library in three browser engines: Chromium (Chrome and Edge),
 
 The library is written to `dist/`, in the default brand.
 
-`npm run build:docs` writes the documentation site to `.docs/`: every component with its samples, its settings and its code for each framework. Open
-`.docs/index.html` in a browser. It needs no server.
-
 `npm run test:trial` packs Confection, installs the package into each application of `trial-apps/`, and uses each one in all three. Each application also builds
 and runs the example of the project page (`site/pages/overview/public`) as the page shows it.
 npm stays offline in that test, so the packages of the four applications must be in the npm cache. To fill it the first time, run
