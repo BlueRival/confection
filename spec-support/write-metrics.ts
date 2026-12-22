@@ -20,13 +20,14 @@ const summarySchema = z.object({ total: z.object({ lines: pct, functions: pct, s
 const auditSchema = z.object({ metadata: z.object({ vulnerabilities: z.object({ total: z.number().int().min(0) }) }) });
 const listSchema = z.array(z.unknown());
 const scriptsSchema = z.object({ scripts: z.record(z.string(), z.string()) });
-const repositorySchema = z.object({ repository: z.object({ url: z.string().regex(/github\.com\/[\w.-]+\/[\w.-]+?(?:\.git)?$/u) }) });
 // https://api.securityscorecards.dev/ gives the latest score of a public repository as { score, checks, ... }.
 const scorecardSchema = z.object({ score: z.number().min(0).max(10) });
 // https://registry.npmjs.org/<package> gives the time of each version and the version tagged latest.
 const registrySchema = z.object({ 'dist-tags': z.object({ latest: z.string() }), time: z.record(z.string(), z.string()) });
 const limitSchema = z.object({ limitMinutes: z.number().positive() });
-const packageSchema = z.object({ name: z.string().regex(/^[a-z0-9-]+$/u) });
+// Written here, not read from package.json: nothing that comes from a file goes into an address this script fetches.
+const SCORECARD = 'https://api.securityscorecards.dev/projects/github.com/BlueRival/confection';
+const REGISTRY = 'https://registry.npmjs.org/confection';
 const CHECK = process.argv.includes('--check');
 
 function readCoverage(file: string): Coverage {
@@ -63,23 +64,20 @@ function countVulnerabilities(): number {
   return total;
 }
 
-/** The latest OpenSSF Scorecard score of the repository that package.json names. */
+/** The latest OpenSSF Scorecard score of the repository. */
 async function fetchScorecard(): Promise<number> {
-  const { repository } = repositorySchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
-  const name = (/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?$/u.exec(repository.url) ?? [])[1] ?? '';
-  const response = await fetch(`https://api.securityscorecards.dev/projects/github.com/${name}`);
+  const response = await fetch(SCORECARD);
   if (!response.ok) {
-    throw new Error(`The Scorecard API answered ${String(response.status)} for ${name}.`);
+    throw new Error(`The Scorecard API answered ${String(response.status)}.`);
   }
   return scorecardSchema.parse(await response.json()).score;
 }
 
 /** How long the latest release on npm took from its merge commit, the tagged commit, to npm, against the limit of .github/release-time.json. */
 async function fetchRelease(): Promise<MeasuredRelease> {
-  const { name } = packageSchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
-  const response = await fetch(`https://registry.npmjs.org/${name}`);
+  const response = await fetch(REGISTRY);
   if (!response.ok) {
-    throw new Error(`The npm registry answered ${String(response.status)} for ${name}.`);
+    throw new Error(`The npm registry answered ${String(response.status)}.`);
   }
   const registry = registrySchema.parse(await response.json());
   const version = registry['dist-tags'].latest;
