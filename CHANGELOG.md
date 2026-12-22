@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.36 - 2026-12-22
+
+- Internal: the script that records the health metrics sends nothing it read from a file.
+
 ## 0.2.35 - 2026-12-22
 
 - Internal: the library is built and checked with TypeScript 7.1.2.
