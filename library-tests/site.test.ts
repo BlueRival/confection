@@ -40,6 +40,16 @@ describe('what the page says', () => {
     expect(project).toContain(`\n  Node.js: ${own.engines.node.replace(/^>=([\d.]+)$/, '$1 or newer')}\n`);
   });
 
+  it('shows the badges of the README, in the same order', () => {
+    const badges = Array.from(
+      read(ROOT, 'README.md').matchAll(/^\[!\[(?<text>[^\]]+)\]\((?<picture>[^)]+)\)\]\((?<href>[^)]+)\)$/gm),
+      ({ groups }) => `  - text: '${groups?.['text']}'\n    picture: ${groups?.['picture']}\n    href: ${groups?.['href']}\n`,
+    );
+    expect(badges.length).toBeGreaterThan(0);
+    const [, list] = read(ROOT, 'site', 'project.yaml').split('\nbadges:\n');
+    expect(list).toBe(badges.join(''));
+  });
+
   // Each release publishes the documentation of its version there (the job docs in release.yml).
   it('links to the full documentation as the way on from the overview', () => {
     expect(read(PAGE, 'overview.md')).toMatch(/\n\n\[[^\]]+\]\(https:\/\/bluerival\.github\.io\/confection\/\)\n$/u);
