@@ -1,3 +1,7 @@
+## 0.2.30 - 2026-12-22
+
+- Internal: the browser tests draw a blurred shadow in WebKit once before they start, so a cold graphics cache no longer fails them.
+
 ## 0.2.29 - 2026-12-21
 
 - Internal: a failed use of a trial application keeps a Playwright trace.
