@@ -1,3 +1,7 @@
+## 0.2.33 - 2026-12-22
+
+- Internal: a pull request merges only when every check that can fail has passed, the security checks included.
+
 ## 0.2.32 - 2026-12-22
 
 - Internal: a pull request that is queued again is no longer dropped because of a check that failed in an earlier turn.

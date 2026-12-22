@@ -17,6 +17,11 @@ Every merge into `main` is a release. Nobody sets a version or a tag by hand, an
 5. `release.yml` runs every test on the tag, checks that the version below it is on npm, publishes the package to npm with its build provenance, creates
    the GitHub release with the change log entries, and asks bluerival.com to deploy the home page.
 
+## Required checks
+
+The rule set `main` requires every check of a pull request that can fail. Two are left out: "Test time" only warns, and "Socket Security: Project Report"
+is a report. When a pull request renames, adds or removes a job, an admin changes the list of the rule set with it.
+
 ## Versions
 
 Every version before 1.0.0 is a pre-release, and its GitHub release is marked as one. On this line `major` raises the second number (0.2.0 to 0.3.0), and

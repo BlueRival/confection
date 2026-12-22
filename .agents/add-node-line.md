@@ -5,6 +5,9 @@ Confection is developed on the Node.js version in `.nvmrc`. The package supports
 `site/project.yaml` and `README.md` say the same. The job `node-lines` of `.github/workflows/tests.yml` runs the package on the first supported
 release and the latest release of each line, on every platform it names. `spec-support/node-lines.test.ts` checks that the list and `engines` agree.
 
+Each release in that list is a required check of the rule set `main`, by the name `Node.js <release>`. An admin adds a name after its check has run on the
+pull request that adds it, and removes a name when the pull request that drops it is ready to merge: a required check that no longer runs blocks every merge.
+
 ## A new line is released
 
 1. Open an issue of type Task, and make a branch for it.
