@@ -1,7 +1,7 @@
 // WebKit on Linux without a graphics card draws with Mesa's software renderer. The first time it draws a blurred shadow under the mouse, it compiles the
 // program that blurs, and on a CI machine that takes seconds. Until the program is ready the page draws no frames, so a test that waits for the page,
 // such as a click on an option of an open list, runs out of time. Mesa keeps the compiled program on disk, so every browser started later draws at once.
-// warmBlur pays that cost once, in one browser, before the tests start theirs.
+// warm-blur.ts pays that cost once, in one browser, before the tests start theirs.
 import type { Browser, Page } from 'playwright';
 
 // A page with one open popover that casts a blurred shadow, like the list of a select.
