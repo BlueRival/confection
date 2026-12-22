@@ -50,10 +50,9 @@ describe('what the page says', () => {
     expect(list).toBe(badges.join(''));
   });
 
-  // Each release publishes the documentation of its version there (the job docs in release.yml).
-  it('links to the full documentation as the way on from the overview', () => {
-    expect(read(PAGE, 'overview.md')).toMatch(/\n\n\[[^\]]+\]\(https:\/\/bluerival\.github\.io\/confection\/\)\n$/u);
-    expect(read(ROOT, '.github', 'workflows', 'release.yml')).toContain('uses: actions/deploy-pages@');
+  it('links to the README as the way on from the overview, and no release publishes a site of its own', () => {
+    expect(read(PAGE, 'overview.md')).toMatch(/\n\n\[[^\]]+\]\(https:\/\/github\.com\/BlueRival\/confection#readme\)\n$/u);
+    expect(read(ROOT, '.github', 'workflows', 'release.yml')).not.toContain('deploy-pages');
   });
 
   it('counts the components and layouts of the library', () => {

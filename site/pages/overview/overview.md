@@ -16,4 +16,4 @@ There are 350 components and layouts. They include forms, tables, charts, diagra
 
 confection works out every other color from your brand colors, and it does that for a light theme and a dark theme.
 
-[The full documentation: every component, its settings and examples](https://bluerival.github.io/confection/)
+[The documentation: how to install confection, set up your brand and use the components](https://github.com/BlueRival/confection#readme)
