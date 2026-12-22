@@ -12,6 +12,7 @@ Every merge into `main` is a release. Nobody sets a version or a tag by hand, an
    maintainer's own approval.
 3. The release queue (`release-queue.yml`) takes one pull request at a time. It puts the branch on top of `main`, adds one commit that sets the version and
    writes the change log entries into `CHANGELOG.md` and `site/pages/overview/history.md`, waits for every required check, and merges.
+   A check that failed before the queue took the pull request is run again once.
 4. `main.yml` tags the merge `v<version>`.
 5. `release.yml` runs every test on the tag, checks that the version below it is on npm, publishes the package to npm with its build provenance, creates
    the GitHub release with the change log entries, and asks bluerival.com to deploy the home page.

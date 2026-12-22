@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.32 - 2026-12-22
+
+- Internal: a pull request that is queued again is no longer dropped because of a check that failed in an earlier turn.
+
 ## 0.2.31 - 2026-12-22
 
 - Internal: Socket scans the dependency changes of every pull request, and its check is required.

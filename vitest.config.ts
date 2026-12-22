@@ -32,6 +32,7 @@ export default defineConfig({
         '.github/scripts/waited-for-order.mts',
         '.github/scripts/retry.mts',
         '.github/scripts/queue-head.mts',
+        '.github/scripts/checks.mts',
         '.github/scripts/release-source.mts',
         '.github/scripts/test-time.mts',
         '.github/scripts/release-time.mts',
