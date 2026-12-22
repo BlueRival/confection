@@ -6,8 +6,7 @@ import { defineConfig } from 'vitest/config';
 // The floors of the coverage only go up: spec-support/write-metrics.ts raises them in metrics.json.
 const floors = JSON.parse(fs.readFileSync('metrics.json', 'utf8')).coverage.builder;
 
-// The coverage does not reach code that runs in a browser, nor the release scripts that release-tests/commands.test.mts runs as commands. framework-tests/match-font.test.ts tests measure-fonts.ts, and library-tests/docs-site.test.ts
-// tests the script of the documentation site.
+// The coverage does not reach code that runs in a browser, nor the release scripts that release-tests/commands.test.mts runs as commands. framework-tests/match-font.test.ts tests measure-fonts.ts.
 // Temporary folders go in /tmp, as on Linux, where it is only 1 level below the root. A test that names the temporary folder itself as the base of a
 // removal then fails here too, not only on Linux.
 export default defineConfig({
@@ -23,7 +22,6 @@ export default defineConfig({
         'builder/**/*.spec.ts',
         'builder/compiled/**',
         'builder/font-match/measure-fonts.ts',
-        'builder/docs-site/browser/**',
         '.github/scripts/change-scope.mts',
         '.github/scripts/publish-tag.mts',
         '.github/scripts/release-order.mts',

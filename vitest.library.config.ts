@@ -1,5 +1,5 @@
 // The tests of the built library. They read dist, so they run after a whole build. A browser can take over ten seconds to start while the machine is busy,
-// so the limit on the step that starts it only ends one that hangs. The same goes for a test: one of them runs the Angular compiler over all samples, which a
+// so the limit on the step that starts it only ends one that hangs. The same goes for a test: one of them compiles every types file of the library, which a
 // busy machine slows down. A wait for a page to show a change has the same limit: with three browsers busy, one read of a page can take over a second.
 import { defineConfig } from 'vitest/config';
 

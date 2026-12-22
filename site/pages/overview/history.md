@@ -1,3 +1,7 @@
+## 0.2.38 - 2026-12-22
+
+- Internal: the generator of the documentation site is deleted.
+
 ## 0.2.37 - 2026-12-22
 
 - Changed: the project page links to the README for the documentation. The site at bluerival.github.io/confection is taken down.
