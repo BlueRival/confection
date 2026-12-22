@@ -4,7 +4,7 @@
       "lines": 99.32,
       "functions": 99.46,
       "statements": 99.29,
-      "branches": 95.2
+      "branches": 95.23
     },
     "elements": {
       "lines": 99.97,
@@ -14,7 +14,7 @@
     }
   },
   "testDefinitions": {
-    "test:units": 730,
+    "test:units": 741,
     "test:specs": 1839,
     "test:minify": 4,
     "test:match-font": 4,

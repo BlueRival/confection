@@ -25,8 +25,8 @@ const RUN_LINK = /\/actions\/runs\/(\d+)(?:\/|$)/u;
 const FAILED: readonly string[] = ['fail', 'cancel'];
 const DONE: readonly string[] = ['pass', 'skipping'];
 
-/** The id of the workflow run a check belongs to, when it is one. */
-const runOf = (check: Check): string | undefined => RUN_LINK.exec(check.link)?.[1];
+/** The id of the workflow run a check belongs to: none for a check that is no workflow run. */
+const runsOf = (check: Check): readonly string[] => RUN_LINK.exec(check.link)?.slice(1) ?? [];
 
 /**
  * What the checks mean, given when this turn began (`since`) and whether the queue already
@@ -34,13 +34,13 @@ const runOf = (check: Check): string | undefined => RUN_LINK.exec(check.link)?.[
  */
 export function checksVerdict(checks: readonly Check[], since: string, rerun: boolean): ChecksVerdict {
   const failed = checks.filter((check) => FAILED.includes(check.bucket));
-  const old = failed.filter((check) => Date.parse(check.startedAt) < Date.parse(since) && runOf(check) !== undefined);
+  const old = failed.filter((check) => Date.parse(check.startedAt) < Date.parse(since) && runsOf(check).length > 0);
   const final = failed.filter((check) => !old.includes(check));
   if (final.length > 0) {
     return { verdict: 'failed', names: final.map((check) => check.name) };
   }
   if (old.length > 0 && !rerun) {
-    return { verdict: 'rerun', runs: [...new Set(old.flatMap((check) => runOf(check) ?? []))] };
+    return { verdict: 'rerun', runs: [...new Set(old.flatMap(runsOf))] };
   }
   const passed = checks.length > 0 && checks.every((check) => DONE.includes(check.bucket));
   return { verdict: passed ? 'pass' : 'wait' };
