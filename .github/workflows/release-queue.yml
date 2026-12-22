@@ -46,6 +46,7 @@ jobs:
     permissions:
       contents: read
       statuses: write # the check "Version"
+      actions: write # runs again the checks that failed before this turn
     # One pull request at a time, in the order they came. A waiting run is never dropped.
     concurrency:
       group: release-queue
@@ -192,6 +193,8 @@ jobs:
           BASE_BRANCH: ${{ steps.pr.outputs.base }}
           OLD: ${{ steps.pr.outputs.old }}
         run: |
+          # Checks that started before this moment are results of an earlier turn.
+          since="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           bot_id="$(gh api "/users/$BOT_NAME" --jq .id)"
           export BOT_EMAIL="$bot_id+$BOT_NAME@users.noreply.github.com"
           export BASE_REF="origin/$BASE_BRANCH"
@@ -221,7 +224,10 @@ jobs:
             echo "The branch moved after the approval: it needs a new approval."
             exit 0
           fi
-          echo "tip=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          {
+            echo "tip=$(git rev-parse HEAD)"
+            echo "since=$since"
+          } >> "$GITHUB_OUTPUT"
       - name: Mark the commit to merge
         if: steps.version.outputs.tip
         env:
@@ -231,7 +237,9 @@ jobs:
           gh api "repos/$REPO/statuses/$TIP" -f state=success -f context=Version \
             -f description="Next in the release queue: merged when the required checks pass."
       # The queue holds until this pull request is merged, so the next one counts its version
-      # from this release. A failed or cancelled required check ends the turn. GitHub itself
+      # from this release. A required check that failed or was cancelled in this turn ends it. One
+      # from an earlier turn, which GitHub still shows when this turn pushed no new commit, is
+      # run again once (.github/scripts/check-rules.mts). GitHub itself
       # refuses a merge while a check of the rule set "main" has not passed, so a merge tried
       # too early is refused and tried again; the sha makes GitHub merge only this commit.
       - name: Merge when the checks pass
@@ -243,8 +251,12 @@ jobs:
           TIP: ${{ steps.version.outputs.tip }}
           OLD: ${{ steps.pr.outputs.old }}
           BY: ${{ steps.approved.outputs.by }}
+          SINCE: ${{ steps.version.outputs.since }}
+          # The release bot may not run workflows again; the token of the workflow may.
+          RERUN_TOKEN: ${{ github.token }}
           TOOLS: ${{ github.workspace }}/tools/.github/scripts
         run: |
+          rerun=false
           seen=false
           while true; do
             now="$(gh pr view "$PULL_REQUEST" --repo "$REPO" --json state,headRefOid --jq '.state + " " + .headRefOid')"
@@ -273,19 +285,31 @@ jobs:
                 ;;
             esac
             seen=true
-            # Before the first check reports, gh fails with "no checks reported": that waits.
-            buckets="$(gh pr checks "$PULL_REQUEST" --repo "$REPO" --required --json name,bucket 2>/dev/null || echo '[]')"
-            failed="$(jq -r '[.[] | select(.bucket == "fail" or .bucket == "cancel") | .name] | join(", ")' <<< "$buckets")"
-            if [ -n "$failed" ]; then
-              echo "::error::Not merged: required checks failed or were cancelled: $failed"
-              exit 1
-            fi
-            pending="$(jq -r '[.[] | select(.bucket == "pending")] | length' <<< "$buckets")"
-            if [ "$pending" = 0 ] && gh api --method PUT "repos/$REPO/pulls/$PULL_REQUEST/merge" \
-                -f merge_method=merge -f sha="$TIP" \
-                -f commit_title="Merge pull request #$PULL_REQUEST, approved by $BY" --silent 2>/dev/null; then
-              continue
-            fi
+            # gh exits with 8 while a check is pending, and prints nothing before the first
+            # check reports. Both wait.
+            checks="$(gh pr checks "$PULL_REQUEST" --repo "$REPO" --required --json name,bucket,startedAt,link 2>/dev/null)" || true
+            verdict="$(CHECKS="${checks:-[]}" SINCE="$SINCE" RERUN="$rerun" node "$TOOLS/checks.mts")"
+            case "$verdict" in
+              "failed: "*)
+                echo "::error::Not merged: required checks failed or were cancelled: ${verdict#failed: }"
+                exit 1
+                ;;
+              "rerun: "*)
+                # GitHub refuses while a run still has jobs at work. The next read tries again.
+                rerun=true
+                for run in ${verdict#rerun: }; do
+                  echo "Running workflow run $run again: its required checks failed before this turn."
+                  GH_TOKEN="$RERUN_TOKEN" gh run rerun "$run" --failed --repo "$REPO" || rerun=false
+                done
+                ;;
+              pass)
+                if gh api --method PUT "repos/$REPO/pulls/$PULL_REQUEST/merge" \
+                    -f merge_method=merge -f sha="$TIP" \
+                    -f commit_title="Merge pull request #$PULL_REQUEST, approved by $BY" --silent 2>/dev/null; then
+                  continue
+                fi
+                ;;
+            esac
             sleep 20
           done
       # A commit the queue left without merging it may not be merged outside the queue.
