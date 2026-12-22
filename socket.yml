@@ -1,0 +1,3 @@
+# Socket (socket.dev) scans the dependency changes of every pull request for supply chain
+# attacks. Its defaults apply: pull request alerts, reports, comments and check runs are on.
+version: 2
