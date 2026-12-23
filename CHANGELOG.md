@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.2.39 - 2026-12-23
+
+- Internal: a development dependency with known vulnerabilities is updated. The published library never held it.
+
 ## 0.2.38 - 2026-12-22
 
 - Internal: the generator of the documentation site is deleted.

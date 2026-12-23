@@ -1,3 +1,7 @@
+## 0.2.39 - 2026-12-23
+
+- Internal: a development dependency with known vulnerabilities is updated. The published library never held it.
+
 ## 0.2.38 - 2026-12-22
 
 - Internal: the generator of the documentation site is deleted.

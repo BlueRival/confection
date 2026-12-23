@@ -1,6 +1,6 @@
 {
   "name": "confection",
-  "version": "0.2.38",
+  "version": "0.2.39",
   "description": "Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.",
   "keywords": [
     "web-components",
@@ -180,5 +180,10 @@
     "build:site-demo": "node builder/site-demo/build-site-demo.ts",
     "compile": "node builder/compile/compile.ts",
     "prepack": "npm run -s build:all"
+  },
+  "overrides": {
+    "@stencil/react-output-target": {
+      "html-react-parser": "6.1.13"
+    }
   }
 }
