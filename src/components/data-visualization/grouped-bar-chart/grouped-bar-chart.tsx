@@ -10,6 +10,7 @@ import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { CfBarChartBase } from '../../../shared/bar-chart/bar-chart-base';
 import { barFrame } from '../../../shared/bar-chart/bar-chart.helpers';
 import type { BarFrame } from '../../../shared/bar-chart/bar-chart.helpers';
+import type { BarFocus } from '../../../shared/bar-chart/bar-chart.types';
 import type { BarPart, BarSeries, GroupPoint } from './grouped-bar-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
@@ -91,7 +92,7 @@ export class CfGroupedBarChart extends CfBarChartBase {
     return { value: this.parts.map((s) => `${s.label} ${formatValue(p.values[s.key] ?? null, this.fmt)}`).join(', '), label: p.label };
   }
 
-  protected override focusDetail(index: number): Record<string, unknown> {
+  protected override focusDetail(index: number): BarFocus {
     const p = this.points[index];
     return { index, label: p?.label, values: p?.values };
   }

@@ -82,6 +82,8 @@ export const emailModuleTypes = (templates: TemplateFiles): string =>
     'export declare const MAX_HTML_BYTES: number;',
     '/** The names of the email layouts. */',
     'export declare const EMAIL_LAYOUTS: readonly EmailLayout[];',
+    '/** A value that an email template writes or reads: a text, a number, true or false, nothing, or a list or an object of such values. */',
+    'export type EmailValue = string | number | boolean | null | undefined | readonly EmailValue[] | { readonly [name: string]: EmailValue };',
     'export interface RenderedEmail {',
     '  /** The HTML part, with every token as a value. */',
     '  readonly html: string;',
@@ -91,6 +93,6 @@ export const emailModuleTypes = (templates: TemplateFiles): string =>
     '  readonly problems: readonly string[];',
     '}',
     '/** The email of the layout for one message. `data` holds what the template of the layout names. It throws when the data lacks a value that the template needs. */',
-    'export declare function renderEmail(layout: EmailLayout, data: Readonly<Record<string, unknown>>): RenderedEmail;',
+    'export declare function renderEmail(layout: EmailLayout, data: Readonly<Record<string, EmailValue>>): RenderedEmail;',
     '',
   ].join('\n');

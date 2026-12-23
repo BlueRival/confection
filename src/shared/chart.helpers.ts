@@ -5,13 +5,13 @@ import { numberFormat } from './language/formats';
 import { textOf } from './language/language';
 import type { Box } from './label-boxes';
 import type { NumberFormat } from './setting-types';
-import type { Printable } from './printable';
+import type { FieldValue, Printable } from './printable';
 
 // ---- scales and ticks ----------------------------------------------------------------------------------------------
 
 // A series color is a slot number 1 to 8, or a severity level: 'severity-critical', 'severity-high', 'severity-medium', or 'severity-low'.
 export const SEVERITY_COLORS: readonly string[] = ['severity-critical', 'severity-high', 'severity-medium', 'severity-low'];
-export const isSeverity = (color: unknown): boolean => typeof color === 'string' && SEVERITY_COLORS.includes(color);
+export const isSeverity = (color: FieldValue): boolean => typeof color === 'string' && SEVERITY_COLORS.includes(color);
 // The class suffix for a series color: "s3" for slot 3, "severity-high" for a severity level.
 export const colorClass = (color: string | number): string => (isSeverity(color) ? String(color) : `s${color}`);
 // The class suffix for a legend swatch: "3" for slot 3, "severity-high" for a severity level.
@@ -218,7 +218,12 @@ export interface ChartRow {
   value?: number | null;
   date?: string;
   values?: Readonly<Record<string, number | null | undefined>>;
-  [field: string]: unknown;
+  [field: string]: FieldValue;
+}
+
+/** The row of the data that became the active reading, with its place in the data. */
+export interface RowFocus extends ChartRow {
+  index: number;
 }
 
 // One readable value of a chart, in reading order.

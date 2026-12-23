@@ -5,9 +5,10 @@ import type { EmailLayout } from '../generated/email-templates';
 import { light } from '../generated/tokens.mjs';
 import { toPlainText } from './plain-text';
 import { renderTemplate } from './template';
+import type { EmailValue } from './template';
 import { findUnresolved, resolveTokens, tokenMap } from './token-values';
 
-export type { EmailLayout };
+export type { EmailLayout, EmailValue };
 
 /** The most bytes of HTML that one email may have. Gmail cuts a longer message off. */
 export const MAX_HTML_BYTES = 102 * 1024;
@@ -38,7 +39,7 @@ function problemsOf(html: string): string[] {
  * The email of the layout `layout` for one message. `data` holds what the template of the layout names.
  * It throws when the data lacks a value that the template needs, or names a token that does not exist.
  */
-export function renderEmail(layout: EmailLayout, data: Readonly<Record<string, unknown>>): RenderedEmail {
+export function renderEmail(layout: EmailLayout, data: Readonly<Record<string, EmailValue>>): RenderedEmail {
   const html = resolveTokens(renderTemplate(EMAIL_TEMPLATES[layout], data), TOKENS);
   const left = findUnresolved(html);
   if (left.length > 0) {

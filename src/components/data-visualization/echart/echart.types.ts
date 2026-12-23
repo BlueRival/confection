@@ -1,7 +1,15 @@
 // The types of the echart.
 
+import type { Printable } from '../../../shared/printable';
+
+/** A function of the ECharts option, such as a formatter. ECharts gives it its arguments. */
+export type OptionFunction = (...args: never[]) => OptionValue | HTMLElement | void;
+
+/** A value of the ECharts option. A typed array holds large data. */
+export type OptionValue = Printable | Date | ArrayBufferView | OptionFunction | readonly OptionValue[] | { readonly [key: string]: OptionValue };
+
 /** An object of the ECharts option, whose fields the element reads one at a time. */
-export type OptionObject = Record<string, unknown>;
+export type OptionObject = Record<string, OptionValue>;
 
 /** The table of the data under the chart: its columns and its rows. */
 export interface EchartTable {

@@ -29,7 +29,7 @@ export interface ScatterReference extends ChartReference {
 
 // A note on the mark with that id.
 export interface ScatterNote {
-  id: unknown;
+  id: ChartRow[string];
   text: string;
 }
 

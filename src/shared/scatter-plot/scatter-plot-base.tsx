@@ -6,7 +6,7 @@ import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
 import { formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
-import type { ChartPoint, ChartReading, FormatOptions } from '../chart.helpers';
+import type { ChartPoint, ChartReading, FormatOptions, RowFocus } from '../chart.helpers';
 import { applyDefaults } from '../defaults';
 import { AXIS_GLYPH, chartAnnotation, labelBox, referenceLabelAt, referenceLine, tickColumn } from '../chart-parts/chart-parts';
 import type { Box } from '../chart-parts/chart-parts.labels';
@@ -53,7 +53,7 @@ export abstract class CfScatterPlotBase extends CfChart {
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
   /** When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<Record<string, unknown>>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RowFocus>;
 
   protected override kind: TextKey = 'scatterPlot';
 

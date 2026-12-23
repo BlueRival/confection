@@ -65,8 +65,8 @@ export class CfMatrixGrid extends CfChart {
     index: number;
     row: string | undefined;
     column: string | undefined;
-    status: unknown;
-    note: unknown;
+    status: ChartRow[string];
+    note: ChartRow[string];
   }>;
 
   protected override kind: TextKey = 'matrixGrid';

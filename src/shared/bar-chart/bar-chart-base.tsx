@@ -12,7 +12,7 @@ import { nth } from '../chart-parts/chart-parts.labels';
 import type { ChartReference } from '../../components/data-visualization/reference-line/reference-line.types';
 import { barFrame } from './bar-chart.helpers';
 import type { BarFrame } from './bar-chart.helpers';
-import type { BarAnnotation } from './bar-chart.types';
+import type { BarAnnotation, BarFocus } from './bar-chart.types';
 import { textOf } from '../language/language';
 import type { TextKey } from '../language/english';
 
@@ -36,7 +36,7 @@ export abstract class CfBarChartBase extends CfChart {
   @Prop() valueLabel?: string;
 
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<Record<string, unknown>>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<BarFocus>;
 
   protected override kind: TextKey = 'barChart';
 
@@ -58,7 +58,7 @@ export abstract class CfBarChartBase extends CfChart {
   }
 
   // The detail of the cf-point-focus event for the reading at `index`.
-  protected focusDetail(index: number): Record<string, unknown> {
+  protected focusDetail(index: number): BarFocus {
     return { index, ...this.points[index] };
   }
 
