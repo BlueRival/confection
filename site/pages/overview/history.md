@@ -1,3 +1,7 @@
+## 0.2.40 - 2026-12-23
+
+- Added: the README and the project page show the OpenSSF Best Practices badge.
+
 ## 0.2.39 - 2026-12-23
 
 - Internal: a development dependency with known vulnerabilities is updated. The published library never held it.
