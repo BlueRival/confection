@@ -31,6 +31,6 @@
     "downloadSizes": "library-tests/download-sizes.json",
     "testTime": ".github/test-time.json",
     "lintWarnings": ".oxlintrc.json: denyWarnings makes every warning fail the check, so the count is held at 0",
-    "bestPracticesLevel": "not measured: the project has no OpenSSF Best Practices badge yet"
+    "bestPracticesLevel": "https://www.bestpractices.dev/projects/18624: passing since 2026-12-23"
   }
 }
