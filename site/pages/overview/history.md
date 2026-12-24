@@ -1,3 +1,7 @@
+## 0.3.20 - 2026-12-24
+
+- Added: the README and the project page show the test coverage and the SonarQube quality gate.
+
 ## 0.3.19 - 2026-12-24
 
 - Internal: number functions are called by their names on `Number`, and a lint rule holds that.
