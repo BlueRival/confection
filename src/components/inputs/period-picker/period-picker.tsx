@@ -10,6 +10,7 @@ import { DEFAULT_PRESET, PRESETS, presetNamed, presetNote, resolvePreset } from 
 import type { PeriodPickerPreset } from './period-picker.helpers';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
+import { fieldText } from '../../../shared/event-target';
 
 /**
  * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
@@ -199,7 +200,7 @@ export class CfPeriodPicker extends CfFormControl {
 
   // The watcher of the preset has set the dates by the time the assignment returns.
   private readonly handleSelect = (event: Event): void => {
-    const preset = presetNamed((event.target as HTMLSelectElement).value);
+    const preset = presetNamed(fieldText(event));
     this.preset = preset;
     this.value = preset;
     if (preset !== 'custom') {

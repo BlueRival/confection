@@ -9,6 +9,7 @@ import { SlotWatcher } from '../../../shared/slots';
 import { marked } from '../../../shared/text-kinds';
 import type { HomeNewsItem, HomeTask } from './home-page.types';
 import { textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { tasks: [] as HomeTask[], news: [] as HomeNewsItem[] };
@@ -122,7 +123,7 @@ export class CfHomePage {
 
   // A figure between the tags is a list item for assistive technology.
   private readonly markFigures = (event: Event): void => {
-    const slot = event.target as HTMLSlotElement;
+    const slot = targetOf(event, HTMLSlotElement);
     slot.assignedElements().forEach((el) => {
       if (!el.hasAttribute('role')) {
         el.setAttribute('role', 'listitem');

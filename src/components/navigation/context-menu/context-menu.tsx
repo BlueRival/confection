@@ -7,6 +7,7 @@ import { MenuList, NO_SUBMENU } from '../../../shared/dropdown-menu/menu-list';
 import type { OpenSubmenu } from '../../../shared/dropdown-menu/menu-list';
 import type { DropdownMenuItem, MenuChoice } from '../../../shared/dropdown-menu/dropdown-menu.types';
 import { textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 let nextId = 0;
 
@@ -140,9 +141,9 @@ export class CfContextMenu {
   }
 
   private readonly handleContextMenu = (event: MouseEvent): void => {
-    const target = event.target as DomElement;
+    const target = targetOf(event, globalThis.Element);
     const selection = window.getSelection?.()?.toString();
-    if (selection || target.closest?.('input, textarea, select, [contenteditable]')) {
+    if (selection || target.closest('input, textarea, select, [contenteditable]')) {
       return;
     }
     event.preventDefault();

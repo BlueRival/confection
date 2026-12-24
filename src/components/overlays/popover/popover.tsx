@@ -8,6 +8,7 @@ import { toPixels } from './popover.helpers';
 import { resizeObserver } from '../../../shared/observers';
 import { leftInWindow, opensAbove } from '../../../shared/popup';
 import { textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 const MIN_BLOCK = 120;
 
@@ -282,7 +283,7 @@ export class CfPopover {
   };
 
   private readonly handleFooterSlot = (event: Event): void => {
-    const slot = event.target as HTMLSlotElement;
+    const slot = targetOf(event, HTMLSlotElement);
     this._hasFooter = slot.assignedNodes({ flatten: true }).length > 0;
   };
 

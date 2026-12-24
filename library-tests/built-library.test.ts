@@ -62,7 +62,7 @@ describe('the files of the package', () => {
   });
 
   it('registers every component in the module that registers all, and no other', () => {
-    const calls = [...read(path.join(COMPONENTS, 'define-all.js')).matchAll(/^ {2}defineCustomElement(\w+)\(\);$/gm)].map((found) => found[1]);
+    const calls = [...read(path.join(COMPONENTS, 'define-all.js')).matchAll(/^ {2}defineCustomElement(\w+)\(\);$/gm)].map((found) => found[1] ?? '');
     expect(calls.toSorted()).toEqual(tags.map(pascal).toSorted());
   });
 

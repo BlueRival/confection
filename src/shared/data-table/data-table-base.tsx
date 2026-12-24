@@ -12,6 +12,7 @@ import type { DataColumn, DataRow, SelectedIds, SkeletonColumn, SortDirection } 
 import { detailRow, toggleCell, toggleHead } from './row-detail';
 import { resizeObserver } from '../observers';
 import { textOf } from '../language/language';
+import { fieldChecked, targetOf } from '../event-target';
 
 const SKELETON_WIDTHS = ['', 'medium', 'short'];
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -231,7 +232,9 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   }
 
   private static hasContent(event: Event): boolean {
-    return (event.target as HTMLSlotElement).assignedNodes({ flatten: true }).some((n) => n.nodeType === 1 || (n.textContent ?? '').trim() !== '');
+    return targetOf(event, HTMLSlotElement)
+      .assignedNodes({ flatten: true })
+      .some((n) => n.nodeType === 1 || (n.textContent ?? '').trim() !== '');
   }
 
   private readonly handleToolbarSlot = (event: Event): void => {
@@ -256,7 +259,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
             checked: all,
             indeterminate: some,
             disabled: this.loading || this.rows.length === 0,
-            onChange: (e) => this.toggleAll((e.target as HTMLInputElement).checked),
+            onChange: (e) => this.toggleAll(fieldChecked(e)),
           })}
         </label>
       </th>
@@ -310,7 +313,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
           {dataTableCheckbox({
             label: textOf(this.host, 'selectRow', { name }),
             checked: selected,
-            onChange: (e) => this.toggleRow(row.id, (e.target as HTMLInputElement).checked),
+            onChange: (e) => this.toggleRow(row.id, fieldChecked(e)),
           })}
         </label>
       </td>

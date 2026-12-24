@@ -4,18 +4,18 @@
       "lines": 99.41,
       "functions": 99.71,
       "statements": 99.39,
-      "branches": 95.58
+      "branches": 95.63
     },
     "elements": {
       "lines": 99.97,
       "functions": 99.46,
       "statements": 99.95,
-      "branches": 93.11
+      "branches": 93.12
     }
   },
   "testDefinitions": {
-    "test:units": 557,
-    "test:specs": 1846,
+    "test:units": 558,
+    "test:specs": 1852,
     "test:minify": 4,
     "test:match-font": 4,
     "test:packaging": 49,

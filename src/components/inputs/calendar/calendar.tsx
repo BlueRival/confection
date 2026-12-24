@@ -26,6 +26,7 @@ import { Icon } from '../../../shared/icon/icon';
 import type { CalendarSelectDetail, DateDisabled } from './calendar.types';
 import { dateText, firstDayOfWeek } from '../../../shared/language/formats';
 import { languageOf, textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 // The days of one week from its first day (Sunday is 0), taken from January 4 to 10, 2026, which start on a Sunday. They name the columns
 // in the language of the page.
@@ -237,7 +238,7 @@ export class CfCalendar {
   }
 
   private dateOf(event: Event): string | undefined {
-    return (event.target as Element).closest?.('[data-date]')?.getAttribute('data-date') ?? undefined;
+    return targetOf(event, globalThis.Element).closest('[data-date]')?.getAttribute('data-date') ?? undefined;
   }
 
   private readonly handleClick = (event: MouseEvent): void => {

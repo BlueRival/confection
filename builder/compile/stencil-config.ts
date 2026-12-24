@@ -13,8 +13,8 @@ export const ANGULAR_HELPERS = 'angular-component-lib';
 const HELPERS_FOLDER: readonly [string, string] = [`path.join(__dirname, '..', '${ANGULAR_HELPERS}')`, `path.resolve('${ANGULAR_HELPERS}')`];
 const helpersOfTheBuild: Plugin = {
   name: 'helpers-of-the-build',
-  setup: ({ onLoad }) => {
-    onLoad({ filter: /angular-output-target[\\/]dist[\\/]index\.js$/ }, ({ path: file }) => ({
+  setup: (esbuild) => {
+    esbuild.onLoad({ filter: /angular-output-target[\\/]dist[\\/]index\.js$/ }, ({ path: file }) => ({
       contents: replaceAll(fs.readFileSync(file, 'utf8'), [HELPERS_FOLDER], file),
       loader: 'js',
     }));

@@ -3,6 +3,7 @@ import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { textOf } from '../../../shared/language/language';
+import { fieldChecked } from '../../../shared/event-target';
 
 /**
  * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -68,11 +69,11 @@ export class CfSwitch extends CfFormControl {
   }
 
   private readonly handleSwitchInput = (event: Event): void => {
-    this.checked = (event.target as HTMLInputElement).checked;
+    this.checked = fieldChecked(event);
   };
 
   private readonly handleSwitchChange = (event: Event): void => {
-    this.checked = (event.target as HTMLInputElement).checked;
+    this.checked = fieldChecked(event);
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
   };
 

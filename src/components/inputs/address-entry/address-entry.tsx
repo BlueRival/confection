@@ -8,6 +8,7 @@ import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
 import { textOf } from '../../../shared/language/language';
 import { values } from '../../../generated/values';
+import { fieldText } from '../../../shared/event-target';
 
 /**
  * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
@@ -172,14 +173,14 @@ export class CfAddressEntry {
   // A field that shows an error is checked again as the user types. The summary clears when every error is fixed, and
   // keeps its list until then, so focus is not taken from the field.
   private readonly handleField = (event: Event): void => {
-    const target = event.target as HTMLInputElement;
-    const field = FIELDS.find((candidate) => candidate.name === target.name);
+    const [name, text] = [fieldText(event, 'name'), fieldText(event)];
+    const field = FIELDS.find((candidate) => candidate.name === name);
     if (field) {
-      this.values = { ...this.current(), [field.name]: target.value };
+      this.values = { ...this.current(), [field.name]: text };
       if (!this.shownErrors[field.name]) {
         return;
       }
-      this.shownErrors = { ...this.shownErrors, [field.name]: this.problem(field, target.value) };
+      this.shownErrors = { ...this.shownErrors, [field.name]: this.problem(field, text) };
       if (!FIELDS.some((candidate) => this.shownErrors[candidate.name])) {
         this.summary = [];
       }

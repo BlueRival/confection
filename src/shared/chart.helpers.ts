@@ -11,9 +11,9 @@ import type { FieldValue, Printable } from './printable';
 
 // A series color is a slot number 1 to 8, or a severity level: 'severity-critical', 'severity-high', 'severity-medium', or 'severity-low'.
 export const SEVERITY_COLORS: readonly string[] = ['severity-critical', 'severity-high', 'severity-medium', 'severity-low'];
-export const isSeverity = (color: FieldValue): boolean => typeof color === 'string' && SEVERITY_COLORS.includes(color);
+export const isSeverity = (color: FieldValue): color is string => typeof color === 'string' && SEVERITY_COLORS.includes(color);
 // The class suffix for a series color: "s3" for slot 3, "severity-high" for a severity level.
-export const colorClass = (color: string | number): string => (isSeverity(color) ? String(color) : `s${color}`);
+export const colorClass = (color: string | number): string => (isSeverity(color) ? color : `s${color}`);
 // The class suffix for a legend swatch: "3" for slot 3, "severity-high" for a severity level.
 export const swatchClass = (color: string | number): string => String(color);
 

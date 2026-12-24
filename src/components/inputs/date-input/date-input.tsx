@@ -7,6 +7,7 @@ import { dateOrder } from '../../../shared/language/formats';
 import type { TextKey } from '../../../shared/language/english';
 import { languageOf, textOf } from '../../../shared/language/language';
 import { liveValue } from '../../../shared/live';
+import { targetOf } from '../../../shared/event-target';
 
 type FieldName = 'month' | 'day' | 'year';
 const FIELD_NAMES: FieldName[] = ['month', 'day', 'year'];
@@ -159,7 +160,7 @@ export class CfDateInput extends CfFormControl {
   }
 
   private handleFieldInput(event: Event, name: FieldName): void {
-    const input = event.target as HTMLInputElement;
+    const input = targetOf(event, HTMLInputElement);
     this.setField(name, input.value);
     input.value = this.fieldText(name);
   }

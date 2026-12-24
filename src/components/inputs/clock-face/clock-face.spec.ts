@@ -56,7 +56,7 @@ describe('clock-face', () => {
     const steps: string[] = [];
     for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', 'End', 'Home']) {
       await press(number(host, tabStop(host)[0] ?? ''), key);
-      steps.push(`${tabStop(host)} ${focused(host)}`);
+      steps.push(`${tabStop(host).join(',')} ${focused(host)}`);
     }
     expect(steps).toEqual(['11 a.m. 11 a.m.', '12 a.m. 12 a.m.', '1 a.m. 1 a.m.', '12 a.m. 12 a.m.', '11 a.m. 11 a.m.', '12 a.m. 12 a.m.']);
     const enter = await press(number(host, '12 a.m.'), 'Enter');

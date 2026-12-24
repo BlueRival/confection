@@ -8,6 +8,8 @@ import { Icon } from '../../../shared/icon/icon';
 import type { CollectionCard, SortOption } from './card-collection.types';
 import type { SortOrder } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
+import { written } from '../../../shared/printable';
+import { fieldText } from '../../../shared/event-target';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
@@ -33,7 +35,7 @@ function compareCards(a: { card: CollectionCard; index: number }, b: { card: Col
   if (y === null || y === undefined) {
     return -1;
   }
-  const order = typeof x === 'number' && typeof y === 'number' ? x - y : collator.compare(String(x), String(y));
+  const order = typeof x === 'number' && typeof y === 'number' ? x - y : collator.compare(written(x), written(y));
   return order * (option.direction === 'descending' ? -1 : 1) || a.index - b.index;
 }
 
@@ -115,7 +117,7 @@ export class CfCardCollection {
   }
 
   private readonly handleSort = (event: Event): void => {
-    this.sort = (event.target as HTMLSelectElement).value;
+    this.sort = fieldText(event);
     const option = this.sortOptions.find((o) => o.value === this.sort);
     this.cfSort.emit({ value: this.sort, key: option?.key, direction: option?.direction });
   };

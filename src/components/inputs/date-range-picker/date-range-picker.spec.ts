@@ -160,7 +160,7 @@ describe('date-range-picker', () => {
     const form = await mount<HTMLFormElement>(
       '<form><cf-date-range-picker label="Stay" start="2026-10-20" end="2026-10-25"></cf-date-range-picker></form>',
     );
-    const host = inside(form, 'cf-date-range-picker') as RangeHost;
+    const host = inside<RangeHost>(form, 'cf-date-range-picker');
     await rendered();
     const submit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
     const start = inside<HTMLInputElement>(host, '#start');

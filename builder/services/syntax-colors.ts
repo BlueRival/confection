@@ -120,6 +120,17 @@ function chooseFamilies(primary: Family, others: readonly Family[], choices: Cod
   return found?.handOut ?? [];
 }
 
+// Every colored kind of code is written out, so the compiler refuses a table that lacks one.
+const eachHue = (of: (kind: HueKind) => SyntaxToken): Record<HueKind, SyntaxToken> => ({
+  keyword: of('keyword'),
+  string: of('string'),
+  number: of('number'),
+  tag: of('tag'),
+  attribute: of('attribute'),
+  property: of('property'),
+  function: of('function'),
+});
+
 /**
  * The token of each kind of code on `surface`. The neutral family gives the comment (the step with the least contrast that is readable) and the punctuation (a
  * step between the comment and the strongest step, which is the one of plain text, that has the contrast of the punctuation); the other families give the seven kinds that have a hue. A palette with no readable
@@ -148,7 +159,7 @@ export function syntaxColors(palette: SyntaxPalette, surface: string, choices: C
   const primary = colored.find((family) => family.name === palette.primary) ?? colored[0];
   const hues: Record<HueKind, SyntaxToken> = (() => {
     if (primary === undefined) {
-      return Object.fromEntries(choices.order.map((kind) => [kind, tokenOf(strongest)])) as Record<HueKind, SyntaxToken>;
+      return eachHue(() => tokenOf(strongest));
     }
     const handOut = chooseFamilies(
       primary,
@@ -158,8 +169,8 @@ export function syntaxColors(palette: SyntaxPalette, surface: string, choices: C
     const familyOf = familyOfKind(primary, handOut, choices);
     // Each kind in turn takes the liveliest step of its family that is the gap apart in lightness from the steps the family already gave; with none, the liveliest step.
     const given = new Map<string, Candidate[]>();
-    return Object.fromEntries(
-      choices.order.map((kind) => {
+    const chosen = new Map(
+      choices.order.map((kind): [HueKind, SyntaxToken] => {
         const family = familyOf(kind);
         const lively = livelyFirst(family.readable);
         const used = given.get(family.name) ?? [];
@@ -168,7 +179,8 @@ export function syntaxColors(palette: SyntaxPalette, surface: string, choices: C
         given.set(family.name, [...used, step]);
         return [kind, tokenOf(step)];
       }),
-    ) as Record<HueKind, SyntaxToken>;
+    );
+    return eachHue((kind) => chosen.get(kind) ?? tokenOf(strongest));
   })();
 
   const all: Record<SyntaxKind, SyntaxToken> = { comment: tokenOf(comment), punctuation: tokenOf(punctuation), ...hues };

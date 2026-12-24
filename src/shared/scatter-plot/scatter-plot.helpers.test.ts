@@ -34,7 +34,7 @@ describe('the groups of a scatter plot', () => {
 
 describe('the marks of a scatter plot', () => {
   it('read numbers from the row, and keep a size only when it is a number', () => {
-    const [mark] = itemsOf([{ id: 'r', x: '3', y: 4, size: '9', group: 'a' } as never]);
+    const [mark] = itemsOf([{ id: 'r', x: '3', y: 4, size: '9', group: 'a' }]);
     expect([mark?.x, mark?.y, mark?.size, mark?.label]).toEqual([3, 4, undefined, '']);
   });
 

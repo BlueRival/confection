@@ -6,6 +6,7 @@ import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import { marked } from '../../../shared/text-kinds';
+import { targetOf } from '../../../shared/event-target';
 
 type Variant = CfAlertBanner['variant'];
 
@@ -47,7 +48,7 @@ export class CfAlertBanner {
   @State() hasActions = false;
 
   private readonly handleActionsChange = (event: Event): void => {
-    const slot = event.target as HTMLSlotElement;
+    const slot = targetOf(event, HTMLSlotElement);
     this.hasActions = slot.assignedNodes({ flatten: true }).length > 0;
   };
 

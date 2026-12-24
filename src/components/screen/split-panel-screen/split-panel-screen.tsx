@@ -78,7 +78,7 @@ export class CfSplitPanelScreen {
 
   @Watch('open')
   openChanged(next: boolean, previous: boolean): void {
-    if (next && previous === false) {
+    if (next && !previous) {
       this.opened = true;
     }
   }

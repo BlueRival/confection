@@ -12,7 +12,7 @@ describe('the lines that switch a check off', () => {
     word('oxlint', 'disable'),
     `@${word('ts', 'ignore')}`,
     `@${word('ts', 'expect', 'error')}`,
-    `@ts${'-'}nocheck`,
+    `@${word('ts', 'nocheck')}`,
   ])('find %s', (found) => {
     expect(suppressionLines(`const a = 1;\n// ${found}\nconst b = 2;\n`)).toEqual([2]);
   });

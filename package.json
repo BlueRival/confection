@@ -1,6 +1,6 @@
 {
   "name": "confection",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "description": "Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.",
   "keywords": [
     "web-components",
@@ -39,6 +39,7 @@
     "!builder/stock/**/*.spec.ts",
     "src",
     "!src/generated",
+    "!src/tsconfig.json",
     "!src/components.d.ts",
     "!src/**/*.spec.ts",
     "!src/**/*.test.ts",
@@ -138,6 +139,7 @@
     "fast-check": "5.0.1",
     "happy-dom": "21.0.4",
     "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
     "react": "19.3.1",

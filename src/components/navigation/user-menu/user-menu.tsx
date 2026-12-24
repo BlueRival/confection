@@ -9,7 +9,7 @@ import type { MenuAlign, MenuButtonVariant } from '../../../shared/setting-types
 import { textOf } from '../../../shared/language/language';
 
 // The labels are keys of the language table. The element writes them in the language of the page when it loads.
-const DEFAULT_ITEMS: DropdownMenuItem[] = [
+const DEFAULT_ITEMS: (DropdownMenuItem & { label: TextKey })[] = [
   { label: 'settings', value: 'settings' },
   { label: 'signOut', value: 'sign-out', divider: true },
 ];
@@ -60,7 +60,7 @@ export class CfUserMenu extends CfDropdownMenuBase {
 
   componentWillLoad(): void {
     if (this.items === DEFAULT_ITEMS) {
-      this.items = DEFAULT_ITEMS.map((item) => ({ ...item, label: textOf(this.host, item.label as TextKey) }));
+      this.items = DEFAULT_ITEMS.map((item) => ({ ...item, label: textOf(this.host, item.label) }));
     }
   }
 

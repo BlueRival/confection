@@ -7,6 +7,7 @@ import { mutationObserver } from '../../../shared/observers';
 import type { Size } from '../../../shared/setting-types';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
+import { targetOf } from '../../../shared/event-target';
 
 /**
  * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
@@ -193,7 +194,7 @@ export class CfSegmentedControl {
       return;
     }
     const rtl = getComputedStyle(this.host).direction === 'rtl';
-    const hit = (event.target as Element).closest('[role="radio"]');
+    const hit = targetOf(event, globalThis.Element).closest('[role="radio"]');
     const current = hit instanceof HTMLElement ? this.buttons().indexOf(hit) : -1;
     const forward = [rtl ? 'ArrowLeft' : 'ArrowRight', 'ArrowDown'];
     const back = [rtl ? 'ArrowRight' : 'ArrowLeft', 'ArrowUp'];

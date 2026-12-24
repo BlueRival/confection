@@ -139,7 +139,7 @@ export function scalarCss({ prefix, space }: TokenNames, token: Token): string {
       return familyCss(([] as readonly string[]).concat(valueOf(fontFamilySchema, token)));
     case 'fontWeight':
     case 'string':
-      return String(token.$value);
+      return String(valueOf(z.union([z.string(), z.number()]), token));
     case 'shadow':
       return shadowCss(valueOf(shadowSchema, token));
     default:
@@ -177,7 +177,7 @@ export function entries(names: TokenNames, token: Token, byPath: ReadonlyMap<str
   for (const [key, property] of TYPE_PROPS) {
     const source = typeof original === 'object' && original !== null && !Array.isArray(original) ? original[key] : undefined;
     if (!isAlias(source)) {
-      throw new BuilderError(`${name}: ${key} must be a token reference, and it is ${String(source)}`);
+      throw new BuilderError(`${name}: ${key} must be a token reference, and it is ${JSON.stringify(source)}`);
     }
     if (refs) {
       out.push([[...token.path, property], `var(${refName(prefix, aliasTarget(source))})`]);

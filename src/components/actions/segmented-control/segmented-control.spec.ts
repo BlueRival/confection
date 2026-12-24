@@ -39,7 +39,7 @@ describe('segmented-control', () => {
     for (const key of ['ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'Home', 'ArrowUp', 'ArrowDown']) {
       const event = await press(seen.length === 0 ? present(segments[0]) : (host.shadowRoot?.activeElement ?? present(segments[0])), key);
       expect(event.defaultPrevented).toBe(true);
-      seen.push(`${host.value}`);
+      seen.push(host.value);
     }
     expect(seen).toEqual(['week', 'day', 'week', 'week', 'day', 'week', 'day']);
     expect(host.shadowRoot?.activeElement).toBe(segments[0]);

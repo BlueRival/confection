@@ -9,6 +9,7 @@ import { checkedIn, listsOf } from './transfer-list.helpers';
 import type { Lists, Side } from './transfer-list.helpers';
 import type { TransferItem } from './transfer-list.types';
 import { textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { value: [] as string[], items: [] as TransferItem[] };
@@ -93,7 +94,7 @@ export class CfTransferList extends CfListControl {
   };
 
   private readonly handleItem = (event: Event): void => {
-    const input = event.target as HTMLInputElement;
+    const input = targetOf(event, HTMLInputElement);
     this.check([input.value], input.checked);
   };
 

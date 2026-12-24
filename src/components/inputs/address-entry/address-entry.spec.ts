@@ -98,7 +98,8 @@ describe('address-entry', () => {
 
   it('submits the five values trimmed under the field names, and under the name with a hyphen when it has one', async () => {
     const host = await address({ values: FULL });
-    const entries = (): Array<[string, string]> => [...(internalsOf(host).value as FormData).entries()].map(([name, value]) => [name, String(value)]);
+    const entries = (): Array<[string, string]> =>
+      [...(internalsOf(host).value as FormData).entries()].map(([name, value]) => [name, typeof value === 'string' ? value : value.name]);
     expect(entries()).toEqual([
       ['street', '120 Main Street'],
       ['unit', ''],

@@ -63,7 +63,7 @@ describe('time-picker', () => {
     await enter(input, '2:30 pm');
     await press(input, 'Enter');
     expect(host.value).toBe('14:30');
-    Reflect.apply(Reflect.get(host, 'formResetCallback') as () => void, host, []);
+    Reflect.apply(Reflect.get(host, 'formResetCallback'), host, []);
     await rendered();
     expect([host.value, input.value, internalsOf(host).value]).toEqual(['09:00', '9:00 a.m.', '09:00']);
   });

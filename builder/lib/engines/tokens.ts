@@ -6,7 +6,7 @@ import type { Token, TokenTree } from '../../boundaries/token-tree.ts';
 const ALIAS = /^\{([^}]+)\}$/;
 
 /** True for a value that is an alias: a token path in braces, such as {color.white}. */
-export const isAlias = (v: Token['$value']): v is string => typeof v === 'string' && ALIAS.test(v);
+export const isAlias = (v: Token['$value']): v is `{${string}}` => typeof v === 'string' && ALIAS.test(v);
 
 /** The path in the braces of an alias. Every caller has checked the value with isAlias. */
 export const aliasTarget = (v: string): string => known(ALIAS.exec(v)?.[1], `Not an alias: ${v}`);

@@ -21,13 +21,10 @@ describe('confirmation page behavior', () => {
     const host = await mountElement('cf-confirmation-page', { heading: 'Done' }, '<p slot="header">Header</p>');
     const link = inside(host, '[part="skip-link"]');
     const main = inside(host, 'main');
-    main.scrollIntoView = vi.fn();
+    const scrolled = vi.fn();
+    main.scrollIntoView = scrolled;
     const click = await send(link, new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }));
-    expect([click.defaultPrevented, host.shadowRoot?.activeElement === main, vi.mocked(main.scrollIntoView).mock.calls]).toEqual([
-      true,
-      true,
-      [[{ block: 'start' }]],
-    ]);
+    expect([click.defaultPrevented, host.shadowRoot?.activeElement === main, scrolled.mock.calls]).toEqual([true, true, [[{ block: 'start' }]]]);
   });
 
   it('draws the skip link only when there is a banner or a header', async () => {

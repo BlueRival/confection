@@ -92,6 +92,6 @@ it('is a package of its own, with the name of its folder and with nothing to ins
       .filter((file) => file.endsWith('.js'))
       .map((file) => fs.readFileSync(path.join(DIST, framework, file), 'utf8')),
   );
-  const packages = scripts.flatMap((script) => [...script.matchAll(/from\s*["'](\w+)/g)].map((found) => found[1]));
+  const packages = scripts.flatMap((script) => [...script.matchAll(/from\s*["'](\w+)/g)].map((found) => found[1] ?? ''));
   expect([...new Set(packages)].toSorted()).toEqual(['library', 'react', 'vue']);
 });
