@@ -1,5 +1,5 @@
 {
-  "total": 1131,
+  "total": 1130,
   "components": {
     "cf-access-explainer-page": 27,
     "cf-access-explainer-section": 13,
@@ -30,7 +30,7 @@
     "cf-calendar": 34,
     "cf-callout": 20,
     "cf-candlestick-chart": 36,
-    "cf-card-collection": 31,
+    "cf-card-collection": 30,
     "cf-card": 17,
     "cf-carousel": 31,
     "cf-cell-grid-cell": 13,
@@ -56,7 +56,7 @@
     "cf-confidence-indicator": 21,
     "cf-confidential-label": 27,
     "cf-confirmation-dialog": 42,
-    "cf-confirmation-page": 32,
+    "cf-confirmation-page": 31,
     "cf-contact-card": 29,
     "cf-context-menu": 33,
     "cf-copy-to-clipboard": 31,
@@ -179,7 +179,7 @@
     "cf-radial-bar-chart": 34,
     "cf-radial-line-chart": 36,
     "cf-radio-group": 30,
-    "cf-range-bar-chart": 34,
+    "cf-range-bar-chart": 33,
     "cf-range-slider": 33,
     "cf-ranked-bar-list": 22,
     "cf-rating-input": 31,
