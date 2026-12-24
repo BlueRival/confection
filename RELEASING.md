@@ -33,7 +33,7 @@ Every release has a signed statement of the workflow and the commit that built i
 gh attestation verify confection-<version>.tgz --repo BlueRival/confection --signer-repo BlueRival/.github-oss
 ```
 
-Versions up to 0.3.3 were released by a workflow of this repository. For those, leave out `--signer-repo`.
+Versions up to 0.3.4 were released by a workflow of this repository. For those, leave out `--signer-repo`.
 
 ## Required checks
 
