@@ -63,7 +63,7 @@ of a pull request and `releaseTimeMinutes` the limit of a release, from its merg
      its change log entry.
 3. End the description with `Closes #<issue number>`.
 4. Every required check passes. The check "OSS / Description" reads the two sections and shows the version the pull request would get.
-5. A maintainer reviews and approves a pull request from the public. A maintainer's own pull request needs no approval and gets the label `release` when
-   it is finished. The release queue then merges it and releases it. Nobody sets a version or a tag by hand.
+5. An owner approves a pull request from the public. Owners and release managers approve their own finished work and internal work with the label
+   `release`. The release queue then merges it and releases it. Nobody merges past a required test, and nobody sets a version or a tag by hand.
 
 [RELEASING.md](RELEASING.md) says how the release queue works.

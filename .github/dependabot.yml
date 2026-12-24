@@ -1,7 +1,7 @@
 # Weekly updates of the npm packages of every lock file and of the actions of every workflow.
 # Minor and patch updates of one ecosystem come together in one pull request; a major update
 # comes alone. The release rules give every Dependabot pull request the change scope
-# `revision` and an `Internal:` change log entry; each one gets the label `release` after a check, without an approval (G6).
+# `revision` and an `Internal:` change log entry; an owner or release manager approves each one (G6).
 version: 2
 updates:
   - package-ecosystem: npm
