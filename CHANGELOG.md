@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.3.11 - 2026-12-24
+
+- Changed: The README and the project page no longer show the OpenSSF Best Practices badge.
+
 ## 0.3.10 - 2026-12-24
 
 - Internal: Bump the npm group across 4 directories with 8 updates
