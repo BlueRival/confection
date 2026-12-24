@@ -24,7 +24,7 @@ const counts = (host: HTMLElement): string[] => textsOf(host, '[part="count"]');
 const boxes = (host: HTMLElement): HTMLInputElement[] => allInside(host, 'input') as HTMLInputElement[];
 
 async function tick(host: HTMLElement, id: string, on = true): Promise<void> {
-  const box = inside(host, id) as HTMLInputElement;
+  const box = inside<HTMLInputElement>(host, id);
   box.checked = on;
   await send(box, new Event('input', { bubbles: true, composed: true }));
   await send(box, new Event('change', { bubbles: true }));
@@ -76,7 +76,7 @@ describe('transfer-list', () => {
 
   it('checks every item of one list that can move, then none of them', async () => {
     const host = await mountElement('cf-transfer-list', { items: ITEMS, value: ['c'] });
-    const all = inside(host, '#available-all') as HTMLInputElement;
+    const all = inside<HTMLInputElement>(host, '#available-all');
     await tick(host, '#item-1');
     expect([all.checked, all.indeterminate]).toEqual([false, true]);
     await tick(host, '#available-all');
@@ -87,7 +87,7 @@ describe('transfer-list', () => {
 
   it('keeps focus on a button that has nothing left to move, and that button does nothing', async () => {
     const host = await mountElement('cf-transfer-list', { items: ITEMS });
-    const add = inside(host, '[part="add"]') as HTMLButtonElement;
+    const add = inside<HTMLButtonElement>(host, '[part="add"]');
     const changes = heard(host, 'change');
     await tick(host, '#item-0');
     expect(add.getAttribute('aria-disabled')).toBeNull();
@@ -125,15 +125,17 @@ describe('transfer-list', () => {
     Reflect.set(host, 'disabled', true);
     await rendered();
     expect(boxes(host).every((box) => box.disabled)).toBe(true);
-    expect((inside(host, '[part="add"]') as HTMLButtonElement).disabled).toBe(true);
+    expect(inside<HTMLButtonElement>(host, '[part="add"]').disabled).toBe(true);
   });
 
   it('is invalid while it is required and nothing is chosen, and goes back to its first items on reset', async () => {
-    const host = (await mount('<cf-transfer-list required value="b, a"></cf-transfer-list>')) as HTMLElement & {
-      items: SettingValue;
-      value: string[];
-      formResetCallback(): void;
-    };
+    const host = await mount<
+      HTMLElement & {
+        items: SettingValue;
+        value: string[];
+        formResetCallback(): void;
+      }
+    >('<cf-transfer-list required value="b, a"></cf-transfer-list>');
     host.items = ITEMS;
     await rendered();
     expect(panels(host)[1]).toEqual(['Ben', 'Ana']);

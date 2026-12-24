@@ -36,32 +36,29 @@ export function slotsWithWrongWidth(): { asked: number; wrong: string[] } {
     return found;
   };
   // An element in the slot that takes no room, with a line that is drawn only when the engine sees the width around it.
-  const probeIn = (slot: HTMLSlotElement, host: Element): HTMLDivElement => {
-    const probe = document.createElement('div');
+  const probeIn = (slot: HTMLSlotElement, host: Element) => {
+    const [probe, style, line] = [document.createElement('div'), document.createElement('style'), document.createElement('b')];
     probe.slot = slot.name;
     probe.style.cssText = 'position: absolute; inline-size: 100%';
-    probe.attachShadow({ mode: 'open' }).append(document.createElement('style'), document.createElement('b'));
+    probe.attachShadow({ mode: 'open' }).append(style, line);
     host.append(probe);
-    return probe;
+    return { probe, style, line };
   };
-  const partsOf = (probe: HTMLDivElement): [HTMLStyleElement, HTMLElement] =>
-    [...(probe.shadowRoot?.children ?? [])] as [HTMLStyleElement, HTMLElement];
   const slots = [...document.querySelectorAll('[data-sheet="sample"]')].flatMap(slotsOf);
   // Every slot gets its probe before any is measured, so the page is laid out once for all of them, not twice for each. A probe takes no room, so it
   // does not change the width around another.
   const asked = slots.flatMap((slot) => {
     const root = slot.getRootNode();
-    return root instanceof ShadowRoot ? [{ slot, name: `${root.host.localName} [${slot.name}]`, probe: probeIn(slot, root.host) }] : [];
+    return root instanceof ShadowRoot ? [{ slot, name: `${root.host.localName} [${slot.name}]`, ...probeIn(slot, root.host) }] : [];
   });
   const measured = asked.map((one) => ({
     ...one,
-    width: one.probe.assignedSlot === one.slot && partsOf(one.probe)[1].getClientRects().length > 0 ? widthAround(one.probe) : null,
+    width: one.probe.assignedSlot === one.slot && one.line.getClientRects().length > 0 ? widthAround(one.probe) : null,
   }));
-  for (const { probe, width } of measured) {
-    partsOf(probe)[0].textContent =
-      `@container (min-width: ${(width ?? 0) * (1 - TOLERANCE)}px) and (max-width: ${(width ?? 0) * (1 + TOLERANCE)}px) { b { order: 1; } }`;
+  for (const { style, width } of measured) {
+    style.textContent = `@container (min-width: ${(width ?? 0) * (1 - TOLERANCE)}px) and (max-width: ${(width ?? 0) * (1 + TOLERANCE)}px) { b { order: 1; } }`;
   }
-  const seen = measured.map(({ name, probe, width }) => ({ name, sees: width === null ? null : getComputedStyle(partsOf(probe)[1]).order === '1' }));
+  const seen = measured.map(({ name, line, width }) => ({ name, sees: width === null ? null : getComputedStyle(line).order === '1' }));
   for (const { probe } of asked) {
     probe.remove();
   }

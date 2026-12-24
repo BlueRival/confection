@@ -51,7 +51,7 @@ const metricsInPage = ({ id, letters, text }: { readonly id: string; readonly le
   const small = pen.measureText('x');
   const xHeight = small.actualBoundingBoxAscent / 1000;
   const capHeight = pen.measureText('H').actualBoundingBoxAscent / 1000;
-  const digits = [...'0123456789'].map(widthOf);
+  const digits = Array.from({ length: 10 }, (_, digit) => widthOf(String(digit)));
   const offCenter = capHeight / 2 - (small.fontBoundingBoxAscent - small.fontBoundingBoxDescent) / 2000;
   return {
     missing,

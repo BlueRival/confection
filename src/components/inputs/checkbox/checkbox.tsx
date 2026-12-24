@@ -3,6 +3,7 @@ import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 /**
  * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
@@ -67,12 +68,12 @@ export class CfCheckbox extends CfFormControl {
   }
 
   private readonly handleCheckInput = (event: Event): void => {
-    this.checked = (event.target as HTMLInputElement).checked;
+    this.checked = targetOf(event, HTMLInputElement).checked;
     this.indeterminate = false;
   };
 
   private readonly handleCheckChange = (event: Event): void => {
-    this.checked = (event.target as HTMLInputElement).checked;
+    this.checked = targetOf(event, HTMLInputElement).checked;
     this.indeterminate = false;
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
   };

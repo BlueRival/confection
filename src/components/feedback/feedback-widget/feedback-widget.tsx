@@ -4,6 +4,7 @@ import { Component, Element, Method, Prop, State, forceUpdate, Event, h } from '
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 /**
  * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
@@ -119,7 +120,7 @@ export class CfFeedbackWidget {
           hint={textOf(this.host, 'privacyHint')}
           value={this.comment}
           onInput={(e: Event) => {
-            this.comment = (e.target as HTMLInputElement).value;
+            this.comment = targetOf(e, HTMLInputElement).value;
           }}
         ></cf-textarea>
         <button part="send" type="button" class="cf-button cf-button--primary" onClick={() => this.send(true)}>

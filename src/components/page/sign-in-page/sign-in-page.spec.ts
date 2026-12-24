@@ -34,13 +34,10 @@ describe('sign in page behavior', () => {
   it('the skip link, drawn with a header, moves the focus to the main region and stops the native jump', async () => {
     const host = await mountElement('cf-sign-in-page', { heading: 'Sign in' }, '<p slot="header">Header</p>');
     const main = inside(host, 'main');
-    main.scrollIntoView = vi.fn();
+    const scrolled = vi.fn();
+    main.scrollIntoView = scrolled;
     const skipClick = await send(inside(host, '[part="skip-link"]'), new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }));
-    expect([skipClick.defaultPrevented, host.shadowRoot?.activeElement === main, vi.mocked(main.scrollIntoView).mock.calls]).toEqual([
-      true,
-      true,
-      [[{ block: 'start' }]],
-    ]);
+    expect([skipClick.defaultPrevented, host.shadowRoot?.activeElement === main, scrolled.mock.calls]).toEqual([true, true, [[{ block: 'start' }]]]);
   });
 
   it('lists the help links, and none when there are none', async () => {

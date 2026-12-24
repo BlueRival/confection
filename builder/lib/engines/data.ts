@@ -93,12 +93,18 @@ function addTemplateBrandNames(hex: Tree, cfg: NormalizedConfig): Tree {
   return hex;
 }
 
+// The alias that the token at a path holds, or an empty text when it holds a value of its own or is not there.
+function aliasAt(tokens: ReturnType<typeof flatten>, path: string): string {
+  const value = tokens.get(path)?.$value;
+  return typeof value === 'string' ? value : '';
+}
+
 // Where a brand color may be replaced, which one the engines chose: a page then names the token that a role really has. `primary` is whether the brand has a color of the
 // name of its first family, and `anchor` is the value that the ramp of that family follows. `text`, `fill`, and `warning` are whether the text and border of the brand, its
 // surface, and the warning fills are a brand color of their family; when not, a grade of the ramp stands in (color.tokens.ts).
 function brandColorFacts(cfg: NormalizedConfig, semantic: Semantic, roles: TokenRoles) {
   const light = flatten(treeOf(semantic.light));
-  const isBrand = (path: string): boolean => String(light.get(path)?.$value ?? '').startsWith('{color.brand.');
+  const isBrand = (path: string): boolean => aliasAt(light, path).startsWith('{color.brand.');
   const [first] = cfg.families;
   if (first === undefined) {
     throw new TypeError('The config has no color family');
@@ -116,7 +122,7 @@ function brandColorFacts(cfg: NormalizedConfig, semantic: Semantic, roles: Token
 // semantic tokens. The shadow color is a value in the token files and not an alias, so its token is worked out the way the palette chooses the value (palette.mjs).
 function namedTokens(cfg: NormalizedConfig, semantic: Semantic, roles: TokenRoles) {
   const neutral = (grade: number): string => templatePath(`color.${cfg.neutral.name}.${grade}`, cfg);
-  const canvas = String(flatten(treeOf(semantic.dark)).get(tokenOf(roles, 'engines.dark-canvas'))?.$value ?? '');
+  const canvas = aliasAt(flatten(treeOf(semantic.dark)), tokenOf(roles, 'engines.dark-canvas'));
   const ink = cfg.ink ? tokenOf(roles, 'engines.ink') : neutral(95);
   return { darkCanvas: templatePath(canvas.slice(1, -1), cfg), shadow: cfg.shape.shadowColor === 'ink' ? ink : neutral(90) };
 }
@@ -190,9 +196,7 @@ export function buildData(
     actions: {
       primary: cfg.roles.primaryAction,
       accent: cfg.roles.accentAction,
-      accentBrand: String(flatten(treeOf(semantic.light)).get(tokenOf(tokenRoles, 'engines.accent-action'))?.$value ?? '').startsWith(
-        '{color.brand.',
-      ),
+      accentBrand: aliasAt(flatten(treeOf(semantic.light)), tokenOf(tokenRoles, 'engines.accent-action')).startsWith('{color.brand.'),
     },
   };
 }

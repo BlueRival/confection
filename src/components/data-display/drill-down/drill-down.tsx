@@ -6,6 +6,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import type { DrillChange, DrillFilter, DrillLevel } from './drill-down.types';
 import { textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -175,7 +176,7 @@ export class CfDrillDown {
   };
 
   private readonly handleFilterChange = (event: Event): void => {
-    this.filter = (event.target as HTMLInputElement).value;
+    this.filter = targetOf(event, HTMLInputElement).value;
     this.cfFilterChange.emit({ filter: this.filter });
   };
 

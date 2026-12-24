@@ -9,8 +9,9 @@ import { gridIndex, textWidth, fitLines, wrapOrCut, thinEvery, AXIS_GLYPH } from
 import { FONT, GAP, HEADER, LABEL_FONT, ROW, HALF, DEFAULT_STATUSES } from './matrix-grid.helpers';
 import { symbol } from './matrix-grid.symbol';
 import type { MatrixHeaders, MatrixLayout, MatrixLine, MatrixPoint, MatrixStatus } from './matrix-grid.types';
-import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
+import { textOf } from '../../../shared/language/language';
+import { written } from '../../../shared/printable';
 
 // The default list. The element replaces it with the statuses in the language of the page when it loads.
 const DEFAULT_LIST: MatrixStatus[] = [...DEFAULT_STATUSES];
@@ -85,7 +86,7 @@ export class CfMatrixGrid extends CfChart {
 
   // The default statuses in the language of the page.
   private defaults(): MatrixStatus[] {
-    return DEFAULT_STATUSES.map((s) => ({ ...s, label: textOf(this.host, s.label as TextKey), short: textOf(this.host, s.short as TextKey) }));
+    return DEFAULT_STATUSES.map((s) => ({ ...s, label: textOf(this.host, s.label), short: textOf(this.host, s.short) }));
   }
 
   private get statusList(): readonly MatrixStatus[] {
@@ -134,7 +135,7 @@ export class CfMatrixGrid extends CfChart {
     }
     const item = this.itemAt(p.r, p.c);
     const s = this.statusOf(p.r, p.c);
-    return { value: `${s?.label ?? textOf(this.host, 'noStatus')}${item?.note ? `. ${String(item.note)}` : ''}`, label: `${p.series}, ${p.label}` };
+    return { value: `${s?.label ?? textOf(this.host, 'noStatus')}${item?.note ? `. ${written(item.note)}` : ''}`, label: `${p.series}, ${p.label}` };
   }
 
   protected override get tableColumns(): string[] {

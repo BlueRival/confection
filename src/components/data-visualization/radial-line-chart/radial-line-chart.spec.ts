@@ -74,7 +74,8 @@ describe('radial-line-chart', () => {
 
   it('puts each value at a distance that follows it, between the rings', async () => {
     const root = await draw([0, 10, 20, 5]);
-    const [zero = 0, outer = 0] = [Math.min(...ringsOf(root)), Math.max(...ringsOf(root))];
+    const zero = Math.min(...ringsOf(root));
+    const outer = Math.max(...ringsOf(root));
     const at = (turn: number): number =>
       piecesOf(root)
         .flat()

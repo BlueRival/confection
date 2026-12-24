@@ -11,6 +11,7 @@ import { flatten, gather } from './combobox.helpers';
 import type { ActiveStart, ComboEntry, ComboFilter, ComboOption } from './combobox.types';
 import { textOf } from '../language/language';
 import type { NativeControl } from '../field';
+import { targetOf } from '../event-target';
 
 export abstract class CfComboboxBase extends CfTextControl {
   /** The choices, as a list. */
@@ -352,7 +353,7 @@ export abstract class CfComboboxBase extends CfTextControl {
   // The text of the field changed. This is not the base class's `handleInput`, which a subclass of CfTextControl may not redeclare.
   protected handleTextInput(event: Event): void {
     this.editing = true;
-    this._text = (event.target as HTMLInputElement).value;
+    this._text = targetOf(event, HTMLInputElement).value;
     this._query = this._text;
     this.open = true;
     if (this.filter) {

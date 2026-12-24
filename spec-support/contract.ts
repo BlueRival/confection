@@ -5,6 +5,7 @@
 // show fails, so the list stays true. A setting it names has a value that changes nothing in the first sample.
 import fs from 'node:fs';
 import path from 'node:path';
+import { format } from 'node:util';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { rendered } from './mount.ts';
@@ -151,7 +152,7 @@ async function failuresWithUnlistedValues(sample: Sample, settings: readonly Set
       const [error] = errors.mock.calls;
       const [broken] = shown(host).text.match(BROKEN) ?? [];
       if (error !== undefined || broken !== undefined) {
-        failed.push(`${setting.name} as ${String(value)}: ${broken ?? String(error)}`);
+        failed.push(`${setting.name} as ${value === undefined ? 'undefined' : JSON.stringify(value)}: ${broken ?? format(...(error ?? []))}`);
       }
     }
   }

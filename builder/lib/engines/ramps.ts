@@ -132,13 +132,25 @@ function hexToOklch(hex: string): OklchColor {
 }
 
 function solveRamp(hue: number | undefined, chromaFor: (grade: Grade) => number): Record<Grade, string> {
-  const ramp = {} as Record<Grade, string>;
-  for (const g of GRADES) {
+  const hexOf = (g: Grade): string => {
     const c = chromaFor(g);
     const l = solveLightness(TARGET_Y[g], c, hue);
-    ramp[g] = rgbToHex(fitBytes(rgbBytes({ mode: 'oklch', l, c, h: hue }), TARGET_Y[g]));
-  }
-  return ramp;
+    return rgbToHex(fitBytes(rgbBytes({ mode: 'oklch', l, c, h: hue }), TARGET_Y[g]));
+  };
+  // Every grade is written out, so the compiler refuses a ramp that lacks one.
+  return {
+    5: hexOf(5),
+    10: hexOf(10),
+    20: hexOf(20),
+    30: hexOf(30),
+    40: hexOf(40),
+    50: hexOf(50),
+    60: hexOf(60),
+    70: hexOf(70),
+    80: hexOf(80),
+    90: hexOf(90),
+    95: hexOf(95),
+  };
 }
 
 // Ramp for a colored family. Hue and chroma come from the anchor.

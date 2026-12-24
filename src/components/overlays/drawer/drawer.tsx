@@ -9,6 +9,7 @@ import { canFocus, deepActiveElement } from '../../../shared/focus';
 import { lockScroll, unlockScroll } from '../../../shared/scroll-lock';
 import { resizeObserver } from '../../../shared/observers';
 import type { Size } from '../../../shared/setting-types';
+import { targetOf } from '../../../shared/event-target';
 
 /**
  * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
@@ -249,7 +250,7 @@ export class CfDrawer {
   private readonly handleCloseButton = (): void => this.closeFor('close-button');
 
   private readonly handleFooterSlot = (event: Event): void => {
-    const slot = event.target as HTMLSlotElement;
+    const slot = targetOf(event, HTMLSlotElement);
     this.hasFooter = slot.assignedNodes({ flatten: true }).length > 0;
   };
 

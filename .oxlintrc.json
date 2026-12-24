@@ -5,7 +5,8 @@
   // The rules of our own, for what the linter has no rule for.
   "jsPlugins": ["./lint/rules.mts"],
   "categories": { "correctness": "error", "suspicious": "error" },
-  "options": { "denyWarnings": true, "reportUnusedDisableDirectives": "error" },
+  // typeAware: the rules that read the types of the code run too. They need the package oxlint-tsgolint, and read the nearest tsconfig.json.
+  "options": { "denyWarnings": true, "reportUnusedDisableDirectives": "error", "typeAware": true },
   // Files that a build writes: the built demos of the site, the proven token builds, and the types Stencil writes.
   "ignorePatterns": ["site/pages/overview/public/demo/**", "builder/fixtures/proven/**", "src/components.d.ts"],
   "rules": {
@@ -22,14 +23,31 @@
     // A leading underscore marks the inner state of a component (`@State() _active`), so that it is never taken for one of its public properties.
     "no-underscore-dangle": "off",
     // An import for its effect is how a component library works: it defines the custom elements of a module, or loads a style sheet.
-    "import/no-unassigned-import": "off"
+    "import/no-unassigned-import": "off",
+    // A property of an element is typed, but plain HTML and JavaScript can give it any value. `Number(this.headingLevel)` guards against that, and
+    // this rule takes it for needless.
+    "typescript/no-unnecessary-type-conversion": "off",
+    // A function that takes any value says so with a type parameter, because confection/no-unknown refuses the type unknown.
+    "typescript/no-unnecessary-type-parameters": "off",
+    // Spreading a text gives its characters by code point, which is what this code wants wherever it does so.
+    "typescript/no-misused-spread": ["error", { "allow": ["string"] }]
   },
   "overrides": [
+    {
+      // A test gives a mock only the part of a browser object that the code under test reads.
+      "files": ["**/*.test.ts", "**/*.test.mts", "**/*.spec.ts", "spec-support/**"],
+      "rules": { "typescript/no-unsafe-type-assertion": "off" }
+    },
     {
       // The one file that uses the type unknown: it narrows the types of zod's catchall and union. The list only shrinks: lint/rules.test.mts
       // fails when a listed file no longer needs to be here.
       "files": ["builder/config/structure.ts"],
-      "rules": { "confection/no-unknown": "off" }
+      "rules": { "confection/no-unknown": "off", "typescript/no-unsafe-type-assertion": "off" }
+    },
+    {
+      // The compiler checks this in the builder (noImplicitReturns), and unlike the rule it knows when a switch covers every case.
+      "files": ["builder/**"],
+      "rules": { "typescript/consistent-return": "off" }
     },
     {
       // These files hold functions that Playwright sends into the page, alone. A helper the function uses must be inside it, or the page does not

@@ -12,7 +12,7 @@ import { samples } from './data-table.samples.ts';
 const COLUMNS = [
   { key: 'name', label: 'Name', sortable: true, width: '12rem' },
   { key: 'size', label: 'Size', sortable: true, numeric: true },
-  { key: 'kind', label: 'Kind', render: (value: SettingValue) => `<${String(value)}>` },
+  { key: 'kind', label: 'Kind', render: (value: SettingValue) => `<${typeof value === 'string' ? value : ''}>` },
 ];
 const ROWS = [
   { id: 'r1', name: 'beta', size: 10, kind: 'x' },

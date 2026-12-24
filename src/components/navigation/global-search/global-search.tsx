@@ -7,6 +7,7 @@ import { values } from '../../../generated/values';
 import { spaced } from '../../../shared/words';
 import type { SearchOption, SearchSuggestion } from './global-search.types';
 import { textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 const MAX_SUGGESTIONS = 8;
 let nextId = 0;
@@ -159,7 +160,7 @@ export class CfGlobalSearch {
   }
 
   private readonly handleInput = (event: Event): void => {
-    this.value = (event.target as HTMLInputElement).value;
+    this.value = targetOf(event, HTMLInputElement).value;
     this.open = this.canOpen;
     this.cfSearchInput.emit({ query: this.value });
   };

@@ -14,6 +14,7 @@ import type { RangeEnd } from './date-range-picker.types';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
 import { languageOf, textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 interface Problems {
   start: string;
@@ -387,7 +388,7 @@ export class CfDateRangePicker extends CfField {
   }
 
   private typeIn(event: Event, which: RangeEnd): void {
-    const text = (event.target as HTMLInputElement).value;
+    const text = targetOf(event, HTMLInputElement).value;
     this.setText(which, text);
     const { value } = checkText(text, this.limits);
     this.setDate(which, value);

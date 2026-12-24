@@ -6,8 +6,7 @@
     "moduleResolution": "bundler",
     "strict": true,
     "noEmit": true,
-    "skipLibCheck": false,
-    "types": ["vite/client", "design-system/vue"]
+    "skipLibCheck": false
   },
   "include": ["src"]
 }

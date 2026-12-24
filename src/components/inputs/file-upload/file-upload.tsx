@@ -8,6 +8,7 @@ import type { FileEntry } from './file-upload.types';
 import { languageOf, textOf } from '../../../shared/language/language';
 import type { FormValue } from '../../../shared/form-state';
 import type { NativeControl } from '../../../shared/field';
+import { targetOf } from '../../../shared/event-target';
 
 /**
  * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
@@ -194,7 +195,7 @@ export class CfFileUpload extends CfFormControl {
   }
 
   private readonly handlePick = (event: Event): void => {
-    const input = event.target as HTMLInputElement;
+    const input = targetOf(event, HTMLInputElement);
     this.addChosen([...(input.files ?? [])]);
     // The list holds the files, so the native input starts empty and the same file can be picked again.
     input.value = '';

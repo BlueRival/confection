@@ -6,6 +6,7 @@ import { whenDrawn } from '../../../shared/drawn';
 import { Icon } from '../../../shared/icon/icon';
 import type { ConfirmationVariant } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 /**
  * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
@@ -114,7 +115,7 @@ export class CfConfirmationDialog {
   };
 
   private readonly handleTyped = (event: Event): void => {
-    this.typed = (event.target as HTMLInputElement).value;
+    this.typed = targetOf(event, HTMLInputElement).value;
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {

@@ -7,6 +7,7 @@ import type { ActiveStart, ComboOption } from '../../../shared/combobox/combobox
 import { formatTime, pad, parseTime, toMinutes } from '../../../shared/times';
 import { languageOf, textOf } from '../../../shared/language/language';
 import type { NativeControl } from '../../../shared/field';
+import { targetOf } from '../../../shared/event-target';
 
 /**
  * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
@@ -208,7 +209,7 @@ export class CfTimePicker extends CfComboboxBase {
   // Typing sets the value as soon as the text is a time in range, and moves the highlight to the nearest time.
   protected override handleTextInput(event: Event): void {
     this.editing = true;
-    this._text = (event.target as HTMLInputElement).value;
+    this._text = targetOf(event, HTMLInputElement).value;
     this._problem = '';
     const { value, problem } = parseTime(this._text, this.language);
     const ok = !problem && value !== '' && this.inRange(value);

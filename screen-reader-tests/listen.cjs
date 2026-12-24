@@ -281,7 +281,8 @@ const usePage = async (browser, page, walks) => {
 const readPage = async (browser, page) => {
   const keys = `/pages/${page}/keys.json`;
   if (fs.existsSync(keys)) {
-    return usePage(browser, page, JSON.parse(fs.readFileSync(keys, 'utf8')));
+    await usePage(browser, page, JSON.parse(fs.readFileSync(keys, 'utf8')));
+    return;
   }
   const first = await open(browser, page);
   const errors = [...first.errors];

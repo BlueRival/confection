@@ -7,6 +7,7 @@ import { HALF_DAY, hourOptions, minuteOptions, nearest, readTime, textOf, timesI
 import type { ClockFaceSelectDetail, ClockOption, ClockView, MinuteStep, TimeLimits } from './clock-face.types';
 import { languageOf, textOf as textIn } from '../../../shared/language/language';
 import { usesHalfDays } from '../../../shared/language/formats';
+import { targetOf } from '../../../shared/event-target';
 
 /**
  * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
@@ -156,11 +157,11 @@ export class CfClockFace {
   // The event of the control inside stays inside. The page hears cf-select.
   private readonly handleHalf = (event: Event): void => {
     event.stopPropagation();
-    this.chooseHalf((event.currentTarget as HTMLCfSegmentedControlElement).value === 'pm');
+    this.chooseHalf(this.host.shadowRoot?.querySelector('cf-segmented-control')?.value === 'pm');
   };
 
   private indexOf(event: Event): number {
-    const hit = (event.target as Element).closest?.('[data-index]')?.getAttribute('data-index');
+    const hit = targetOf(event, globalThis.Element).closest('[data-index]')?.getAttribute('data-index');
     return hit ? Number(hit) : -1;
   }
 

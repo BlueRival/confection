@@ -5,6 +5,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import type { AppliedFilter } from './filtering-and-search.types';
 import { textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 // The typing of a slot element in JSX allows no `class`, so it is given as a spread.
 const FILTERS_SLOT = { class: 'cf-filtering-and-search__filters' };
@@ -96,7 +97,7 @@ export class CfFilteringAndSearch {
   }
 
   private readonly handleSearch = (event: Event): void => {
-    this.q = (event.target as HTMLInputElement).value;
+    this.q = targetOf(event, HTMLInputElement).value;
     this.cfSearchChange.emit({ value: this.q });
   };
 

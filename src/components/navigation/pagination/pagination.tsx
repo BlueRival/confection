@@ -6,6 +6,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { pageEntries, pageSizeList } from './pagination.helpers';
 import type { PageEntry } from './pagination.helpers';
 import { textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 let nextId = 0;
 
@@ -114,7 +115,7 @@ export class CfPagination {
   }
 
   private readonly handleSize = (event: Event): void => {
-    const size = Number((event.target as HTMLSelectElement).value);
+    const size = Number(targetOf(event, HTMLSelectElement).value);
     const first = (this.currentPage() - 1) * (this.pageSize ?? 0) + 1;
     this.pageSize = size;
     this.page = Math.floor((first - 1) / size) + 1;

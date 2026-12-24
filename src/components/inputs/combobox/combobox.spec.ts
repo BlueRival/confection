@@ -292,7 +292,7 @@ describe('where the list of a combobox opens', () => {
 
   it('submits the form when Enter is pressed with the list closed, with the typed name chosen first', async () => {
     const form = await mount<HTMLFormElement>('<form><cf-combobox label="Fruit"></cf-combobox></form>');
-    const host = inside(form, 'cf-combobox') as ComboHost;
+    const host = inside<ComboHost>(form, 'cf-combobox');
     Reflect.set(host, 'options', FRUIT);
     await rendered();
     const submit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);

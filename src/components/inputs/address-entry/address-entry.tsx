@@ -8,6 +8,7 @@ import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
 import { textOf } from '../../../shared/language/language';
 import { values } from '../../../generated/values';
+import { targetOf } from '../../../shared/event-target';
 
 /**
  * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
@@ -172,7 +173,7 @@ export class CfAddressEntry {
   // A field that shows an error is checked again as the user types. The summary clears when every error is fixed, and
   // keeps its list until then, so focus is not taken from the field.
   private readonly handleField = (event: Event): void => {
-    const target = event.target as HTMLInputElement;
+    const target = targetOf(event, HTMLInputElement);
     const field = FIELDS.find((candidate) => candidate.name === target.name);
     if (field) {
       this.values = { ...this.current(), [field.name]: target.value };

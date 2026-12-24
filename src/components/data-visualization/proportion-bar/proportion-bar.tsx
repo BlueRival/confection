@@ -82,7 +82,7 @@ export class CfProportionBar extends CfChart {
     let rows: Row[] = (this.data ?? []).map((d, i) => ({
       label: d.label ?? '',
       value: Math.max(0, d.value ?? 0),
-      color: isSeverity(d.color) ? String(d.color) : Math.min(8, Math.max(1, Number(d.color ?? i + 1))),
+      color: isSeverity(d.color) ? d.color : Math.min(8, Math.max(1, Number(d.color ?? i + 1))),
     }));
     if (rows.length > MAX_PARTS) {
       const keep = new Set([...rows].toSorted((a, b) => b.value - a.value).slice(0, MAX_PARTS - 1));

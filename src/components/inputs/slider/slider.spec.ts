@@ -86,7 +86,8 @@ describe('slider', () => {
     for (const text of ['62', '250', '-4', '1,0', '10', 'abc']) {
       await enter(field, text);
       await send(field, new Event('change', { bubbles: true }));
-      seen.push(`${range.value}/${field.value}/${internalsOf(host).value}`);
+      const sent = internalsOf(host).value;
+      seen.push(`${range.value}/${field.value}/${typeof sent === 'string' ? sent : 'no text'}`);
     }
     expect(seen).toEqual(['60/60/60', '100/100/100', '0/0/0', '0/0/0', '10/10/10', '10/10/10']);
     expect(changes).toHaveLength(6);

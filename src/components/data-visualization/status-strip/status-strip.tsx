@@ -9,6 +9,7 @@ import { time } from '../../../shared/chart-parts/chart-parts';
 import { dateFormat } from '../../../shared/language/formats';
 import { BLOCK, GAP, PITCH, STRIDE, STATUS, statusOf, statusLabel } from './status-strip.helpers';
 import type { StripLayout } from './status-strip.types';
+import { written } from '../../../shared/printable';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
@@ -83,7 +84,7 @@ export class CfStatusStrip extends CfChart {
     return this.days.map((d) => [
       dateFormat(this.language, 'long').format(time(d.date)),
       textOf(this.host, statusLabel(d)),
-      String(d.note || textOf(this.host, 'none')),
+      written(d.note || textOf(this.host, 'none')),
     ]);
   }
 
@@ -93,7 +94,7 @@ export class CfStatusStrip extends CfChart {
       return null;
     }
     return {
-      value: `${textOf(this.host, statusLabel(d))}${d.note ? `. ${String(d.note)}` : ''}`,
+      value: `${textOf(this.host, statusLabel(d))}${d.note ? `. ${written(d.note)}` : ''}`,
       label: dateFormat(this.language, 'long').format(time(d.date)),
     };
   }
@@ -188,7 +189,7 @@ export class CfStatusStrip extends CfChart {
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__value">{textOf(this.host, statusLabel(d))}</span>
         <span class="cf-chart-tooltip__label">{dateFormat(this.language, 'long').format(time(d.date))}</span>
-        {d.note ? <span class="cf-chart-tooltip__label">{String(d.note)}</span> : null}
+        {d.note ? <span class="cf-chart-tooltip__label">{written(d.note)}</span> : null}
       </div>
     );
   }

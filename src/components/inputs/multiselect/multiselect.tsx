@@ -8,6 +8,7 @@ import type { ComboOption } from '../../../shared/combobox/combobox.types';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
 import { textOf } from '../../../shared/language/language';
+import { targetOf } from '../../../shared/event-target';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { values: [] as string[] };
@@ -190,7 +191,7 @@ export class CfMultiselect extends CfComboboxBase {
   }
 
   protected override handleKeydown(event: KeyboardEvent): void {
-    const input = event.target as HTMLInputElement;
+    const input = targetOf(event, HTMLInputElement);
     if (event.key === 'Backspace' && !this._text && this.values.length) {
       event.preventDefault();
       const last = this.values.at(-1);

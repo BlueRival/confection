@@ -6,6 +6,7 @@ import { codeIn, codeLength } from './one-time-code-input.helpers';
 import type { CodeCharacters } from './one-time-code-input.helpers';
 import { textOf } from '../../../shared/language/language';
 import type { NativeControl } from '../../../shared/field';
+import { targetOf } from '../../../shared/event-target';
 
 /**
  * A field for a security code that is sent to a person, with one box for each character. It is one native input, so a phone can fill it from a
@@ -49,7 +50,7 @@ export class CfOneTimeCodeInput extends CfFormControl {
   // Keeps the characters of the code and puts the caret back after the same character. The new text goes into the native input here, because a
   // render changes nothing when the characters that were typed are all taken out.
   private readonly handleCode = (event: InputEvent): void => {
-    const input = event.target as HTMLInputElement;
+    const input = targetOf(event, HTMLInputElement);
     const before = input.value.slice(0, input.selectionStart ?? input.value.length);
     const caret = codeIn(before, this.characters, this.boxes).length;
     const last = this.value;

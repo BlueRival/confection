@@ -1,5 +1,5 @@
 // Fills an email template with data. The syntax is a small subset of Mustache:
-//   {{name}}            value, HTML-escaped. A missing name is an error. {{.}} is the current item.
+//   {{name}}            value, HTML-escaped. A missing name, a list and an object are errors. {{.}} is the current item.
 //   {{{name}}}          value, not escaped
 //   {{a.b}}             a nested value
 //   {{#if name}}...{{else}}...{{/if}}      shown when the value is not false, empty, null, or undefined
@@ -43,8 +43,8 @@ const target = (node: SectionNode): TemplateNode[] => (node.inElse ? node.otherw
 const isRecord = (value: EmailValue): value is Readonly<Record<string, EmailValue>> => value !== null && typeof value === 'object';
 
 // The parenthesis after "var" becomes an entity too, so that no words of a message are taken for a token of the template.
-const escapeHtml = (value: EmailValue): string =>
-  String(value)
+const escapeHtml = (value: string): string =>
+  value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -140,7 +140,10 @@ function valueText(node: ValueNode, scopes: Scopes): string {
   if (value === undefined || value === null) {
     throw new Error(`Template value is missing: ${node.name}`);
   }
-  return node.type === 'raw' ? String(value) : escapeHtml(value);
+  if (typeof value === 'object') {
+    throw new Error(`Template value is a list or an object, not a text: ${node.name}`);
+  }
+  return node.type === 'raw' ? String(value) : escapeHtml(String(value));
 }
 
 const withScope = (nodes: readonly TemplateNode[], scopes: Scopes): Work[] => nodes.map((node) => ({ node, scopes }));

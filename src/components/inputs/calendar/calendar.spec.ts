@@ -46,7 +46,7 @@ describe('calendar', () => {
       ['PageUp', { shiftKey: true }],
     ] as const) {
       await press(cell(host, tabStops(host)[0] ?? ''), key, more);
-      steps.push(`${tabStops(host)}`);
+      steps.push(tabStops(host).join(','));
     }
     expect(steps).toEqual([
       '2026-10-15',

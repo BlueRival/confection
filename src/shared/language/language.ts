@@ -32,7 +32,9 @@ interface Page {
   readonly redraws: Set<() => void>;
 }
 const PAGE = Symbol.for('confection.languages');
-const page = ((globalThis as { [PAGE]?: Page })[PAGE] ??= { languages: new Map(), redraws: new Set() });
+const held: Page | undefined = Reflect.get(globalThis, PAGE);
+const page: Page = held ?? { languages: new Map(), redraws: new Set() };
+Reflect.set(globalThis, PAGE, page);
 
 // The standard form of a language code (es-mx is es-MX), or null when the code is not one.
 const standard = (code: string): string | null => {
@@ -150,7 +152,10 @@ export function textAround<T extends object>(where: Element | string, key: strin
     }
   }
   const parts = textOf(where, key, inserted).split(PLACE);
-  return parts.map((part, index) => (index % 2 ? (nodes[Number(part)] as T) : part)).filter((part) => part !== '');
+  return parts.flatMap((part, index) => {
+    const one = index % 2 ? nodes[Number(part)] : part;
+    return one === undefined || one === '' ? [] : [one];
+  });
 }
 
 /** Puts texts into a language, over the texts of the same keys, and draws the components of every copy again. The texts are checked by defineLanguage. */

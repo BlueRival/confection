@@ -10,6 +10,7 @@ import { liveValue } from '../../../shared/live';
 import { placePopup } from '../../../shared/popup';
 import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../calendar/calendar.types';
 import type { NativeControl } from '../../../shared/field';
+import { targetOf } from '../../../shared/event-target';
 
 /**
  * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
@@ -230,7 +231,7 @@ export class CfDatePicker extends CfTextControl {
   }
 
   private readonly handleFieldInput = (event: Event): void => {
-    this._text = (event.target as HTMLInputElement).value;
+    this._text = targetOf(event, HTMLInputElement).value;
     const { value } = checkText(this._text, this.limits);
     this.value = value;
     this.textOf = value;

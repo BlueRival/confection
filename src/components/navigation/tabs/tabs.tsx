@@ -5,6 +5,7 @@ import { isTabsPanel } from './tabs.helpers';
 import type { TabsPanelElement } from './tabs.types';
 import { Icon } from '../../../shared/icon/icon';
 import { resizeObserver } from '../../../shared/observers';
+import { targetOf } from '../../../shared/event-target';
 
 /**
  * A set of tabs that switch between panels of related content. Put one `cf-tabs-panel` for each tab inside it.
@@ -168,7 +169,7 @@ export class CfTabs {
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     const [back, forward] = this.arrows();
-    const tab = (event.target as HTMLElement).closest<HTMLElement>('[role="tab"]');
+    const tab = targetOf(event, HTMLElement).closest<HTMLElement>('[role="tab"]');
     const current = Math.max(0, tab ? this.tabs().indexOf(tab) : -1);
     let next = -1;
     if (event.key === forward) {

@@ -49,7 +49,8 @@ form.addEventListener('submit', (event) => {
   const fields = new FormData(form);
   const callout = document.createElement('cf-success-callout');
   callout.heading = 'Alert saved';
-  callout.textContent = `${fields.get('name')} watches ${TEAMS.find(({ value }) => value === fields.get('team'))?.label}. Email is ${fields.has('email') ? 'on' : 'off'}.`;
+  const name = fields.get('name');
+  callout.textContent = `${typeof name === 'string' ? name : ''} watches ${TEAMS.find(({ value }) => value === fields.get('team'))?.label}. Email is ${fields.has('email') ? 'on' : 'off'}.`;
   saved.replaceChildren(callout);
 });
 find('#ask').addEventListener('click', () => {
