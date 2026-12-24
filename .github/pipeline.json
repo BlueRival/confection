@@ -1,0 +1,34 @@
+{
+  "version": "package.json",
+  "setup": "npm ci && npm run install:angular-tools",
+  "check": [
+    "npm run test:coverage",
+    "npm run test:elements:coverage",
+    "npm run -s metrics:check",
+    "npm run -s check:release -- \"v$(node -p 'require(\"./package.json\").version')\"",
+    "sh test/real/audit-lock-files.sh"
+  ],
+  "test": {
+    "run": "node .github/scripts/retry.mts 4 3 -- node_modules/.bin/playwright install --with-deps chromium firefox webkit && npm test",
+    "on": [{ "node": "26" }]
+  },
+  "build": { "run": "npm pack", "files": "confection-*.tgz" },
+  "real": [
+    {
+      "name": "Build a library",
+      "run": "sh test/real/run-package.sh confection-*.tgz",
+      "on": [{ "node": "22.18.0" }, { "node": "22" }, { "node": "24.0.0" }, { "node": "24" }, { "node": "26.0.0" }, { "node": "26" }]
+    },
+    {
+      "name": "Trial applications",
+      "run": "sh test/real/trial-applications.sh",
+      "on": [{ "node": "26" }]
+    }
+  ],
+  "publish": ["npm", "github-release"],
+  "codeql": ["javascript-typescript"],
+  "outside": ["socket"],
+  "testTimeMinutes": 15,
+  "releaseTimeMinutes": 20,
+  "tell": ["website"]
+}

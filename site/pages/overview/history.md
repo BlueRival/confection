@@ -1,3 +1,7 @@
+## 0.3.5 - 2026-12-24
+
+- Internal: Releases come from the workflow that BlueRival's open-source projects share.
+
 ## 0.3.4 - 2026-12-24
 
 - Internal: The browser tests no longer stall in WebKit on the first rounded or layered shadow.
