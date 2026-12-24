@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.3.4 - 2026-12-24
+
+- Internal: The browser tests no longer stall in WebKit on the first rounded or layered shadow.
+
 ## 0.3.3 - 2026-12-24
 
 - Fixed: `cf-card-collection` now sorts by status, by its label. Before, sorting by status changed nothing.
