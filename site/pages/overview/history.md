@@ -1,3 +1,7 @@
+## 0.3.12 - 2026-12-24
+
+- Fixed: `color.ramp.chroma` takes `even`, `muted` and `vivid`, and `color.ramp.hueDrift` takes `natural`. The builder stopped on them before.
+
 ## 0.3.11 - 2026-12-24
 
 - Changed: The README and the project page no longer show the OpenSSF Best Practices badge.
