@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'vitest';
-import { releaseSeconds } from '../.github/scripts/release-time-rules.mts';
+import { releaseSeconds } from './release-time.ts';
 
 // What `npm view confection time --json` gives: the times of the package, then one per version.
 const TIMES = {

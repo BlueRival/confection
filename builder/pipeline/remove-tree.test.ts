@@ -68,6 +68,7 @@ describe('removeInside', () => {
   it('removes a path without waiting too', async () => {
     await removeInsideAsync(base, make('work'));
     expect(fs.existsSync(at('work'))).toBe(false);
+    await expect(removeInsideAsync(at('no-base'), at('no-base', 'x'))).resolves.toBeUndefined();
   });
 });
 

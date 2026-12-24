@@ -447,6 +447,18 @@ describe('fillFamilies of a role that has a color in its zone', () => {
     ]);
   });
 
+  it('takes visited links from the pink zone when the primary is purple, so the two stay apart', () => {
+    const roles = [{ name: 'main', anchor: '#7B3FA0' }, { name: 'danger' }, { name: 'seen' }];
+    const filled = fillFamilies({ brand: [], families: roles }, registry);
+    expect(filled.report.find((line) => line.includes('seen'))).toContain('in the pink zone');
+  });
+
+  it('makes a color for a role beside a gray primary, which has no hue', () => {
+    const filled = fillFamilies({ brand: [], families: [{ name: 'main', anchor: '#808080' }, { name: 'danger' }] }, registry);
+    expect(filled.report).toHaveLength(1);
+    expect(filled.report[0]).toMatch(/^Error: danger, a functional color at hue \d+, in the red zone, #[0-9A-F]{6},/);
+  });
+
   it('darkens a made color until white text reaches 4.5:1 on it, as a vivid green does at mid lightness', () => {
     const families = [
       { name: 'blue', anchor: '#0051E3' },

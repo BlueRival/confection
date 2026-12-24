@@ -36,6 +36,7 @@ describe('a wrong config', () => {
     ],
     ['a key that is close to none', { fiscal: { zzzzzzzzzzzz: 1 } }, 'fiscal.zzzzzzzzzzzz: unknown key "zzzzzzzzzzzz". Valid keys: startMonth.'],
     ['a key named like a member of every object', { terms: { constructor: 'x' } }, 'terms.constructor: unknown key "constructor".'],
+    ['an empty path of a logo', { color: { seeds: { from: 'logo', logo: '' } } }, 'color.seeds.logo: a reference must not be empty'],
     ['a prefix in upper case', { prefix: 'AB' }, 'prefix: "AB" is not valid: use 2 to 4 lower case letters'],
     ['a number in place of text', { prefix: 3 }, 'prefix: expected text, got a number. Quote the value if it is meant as text.'],
     ['an empty value in place of text', { name: null }, 'name: expected text, got an empty value.'],

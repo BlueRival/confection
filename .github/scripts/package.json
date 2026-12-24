@@ -1,7 +1,0 @@
-{
-  "private": true,
-  "description": "What the scripts of the release need to run. The workflows install this and nothing else.",
-  "dependencies": {
-    "zod": "4.6.7"
-  }
-}

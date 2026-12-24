@@ -24,7 +24,7 @@ export const metricsSchema = z.strictObject({
 export type Metrics = z.infer<typeof metricsSchema>;
 export type Coverage = z.infer<typeof coverageSchema>;
 export type Release = z.infer<typeof releaseSchema>;
-/** A measured release, with the limit of .github/release-time.json it is held to. */
+/** A measured release, with the limit in .github/pipeline.json it is held to. */
 export type MeasuredRelease = Release & { readonly limitMinutes: number };
 /** The numbers of one measurement. The Scorecard score and the release are null when they were not fetched, as in the check that CI runs. */
 export type Measured = Omit<Metrics, 'elsewhere' | 'scorecard' | 'release'> & {
@@ -61,7 +61,7 @@ function nextRelease(recorded: Release, measured: MeasuredRelease | null, warnin
   }
   const { version, minutes, limitMinutes } = measured;
   if (minutes > limitMinutes) {
-    warnings.push(`release time of ${version}: ${String(minutes)} minutes, over the limit of ${String(limitMinutes)} in .github/release-time.json`);
+    warnings.push(`release time of ${version}: ${String(minutes)} minutes, over the limit of ${String(limitMinutes)} in .github/pipeline.json`);
   }
   return { version, minutes };
 }

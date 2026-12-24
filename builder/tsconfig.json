@@ -31,7 +31,7 @@
     "../screen-reader-tests/**/*.ts",
     "../minify-tests/**/*.ts",
     "../trial-apps/*.ts",
-    "../.github/scripts/*.mts",
+    "../test/real/*.mts",
     "../release-tests/*.mts",
     "../lint/*.mts"
   ]

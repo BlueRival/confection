@@ -20,12 +20,12 @@ it('opens with the badges whose sources exist, in the order of the open-source s
     '<img src="https://bluerival.com/oss/confection/_assets/_mascot/icon_center_300.png" alt="The confection peacock" width="180" align="right">',
     '',
   ]);
-  expect(badges.map(({ name }) => name)).toEqual(['Tests', 'Security', 'OpenSSF Scorecard', 'OpenSSF Best Practices', 'Socket Badge']);
+  expect(badges.map(({ name }) => name)).toEqual(['Release', 'OpenSSF Scorecard', 'OpenSSF Best Practices', 'Socket Badge']);
 });
 
 it('shows the status of workflows that this repository has', () => {
   const workflows = badges.flatMap(({ image }) => [...image.matchAll(/actions\/workflows\/([\w.-]+)\/badge\.svg/gu)].map(([, file]) => file));
-  expect(workflows).toEqual(['tests.yml', 'security.yml']);
+  expect(workflows).toEqual(['release.yml']);
   for (const file of workflows) {
     expect(fs.existsSync(path.join(ROOT, '.github/workflows', file ?? ''))).toBe(true);
   }

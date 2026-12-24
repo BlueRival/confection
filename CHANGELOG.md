@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.3.6 - 2026-12-24
+
+- Internal: The checks and the release run only through the shared workflow of BlueRival.
+
 ## 0.3.5 - 2026-12-24
 
 - Internal: Releases come from the workflow that BlueRival's open-source projects share.

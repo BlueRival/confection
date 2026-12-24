@@ -11,12 +11,9 @@ requirements:
   Node.js: 22.18.0 or newer
 license: MIT
 badges:
-  - text: 'Tests'
-    picture: https://github.com/BlueRival/confection/actions/workflows/tests.yml/badge.svg?branch=main
-    href: https://github.com/BlueRival/confection/actions/workflows/tests.yml
-  - text: 'Security'
-    picture: https://github.com/BlueRival/confection/actions/workflows/security.yml/badge.svg?branch=main
-    href: https://github.com/BlueRival/confection/actions/workflows/security.yml
+  - text: 'Release'
+    picture: https://github.com/BlueRival/confection/actions/workflows/release.yml/badge.svg?branch=main
+    href: https://github.com/BlueRival/confection/actions/workflows/release.yml
   - text: 'OpenSSF Scorecard'
     picture: https://api.scorecard.dev/projects/github.com/BlueRival/confection/badge
     href: https://scorecard.dev/viewer/?uri=github.com/BlueRival/confection
