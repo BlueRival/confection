@@ -34,6 +34,8 @@ export interface BuiltPackage {
   readonly out: string;
   readonly prefix: string;
   readonly angular: boolean;
+  /** What the builder chose for what the config leaves open, and what it could not follow. */
+  readonly report: readonly string[];
 }
 
 /** Builds the package and gives what it built. */
@@ -51,7 +53,7 @@ export async function buildPackage({ confection, application }: Places, request:
   });
   const work = makeWorkFolder({ confection, packageJson, angularCompiler, isPart: request.isPart ?? (() => true) });
   try {
-    await buildLibrary(work, config, references);
+    const report = await buildLibrary(work, config, references);
     await compileComponents(confection, work);
     await finishLibrary(work);
     await compileWrappers(confection, work, angularCompiler);
@@ -59,8 +61,8 @@ export async function buildPackage({ confection, application }: Places, request:
       removeInside(work, path.join(work, file));
     }
     replaceLibrary(work, out);
+    return { name, out, prefix: config.prefix, angular: angularCompiler !== undefined, report };
   } finally {
     removeWhole(work);
   }
-  return { name, out, prefix: config.prefix, angular: angularCompiler !== undefined };
 }

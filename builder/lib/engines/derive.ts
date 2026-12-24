@@ -47,6 +47,8 @@ type NeutralHue = 'primary' | 'warm' | 'cool' | 'none';
 type Fit = 'keep' | 'snap' | 'strict';
 type Harmony = keyof typeof HARMONY_STEP;
 type Context = { readonly readReference?: ((reference: string) => Buffer) | undefined };
+/** What the config says of the neutral. A hue from a hex or a family comes before one by name. */
+type NeutralChoice = { readonly tint: Tint; readonly hue: NeutralHue; readonly hueHex?: string | undefined; readonly hueFrom?: string | undefined };
 type Neutral = { readonly tint: Tint; readonly hueFrom: string; readonly hueHex: string; readonly hue: number; readonly explicitHue?: true };
 type Snapped = { readonly grade: number; readonly hex: string; readonly distance: number };
 type Ramp = ReturnType<typeof neutralRamp>;
@@ -76,6 +78,8 @@ const COOL_HUE = 250;
 const WARM_HUE = 70;
 
 const cap = (s: string): string => (s[0] ?? '').toUpperCase() + s.slice(1);
+// A line of the report about a family starts with its role. Alone, "Error: red" reads as a failure of the build.
+const reportLine = (line: string): string => cap(line.replace(/^(\w+): /, 'color of $1: '));
 const norm = (h: number): number => ((h % 360) + 360) % 360;
 const hueDistance = (a: number, b: number): number => Math.abs(((a - b + 540) % 360) - 180);
 
@@ -453,7 +457,22 @@ function pickAccent({
   };
 }
 
-function neutralSpec(tint: Tint, hue: NeutralHue, primaryFamily: Family, primarySeed: Seed): Neutral {
+// The color that the config gives the neutral its hue from: a hex, or the color of a family.
+function chosenHueHex({ hueHex, hueFrom }: NeutralChoice, families: readonly Family[]): string | undefined {
+  if (hueHex !== undefined || hueFrom === undefined) {
+    return hueHex;
+  }
+  const family = families.find((one) => one.name === hueFrom);
+  return family?.hex ?? fail('neutral.hueFrom', `expected one of the families: ${families.map((one) => one.name).join(', ')}`);
+}
+
+function neutralSpec(choice: NeutralChoice, families: readonly Family[], primary: { readonly family: Family; readonly seed: Seed }): Neutral {
+  const { tint, hue } = choice;
+  const { family: primaryFamily, seed: primarySeed } = primary;
+  const chosen = chosenHueHex(choice, families);
+  if (chosen !== undefined && tint !== 'none') {
+    return { tint, hueFrom: primaryFamily.name, hueHex: chosen, hue: describeColor(chosen).h, explicitHue: true };
+  }
   if (tint === 'none' || hue === 'none') {
     return { tint: 'none', hueFrom: primaryFamily.name, hueHex: primarySeed.hex, hue: primarySeed.h };
   }
@@ -464,12 +483,12 @@ function neutralSpec(tint: Tint, hue: NeutralHue, primaryFamily: Family, primary
   return { tint, hueFrom: primaryFamily.name, hueHex: hexFromOklch(0.5, 0.05, h), hue: h, explicitHue: true };
 }
 
-function neutralName(spec: Neutral, name: Namer): string {
+function neutralName(spec: Neutral, name: Namer, given: string | undefined): string {
   if (spec.tint === 'none') {
-    return name('gray', 'slate', 'stone');
+    return name(given, 'gray', 'slate', 'stone');
   }
   const warm = spec.hue < 110 || spec.hue >= 330;
-  return warm ? name('stone', 'slate', 'gray') : name('slate', 'stone', 'gray');
+  return warm ? name(given, 'stone', 'slate', 'gray') : name(given, 'slate', 'stone', 'gray');
 }
 
 // The brand colors must be able to do their job. The primary is text on the light surfaces. Every other brand
@@ -592,8 +611,9 @@ export function deriveExplicit(
   const families = assignFamilies(seeds, harmony, zones, name, chosen);
   const primaryFamily = known(families.get('primary'), 'There is no primary family');
   const firstSeed = known(seeds[0], 'There is no key color');
-  const spec = neutralSpec(tint, hue, primaryFamily, firstSeed);
-  const neutral = neutralName(spec, name);
+  const choice = { ...colorSection.neutral, tint, hue };
+  const spec = neutralSpec(choice, [...families.values()], { family: primaryFamily, seed: firstSeed });
+  const neutral = neutralName(spec, name, choice.name);
   const neutrals = neutralRamp(spec.hueHex, spec.tint);
   for (const f of families.values()) {
     f.brandName = f.name;
@@ -634,13 +654,15 @@ export function deriveExplicit(
     brandNameOf.set(`fn:${role}`, f.name);
   }
   for (const role of order) {
-    report.push(...[familyOf(role).note, familyOf(role).collision].filter(Boolean).map((l) => cap(String(l))));
+    report.push(...[familyOf(role).note, familyOf(role).collision].filter(Boolean).map((l) => reportLine(String(l))));
   }
   const famList = order.map((role) => {
     const f = familyOf(role);
     return { name: f.name, anchor: f.seed ? f.seed.hex : f.hex };
   });
-  report.push(`Neutral: ${neutral}, tint ${spec.tint}${spec.tint === 'none' ? '' : `, hue from ${hue === 'primary' ? 'the primary' : hue}`}.`);
+  report.push(
+    `Neutral: ${neutral}, tint ${spec.tint}${spec.tint === 'none' ? '' : `, hue from ${choice.hueHex ?? choice.hueFrom ?? (hue === 'primary' ? 'the primary' : hue)}`}.`,
+  );
   const firstFamily = known(famList[0], 'There is no family');
   const color = {
     brand,
@@ -750,6 +772,6 @@ export function fillFamilies(color: Fillable, registry: Registry): { readonly co
   });
   return {
     color: { ...color, brand: [...color.brand, ...additions.map((each) => each.brand)], families },
-    report: additions.map((each) => cap(each.line)),
+    report: additions.map((each) => reportLine(each.line)),
   };
 }
