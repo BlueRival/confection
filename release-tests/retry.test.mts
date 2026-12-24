@@ -74,6 +74,16 @@ describe('retry.mts', () => {
     assert.equal(readFileSync(count, 'utf8'), 'run\nrun\n');
   });
 
+  it('stops at the time limit also a program that has a group of its own', () => {
+    const pid = join(folder, 'pid');
+    const apart = `const child = require('node:child_process').spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)'], { detached: true, stdio: 'ignore' }); require('node:fs').writeFileSync(${JSON.stringify(pid)}, String(child.pid)); setTimeout(() => {}, 60000)`;
+
+    const ran = retry(['0.01', '1', '--', process.execPath, '-e', apart]);
+
+    assert.equal(ran.status, 1);
+    assert.throws(() => process.kill(Number(readFileSync(pid, 'utf8')), 0), { code: 'ESRCH' });
+  });
+
   it('succeeds when a later attempt succeeds', () => {
     const second = `if (require('node:fs').readFileSync(${JSON.stringify(count)}, 'utf8') === 'run\\n') process.exit(1)`;
     const ran = retry(['1', '3', '--', ...counting(count, second)]);
