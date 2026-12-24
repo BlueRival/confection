@@ -1,3 +1,7 @@
+## 0.3.10 - 2026-12-24
+
+- Internal: Bump the npm group across 4 directories with 8 updates
+
 ## 0.3.9 - 2026-12-24
 
 - Internal: The browser tests no longer stall in WebKit at the first open list, and an `npm` command that hangs ends with a message.
