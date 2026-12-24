@@ -3,6 +3,8 @@
 <img src="https://bluerival.com/oss/confection/_assets/_mascot/icon_center_300.png" alt="The confection peacock" width="180" align="right">
 
 [![Release](https://github.com/BlueRival/confection/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/release.yml)
+[![codecov](https://codecov.io/gh/BlueRival/confection/branch/main/graph/badge.svg)](https://codecov.io/gh/BlueRival/confection)
+[![Quality Gate Status](https://sonarqube.us/api/project_badges/measure?project=BlueRival_confection&metric=alert_status)](https://sonarqube.us/summary/new_code?id=BlueRival_confection)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/BlueRival/confection/badge)](https://scorecard.dev/viewer/?uri=github.com/BlueRival/confection)
 [![Socket Badge](https://badge.socket.dev/npm/package/confection)](https://badge.socket.dev/npm/package/confection)
 

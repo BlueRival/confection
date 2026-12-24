@@ -14,6 +14,12 @@ badges:
   - text: 'Release'
     picture: https://github.com/BlueRival/confection/actions/workflows/release.yml/badge.svg?branch=main
     href: https://github.com/BlueRival/confection/actions/workflows/release.yml
+  - text: 'codecov'
+    picture: https://codecov.io/gh/BlueRival/confection/branch/main/graph/badge.svg
+    href: https://codecov.io/gh/BlueRival/confection
+  - text: 'Quality Gate Status'
+    picture: https://sonarqube.us/api/project_badges/measure?project=BlueRival_confection&metric=alert_status
+    href: https://sonarqube.us/summary/new_code?id=BlueRival_confection
   - text: 'OpenSSF Scorecard'
     picture: https://api.scorecard.dev/projects/github.com/BlueRival/confection/badge
     href: https://scorecard.dev/viewer/?uri=github.com/BlueRival/confection
