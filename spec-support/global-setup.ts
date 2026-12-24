@@ -68,7 +68,7 @@ async function compile(mark: string): Promise<void> {
 
 export default async function setup(): Promise<void> {
   copySource();
-  await buildLibrary(SPEC_ROOT, parseConfig(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'config.json'), 'utf8'))));
+  await buildLibrary(SPEC_ROOT, parseConfig(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'config.json'), 'utf8'))), import.meta.dirname);
   const mark = sourceMark();
   if (textOrNothing(COMPILED_FROM) !== mark) {
     await compile(mark);

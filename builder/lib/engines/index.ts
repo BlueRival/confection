@@ -33,10 +33,9 @@ const registrySchema = z
   })
   .readonly();
 
-/** What generateTokens takes besides the config: the prefix of the system and the prefix of the template, the logo that the key colors may be read from, the stock to read, and the token roles of the template. */
+/** What generateTokens takes besides the config: the prefix of the system and the prefix of the template, what reads the logo that the key colors may come from, the stock to read, and the token roles of the template. */
 const tokenContextSchema = configContextSchema
   .extend({
-    seedLogoReference: z.string().optional(),
     readReference: functionOf<(reference: string) => Buffer>().optional(),
     registry: registrySchema,
     tokenRoles: tokenRolesSchema,
@@ -107,7 +106,7 @@ function expandDerivedForm(config: Config, context: TokenContext, registry: Regi
   if (color?.seeds === undefined) {
     return withFilledFamilies(config, registry);
   }
-  const derived = deriveExplicit(color, { ...context, logoReference: context.seedLogoReference }, registry);
+  const derived = deriveExplicit(color, context, registry);
   const band = { style: 'gradient' as const, ...config.signature?.band };
   const report = [...derived.report];
   if (band.stops === undefined && band.style !== 'none') {

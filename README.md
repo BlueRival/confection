@@ -133,6 +133,9 @@ config.
 Every section of the config is optional, and a section you leave out has a default. `type` names all three fonts when it is given. `prefix`
 is the start of every element name, 2 to 4 lower case letters, so `acme` gives `<acme-button>`. Without it the prefix is `cf`.
 
+`color.seeds` holds the brand colors: `{ "from": "keys", "keys": [...] }` lists 1 to 8 of them, the main one first, and
+`{ "from": "logo", "logo": "logo.svg" }` reads them from a logo, an SVG or a PNG. The path starts at the folder of the config.
+
 `color.ramp` sets how each brand color runs from light to dark. `chroma` is `bell` (the default: strongest at the brand color, softer toward
 both ends), `muted` or `vivid` (the same, softer or stronger everywhere), or `even` (as strong as the brand color at every grade). `hueDrift` is
 `none` (the default) or `natural`: lighter grades turn a little toward yellow, darker ones toward blue. The contrast is the same in every choice.

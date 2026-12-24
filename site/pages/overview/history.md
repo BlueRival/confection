@@ -1,3 +1,7 @@
+## 0.3.13 - 2026-12-24
+
+- Fixed: `color.seeds` with `from: "logo"` reads the brand colors from an SVG or a PNG. Every such build stopped before.
+
 ## 0.3.12 - 2026-12-24
 
 - Fixed: `color.ramp.chroma` takes `even`, `muted` and `vivid`, and `color.ramp.hueDrift` takes `natural`. The builder stopped on them before.

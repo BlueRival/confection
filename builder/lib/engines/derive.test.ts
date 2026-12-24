@@ -344,32 +344,27 @@ describe('deriveExplicit refuses a color section it cannot derive from', () => {
 const logo = (): Buffer => Buffer.from('<svg><path fill="#2D6A4F"/></svg>');
 
 describe('deriveExplicit key colors read from a logo', () => {
-  const fromLogo = withSeeds({ from: 'logo' });
+  const fromLogo = withSeeds({ from: 'logo', logo: 'mark.svg' });
 
-  it('reads the colors of the logo that the context names, and reports them', () => {
-    const result = run(fromLogo, { logoReference: 'logo/mark.svg', readReference: logo });
-    expect(result.report[0]).toBe('Key colors read from the logo logo/mark.svg, strongest first: 1. #2D6A4F (100.0 percent).');
+  it('reads the colors of the logo that the section names, and reports them', () => {
+    const reads: string[] = [];
+    const result = run(fromLogo, { readReference: (reference: string) => (reads.push(reference), logo()) });
+    expect(reads).toEqual(['mark.svg']);
+    expect(result.report[0]).toBe('Key colors read from the logo mark.svg, strongest first: 1. #2D6A4F (100.0 percent).');
     expect(result.color.brand?.[0]?.hex).toBe('#2D6A4F');
   });
 
-  it('prefers the logo that the section names over the one of the context', () => {
-    const reads: string[] = [];
-    run(withSeeds({ from: 'logo', logo: 'own.svg' }), {
-      logoReference: 'logo/mark.svg',
-      readReference: (reference: string) => (reads.push(reference), logo()),
-    });
-    expect(reads).toEqual(['own.svg']);
-  });
-
   it.each([
+    ['no logo file', withSeeds({ from: 'logo' }), { readReference: logo }, 'config.color.seeds.logo: name the file of the logo, an SVG or a PNG'],
+    ['no reader', fromLogo, {}, 'config.color.seeds.logo: the logo cannot be read because no reader was given'],
     [
-      'no logo file',
-      { readReference: logo },
-      'config.color.seeds.logo: no logo file. Supply logo/mark in the images folder (the key images), or set seeds.logo',
+      'a file that is no picture',
+      fromLogo,
+      { readReference: () => Buffer.from('text') },
+      'config.color.seeds.logo: mark.svg: Logo colors need an SVG',
     ],
-    ['no reader', { logoReference: 'logo/mark.svg' }, 'config.color.seeds.logo: the logo cannot be read because no reader was given'],
-  ])('is refused with %s', (_what, context, message) => {
-    expect(() => run(fromLogo, context)).toThrow(message);
+  ])('is refused with %s', (_what, color, context, message) => {
+    expect(() => run(color, context)).toThrow(message);
   });
 });
 
