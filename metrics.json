@@ -3,29 +3,29 @@
     "builder": {
       "lines": 99.44,
       "functions": 99.71,
-      "statements": 99.42,
+      "statements": 99.43,
       "branches": 95.85
     },
     "elements": {
       "lines": 99.97,
       "functions": 99.46,
       "statements": 99.95,
-      "branches": 93.12
+      "branches": 93.13
     }
   },
   "testDefinitions": {
     "test:units": 579,
-    "test:specs": 1852,
+    "test:specs": 1854,
     "test:minify": 4,
     "test:match-font": 4,
-    "test:packaging": 49,
+    "test:packaging": 50,
     "test:frameworks": 81
   },
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.3.11",
-    "minutes": 8.5
+    "version": "0.3.12",
+    "minutes": 10
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
