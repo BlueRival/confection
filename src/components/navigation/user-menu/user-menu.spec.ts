@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import { defineLanguage } from '../../../shared/language/define-language.ts';
+import { spanish } from '../../../shared/language/spanish.ts';
 import './user-menu.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
@@ -24,6 +26,12 @@ describe('what a user menu does differently from a dropdown menu', () => {
   ])('shows "$initials" in the avatar for the name "$name"', async ({ name, initials }) => {
     const host = await mountElement('cf-user-menu', { name });
     expect(textsOf(host, '[part="avatar"]')).toEqual([initials]);
+  });
+
+  it('names the button in the language of the page', async () => {
+    defineLanguage('es', spanish);
+    const host = await mountElement('cf-user-menu', { name: 'Jordan Rivera', lang: 'es' });
+    expect(textsOf(host, '[part="trigger"] > span:not([part="avatar"])').join('')).toBe('Jordan Rivera, menú de la cuenta');
   });
 
   it('starts the button name with the visible name, hides the name beside the avatar when asked, and keeps it for a screen reader', async () => {

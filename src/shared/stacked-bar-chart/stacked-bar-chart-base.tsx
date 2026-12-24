@@ -109,7 +109,7 @@ export abstract class CfStackedBarChartBase extends CfChart {
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__value">{r.total}</span>
-        <span class="cf-chart-tooltip__label">{r.label}, total</span>
+        <span class="cf-chart-tooltip__label">{textOf(this.host, 'labelTotal', { label: r.label })}</span>
         <div class="cf-stacked-bar-chart__tip">
           {p.segments.map((s) => (
             <div class="cf-stacked-bar-chart__tip-row">

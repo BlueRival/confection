@@ -99,7 +99,7 @@ export class CfUserMenu extends CfDropdownMenuBase {
         </span>
         {/* The accessible name starts with the visible name, so speech input users can say what they see. */}
         <span class={this.avatarOnly ? 'cf-visually-hidden-text' : 'cf-user-menu__name'}>{this.name}</span>
-        <span class="cf-visually-hidden-text">, account menu</span>
+        <span class="cf-visually-hidden-text">{textOf(this.host, 'thenAccountMenu')}</span>
         <Icon name="chevron-down" class="cf-button__icon cf-dropdown-menu__chevron" />
       </button>
     );

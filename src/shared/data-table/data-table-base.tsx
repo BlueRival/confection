@@ -464,7 +464,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
     }
     return (
       <div key="bulk" class="cf-data-table__bulk" part="bulk-bar">
-        <span class="cf-data-table__bulk-count">{count} selected</span>
+        <span class="cf-data-table__bulk-count">{textOf(this.host, 'numberSelected', { count })}</span>
         <div class="cf-data-table__bulk-actions">
           <slot name="bulk-actions"></slot>
         </div>

@@ -5,6 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { drawn } from '../../../../spec-support/drawn.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { defineLanguage } from '../../../shared/language/define-language.ts';
+import { spanish } from '../../../shared/language/spanish.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { point, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './pyramid-chart.samples.ts';
@@ -111,6 +113,16 @@ describe('pyramid-chart', () => {
     expect(levelsOf(root)).toEqual([]);
     expect(textsOf(root.host, '.cf-chart-axis__tick')).toEqual([]);
     expect(root.innerHTML).not.toMatch(/NaN|Infinity/);
+  });
+
+  it('reads the share of a level in the language of the page', async () => {
+    defineLanguage('es', spanish);
+    const root = await drawn(TAG, { data: levels(10, 30, 60), lang: 'es' }, [600, 280]);
+    const shape = root.querySelectorAll('.cf-pyramid-chart__level')[1];
+    if (shape) {
+      await point(shape, 'pointerenter');
+    }
+    expect(textsOf(root.host, '[part="tooltip"] .cf-chart-tooltip__label')[1]).toMatch(/^30\s?% del total$/u);
   });
 
   it('reads the level under the pointer, and outlines it', async () => {

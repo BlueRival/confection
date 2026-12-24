@@ -11,6 +11,7 @@ type Rule = Parameters<RuleTester['run']>[1];
 type Visitor = ReturnType<NonNullable<Rule['create']>>;
 
 const UNKNOWN = 'unknown switches the type check off. Parse the value with a schema.';
+const FIXED_TEXT = 'These words stay English in every language. Take them from the language files with textOf.';
 const RECURSION = 'This function calls itself. Use a loop or an explicit stack.';
 
 // `unknown` as a type. The linter has rules for `any`, for a type assertion and for `!`.
@@ -18,6 +19,17 @@ const noUnknown: Rule = {
   create: (context) => ({
     TSUnknownKeyword(node) {
       context.report({ node, message: UNKNOWN });
+    },
+  }),
+};
+
+// Words between the tags of an element. Signs alone, such as a colon or a bracket, are the same in the languages of the library.
+const noFixedText: Rule = {
+  create: (context) => ({
+    JSXText(node) {
+      if (/\p{L}/u.test(node.value)) {
+        context.report({ node, message: FIXED_TEXT });
+      }
     },
   }),
 };
@@ -78,6 +90,7 @@ const noRecursion: Rule = {
 export default {
   meta: { name: 'confection' },
   rules: {
+    'no-fixed-text': noFixedText,
     'no-recursion': noRecursion,
     'no-unknown': noUnknown,
   },

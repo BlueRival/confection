@@ -69,7 +69,11 @@ export class CfSelectableTable extends CfDataTableBase {
       <div class="cf-selectable-table">
         {super.renderLoaded()}
         <p part="summary" class="cf-selectable-table__summary">
-          {this.selectedIds.length} of {this.rows.length} {this.itemName ?? textOf(this.host, 'rows')} selected
+          {textOf(this.host, 'selectedOfNoun', {
+            count: this.selectedIds.length,
+            total: this.rows.length,
+            noun: this.itemName ?? textOf(this.host, 'rows'),
+          })}
         </p>
       </div>
     );

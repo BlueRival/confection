@@ -34,6 +34,11 @@
   },
   "overrides": [
     {
+      // The elements. Their words come from the language files, so that a page in another language has none in English.
+      "files": ["src/**/*.tsx"],
+      "rules": { "confection/no-fixed-text": "error" }
+    },
+    {
       // A test gives a mock only the part of a browser object that the code under test reads.
       "files": ["**/*.test.ts", "**/*.test.mts", "**/*.spec.ts", "spec-support/**"],
       "rules": { "typescript/no-unsafe-type-assertion": "off" }

@@ -88,7 +88,9 @@ export class CfPyramidChart extends CfChart {
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__value">{formatValue(level.value, this.fmt)}</span>
         <span class="cf-chart-tooltip__label">{level.label}</span>
-        {level.share === null ? null : <span class="cf-chart-tooltip__label">{shareText(level.share)} of the total</span>}
+        {level.share === null ? null : (
+          <span class="cf-chart-tooltip__label">{textOf(this.host, 'percentOfTotal', { share: shareText(level.share) })}</span>
+        )}
       </div>
     );
   }
