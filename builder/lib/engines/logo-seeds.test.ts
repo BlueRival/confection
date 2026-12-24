@@ -106,18 +106,15 @@ const readReference = (): Buffer => Buffer.from('<svg><path fill="#2D6A4F"/></sv
 describe('a config that takes its key colors from a logo', () => {
   const registry = registryOf(STOCK_FOLDER);
   const context = { templatePrefix: 'cf', registry, tokenRoles: parseTokenRoles(registry.text('token-roles.json')) };
-  const config = parseConfig({ color: { seeds: { from: 'logo' } } });
+  const config = parseConfig({ color: { seeds: { from: 'logo', logo: 'logo/mark.svg' } } });
 
   it('gets the token files of the colors of the logo, and a line that says which they are', () => {
-    const tokens = generateTokens(config, { ...context, seedLogoReference: 'logo/mark.svg', readReference });
+    const tokens = generateTokens(config, { ...context, readReference });
     expect(tokens.report.join('\n')).toContain('Key colors read from the logo logo/mark.svg, strongest first: 1. #2D6A4F (100.0 percent).');
     expect([...tokens.files.keys()].some((file) => file.endsWith('.tokens.json'))).toBe(true);
   });
 
-  it.each([
-    ['no logo', { ...context, readReference }, 'no logo file'],
-    ['nothing that reads the logo', { ...context, seedLogoReference: 'logo/mark.svg' }, 'the logo cannot be read because no reader was given'],
-  ])('with %s is told so', (_what, given, message) => {
-    expect(() => generateTokens(config, given)).toThrow(message);
+  it('is told so with nothing that reads the logo', () => {
+    expect(() => generateTokens(config, context)).toThrow('the logo cannot be read because no reader was given');
   });
 });

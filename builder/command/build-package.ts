@@ -48,7 +48,8 @@ function readConfig(file: string): JsonValue {
 
 /** Builds the package and gives what it built. */
 export async function buildPackage({ confection, application }: Places, request: BuildRequest): Promise<BuiltPackage> {
-  const config = parseConfig(readConfig(path.resolve(application, request.config)));
+  const configFile = path.resolve(application, request.config);
+  const config = parseConfig(readConfig(configFile));
   const out = path.resolve(application, request.out);
   const name = packageName(request.name ?? path.basename(out));
   const previous = previousLibrary(out);
@@ -61,7 +62,7 @@ export async function buildPackage({ confection, application }: Places, request:
   });
   const work = makeWorkFolder({ confection, packageJson, angularCompiler, isPart: request.isPart ?? (() => true) });
   try {
-    await buildLibrary(work, config);
+    await buildLibrary(work, config, path.dirname(configFile));
     await compileComponents(confection, work);
     await finishLibrary(work);
     await compileWrappers(confection, work, angularCompiler);

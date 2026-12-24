@@ -9,6 +9,7 @@ import { stockFileName } from '../../pipeline/stock-folder.ts';
 import { z } from 'zod';
 import { parsed } from '../../pipeline/schemas.ts';
 import { known } from '../../pipeline/known.ts';
+import { messageOf } from '../../pipeline/builder-error.ts';
 import { seedsFromLogo } from './logo-seeds.ts';
 import { filled } from '../../boundaries/filled.ts';
 import { descriptions } from './descriptions.ts';
@@ -45,7 +46,7 @@ type Tint = 'none' | 'low' | 'medium';
 type NeutralHue = 'primary' | 'warm' | 'cool' | 'none';
 type Fit = 'keep' | 'snap' | 'strict';
 type Harmony = keyof typeof HARMONY_STEP;
-type Context = { readonly logoReference?: string | undefined; readonly readReference?: ((reference: string) => Buffer) | undefined };
+type Context = { readonly readReference?: ((reference: string) => Buffer) | undefined };
 type Neutral = { readonly tint: Tint; readonly hueFrom: string; readonly hueHex: string; readonly hue: number; readonly explicitHue?: true };
 type Snapped = { readonly grade: number; readonly hex: string; readonly distance: number };
 type Ramp = ReturnType<typeof neutralRamp>;
@@ -186,15 +187,23 @@ function readSeeds(spec: ColorSection['seeds'], context: Context, report: string
   return spec.keys.map((k, i) => ({ hex: normalizeHexInput(k?.hex, `seeds.keys[${i}].hex`), name: k?.name }));
 }
 
+function colorsOfLogo(reference: string, read: (reference: string) => Buffer): ReturnType<typeof seedsFromLogo> {
+  try {
+    return seedsFromLogo(read(reference));
+  } catch (error) {
+    return fail('seeds.logo', `${reference}: ${messageOf(error)}`);
+  }
+}
+
 function seedsFromLogoFile(spec: NonNullable<ColorSection['seeds']>, context: Context, report: string[]): { hex: string }[] {
-  const reference = spec.logo ?? context.logoReference;
-  if (!reference) {
-    return fail('seeds.logo', 'no logo file. Supply logo/mark in the images folder (the key images), or set seeds.logo');
+  const reference = spec.logo;
+  if (reference === undefined) {
+    return fail('seeds.logo', 'name the file of the logo, an SVG or a PNG');
   }
   if (typeof context.readReference !== 'function') {
     return fail('seeds.logo', 'the logo cannot be read because no reader was given');
   }
-  const clusters = seedsFromLogo(context.readReference(reference));
+  const clusters = colorsOfLogo(reference, context.readReference);
   const list = clusters.map((c, i) => `${i + 1}. ${c.hex} (${(c.share * 100).toFixed(1)} percent)`).join(', ');
   report.push(`Key colors read from the logo ${reference}, strongest first: ${list}.`);
   return clusters.map((c) => ({ hex: c.hex }));
@@ -564,7 +573,7 @@ function passThrough(color: ColorSection): Passed {
 
 /**
  * The explicit form of the color section that is made from key colors (seeds), with what was derived in the report and the stops of the band. A seed logo is
- * read through `readReference`, from the file that the section or `logoReference` names.
+ * read through `readReference`, from the file that the section names.
  */
 export function deriveExplicit(
   colorSection: ColorSection,

@@ -45,7 +45,7 @@ async function build(name: string, config: ReturnType<typeof parseConfig>): Prom
   fs.mkdirSync(path.join(root, 'dist'));
   fs.writeFileSync(path.join(root, 'dist', 'old.js'), '');
   roots.set(name, root);
-  reports.set(name, await buildLibrary(root, config));
+  reports.set(name, await buildLibrary(root, config, root));
 }
 
 // A config with the names of the source: nothing in it asks for a copy of the source.

@@ -100,6 +100,9 @@ export const color = section({
     if (value.seeds.from === 'keys' && !value.seeds.keys) {
       report(['seeds'], 'seeds.from is "keys", so seeds.keys is required');
     }
+    if (value.seeds.from === 'logo' && value.seeds.logo === undefined) {
+      report(['seeds'], 'seeds.from is "logo", so seeds.logo is required: the path of an SVG or a PNG');
+    }
     const count = value.seeds.keys?.length;
     for (const [role, given] of Object.entries(value.roles ?? {})) {
       if (typeof given !== 'string' || !given.startsWith('seed:') || SEED_ROLES.some((one) => one === role)) {

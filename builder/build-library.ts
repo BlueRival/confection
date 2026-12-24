@@ -105,12 +105,12 @@ function emailLayouts(at: Folders, config: Config, bandCount: number): TemplateF
   return layoutTemplates(Object.fromEntries(files), bandCount);
 }
 
-/** Builds what the Stencil build needs for the config, under the root of the library. Gives the lines that the engines report. */
-export async function buildLibrary(root: string, config: Config): Promise<readonly string[]> {
+/** Builds what the Stencil build needs for the config, under the root of the library. A relative path in the config starts at the folder `references`. Gives the lines that the engines report. */
+export async function buildLibrary(root: string, config: Config, references: string): Promise<readonly string[]> {
   const at = foldersOf(root);
   removeInside(at.root, at.work);
   removeInside(at.root, at.dist);
-  const { data, report, outputs, palette, codeColors, bandImage, css, icons } = await makeTheme(config, at);
+  const { data, report, outputs, palette, codeColors, bandImage, css, icons } = await makeTheme(config, { ...at, references });
   removeInside(at.root, at.generated);
   const values = buildValues(config, data);
   const infoScale = infoScaleSheet(values, config.prefix);

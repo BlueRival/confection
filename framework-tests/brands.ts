@@ -73,7 +73,7 @@ function refuseMissing(name: Brand, css: string, built: string): void {
 export async function writeBrands(root: string, to: string): Promise<void> {
   const codeBlockSheet = path.join(root, 'src', 'components', 'content', 'code-block', 'code-block.css');
   const themeOf = (name: string, config: object): Promise<Theme> =>
-    makeTheme(parseConfig(config), { work: path.join(to, '.tokens', name), codeBlockSheet });
+    makeTheme(parseConfig(config), { work: path.join(to, '.tokens', name), codeBlockSheet, references: root });
   const built = await themeOf('built', {});
   const write = async (name: Brand): Promise<void> => {
     const { data, css, icons } = await themeOf(name, BRANDS[name]);

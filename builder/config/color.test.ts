@@ -116,6 +116,12 @@ describe('the keys that belong to one form', () => {
     expect(problems({ seeds: { from: 'keys' } })).toEqual([{ path: 'seeds', message: 'seeds.from is "keys", so seeds.keys is required' }]);
   });
 
+  it('refuses seeds from a logo that names no logo', () => {
+    expect(problems({ seeds: { from: 'logo' } })).toEqual([
+      { path: 'seeds', message: 'seeds.from is "logo", so seeds.logo is required: the path of an SVG or a PNG' },
+    ]);
+  });
+
   it('takes seeds from a logo without keys', () => {
     expect(problems({ seeds: { from: 'logo', logo: 'logo.svg' } })).toEqual([]);
   });
