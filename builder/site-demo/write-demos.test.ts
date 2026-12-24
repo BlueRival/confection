@@ -13,7 +13,8 @@ const write = (file: string, text: string): void => {
   fs.writeFileSync(path.join(folder, file), text);
 };
 const filesIn = (sub: string): string[] =>
-  (fs.readdirSync(path.join(folder, sub), { recursive: true, withFileTypes: true }) as fs.Dirent[])
+  fs
+    .readdirSync(path.join(folder, sub), { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => path.relative(path.join(folder, sub), path.join(entry.parentPath, entry.name)))
     .toSorted();

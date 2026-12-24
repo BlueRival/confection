@@ -39,6 +39,7 @@
     "!builder/stock/**/*.spec.ts",
     "src",
     "!src/generated",
+    "!src/tsconfig.json",
     "!src/components.d.ts",
     "!src/**/*.spec.ts",
     "!src/**/*.test.ts",

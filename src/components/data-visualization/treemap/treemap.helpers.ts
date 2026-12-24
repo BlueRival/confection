@@ -81,7 +81,7 @@ export function treemapGroups(data: readonly ChartRow[], other: string): Treemap
   const raw = data
     .map((g) => {
       const leaves = leavesOf(g);
-      return { label: g.label ?? '', leaves, flat: !g.children, total: leaves.reduce((sum, l) => sum + l.value, 0), slot: 0 as number | 'other' };
+      return { label: g.label ?? '', leaves, flat: !g.children, total: leaves.reduce((sum, l) => sum + l.value, 0), slot: 0 };
     })
     .filter((g) => g.leaves.length)
     .toSorted((a, b) => b.total - a.total);

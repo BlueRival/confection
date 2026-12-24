@@ -221,7 +221,7 @@ export function untestedReport(cfg: NormalizedConfig): string[] {
   const used = new Map<string, string[]>();
   for (const role of ROLES) {
     const font = cfg.type[role];
-    if (font.tested !== true) {
+    if (!font.tested) {
       used.set(font.family, [...(used.get(font.family) ?? []), role]);
     }
   }

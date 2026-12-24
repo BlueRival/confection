@@ -106,11 +106,11 @@ describe('drill-down', () => {
     const done = new Promise<number>((resolve) => {
       scrolled = resolve;
     });
-    vi.spyOn(window, 'scrollTo').mockImplementation(((_x: number, y: number) => {
+    vi.spyOn(window, 'scrollTo').mockImplementation((_x: number, y: number) => {
       if (y !== 0) {
         scrolled(y);
       }
-    }) as typeof window.scrollTo);
+    });
     const { host } = await drill({ trail: [{ id: 'top', title: 'Top', filter: 'all', scroll: 340 }] });
     await click(inside(inside(host, 'cf-breadcrumb'), 'a[href="#level-0"]'));
     expect(await done).toBe(340);

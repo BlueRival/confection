@@ -1,0 +1,5 @@
+{
+  "extends": "../builder/tsconfig.json",
+  "include": ["*.ts", "*.mts", "../builder/lib/engines/culori.d.ts"],
+  "exclude": ["misuse.ts"]
+}

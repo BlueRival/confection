@@ -26,7 +26,7 @@ async function summary(settings: Record<string, SettingValue> = {}): Promise<Sum
   Object.assign(host, { errors: ERRORS, ...settings });
   document.body.prepend(host);
   await vi.waitFor(() => expect(host.classList.contains('hydrated')).toBe(true));
-  return host as SummaryHost;
+  return host;
 }
 
 afterEach(() => vi.restoreAllMocks());

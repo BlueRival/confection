@@ -26,7 +26,7 @@ describe('disclosure', () => {
   });
 
   it('opens its details when the open setting is set, and passes the name for a group', async () => {
-    const host = await mountElement<HTMLElement>('cf-disclosure', { summary: 'More', open: true, name: 'group' }, 'Body');
+    const host = await mountElement('cf-disclosure', { summary: 'More', open: true, name: 'group' }, 'Body');
     const details = inside<HTMLDetailsElement>(host, 'details');
     expect([details.open, details.getAttribute('name')]).toEqual([true, 'group']);
   });
