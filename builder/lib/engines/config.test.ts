@@ -306,13 +306,11 @@ describe('normalizeConfig ink', () => {
 });
 
 describe('normalizeConfig ramp and chart', () => {
+  it('passes the chosen ramp on', () => {
+    expect(run(withColor({ ramp: { chroma: 'vivid', hueDrift: 'natural' } })).ramp).toEqual({ chroma: 'vivid', hueDrift: 'natural' });
+  });
+
   it.each([
-    ['a chroma other than bell', withColor({ ramp: { chroma: 'vivid', hueDrift: 'none' } }), 'config.color.ramp.chroma: only "bell" is built so far'],
-    [
-      'a hue drift other than none',
-      withColor({ ramp: { chroma: 'bell', hueDrift: 'natural' } }),
-      'config.color.ramp.hueDrift: only "none" is built so far',
-    ],
     [
       'the derived form',
       withColor({ fit: 'snap' }),

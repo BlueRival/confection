@@ -4,7 +4,7 @@
       "lines": 99.41,
       "functions": 99.71,
       "statements": 99.39,
-      "branches": 95.63
+      "branches": 95.74
     },
     "elements": {
       "lines": 99.97,
@@ -14,7 +14,7 @@
     }
   },
   "testDefinitions": {
-    "test:units": 558,
+    "test:units": 569,
     "test:specs": 1852,
     "test:minify": 4,
     "test:match-font": 4,
@@ -24,8 +24,8 @@
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.3.1",
-    "minutes": 15.8
+    "version": "0.3.10",
+    "minutes": 80
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",

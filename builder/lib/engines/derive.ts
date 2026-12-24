@@ -3,6 +3,7 @@
 import { converter, clampChroma } from 'culori';
 import { contrast, rgbToHex } from './color.ts';
 import { colorRamp, neutralRamp, GRADES } from './ramps.ts';
+import type { RampStyle } from './ramps.ts';
 import { RESERVED, ROLE_BY_POSITION } from './config.ts';
 import { stockFileName } from '../../pipeline/stock-folder.ts';
 import { z } from 'zod';
@@ -48,6 +49,8 @@ type Context = { readonly logoReference?: string | undefined; readonly readRefer
 type Neutral = { readonly tint: Tint; readonly hueFrom: string; readonly hueHex: string; readonly hue: number; readonly explicitHue?: true };
 type Snapped = { readonly grade: number; readonly hex: string; readonly distance: number };
 type Ramp = ReturnType<typeof neutralRamp>;
+/** What a key color is fitted against: the neutral ramp, and the style of the ramp it can snap to. */
+type Fitting = { readonly neutrals: Ramp; readonly style: RampStyle };
 type Passed = Pick<ColorSection, 'roles' | 'ink' | 'ramp' | 'chart'>;
 type Problem = { readonly seed: Seed; readonly text: string; readonly job: 'primary' | 'text' };
 
@@ -495,16 +498,16 @@ function jobDone(hex: string, primary: boolean, ramp: Ramp): boolean {
 
 // The grades of a ramp are solved to fixed luminances, so the darkest grade carries white text and the lightest carries dark text: some grade
 // of every ramp does the job.
-function snapSeed(seed: Seed, ramp: Ramp): Snapped {
-  const own = colorRamp(seed.hex);
-  const candidates = GRADES.filter((g) => jobDone(own[g], seed.i === 1, ramp));
+function snapSeed(seed: Seed, { neutrals, style }: Fitting): Snapped {
+  const own = colorRamp(seed.hex, style);
+  const candidates = GRADES.filter((g) => jobDone(own[g], seed.i === 1, neutrals));
   const first = known(candidates[0], `No grade of the ramp of key color ${seed.i} (${seed.hex}) can do its job`);
   const grade = candidates.reduce((best, g) => (oklabDistance(own[g], seed.hex) < oklabDistance(own[best], seed.hex) ? g : best), first);
   return { grade, hex: own[grade], distance: oklabDistance(own[grade], seed.hex) };
 }
 
-function applyFit(fit: Fit, seeds: readonly Seed[], ramp: Ramp, report: string[]): Map<number, Snapped> {
-  const problems = fitProblems(seeds, ramp);
+function applyFit(fit: Fit, seeds: readonly Seed[], fitting: Fitting, report: string[]): Map<number, Snapped> {
+  const problems = fitProblems(seeds, fitting.neutrals);
   const moved = new Map<number, Snapped>();
   if (fit === 'strict' && problems.length > 0) {
     const lines = problems.map((p) => `seed ${p.seed.i} (${p.seed.hex}) as ${p.job === 'primary' ? 'the primary' : 'a text carrier'}: ${p.text}`);
@@ -517,7 +520,7 @@ function applyFit(fit: Fit, seeds: readonly Seed[], ramp: Ramp, report: string[]
       );
       continue;
     }
-    const snapped = snapSeed(p.seed, ramp);
+    const snapped = snapSeed(p.seed, fitting);
     moved.set(p.seed.i, snapped);
     report.push(
       `Key color ${p.seed.i} (${p.seed.hex}) cannot do its job: ${p.text}. It snapped to ramp grade ${snapped.grade}, ${snapped.hex}, an OKLab distance of ${snapped.distance.toFixed(3)}. The source value is kept under color.brand.official.`,
@@ -582,11 +585,11 @@ export function deriveExplicit(
   const firstSeed = known(seeds[0], 'There is no key color');
   const spec = neutralSpec(tint, hue, primaryFamily, firstSeed);
   const neutral = neutralName(spec, name);
-  const ramp = neutralRamp(spec.hueHex, spec.tint);
+  const neutrals = neutralRamp(spec.hueHex, spec.tint);
   for (const f of families.values()) {
     f.brandName = f.name;
   }
-  const moved = applyFit(fit, seeds, ramp, report);
+  const moved = applyFit(fit, seeds, { neutrals, style: colorSection.ramp }, report);
   const brand: { name: string; hex: string; description: string }[] = [];
   const brandNameOf = new Map<number | string, string>();
   const official: { name: string; hex: string; description: string }[] = [];

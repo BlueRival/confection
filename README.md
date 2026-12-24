@@ -133,6 +133,10 @@ config.
 Every section of the config is optional, and a section you leave out has a default. `type` names all three fonts when it is given. `prefix`
 is the start of every element name, 2 to 4 lower case letters, so `acme` gives `<acme-button>`. Without it the prefix is `cf`.
 
+`color.ramp` sets how each brand color runs from light to dark. `chroma` is `bell` (the default: strongest at the brand color, softer toward
+both ends), `muted` or `vivid` (the same, softer or stronger everywhere), or `even` (as strong as the brand color at every grade). `hueDrift` is
+`none` (the default) or `natural`: lighter grades turn a little toward yellow, darker ones toward blue. The contrast is the same in every choice.
+
 A config that does not fit the schema stops the build with a message that names each wrong setting.
 
 A brand whose own font is not in the stock uses the closest one that is. In a clone of the repository, this finds it and prints the setting
