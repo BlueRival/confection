@@ -17,10 +17,13 @@ const DEFAULTS = {
   sortOptions: [] as SortOption[],
 };
 
+// A status is an object: its label stands for it.
+const sortValue = (card: CollectionCard, key: string): CollectionCard[string] => (key === 'status' ? card.status?.label : card[key]);
+
 // Cards that have no value for the sort key go last, and equal cards keep their order.
 function compareCards(a: { card: CollectionCard; index: number }, b: { card: CollectionCard; index: number }, option: SortOption): number {
-  const x = a.card[option.key];
-  const y = b.card[option.key];
+  const x = sortValue(a.card, option.key);
+  const y = sortValue(b.card, option.key);
   if ((x === null || x === undefined) && (y === null || y === undefined)) {
     return a.index - b.index;
   }

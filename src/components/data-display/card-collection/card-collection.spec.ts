@@ -51,6 +51,16 @@ describe('card-collection behavior', () => {
     expect(host.getAttribute('sort')).toBe('updated');
   });
 
+  it('sorts by the label of the status, with cards that have no status last', async () => {
+    const cards = [
+      { title: 'None' },
+      { title: 'Paid', status: { label: 'Paid', tone: 'good' } },
+      { title: 'Late', status: { label: 'Late', tone: 'bad' } },
+    ];
+    const host = await collection({ cards, sortOptions: [{ value: 'status', label: 'Status', key: 'status' }], sort: 'status' });
+    expect(titles(host)).toEqual(['Late', 'Paid', 'None']);
+  });
+
   it('leaves the order to the server but still tells the page the choice', async () => {
     const host = await collection({ serverSide: true });
     const sorts = heard(host, 'cf-sort');
