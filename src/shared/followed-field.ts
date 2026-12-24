@@ -45,7 +45,7 @@ export class FollowedField {
     if (id) {
       // The root of an element that is on a page is the document or a shadow root.
       const root = host.getRootNode();
-      return host.isConnected && (root instanceof Document || root instanceof ShadowRoot) ? root.getElementById(id) : null;
+      return host.isConnected ? (root instanceof ShadowRoot ? root : host.ownerDocument).getElementById(id) : null;
     }
     for (const el of host.shadowRoot?.querySelector('slot')?.assignedElements({ flatten: true }) ?? []) {
       if (el.matches(`${FIELDS}, [name]`)) {

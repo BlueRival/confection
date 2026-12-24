@@ -9,7 +9,7 @@ import { placePopup } from '../../../shared/popup';
 import type { ChooserColumn } from './column-chooser.types';
 import type { MenuAlign } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
-import { targetOf } from '../../../shared/event-target';
+import { fieldChecked } from '../../../shared/event-target';
 
 let nextId = 0;
 
@@ -156,7 +156,7 @@ export class CfColumnChooser {
           class="cf-checkbox__input"
           checked={shown}
           disabled={locked || lastVisible}
-          onChange={(e: Event) => this.toggle(column, targetOf(e, HTMLInputElement).checked)}
+          onChange={(e: Event) => this.toggle(column, fieldChecked(e))}
         />
         <span class="cf-checkbox__box"></span>
         <Icon name="check" class="cf-checkbox__icon cf-checkbox__icon--check" />

@@ -6,7 +6,7 @@ import { liveValue } from '../../../shared/live';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
 import { languageOf, textOf } from '../../../shared/language/language';
 import { numberFormat, readNumber } from '../../../shared/language/formats';
-import { targetOf } from '../../../shared/event-target';
+import { fieldText, targetOf } from '../../../shared/event-target';
 
 /**
  * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
@@ -95,7 +95,7 @@ export class CfSlider extends CfFormControl {
   // The number field takes text. A valid number inside the range moves the thumb at once. The page
   // hears the native input event of the field, so this sends no second one.
   private readonly handleNumberInput = (event: Event): void => {
-    this.draft = targetOf(event, HTMLInputElement).value;
+    this.draft = fieldText(event);
     const n = readNumber(languageOf(this.host), this.draft);
     if (!Number.isNaN(n) && n >= this.min && n <= this.max) {
       this.value = String(n);

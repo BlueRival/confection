@@ -7,7 +7,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { isStored, storedOrNull } from '../../../shared/theme-toggle/theme-toggle.helpers';
 import type { Language } from './language-selector.types';
 import { textOf } from '../../../shared/language/language';
-import { targetOf } from '../../../shared/event-target';
+import { fieldText } from '../../../shared/event-target';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -75,7 +75,7 @@ export class CfLanguageSelector {
   }
 
   private readonly handleChange = (event: Event): void => {
-    const code = targetOf(event, HTMLSelectElement).value;
+    const code = fieldText(event);
     const language = this.languages.find((l) => l.code === code);
     this.value = code;
     document.documentElement.lang = code;

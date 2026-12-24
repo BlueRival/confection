@@ -7,7 +7,7 @@ import { CfListControl } from '../../../shared/list-control';
 import { liveChecked } from '../../../shared/live';
 import type { CheckboxGroupOption } from './checkbox-group.types';
 import { textOf } from '../../../shared/language/language';
-import { targetOf } from '../../../shared/event-target';
+import { fieldChecked, targetOf } from '../../../shared/event-target';
 
 // The inline layout is meant for short lists: more options than this stack.
 const INLINE_MAX = 3;
@@ -97,7 +97,7 @@ export class CfCheckboxGroup extends CfListControl {
   private readonly handleSelectAll = (event: Event): void => {
     const enabled = this.enabledOptions.map((o) => o.value);
     const kept = this.value.filter((v) => !enabled.includes(v));
-    this.setValue(targetOf(event, HTMLInputElement).checked ? [...kept, ...enabled] : kept);
+    this.setValue(fieldChecked(event) ? [...kept, ...enabled] : kept);
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
   };
 

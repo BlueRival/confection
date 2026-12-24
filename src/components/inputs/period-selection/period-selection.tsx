@@ -8,7 +8,7 @@ import { SlotWatcher } from '../../../shared/slots';
 import { EXAMPLES, appliedFor, checkRange, presetsIn } from './period-selection.helpers';
 import type { AppliedPeriod, PeriodPreset, RangeError } from './period-selection.types';
 import { languageOf, textOf } from '../../../shared/language/language';
-import { targetOf } from '../../../shared/event-target';
+import { fieldText } from '../../../shared/event-target';
 
 const DEFAULT_PERIOD = 'last30';
 
@@ -150,7 +150,7 @@ export class CfPeriodSelection {
 
   // A preset applies at once and clears the custom dates. "Custom range" keeps the previous period until Apply.
   private readonly handlePeriod = (event: Event): void => {
-    this.period = targetOf(event, HTMLInputElement).value;
+    this.period = fieldText(event);
     this.errors = [];
     if (this.period === 'custom') {
       return;
@@ -178,7 +178,7 @@ export class CfPeriodSelection {
             value={this.from}
             error={this.fieldError('from')}
             onInput={(event: Event) => {
-              this.from = targetOf(event, HTMLInputElement).value;
+              this.from = fieldText(event);
             }}
           ></cf-text-input>
         </div>
@@ -193,7 +193,7 @@ export class CfPeriodSelection {
             value={this.to}
             error={this.fieldError('to')}
             onInput={(event: Event) => {
-              this.to = targetOf(event, HTMLInputElement).value;
+              this.to = fieldText(event);
             }}
           ></cf-text-input>
         </div>

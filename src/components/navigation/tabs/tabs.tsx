@@ -169,7 +169,7 @@ export class CfTabs {
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     const [back, forward] = this.arrows();
-    const tab = targetOf(event, HTMLElement).closest<HTMLElement>('[role="tab"]');
+    const tab = targetOf(event, globalThis.Element).closest<HTMLElement>('[role="tab"]');
     const current = Math.max(0, tab ? this.tabs().indexOf(tab) : -1);
     let next = -1;
     if (event.key === forward) {

@@ -3,7 +3,7 @@
 import { Prop } from '@stencil/core';
 import { CfField } from './field';
 import type { NativeControl } from './field';
-import { targetOf } from './event-target';
+import { fieldText } from './event-target';
 
 export type { NativeControl };
 
@@ -45,12 +45,12 @@ export abstract class CfFormControl extends CfField {
   // Native input events cross the shadow boundary; change events do not, so the host fires its own.
   // The form value updates at once, so a form submitted in the same task sees the new value.
   readonly handleInput = (event: Event): void => {
-    this.value = targetOf<NativeControl>(event, HTMLInputElement, HTMLTextAreaElement, HTMLSelectElement).value;
+    this.value = fieldText(event);
     this.internals.setFormValue(this.formValue);
   };
 
   readonly handleChange = (event: Event): void => {
-    this.value = targetOf<NativeControl>(event, HTMLInputElement, HTMLTextAreaElement, HTMLSelectElement).value;
+    this.value = fieldText(event);
     this.internals.setFormValue(this.formValue);
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
   };

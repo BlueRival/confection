@@ -9,7 +9,7 @@ import type { CollectionCard, SortOption } from './card-collection.types';
 import type { SortOrder } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
 import { written } from '../../../shared/printable';
-import { targetOf } from '../../../shared/event-target';
+import { fieldText } from '../../../shared/event-target';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
@@ -117,7 +117,7 @@ export class CfCardCollection {
   }
 
   private readonly handleSort = (event: Event): void => {
-    this.sort = targetOf(event, HTMLSelectElement).value;
+    this.sort = fieldText(event);
     const option = this.sortOptions.find((o) => o.value === this.sort);
     this.cfSort.emit({ value: this.sort, key: option?.key, direction: option?.direction });
   };
