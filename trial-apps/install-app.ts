@@ -13,6 +13,8 @@ import { placeExample } from './example.ts';
 const run = promisify(execFile);
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUTPUT = 64 * 1024 * 1024;
+// Ends a command that hangs before the limit of the hook around it (vitest.trial.config.ts), so the error names the command.
+const LIMIT = 240_000;
 
 export const APPLICATIONS = ['react', 'vue', 'angular', 'html'] as const;
 export type Application = (typeof APPLICATIONS)[number];
@@ -27,16 +29,17 @@ const listedSchema = z.union([
     .transform((entries) => Object.values(entries))
     .pipe(packedSchema),
 ]);
-const failureSchema = z.object({ stdout: z.string(), stderr: z.string() });
+const failureSchema = z.object({ stdout: z.string(), stderr: z.string(), killed: z.boolean() });
 
 const environment = { npm_config_offline: 'true', ...process.env };
 
 async function npm(folder: string, args: readonly string[]): Promise<string> {
   try {
-    return (await run('npm', [...args], { cwd: folder, maxBuffer: OUTPUT, env: environment })).stdout;
+    return (await run('npm', [...args], { cwd: folder, maxBuffer: OUTPUT, timeout: LIMIT, env: environment })).stdout;
   } catch (error) {
     const said = failureSchema.safeParse(error);
-    throw new Error(`npm ${args.join(' ')} failed in ${folder}\n${said.success ? said.data.stdout + said.data.stderr : String(error)}`, {
+    const how = said.success && said.data.killed ? `was ended after ${LIMIT / 1000} s` : 'failed';
+    throw new Error(`npm ${args.join(' ')} ${how} in ${folder}\n${said.success ? said.data.stdout + said.data.stderr : String(error)}`, {
       cause: error,
     });
   }

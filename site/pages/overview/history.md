@@ -1,3 +1,7 @@
+## 0.3.9 - 2026-12-24
+
+- Internal: The browser tests no longer stall in WebKit at the first open list, and an `npm` command that hangs ends with a message.
+
 ## 0.3.8 - 2026-12-24
 
 - Changed: An email template that names a list or an object as a value stops with "Template value is a list or an object, not a text", and names the value.
