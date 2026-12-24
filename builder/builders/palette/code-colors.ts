@@ -5,6 +5,7 @@
 import { z } from 'zod';
 import { tokenValuesSchema } from '../../boundaries/token-values.ts';
 import type { TokenValues } from '../../boundaries/token-values.ts';
+import { darkRules } from '../theme-rules.ts';
 import { BuilderError } from '../../pipeline/builder-error.ts';
 import type { CodeColor } from '../../boundaries/token-description.ts';
 import { SYNTAX_KINDS, codeColorChoicesSchema } from '../../boundaries/code-color-choices.ts';
@@ -12,10 +13,11 @@ import type { SyntaxKind } from '../../boundaries/code-color-choices.ts';
 import { syntaxColors, syntaxPaletteOf } from '../../services/syntax-colors.ts';
 import type { SyntaxColors, SyntaxToken } from '../../services/syntax-colors.ts';
 
-/** What the stylesheet is made from: the prefix, the names of the primary and the neutral family, the token of the surface of the block, the resolved tokens of each theme, and what the design system decides about the colors of code. */
+/** What the stylesheet is made from: the prefix, the theme of a page that names none, the names of the primary and the neutral family, the token of the surface of the block, the resolved tokens of each theme, and what the design system decides about the colors of code. */
 export const codeColorsSourceSchema = z
   .object({
     prefix: z.string(),
+    theme: z.enum(['light', 'dark']),
     roles: z.object({ primary: z.string(), neutral: z.string() }).readonly(),
     surface: z.string(),
     light: tokenValuesSchema,
@@ -78,8 +80,8 @@ export function describeCodeColors(source: CodeColorsSource): readonly CodeColor
 const indent = (lines: readonly string[], by: number): string[] => lines.map((line) => `${' '.repeat(by)}${line}`);
 
 /**
- * The rules of the colors: the ones for the light theme on the root, and when the dark theme has other colors, those under the two selectors that the
- * tokens use for the dark theme (the attribute, and the setting of the device when the page names no theme).
+ * The rules of the colors: the ones for the light theme on the root, and when the dark theme has other colors, those where the
+ * dark theme holds.
  */
 export function codeColorsCss(source: CodeColorsSource): string {
   const { prefix } = source;
@@ -91,17 +93,6 @@ export function codeColorsCss(source: CodeColorsSource): string {
     ...indent(properties(prefix, colors), by + 2),
     ...indent(['}'], by),
   ];
-  const darkRules = sameInBoth
-    ? []
-    : [
-        '',
-        '@media screen {',
-        ...rule('[data-theme="dark"]', dark, 2),
-        '}',
-        '',
-        '@media screen and (prefers-color-scheme: dark) {',
-        ...rule(':root:not([data-theme="light"])', dark, 2),
-        '}',
-      ];
-  return [`/* ${source.choices.comment} */`, ...rule(':root', light, 0), ...darkRules, ''].join('\n');
+  const inDark = sameInBoth ? [] : ['', darkRules(source.theme, (selector) => rule(selector, dark, 2).join('\n'))];
+  return [`/* ${source.choices.comment} */`, ...rule(':root', light, 0), ...inDark, ''].join('\n');
 }

@@ -26,6 +26,6 @@ it('stops at token data that lacks a color of the palette, and names the color',
     info: family('cyan'),
     neutral: family('slate'),
   };
-  const data = { fam, hex: {}, families: {}, hexLight: {}, hexDark: {} };
+  const data = { fam, hex: {}, families: {}, hexLight: {}, hexDark: {}, theme: { default: 'light' } };
   expect(() => buildPalette(data, { prefix: 'zz', choicesText })).toThrow(/^The palette needs the color color\.\S+, and the tokens do not have it$/);
 });

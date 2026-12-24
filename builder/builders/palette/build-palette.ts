@@ -24,6 +24,7 @@ const engineDataSchema = z.object({
   families: z.record(z.string(), z.string()),
   hexLight: colorTree,
   hexDark: colorTree,
+  theme: z.object({ default: z.enum(['light', 'dark']) }),
 });
 type EngineData = z.infer<typeof engineDataSchema>;
 
@@ -96,7 +97,7 @@ export function buildPalette(data: JsonValue, { prefix, choicesText }: { readonl
   const hues = PALETTE_ROLES.map((role) => engine.fam[role].name);
   const palette = choosePalette(hues, { hexOf: hexOfData(engine), neutral: engine.fam.neutral.name, choices });
   return {
-    css: paletteCss(palette, { prefix, header: choices.header }),
+    css: paletteCss(palette, { prefix, header: choices.header, theme: engine.theme.default }),
     shadowCss: shadowRules(palette.offered, prefix),
     offered: palette.offered,
     colors: colorsOf(palette),

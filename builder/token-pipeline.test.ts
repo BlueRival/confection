@@ -111,6 +111,7 @@ describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primar
     const palette = buildPalette(run.data, { prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
     const source = {
       prefix,
+      theme: 'light' as const,
       roles: { primary: palette.primary, neutral: palette.neutral },
       surface: 'color.background.surface-sunken',
       light: run.outputs.light,

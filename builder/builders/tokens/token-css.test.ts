@@ -3,7 +3,7 @@ import { flatOf, tokenSchema, tokensCss } from './token-css.ts';
 import type { Token } from './token-css.ts';
 import type { JsonValue } from '../../pipeline/schemas.ts';
 
-const NAMES = { prefix: 'zz', space: 'space' };
+const NAMES = { prefix: 'zz', space: 'space', theme: 'light' } as const;
 const tokenOf = (path: string, type: string, value: JsonValue, written: JsonValue = value, filePath = 'a.tokens.json'): Token =>
   tokenSchema.parse({ path: path.split('.'), $type: type, $value: value, $description: 'A token.', original: { $value: written }, filePath });
 const INK = tokenOf('color.ink', 'color', { hex: '#111111' });

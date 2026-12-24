@@ -57,7 +57,7 @@ export function writeAll(folder: string, files: ReadonlyMap<string, string>): st
 
 /** Makes the theme of a config. */
 export async function makeTheme(config: Config, at: ThemePlace): Promise<Theme> {
-  const { prefix } = config;
+  const { prefix, theme } = config;
   const registry = registryOf(STOCK_FOLDER);
   const tokenRoles = parseTokenRoles(registry.text('token-roles.json'));
   const { data, files, report } = generateTokens(config, {
@@ -67,11 +67,12 @@ export async function makeTheme(config: Config, at: ThemePlace): Promise<Theme> 
     readReference: referenceReader(at.references),
   });
   const tokenFiles = writeAll(at.work, files).filter((file) => file.endsWith('.tokens.json'));
-  const outputs = buildTokens(tokenFiles, { prefix, space: tokenOf(tokenRoles, 'tokens.space') });
+  const outputs = buildTokens(tokenFiles, { prefix, space: tokenOf(tokenRoles, 'tokens.space'), theme: theme.default });
   const palette = buildPalette(data, { prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
   // The colors of code are made from the palette, the values of the tokens, and the surface that the stylesheet of the code block names.
   const codeColors: CodeColorsSource = {
     prefix,
+    theme: theme.default,
     roles: { primary: palette.primary, neutral: palette.neutral },
     surface: surfaceTokenOf(fs.readFileSync(at.codeBlockSheet, 'utf8'), SOURCE_PREFIX, Object.keys(outputs.light)),
     light: outputs.light,

@@ -3,6 +3,7 @@ import { mount } from '../../../../spec-support/mount.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './theme-toggle.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { applyTheme, pageTheme } from '../../../shared/theme-toggle/theme-toggle.helpers.ts';
 import { samples } from './theme-toggle.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { heard, inside, send } from '../../../../spec-support/user.ts';
@@ -65,6 +66,21 @@ describe('how a person chooses a theme', () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+});
+
+describe('the default theme of the library', () => {
+  it('names the device as the theme of a page that is dark by default, and removes the name from a page that is light by default', () => {
+    applyTheme('system', 'dark');
+    expect([page(), pageTheme('dark')]).toEqual(['system', 'system']);
+    applyTheme('system', 'light');
+    expect([page(), pageTheme('light')]).toEqual([null, 'system']);
+  });
+
+  it('shows dark for a page that names no theme and is dark by default', () => {
+    expect(pageTheme('dark')).toBe('dark');
+    applyTheme('light', 'dark');
+    expect(pageTheme('dark')).toBe('light');
   });
 });
 
