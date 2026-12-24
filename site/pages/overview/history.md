@@ -1,3 +1,7 @@
+## 0.3.17 - 2026-12-24
+
+- Fixed: an email template with a tag that is never closed and many spaces after its braces no longer hangs `renderTemplate`.
+
 ## 0.3.16 - 2026-12-24
 
 - Internal: the team that owns the code has a new name.

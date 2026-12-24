@@ -84,20 +84,31 @@ function placeTag(sigil: string, body: string, stack: SectionNode[], top: Sectio
   }
 }
 
+// A tag, with everything between its braces. The spaces are taken off afterwards: a pattern that also looks for them tries every way to share
+// them out, which takes seconds on a tag that is never closed.
+const TAG = /\{\{\{([^}]+)\}\}\}|\{\{([^}]*)\}\}/g;
+
+// The sign of a tag, # or / or nothing, and the words after it.
+function tagParts(inside: string): readonly [sigil: string, body: string] {
+  const words = inside.trim();
+  const sigil = words.startsWith('#') || words.startsWith('/') ? words.charAt(0) : '';
+  return [sigil, words.slice(sigil.length).trimStart()];
+}
+
 function parse(source: string): SectionNode {
   const root = section('root', '');
   const stack: SectionNode[] = [root];
   let last = 0;
-  for (const match of source.matchAll(/\{\{\{\s*([^}]+?)\s*\}\}\}|\{\{\s*([#/]?)\s*([^}]*?)\s*\}\}/g)) {
+  for (const match of source.matchAll(TAG)) {
     const top = stack[stack.length - 1] ?? root;
     if (match.index > last) {
       target(top).push({ type: 'text', value: source.slice(last, match.index) });
     }
     last = match.index + match[0].length;
     if (match[1] !== undefined) {
-      target(top).push({ type: 'raw', name: match[1] });
+      target(top).push({ type: 'raw', name: match[1].trim() });
     } else {
-      placeTag(match[2] ?? '', match[3] ?? '', stack, top);
+      placeTag(...tagParts(match[2] ?? ''), stack, top);
     }
   }
   const open = stack[stack.length - 1] ?? root;

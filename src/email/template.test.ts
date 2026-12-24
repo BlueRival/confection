@@ -48,3 +48,14 @@ describe('an email template', () => {
     expect(() => renderTemplate('{{#if a}}{{/each}}', {})).toThrow('{{/each}} closes {{#if}}');
   });
 });
+
+it('reads a tag that is never closed as text, and does so at once', () => {
+  const source = `Hello {{${' '.repeat(400)}`;
+  const start = performance.now();
+  expect(renderTemplate(source, {})).toBe(source);
+  expect(performance.now() - start).toBeLessThan(500);
+});
+
+it('reads a tag the same with and without spaces around its parts', () => {
+  expect(renderTemplate('{{ # if shown }}{{  name  }}{{{  name  }}}{{ else }}no{{ / if }}', { shown: true, name: '<a>' })).toBe('&lt;a&gt;<a>');
+});
