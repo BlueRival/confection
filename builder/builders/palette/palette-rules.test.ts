@@ -8,13 +8,14 @@ import { pickInk } from './palette-rules.ts';
 const choicesText = registryOf(STOCK_FOLDER).text(PALETTE_CHOICES_FILE);
 const choices = parsePaletteChoices(choicesText);
 
+const family = (name: string) => ({ name });
+
 it('stops when no ink can be read on a background', () => {
   const context = { hexOf: () => '#808080', neutral: 'slate', choices };
   expect(() => pickInk('#777777', 4.5, 'light', context)).toThrow('No ink reaches 4.5:1 on #777777');
 });
 
 it('stops at token data that lacks a color of the palette, and names the color', () => {
-  const family = (name: string) => ({ name });
   const fam = {
     error: family('red'),
     primary: family('blue'),
