@@ -9,7 +9,7 @@ const recorded: Metrics = {
   vulnerabilities: 0,
   scorecard: 7,
   release: { version: '0.2.15', minutes: 18.5 },
-  elsewhere: { testTime: '.github/test-time.json' },
+  elsewhere: { testTime: '.github/pipeline.json' },
 };
 const measured = (change: Partial<Measured> = {}): Measured => ({
   coverage: { builder: { lines: 99.27, functions: 99.37, statements: 97.97, branches: 92.79 }, elements: recorded.coverage.elements },
@@ -28,7 +28,7 @@ describe('the next metrics', () => {
     const slow = nextMetrics(recorded, measured({ release: { version: '0.2.17', minutes: 25.5, limitMinutes: 20 } }));
     expect(slow.metrics.release).toEqual({ version: '0.2.17', minutes: 25.5 });
     expect(slow.worse).toEqual([]);
-    expect(slow.warnings).toEqual(['release time of 0.2.17: 25.5 minutes, over the limit of 20 in .github/release-time.json']);
+    expect(slow.warnings).toEqual(['release time of 0.2.17: 25.5 minutes, over the limit of 20 in .github/pipeline.json']);
   });
 
   it('keep the recorded release time when it was not measured, as the check in CI does not fetch it', () => {

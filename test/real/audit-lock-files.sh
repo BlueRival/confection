@@ -2,7 +2,7 @@
 # Fails on a known vulnerability in any lock file but the one at the top, which the shared
 # workflow checks. The list is the same as in .github/dependabot.yml.
 set -eu
-for folder in .github/scripts trial-apps/angular trial-apps/react trial-apps/vue wrappers/angular; do
+for folder in trial-apps/angular trial-apps/react trial-apps/vue wrappers/angular; do
   echo "== $folder"
   (cd "$folder" && npm audit --package-lock-only --audit-level=moderate)
 done

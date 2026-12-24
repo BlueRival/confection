@@ -1,12 +1,11 @@
 // Runs a command with a time limit for each attempt, and runs it again when it fails or runs
-// out of time: retry.mts <minutes> <attempts> -- <command> [arguments]. A workflow uses it for
+// out of time: retry.mts <minutes> <attempts> -- <command> [arguments]. .github/pipeline.json uses it for
 // a download from a mirror that is sometimes slow, so a slow mirror costs one attempt instead
 // of the whole time of the job. At the time limit it stops the command and every program the
 // command started, then tries again. It fails after the last attempt.
 
 import { spawn } from 'node:child_process';
 import { z } from 'zod';
-import { parseWith } from './parse.mts';
 
 const USAGE = 'usage: retry.mts <minutes> <attempts> -- <command> [arguments]';
 const MAX_MINUTES = 60;
@@ -42,7 +41,11 @@ function attempt(command: readonly string[], limit: number): Promise<number | un
 }
 
 async function main(): Promise<void> {
-  const [minutes, attempts, , ...command] = parseWith(argumentsSchema, process.argv.slice(2), USAGE);
+  const read = argumentsSchema.safeParse(process.argv.slice(2));
+  if (!read.success) {
+    throw new Error(USAGE);
+  }
+  const [minutes, attempts, , ...command] = read.data;
   for (let number = 1; number <= attempts; number += 1) {
     const code = await attempt(command, minutes * MS_PER_MINUTE);
     if (code === 0) {

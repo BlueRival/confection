@@ -9,7 +9,7 @@
     "sh test/real/audit-lock-files.sh"
   ],
   "test": {
-    "run": "node .github/scripts/retry.mts 4 3 -- node_modules/.bin/playwright install --with-deps chromium firefox webkit && npm test",
+    "run": "node test/real/retry.mts 4 3 -- node_modules/.bin/playwright install --with-deps chromium firefox webkit && npm test",
     "on": [{ "node": "26" }]
   },
   "build": { "run": "npm pack", "files": "confection-*.tgz" },

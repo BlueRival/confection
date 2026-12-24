@@ -6,7 +6,7 @@ import { defineConfig } from 'vitest/config';
 // The floors of the coverage only go up: spec-support/write-metrics.ts raises them in metrics.json.
 const floors = JSON.parse(fs.readFileSync('metrics.json', 'utf8')).coverage.builder;
 
-// The coverage does not reach code that runs in a browser, nor the release scripts that release-tests/commands.test.mts runs as commands. framework-tests/match-font.test.ts tests measure-fonts.ts.
+// The coverage does not reach code that runs in a browser. framework-tests/match-font.test.ts tests measure-fonts.ts.
 // Temporary folders go in /tmp, as on Linux, where it is only 1 level below the root. A test that names the temporary folder itself as the base of a
 // removal then fails here too, not only on Linux.
 export default defineConfig({
@@ -15,26 +15,8 @@ export default defineConfig({
     env: { TMPDIR: '/tmp' },
     coverage: {
       provider: 'v8',
-      include: ['builder/**/*.ts', '.github/scripts/*.mts', 'lint/*.mts'],
-      exclude: [
-        'builder/**/*.test.ts',
-        'lint/**/*.test.mts',
-        'builder/**/*.spec.ts',
-        'builder/compiled/**',
-        'builder/font-match/measure-fonts.ts',
-        '.github/scripts/change-scope.mts',
-        '.github/scripts/publish-tag.mts',
-        '.github/scripts/release-order.mts',
-        '.github/scripts/rerun.mts',
-        '.github/scripts/version-above.mts',
-        '.github/scripts/waited-for-order.mts',
-        '.github/scripts/retry.mts',
-        '.github/scripts/queue-head.mts',
-        '.github/scripts/checks.mts',
-        '.github/scripts/release-source.mts',
-        '.github/scripts/test-time.mts',
-        '.github/scripts/release-time.mts',
-      ],
+      include: ['builder/**/*.ts', 'lint/*.mts'],
+      exclude: ['builder/**/*.test.ts', 'lint/**/*.test.mts', 'builder/**/*.spec.ts', 'builder/compiled/**', 'builder/font-match/measure-fonts.ts'],
       reporter: ['text-summary', 'json-summary'],
       thresholds: floors,
     },

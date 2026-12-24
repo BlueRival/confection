@@ -30,7 +30,8 @@ and runs the example of the project page (`site/pages/overview/public`) as the p
 npm stays offline in that test, so the packages of the four applications must be in the npm cache. To fill it the first time, run
 `npm_config_offline=false npm run test:trial`.
 
-GitHub runs all of this on every push to `main` and on every pull request, together with the type check and the coverage (`.github/workflows/tests.yml`).
+GitHub runs all of this on every pull request, together with the type check and the coverage. `.github/pipeline.json` lists the commands, and the shared
+release workflow of BlueRival (https://github.com/BlueRival/.github-oss) runs them.
 
 `npm run -s test:screen-reader:report` builds the library and has Orca, the screen reader of Linux, read every sample aloud in Docker containers. It takes
 minutes, so it is not part of `npm test`; run it on demand or on a schedule. It prints a short report and writes it to `.screen-reader/reports/`, and it
@@ -47,9 +48,8 @@ New code comes with its tests, written first. A test that passes only some of th
 
 `metrics.json` holds the health numbers of the project: the coverage floors, the tests of each suite, and the open vulnerabilities. Each number only
 holds or improves. After `npm run test:coverage` and `npm run test:elements:coverage`, `npm run -s metrics:write` records the new numbers and fails
-when one got worse; the "Coverage" check of a pull request does the same without writing. `.github/test-time.json` holds the limit of a whole CI run in
-minutes, and the "Test time" check warns when a run takes longer. `.github/release-time.json` holds the limit of a release, from its merge to
-npm, and the last step of the release says how long it took against it.
+when one got worse; the check of a pull request does the same without writing. In `.github/pipeline.json`, `testTimeMinutes` is the limit of all checks
+of a pull request and `releaseTimeMinutes` the limit of a release, from its merge to npm. A run that takes longer gets a warning.
 
 ## Open a pull request
 
@@ -62,7 +62,7 @@ npm, and the last step of the release says how long it took against it.
      something a user relies on, such as the name of a tag, setting, slot, event, token or config key. A `major` change comes with an upgrade note in
      its change log entry.
 3. End the description with `Closes #<issue number>`.
-4. Every required check passes. The checks "Change scope" and "Change log" show the version the pull request would get.
+4. Every required check passes. The check "OSS / Description" reads the two sections and shows the version the pull request would get.
 5. An admin of the repository reviews and approves it. The release queue then merges it and releases it. Nobody sets a version or a tag by hand.
 
 [RELEASING.md](RELEASING.md) says how the release queue works.

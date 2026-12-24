@@ -2,8 +2,7 @@
 
 <img src="https://bluerival.com/oss/confection/_assets/_mascot/icon_center_300.png" alt="The confection peacock" width="180" align="right">
 
-[![Tests](https://github.com/BlueRival/confection/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/tests.yml)
-[![Security](https://github.com/BlueRival/confection/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/security.yml)
+[![Release](https://github.com/BlueRival/confection/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/release.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/BlueRival/confection/badge)](https://scorecard.dev/viewer/?uri=github.com/BlueRival/confection)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18624/badge)](https://www.bestpractices.dev/projects/18624)
 [![Socket Badge](https://badge.socket.dev/npm/package/confection)](https://badge.socket.dev/npm/package/confection)

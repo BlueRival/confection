@@ -1,4 +1,4 @@
-// retry.mts, run as a workflow runs it: a command with a time limit for each attempt, run
+// retry.mts, run as the release workflow runs it: a command with a time limit for each attempt, run
 // again when it fails or runs out of time. The commands here are small Node.js programs that
 // stand in for a slow or failing download.
 
@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, it } from 'vitest';
 
-const RETRY = fileURLToPath(new URL('../.github/scripts/retry.mts', import.meta.url));
+const RETRY = fileURLToPath(new URL('../test/real/retry.mts', import.meta.url));
 
 interface Ran {
   readonly status: number | null;

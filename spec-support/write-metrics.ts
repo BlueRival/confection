@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
-import { releaseSeconds } from '../.github/scripts/release-time-rules.mts';
+import { releaseSeconds } from './release-time.ts';
 import { listedSuites, metricsSchema, nextMetrics } from './metrics.ts';
 import type { Coverage, Measured, MeasuredRelease } from './metrics.ts';
 
@@ -24,7 +24,7 @@ const scriptsSchema = z.object({ scripts: z.record(z.string(), z.string()) });
 const scorecardSchema = z.object({ score: z.number().min(0).max(10) });
 // https://registry.npmjs.org/<package> gives the time of each version and the version tagged latest.
 const registrySchema = z.object({ 'dist-tags': z.object({ latest: z.string() }), time: z.record(z.string(), z.string()) });
-const limitSchema = z.object({ limitMinutes: z.number().positive() });
+const pipelineSchema = z.object({ releaseTimeMinutes: z.number().positive() });
 // Written here, not read from package.json: nothing that comes from a file goes into an address this script fetches.
 const SCORECARD = 'https://api.securityscorecards.dev/projects/github.com/BlueRival/confection';
 const REGISTRY = 'https://registry.npmjs.org/confection';
@@ -73,7 +73,7 @@ async function fetchScorecard(): Promise<number> {
   return scorecardSchema.parse(await response.json()).score;
 }
 
-/** How long the latest release on npm took from its merge commit, the tagged commit, to npm, against the limit of .github/release-time.json. */
+/** How long the latest release on npm took from its merge commit, the tagged commit, to npm, against the limit in .github/pipeline.json. */
 async function fetchRelease(): Promise<MeasuredRelease> {
   const response = await fetch(REGISTRY);
   if (!response.ok) {
@@ -86,7 +86,7 @@ async function fetchRelease(): Promise<MeasuredRelease> {
   if (seconds === null) {
     throw new Error(`npm gives no time for ${version}, the version it tags latest.`);
   }
-  const { limitMinutes } = limitSchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, '.github/release-time.json'), 'utf8')));
+  const { releaseTimeMinutes: limitMinutes } = pipelineSchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, '.github/pipeline.json'), 'utf8')));
   return { version, minutes: Math.round(seconds / 6) / 10, limitMinutes };
 }
 

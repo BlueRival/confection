@@ -14,8 +14,8 @@
     }
   },
   "testDefinitions": {
-    "test:units": 692,
-    "test:specs": 1840,
+    "test:units": 550,
+    "test:specs": 1845,
     "test:minify": 4,
     "test:match-font": 4,
     "test:packaging": 49,
@@ -24,12 +24,12 @@
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.2.40",
-    "minutes": 22.6
+    "version": "0.3.0",
+    "minutes": 21.7
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
-    "testTime": ".github/test-time.json",
+    "testTime": ".github/pipeline.json",
     "lintWarnings": ".oxlintrc.json: denyWarnings makes every warning fail the check, so the count is held at 0",
     "bestPracticesLevel": "https://www.bestpractices.dev/projects/18624: passing since 2026-12-23"
   }

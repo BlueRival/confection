@@ -7,7 +7,6 @@ updates:
   - package-ecosystem: npm
     directories:
       - /
-      - /.github/scripts
       - /trial-apps/angular
       - /trial-apps/react
       - /trial-apps/vue
