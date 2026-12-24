@@ -1,3 +1,7 @@
+## 0.3.16 - 2026-12-24
+
+- Internal: the team that owns the code has a new name.
+
 ## 0.3.15 - 2026-12-24
 
 - Added: A document of every setting of the config.
