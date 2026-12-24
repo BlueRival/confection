@@ -20,7 +20,7 @@ it('opens with the badges whose sources exist, in the order of the open-source s
     '<img src="https://bluerival.com/oss/confection/_assets/_mascot/icon_center_300.png" alt="The confection peacock" width="180" align="right">',
     '',
   ]);
-  expect(badges.map(({ name }) => name)).toEqual(['Release', 'OpenSSF Scorecard', 'Socket Badge']);
+  expect(badges.map(({ name }) => name)).toEqual(['Release', 'codecov', 'Quality Gate Status', 'OpenSSF Scorecard', 'Socket Badge']);
 });
 
 it('shows the status of workflows that this repository has', () => {
@@ -31,6 +31,8 @@ it('shows the status of workflows that this repository has', () => {
   }
   expect(badges.map(({ link }) => link.replace(/^https:\/\/github\.com\/BlueRival\/confection\//u, ''))).toEqual([
     ...workflows.map((file) => `actions/workflows/${file}`),
+    'https://codecov.io/gh/BlueRival/confection',
+    'https://sonarqube.us/summary/new_code?id=BlueRival_confection',
     'https://scorecard.dev/viewer/?uri=github.com/BlueRival/confection',
     'https://badge.socket.dev/npm/package/confection',
   ]);

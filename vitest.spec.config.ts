@@ -20,7 +20,7 @@ export default defineConfig({
       provider: 'v8',
       include: ['.spec/compiled/**/*.js', 'src/**/*.ts'],
       exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts', 'src/**/*.samples.ts', 'src/**/*.d.ts', 'src/generated/**'],
-      reporter: ['text-summary', 'json-summary', 'json'],
+      reporter: ['text-summary', 'json-summary', 'json', 'lcovonly'],
       reportsDirectory: 'coverage/elements',
       // The floors only go up: spec-support/write-metrics.ts raises them in metrics.json.
       thresholds: JSON.parse(fs.readFileSync('metrics.json', 'utf8')).coverage.elements,
