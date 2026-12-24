@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.3.19 - 2026-12-24
+
+- Internal: number functions are called by their names on `Number`, and a lint rule holds that.
+
 ## 0.3.18 - 2026-12-24
 
 - Fixed: the column chooser, the transfer list, the data tables, the user menu and the tooltips of stacked bar, stacked column and pyramid charts no longer show English words on a page in another language.
