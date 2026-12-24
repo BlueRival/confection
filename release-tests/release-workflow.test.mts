@@ -16,9 +16,9 @@ describe('the shared release workflow', () => {
   });
 
   it('checks the lock file at the top, and audit-lock-files.sh every other one that Dependabot updates', () => {
-    const updated = [...read('.github', 'dependabot.yml').matchAll(/^ {6}- \/(?<folder>\S+)$/gmu)].map((match) => match.groups?.['folder']);
+    const updated = [...read('.github', 'dependabot.yml').matchAll(/^ {6}- \/(?<folder>\S+)$/gmu)].map((match) => match.groups?.['folder'] ?? '');
     const audited = /^for folder in (?<folders>.+); do$/mu.exec(read('test', 'real', 'audit-lock-files.sh'))?.groups?.['folders']?.split(' ');
     assert.ok(updated.length > 0);
-    assert.deepEqual(audited?.toSorted(), updated.toSorted());
+    assert.deepEqual(new Set(audited), new Set(updated));
   });
 });
