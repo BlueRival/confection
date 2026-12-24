@@ -26,11 +26,13 @@ bars.addEventListener('cf-point-focus', (event) => event.detail.total); // does 
 
 const drawing = document.createElement('cf-echart');
 drawing.option = { tooltip: { formatter: (point: { name: string }) => point.name }, series: [{ type: 'bar', data: [1, 2] }] };
-drawing.option = { series: Symbol('bar') }; // does not compile: an option holds values and functions
+const symbolDrawing = document.createElement('cf-echart');
+symbolDrawing.option = { series: Symbol('bar') }; // does not compile: an option holds values and functions
 
 const cards = document.createElement('cf-card-collection');
 cards.cards = [{ title: 'Report', status: { label: 'Done', tone: 'success' }, pages: 12 }];
-cards.cards = [{ title: 'Report', open: () => true }]; // does not compile: a field of a card holds data, not a function
+const openCards = document.createElement('cf-card-collection');
+openCards.cards = [{ title: 'Report', open: () => true }]; // does not compile: a field of a card holds data, not a function
 
 const combobox = document.createElement('cf-combobox');
 combobox.addEventListener('cf-filter-error', (event) => event.detail.error.message);
