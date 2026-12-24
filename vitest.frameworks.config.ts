@@ -15,8 +15,6 @@ const MATCH_FONT = 'framework-tests/match-font.test.ts';
 
 export default defineConfig({
   test: {
-    // WebKit draws a blurred shadow once before the pages load (library-tests/blurred-shadow.ts).
-    globalSetup: ['library-tests/warm-blur.ts'],
     projects: [
       ...ENGINE_NAMES.map((engine) => ({
         test: { name: engine, include: ['framework-tests/**/*.test.ts'], exclude: [MATCH_FONT], hookTimeout, provide: { engine } },

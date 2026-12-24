@@ -8,7 +8,6 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     include: ['library-tests/**/*.test.ts'],
-    globalSetup: ['library-tests/warm-blur.ts'],
     env: { TMPDIR: '/tmp' },
     hookTimeout: 60_000,
     testTimeout: 60_000,
