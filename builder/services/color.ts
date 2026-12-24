@@ -12,7 +12,7 @@ export function hexToRgb(hex: string): Rgb {
   if (match?.[1] === undefined) {
     throw new BuilderError(`Not a 6-digit hex color: ${hex}`);
   }
-  const value = parseInt(match[1], 16);
+  const value = Number.parseInt(match[1], 16);
   return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
 }
 

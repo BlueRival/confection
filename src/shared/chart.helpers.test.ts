@@ -69,7 +69,7 @@ describe('the text of a value', () => {
       '87.3%',
       '12.4K',
     ]);
-    expect([null, undefined, NaN].map((v) => formatValue(v, { unit: 'ms' }))).toEqual(['No data', 'No data', 'No data']);
+    expect([null, undefined, Number.NaN].map((v) => formatValue(v, { unit: 'ms' }))).toEqual(['No data', 'No data', 'No data']);
   });
 });
 

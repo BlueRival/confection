@@ -68,7 +68,7 @@ export class CfMasonry {
     const places = placeItems(
       items.map((item) => item.offsetHeight),
       columns,
-      parseFloat(style.rowGap),
+      Number.parseFloat(style.rowGap),
     );
     items.forEach((item, index) => {
       item.style.setProperty('--_column', String((places[index]?.column ?? 0) + 1));

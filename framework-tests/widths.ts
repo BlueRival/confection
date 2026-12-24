@@ -85,7 +85,7 @@ function readFaults(): string[] {
     style.display === 'contents' || part.checkVisibility({ visibilityProperty: true });
   const hasBorder = (style: CSSStyleDeclaration): boolean =>
     ['static', 'relative'].includes(style.position) &&
-    [style.borderTopWidth, style.borderBottomWidth, style.borderLeftWidth, style.borderTopLeftRadius].every((size) => parseFloat(size) > 0) &&
+    [style.borderTopWidth, style.borderBottomWidth, style.borderLeftWidth, style.borderTopLeftRadius].every((size) => Number.parseFloat(size) > 0) &&
     style.borderTopColor !== 'rgba(0, 0, 0, 0)';
   const holds = (outer: Edges, inner: Edges): boolean =>
     inner.left >= outer.left - ROUNDING &&

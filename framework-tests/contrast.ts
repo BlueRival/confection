@@ -84,7 +84,7 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
     if (source instanceof SVGGradientElement) {
       return math.segmentsOf(
         [...source.querySelectorAll('stop')].map((stop) =>
-          colorOf(getComputedStyle(stop).stopColor, opacity * parseFloat(getComputedStyle(stop).stopOpacity)),
+          colorOf(getComputedStyle(stop).stopColor, opacity * Number.parseFloat(getComputedStyle(stop).stopOpacity)),
         ),
       );
     }
@@ -99,8 +99,8 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
   // The colors one shape inside a pattern draws, its fill and its line.
   const inksOf = (part: Element, opacity: number): Color[] => {
     const style = getComputedStyle(part);
-    const fill = style.fill === 'none' ? [] : [colorOf(style.fill, opacity * parseFloat(style.fillOpacity))];
-    return style.stroke === 'none' ? fill : fill.concat([colorOf(style.stroke, opacity * parseFloat(style.strokeOpacity))]);
+    const fill = style.fill === 'none' ? [] : [colorOf(style.fill, opacity * Number.parseFloat(style.fillOpacity))];
+    return style.stroke === 'none' ? fill : fill.concat([colorOf(style.stroke, opacity * Number.parseFloat(style.strokeOpacity))]);
   };
   // The shapes of the drawing that are drawn before a text of a drawing and under its middle, the nearest first.
   const shapesUnder = (text: SVGGraphicsElement): Segment[][] | string => {
@@ -116,7 +116,7 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
       if (x < place.left || x > place.right || y < place.top || y > place.bottom || style.fill === 'none') {
         continue;
       }
-      const layer = paintOf(shape, style.fill, parseFloat(style.fillOpacity));
+      const layer = paintOf(shape, style.fill, Number.parseFloat(style.fillOpacity));
       if (typeof layer === 'string') {
         return layer;
       }
@@ -183,8 +183,8 @@ export function textsBelowContrast(math: ContrastMath): Contrast {
     if (ink[3] === 0) {
       continue;
     }
-    const size = parseFloat(style.fontSize);
-    const need = size >= 24 || (size >= 18.66 && parseFloat(style.fontWeight) >= 700) ? 3 : 4.5;
+    const size = Number.parseFloat(style.fontSize);
+    const need = size >= 24 || (size >= 18.66 && Number.parseFloat(style.fontWeight) >= 700) ? 3 : 4.5;
     const backdrop = backdropOf(one);
     const kind = JSON.stringify([ink, need, backdrop]);
     if (measured.has(kind)) {

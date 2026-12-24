@@ -53,7 +53,7 @@ export const withAlpha = (value: string, alpha: number): string => {
   if (!c.startsWith('#')) {
     return c;
   }
-  const n = parseInt(c.slice(1), 16);
+  const n = Number.parseInt(c.slice(1), 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
 };
 

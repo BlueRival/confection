@@ -12,7 +12,7 @@ export const tokenMap = (values: Readonly<Record<string, string>>): ReadonlyMap<
 function emailValue(value: string): string {
   const rem = /^(-?[0-9]*\.?[0-9]+)rem$/.exec(value);
   if (rem) {
-    return `${Math.round(parseFloat(rem[1] ?? '0') * 16 * 100) / 100}px`;
+    return `${Math.round(Number.parseFloat(rem[1] ?? '0') * 16 * 100) / 100}px`;
   }
   return value.replace(/"/g, "'");
 }

@@ -76,7 +76,7 @@ const asWritten = (html: string): string => html;
 const MAKE_ROOM = `let roomAsked = false;
 const roomNeeded = ${roomNeeded.toString()};
 const NAME_ROOM = 60;
-const grown = (now, more) => parseFloat(now) + more + 'px';
+const grown = (now, more) => Number.parseFloat(now) + more + 'px';
 // Only the samples in which something changed are measured: a page holds about a thousand samples, and one of them changes at a time.
 let everySample = true;
 const changed = new Set();

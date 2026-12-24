@@ -93,7 +93,7 @@ export class CfButtonGroup {
     }
     const parent = this.host.parentElement;
     const style = parent && getComputedStyle(parent);
-    const available = parent && style ? parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) : 0;
+    const available = parent && style ? parent.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight) : 0;
     if (available >= this.naturalWidth) {
       this.stacked = false;
     }
