@@ -4,7 +4,6 @@
 
 [![Release](https://github.com/BlueRival/confection/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/BlueRival/confection/actions/workflows/release.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/BlueRival/confection/badge)](https://scorecard.dev/viewer/?uri=github.com/BlueRival/confection)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18624/badge)](https://www.bestpractices.dev/projects/18624)
 [![Socket Badge](https://badge.socket.dev/npm/package/confection)](https://badge.socket.dev/npm/package/confection)
 
 **Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.**

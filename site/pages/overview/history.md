@@ -1,3 +1,7 @@
+## 0.3.11 - 2026-12-24
+
+- Changed: The README and the project page no longer show the OpenSSF Best Practices badge.
+
 ## 0.3.10 - 2026-12-24
 
 - Internal: Bump the npm group across 4 directories with 8 updates

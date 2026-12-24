@@ -17,9 +17,6 @@ badges:
   - text: 'OpenSSF Scorecard'
     picture: https://api.scorecard.dev/projects/github.com/BlueRival/confection/badge
     href: https://scorecard.dev/viewer/?uri=github.com/BlueRival/confection
-  - text: 'OpenSSF Best Practices'
-    picture: https://www.bestpractices.dev/projects/18624/badge
-    href: https://www.bestpractices.dev/projects/18624
   - text: 'Socket Badge'
     picture: https://badge.socket.dev/npm/package/confection
     href: https://badge.socket.dev/npm/package/confection
