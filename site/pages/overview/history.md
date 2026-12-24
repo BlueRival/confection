@@ -1,3 +1,7 @@
+## 0.3.2 - 2026-12-24
+
+- Internal: The examples of wrong use no longer replace each other's values.
+
 ## 0.3.1 - 2026-12-24
 
 - Internal: The badge row shows only what a test, a scanner or an outside service proves.
