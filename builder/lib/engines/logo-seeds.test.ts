@@ -4,7 +4,7 @@ import { parseConfig } from '../../config/parse-config.ts';
 import { parseTokenRoles } from '../../pipeline/token-roles.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { generateTokens } from './index.ts';
-import { seedsFromLogo } from './logo-seeds.ts';
+import { decodePng, seedsFromLogo } from './logo-seeds.ts';
 import { registryOf } from './registry.ts';
 
 const chunk = (type: string, data: Buffer): Buffer => {
@@ -19,13 +19,15 @@ interface Picture {
   readonly depth?: number;
   readonly colorType?: number;
   readonly interlace?: number;
+  /** The number of rows the header names, when it is not the number of rows there are. */
+  readonly height?: number;
 }
 
 // A PNG of rows of bytes, each row with its filter byte first.
-function png({ width, rows, depth = 8, colorType = 6, interlace = 0 }: Picture): Buffer {
+function png({ width, rows, depth = 8, colorType = 6, interlace = 0, height = rows.length }: Picture): Buffer {
   const header = Buffer.alloc(13);
   header.writeUInt32BE(width, 0);
-  header.writeUInt32BE(rows.length, 4);
+  header.writeUInt32BE(height, 4);
   header.set([depth, colorType, 0, 0, interlace], 8);
   return Buffer.concat([
     Buffer.from('89504e470d0a1a0a', 'hex'),
@@ -66,6 +68,17 @@ describe('seedsFromLogo', () => {
     const colors = seedsFromLogo(png({ width: 4, rows: [none, sub, up, average, paeth] }));
     expect(colors).toHaveLength(1);
     expect(colors[0]?.hex).toBe('#2D6A4F');
+  });
+
+  it('fills a Paeth row from the pixel above and to the left when that one is the nearest', () => {
+    // In each channel the left pixel is 100, the one above 200 and the one between them 150: the guess is 100 + 200 - 150, so the one between is taken.
+    const first = [0, 150, 150, 150, 200, 200, 200];
+    const second = [4, 256 - 50, 256 - 50, 256 - 50, 0, 0, 0];
+    expect([...decodePng(png({ width: 2, colorType: 2, rows: [first, second] })).data.subarray(6)]).toEqual([100, 100, 100, 150, 150, 150]);
+  });
+
+  it('reads a PNG that was cut short as far as it goes', () => {
+    expect(seedsFromLogo(png({ width: 1, rows: [[0, ...GREEN]], height: 3 }))).toEqual([{ hex: '#2D6A4F', share: 1 }]);
   });
 
   it('reads a PNG with no opacity', () => {
