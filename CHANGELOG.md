@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.3.1 - 2026-12-24
+
+- Internal: The badge row shows only what a test, a scanner or an outside service proves.
+
 ## 0.3.0 - 2026-12-24
 
 - Changed: the types of chart rows, cards, filter values, chart options and email data say what they may hold, where they took anything before. To upgrade TypeScript code: remove functions and class instances from chart rows and cards, and turn dates in email data into texts. For an object typed with an `interface`, use a `type`, because TypeScript does not take an interface here.
