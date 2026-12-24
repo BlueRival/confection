@@ -32,8 +32,8 @@ import { readEmailTemplates } from './builders/email/read-email-templates.ts';
 import { makeTheme, SOURCE_PREFIX, writeAll } from './make-theme.ts';
 
 // How the names of the files end that are beside the source and are not part of what a build compiles: a spec file and a test file test the source, and a file of
-// samples holds the element as a page would use it.
-const BESIDE_THE_SOURCE = ['.spec.ts', '.test.ts', '.samples.ts', '.guidance.md'];
+// samples holds the element as a page would use it. The tsconfig.json of the folder is for editors and the linter, and extends a file outside the source.
+const BESIDE_THE_SOURCE = ['.spec.ts', '.test.ts', '.samples.ts', '.guidance.md', 'tsconfig.json'];
 
 // The tsconfig that compiles the copy of the source. It sits in the root of the library, so Stencil and TypeScript read its "include" alike.
 const COPY_TSCONFIG = 'tsconfig.build.json';

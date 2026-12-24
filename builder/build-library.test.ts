@@ -38,7 +38,7 @@ const text = (name: string, ...parts: string[]): string => fs.readFileSync(at(na
 async function build(name: string, config: ReturnType<typeof parseConfig>): Promise<void> {
   const root = path.join(base, name);
   fs.mkdirSync(path.join(root, 'src'), { recursive: true });
-  for (const entry of fs.readdirSync(SOURCE).filter((one) => one !== 'generated')) {
+  for (const entry of fs.readdirSync(SOURCE).filter((one) => one !== 'generated' && one !== 'tsconfig.json')) {
     fs.symlinkSync(path.join(SOURCE, entry), path.join(root, 'src', entry));
   }
   // What an earlier build left, which this build must not keep.

@@ -34,6 +34,12 @@ describe('an email template', () => {
     expect(() => renderTemplate('{{person.name}}', { person: {} })).toThrow('Template value is missing: person.name');
   });
 
+  it('names a value that is a list or an object, which has no text of its own', () => {
+    for (const person of [['Ada'], { name: 'Ada' }]) {
+      expect(() => renderTemplate('{{person}}', { person })).toThrow('Template value is a list or an object, not a text: person');
+    }
+  });
+
   it('names a tag that is not closed, not opened, not known, or out of place', () => {
     expect(() => renderTemplate('{{#if a}}', {})).toThrow('Unclosed {{#if}}');
     expect(() => renderTemplate('{{/if}}', {})).toThrow('Unexpected {{/if}}');
