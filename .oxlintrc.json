@@ -20,6 +20,8 @@
     "typescript/no-explicit-any": "error",
     "typescript/no-non-null-assertion": "error",
     "typescript/ban-ts-comment": "error",
+    // `Number.parseFloat`, not the global `parseFloat`: SonarQube asks for the same (S7773).
+    "unicorn/prefer-number-properties": "error",
     // A leading underscore marks the inner state of a component (`@State() _active`), so that it is never taken for one of its public properties.
     "no-underscore-dangle": "off",
     // An import for its effect is how a component library works: it defines the custom elements of a module, or loads a style sheet.

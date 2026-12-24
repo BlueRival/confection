@@ -134,7 +134,7 @@ function parseLiteral(text: string): number[] | null {
   if (hex) {
     const digits = hex[1] ?? '';
     const h = digits.length === 3 ? [...digits].map((c) => c + c).join('') : digits;
-    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+    return [0, 2, 4].map((i) => Number.parseInt(h.slice(i, i + 2), 16));
   }
   const rgb = /^rgb\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)\s*\)$/.exec(text);
   if (rgb) {

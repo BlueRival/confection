@@ -93,7 +93,7 @@ export class CfCarousel {
     }
     const item = one.getBoundingClientRect().width;
     const step = two ? Math.abs(two.getBoundingClientRect().left - one.getBoundingClientRect().left) : item;
-    const ring = parseFloat(getComputedStyle(this.row).paddingInlineStart) || 0;
+    const ring = Number.parseFloat(getComputedStyle(this.row).paddingInlineStart) || 0;
     return step > 0 ? { view: this.row.offsetWidth - 2 * ring, item, step, count: this.items().length } : null;
   }
 

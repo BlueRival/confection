@@ -8,7 +8,7 @@ export function hexToRgb(hex: string): readonly [number, number, number] {
   if (!m) {
     throw new Error(`Not a 6-digit hex color: ${hex}`);
   }
-  const n = parseInt(String(m[1]), 16);
+  const n = Number.parseInt(String(m[1]), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 

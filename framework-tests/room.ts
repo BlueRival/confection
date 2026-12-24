@@ -18,9 +18,9 @@ export function roomNeeded(section: HTMLElement): Room {
   // The margins of the section are part of its room: the page makes the one above taller for what opens upward. At the sides they reach the edges of the window.
   const style = getComputedStyle(section);
   const room = {
-    top: box.top - parseFloat(style.marginTop),
-    left: box.left - parseFloat(style.marginLeft),
-    right: box.right + parseFloat(style.marginRight),
+    top: box.top - Number.parseFloat(style.marginTop),
+    left: box.left - Number.parseFloat(style.marginLeft),
+    right: box.right + Number.parseFloat(style.marginRight),
   };
   const need = { top: 0, left: 0, right: 0, bottom: section.scrollHeight - section.clientHeight };
   // A part is in a modal window also when a component passes it through a slot into a window of its own.

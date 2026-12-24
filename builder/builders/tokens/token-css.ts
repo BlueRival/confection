@@ -86,7 +86,7 @@ function colorCss(color: Color): string {
   if (color.alpha === undefined || color.alpha === 1) {
     return color.hex;
   }
-  const [r, g, b] = [1, 3, 5].map((start) => parseInt(color.hex.slice(start, start + 2), 16));
+  const [r, g, b] = [1, 3, 5].map((start) => Number.parseInt(color.hex.slice(start, start + 2), 16));
   return `rgb(${r} ${g} ${b} / ${num(color.alpha)})`;
 }
 
@@ -155,8 +155,8 @@ const px = (dimension: Dimension): number => dimension.value * 16;
 function fluidCss(fluid: Fluid): string {
   const min = px(fluid.min);
   const max = px(fluid.max);
-  const viewportMin = parseFloat(fluid.minViewport);
-  const viewportMax = parseFloat(fluid.maxViewport);
+  const viewportMin = Number.parseFloat(fluid.minViewport);
+  const viewportMax = Number.parseFloat(fluid.maxViewport);
   const slope = (max - min) / (viewportMax - viewportMin);
   return `clamp(${num(min / 16)}rem, calc(${num(min / 16)}rem + ${num(slope * 100)}vw - ${num(slope * viewportMin)}px), ${num(max / 16)}rem)`;
 }

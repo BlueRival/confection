@@ -5,13 +5,13 @@ import type { OptionObject, Tokens } from './echart.types';
 export function readTokens(element: HTMLElement): Tokens {
   const cs = getComputedStyle(element);
   const raw = (name: string): string => cs.getPropertyValue(name).trim();
-  const root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const root = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const px = (name: string): number => {
     const v = raw(name);
-    return v.endsWith('rem') ? parseFloat(v) * root : parseFloat(v) || 0;
+    return v.endsWith('rem') ? Number.parseFloat(v) * root : Number.parseFloat(v) || 0;
   };
   const color = (name: string): string => normalize(raw(name));
-  const num = (name: string): number => parseFloat(raw(name)) || 0;
+  const num = (name: string): number => Number.parseFloat(raw(name)) || 0;
   return {
     family: raw('--cf-font-family-text'),
     categorical: CATEGORICAL.map((n) => color(`--cf-color-dataviz-categorical-${n}`)),
@@ -42,8 +42,8 @@ export function readTokens(element: HTMLElement): Tokens {
     layer: raw('--cf-z-tooltip'),
     selected: num('--cf-opacity-state-selected'),
     hover: num('--cf-opacity-state-hover'),
-    duration: px('--cf-motion-duration-moderate') || parseFloat(raw('--cf-motion-duration-moderate')) || 0,
-    durationFast: parseFloat(raw('--cf-motion-duration-fast')) || 0,
+    duration: px('--cf-motion-duration-moderate') || Number.parseFloat(raw('--cf-motion-duration-moderate')) || 0,
+    durationFast: Number.parseFloat(raw('--cf-motion-duration-fast')) || 0,
   };
 }
 
