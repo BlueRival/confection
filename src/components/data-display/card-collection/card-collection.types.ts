@@ -1,3 +1,4 @@
+import type { FieldValue } from '../../../shared/printable';
 import type { SortOrder, StatusTone } from '../../../shared/setting-types';
 
 /** The status of one card: a label and an optional tone of the status pill. */
@@ -16,7 +17,7 @@ export interface CollectionCard {
   readonly meta?: string;
   readonly status?: CardStatus;
   /** Any other field of a card can be the sort key of a sort option. */
-  readonly [key: string]: unknown;
+  readonly [key: string]: FieldValue | CardStatus;
 }
 
 /** One choice of the sort field. */

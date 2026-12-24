@@ -17,3 +17,24 @@ select.error = 3; // does not compile: an error is a text
 const banner = document.createElement('cf-alert-banner');
 banner.addEventListener('cf-close', (event) => event.detail.reason === 'timeout'); // does not compile: the reason is close-button only
 banner.addEventListener('cf-close', (event) => event.detail.by); // does not compile: the event carries no such detail
+
+const bars = document.createElement('cf-bar-chart');
+bars.data = [{ label: 'May', value: 3, region: { name: 'West' }, since: new Date(0) }];
+bars.data = [{ label: 'May', onPick: () => 'West' }]; // does not compile: a field of a row holds data, not a function
+bars.addEventListener('cf-point-focus', (event) => event.detail.value?.toFixed());
+bars.addEventListener('cf-point-focus', (event) => event.detail.total); // does not compile: the reading of a bar has no total
+
+const drawing = document.createElement('cf-echart');
+drawing.option = { tooltip: { formatter: (point: { name: string }) => point.name }, series: [{ type: 'bar', data: [1, 2] }] };
+drawing.option = { series: Symbol('bar') }; // does not compile: an option holds values and functions
+
+const cards = document.createElement('cf-card-collection');
+cards.cards = [{ title: 'Report', status: { label: 'Done', tone: 'success' }, pages: 12 }];
+cards.cards = [{ title: 'Report', open: () => true }]; // does not compile: a field of a card holds data, not a function
+
+const combobox = document.createElement('cf-combobox');
+combobox.addEventListener('cf-filter-error', (event) => event.detail.error.message);
+combobox.addEventListener('cf-filter-error', (event) => event.detail.error.status); // does not compile: the error is an Error
+
+const filters = document.createElement('cf-filter-bar');
+filters.addEventListener('cf-filters-change', (event) => event.detail.filters.map(({ value }) => value.trim())); // does not compile: a value may be no text

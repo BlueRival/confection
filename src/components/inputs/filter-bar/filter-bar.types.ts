@@ -1,8 +1,10 @@
+import type { FieldValue } from '../../../shared/printable';
+
 // One active filter of a filter bar. The control is the element that holds the filter, and the key tells one tag from another.
 export interface ActiveFilter {
   name: string;
   label: string;
-  value: unknown;
+  value: FieldValue;
   text: string;
   search: boolean;
   control: Element;

@@ -1,4 +1,4 @@
-import type { OptionObject, Tokens } from './echart.types';
+import type { OptionObject, OptionValue, Tokens } from './echart.types';
 
 // Every key with this name holds a color: color, itemStyle.color, lineStyle.color, areaStyle.color, and label colors.
 const COLOR_KEYS = ['color'];
@@ -57,20 +57,19 @@ export const withAlpha = (value: string, alpha: number): string => {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
 };
 
-// What begin makes of a value: the value itself, or the empty copy that the loop fills.
-type Copied<Value> = Value | OptionObject | Array<Copied<Value>>;
-type Copy<Value> = { kind: 'list'; src: readonly Value[]; dst: Array<Copied<Value>> } | { kind: 'object'; src: OptionObject; dst: OptionObject };
+// A list or an object of the option, and the empty copy of it that the loop fills.
+type Copy = { kind: 'list'; src: readonly OptionValue[]; dst: OptionValue[] } | { kind: 'object'; src: OptionObject; dst: OptionObject };
 
 // A copy of one value, to be filled by the loop of stripColors: an empty list or object for a list of objects or an object, or the value itself.
 // An array of numbers or of [x, y] pairs is data. It holds no color setting, so it is not copied.
-function begin<Value>(value: Value, pending: Array<Copy<Value>>): Copied<Value> {
+function begin(value: OptionValue, pending: Copy[]): OptionValue {
   if (Array.isArray(value)) {
-    const items: Value[] = value;
+    const items: readonly OptionValue[] = value;
     const first = items[0];
     if (!items.length || typeof first !== 'object' || Array.isArray(first) || first === null) {
       return value;
     }
-    const dst: Array<Copied<Value>> = [];
+    const dst: OptionValue[] = [];
     pending.push({ kind: 'list', src: items, dst });
     return dst;
   }
@@ -84,8 +83,8 @@ function begin<Value>(value: Value, pending: Array<Copy<Value>>): Copied<Value> 
 
 // Removes every color key from the option, copying objects and leaving large numeric data arrays as they are. The copy is made with a stack of
 // the objects still to copy, so a deep option needs no recursion. `found` tells whether anything was removed.
-export function stripColors<Node>(node: Node): { value: Copied<Node>; found: boolean } {
-  const pending: Array<Copy<Node>> = [];
+export function stripColors(node: OptionValue): { value: OptionValue; found: boolean } {
+  const pending: Copy[] = [];
   const value = begin(node, pending);
   let found = false;
   for (let job = pending.pop(); job; job = pending.pop()) {

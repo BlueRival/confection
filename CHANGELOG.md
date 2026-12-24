@@ -6,6 +6,12 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.3.0 - 2026-12-24
+
+- Changed: the types of chart rows, cards, filter values, chart options and email data say what they may hold, where they took anything before. To upgrade TypeScript code: remove functions and class instances from chart rows and cards, and turn dates in email data into texts. For an object typed with an `interface`, use a `type`, because TypeScript does not take an interface here.
+- Changed: `cf-filter-error` always carries an `Error`. To upgrade: when your filter fails with something else, read it from `detail.error.cause`.
+- Changed: the details of `cf-point-focus` of the bar charts, the scatter plots and the status strip have a type. To upgrade TypeScript code: remove casts of `event.detail` that no longer compile.
+
 ## 0.2.40 - 2026-12-23
 
 - Added: the README and the project page show the OpenSSF Best Practices badge.

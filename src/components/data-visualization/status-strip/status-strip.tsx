@@ -4,7 +4,7 @@ import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
-import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
+import type { ChartPoint, ChartReading, ChartRow, RowFocus } from '../../../shared/chart.helpers';
 import { time } from '../../../shared/chart-parts/chart-parts';
 import { dateFormat } from '../../../shared/language/formats';
 import { BLOCK, GAP, PITCH, STRIDE, STATUS, statusOf, statusLabel } from './status-strip.helpers';
@@ -49,7 +49,7 @@ export class CfStatusStrip extends CfChart {
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
   /** When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }. */
-  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<Record<string, unknown>>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RowFocus>;
 
   protected override kind: TextKey = 'statusStrip';
 

@@ -141,8 +141,11 @@ describe('the description of the library', () => {
     // The list of icons is in the description itself, as names.
     const OUTSIDE = new Set([
       'Array',
+      'ArrayBufferView',
+      'Date',
       'Element',
       'Function',
+      'HTMLElement',
       'ICON_PATHS',
       'Map',
       'Node',

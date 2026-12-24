@@ -215,6 +215,17 @@ describe('combobox', () => {
     await rendered();
     expect([textsOf(host, '.cf-combobox__message'), textsOf(host, '[role="option"]'), failures.length]).toEqual([[], ['Apple'], 1]);
   });
+
+  it('gives cf-filter-error an Error also when the filter fails with something else, which is its cause', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { host, input } = await fruit({ filter: () => Promise.reject('offline'), options: [], debounce: 10 });
+    const failures = heard(host, 'cf-filter-error');
+    await enter(input, 'a');
+    await vi.advanceTimersByTimeAsync(10);
+    await rendered();
+    expect(failures).toEqual([{ text: 'Results could not be loaded. Try again.', error: new Error('offline', { cause: 'offline' }) }]);
+  });
 });
 
 // A popup of 200 by 300 pixels, and an anchor whose top edge is at the given distance from the top of a window that is 800 pixels tall.

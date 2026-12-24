@@ -44,7 +44,7 @@ export abstract class CfComboboxBase extends CfTextControl {
   /** When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error. */
   @Event({ eventName: 'cf-filter-error', bubbles: true, composed: true, cancelable: false }) cfFilterError!: EventEmitter<{
     text: string;
-    error: unknown;
+    error: Error;
   }>;
 
   protected editing = false;
@@ -210,12 +210,12 @@ export abstract class CfComboboxBase extends CfTextControl {
     this._loading = true;
     this._failed = false;
     let results: ComboOption[] = [];
-    let failure: { error: unknown } | null = null;
+    let failure: Error | null = null;
     try {
       results = flatten((await filter(query)) ?? []);
     } catch (error) {
       console.error('cf-combobox: the filter function failed.', error);
-      failure = { error };
+      failure = error instanceof Error ? error : new Error(String(error), { cause: error });
     }
     if (request !== this.request) {
       return;
@@ -223,14 +223,14 @@ export abstract class CfComboboxBase extends CfTextControl {
     this._results = failure ? [] : results;
     this._loading = false;
     if (failure) {
-      this.fail(failure.error);
+      this.fail(failure);
     } else {
       this.listUpdated();
     }
   }
 
   // The filter function failed: the popup says so, the status region announces it, and the page is told.
-  private fail(error: unknown): void {
+  private fail(error: Error): void {
     this._failed = true;
     this._active = -1;
     this._announce = this.filterErrorText ?? textOf(getElement(this), 'resultsFailed');

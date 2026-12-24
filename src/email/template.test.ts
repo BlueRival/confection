@@ -1,8 +1,9 @@
 // The template language of the emails: what each tag puts in the message, and the mistakes it names.
 import { describe, expect, it } from 'vitest';
 import { renderTemplate } from './template.ts';
+import type { EmailValue } from './template.ts';
 
-const shown = (value: unknown): string => renderTemplate('{{#if v}}yes{{else}}no{{/if}}{{#unless v}} none{{/unless}}', { v: value });
+const shown = (value: EmailValue): string => renderTemplate('{{#if v}}yes{{else}}no{{/if}}{{#unless v}} none{{/unless}}', { v: value });
 
 describe('an email template', () => {
   it('writes a value as text, and as it is inside three braces', () => {

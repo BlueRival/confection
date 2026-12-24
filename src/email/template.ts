@@ -25,7 +25,9 @@ interface SectionNode {
   inElse: boolean;
 }
 type TemplateNode = TextNode | ValueNode | SectionNode;
-type Scopes = readonly unknown[];
+/** A value that an email template writes or reads: a text, a number, true or false, nothing, or a list or an object of such values. */
+export type EmailValue = string | number | boolean | null | undefined | readonly EmailValue[] | { readonly [name: string]: EmailValue };
+type Scopes = readonly EmailValue[];
 interface Work {
   readonly node: TemplateNode;
   readonly scopes: Scopes;
@@ -38,10 +40,10 @@ const isSectionKind = (kind: string): kind is SectionKind => SECTION_KINDS.inclu
 const section = (type: SectionKind, name: string): SectionNode => ({ type, name, children: [], otherwise: [], inElse: false });
 // Children after {{else}} belong to `otherwise`.
 const target = (node: SectionNode): TemplateNode[] => (node.inElse ? node.otherwise : node.children);
-const isRecord = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object';
+const isRecord = (value: EmailValue): value is Readonly<Record<string, EmailValue>> => value !== null && typeof value === 'object';
 
 // The parenthesis after "var" becomes an entity too, so that no words of a message are taken for a token of the template.
-const escapeHtml = (value: unknown): string =>
+const escapeHtml = (value: EmailValue): string =>
   String(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -108,7 +110,7 @@ function parse(source: string): SectionNode {
   return root;
 }
 
-function nested(value: unknown, parts: readonly string[]): unknown {
+function nested(value: EmailValue, parts: readonly string[]): EmailValue {
   let current = value;
   for (const part of parts) {
     current = isRecord(current) ? current[part] : undefined;
@@ -116,7 +118,7 @@ function nested(value: unknown, parts: readonly string[]): unknown {
   return current;
 }
 
-function lookup(name: string, scopes: Scopes): unknown {
+function lookup(name: string, scopes: Scopes): EmailValue {
   if (name === '.') {
     return scopes[scopes.length - 1];
   }
@@ -130,7 +132,7 @@ function lookup(name: string, scopes: Scopes): unknown {
   return undefined;
 }
 
-const truthy = (value: unknown): boolean =>
+const truthy = (value: EmailValue): boolean =>
   !(value === undefined || value === null || value === false || value === '' || (Array.isArray(value) && value.length === 0));
 
 function valueText(node: ValueNode, scopes: Scopes): string {
@@ -148,7 +150,7 @@ function eachWork(node: SectionNode, scopes: Scopes): Work[] {
   if (!Array.isArray(list)) {
     return [];
   }
-  return list.flatMap((item: unknown, i) => {
+  return list.flatMap((item: EmailValue, i) => {
     const scope = isRecord(item) ? { ...item, '@first': i === 0, '@last': i === list.length - 1 } : item;
     return withScope(node.children, [...scopes, scope]);
   });
@@ -188,4 +190,4 @@ function render(root: SectionNode, scopes: Scopes): string {
 }
 
 /** The template `source` filled with `data`. A name of the template that the data lacks is an error. */
-export const renderTemplate = (source: string, data: unknown): string => render(parse(source), [{ preheaderPad: PREHEADER_PAD }, data]);
+export const renderTemplate = (source: string, data: EmailValue): string => render(parse(source), [{ preheaderPad: PREHEADER_PAD }, data]);
