@@ -6,6 +6,7 @@
 
 import { spawn } from 'node:child_process';
 import { z } from 'zod';
+import { stopWithChildren } from './stop-programs.mts';
 
 const USAGE = 'usage: retry.mts <minutes> <attempts> -- <command> [arguments]';
 const MAX_MINUTES = 60;
@@ -20,12 +21,11 @@ const argumentsSchema = z.tuple(
 /** How an attempt ended: its exit code, or undefined when it ran out of time. */
 function attempt(command: readonly string[], limit: number): Promise<number | undefined> {
   const [program = '', ...rest] = command;
-  // A group of its own, so that the time limit stops every program the command started.
-  const child = spawn(program, rest, { stdio: 'inherit', detached: true });
+  const child = spawn(program, rest, { stdio: 'inherit' });
   return new Promise((resolve) => {
     const timer = setTimeout(() => {
       if (child.pid !== undefined) {
-        process.kill(-child.pid, 'SIGKILL');
+        stopWithChildren(child.pid);
       }
       resolve(undefined);
     }, limit);
