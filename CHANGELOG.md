@@ -6,6 +6,13 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.3.15 - 2026-12-24
+
+- Added: A document of every setting of the config.
+- Added: `confection build` prints what it worked out from the config, and each setting that has no effect.
+- Fixed: `color.neutral.name`, `color.neutral.hueHex` and `color.neutral.hueFrom` work with `color.seeds`.
+- Fixed: A config that lists its color families builds without `signature.band`.
+
 ## 0.3.14 - 2026-12-24
 
 - Fixed: `theme.default` with `dark` makes every page dark that names no theme. It had no effect before.

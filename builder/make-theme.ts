@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { transform } from 'esbuild';
+import { ignoredSettings } from './config/ignored-settings.ts';
 import type { Config } from './config/schema.ts';
 import { CODE_COLOR_CHOICES_FILE, parseCodeColorChoices } from './boundaries/code-color-choices.ts';
 import { iconSheet, readIconStyle } from './builders/icons/icon-sheet.ts';
@@ -84,7 +85,7 @@ export async function makeTheme(config: Config, at: ThemePlace): Promise<Theme> 
     .code;
   return {
     data,
-    report,
+    report: [...report, ...ignoredSettings(config)],
     outputs,
     palette,
     codeColors,

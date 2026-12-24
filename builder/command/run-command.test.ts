@@ -13,7 +13,7 @@ async function run(words: readonly string[], build: NonNullable<Parameters<typeo
   return { code, text: lines.join('\n') };
 }
 const builds = (angular: boolean, out: string) => () =>
-  Promise.resolve({ name: 'acme-ui', out: path.resolve(PLACES.application, out), prefix: 'acme', angular });
+  Promise.resolve({ name: 'acme-ui', out: path.resolve(PLACES.application, out), prefix: 'acme', angular, report: ['type.host has no effect.'] });
 const fails = () => Promise.reject(new BuilderError('The config is not valid:\nprefix: too long'));
 
 describe('the command', () => {
@@ -23,6 +23,11 @@ describe('the command', () => {
     expect(text).toContain('Built acme-ui in ./packages/ui. Its elements start with acme-, as in <acme-button>.');
     expect(text).toContain('npm install ./packages/ui');
     expect(text).not.toContain('Angular');
+  });
+
+  it('shows what the builder reports', async () => {
+    const { text } = await run(['build', 'brand.json'], builds(true, 'ui'));
+    expect(text).toContain('What the builder worked out from the config:\n- type.host has no effect.\n\nBuilt acme-ui');
   });
 
   it('names a folder outside the application from the application', async () => {

@@ -14,6 +14,8 @@ import { borderFile, shapeFile } from './shape.tokens.ts';
 import { fontFile, typeFile, untestedReport, weightReport } from './fonts.ts';
 import { checkContrast, describeFailure } from './contrast.ts';
 import { buildData } from './data.ts';
+import { BRAND_STOP } from '../../config/schema.ts';
+import { MOST_BAND_STOPS } from '../../config/signature.ts';
 import { deriveExplicit, fillFamilies } from './derive.ts';
 import { TOKENS_FOLDER } from '../../boundaries/work-project.ts';
 import { tokenTreeSchema } from '../../boundaries/token-tree.ts';
@@ -94,26 +96,37 @@ function assembleFiles(cfg: NormalizedConfig, parts: Parts, from: { readonly sem
   return new Map([...files].toSorted(([a], [b]) => (a < b ? -1 : 1)));
 }
 
-// The explicit form may give fewer colors than it has families: the families with none get one. A config that needs none is given back as it is.
-function withFilledFamilies(config: Config, registry: Registry): { readonly config: Config; readonly report: string[] } {
-  const filled = fillFamilies(config?.color, registry);
-  return filled.color === config?.color ? { config, report: [] } : { config: { ...config, color: filled.color }, report: filled.report };
+type Expanded = { readonly config: Config; readonly report: readonly string[] };
+
+// A band without stops takes them from the brand: `stops` are the brand colors to use, in their order.
+function withBand(config: Config, stops: readonly string[]): Expanded {
+  const band = { style: 'gradient' as const, ...config.signature.band };
+  if (band.stops !== undefined || band.style === 'none') {
+    return { config: { ...config, signature: { ...config.signature, band } }, report: [] };
+  }
+  const names = stops.map((stop) => stop.slice(BRAND_STOP.length)).join(', ');
+  return {
+    config: { ...config, signature: { ...config.signature, band: { ...band, stops: [...stops] } } },
+    report: [`The band has no stops. They are the brand colors ${names}, in that order.`],
+  };
 }
 
-// Turns the derived color form into the explicit one, and gives the explicit one a color for every family. A band without stops takes them from the seeds.
-function expandDerivedForm(config: Config, context: TokenContext, registry: Registry): { readonly config: Config; readonly report: string[] } {
-  const color = config?.color;
-  if (color?.seeds === undefined) {
-    return withFilledFamilies(config, registry);
+// The explicit form may give fewer colors than it has families: the families with none get one.
+function completeExplicitForm(config: Config, registry: Registry): Expanded {
+  const filled = fillFamilies(config.color, registry);
+  const stops = (filled.color.brand ?? []).slice(0, MOST_BAND_STOPS).map(({ name }) => `${BRAND_STOP}${name}`);
+  const { config: whole, report } = withBand({ ...config, color: filled.color }, stops);
+  return { config: whole, report: [...filled.report, ...report] };
+}
+
+// Turns the derived color form into the explicit one, and completes the explicit one: a color for every family, and the stops of the band.
+function expandDerivedForm(config: Config, context: TokenContext, registry: Registry): Expanded {
+  if (config.color.seeds === undefined) {
+    return completeExplicitForm(config, registry);
   }
-  const derived = deriveExplicit(color, context, registry);
-  const band = { style: 'gradient' as const, ...config.signature?.band };
-  const report = [...derived.report];
-  if (band.stops === undefined && band.style !== 'none') {
-    band.stops = derived.bandStops;
-    report.push(`The band has no stops. They are the brand colors ${derived.bandStops.map((s) => s.slice(6)).join(', ')}, in that order.`);
-  }
-  return { config: { ...config, color: derived.color, signature: { ...config.signature, band } }, report };
+  const derived = deriveExplicit(config.color, context, registry);
+  const { config: whole, report } = withBand({ ...config, color: derived.color }, derived.bandStops);
+  return { config: whole, report: [...derived.report, ...report] };
 }
 
 /** The token files that the engines write for the config given (an object of the config file), by their path from the work directory, with their text. */

@@ -51,13 +51,13 @@ describe('deriveExplicit from one key color', () => {
 
   it('reports every family, then the neutral, and takes four band stops starting with the key color, then the other families by hue', () => {
     expect(result.report).toEqual([
-      'Primary: seed 1 (#2557D6), in the blue zone.',
-      'Error: red, functional color #B9473E at hue 28, chroma 0.150, because no other key color lies in the red zone.',
-      'Visited: purple, functional color #984FA6 at hue 321, chroma 0.150, because no other key color lies in the purple zone.',
-      'Success: green, functional color #05893E at hue 150, chroma 0.150, because no other key color lies in the green zone.',
-      'Warning: yellow, functional color #E6C13B at hue 93, chroma 0.150, because no other key color lies in the yellow zone.',
-      'Accent: violet, a color derived from the primary by the analogous harmony, at hue 294, #703FCA.',
-      'Info: cyan, functional color #007E9A at hue 220, chroma 0.150, because no other key color lies in the cyan zone.',
+      'Color of primary: seed 1 (#2557D6), in the blue zone.',
+      'Color of error: red, functional color #B9473E at hue 28, chroma 0.150, because no other key color lies in the red zone.',
+      'Color of visited: purple, functional color #984FA6 at hue 321, chroma 0.150, because no other key color lies in the purple zone.',
+      'Color of success: green, functional color #05893E at hue 150, chroma 0.150, because no other key color lies in the green zone.',
+      'Color of warning: yellow, functional color #E6C13B at hue 93, chroma 0.150, because no other key color lies in the yellow zone.',
+      'Color of accent: violet, a color derived from the primary by the analogous harmony, at hue 294, #703FCA.',
+      'Color of info: cyan, functional color #007E9A at hue 220, chroma 0.150, because no other key color lies in the cyan zone.',
       'Neutral: slate, tint low, hue from the primary.',
     ]);
     expect(result.bandStops).toEqual(['brand:blue', 'brand:violet', 'brand:purple', 'brand:red']);
@@ -140,10 +140,10 @@ describe('deriveExplicit key colors that serve roles by their zone', () => {
     ]);
     expect(names(result).slice(0, 4)).toEqual(['tone', 'red', 'purple', 'green']);
     expect(result.report.slice(1, 5)).toEqual([
-      'Primary: seed 1 (#2557D6), in the blue zone.',
-      'Error: seed 3 (#C0392B), in the red zone.',
-      'Visited: purple, functional color #994EA7 at hue 321, chroma 0.153, because no other key color lies in the purple zone.',
-      'Success: seed 2 (#2E8B4A), in the green zone.',
+      'Color of primary: seed 1 (#2557D6), in the blue zone.',
+      'Color of error: seed 3 (#C0392B), in the red zone.',
+      'Color of visited: purple, functional color #994EA7 at hue 321, chroma 0.153, because no other key color lies in the purple zone.',
+      'Color of success: seed 2 (#2E8B4A), in the green zone.',
     ]);
   });
 });
@@ -162,14 +162,24 @@ describe('deriveExplicit key colors that cannot do their job when the fit is kee
 
   it('takes the accent from a key color in a zone that no role uses', () => {
     const result = derive([BLUE, { hex: '#E07B1F', name: 'ember' }]);
-    expect(result.report).toContain('Accent: seed 2 (#E07B1F), in the orange zone.');
-    expect(result.report).toContain('Error: red, functional color #BC433B at hue 28, chroma 0.157, because no other key color lies in the red zone.');
+    expect(result.report).toContain('Color of accent: seed 2 (#E07B1F), in the orange zone.');
+    expect(result.report).toContain(
+      'Color of error: red, functional color #BC433B at hue 28, chroma 0.157, because no other key color lies in the red zone.',
+    );
     expect(result.bandStops).toEqual(['brand:blue', 'brand:ember', 'brand:purple', 'brand:red']);
   });
 
   it.each([
-    ['purple', '#7A3FB0', 'Visited: pink, functional color #BD376B at hue 1, chroma 0.174, because no other key color lies in the pink zone.'],
-    ['indigo', '#4D41A9', 'Visited: pink, functional color #B83F6C at hue 1, chroma 0.160, because no other key color lies in the pink zone.'],
+    [
+      'purple',
+      '#7A3FB0',
+      'Color of visited: pink, functional color #BD376B at hue 1, chroma 0.174, because no other key color lies in the pink zone.',
+    ],
+    [
+      'indigo',
+      '#4D41A9',
+      'Color of visited: pink, functional color #B83F6C at hue 1, chroma 0.160, because no other key color lies in the pink zone.',
+    ],
   ])('puts the visited color in the pink zone when the primary lies in the %s zone', (_zone, hex, line) => {
     expect(derive([{ hex, name: 'grape' }]).report).toContain(line);
   });
@@ -239,28 +249,40 @@ describe('deriveExplicit official colors', () => {
 
 describe('deriveExplicit harmony of the made accent', () => {
   it.each([
-    ['monochromatic', 'Accent: indigo, a color derived from the primary by the monochromatic harmony, at hue 279, #575BA8.'],
-    ['complementary', 'Accent: amber, a color derived from the primary by the complementary harmony, at hue 84, #805F00.'],
+    ['monochromatic', 'Color of accent: indigo, a color derived from the primary by the monochromatic harmony, at hue 279, #575BA8.'],
+    ['complementary', 'Color of accent: amber, a color derived from the primary by the complementary harmony, at hue 84, #805F00.'],
   ])('turns the primary by the step of the %s harmony', (harmony, line) => {
     expect(derive([BLUE], { harmony }).report).toContain(line);
   });
 
   it('turns the other way in the analogous harmony when the first way lands in a zone that a role uses', () => {
     expect(derive([{ hex: '#65389F', name: 'plum' }]).report).toContain(
-      'Accent: blue, a color derived from the primary by the analogous harmony, at hue 270, #3549AD.',
+      'Color of accent: blue, a color derived from the primary by the analogous harmony, at hue 270, #3549AD.',
     );
   });
 });
 
 describe('deriveExplicit made accent of a primary with no hue to anchor a family', () => {
   it('has the chroma of the other made colors and not the near gray of the primary', () => {
-    const line = derive([{ hex: '#F2F2E6', name: 'cream' }]).report.find((one) => one.startsWith('Accent: ')) ?? '';
+    const line = derive([{ hex: '#F2F2E6', name: 'cream' }]).report.find((one) => one.startsWith('Color of accent: ')) ?? '';
     const accent = /#[0-9A-F]{6}/.exec(line)?.[0] ?? '#FFFFFF';
     expect(contrast(accent, '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
   });
 });
 
 describe('deriveExplicit neutral', () => {
+  it('takes the name and the hue that the config gives, from a hex or from a family', () => {
+    const byHex = derive([BLUE], { neutral: { name: 'ash', hueHex: '#AA5500' } });
+    expect(byHex.color.neutral).toEqual({ name: 'ash', tint: 'low', hueHex: '#AA5500', hueFrom: 'blue' });
+    expect(byHex.color.families?.at(-1)).toEqual({ name: 'ash' });
+    expect(byHex.report).toContain('Neutral: ash, tint low, hue from #AA5500.');
+    expect(derive([BLUE], { neutral: { hueFrom: 'red' } }).color.neutral).toMatchObject({ name: 'stone', hueHex: '#B9473E' });
+  });
+
+  it('stops at a family that is not there, and names those that are', () => {
+    expect(() => derive([BLUE], { neutral: { hueFrom: 'teal' } })).toThrow('config.color.neutral.hueFrom: expected one of the families: blue, red, ');
+  });
+
   it.each([
     ['no tint', { hex: '#2557D6' }, { neutral: { tint: 'none' } }, 'gray', 'Neutral: gray, tint none.'],
     ['a cool hue', { hex: '#C06020' }, { neutral: { hue: 'cool' } }, 'slate', 'Neutral: slate, tint low, hue from cool.'],
@@ -280,7 +302,7 @@ describe('deriveExplicit fit', () => {
   });
 
   it('accepts key colors that can do their job when the fit is strict, and reports no fit line', () => {
-    expect(derive([{ hex: '#1F3F99' }], { fit: 'strict' }).report[0]).toBe('Primary: seed 1 (#1F3F99), in the blue zone.');
+    expect(derive([{ hex: '#1F3F99' }], { fit: 'strict' }).report[0]).toBe('Color of primary: seed 1 (#1F3F99), in the blue zone.');
   });
 });
 
@@ -411,8 +433,8 @@ describe('fillFamilies', () => {
   it('gives each family with no color an anchor and a brand color of its name, and a line of the report', () => {
     const filled = fillFamilies(given, registry);
     expect(filled.report).toEqual([
-      'Success: good, a functional color at hue 150, in the green zone, #05893E, because the config gives no brand color and no anchor for it.',
-      'Accent: extra, made from the first family by the analogous harmony, at hue 294, #703FCA, because the config gives no brand color and no anchor for it.',
+      'Color of success: good, a functional color at hue 150, in the green zone, #05893E, because the config gives no brand color and no anchor for it.',
+      'Color of accent: extra, made from the first family by the analogous harmony, at hue 294, #703FCA, because the config gives no brand color and no anchor for it.',
     ]);
     expect(filled.color).toEqual({
       brand: [
@@ -445,7 +467,7 @@ describe('fillFamilies of a role that has a color in its zone', () => {
   it('makes a color for a role away from the colors that the config gives in the zone of that role', () => {
     const filled = fillFamilies({ brand: [], families: [{ name: 'main', anchor: '#B03020' }, { name: 'danger' }] }, registry);
     expect(filled.report).toEqual([
-      'Error: danger, a functional color at hue 13, in the red zone, #BE3B56, because the config gives no brand color and no anchor for it.',
+      'Color of error: danger, a functional color at hue 13, in the red zone, #BE3B56, because the config gives no brand color and no anchor for it.',
     ]);
   });
 
@@ -458,7 +480,7 @@ describe('fillFamilies of a role that has a color in its zone', () => {
   it('makes a color for a role beside a gray primary, which has no hue', () => {
     const filled = fillFamilies({ brand: [], families: [{ name: 'main', anchor: '#808080' }, { name: 'danger' }] }, registry);
     expect(filled.report).toHaveLength(1);
-    expect(filled.report[0]).toMatch(/^Error: danger, a functional color at hue \d+, in the red zone, #[0-9A-F]{6},/);
+    expect(filled.report[0]).toMatch(/^Color of error: danger, a functional color at hue \d+, in the red zone, #[0-9A-F]{6},/);
   });
 
   it('darkens a made color until white text reaches 4.5:1 on it, as a vivid green does at mid lightness', () => {

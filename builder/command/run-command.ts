@@ -18,9 +18,10 @@ const fromApplication = (folder: string, application: string): string => {
 
 const NO_ANGULAR = 'It has no Angular wrappers, because @angular/compiler-cli is not installed here. Build in an Angular application to get them.';
 
-function reportOf({ name, out, prefix, angular }: BuiltPackage, application: string): readonly string[] {
+function reportOf({ name, out, prefix, angular, report }: BuiltPackage, application: string): readonly string[] {
   const folder = fromApplication(out, application);
   return [
+    ...(report.length > 0 ? ['What the builder worked out from the config:', ...report.map((line) => `- ${line}`), ''] : []),
     `Built ${name} in ${folder}. Its elements start with ${prefix}-, as in <${prefix}-button>.`,
     ...(angular ? [] : [NO_ANGULAR]),
     `Add it to your application: npm install ${folder}`,

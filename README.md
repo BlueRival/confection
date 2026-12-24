@@ -133,16 +133,8 @@ config.
 Every section of the config is optional, and a section you leave out has a default. `type` names all three fonts when it is given. `prefix`
 is the start of every element name, 2 to 4 lower case letters, so `acme` gives `<acme-button>`. Without it the prefix is `cf`.
 
-`color.seeds` holds the brand colors: `{ "from": "keys", "keys": [...] }` lists 1 to 8 of them, the main one first, and
-`{ "from": "logo", "logo": "logo.svg" }` reads them from a logo, an SVG or a PNG. The path starts at the folder of the config.
-
-`color.ramp` sets how each brand color runs from light to dark. `chroma` is `bell` (the default: strongest at the brand color, softer toward
-both ends), `muted` or `vivid` (the same, softer or stronger everywhere), or `even` (as strong as the brand color at every grade). `hueDrift` is
-`none` (the default) or `natural`: lighter grades turn a little toward yellow, darker ones toward blue. The contrast is the same in every choice.
-
-`theme.default` is the theme of a page that names none. With `light`, the default, a page is light, and dark on a device that asks for dark.
-With `dark` it is dark on every device. A page names its theme with `data-theme` on the `html` element: `light`, `dark`, or `system` for the
-setting of the device. Print is always light.
+[The config](https://github.com/BlueRival/confection/blob/main/CONFIG.md) lists every setting, its values, its default and what it does. After
+a build, the command lists what it worked out from the config, and each setting that has no effect.
 
 A config that does not fit the schema stops the build with a message that names each wrong setting.
 
