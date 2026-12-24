@@ -10,8 +10,23 @@ it at a fixed commit, and `.github/pipeline.json` says what is particular to thi
 1. Open a pull request from its own branch. Its description fills in the template: `## Change log` lists what a user would notice, one item each (a change
    with nothing for users has one entry that starts with `Internal:`), and `## Change scope` holds one line, `change_scope: revision`, `minor` or `major`.
    The check "OSS / Description" reads both and shows the version the pull request would get now.
-2. An admin of the repository approves the current head commit. For a pull request an admin opened, which GitHub does not let its author approve, the admin
-   adds the label `release`. A push after the approval needs a new approval.
+2. Someone who may do so approves the current head commit, and it enters the release queue. A push after the approval needs a new one. An approval is an
+   approving review, or the label `release`, which is also how owners and release managers approve their own work, because GitHub lets nobody review their
+   own pull request.
+
+   | Role               | Who                                                                          | May approve                                                       |
+   | ------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+   | Owner              | The admins of the organization, the team `maintainers`                       | Anything: their own work, internal work, and work from the public |
+   | Release manager    | Some people, and a personal AI agent directed by an owner or release manager | Their own work and internal work, never work from the public      |
+   | Internal developer | The other engineers of the organization                                      | Nothing                                                           |
+   | Public developer   | Everyone else                                                                | Nothing                                                           |
+   - Owners and release managers approve their own finished work without asking anyone.
+   - Dependabot counts as internal work. Whoever approves it first checks that only versions change and that each pinned commit is the one of its release.
+   - A pull request from the public waits for an owner. A release manager or an AI agent reviews it and comments, and never approves, labels or merges it.
+   - Nobody merges past a required test that failed, was skipped or did not run. Only an owner approves an exception, case by case.
+   - The tests that a merge starts are never turned off or bypassed. The one exception is a stuck release or a circular dependency that cannot be solved with
+     the test on, and an owner approves that one case.
+
 3. The queue takes one pull request at a time. It puts the branch on top of `main`, adds one commit that sets the version and writes the change log entries
    into `CHANGELOG.md` and `site/pages/overview/history.md`, waits for every required check, and merges.
 4. The merge is tagged `v<version>`.
