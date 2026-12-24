@@ -1,3 +1,7 @@
+## 0.3.22 - 2026-12-24
+
+- Internal: a slow mirror no longer fails the checks, because a retry stops everything the attempt before it started.
+
 ## 0.3.21 - 2026-12-24
 
 - Internal: the documents say who may approve a pull request, and that nobody bypasses a required test.
