@@ -202,7 +202,7 @@ export class CfColumnChooser {
           <div class="cf-column-chooser__list">{this.columns.map((c) => this.renderOption(c, visible.length))}</div>
           <div class="cf-column-chooser__footer">
             <span part="status" class="cf-column-chooser__status" role="status" aria-live="polite">
-              {visible.length} of {this.columns.length} columns shown
+              {textOf(this.host, 'columnsShown', { count: visible.length, total: this.columns.length })}
             </span>
             <button part="reset" type="button" class="cf-button cf-button--tertiary cf-button--sm" disabled={same} onClick={this.reset}>
               {textOf(this.host, 'resetToDefault')}

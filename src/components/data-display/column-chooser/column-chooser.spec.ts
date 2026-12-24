@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import { defineLanguage } from '../../../shared/language/define-language.ts';
+import { spanish } from '../../../shared/language/spanish.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './column-chooser.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -90,6 +92,12 @@ describe('column-chooser', () => {
       hidden: ['b'],
     });
     expect(last.boxes().map((box) => box.disabled)).toEqual([true, false]);
+  });
+
+  it('says how many columns are shown in the language of the page', async () => {
+    defineLanguage('es', spanish);
+    const { host } = await chooser({ open: true, hidden: ['cost'], lang: 'es' });
+    expect(textsOf(host, '[role="status"]')).toEqual(['3 de 4 columnas visibles']);
   });
 
   it('says how many columns are shown, and resets to the default only when it differs', async () => {

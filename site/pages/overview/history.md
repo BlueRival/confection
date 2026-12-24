@@ -1,3 +1,7 @@
+## 0.3.18 - 2026-12-24
+
+- Fixed: the column chooser, the transfer list, the data tables, the user menu and the tooltips of stacked bar, stacked column and pyramid charts no longer show English words on a page in another language.
+
 ## 0.3.17 - 2026-12-24
 
 - Fixed: an email template with a tag that is never closed and many spaces after its braces no longer hangs `renderTemplate`.

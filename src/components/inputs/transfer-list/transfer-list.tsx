@@ -193,7 +193,7 @@ export class CfTransferList extends CfListControl {
             {this.headingOf(side)}
           </div>
           <div part="count" class="cf-transfer-list__count">
-            {checkedIn(list, this.checked).length} of {list.length} selected
+            {textOf(this.host, 'selectedOf', { count: checkedIn(list, this.checked).length, total: list.length })}
           </div>
         </div>
         {this.renderSelectAll(side)}

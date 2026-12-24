@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import { defineLanguage } from '../../../shared/language/define-language.ts';
+import { spanish } from '../../../shared/language/spanish.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './transfer-list.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -62,6 +64,12 @@ describe('transfer-list', () => {
     expect(lengths()).toEqual([0, 0]);
     await click(inside(host, '[part="add"]'));
     expect(lengths()).toEqual([1, 1]);
+  });
+
+  it('counts each list in the language of the page', async () => {
+    defineLanguage('es', spanish);
+    const host = await mountElement('cf-transfer-list', { items: ITEMS, value: ['c'], lang: 'es' });
+    expect(counts(host)).toEqual(['0 de 3 seleccionados', '0 de 1 seleccionados']);
   });
 
   it('leaves a moved item unchecked, counts each list, and says where the items went', async () => {

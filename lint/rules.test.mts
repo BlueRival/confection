@@ -33,6 +33,22 @@ tester.run('no-unknown', rules['no-unknown'], {
   ],
 });
 
+tester.run('no-fixed-text', rules['no-fixed-text'], {
+  valid: [
+    { code: "const a = <p>{textOf(host, 'columns')}</p>;", filename: 'file.tsx' },
+    { code: 'const a = <p>({note}): "{shown}"</p>;', filename: 'file.tsx' },
+    { code: 'const a = <p class="cf-note">\n  {text}\n</p>;', filename: 'file.tsx' },
+  ],
+  invalid: [
+    {
+      code: 'const a = <p>{count} selected</p>;',
+      filename: 'file.tsx',
+      errors: [{ message: 'These words stay English in every language. Take them from the language files with textOf.', line: 1 }],
+    },
+    { code: 'const a = <p>{count} of {total} shown</p>;', filename: 'file.tsx', errors: 2 },
+  ],
+});
+
 tester.run('no-recursion', rules['no-recursion'], {
   valid: [
     'function count(list) { let n = 0; for (const item of list) { n += 1; } return n; }',
