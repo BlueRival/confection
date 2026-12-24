@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.3.7 - 2026-12-24
+
+- Internal: Dependabot updates the image of the screen reader tests.
+
 ## 0.3.6 - 2026-12-24
 
 - Internal: The checks and the release run only through the shared workflow of BlueRival.
