@@ -114,5 +114,5 @@ export function toPlainText(html: string): string {
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
     .replace(/^\n+/, '')
-    .replace(/\s+$/, '')}\n`;
+    .trimEnd()}\n`;
 }

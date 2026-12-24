@@ -9,7 +9,7 @@ const indentOf = (line: string): number => (/^[ \t]*/.exec(line)?.[0] ?? '').len
 export const dedent = (text: string): string => {
   const lines = text
     .replace(/^\s*\n/, '')
-    .replace(/\s+$/, '')
+    .trimEnd()
     .split('\n');
   const indents = lines.filter((line) => line.trim()).map(indentOf);
   const cut = indents.length ? Math.min(...indents) : 0;
