@@ -30,7 +30,6 @@
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
     "testTime": ".github/pipeline.json",
-    "lintWarnings": ".oxlintrc.json: denyWarnings makes every warning fail the check, so the count is held at 0",
-    "bestPracticesLevel": "https://www.bestpractices.dev/projects/18624: passing since 2026-12-23"
+    "lintWarnings": ".oxlintrc.json: denyWarnings makes every warning fail the check, so the count is held at 0"
   }
 }
