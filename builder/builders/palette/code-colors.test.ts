@@ -30,6 +30,7 @@ it('stops at token values that have no surface of the code block', () => {
   const choices = parseCodeColorChoices(registryOf(STOCK_FOLDER).text(CODE_COLOR_CHOICES_FILE));
   const source = {
     prefix: 'zz',
+    theme: 'light' as const,
     roles: { primary: 'blue', neutral: 'slate' },
     surface: 'color.background.surface-sunken',
     light: {},

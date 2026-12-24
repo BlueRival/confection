@@ -12,6 +12,8 @@ import { paletteChoicesSchema } from '../../boundaries/palette-choices.ts';
 import { BuilderError } from '../../pipeline/builder-error.ts';
 import { functionOf } from '../../pipeline/schemas.ts';
 import type { Mode } from '../../services/token-values.ts';
+import { darkRules } from '../theme-rules.ts';
+import type { DefaultTheme } from '../theme-rules.ts';
 import { contrast, luminance } from '../../services/color.ts';
 
 // The luminance at which black and white have the same contrast on a color. A color above it is light, and its border is one step darker.
@@ -126,12 +128,19 @@ export function choosePalette(hues: readonly string[], context: PaletteContext):
   return { offered, excluded, rules };
 }
 
+/** What the stylesheet of the palette depends on besides the colors: the prefix, the comment at its top, and the theme of a page that names none. */
+interface PaletteSheet {
+  readonly prefix: string;
+  readonly header: string;
+  readonly theme: DefaultTheme;
+}
+
 /**
  * The text of css/palette.css: a rule for each name that sets its four properties on the element that has `data-color="<name>"`, and the same
  * values as one set of custom properties for each name and theme. A shadow root cannot see the theme selectors of the rules, but custom
- * properties inherit into it, so the components read the second form. `header` is the comment at the top. Dark rules apply on screen only, as in tokens.css: print uses the light values.
+ * properties inherit into it, so the components read the second form.
  */
-export function paletteCss({ rules }: Palette, { prefix, header }: { readonly prefix: string; readonly header: string }): string {
+export function paletteCss({ rules }: Palette, { prefix, header, theme }: PaletteSheet): string {
   const body = (mode: Mode, before: string, indent: string): string =>
     rules[mode]
       .map(
@@ -152,15 +161,6 @@ export function paletteCss({ rules }: Palette, { prefix, header }: { readonly pr
     body('light', '', ''),
     vars('light', ':root', ''),
     '',
-    '@media screen {',
-    body('dark', '[data-theme="dark"] ', '  '),
-    vars('dark', '[data-theme="dark"]', '  '),
-    '}',
-    '',
-    '@media screen and (prefers-color-scheme: dark) {',
-    body('dark', ':root:not([data-theme="light"]) ', '  '),
-    vars('dark', ':root:not([data-theme="light"])', '  '),
-    '}',
-    '',
+    darkRules(theme, (selector) => [body('dark', `${selector} `, '  '), vars('dark', selector, '  ')].join('\n')),
   ].join('\n');
 }

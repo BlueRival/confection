@@ -3,8 +3,9 @@
 import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
-import { THEME_OPTIONS, applyTheme, isStored, storedOrNull, themeNamed } from '../../../shared/theme-toggle/theme-toggle.helpers';
+import { THEME_OPTIONS, applyTheme, isStored, pageTheme, storedOrNull, themeNamed } from '../../../shared/theme-toggle/theme-toggle.helpers';
 import type { ThemeChoice } from '../../../shared/theme-toggle/theme-toggle.helpers';
+import { values } from '../../../generated/values';
 import { textOf } from '../../../shared/language/language';
 
 // How many theme toggles the page has made. Each takes the next number, so the name of its radio group is its own.
@@ -12,7 +13,7 @@ let toggles = 0;
 
 /**
  * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
- * the `html` element (and removes it for "System") and saves the choice in `localStorage`.
+ * the `html` element (for "System" it removes it, or sets `system` when the config of the library has dark as its default) and saves the choice in `localStorage`.
  *
  * @fires cf-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
  *   `light` or `dark`, the theme in effect.
@@ -50,10 +51,9 @@ export class CfThemeToggle {
     const stored = themeNamed(storedOrNull(this.storageKey));
     if (stored) {
       this.value = stored;
-      applyTheme(stored);
+      applyTheme(stored, values.theme.default);
     } else if (!themeNamed(this.value)) {
-      const current = document.documentElement.dataset.theme;
-      this.value = current === 'light' || current === 'dark' ? current : 'system';
+      this.value = pageTheme(values.theme.default);
     }
   }
 
@@ -69,7 +69,7 @@ export class CfThemeToggle {
       return;
     }
     this.value = value;
-    applyTheme(value);
+    applyTheme(value, values.theme.default);
     isStored(this.storageKey, value);
     this.cfThemeChange.emit({ value, resolved: this.resolved() });
   }

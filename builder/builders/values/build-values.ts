@@ -35,6 +35,7 @@ export function buildValues(config: Config, data: JsonValue): LibraryValues {
   const month = MONTH_NAMES.findIndex((name) => name === config.fiscal.startMonth);
   return libraryValuesSchema.parse({
     brand: brandValues(config),
+    theme: { default: config.theme.default },
     band: { count: engine.band.count },
     scales: { info: engine.fam.info.name },
     place: { region: config.place.region, postalCode: config.place.postalCode },
@@ -49,6 +50,7 @@ export function valuesModule(values: LibraryValues): string {
     '// The values of the config that components read. Written by the builder; do not edit.',
     'export interface LibraryValues {',
     '  readonly brand: { readonly name: string; readonly formalName: string; readonly adjective: string; readonly officialSite: boolean; readonly officialWebsite: string; readonly footerLink: string; readonly serviceName: string };',
+    "  readonly theme: { readonly default: 'light' | 'dark' };",
     '  readonly band: { readonly count: number };',
     '  readonly scales: { readonly info: string };',
     '  readonly place: { readonly region: string; readonly postalCode: string };',

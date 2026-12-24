@@ -3,6 +3,7 @@
 // The prefix of the system (brand/brand.json) is an argument of every function that writes a name, so the code holds no brand.
 import { z } from 'zod';
 import type { TokenValues } from '../../boundaries/token-values.ts';
+import { darkRules } from '../theme-rules.ts';
 import { BuilderError } from '../../pipeline/builder-error.ts';
 import { parsed } from '../../pipeline/schemas.ts';
 import { aliasTarget, isAlias } from '../../services/token-values.ts';
@@ -49,8 +50,8 @@ const extensionSchema = z
   .readonly();
 const fontFamilySchema = z.union([z.string(), z.array(z.string()).readonly()]);
 
-/** What names things in the files the step writes: the prefix of the custom properties, and the group of tokens whose dimensions are written in rem (a role of the template). */
-export const tokenNamesSchema = z.object({ prefix: z.string(), space: z.string() }).readonly();
+/** What the files of the step depend on besides the tokens: the prefix of the custom properties, the group of tokens whose dimensions are written in rem (a role of the template), and the theme of a page that names none. */
+export const tokenNamesSchema = z.object({ prefix: z.string(), space: z.string(), theme: z.enum(['light', 'dark']) }).readonly();
 export type TokenNames = z.infer<typeof tokenNamesSchema>;
 
 /** One member of a token, as its name segments and its CSS value. A typography has several. */
@@ -265,7 +266,7 @@ function darkBlockOf(light: readonly Token[], dark: readonly Token[]): Token[] {
   return [...darkOnly, ...shared];
 }
 
-/** The text of css/tokens.css: the light theme at :root, the dark values on screen only, and no motion when it is reduced. */
+/** The text of css/tokens.css: the light theme at :root, the dark values where the dark theme holds, and no motion when it is reduced. `color-scheme` has the browser draw its own parts, such as scroll bars, in the same theme. */
 export function tokensCss(names: TokenNames, light: readonly Token[], dark: readonly Token[]): string {
   const darkLines = declarations(names, darkBlockOf(light, dark), index(dark), '    ');
   const reduced = light
@@ -275,22 +276,11 @@ export function tokensCss(names: TokenNames, light: readonly Token[], dark: read
   return [
     `/* ${HEADER} */`,
     ':root {',
+    '  color-scheme: light;',
     declarations(names, light, index(light), '  '),
     '}',
     '',
-    // Dark values apply on screen only. Paper and PDF always use the light values (foundations/color.md, Print theme).
-    '@media screen {',
-    '  [data-theme="dark"] {',
-    darkLines,
-    '  }',
-    '}',
-    '',
-    '@media screen and (prefers-color-scheme: dark) {',
-    '  :root:not([data-theme="light"]) {',
-    darkLines,
-    '  }',
-    '}',
-    '',
+    darkRules(names.theme, (selector) => `  ${selector} {\n    color-scheme: dark;\n${darkLines}\n  }`),
     '@media (prefers-reduced-motion: reduce) {',
     '  :root {',
     reduced,

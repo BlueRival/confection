@@ -16,6 +16,8 @@ export const libraryValuesSchema = z
         serviceName: z.string(),
       })
       .readonly(),
+    // The theme of a page that names none.
+    theme: z.object({ default: z.enum(['light', 'dark']) }).readonly(),
     // The brand band: the number of its colors. 0 means the brand has no band.
     band: z.object({ count: z.number().int().min(0) }).readonly(),
     // The names of the color families that the tokens of the sequential scales are named after.

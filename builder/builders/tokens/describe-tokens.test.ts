@@ -4,7 +4,7 @@ import { tokenSchema } from './token-css.ts';
 import type { Token } from './token-css.ts';
 import type { JsonValue } from '../../pipeline/schemas.ts';
 
-const NAMES = { prefix: 'zz', space: 'space' };
+const NAMES = { prefix: 'zz', space: 'space', theme: 'light' } as const;
 const tokenOf = (
   path: string,
   type: string,

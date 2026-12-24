@@ -37,7 +37,7 @@ export function runTokens(config: Config, folder: string): TokenRun {
   });
   const outputs = buildTokens(
     files.filter((file) => file.endsWith('.tokens.json')),
-    { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space') },
+    { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space'), theme: config.theme.default },
   );
   return { config, data: tokens.data, report: tokens.report, outputs };
 }
