@@ -23,12 +23,6 @@ badges:
   - text: 'OpenSSF Best Practices'
     picture: https://www.bestpractices.dev/projects/18624/badge
     href: https://www.bestpractices.dev/projects/18624
-  - text: 'npm'
-    picture: https://img.shields.io/npm/v/confection
-    href: https://www.npmjs.com/package/confection
   - text: 'Socket Badge'
     picture: https://badge.socket.dev/npm/package/confection
     href: https://badge.socket.dev/npm/package/confection
-  - text: 'License: MIT'
-    picture: https://img.shields.io/badge/license-MIT-blue.svg
-    href: https://github.com/BlueRival/confection/blob/main/LICENSE
