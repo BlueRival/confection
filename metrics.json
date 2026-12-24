@@ -22,10 +22,10 @@
     "test:frameworks": 81
   },
   "vulnerabilities": 0,
-  "scorecard": 8.9,
+  "scorecard": 9,
   "release": {
-    "version": "0.2.38",
-    "minutes": 25.2
+    "version": "0.2.40",
+    "minutes": 22.6
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
