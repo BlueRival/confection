@@ -17,7 +17,7 @@ export default defineConfig({
       provider: 'v8',
       include: ['builder/**/*.ts', 'lint/*.mts'],
       exclude: ['builder/**/*.test.ts', 'lint/**/*.test.mts', 'builder/**/*.spec.ts', 'builder/compiled/**', 'builder/font-match/measure-fonts.ts'],
-      reporter: ['text-summary', 'json-summary'],
+      reporter: ['text-summary', 'json-summary', 'lcovonly'],
       thresholds: floors,
     },
   },
