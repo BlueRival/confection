@@ -1,3 +1,9 @@
+## 0.3.14 - 2026-12-24
+
+- Fixed: `theme.default` with `dark` makes every page dark that names no theme. It had no effect before.
+- Fixed: Scroll bars, date fields and other parts that the browser draws have the theme of the page, not of the device.
+- Added: `data-theme="system"` has a page follow the device.
+
 ## 0.3.13 - 2026-12-24
 
 - Fixed: `color.seeds` with `from: "logo"` reads the brand colors from an SVG or a PNG. Every such build stopped before.
