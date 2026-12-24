@@ -25,3 +25,8 @@ updates:
       actions:
         patterns: ['*']
         update-types: [minor, patch]
+  # The image that the screen reader tests run in, pinned by its digest.
+  - package-ecosystem: docker
+    directory: /screen-reader-tests
+    schedule:
+      interval: weekly
