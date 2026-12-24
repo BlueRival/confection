@@ -10,8 +10,14 @@ it at a fixed commit, and `.github/pipeline.json` says what is particular to thi
 1. Open a pull request from its own branch. Its description fills in the template: `## Change log` lists what a user would notice, one item each (a change
    with nothing for users has one entry that starts with `Internal:`), and `## Change scope` holds one line, `change_scope: revision`, `minor` or `major`.
    The check "OSS / Description" reads both and shows the version the pull request would get now.
-2. An admin of the repository approves the current head commit. For a pull request an admin opened, which GitHub does not let its author approve, the admin
-   adds the label `release`. A push after the approval needs a new approval.
+2. It enters the release queue. Every pull request passes every required check there; who opened it decides what else it needs:
+
+   | Pull request from                                 | What puts it in the queue                                                                                                                                    |
+   | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+   | The public: anyone outside the team `maintainers` | The approval of a maintainer, on the current head commit. A push after it needs a new approval. An agent may comment, never approve.                         |
+   | The maintainers, or an agent working for one      | The label `release`, added by whoever did the work when it is finished. No approval. After a push the label is added again.                                  |
+   | Dependabot                                        | The label `release`, once a maintainer or an agent has checked that only versions change and that each pinned commit is the one of its release. No approval. |
+
 3. The queue takes one pull request at a time. It puts the branch on top of `main`, adds one commit that sets the version and writes the change log entries
    into `CHANGELOG.md` and `site/pages/overview/history.md`, waits for every required check, and merges.
 4. The merge is tagged `v<version>`.
