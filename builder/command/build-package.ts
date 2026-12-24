@@ -2,15 +2,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildLibrary } from '../build-library.ts';
-import { parseConfig } from '../config/parse-config.ts';
+import { readConfig } from '../config/read-config.ts';
 import { finishLibrary } from '../finish-library.ts';
-import { BuilderError, messageOf } from '../pipeline/builder-error.ts';
 import { removeInside, removeWhole } from '../pipeline/remove-tree.ts';
 import { compileComponents, compileWrappers } from './compile-library.ts';
 import { libraryPackage, packageName } from './library-package.ts';
 import { previousLibrary, replaceLibrary } from './out-folder.ts';
 import { makeWorkFolder, packageFolder } from './work-folder.ts';
-import type { JsonValue } from '../pipeline/schemas.ts';
 
 /** What the build of Confection itself reads, and no application does. */
 const NOT_DELIVERED = ['dist/docs.json', 'dist/docs.d.ts'];
@@ -38,18 +36,9 @@ export interface BuiltPackage {
   readonly angular: boolean;
 }
 
-function readConfig(file: string): JsonValue {
-  try {
-    return JSON.parse(fs.readFileSync(file, 'utf8'));
-  } catch (error) {
-    throw new BuilderError(`The config file ${file} cannot be read: ${messageOf(error)}`);
-  }
-}
-
 /** Builds the package and gives what it built. */
 export async function buildPackage({ confection, application }: Places, request: BuildRequest): Promise<BuiltPackage> {
-  const configFile = path.resolve(application, request.config);
-  const config = parseConfig(readConfig(configFile));
+  const { config, references } = readConfig(request.config, application);
   const out = path.resolve(application, request.out);
   const name = packageName(request.name ?? path.basename(out));
   const previous = previousLibrary(out);
@@ -62,7 +51,7 @@ export async function buildPackage({ confection, application }: Places, request:
   });
   const work = makeWorkFolder({ confection, packageJson, angularCompiler, isPart: request.isPart ?? (() => true) });
   try {
-    await buildLibrary(work, config, path.dirname(configFile));
+    await buildLibrary(work, config, references);
     await compileComponents(confection, work);
     await finishLibrary(work);
     await compileWrappers(confection, work, angularCompiler);

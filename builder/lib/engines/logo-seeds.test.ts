@@ -81,6 +81,20 @@ describe('seedsFromLogo', () => {
     expect(seedsFromLogo(png({ width: 1, rows: [[0, ...GREEN]], height: 3 }))).toEqual([{ hex: '#2D6A4F', share: 1 }]);
   });
 
+  it('leaves out a pixel that a row cut short does not have', () => {
+    expect(seedsFromLogo(png({ width: 2, rows: [[0, ...GREEN]] }))).toEqual([{ hex: '#2D6A4F', share: 1 }]);
+  });
+
+  it('reads a large PNG on a grid', () => {
+    const row = [0, ...Array.from({ length: 300 }, () => GREEN).flat()];
+    expect(seedsFromLogo(png({ width: 300, rows: Array.from({ length: 300 }, () => row) }))).toEqual([{ hex: '#2D6A4F', share: 1 }]);
+  });
+
+  it('reads the short form of a hex color, and no color from a word that is none', () => {
+    const svg = '<svg><path fill="#C22"/><path fill="url"/><path style="fill:rgb(400,0,0)"/></svg>';
+    expect(seedsFromLogo(Buffer.from(svg)).map((color) => color.hex)).toEqual(['#FF0000', '#CC2222']);
+  });
+
   it('reads a PNG with no opacity', () => {
     const colors = seedsFromLogo(png({ width: 2, colorType: 2, rows: [[0, 45, 106, 79, 173, 47, 34]] }));
     expect(colors.map((color) => color.hex).toSorted()).toEqual(['#2D6A4F', '#AD2F22']);
