@@ -6,6 +6,7 @@ import type { ContrastPair, TokenRoles } from '../../pipeline/token-roles.ts';
 import { describeFailure } from './contrast.ts';
 import type { ContrastFailure } from './contrast.ts';
 import { checkContrast, generateTokens } from './index.ts';
+import { HUE_DRIFTS, RAMP_CHROMAS } from '../../config/names.ts';
 import { registryOf } from './registry.ts';
 
 const registry = registryOf(STOCK_FOLDER);
@@ -42,6 +43,18 @@ describe('checkContrast of the generated tokens', () => {
   it('finds no failure in the tokens of a sound config', () => {
     expect(checkContrast(files, roles)).toEqual([]);
   });
+
+  // The whole set of pairs, text on fills and states included, for a dark blue, a yellow and a pure blue in every choice of ramp.
+  it.each(RAMP_CHROMAS.flatMap((chroma) => HUE_DRIFTS.map((hueDrift) => ({ chroma, hueDrift }))))(
+    'finds none with a ramp of $chroma chroma and $hueDrift hue drift',
+    (ramp) => {
+      const failures = ['#0B2545', '#FFE600', '#0000FF'].flatMap((hex) => {
+        const styled = { ...config, color: { ...config.color, brand: [{ name: 'blue', hex }], ramp } };
+        return checkContrast(generateTokens(styled, { templatePrefix: 'tp', prefix: 'zz', registry, tokenRoles: roles }).files, roles);
+      });
+      expect(failures).toEqual([]);
+    },
+  );
 });
 
 describe('checkContrast of the pairs', () => {

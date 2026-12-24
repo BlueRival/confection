@@ -22,16 +22,17 @@ function hueSource(cfg: NormalizedConfig, name: string | undefined): string {
   return known(hex, `config.color.neutral.hueFrom: ${name} has no brand color and no anchor`);
 }
 
-function colorFamilyRamp(family: NormalizedConfig['families'][number]): Ramps[string] {
+function colorFamilyRamp(cfg: NormalizedConfig, family: NormalizedConfig['families'][number]): Ramps[string] {
   // The config refuses a family other than the neutral one, the last, that has neither, so one is there.
   return colorRamp(
     known(family.anchor ?? family.brandHex, `config.color.families: family ${family.name} has no anchor and no brand color of that name`),
+    cfg.ramp,
   );
 }
 
 function familyRamp(cfg: NormalizedConfig, family: NormalizedConfig['families'][number]): Ramps[string] {
   if (family.name !== cfg.neutral.name) {
-    return colorFamilyRamp(family);
+    return colorFamilyRamp(cfg, family);
   }
   if (cfg.neutral.hueFrom === family.name) {
     throw new Error('config.color.neutral.hueFrom: the neutral family cannot take its hue from itself');

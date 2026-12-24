@@ -2,10 +2,16 @@
 // targets are fixed, the contrast between any two grades is known before any color is chosen.
 import { converter, clampChroma } from 'culori';
 import type { OklchColor } from 'culori';
+import { z } from 'zod';
+import { HUE_DRIFTS, RAMP_CHROMAS } from '../../config/names.ts';
 import { hexToRgb, rgbToHex, luminanceRgb } from './color.ts';
 
 /** A grade of a ramp. */
 export type Grade = 5 | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 95;
+
+/** How the chroma and the hue of a color family run over its grades. */
+export const rampStyleSchema = z.object({ chroma: z.enum(RAMP_CHROMAS), hueDrift: z.enum(HUE_DRIFTS) }).readonly();
+export type RampStyle = z.infer<typeof rampStyleSchema>;
 
 type Bytes = readonly [number, number, number];
 
@@ -126,16 +132,41 @@ function bell(i: number, peak: number): number {
   return 0.25 + 0.75 * Math.cos((Math.PI * t) / 2) ** 2;
 }
 
+// What the chroma of the anchor is multiplied by at a grade.
+const CHROMA_SHAPE: Readonly<Record<RampStyle['chroma'], (i: number, peak: number) => number>> = {
+  bell,
+  even: () => 1,
+  muted: (i, peak) => 0.6 * bell(i, peak),
+  vivid: (i, peak) => 1.35 * bell(i, peak),
+};
+
+// Toward yellow in the light and toward blue in the shade, as OKLCH hues. The sine takes the shorter way around the color wheel, and is 0 for a color
+// that is there already, so two close brand colors never turn in opposite ways.
+const LIGHT_HUE = 110;
+const SHADE_HUE = 264;
+const LARGEST_DRIFT = 15;
+
+function naturalDrift(hue: number, i: number, peak: number): number {
+  if (i === peak) {
+    return 0;
+  }
+  const toward = i < peak ? LIGHT_HUE : SHADE_HUE;
+  const distance = i < peak ? (peak - i) / peak : (i - peak) / (GRADES.length - 1 - peak);
+  return LARGEST_DRIFT * distance * Math.sin(((toward - hue) * Math.PI) / 180);
+}
+
 function hexToOklch(hex: string): OklchColor {
   const [r, g, b] = hexToRgb(hex);
   return toOklch({ mode: 'rgb', r: r / 255, g: g / 255, b: b / 255 });
 }
 
-function solveRamp(hue: number | undefined, chromaFor: (grade: Grade) => number): Record<Grade, string> {
+type Tone = { readonly c: number; readonly h: number | undefined };
+
+function solveRamp(toneOf: (grade: Grade) => Tone): Record<Grade, string> {
   const hexOf = (g: Grade): string => {
-    const c = chromaFor(g);
-    const l = solveLightness(TARGET_Y[g], c, hue);
-    return rgbToHex(fitBytes(rgbBytes({ mode: 'oklch', l, c, h: hue }), TARGET_Y[g]));
+    const { c, h } = toneOf(g);
+    const l = solveLightness(TARGET_Y[g], c, h);
+    return rgbToHex(fitBytes(rgbBytes({ mode: 'oklch', l, c, h }), TARGET_Y[g]));
   };
   // Every grade is written out, so the compiler refuses a ramp that lacks one.
   return {
@@ -153,17 +184,21 @@ function solveRamp(hue: number | undefined, chromaFor: (grade: Grade) => number)
   };
 }
 
-// Ramp for a colored family. Hue and chroma come from the anchor.
-/** A ramp for a colored family: the hex of each grade, by grade. Hue and chroma come from the anchor, a 6-digit hex. */
-export function colorRamp(anchorHex: string): Record<Grade, string> {
+/** A ramp for a colored family: the hex of each grade, by grade. Hue and chroma come from the anchor, a 6-digit hex, and run over the grades as the style says. */
+export function colorRamp(anchorHex: string, style: RampStyle): Record<Grade, string> {
   const a = hexToOklch(anchorHex);
   const peak = anchorGradeIndex(anchorHex);
-  return solveRamp(a.h, (g) => a.c * bell(GRADES.indexOf(g), peak));
+  return solveRamp((g) => {
+    const i = GRADES.indexOf(g);
+    const drift = style.hueDrift === 'natural' && a.h !== undefined ? naturalDrift(a.h, i, peak) : 0;
+    return { c: a.c * CHROMA_SHAPE[style.chroma](i, peak), h: a.h === undefined ? undefined : a.h + drift };
+  });
 }
 
 // Ramp for the neutral family. The hue comes from another color, the chroma from the tint.
 /** A ramp for the neutral family: the hex of each grade, by grade. The hue comes from `hueHex`, a 6-digit hex, and the chroma from the tint. */
 export function neutralRamp(hueHex: string, tint: 'none' | 'low' | 'medium'): Record<Grade, string> {
   const [low, high] = NEUTRAL_CHROMA[tint];
-  return solveRamp(hexToOklch(hueHex).h, (g) => (g <= 30 ? low : high));
+  const { h } = hexToOklch(hueHex);
+  return solveRamp((g) => ({ c: g <= 30 ? low : high, h }));
 }

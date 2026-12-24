@@ -3,6 +3,7 @@ import { parseConfig } from '../../config/parse-config.ts';
 import type { Config } from '../../config/schema.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { deriveExplicit, fillFamilies } from './derive.ts';
+import { colorRamp } from './ramps.ts';
 import { contrast } from './color.ts';
 import { registryOf } from './registry.ts';
 import type { JsonValue } from '../../pipeline/schemas.ts';
@@ -110,6 +111,12 @@ describe('deriveExplicit with several key colors', () => {
       'Key color 1 (#E8E060) cannot do its job: 1.38:1 on white and 1.22:1 on the lightest neutral, needs 4.5:1 on both. It snapped to ramp grade 60, #635F21, an OKLab distance of 0.418. The source value is kept under color.brand.official.',
       'Key color 4 (#7E6BD0) cannot do its job: 4.28:1 with white or the dark neutral, needs 4.5:1. It snapped to ramp grade 50, #7A66CB, an OKLab distance of 0.016. The source value is kept under color.brand.official.',
     ]);
+  });
+
+  it('snaps to the ramp in the style that the config chose', () => {
+    const muted = derive(SEVERAL_KEYS, { fit: 'snap', ramp: { chroma: 'muted', hueDrift: 'none' } });
+    expect(muted.color.brand?.[0]?.hex).toBe(colorRamp('#E8E060', { chroma: 'muted', hueDrift: 'none' })[60]);
+    expect(muted.color.brand?.[0]?.hex).not.toBe(several.color.brand?.[0]?.hex);
   });
 
   it('moves a made color away from the primary that lies in its zone, and reports the collision', () => {

@@ -9,6 +9,7 @@ import type { Config } from '../../config/schema.ts';
 import { parsed } from '../../pipeline/schemas.ts';
 import { known } from '../../pipeline/known.ts';
 import { hexToRgb } from './color.ts';
+import { rampStyleSchema } from './ramps.ts';
 import type { Registry } from './registry.ts';
 import { stockFileName } from '../../pipeline/stock-folder.ts';
 
@@ -145,6 +146,7 @@ export const normalizedConfigSchema = z
     official: z.array(brandColorSchema).readonly(),
     families: z.array(familySchema).readonly(),
     neutral: neutralSchema,
+    ramp: rampStyleSchema,
     ink: inkSchema,
     roles: rolesSchema,
     band: bandSchema,
@@ -482,12 +484,6 @@ export function normalizeConfig(config: Config, context: ConfigContext, stock: R
       fail('color.families', `family ${f.name} has no anchor and no brand color of that name`);
     }
   }
-  if ((color.ramp?.chroma ?? 'bell') !== 'bell') {
-    fail('color.ramp.chroma', 'only "bell" is built so far');
-  }
-  if ((color.ramp?.hueDrift ?? 'none') !== 'none') {
-    fail('color.ramp.hueDrift', 'only "none" is built so far');
-  }
   return {
     prefix: checkPrefix(context.prefix ?? config.prefix ?? context.templatePrefix),
     templatePrefix: context.templatePrefix,
@@ -497,6 +493,7 @@ export function normalizeConfig(config: Config, context: ConfigContext, stock: R
     official: normalizeColorList(color.official, 'color.official'),
     families,
     neutral: normalizeNeutral(color, families),
+    ramp: color.ramp,
     ink: normalizeInk(color, brand),
     roles: normalizeRoles(color, families, notes),
     band: normalizeBand(config.signature, brand),

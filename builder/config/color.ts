@@ -1,7 +1,7 @@
 // color: the brand's colors in one of two forms, the explicit form (brand and families) or the derived form (seeds). Rules: docs/spec/tokens.md.
 import { choice, hex, pattern, reference, text } from './kinds.ts';
 import { kindUnion, list, section, whenValid } from './structure.ts';
-import { RESERVED_BRAND_NAMES, RESERVED_TOKEN_NAMES } from './names.ts';
+import { HUE_DRIFTS, RAMP_CHROMAS, RESERVED_BRAND_NAMES, RESERVED_TOKEN_NAMES } from './names.ts';
 import { nearest } from './values.ts';
 
 // The template has 8 ramp families, and the engines build one ramp for each.
@@ -43,9 +43,10 @@ const neutral = section({
   hue: choice(['primary', 'warm', 'cool', 'none']).optional(),
 });
 
+// Every grade keeps its lightness in every choice, so the contrast between two grades is the same. The neutral family follows its tint alone.
 const ramp = section({
-  chroma: choice(['bell', 'even', 'vivid', 'muted']).default('bell'),
-  hueDrift: choice(['none', 'natural']).default('none'),
+  chroma: choice(RAMP_CHROMAS).default('bell'),
+  hueDrift: choice(HUE_DRIFTS).default('none'),
 }).prefault({});
 
 const roles = section({
