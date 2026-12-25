@@ -62,6 +62,13 @@ describe('the example placed into an application', () => {
     expect(fs.existsSync(path.join(app, 'example', 'main.ts'))).toBe(true);
   });
 
+  it('loads the plain HTML example from the folder that its application builds the library into', () => {
+    const app = made({});
+    placeExample('html', app);
+    const [, folderOfLibrary = 'none'] = /--out (\S+)"/u.exec(fs.readFileSync(path.join(import.meta.dirname, 'html', 'package.json'), 'utf8')) ?? [];
+    expect(fs.readFileSync(path.join(app, 'example.html'), 'utf8')).toContain(`'./${folderOfLibrary}/html/confection.js'`);
+  });
+
   it('writes the plain HTML example as example.html', () => {
     const app = made({});
     placeExample('html', app);
