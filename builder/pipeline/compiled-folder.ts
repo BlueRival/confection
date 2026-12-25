@@ -5,5 +5,7 @@ import path from 'node:path';
 export const COMPILED_FOLDER = path.join(import.meta.dirname, '..', 'compiled');
 /** The folder in it with the runtime of the wrappers of each framework, as the module and its types that go into a library. */
 export const RUNTIMES_FOLDER = 'runtimes';
+/** The folder in it with the modules of the browser of a library, which Storybook loads. */
+export const BROWSER_MODULES = 'storybook';
 /** The licenses of the software that a library contains, in a library and in the folder of what is compiled. */
 export const LICENSES_FILE = 'THIRD-PARTY-LICENSES.txt';

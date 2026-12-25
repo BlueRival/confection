@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
-import { COMPILED_FOLDER, LICENSES_FILE, RUNTIMES_FOLDER } from '../pipeline/compiled-folder.ts';
+import { BROWSER_MODULES, COMPILED_FOLDER, LICENSES_FILE, RUNTIMES_FOLDER } from '../pipeline/compiled-folder.ts';
 import { removeInside } from '../pipeline/remove-tree.ts';
 import { licensesText } from './licenses.ts';
 import { writeRuntimes } from './runtimes.ts';
@@ -25,12 +25,29 @@ const writeCommand = (output: string) =>
     logLevel: 'warning',
   });
 
+// The modules of the browser of a library. Storybook runs the preset in Node and the others in a browser.
+const BROWSER = path.join(ROOT, 'builder', 'storybook');
+const writeBrowser = (output: string) =>
+  build({
+    entryPoints: ['preset', 'manager', 'preview-settings', 'show-sample', 'token-pages', 'overview'].map((name) => path.join(BROWSER, `${name}.ts`)),
+    bundle: true,
+    splitting: true,
+    packages: 'external',
+    format: 'esm',
+    platform: 'neutral',
+    external: ['node:*'],
+    target: 'es2022',
+    outdir: output,
+    logLevel: 'warning',
+  });
+
 /** Writes everything that is compiled once into `output`. */
 export async function compileAll(output: string): Promise<void> {
   fs.mkdirSync(output, { recursive: true });
   await Promise.all([
     writeCommand(output),
     writeStencilConfig(path.join(ROOT, 'stencil.hydrate.config.ts'), PACKAGES, output),
+    writeBrowser(path.join(output, BROWSER_MODULES)),
     writeRuntimes(PACKAGES, path.join(output, RUNTIMES_FOLDER)),
   ]);
   fs.writeFileSync(path.join(output, LICENSES_FILE), licensesText(PACKAGES));

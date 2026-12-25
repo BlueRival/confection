@@ -1,0 +1,10 @@
+// What Storybook reads when it starts with a built library as an addon: where the stories of the library are. The order here is the order of the menu.
+import path from 'node:path';
+
+const STORIES = path.join(import.meta.dirname, 'stories');
+
+/** The files of stories: those of the application, then those of the library. */
+export const stories = (existing: readonly string[] = []): readonly string[] => [
+  ...existing,
+  ...['start', 'tokens', 'components/**'].map((folder) => path.posix.join(STORIES.replaceAll('\\', '/'), folder, '*.stories.js')),
+];

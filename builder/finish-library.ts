@@ -15,7 +15,9 @@ import { elementInterface, globalElementInterfaces } from './builders/register/e
 import { defineNames, LOADER, loaderModule, LOADER_TYPES } from './builders/register/load-confection.ts';
 import { FONTS_FOLDER, FONTS_SHEET } from './builders/fonts/font-files.ts';
 import { ICON_SHEET } from './builders/icons/icon-sheet.ts';
+import { BROWSER_FOLDER } from './builders/storybook/browser-files.ts';
 import { LIBRARY_SHEET, librarySheet } from './builders/styles/library-sheet.ts';
+import { writeBrowser } from './write-browser.ts';
 import { COMPILED_FOLDER, LICENSES_FILE, RUNTIMES_FOLDER } from './pipeline/compiled-folder.ts';
 import { listFiles } from './pipeline/sorted-files.ts';
 
@@ -116,14 +118,14 @@ function readDeclarations(folder: string): Declarations {
   );
 }
 
-// The description of the library: the items that the step before the build wrote, with the components that the Stencil build lists.
+// The description of the library: the items that the step before the build wrote, with the components that the Stencil build lists. The browser of the library
+// is made from it.
 function writeDescription(root: string): void {
   const items = sourceItemsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', SOURCE_ITEMS_FILE), 'utf8')));
   const docs = stencilDocsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, 'dist', 'docs.json'), 'utf8')));
-  fs.writeFileSync(
-    path.join(root, 'dist', DESCRIPTION_FILE),
-    `${JSON.stringify(describeLibrary(items, docs, readDeclarations(path.join(root, 'dist', 'types'))), null, 2)}\n`,
-  );
+  const description = describeLibrary(items, docs, readDeclarations(path.join(root, 'dist', 'types')));
+  fs.writeFileSync(path.join(root, 'dist', DESCRIPTION_FILE), `${JSON.stringify(description, null, 2)}\n`);
+  writeBrowser(description, path.join(root, 'dist', BROWSER_FOLDER));
 }
 
 const read = (...at: readonly string[]): string => fs.readFileSync(path.join(...at), 'utf8');
