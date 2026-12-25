@@ -12,12 +12,20 @@ import { declarationsIn } from './builders/describe/nested-types.ts';
 import type { Declarations } from './builders/describe/nested-types.ts';
 import { htmlElementTypes } from './builders/react/element-types.ts';
 import { elementInterface, globalElementInterfaces } from './builders/register/element-interface.ts';
-import { DEFINE_ALL_TYPES, defineAllModule, defineNames } from './builders/register/define-all.ts';
+import { defineNames, LOADER, loaderModule, LOADER_TYPES } from './builders/register/load-confection.ts';
+import { FONTS_FOLDER, FONTS_SHEET } from './builders/fonts/font-files.ts';
+import { ICON_SHEET } from './builders/icons/icon-sheet.ts';
+import { LIBRARY_SHEET, librarySheet } from './builders/styles/library-sheet.ts';
 import { COMPILED_FOLDER, LICENSES_FILE, RUNTIMES_FOLDER } from './pipeline/compiled-folder.ts';
 import { listFiles } from './pipeline/sorted-files.ts';
 
 // The wrappers of the frameworks read the types of the settings of every tag from the entry of the library.
 const TAG_TYPES = "export type * from '../types/components';\n";
+
+/** The folder of the components, which work in a page of plain HTML. */
+const COMPONENTS_FOLDER = 'html';
+/** The stylesheet that the build tools of an application read, for the widths of its own media rules. */
+const CUSTOM_MEDIA = 'custom-media.css';
 
 /** What tells which source the Stencil build compiled, when it was not the source itself. */
 const sourceChoiceSchema = z.object({ srcDir: z.string() });
@@ -43,8 +51,8 @@ function writeRegister(output: string): void {
   if (names.length === 0) {
     throw new Error(`The built library in ${output} exports no component`);
   }
-  fs.writeFileSync(path.join(output, 'define-all.js'), defineAllModule(names));
-  fs.writeFileSync(path.join(output, 'define-all.d.ts'), DEFINE_ALL_TYPES);
+  fs.writeFileSync(path.join(output, `${LOADER}.js`), loaderModule(names));
+  fs.writeFileSync(path.join(output, `${LOADER}.d.ts`), LOADER_TYPES);
   rewrite(entry, (text) => (text.includes(TAG_TYPES) ? text : text + TAG_TYPES));
 }
 
@@ -118,17 +126,27 @@ function writeDescription(root: string): void {
   );
 }
 
+const read = (...at: readonly string[]): string => fs.readFileSync(path.join(...at), 'utf8');
+
+// What an application loads for the look of the library: the one stylesheet with the font files beside it, and the media rules for its build tools.
+function writeStyles(root: string): void {
+  const [work, generated, dist] = [path.join(root, '.build'), path.join(root, 'src', 'generated'), path.join(root, 'dist')];
+  const sheet = librarySheet({ fonts: read(work, FONTS_SHEET), elements: read(generated, 'elements.css'), icons: read(generated, ICON_SHEET) });
+  fs.writeFileSync(path.join(dist, LIBRARY_SHEET), sheet);
+  fs.copyFileSync(path.join(generated, CUSTOM_MEDIA), path.join(dist, CUSTOM_MEDIA));
+  fs.cpSync(path.join(work, FONTS_FOLDER), path.join(dist, FONTS_FOLDER), { recursive: true });
+}
+
 /** Finishes the library that the Stencil build wrote under the root. */
 export async function finishLibrary(root: string): Promise<void> {
-  const output = path.join(root, 'dist', 'components');
+  const output = path.join(root, 'dist', COMPONENTS_FOLDER);
   writeRegister(output);
   writeTypes(root, output);
   writeRuntimes(root);
   fs.copyFileSync(path.join(COMPILED_FOLDER, LICENSES_FILE), path.join(root, 'dist', LICENSES_FILE));
   await writeEmail(root);
   writeDescription(root);
-  // The fonts of the package: the stylesheet of the font faces and the font files, as the step before the build wrote them.
-  fs.cpSync(path.join(root, '.build', 'fonts'), path.join(root, 'dist', 'fonts'), { recursive: true });
+  writeStyles(root);
   // The token values of both themes as a module of the package, with its types.
   const generated = path.join(root, 'src', 'generated');
   fs.copyFileSync(path.join(generated, 'tokens.mjs'), path.join(output, 'tokens.js'));

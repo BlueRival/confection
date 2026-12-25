@@ -9,7 +9,7 @@ import { removeWhole } from '../builder/pipeline/remove-tree.ts';
 import { downloadSizesSchema, measureDownloads } from './download-size.ts';
 
 const recorded = downloadSizesSchema.parse(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'download-sizes.json'), 'utf8')));
-const measured = measureDownloads(path.resolve(import.meta.dirname, '..', 'dist', 'components'));
+const measured = measureDownloads(path.resolve(import.meta.dirname, '..', 'dist', 'html'));
 
 describe('the download size, in KB compressed with gzip', () => {
   it('of each component, with every file it loads, is the size recorded for it', () => {

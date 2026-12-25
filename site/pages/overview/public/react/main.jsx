@@ -1,7 +1,4 @@
-import 'design-system/fonts.css';
-import 'design-system/tokens.css';
-import 'design-system/elements.css';
-import 'design-system/icons.css';
+import 'design-system/styles.css';
 import { createRoot } from 'react-dom/client';
 import { CfButton } from 'design-system/react';
 

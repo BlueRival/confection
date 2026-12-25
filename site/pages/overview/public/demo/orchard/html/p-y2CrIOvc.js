@@ -1,0 +1,2 @@
+const e=(e,t)=>e.target===null?undefined:Reflect.get(e.target,t);function t(e,t){const{target:n,type:o}=e;if(n instanceof t){return n}throw new TypeError(`The event ${o} did not come from a ${t.name}.`)}function n(t,n="value"){const o=e(t,n);if(typeof o==="string"){return o}throw new TypeError(`The event ${t.type} came from an element without the text ${n}.`)}function o(t){const n=e(t,"checked");if(typeof n==="boolean"){return n}throw new TypeError(`The event ${t.type} did not come from a checkbox.`)}export{o as a,n as f,t};
+//# sourceMappingURL=p-y2CrIOvc.js.map

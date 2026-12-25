@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { namedOutputs } from './angular/outputs.ts';
 import { elementsSheet, isItemStylesheet } from './elements/elements-sheet.ts';
 import { htmlElementTypes } from './react/element-types.ts';
-import { DEFINE_ALL_TYPES, defineAllModule, defineNames } from './register/define-all.ts';
+import { defineNames, loaderModule, LOADER_TYPES } from './register/load-confection.ts';
 import { keepEarlyValues } from './register/early-values.ts';
 import { elementInterface, globalElementInterfaces } from './register/element-interface.ts';
 import { infoScaleSheet } from './values/scale-alias.ts';
@@ -61,14 +61,14 @@ describe('the module that registers every component', () => {
   });
 
   it('calls every register function in one function', () => {
-    expect(defineAllModule(['defineA', 'defineB'])).toBe(
-      "import { defineA, defineB } from './index.js';\nexport function defineAll() {\n  defineA();\n  defineB();\n}\n",
+    expect(loaderModule(['defineA', 'defineB'])).toBe(
+      "import { defineA, defineB } from './index.js';\nexport function loadConfection() {\n  defineA();\n  defineB();\n}\n",
     );
-    expect(DEFINE_ALL_TYPES).toContain('export declare function defineAll(): void;');
+    expect(LOADER_TYPES).toContain('export declare function loadConfection(): void;');
   });
 });
 
-// library-tests/define-all.test.ts shows in each browser what the edit does.
+// library-tests/load-confection.test.ts shows in each browser what the edit does.
 describe('the values that an element had before it became a component', () => {
   it('refuses a runtime of Stencil that no longer has a place it edits', () => {
     const runtime = readFileSync(new URL('../../node_modules/@stencil/core/internal/client/index.js', import.meta.url), 'utf8');

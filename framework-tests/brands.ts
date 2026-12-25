@@ -1,11 +1,12 @@
-// The brands that the plain page is shown in, and the stylesheets that show a built library in each. Everything a brand changes is in three
-// stylesheets (the tokens, the icons, the fonts), so one built library is checked in many brands without building it again.
+// The brands that the plain page is shown in, and the stylesheet that shows a built library in each. Everything a brand changes is in that one
+// stylesheet (the tokens, the icons, the fonts), so one built library is checked in many brands without building it again.
+import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 import { makeTheme, writeAll } from '../builder/make-theme.ts';
 import type { Theme } from '../builder/make-theme.ts';
-import { FONTS_FOLDER, fontFamiliesOf, writeFonts } from '../builder/builders/fonts/font-files.ts';
-import { ICON_SHEET } from '../builder/builders/icons/icon-sheet.ts';
+import { LIBRARY_SHEET, librarySheet } from '../builder/builders/styles/library-sheet.ts';
+import { FONTS_FOLDER, FONTS_SHEET, fontFamiliesOf, writeFonts } from '../builder/builders/fonts/font-files.ts';
 import { renamesOf } from '../builder/builders/prefix/rename-families.ts';
 import type { Renames } from '../builder/builders/prefix/rename-families.ts';
 import { TEMPLATE_FAMILIES } from '../builder/lib/engines/config.ts';
@@ -75,18 +76,20 @@ export async function writeBrands(root: string, to: string): Promise<void> {
   const themeOf = (name: string, config: object): Promise<Theme> =>
     makeTheme(parseConfig(config), { work: path.join(to, '.tokens', name), codeBlockSheet, references: root });
   const built = await themeOf('built', {});
+  const elements = fs.readFileSync(path.join(root, 'src', 'generated', 'elements.css'), 'utf8');
   const write = async (name: Brand): Promise<void> => {
     const { data, css, icons } = await themeOf(name, BRANDS[name]);
     const tokens = inBuiltNames(css, renamesOf(data), renamesOf(built.data));
     refuseMissing(name, tokens, built.css);
+    const folder = path.join(to, name);
+    writeFonts(fontFamiliesOf(data), path.join(STOCK_FOLDER, FONTS_FOLDER), folder);
+    // The elements bring the tokens of the library as it is built. Those of the brand come after them, so they count.
     writeAll(
-      path.join(to, name, 'components'),
+      folder,
       new Map([
-        ['tokens.css', tokens],
-        [ICON_SHEET, icons],
+        [LIBRARY_SHEET, librarySheet({ fonts: fs.readFileSync(path.join(folder, FONTS_SHEET), 'utf8'), elements: `${elements}\n${tokens}`, icons })],
       ]),
     );
-    writeFonts(fontFamiliesOf(data), path.join(STOCK_FOLDER, FONTS_FOLDER), path.join(to, name, FONTS_FOLDER));
   };
   await Promise.all(BRAND_NAMES.map(write));
 }

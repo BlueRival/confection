@@ -77,8 +77,8 @@ describe('what the page says', () => {
 describe('the examples of the page', () => {
   it('load only files and entries that the built library offers', () => {
     const named = EXAMPLES.flatMap((code) => Array.from(code.matchAll(/['"]\.?\/?design-system\/([^'"]+)['"]/g), (match) => match[1] ?? ''));
-    const missing = named.filter((entry) => (entry.startsWith('dist/') ? !fs.existsSync(path.join(ROOT, entry)) : !(`./${entry}` in exportsOf)));
-    expect(named.length).toBeGreaterThan(10);
+    const missing = named.filter((entry) => !(`./${entry}` in exportsOf) && !fs.existsSync(path.join(ROOT, 'dist', entry)));
+    expect(named.length).toBeGreaterThan(5);
     expect(missing).toEqual([]);
   });
 

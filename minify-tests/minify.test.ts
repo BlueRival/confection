@@ -22,7 +22,6 @@ const ELEMENTS = ['button', 'select', 'modal-dialog', 'bar-chart'];
 const PROJECT = path.resolve(import.meta.dirname, '..');
 const ROOT = path.join(PROJECT, '.minify');
 const LIBRARY = path.join(ROOT, 'library');
-const DIST = path.join(LIBRARY, 'dist');
 
 // The source with the scripts of these elements alone. The stylesheets of the others stay, because an element may use one.
 const COMPONENTS = path.join(PROJECT, 'src', 'components') + path.sep;
@@ -39,14 +38,14 @@ beforeAll(async () => {
   await buildPackage({ confection: PROJECT, application: ROOT }, { config: 'config.json', out: 'library', isPart });
 
   const samples = (await readSamples(path.join(PROJECT, 'src'))).filter(({ element }) => ELEMENTS.includes(element));
-  sheet = readSheet(DIST, samples);
+  sheet = readSheet(LIBRARY, samples);
   const page = path.join(ROOT, 'page');
   await writePage('plain', sheet, page, { root: LIBRARY, angularPackages: '' });
   const browser = await chromium.launch();
   try {
     report = await loadPage(browser, {
       page,
-      dist: DIST,
+      dist: LIBRARY,
       samples: sheet.samples.map(({ settings, inner }) => ({ settings, inner })),
       watched: false,
       alone: false,
@@ -62,7 +61,7 @@ it('has no private name of the source in the scripts', () => {
     /private (?:readonly )?(\w+) = /.exec(fs.readFileSync(path.join(PROJECT, 'src', 'components', 'inputs', 'select', 'select.tsx'), 'utf8'))?.[1] ??
     '';
   expect(declared).not.toBe('');
-  expect(fs.readFileSync(path.join(DIST, 'components', `${sheet.prefix}-select.js`), 'utf8')).not.toContain(`this.${declared}`);
+  expect(fs.readFileSync(path.join(LIBRARY, 'html', `${sheet.prefix}-select.js`), 'utf8')).not.toContain(`this.${declared}`);
 });
 
 it('has no error of any kind on the page', () => {
@@ -88,9 +87,9 @@ it('is a package of its own, with the name of its folder and with nothing to ins
   expect(written).toEqual({ name: 'library' });
   const scripts = ['react', 'vue'].flatMap((framework) =>
     fs
-      .readdirSync(path.join(DIST, framework))
+      .readdirSync(path.join(LIBRARY, framework))
       .filter((file) => file.endsWith('.js'))
-      .map((file) => fs.readFileSync(path.join(DIST, framework, file), 'utf8')),
+      .map((file) => fs.readFileSync(path.join(LIBRARY, framework, file), 'utf8')),
   );
   const packages = scripts.flatMap((script) => [...script.matchAll(/from\s*["'](\w+)/g)].map((found) => found[1] ?? ''));
   expect([...new Set(packages)].toSorted()).toEqual(['library', 'react', 'vue']);

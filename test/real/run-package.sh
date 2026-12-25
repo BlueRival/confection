@@ -12,5 +12,5 @@ cp "$brand" brand.json
 echo '{ "name": "application", "private": true, "type": "module" }' > package.json
 npm install --no-audit --no-fund --save-dev "$package"
 node_modules/.bin/confection build brand.json
-test -s design-system/dist/library.json
+test -s design-system/library.json
 test -s design-system/package.json

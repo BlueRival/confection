@@ -9,14 +9,14 @@ import type { StoredFace } from '../../lib/font-faces.ts';
 import { BuilderError } from '../../pipeline/builder-error.ts';
 import type { JsonValue } from '../../pipeline/schemas.ts';
 
-/** The folder of the fonts in the output, and the stylesheet in it that declares every font face. */
+/** The folder of the fonts in the output, and the stylesheet beside it that declares every font face. */
 export const FONTS_FOLDER = 'fonts';
 export const FONTS_SHEET = 'fonts.css';
 
 const FACES_FILE = 'faces.json';
 // How the name of a spec file ends. The spec file of a family tests its folder in the stock and is not part of the copy.
 const SPEC_FILE_END = '.spec.ts';
-const HEADER = '/* The font faces of this design system. The font files are in the folders beside this file. */';
+const HEADER = '/* The font faces of this design system. The font files are in the folder fonts beside this file. */';
 
 // The font of one role in the data of the token engines. A role has a folder when its family has font files.
 const roleFontSchema = z.object({ family: z.string(), folder: z.string().optional() });
@@ -42,7 +42,10 @@ export function fontFamiliesOf(data: JsonValue): readonly FontFamily[] {
 
 /** The text of fonts.css: the first line, then one @font-face rule for each face of each family. Each rule loads its file from the folder of its family. */
 export const fontsCssOf = (families: readonly FamilyFaces[]): string =>
-  [`${HEADER}\n`, ...families.flatMap(({ family, folder, faces }) => faces.map((face) => fontFaceCss(family, face, folder)))].join('');
+  [
+    `${HEADER}\n`,
+    ...families.flatMap(({ family, folder, faces }) => faces.map((face) => fontFaceCss(family, face, `${FONTS_FOLDER}/${folder}`))),
+  ].join('');
 
 // The folder of a family inside `base`, which must be the folder itself and nothing above or beside it.
 function folderIn(base: string, folder: string): string {
@@ -63,15 +66,16 @@ function facesOf(font: FontFamily, stockFonts: string): FamilyFaces {
 }
 
 /**
- * Writes the fonts of a build to `to`: fonts.css and, for each family, a copy of its folder of the stock. A build with only system fonts gets
- * fonts.css alone. A family with no folder in the stock stops the build. Gives the families written.
+ * Writes the fonts of a build to `to`: fonts.css and, in the folder fonts, a copy of the stock's folder of each family. A build with only system
+ * fonts gets an empty folder. A family with no folder in the stock stops the build. Gives the families written.
  */
 export function writeFonts(families: readonly FontFamily[], stockFonts: string, to: string): readonly FontFamily[] {
   const withFaces = families.map((font) => facesOf(font, stockFonts));
-  fs.mkdirSync(to, { recursive: true });
+  const folder = path.join(to, FONTS_FOLDER);
+  fs.mkdirSync(folder, { recursive: true });
   fs.writeFileSync(path.join(to, FONTS_SHEET), fontsCssOf(withFaces));
   for (const font of families) {
-    fs.cpSync(folderIn(stockFonts, font.folder), folderIn(to, font.folder), { recursive: true, filter: (from) => !from.endsWith(SPEC_FILE_END) });
+    fs.cpSync(folderIn(stockFonts, font.folder), folderIn(folder, font.folder), { recursive: true, filter: (from) => !from.endsWith(SPEC_FILE_END) });
   }
   return families;
 }

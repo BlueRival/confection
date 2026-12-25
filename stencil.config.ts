@@ -21,6 +21,8 @@ function packageName(): string {
 }
 const PACKAGE = packageName();
 const WRAPPERS = '.build/wrappers';
+// The folder of the components in the package. The package offers it under this name, and the wrappers import each component from there.
+const COMPONENTS = 'html';
 
 // The builder names the source to compile when the config has a prefix other than the one the source is written with: a renamed copy and its
 // tsconfig. Without that file the source itself is compiled.
@@ -80,29 +82,24 @@ export const config: Config = {
   outputTargets: [
     {
       type: 'dist-custom-elements',
+      dir: `dist/${COMPONENTS}`,
       customElementsExportBehavior: 'single-export-module',
       externalRuntime: false,
       generateTypeDeclarations: true,
-      copy: [
-        { src: 'generated/tokens.css', dest: 'dist/components/tokens.css' },
-        { src: 'generated/custom-media.css', dest: 'dist/components/custom-media.css' },
-        { src: 'generated/elements.css', dest: 'dist/components/elements.css' },
-        { src: 'generated/icons.css', dest: 'dist/components/icons.css' },
-      ],
     },
     { type: 'docs-json', file: 'dist/docs.json' },
-    reactOutputTarget({ outDir: `${WRAPPERS}/react`, stencilPackageName: PACKAGE }),
+    reactOutputTarget({ outDir: `${WRAPPERS}/react`, stencilPackageName: PACKAGE, customElementsDir: COMPONENTS }),
     vueOutputTarget({
       componentCorePackage: PACKAGE,
       proxiesFile: `${WRAPPERS}/vue/components.ts`,
       includeImportCustomElements: true,
-      customElementsDir: 'dist/components',
+      customElementsDir: COMPONENTS,
     }),
     angularOutputTarget({
       componentCorePackage: PACKAGE,
       directivesProxyFile: `${WRAPPERS}/angular/components.ts`,
       outputType: 'standalone',
-      customElementsDir: 'dist/components',
+      customElementsDir: COMPONENTS,
     }),
   ],
   plugins: [minifyCss, earlyValues],

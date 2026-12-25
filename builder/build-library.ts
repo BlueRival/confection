@@ -21,7 +21,7 @@ import { describeCodeColors } from './builders/palette/code-colors.ts';
 import { INFO_SCALE_ITEM, INFO_SCALE_SHEET, infoScaleSheet } from './builders/values/scale-alias.ts';
 import { ICON_SHEET } from './builders/icons/icon-sheet.ts';
 import { ICON_PATHS } from '../src/shared/icon/icon-paths.ts';
-import { FONTS_FOLDER, fontFamiliesOf, writeFonts } from './builders/fonts/font-files.ts';
+import { fontFamiliesOf, writeFonts } from './builders/fonts/font-files.ts';
 import { buildValues, paletteModule, valuesModule } from './builders/values/build-values.ts';
 import { STOCK_FOLDER } from './pipeline/stock-folder.ts';
 import { removeInside } from './pipeline/remove-tree.ts';
@@ -167,7 +167,7 @@ export async function buildLibrary(root: string, config: Config, references: str
       [MINIFY, `${JSON.stringify({ minify: config.minify })}\n`],
     ]),
   );
-  writeFonts(fontFamiliesOf(data), path.join(STOCK_FOLDER, 'fonts'), path.join(at.work, FONTS_FOLDER));
+  writeFonts(fontFamiliesOf(data), path.join(STOCK_FOLDER, 'fonts'), at.work);
   prepareSource(at, names, config.obfuscate);
   return report;
 }

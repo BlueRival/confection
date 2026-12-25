@@ -21,10 +21,7 @@
               "browser": ""
             },
             "styles": [
-              "design-system/fonts.css",
-              "design-system/tokens.css",
-              "design-system/elements.css",
-              "design-system/icons.css"
+              "design-system/styles.css"
             ]
           },
           "configurations": {

@@ -8,7 +8,7 @@ import { DESCRIPTION_FILE, libraryDescriptionSchema } from '../builder/boundarie
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const COMPONENTS = path.join(DIST, 'components');
+const COMPONENTS = path.join(DIST, 'html');
 
 /** The list of components that the build writes, as far as these tests read it. */
 const docsSchema = z.object({ components: z.array(z.object({ tag: z.string(), encapsulation: z.enum(['shadow', 'scoped', 'none']) })).min(1) });
@@ -29,7 +29,7 @@ const packageSchema = z.object({ exports: z.record(z.string(), z.union([z.string
 const sourceMapsSchema = z.object({ compilerOptions: z.object({ sourceMap: z.boolean().default(false) }) });
 const mapSchema = z.object({ sources: z.array(z.string()), sourcesContent: z.array(z.string()).default([]), mappings: z.string() });
 /** The modules that the build writes itself, as they are delivered: they are their own source. */
-const WRITTEN_WHOLE = ['define-all.js', 'tokens.js', 'runtime.js'];
+const WRITTEN_WHOLE = ['confection.js', 'tokens.js', 'runtime.js'];
 /** A module that only hands on what another module exports has nothing of the source to show, so its map is empty. */
 const handsOn = (script: string): boolean => !/\bclass\b|\bfunction\b|=>/.test(script);
 
@@ -62,7 +62,7 @@ describe('the files of the package', () => {
   });
 
   it('registers every component in the module that registers all, and no other', () => {
-    const calls = [...read(path.join(COMPONENTS, 'define-all.js')).matchAll(/^ {2}defineCustomElement(\w+)\(\);$/gm)].map((found) => found[1] ?? '');
+    const calls = [...read(path.join(COMPONENTS, 'confection.js')).matchAll(/^ {2}defineCustomElement(\w+)\(\);$/gm)].map((found) => found[1] ?? '');
     expect(calls.toSorted()).toEqual(tags.map(pascal).toSorted());
   });
 
@@ -78,7 +78,7 @@ describe('the files of the package', () => {
   // The script for a server is not here: Stencil writes no map for it, and does not minify it.
   it('has a source map with the text of the source for every compiled script, or for none when the config turns them off', () => {
     const on = sourceMapsSchema.parse(JSON.parse(read(path.join(ROOT, '.build', 'source-maps.tsconfig.json')))).compilerOptions.sourceMap;
-    const scripts = ['components', 'react', 'vue', 'angular', 'email'].flatMap((folder) =>
+    const scripts = ['html', 'react', 'vue', 'angular', 'email'].flatMap((folder) =>
       fs
         .readdirSync(path.join(DIST, folder))
         .filter((name) => /\.m?js$/.test(name) && !WRITTEN_WHOLE.includes(name))
@@ -121,7 +121,7 @@ describe('the description of the library', () => {
     const named = new Set(
       [baseClasses, ...items.map((item) => item.classes)].flatMap((classes) => [...classes.blocks, ...classes.elements, ...classes.variants]),
     );
-    const sheet = read(path.join(COMPONENTS, 'elements.css')).replace(/\/\*[\s\S]*?\*\//g, '');
+    const sheet = read(path.join(ROOT, 'src', 'generated', 'elements.css')).replace(/\/\*[\s\S]*?\*\//g, '');
     const used = [...sheet.matchAll(new RegExp(`\\.(${prefix}-[A-Za-z0-9_-]+)`, 'g'))].map((found) => found[1] ?? '');
     expect(used.length).toBeGreaterThan(0);
     expect([...new Set(used)].filter((name) => !named.has(name))).toEqual([]);
@@ -133,7 +133,7 @@ describe('the description of the library', () => {
     const held = [...tokens, ...codeColors, ...(bandImage ? [bandImage] : [])].map((one) => one.property);
     // The four properties with no name of a color are what the attribute data-color sets on one element.
     const onElement = ['background', 'foreground', 'border', 'icon'].map((part) => `--${prefix}-palette-${part}`);
-    const set = [...read(path.join(COMPONENTS, 'tokens.css')).matchAll(/(?<=[{;])(--[\w-]+):/g)].map((found) => found[1] ?? '');
+    const set = [...read(path.join(ROOT, 'src', 'generated', 'tokens.css')).matchAll(/(?<=[{;])(--[\w-]+):/g)].map((found) => found[1] ?? '');
     expect([...held, ...parts, ...onElement].toSorted()).toEqual([...new Set(set)].toSorted());
   });
 

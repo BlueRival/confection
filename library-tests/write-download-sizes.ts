@@ -3,6 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { measureDownloads } from './download-size.ts';
 
-const sizes = measureDownloads(path.resolve(import.meta.dirname, '..', 'dist', 'components'));
+const sizes = measureDownloads(path.resolve(import.meta.dirname, '..', 'dist', 'html'));
 fs.writeFileSync(path.join(import.meta.dirname, 'download-sizes.json'), `${JSON.stringify(sizes, null, 2)}\n`);
 console.log(`Recorded ${Object.keys(sizes.components).length} components; the whole library is ${sizes.total} KB.`);

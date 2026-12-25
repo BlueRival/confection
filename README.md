@@ -56,10 +56,7 @@ npm install ./design-system      # your application can now import design-system
 Use an element, here in React:
 
 ```jsx
-import 'design-system/fonts.css';
-import 'design-system/tokens.css';
-import 'design-system/elements.css';
-import 'design-system/icons.css';
+import 'design-system/styles.css';
 import { AcmeButton } from 'design-system/react';
 
 <AcmeButton variant="secondary" onClick={cancel}>
@@ -72,7 +69,7 @@ import { AcmeButton } from 'design-system/react';
 | Command or function                                   | What it does                                                           |
 | ----------------------------------------------------- | ---------------------------------------------------------------------- |
 | [`confection build`](#confection-build)               | Builds the library from the config of a brand.                         |
-| [`defineAll`](#defineall)                             | Registers every element of the library, for pages without a framework. |
+| [`loadConfection`](#loadconfection)                   | Registers every element of the library, for pages without a framework. |
 | [`showToast`](#showtoast)                             | Shows a short message that closes by itself.                           |
 | [`confirmDialog`](#confirmdialog)                     | Asks the user to confirm an action, and resolves to the answer.        |
 | [`announce`](#announce)                               | Has a screen reader say a message.                                     |
@@ -84,16 +81,13 @@ The elements themselves are listed, with examples, in the [documentation](https:
 
 ## Usage
 
-Every framework needs the same four style files once, in the file where the application starts:
+Every framework needs the one style file, once, in the file where the application starts:
 
 ```js
-import 'design-system/fonts.css';
-import 'design-system/tokens.css';
-import 'design-system/elements.css';
-import 'design-system/icons.css';
+import 'design-system/styles.css';
 ```
 
-An application of the Angular CLI lists the same four under `styles` in `angular.json`, and does not import them.
+An application of the Angular CLI lists it under `styles` in `angular.json`, and does not import it.
 
 The elements come from the entry of each framework. The examples here use the default prefix, `cf`.
 
@@ -147,23 +141,20 @@ for the config:
 npm run -s match:font -- path/to/font.ttf
 ```
 
-### defineAll()
+### loadConfection()
 
 ```html
-<link rel="stylesheet" href="design-system/dist/fonts/fonts.css" />
-<link rel="stylesheet" href="design-system/dist/components/tokens.css" />
-<link rel="stylesheet" href="design-system/dist/components/elements.css" />
-<link rel="stylesheet" href="design-system/dist/components/icons.css" />
+<link rel="stylesheet" href="design-system/styles.css" />
 <script type="module">
-  import { defineAll } from './design-system/dist/components/define-all.js';
-  defineAll();
+  import { loadConfection } from './design-system/html/confection.js';
+  loadConfection();
 </script>
 
 <cf-button>Save</cf-button>
 ```
 
 Registers every element of the library, for a page with no bundler and no framework. An element that is registered already is left as it is.
-A bundler imports it from `design-system/define-all`.
+A bundler imports it from `design-system/confection`.
 
 ### showToast()
 

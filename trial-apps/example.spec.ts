@@ -15,14 +15,11 @@ describe('the example page of plain HTML', () => {
 
 describe('the styles of the Angular example', () => {
   it('are the list of the angular.json part on the project page', () => {
-    expect(exampleStyles('"styles": [\n  "design-system/fonts.css",\n  "design-system/tokens.css"\n]\n')).toEqual([
-      'design-system/fonts.css',
-      'design-system/tokens.css',
-    ]);
+    expect(exampleStyles('"styles": [\n  "design-system/styles.css",\n  "own.css"\n]\n')).toEqual(['design-system/styles.css', 'own.css']);
   });
 
   it('fail when the part is not a list of styles', () => {
-    expect(() => exampleStyles('"styles": "fonts.css"')).toThrow();
+    expect(() => exampleStyles('"styles": "styles.css"')).toThrow();
   });
 });
 
@@ -60,7 +57,7 @@ describe('the example placed into an application', () => {
     const written = JSON.parse(fs.readFileSync(path.join(app, 'angular.json'), 'utf8'));
     expect(written.projects.trial.architect.build.configurations.example).toEqual({
       browser: 'example/main.ts',
-      styles: expect.arrayContaining(['design-system/tokens.css']),
+      styles: expect.arrayContaining(['design-system/styles.css']),
     });
     expect(fs.existsSync(path.join(app, 'example', 'main.ts'))).toBe(true);
   });

@@ -79,7 +79,7 @@ describe.concurrent.each(ENGINE_NAMES)('the library in other languages in %s', (
     const define = `defineLanguage('es', spanish); defineLanguage('ar', arabic); defineLanguage('ja', ${JSON.stringify(JAPANESE)}); document.body.dataset.languages = 'defined';`;
     await page.addScriptTag({
       type: 'module',
-      content: `import { arabic, defineLanguage, spanish } from '${new URL(page.url()).origin}/index.js'; ${define}`,
+      content: `import { arabic, defineLanguage, spanish } from '${new URL(page.url()).origin}/html/index.js'; ${define}`,
     });
     await page.locator('body[data-languages="defined"]').waitFor({ state: 'attached' });
     await registerLibrary(page, [pagination, dateInput]);

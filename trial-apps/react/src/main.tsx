@@ -16,10 +16,7 @@ import {
   CfSuccessCallout,
   CfTextInput,
 } from 'design-system/react';
-import 'design-system/fonts.css';
-import 'design-system/tokens.css';
-import 'design-system/elements.css';
-import 'design-system/icons.css';
+import 'design-system/styles.css';
 import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
 
 function App() {

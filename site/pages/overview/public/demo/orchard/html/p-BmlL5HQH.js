@@ -1,0 +1,2 @@
+import{n as t}from"./p-DkmIyBKN.js";const n=(n,r)=>t(r,{maximumFractionDigits:10}).format(n);function r(t,{min:n,max:r,step:a}){const o=a>0?a:1;const s=Math.min(r,Math.max(n,t));const m=n+Math.round((s-n)/o)*o;return Number(Math.min(r,m).toFixed(10))}function a(t,n){const r=String(t??"").trim();return r===""||Number.isNaN(Number(r))?n:Number(r)}function o(t,r,a){return`${n(t,a)}${/^[A-Za-z]/.test(r)?" ":""}${r}`}export{n as a,a as n,r as o,o as w};
+//# sourceMappingURL=p-BmlL5HQH.js.map

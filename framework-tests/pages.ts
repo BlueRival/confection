@@ -17,15 +17,14 @@ export type Target = (typeof TARGETS)[number];
 /** Where a page finds the built library: the address of the folder dist. */
 export const PACKAGE_PATH = '/package';
 const PACKAGE = 'confection';
-// The stylesheet of the elements holds the tokens too. The tokens come after it, so a page shown in another brand takes the tokens of that brand.
-const SHEETS = ['components/elements.css', 'components/tokens.css', 'components/icons.css', 'fonts/fonts.css'];
+const SHEET = 'styles.css';
 
 const indexHtml = (target: Target): string => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Contact sheet: ${target}</title>
-${SHEETS.map((sheet) => `<link rel="stylesheet" href="${PACKAGE_PATH}/${sheet}">`).join('\n')}
+<link rel="stylesheet" href="${PACKAGE_PATH}/${SHEET}">
 <style>
 /* Each sample is a room of its own: what it fixes to the window stays inside it, and the script of the page makes it as tall as what it draws,
    so an open menu or calendar does not cover the next sample. It is also the container that the components measure their width against, as the
@@ -144,8 +143,8 @@ const setInner = (sheet: Sheet): string => `const inner = ${JSON.stringify(sheet
 });
 `;
 
-const plainSource = (sheet: Sheet): string => `import { defineAll } from '${PACKAGE}/define-all';
-defineAll();
+const plainSource = (sheet: Sheet): string => `import { loadConfection } from '${PACKAGE}/confection';
+loadConfection();
 document.getElementById('sheet').innerHTML = ${JSON.stringify(
   sheetHtml(
     sheet,

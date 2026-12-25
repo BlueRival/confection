@@ -36,7 +36,7 @@ find('cf-radio-group').options = often.map(({ value, label }) => ({ value, label
 
 // The page loads only the components it uses: the ones on the page and the one in the saved message.
 const tags = new Set([...document.querySelectorAll('*'), ...message.content.querySelectorAll('*')].map(({ localName }) => localName).filter((name) => name.startsWith('cf-')));
-await Promise.all([...tags].map(async (tag) => (await import(new URL(`components/${tag}.js`, document.baseURI).href)).defineCustomElement()));
+await Promise.all([...tags].map(async (tag) => (await import(new URL(`html/${tag}.js`, document.baseURI).href)).defineCustomElement()));
 
 // Every demo on the page follows the switch as soon as the page stores a new choice.
 addEventListener('storage', ({ key, newValue }) => {
