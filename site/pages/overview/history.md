@@ -1,3 +1,7 @@
+## 0.3.23 - 2026-12-25
+
+- Internal: Bump the npm group across 2 directories with 1 update
+
 ## 0.3.22 - 2026-12-24
 
 - Internal: a slow mirror no longer fails the checks, because a retry stops everything the attempt before it started.
