@@ -1,14 +1,14 @@
 ## How to use it {#use}
 
-confection is in pre-release: every version before 1.0.0 is a beta. A version that raises the second number, as in 0.2.0 to 0.3.0, may need a change in your app, and the change log says which.
+confection is in beta until `1.0.0`. A minor update such as `0.2.0` to `0.3.0` may require changes to your app. The change log lists them.
 
 ### 1. Describe your brand
 
-Write one file, brand.json. It names two brand colors, a font for headings, one for text and one for code, how round the corners are, and how thick the lines are.
+Create `brand.json`. This example sets two brand colors, fonts for headings, text and code, the corner radius and the line thickness.
 
-confection works out every other color from your two, for a light theme and a dark theme. Corners are 0 to 24 pixels. Lines are fine, regular or strong.
+confection uses your brand colors to build the light and dark palettes. Choose a corner radius of 0, 2, 4, 8, 12, 16 or 24 pixels. Set `shape.lines` to `fine`, `regular` or `strong`.
 
-Element names start with cf, as in \<cf-button\>. To use your own letters, add a prefix: "prefix": "acme" gives \<acme-button\>.
+The default prefix is `cf`, as in `<cf-button>`. Set `prefix` to 2 to 4 lowercase letters. For example, `acme` gives `<acme-button>`.
 
 #### brand.json
 
@@ -30,36 +30,154 @@ Element names start with cf, as in \<cf-button\>. To use your own letters, add a
 
 ### 2. Build the library
 
-Install confection, and build. confection reads brand.json and writes the folder design-system. It holds the same components for plain HTML, React, Vue and Angular, with your fonts, colors and icons. Add the folder to your app like any other package:
+confection reads `brand.json` and builds one npm package with the same components for plain JavaScript, Angular, React and Vue. The package includes your fonts, colors, icons and one style file, `styles.css`.
 
-```shell Build the library and add it to your app
+If you use Angular, run the build inside your app so confection includes the Angular wrappers.
+
+```shell Build the library and install it in your app
 npm install --save-dev confection
-npx confection build brand.json
-npm install ./design-system
+npx confection build brand.json --out packages/design-system
+npm install ./packages/design-system
 ```
 
-Build again after each change to brand.json. Run the build inside an Angular app to get the parts that Angular needs.
+Use `--out` to choose any output folder. confection creates it if needed. Without `--out`, confection writes to `design-system`. The package is named `design-system`, whatever the folder is called.
 
-### 3. Use a component
+`npm install ./packages/design-system` adds the package to your app. For a page without a bundler, skip this command and load the files from the output folder.
 
-Load the style file once, where your app starts. Then use the components like any other part of your framework. Each example shows a Save button and a Cancel button.
+Build again after each change to `brand.json`. confection replaces its own files in the output folder.
 
-```oss-choices
-choice: Framework
-prefix: use
-items:
-  - name: HTML
-    files:
-      - { heading: "HTML: index.html", file: html/index.html }
-  - name: React
-    files:
-      - { heading: "React: main.jsx", file: react/main.jsx }
-  - name: Vue
-    files:
-      - { heading: "Vue: main.js", file: vue/main.js }
-      - { heading: "Vue: App.vue", file: vue/App.vue }
-  - name: Angular
-    files:
-      - { heading: "Angular: angular.json", file: angular/angular.json }
-      - { heading: "Angular: main.ts", file: angular/main.ts }
+You can browse the built components, tokens and icons in Storybook. [Storybook setup](https://github.com/BlueRival/confection#the-component-browser)
+
+<h4 id="use-a-component">Use a component in your app</h4>
+
+Load `styles.css` once where your app starts. All four examples show Save and Cancel buttons, and the Angular, React and Vue examples log clicks to the console.
+
+<details class="confection-fold">
+<summary>VanillaJS</summary>
+
+Link to `styles.css` in the output folder and call `loadConfection()` to register every element. Serve the page over HTTP because browsers block module imports on pages opened from disk.
+
+**index.html**
+
+```markup index.html
+<link rel="stylesheet" href="packages/design-system/styles.css" />
+<script type="module">
+  import { loadConfection } from './packages/design-system/html/confection.js';
+  loadConfection();
+</script>
+
+<div class="cf-cluster">
+  <cf-button>Save</cf-button>
+  <cf-button variant="secondary">Cancel</cf-button>
+</div>
 ```
+
+</details>
+
+<details class="confection-fold">
+<summary>Angular</summary>
+
+In an Angular CLI app, add `design-system/styles.css` to `styles` in `angular.json`. Import `CfButton` from `design-system/angular` and list it in the `imports` of the component that uses `<cf-button>`.
+
+**angular.json**
+
+```javascript angular.json
+"styles": [
+  "design-system/styles.css"
+]
+```
+
+**main.ts**
+
+```javascript main.ts
+import { Component, provideZonelessChangeDetection } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { CfButton } from 'design-system/angular';
+
+@Component({
+  selector: 'app-root',
+  imports: [CfButton],
+  template: `
+    <div class="cf-cluster">
+      <cf-button (click)="save()">Save</cf-button>
+      <cf-button variant="secondary" (click)="cancel()">Cancel</cf-button>
+    </div>
+  `,
+})
+class App {
+  save() {
+    console.log('Saved');
+  }
+  cancel() {
+    console.log('Cancelled');
+  }
+}
+
+bootstrapApplication(App, { providers: [provideZonelessChangeDetection()] }).catch(console.error);
+```
+
+</details>
+
+<details class="confection-fold">
+<summary>React</summary>
+
+Import the components you use from `design-system/react`. In `main.jsx`, use `<CfButton>` for both buttons and pass each click handler with `onClick`.
+
+**main.jsx**
+
+```javascript main.jsx
+import 'design-system/styles.css';
+import { createRoot } from 'react-dom/client';
+import { CfButton } from 'design-system/react';
+
+const save = () => console.log('Saved');
+const cancel = () => console.log('Cancelled');
+
+const App = () => (
+  <div className="cf-cluster">
+    <CfButton onClick={save}>Save</CfButton>
+    <CfButton variant="secondary" onClick={cancel}>
+      Cancel
+    </CfButton>
+  </div>
+);
+
+createRoot(document.getElementById('app')).render(<App />);
+```
+
+</details>
+
+<details class="confection-fold">
+<summary>Vue</summary>
+
+Load `design-system/styles.css` in `main.js`. In `App.vue`, import `CfButton` from `design-system/vue` and use `<cf-button>` in the template.
+
+**main.js**
+
+```javascript main.js
+import 'design-system/styles.css';
+import { createApp } from 'vue';
+import App from './App.vue';
+
+createApp(App).mount('#app');
+```
+
+**App.vue**
+
+```markup App.vue
+<template>
+  <div class="cf-cluster">
+    <cf-button @click="save">Save</cf-button>
+    <cf-button variant="secondary" @click="cancel">Cancel</cf-button>
+  </div>
+</template>
+
+<script setup>
+import { CfButton } from 'design-system/vue';
+
+const save = () => console.log('Saved');
+const cancel = () => console.log('Cancelled');
+</script>
+```
+
+</details>

@@ -17,9 +17,8 @@ const libraryJson = z
   .parse(JSON.parse(read(ROOT, 'dist', 'library.json')));
 const tags = new Set(libraryJson.items.flatMap((item) => item.components.map((component) => component.tag)));
 const exportsOf = z.object({ exports: z.record(z.string(), z.unknown()) }).parse(JSON.parse(read(ROOT, 'package.json'))).exports;
-const EXAMPLES = ['html/index.html', 'react/main.jsx', 'vue/main.js', 'vue/App.vue', 'angular/main.ts', 'angular/angular.json'].map((file) =>
-  read(PUBLIC, file),
-);
+const EXAMPLE_FILES = ['html/index.html', 'angular/angular.json', 'angular/main.ts', 'react/main.jsx', 'vue/main.js', 'vue/App.vue'];
+const EXAMPLES = EXAMPLE_FILES.map((file) => read(PUBLIC, file));
 const DEMO_PAGES = fs.readdirSync(path.join(PUBLIC, 'demo')).filter((file) => file.endsWith('.html'));
 
 // Each brand of the demo as the page lists it: its name, its file, and the sentence that says what the file holds.
@@ -75,8 +74,32 @@ describe('what the page says', () => {
 });
 
 describe('the examples of the page', () => {
+  it('are shown as their files have them, each in the accordion of its framework', () => {
+    const guide = read(PAGE, 'examples', '2-use.md');
+    const folds = Array.from(guide.matchAll(/<details[^>]*>\n<summary>(?<name>[^<]+)<\/summary>(?<text>.*?)<\/details>/gs), ({ groups }) => ({
+      name: groups?.['name'],
+      code: Array.from((groups?.['text'] ?? '').matchAll(/```\w+ \S+\n(.*?)```/gs), (match) => match[1]),
+    }));
+    const codeOf = (folder: string) => EXAMPLE_FILES.filter((file) => file.startsWith(folder)).map((file) => read(PUBLIC, file));
+    expect(folds).toEqual([
+      { name: 'VanillaJS', code: codeOf('html/') },
+      { name: 'Angular', code: codeOf('angular/') },
+      { name: 'React', code: codeOf('react/') },
+      { name: 'Vue', code: codeOf('vue/') },
+    ]);
+  });
+
+  it('install and load the library from the folder that the build command names', () => {
+    const guide = read(PAGE, 'examples', '2-use.md');
+    const [, folder = 'none'] = /confection build brand\.json --out (\S+)/.exec(guide) ?? [];
+    expect(guide).toContain(`\nnpm install ./${folder}\n`);
+    expect(read(PUBLIC, 'html', 'index.html')).toContain(`from './${folder}/html/confection.js'`);
+  });
+
   it('load only files and entries that the built library offers', () => {
-    const named = EXAMPLES.flatMap((code) => Array.from(code.matchAll(/['"]\.?\/?design-system\/([^'"]+)['"]/g), (match) => match[1] ?? ''));
+    const named = EXAMPLES.flatMap((code) =>
+      Array.from(code.matchAll(/['"](?:\.\/)?(?:packages\/)?design-system\/([^'"]+)['"]/g), (match) => match[1] ?? ''),
+    );
     const missing = named.filter((entry) => !(`./${entry}` in exportsOf) && !fs.existsSync(path.join(ROOT, 'dist', entry)));
     expect(named.length).toBeGreaterThan(5);
     expect(missing).toEqual([]);
