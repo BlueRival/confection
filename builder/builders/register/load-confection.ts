@@ -5,7 +5,8 @@
 const DEFINE_EXPORT = /\bdefineCustomElement[A-Z]\w*/g;
 
 /** The names of the registering functions that the type declarations of the built library export, each once, in order of name. */
-export const defineNames = (declarations: string): string[] => [...new Set(declarations.match(DEFINE_EXPORT) ?? [])].toSorted();
+export const defineNames = (declarations: string): string[] =>
+  [...new Set(declarations.match(DEFINE_EXPORT) ?? [])].toSorted((a, b) => (a < b ? -1 : 1));
 
 /** The name of the file of the module, without its ending. */
 export const LOADER = 'confection';
