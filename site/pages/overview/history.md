@@ -1,3 +1,7 @@
+## 0.4.1 - 2026-12-25
+
+- Added: a built library opens in Storybook, where you find a component, read when to use it, and change its settings, data and HTML, in light and dark. Add `design-system/storybook` to the `addons` of your Storybook.
+
 ## 0.4.0 - 2026-12-25
 
 - Changed: a built library has one stylesheet. To upgrade: import `design-system/styles.css` in place of `fonts.css`, `tokens.css`, `elements.css` and `icons.css`.
