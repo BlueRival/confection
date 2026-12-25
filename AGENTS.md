@@ -49,7 +49,8 @@ The library achieves compatibility with as many valid, polished corporate brands
 - The pull request fills in the template: `## Change log` lists what a user would notice (`Internal:` for a change with nothing for users), and
   `## Change scope` holds one line, `change_scope: revision`, `minor` or `major`. Never set the version, a tag, `CHANGELOG.md` or
   `site/pages/overview/history.md` by hand: the release queue writes them (`RELEASING.md`).
-- Run `npm run -s sizes:write` before committing a change to the library, so the recorded download sizes match it. After a change to code or
+- Run `npm run -s sizes:write` and `npm run -s build:site-demo` before committing a change to the library, so the recorded download sizes and the
+  demo libraries of the website match it. After a change to code or
   tests, run both coverage commands and `npm run -s metrics:write` (`CONTRIBUTING.md`), so `metrics.json` holds the new numbers.
 
 ## Procedures

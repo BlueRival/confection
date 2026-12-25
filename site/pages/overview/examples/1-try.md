@@ -24,3 +24,5 @@ items:
     says: Purple and pink, Montserrat for headings, square corners and strong lines.
     file: brands/voltage.json
 ```
+
+<p class="confection-more">Each brand in the demo app has a full component library you can browse and test: <a href="/oss/confection/harbor-demo-library">Harbor component library</a>, <a href="/oss/confection/orchard-demo-library">Orchard component library</a> and <a href="/oss/confection/voltage-demo-library">Voltage component library</a>.</p>

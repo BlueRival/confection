@@ -44,6 +44,10 @@ the library.
 `library-tests/misuse.ts` holds wrong uses of the library's types. Each line that ends with `// does not compile: <why>` must be refused by the
 compiler, and no other line in it; `library-tests/types.test.ts` checks that. A setting, value or event that the types should refuse gets a line there.
 
+The website shows the library of three brands in full, from `site/pages/<brand>-demo-library`. After a change to `src` or to the component browser, run
+`npm run -s build:all` and then `npm run -s build:site-demo`, and commit what it writes. `library-tests/demo-libraries.test.ts` fails when a demo was
+built from an older library.
+
 New code comes with its tests, written first. A test that passes only some of the time is a bug.
 
 `metrics.json` holds the health numbers of the project: the coverage floors, the tests of each suite, and the open vulnerabilities. Each number only

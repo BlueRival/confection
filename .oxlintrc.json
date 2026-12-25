@@ -8,7 +8,7 @@
   // typeAware: the rules that read the types of the code run too. They need the package oxlint-tsgolint, and read the nearest tsconfig.json.
   "options": { "denyWarnings": true, "reportUnusedDisableDirectives": "error", "typeAware": true },
   // Files that a build writes: the built demos of the site, the proven token builds, and the types Stencil writes.
-  "ignorePatterns": ["site/pages/overview/public/demo/**", "builder/fixtures/proven/**", "src/components.d.ts"],
+  "ignorePatterns": ["site/pages/overview/public/demo/**", "site/pages/*/public/library/**", "builder/fixtures/proven/**", "src/components.d.ts"],
   "rules": {
     "confection/no-recursion": "error",
     "confection/no-unknown": "error",

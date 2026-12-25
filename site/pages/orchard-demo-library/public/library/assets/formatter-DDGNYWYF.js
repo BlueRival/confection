@@ -1,0 +1,1 @@
+import{__esmMin as e}from"./rolldown-runtime.js";import{__toESM as t,dedent as n,init_chunk_IMSF75WX as r,init_chunk_RHF2DKYJ as i,require_memoizerific as a}from"./chunk-RHF2DKYJ.js";var o;function s(){return(s=e((()=>{i(),r(),o=(0,t(a(),1).default)(2)(async(e,t)=>e===!1?t:n(t))})))()}s();export{o as formatter};
