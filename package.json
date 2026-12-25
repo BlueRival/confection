@@ -1,6 +1,6 @@
 {
   "name": "confection",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.",
   "keywords": [
     "web-components",
@@ -61,6 +61,9 @@
     "./library.json": "./dist/library.json",
     "./styles.css": "./dist/styles.css",
     "./custom-media.css": "./dist/custom-media.css",
+    "./storybook/preset": "./dist/storybook/preset.js",
+    "./storybook/preview": "./dist/storybook/preview.js",
+    "./storybook/manager": "./dist/storybook/manager.js",
     "./fonts/*": "./dist/fonts/*",
     "./react": {
       "types": "./dist/react/components.d.ts",
@@ -97,7 +100,9 @@
     }
   },
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "**/storybook/preview.js",
+    "**/storybook/manager.js"
   ],
   "dependencies": {
     "@stencil/core": "4.45.7",
@@ -131,6 +136,8 @@
     "@stencil/angular-output-target": "1.6.0",
     "@stencil/react-output-target": "1.9.0",
     "@stencil/vue-output-target": "0.15.2",
+    "@storybook/addon-docs": "11.1.0",
+    "@storybook/web-components-vite": "11.1.0",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "fast-check": "5.0.1",
@@ -141,6 +148,7 @@
     "prettier": "3.10.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "storybook": "11.1.0",
     "vitest": "5.1.2",
     "vue": "3.5.48"
   },

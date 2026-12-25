@@ -69,6 +69,7 @@ import { AcmeButton } from 'design-system/react';
 | Command or function                                   | What it does                                                           |
 | ----------------------------------------------------- | ---------------------------------------------------------------------- |
 | [`confection build`](#confection-build)               | Builds the library from the config of a brand.                         |
+| [The component browser](#the-component-browser)       | Shows every component, token and icon of your library in Storybook.    |
 | [`loadConfection`](#loadconfection)                   | Registers every element of the library, for pages without a framework. |
 | [`showToast`](#showtoast)                             | Shows a short message that closes by itself.                           |
 | [`confirmDialog`](#confirmdialog)                     | Asks the user to confirm an action, and resolves to the answer.        |
@@ -140,6 +141,27 @@ for the config:
 ```sh
 npm run -s match:font -- path/to/font.ttf
 ```
+
+### The component browser
+
+A built library opens in [Storybook](https://storybook.js.org), where developers and designers find a component, read when to use it, and
+change its settings, data and HTML in the page. It shows your brand, in light and dark.
+
+```sh
+npm install --save-dev storybook @storybook/web-components-vite @storybook/addon-docs
+```
+
+```js
+// .storybook/main.js
+export default {
+  framework: '@storybook/web-components-vite',
+  stories: [],
+  addons: ['@storybook/addon-docs', 'design-system/storybook'],
+};
+```
+
+`npx storybook dev` opens it, and `npx storybook build` writes it as a static website. Your own stories go in `stories`, beside those of the
+library.
 
 ### loadConfection()
 
