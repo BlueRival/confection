@@ -1,5 +1,4 @@
 // The demos of the website, written with the command and the Storybook of the repository.
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -31,7 +30,9 @@ fs.copyFileSync('node_modules/design-system/styles.css', out + '/index.html');
 
 beforeEach(() => {
   root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'write-site-')));
-  execFileSync('git', ['init', '--quiet'], { cwd: root });
+  for (const folder of ['src', 'builder/storybook', 'builder/builders/storybook', 'builder/site-demo/browser']) {
+    fs.mkdirSync(path.join(root, folder), { recursive: true });
+  }
   write('builder/compiled/package.json', '{"type":"module"}');
   write('builder/compiled/confection.js', COMMAND);
   write('node_modules/storybook/dist/bin/dispatcher.js', STORYBOOK);

@@ -1,5 +1,4 @@
 // The number that says what a demo library was made from.
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -16,8 +15,9 @@ const number = (): string => sourceOf(root, path.join(root, 'brand.json'));
 
 beforeEach(() => {
   root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'source-of-demos-')));
-  execFileSync('git', ['init', '--quiet'], { cwd: root });
-  write('.gitignore', 'src/generated/\n');
+  for (const folder of ['builder/builders/storybook', 'builder/site-demo/browser']) {
+    fs.mkdirSync(path.join(root, folder), { recursive: true });
+  }
   write('brand.json', '{}');
   write('src/button.tsx', 'button');
   write('builder/storybook/overview.ts', 'overview');
@@ -32,13 +32,11 @@ describe('what a demo library is made from', () => {
     expect(shownFiles(root)).toEqual(['builder/storybook/overview.ts', 'src/button.tsx']);
   });
 
-  it('lists the files by name, whether git has them already or not', () => {
-    write('src/a.tsx', '');
+  it('lists the files by name, without the hidden ones', () => {
     write('src/m.tsx', '');
-    execFileSync('git', ['add', '.'], { cwd: root });
-    write('src/z.tsx', '');
-    write('src/c.tsx', '');
-    expect(shownFiles(root)).toEqual(['builder/storybook/overview.ts', 'src/a.tsx', 'src/button.tsx', 'src/c.tsx', 'src/m.tsx', 'src/z.tsx']);
+    write('src/a.tsx', '');
+    write('src/.DS_Store', '');
+    expect(shownFiles(root)).toEqual(['builder/storybook/overview.ts', 'src/a.tsx', 'src/button.tsx', 'src/m.tsx']);
   });
 
   it('has the same number while nothing changes', () => {
@@ -55,8 +53,7 @@ describe('what a demo library is made from', () => {
     expect(number()).not.toBe(before);
   });
 
-  it('has another number after a file is gone, also before git knows', () => {
-    execFileSync('git', ['add', '.'], { cwd: root });
+  it('has another number after a file is gone', () => {
     const before = number();
     fs.rmSync(path.join(root, 'src', 'button.tsx'));
     expect(number()).not.toBe(before);
