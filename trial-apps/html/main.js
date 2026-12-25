@@ -1,4 +1,4 @@
-import { loadConfection } from './design-system/html/confection.js';
+import { loadConfection } from './packages/design-system/html/confection.js';
 
 const NAVIGATION = [
   { href: '#overview', label: 'Overview', current: true },

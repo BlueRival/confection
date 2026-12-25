@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "library": "confection build brand.json"
+    "library": "confection build brand.json --out packages/design-system"
   }
 }
