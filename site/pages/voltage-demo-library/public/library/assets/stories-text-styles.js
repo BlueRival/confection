@@ -1,0 +1,751 @@
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_U3SVJJFR as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>s,default:()=>te}),te,i,a,o,s;function c(){return(c=e((()=>{n(),te={render:r,title:`Components/Text styles/Body text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Body text is the default text style for reading.
+
+\`.cf-body-text\``}},confection:{guidance:`## When to use
+
+- Style paragraphs, list items, and any running text on a page or document.
+- Style the text inside a card body, a callout, or a table cell that holds sentences.
+
+## When not to use
+
+- The first paragraph under a title: use \`lead-paragraph\`.
+- Small text for figures, footnotes, and helper text: use \`caption-text\`.
+- Code: use \`inline-code\` or \`code-block\`.
+- Spacing between paragraphs and styles for links inside them: use \`paragraph\`, which uses body text.
+
+## Content rules
+
+1. Each sentence states one idea, and each paragraph covers one topic.
+2. The most important information comes first.
+3. Paragraphs are 2 to 5 sentences.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: body text is a paragraph, list item, or table cell, so assistive technology reads it in the correct structure.
+- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.4 Resize text and 1.4.12 Text spacing: the text reflows at 200 percent and with the WCAG text spacing overrides.
+- 1.4.8 Visual presentation (AAA): lines are limited to 80 characters or fewer, and the line height is 1.5.
+- ARIA pattern: none.
+
+## Related items
+
+- \`lead-paragraph\`: the larger style for the first paragraph.
+- \`caption-text\`: the smaller style for figures.
+- \`paragraph\`: adds spacing, link styles, and inline styles to body text.
+- \`unordered-list\`, \`ordered-list\`: lists whose items use body text.`,components:{},events:[]}}},i={name:`Paragraph about project structure`,args:{innerHTML:`<p class="cf-body-text">Each team workload runs in its own project inside the team folder. The project holds the workload resources, its service accounts, and its budget. The platform team manages the folder structure, and the workload team manages everything inside the project. Access is granted to groups, and each group maps to a role in the identity provider.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a={name:`Short paragraph`,args:{innerHTML:`<p class="cf-body-text">Access is granted to groups. Each group maps to a role in the identity provider, and the mapping is reviewed every quarter.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o={name:`Paragraph about ownership`,args:{innerHTML:`<p class="cf-body-text">The platform team owns the landing zone and the organization policies. The workload team owns the workload, including the code and the data.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+  "name": "Paragraph about project structure",
+  "args": {
+    "innerHTML": "<p class=\\"cf-body-text\\">Each team workload runs in its own project inside the team folder. The project holds the workload resources, its service accounts, and its budget. The platform team manages the folder structure, and the workload team manages everything inside the project. Access is granted to groups, and each group maps to a role in the identity provider.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...i.parameters?.docs?.source}}},a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{
+  "name": "Short paragraph",
+  "args": {
+    "innerHTML": "<p class=\\"cf-body-text\\">Access is granted to groups. Each group maps to a role in the identity provider, and the mapping is reviewed every quarter.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...a.parameters?.docs?.source}}},o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  "name": "Paragraph about ownership",
+  "args": {
+    "innerHTML": "<p class=\\"cf-body-text\\">The platform team owns the landing zone and the organization policies. The workload team owns the workload, including the code and the data.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...o.parameters?.docs?.source}}}})))()}var ne=t({Sample1:()=>u,Sample2:()=>d,Sample3:()=>f,__namedExportsOrder:()=>re,default:()=>l}),l,u,d,f,re;function ie(){return(ie=e((()=>{n(),l={render:r,title:`Components/Text styles/Caption text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Caption text is small text that describes a figure, a table, or a chart.
+
+\`.cf-caption-text\``}},confection:{guidance:`## When to use
+
+- Describe a figure, a chart, or a table, such as "Figure 2. Monthly cloud spend, July to October 2026."
+- State the source of a figure or a data set, such as "Source: Cloud Billing export."
+- Show a note that supports the content above it, such as a footnote.
+
+## When not to use
+
+- Text that a reader needs in order to complete a task: use \`body-text\`, because captions are small.
+- Help for a form field: use \`helper-text\`.
+- A short uppercase line above a title: use \`eyebrow-label\`.
+
+## Content rules
+
+1. The caption states what the figure shows, in 1 or 2 sentences.
+2. A source follows the description: "Source: Cloud Billing export, October 2026."
+3. Information that a chart needs in order to be understood belongs in the chart or in \`body-text\`.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: a caption inside a figure is a \`figcaption\` element, which ties it to its figure.
+- 1.4.3 Contrast (minimum): \`color.text.secondary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.4 Resize text: the text is 13px at 100 percent and reflows at 200 percent.
+- ARIA pattern: none.
+
+## Related items
+
+- \`figure-and-caption\`: a figure whose caption uses this style.
+- \`body-text\`: the style for text that readers need.
+- \`helper-text\`: help text for form fields.`,components:{},events:[]}}},u={name:`Caption for a figure`,args:{innerHTML:`<p class="cf-caption-text">Figure 1. Open findings fell from 68 in July to 47 in September 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d={name:`Source line`,args:{innerHTML:`<p class="cf-caption-text">Source: Billing export, October 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`Caption for a chart`,args:{innerHTML:`<p class="cf-caption-text">Monthly cloud spend by team, July to October 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},re=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  "name": "Caption for a figure",
+  "args": {
+    "innerHTML": "<p class=\\"cf-caption-text\\">Figure 1. Open findings fell from 68 in July to 47 in September 2026.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...u.parameters?.docs?.source}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  "name": "Source line",
+  "args": {
+    "innerHTML": "<p class=\\"cf-caption-text\\">Source: Billing export, October 2026.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  "name": "Caption for a chart",
+  "args": {
+    "innerHTML": "<p class=\\"cf-caption-text\\">Monthly cloud spend by team, July to October 2026.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...f.parameters?.docs?.source}}}})))()}var ae=t({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>g,default:()=>oe}),oe,p,m,h,g;function _(){return(_=e((()=>{n(),oe={render:r,title:`Components/Text styles/Eyebrow label`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`An eyebrow label is a short uppercase line above a title that names the section or category the title belongs to.
+
+\`.cf-eyebrow-label\``}},confection:{guidance:`## When to use
+
+- Name the account or program above a page title, such as "Harbor Supply Company".
+- Name the category above a card title or a section heading, such as "Security" or "Case study".
+- Label a featured area, such as "Featured" above a headline.
+
+## When not to use
+
+- A label that describes a form field: use \`label-text\`.
+- A status or count shown as a small tag: use \`tag\`.
+- A sentence or phrase longer than 4 words: use \`lead-paragraph\` or \`body-text\`.
+- Emphasis inside running text: use \`strong\` inside \`paragraph\`.
+
+## Content rules
+
+1. The text names the category or owner in 1 to 4 words, in sentence case: "Harbor Supply Company". The style changes the display to uppercase, so the source text keeps its normal capitalization for screen readers and search.
+2. The text has no final period.
+3. An eyebrow label sits directly above the title it describes and is not separated from it by other content.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the eyebrow label is a paragraph or a span. It is not a heading.
+- 1.4.3 Contrast (minimum): \`color.text.brand\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.4 Resize text: the label wraps and does not clip at 200 percent text.
+- ARIA pattern: none.
+
+## Related items
+
+- \`page-title\`, \`section-heading\`, \`subheading\`: the headings an eyebrow label sits above.
+- \`card\`: its eyebrow part uses this style.`,components:{},events:[]}}},p={name:`Team name`,args:{innerHTML:`<p class="cf-eyebrow-label">Records team</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m={name:`Category`,args:{innerHTML:`<p class="cf-eyebrow-label">Security</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},h={name:`Owner`,args:{innerHTML:`<p class="cf-eyebrow-label">Storefront team</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  "name": "Team name",
+  "args": {
+    "innerHTML": "<p class=\\"cf-eyebrow-label\\">Records team</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  "name": "Category",
+  "args": {
+    "innerHTML": "<p class=\\"cf-eyebrow-label\\">Security</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  "name": "Owner",
+  "args": {
+    "innerHTML": "<p class=\\"cf-eyebrow-label\\">Storefront team</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...h.parameters?.docs?.source}}}})))()}var se=t({Sample1:()=>y,Sample2:()=>b,Sample3:()=>x,__namedExportsOrder:()=>ce,default:()=>v}),v,y,b,x,ce;function le(){return(le=e((()=>{n(),v={render:r,title:`Components/Text styles/Helper text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Helper text is muted small text under a heading or a field that explains what to enter or what the content means.
+
+\`.cf-helper-text\``}},confection:{guidance:`## When to use
+
+- Explain the format a field expects, such as "Use the 12-digit project number from the Cloud Console."
+- Add a short note under a heading or a value that the reader may need once.
+- Describe the limit or the effect of a setting, such as "Billing alerts go to the project owners."
+
+## When not to use
+
+- Text that a reader needs in order to finish the task: use \`body-text\`, because helper text is small and muted.
+- A description or source for a figure, a table, or a chart: use \`caption-text\`.
+- An error message for a field: use \`inline-validation-message\`.
+- The name of a field or a control: use \`label-text\`.
+
+## Content rules
+
+1. State the format or the effect in 1 or 2 sentences. Show an example when the format is not obvious: "For example, storefront-prod."
+2. Do not repeat the label. If the label says "Project ID", the helper text does not start with "Enter the project ID".
+3. End each sentence with a period.
+4. Do not put a requirement in helper text that is not also enforced or stated in the label.
+
+## Accessibility
+
+- 1.4.3 Contrast (minimum): \`color.text.secondary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.3.1 Info and relationships: helper text for a field has an id, and the field points to it with \`aria-describedby\`.
+- 1.4.4 Resize text: the text is 14px at 100 percent and reflows at 200 percent.
+- ARIA pattern: none.
+
+## Related items
+
+- \`caption-text\`: small text for figures, tables, and charts.
+- \`label-text\`: the name of the field that the helper text explains.
+- \`body-text\`: the style for text that readers need.`,components:{},events:[]}}},y={name:`Hint under a field`,args:{innerHTML:`<p class="cf-helper-text">Use the 12-digit project number from the console. For example, 483517844487.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},b={name:`Note under a heading`,args:{innerHTML:`<p class="cf-helper-text">The platform team reviews each request within 2 business days.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Hint for a naming rule`,args:{innerHTML:`<p class="cf-helper-text">Use lowercase letters, digits, and hyphens. The ID cannot change later.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ce=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+  "name": "Hint under a field",
+  "args": {
+    "innerHTML": "<p class=\\"cf-helper-text\\">Use the 12-digit project number from the console. For example, 483517844487.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...y.parameters?.docs?.source}}},b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+  "name": "Note under a heading",
+  "args": {
+    "innerHTML": "<p class=\\"cf-helper-text\\">The platform team reviews each request within 2 business days.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+  "name": "Hint for a naming rule",
+  "args": {
+    "innerHTML": "<p class=\\"cf-helper-text\\">Use lowercase letters, digits, and hyphens. The ID cannot change later.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...x.parameters?.docs?.source}}}})))()}var ue=t({Sample1:()=>S,Sample2:()=>C,Sample3:()=>w,__namedExportsOrder:()=>et,default:()=>de}),de,S,C,w,et;function T(){return(T=e((()=>{n(),de={render:r,title:`Components/Text styles/Label text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Label text is short bold text that names a control, a value, or a tag.
+
+\`.cf-label-text\``}},confection:{guidance:'## When to use\n\n- Name a form field, a switch, or a group of options.\n- Name a value in a pair, such as "Billing account" above its value.\n- Style the text inside a tag or a badge.\n\n## When not to use\n\n- A short uppercase line above a title: use `eyebrow-label`.\n- Explanation of a field: use `helper-text`.\n- A title of a section: use `section-heading` or `subheading`.\n- A sentence of 5 or more words: use `body-text`.\n\n## Content rules\n\n1. Write the label in sentence case with no final period or colon: "Project ID".\n2. Name the thing in 1 to 5 words. Move any explanation to `helper-text`.\n3. A label for a field is a `label` element tied to its field with `for`.\n4. Do not mark a required field with color alone. Write "(required)" or "(optional)" after the label.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: a field label is a `label` element with `for`. A label for a group is the `legend` of a `fieldset`.\n- 3.3.2 Labels or instructions: every control has a visible label.\n- 1.4.3 Contrast (minimum): `color.text.primary` meets 4.5:1 on `color.background.canvas` and `color.background.surface` in both modes.\n- ARIA pattern: none.\n\n## Related items\n\n- `helper-text`: explains the field that the label names.\n- `eyebrow-label`: uppercase line above a title.\n- `tag`, `badge`: items whose text uses this style.\n- `key-value-list`: pairs a label with its value.',components:{},events:[]}}},S={name:`Small label`,args:{innerHTML:`<span class="cf-label-text cf-label-text--sm">Virtual machines</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C={name:`Medium label`,args:{innerHTML:`<span class="cf-label-text">Billing account</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},w={name:`Large label`,args:{innerHTML:`<span class="cf-label-text cf-label-text--lg">Environment</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},et=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+  "name": "Small label",
+  "args": {
+    "innerHTML": "<span class=\\"cf-label-text cf-label-text--sm\\">Virtual machines</span>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
+  "name": "Medium label",
+  "args": {
+    "innerHTML": "<span class=\\"cf-label-text\\">Billing account</span>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
+  "name": "Large label",
+  "args": {
+    "innerHTML": "<span class=\\"cf-label-text cf-label-text--lg\\">Environment</span>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...w.parameters?.docs?.source}}}})))()}var tt=t({Sample1:()=>D,Sample2:()=>O,Sample3:()=>k,__namedExportsOrder:()=>A,default:()=>E}),E,D,O,k,A;function j(){return(j=e((()=>{n(),E={render:r,title:`Components/Text styles/Lead paragraph`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A lead paragraph is the first paragraph under a title, and it states the point of the page.
+
+\`.cf-lead-paragraph\``}},confection:{guidance:`## When to use
+
+- Summarize a page or a section in 1 to 3 sentences, directly under its title.
+- Open a report or a guide with the outcome the reader needs.
+
+## When not to use
+
+- Any paragraph after the first one: use \`body-text\`.
+- Small supporting text under a figure or table: use \`caption-text\`.
+- A short phrase above a title: use \`eyebrow-label\`.
+
+## Content rules
+
+1. The first sentence states the point: the outcome, the decision, or what the page covers.
+2. The paragraph is under 40 words and has no more than 3 sentences.
+3. The paragraph contains no links that the rest of the page needs, because readers skim it.
+4. A page has 1 lead paragraph, directly under the page title.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the lead paragraph is a paragraph element.
+- 1.4.3 Contrast (minimum): \`color.text.secondary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.8 Visual presentation (AAA): lines are limited to 80 characters or fewer.
+- 1.4.4 Resize text: the paragraph reflows at 200 percent text.
+- ARIA pattern: none.
+
+## Related items
+
+- \`page-title\`: the title above the lead paragraph.
+- \`body-text\`: the style of every paragraph that follows.
+- \`paragraph\`: the content element that adds spacing and inline styles to a lead paragraph.`,components:{},events:[]}}},D={name:`Summary of a platform`,args:{innerHTML:`<p class="cf-lead-paragraph">The storefront platform runs in the new organization. Batch processing finishes 40 percent faster than on the old cluster.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Summary of a report`,args:{innerHTML:`<p class="cf-lead-paragraph">19 teams run workloads in the new organization. Monthly cloud spend fell to 412 thousand dollars, and open security findings fell by 31 percent.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k={name:`Short summary`,args:{innerHTML:`<p class="cf-lead-paragraph">Ingestion pipelines are in test. Production cutover is planned for January 2027.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+  "name": "Summary of a platform",
+  "args": {
+    "innerHTML": "<p class=\\"cf-lead-paragraph\\">The storefront platform runs in the new organization. Batch processing finishes 40 percent faster than on the old cluster.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...D.parameters?.docs?.source}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
+  "name": "Summary of a report",
+  "args": {
+    "innerHTML": "<p class=\\"cf-lead-paragraph\\">19 teams run workloads in the new organization. Monthly cloud spend fell to 412 thousand dollars, and open security findings fell by 31 percent.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...O.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
+  "name": "Short summary",
+  "args": {
+    "innerHTML": "<p class=\\"cf-lead-paragraph\\">Ingestion pipelines are in test. Production cutover is planned for January 2027.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...k.parameters?.docs?.source}}}})))()}var nt=t({Sample1:()=>N,Sample2:()=>P,Sample3:()=>F,__namedExportsOrder:()=>I,default:()=>M}),M,N,P,F,I;function L(){return(L=e((()=>{n(),M={render:r,title:`Components/Text styles/Monospace text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Monospace text is fixed-width text for identifiers, paths, commands, and values that a reader copies or compares.
+
+\`.cf-monospace-text\``}},confection:{guidance:`## When to use
+
+- Show a project ID, a resource name, a bucket path, a service account address, or a hash.
+- Show a command or a flag, such as \`gcloud billing projects list\`.
+- Show a value whose characters the reader must read one by one.
+
+## When not to use
+
+- A multi-line code sample: use \`code-block\`.
+- Code inside a sentence of running text: use inline code in \`paragraph\`.
+- A number in a table column: use \`numeric-cell\`.
+- A name that has no exact spelling, such as an account name: use \`body-text\`.
+
+## Content rules
+
+1. Show the value exactly as the system spells it, with its own capitalization and punctuation.
+2. Do not add quotation marks around the value. The font marks it as literal.
+3. Put a trailing period outside the value. In a sentence, write "The bucket is gs://exports-prod/2026/." only when the period is not part of the path. Prefer to end the sentence before the value.
+4. Do not use monospace text for emphasis.
+
+## Accessibility
+
+- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.4 Resize text: the text is 14px at 100 percent and reflows at 200 percent. Long values break so that nothing scrolls sideways at 320 CSS pixels (1.4.10).
+- 1.3.1 Info and relationships: use a \`code\` element for a literal value, or a \`span\` when the value is a name.
+- ARIA pattern: none.
+
+## Related items
+
+- \`paragraph\`: inline code inside running text.
+- \`code-block\`: multi-line code.
+- \`numeric-text\`: aligned digits for numbers.`,components:{},events:[]}}},N={name:`Project identifier`,args:{innerHTML:`<p class="cf-monospace-text">records-storefront-prod</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},P={name:`Long resource path`,args:{innerHTML:`<p class="cf-monospace-text">projects/483517844487/locations/region-one/services/records-storefront-api/revisions/records-storefront-api-00042-xaz</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},F={name:`Command`,args:{innerHTML:`<p class="cf-monospace-text">list-projects --filter="labels.team=records" --format="value(projectId)"</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},I=[`Sample1`,`Sample2`,`Sample3`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+  "name": "Project identifier",
+  "args": {
+    "innerHTML": "<p class=\\"cf-monospace-text\\">records-storefront-prod</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...N.parameters?.docs?.source}}},P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+  "name": "Long resource path",
+  "args": {
+    "innerHTML": "<p class=\\"cf-monospace-text\\">projects/483517844487/locations/region-one/services/records-storefront-api/revisions/records-storefront-api-00042-xaz</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...P.parameters?.docs?.source}}},F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
+  "name": "Command",
+  "args": {
+    "innerHTML": "<p class=\\"cf-monospace-text\\">list-projects --filter=\\"labels.team=records\\" --format=\\"value(projectId)\\"</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...F.parameters?.docs?.source}}}})))()}var rt=t({Sample1:()=>z,Sample2:()=>B,Sample3:()=>V,__namedExportsOrder:()=>it,default:()=>R}),R,z,B,V,it;function H(){return(H=e((()=>{n(),R={render:r,title:`Components/Text styles/Numeric text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Numeric text is right-aligned text with equal-width digits, so that numbers in a column line up by place value.
+
+\`.cf-numeric-text\``}},confection:{guidance:`## When to use
+
+- Show amounts, counts, and percentages in a list or a stack of rows outside a table.
+- Show a value that changes while the reader watches, so the digits do not shift sideways.
+
+## When not to use
+
+- A number in a table column: use \`numeric-cell\`.
+- A large figure with a label: use \`stat-block\`.
+- An identifier, a ZIP code, or a phone number: use \`body-text\`, because the reader does not compare it with others.
+- A project number or a resource ID that the reader copies: use \`monospace-text\`.
+
+## Content rules
+
+1. Format the number for the reader: "$48,200", "62.5%", "1,284".
+2. Use the same number of decimal places for every number in a column.
+3. Put the unit in the label or in the same text, such as "$" or "%". Do not put it in a separate color.
+4. A negative number uses a minus sign and not parentheses or red text alone.
+
+## Accessibility
+
+- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.3.1 Info and relationships: a number that belongs to a label sits in the same row, list item, or description list entry as the label.
+- 1.4.4 Resize text: the text reflows at 200 percent. A number never wraps.
+- ARIA pattern: none.
+
+## Related items
+
+- \`numeric-cell\`: the same alignment for a table cell.
+- \`stat-block\`: a large figure with a label and a change.
+- \`monospace-text\`: identifiers that are not compared as numbers.`,components:{},events:[]}}},z={name:`Amount in dollars`,args:{innerHTML:`<p class="cf-numeric-text">$48,200.00</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`Percentage`,args:{innerHTML:`<p class="cf-numeric-text">62.5%</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},V={name:`Count`,args:{innerHTML:`<p class="cf-numeric-text">1,284,903</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},it=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
+  "name": "Amount in dollars",
+  "args": {
+    "innerHTML": "<p class=\\"cf-numeric-text\\">$48,200.00</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...z.parameters?.docs?.source}}},B.parameters={...B.parameters,docs:{...B.parameters?.docs,source:{originalSource:`{
+  "name": "Percentage",
+  "args": {
+    "innerHTML": "<p class=\\"cf-numeric-text\\">62.5%</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...B.parameters?.docs?.source}}},V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+  "name": "Count",
+  "args": {
+    "innerHTML": "<p class=\\"cf-numeric-text\\">1,284,903</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...V.parameters?.docs?.source}}}})))()}var at=t({Sample1:()=>U,Sample2:()=>W,Sample3:()=>G,__namedExportsOrder:()=>st,default:()=>ot}),ot,U,W,G,st;function ct(){return(ct=e((()=>{n(),ot={render:r,title:`Components/Text styles/Page title`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A page title is the single top-level title of a page or document.
+
+\`.cf-page-title\``}},confection:{guidance:`## When to use
+
+- Title a web page, a report, or a guide. Each page has one page title, at heading level 1.
+- Title a document in a medium that has a title style.
+
+## When not to use
+
+- A heading that opens a section of a page: use \`section-heading\`.
+- A heading for a card or a subsection: use \`subheading\`.
+- A larger title for a cover or a hero area: use \`heading\` with the display sizes.
+- A heading that needs a level other than 1 with this size: use \`heading\`, which sets level and size separately.
+
+## Content rules
+
+1. The title names the subject of the page in sentence case, with no final period: "Greenfield landing zone status".
+2. A page has exactly 1 page title.
+3. The title is 2 to 10 words. A longer title belongs in \`lead-paragraph\`.
+4. An \`eyebrow-label\` may sit above the title to name the account or program.
+
+## Accessibility
+
+- 1.3.1 Info and relationships and 2.4.6 Headings and labels: the page title is a level 1 heading element.
+- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.4 Resize text and 1.4.10 Reflow: the title wraps and does not clip at 320 CSS pixels and 200 percent text.
+- ARIA pattern: none.
+
+## Related items
+
+- \`eyebrow-label\`: the line above a page title.
+- \`lead-paragraph\`: the paragraph under a page title.
+- \`heading\`: sets heading level and size separately.
+- \`section-heading\`, \`subheading\`: the next levels of the outline.`,components:{},events:[]}}},U={name:`Status page title`,args:{innerHTML:`<h1 class="cf-page-title">Landing zone status</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W={name:`Project status title`,args:{innerHTML:`<h1 class="cf-page-title">Records data lake project status</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},G={name:`Long title`,args:{innerHTML:`<h1 class="cf-page-title">Quarterly cloud platform results, onboarding progress, and open security findings for the third quarter of 2026</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},st=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+  "name": "Status page title",
+  "args": {
+    "innerHTML": "<h1 class=\\"cf-page-title\\">Landing zone status</h1>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...U.parameters?.docs?.source}}},W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
+  "name": "Project status title",
+  "args": {
+    "innerHTML": "<h1 class=\\"cf-page-title\\">Records data lake project status</h1>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...W.parameters?.docs?.source}}},G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
+  "name": "Long title",
+  "args": {
+    "innerHTML": "<h1 class=\\"cf-page-title\\">Quarterly cloud platform results, onboarding progress, and open security findings for the third quarter of 2026</h1>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...G.parameters?.docs?.source}}}})))()}var lt=t({Sample1:()=>K,Sample2:()=>q,Sample3:()=>J,__namedExportsOrder:()=>Y,default:()=>ut}),ut,K,q,J,Y;function dt(){return(dt=e((()=>{n(),ut={render:r,title:`Components/Text styles/Section heading`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A section heading opens a section of a page or document.
+
+\`.cf-section-heading\``}},confection:{guidance:`## When to use
+
+- Open each major section of a page, such as "Requirements" or "Open security findings".
+- Open each major section of a report or guide, at heading level 2.
+
+## When not to use
+
+- The title of the whole page: use \`page-title\`.
+- The heading of a subsection, a card, or a panel: use \`subheading\`.
+- A heading whose size and level differ from this pairing: use \`heading\`.
+
+## Content rules
+
+1. The heading names the content of the section in sentence case, with no final period: "Responsibilities".
+2. The heading is 1 to 8 words. Headings in the same document use the same grammatical form.
+3. A section heading is a level 2 heading. A page with a page title has no level 2 heading before it.
+
+## Accessibility
+
+- 1.3.1 Info and relationships and 2.4.6 Headings and labels: the section heading is a heading element at level 2. Levels are not skipped.
+- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.4 Resize text and 1.4.10 Reflow: the heading wraps and does not clip at 320 CSS pixels and 200 percent text.
+- ARIA pattern: none.
+
+## Related items
+
+- \`page-title\`: the level 1 title above the sections.
+- \`subheading\`: the level 3 and level 4 headings inside a section.
+- \`heading\`: sets heading level and size separately.`,components:{},events:[]}}},K={name:`Findings heading`,args:{innerHTML:`<h2 class="cf-section-heading">Open security findings</h2>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},q={name:`Requirements heading`,args:{innerHTML:`<h2 class="cf-section-heading">Requirements</h2>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},J={name:`Responsibilities heading`,args:{innerHTML:`<h2 class="cf-section-heading">Responsibilities</h2>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Y=[`Sample1`,`Sample2`,`Sample3`],K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
+  "name": "Findings heading",
+  "args": {
+    "innerHTML": "<h2 class=\\"cf-section-heading\\">Open security findings</h2>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...K.parameters?.docs?.source}}},q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
+  "name": "Requirements heading",
+  "args": {
+    "innerHTML": "<h2 class=\\"cf-section-heading\\">Requirements</h2>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...q.parameters?.docs?.source}}},J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+  "name": "Responsibilities heading",
+  "args": {
+    "innerHTML": "<h2 class=\\"cf-section-heading\\">Responsibilities</h2>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...J.parameters?.docs?.source}}}})))()}var en=t({Sample1:()=>X,Sample2:()=>Z,Sample3:()=>Q,__namedExportsOrder:()=>nn,default:()=>tn}),tn,X,Z,Q,nn;function $(){return($=e((()=>{n(),tn={render:r,title:`Components/Text styles/Subheading`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A subheading is the heading for a subsection or a card.
+
+\`.cf-subheading\``}},confection:{guidance:`## When to use
+
+- Title a subsection inside a section, at heading level 3 or 4.
+- Title a card, a panel, or a dialog.
+- Title a group of related fields or links.
+
+## When not to use
+
+- A heading that opens a major section: use \`section-heading\`.
+- A label for a single form field: use \`label-text\`.
+- A heading that needs a size from another type role: use \`heading\`.
+
+## Content rules
+
+1. The subheading names the content in sentence case, with no final period: "Network connectivity".
+2. The subheading is 1 to 8 words.
+3. The heading level follows the outline: level 3 under a section heading, level 4 under a level 3 subheading. The appearance does not change with the level.
+
+## Accessibility
+
+- 1.3.1 Info and relationships and 2.4.6 Headings and labels: the subheading is a heading element at the level that fits the outline. Levels are not skipped.
+- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.4 Resize text and 1.4.10 Reflow: the heading wraps and does not clip at 320 CSS pixels and 200 percent text.
+- ARIA pattern: none.
+
+## Related items
+
+- \`section-heading\`: the heading level above.
+- \`heading\`: sets heading level and size separately.
+- \`card\`: its title part uses a heading at the level that fits the page.`,components:{},events:[]}}},X={name:`Network subheading`,args:{innerHTML:`<h3 class="cf-subheading">Network connectivity</h3>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Z={name:`Access subheading`,args:{innerHTML:`<h3 class="cf-subheading">Identity and access</h3>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Q={name:`Cost subheading`,args:{innerHTML:`<h3 class="cf-subheading">Cost controls</h3>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nn=[`Sample1`,`Sample2`,`Sample3`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+  "name": "Network subheading",
+  "args": {
+    "innerHTML": "<h3 class=\\"cf-subheading\\">Network connectivity</h3>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...X.parameters?.docs?.source}}},Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
+  "name": "Access subheading",
+  "args": {
+    "innerHTML": "<h3 class=\\"cf-subheading\\">Identity and access</h3>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...Z.parameters?.docs?.source}}},Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
+  "name": "Cost subheading",
+  "args": {
+    "innerHTML": "<h3 class=\\"cf-subheading\\">Cost controls</h3>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...Q.parameters?.docs?.source}}}})))()}export{ee as body_text_stories_exports,ne as caption_text_stories_exports,ae as eyebrow_label_stories_exports,se as helper_text_stories_exports,c as init_body_text_stories,ie as init_caption_text_stories,_ as init_eyebrow_label_stories,le as init_helper_text_stories,T as init_label_text_stories,j as init_lead_paragraph_stories,L as init_monospace_text_stories,H as init_numeric_text_stories,ct as init_page_title_stories,dt as init_section_heading_stories,$ as init_subheading_stories,ue as label_text_stories_exports,tt as lead_paragraph_stories_exports,nt as monospace_text_stories_exports,rt as numeric_text_stories_exports,at as page_title_stories_exports,lt as section_heading_stories_exports,en as subheading_stories_exports};
