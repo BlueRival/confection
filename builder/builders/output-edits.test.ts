@@ -53,8 +53,10 @@ describe('htmlElementTypes', () => {
 
 describe('the module that registers every component', () => {
   it('finds each register function once, in the order of the names', () => {
-    expect(defineNames('export { defineCustomElementCfTag, defineCustomElementCfButton };\ndeclare const defineCustomElementCfTag: x;')).toEqual([
+    const declarations = 'export { defineCustomElementCfTag, defineCustomElementCfButton, defineCustomElementCfModal };';
+    expect(defineNames(`${declarations}\ndeclare const defineCustomElementCfTag: x;`)).toEqual([
       'defineCustomElementCfButton',
+      'defineCustomElementCfModal',
       'defineCustomElementCfTag',
     ]);
     expect(defineNames('export {};')).toEqual([]);
