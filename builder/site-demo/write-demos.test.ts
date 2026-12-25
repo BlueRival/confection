@@ -25,18 +25,16 @@ const build: BuildLibrary = async (brandFile, out) => {
   built.push(path.basename(brandFile));
   const { prefix = 'cf' } = JSON.parse(fs.readFileSync(brandFile, 'utf8')) as { prefix?: string };
   const files: Record<string, string> = {
-    [`dist/components/${prefix}-button.js`]: 'import"./p-1.js";',
-    [`dist/components/${prefix}-card.js`]: 'import"./p-2.js";',
-    'dist/components/p-1.js': '',
-    'dist/components/p-2.js': '',
-    'dist/components/tokens.css': `/* ${brandFile} */`,
-    'dist/components/elements.css': '',
-    'dist/components/icons.css': '',
-    'dist/components/define-all.js': '',
-    'dist/fonts/fonts.css': '',
-    'dist/fonts/inter/inter.woff2': '',
-    'dist/THIRD-PARTY-LICENSES.txt': '',
-    'dist/react/components.js': '',
+    [`html/${prefix}-button.js`]: 'import"./p-1.js";',
+    [`html/${prefix}-card.js`]: 'import"./p-2.js";',
+    'html/p-1.js': '',
+    'html/p-2.js': '',
+    'html/confection.js': '',
+    'styles.css': `/* ${brandFile} */`,
+    'custom-media.css': '',
+    'fonts/inter/inter.woff2': '',
+    'THIRD-PARTY-LICENSES.txt': '',
+    'react/components.js': '',
     LICENSE: '',
   };
   await Promise.resolve();
@@ -53,7 +51,7 @@ beforeEach(() => {
   write('public/brands/notes.txt', '');
   write('public/demo/harbor.html', '<cf-button>Save</cf-button>');
   write('public/demo/acme.html', '<acme-card></acme-card>');
-  write('public/demo/harbor/components/p-old.js', '');
+  write('public/demo/harbor/html/p-old.js', '');
 });
 afterEach(() => removeWhole(folder));
 
@@ -70,25 +68,22 @@ describe('the demo of each brand', () => {
     expect(filesIn('public/demo/harbor')).toEqual([
       'LICENSE',
       'THIRD-PARTY-LICENSES.txt',
-      'components/cf-button.js',
-      'components/elements.css',
-      'components/icons.css',
-      'components/p-1.js',
-      'components/tokens.css',
-      'fonts/fonts.css',
       'fonts/inter/inter.woff2',
+      'html/cf-button.js',
+      'html/p-1.js',
+      'styles.css',
     ]);
   });
 
   it('takes the elements of the prefix that the brand file sets, from the library of that brand', async () => {
     await run();
-    expect(filesIn('public/demo/acme').filter((file) => file.endsWith('.js'))).toEqual(['components/acme-card.js', 'components/p-2.js']);
-    expect(fs.readFileSync(path.join(folder, 'public/demo/acme/components/tokens.css'), 'utf8')).toContain('acme.json');
+    expect(filesIn('public/demo/acme').filter((file) => file.endsWith('.js'))).toEqual(['html/acme-card.js', 'html/p-2.js']);
+    expect(fs.readFileSync(path.join(folder, 'public/demo/acme/styles.css'), 'utf8')).toContain('acme.json');
   });
 
   it('removes what an earlier run wrote', async () => {
     await run();
-    expect(fs.existsSync(path.join(folder, 'public/demo/harbor/components/p-old.js'))).toBe(false);
+    expect(fs.existsSync(path.join(folder, 'public/demo/harbor/html/p-old.js'))).toBe(false);
   });
 
   it('fails on a page that names an element the library does not have', async () => {

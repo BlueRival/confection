@@ -44,8 +44,8 @@ afterEach(() => {
 it('writes the library after every step, in their order, without what only Confection reads', async () => {
   const built = await buildPackage({ confection: CONFECTION, application: base }, { config: 'brand.json', out: 'packages/acme-ui', isPart });
   expect(built).toEqual({ name: 'acme-ui', out: at('packages', 'acme-ui'), prefix: 'acme', angular: false, report: ['a line of the report'] });
-  expect(fs.readFileSync(path.join(built.out, 'dist', 'steps.txt'), 'utf8')).toBe('build\ncompile components\nfinish\ncompile wrappers\n');
-  expect(fs.readdirSync(path.join(built.out, 'dist'))).toEqual(['steps.txt']);
+  expect(fs.readFileSync(path.join(built.out, 'steps.txt'), 'utf8')).toBe('build\ncompile components\nfinish\ncompile wrappers\n');
+  expect(fs.readdirSync(built.out).toSorted()).toEqual(['LICENSE', 'package.json', 'steps.txt']);
   expect(JSON.parse(fs.readFileSync(path.join(built.out, 'package.json'), 'utf8'))).toMatchObject({ name: 'acme-ui' });
 });
 

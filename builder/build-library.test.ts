@@ -88,7 +88,7 @@ describe.each(['source', 'lean', 'public'])('the build of the config %s', (name)
   });
 
   it('writes the fonts and the types of the email module in the work folder', () => {
-    expect(fs.existsSync(at(name, '.build', 'fonts', 'fonts.css'))).toBe(true);
+    expect(fs.existsSync(at(name, '.build', 'fonts.css'))).toBe(true);
     expect(text(name, '.build', 'email', 'index.d.ts')).toContain(
       'export type EmailLayout = "alert-email" | "announcement-email" | "digest-email" | "single-column-email";',
     );
@@ -195,12 +195,7 @@ describe('a config with words of its own', () => {
   });
 
   it('copies the font files of its families', () => {
-    expect(fs.readdirSync(at('public', '.build', 'fonts')).toSorted()).toEqual([
-      'aleo',
-      'atkinson-hyperlegible-mono',
-      'atkinson-hyperlegible-next',
-      'fonts.css',
-    ]);
+    expect(fs.readdirSync(at('public', '.build', 'fonts')).toSorted()).toEqual(['aleo', 'atkinson-hyperlegible-mono', 'atkinson-hyperlegible-next']);
   });
 });
 
@@ -290,8 +285,8 @@ describe('the step after the Stencil build', () => {
     typeLibrary: {},
   });
   const built = new Map([
-    ['dist/components/index.d.ts', "export { EcButton, defineCustomElement as defineCustomElementEcButton } from './ec-button.js';\n"],
-    ['dist/components/ec-button.d.ts', 'interface EcButton extends Components.EcButton, HTMLElement {}\n'],
+    ['dist/html/index.d.ts', "export { EcButton, defineCustomElement as defineCustomElementEcButton } from './ec-button.js';\n"],
+    ['dist/html/ec-button.d.ts', 'interface EcButton extends Components.EcButton, HTMLElement {}\n'],
     ['dist/types/components.d.ts', '    interface HTMLEcButtonElement extends Components.EcButton, HTMLStencilElement {\n'],
     [
       '.build/wrappers/angular/components.ts',
@@ -326,13 +321,13 @@ describe('the step after the Stencil build', () => {
   });
 
   it('writes the module that registers every component, and gives the entry the types of the tags', () => {
-    expect(text('public', 'dist', 'components', 'define-all.js')).toContain('defineCustomElementEcButton();');
-    expect(text('public', 'dist', 'components', 'define-all.d.ts')).toContain('export declare function defineAll(): void;');
-    expect(text('public', 'dist', 'components', 'index.d.ts')).toContain("export type * from '../types/components';");
+    expect(text('public', 'dist', 'html', 'confection.js')).toContain('defineCustomElementEcButton();');
+    expect(text('public', 'dist', 'html', 'confection.d.ts')).toContain('export declare function loadConfection(): void;');
+    expect(text('public', 'dist', 'html', 'index.d.ts')).toContain("export type * from '../types/components';");
   });
 
   it('makes the element of every tag an HTML element, in the types and in the wrappers', () => {
-    expect(text('public', 'dist', 'components', 'ec-button.d.ts')).toContain('Omit<Components.EcButton, keyof HTMLElement>');
+    expect(text('public', 'dist', 'html', 'ec-button.d.ts')).toContain('Omit<Components.EcButton, keyof HTMLElement>');
     expect(text('public', 'dist', 'types', 'components.d.ts')).toContain('Omit<Components.EcButton, keyof HTMLStencilElement>');
     expect(text('public', '.build', 'wrappers', 'react', 'components.ts')).toContain('TagComponent<EcButtonEvents, Components.EcButton>');
     expect(text('public', '.build', 'wrappers', 'react', 'components.ts')).toContain("from './runtime.js'");
@@ -358,23 +353,37 @@ describe('the step after the Stencil build', () => {
     expect(text('public', 'dist', 'email', 'index.js')).toMatch(/^ {2}return /m);
   });
 
+  it('delivers one stylesheet, with the faces of the fonts, the elements and the icons', () => {
+    const sheet = text('public', 'dist', 'styles.css');
+    const parts = [
+      ['.build', 'fonts.css'],
+      ['src', 'generated', 'elements.css'],
+      ['src', 'generated', 'icons.css'],
+    ];
+    expect(parts.map((part) => sheet.includes(text('public', ...part).trimEnd()))).toEqual([true, true, true]);
+    const fonts = [...sheet.matchAll(/url\("(\.\/fonts\/[^"]+)"\)/g)].map(([, file = '']) => file);
+    expect(fonts.length).toBeGreaterThan(0);
+    expect(fonts.filter((file) => !fs.existsSync(at('public', 'dist', file)))).toEqual([]);
+    expect(text('public', 'dist', 'custom-media.css')).toBe(text('public', 'src', 'generated', 'custom-media.css'));
+  });
+
   it('delivers the fonts and the token values', () => {
     expect(fs.readdirSync(at('public', 'dist', 'fonts')).toSorted()).toEqual(fs.readdirSync(at('public', '.build', 'fonts')).toSorted());
-    expect(text('public', 'dist', 'components', 'tokens.js')).toBe(text('public', 'src', 'generated', 'tokens.mjs'));
-    expect(text('public', 'dist', 'components', 'tokens.d.ts')).toBe(text('public', 'src', 'generated', 'tokens.d.mts'));
+    expect(text('public', 'dist', 'html', 'tokens.js')).toBe(text('public', 'src', 'generated', 'tokens.mjs'));
+    expect(text('public', 'dist', 'html', 'tokens.d.ts')).toBe(text('public', 'src', 'generated', 'tokens.d.mts'));
   });
 
   it('leaves the entry as it is when it is run again', async () => {
-    const before = text('public', 'dist', 'components', 'index.d.ts');
+    const before = text('public', 'dist', 'html', 'index.d.ts');
     fs.writeFileSync(at('public', '.build', 'wrappers', 'angular', 'components.ts'), built.get('.build/wrappers/angular/components.ts') ?? '');
     fs.writeFileSync(at('public', '.build', 'wrappers', 'react', 'components.ts'), REACT);
     await finishLibrary(at('public'));
-    expect(text('public', 'dist', 'components', 'index.d.ts')).toBe(before);
+    expect(text('public', 'dist', 'html', 'index.d.ts')).toBe(before);
   });
 
   it('stops at a built library with no component', async () => {
-    fs.mkdirSync(at('lean', 'dist', 'components'), { recursive: true });
-    fs.writeFileSync(at('lean', 'dist', 'components', 'index.d.ts'), '');
+    fs.mkdirSync(at('lean', 'dist', 'html'), { recursive: true });
+    fs.writeFileSync(at('lean', 'dist', 'html', 'index.d.ts'), '');
     await expect(finishLibrary(at('lean'))).rejects.toThrow('exports no component');
   });
 });

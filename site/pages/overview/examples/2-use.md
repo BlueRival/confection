@@ -42,7 +42,7 @@ Build again after each change to brand.json. Run the build inside an Angular app
 
 ### 3. Use a component
 
-Load the four style files once, where your app starts. Then use the components like any other part of your framework. Each example shows a Save button and a Cancel button.
+Load the style file once, where your app starts. Then use the components like any other part of your framework. Each example shows a Save button and a Cancel button.
 
 ```oss-choices
 choice: Framework

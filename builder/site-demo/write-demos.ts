@@ -10,7 +10,8 @@ import { parseConfig } from '../config/parse-config.ts';
 import { removeInside, removeWhole } from '../pipeline/remove-tree.ts';
 import { elementsOf, filesNeeded } from './demo-files.ts';
 
-const STYLES = ['tokens.css', 'elements.css', 'icons.css'];
+/** What a demo has of the library besides its scripts. */
+const BESIDE = ['styles.css', 'fonts', 'THIRD-PARTY-LICENSES.txt', 'LICENSE'];
 
 /** Builds the library of a brand file into the folder `out`, as the command `confection build <brand file> --out <out>` does. */
 export type BuildLibrary = (brandFile: string, out: string) => Promise<void>;
@@ -27,19 +28,18 @@ export function commandBuild(command: string): BuildLibrary {
 export function writeDemo(demoFolder: string, brandFile: string, library: string): number {
   const brand = path.basename(brandFile, '.json');
   const { prefix } = parseConfig(JSON.parse(fs.readFileSync(brandFile, 'utf8')));
-  const dist = path.join(library, 'dist');
-  const components = path.join(dist, 'components');
+  const components = path.join(library, 'html');
   const page = fs.readFileSync(path.join(demoFolder, `${brand}.html`), 'utf8');
   const scripts = filesNeeded(elementsOf(page, prefix), (name) => fs.readFileSync(path.join(components, name), 'utf8'));
   const target = path.join(demoFolder, brand);
   removeInside(demoFolder, target);
-  fs.mkdirSync(path.join(target, 'components'), { recursive: true });
-  for (const name of [...scripts, ...STYLES]) {
-    fs.copyFileSync(path.join(components, name), path.join(target, 'components', name));
+  fs.mkdirSync(path.join(target, 'html'), { recursive: true });
+  for (const name of scripts) {
+    fs.copyFileSync(path.join(components, name), path.join(target, 'html', name));
   }
-  fs.cpSync(path.join(dist, 'fonts'), path.join(target, 'fonts'), { recursive: true });
-  fs.copyFileSync(path.join(dist, 'THIRD-PARTY-LICENSES.txt'), path.join(target, 'THIRD-PARTY-LICENSES.txt'));
-  fs.copyFileSync(path.join(library, 'LICENSE'), path.join(target, 'LICENSE'));
+  for (const name of BESIDE) {
+    fs.cpSync(path.join(library, name), path.join(target, name), { recursive: true });
+  }
   return scripts.length;
 }
 

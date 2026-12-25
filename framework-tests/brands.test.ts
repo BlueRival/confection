@@ -1,5 +1,5 @@
 // The tests of the built library in the look of six brands: two at the far ends of the four controls (color, font, corners, lines), and four ordinary
-// ones. A brand changes three stylesheets and no component, so one framework shows it: the plain page. Each brand is checked for what a brand can
+// ones. A brand changes the stylesheet and no component, so one framework shows it: the plain page. Each brand is checked for what a brand can
 // break: a text its colors make hard to read, and a part that its font, its corners, or its lines push off the page. Every engine does the second.
 // The first is about colors, which every engine computes the same, and it takes two whole pages for each brand, so Chromium alone does it.
 import path from 'node:path';

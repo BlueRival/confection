@@ -21,7 +21,7 @@ export async function openLibraryPage(browser: Browser, body: string): Promise<P
     }
     return route.fulfill({
       contentType: TYPES[path.extname(pathname)] ?? 'text/plain',
-      body: fs.readFileSync(path.join(DIST, 'components', path.basename(pathname))),
+      body: fs.readFileSync(path.join(DIST, pathname)),
     });
   });
   await page.goto(ORIGIN);
@@ -31,10 +31,8 @@ export async function openLibraryPage(browser: Browser, body: string): Promise<P
 // Loads the styles of the library, runs a script that takes `register` from a module of it, and waits until every one of these elements has drawn itself,
 // those in a shadow root too.
 async function register(page: Page, from: { readonly module: string; readonly name: string }, elements: readonly string[]): Promise<void> {
-  for (const file of ['tokens.css', 'elements.css']) {
-    await page.addStyleTag({ url: `${ORIGIN}/${file}` });
-  }
-  await page.addScriptTag({ type: 'module', content: `import { ${from.name} as register } from '${ORIGIN}/${from.module}'; register();` });
+  await page.addStyleTag({ url: `${ORIGIN}/styles.css` });
+  await page.addScriptTag({ type: 'module', content: `import { ${from.name} as register } from '${ORIGIN}/html/${from.module}'; register();` });
   for (const element of elements) {
     await page
       .locator(`${element}.hydrated`)
@@ -43,9 +41,9 @@ async function register(page: Page, from: { readonly module: string; readonly na
   }
 }
 
-/** Registers every component with `defineAll`, and waits until each of these elements has drawn itself. */
+/** Registers every component with `loadConfection`, and waits until each of these elements has drawn itself. */
 export const registerLibrary = (page: Page, elements: readonly string[]): Promise<void> =>
-  register(page, { module: 'define-all.js', name: 'defineAll' }, elements);
+  register(page, { module: 'confection.js', name: 'loadConfection' }, elements);
 
 /** Registers one component with the function of its own module, and waits until it has drawn itself. */
 export const registerComponent = (page: Page, element: string): Promise<void> =>

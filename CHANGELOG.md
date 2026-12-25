@@ -6,6 +6,13 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.0 - 2026-12-25
+
+- Changed: a built library has one stylesheet. To upgrade: import `design-system/styles.css` in place of `fonts.css`, `tokens.css`, `elements.css` and `icons.css`.
+- Changed: the folder of a library has no `dist` level. To upgrade: in a page of plain HTML, take `dist/components/` and `dist/fonts/` out of each address and load `design-system/styles.css` and the scripts in `design-system/html/`. The next build removes the old `dist` folder.
+- Changed: `defineAll` is now `loadConfection`. To upgrade: import `loadConfection` from `design-system/confection`, or from `design-system/html/confection.js` in plain HTML.
+- Fixed: a page no longer loads every token twice.
+
 ## 0.3.23 - 2026-12-25
 
 - Internal: Bump the npm group across 2 directories with 1 update

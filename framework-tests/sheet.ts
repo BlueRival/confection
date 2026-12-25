@@ -54,11 +54,11 @@ export function readSheet(dist: string, samples: readonly SheetSample[]): Sheet 
   const { prefix, items } = libraryDescriptionSchema.parse(JSON.parse(read(DESCRIPTION_FILE)));
   const components = items.flatMap((item) => item.components).toSorted((one, other) => (one.tag < other.tag ? -1 : 1));
   const tags = new Set(components.map((component) => component.tag));
-  const tokens = rootProperties(read(path.join('components', 'tokens.css')), prefix);
+  const tokens = rootProperties(read('styles.css'), prefix);
   // A class of the stylesheet that is the class of a whole element: not a part of one, not a variant of one, and not the tag of a component.
-  const blocks = [
-    ...read(path.join('components', 'elements.css')).matchAll(new RegExp(`\\.(${prefix}-[a-z0-9]+(?:-[a-z0-9]+)*)(?![a-z0-9_-])`, 'g')),
-  ].map((found) => found[1] ?? '');
+  const blocks = [...read('styles.css').matchAll(new RegExp(`\\.(${prefix}-[a-z0-9]+(?:-[a-z0-9]+)*)(?![a-z0-9_-])`, 'g'))].map(
+    (found) => found[1] ?? '',
+  );
   return sheetSchema.parse({
     prefix,
     tokens,

@@ -18,7 +18,9 @@ const keptSchema = z.object({ version: z.string().default('0.0.0'), private: z.b
 
 /** The key that marks a package as one that this command wrote, so a build may replace it. */
 const MARK = 'confection';
-const markedSchema = z.object({ [MARK]: z.object({ builtWith: z.string() }) });
+// The mark also lists what the build wrote. Version 0.3 and before wrote one folder, and did not list it.
+const FILES_BEFORE_LISTS = ['dist'];
+const markedSchema = z.object({ [MARK]: z.object({ builtWith: z.string(), files: z.array(z.string().min(1)).default(FILES_BEFORE_LISTS) }) });
 
 /** The packages that the Angular wrappers alone need. */
 const OF_ANGULAR = new Set(['@angular/core', 'rxjs']);
@@ -53,7 +55,7 @@ export function packageName(name: string): string {
 /** Whether the package.json was written by this command. */
 export const isLibrary = (packageJson: JsonValue | undefined): boolean => markedSchema.safeParse(packageJson).success;
 
-/** The package.json of a library. */
+/** The package.json of a library while it is built. The files that it offers are in the folder dist, where the compilers write them. */
 export function libraryPackage({ name, confection, previous, angular }: PackageRequest): Readonly<Record<string, JsonValue>> {
   const from = confectionSchema.parse(confection);
   const kept = keptSchema.parse(previous ?? {});
@@ -66,9 +68,29 @@ export function libraryPackage({ name, confection, previous, angular }: PackageR
     type: from.type,
     exports: only(from.exports),
     sideEffects: from.sideEffects,
-    files: ['dist'],
     peerDependencies: only(from.peerDependencies),
     peerDependenciesMeta: only(from.peerDependenciesMeta),
     [MARK]: { builtWith: from.version },
   };
+}
+
+const deliveredSchema = z.looseObject({ exports: confectionSchema.shape.exports, [MARK]: z.object({ builtWith: z.string() }) });
+const fromRoot = (file: string): string => file.replace(/^\.\/dist\//, './');
+
+/** The package.json of a library as the user gets it: what was in the folder dist is in the folder of the library itself. `files` names each of them. */
+export function deliveredPackage(packageJson: JsonValue, files: readonly string[]): Readonly<Record<string, JsonValue>> {
+  const { exports, [MARK]: mark, ...rest } = deliveredSchema.parse(packageJson);
+  const offered = Object.entries(exports).map(([name, target]) => [
+    name,
+    typeof target === 'string'
+      ? fromRoot(target)
+      : Object.fromEntries(Object.entries(target).map(([condition, file]) => [condition, fromRoot(file)])),
+  ]);
+  return z.record(z.string(), z.json()).parse({ ...rest, exports: Object.fromEntries(offered), files, [MARK]: { ...mark, files } });
+}
+
+/** The names of what the last build wrote into the folder of a library, or none when there was no build. */
+export function filesOfLibrary(packageJson: JsonValue | undefined): readonly string[] {
+  const marked = markedSchema.safeParse(packageJson);
+  return marked.success ? marked.data[MARK].files : [];
 }

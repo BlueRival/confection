@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { jsonValue } from '../pipeline/schemas.ts';
-import { isLibrary, libraryPackage, packageName } from './library-package.ts';
+import { deliveredPackage, filesOfLibrary, isLibrary, libraryPackage, packageName } from './library-package.ts';
 
 // The real package.json: what a library takes from it has to be there.
 const confection = jsonValue(fs.readFileSync(path.resolve(import.meta.dirname, '..', '..', 'package.json'), 'utf8'), 'package.json');
@@ -35,6 +35,27 @@ describe('the package.json of a library', () => {
   it('marks the folder as one that a build may replace', () => {
     expect(isLibrary(library())).toBe(true);
     expect([isLibrary(undefined), isLibrary({ name: 'acme-ui' }), isLibrary(confection)]).toEqual([false, false, false]);
+  });
+});
+
+describe('the package.json of a library, as the user gets it', () => {
+  const FILES = ['fonts', 'html', 'styles.css'];
+  const delivered = deliveredPackage(library(), FILES);
+
+  it('offers each file from the folder of the library itself', () => {
+    expect(delivered).toHaveProperty(['exports', './styles.css'], './styles.css');
+    expect(delivered).toHaveProperty(['exports', './confection'], { types: './html/confection.d.ts', import: './html/confection.js' });
+    expect(JSON.stringify(delivered)).not.toContain('dist/');
+  });
+
+  it('lists what the build wrote, for npm and for the next build', () => {
+    expect(delivered).toMatchObject({ files: FILES });
+    expect(filesOfLibrary(delivered)).toEqual(FILES);
+  });
+
+  it('knows the one folder that a library of version 0.3 and before has', () => {
+    expect(filesOfLibrary({ name: 'ui', confection: { builtWith: '0.3.23' } })).toEqual(['dist']);
+    expect(filesOfLibrary(undefined)).toEqual([]);
   });
 });
 

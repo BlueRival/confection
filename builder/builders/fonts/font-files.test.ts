@@ -2,18 +2,19 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { removeWhole } from '../../pipeline/remove-tree.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
-import { FONTS_SHEET, fontFamiliesOf, writeFonts } from './font-files.ts';
+import { FONTS_FOLDER, FONTS_SHEET, fontFamiliesOf, writeFonts } from './font-files.ts';
 
 const STOCK_FONTS = path.join(STOCK_FOLDER, 'fonts');
 const FIRA = { family: 'Fira Code', folder: 'fira-code' };
 let to = '';
 
 beforeEach(() => {
-  to = path.join(fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'font-files-'))), 'fonts');
+  to = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'font-files-')));
 });
 afterEach(() => {
-  fs.rmSync(path.dirname(to), { recursive: true });
+  removeWhole(to);
 });
 
 describe('fontFamiliesOf', () => {
@@ -33,7 +34,7 @@ describe('writeFonts', () => {
   it('writes the stylesheet of the faces and a whole copy of the folder of each family', () => {
     writeFonts([FIRA], STOCK_FONTS, to);
     const sheet = fs.readFileSync(path.join(to, FONTS_SHEET), 'utf8');
-    const files = fs.readdirSync(path.join(to, 'fira-code')).toSorted();
+    const files = fs.readdirSync(path.join(to, FONTS_FOLDER, 'fira-code')).toSorted();
     expect(files).toEqual(
       fs
         .readdirSync(path.join(STOCK_FONTS, 'fira-code'))
@@ -50,7 +51,8 @@ describe('writeFonts', () => {
 
   it('writes the stylesheet alone for a build with system fonts only', () => {
     writeFonts([], STOCK_FONTS, to);
-    expect(fs.readdirSync(to)).toEqual([FONTS_SHEET]);
+    expect(fs.readdirSync(to).toSorted()).toEqual([FONTS_FOLDER, FONTS_SHEET]);
+    expect(fs.readdirSync(path.join(to, FONTS_FOLDER))).toEqual([]);
     expect(fs.readFileSync(path.join(to, FONTS_SHEET), 'utf8')).not.toContain('@font-face');
   });
 

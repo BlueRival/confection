@@ -10,7 +10,7 @@ import { removeWhole } from '../builder/pipeline/remove-tree.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const ANGULAR = path.join(ROOT, 'wrappers', 'angular', 'node_modules');
-const ENTRIES = ['', '/define-all', '/react', '/vue', '/angular', '/email', '/tokens', '/hydrate'];
+const ENTRIES = ['', '/confection', '/react', '/vue', '/angular', '/email', '/tokens', '/hydrate'];
 const MISUSE = 'misuse.ts';
 const MARK = /\/\/ does not compile: \S/u;
 
