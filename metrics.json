@@ -1,10 +1,10 @@
 {
   "coverage": {
     "builder": {
-      "lines": 99.47,
+      "lines": 99.51,
       "functions": 99.74,
-      "statements": 99.46,
-      "branches": 96.12
+      "statements": 99.49,
+      "branches": 96.13
     },
     "elements": {
       "lines": 99.97,
@@ -14,18 +14,18 @@
     }
   },
   "testDefinitions": {
-    "test:units": 625,
+    "test:units": 636,
     "test:specs": 1862,
     "test:minify": 4,
     "test:match-font": 4,
-    "test:packaging": 58,
+    "test:packaging": 62,
     "test:frameworks": 81
   },
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.4.1",
-    "minutes": 9.1
+    "version": "0.4.2",
+    "minutes": 7.3
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",

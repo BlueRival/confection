@@ -1,0 +1,51 @@
+// The demos of the website, written with the command and the Storybook of the repository.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { removeWhole } from '../pipeline/remove-tree.ts';
+import { writeSite } from './write-site.ts';
+
+let root = '';
+const write = (file: string, text: string): void => {
+  fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+  fs.writeFileSync(path.join(root, file), text);
+};
+
+// Mocks of the two commands: each writes the smallest result that the demos need.
+const COMMAND = `
+import fs from 'node:fs';
+const out = process.argv.at(-1);
+fs.mkdirSync(out + '/html', { recursive: true });
+fs.mkdirSync(out + '/fonts');
+fs.writeFileSync(out + '/html/cf-button.js', '');
+for (const name of ['styles.css', 'LICENSE', 'THIRD-PARTY-LICENSES.txt']) fs.writeFileSync(out + '/' + name, name);
+`;
+const STORYBOOK = `
+const fs = require('node:fs');
+const out = process.argv[process.argv.indexOf('--output-dir') + 1];
+fs.mkdirSync(out);
+fs.copyFileSync('node_modules/design-system/styles.css', out + '/index.html');
+`;
+
+beforeEach(() => {
+  root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'write-site-')));
+  for (const folder of ['src', 'builder/storybook', 'builder/builders/storybook', 'builder/site-demo/browser']) {
+    fs.mkdirSync(path.join(root, folder), { recursive: true });
+  }
+  write('builder/compiled/package.json', '{"type":"module"}');
+  write('builder/compiled/confection.js', COMMAND);
+  write('node_modules/storybook/dist/bin/dispatcher.js', STORYBOOK);
+  write('site/pages/overview/public/brands/harbor.json', '{"name":"Harbor"}');
+  write('site/pages/overview/public/demo/harbor.html', '<cf-button>Save</cf-button>');
+});
+afterEach(() => removeWhole(root));
+
+describe('the demos of the website', () => {
+  it('are the small app and the demo library of each brand, both from the commands of the repository', async () => {
+    expect(await writeSite(root)).toEqual(['Wrote the demo of harbor: 1 scripts.', 'Wrote the demo library of harbor.']);
+    const pages = path.join(root, 'site', 'pages');
+    expect(fs.existsSync(path.join(pages, 'overview', 'public', 'demo', 'harbor', 'html', 'cf-button.js'))).toBe(true);
+    expect(fs.readFileSync(path.join(pages, 'harbor-demo-library', 'public', 'library', 'index.html'), 'utf8')).toBe('styles.css');
+  });
+});

@@ -1,0 +1,1156 @@
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_U3SVJJFR as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>ne,default:()=>te}),te,i,a,o,ne;function re(){return(re=e((()=>{n(),te={render:r,title:`Components/Content/Block quote`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},detail:{control:`text`,name:`detail`,description:`The role, organization, or date of the source, after the name. Needs a name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},name:{control:`text`,name:`name`,description:`The name of the source of the quote. Without it no source line is shown.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},sourceLabel:{control:`text`,name:`sourceLabel`,description:`Where and when it was said or published, at the end of the source line. Needs a name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-block-quote slot ":{name:`default`,description:"The quoted passage, exactly as the source wrote it. Use one `p` element for each paragraph.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A block quote sets a passage from another source apart from the text around it. The quote is the content between the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.\n\n`<cf-block-quote>`"}},confection:{guidance:`## When to use
+
+- Quote a person, such as an account director describing a project, in the words the person used.
+- Quote a passage from a contract, a policy, or a report.
+
+## When not to use
+
+- The excerpt repeats text already in the page and is set large to draw the eye: use \`pull-quote\`.
+- The text is the company's own aside to the reader: use \`inset-text\`.
+- The text is a single phrase inside a sentence: use quotation marks in the sentence.
+
+## Content rules
+
+1. Quote the words exactly. Mark any omission with an ellipsis and any addition in square brackets.
+2. Do not add quotation marks around the text. The border marks it as a quote.
+3. Name the source: a role and an organization, such as "Director of Application Services, Harbor Supply Company".
+4. Add the date or the place of the statement when it is not clear from the page.
+5. Keep each quote under 80 words. Link to the full source for longer passages.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the element draws a \`blockquote\` in a \`figure\` with a \`figcaption\`, so assistive technology announces a quotation and its caption.
+- 1.4.3 Contrast (minimum): text meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.10 Reflow: lines wrap at 320 CSS pixels.
+- ARIA pattern: none.
+
+## Related items
+
+- \`pull-quote\`: a short excerpt set large.
+- \`inset-text\`: an aside from the author.
+- \`paragraph\`: the text style of the page around the quote.`,components:{"cf-block-quote":{attributes:{detail:`detail`,name:`name`,sourceLabel:`source-label`},defaults:{detail:``,name:``,sourceLabel:``}}},events:[]}}},i={name:`With name and role`,args:{detail:`Operations lead, Records team`,name:`Dana Whitfield`,sourceLabel:``,innerHTML:`<p>The move took one weekend and no customer noticed.</p>`},parameters:{confection:{tag:`cf-block-quote`}}},a={name:`With a source label`,args:{detail:`Quarterly review`,name:`Records team`,sourceLabel:`October 2026`,innerHTML:`<p>Every project now has an owner.</p><p>Every owner has a budget.</p>`},parameters:{confection:{tag:`cf-block-quote`}}},o={name:`Without attribution`,args:{detail:``,name:``,sourceLabel:``,innerHTML:`<p>Batch processing now finishes 40 percent faster than on the old cluster.</p>`},parameters:{confection:{tag:`cf-block-quote`}}},ne=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+  "name": "With name and role",
+  "args": {
+    "detail": "Operations lead, Records team",
+    "name": "Dana Whitfield",
+    "sourceLabel": "",
+    "innerHTML": "<p>The move took one weekend and no customer noticed.</p>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-block-quote"
+    }
+  }
+}`,...i.parameters?.docs?.source}}},a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{
+  "name": "With a source label",
+  "args": {
+    "detail": "Quarterly review",
+    "name": "Records team",
+    "sourceLabel": "October 2026",
+    "innerHTML": "<p>Every project now has an owner.</p><p>Every owner has a budget.</p>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-block-quote"
+    }
+  }
+}`,...a.parameters?.docs?.source}}},o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  "name": "Without attribution",
+  "args": {
+    "detail": "",
+    "name": "",
+    "sourceLabel": "",
+    "innerHTML": "<p>Batch processing now finishes 40 percent faster than on the old cluster.</p>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-block-quote"
+    }
+  }
+}`,...o.parameters?.docs?.source}}}})))()}var ie=t({Sample1:()=>s,Sample2:()=>c,Sample3:()=>l,__namedExportsOrder:()=>oe,default:()=>ae}),ae,s,c,l,oe;function se(){return(se=e((()=>{n(),ae={render:r,title:`Components/Content/Code block`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},bare:{control:`boolean`,name:`bare`,description:`Draws the block without a header.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},fileName:{control:`text`,name:`fileName`,description:`The name of the file the code is in.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},language:{control:`text`,name:`language`,description:`The name of the language, such as HTML or Shell. It does not color the code.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},maxLines:{control:`number`,name:`maxLines`,description:`The number of lines shown at first. Longer code shows that many lines and a button that shows all. Without it, every line shows.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},noCopy:{control:`boolean`,name:`noCopy`,description:`Leaves out the copy button.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},syntax:{control:`text`,name:`syntax`,description:`The kind of code, which decides the colors of the text.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-code-block slot ":{name:`default`,description:`The code, as plain text. The element draws it, so markup between the tags is not shown.`,control:!1,table:{category:`Slots`}},"cf-code-block method copy":{name:`copy`,description:`Writes the code to the clipboard, turns the icon of the button to a check named Copied, and announces it. Nothing changes when the write fails.`,control:!1,table:{category:`Methods`,type:{summary:`copy() => Promise<void>`}}}},parameters:{docs:{description:{component:`A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the language and a button that copies the code. The code is the text between the tags. The file name, the language (the word shown), and the syntax (what colors the code) are attributes. With no syntax the code has no color.
+
+\`<cf-code-block>\``}},confection:{guidance:`## When to use
+
+- Show a command that a reader runs in a terminal, such as a \`gcloud\` command.
+- Show a configuration or a Terraform snippet that a reader copies into a file.
+- Show a sample of JSON or a log line.
+- Show a file of a project, with its name in the header. Show one file in one block: never two kinds of code in one block, and a command in its own block, apart from the file it changes.
+
+## When not to use
+
+- The code is a short term inside a sentence: use \`inline-code\`.
+- The content is tabular: use \`table\`.
+- The content is a diagram: use a figure.
+
+## Content rules
+
+1. Show one task per block. Do not mix commands and their output. Put output in a separate block.
+2. Do not include a shell prompt character, so a copied command runs as is.
+3. Use placeholders in plain text that name the value, such as \`PROJECT_ID\`, and explain them in the text before the block.
+4. Do not use real credentials, keys, or tokens.
+5. Write the language label as the language is written: "Shell", "Terraform", "JSON", "HTML", "TypeScript".
+6. Show one file in a block, and name it with the file name. Never mix two kinds of code in one block, such as a page and its script, or a file and the command that runs it.
+
+## Accessibility
+
+- 2.1.1 Keyboard: the scroll region takes focus, and the copy button and \`toggle\` are native buttons.
+- 4.1.2 Name, role, value: \`toggle\` carries \`aria-expanded\` and \`aria-controls\`, which names the scroll region.
+- 4.1.3 Status messages: "Copied" is announced through a \`role="status"\` region.
+- 1.4.3 Contrast (minimum): code text and every color of a piece meet 4.5:1 on \`color.background.surface-sunken\` in both modes.
+- 1.4.10 Reflow: the block scrolls inside itself, so the page does not scroll in 2 directions. This is the allowed exception for code.
+- 2.5.8 Target size (minimum): the copy button is at least 24 by 24 px (\`size.target.min\`).
+- ARIA pattern: none for the block. The button follows \`button\`.
+
+## Related items
+
+- \`inline-code\`: code inside a sentence.
+- \`button\`: the copy button.
+- \`icon\`: the copy icon.`,components:{"cf-code-block":{attributes:{bare:`bare`,fileName:`file-name`,language:`language`,maxLines:`max-lines`,noCopy:`no-copy`,syntax:`syntax`},defaults:{bare:!1,fileName:``,language:``,maxLines:0,noCopy:!1,syntax:``}}},events:[]}}},s={name:`Shell command`,args:{bare:!1,fileName:``,language:`Shell`,maxLines:0,noCopy:!1,syntax:`shell`,innerHTML:`cloud config set project storefront-prod`},parameters:{confection:{tag:`cf-code-block`}}},c={name:`File with a name`,args:{bare:!1,fileName:`settings.json`,language:`JSON`,maxLines:0,noCopy:!1,syntax:`json`,innerHTML:`["central-1", "east-1", "europe-west1"]`},parameters:{confection:{tag:`cf-code-block`}}},l={name:`Bare, without copy button`,args:{bare:!0,fileName:``,language:``,maxLines:0,noCopy:!0,syntax:`shell`,innerHTML:`automation plan -out=plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe=[`Sample1`,`Sample2`,`Sample3`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  "name": "Shell command",
+  "args": {
+    "bare": false,
+    "fileName": "",
+    "language": "Shell",
+    "maxLines": 0,
+    "noCopy": false,
+    "syntax": "shell",
+    "innerHTML": "cloud config set project storefront-prod"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-code-block"
+    }
+  }
+}`,...s.parameters?.docs?.source}}},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  "name": "File with a name",
+  "args": {
+    "bare": false,
+    "fileName": "settings.json",
+    "language": "JSON",
+    "maxLines": 0,
+    "noCopy": false,
+    "syntax": "json",
+    "innerHTML": "[\\"central-1\\", \\"east-1\\", \\"europe-west1\\"]"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-code-block"
+    }
+  }
+}`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  "name": "Bare, without copy button",
+  "args": {
+    "bare": true,
+    "fileName": "",
+    "language": "",
+    "maxLines": 0,
+    "noCopy": true,
+    "syntax": "shell",
+    "innerHTML": "automation plan -out=plan.tfplan"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-code-block"
+    }
+  }
+}`,...l.parameters?.docs?.source}}}})))()}var ce=t({Sample1:()=>u,Sample2:()=>d,Sample3:()=>f,__namedExportsOrder:()=>ue,default:()=>le}),le,u,d,f,ue;function de(){return(de=e((()=>{n(),le={render:r,title:`Components/Content/Divider`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A divider is a horizontal line that separates content.
+
+\`.cf-divider\``}},confection:{guidance:`## When to use
+
+- Separate two topics that sit in the same section and have no heading between them.
+- Mark a thematic break between blocks, such as between the body of a page and its related links.
+
+## When not to use
+
+- The start of a new section: use \`section-heading\` and spacing from \`stack\`.
+- A line between rows of a table or list: use the border of that item.
+- Spacing only: use \`stack\`, \`cluster\`, or the space scale.
+
+## Content rules
+
+None. A divider holds no text.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the divider is an \`hr\` element, which assistive technology announces as a separator. A divider that is only decoration uses \`role="presentation"\` in markup.
+- 1.4.11 Non-text contrast: a divider that conveys a break between topics uses the strong variant, whose line meets 3:1 on \`color.background.canvas\` in both modes. The subtle variant is decoration, and the content around it keeps its meaning without the line.
+- ARIA pattern: none.
+
+## Related items
+
+- \`stack\`: spaces blocks without a line.
+- \`section-heading\`: opens a new section.`,components:{},events:[]}}},u={name:`Default line`,args:{innerHTML:`<div class="cf-stack cf-stack--tight"><p class="cf-body-text">Production moved on October 14, 2026.</p><hr class="cf-divider"><p class="cf-body-text">The old cluster retires on December 15, 2026.</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d={name:`Strong line`,args:{innerHTML:`<div class="cf-stack cf-stack--tight"><p class="cf-body-text">Summary of the month.</p><hr class="cf-divider cf-divider--strong"><p class="cf-body-text">Open work.</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`With space above and below`,args:{innerHTML:`<div><h2 class="cf-section-heading">Project summary</h2><hr class="cf-divider cf-divider--spaced"><h2 class="cf-section-heading">Open work</h2></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ue=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  "name": "Default line",
+  "args": {
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\"><p class=\\"cf-body-text\\">Production moved on October 14, 2026.</p><hr class=\\"cf-divider\\"><p class=\\"cf-body-text\\">The old cluster retires on December 15, 2026.</p></div>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...u.parameters?.docs?.source}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  "name": "Strong line",
+  "args": {
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\"><p class=\\"cf-body-text\\">Summary of the month.</p><hr class=\\"cf-divider cf-divider--strong\\"><p class=\\"cf-body-text\\">Open work.</p></div>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  "name": "With space above and below",
+  "args": {
+    "innerHTML": "<div><h2 class=\\"cf-section-heading\\">Project summary</h2><hr class=\\"cf-divider cf-divider--spaced\\"><h2 class=\\"cf-section-heading\\">Open work</h2></div>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...f.parameters?.docs?.source}}}})))()}var et=t({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>nt,default:()=>tt}),tt,p,m,h,nt;function rt(){return(rt=e((()=>{n(),tt={render:r,title:`Components/Content/Figure and caption`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:`The number of the figure at the start of the caption, such as "Figure 2.".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},source:{control:`text`,name:`source`,description:`Where the data comes from, shown as a line of the caption.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-figure-and-caption slot ":{name:`default`,description:"The picture: an `img` or `svg` element, or a chart.",control:!1,table:{category:`Slots`}},"cf-figure-and-caption slot caption":{name:`caption`,description:`What the figure shows.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A figure and caption pair a chart, image, or diagram with a caption that says what it shows. The picture is the content between the tags. The figure number and the source line are attributes. The caption text is the `caption` slot.\n\n`<cf-figure-and-caption>`"}},confection:{guidance:`## When to use
+
+- Show a chart or diagram that the text refers to by number, such as "Figure 2".
+- Show an image that needs a description and a source.
+- Show a table that other text refers to as a figure.
+
+## When not to use
+
+- A chart that sits in a card with its own title: use \`card\` with a title and a source in its footer.
+- A decorative image: use \`image\` with empty alt text and no caption.
+- A table that has its own caption: use \`table\` with \`table-caption\`.
+- A short quotation with an attribution: use \`block-quote\` or \`pull-quote\`.
+
+## Content rules
+
+1. The label is "Figure" and a number, followed by a period: "Figure 2." Numbers run in order through the document.
+2. The text states what the figure shows and the date range, and ends with a period: "Monthly cloud spend by account, July to October 2026."
+3. The source names the origin and the date: "Source: Cloud Billing export, October 2026."
+4. Every image and chart in \`media\` has alt text that states what it shows, or a text alternative nearby. A chart's alt text states its main finding.
+5. Text in the body refers to the figure by its number.
+
+## Accessibility
+
+- 1.1.1 Non-text content: the media carries alt text, or an \`aria-label\` for a chart drawn in SVG, and the caption gives a description.
+- 1.3.1 Info and relationships: the \`figure\` element ties the media to its \`figcaption\`.
+- 1.4.3 Contrast (minimum): caption text meets 4.5:1 in both modes. The source line uses \`color.text.tertiary\`, which meets 4.5:1.
+- 1.4.10 Reflow: media scales to the container. A wide table scrolls inside a region that has a name and can take focus, which WCAG 1.4.10 allows for data tables.
+- 2.1.1 Keyboard: a scrolling table region is focusable with Tab.
+- ARIA pattern: none. A scrolling region uses \`role="region"\`, \`tabindex="0"\`, and an \`aria-label\`.
+
+## Related items
+
+- \`caption-text\`: the text style of the caption.
+- \`image\`: the image on its own.
+- \`table-caption\`: the caption of a table that is not a figure.
+- \`chart-with-table-fallback\`: a chart with a data table for readers who cannot see the chart.`,components:{"cf-figure-and-caption":{attributes:{label:`label`,source:`source`},defaults:{label:``,source:``}}},events:[]}}},p={name:`Label and source`,args:{label:`Figure 1.`,source:`Source: billing export, October 2026.`,innerHTML:`<svg viewBox="0 0 120 60" width="240" height="120" role="img" aria-label="Three bars"><rect x="10" y="30" width="25" height="30" fill="#3366cc"/><rect x="45" y="15" width="25" height="45" fill="#3366cc"/><rect x="80" y="5" width="25" height="55" fill="#3366cc"/></svg><span slot="caption">Monthly spend grew each month.</span>`},parameters:{confection:{tag:`cf-figure-and-caption`}}},m={name:`Label only`,args:{label:`Figure 2.`,source:``,innerHTML:`<svg viewBox="0 0 120 60" width="240" height="120" role="img" aria-label="Three bars"><rect x="10" y="30" width="25" height="30" fill="#3366cc"/><rect x="45" y="15" width="25" height="45" fill="#3366cc"/><rect x="80" y="5" width="25" height="55" fill="#3366cc"/></svg><span slot="caption">Requests by region.</span>`},parameters:{confection:{tag:`cf-figure-and-caption`}}},h={name:`Caption in the slot only`,args:{label:``,source:``,innerHTML:`<svg viewBox="0 0 120 60" width="240" height="120" role="img" aria-label="Three bars"><rect x="10" y="30" width="25" height="30" fill="#3366cc"/><rect x="45" y="15" width="25" height="45" fill="#3366cc"/><rect x="80" y="5" width="25" height="55" fill="#3366cc"/></svg><span slot="caption">Three bars, rising from left to right.</span>`},parameters:{confection:{tag:`cf-figure-and-caption`}}},nt=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  "name": "Label and source",
+  "args": {
+    "label": "Figure 1.",
+    "source": "Source: billing export, October 2026.",
+    "innerHTML": "<svg viewBox=\\"0 0 120 60\\" width=\\"240\\" height=\\"120\\" role=\\"img\\" aria-label=\\"Three bars\\"><rect x=\\"10\\" y=\\"30\\" width=\\"25\\" height=\\"30\\" fill=\\"#3366cc\\"/><rect x=\\"45\\" y=\\"15\\" width=\\"25\\" height=\\"45\\" fill=\\"#3366cc\\"/><rect x=\\"80\\" y=\\"5\\" width=\\"25\\" height=\\"55\\" fill=\\"#3366cc\\"/></svg><span slot=\\"caption\\">Monthly spend grew each month.</span>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-figure-and-caption"
+    }
+  }
+}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  "name": "Label only",
+  "args": {
+    "label": "Figure 2.",
+    "source": "",
+    "innerHTML": "<svg viewBox=\\"0 0 120 60\\" width=\\"240\\" height=\\"120\\" role=\\"img\\" aria-label=\\"Three bars\\"><rect x=\\"10\\" y=\\"30\\" width=\\"25\\" height=\\"30\\" fill=\\"#3366cc\\"/><rect x=\\"45\\" y=\\"15\\" width=\\"25\\" height=\\"45\\" fill=\\"#3366cc\\"/><rect x=\\"80\\" y=\\"5\\" width=\\"25\\" height=\\"55\\" fill=\\"#3366cc\\"/></svg><span slot=\\"caption\\">Requests by region.</span>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-figure-and-caption"
+    }
+  }
+}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  "name": "Caption in the slot only",
+  "args": {
+    "label": "",
+    "source": "",
+    "innerHTML": "<svg viewBox=\\"0 0 120 60\\" width=\\"240\\" height=\\"120\\" role=\\"img\\" aria-label=\\"Three bars\\"><rect x=\\"10\\" y=\\"30\\" width=\\"25\\" height=\\"30\\" fill=\\"#3366cc\\"/><rect x=\\"45\\" y=\\"15\\" width=\\"25\\" height=\\"45\\" fill=\\"#3366cc\\"/><rect x=\\"80\\" y=\\"5\\" width=\\"25\\" height=\\"55\\" fill=\\"#3366cc\\"/></svg><span slot=\\"caption\\">Three bars, rising from left to right.</span>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-figure-and-caption"
+    }
+  }
+}`,...h.parameters?.docs?.source}}}})))()}var it=t({Sample1:()=>g,Sample2:()=>_,Sample3:()=>v,__namedExportsOrder:()=>ot,default:()=>at}),at,g,_,v,ot;function st(){return(st=e((()=>{n(),at={render:r,title:`Components/Content/Footnote`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},heading:{control:`text`,name:`heading`,description:`The text of the heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`2`}}},"cf-footnote slot ":{name:`default`,description:"The notes: `cf-footnote-item` elements.",control:!1,table:{category:`Slots`}},"cf-footnote-item number":{control:!1,name:`number`,description:`The number of the note. The list of notes sets it.`,table:{category:`Settings of cf-footnote-item`,type:{summary:`number`},defaultValue:{summary:`0`}}},"cf-footnote-item reference":{control:!1,name:`reference`,description:"The `id` of the reference mark in the running text. The backlink returns the reader to it.",table:{category:`Settings of cf-footnote-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-footnote-item slot ":{name:`default`,description:`The text of the note. It may hold links.`,control:!1,table:{category:`Slots of cf-footnote-item`}},"cf-footnote-ref note":{control:!1,name:`note`,description:"The `id` of the note the mark links to.",table:{category:`Settings of cf-footnote-ref`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-footnote-ref slot ":{name:`default`,description:`The number of the footnote.`,control:!1,table:{category:`Slots of cf-footnote-ref`}}},parameters:{docs:{description:{component:"Footnotes list the notes that the reference marks in the running text point to. Each note is a `cf-footnote-item` between the tags, with an `id` that the reference mark points to and a `reference` that is the `id` of its reference mark. The heading is an attribute. The notes are numbered in the order they appear.\n\n`<cf-footnote>` `<cf-footnote-item>` `<cf-footnote-ref>`"}},confection:{guidance:`## When to use
+
+- Define how a figure was measured, such as spend or availability.
+- Cite a source for a statement that would slow the sentence down.
+- Add a date or an exception that applies to one sentence only.
+
+## When not to use
+
+- The information is needed to understand the sentence: put it in the sentence.
+- The note is a single source for a whole chart or table: use \`source-reference-line\`.
+- The note is a warning: use \`warning-callout\`.
+
+## Content rules
+
+1. Number the marks in the order they appear on the page, starting at 1.
+2. Put the mark after the punctuation of the phrase it explains.
+3. Write each note as a full sentence with a final period.
+4. The mark has an accessible name, such as "Footnote 1".
+5. The backlink has hidden text, such as "Back to reference 1".
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the notes are an ordered list in a section with a heading. The \`heading-level\` setting (1 to 6, default 2) gives the heading the level that fits the page outline. Each item is a list item.
+- 2.4.4 Link purpose: the mark and the backlink have text names that state the target.
+- 2.5.8 Target size (minimum): the mark is inline in a sentence and the backlink is inline in the note, so both are exempt.
+- 1.4.1 Use of color: the target note is shown with a surface and a bar, and the reader also arrives at it by moving focus.
+- ARIA pattern: none.
+
+## Related items
+
+- \`source-reference-line\`: one source for a whole block.
+- \`caption-text\`: the text style of the note.
+- \`ordered-list\`: the list structure the notes follow.`,components:{"cf-footnote":{attributes:{heading:`heading`,headingLevel:`heading-level`},defaults:{heading:``,headingLevel:2}},"cf-footnote-item":{attributes:{number:`number`,reference:`reference`},defaults:{number:0,reference:``}},"cf-footnote-ref":{attributes:{note:`note`},defaults:{note:``}}},events:[]}}},g={name:`Notes with the default heading level`,args:{heading:`Notes`,headingLevel:2,innerHTML:`<cf-footnote-item>Figures are rounded to the nearest percent.</cf-footnote-item><cf-footnote-item>Measured in October 2026.</cf-footnote-item>`},parameters:{confection:{tag:`cf-footnote`}}},_={name:`Notes with a link, level three`,args:{heading:`References`,headingLevel:3,innerHTML:`<cf-footnote-item>See the <a href="#plan">migration plan</a>.</cf-footnote-item><cf-footnote-item>Reviewed by the Records team.</cf-footnote-item><cf-footnote-item>Budget figures are monthly.</cf-footnote-item>`},parameters:{confection:{tag:`cf-footnote`}}},v={name:`References in a sentence, with the notes they lead to`,args:{innerHTML:`<div class="cf-stack"><p>Spending fell 12 percent<cf-footnote-ref id="ref-1" note="note-1">1</cf-footnote-ref> in October 2026<cf-footnote-ref id="ref-2" note="note-2">2</cf-footnote-ref>.</p><cf-footnote heading="Notes"><cf-footnote-item id="note-1" reference="ref-1">Compared with September 2026.</cf-footnote-item><cf-footnote-item id="note-2" reference="ref-2">Budget figures are monthly.</cf-footnote-item></cf-footnote></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ot=[`Sample1`,`Sample2`,`Sample3`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  "name": "Notes with the default heading level",
+  "args": {
+    "heading": "Notes",
+    "headingLevel": 2,
+    "innerHTML": "<cf-footnote-item>Figures are rounded to the nearest percent.</cf-footnote-item><cf-footnote-item>Measured in October 2026.</cf-footnote-item>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-footnote"
+    }
+  }
+}`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+  "name": "Notes with a link, level three",
+  "args": {
+    "heading": "References",
+    "headingLevel": 3,
+    "innerHTML": "<cf-footnote-item>See the <a href=\\"#plan\\">migration plan</a>.</cf-footnote-item><cf-footnote-item>Reviewed by the Records team.</cf-footnote-item><cf-footnote-item>Budget figures are monthly.</cf-footnote-item>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-footnote"
+    }
+  }
+}`,..._.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+  "name": "References in a sentence, with the notes they lead to",
+  "args": {
+    "innerHTML": "<div class=\\"cf-stack\\"><p>Spending fell 12 percent<cf-footnote-ref id=\\"ref-1\\" note=\\"note-1\\">1</cf-footnote-ref> in October 2026<cf-footnote-ref id=\\"ref-2\\" note=\\"note-2\\">2</cf-footnote-ref>.</p><cf-footnote heading=\\"Notes\\"><cf-footnote-item id=\\"note-1\\" reference=\\"ref-1\\">Compared with September 2026.</cf-footnote-item><cf-footnote-item id=\\"note-2\\" reference=\\"ref-2\\">Budget figures are monthly.</cf-footnote-item></cf-footnote></div>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...v.parameters?.docs?.source}}}})))()}var ct=t({Sample1:()=>y,Sample2:()=>b,Sample3:()=>x,__namedExportsOrder:()=>ut,default:()=>lt}),lt,y,b,x,ut;function dt(){return(dt=e((()=>{n(),lt={render:r,title:`Components/Content/Heading`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A heading is a heading element at a stated level, with an appearance chosen separately from the level.
+
+\`.cf-heading\``}},confection:{guidance:"## When to use\n\n- Title a part of a page where the outline needs one level and the design needs a different size, such as a level 2 heading in the size of a title.\n- Title a cover, a hero area, or a slide in one of the display sizes.\n- Title any region of a page in a size that none of `page-title`, `section-heading`, or `subheading` provides.\n\n## When not to use\n\n- The title of a page: use `page-title`.\n- The heading that opens a section: use `section-heading`.\n- The title of a subsection or a card: use `subheading`.\n- Text that looks like a heading but names no part of the outline: use `eyebrow-label`, `lead-paragraph`, or `label-text`.\n\n## Content rules\n\n1. The text names the part of the page it opens, in sentence case, with no final period.\n2. The level follows the document outline: 1 level 1 heading per page, then level 2, then level 3, with no skipped levels. Choose the size afterwards, from the appearance the design needs.\n3. A heading is 1 to 10 words. Headings in the same document use the same grammatical form.\n4. Size alone never makes a heading. Text that is not a heading element is not a heading, whatever its size.\n\n## Accessibility\n\n- 1.3.1 Info and relationships and 2.4.6 Headings and labels: the heading is a real heading element from h1 to h6.\n- 1.4.3 Contrast (minimum): `color.text.primary` meets 4.5:1 on `color.background.canvas` and `color.background.surface` in both modes.\n- 1.4.4 Resize text and 1.4.10 Reflow: the heading wraps and does not clip at 320 CSS pixels and 200 percent text.\n- ARIA pattern: none.\n\n## Related items\n\n- `page-title`, `section-heading`, `subheading`: text styles that fix the level and the size.\n- `eyebrow-label`: the line above a heading.\n- `card`: its title part is a heading at the level that fits the page.",components:{},events:[]}}},y={name:`Display large page title`,args:{innerHTML:`<h1 class="cf-heading cf-heading--display-lg">One platform for every team</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},b={name:`Default headline`,args:{innerHTML:`<h2 class="cf-heading">Open security findings</h2>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Small title, level four`,args:{innerHTML:`<h4 class="cf-heading cf-heading--title-sm">Network connectivity</h4>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ut=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+  "name": "Display large page title",
+  "args": {
+    "innerHTML": "<h1 class=\\"cf-heading cf-heading--display-lg\\">One platform for every team</h1>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...y.parameters?.docs?.source}}},b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+  "name": "Default headline",
+  "args": {
+    "innerHTML": "<h2 class=\\"cf-heading\\">Open security findings</h2>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+  "name": "Small title, level four",
+  "args": {
+    "innerHTML": "<h4 class=\\"cf-heading cf-heading--title-sm\\">Network connectivity</h4>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...x.parameters?.docs?.source}}}})))()}var en=t({Sample1:()=>S,Sample2:()=>C,Sample3:()=>w,__namedExportsOrder:()=>nn,default:()=>tn}),tn,S,C,w,nn;function rn(){return(rn=e((()=>{n(),tn={render:r,title:`Components/Content/Inline code`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Inline code sets a short literal, such as a command, a file name, or a value, in monospace type inside a sentence.
+
+\`.cf-inline-code\``}},confection:{guidance:`## When to use
+
+- Name a command, a flag, or a file, such as \`backend.tf\`.
+- Name a project ID, a role, or a resource name exactly as the reader types it.
+- Show a value the reader enters in a field.
+
+## When not to use
+
+- The code is more than one line, or the reader copies it: use \`code-block\`.
+- The text is a product name or a term: use plain text.
+- The text is emphasis: use strong or italic text.
+
+## Content rules
+
+1. Write the literal exactly as the reader types it, including case.
+2. Do not put a final period or comma inside the code.
+3. Keep each span under 60 characters. Use \`code-block\` for anything longer.
+4. Do not put a link inside inline code.
+
+## Accessibility
+
+- 1.4.3 Contrast (minimum): text meets 4.5:1 on \`color.background.surface-subtle\` in both modes.
+- 1.4.4 Resize text: the size is relative to the surrounding text.
+- 1.4.10 Reflow: long values wrap, so nothing scrolls sideways.
+- ARIA pattern: none.
+
+## Related items
+
+- \`code-block\`: multiline code.
+- \`paragraph\`: styles \`code\` inside a paragraph.
+- \`body-text\`: the text style around the code.`,components:{},events:[]}}},S={name:`Command`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">Run <code class="cf-inline-code">cloud config get-value project</code> to check which project is active.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C={name:`File name in a sentence`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">Store state in the bucket named in <code class="cf-inline-code">backend.tf</code>.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},w={name:`Long value wraps`,args:{innerHTML:`<p class="cf-paragraph cf-body-text"><code class="cf-inline-code">projects/records-storefront-prod/locations/central-1/services/storefront-batch-processor</code></p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nn=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+  "name": "Command",
+  "args": {
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">Run <code class=\\"cf-inline-code\\">cloud config get-value project</code> to check which project is active.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
+  "name": "File name in a sentence",
+  "args": {
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">Store state in the bucket named in <code class=\\"cf-inline-code\\">backend.tf</code>.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
+  "name": "Long value wraps",
+  "args": {
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\"><code class=\\"cf-inline-code\\">projects/records-storefront-prod/locations/central-1/services/storefront-batch-processor</code></p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...w.parameters?.docs?.source}}}})))()}var an=t({Sample1:()=>T,Sample2:()=>E,Sample3:()=>D,__namedExportsOrder:()=>sn,default:()=>on}),on,T,E,D,sn;function cn(){return(cn=e((()=>{n(),on={render:r,title:`Components/Content/Inset text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Inset text sets a passage in from the margin with a start border to mark a related aside.
+
+\`.cf-inset-text\``}},confection:{guidance:`## When to use
+
+- Add a detail that applies to the paragraph above, such as an exception.
+- Show text that the reader needs to remember but that is not a warning.
+- Show an example of wording.
+
+## When not to use
+
+- The text warns of a risk or a deadline: use \`warning-callout\`.
+- The text is a quotation: use \`block-quote\`.
+- The message has a title, an icon, or actions: use \`callout\`.
+
+## Content rules
+
+1. Keep the text under 50 words.
+2. Start with the fact the reader needs. Do not start with "Note:".
+3. Use no more than 1 inset text in a section.
+4. Do not put a heading inside inset text.
+
+## Accessibility
+
+- 1.4.1 Use of color: the heavy start border is a shape, and the text carries the meaning.
+- 1.4.3 Contrast (minimum): text meets 4.5:1 on the page surface in both modes.
+- 1.4.11 Non-text contrast: the border meets 3:1 on the page surface.
+- ARIA pattern: none. The text is part of the page flow.
+
+## Related items
+
+- \`callout\`: a message with an icon and a title.
+- \`block-quote\`: quoted text with a source.
+- \`paragraph\`: the paragraphs inside.`,components:{},events:[]}}},T={name:`Default`,args:{innerHTML:`<div class="cf-inset-text"><p>Payments are due within 30 days of the invoice date.</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},E={name:`Brand border`,args:{innerHTML:`<div class="cf-inset-text cf-inset-text--brand"><p>Payments are due within 30 days of the invoice date.</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},D={name:`Two paragraphs`,args:{innerHTML:`<div class="cf-inset-text"><p>Payments are due within 30 days of the invoice date.</p><p>Payments received after that date are charged interest.</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},sn=[`Sample1`,`Sample2`,`Sample3`],T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
+  "name": "Default",
+  "args": {
+    "innerHTML": "<div class=\\"cf-inset-text\\"><p>Payments are due within 30 days of the invoice date.</p></div>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...T.parameters?.docs?.source}}},E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
+  "name": "Brand border",
+  "args": {
+    "innerHTML": "<div class=\\"cf-inset-text cf-inset-text--brand\\"><p>Payments are due within 30 days of the invoice date.</p></div>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+  "name": "Two paragraphs",
+  "args": {
+    "innerHTML": "<div class=\\"cf-inset-text\\"><p>Payments are due within 30 days of the invoice date.</p><p>Payments received after that date are charged interest.</p></div>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...D.parameters?.docs?.source}}}})))()}var ln=t({Sample1:()=>O,Sample2:()=>dn,Sample3:()=>k,__namedExportsOrder:()=>er,default:()=>un}),un,O,dn,k,er;function tr(){return(tr=e((()=>{n(),un={render:r,title:`Components/Content/Key-value list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},rows:{control:`object`,name:`rows`,description:`The rows to show, as a list.`,table:{category:`Settings`,type:{summary:`KeyValueRow[]`,detail:`export interface KeyValueRow {
+  readonly label: string;
+  readonly value: string;
+}`},defaultValue:{summary:`[]`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},skeletonRows:{control:`number`,name:`skeletonRows`,description:`The number of rows that the skeleton draws while it is a skeleton. The default is 5.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`5`}}},variant:{control:`select`,options:[`default`,`bordered`,`inline`],name:`variant`,description:`The look of the list: default, bordered, or inline.`,table:{category:`Settings`,type:{summary:`'default' | 'bordered' | 'inline'`},defaultValue:{summary:`"default"`}}},"cf-key-value-list slot ":{name:`default`,description:"The rows: `cf-key-value-list-row` elements.",control:!1,table:{category:`Slots`}},"cf-key-value-list method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}},"cf-key-value-list-row label":{control:!1,name:`label`,description:`The label of the pair. The content of the tag is the value.`,table:{category:`Settings of cf-key-value-list-row`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-key-value-list-row slot ":{name:`default`,description:`The value. Text, a link, or other inline content.`,control:!1,table:{category:`Slots of cf-key-value-list-row`}}},parameters:{docs:{description:{component:"A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces the terms and their descriptions.\n\n`<cf-key-value-list>` `<cf-key-value-list-row>`"}},confection:{guidance:`## When to use
+
+- Show the facts about one subject, such as a project's owner, billing account, and go-live date.
+- Show the details of a record next to the page that links to it.
+- Show a few short facts in one row, such as the status, owner, and update date under a title.
+
+## When not to use
+
+- A comparison of many subjects across the same fields: use \`table\`.
+- A single number with its label: use \`stat-block\`.
+- Items with no labels: use \`unordered-list\`.
+- Terms and their definitions in a glossary: use the glossary page.
+
+## Content rules
+
+1. The key names the field in sentence case, with no colon: "Billing account".
+2. The value states the fact. A missing value reads "Not set".
+3. Values hold 1 line of text where possible. A long value wraps and does not truncate.
+4. Rows are in descending order of importance, with the most important first.
+5. Values with units name the unit: "3.5 hours", "$412K".
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the list is a \`dl\` element with \`dt\` and \`dd\` children, which assistive technology reads as terms and descriptions.
+- 1.3.2 Meaningful sequence: the key comes before its value in source order and in the visual order.
+- 1.4.3 Contrast (minimum): key and value colors meet 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.10 Reflow: the 2 columns collapse to 1 at the \`narrow\` range, so nothing scrolls sideways at 320 CSS pixels.
+- ARIA pattern: none.
+
+## Related items
+
+- \`stat-block\`: one important number with its label.
+- \`table\`: many subjects across the same fields.
+- \`card\`: holds a key-value list in its body.`,components:{"cf-key-value-list":{attributes:{skeletonActive:`skeleton-active`,skeletonRows:`skeleton-rows`,variant:`variant`},defaults:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`}},"cf-key-value-list-row":{attributes:{label:`label`},defaults:{label:``}}},events:[]}}},O={name:`Default rows`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row><cf-key-value-list-row label="Environment">Production</cf-key-value-list-row><cf-key-value-list-row label="Renewal date">March 1, 2027</cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},dn={name:`Bordered, rows as a setting`,args:{rows:[{label:`Region`,value:`central-1`},{label:`Instances`,value:`2`}],skeletonActive:!1,skeletonRows:5,variant:`bordered`,innerHTML:``},parameters:{confection:{tag:`cf-key-value-list`}}},k={name:`Inline, with a link`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`inline`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row><cf-key-value-list-row label="Plan"><a href="#plan">Migration plan</a></cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},er=[`Sample1`,`Sample2`,`Sample3`],O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
+  "name": "Default rows",
+  "args": {
+    "rows": [],
+    "skeletonActive": false,
+    "skeletonRows": 5,
+    "variant": "default",
+    "innerHTML": "<cf-key-value-list-row label=\\"Owner\\">Records team</cf-key-value-list-row><cf-key-value-list-row label=\\"Environment\\">Production</cf-key-value-list-row><cf-key-value-list-row label=\\"Renewal date\\">March 1, 2027</cf-key-value-list-row>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-key-value-list"
+    }
+  }
+}`,...O.parameters?.docs?.source}}},dn.parameters={...dn.parameters,docs:{...dn.parameters?.docs,source:{originalSource:`{
+  "name": "Bordered, rows as a setting",
+  "args": {
+    "rows": [
+      {
+        "label": "Region",
+        "value": "central-1"
+      },
+      {
+        "label": "Instances",
+        "value": "2"
+      }
+    ],
+    "skeletonActive": false,
+    "skeletonRows": 5,
+    "variant": "bordered",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-key-value-list"
+    }
+  }
+}`,...dn.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
+  "name": "Inline, with a link",
+  "args": {
+    "rows": [],
+    "skeletonActive": false,
+    "skeletonRows": 5,
+    "variant": "inline",
+    "innerHTML": "<cf-key-value-list-row label=\\"Owner\\">Records team</cf-key-value-list-row><cf-key-value-list-row label=\\"Plan\\"><a href=\\"#plan\\">Migration plan</a></cf-key-value-list-row>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-key-value-list"
+    }
+  }
+}`,...k.parameters?.docs?.source}}}})))()}var nr=t({Sample1:()=>A,Sample2:()=>j,Sample3:()=>M,__namedExportsOrder:()=>ir,default:()=>rr}),rr,A,j,M,ir;function ar(){return(ar=e((()=>{n(),rr={render:r,title:`Components/Content/Keyboard key`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Keyboard key names a key that the reader presses, drawn as a key cap. It goes on the native kbd element inside a sentence or beside an action.
+
+\`.cf-keyboard-key\``}},confection:{guidance:`## When to use
+
+- Name a key that the reader presses: "Press Esc to close".
+- Show the keyboard shortcut of an action in help text.
+
+## When not to use
+
+- The text is something the reader types, such as a command or a value: use \`inline-code\`.
+- The text names a button on the screen. Use bold text, or the words of the button.
+
+## Content rules
+
+1. Use the name that is printed on the key: "Ctrl", "Esc", "Tab".
+2. Give each key its own key cap, and put a plus sign between keys that are pressed together.
+3. Name the keys of every kind of keyboard the readers have, such as "Ctrl" and "Command".
+4. Give a key that is shown as a symbol its name in hidden text, as the arrow keys in the sample.
+5. Write a single letter as a capital. Name "Shift" only when the reader must press it.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the key is a native \`kbd\` element.
+- 1.4.3 Contrast (minimum): the text meets 4.5:1 in both modes.
+- 1.4.4 Resize text: the size is relative to the text around it.
+- 2.1.4 Character key shortcuts: a shortcut that is one letter alone needs a way to turn it off.
+- ARIA pattern: none.
+
+## Related items
+
+- \`inline-code\`: a command, a file name, or a value.
+- \`command-palette\`: an action that often has a shortcut.`,components:{},events:[]}}},A={name:`One key in a sentence`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">Press <kbd class="cf-keyboard-key">Esc</kbd> to close the dialog.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},j={name:`Keys pressed together`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">Press <kbd class="cf-keyboard-key">Ctrl</kbd> + <kbd class="cf-keyboard-key">K</kbd> to search every command, from any page. On a Mac, press <kbd class="cf-keyboard-key">Command</kbd> + <kbd class="cf-keyboard-key">K</kbd>.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},M={name:`Arrow keys, with their names for a screen reader`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">Move through the list with <kbd class="cf-keyboard-key"><span aria-hidden="true">&uarr;</span><span class="cf-visually-hidden-text">Up arrow</span></kbd> and <kbd class="cf-keyboard-key"><span aria-hidden="true">&darr;</span><span class="cf-visually-hidden-text">Down arrow</span></kbd>.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ir=[`Sample1`,`Sample2`,`Sample3`],A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
+  "name": "One key in a sentence",
+  "args": {
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">Press <kbd class=\\"cf-keyboard-key\\">Esc</kbd> to close the dialog.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...A.parameters?.docs?.source}}},j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
+  "name": "Keys pressed together",
+  "args": {
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">Press <kbd class=\\"cf-keyboard-key\\">Ctrl</kbd> + <kbd class=\\"cf-keyboard-key\\">K</kbd> to search every command, from any page. On a Mac, press <kbd class=\\"cf-keyboard-key\\">Command</kbd> + <kbd class=\\"cf-keyboard-key\\">K</kbd>.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...j.parameters?.docs?.source}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
+  "name": "Arrow keys, with their names for a screen reader",
+  "args": {
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">Move through the list with <kbd class=\\"cf-keyboard-key\\"><span aria-hidden=\\"true\\">&uarr;</span><span class=\\"cf-visually-hidden-text\\">Up arrow</span></kbd> and <kbd class=\\"cf-keyboard-key\\"><span aria-hidden=\\"true\\">&darr;</span><span class=\\"cf-visually-hidden-text\\">Down arrow</span></kbd>.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...M.parameters?.docs?.source}}}})))()}var or=t({Sample1:()=>N,Sample2:()=>P,Sample3:()=>F,__namedExportsOrder:()=>cr,default:()=>sr}),sr,N,P,F,cr;function lr(){return(lr=e((()=>{n(),sr={render:r,title:`Components/Content/Link list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},compact:{control:`boolean`,name:`compact`,description:`Draws the item with less space.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},heading:{control:`text`,name:`heading`,description:`The text of the heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`2`}}},links:{control:`object`,name:`links`,description:`The links to show, as a list. Plain text links, drawn before the links between the tags.`,table:{category:`Settings`,type:{summary:`LinkListLink[]`,detail:`export interface LinkListLink {
+  readonly text: string;
+  readonly href: string;
+  readonly description?: string;
+  readonly external?: boolean;
+}`},defaultValue:{summary:`[]`}}},"cf-link-list slot ":{name:`default`,description:"The links: `cf-link-list-item` elements.",control:!1,table:{category:`Slots`}},"cf-link-list-item description":{control:!1,name:`description`,description:`One sentence under the link that says what the page offers.`,table:{category:`Settings of cf-link-list-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-link-list-item external":{control:!1,name:`external`,description:`The address is on another site: the link opens a new tab.`,table:{category:`Settings of cf-link-list-item`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-link-list-item href":{control:!1,name:`href`,description:`The address the link opens.`,table:{category:`Settings of cf-link-list-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-link-list-item slot ":{name:`default`,description:`The link text.`,control:!1,table:{category:`Slots of cf-link-list-item`}}},parameters:{docs:{description:{component:"A link list shows several links to related pages under a heading. Each link is a `cf-link-list-item` between the tags, with the address as `href`, the link text as its content, and an optional `description`. A list of links with plain text can also be set with the `links` property. The list is a `nav` element named by its heading. A link with `external` opens a new tab, shows the external-site icon in place of the arrow, and names that in hidden text, as the link does.\n\n`<cf-link-list>` `<cf-link-list-item>`"}},confection:{guidance:'## When to use\n\n- Point to 2 to 6 pages that relate to the current page, at the end of a section or in a side column.\n- List guides, reports, or contacts that belong together.\n\n## When not to use\n\n- The links are the main navigation of the site: use `primary-navigation` or `side-navigation`.\n- Each link needs an image or a status: use `link-card`.\n- The link is inside a sentence: use `link`.\n\n## Content rules\n\n1. The link text names the destination in 2 to 6 words: "Request a service project".\n2. Do not use "click here" or "read more".\n3. A description is 1 sentence of 15 words or fewer, with a final period.\n4. A link to another domain opens in a new tab, and a link within the company opens in the same tab, as `link` says.\n5. List 2 to 6 links. Use `link-card` or a page section for more.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: the list is a `ul` in a `nav` labelled by its title. The title is a real heading. The `heading-level` setting (1 to 6, default 2) gives it the level that fits the page outline.\n- 2.4.4 Link purpose (in context): each link text names its destination.\n- 1.4.1 Use of color: links are underlined.\n- 2.5.8 Target size (minimum): each link is at least 24 px tall.\n- ARIA pattern: landmark `navigation` with `aria-labelledby`. Use `aside` or `div` when the list is not a navigation aid.\n\n## Related items\n\n- `link`: a link inside a sentence.\n- `link-card`: a link with a card surface.\n- `unordered-list`: a list with no links.\n- `icon`: the arrow icon and the external icon.\n- `visually-hidden-text`: the hidden "(opens in a new tab)" text.',components:{"cf-link-list":{attributes:{compact:`compact`,heading:`heading`,headingLevel:`heading-level`},defaults:{compact:!1,heading:``,headingLevel:2,links:[]}},"cf-link-list-item":{attributes:{description:`description`,external:`external`,href:`href`},defaults:{description:``,external:!1,href:``}}},events:[]}}},N={name:`With descriptions`,args:{compact:!1,heading:`Related pages`,headingLevel:2,links:[],innerHTML:`<cf-link-list-item href="#plan" description="Every step and its owner">Migration plan</cf-link-list-item><cf-link-list-item href="#budget" description="How alerts are sent">Budget alerts</cf-link-list-item>`},parameters:{confection:{tag:`cf-link-list`}}},P={name:`Compact, as a setting`,args:{compact:!0,heading:`Quick links`,headingLevel:3,links:[{text:`Status`,href:`#status`},{text:`Billing`,href:`#billing`}],innerHTML:``},parameters:{confection:{tag:`cf-link-list`}}},F={name:`With an external link`,args:{compact:!1,heading:`Further reading`,headingLevel:2,links:[],innerHTML:`<cf-link-list-item href="#agenda">Review agenda</cf-link-list-item><cf-link-list-item href="#provider" external description="Opens another site">Provider documentation</cf-link-list-item>`},parameters:{confection:{tag:`cf-link-list`}}},cr=[`Sample1`,`Sample2`,`Sample3`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+  "name": "With descriptions",
+  "args": {
+    "compact": false,
+    "heading": "Related pages",
+    "headingLevel": 2,
+    "links": [],
+    "innerHTML": "<cf-link-list-item href=\\"#plan\\" description=\\"Every step and its owner\\">Migration plan</cf-link-list-item><cf-link-list-item href=\\"#budget\\" description=\\"How alerts are sent\\">Budget alerts</cf-link-list-item>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-link-list"
+    }
+  }
+}`,...N.parameters?.docs?.source}}},P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+  "name": "Compact, as a setting",
+  "args": {
+    "compact": true,
+    "heading": "Quick links",
+    "headingLevel": 3,
+    "links": [
+      {
+        "text": "Status",
+        "href": "#status"
+      },
+      {
+        "text": "Billing",
+        "href": "#billing"
+      }
+    ],
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-link-list"
+    }
+  }
+}`,...P.parameters?.docs?.source}}},F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
+  "name": "With an external link",
+  "args": {
+    "compact": false,
+    "heading": "Further reading",
+    "headingLevel": 2,
+    "links": [],
+    "innerHTML": "<cf-link-list-item href=\\"#agenda\\">Review agenda</cf-link-list-item><cf-link-list-item href=\\"#provider\\" external description=\\"Opens another site\\">Provider documentation</cf-link-list-item>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-link-list"
+    }
+  }
+}`,...F.parameters?.docs?.source}}}})))()}var ur=t({Sample1:()=>I,Sample2:()=>L,Sample3:()=>R,__namedExportsOrder:()=>ei,default:()=>dr}),dr,I,L,R,ei;function ti(){return(ti=e((()=>{n(),dr={render:r,title:`Components/Content/Ordered list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},nested:{control:`boolean`,name:`nested`,description:`Marks a list that sits inside another list.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`default`,`plain`,`spaced`],name:`variant`,description:`The look of the list: default, plain, or spaced.`,table:{category:`Settings`,type:{summary:`'default' | 'plain' | 'spaced'`},defaultValue:{summary:`"default"`}}},"cf-ordered-list slot ":{name:`default`,description:"The list items: `li` elements. An item may hold a nested `cf-ordered-list`.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is another `cf-ordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list as `<ol class="cf-ordered-list cf-ordered-list--nested">`: the browser ends an item at the first `li` inside any element that is not a list.\n\n`<cf-ordered-list>`'}},confection:{guidance:`## When to use
+
+- Show steps that a reader performs in order, such as the commands to run to deploy a change.
+- Show a ranking, such as the 5 most expensive projects in descending order of cost.
+- Show items that other text refers to by number.
+
+## When not to use
+
+- Items with no sequence: use \`unordered-list\`.
+- Steps with a title and detail for each: use \`process-list\`.
+- Many numbered rows with several values each: use \`table\`.
+
+## Content rules
+
+1. A list has 3 or more items. The order is the sequence. Do not reorder items for emphasis.
+2. A step starts with a verb in the imperative: "Run \`terraform init\`."
+3. Each step states 1 action and names the exact command, file, or button.
+4. A list is no more than 2 levels deep.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the list is a real \`ol\` element, and the \`li\` elements between the tags are its items. The numbers come from the browser, so assistive technology announces the position.
+- 1.3.2 Meaningful sequence: source order equals the numbered order.
+- The plain variant removes the numbers. Some screen readers stop announcing a list with no markers, so the plain variant sets \`role="list"\` on the \`ol\` element.
+- 1.4.3 Contrast (minimum): markers use \`color.text.brand\`, which meets 4.5:1 in both modes.
+- ARIA pattern: none.
+
+## Related items
+
+- \`body-text\`: the text style of the list.
+- \`unordered-list\`: the list for items with no sequence.
+- \`process-list\`: numbered steps with a title and detail.`,components:{"cf-ordered-list":{attributes:{nested:`nested`,variant:`variant`},defaults:{nested:!1,variant:`default`}}},events:[]}}},I={name:`Default`,args:{nested:!1,variant:`default`,innerHTML:`<li>Create the project.</li><li>Set the budget.</li><li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},L={name:`Spaced`,args:{nested:!1,variant:`spaced`,innerHTML:`<li>Create the project.</li><li>Set the budget.</li><li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},R={name:`Nested`,args:{nested:!1,variant:`default`,innerHTML:`<li>Prepare</li><li>Deploy<ol class="cf-ordered-list cf-ordered-list--nested"><li>Plan the change.</li><li>Apply the change.</li></ol></li><li>Verify</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},ei=[`Sample1`,`Sample2`,`Sample3`],I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
+  "name": "Default",
+  "args": {
+    "nested": false,
+    "variant": "default",
+    "innerHTML": "<li>Create the project.</li><li>Set the budget.</li><li>Invite the owner.</li>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-ordered-list"
+    }
+  }
+}`,...I.parameters?.docs?.source}}},L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
+  "name": "Spaced",
+  "args": {
+    "nested": false,
+    "variant": "spaced",
+    "innerHTML": "<li>Create the project.</li><li>Set the budget.</li><li>Invite the owner.</li>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-ordered-list"
+    }
+  }
+}`,...L.parameters?.docs?.source}}},R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
+  "name": "Nested",
+  "args": {
+    "nested": false,
+    "variant": "default",
+    "innerHTML": "<li>Prepare</li><li>Deploy<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Plan the change.</li><li>Apply the change.</li></ol></li><li>Verify</li>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-ordered-list"
+    }
+  }
+}`,...R.parameters?.docs?.source}}}})))()}var ni=t({Sample1:()=>z,Sample2:()=>B,Sample3:()=>V,__namedExportsOrder:()=>ii,default:()=>ri}),ri,z,B,V,ii;function ai(){return(ai=e((()=>{n(),ri={render:r,title:`Components/Content/Paragraph`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A paragraph is a block of running text with spacing between paragraphs and styles for links, code, and strong text inside it.
+
+\`.cf-paragraph\``}},confection:{guidance:'## When to use\n\n- Write running text on a page, in a report, or in a guide.\n- Include links, inline code, or strong text inside a sentence.\n\n## When not to use\n\n- A list of items: use `unordered-list` or `ordered-list`.\n- A quotation: use `block-quote`.\n- A standalone code sample: use `code-block`.\n- A one-line label or value: use `label-text` or `key-value-list`.\n\n## Content rules\n\n1. A paragraph covers 1 topic in 2 to 5 sentences. Each sentence states 1 idea.\n2. Link text names the destination: "Cloud Billing export documentation". It never reads "click here" or "link".\n3. Inline code holds literal commands, file names, flags, and values: `gcloud billing projects list`.\n4. Strong text marks a phrase the reader must not miss, and appears at most once in a paragraph.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: a paragraph is a `p` element. Strong text is a `strong` element and inline code is a `code` element.\n- 1.4.1 Use of color: links are underlined, so color is not the only cue.\n- 1.4.3 Contrast (minimum): link, visited, and hover colors meet 4.5:1 on `color.background.canvas` and `color.background.surface` in both modes.\n- 2.4.4 Link purpose (in context): link text states the destination.\n- 2.4.7 Focus visible: links show the focus ring.\n- ARIA pattern: none.\n\n## Related items\n\n- `body-text`, `lead-paragraph`: the text styles a paragraph uses.\n- `unordered-list`, `ordered-list`: lists that sit between paragraphs.\n- `inline-code`: the standalone code item that inline code in a paragraph matches.\n- `stack`: spaces a paragraph from other blocks. Consecutive paragraphs keep their own spacing and need no stack.',components:{},events:[]}}},z={name:`Plain paragraph`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">The Records team owns the code and the data. The next review is on November 18, 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`With a link and strong text`,args:{innerHTML:`<p class="cf-paragraph cf-body-text"><strong>Batch processing now finishes 40 percent faster</strong> than before. The <a href="#plan">migration plan</a> lists every step.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},V={name:`Lead paragraph then body`,args:{innerHTML:`<div class="cf-stack"><p class="cf-lead-paragraph">Every project has a governed place to run.</p><p class="cf-paragraph cf-body-text">Organization policies apply when a project is created.</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ii=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
+  "name": "Plain paragraph",
+  "args": {
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">The Records team owns the code and the data. The next review is on November 18, 2026.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...z.parameters?.docs?.source}}},B.parameters={...B.parameters,docs:{...B.parameters?.docs,source:{originalSource:`{
+  "name": "With a link and strong text",
+  "args": {
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\"><strong>Batch processing now finishes 40 percent faster</strong> than before. The <a href=\\"#plan\\">migration plan</a> lists every step.</p>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...B.parameters?.docs?.source}}},V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+  "name": "Lead paragraph then body",
+  "args": {
+    "innerHTML": "<div class=\\"cf-stack\\"><p class=\\"cf-lead-paragraph\\">Every project has a governed place to run.</p><p class=\\"cf-paragraph cf-body-text\\">Organization policies apply when a project is created.</p></div>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...V.parameters?.docs?.source}}}})))()}var oi=t({Sample1:()=>H,Sample2:()=>U,Sample3:()=>W,__namedExportsOrder:()=>ci,default:()=>si}),si,H,U,W,ci;function li(){return(li=e((()=>{n(),si={render:r,title:`Components/Content/Process list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},compact:{control:`boolean`,name:`compact`,description:`Draws the item with less space.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},current:{control:`number`,name:`current`,description:`The number of the current step, counted from 1. 0 marks none.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`3`}}},steps:{control:`object`,name:`steps`,description:`The steps to show, as a list. Steps with plain text detail, drawn before the steps between the tags.`,table:{category:`Settings`,type:{summary:`ProcessListStep[]`,detail:`export interface ProcessListStep {
+  readonly heading: string;
+  readonly detail?: string;
+}`},defaultValue:{summary:`[]`}}},"cf-process-list slot ":{name:`default`,description:"The steps: `cf-process-list-step` elements.",control:!1,table:{category:`Slots`}},"cf-process-list-step heading":{control:!1,name:`heading`,description:`The text of the heading.`,table:{category:`Settings of cf-process-list-step`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-process-list-step slot ":{name:`default`,description:`The detail of the step: what to do and what to expect.`,control:!1,table:{category:`Slots of cf-process-list-step`}}},parameters:{docs:{description:{component:"A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also be set with the `steps` property. The `current` attribute marks one step as the current step.\n\n`<cf-process-list>` `<cf-process-list-step>`"}},confection:{guidance:`## When to use
+
+- Explain a task that has 3 to 8 steps that the reader does in order, such as requesting a project.
+- Show the stages of a service, with a title and a short detail for each.
+
+## When not to use
+
+- The steps are short sentences with no title or detail: use \`ordered-list\`.
+- The reader moves through the steps in a form: use \`multi-step-form\`.
+- The items have no order: use \`unordered-list\`.
+
+## Content rules
+
+1. Start each title with a verb: "Request a project", "Review the access mapping".
+2. State who does the step when it is not the reader: "The team sets up the project".
+3. Give a time when it is known: "within 2 business days".
+4. Use 3 to 8 steps. Split a longer process into stages.
+5. Do not number the titles in the text. The list numbers them.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the markup is an \`ol\`, and \`role="list"\` keeps the list semantics when the list style is removed. Each title is a real heading. The \`heading-level\` setting (1 to 6, default 3) gives it the level that fits the page outline. The visible number has an empty text alternative, so a screen reader announces the position once.
+- 1.4.1 Use of color: the current step is also named by hidden text and \`aria-current="step"\`.
+- 1.4.3 Contrast (minimum): the number, title, and detail meet 4.5:1 in both modes.
+- 1.4.11 Non-text contrast: the circle border meets 3:1.
+- ARIA pattern: none beyond \`aria-current="step"\`.
+
+## Related items
+
+- \`ordered-list\`: plain numbered text.
+- \`heading\`: the text style of the title.
+- \`paragraph\`: the text in \`detail\`.`,components:{"cf-process-list":{attributes:{compact:`compact`,current:`current`,headingLevel:`heading-level`},defaults:{compact:!1,current:0,headingLevel:3,steps:[]}},"cf-process-list-step":{attributes:{heading:`heading`},defaults:{heading:``}}},events:[]}}},H={name:`Steps with detail`,args:{compact:!1,current:0,headingLevel:3,steps:[],innerHTML:`<cf-process-list-step heading="Request access">Send the form to the Records team.</cf-process-list-step><cf-process-list-step heading="Review">The team replies within two days.</cf-process-list-step><cf-process-list-step heading="Start work">You receive a project and a budget.</cf-process-list-step>`},parameters:{confection:{tag:`cf-process-list`}}},U={name:`Current step`,args:{compact:!1,current:2,headingLevel:3,steps:[],innerHTML:`<cf-process-list-step heading="Request access">Send the form to the Records team.</cf-process-list-step><cf-process-list-step heading="Review">The team replies within two days.</cf-process-list-step><cf-process-list-step heading="Start work">You receive a project and a budget.</cf-process-list-step>`},parameters:{confection:{tag:`cf-process-list`}}},W={name:`Compact, steps as a setting`,args:{compact:!0,current:0,headingLevel:3,steps:[{heading:`Plan`,detail:`Agree the scope.`},{heading:`Apply`},{heading:`Verify`,detail:`Check the results.`}],innerHTML:``},parameters:{confection:{tag:`cf-process-list`}}},ci=[`Sample1`,`Sample2`,`Sample3`],H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+  "name": "Steps with detail",
+  "args": {
+    "compact": false,
+    "current": 0,
+    "headingLevel": 3,
+    "steps": [],
+    "innerHTML": "<cf-process-list-step heading=\\"Request access\\">Send the form to the Records team.</cf-process-list-step><cf-process-list-step heading=\\"Review\\">The team replies within two days.</cf-process-list-step><cf-process-list-step heading=\\"Start work\\">You receive a project and a budget.</cf-process-list-step>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-process-list"
+    }
+  }
+}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+  "name": "Current step",
+  "args": {
+    "compact": false,
+    "current": 2,
+    "headingLevel": 3,
+    "steps": [],
+    "innerHTML": "<cf-process-list-step heading=\\"Request access\\">Send the form to the Records team.</cf-process-list-step><cf-process-list-step heading=\\"Review\\">The team replies within two days.</cf-process-list-step><cf-process-list-step heading=\\"Start work\\">You receive a project and a budget.</cf-process-list-step>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-process-list"
+    }
+  }
+}`,...U.parameters?.docs?.source}}},W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
+  "name": "Compact, steps as a setting",
+  "args": {
+    "compact": true,
+    "current": 0,
+    "headingLevel": 3,
+    "steps": [
+      {
+        "heading": "Plan",
+        "detail": "Agree the scope."
+      },
+      {
+        "heading": "Apply"
+      },
+      {
+        "heading": "Verify",
+        "detail": "Check the results."
+      }
+    ],
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-process-list"
+    }
+  }
+}`,...W.parameters?.docs?.source}}}})))()}var ui=t({Sample1:()=>G,Sample2:()=>K,Sample3:()=>q,__namedExportsOrder:()=>ea,default:()=>di}),di,G,K,q,ea;function ta(){return(ta=e((()=>{n(),di={render:r,title:`Components/Content/Pull quote`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},centered:{control:`boolean`,name:`centered`,description:`Centers the quote.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},detail:{control:`text`,name:`detail`,description:`The role or organization of the person, after the name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},name:{control:`text`,name:`name`,description:`Who said it.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-pull-quote slot ":{name:`default`,description:`The excerpt, 25 words or fewer, which also appears in the page text.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:`A pull quote repeats a short excerpt of the page text in large type, to draw the eye. The excerpt is the content between the tags. The name and the detail are attributes. The quote repeats text that is already on the page, so assistive technology skips it.
+
+\`<cf-pull-quote>\``}},confection:{guidance:`## When to use
+
+- Highlight one sentence from a long report or article.
+- Break up a long page with one strong statement and its speaker.
+
+## When not to use
+
+- The quote appears nowhere else on the page: use \`block-quote\`.
+- The statement is the main finding of a report: use \`key-insight-box\`.
+- The page is short, or the excerpt is longer than 25 words.
+
+## Content rules
+
+1. The excerpt is a sentence from the page, with no change in meaning. It is 25 words or fewer.
+2. Do not add quotation marks. The block draws the opening mark.
+3. Name the speaker with a role when the excerpt is a spoken statement.
+4. Use no more than 1 pull quote for each 800 words of text.
+5. Place it between paragraphs, never as the first element of a page.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the excerpt repeats page text, so the block is hidden from assistive technology with \`aria-hidden="true"\`. The full text is in the page body.
+- 1.4.3 Contrast (minimum): text meets 4.5:1 on the page surface in both modes. The brand mark is decoration.
+- 1.4.4 Resize text: the type scales with the user's text size.
+- ARIA pattern: none. Do not put a link inside a hidden pull quote.
+
+## Related items
+
+- \`block-quote\`: a quotation that appears once.
+- \`key-insight-box\`: the main finding of a report.
+- \`heading\`: the text style source of the type.`,components:{"cf-pull-quote":{attributes:{centered:`centered`,detail:`detail`,name:`name`},defaults:{centered:!1,detail:``,name:``}}},events:[]}}},G={name:`With name and role`,args:{centered:!1,detail:`Operations lead`,name:`Dana Whitfield`,innerHTML:`The move took one weekend and no customer noticed.`},parameters:{confection:{tag:`cf-pull-quote`}}},K={name:`Centered`,args:{centered:!0,detail:``,name:`Records team`,innerHTML:`Every project now has an owner.`},parameters:{confection:{tag:`cf-pull-quote`}}},q={name:`Without attribution`,args:{centered:!1,detail:``,name:``,innerHTML:`Batch processing finishes 40 percent faster.`},parameters:{confection:{tag:`cf-pull-quote`}}},ea=[`Sample1`,`Sample2`,`Sample3`],G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
+  "name": "With name and role",
+  "args": {
+    "centered": false,
+    "detail": "Operations lead",
+    "name": "Dana Whitfield",
+    "innerHTML": "The move took one weekend and no customer noticed."
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-pull-quote"
+    }
+  }
+}`,...G.parameters?.docs?.source}}},K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
+  "name": "Centered",
+  "args": {
+    "centered": true,
+    "detail": "",
+    "name": "Records team",
+    "innerHTML": "Every project now has an owner."
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-pull-quote"
+    }
+  }
+}`,...K.parameters?.docs?.source}}},q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
+  "name": "Without attribution",
+  "args": {
+    "centered": false,
+    "detail": "",
+    "name": "",
+    "innerHTML": "Batch processing finishes 40 percent faster."
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-pull-quote"
+    }
+  }
+}`,...q.parameters?.docs?.source}}}})))()}var na=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>ia,default:()=>ra}),ra,J,Y,X,ia;function aa(){return(aa=e((()=>{n(),ra={render:r,title:`Components/Content/Unordered list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},nested:{control:`boolean`,name:`nested`,description:`Marks a list that sits inside another list.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`default`,`plain`,`spaced`],name:`variant`,description:`The look of the list: default, plain, or spaced.`,table:{category:`Settings`,type:{summary:`'default' | 'plain' | 'spaced'`},defaultValue:{summary:`"default"`}}},"cf-unordered-list slot ":{name:`default`,description:"The list items: `li` elements. An item may hold a nested `cf-unordered-list`.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is another `cf-unordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list as `<ul class="cf-unordered-list cf-unordered-list--nested">`: the browser ends an item at the first `li` inside any element that is not a list.\n\n`<cf-unordered-list>`'}},confection:{guidance:`## When to use
+
+- List 3 or more parallel items, such as the accounts in a program or the requirements for a service.
+- List short facts that a reader scans, such as the checks a pipeline runs.
+
+## When not to use
+
+- Items that happen in order: use \`ordered-list\`.
+- Steps with a title and detail for each: use \`process-list\`.
+- Links to related pages: use \`link-list\`.
+- Pairs of labels and values: use \`key-value-list\`.
+- Two items or fewer: write a sentence in a \`paragraph\`.
+
+## Content rules
+
+1. A list has 3 or more items. Items are in descending order of importance, with the most important first.
+2. Items are parallel: all noun phrases or all sentences.
+3. An item that is a full sentence ends with a period. An item that is a phrase has no final period.
+4. A list is no more than 2 levels deep.
+5. An introductory sentence ending in a colon sits before the list, in a \`paragraph\`.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the list is a real \`ul\` element, and the \`li\` elements between the tags are its items, so assistive technology announces the item count.
+- The plain variant removes the markers. Some screen readers stop announcing a list with no markers, so the plain variant sets \`role="list"\` on the \`ul\` element.
+- 1.4.3 Contrast (minimum) and 1.4.11 Non-text contrast: markers use \`color.text.brand\`, which meets 4.5:1 in both modes.
+- ARIA pattern: none.
+
+## Related items
+
+- \`body-text\`: the text style of the list.
+- \`ordered-list\`: the list for items in sequence.
+- \`process-list\`: numbered steps with a title and detail.
+- \`link-list\`: a list of links to related pages.`,components:{"cf-unordered-list":{attributes:{nested:`nested`,variant:`variant`},defaults:{nested:!1,variant:`default`}}},events:[]}}},J={name:`Default`,args:{nested:!1,variant:`default`,innerHTML:`<li>Production</li><li>Staging</li><li>Test</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},Y={name:`Plain`,args:{nested:!1,variant:`plain`,innerHTML:`<li>Production</li><li>Staging</li><li>Test</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},X={name:`Nested`,args:{nested:!1,variant:`default`,innerHTML:`<li>Environments<ul class="cf-unordered-list cf-unordered-list--nested"><li>Production</li><li>Staging</li></ul></li><li>Owners</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},ia=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+  "name": "Default",
+  "args": {
+    "nested": false,
+    "variant": "default",
+    "innerHTML": "<li>Production</li><li>Staging</li><li>Test</li>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-unordered-list"
+    }
+  }
+}`,...J.parameters?.docs?.source}}},Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
+  "name": "Plain",
+  "args": {
+    "nested": false,
+    "variant": "plain",
+    "innerHTML": "<li>Production</li><li>Staging</li><li>Test</li>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-unordered-list"
+    }
+  }
+}`,...Y.parameters?.docs?.source}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+  "name": "Nested",
+  "args": {
+    "nested": false,
+    "variant": "default",
+    "innerHTML": "<li>Environments<ul class=\\"cf-unordered-list cf-unordered-list--nested\\"><li>Production</li><li>Staging</li></ul></li><li>Owners</li>"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-unordered-list"
+    }
+  }
+}`,...X.parameters?.docs?.source}}}})))()}var oa=t({Sample1:()=>Z,Sample2:()=>Q,Sample3:()=>$,__namedExportsOrder:()=>ca,default:()=>sa}),sa,Z,Q,$,ca;function la(){return(la=e((()=>{n(),sa={render:r,title:`Components/Content/Visually hidden text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Visually hidden text is read by screen readers and other assistive technology and is not shown on screen.
+
+\`.cf-visually-hidden-text\``}},confection:{guidance:`## When to use
+
+- Give the text form of a meaning that the screen shows with a mark, such as "Increase of" before a delta.
+- Add context that sighted readers get from the layout, such as "for Harbor Supply Company" after a repeated "View details" link.
+
+## When not to use
+
+- Text that everyone needs: show it.
+- An accessible name for a control that has a visible label: use the label.
+
+## Content rules
+
+1. The hidden text reads as part of the visible sentence around it. Include the spaces it needs.
+
+## Accessibility
+
+- 1.1.1 Non-text content and 1.4.1 Use of color: supplies the text form of a visual cue.
+- The text becomes visible when it receives focus, so a hidden skip link appears on keyboard focus.
+- ARIA pattern: none. Do not use \`aria-hidden\` on this element.
+
+## Related items
+
+- \`stat-block\`, \`delta-indicator\`.`,components:{},events:[]}}},Z={name:`Link with hidden context`,args:{innerHTML:`<a href="#report">Read more<span class="cf-visually-hidden-text"> about the October report</span></a>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Q={name:`Button with hidden label`,args:{innerHTML:`<cf-button variant="secondary">Delete<span class="cf-visually-hidden-text"> storefront-prod</span></cf-button>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},$={name:`Table heading hidden`,args:{innerHTML:`<table><tr><th><span class="cf-visually-hidden-text">Actions</span></th><td>Edit</td></tr></table>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ca=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
+  "name": "Link with hidden context",
+  "args": {
+    "innerHTML": "<a href=\\"#report\\">Read more<span class=\\"cf-visually-hidden-text\\"> about the October report</span></a>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...Z.parameters?.docs?.source}}},Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
+  "name": "Button with hidden label",
+  "args": {
+    "innerHTML": "<cf-button variant=\\"secondary\\">Delete<span class=\\"cf-visually-hidden-text\\"> storefront-prod</span></cf-button>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...Q.parameters?.docs?.source}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
+  "name": "Table heading hidden",
+  "args": {
+    "innerHTML": "<table><tr><th><span class=\\"cf-visually-hidden-text\\">Actions</span></th><td>Edit</td></tr></table>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...$.parameters?.docs?.source}}}})))()}export{ee as block_quote_stories_exports,ie as code_block_stories_exports,ce as divider_stories_exports,et as figure_and_caption_stories_exports,it as footnote_stories_exports,ct as heading_stories_exports,re as init_block_quote_stories,se as init_code_block_stories,de as init_divider_stories,rt as init_figure_and_caption_stories,st as init_footnote_stories,dt as init_heading_stories,rn as init_inline_code_stories,cn as init_inset_text_stories,tr as init_key_value_list_stories,ar as init_keyboard_key_stories,lr as init_link_list_stories,ti as init_ordered_list_stories,ai as init_paragraph_stories,li as init_process_list_stories,ta as init_pull_quote_stories,aa as init_unordered_list_stories,la as init_visually_hidden_text_stories,en as inline_code_stories_exports,an as inset_text_stories_exports,ln as key_value_list_stories_exports,nr as keyboard_key_stories_exports,or as link_list_stories_exports,ur as ordered_list_stories_exports,ni as paragraph_stories_exports,oi as process_list_stories_exports,ui as pull_quote_stories_exports,na as unordered_list_stories_exports,oa as visually_hidden_text_stories_exports};

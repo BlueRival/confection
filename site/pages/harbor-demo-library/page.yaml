@@ -1,0 +1,8 @@
+schema: 2
+type: content
+label: 'Harbor library'
+title: 'Harbor component library built with confection - BlueRival'
+description: "Browse Harbor's 350 components and layouts. Test samples with your own data and download the brand file to build a library with confection."
+hero:
+  title: 'Harbor component library'
+  lead: 'Try the 350 components and layouts confection built for Harbor, a sample brand.'

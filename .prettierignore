@@ -7,6 +7,7 @@
 CHANGELOG.md
 site/pages/overview/history.md
 site/pages/overview/public/demo/
+site/pages/*/public/library/
 builder/fixtures/proven/
 # Stencil writes this one on every build.
 src/components.d.ts

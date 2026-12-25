@@ -10,6 +10,9 @@ repository: https://github.com/BlueRival/confection
 requirements:
   Node.js: 22.18.0 or newer
 license: MIT
+pages: [harbor-demo-library, orchard-demo-library, voltage-demo-library]
+scripts: [theme.js]
+styles: [theme.css]
 badges:
   - text: 'Release'
     picture: https://github.com/BlueRival/confection/actions/workflows/release.yml/badge.svg?branch=main
