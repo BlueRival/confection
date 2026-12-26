@@ -6,6 +6,7 @@ name: Release
 # By hand, for a pull request that should enter the release queue, or for a version tag that
 # has no release yet:
 #   gh workflow run release.yml -f pull_request=12
+#   gh workflow run release.yml -f pull_request=12 -f stable=true   (releases 1.0.0)
 #   gh workflow run release.yml -f tag=v1.2.3
 on:
   pull_request:
@@ -24,6 +25,10 @@ on:
       pull_request:
         description: The number of a pull request for the release queue
         type: string
+      stable:
+        description: Release the pull request as 1.0.0, the first stable version of a project in version 0
+        type: boolean
+        default: false
       tag:
         description: A version tag to release, for example v1.2.3
         type: string
@@ -48,6 +53,6 @@ jobs:
       id-token: write
       attestations: write
       security-events: write
-    uses: BlueRival/.github-oss/.github/workflows/oss.yml@29af4f47f1614214c8b331e1609c09aad099bdd6 # main
+    uses: BlueRival/.github-oss/.github/workflows/oss.yml@7b88f48f061adbf1ab5ce5eba029d0687b282487 # v0.0.7
     secrets:
       RELEASE_BOT_PRIVATE_KEY: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}

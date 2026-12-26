@@ -40,6 +40,8 @@ gh workflow run release.yml -f pull_request=12
 gh workflow run release.yml -f tag=v1.2.3
 ```
 
+`-f stable=true` beside `pull_request` releases that pull request as 1.0.0, the first stable version. Only an owner decides that.
+
 ## Check where a package came from
 
 Every release has a signed statement of the workflow and the commit that built it. For a downloaded package:
