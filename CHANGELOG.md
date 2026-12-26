@@ -6,6 +6,11 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.3 - 2026-12-26
+
+- Fixed: the guide on the website said that the package is always named `design-system`. It takes the name of the output folder, unless `--name` is given.
+- Changed: the text of the project page is clearer.
+
 ## 0.4.2 - 2026-12-25
 
 - Changed: the guide on the website builds the library in one step, says how to choose its folder, and shows its use in VanillaJS, Angular, React and Vue in that step.
