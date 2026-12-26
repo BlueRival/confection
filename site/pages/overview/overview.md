@@ -1,19 +1,19 @@
 ## Overview {#points}
 
-### Built from your specification
+### One set of styles for every component
 
-Set your brand colors, fonts, corner radius and line thickness in one file. confection generates every component from it, so nobody styles a component by hand.
+Set your brand colors, fonts, corner radius and line thickness in one file. When you build the library, confection applies those settings to every component.
 
-### Works in every major framework
+### The same components across frameworks
 
 One package contains the same components for plain JavaScript, Angular, React and Vue. We test the components in Chrome, Firefox and Safari's engine.
 
-### Has what an app needs
+### What's in the library
 
 There are 350 components and layouts. They include forms, tables, charts, diagrams, documents, slides and email components.
 
-### Comes with light and dark
+### Light and dark themes
 
-confection builds the light and dark palettes from your brand colors.
+You choose your brand colors. Then confection works out the remaining colors for the light and dark themes.
 
 [The documentation: how to install confection, set up your brand and use the components](https://github.com/BlueRival/confection#readme)

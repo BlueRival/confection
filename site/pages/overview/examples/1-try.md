@@ -1,6 +1,6 @@
-## Try it {#try}
+## Try the same app with different brands {#try}
 
-This small app is made of confection components. Pick a brand to see the same app built from another brand file. Then try the controls: turn on dark mode, change the period, and fill in the form and save it.
+We built this support desk app with confection. For each brand, we changed the brand file and rebuilt the library. Try dark mode, switch from Today to This week, then fill out the form and save a wait-time alert.
 
 <div class="confection-theme-bar"><button type="button" class="confection-theme" aria-pressed="false" hidden>Dark mode</button></div>
 
