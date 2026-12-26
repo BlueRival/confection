@@ -6,6 +6,11 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.6 - 2026-12-26
+
+- Added: the website shows the full library of three brands, Harbor, Orchard and Voltage, where you find a component and try it with your own settings and data.
+- Changed: the first page of the component browser says in fewer words how to find and test a component.
+
 ## 0.4.5 - 2026-12-26
 
 - Internal: CodeQL leaves out the built demo libraries of the website.
