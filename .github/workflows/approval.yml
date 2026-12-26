@@ -3,7 +3,7 @@ name: Approval
 # Rings the release queue when someone approves a pull request, or adds the label "release" to
 # one. It holds no token and runs no code. release.yml starts when this has ended, from the
 # default branch, reads the reviews and the label itself, and takes the pull request only when
-# an admin approved its current head commit.
+# someone who may approve it approved its current head commit.
 on:
   pull_request_review:
     types: [submitted]
