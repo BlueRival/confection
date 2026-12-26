@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.4 - 2026-12-26
+
+- Internal: releases run with version 0.0.7 of the shared release workflow.
+
 ## 0.4.3 - 2026-12-26
 
 - Fixed: the guide on the website said that the package is always named `design-system`. It takes the name of the output folder, unless `--name` is given.
