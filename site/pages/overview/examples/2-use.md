@@ -1,14 +1,14 @@
-## How to use it {#use}
+## How to use confection {#use}
 
-confection is in beta until `1.0.0`. A minor update such as `0.2.0` to `0.3.0` may require changes to your app. The change log lists them.
+Every version of confection before `1.0.0` is a beta. A minor update such as `0.2.0` to `0.3.0` may require changes to your app. The change log lists them.
 
 ### 1. Describe your brand
 
 Create `brand.json`. This example sets two brand colors, fonts for headings, text and code, the corner radius and the line thickness.
 
-confection uses your brand colors to build the light and dark palettes. Choose a corner radius of 0, 2, 4, 8, 12, 16 or 24 pixels. Set `shape.lines` to `fine`, `regular` or `strong`.
+From your two brand colors, confection builds the light and dark palettes. Choose a corner radius of 0, 2, 4, 8, 12, 16 or 24 pixels. Set `shape.lines` to `fine`, `regular` or `strong`.
 
-The default prefix is `cf`, as in `<cf-button>`. Set `prefix` to 2 to 4 lowercase letters. For example, `acme` gives `<acme-button>`.
+By default, element names start with `cf`, as in `<cf-button>`. To use your own prefix, set `prefix` to 2 to 4 lowercase letters. For example, `acme` gives you `<acme-button>`.
 
 #### brand.json
 
@@ -30,7 +30,7 @@ The default prefix is `cf`, as in `<cf-button>`. Set `prefix` to 2 to 4 lowercas
 
 ### 2. Build the library
 
-confection reads `brand.json` and builds one npm package with the same components for plain JavaScript, Angular, React and Vue. The package includes your fonts, colors, icons and one style file, `styles.css`.
+From `brand.json`, confection builds one npm package with the same components for plain JavaScript, Angular, React and Vue. The package includes your fonts, colors, icons and one style file, `styles.css`.
 
 If you use Angular, run the build inside your app so confection includes the Angular wrappers.
 
@@ -40,11 +40,11 @@ npx confection build brand.json --out packages/design-system
 npm install ./packages/design-system
 ```
 
-Use `--out` to choose any output folder. confection creates it if needed. Without `--out`, confection writes to `design-system`. The package is named `design-system`, whatever the folder is called.
+Use `--out` to choose the output folder. If the folder doesn't exist, confection creates it. Without `--out`, confection writes to `design-system`. In this example, the folder is `packages/design-system` and the package name is `design-system`.
 
-`npm install ./packages/design-system` adds the package to your app. For a page without a bundler, skip this command and load the files from the output folder.
+The last command, `npm install ./packages/design-system`, adds the package to your app. If your page doesn't use a bundler, skip that command and load the files from the output folder.
 
-Build again after each change to `brand.json`. confection replaces its own files in the output folder.
+Rebuild the library after each change to `brand.json`. On each build, confection replaces its own files in the output folder.
 
 You can browse the built components, tokens and icons in Storybook. [Storybook setup](https://github.com/BlueRival/confection#the-component-browser)
 
