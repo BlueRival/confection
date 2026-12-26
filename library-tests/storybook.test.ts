@@ -67,6 +67,21 @@ const colorIn = async (theme: string): Promise<string> => {
   return color;
 };
 
+// The colors of the page of a component in one theme: the page itself, a heading of the guidance, and the table of settings.
+const pageColorsIn = async (theme: string): Promise<readonly string[]> => {
+  const { page } = await open('components-actions-button--docs', `&globals=theme:${theme}`, 'docs');
+  await page.getByRole('heading', { name: 'When to use' }).waitFor();
+  const colors = await page.evaluate(() =>
+    [
+      ['.sbdocs-wrapper', 'backgroundColor'],
+      ['.sbdocs-h2', 'color'],
+      ['.docblock-argstable tbody td', 'backgroundColor'],
+    ].map(([part = '', name = '']) => String(Reflect.get(getComputedStyle(document.querySelector(part) ?? document.body), name))),
+  );
+  await page.close();
+  return colors;
+};
+
 describe('the browser of the library', () => {
   it('has a page of documentation and every sample of every item, and the tokens', () => {
     const titles = new Set(entries.filter(({ type }) => type === 'docs').map(({ title }) => title.split('/').at(-1)));
@@ -129,5 +144,11 @@ describe('the browser of the library', () => {
   it('has a light and a dark theme', async () => {
     expect(await colorIn('light')).toBe('rgb(255, 255, 255)');
     expect(await colorIn('dark')).not.toBe('rgb(255, 255, 255)');
+  });
+
+  it('has the page of a component in the chosen theme, text and settings too', async () => {
+    const [light, dark] = await Promise.all([pageColorsIn('light'), pageColorsIn('dark')]);
+    expect(light[0]).toBe('rgb(255, 255, 255)');
+    expect(dark.filter((color, index) => color === light[index])).toEqual([]);
   });
 });
