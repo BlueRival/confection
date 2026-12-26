@@ -1,3 +1,7 @@
+## 0.4.8 - 2026-12-26
+
+- Fixed: in the component browser, the page of a component stayed white in the dark theme.
+
 ## 0.4.7 - 2026-12-26
 
 - Internal: a test no longer builds program code from a file path.
