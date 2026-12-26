@@ -23,9 +23,10 @@ function retry(args: readonly string[]): Ran {
   return { status: ran.status, stdout: ran.stdout, stderr: ran.stderr };
 }
 
-// A program that adds a line to a file each time it starts, then does what `then` says.
+// A program that adds a line to a file each time it starts, then does what `then` says. The programs
+// get the file as their argument, so no path is ever part of their code.
 function counting(file: string, then: string): string[] {
-  return [process.execPath, '-e', `require('node:fs').appendFileSync(${JSON.stringify(file)}, 'run\\n'); ${then}`];
+  return [process.execPath, '-e', `require('node:fs').appendFileSync(process.argv[1], 'run\\n'); ${then}`, file];
 }
 
 let folder = '';
@@ -62,7 +63,7 @@ describe('retry.mts', () => {
   it('stops an attempt at its time limit, with what it started, and tries again', () => {
     // The attempt starts a program of its own that would add a line after 1.5 seconds: stopping
     // the attempt stops that program too, so it never does.
-    const late = `require('node:child_process').spawn(process.execPath, ['-e', "setTimeout(() => require('node:fs').appendFileSync(${JSON.stringify(count).replaceAll('"', '\\"')}, 'late\\\\n'), 1500)"], { stdio: 'inherit' }); setTimeout(() => {}, 60000)`;
+    const late = `require('node:child_process').spawn(process.execPath, ['-e', "setTimeout(() => require('node:fs').appendFileSync(process.argv[1], 'late'), 1500)", process.argv[1]], { stdio: 'inherit' }); setTimeout(() => {}, 60000)`;
     const started = Date.now();
     const ran = retry(['0.005', '2', '--', ...counting(count, late)]);
     const took = Date.now() - started;
@@ -76,16 +77,16 @@ describe('retry.mts', () => {
 
   it('stops at the time limit also a program that has a group of its own', () => {
     const pid = join(folder, 'pid');
-    const apart = `const child = require('node:child_process').spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)'], { detached: true, stdio: 'ignore' }); require('node:fs').writeFileSync(${JSON.stringify(pid)}, String(child.pid)); setTimeout(() => {}, 60000)`;
+    const apart = `const child = require('node:child_process').spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)'], { detached: true, stdio: 'ignore' }); require('node:fs').writeFileSync(process.argv[1], String(child.pid)); setTimeout(() => {}, 60000)`;
 
-    const ran = retry(['0.01', '1', '--', process.execPath, '-e', apart]);
+    const ran = retry(['0.01', '1', '--', process.execPath, '-e', apart, pid]);
 
     assert.equal(ran.status, 1);
     assert.throws(() => process.kill(Number(readFileSync(pid, 'utf8')), 0), { code: 'ESRCH' });
   });
 
   it('succeeds when a later attempt succeeds', () => {
-    const second = `if (require('node:fs').readFileSync(${JSON.stringify(count)}, 'utf8') === 'run\\n') process.exit(1)`;
+    const second = "if (require('node:fs').readFileSync(process.argv[1], 'utf8') === 'run\\n') process.exit(1)";
     const ran = retry(['1', '3', '--', ...counting(count, second)]);
 
     assert.deepEqual([ran.status, runs()], [0, 2]);
