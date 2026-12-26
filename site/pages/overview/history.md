@@ -1,3 +1,7 @@
+## 0.4.7 - 2026-12-26
+
+- Internal: a test no longer builds program code from a file path.
+
 ## 0.4.6 - 2026-12-26
 
 - Added: the website shows the full library of three brands, Harbor, Orchard and Voltage, where you find a component and try it with your own settings and data.
