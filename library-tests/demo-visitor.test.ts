@@ -66,14 +66,18 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
       await demo.locator('[data-item-id="components-actions-button--docs"]').click();
       await shown.locator('#storybook-docs h1', { hasText: 'Button' }).waitFor();
       const theme = shown.locator('html');
+      const paper = (): Promise<string> => shown.locator('.sbdocs-wrapper').evaluate((one) => getComputedStyle(one).backgroundColor);
       const button = page.locator('.confection-theme');
       await expect.poll(() => theme.getAttribute('data-theme')).toBe('light');
+      const white = await paper();
       await button.click();
       await expect.poll(() => theme.getAttribute('data-theme')).toBe('dark');
+      await expect.poll(paper).not.toBe(white);
       await demo.getByRole('button', { name: /dark/i }).first().click();
       await demo.getByRole('option', { name: 'Light' }).click();
       await expect.poll(() => theme.getAttribute('data-theme')).toBe('light');
       await expect.poll(() => button.getAttribute('aria-pressed')).toBe('false');
+      await expect.poll(paper).toBe(white);
       expect(faults).toEqual([]);
     });
   },
