@@ -25,6 +25,12 @@
   ],
   "publish": ["npm", "github-release"],
   "codeql": ["javascript-typescript"],
+  "unscanned": [
+    {
+      "folder": "site/pages/*/public/library/",
+      "reason": "The demo libraries of the website, written by npm run build:site-demo with the ready-built files of Storybook. Our own code is in src/ and builder/."
+    }
+  ],
   "outside": ["socket"],
   "testTimeMinutes": 15,
   "releaseTimeMinutes": 20,

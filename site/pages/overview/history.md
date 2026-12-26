@@ -1,3 +1,7 @@
+## 0.4.5 - 2026-12-26
+
+- Internal: CodeQL leaves out the built demo libraries of the website.
+
 ## 0.4.4 - 2026-12-26
 
 - Internal: releases run with version 0.0.7 of the shared release workflow.
