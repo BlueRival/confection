@@ -1,6 +1,6 @@
 schema: 2
 type: content
-label: 'Parcel app'
+label: 'Demo app'
 title: 'Parcel app, confection - BlueRival'
 description: 'Track 240 shipments, monitor 6 hubs and plan deliveries in a sample back office built with confection. Compare seven themes on every screen.'
 hero:

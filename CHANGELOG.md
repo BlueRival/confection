@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.13.5 - 2026-12-27
+
+- Internal: the guide speaks of your app instead of a made-up one.
+
 ## 0.13.4 - 2026-12-27
 
 - Added: the font Open Sans.
