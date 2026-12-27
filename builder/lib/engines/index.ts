@@ -14,8 +14,6 @@ import { borderFile, shapeFile } from './shape.tokens.ts';
 import { fontFile, typeFile, untestedReport, weightReport } from './fonts.ts';
 import { checkContrast, describeFailure } from './contrast.ts';
 import { buildData } from './data.ts';
-import { BRAND_STOP } from '../../config/schema.ts';
-import { MOST_BAND_STOPS } from '../../config/signature.ts';
 import { deriveExplicit, fillFamilies } from './derive.ts';
 import { TOKENS_FOLDER } from '../../boundaries/work-project.ts';
 import { tokenTreeSchema } from '../../boundaries/token-tree.ts';
@@ -96,61 +94,39 @@ function assembleFiles(cfg: NormalizedConfig, parts: Parts, from: { readonly sem
   return new Map([...files].toSorted(([a], [b]) => (a < b ? -1 : 1)));
 }
 
-type Expanded = { readonly config: Config; readonly report: readonly string[] };
+// The explicit form of a config, what was derived for it, and the names of the brand colors that the brand states itself.
+type Expanded = { readonly config: Config; readonly report: readonly string[]; readonly stated?: readonly string[] };
 
-// A band without stops takes them from the brand: `stops` are the brand colors to use, in their order.
-function withBand(config: Config, stops: readonly string[]): Expanded {
-  const band = { style: 'gradient' as const, ...config.signature.band };
-  if (band.stops !== undefined || band.style === 'none') {
-    return { config: { ...config, signature: { ...config.signature, band } }, report: [] };
-  }
-  const names = stops.map((stop) => stop.slice(BRAND_STOP.length)).join(', ');
-  return {
-    config: { ...config, signature: { ...config.signature, band: { ...band, stops: [...stops] } } },
-    report: [`The band has no stops. They are the brand colors ${names}, in that order.`],
-  };
-}
-
-// The explicit form may give fewer colors than it has families: the families with none get one.
-function completeExplicitForm(config: Config, registry: Registry): Expanded {
-  const filled = fillFamilies(config.color, registry);
-  const stops = (filled.color.brand ?? []).slice(0, MOST_BAND_STOPS).map(({ name }) => `${BRAND_STOP}${name}`);
-  const { config: whole, report } = withBand({ ...config, color: filled.color }, stops);
-  return { config: whole, report: [...filled.report, ...report] };
-}
-
-// Turns the derived color form into the explicit one, and completes the explicit one: a color for every family, and the stops of the band.
+// Turns the derived color form into the explicit one. The explicit form may give fewer colors than it has families: the families with none get one.
 function expandDerivedForm(config: Config, context: TokenContext, registry: Registry): Expanded {
   if (config.color.seeds === undefined) {
-    return completeExplicitForm(config, registry);
+    const { color, report } = fillFamilies(config.color, registry);
+    return { config: { ...config, color }, report };
   }
-  const derived = deriveExplicit(config.color, context, registry);
-  const { config: whole, report } = withBand({ ...config, color: derived.color }, derived.bandStops);
-  return { config: whole, report: [...derived.report, ...report] };
+  const { color, report, stated } = deriveExplicit(config.color, context, registry);
+  return { config: { ...config, color }, report, stated };
 }
 
 /** The token files that the engines write for the config given (an object of the config file), by their path from the work directory, with their text. */
 export function generateTokens(rawConfig: Config, context: TokenContext): Tokens {
   const { registry } = context;
-  const { config, report: derivedReport } = expandDerivedForm(rawConfig, context, registry);
-  const cfg = normalizeConfig(config, context, registry);
+  const { config, report: derivedReport, stated } = expandDerivedForm(rawConfig, context, registry);
+  const cfg = normalizeConfig(config, { ...context, stated }, registry);
   const report = [...derivedReport, ...cfg.notes];
   const rampsObj = rampsFile(cfg, buildRamps(cfg), registry);
   const brandObj = brandFile(cfg, registry);
   const palette = makePalette(cfg, { rampsObj, brandObj, chartObj: registry.tokens('tokens/primitive/color-chart.tokens.json') });
   const semantic = buildSemanticColor(cfg, palette, { stock: registry, roles: context.tokenRoles });
-  const shapeNotes: string[] = [];
   const parts = {
     rampsObj,
     brandObj,
-    shape: shapeFile(cfg, shapeNotes, registry),
+    shape: shapeFile(cfg, registry),
     shadow: shadowFile(cfg, palette.shadowHex, registry),
     elevationDark: elevationDarkFile(cfg, palette.shadowHex, registry),
   };
   const files = assembleFiles(cfg, parts, { semantic, registry });
   report.push(
     ...semantic.notes,
-    ...shapeNotes,
     ...weightReport(cfg, registry, context.tokenRoles),
     ...untestedReport(cfg),
     ...checkContrast(files, context.tokenRoles).map(describeFailure),

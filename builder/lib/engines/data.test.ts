@@ -25,41 +25,34 @@ const FAMILIES = (first: string, anchor?: string) => [
   { name: 'cyan', anchor: '#007E9A' },
   { name: 'slate' },
 ];
-const BAND = { style: 'gradient', stops: ['#112233', '#445566'] };
+// A brand that states an accent color has an accent action.
+const WITH_ACCENT = [
+  { name: 'blue', hex: '#2557d6' },
+  { name: 'pink', hex: '#9E1F55' },
+];
 
 interface Options {
   readonly first?: string;
   readonly anchor?: string;
   readonly brand?: readonly { name: string; hex: string }[];
   readonly ink?: string;
-  readonly band?: Record<string, JsonValue>;
-  readonly shadowColor?: 'ink' | 'neutral';
+  readonly blend?: 'gradient' | 'stripes';
   readonly official?: readonly { name: string; hex: string }[];
   readonly roles?: Record<string, JsonValue>;
 }
 
 /** The inputs of buildData for a config, made the way the engines make them. */
-const inputsOf = ({
-  first = 'blue',
-  anchor,
-  brand = [{ name: first, hex: '#2557d6' }],
-  ink,
-  band = BAND,
-  shadowColor,
-  official,
-  roles,
-}: Options = {}) => {
+const inputsOf = ({ first = 'blue', anchor, brand = [{ name: first, hex: '#2557d6' }], ink, blend, official, roles }: Options = {}) => {
   const config = parseConfig({
     color: {
       brand,
       families: FAMILIES(first, anchor),
       neutral: { name: 'slate', hueFrom: first, tint: 'low' },
       ...(ink === undefined ? {} : { ink }),
+      ...(blend === undefined ? {} : { blend }),
       ...(official === undefined ? {} : { official }),
       ...(roles === undefined ? {} : { roles }),
     },
-    signature: { band },
-    ...(shadowColor === undefined ? {} : { shape: { shadowColor } }),
   });
   const cfg = normalizeConfig(config, { templatePrefix: 'tp', prefix: 'zz' }, registry);
   const rampsObj = rampsFile(cfg, buildRamps(cfg), registry);
@@ -155,9 +148,9 @@ describe('buildData of a config with the template names, for the icons, the band
     });
   });
 
-  it('gives the band with its stops and the share of each stop', () => {
+  it('gives a band with no stops, and the theme', () => {
     expect(members(data, ['band', 'theme'])).toEqual({
-      band: { name: 'brand band', style: 'gradient', count: 2, stops: ['#112233', '#445566'], percent: 50 },
+      band: { style: 'none', count: 0, stops: [], percent: 0 },
       theme: { default: 'light' },
     });
   });
@@ -218,21 +211,17 @@ describe('buildData of a config with brand colors of both names of a renamed fam
 
 describe('buildData of the band', () => {
   it('gives no stops, and zero percent, for a band with none', () => {
-    expect(at(dataOf({ band: { style: 'none' } }), 'band')).toEqual({ name: 'brand band', style: 'none', count: 0, stops: [], percent: 0 });
+    expect(at(dataOf(), 'band')).toEqual({ style: 'none', count: 0, stops: [], percent: 0 });
   });
 
   it('gives each of three stops a third, rounded to four places', () => {
-    expect(at(dataOf({ band: { style: 'stripes', stops: ['#112233', '#445566', '#778899'] } }), 'band.percent')).toBe(33.3333);
+    expect(at(dataOf({ blend: 'stripes', brand: ['blue', 'one', 'two'].map((name) => ({ name, hex: '#112233' })) }), 'band.percent')).toBe(33.3333);
   });
 });
 
 describe('buildData of the named tokens', () => {
-  it('names the ink for the shadow when the shadow takes the ink', () => {
-    expect(at(dataOf({ ink: '#101820', shadowColor: 'ink' }), 'named.shadow')).toBe('color.brand.ink');
-  });
-
-  it('names the darkest neutral grade for the shadow when the shadow takes the ink and the brand has none', () => {
-    expect(at(dataOf({ shadowColor: 'ink' }), 'named.shadow')).toBe('color.slate.95');
+  it('names the ink for the shadow when the brand states one', () => {
+    expect(at(dataOf({ ink: '#101820' }), 'named.shadow')).toBe('color.brand.ink');
   });
 });
 
@@ -245,14 +234,14 @@ describe('buildData of the brand color facts', () => {
 
 describe('buildData of an accent action', () => {
   it('says the accent action is solid', () => {
-    expect(at(dataOf({ roles: { accentAction: 'solid' } }), 'actions.accent')).toBe('solid');
+    expect(at(dataOf({ brand: WITH_ACCENT }), 'actions.accent')).toBe('solid');
   });
 });
 
 describe('buildData of a dark theme with fewer tokens than the light theme', () => {
   it('gives the colors of each theme from the tokens that the theme has', () => {
     const plain = inputsOf();
-    const accent = inputsOf({ roles: { accentAction: 'solid' } });
+    const accent = inputsOf({ brand: WITH_ACCENT });
     const data = buildData(accent.cfg, { ...accent.parts, semantic: { ...accent.parts.semantic, dark: plain.parts.semantic.dark } });
     expect([typeof at(data, 'hexLight.color.action.accent.background'), at(data, 'hexDark.color.action.accent')]).toEqual(['string', undefined]);
   });
@@ -260,7 +249,7 @@ describe('buildData of a dark theme with fewer tokens than the light theme', () 
 
 describe('buildData of token roles that name tokens the theme does not have', () => {
   it('says the brand text is not a brand color and the accent action is not filled with the brand color', () => {
-    const inputs = inputsOf({ roles: { accentAction: 'solid' } });
+    const inputs = inputsOf({ brand: WITH_ACCENT });
     const missing = {
       ...tokenRoles,
       roles: { ...tokenRoles.roles, 'engines.brand-text': 'color.text.nowhere', 'engines.accent-action': 'color.action.nowhere' },

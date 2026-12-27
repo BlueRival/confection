@@ -29,7 +29,6 @@ const make = (type: Record<string, JsonValue>, extra: Record<string, JsonValue> 
   normalizeConfig(
     parseConfig({
       color: { brand: [{ name: 'blue', hex: '#2557d6' }], families: FAMILIES, neutral: NEUTRAL },
-      signature: { band: { style: 'gradient', stops: ['#112233', '#445566'] } },
       type,
       ...extra,
     }),
@@ -155,17 +154,9 @@ describe('fontFile', () => {
 });
 
 describe('fontFile, for the order of the size steps', () => {
-  it('puts the steps 050 and 075 first by default, with their values unchanged', () => {
+  it('puts the steps 050 and 075 first', () => {
     const text = fontFile(make(DEFAULT_TYPE), registry);
     expect(sizeKeysOf(text)).toEqual(['050', '075', '100', '200', '300', '400', '500', '600', '700', '800', '900', '1000', '1100']);
-    expect(JSON.parse(text).font.size['075']).toEqual(
-      JSON.parse(fontFile(make(DEFAULT_TYPE, { compat: { fontSizeOrder: 'trailing' } }), registry)).font.size['075'],
-    );
-  });
-
-  it('keeps the steps 050 and 075 after 1100, as stored, when the size order is trailing', () => {
-    const text = fontFile(make(DEFAULT_TYPE, { compat: { fontSizeOrder: 'trailing' } }), registry);
-    expect(sizeKeysOf(text)).toEqual(['100', '200', '300', '400', '500', '600', '700', '800', '900', '1000', '1100', '050', '075']);
   });
 
   it('rejects a stored font file without a font group, naming the file', () => {

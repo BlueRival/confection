@@ -54,7 +54,7 @@ type Snapped = { readonly grade: number; readonly hex: string; readonly distance
 type Ramp = ReturnType<typeof neutralRamp>;
 /** What a key color is fitted against: the neutral ramp, and the style of the ramp it can snap to. */
 type Fitting = { readonly neutrals: Ramp; readonly style: RampStyle };
-type Passed = Pick<ColorSection, 'roles' | 'ink' | 'ramp' | 'chart'>;
+type Passed = Pick<ColorSection, 'roles' | 'ink' | 'ramp' | 'blend'>;
 type Problem = { readonly seed: Seed; readonly text: string; readonly job: 'primary' | 'text' };
 
 const toOklch = converter('oklch');
@@ -62,7 +62,7 @@ const toOklab = converter('oklab');
 const toRgb = converter('rgb');
 
 const HARMONY_STEP = { analogous: 30, complementary: 180, 'split-complementary': 150, triadic: 120, tetradic: 90, monochromatic: 15 };
-const DERIVED_KEYS = ['seeds', 'fit', 'harmony', 'neutral', 'roles', 'ink', 'ramp', 'chart'];
+const DERIVED_KEYS = ['seeds', 'fit', 'harmony', 'neutral', 'roles', 'ink', 'ramp', 'blend'];
 
 // The families of the explicit form, in template order. The error, warning, success, info, and visited roles
 // each lie in a hue zone.
@@ -557,48 +557,24 @@ function applyFit(fit: Fit, seeds: readonly Seed[], fitting: Fitting, report: st
   return moved;
 }
 
-// Seeds in preference order, at most 6. With fewer than 3 seeds the family anchors are added by hue, starting at
-// the primary, until there are 4 stops.
-function bandStops(
-  seeds: readonly Seed[],
-  brandNameOf: ReadonlyMap<number | string, string>,
-  families: ReadonlyMap<string, { hex: string; brandName: string }>,
-  primary: Described,
-): string[] {
-  const stops = seeds.slice(0, 6).map((s) => `brand:${brandNameOf.get(s.i)}`);
-  if (seeds.length >= 3) {
-    return stops;
-  }
-  const ordered = [...families.values()]
-    .filter((f) => !stops.includes(`brand:${f.brandName}`))
-    .toSorted((a, b) => norm(describeColor(a.hex).h - primary.h) - norm(describeColor(b.hex).h - primary.h));
-  for (const f of ordered) {
-    if (stops.length >= 4) {
-      break;
-    }
-    stops.push(`brand:${f.brandName}`);
-  }
-  return stops;
-}
-
 function passThrough(color: ColorSection): Passed {
   return {
     ...(color.roles !== undefined ? { roles: color.roles } : {}),
     ...(color.ink !== undefined ? { ink: color.ink } : {}),
     ramp: color.ramp,
-    chart: color.chart,
+    blend: color.blend,
   };
 }
 
 /**
- * The explicit form of the color section that is made from key colors (seeds), with what was derived in the report and the stops of the band. A seed logo is
+ * The explicit form of the color section that is made from key colors (seeds), with what was derived in the report and the names of the key colors. A seed logo is
  * read through `readReference`, from the file that the section names.
  */
 export function deriveExplicit(
   colorSection: ColorSection,
   context: Context,
   registry: Registry,
-): { readonly color: ColorSection; readonly report: string[]; readonly bandStops: string[] } {
+): { readonly color: ColorSection; readonly report: string[]; readonly stated: readonly string[] } {
   const { fit, harmony, tint, hue } = checkInput(colorSection);
   const report: string[] = [];
   const zones = new Zones(registry);
@@ -620,7 +596,7 @@ export function deriveExplicit(
   }
   const moved = applyFit(fit, seeds, { neutrals, style: colorSection.ramp }, report);
   const brand: { name: string; hex: string; description: string }[] = [];
-  const brandNameOf = new Map<number | string, string>();
+  const brandNameOf = new Map<number, string>();
   const official: { name: string; hex: string; description: string }[] = [];
   const familyOf = (role: string): Family => known(families.get(role), `There is no family for ${role}`);
   const words = descriptions(registry).derived;
@@ -651,7 +627,6 @@ export function deriveExplicit(
       description:
         role === 'accent' ? filled(words.functionalAccent, { name: f.name, role, harmony }) : filled(words.functional, { name: f.name, role }),
     });
-    brandNameOf.set(`fn:${role}`, f.name);
   }
   for (const role of order) {
     report.push(...[familyOf(role).note, familyOf(role).collision].filter(Boolean).map((l) => reportLine(String(l))));
@@ -675,11 +650,7 @@ export function deriveExplicit(
     },
     ...withoutChosen(passThrough(colorSection), chosen),
   };
-  const bandFamilies = new Map(
-    order.map((r) => [r, { hex: familyOf(r).seed ? String(familyOf(r).seed?.hex) : familyOf(r).hex, brandName: familyOf(r).name }]),
-  );
-  const stops = bandStops(seeds, brandNameOf, bandFamilies, firstSeed);
-  return { color, report, bandStops: stops };
+  return { color, report, stated: seeds.map((seed) => known(brandNameOf.get(seed.i), `Key color ${seed.i} has no name`)) };
 }
 
 // The harmony of an accent that the explicit form makes: the default of the derived form.

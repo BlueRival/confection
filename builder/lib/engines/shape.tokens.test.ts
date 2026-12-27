@@ -19,33 +19,28 @@ const BASE = parseConfig({
     ],
     neutral: { name: 'slate', hueFrom: 'blue', tint: 'low' },
   },
-  signature: { band: { style: 'gradient', stops: ['#112233', 'brand:blue'] } },
 });
 
-/** The radius that small parts get for a size of corner. */
-const detailFor = (corners: 0 | 2 | 4 | 8 | 12 | 16 | 24) => {
+/** The step of the radius that each kind of part gets for a size of corner. */
+const cornersFor = (corners: 0 | 2 | 4 | 8 | 12 | 16 | 24) => {
   const config = normalizeConfig({ ...BASE, shape: { corners } }, { templatePrefix: 'tp' }, registry);
-  return flatten(tokenTreeSchema.parse(shapeFile(config, [], registry))).get('radius.detail')?.$value;
+  const tokens = flatten(tokenTreeSchema.parse(shapeFile(config, registry)));
+  return ['detail', 'control', 'action', 'container', 'overlay', 'badge']
+    .map((part) => JSON.stringify(tokens.get(`radius.${part}`)?.$value).replaceAll('"', ''))
+    .join(' ');
 };
 
 describe('shapeFile', () => {
-  it('gives small parts a corner that follows the corners of the config: square when they are square, rounder when they are round', () => {
-    expect([detailFor(0), detailFor(2), detailFor(4), detailFor(8), detailFor(12), detailFor(24)]).toEqual([
-      '{radius.none}',
-      '{radius.sm}',
-      '{radius.sm}',
-      '{radius.md}',
-      '{radius.md}',
-      '{radius.md}',
-    ]);
-  });
-
-  it('keeps containers at the largest radius, with a note, when they should be rounder than corners that are already the largest', () => {
-    const notes: string[] = [];
-    const config = normalizeConfig({ ...BASE, shape: { corners: 24, containers: 'rounder' } }, { templatePrefix: 'tp' }, registry);
-    const tokens = flatten(tokenTreeSchema.parse(shapeFile(config, notes, registry)));
-    expect(tokens.get('radius.container')?.$value).toBe(tokens.get('radius.control')?.$value);
-    expect(notes).toEqual([expect.stringContaining('shape.containers is "rounder", but corners 24 is the largest radius step')]);
+  it.each([
+    [0, '{radius.none} {radius.none} {radius.none} {radius.none} {radius.none} {radius.none}'],
+    [2, '{radius.sm} {radius.sm} {radius.sm} {radius.sm} {radius.md} {radius.pill}'],
+    [4, '{radius.sm} {radius.md} {radius.md} {radius.md} {radius.lg} {radius.pill}'],
+    [8, '{radius.md} {radius.lg} {radius.lg} {radius.lg} {radius.xl} {radius.pill}'],
+    [12, '{radius.md} {radius.lg} {radius.pill} {radius.xl} {radius.2xl} {radius.pill}'],
+    [16, '{radius.md} {radius.lg} {radius.pill} {radius.2xl} {radius.3xl} {radius.pill}'],
+    [24, '{radius.md} {radius.xl} {radius.pill} {radius.3xl} {radius.3xl} {radius.pill}'],
+  ] as const)('derives the corner of small parts, fields, buttons, cards, dialogs and badges from corners of %s', (corners, expected) => {
+    expect(cornersFor(corners)).toBe(expected);
   });
 });
 
@@ -66,7 +61,7 @@ describe('borderFile', () => {
   });
 
   it('keeps the brand band out of the words when the brand has none', () => {
-    const config = normalizeConfig({ ...BASE, signature: { band: { style: 'none' } } }, { templatePrefix: 'tp' }, registry);
+    const config = normalizeConfig(BASE, { templatePrefix: 'tp' }, registry);
     expect(flatten(borderFile(config, registry)).get('border.width.heavy')?.$description).toBe('Accent edges on one side of a container.');
   });
 });

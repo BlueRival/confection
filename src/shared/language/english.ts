@@ -404,6 +404,7 @@ export const english = {
   primary: 'Primary',
   printPage: 'Print this page',
   privacy: 'Privacy',
+  terms: 'Terms',
   privacyHint: 'Do not include personal information such as your password or payment card number.',
   problem: 'There is a problem',
   progress: 'Progress',

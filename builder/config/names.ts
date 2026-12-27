@@ -25,3 +25,6 @@ export const HUE_DRIFTS = ['none', 'natural'] as const;
 
 /** The names that a brand color may not have: the group of the band stops and the group of source values. */
 export const RESERVED_BRAND_NAMES = ['spectrum', 'official'] as const;
+
+/** How the colors that the brand states meet. `none`: each stands alone. `gradient`: one runs into the next. `stripes`: they stand side by side. */
+export const BLENDS = ['none', 'gradient', 'stripes'] as const;

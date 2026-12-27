@@ -1,7 +1,7 @@
 // color: the brand's colors in one of two forms, the explicit form (brand and families) or the derived form (seeds). Rules: docs/spec/tokens.md.
 import { choice, hex, pattern, reference, text } from './kinds.ts';
 import { kindUnion, list, section, whenValid } from './structure.ts';
-import { HUE_DRIFTS, RAMP_CHROMAS, RESERVED_BRAND_NAMES, RESERVED_TOKEN_NAMES } from './names.ts';
+import { BLENDS, HUE_DRIFTS, RAMP_CHROMAS, RESERVED_BRAND_NAMES, RESERVED_TOKEN_NAMES } from './names.ts';
 import { nearest } from './values.ts';
 
 // The template has 8 ramp families, and the engines build one ramp for each.
@@ -10,20 +10,21 @@ const COLOR_NAME = /^[a-z][a-z0-9-]*$/;
 const COLOR_NAME_HINT = 'lower case letters, digits and "-", starting with a letter';
 // The roles that the derived form lets a person point at a key color with seed:<number>.
 export const SEED_ROLES = ['accent', 'info', 'success', 'warning', 'error', 'visited'] as const;
-// The roles and the far end of the action gradient name a family.
-export const FAMILY_ROLES = ['primary', 'error', 'visited', 'success', 'warning', 'accent', 'info', 'gradientEnd'] as const;
+// The roles that name a family.
+export const FAMILY_ROLES = ['primary', 'error', 'visited', 'success', 'warning', 'accent', 'info'] as const;
 
-// label is the name in sentences. title, role and summary feed the palette tables: the name in a table, the role sentence of the anchor table,
-// and the shorter sentence of the decision record.
-const brandColor = section({
-  name: pattern(COLOR_NAME, COLOR_NAME_HINT),
-  hex: hex(),
-  description: text().optional(),
-  label: text().optional(),
-  title: text().optional(),
-  role: text().optional(),
-  summary: text().optional(),
-});
+const NO_EFFECT = 'it had no effect, so remove it';
+
+// label is the name in sentences.
+const brandColor = section(
+  {
+    name: pattern(COLOR_NAME, COLOR_NAME_HINT),
+    hex: hex(),
+    description: text().optional(),
+    label: text().optional(),
+  },
+  { removed: { title: NO_EFFECT, role: NO_EFFECT, summary: NO_EFFECT } },
+);
 
 const officialColor = section({ name: pattern(COLOR_NAME, COLOR_NAME_HINT), hex: hex(), description: text().optional() });
 
@@ -49,37 +50,46 @@ const ramp = section({
   hueDrift: choice(HUE_DRIFTS).default('none'),
 }).prefault({});
 
-const roles = section({
-  primary: text().optional(),
-  error: text().optional(),
-  visited: text().optional(),
-  success: text().optional(),
-  warning: text().optional(),
-  accent: text().optional(),
-  info: text().optional(),
-  brandSurface: choice(['ink', 'primary']).optional(),
-  darkCanvas: choice(['ink', 'neutral']).optional(),
-  primaryAction: choice(['solid', 'gradient', 'bright']).optional(),
-  accentAction: choice(['none', 'solid']).optional(),
-  gradientEnd: text().optional(),
-});
+const roles = section(
+  {
+    primary: text().optional(),
+    error: text().optional(),
+    visited: text().optional(),
+    success: text().optional(),
+    warning: text().optional(),
+    accent: text().optional(),
+    info: text().optional(),
+  },
+  {
+    removed: {
+      brandSurface: 'brand surfaces use color.ink when the brand states one',
+      darkCanvas: 'the dark page uses color.ink when the brand states one',
+      primaryAction: 'the main button has the brand color, with the text that can be read on it; color.blend: gradient makes it a gradient',
+      accentAction: 'there is an accent button when the brand states an accent color',
+      gradientEnd: 'color.blend: gradient runs to the accent color',
+    },
+  },
+);
 
 const inkMap = section({ hex: hex(), description: text().optional() });
 
-export const color = section({
-  brand: list(brandColor, { min: 1 }).optional(),
-  official: list(officialColor).optional(),
-  families: list(rampFamily, { min: FAMILY_COUNT, max: FAMILY_COUNT }).optional(),
-  neutral: neutral.optional(),
-  seeds: seeds.optional(),
-  fit: choice(['keep', 'snap', 'strict']).optional(),
-  harmony: choice(['monochromatic', 'analogous', 'complementary', 'split-complementary', 'triadic', 'tetradic']).optional(),
-  ramp,
-  ink: kindUnion({ text: hex(), map: inkMap }, 'a hex color, or a map with hex and description').optional(),
-  roles: roles.optional(),
-  officialCell: choice(['token', 'hex']).optional(),
-  chart: choice(['default']).default('default'),
-}).superRefine((value, context) => {
+export const color = section(
+  {
+    brand: list(brandColor, { min: 1 }).optional(),
+    official: list(officialColor).optional(),
+    families: list(rampFamily, { min: FAMILY_COUNT, max: FAMILY_COUNT }).optional(),
+    neutral: neutral.optional(),
+    seeds: seeds.optional(),
+    fit: choice(['keep', 'snap', 'strict']).optional(),
+    harmony: choice(['monochromatic', 'analogous', 'complementary', 'split-complementary', 'triadic', 'tetradic']).optional(),
+    ramp,
+    ink: kindUnion({ text: hex(), map: inkMap }, 'a hex color, or a map with hex and description').optional(),
+    roles: roles.optional(),
+    // How the colors that the brand states meet wherever they appear together: not at all, one running into the next, or side by side.
+    blend: choice(BLENDS).default('none'),
+  },
+  { removed: { officialCell: NO_EFFECT, chart: NO_EFFECT } },
+).superRefine((value, context) => {
   const report = (path: readonly (string | number)[], message: string) => context.addIssue({ code: 'custom', path: [...path], message });
   const explicit = Boolean(value.brand || value.families);
   if (explicit && value.seeds) {

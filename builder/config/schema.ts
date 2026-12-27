@@ -3,11 +3,10 @@
 import { z } from 'zod';
 import { color } from './color.ts';
 import { choice, pattern, text } from './kinds.ts';
-import { signature } from './signature.ts';
 import { section, whenValid } from './structure.ts';
-import { compat, shape, theme } from './theme.ts';
+import { shape, theme } from './theme.ts';
 import { type } from './type.ts';
-import { brand, fiscal, place, terms } from './words.ts';
+import { brand, fiscal, terms } from './words.ts';
 
 const keys = {
   schema: choice([1]).optional(),
@@ -18,13 +17,10 @@ const keys = {
   theme: theme.prefault({ default: 'light' }),
   // The default look: one blue key color, from which the engines derive the rest.
   color: color.prefault({ seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }] } }),
-  signature: signature.prefault({}),
-  compat: compat.optional(),
   type: type.prefault({ headings: { category: 'sans-humanist' }, body: { category: 'sans-humanist' }, plain: { category: 'mono' } }),
   shape: shape.prefault({}),
   brand: brand.prefault({}),
   terms: terms.prefault({}),
-  place: place.prefault({}),
   fiscal: fiscal.prefault({}),
   // Whether every compiled script comes with a source map, which shows the source of the library in the tools of a browser.
   sourceMaps: z.boolean().default(true),
@@ -35,21 +31,14 @@ const keys = {
   obfuscate: z.boolean().default(false),
 };
 
-/** A band stop that names a brand color starts with this, then the name. */
-export const BRAND_STOP = 'brand:';
+// The keys that a config had once, and what takes their place.
+const removed = {
+  signature: 'the colors that the brand states meet the way color.blend says',
+  compat: 'it had no effect, so remove it',
+  place: 'set values on the address entry',
+};
 
-export const configSchema = section(keys, { notAMap: 'the config must be a map of keys' }).superRefine((config, context) => {
-  const brandNames = config.color.brand?.map((entry) => entry.name);
-  config.signature?.band?.stops?.forEach((stop, index) => {
-    const name = typeof stop === 'string' && stop.startsWith(BRAND_STOP) ? stop.slice(BRAND_STOP.length) : undefined;
-    if (name !== undefined && brandNames && !brandNames.includes(name)) {
-      context.addIssue({
-        code: 'custom',
-        path: ['signature', 'band', 'stops', index],
-        message: `"${name}" is not in color.brand (${brandNames.join(', ')})`,
-      });
-    }
-  });
+export const configSchema = section(keys, { removed, notAMap: 'the config must be a map of keys' }).superRefine((config, context) => {
   if (config.obfuscate && config.sourceMaps) {
     context.addIssue({ code: 'custom', path: ['obfuscate'], message: 'obfuscate needs sourceMaps: false, because a source map holds the source' });
   }

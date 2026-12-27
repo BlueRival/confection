@@ -10,46 +10,37 @@
    {
     "name": "red",
     "hex": "#AD2F22",
-    "description": "Tuned example red, used for brand accents and the red ramp.",
-    "role": "Brand accents.",
-    "summary": "The color of alerts and highlights."
+    "description": "Tuned example red, used for brand accents and the red ramp."
    },
    {
     "name": "blue",
     "hex": "#424C7C",
-    "description": "Tuned example navy, used for brand chrome and the blue and slate ramps.",
-    "role": "Brand chrome.",
-    "summary": "The color of headers and footers."
+    "description": "Tuned example navy, used for brand chrome and the blue and slate ramps."
    },
    {
     "name": "purple",
     "hex": "#65446C",
-    "description": "Tuned example purple, used for accents and the purple ramp.",
-    "role": "Accents."
+    "description": "Tuned example purple, used for accents and the purple ramp."
    },
    {
     "name": "green",
     "hex": "#39603B",
-    "description": "Tuned example green, used for the green ramp.",
-    "role": "Accents."
+    "description": "Tuned example green, used for the green ramp."
    },
    {
     "name": "yellow",
     "hex": "#E9C944",
-    "description": "Tuned example yellow, used for brand accents and the yellow ramp.",
-    "role": "Brand accents."
+    "description": "Tuned example yellow, used for brand accents and the yellow ramp."
    },
    {
     "name": "olive",
     "hex": "#A8B070",
-    "description": "Tuned example olive, used for the olive ramp.",
-    "role": "Accents."
+    "description": "Tuned example olive, used for the olive ramp."
    },
    {
     "name": "teal",
     "hex": "#1D6971",
-    "description": "Tuned example teal, used for the teal ramp.",
-    "role": "Accents."
+    "description": "Tuned example teal, used for the teal ramp."
    }
   ],
   "official": [
@@ -121,21 +112,7 @@
    "hueFrom": "blue",
    "tint": "medium"
   },
-  "roles": {
-   "brandSurface": "primary",
-   "darkCanvas": "neutral",
-   "primaryAction": "solid"
-  },
-  "officialCell": "hex"
- },
- "signature": {
-  "band": {
-   "name": "county rule",
-   "style": "gradient",
-   "stops": [
-    "brand:red"
-   ]
-  }
+  "blend": "gradient"
  },
  "type": {
   "headings": {
@@ -153,25 +130,19 @@
  },
  "shape": {
   "corners": 4,
-  "containers": "rounder",
-  "badges": "pill",
-  "elevation": "soft",
-  "shadowColor": "neutral"
+  "elevation": "soft"
  },
  "brand": {
   "formalName": "County of Example",
   "reference": "the County",
   "adjective": "County",
-  "site": "county.example.org",
-  "officialSite": true,
-  "footerLink": "Open records"
+  "officialSite": true
  },
  "fiscal": {
   "startMonth": "October"
  },
  "terms": {
   "tenant": "department",
-  "identifier": "county",
   "serviceName": "Services"
  }
 }

@@ -35,6 +35,13 @@ describe('parseTokenTree', () => {
   });
 });
 
+it('refuses a file whose groups are nested too deep to read', () => {
+  const depth = 20_000;
+  expect(() => parseTokenTree('{"a":'.repeat(depth) + '{}' + '}'.repeat(depth), 'a.tokens.json')).toThrow(
+    'a.tokens.json: the groups are nested too deep to read',
+  );
+});
+
 describe('an alias', () => {
   it.each([
     ['{color.red}', true],

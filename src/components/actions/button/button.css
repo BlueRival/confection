@@ -17,7 +17,7 @@
     max-inline-size: 100%;
     padding: var(--cf-space-050) var(--cf-space-250);
     border: var(--cf-border-width-thin) solid var(--_button-border);
-    border-radius: var(--cf-radius-control);
+    border-radius: var(--cf-radius-action);
     background: linear-gradient(135deg, var(--_button-background), var(--_button-background-end));
     color: var(--_button-text);
     font-family: var(--cf-type-label-lg-font-family);

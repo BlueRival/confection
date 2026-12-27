@@ -12,6 +12,8 @@ The library achieves compatibility with as many valid, polished corporate brands
 3. Corners: from square to fully round.
 4. Lines: the thickness of borders, rules and strokes.
 
+- A brand file states principles that apply to the whole system: its palette, corners, borders and lines, and fonts. Every token and component is
+  derived from them. A color that the brand states is used exactly; a color that it leaves out is derived. No setting names a single component or part.
 - No company styles a component to make it fit its brand. A component that fits a brand only after its own styling is a defect of the component.
 - A component takes its font, colors, corners and lines from tokens. It never holds such a value itself.
 - A brand whose own font is not in the stock (`builder/stock/fonts`) uses the closest one that is. `npm run -s match:font -- <font file>` finds it and

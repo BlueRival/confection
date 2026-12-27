@@ -20,7 +20,7 @@ afterEach(() => {
 });
 
 describe('copySource', () => {
-  it('renames scripts and stylesheets, moves renamed paths, and leaves the rest', () => {
+  it('renames scripts and stylesheets, and leaves the rest', () => {
     write('components/a/a.tsx', 'old tag');
     write('components/a/a.css', 'old class');
     write('components/a/a.html', 'old text');
@@ -29,13 +29,12 @@ describe('copySource', () => {
     const from = path.join(base, 'from');
     copySource(from, path.join(base, 'to'), {
       rename: (text) => text.replace('old', 'new'),
-      renamePath: (relative) => relative.replace(/\ba\b/g, 'b'),
       asIs: path.join(from, 'generated'),
       isLeftOut: (file) => file.includes(`${path.sep}gone${path.sep}`),
     });
-    expect(read('components/b/b.tsx')).toBe('new tag');
-    expect(read('components/b/b.css')).toBe('new class');
-    expect(read('components/b/b.html')).toBe('old text');
+    expect(read('components/a/a.tsx')).toBe('new tag');
+    expect(read('components/a/a.css')).toBe('new class');
+    expect(read('components/a/a.html')).toBe('old text');
     expect(read('generated/values.ts')).toBe('old value');
     expect(fs.existsSync(path.join(base, 'to', 'components', 'gone'))).toBe(false);
   });

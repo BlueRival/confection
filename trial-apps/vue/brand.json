@@ -24,7 +24,6 @@
     }
   },
   "shape": {
-    "corners": 12,
-    "containers": "rounder"
+    "corners": 12
   }
 }

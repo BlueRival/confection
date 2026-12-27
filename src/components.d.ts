@@ -65,7 +65,7 @@ import { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bar
 import { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 import { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
-import { FooterGroup } from "./components/page/page-footer-block/page-footer-block.types";
+import { FooterGroup, FooterMetaLink } from "./components/page/page-footer-block/page-footer-block.types";
 import { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 import { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 import { SparkValue } from "./shared/sparkline/sparkline.types";
@@ -159,7 +159,7 @@ export { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bar
 export { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 export { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
-export { FooterGroup } from "./components/page/page-footer-block/page-footer-block.types";
+export { FooterGroup, FooterMetaLink } from "./components/page/page-footer-block/page-footer-block.types";
 export { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 export { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 export { SparkValue } from "./shared/sparkline/sparkline.types";
@@ -7210,6 +7210,10 @@ export namespace Components {
           * @default ''
          */
         "legal": string;
+        /**
+          * The links of the site identifier, in place of the standard ones.
+         */
+        "metaLinks"?: FooterMetaLink[];
     }
     /**
      * The header of a screen: an optional eyebrow, the page title, optional lead text, and the actions of the page. The
@@ -9727,6 +9731,10 @@ export namespace Components {
           * @default ''
          */
         "account": string;
+        /**
+          * The name that a screen reader says for the block. Left out, it is "Site identifier" in the language of the page.
+         */
+        "label"?: string;
         /**
           * The links to show, as a list.
           * @default []
@@ -24336,6 +24344,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "legal"?: string;
+        /**
+          * The links of the site identifier, in place of the standard ones.
+         */
+        "metaLinks"?: FooterMetaLink[];
     }
     /**
      * The header of a screen: an optional eyebrow, the page title, optional lead text, and the actions of the page. The
@@ -26972,6 +26984,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "account"?: string;
+        /**
+          * The name that a screen reader says for the block. Left out, it is "Site identifier" in the language of the page.
+         */
+        "label"?: string;
         /**
           * The links to show, as a list.
           * @default []
@@ -31107,6 +31123,7 @@ declare namespace LocalJSX {
         "account": string;
         "product": string;
         "statement": string;
+        "label": string;
     }
     interface CfSkeletonLoaderAttributes {
         "loading": boolean;

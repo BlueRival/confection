@@ -3,19 +3,11 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
-import { values } from '../../../generated/values';
 import { identifierLinks, officialStatement } from '../../../shared/identifier-links';
-import type { FooterGroup } from './page-footer-block.types';
+import type { FooterGroup, FooterMetaLink } from './page-footer-block.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { groups: [] as FooterGroup[] };
-
-// The standard links of the site identifier when the consumer does not put one in the `identifier` slot.
-const slug = (text: string): string =>
-  `/${text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')}`;
 
 /**
  * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
@@ -58,6 +50,9 @@ export class CfPageFooterBlock {
   @Prop({ reflect: true }) headingLevel = 2;
   /** The columns of links, each with a heading. */
   @Prop({ mutable: true }) groups: FooterGroup[] = [];
+
+  /** The links of the site identifier, in place of the standard ones. */
+  @Prop() metaLinks?: FooterMetaLink[];
 
   private readonly slots = new SlotWatcher(() => this.host);
 
@@ -118,7 +113,7 @@ export class CfPageFooterBlock {
             part="identifier"
             account={this.account}
             statement={statement}
-            links={identifierLinks(this.host, slug(values.brand.footerLink))}
+            links={this.metaLinks ?? identifierLinks(this.host)}
           ></cf-site-identifier>
         </slot>
         {this.legal || this.slots.has('legal') ? (

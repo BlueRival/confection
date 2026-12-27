@@ -41,11 +41,11 @@
     margin-inline: var(--cf-space-400);
   }
 
-  /* The brand colors, one after the other along the line. */
+  /* The brand colors, one after the other along the line. A brand whose colors stand apart has its main color alone. */
   .cf-divider--brand {
     block-size: var(--cf-border-width-heavy);
     border-width: 0;
-    background: linear-gradient(to right, var(--cf-signature-band-stops));
+    background: linear-gradient(to right, var(--cf-signature-band-stops, var(--cf-color-background-brand) 0%, var(--cf-color-background-brand) 100%));
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -57,7 +57,10 @@
   .cf-divider--vertical.cf-divider--brand {
     inline-size: var(--cf-border-width-heavy);
     block-size: auto;
-    background: linear-gradient(to bottom, var(--cf-signature-band-stops));
+    background: linear-gradient(
+      to bottom,
+      var(--cf-signature-band-stops, var(--cf-color-background-brand) 0%, var(--cf-color-background-brand) 100%)
+    );
   }
 
   .cf-divider--vertical.cf-divider--brand.cf-divider--thick {

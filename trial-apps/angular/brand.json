@@ -22,7 +22,6 @@
   },
   "shape": {
     "corners": 2,
-    "lines": "strong",
-    "badges": "same"
+    "lines": "strong"
   }
 }

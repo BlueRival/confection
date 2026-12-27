@@ -44,6 +44,8 @@ export class CfSiteIdentifier {
   @Prop() product = '';
   /** The statement that the site is official. */
   @Prop() statement = '';
+  /** The name that a screen reader says for the block. Left out, it is "Site identifier" in the language of the page. */
+  @Prop() label?: string;
   /** The links to show, as a list. */
   @Prop({ mutable: true }) links: IdentifierLink[] = [];
 
@@ -80,7 +82,7 @@ export class CfSiteIdentifier {
 
   render() {
     return (
-      <section part="base" class="cf-site-identifier" aria-label={textOf(this.host, 'siteIdentifier')}>
+      <section part="base" class="cf-site-identifier" aria-label={this.label ?? textOf(this.host, 'siteIdentifier')}>
         <div class="cf-container">
           <div part="inner" class="cf-site-identifier__inner">
             <div part="identity" class="cf-site-identifier__identity">

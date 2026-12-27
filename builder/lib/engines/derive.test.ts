@@ -49,7 +49,7 @@ describe('deriveExplicit from one key color', () => {
     );
   });
 
-  it('reports every family, then the neutral, and takes four band stops starting with the key color, then the other families by hue', () => {
+  it('reports every family, then the neutral, and names the key color as the one that the brand states', () => {
     expect(result.report).toEqual([
       'Color of primary: seed 1 (#2557D6), in the blue zone.',
       'Color of error: red, functional color #B9473E at hue 28, chroma 0.150, because no other key color lies in the red zone.',
@@ -60,7 +60,7 @@ describe('deriveExplicit from one key color', () => {
       'Color of info: cyan, functional color #007E9A at hue 220, chroma 0.150, because no other key color lies in the cyan zone.',
       'Neutral: slate, tint low, hue from the primary.',
     ]);
-    expect(result.bandStops).toEqual(['brand:blue', 'brand:violet', 'brand:purple', 'brand:red']);
+    expect(result.stated).toEqual(['blue']);
   });
 });
 
@@ -86,7 +86,7 @@ describe('deriveExplicit with several key colors', () => {
       description: 'Ink, key color 3 of the brand, kept as a brand color without a ramp.',
     });
     expect(several.color.roles).toEqual({});
-    expect(several.bandStops).toEqual(['brand:lemon', 'brand:red', 'brand:ink', 'brand:indigo']);
+    expect(several.stated).toEqual(['lemon', 'red', 'ink', 'indigo']);
   });
 
   it('snaps a key color that cannot do its job to a grade of its ramp, keeps the source under official, and reports each', () => {
@@ -166,7 +166,7 @@ describe('deriveExplicit key colors that cannot do their job when the fit is kee
     expect(result.report).toContain(
       'Color of error: red, functional color #BC433B at hue 28, chroma 0.157, because no other key color lies in the red zone.',
     );
-    expect(result.bandStops).toEqual(['brand:blue', 'brand:ember', 'brand:purple', 'brand:red']);
+    expect(result.stated).toEqual(['blue', 'ember']);
   });
 
   it.each([
@@ -184,14 +184,14 @@ describe('deriveExplicit key colors that cannot do their job when the fit is kee
     expect(derive([{ hex, name: 'grape' }]).report).toContain(line);
   });
 
-  it('names a key color with a number when its name and the names of its zone are all taken, and lists every key color as a band stop', () => {
+  it('names a key color with a number when its name and the names of its zone are all taken, and keeps every key color as one that the brand states', () => {
     const result = derive([
       { hex: '#2557D6', name: 'blue' },
       { hex: '#2A5AD9', name: 'blue' },
       { hex: '#2B5BDA', name: 'blue' },
     ]);
     expect(result.color.brand?.slice(0, 3).map((entry) => entry.name)).toEqual(['blue', 'azure', 'blue2']);
-    expect(result.bandStops).toEqual(['brand:blue', 'brand:azure', 'brand:blue2']);
+    expect(result.stated).toEqual(['blue', 'azure', 'blue2']);
   });
 });
 
@@ -394,9 +394,9 @@ describe('deriveExplicit roles that stay in the color section', () => {
   it('keeps a role that names a family, drops the roles that name a key color, and ignores a name no key color has', () => {
     const color = withSeeds(
       { from: 'keys', keys: [{ hex: '#2557D6' }, { hex: '#C0392B', name: 'brick' }] },
-      { roles: { error: 'brick', success: 'family-name', primaryAction: 'solid' } },
+      { roles: { error: 'brick', success: 'family-name' } },
     );
-    expect(run(color).color.roles).toEqual({ success: 'family-name', primaryAction: 'solid' });
+    expect(run(color).color.roles).toEqual({ success: 'family-name' });
   });
 });
 

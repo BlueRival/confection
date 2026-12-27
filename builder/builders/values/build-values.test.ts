@@ -3,11 +3,10 @@ import { expect, test } from 'vitest';
 import { valuesModule } from './build-values.ts';
 
 const VALUES = {
-  brand: { name: 'Example', formalName: 'Example', adjective: 'Example', officialSite: false, officialWebsite: '', footerLink: '', serviceName: '' },
+  brand: { name: 'Example', formalName: 'Example', adjective: 'Example', officialSite: false, officialWebsite: '', serviceName: '' },
   band: { count: 3 },
   theme: { default: 'light' as const },
   scales: { info: 'teal' },
-  place: { region: '', postalCode: '' },
   fiscal: { startMonth: 'July', startMonthNumber: 7 },
 };
 

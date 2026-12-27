@@ -21,18 +21,18 @@ describe('the lists of roles', () => {
     expect(SEED_ROLES).toEqual(['accent', 'info', 'success', 'warning', 'error', 'visited']);
   });
 
-  it('lets a role name a family, and the far end of the action gradient', () => {
-    expect(FAMILY_ROLES).toEqual(['primary', 'error', 'visited', 'success', 'warning', 'accent', 'info', 'gradientEnd']);
+  it('lets a role name a family', () => {
+    expect(FAMILY_ROLES).toEqual(['primary', 'error', 'visited', 'success', 'warning', 'accent', 'info']);
   });
 });
 
 describe('a valid color', () => {
-  it('in the explicit form gets the ramp and the chart defaults', () => {
+  it('in the explicit form gets the ramp and the blend defaults', () => {
     expect(color.safeParse(explicit()).data).toEqual({
       brand: BRAND,
       families: families(),
       ramp: { chroma: 'bell', hueDrift: 'none' },
-      chart: 'default',
+      blend: 'none',
     });
   });
 
@@ -40,7 +40,7 @@ describe('a valid color', () => {
     expect(color.safeParse(derived({ fit: 'snap', harmony: 'triadic' })).data).toEqual({
       ...derived({ fit: 'snap', harmony: 'triadic' }),
       ramp: { chroma: 'bell', hueDrift: 'none' },
-      chart: 'default',
+      blend: 'none',
     });
   });
 
@@ -52,7 +52,7 @@ describe('a valid color', () => {
   });
 
   it('takes a neutral that names the last family and a hue from another family', () => {
-    expect(problems(explicit({ neutral: { name: 'slate', hueFrom: 'blue' }, roles: { primary: 'blue', gradientEnd: 'cyan' } }))).toEqual([]);
+    expect(problems(explicit({ neutral: { name: 'slate', hueFrom: 'blue' }, roles: { primary: 'blue', info: 'cyan' } }))).toEqual([]);
   });
 
   it('takes roles that point at the key colors of the derived form', () => {
@@ -148,7 +148,8 @@ describe('roles that point at a key color', () => {
     ]);
   });
 
-  it.each(['primary', 'gradientEnd'])('refuses a key color for %s, which the derived form gives no choice of', (role) => {
+  it('refuses a key color for the primary, which the derived form gives no choice of', () => {
+    const role = 'primary';
     expect(problems(derived({ roles: { [role]: 'seed:1' } }))).toEqual([
       { path: `roles.${role}`, message: `${role} cannot point at a key color. The roles that can: accent, info, success, warning, error, visited` },
     ]);
@@ -172,9 +173,9 @@ describe('names that must be families', () => {
   });
 
   it('checks the role that names a family', () => {
-    expect(problems(explicit({ roles: { gradientEnd: 'cyna' } }))).toEqual([
+    expect(problems(explicit({ roles: { info: 'cyna' } }))).toEqual([
       {
-        path: 'roles.gradientEnd',
+        path: 'roles.info',
         message: '"cyna" is not in color.families (blue, red, purple, green, yellow, pink, cyan, slate). Did you mean "cyan"?',
       },
     ]);

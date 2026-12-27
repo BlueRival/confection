@@ -1,7 +1,7 @@
 // Reads the config sections the token engines use (theme, color, signature, type, shape), checks them, and
 // returns one normalized object. Every problem stops the build with the config path of the bad value.
 import { z } from 'zod';
-import { RESERVED_TOKEN_NAMES } from '../../config/names.ts';
+import { BLENDS, RESERVED_TOKEN_NAMES } from '../../config/names.ts';
 import { CATEGORIES } from '../../config/categories.ts';
 import { iconSetOf } from '../../config/icon-styles.ts';
 import { iconSetsOf } from './icon-sets.ts';
@@ -20,26 +20,17 @@ export const brandColorSchema = z
     hex: z.string(),
     description: z.string().optional(),
     label: z.string().optional(),
-    title: z.string().optional(),
-    role: z.string().optional(),
-    summary: z.string().optional(),
   })
   .readonly();
 type BrandColor = z.infer<typeof brandColorSchema>;
 
-/** The look of the brand band. */
-export const bandStyleSchema = z.enum(['gradient', 'stripes', 'none']);
+/** How the colors that the brand states meet. */
+export const bandStyleSchema = z.enum(BLENDS);
 export type BandStyle = z.infer<typeof bandStyleSchema>;
 
-/** The brand band in the normalized config: its stops, each a hex, with the brand color it points to when it does. */
+/** The brand band in the normalized config: how its colors meet, and the brand colors it has. It has none when the colors do not meet. */
 export const bandSchema = z
-  .object({
-    name: z.string(),
-    style: bandStyleSchema,
-    stops: z.array(z.object({ hex: z.string(), ref: z.string().optional(), name: z.string().optional() }).readonly()).readonly(),
-    description: z.string().optional(),
-    note: z.string().optional(),
-  })
+  .object({ style: bandStyleSchema, stops: z.array(z.object({ hex: z.string(), name: z.string() }).readonly()).readonly() })
   .readonly();
 
 /** The near-black of the brand in the normalized config, or nothing when the brand has none. */
@@ -56,12 +47,7 @@ export const neutralSchema = z
 const familySchema = z.object({ tpl: z.string(), name: z.string(), anchor: z.string().optional(), brandHex: z.string().optional() }).readonly();
 type Family = z.infer<typeof familySchema>;
 
-const brandSurfaceSchema = z.enum(['ink', 'primary']);
-const darkCanvasSchema = z.enum(['ink', 'neutral']);
-const primaryActionSchema = z.enum(['solid', 'gradient', 'bright']);
-const accentActionSchema = z.enum(['none', 'solid']);
-
-/** The family of each role in the normalized config, and the options of the color roles. */
+/** The family of each role in the normalized config, and what follows from the colors that the brand states. */
 export const rolesSchema = z
   .object({
     primary: z.string(),
@@ -72,11 +58,12 @@ export const rolesSchema = z
     accent: z.string(),
     info: z.string(),
     neutral: z.string(),
-    brandSurface: brandSurfaceSchema,
-    darkCanvas: darkCanvasSchema,
-    primaryAction: primaryActionSchema,
-    accentAction: accentActionSchema,
-    gradientEnd: z.string(),
+    // The near-black of the brand, when it states one, is the color of brand surfaces, of the dark page and of shadows.
+    dark: z.enum(['ink', 'none']),
+    // The fill of the main action.
+    primaryAction: z.enum(['solid', 'gradient']),
+    // A brand that states an accent color has a second filled action.
+    accentAction: z.enum(['none', 'solid']),
   })
   .readonly();
 
@@ -125,15 +112,11 @@ export const shapeSchema = z
   .object({
     corners: z.number(),
     lines: linesNameSchema,
-    containers: z.enum(['same', 'rounder']),
-    badges: z.enum(['pill', 'same']),
     elevation: elevationNameSchema,
-    shadowColor: z.enum(['ink', 'neutral']),
   })
   .readonly();
 
 const themeSchema = z.object({ default: z.enum(['dark', 'light']) }).readonly();
-const compatSchema = z.object({ fontSizeOrder: z.enum(['ascending', 'trailing']) }).readonly();
 
 /** What the token engines read of a config, after every default is filled in and every value is checked. */
 export const normalizedConfigSchema = z
@@ -151,15 +134,18 @@ export const normalizedConfigSchema = z
     roles: rolesSchema,
     band: bandSchema,
     type: typeSchema,
-    compat: compatSchema,
     shape: shapeSchema,
     notes: z.array(z.string()),
   })
   .readonly();
 export type NormalizedConfig = z.infer<typeof normalizedConfigSchema>;
 
-/** What normalizeConfig takes besides the config: the prefix of the system (the config's own when none is given), and the prefix the template is written with (the default of the system's). */
-export const configContextSchema = z.object({ prefix: z.string().optional(), templatePrefix: z.string() });
+/** What normalizeConfig takes besides the config: the prefix of the system (the config's own when none is given), and the prefix the template is written with (the default of the system's), and the names of the brand colors that the brand states itself (all of them when not given). */
+export const configContextSchema = z.object({
+  prefix: z.string().optional(),
+  templatePrefix: z.string(),
+  stated: z.array(z.string()).readonly().optional(),
+});
 type ConfigContext = z.infer<typeof configContextSchema>;
 
 // The template names its 8 ramp families by position. A brand may name them differently.
@@ -170,8 +156,9 @@ export const ROLES = [...ROLE_BY_POSITION, 'neutral'] as const;
 
 // The names of groups in the token files, which no color family may be named. The config schema refuses them too, and keeps the list (config/names.ts).
 export const RESERVED = new Set<string>(RESERVED_TOKEN_NAMES);
-const DEFAULTS = { brandSurface: 'primary', darkCanvas: 'neutral', primaryAction: 'solid' } as const;
-const SHAPE_DEFAULTS = { corners: 4, lines: 'regular', containers: 'same', badges: 'pill', elevation: 'soft', shadowColor: 'neutral' } as const;
+// The most colors that the band can have.
+const MOST_BAND_STOPS = 6;
+const SHAPE_DEFAULTS = { corners: 4, lines: 'regular', elevation: 'soft' } as const;
 const DERIVED_KEYS = ['seeds', 'fit', 'harmony'] as const;
 
 function fail(path: string, message: string): never {
@@ -229,9 +216,6 @@ function normalizeColorList(list: readonly BrandColor[] | undefined, path: strin
       hex: normalizeHex(entry.hex, `${at}.hex`),
       description: entry.description,
       label: entry.label,
-      title: entry.title,
-      role: entry.role,
-      summary: entry.summary,
     };
   });
 }
@@ -288,7 +272,7 @@ function normalizeNeutral(color: Config['color'], families: readonly Family[]): 
 function roleFamilies(
   roles: Config['color']['roles'],
   families: readonly Family[],
-): Omit<z.infer<typeof rolesSchema>, 'brandSurface' | 'darkCanvas' | 'primaryAction' | 'accentAction' | 'gradientEnd'> {
+): Omit<z.infer<typeof rolesSchema>, 'dark' | 'primaryAction' | 'accentAction'> {
   const names = families.map((f) => f.name);
   const family = (role: (typeof ROLE_BY_POSITION)[number], position: number): string => {
     const given = roles?.[role];
@@ -309,21 +293,16 @@ function roleFamilies(
   };
 }
 
-function normalizeRoles(color: Config['color'], families: readonly Family[], notes: string[]): z.infer<typeof rolesSchema> {
-  const roles = isObject(color.roles) ? color.roles : undefined;
-  const named = roleFamilies(roles, families);
-  const choices = {
-    brandSurface: pick(roles?.brandSurface, 'color.roles.brandSurface', DEFAULTS.brandSurface, notes),
-    darkCanvas: pick(roles?.darkCanvas, 'color.roles.darkCanvas', DEFAULTS.darkCanvas, notes),
-    primaryAction: pick(roles?.primaryAction, 'color.roles.primaryAction', DEFAULTS.primaryAction, notes),
-    // The accent action is a second filled button. A brand turns it on. Left out, there is none, with no note.
-    accentAction: roles?.accentAction === undefined ? 'none' : pick(roles.accentAction, 'color.roles.accentAction', 'none', notes),
-  } as const;
-  const end = roles?.gradientEnd;
-  if (end !== undefined && !families.some((f) => f.name === end)) {
-    fail('color.roles.gradientEnd', `expected one of the families: ${families.map((f) => f.name).join(', ')}`);
-  }
-  return { ...named, ...choices, gradientEnd: end ?? named.info };
+// What follows from the colors that the brand states: no setting names a surface or a button.
+function normalizeRoles(color: Config['color'], families: readonly Family[], stated: readonly BrandColor[]): z.infer<typeof rolesSchema> {
+  const named = roleFamilies(isObject(color.roles) ? color.roles : undefined, families);
+  const states = (name: string): boolean => stated.some((one) => one.name === name);
+  return {
+    ...named,
+    dark: color.ink !== undefined || states('ink') ? 'ink' : 'none',
+    primaryAction: color.blend === 'gradient' ? 'gradient' : 'solid',
+    accentAction: states(named.accent) ? 'solid' : 'none',
+  };
 }
 
 function normalizeInk(color: Config['color'], brand: readonly BrandColor[]): z.infer<typeof inkSchema> {
@@ -338,47 +317,10 @@ function normalizeInk(color: Config['color'], brand: readonly BrandColor[]): z.i
   return { hex: normalizeHex(hex, 'color.ink'), inBrand: false, description: isObject(color.ink) ? color.ink.description : undefined };
 }
 
-type Stop = NonNullable<NonNullable<Config['signature']>['band']>['stops'];
-
-function normalizeStop(stop: NonNullable<Stop>[number], i: number, brand: readonly BrandColor[]): z.infer<typeof bandSchema>['stops'][number] {
-  const at = `signature.band.stops[${i}]`;
-  if (typeof stop === 'string' && stop.startsWith('brand:')) {
-    const name = stop.slice(6);
-    const found = brand.find((b) => b.name === name);
-    if (!found) {
-      fail(at, `${stop} does not name a color in color.brand`);
-    }
-    return { ref: name, hex: found.hex, name };
-  }
-  if (typeof stop === 'string') {
-    return { hex: normalizeHex(stop, at) };
-  }
-  return { hex: normalizeHex(stop.hex, `${at}.hex`), name: stop.name };
-}
-
-function normalizeBand(signature: NonNullable<Config['signature']>, brand: readonly BrandColor[]): z.infer<typeof bandSchema> {
-  const band = signature.band;
-  if (!isObject(band)) {
-    fail('signature.band', 'expected a mapping with style and stops');
-  }
-  const style = bandStyleSchema.safeParse(band.style);
-  if (!style.success) {
-    fail('signature.band.style', 'expected "gradient", "stripes", or "none"');
-  }
-  if (style.data === 'none') {
-    return { name: band.name ?? 'brand band', style: 'none', stops: [] };
-  }
-  if (!isList(band.stops) || band.stops.length < 1 || band.stops.length > 6) {
-    fail('signature.band.stops', 'expected 1 to 6 stops');
-  }
-  return {
-    name: band.name ?? 'brand band',
-    style: style.data,
-    stops: band.stops.map((s, i) => normalizeStop(s, i, brand)),
-    description: band.description,
-    note: band.note,
-  };
-}
+const normalizeBand = (blend: BandStyle, stated: readonly BrandColor[]): z.infer<typeof bandSchema> => ({
+  style: blend,
+  stops: blend === 'none' ? [] : stated.slice(0, MOST_BAND_STOPS).map(({ hex, name }) => ({ hex, name })),
+});
 
 function normalizeFont(spec: Config['type']['headings'], role: 'headings' | 'body' | 'plain', registry: FontRegistry, notes: string[]): Font {
   const at = `type.${role}`;
@@ -410,9 +352,6 @@ function normalizeFont(spec: Config['type']['headings'], role: 'headings' | 'bod
 
 function normalizeType(type: Config['type'], notes: string[], stock: Registry): z.infer<typeof typeSchema> {
   const registry = parsed(fontRegistrySchema, stock.json('fonts.json'), stockFileName('fonts.json'));
-  if (Object.entries(type).some(([key, value]) => key === 'sizeScaleOrder' && value !== undefined)) {
-    fail('type.sizeScaleOrder', 'moved to compat.fontSizeOrder');
-  }
   const text = normalizeFont(type.body, 'body', registry, notes);
   // The icons follow the typeface of the text, unless the brand names another set.
   const sets = iconSetsOf(stock);
@@ -431,11 +370,6 @@ function normalizeType(type: Config['type'], notes: string[], stock: Registry): 
   };
 }
 
-// Settings that exist only to reproduce a reference file byte for byte.
-function normalizeCompat(compat: Config['compat'] = {}): z.infer<typeof compatSchema> {
-  return { fontSizeOrder: compat.fontSizeOrder ?? 'ascending' };
-}
-
 function normalizeCorners(shape: NonNullable<Config['shape']>, notes: string[]): number {
   const corners = shape.corners === undefined ? undefined : Number(shape.corners);
   if (corners === undefined) {
@@ -448,10 +382,7 @@ function normalizeShape(shape: NonNullable<Config['shape']>, notes: string[]): z
   return {
     corners: normalizeCorners(shape, notes),
     lines: pick(shape.lines, 'shape.lines', SHAPE_DEFAULTS.lines, notes),
-    containers: pick(shape.containers, 'shape.containers', SHAPE_DEFAULTS.containers, notes),
-    badges: pick(shape.badges, 'shape.badges', SHAPE_DEFAULTS.badges, notes),
     elevation: pick(shape.elevation, 'shape.elevation', SHAPE_DEFAULTS.elevation, notes),
-    shadowColor: pick(shape.shadowColor, 'shape.shadowColor', SHAPE_DEFAULTS.shadowColor, notes),
   };
 }
 
@@ -479,6 +410,7 @@ export function normalizeConfig(config: Config, context: ConfigContext, stock: R
   if (brand.length === 0) {
     fail('color.brand', 'expected at least one brand color');
   }
+  const stated = brand.filter(({ name }) => context.stated?.includes(name) ?? true);
   const families = normalizeFamilies(color, brand);
   for (const f of families.slice(0, 7)) {
     if (!f.anchor && !f.brandHex) {
@@ -486,7 +418,7 @@ export function normalizeConfig(config: Config, context: ConfigContext, stock: R
     }
   }
   return {
-    prefix: checkPrefix(context.prefix ?? config.prefix ?? context.templatePrefix),
+    prefix: checkPrefix(context.prefix ?? config.prefix),
     templatePrefix: context.templatePrefix,
     brandName: config.name,
     theme: { default: theme.default },
@@ -496,10 +428,9 @@ export function normalizeConfig(config: Config, context: ConfigContext, stock: R
     neutral: normalizeNeutral(color, families),
     ramp: color.ramp,
     ink: normalizeInk(color, brand),
-    roles: normalizeRoles(color, families, notes),
-    band: normalizeBand(config.signature, brand),
+    roles: normalizeRoles(color, families, stated),
+    band: normalizeBand(color.blend, stated),
     type: normalizeType(config.type, notes, stock),
-    compat: normalizeCompat(config.compat),
     shape: normalizeShape(config.shape, notes),
     notes,
   };

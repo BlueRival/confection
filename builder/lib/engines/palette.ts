@@ -10,13 +10,11 @@ export function makePalette(
 ): {
   readonly primitives: ReadonlyMap<string, Token>;
   readonly hexOfAlias: (alias: string) => string;
-  readonly inkHex: string;
   readonly shadowHex: string;
 } {
   const primitives = new Map([...flatten(rampsObj), ...flatten(brandObj), ...flatten(chartObj)]);
   const hexOfAlias = (alias: string): string => resolveColor(aliasTarget(alias), primitives).hex;
   const neutral = (grade: number): string => hexOfAlias(`{color.${cfg.neutral.name}.${grade}}`);
-  const inkHex = cfg.ink ? cfg.ink.hex : neutral(95);
-  const shadowHex = cfg.shape.shadowColor === 'ink' ? inkHex : neutral(90);
-  return { primitives, hexOfAlias, inkHex, shadowHex };
+  const shadowHex = cfg.ink?.hex ?? neutral(90);
+  return { primitives, hexOfAlias, shadowHex };
 }

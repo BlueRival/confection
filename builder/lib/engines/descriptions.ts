@@ -40,9 +40,9 @@ const descriptionsSchema = z
         filledAccent: text,
       })
       .readonly(),
-    /** A stop of the band: the word for a stop of a gradient and of stripes, and the start of its sentence. Values: verb, place, count, band. */
+    /** A stop of the band: the word for a stop of a gradient and of stripes, and the start of its sentence. Values: verb, place, count. */
     bandStop: z.strictObject({ verb: z.strictObject({ gradient: text, stripes: text }).readonly(), lead: text }).readonly(),
-    radius: z.strictObject({ control: text, container: text, badge: text, detail: text }).readonly(),
+    radius: z.strictObject({ control: text, action: text, container: text, overlay: text, badge: text, detail: text }).readonly(),
     /** What each level of elevation is for, from level 0 up. */
     levels: z.array(text).min(1).readonly(),
   })
@@ -68,4 +68,4 @@ export const stopVerb = (style: BandStyle, registry: Registry): string =>
 
 /** The start of the sentence of the stop at `index` (from 0) of a band, with no period: both tokens of a stop start with it. */
 export const stopLead = (band: NormalizedConfig['band'], index: number, registry: Registry): string =>
-  filled(descriptions(registry).bandStop.lead, { verb: stopVerb(band.style, registry), place: index + 1, count: band.stops.length, band: band.name });
+  filled(descriptions(registry).bandStop.lead, { verb: stopVerb(band.style, registry), place: index + 1, count: band.stops.length });

@@ -7,9 +7,18 @@ import type { Token, TokenTree } from '../../boundaries/token-tree.ts';
 import type { NormalizedConfig } from './config.ts';
 
 const CORNER_VALUES = [0, 2, 4, 8, 12, 16, 24];
-const RADIUS_STEPS = ['none', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'];
-// The step of small parts for each size of corner: about half of it, so a checkbox stays a square and not a circle.
-const DETAIL_STEPS = ['none', 'sm', 'sm', 'md', 'md', 'md', 'md'];
+const RADIUS_STEPS = ['none', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const;
+// One scale: the corner of every kind of part for each size of corner, so a brand states the size alone. A small part has about half of it, so a checkbox
+// stays a square and not a circle. A field holds text at its edge, so its corner stops growing at a medium size. A button has a short label in its
+// middle, so it is fully round as soon as the size is that of a round brand. A card has the size itself, and a dialog, which is larger, one step more.
+const SCALE = {
+  detail: ['none', 'sm', 'sm', 'md', 'md', 'md', 'md'],
+  control: ['none', 'sm', 'md', 'lg', 'lg', 'lg', 'xl'],
+  action: ['none', 'sm', 'md', 'lg', 'pill', 'pill', 'pill'],
+  container: RADIUS_STEPS,
+  overlay: ['none', 'md', 'lg', 'xl', '2xl', '3xl', '3xl'],
+  badge: ['none', 'pill', 'pill', 'pill', 'pill', 'pill', 'pill'],
+} as const;
 
 // The thin, the thick and the heavy line in px for each choice of lines. The thinnest is 1, the thinnest line that every screen draws. The focus ring has the
 // thick line, so that one is never under 2.
@@ -23,28 +32,20 @@ function radiusToken(step: string, description: string): Token {
   return { $type: 'dimension', $value: `{radius.${step}}`, $description: description };
 }
 
-function radiusStep(index: number, steps: readonly string[] = RADIUS_STEPS): string {
-  return known(steps[index], `shape.corners: there is no radius step at position ${index}`);
-}
-
-export function shapeFile(cfg: NormalizedConfig, notes: string[], registry: Registry): TokenTree {
+/** The corner of each kind of part, all from the one size that the brand states. */
+export function shapeFile(cfg: NormalizedConfig, registry: Registry): TokenTree {
   const index = CORNER_VALUES.indexOf(cfg.shape.corners);
-  const control = radiusStep(index);
-  let container = control;
-  if (cfg.shape.containers === 'rounder') {
-    container = radiusStep(Math.min(index + 1, RADIUS_STEPS.length - 1));
-    if (container === control) {
-      notes.push(`shape.containers is "rounder", but corners ${cfg.shape.corners} is the largest radius step. Containers keep ${control}.`);
-    }
-  }
-  const badge = cfg.shape.badges === 'pill' ? 'pill' : control;
   const words = descriptions(registry).radius;
+  const corner = (part: keyof typeof SCALE): Token =>
+    radiusToken(known(SCALE[part][index], `shape.corners: there is no radius step at position ${index}`), words[part]);
   return {
     radius: {
-      control: radiusToken(control, words.control),
-      container: radiusToken(container, words.container),
-      badge: radiusToken(badge, words.badge),
-      detail: radiusToken(radiusStep(index, DETAIL_STEPS), words.detail),
+      control: corner('control'),
+      action: corner('action'),
+      container: corner('container'),
+      overlay: corner('overlay'),
+      badge: corner('badge'),
+      detail: corner('detail'),
     },
   };
 }

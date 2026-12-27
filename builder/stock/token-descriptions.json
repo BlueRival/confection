@@ -17,11 +17,13 @@
   },
   "bandStop": {
     "verb": { "gradient": "Stop", "stripes": "Stripe" },
-    "lead": "{{verb}} {{place}} of {{count}} in the {{band}}"
+    "lead": "{{verb}} {{place}} of {{count}} in the brand band"
   },
   "radius": {
-    "control": "Buttons, inputs, and other controls.",
-    "container": "Cards, panels, and dialogs.",
+    "control": "Text fields, and the rows and items a person chooses from.",
+    "action": "Buttons.",
+    "container": "Cards, panels, and menus.",
+    "overlay": "Dialogs.",
     "badge": "Badges and tags.",
     "detail": "Small parts: checkboxes, swatches, code, and the focus outline of links."
   },

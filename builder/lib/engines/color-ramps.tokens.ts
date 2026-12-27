@@ -63,6 +63,3 @@ export function rampsFile(cfg: NormalizedConfig, ramps: Ramps, registry: Registr
     },
   };
 }
-
-// The hex stops of the band become brand tokens named by their position. A stop that points to a brand color
-// has no token of its own.

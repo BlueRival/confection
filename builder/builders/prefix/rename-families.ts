@@ -51,11 +51,8 @@ export function renameFamilies(text: string, renames: Renames): string {
   const swap = (family: string): string => renames[family] ?? family;
   const forms = formsOf(pairs.map(([from]) => from).join('|'));
   const pattern = new RegExp(forms.join('|'), 'g');
-  return text.replace(pattern, (match: string, ...found: (string | undefined)[]) => {
+  return text.replace(pattern, (_match: string, ...found: (string | undefined)[]) => {
     const form = forms.findIndex((_, index) => found[index * GROUPS] !== undefined);
-    if (form < 0) {
-      return match;
-    }
     const [before = '', name = '', after = ''] = found.slice(form * GROUPS, form * GROUPS + GROUPS);
     return form === DIVERGING ? `${before}${swap(name)}-${swap(after)}` : `${before}${swap(name)}${after}`;
   });

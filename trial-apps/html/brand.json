@@ -25,7 +25,6 @@
   },
   "shape": {
     "corners": 24,
-    "elevation": "layered",
-    "badges": "pill"
+    "elevation": "layered"
   }
 }

@@ -136,7 +136,7 @@ const opacitySchema = z.object({ opacity: z.object({ scrim: alphaSchema, state: 
 
 /** The family of each role by its letter in the role table. */
 const familiesSchema = z
-  .object({ n: z.string(), p: z.string(), e: z.string(), v: z.string(), s: z.string(), w: z.string(), a: z.string(), i: z.string(), g: z.string() })
+  .object({ n: z.string(), p: z.string(), e: z.string(), v: z.string(), s: z.string(), w: z.string(), a: z.string(), i: z.string() })
   .readonly();
 
 /** What the choosers work with: the config, the palette, the families of the roles, the notes for the report, and the values the choosers have decided. */
@@ -195,10 +195,7 @@ function familyOf(fam: Context['fam'], role: string): string {
 function inkLabel(cfg: NormalizedConfig): string {
   const inBrand = cfg.brand.find((b) => b.name === 'ink');
   const fromName = cfg.brandName ? `${cfg.brandName} ink` : 'brand ink';
-  if (inBrand) {
-    return inBrand.label ?? fromName;
-  }
-  return cfg.ink ? fromName : `${cfg.neutral.name} 95`;
+  return inBrand?.label ?? fromName;
 }
 
 // The token that fills a role of the engines, by the roles of the template.
@@ -207,7 +204,7 @@ const roleToken = (ctx: Context, name: TokenRoleName): string => tokenOf(ctx.rol
 function makeContext(cfg: NormalizedConfig, palette: Palette, from: Sources): Context {
   const { stock: registry, roles } = from;
   const r = cfg.roles;
-  const fam = { n: r.neutral, p: r.primary, e: r.error, v: r.visited, s: r.success, w: r.warning, a: r.accent, i: r.info, g: r.gradientEnd };
+  const fam = { n: r.neutral, p: r.primary, e: r.error, v: r.visited, s: r.success, w: r.warning, a: r.accent, i: r.info };
   const ramp = (role: string, grade: number | string) => `{color.${familyOf(fam, role)}.${grade}}`;
   const inkAlias = cfg.ink ? '{color.brand.ink}' : ramp('n', 95);
   return {
@@ -334,7 +331,7 @@ function decideBrandText(ctx: Context): string {
 function decideBrandFill(ctx: Context): string {
   const alias = brandAliasFor(ctx, 'p');
   const fallback = ctx.ramp('p', 70);
-  if (ctx.cfg.roles.brandSurface !== 'primary') {
+  if (ctx.cfg.roles.dark === 'ink') {
     return fallback;
   }
   if (!alias) {
@@ -356,7 +353,7 @@ function decideBrandFill(ctx: Context): string {
 // shows on every brand, also on one that is nearly black, and it takes contrast away from the text. Where the text
 // would then fall below 4.5:1, the opposite color tints the item, which adds contrast.
 function decideBrandTint(ctx: Context, brandFill: string): string {
-  const fillHex = ctx.hexOfAlias(ctx.cfg.roles.brandSurface === 'ink' ? ctx.inkAlias : brandFill);
+  const fillHex = ctx.hexOfAlias(ctx.cfg.roles.dark === 'ink' ? ctx.inkAlias : brandFill);
   const texts = MODES.map((mode) => hexOf(ctx, pickOn(ctx, neutralInks(ctx, mode), [fillHex])));
   const white = ctx.hexOfAlias('{color.white}');
   const [own, opposite] = texts.includes(white) ? ['white', 'black'] : ['black', 'white'];
@@ -446,10 +443,9 @@ function divergingEntries(group: z.infer<typeof divergingSchema>, ctx: Context):
 
 function bandEntries(ctx: Context): Entry[] {
   const { band } = ctx.cfg;
-  const names = band.stops.map((s) => s.name ?? '');
-  const runs = names.every((name) => name !== '') ? `, which runs ${listWords(names)}${band.note ? ` ${band.note}` : ''}` : '';
-  return band.stops.map((stop, i) => {
-    const value = stop.ref ? `{color.brand.${stop.ref}}` : `{color.brand.spectrum.${i + 1}}`;
+  const runs = `, which runs ${listWords(band.stops.map(({ name }) => name))}`;
+  return band.stops.map(({ name }, i) => {
+    const value = `{color.brand.${name}}`;
     return { path: `${roleToken(ctx, 'engines.band')}.${i + 1}`, light: value, dark: value, desc: `${stopLead(band, i, ctx.registry)}${runs}.` };
   });
 }
@@ -528,29 +524,6 @@ function buildMode(mode: Mode, entries: readonly Entry[], ctx: Context): Record<
   return root;
 }
 
-// With roles.primaryAction "bright", primary actions keep the brand color in the light theme: the brand color of
-// the primary family at rest, grade 20 under the pointer, grade 30 while pressed, and neutral grade 80, a dark gray,
-// as the text. That needs a light brand color: one on which that gray reaches 4.5:1, and on the 2 grades too.
-const BRIGHT_TEXT_GRADE = 80;
-function decidePrimaryBright(ctx: Context): string {
-  const fallback = ctx.ramp('p', 30);
-  if (ctx.cfg.roles.primaryAction !== 'bright') {
-    return fallback;
-  }
-  const alias = brandAliasFor(ctx, 'p');
-  if (!alias) {
-    throw new Error(`roles.primaryAction is "bright", but the brand has no color named ${ctx.fam.p} to fill primary actions with. Use "solid".`);
-  }
-  const gray = ctx.hexOfAlias(ctx.ramp('n', BRIGHT_TEXT_GRADE));
-  const worst = Math.min(...[alias, ctx.ramp('p', 20), ctx.ramp('p', 30)].map((fillAlias) => contrast(gray, ctx.hexOfAlias(fillAlias))));
-  if (worst < MIN_TEXT) {
-    throw new Error(
-      `roles.primaryAction is "bright", but dark gray text reaches only ${worst.toFixed(2)}:1 on color.brand.${ctx.fam.p} and its hover and pressed grades, below ${MIN_TEXT}:1. "bright" needs a light primary color. Use "solid".`,
-    );
-  }
-  return alias;
-}
-
 // The smallest contrast of a shape that a person has to see, against what is beside it.
 const MIN_SHAPE = 3;
 // The smallest contrast a filled action has against the page, so that its shape shows. The dark theme asks for more, because a dark
@@ -626,7 +599,7 @@ function decideActions(ctx: Context): Record<string, string> {
   };
 }
 
-// With roles.accentAction "solid" a brand has a second filled button, in its accent color. The brand color of the
+// A brand that states an accent color has a second filled button, in that color. The brand color of the
 // accent family fills it in the light theme when one text color reaches 4.5:1 on it and on its hover and pressed
 // grades. Otherwise grade 60 fills it, which carries white text.
 function decideAccentFill(ctx: Context, table: ReadonlyMap<string, Entry>): string {
@@ -652,7 +625,6 @@ export function buildSemanticColor(cfg: NormalizedConfig, palette: Palette, from
   ctx.decided['$brandTint'] = decideBrandTint(ctx, brandFill);
   ctx.decided['$warningBrand'] = decideWarning(ctx, byPath);
   Object.assign(ctx.decided, decideActions(ctx));
-  ctx.decided['$primaryBright'] = decidePrimaryBright(ctx);
   ctx.decided['$accentFill'] = decideAccentFill(ctx, byPath);
   const entries = expandTable(registry.tokens, ctx);
   const light = buildMode('light', entries, ctx);

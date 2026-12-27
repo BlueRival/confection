@@ -1,0 +1,2 @@
+const e={brand:{name:"Android",adjective:"Android",serviceName:"Services"},theme:{default:"light"},scales:{info:"cyan"},fiscal:{startMonthNumber:1}};export{e as v};
+//# sourceMappingURL=p-CP70Rp72.js.map

@@ -1,2 +1,0 @@
-const e={brand:{name:"Voltage",adjective:"Voltage",footerLink:"Terms",serviceName:"Services"},theme:{default:"light"},scales:{info:"cyan"},place:{region:"NY",postalCode:"10001"},fiscal:{startMonthNumber:1}};export{e as v};
-//# sourceMappingURL=p-BIM_OmVA.js.map

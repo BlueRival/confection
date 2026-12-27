@@ -3,7 +3,7 @@
    for both the class and ::slotted. */
 @layer cf.elements {
   .cf-button-group {
-    --_r: var(--cf-radius-control);
+    --_r: var(--cf-radius-action);
     --_first: var(--_r) 0 0 var(--_r);
     --_last: 0 var(--_r) var(--_r) 0;
 
@@ -36,7 +36,7 @@
     --_last: 0 0 var(--_r) var(--_r);
   }
 
-  /* Attached buttons share edges: a button reads its corner radius from --cf-radius-control, so the group squares the
+  /* Attached buttons share edges: a button reads its corner radius from --cf-radius-action, so the group squares the
      inner corners with a 4-value radius, and each button overlaps its neighbor by the 1 px border. */
   .cf-button-group--attached {
     flex-wrap: nowrap;
@@ -45,24 +45,24 @@
 
   .cf-button-group--attached .cf-button-group__item,
   .cf-button-group--attached ::slotted(*) {
-    --cf-radius-control: 0;
+    --cf-radius-action: 0;
 
     position: relative;
   }
 
   .cf-button-group--attached .cf-button-group__item:first-child,
   .cf-button-group--attached ::slotted(:first-child) {
-    --cf-radius-control: var(--_first);
+    --cf-radius-action: var(--_first);
   }
 
   .cf-button-group--attached .cf-button-group__item:last-child,
   .cf-button-group--attached ::slotted(:last-child) {
-    --cf-radius-control: var(--_last);
+    --cf-radius-action: var(--_last);
   }
 
   .cf-button-group--attached .cf-button-group__item:only-child,
   .cf-button-group--attached ::slotted(:only-child) {
-    --cf-radius-control: var(--_r);
+    --cf-radius-action: var(--_r);
   }
 
   .cf-button-group--attached .cf-button-group__item:not(:first-child),

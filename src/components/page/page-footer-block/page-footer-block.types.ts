@@ -9,3 +9,9 @@ export interface FooterGroup {
   heading: string;
   links?: FooterGroupLink[];
 }
+
+/** One link of the site identifier. */
+export interface FooterMetaLink {
+  label: string;
+  href: string;
+}

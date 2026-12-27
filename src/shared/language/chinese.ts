@@ -405,6 +405,7 @@ export const chinese: Record<TextKey, Text> = {
   primary: '主要',
   printPage: '打印此页面',
   privacy: '隐私',
+  terms: '条款',
   privacyHint: '请勿填写个人信息，例如密码或银行卡号。',
   problem: '出现问题',
   progress: '进度',

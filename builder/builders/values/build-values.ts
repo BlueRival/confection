@@ -24,7 +24,6 @@ function brandValues(config: Config): LibraryValues['brand'] {
     adjective: config.brand.adjective ?? name,
     officialSite: config.brand.officialSite,
     officialWebsite: articled ? spaced('website of the', formalName) : spaced(name, 'website'),
-    footerLink: config.brand.footerLink,
     serviceName: config.terms.serviceName,
   };
 }
@@ -38,7 +37,6 @@ export function buildValues(config: Config, data: JsonValue): LibraryValues {
     theme: { default: config.theme.default },
     band: { count: engine.band.count },
     scales: { info: engine.fam.info.name },
-    place: { region: config.place.region, postalCode: config.place.postalCode },
     fiscal: { startMonth: config.fiscal.startMonth, startMonthNumber: month + 1 },
   });
 }
@@ -49,11 +47,10 @@ export function valuesModule(values: LibraryValues): string {
   return [
     '// The values of the config that components read. Written by the builder; do not edit.',
     'export interface LibraryValues {',
-    '  readonly brand: { readonly name: string; readonly formalName: string; readonly adjective: string; readonly officialSite: boolean; readonly officialWebsite: string; readonly footerLink: string; readonly serviceName: string };',
+    '  readonly brand: { readonly name: string; readonly formalName: string; readonly adjective: string; readonly officialSite: boolean; readonly officialWebsite: string; readonly serviceName: string };',
     "  readonly theme: { readonly default: 'light' | 'dark' };",
     '  readonly band: { readonly count: number };',
     '  readonly scales: { readonly info: string };',
-    '  readonly place: { readonly region: string; readonly postalCode: string };',
     '  readonly fiscal: { readonly startMonth: string; readonly startMonthNumber: number };',
     '}',
     '/** The scale of the info color. */',

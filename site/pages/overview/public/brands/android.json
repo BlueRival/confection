@@ -11,6 +11,5 @@
     "body": { "family": "System UI" },
     "plain": { "family": "System Mono" }
   },
-  "shape": { "corners": 24, "lines": "fine" },
-  "signature": { "band": { "style": "none" } }
+  "shape": { "corners": 24, "lines": "fine" }
 }

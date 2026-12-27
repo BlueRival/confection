@@ -19,7 +19,7 @@
   /* A button has the page behind it, so it needs a surface and a shadow of its own. A large one has the size that a thumb finds without looking. */
   .cf-floating-button-group__toggle,
   .cf-floating-button-group__buttons ::slotted(*) {
-    --cf-radius-control: var(--cf-radius-container);
+    --cf-radius-action: var(--cf-radius-container);
     --cf-size-control-lg: 3.5rem;
 
     border-radius: var(--cf-radius-container);

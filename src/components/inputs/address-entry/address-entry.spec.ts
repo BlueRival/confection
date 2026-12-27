@@ -3,7 +3,6 @@ import { mount } from '../../../../spec-support/mount.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './address-entry.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
-import { values } from '../../../generated/values';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { restoreForm } from '../../../../spec-support/restore-form.ts';
@@ -19,7 +18,7 @@ interface AddressHost extends HTMLElement {
 }
 
 const FULL = { street: ' 120 Main Street ', unit: '', city: 'Springfield', state: 'CO', zip: '80104' };
-const ZIP_HELP = `Enter a ZIP code with 5 digits, such as ${values.place.postalCode}`;
+const ZIP_HELP = 'Enter a ZIP code with 5 digits, such as 10001';
 
 const address = (settings: Record<string, SettingValue> = {}): Promise<AddressHost> => mountElement<AddressHost>('cf-address-entry', settings);
 const field = (host: HTMLElement, name: string): HTMLElement => inside(host, `[part="${name}"]`);
@@ -108,7 +107,7 @@ describe('address-entry', () => {
       ['zip', '80104'],
     ]);
     const named = await address({ name: 'billing', values: { zip: '1' } });
-    expect((internalsOf(named).value as FormData).get('billing-state')).toBe(values.place.region);
+    expect((internalsOf(named).value as FormData).get('billing-state')).toBe('NY');
     expect((internalsOf(named).value as FormData).get('billing-zip')).toBe('1');
   });
 
@@ -139,7 +138,7 @@ describe('address-entry', () => {
     await typeIn(host, 'city', 'Denver');
     await typeIn(host, 'zip', '80104');
     expect([errorsShown(host), summary(host)]).toEqual([{}, []]);
-    expect(host.values).toEqual({ state: values.place.region, street: '1 Main Street', city: 'Denver', zip: '80104' });
+    expect(host.values).toEqual({ state: 'NY', street: '1 Main Street', city: 'Denver', zip: '80104' });
     await typeIn(host, 'unit', 'Apt 2');
     expect(errorsShown(host)).toEqual({});
     await send(field(host, 'city'), new Event('change', { bubbles: true }));

@@ -404,6 +404,7 @@ export const spanish: Record<TextKey, Text> = {
   primary: 'Principal',
   printPage: 'Imprimir esta página',
   privacy: 'Privacidad',
+  terms: 'Términos',
   privacyHint: 'No incluya datos personales, como su contraseña o el número de su tarjeta de pago.',
   problem: 'Hay un problema',
   progress: 'Progreso',
