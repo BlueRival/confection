@@ -80,7 +80,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (348)
+## Components and layouts (347)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -240,7 +240,6 @@ each spec file.
 | document/executive-summary                   | [elements/components/document/executive-summary.md](elements/components/document/executive-summary.md)                                     |
 | document/findings-summary                    | [elements/components/document/findings-summary.md](elements/components/document/findings-summary.md)                                       |
 | document/letter-document                     | [elements/components/document/letter-document.md](elements/components/document/letter-document.md)                                         |
-| document/letterhead                          | [elements/components/document/letterhead.md](elements/components/document/letterhead.md)                                                   |
 | document/memo-document                       | [elements/components/document/memo-document.md](elements/components/document/memo-document.md)                                             |
 | document/one-pager                           | [elements/components/document/one-pager.md](elements/components/document/one-pager.md)                                                     |
 | document/page-break-rule                     | [elements/components/document/page-break-rule.md](elements/components/document/page-break-rule.md)                                         |

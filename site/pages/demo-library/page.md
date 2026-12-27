@@ -4,9 +4,9 @@ confection reads a brand file that sets a company's colors, fonts and corners. I
 
 This page shows that library in five styles. Harbor, Orchard and Voltage are made-up companies, and Android and iOS have the colors and font of each platform.
 
-All five have the same 350 components and layouts, each built from its own brand file. Every confection library comes with its own catalog.
+All five have the same components and layouts, over 300 of them. Each library is built from its own brand file. Every confection library comes with its own catalog.
 
-Developers can browse 21 groups or search by name. Find a data table, read when to use it and try it with your own data. You can change a sample's settings, data or HTML, see the result as you edit and read the sample code.
+Developers can browse by group or search by name. Find a data table, read when to use it and try it with your own data. You can change a sample's settings, data or HTML, see the result as you edit and read the sample code.
 
 Designers can see how each component looks in light and dark mode, and look up 506 tokens (named values such as colors and sizes) and 184 icons.
 

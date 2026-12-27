@@ -44,6 +44,7 @@ const libraryWith = (corners: string, name?: string): LibraryDescription => ({
   palette: [],
   codeColors: [],
   items: [],
+  examples: [],
 });
 const face = (family: string, style: string, letters: string): string =>
   `@font-face {\n  font-family: "${family}";\n  font-style: ${style};\n  src: url("./fonts/a/a-${style}-${letters}.woff2") format("woff2");\n}\n`;

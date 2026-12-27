@@ -28,6 +28,15 @@ The library achieves compatibility with as many valid, polished corporate brands
 - Nothing in this repository names a company, an account, a host or a customer. One exception: the project page names real companies whose
   public design is similar to a sample company, as examples, and says that they have no connection with confection.
 
+## What becomes a component
+
+- A component hides some tedious, repeated detail from its user: behavior, state, accessibility, measuring, or a layout that is hard to get right. A
+  wrapper around parts that its user still controls one by one is not a component.
+- An arrangement of components that is worth showing is an example, in `src/examples`. It adds no tag, no class and nothing to download.
+- A thing that differs from a component only in look or in a detail is a setting of that component.
+- Whether a thing is a token, a component, a layout or an example, and what it is called, follows what most of the robust, complete libraries in
+  production do. Another choice needs its reason on the issue.
+
 ## Tests of brands and frameworks
 
 - Brand tests load the samples in one framework, with a few configs: at least two that hold the extremes of the controls together, and about four

@@ -81,15 +81,7 @@ describe('what the page says', () => {
       Array.from(text.matchAll(/(?<count>\d+) (?:ready-made|components and layouts|parts and layouts)/gu), ({ groups }) => groups?.['count']),
     );
     expect(named.length).toBeGreaterThan(1);
-    expect(new Set(named)).toEqual(new Set([String(libraryJson.items.length)]));
-  });
-
-  it('gives the number of groups that the menu of the demo library has', () => {
-    const { entries } = z
-      .object({ entries: z.record(z.string(), z.object({ title: z.string() })) })
-      .parse(JSON.parse(read(ROOT, 'site', 'pages', 'demo-library', 'public', 'library', 'harbor', 'index.json')));
-    const groups = new Set(Object.values(entries).flatMap(({ title }) => /^Components\/([^/]+)/u.exec(title)?.[1] ?? []));
-    expect(read(ROOT, 'site', 'pages', 'demo-library', 'page.md')).toContain(`browse ${groups.size} groups`);
+    expect(new Set(named)).toEqual(new Set([String(Math.floor((libraryJson.items.length - 1) / 100) * 100)]));
   });
 
   it('shows a brand.json in the guide that the command takes', () => {

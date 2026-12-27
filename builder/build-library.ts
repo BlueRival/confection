@@ -7,7 +7,7 @@ import type { Config } from './config/schema.ts';
 import { elementsSheet } from './builders/elements/elements-sheet.ts';
 import { readItemSheets } from './builders/elements/read-item-sheets.ts';
 import { classesOf } from './builders/describe/source-items.ts';
-import { readSourceItems } from './builders/describe/read-source-items.ts';
+import { readExamples, readSourceItems } from './builders/describe/read-source-items.ts';
 import { SOURCE_ITEMS_FILE } from './boundaries/library-description.ts';
 import type { SourceItems } from './boundaries/library-description.ts';
 import { copySource } from './builders/prefix/copy-source.ts';
@@ -32,8 +32,8 @@ import { readEmailTemplates } from './builders/email/read-email-templates.ts';
 import { makeTheme, SOURCE_PREFIX, writeAll } from './make-theme.ts';
 
 // How the names of the files end that are beside the source and are not part of what a build compiles: a spec file and a test file test the source, and a file of
-// samples holds the element as a page would use it. The tsconfig.json of the folder is for editors and the linter, and extends a file outside the source.
-const BESIDE_THE_SOURCE = ['.spec.ts', '.test.ts', '.samples.ts', '.guidance.md', 'tsconfig.json'];
+// samples and an example hold elements as a page would use them. The tsconfig.json of the folder is for editors and the linter, and extends a file outside the source.
+const BESIDE_THE_SOURCE = ['.spec.ts', '.test.ts', '.samples.ts', '.example.ts', '.guidance.md', 'tsconfig.json'];
 
 // The tsconfig that compiles the copy of the source. It sits in the root of the library, so Stencil and TypeScript read its "include" alike.
 const COPY_TSCONFIG = 'tsconfig.build.json';
@@ -158,6 +158,7 @@ export async function buildLibrary(root: string, config: Config, references: str
       written,
       tokens: tokenNames,
     }),
+    examples: await readExamples(path.join(path.dirname(at.components), 'examples'), inNames),
   };
   writeAll(
     at.work,
