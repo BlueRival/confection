@@ -8,11 +8,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The message is about one section of a page or one form: use \`callout\`, \`warning-callout\`, or \`error-callout\`.
-- The message is about one field: use \`inline-validation-message\`.
-- The message reports an action the user just took and then goes away: use \`toast\`.
-- The page has several form errors: use \`error-summary\`.
-- The message needs a decision before the user can continue: use \`modal-dialog\`.
+- The message is about one section of a page or one form: use [\`callout\`](?path=/docs/components-callouts-callout--docs), [\`warning-callout\`](?path=/docs/components-callouts-warning-callout--docs), or [\`error-callout\`](?path=/docs/components-callouts-error-callout--docs).
+- The message is about one field: use [\`inline-validation-message\`](?path=/docs/components-feedback-inline-validation-message--docs).
+- The message reports an action the user just took and then goes away: use [\`toast\`](?path=/docs/components-feedback-toast--docs).
+- The page has several form errors: use [\`error-summary\`](?path=/docs/components-inputs-error-summary--docs).
+- The message needs a decision before the user can continue: use [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs).
 
 ## Content rules
 
@@ -36,10 +36,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`callout\`, \`warning-callout\`, \`error-callout\`: the same family, for a section of a page.
-- \`toast\`: a message about an action that just happened.
-- \`error-summary\`: the list of errors on a form page.
-- \`button\`, \`link\`: the actions inside the banner.`,components:{"cf-alert-banner":{attributes:{dismissible:`dismissible`,heading:`heading`,live:`live`,variant:`variant`},defaults:{dismissible:!1,heading:``,live:!1,variant:`info`}}},events:[`cf-close`]}}},i={name:`Information with a link`,args:{dismissible:!0,heading:`Scheduled maintenance Saturday, 6:00 to 9:00 a.m. UTC`,live:!1,variant:`info`,innerHTML:`The request portal is unavailable during this time. Workloads that are already running are not affected.<a slot="actions" href="#notice">Read the maintenance notice</a>`},parameters:{confection:{tag:`cf-alert-banner`}}},a={name:`Warning that is announced`,args:{dismissible:!1,heading:`Certificate expires in 14 days`,live:!0,variant:`warning`,innerHTML:`The TLS certificate for storefront-prod expires on November 13. Renew it before then to avoid an outage.<a slot="actions" href="#renew">Renew certificate</a>`},parameters:{confection:{tag:`cf-alert-banner`}}},o={name:`Error without actions`,args:{dismissible:!1,heading:`Billing is detached from 3 projects`,live:!1,variant:`error`,innerHTML:`Workloads in these projects cannot start new resources until a billing account is linked again.`},parameters:{confection:{tag:`cf-alert-banner`}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+- [\`callout\`](?path=/docs/components-callouts-callout--docs), [\`warning-callout\`](?path=/docs/components-callouts-warning-callout--docs), [\`error-callout\`](?path=/docs/components-callouts-error-callout--docs): the same family, for a section of a page.
+- [\`toast\`](?path=/docs/components-feedback-toast--docs): a message about an action that just happened.
+- [\`error-summary\`](?path=/docs/components-inputs-error-summary--docs): the list of errors on a form page.
+- [\`button\`](?path=/docs/components-actions-button--docs), [\`link\`](?path=/docs/components-actions-link--docs): the actions inside the banner.`,components:{"cf-alert-banner":{attributes:{dismissible:`dismissible`,heading:`heading`,live:`live`,variant:`variant`},defaults:{dismissible:!1,heading:``,live:!1,variant:`info`}}},events:[`cf-close`]}}},i={name:`Information with a link`,args:{dismissible:!0,heading:`Scheduled maintenance Saturday, 6:00 to 9:00 a.m. UTC`,live:!1,variant:`info`,innerHTML:`The request portal is unavailable during this time. Workloads that are already running are not affected.<a slot="actions" href="#notice">Read the maintenance notice</a>`},parameters:{confection:{tag:`cf-alert-banner`}}},a={name:`Warning that is announced`,args:{dismissible:!1,heading:`Certificate expires in 14 days`,live:!0,variant:`warning`,innerHTML:`The TLS certificate for storefront-prod expires on November 13. Renew it before then to avoid an outage.<a slot="actions" href="#renew">Renew certificate</a>`},parameters:{confection:{tag:`cf-alert-banner`}}},o={name:`Error without actions`,args:{dismissible:!1,heading:`Billing is detached from 3 projects`,live:!1,variant:`error`,innerHTML:`Workloads in these projects cannot start new resources until a billing account is linked again.`},parameters:{confection:{tag:`cf-alert-banner`}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
   "name": "Information with a link",
   "args": {
     "dismissible": true,
@@ -89,10 +89,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A search or filter matched nothing: use \`no-results-state\`, which offers to change the search.
-- The content failed to load: use \`error-state\`.
-- The content is still loading: use \`loading-state\`.
-- The user lacks permission for the whole page: use \`restricted-access-notice\`.
+- A search or filter matched nothing: use [\`no-results-state\`](?path=/docs/components-feedback-no-results-state--docs), which offers to change the search.
+- The content failed to load: use [\`error-state\`](?path=/docs/components-feedback-error-state--docs).
+- The content is still loading: use [\`loading-state\`](?path=/docs/components-feedback-loading-state--docs).
+- The user lacks permission for the whole page: use [\`restricted-access-notice\`](?path=/docs/components-callouts-restricted-access-notice--docs).
 
 ## Content rules
 
@@ -110,9 +110,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`no-results-state\`, \`error-state\`, \`loading-state\`: other reasons for no content.
-- \`data-table\`: shows its own empty message, which follows these content rules.
-- \`button\`: the actions.`,components:{"cf-empty-state":{attributes:{bordered:`bordered`,heading:`heading`,headingLevel:`heading-level`,iconName:`icon-name`},defaults:{bordered:!1,heading:``,headingLevel:2,iconName:`folder`}}},events:[]}}},c={name:`First use with an action`,args:{bordered:!1,heading:`You have no projects yet`,headingLevel:2,iconName:`cloud`,innerHTML:`A project holds the resources for one workload in one environment. Request your first project and the records team sets it up within 2 business days.<cf-button slot="actions">Request a project</cf-button><a slot="actions" href="#guide">Read the guide</a>`},parameters:{confection:{tag:`cf-empty-state`}}},l={name:`Cleared list with a border`,args:{bordered:!0,heading:`No approvals waiting`,headingLevel:2,iconName:`success`,innerHTML:`You have approved or returned every request assigned to you. New requests appear here and arrive by email.<a slot="actions" href="#history">View approval history</a>`},parameters:{confection:{tag:`cf-empty-state`}}},u={name:`Nothing shared yet`,args:{bordered:!0,heading:`No budgets are shared with you`,headingLevel:3,iconName:`lock`,innerHTML:`Budgets appear here when a project owner adds you as a viewer. Ask the owner of the project.`},parameters:{confection:{tag:`cf-empty-state`}}},d=[`Sample1`,`Sample2`,`Sample3`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+- [\`no-results-state\`](?path=/docs/components-feedback-no-results-state--docs), [\`error-state\`](?path=/docs/components-feedback-error-state--docs), [\`loading-state\`](?path=/docs/components-feedback-loading-state--docs): other reasons for no content.
+- [\`data-table\`](?path=/docs/components-data-display-data-table--docs): shows its own empty message, which follows these content rules.
+- [\`button\`](?path=/docs/components-actions-button--docs): the actions.`,components:{"cf-empty-state":{attributes:{bordered:`bordered`,heading:`heading`,headingLevel:`heading-level`,iconName:`icon-name`},defaults:{bordered:!1,heading:``,headingLevel:2,iconName:`folder`}}},events:[]}}},c={name:`First use with an action`,args:{bordered:!1,heading:`You have no projects yet`,headingLevel:2,iconName:`cloud`,innerHTML:`A project holds the resources for one workload in one environment. Request your first project and the records team sets it up within 2 business days.<cf-button slot="actions">Request a project</cf-button><a slot="actions" href="#guide">Read the guide</a>`},parameters:{confection:{tag:`cf-empty-state`}}},l={name:`Cleared list with a border`,args:{bordered:!0,heading:`No approvals waiting`,headingLevel:2,iconName:`success`,innerHTML:`You have approved or returned every request assigned to you. New requests appear here and arrive by email.<a slot="actions" href="#history">View approval history</a>`},parameters:{confection:{tag:`cf-empty-state`}}},u={name:`Nothing shared yet`,args:{bordered:!0,heading:`No budgets are shared with you`,headingLevel:3,iconName:`lock`,innerHTML:`Budgets appear here when a project owner adds you as a viewer. Ask the owner of the project.`},parameters:{confection:{tag:`cf-empty-state`}}},d=[`Sample1`,`Sample2`,`Sample3`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
   "name": "First use with an action",
   "args": {
     "bordered": false,
@@ -162,11 +162,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The user entered invalid data in a form: use \`error-summary\` and \`inline-validation-message\`.
-- A page address does not exist, the server failed, or the service is down for the whole portal: use \`error-page\`.
-- The user lacks access: use \`restricted-access-notice\`.
-- The request worked and returned nothing: use \`empty-state\` or \`no-results-state\`.
-- A message about an action the user just took that failed and needs no layout change: use \`toast\` or \`alert-banner\`.
+- The user entered invalid data in a form: use [\`error-summary\`](?path=/docs/components-inputs-error-summary--docs) and [\`inline-validation-message\`](?path=/docs/components-feedback-inline-validation-message--docs).
+- A page address does not exist, the server failed, or the service is down for the whole portal: use [\`error-page\`](?path=/docs/components-page-error-page--docs).
+- The user lacks access: use [\`restricted-access-notice\`](?path=/docs/components-callouts-restricted-access-notice--docs).
+- The request worked and returned nothing: use [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs) or [\`no-results-state\`](?path=/docs/components-feedback-no-results-state--docs).
+- A message about an action the user just took that failed and needs no layout change: use [\`toast\`](?path=/docs/components-feedback-toast--docs) or [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs).
 
 ## Content rules
 
@@ -190,10 +190,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`error-page\`: the full-page version for 404, 500, and 503.
-- \`empty-state\`, \`no-results-state\`, \`loading-state\`: other reasons for no content.
-- \`incident-communication\`: the status entry that explains a wider failure.
-- \`button\`, \`link\`: the actions.`,components:{"cf-error-state":{attributes:{heading:`heading`,headingLevel:`heading-level`,reference:`reference`,retrying:`retrying`,statusHref:`status-href`,time:`time`,variant:`variant`},defaults:{heading:``,reference:``,retrying:!1,statusHref:`#status`,time:``,variant:`region`}}},events:[`retry`]}}},f={name:`Region error with a reference`,args:{heading:`We could not load the budget summary`,reference:`7F3K-92QD`,retrying:!1,statusHref:`#status`,time:`14:32 UTC`,variant:`region`,innerHTML:`Your data is safe and nothing was changed. Try again in a few minutes. If the problem continues, contact the records team.`},parameters:{confection:{tag:`cf-error-state`}}},p={name:`Page error`,args:{heading:`We could not load your projects`,reference:``,retrying:!1,statusHref:`#status`,time:``,variant:`page`,innerHTML:`Your projects and their settings are safe. Try again in a few minutes. If the problem continues, contact the records team and give them the reference code.`},parameters:{confection:{tag:`cf-error-state`}}},m={name:`Retrying after a failed save`,args:{heading:`We could not save your changes`,reference:`Q82M-41TB`,retrying:!0,statusHref:`#status`,time:``,variant:`region`,innerHTML:`Your changes are not saved. They stay on this page, so you can try again without entering them a second time.`},parameters:{confection:{tag:`cf-error-state`}}},ce=[`Sample1`,`Sample2`,`Sample3`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+- [\`error-page\`](?path=/docs/components-page-error-page--docs): the full-page version for 404, 500, and 503.
+- [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs), [\`no-results-state\`](?path=/docs/components-feedback-no-results-state--docs), [\`loading-state\`](?path=/docs/components-feedback-loading-state--docs): other reasons for no content.
+- [\`incident-communication\`](?path=/docs/components-status-incident-communication--docs): the status entry that explains a wider failure.
+- [\`button\`](?path=/docs/components-actions-button--docs), [\`link\`](?path=/docs/components-actions-link--docs): the actions.`,components:{"cf-error-state":{attributes:{heading:`heading`,headingLevel:`heading-level`,reference:`reference`,retrying:`retrying`,statusHref:`status-href`,time:`time`,variant:`variant`},defaults:{heading:``,reference:``,retrying:!1,statusHref:`#status`,time:``,variant:`region`}}},events:[`retry`]}}},f={name:`Region error with a reference`,args:{heading:`We could not load the budget summary`,reference:`7F3K-92QD`,retrying:!1,statusHref:`#status`,time:`14:32 UTC`,variant:`region`,innerHTML:`Your data is safe and nothing was changed. Try again in a few minutes. If the problem continues, contact the records team.`},parameters:{confection:{tag:`cf-error-state`}}},p={name:`Page error`,args:{heading:`We could not load your projects`,reference:``,retrying:!1,statusHref:`#status`,time:``,variant:`page`,innerHTML:`Your projects and their settings are safe. Try again in a few minutes. If the problem continues, contact the records team and give them the reference code.`},parameters:{confection:{tag:`cf-error-state`}}},m={name:`Retrying after a failed save`,args:{heading:`We could not save your changes`,reference:`Q82M-41TB`,retrying:!0,statusHref:`#status`,time:``,variant:`region`,innerHTML:`Your changes are not saved. They stay on this page, so you can try again without entering them a second time.`},parameters:{confection:{tag:`cf-error-state`}}},ce=[`Sample1`,`Sample2`,`Sample3`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
   "name": "Region error with a reference",
   "args": {
     "heading": "We could not load the budget summary",
@@ -271,9 +271,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`textarea\`: the comment field.
-- \`button\`: the buttons.
-- \`live-region-announcer\`, \`toast\`: other ways to confirm.`,components:{"cf-feedback-widget":{attributes:{answer:`answer`,commentOn:`comment-on`,maxlength:`maxlength`,question:`question`,state:`state`},defaults:{answer:``,commentOn:`no`,maxlength:500,state:`initial`}}},events:[`cf-feedback`]}}},_={name:`Default question`,args:{answer:``,commentOn:`no`,maxlength:500,state:`initial`,innerHTML:``},parameters:{confection:{tag:`cf-feedback-widget`}}},v={name:`Own question, comment on both answers`,args:{answer:``,commentOn:`both`,maxlength:300,state:`initial`,question:`Did this guide answer your question?`,innerHTML:``},parameters:{confection:{tag:`cf-feedback-widget`}}},y={name:`Asking for a comment after No`,args:{answer:`no`,commentOn:`no`,maxlength:200,state:`comment`,question:`Was this page helpful?`,innerHTML:``},parameters:{confection:{tag:`cf-feedback-widget`}}},ue=[`Sample1`,`Sample2`,`Sample3`],_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+- [\`textarea\`](?path=/docs/components-inputs-textarea--docs): the comment field.
+- [\`button\`](?path=/docs/components-actions-button--docs): the buttons.
+- [\`live-region-announcer\`](?path=/docs/components-feedback-live-region-announcer--docs), [\`toast\`](?path=/docs/components-feedback-toast--docs): other ways to confirm.`,components:{"cf-feedback-widget":{attributes:{answer:`answer`,commentOn:`comment-on`,maxlength:`maxlength`,question:`question`,state:`state`},defaults:{answer:``,commentOn:`no`,maxlength:500,state:`initial`}}},events:[`cf-feedback`]}}},_={name:`Default question`,args:{answer:``,commentOn:`no`,maxlength:500,state:`initial`,innerHTML:``},parameters:{confection:{tag:`cf-feedback-widget`}}},v={name:`Own question, comment on both answers`,args:{answer:``,commentOn:`both`,maxlength:300,state:`initial`,question:`Did this guide answer your question?`,innerHTML:``},parameters:{confection:{tag:`cf-feedback-widget`}}},y={name:`Asking for a comment after No`,args:{answer:`no`,commentOn:`no`,maxlength:200,state:`comment`,question:`Was this page helpful?`,innerHTML:``},parameters:{confection:{tag:`cf-feedback-widget`}}},ue=[`Sample1`,`Sample2`,`Sample3`],_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
   "name": "Default question",
   "args": {
     "answer": "",
@@ -317,7 +317,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-feedback-widget"
     }
   }
-}`,...y.parameters?.docs?.source}}}})))()}var et=t({Sample1:()=>b,Sample2:()=>x,Sample3:()=>S,__namedExportsOrder:()=>nt,default:()=>tt}),tt,b,x,S,nt;function rt(){return(rt=e((()=>{n(),tt={render:r,title:`Components/Feedback/Inline message`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},action:{control:`text`,name:`action`,description:`The text of the action link.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},actionHref:{control:`text`,name:`actionHref`,description:`The address of the action link.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`"#"`}}},live:{control:`select`,options:[``,`status`,`alert`],name:`live`,description:"The live region role: `status`, or `alert` for an error. Set it when the message appears after the page has loaded.",table:{category:`Settings`,type:{summary:`'' | 'status' | 'alert'`},defaultValue:{summary:`""`}}},variant:{control:`select`,options:[`info`,`success`,`warning`,`error`],name:`variant`,description:`The kind of message: info, success, warning, or error.`,table:{category:`Settings`,type:{summary:`'info' | 'success' | 'warning' | 'error'`},defaultValue:{summary:`"info"`}}},"cf-inline-message slot ":{name:`default`,description:`The sentence.`,control:!1,table:{category:`Slots`}}},parameters:{layout:`fullscreen`,docs:{description:{component:"An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.\n\n`<cf-inline-message>`"},story:{inline:!1,height:`320px`}},confection:{guidance:'## When to use\n\n- A card or table row needs a short note about its own content, such as "Budget updated 2 hours ago".\n- A row has a problem that needs one sentence and one link, such as "Billing link failed. Retry".\n- A panel confirms a small result, such as "Settings saved".\n\n## When not to use\n\n- The message needs a title, several sentences, or a list: use `callout`, `warning-callout`, or `error-callout`.\n- The message is about one form field: use `inline-validation-message`.\n- The message applies to the whole page or site: use `alert-banner`.\n- The message reports an action that just finished and then goes away: use `toast`.\n- The message shows the live state of a service: use `status-indicator`.\n\n## Content rules\n\n1. Write one sentence in sentence case. A final period is optional, and the same across a page.\n2. Say what happened or what is true, then what to do: "Billing link failed. Retry".\n3. Name the action with a verb: "Retry", "View budget".\n4. Do not repeat the variant in the text. The icon and the hidden prefix carry it.\n5. Use at most 1 inline message in a card. Use `callout` for more.\n\n## Accessibility\n\n- 1.4.1 Use of color: the icon shape and the hidden prefix give the variant. The color adds to them.\n- 1.4.3 Contrast (minimum): the text meets 4.5:1 on each surface in both modes.\n- 1.4.11 Non-text contrast: the icon and the border meet 3:1.\n- 4.1.3 Status messages: `role="alert"` for an error message that appears after load, `role="status"` for the others. A message that is on the page at load has no role. The page sets the role with the `live` attribute (`alert` or `status`), because the tag puts the role on its own surface.\n- 2.5.8 Target size (minimum): the action is at least 24 px tall.\n- 1.3.1 Info and relationships: the icon is decoration (`aria-hidden="true"`).\n\n## Related items\n\n- `callout`, `warning-callout`, `error-callout`: larger messages in the flow of a page.\n- `inline-validation-message`: a message for one field.\n- `alert-banner`: a message for a whole page.\n- `toast`: a message that goes away.\n- `status-indicator`: a live status.',components:{"cf-inline-message":{attributes:{action:`action`,actionHref:`action-href`,live:`live`,variant:`variant`},defaults:{action:``,actionHref:`#`,live:``,variant:`info`}}},events:[]}}},b={name:`Information`,args:{action:``,actionHref:`#`,live:``,variant:`info`,innerHTML:`Costs update once a day at 02:00 UTC.`},parameters:{confection:{tag:`cf-inline-message`}}},x={name:`Success with an action`,args:{action:`View the report`,actionHref:`#report`,live:`status`,variant:`success`,innerHTML:`Budget saved for storefront-prod.`},parameters:{confection:{tag:`cf-inline-message`}}},S={name:`Error that is announced`,args:{action:`Try again`,actionHref:`#retry`,live:`alert`,variant:`error`,innerHTML:`The budget could not be saved.`},parameters:{confection:{tag:`cf-inline-message`}}},nt=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+}`,...y.parameters?.docs?.source}}}})))()}var et=t({Sample1:()=>b,Sample2:()=>x,Sample3:()=>S,__namedExportsOrder:()=>nt,default:()=>tt}),tt,b,x,S,nt;function rt(){return(rt=e((()=>{n(),tt={render:r,title:`Components/Feedback/Inline message`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},action:{control:`text`,name:`action`,description:`The text of the action link.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},actionHref:{control:`text`,name:`actionHref`,description:`The address of the action link.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`"#"`}}},live:{control:`select`,options:[``,`status`,`alert`],name:`live`,description:"The live region role: `status`, or `alert` for an error. Set it when the message appears after the page has loaded.",table:{category:`Settings`,type:{summary:`'' | 'status' | 'alert'`},defaultValue:{summary:`""`}}},variant:{control:`select`,options:[`info`,`success`,`warning`,`error`],name:`variant`,description:`The kind of message: info, success, warning, or error.`,table:{category:`Settings`,type:{summary:`'info' | 'success' | 'warning' | 'error'`},defaultValue:{summary:`"info"`}}},"cf-inline-message slot ":{name:`default`,description:`The sentence.`,control:!1,table:{category:`Slots`}}},parameters:{layout:`fullscreen`,docs:{description:{component:"An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.\n\n`<cf-inline-message>`"},story:{inline:!1,height:`320px`}},confection:{guidance:'## When to use\n\n- A card or table row needs a short note about its own content, such as "Budget updated 2 hours ago".\n- A row has a problem that needs one sentence and one link, such as "Billing link failed. Retry".\n- A panel confirms a small result, such as "Settings saved".\n\n## When not to use\n\n- The message needs a title, several sentences, or a list: use [`callout`](?path=/docs/components-callouts-callout--docs), [`warning-callout`](?path=/docs/components-callouts-warning-callout--docs), or [`error-callout`](?path=/docs/components-callouts-error-callout--docs).\n- The message is about one form field: use [`inline-validation-message`](?path=/docs/components-feedback-inline-validation-message--docs).\n- The message applies to the whole page or site: use [`alert-banner`](?path=/docs/components-feedback-alert-banner--docs).\n- The message reports an action that just finished and then goes away: use [`toast`](?path=/docs/components-feedback-toast--docs).\n- The message shows the live state of a service: use [`status-indicator`](?path=/docs/components-feedback-status-indicator--docs).\n\n## Content rules\n\n1. Write one sentence in sentence case. A final period is optional, and the same across a page.\n2. Say what happened or what is true, then what to do: "Billing link failed. Retry".\n3. Name the action with a verb: "Retry", "View budget".\n4. Do not repeat the variant in the text. The icon and the hidden prefix carry it.\n5. Use at most 1 inline message in a card. Use [`callout`](?path=/docs/components-callouts-callout--docs) for more.\n\n## Accessibility\n\n- 1.4.1 Use of color: the icon shape and the hidden prefix give the variant. The color adds to them.\n- 1.4.3 Contrast (minimum): the text meets 4.5:1 on each surface in both modes.\n- 1.4.11 Non-text contrast: the icon and the border meet 3:1.\n- 4.1.3 Status messages: `role="alert"` for an error message that appears after load, `role="status"` for the others. A message that is on the page at load has no role. The page sets the role with the `live` attribute (`alert` or `status`), because the tag puts the role on its own surface.\n- 2.5.8 Target size (minimum): the action is at least 24 px tall.\n- 1.3.1 Info and relationships: the icon is decoration (`aria-hidden="true"`).\n\n## Related items\n\n- [`callout`](?path=/docs/components-callouts-callout--docs), [`warning-callout`](?path=/docs/components-callouts-warning-callout--docs), [`error-callout`](?path=/docs/components-callouts-error-callout--docs): larger messages in the flow of a page.\n- [`inline-validation-message`](?path=/docs/components-feedback-inline-validation-message--docs): a message for one field.\n- [`alert-banner`](?path=/docs/components-feedback-alert-banner--docs): a message for a whole page.\n- [`toast`](?path=/docs/components-feedback-toast--docs): a message that goes away.\n- [`status-indicator`](?path=/docs/components-feedback-status-indicator--docs): a live status.',components:{"cf-inline-message":{attributes:{action:`action`,actionHref:`action-href`,live:`live`,variant:`variant`},defaults:{action:``,actionHref:`#`,live:``,variant:`info`}}},events:[]}}},b={name:`Information`,args:{action:``,actionHref:`#`,live:``,variant:`info`,innerHTML:`Costs update once a day at 02:00 UTC.`},parameters:{confection:{tag:`cf-inline-message`}}},x={name:`Success with an action`,args:{action:`View the report`,actionHref:`#report`,live:`status`,variant:`success`,innerHTML:`Budget saved for storefront-prod.`},parameters:{confection:{tag:`cf-inline-message`}}},S={name:`Error that is announced`,args:{action:`Try again`,actionHref:`#retry`,live:`alert`,variant:`error`,innerHTML:`The budget could not be saved.`},parameters:{confection:{tag:`cf-inline-message`}}},nt=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
   "name": "Information",
   "args": {
     "action": "",
@@ -359,7 +359,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-inline-message"
     }
   }
-}`,...S.parameters?.docs?.source}}}})))()}var it=t({Sample1:()=>C,Sample2:()=>w,Sample3:()=>T,__namedExportsOrder:()=>ot,default:()=>at}),at,C,w,T,ot;function st(){return(st=e((()=>{n(),at={render:r,title:`Components/Feedback/Inline validation message`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},variant:{control:`select`,options:[`error`,`success`],name:`variant`,description:`The kind of message: error or success.`,table:{category:`Settings`,type:{summary:`'error' | 'success'`},defaultValue:{summary:`"error"`}}},"cf-inline-validation-message slot ":{name:`default`,description:`The message: the problem and the fix, in one sentence.`,control:!1,table:{category:`Slots`}}},parameters:{layout:`fullscreen`,docs:{description:{component:"An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.\n\n`<cf-inline-validation-message>`"},story:{inline:!1,height:`320px`}},confection:{guidance:'## When to use\n\n- An answer in a form fails a check after the user submits or leaves the step.\n- Confirm that an answer passed a check the user is waiting on, such as "This project name is available". Use the success variant.\n\n## When not to use\n\n- The problem concerns the whole form or the page: use `error-summary` or `alert-banner`.\n- The text helps before the user answers: use the `hint` part of `form-field`.\n\n## Content rules\n\n1. State the problem and the fix in one sentence with no final period: "Enter a project name that uses only lowercase letters, numbers, and hyphens". The sentence is the content between the tags.\n2. Start with a verb when the user must act: "Enter", "Select", "Choose".\n3. Use the same words in the field message and in the `error-summary` link.\n4. Do not blame the user: never "Invalid input" or "You entered".\n\n## Accessibility\n\n- 3.3.1 Error identification: the message names the field\'s problem in text.\n- 3.3.3 Error suggestion: the message states the fix.\n- 1.4.1 Use of color: an icon and the hidden "Error:" prefix carry the type.\n- 1.4.3 Contrast (minimum): the text meets 4.5:1 on the surface in both modes.\n- The control joins the message with `aria-describedby` and sets `aria-invalid="true"`. The `id` of the control\'s message is on the `cf-inline-validation-message` tag.\n- ARIA pattern: None. Do not add `role="alert"`: the `error-summary` announces errors after submit.\n\n## Related items\n\n- `form-field`: holds the message as its `error` part.\n- `error-summary`: lists every message at the top of the form.\n- `text-input`, `select`, `checkbox`, `radio-group`: controls that show the message.',components:{"cf-inline-validation-message":{attributes:{variant:`variant`},defaults:{variant:`error`}}},events:[]}}},C={name:`Error`,args:{variant:`error`,innerHTML:`Enter a project name of 3 to 30 characters.`},parameters:{confection:{tag:`cf-inline-validation-message`}}},w={name:`Success`,args:{variant:`success`,innerHTML:`The name storefront-prod is available.`},parameters:{confection:{tag:`cf-inline-validation-message`}}},T={name:`Error about a format`,args:{variant:`error`,innerHTML:`Use lowercase letters, numbers, and hyphens only.`},parameters:{confection:{tag:`cf-inline-validation-message`}}},ot=[`Sample1`,`Sample2`,`Sample3`],C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
+}`,...S.parameters?.docs?.source}}}})))()}var it=t({Sample1:()=>C,Sample2:()=>w,Sample3:()=>T,__namedExportsOrder:()=>ot,default:()=>at}),at,C,w,T,ot;function st(){return(st=e((()=>{n(),at={render:r,title:`Components/Feedback/Inline validation message`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},variant:{control:`select`,options:[`error`,`success`],name:`variant`,description:`The kind of message: error or success.`,table:{category:`Settings`,type:{summary:`'error' | 'success'`},defaultValue:{summary:`"error"`}}},"cf-inline-validation-message slot ":{name:`default`,description:`The message: the problem and the fix, in one sentence.`,control:!1,table:{category:`Slots`}}},parameters:{layout:`fullscreen`,docs:{description:{component:"An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.\n\n`<cf-inline-validation-message>`"},story:{inline:!1,height:`320px`}},confection:{guidance:'## When to use\n\n- An answer in a form fails a check after the user submits or leaves the step.\n- Confirm that an answer passed a check the user is waiting on, such as "This project name is available". Use the success variant.\n\n## When not to use\n\n- The problem concerns the whole form or the page: use [`error-summary`](?path=/docs/components-inputs-error-summary--docs) or [`alert-banner`](?path=/docs/components-feedback-alert-banner--docs).\n- The text helps before the user answers: use the `hint` part of [`form-field`](?path=/docs/components-inputs-form-field--docs).\n\n## Content rules\n\n1. State the problem and the fix in one sentence with no final period: "Enter a project name that uses only lowercase letters, numbers, and hyphens". The sentence is the content between the tags.\n2. Start with a verb when the user must act: "Enter", "Select", "Choose".\n3. Use the same words in the field message and in the [`error-summary`](?path=/docs/components-inputs-error-summary--docs) link.\n4. Do not blame the user: never "Invalid input" or "You entered".\n\n## Accessibility\n\n- 3.3.1 Error identification: the message names the field\'s problem in text.\n- 3.3.3 Error suggestion: the message states the fix.\n- 1.4.1 Use of color: an icon and the hidden "Error:" prefix carry the type.\n- 1.4.3 Contrast (minimum): the text meets 4.5:1 on the surface in both modes.\n- The control joins the message with `aria-describedby` and sets `aria-invalid="true"`. The `id` of the control\'s message is on the `cf-inline-validation-message` tag.\n- ARIA pattern: None. Do not add `role="alert"`: the [`error-summary`](?path=/docs/components-inputs-error-summary--docs) announces errors after submit.\n\n## Related items\n\n- [`form-field`](?path=/docs/components-inputs-form-field--docs): holds the message as its `error` part.\n- [`error-summary`](?path=/docs/components-inputs-error-summary--docs): lists every message at the top of the form.\n- [`text-input`](?path=/docs/components-inputs-text-input--docs), [`select`](?path=/docs/components-inputs-select--docs), [`checkbox`](?path=/docs/components-inputs-checkbox--docs), [`radio-group`](?path=/docs/components-inputs-radio-group--docs): controls that show the message.',components:{"cf-inline-validation-message":{attributes:{variant:`variant`},defaults:{variant:`error`}}},events:[]}}},C={name:`Error`,args:{variant:`error`,innerHTML:`Enter a project name of 3 to 30 characters.`},parameters:{confection:{tag:`cf-inline-validation-message`}}},w={name:`Success`,args:{variant:`success`,innerHTML:`The name storefront-prod is available.`},parameters:{confection:{tag:`cf-inline-validation-message`}}},T={name:`Error about a format`,args:{variant:`error`,innerHTML:`Use lowercase letters, numbers, and hyphens only.`},parameters:{confection:{tag:`cf-inline-validation-message`}}},ot=[`Sample1`,`Sample2`,`Sample3`],C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
   "name": "Error",
   "args": {
     "variant": "error",
@@ -400,8 +400,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - The message is also shown as text on the page that the user can reach: put \`role="status"\` on that text.
-- The message is about one form field: use \`inline-validation-message\`.
-- The message needs a decision or an action: use \`alert-banner\` or \`modal-dialog\`.
+- The message is about one form field: use [\`inline-validation-message\`](?path=/docs/components-feedback-inline-validation-message--docs).
+- The message needs a decision or an action: use [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs) or [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs).
 - The message is long, or has links: show it on the page.
 
 ## Content rules
@@ -422,10 +422,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`copy-to-clipboard\`, \`export-button\`, \`toast\`: announce through this component.
-- \`toast\`: a visible message that also reaches screen readers.
-- \`alert-banner\`: a message that stays on the page.
-- \`inline-validation-message\`: a message about one field.`,components:{"cf-live-region-announcer":{attributes:{},defaults:{}}},events:[`cf-announce`]}}},E={name:`Announcer on the page`,args:{innerHTML:`<p>An announcer is on this page. It draws nothing: it reads messages to people who use a screen reader.</p><cf-live-region-announcer></cf-live-region-announcer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},D={name:`Announcer beside content`,args:{innerHTML:`<p>12 results for "firewall". The announcer below this line reads the count aloud and draws nothing.</p><cf-live-region-announcer></cf-live-region-announcer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Announcer with a status line`,args:{innerHTML:`<p role="status">Saved 3 changes.</p><p>The announcer below this line reads the same words aloud and draws nothing.</p><cf-live-region-announcer></cf-live-region-announcer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k=[`Sample1`,`Sample2`,`Sample3`],E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
+- [\`copy-to-clipboard\`](?path=/docs/components-actions-copy-to-clipboard--docs), [\`export-button\`](?path=/docs/components-actions-export-button--docs), [\`toast\`](?path=/docs/components-feedback-toast--docs): announce through this component.
+- [\`toast\`](?path=/docs/components-feedback-toast--docs): a visible message that also reaches screen readers.
+- [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): a message that stays on the page.
+- [\`inline-validation-message\`](?path=/docs/components-feedback-inline-validation-message--docs): a message about one field.`,components:{"cf-live-region-announcer":{attributes:{},defaults:{}}},events:[`cf-announce`]}}},E={name:`Announcer on the page`,args:{innerHTML:`<p>An announcer is on this page. It draws nothing: it reads messages to people who use a screen reader.</p><cf-live-region-announcer></cf-live-region-announcer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},D={name:`Announcer beside content`,args:{innerHTML:`<p>12 results for "firewall". The announcer below this line reads the count aloud and draws nothing.</p><cf-live-region-announcer></cf-live-region-announcer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Announcer with a status line`,args:{innerHTML:`<p role="status">Saved 3 changes.</p><p>The announcer below this line reads the same words aloud and draws nothing.</p><cf-live-region-announcer></cf-live-region-announcer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k=[`Sample1`,`Sample2`,`Sample3`],E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
   "name": "Announcer on the page",
   "args": {
     "innerHTML": "<p>An announcer is on this page. It draws nothing: it reads messages to people who use a screen reader.</p><cf-live-region-announcer></cf-live-region-announcer>"
@@ -473,10 +473,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - The wait is shorter than 300 ms: show nothing. A flash of placeholder is slower to read than the content.
-- The request failed or timed out: use \`error-state\`.
-- The request returned nothing: use \`empty-state\` or \`no-results-state\`.
-- The whole portal is unavailable: use \`error-page\`.
-- A job runs in the background and the user can leave: use \`toast\` to report the result.
+- The request failed or timed out: use [\`error-state\`](?path=/docs/components-feedback-error-state--docs).
+- The request returned nothing: use [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs) or [\`no-results-state\`](?path=/docs/components-feedback-no-results-state--docs).
+- The whole portal is unavailable: use [\`error-page\`](?path=/docs/components-page-error-page--docs).
+- A job runs in the background and the user can leave: use [\`toast\`](?path=/docs/components-feedback-toast--docs) to report the result.
 
 ## Content rules
 
@@ -494,17 +494,17 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - 2.3.1 Three flashes: the shimmer is a slow gradient and does not flash.
 - 1.4.11 Non-text contrast: the skeleton is decoration and is exempt. The progress bar meets 3:1.
 - 2.4.3 Focus order: focus does not move when content replaces the skeleton, unless the user's action started the load.
-- ARIA pattern: None. \`progress-bar\` follows the Progressbar role.
+- ARIA pattern: None. [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs) follows the Progressbar role.
 
 ## Related items
 
-- \`skeleton-shape\`: draws every placeholder shape, including the shimmer.
-- \`error-state\`: replaces the skeleton when the request fails.
-- \`empty-state\`, \`no-results-state\`: replace the skeleton when the request returns nothing.
-- \`progress-bar\`: the indicator for a job with a known length.
-- \`button\`: the loading state with a spinner.
-- \`data-table\`: shows skeleton rows with its \`loading\` setting.
-- \`toast\`: reports the result of a job the user left.`,components:{"cf-loading-state":{attributes:{label:`label`,loading:`loading`,shape:`shape`},defaults:{loading:!1,shape:`cards`}}},events:[]}}},M={name:`Cards loading`,args:{loading:!0,shape:`cards`,label:`Loading projects`,innerHTML:`<p>Projects</p>`},parameters:{confection:{tag:`cf-loading-state`}}},N={name:`Table loading`,args:{loading:!0,shape:`table`,label:`Loading findings`,innerHTML:`<p>Findings</p>`},parameters:{confection:{tag:`cf-loading-state`}}},P={name:`Loaded content`,args:{loading:!1,shape:`detail`,innerHTML:`<p>Project storefront-prod has 14 workloads and 3 open findings.</p>`},parameters:{confection:{tag:`cf-loading-state`}}},dt=[`Sample1`,`Sample2`,`Sample3`],M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
+- [\`skeleton-shape\`](?path=/docs/components-media-skeleton-shape--docs): draws every placeholder shape, including the shimmer.
+- [\`error-state\`](?path=/docs/components-feedback-error-state--docs): replaces the skeleton when the request fails.
+- [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs), [\`no-results-state\`](?path=/docs/components-feedback-no-results-state--docs): replace the skeleton when the request returns nothing.
+- [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): the indicator for a job with a known length.
+- [\`button\`](?path=/docs/components-actions-button--docs): the loading state with a spinner.
+- [\`data-table\`](?path=/docs/components-data-display-data-table--docs): shows skeleton rows with its \`loading\` setting.
+- [\`toast\`](?path=/docs/components-feedback-toast--docs): reports the result of a job the user left.`,components:{"cf-loading-state":{attributes:{label:`label`,loading:`loading`,shape:`shape`},defaults:{loading:!1,shape:`cards`}}},events:[]}}},M={name:`Cards loading`,args:{loading:!0,shape:`cards`,label:`Loading projects`,innerHTML:`<p>Projects</p>`},parameters:{confection:{tag:`cf-loading-state`}}},N={name:`Table loading`,args:{loading:!0,shape:`table`,label:`Loading findings`,innerHTML:`<p>Findings</p>`},parameters:{confection:{tag:`cf-loading-state`}}},P={name:`Loaded content`,args:{loading:!1,shape:`detail`,innerHTML:`<p>Project storefront-prod has 14 workloads and 3 open findings.</p>`},parameters:{confection:{tag:`cf-loading-state`}}},dt=[`Sample1`,`Sample2`,`Sample3`],M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
   "name": "Cards loading",
   "args": {
     "loading": true,
@@ -550,10 +550,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The list has no items at all and no search or filter is set: use \`empty-state\`.
-- The request failed: use \`error-state\`.
-- The content is still loading: use \`loading-state\`.
-- The user may not see the items: use \`restricted-access-notice\`.
+- The list has no items at all and no search or filter is set: use [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs).
+- The request failed: use [\`error-state\`](?path=/docs/components-feedback-error-state--docs).
+- The content is still loading: use [\`loading-state\`](?path=/docs/components-feedback-loading-state--docs).
+- The user may not see the items: use [\`restricted-access-notice\`](?path=/docs/components-callouts-restricted-access-notice--docs).
 
 ## Content rules
 
@@ -575,11 +575,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`empty-state\`: a list that has nothing in it for any search.
-- \`error-state\`, \`loading-state\`: other reasons for no content.
-- \`data-table\`: shows its own empty message, which follows these content rules.
-- \`text-input\`, \`select\`: the search field and filters that stay above the state.
-- \`button\`: the action.`,components:{"cf-no-results-state":{attributes:{headingLevel:`heading-level`,noun:`noun`,query:`query`,searched:`searched`},defaults:{filters:[],headingLevel:2,query:``,searched:``,suggestions:[]}}},events:[`clear`]}}},F={name:`Search and filters`,args:{filters:[`Environment is Production`],headingLevel:2,query:`payroll`,searched:``,suggestions:[],noun:`projects`,innerHTML:``},parameters:{confection:{tag:`cf-no-results-state`}}},I={name:`Search only with a note`,args:{filters:[],headingLevel:2,query:`payroll`,searched:`all projects in the records team`,suggestions:[`Check the spelling`,`Try a shorter name`,`Search by project code`],noun:`projects`,innerHTML:``},parameters:{confection:{tag:`cf-no-results-state`}}},L={name:`Filters only with an action`,args:{filters:[`Environment is Production`,`Records team is Storefront`,`Findings is 5 or more`],headingLevel:3,query:``,searched:``,suggestions:[],noun:`findings`,innerHTML:`<a slot="actions" href="#help">Ask for help</a>`},parameters:{confection:{tag:`cf-no-results-state`}}},rn=[`Sample1`,`Sample2`,`Sample3`],F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
+- [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs): a list that has nothing in it for any search.
+- [\`error-state\`](?path=/docs/components-feedback-error-state--docs), [\`loading-state\`](?path=/docs/components-feedback-loading-state--docs): other reasons for no content.
+- [\`data-table\`](?path=/docs/components-data-display-data-table--docs): shows its own empty message, which follows these content rules.
+- [\`text-input\`](?path=/docs/components-inputs-text-input--docs), [\`select\`](?path=/docs/components-inputs-select--docs): the search field and filters that stay above the state.
+- [\`button\`](?path=/docs/components-actions-button--docs): the action.`,components:{"cf-no-results-state":{attributes:{headingLevel:`heading-level`,noun:`noun`,query:`query`,searched:`searched`},defaults:{filters:[],headingLevel:2,query:``,searched:``,suggestions:[]}}},events:[`clear`]}}},F={name:`Search and filters`,args:{filters:[`Environment is Production`],headingLevel:2,query:`payroll`,searched:``,suggestions:[],noun:`projects`,innerHTML:``},parameters:{confection:{tag:`cf-no-results-state`}}},I={name:`Search only with a note`,args:{filters:[],headingLevel:2,query:`payroll`,searched:`all projects in the records team`,suggestions:[`Check the spelling`,`Try a shorter name`,`Search by project code`],noun:`projects`,innerHTML:``},parameters:{confection:{tag:`cf-no-results-state`}}},L={name:`Filters only with an action`,args:{filters:[`Environment is Production`,`Records team is Storefront`,`Findings is 5 or more`],headingLevel:3,query:``,searched:``,suggestions:[],noun:`findings`,innerHTML:`<a slot="actions" href="#help">Ask for help</a>`},parameters:{confection:{tag:`cf-no-results-state`}}},rn=[`Sample1`,`Sample2`,`Sample3`],F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
   "name": "Search and filters",
   "args": {
     "filters": [
@@ -645,11 +645,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The user moves through the steps of a form: use \`stepper\`.
+- The user moves through the steps of a form: use [\`stepper\`](?path=/docs/components-navigation-stepper--docs).
 - The wait is under 1 second: show nothing.
-- The wait is inside one button: use the loading state of \`button\`.
-- The indicator sits in a small space with no label: use \`spinner\`.
-- The page needs a gauge of a limit, such as budget used: use \`meter\` or \`metric-card\`.
+- The wait is inside one button: use the loading state of [\`button\`](?path=/docs/components-actions-button--docs).
+- The indicator sits in a small space with no label: use [\`spinner\`](?path=/docs/components-feedback-spinner--docs).
+- The page needs a gauge of a limit, such as budget used: use \`meter\` or [\`metric-card\`](?path=/docs/components-cards-metric-card--docs).
 
 ## Content rules
 
@@ -670,10 +670,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`spinner\`: progress with no label, in a small space.
-- \`stepper\`: progress through the steps of a form.
-- \`status-pill\`: the state of one item in a list.
-- \`toast\`: announces that a task finished.`,components:{"cf-progress-bar":{attributes:{label:`label`,max:`max`,min:`min`,size:`size`,value:`value`,valueText:`value-text`,variant:`variant`},defaults:{label:``,max:100,min:0,size:`md`,valueText:``,variant:`default`}}},events:[]}}},R={name:`Half done`,args:{label:`Migration progress`,max:100,min:0,size:`md`,valueText:`7 of 14 workloads`,variant:`default`,value:50,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},z={name:`Small, complete, success`,args:{label:`Upload complete`,max:100,min:0,size:`sm`,valueText:``,variant:`success`,value:100,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},B={name:`Unknown length, error look`,args:{label:`Waiting for the export`,max:100,min:0,size:`md`,valueText:``,variant:`error`,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},cn=[`Sample1`,`Sample2`,`Sample3`],R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
+- [\`spinner\`](?path=/docs/components-feedback-spinner--docs): progress with no label, in a small space.
+- [\`stepper\`](?path=/docs/components-navigation-stepper--docs): progress through the steps of a form.
+- [\`status-pill\`](?path=/docs/components-status-status-pill--docs): the state of one item in a list.
+- [\`toast\`](?path=/docs/components-feedback-toast--docs): announces that a task finished.`,components:{"cf-progress-bar":{attributes:{label:`label`,max:`max`,min:`min`,size:`size`,value:`value`,valueText:`value-text`,variant:`variant`},defaults:{label:``,max:100,min:0,size:`md`,valueText:``,variant:`default`}}},events:[]}}},R={name:`Half done`,args:{label:`Migration progress`,max:100,min:0,size:`md`,valueText:`7 of 14 workloads`,variant:`default`,value:50,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},z={name:`Small, complete, success`,args:{label:`Upload complete`,max:100,min:0,size:`sm`,valueText:``,variant:`success`,value:100,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},B={name:`Unknown length, error look`,args:{label:`Waiting for the export`,max:100,min:0,size:`md`,valueText:``,variant:`error`,innerHTML:``},parameters:{confection:{tag:`cf-progress-bar`}}},cn=[`Sample1`,`Sample2`,`Sample3`],R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
   "name": "Half done",
   "args": {
     "label": "Migration progress",
@@ -732,18 +732,18 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - The wait is shorter than 300 ms: show nothing, and show the content when it arrives.
-- A small space or a button waits for a result: use \`spinner\`, or the \`loading\` state of \`button\`.
-- The job has a known length: use \`progress-bar\`.
-- The load failed: replace the skeleton with \`error-state\`.
-- There is no content: use \`empty-state\`.
+- A small space or a button waits for a result: use [\`spinner\`](?path=/docs/components-feedback-spinner--docs), or the \`loading\` state of [\`button\`](?path=/docs/components-actions-button--docs).
+- The job has a known length: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs).
+- The load failed: replace the skeleton with [\`error-state\`](?path=/docs/components-feedback-error-state--docs).
+- There is no content: use [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs).
 
 ## Content rules
 
 1. Match the skeleton to the content: the same number of rows, and the same kind of shapes.
 2. Name the content in \`label\` and \`loaded-label\`: "Loading projects" and "Projects loaded".
 3. Do not put text, numbers, or icons in a skeleton.
-4. Do not show a skeleton over content the reader is already reading. Keep the old content and refresh it in place with a \`spinner\`.
-5. After 30 seconds with no response, replace the skeleton with \`error-state\`.
+4. Do not show a skeleton over content the reader is already reading. Keep the old content and refresh it in place with a [\`spinner\`](?path=/docs/components-feedback-spinner--docs).
+5. After 30 seconds with no response, replace the skeleton with [\`error-state\`](?path=/docs/components-feedback-error-state--docs).
 
 ## Accessibility
 
@@ -755,12 +755,12 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`skeleton-shape\`: draws every placeholder shape, including the shimmer.
-- \`spinner\`: a turning ring for a small region.
-- \`progress-bar\`: a job of known length.
-- \`loading-state\`: the component that decides when to show a skeleton, and for how long.
-- \`error-state\`: replaces the skeleton when the load fails.
-- \`empty-state\`: replaces the skeleton when there is no content.`,components:{"cf-skeleton-loader":{attributes:{label:`label`,loadedLabel:`loaded-label`,loading:`loading`,preset:`preset`},defaults:{loading:!1,preset:`text`}}},events:[]}}},V={name:`Text layout loading`,args:{loading:!0,preset:`text`,label:`Loading summary`,innerHTML:`<p>Summary text.</p>`},parameters:{confection:{tag:`cf-skeleton-loader`}}},H={name:`Table rows loading`,args:{loading:!0,preset:`table-rows`,label:`Loading rows`,innerHTML:`<p>Rows.</p>`},parameters:{confection:{tag:`cf-skeleton-loader`}}},U={name:`Own shapes loading`,args:{loading:!0,preset:`text`,label:`Loading profile`,innerHTML:`<div slot="skeleton" style="width:4rem;height:4rem;border-radius:50%;background:#d0d5dd"></div><p>Profile.</p>`},parameters:{confection:{tag:`cf-skeleton-loader`}}},er=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+- [\`skeleton-shape\`](?path=/docs/components-media-skeleton-shape--docs): draws every placeholder shape, including the shimmer.
+- [\`spinner\`](?path=/docs/components-feedback-spinner--docs): a turning ring for a small region.
+- [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): a job of known length.
+- [\`loading-state\`](?path=/docs/components-feedback-loading-state--docs): the component that decides when to show a skeleton, and for how long.
+- [\`error-state\`](?path=/docs/components-feedback-error-state--docs): replaces the skeleton when the load fails.
+- [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs): replaces the skeleton when there is no content.`,components:{"cf-skeleton-loader":{attributes:{label:`label`,loadedLabel:`loaded-label`,loading:`loading`,preset:`preset`},defaults:{loading:!1,preset:`text`}}},events:[]}}},V={name:`Text layout loading`,args:{loading:!0,preset:`text`,label:`Loading summary`,innerHTML:`<p>Summary text.</p>`},parameters:{confection:{tag:`cf-skeleton-loader`}}},H={name:`Table rows loading`,args:{loading:!0,preset:`table-rows`,label:`Loading rows`,innerHTML:`<p>Rows.</p>`},parameters:{confection:{tag:`cf-skeleton-loader`}}},U={name:`Own shapes loading`,args:{loading:!0,preset:`text`,label:`Loading profile`,innerHTML:`<div slot="skeleton" style="width:4rem;height:4rem;border-radius:50%;background:#d0d5dd"></div><p>Profile.</p>`},parameters:{confection:{tag:`cf-skeleton-loader`}}},er=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
   "name": "Text layout loading",
   "args": {
     "loading": true,
@@ -807,18 +807,18 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A whole region or page loads: use \`skeleton-loader\`.
-- The job has a known length: use \`progress-bar\` with the percentage.
-- An action started by a button is running: use the \`loading\` state of \`button\`. The button draws its own spinner (\`cf-button__spinner\`) and keeps its label. Do not place \`spinner\` inside a button.
-- The wait is longer than about 10 seconds: use \`progress-bar\` or \`skeleton-loader\` with text that says what is happening.
-- Nothing is loading, and the item only needs a status: use \`status-indicator\`.
+- A whole region or page loads: use [\`skeleton-loader\`](?path=/docs/components-feedback-skeleton-loader--docs).
+- The job has a known length: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs) with the percentage.
+- An action started by a button is running: use the \`loading\` state of [\`button\`](?path=/docs/components-actions-button--docs). The button draws its own spinner (\`cf-button__spinner\`) and keeps its label. Do not place \`spinner\` inside a button.
+- The wait is longer than about 10 seconds: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs) or [\`skeleton-loader\`](?path=/docs/components-feedback-skeleton-loader--docs) with text that says what is happening.
+- Nothing is loading, and the item only needs a status: use [\`status-indicator\`](?path=/docs/components-feedback-status-indicator--docs).
 
 ## Content rules
 
 1. Name the work in the label: "Loading budgets", "Checking name", "Refreshing figures".
 2. Use the present participle and no final period.
 3. When the label is only "Loading", set it on a spinner that sits next to the content it replaces, so the context is clear.
-4. Do not add a percentage. A job with a percentage uses \`progress-bar\`.
+4. Do not add a percentage. A job with a percentage uses [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs).
 
 ## Accessibility
 
@@ -833,11 +833,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`skeleton-loader\`: placeholder shapes for a region or page.
-- \`progress-bar\`: a job of known length.
-- \`button\`: draws its own spinner in the loading state.
-- \`status-indicator\`: a status with a shape, not a wait.
-- \`loading-state\`: the component that decides between the loading indicators.`,components:{"cf-spinner":{attributes:{label:`label`,showLabel:`show-label`,size:`size`},defaults:{showLabel:!1,size:`md`}}},events:[]}}},W={name:`Default`,args:{showLabel:!1,size:`md`,innerHTML:``},parameters:{confection:{tag:`cf-spinner`}}},G={name:`Large with a label`,args:{showLabel:!0,size:`lg`,label:`Loading projects`,innerHTML:``},parameters:{confection:{tag:`cf-spinner`}}},K={name:`Small inline`,args:{showLabel:!1,size:`sm`,label:`Saving`,innerHTML:``},parameters:{confection:{tag:`cf-spinner`}}},ir=[`Sample1`,`Sample2`,`Sample3`],W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
+- [\`skeleton-loader\`](?path=/docs/components-feedback-skeleton-loader--docs): placeholder shapes for a region or page.
+- [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): a job of known length.
+- [\`button\`](?path=/docs/components-actions-button--docs): draws its own spinner in the loading state.
+- [\`status-indicator\`](?path=/docs/components-feedback-status-indicator--docs): a status with a shape, not a wait.
+- [\`loading-state\`](?path=/docs/components-feedback-loading-state--docs): the component that decides between the loading indicators.`,components:{"cf-spinner":{attributes:{label:`label`,showLabel:`show-label`,size:`size`},defaults:{showLabel:!1,size:`md`}}},events:[]}}},W={name:`Default`,args:{showLabel:!1,size:`md`,innerHTML:``},parameters:{confection:{tag:`cf-spinner`}}},G={name:`Large with a label`,args:{showLabel:!0,size:`lg`,label:`Loading projects`,innerHTML:``},parameters:{confection:{tag:`cf-spinner`}}},K={name:`Small inline`,args:{showLabel:!1,size:`sm`,label:`Saving`,innerHTML:``},parameters:{confection:{tag:`cf-spinner`}}},ir=[`Sample1`,`Sample2`,`Sample3`],W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
   "name": "Default",
   "args": {
     "showLabel": false,
@@ -885,10 +885,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A label in a table or list for a finished item, such as an approval state: use \`status-pill\`.
-- A count or a measure: use \`stat-block\` or \`kpi-strip\`.
-- A message that explains a problem: use \`inline-message\`, \`callout\`, or \`alert-banner\`.
-- Work in progress with no known state: use \`spinner\`.
+- A label in a table or list for a finished item, such as an approval state: use [\`status-pill\`](?path=/docs/components-status-status-pill--docs).
+- A count or a measure: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs) or [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs).
+- A message that explains a problem: use [\`inline-message\`](?path=/docs/components-feedback-inline-message--docs), [\`callout\`](?path=/docs/components-callouts-callout--docs), or [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs).
+- Work in progress with no known state: use [\`spinner\`](?path=/docs/components-feedback-spinner--docs).
 
 ## Content rules
 
@@ -910,10 +910,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`status-pill\`: a rounded label for a state in a table or list.
-- \`incident-communication\`: the timeline for an incident.
-- \`inline-message\`: a short message with an icon.
-- \`icon\`: sizes the glyph.`,components:{"cf-status-indicator":{attributes:{detail:`detail`,label:`label`,name:`name`,status:`status`},defaults:{detail:``,label:``,name:``,status:`unknown`}}},events:[]}}},q={name:`Operational`,args:{detail:``,label:``,name:`Request portal`,status:`operational`,innerHTML:``},parameters:{confection:{tag:`cf-status-indicator`}}},J={name:`Degraded with detail`,args:{detail:`Reports may take longer than usual.`,label:``,name:`Cost reports`,status:`degraded`,innerHTML:``},parameters:{confection:{tag:`cf-status-indicator`}}},Y={name:`Outage with own label`,args:{detail:``,label:`Down since 14:32 UTC`,name:`Billing sync`,status:`outage`,innerHTML:``},parameters:{confection:{tag:`cf-status-indicator`}}},cr=[`Sample1`,`Sample2`,`Sample3`],q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
+- [\`status-pill\`](?path=/docs/components-status-status-pill--docs): a rounded label for a state in a table or list.
+- [\`incident-communication\`](?path=/docs/components-status-incident-communication--docs): the timeline for an incident.
+- [\`inline-message\`](?path=/docs/components-feedback-inline-message--docs): a short message with an icon.
+- [\`icon\`](?path=/docs/components-media-icon--docs): sizes the glyph.`,components:{"cf-status-indicator":{attributes:{detail:`detail`,label:`label`,name:`name`,status:`status`},defaults:{detail:``,label:``,name:``,status:`unknown`}}},events:[]}}},q={name:`Operational`,args:{detail:``,label:``,name:`Request portal`,status:`operational`,innerHTML:``},parameters:{confection:{tag:`cf-status-indicator`}}},J={name:`Degraded with detail`,args:{detail:`Reports may take longer than usual.`,label:``,name:`Cost reports`,status:`degraded`,innerHTML:``},parameters:{confection:{tag:`cf-status-indicator`}}},Y={name:`Outage with own label`,args:{detail:``,label:`Down since 14:32 UTC`,name:`Billing sync`,status:`outage`,innerHTML:``},parameters:{confection:{tag:`cf-status-indicator`}}},cr=[`Sample1`,`Sample2`,`Sample3`],q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
   "name": "Operational",
   "args": {
     "detail": "",
@@ -963,11 +963,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The message must stay on the page until the user acts on it: use \`alert-banner\`.
-- The message needs a decision before the user can continue: use \`modal-dialog\` or \`confirmation-dialog\`.
-- The message is about one field: use \`inline-validation-message\`.
-- The message has more than 1 sentence, a list, or several actions: use \`alert-banner\` or a callout.
-- The user must not miss the message and cannot undo the action: use \`alert-banner\` with the error variant.
+- The message must stay on the page until the user acts on it: use [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs).
+- The message needs a decision before the user can continue: use [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs) or [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs).
+- The message is about one field: use [\`inline-validation-message\`](?path=/docs/components-feedback-inline-validation-message--docs).
+- The message has more than 1 sentence, a list, or several actions: use [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs) or a callout.
+- The user must not miss the message and cannot undo the action: use [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs) with the error variant.
 
 ## Content rules
 
@@ -990,9 +990,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`alert-banner\`: a message that stays on the page.
-- \`modal-dialog\`, \`confirmation-dialog\`: messages that need a decision.
-- \`button\`: the Undo action is a text button.`,components:{"cf-toast":{attributes:{actionLabel:`action-label`,duration:`duration`,leaving:`leaving`,variant:`variant`},defaults:{actionLabel:``,duration:6e3,leaving:!1,variant:`info`}},"cf-toast-region":{attributes:{},defaults:{}}},events:[`cf-action`,`cf-close`]}}},X={name:`Success with an action`,args:{actionLabel:`Undo`,duration:0,leaving:!1,variant:`success`,innerHTML:`Project storefront-prod created`},parameters:{confection:{tag:`cf-toast`}}},Z={name:`Error message`,args:{actionLabel:``,duration:0,leaving:!1,variant:`error`,innerHTML:`The export failed. Try again.`},parameters:{confection:{tag:`cf-toast`}}},Q={name:`Toasts in a region`,args:{innerHTML:`<cf-toast variant="info" duration="0">Costs updated</cf-toast><cf-toast variant="warning" duration="0">Budget is at 90 percent</cf-toast>`},parameters:{confection:{tag:`cf-toast-region`},controls:{include:[`HTML`,`Data in the HTML`]}}},ei=[`Sample1`,`Sample2`,`Sample3`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+- [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): a message that stays on the page.
+- [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs), [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): messages that need a decision.
+- [\`button\`](?path=/docs/components-actions-button--docs): the Undo action is a text button.`,components:{"cf-toast":{attributes:{actionLabel:`action-label`,duration:`duration`,leaving:`leaving`,variant:`variant`},defaults:{actionLabel:``,duration:6e3,leaving:!1,variant:`info`}},"cf-toast-region":{attributes:{},defaults:{}}},events:[`cf-action`,`cf-close`]}}},X={name:`Success with an action`,args:{actionLabel:`Undo`,duration:0,leaving:!1,variant:`success`,innerHTML:`Project storefront-prod created`},parameters:{confection:{tag:`cf-toast`}}},Z={name:`Error message`,args:{actionLabel:``,duration:0,leaving:!1,variant:`error`,innerHTML:`The export failed. Try again.`},parameters:{confection:{tag:`cf-toast`}}},Q={name:`Toasts in a region`,args:{innerHTML:`<cf-toast variant="info" duration="0">Costs updated</cf-toast><cf-toast variant="warning" duration="0">Budget is at 90 percent</cf-toast>`},parameters:{confection:{tag:`cf-toast-region`},controls:{include:[`HTML`,`Data in the HTML`]}}},ei=[`Sample1`,`Sample2`,`Sample3`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
   "name": "Success with an action",
   "args": {
     "actionLabel": "Undo",

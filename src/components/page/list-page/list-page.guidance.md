@@ -29,7 +29,7 @@
 - 1.4.1 Use of color: environment and findings have text, and the findings badge states its meaning for assistive technology.
 - 1.4.10 Reflow: the table scrolls inside a focusable region. The page does not scroll sideways at 320 CSS pixels.
 - 2.5.8 Target size: controls are at least 44 px on narrow and default screens.
-- ARIA pattern: None beyond that of the `table`.
+- ARIA pattern: None of its own. For the rows, see `table`.
 
 ## Related items
 

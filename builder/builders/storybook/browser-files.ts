@@ -1,8 +1,10 @@
 // Every file of the browser of a library that is made from its description: the first page, the pages of the tokens, the pages of the components, and the
 // styles of the page around them. Decided here, without a file.
 import type { LibraryDescription } from '../../boundaries/library-description.ts';
-import { componentStories, literal } from './component-stories.ts';
-import type { StoryFile } from './component-stories.ts';
+import { componentStories } from './component-stories.ts';
+import { linkerOf } from './item-links.ts';
+import { literal } from './story-file.ts';
+import type { StoryFile } from './story-file.ts';
 import { tokenStories } from './token-stories.ts';
 
 /** The folder of the browser in a built library, and the folder of the stories in it. */
@@ -30,11 +32,10 @@ const welcome = ({ items, tokens, icons, prefix }: LibraryDescription): StoryFil
 });
 
 /** The files of the stories. Their paths start in the folder of the stories. */
-export const storyFiles = (library: LibraryDescription): readonly StoryFile[] => [
-  welcome(library),
-  ...tokenStories(library),
-  ...library.items.map((item) => componentStories(item, library.icons)),
-];
+export function storyFiles(library: LibraryDescription): readonly StoryFile[] {
+  const surroundings = { icons: library.icons, link: linkerOf(library) };
+  return [welcome(library), ...tokenStories(library), ...library.items.map((item) => componentStories(item, surroundings))];
+}
 
 /** The module that Storybook loads in the page of every story. */
 export const PREVIEW = `import '../styles.css';

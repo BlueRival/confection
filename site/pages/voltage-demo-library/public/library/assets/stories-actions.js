@@ -1,4 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_U3SVJJFR as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>s,default:()=>te}),te,i,a,o,s;function c(){return(c=e((()=>{n(),te={render:r,title:`Components/Actions/Button group`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:`The accessible name of the group.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},orientation:{control:`select`,options:[`horizontal`,`vertical`],name:`orientation`,description:`The direction of the buttons: horizontal or vertical.`,table:{category:`Settings`,type:{summary:`'horizontal' | 'vertical'`},defaultValue:{summary:`"horizontal"`}}},toolbar:{control:`boolean`,name:`toolbar`,description:`Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`attached`,`spaced`],name:`variant`,description:`How the buttons sit: attached or spaced.`,table:{category:`Settings`,type:{summary:`'attached' | 'spaced'`},defaultValue:{summary:`"attached"`}}},"cf-button-group slot ":{name:`default`,description:`The buttons.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A set of related buttons shown as one unit. Put `cf-button`, `cf-icon-button`, or native buttons inside it. With `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons. Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every button is a Tab stop.\n\n`<cf-button-group>`"}},confection:{guidance:`## When to use
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_U3SVJJFR as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>s,default:()=>te}),te,i,a,o,s;function c(){return(c=e((()=>{n(),te={render:r,title:`Components/Actions/Button group`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:`The accessible name of the group.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},orientation:{control:`select`,options:[`horizontal`,`vertical`],name:`orientation`,description:`The direction of the buttons: horizontal or vertical.`,table:{category:`Settings`,type:{summary:`'horizontal' | 'vertical'`},defaultValue:{summary:`"horizontal"`}}},toolbar:{control:`boolean`,name:`toolbar`,description:`Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`attached`,`spaced`],name:`variant`,description:`How the buttons sit: attached or spaced.`,table:{category:`Settings`,type:{summary:`'attached' | 'spaced'`},defaultValue:{summary:`"attached"`}}},"cf-button-group slot ":{name:`default`,description:`The buttons.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A set of related buttons shown as one unit. Put [`cf-button`](?path=/docs/components-actions-button--docs), [`cf-icon-button`](?path=/docs/components-actions-icon-button--docs), or native buttons inside it. With `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons. Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every button is a Tab stop.\n\n`<cf-button-group>`"}},confection:{guidance:`## When to use
 
 - 2 to 5 actions belong together and stay visible, such as "Download", "Copy link", and "Email report".
 - Previous and next controls that act on the same content.
@@ -6,16 +6,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- There are more than 5 actions, or they do not fit: use \`dropdown-menu\`.
-- The user chooses 1 of several modes and the choice stays selected: use \`segmented-control\`.
+- There are more than 5 actions, or they do not fit: use [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs).
+- The user chooses 1 of several modes and the choice stays selected: use [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs).
 - The buttons are the actions of a form: place them in a cluster or a stack, with the primary action first.
-- The items go to other pages: use \`tabs\`, \`primary-navigation\`, or \`pagination\`.
-- There is 1 action: use \`button\`.
+- The items go to other pages: use [\`tabs\`](?path=/docs/components-navigation-tabs--docs), [\`primary-navigation\`](?path=/docs/components-navigation-primary-navigation--docs), or [\`pagination\`](?path=/docs/components-navigation-pagination--docs).
+- There is 1 action: use [\`button\`](?path=/docs/components-actions-button--docs).
 
 ## Content rules
 
 1. Group buttons that act on the same thing. Name the group: "Share the October cost report", "Finding actions".
-2. Each button label starts with a verb and names the result. See \`button\`.
+2. Each button label starts with a verb and names the result. See [\`button\`](?path=/docs/components-actions-button--docs).
 3. Use the same button variant and size inside an attached group. Use secondary or tertiary buttons.
 4. Put the most used button first.
 5. Use at most 5 buttons. Use an icon on every button or on none.
@@ -32,10 +32,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`button\`, \`icon-button\`: the items in a group.
-- \`segmented-control\`: a group of options where 1 stays selected.
-- \`dropdown-menu\`: actions that do not fit.
-- \`pagination\`: previous and next controls for pages of results.`,components:{"cf-button-group":{attributes:{label:`label`,orientation:`orientation`,toolbar:`toolbar`,variant:`variant`},defaults:{label:``,orientation:`horizontal`,toolbar:!1,variant:`attached`}}},events:[]}}},i={name:`Attached actions on one report`,args:{label:`Share the October cost report`,orientation:`horizontal`,toolbar:!1,variant:`attached`,innerHTML:`<cf-button variant="secondary" icon-start="download">Download</cf-button><cf-button variant="secondary" icon-start="copy">Copy link</cf-button><cf-button variant="secondary" icon-start="mail">Email report</cf-button>`},parameters:{confection:{tag:`cf-button-group`}}},a={name:`Spaced actions of a form`,args:{label:`Submit the request`,orientation:`horizontal`,toolbar:!1,variant:`spaced`,innerHTML:`<cf-button>Submit request</cf-button><cf-button variant="secondary" >Save draft</cf-button>`},parameters:{confection:{tag:`cf-button-group`}}},o={name:`Vertical toolbar`,args:{label:`Pages of results`,orientation:`vertical`,toolbar:!0,variant:`attached`,innerHTML:`<cf-button variant="secondary" icon-start="arrow-left">Previous</cf-button><cf-button variant="secondary" icon-end="arrow-right">Next</cf-button>`},parameters:{confection:{tag:`cf-button-group`}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+- [\`button\`](?path=/docs/components-actions-button--docs), [\`icon-button\`](?path=/docs/components-actions-icon-button--docs): the items in a group.
+- [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs): a group of options where 1 stays selected.
+- [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): actions that do not fit.
+- [\`pagination\`](?path=/docs/components-navigation-pagination--docs): previous and next controls for pages of results.`,components:{"cf-button-group":{attributes:{label:`label`,orientation:`orientation`,toolbar:`toolbar`,variant:`variant`},defaults:{label:``,orientation:`horizontal`,toolbar:!1,variant:`attached`}}},events:[]}}},i={name:`Attached actions on one report`,args:{label:`Share the October cost report`,orientation:`horizontal`,toolbar:!1,variant:`attached`,innerHTML:`<cf-button variant="secondary" icon-start="download">Download</cf-button><cf-button variant="secondary" icon-start="copy">Copy link</cf-button><cf-button variant="secondary" icon-start="mail">Email report</cf-button>`},parameters:{confection:{tag:`cf-button-group`}}},a={name:`Spaced actions of a form`,args:{label:`Submit the request`,orientation:`horizontal`,toolbar:!1,variant:`spaced`,innerHTML:`<cf-button>Submit request</cf-button><cf-button variant="secondary" >Save draft</cf-button>`},parameters:{confection:{tag:`cf-button-group`}}},o={name:`Vertical toolbar`,args:{label:`Pages of results`,orientation:`vertical`,toolbar:!0,variant:`attached`,innerHTML:`<cf-button variant="secondary" icon-start="arrow-left">Previous</cf-button><cf-button variant="secondary" icon-end="arrow-right">Next</cf-button>`},parameters:{confection:{tag:`cf-button-group`}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
   "name": "Attached actions on one report",
   "args": {
     "label": "Share the October cost report",
@@ -85,10 +85,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The action goes to another page and does nothing else: use \`link\`. A button with \`href\` is allowed only for a call to action that starts a task, such as "Request a project".
-- The action is one of a set of choices that stay selected: use \`segmented-control\` or \`radio-group\`.
-- The action has no visible text and the meaning is a common symbol: use \`icon-button\`.
-- The action is one of several related actions in a toolbar: use \`button-group\`.
+- The action goes to another page and does nothing else: use [\`link\`](?path=/docs/components-actions-link--docs). A button with \`href\` is allowed only for a call to action that starts a task, such as "Request a project".
+- The action is one of a set of choices that stay selected: use [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs) or [\`radio-group\`](?path=/docs/components-inputs-radio-group--docs).
+- The action has no visible text and the meaning is a common symbol: use [\`icon-button\`](?path=/docs/components-actions-icon-button--docs).
+- The action is one of several related actions in a toolbar: use [\`button-group\`](?path=/docs/components-actions-button-group--docs).
 
 ## Content rules
 
@@ -110,11 +110,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`link\`: goes to another page.
-- \`icon-button\`: a button with only an icon.
-- \`button-group\`, \`split-button\`: related actions together.
-- \`confirmation-dialog\`: confirms a warning action.
-- \`form-field\`: the fields a submit button sends.`,components:{"cf-button":{attributes:{disabled:`disabled`,fullWidth:`full-width`,href:`href`,iconEnd:`icon-end`,iconStart:`icon-start`,label:`label`,loading:`loading`,name:`name`,size:`size`,target:`target`,type:`type`,value:`value`,variant:`variant`},defaults:{disabled:!1,fullWidth:!1,loading:!1,size:`md`,type:`button`,variant:`primary`}}},events:[]}}},u={name:`Primary action`,args:{disabled:!1,fullWidth:!1,loading:!1,size:`md`,type:`button`,variant:`primary`,innerHTML:`Submit request`},parameters:{confection:{tag:`cf-button`}}},d={name:`Secondary action with an icon`,args:{disabled:!1,fullWidth:!1,loading:!1,size:`lg`,type:`button`,variant:`secondary`,iconStart:`download`,innerHTML:`Export CSV`},parameters:{confection:{tag:`cf-button`}}},f={name:`Warning action that is running`,args:{disabled:!1,fullWidth:!1,loading:!0,size:`sm`,type:`button`,variant:`warning`,innerHTML:`Delete project`},parameters:{confection:{tag:`cf-button`}}},re=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+- [\`link\`](?path=/docs/components-actions-link--docs): goes to another page.
+- [\`icon-button\`](?path=/docs/components-actions-icon-button--docs): a button with only an icon.
+- [\`button-group\`](?path=/docs/components-actions-button-group--docs), [\`split-button\`](?path=/docs/components-actions-split-button--docs): related actions together.
+- [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a warning action.
+- [\`form-field\`](?path=/docs/components-inputs-form-field--docs): the fields a submit button sends.`,components:{"cf-button":{attributes:{disabled:`disabled`,fullWidth:`full-width`,href:`href`,iconEnd:`icon-end`,iconStart:`icon-start`,label:`label`,loading:`loading`,name:`name`,size:`size`,target:`target`,type:`type`,value:`value`,variant:`variant`},defaults:{disabled:!1,fullWidth:!1,loading:!1,size:`md`,type:`button`,variant:`primary`}}},events:[]}}},u={name:`Primary action`,args:{disabled:!1,fullWidth:!1,loading:!1,size:`md`,type:`button`,variant:`primary`,innerHTML:`Submit request`},parameters:{confection:{tag:`cf-button`}}},d={name:`Secondary action with an icon`,args:{disabled:!1,fullWidth:!1,loading:!1,size:`lg`,type:`button`,variant:`secondary`,iconStart:`download`,innerHTML:`Export CSV`},parameters:{confection:{tag:`cf-button`}}},f={name:`Warning action that is running`,args:{disabled:!1,fullWidth:!1,loading:!0,size:`sm`,type:`button`,variant:`warning`,innerHTML:`Delete project`},parameters:{confection:{tag:`cf-button`}}},re=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
   "name": "Primary action",
   "args": {
     "disabled": false,
@@ -170,8 +170,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The user should read and edit the value: use \`text-input\`.
-- The user copies a whole document or table: use \`export-button\`.
+- The user should read and edit the value: use [\`text-input\`](?path=/docs/components-inputs-text-input--docs).
+- The user copies a whole document or table: use [\`export-button\`](?path=/docs/components-actions-export-button--docs).
 - The value is a secret that the user should not place on a clipboard.
 
 ## Content rules
@@ -189,14 +189,14 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - 2.4.7 Focus visible: the focus ring meets 3:1.
 - 2.5.8 Target size (minimum): the button is at least 32 px; the default is 40 px.
 - 4.1.2 Name, role, value: a native \`button\` with a name that names the object.
-- 4.1.3 Status messages: "Copied" and "Could not copy" go through \`live-region-announcer\`.
+- 4.1.3 Status messages: "Copied" and "Could not copy" go through [\`live-region-announcer\`](?path=/docs/components-feedback-live-region-announcer--docs).
 
 ## Related items
 
-- \`live-region-announcer\`: announces the result.
-- \`button\`: the button is a \`button\`.
-- \`export-button\`: copies a whole view as a file.
-- \`code-block\`: shows a longer command.`,components:{"cf-copy-to-clipboard":{attributes:{disabled:`disabled`,duration:`duration`,iconOnly:`icon-only`,inline:`inline`,label:`label`,size:`size`,state:`state`,target:`target`,value:`value`,variant:`variant`},defaults:{disabled:!1,duration:2e3,iconOnly:!1,inline:!1,size:`md`,state:`idle`,target:``,value:``,variant:`secondary`}}},events:[`cf-copy`,`cf-copy-error`]}}},p={name:`Button that copies a value`,args:{disabled:!1,duration:2e3,iconOnly:!1,inline:!1,size:`md`,state:`idle`,target:``,value:`records-storefront-prod`,variant:`secondary`,label:`Copy project ID`,innerHTML:``},parameters:{confection:{tag:`cf-copy-to-clipboard`}}},m={name:`Icon only, inline, small`,args:{disabled:!1,duration:2e3,iconOnly:!0,inline:!0,size:`sm`,state:`idle`,target:``,value:`01F867-99257B-001217`,variant:`secondary`,label:`Copy billing account ID`,innerHTML:``},parameters:{confection:{tag:`cf-copy-to-clipboard`}}},h={name:`After a copy, with the command as content`,args:{disabled:!1,duration:864e5,iconOnly:!1,inline:!1,size:`md`,state:`copied`,target:``,value:``,variant:`tertiary`,label:`Copy command`,innerHTML:`cloud config set project records-prod`},parameters:{confection:{tag:`cf-copy-to-clipboard`}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+- [\`live-region-announcer\`](?path=/docs/components-feedback-live-region-announcer--docs): announces the result.
+- [\`button\`](?path=/docs/components-actions-button--docs): the button is a [\`button\`](?path=/docs/components-actions-button--docs).
+- [\`export-button\`](?path=/docs/components-actions-export-button--docs): copies a whole view as a file.
+- [\`code-block\`](?path=/docs/components-content-code-block--docs): shows a longer command.`,components:{"cf-copy-to-clipboard":{attributes:{disabled:`disabled`,duration:`duration`,iconOnly:`icon-only`,inline:`inline`,label:`label`,size:`size`,state:`state`,target:`target`,value:`value`,variant:`variant`},defaults:{disabled:!1,duration:2e3,iconOnly:!1,inline:!1,size:`md`,state:`idle`,target:``,value:``,variant:`secondary`}}},events:[`cf-copy`,`cf-copy-error`]}}},p={name:`Button that copies a value`,args:{disabled:!1,duration:2e3,iconOnly:!1,inline:!1,size:`md`,state:`idle`,target:``,value:`records-storefront-prod`,variant:`secondary`,label:`Copy project ID`,innerHTML:``},parameters:{confection:{tag:`cf-copy-to-clipboard`}}},m={name:`Icon only, inline, small`,args:{disabled:!1,duration:2e3,iconOnly:!0,inline:!0,size:`sm`,state:`idle`,target:``,value:`01F867-99257B-001217`,variant:`secondary`,label:`Copy billing account ID`,innerHTML:``},parameters:{confection:{tag:`cf-copy-to-clipboard`}}},h={name:`After a copy, with the command as content`,args:{disabled:!1,duration:864e5,iconOnly:!1,inline:!1,size:`md`,state:`copied`,target:``,value:``,variant:`tertiary`,label:`Copy command`,innerHTML:`cloud config set project records-prod`},parameters:{confection:{tag:`cf-copy-to-clipboard`}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Button that copies a value",
   "args": {
     "disabled": false,
@@ -271,15 +271,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The user downloads a fixed file such as a form: use a \`link\` with the download icon.
-- The user copies one value: use \`copy-to-clipboard\`.
-- The page has other actions in the same menu: use \`dropdown-menu\` or \`split-button\`.
+- The user downloads a fixed file such as a form: use a [\`link\`](?path=/docs/components-actions-link--docs) with the download icon.
+- The user copies one value: use [\`copy-to-clipboard\`](?path=/docs/components-actions-copy-to-clipboard--docs).
+- The page has other actions in the same menu: use [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs) or [\`split-button\`](?path=/docs/components-actions-split-button--docs).
 
 ## Content rules
 
 1. The label is "Export". With 1 format it names the format: "Export CSV".
 2. Format names are the file type and the extension: "CSV (.csv)".
-3. Tell the user when the file is ready, in a \`toast\` or on the page.
+3. Tell the user when the file is ready, in a [\`toast\`](?path=/docs/components-feedback-toast--docs) or on the page.
 
 ## Accessibility
 
@@ -289,15 +289,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - 2.4.7 Focus visible: the ring meets 3:1.
 - 2.5.8 Target size (minimum): the button and every item are at least 32 px tall; the default is 40 px.
 - 4.1.2 Name, role, value: with 2 or more formats the button sets \`aria-haspopup="menu"\`, \`aria-expanded\`, and \`aria-controls\`. While loading it sets \`aria-busy="true"\` and a hidden text "Preparing export".
-- 4.1.3 Status messages: "Preparing export" goes through \`live-region-announcer\`.
+- 4.1.3 Status messages: "Preparing export" goes through [\`live-region-announcer\`](?path=/docs/components-feedback-live-region-announcer--docs).
 
 ## Related items
 
-- \`split-button\`: the menu pattern it shares.
-- \`live-region-announcer\`: announces the loading state.
-- \`toast\`: tells the user the file is ready.
-- \`data-table\`: the usual place for an export button.
-- \`dropdown-menu\`: a menu of other actions.`,components:{"cf-export-button":{attributes:{align:`align`,disabled:`disabled`,label:`label`,loading:`loading`,open:`open`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],loading:!1,open:!1,size:`md`,variant:`secondary`}}},events:[`cf-export`,`cf-select`]}}},y={name:`Every format`,args:{align:`start`,disabled:!1,items:[],loading:!1,open:!1,size:`md`,variant:`secondary`,formats:[`csv`,`xlsx`,`pdf`],innerHTML:``},parameters:{confection:{tag:`cf-export-button`}}},b={name:`One format, primary`,args:{align:`start`,disabled:!1,items:[],loading:!1,open:!1,size:`md`,variant:`primary`,formats:[`csv`],label:`Export findings`,innerHTML:``},parameters:{confection:{tag:`cf-export-button`}}},x={name:`Open, small, two formats`,args:{align:`start`,disabled:!1,items:[],loading:!1,open:!0,size:`sm`,variant:`secondary`,formats:[`xlsx`,`pdf`],innerHTML:``},parameters:{confection:{tag:`cf-export-button`}}},ce=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+- [\`split-button\`](?path=/docs/components-actions-split-button--docs): the menu pattern it shares.
+- [\`live-region-announcer\`](?path=/docs/components-feedback-live-region-announcer--docs): announces the loading state.
+- [\`toast\`](?path=/docs/components-feedback-toast--docs): tells the user the file is ready.
+- [\`data-table\`](?path=/docs/components-data-display-data-table--docs): the usual place for an export button.
+- [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): a menu of other actions.`,components:{"cf-export-button":{attributes:{align:`align`,disabled:`disabled`,label:`label`,loading:`loading`,open:`open`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],loading:!1,open:!1,size:`md`,variant:`secondary`}}},events:[`cf-export`,`cf-select`]}}},y={name:`Every format`,args:{align:`start`,disabled:!1,items:[],loading:!1,open:!1,size:`md`,variant:`secondary`,formats:[`csv`,`xlsx`,`pdf`],innerHTML:``},parameters:{confection:{tag:`cf-export-button`}}},b={name:`One format, primary`,args:{align:`start`,disabled:!1,items:[],loading:!1,open:!1,size:`md`,variant:`primary`,formats:[`csv`],label:`Export findings`,innerHTML:``},parameters:{confection:{tag:`cf-export-button`}}},x={name:`Open, small, two formats`,args:{align:`start`,disabled:!1,items:[],loading:!1,open:!0,size:`sm`,variant:`secondary`,formats:[`xlsx`,`pdf`],innerHTML:``},parameters:{confection:{tag:`cf-export-button`}}},ce=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
   "name": "Every format",
   "args": {
     "align": "start",
@@ -367,9 +367,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The page has room for the action in its heading, and people see it there: use \`button\`.
-- The button would open 2 to 5 related actions: use \`speed-dial\`.
-- The action applies to one row or one card: place an \`icon-button\` there.
+- The page has room for the action in its heading, and people see it there: use [\`button\`](?path=/docs/components-actions-button--docs).
+- The button would open 2 to 5 related actions: use [\`speed-dial\`](?path=/docs/components-actions-speed-dial--docs).
+- The action applies to one row or one card: place an [\`icon-button\`](?path=/docs/components-actions-icon-button--docs) there.
 - The action deletes or cannot be undone. A button that is always under the thumb is pressed by mistake.
 
 ## Content rules
@@ -378,7 +378,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 2. Name the action with a verb and a thing: "Add a project".
 3. Set \`extended\` when the icon alone does not say what the button does. Only a few icons do, such as a plus sign.
 4. Place it last in the page. On a page that can be shorter than the window, make the container a column that fills the window: \`display: flex; flex-direction: column; min-block-size: 100dvh\`.
-5. On a page with a \`bottom-navigation\`, place it just before that bar and add two rules to the CSS of the page: \`cf-floating-action-button { inset-block-end: 5.5rem }\` and \`cf-floating-action-button + cf-bottom-navigation { margin-block-start: 0 }\`.
+5. On a page with a [\`bottom-navigation\`](?path=/docs/components-navigation-bottom-navigation--docs), place it just before that bar and add two rules to the CSS of the page: \`cf-floating-action-button { inset-block-end: 5.5rem }\` and \`cf-floating-action-button + cf-bottom-navigation { margin-block-start: 0 }\`.
 6. Leave it out when the action is not available. It has no disabled state.
 
 ## Accessibility
@@ -390,10 +390,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`button\`: an action in the flow of the page.
-- \`icon-button\`: a small action with only an icon.
-- \`speed-dial\`: a floating button that opens a few actions.
-- \`bottom-navigation\`: the main sections at the same edge.`,components:{"cf-floating-action-button":{attributes:{extended:`extended`,href:`href`,icon:`icon`,label:`label`},defaults:{extended:!1,icon:`plus`,label:``}}},events:[]}}},S={name:`Icon only`,args:{extended:!1,icon:`plus`,label:`Add a project`,innerHTML:``},parameters:{confection:{tag:`cf-floating-action-button`}}},C={name:`With its label shown`,args:{extended:!0,icon:`edit`,label:`Write a message`,innerHTML:``},parameters:{confection:{tag:`cf-floating-action-button`}}},w={name:`Link`,args:{extended:!0,icon:`upload`,label:`Upload a document`,href:`#upload`,innerHTML:``},parameters:{confection:{tag:`cf-floating-action-button`}}},et=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+- [\`button\`](?path=/docs/components-actions-button--docs): an action in the flow of the page.
+- [\`icon-button\`](?path=/docs/components-actions-icon-button--docs): a small action with only an icon.
+- [\`speed-dial\`](?path=/docs/components-actions-speed-dial--docs): a floating button that opens a few actions.
+- [\`bottom-navigation\`](?path=/docs/components-navigation-bottom-navigation--docs): the main sections at the same edge.`,components:{"cf-floating-action-button":{attributes:{extended:`extended`,href:`href`,icon:`icon`,label:`label`},defaults:{extended:!1,icon:`plus`,label:``}}},events:[]}}},S={name:`Icon only`,args:{extended:!1,icon:`plus`,label:`Add a project`,innerHTML:``},parameters:{confection:{tag:`cf-floating-action-button`}}},C={name:`With its label shown`,args:{extended:!0,icon:`edit`,label:`Write a message`,innerHTML:``},parameters:{confection:{tag:`cf-floating-action-button`}}},w={name:`Link`,args:{extended:!0,icon:`upload`,label:`Upload a document`,href:`#upload`,innerHTML:``},parameters:{confection:{tag:`cf-floating-action-button`}}},et=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "Icon only",
   "args": {
     "extended": false,
@@ -441,11 +441,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The icon is not a common symbol, or there is room for a label: use \`button\` with a label and an icon.
-- The action opens a list of actions: use \`dropdown-menu\` with \`icon-only\`.
-- The action goes to another page and does nothing else: use \`link\`.
-- The user chooses 1 of several modes: use \`segmented-control\`.
-- The action is the main action of a task: use \`button\` with a label.
+- The icon is not a common symbol, or there is room for a label: use [\`button\`](?path=/docs/components-actions-button--docs) with a label and an icon.
+- The action opens a list of actions: use [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs) with \`icon-only\`.
+- The action goes to another page and does nothing else: use [\`link\`](?path=/docs/components-actions-link--docs).
+- The user chooses 1 of several modes: use [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs).
+- The action is the main action of a task: use [\`button\`](?path=/docs/components-actions-button--docs) with a label.
 
 ## Content rules
 
@@ -470,11 +470,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`button\`: a button with a visible label. Icon button reuses its classes.
-- \`tooltip\`: shows the label.
-- \`button-group\`: related icon buttons shown as one unit.
-- \`dropdown-menu\`: an icon-only trigger that opens a list of actions.
-- \`segmented-control\`: 1 choice from a set of modes.`,components:{"cf-icon-button":{attributes:{badge:`badge`,badgeLabel:`badge-label`,disabled:`disabled`,dot:`dot`,href:`href`,icon:`icon`,label:`label`,noTooltip:`no-tooltip`,pressed:`pressed`,size:`size`,target:`target`,toggle:`toggle`,tooltipPlacement:`tooltip-placement`,variant:`variant`},defaults:{disabled:!1,dot:!1,icon:`info`,label:``,noTooltip:!1,pressed:!1,size:`md`,toggle:!1,tooltipPlacement:`bottom`,variant:`secondary`}}},events:[`cf-toggle`]}}},D={name:`Primary action`,args:{disabled:!1,dot:!1,icon:`plus`,label:`Add project`,noTooltip:!1,pressed:!1,size:`md`,toggle:!1,tooltipPlacement:`bottom`,variant:`primary`,innerHTML:``},parameters:{confection:{tag:`cf-icon-button`}}},O={name:`Toggle that is on, with a count`,args:{disabled:!1,dot:!1,icon:`bell`,label:`Watch the project`,noTooltip:!1,pressed:!0,size:`lg`,toggle:!0,tooltipPlacement:`bottom`,variant:`secondary`,badge:`3`,badgeLabel:`3 changes`,innerHTML:``},parameters:{confection:{tag:`cf-icon-button`}}},k={name:`Small, not available, with a dot`,args:{disabled:!0,dot:!0,icon:`download`,label:`Download the January export`,noTooltip:!1,pressed:!1,size:`sm`,toggle:!1,tooltipPlacement:`bottom`,variant:`tertiary`,badgeLabel:`new`,innerHTML:``},parameters:{confection:{tag:`cf-icon-button`}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+- [\`button\`](?path=/docs/components-actions-button--docs): a button with a visible label. Icon button reuses its classes.
+- [\`tooltip\`](?path=/docs/components-overlays-tooltip--docs): shows the label.
+- [\`button-group\`](?path=/docs/components-actions-button-group--docs): related icon buttons shown as one unit.
+- [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): an icon-only trigger that opens a list of actions.
+- [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs): 1 choice from a set of modes.`,components:{"cf-icon-button":{attributes:{badge:`badge`,badgeLabel:`badge-label`,disabled:`disabled`,dot:`dot`,href:`href`,icon:`icon`,label:`label`,noTooltip:`no-tooltip`,pressed:`pressed`,size:`size`,target:`target`,toggle:`toggle`,tooltipPlacement:`tooltip-placement`,variant:`variant`},defaults:{disabled:!1,dot:!1,icon:`info`,label:``,noTooltip:!1,pressed:!1,size:`md`,toggle:!1,tooltipPlacement:`bottom`,variant:`secondary`}}},events:[`cf-toggle`]}}},D={name:`Primary action`,args:{disabled:!1,dot:!1,icon:`plus`,label:`Add project`,noTooltip:!1,pressed:!1,size:`md`,toggle:!1,tooltipPlacement:`bottom`,variant:`primary`,innerHTML:``},parameters:{confection:{tag:`cf-icon-button`}}},O={name:`Toggle that is on, with a count`,args:{disabled:!1,dot:!1,icon:`bell`,label:`Watch the project`,noTooltip:!1,pressed:!0,size:`lg`,toggle:!0,tooltipPlacement:`bottom`,variant:`secondary`,badge:`3`,badgeLabel:`3 changes`,innerHTML:``},parameters:{confection:{tag:`cf-icon-button`}}},k={name:`Small, not available, with a dot`,args:{disabled:!0,dot:!0,icon:`download`,label:`Download the January export`,noTooltip:!1,pressed:!1,size:`sm`,toggle:!1,tooltipPlacement:`bottom`,variant:`tertiary`,badgeLabel:`new`,innerHTML:``},parameters:{confection:{tag:`cf-icon-button`}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "Primary action",
   "args": {
     "disabled": false,
@@ -545,10 +545,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The action changes data or starts a task on the current page: use \`button\`.
-- The action is a call to action that starts a task, such as "Request a project": use \`button\` with \`href\`.
-- The link is one of a set of page-level destinations: use \`breadcrumb\`, \`tabs\`, or a navigation component.
-- The link sits in a list of pages of results: use \`pagination\`.
+- The action changes data or starts a task on the current page: use [\`button\`](?path=/docs/components-actions-button--docs).
+- The action is a call to action that starts a task, such as "Request a project": use [\`button\`](?path=/docs/components-actions-button--docs) with \`href\`.
+- The link is one of a set of page-level destinations: use [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs), [\`tabs\`](?path=/docs/components-navigation-tabs--docs), or a navigation component.
+- The link sits in a list of pages of results: use [\`pagination\`](?path=/docs/components-navigation-pagination--docs).
 
 ## Content rules
 
@@ -572,10 +572,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`button\`: starts an action.
-- \`breadcrumb\`, \`tabs\`, \`pagination\`: navigation between pages and views.
-- \`icon\`: the icons used for the trailing arrow and the external-site mark.
-- \`visually-hidden-text\`: the hidden "(opens in a new tab)" text.`,components:{"cf-link":{attributes:{arrow:`arrow`,external:`external`,href:`href`,variant:`variant`},defaults:{arrow:!1,external:!1,href:``,variant:`default`}}},events:[]}}},N={name:`Link in a line of text`,args:{arrow:!1,external:!1,href:`#cost-report`,variant:`default`,innerHTML:`Read the October cost report`},parameters:{confection:{tag:`cf-link`}}},P={name:`Link with an arrow`,args:{arrow:!0,external:!1,href:`#findings`,variant:`standalone`,innerHTML:`View all findings`},parameters:{confection:{tag:`cf-link`}}},F={name:`Link to another site`,args:{arrow:!1,external:!0,href:`#guide`,variant:`default`,innerHTML:`Open the security guide`},parameters:{confection:{tag:`cf-link`}}},I=[`Sample1`,`Sample2`,`Sample3`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+- [\`button\`](?path=/docs/components-actions-button--docs): starts an action.
+- [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs), [\`tabs\`](?path=/docs/components-navigation-tabs--docs), [\`pagination\`](?path=/docs/components-navigation-pagination--docs): navigation between pages and views.
+- [\`icon\`](?path=/docs/components-media-icon--docs): the icons used for the trailing arrow and the external-site mark.
+- [\`visually-hidden-text\`](?path=/docs/components-content-visually-hidden-text--docs): the hidden "(opens in a new tab)" text.`,components:{"cf-link":{attributes:{arrow:`arrow`,external:`external`,href:`href`,variant:`variant`},defaults:{arrow:!1,external:!1,href:``,variant:`default`}}},events:[]}}},N={name:`Link in a line of text`,args:{arrow:!1,external:!1,href:`#cost-report`,variant:`default`,innerHTML:`Read the October cost report`},parameters:{confection:{tag:`cf-link`}}},P={name:`Link with an arrow`,args:{arrow:!0,external:!1,href:`#findings`,variant:`standalone`,innerHTML:`View all findings`},parameters:{confection:{tag:`cf-link`}}},F={name:`Link to another site`,args:{arrow:!1,external:!0,href:`#guide`,variant:`default`,innerHTML:`Open the security guide`},parameters:{confection:{tag:`cf-link`}}},I=[`Sample1`,`Sample2`,`Sample3`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
   "name": "Link in a line of text",
   "args": {
     "arrow": false,
@@ -622,7 +622,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   label: string;
   icon?: string;
   disabled?: boolean;
-}`},defaultValue:{summary:`[]`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The size of the control: sm, md, or lg.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},value:{control:`text`,name:`value`,description:`The value of the chosen option.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},values:{control:`object`,name:`values`,description:"The values of the chosen options, when `multiple` is on.",table:{category:`Settings`,type:{summary:`string[]`},defaultValue:{summary:`[]`}}},"cf-segmented-control slot ":{name:`default`,description:"The `cf-segmented-control-option` elements.",control:!1,table:{category:`Slots`}},"cf-segmented-control-option disabled":{control:!1,name:`disabled`,description:`Turns the item off: it cannot be used and the keyboard skips it.`,table:{category:`Settings of cf-segmented-control-option`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-segmented-control-option icon":{control:!1,name:`icon`,description:`The icon to show.`,table:{category:`Settings of cf-segmented-control-option`,type:{summary:`string`}}},"cf-segmented-control-option value":{control:!1,name:`value`,description:`The value of the option, which becomes the value of the control when chosen.`,table:{category:`Settings of cf-segmented-control-option`,type:{summary:`string`}}},"cf-segmented-control-option slot ":{name:`default`,description:`The label text.`,control:!1,table:{category:`Slots of cf-segmented-control-option`}}},parameters:{docs:{description:{component:"A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and Calendar. Put one `cf-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option. With `multiple` the user chooses any number of options, such as Bold and Italic. Each segment is then a button that is on or off, and the choice is in `values` in place of `value`. Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.\n\n`<cf-segmented-control>` `<cf-segmented-control-option>`"}},confection:{guidance:'## When to use\n\n- The user switches the view of the same content, such as List, Board, and Calendar.\n- The user switches a period or a scale, such as Day, Week, and Month.\n- The user turns several related things on and off at once, such as Open and Closed items in a list: set `multiple`.\n- There are 2 to 5 short options and the user benefits from seeing all of them at once.\n\n## When not to use\n\n- The choice is a value in a form that is submitted later: use `radio-group`.\n- Each option shows different content in its own panel: use `tabs`.\n- The options go to other pages: use `primary-navigation` or `side-navigation`.\n- The options are actions rather than a choice: use `button-group`.\n- There are more than 5 options, or the labels are long: use `select`.\n- The control turns 1 setting on or off: use `switch`.\n\n## Content rules\n\n1. Use 2 to 5 options. Each label is 1 or 2 words in sentence case with no final period: "List", "Board", "Calendar".\n2. Order options from the most used to the least used, or in a natural order such as Day, Week, Month.\n3. Use an icon on every option or on none. Do not use an icon without a label.\n4. The group label names what the options change: "View", "Period". Do not repeat the word "options".\n5. All options show the same content in different ways. The options do not start actions.\n6. With `multiple`, every combination makes sense, and so does no choice at all.\n\n## Accessibility\n\n- 1.4.1 Use of color: the selected segment has a raised surface, a 2 px border, and a heavier label, not a color change alone.\n- 1.4.3 Contrast (minimum): segment text meets 4.5:1 on the track and on the selected surface in both modes.\n- 1.4.11 Non-text contrast: the selected border meets 3:1 against the track.\n- 2.1.1 Keyboard: the arrow keys, Home, End, Tab, Space, and Enter all work.\n- 2.4.7 Focus visible: the focus ring meets 3:1 against the track in both modes.\n- 2.5.8 Target size (minimum): every segment is 26 px or taller and at least as wide as it is tall, which meets the 24 px minimum.\n- 4.1.2 Name, role, value: the container has `role="radiogroup"` and an accessible label. Each segment has `role="radio"` and `aria-checked`. A segment with an icon and a hidden label keeps its name in `aria-label`. With `multiple` the container has `role="group"` and each segment is a button with `aria-pressed`, reached with Tab. A disabled segment sets `aria-disabled`.\n- ARIA pattern: Radio Group (WAI-ARIA Authoring Practices), with roving `tabindex`. With `multiple`: Button, as toggle buttons.\n\n## Related items\n\n- `radio-group`: a choice in a form, shown as radio buttons.\n- `tabs`: options that each show their own panel.\n- `button-group`: related actions.\n- `select`: a choice from a long list.\n- `switch`: 1 setting on or off.',components:{"cf-segmented-control":{attributes:{disabled:`disabled`,fullWidth:`full-width`,label:`label`,multiple:`multiple`,name:`name`,size:`size`,value:`value`},defaults:{disabled:!1,fullWidth:!1,label:``,multiple:!1,options:[],size:`md`,value:``,values:[]}},"cf-segmented-control-option":{attributes:{disabled:`disabled`,icon:`icon`,value:`value`},defaults:{disabled:!1}}},events:[]}}},z={name:`Options as content, with icons`,args:{disabled:!1,fullWidth:!1,label:`View`,multiple:!1,options:[],size:`md`,value:`list`,values:[],innerHTML:`<cf-segmented-control-option value="list" icon="document">List</cf-segmented-control-option><cf-segmented-control-option value="board" icon="chart">Board</cf-segmented-control-option><cf-segmented-control-option value="calendar" icon="calendar">Calendar</cf-segmented-control-option>`},parameters:{confection:{tag:`cf-segmented-control`}}},B={name:`Options as a setting, full width`,args:{disabled:!1,fullWidth:!0,label:`Environment`,multiple:!1,options:[{value:`test`,label:`Test`},{value:`staging`,label:`Staging`},{value:`production`,label:`Production`}],size:`md`,value:`production`,values:[],innerHTML:``},parameters:{confection:{tag:`cf-segmented-control`}}},V={name:`Small, more than one choice, with an option that is not available`,args:{disabled:!1,fullWidth:!1,label:`Show`,multiple:!0,options:[],size:`sm`,value:``,values:[`open`,`closed`],innerHTML:`<cf-segmented-control-option value="open">Open</cf-segmented-control-option><cf-segmented-control-option value="closed">Closed</cf-segmented-control-option><cf-segmented-control-option value="archived" disabled>Archived</cf-segmented-control-option>`},parameters:{confection:{tag:`cf-segmented-control`}}},it=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
+}`},defaultValue:{summary:`[]`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The size of the control: sm, md, or lg.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},value:{control:`text`,name:`value`,description:`The value of the chosen option.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},values:{control:`object`,name:`values`,description:"The values of the chosen options, when `multiple` is on.",table:{category:`Settings`,type:{summary:`string[]`},defaultValue:{summary:`[]`}}},"cf-segmented-control slot ":{name:`default`,description:"The `cf-segmented-control-option` elements.",control:!1,table:{category:`Slots`}},"cf-segmented-control-option disabled":{control:!1,name:`disabled`,description:`Turns the item off: it cannot be used and the keyboard skips it.`,table:{category:`Settings of cf-segmented-control-option`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-segmented-control-option icon":{control:!1,name:`icon`,description:`The icon to show.`,table:{category:`Settings of cf-segmented-control-option`,type:{summary:`string`}}},"cf-segmented-control-option value":{control:!1,name:`value`,description:`The value of the option, which becomes the value of the control when chosen.`,table:{category:`Settings of cf-segmented-control-option`,type:{summary:`string`}}},"cf-segmented-control-option slot ":{name:`default`,description:`The label text.`,control:!1,table:{category:`Slots of cf-segmented-control-option`}}},parameters:{docs:{description:{component:"A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and Calendar. Put one `cf-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option. With `multiple` the user chooses any number of options, such as Bold and Italic. Each segment is then a button that is on or off, and the choice is in `values` in place of `value`. Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.\n\n`<cf-segmented-control>` `<cf-segmented-control-option>`"}},confection:{guidance:'## When to use\n\n- The user switches the view of the same content, such as List, Board, and Calendar.\n- The user switches a period or a scale, such as Day, Week, and Month.\n- The user turns several related things on and off at once, such as Open and Closed items in a list: set `multiple`.\n- There are 2 to 5 short options and the user benefits from seeing all of them at once.\n\n## When not to use\n\n- The choice is a value in a form that is submitted later: use [`radio-group`](?path=/docs/components-inputs-radio-group--docs).\n- Each option shows different content in its own panel: use [`tabs`](?path=/docs/components-navigation-tabs--docs).\n- The options go to other pages: use [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs) or [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs).\n- The options are actions rather than a choice: use [`button-group`](?path=/docs/components-actions-button-group--docs).\n- There are more than 5 options, or the labels are long: use [`select`](?path=/docs/components-inputs-select--docs).\n- The control turns 1 setting on or off: use [`switch`](?path=/docs/components-inputs-switch--docs).\n\n## Content rules\n\n1. Use 2 to 5 options. Each label is 1 or 2 words in sentence case with no final period: "List", "Board", "Calendar".\n2. Order options from the most used to the least used, or in a natural order such as Day, Week, Month.\n3. Use an icon on every option or on none. Do not use an icon without a label.\n4. The group label names what the options change: "View", "Period". Do not repeat the word "options".\n5. All options show the same content in different ways. The options do not start actions.\n6. With `multiple`, every combination makes sense, and so does no choice at all.\n\n## Accessibility\n\n- 1.4.1 Use of color: the selected segment has a raised surface, a 2 px border, and a heavier label, not a color change alone.\n- 1.4.3 Contrast (minimum): segment text meets 4.5:1 on the track and on the selected surface in both modes.\n- 1.4.11 Non-text contrast: the selected border meets 3:1 against the track.\n- 2.1.1 Keyboard: the arrow keys, Home, End, Tab, Space, and Enter all work.\n- 2.4.7 Focus visible: the focus ring meets 3:1 against the track in both modes.\n- 2.5.8 Target size (minimum): every segment is 26 px or taller and at least as wide as it is tall, which meets the 24 px minimum.\n- 4.1.2 Name, role, value: the container has `role="radiogroup"` and an accessible label. Each segment has `role="radio"` and `aria-checked`. A segment with an icon and a hidden label keeps its name in `aria-label`. With `multiple` the container has `role="group"` and each segment is a button with `aria-pressed`, reached with Tab. A disabled segment sets `aria-disabled`.\n- ARIA pattern: Radio Group (WAI-ARIA Authoring Practices), with roving `tabindex`. With `multiple`: Button, as toggle buttons.\n\n## Related items\n\n- [`radio-group`](?path=/docs/components-inputs-radio-group--docs): a choice in a form, shown as radio buttons.\n- [`tabs`](?path=/docs/components-navigation-tabs--docs): options that each show their own panel.\n- [`button-group`](?path=/docs/components-actions-button-group--docs): related actions.\n- [`select`](?path=/docs/components-inputs-select--docs): a choice from a long list.\n- [`switch`](?path=/docs/components-inputs-switch--docs): 1 setting on or off.',components:{"cf-segmented-control":{attributes:{disabled:`disabled`,fullWidth:`full-width`,label:`label`,multiple:`multiple`,name:`name`,size:`size`,value:`value`},defaults:{disabled:!1,fullWidth:!1,label:``,multiple:!1,options:[],size:`md`,value:``,values:[]}},"cf-segmented-control-option":{attributes:{disabled:`disabled`,icon:`icon`,value:`value`},defaults:{disabled:!1}}},events:[]}}},z={name:`Options as content, with icons`,args:{disabled:!1,fullWidth:!1,label:`View`,multiple:!1,options:[],size:`md`,value:`list`,values:[],innerHTML:`<cf-segmented-control-option value="list" icon="document">List</cf-segmented-control-option><cf-segmented-control-option value="board" icon="chart">Board</cf-segmented-control-option><cf-segmented-control-option value="calendar" icon="calendar">Calendar</cf-segmented-control-option>`},parameters:{confection:{tag:`cf-segmented-control`}}},B={name:`Options as a setting, full width`,args:{disabled:!1,fullWidth:!0,label:`Environment`,multiple:!1,options:[{value:`test`,label:`Test`},{value:`staging`,label:`Staging`},{value:`production`,label:`Production`}],size:`md`,value:`production`,values:[],innerHTML:``},parameters:{confection:{tag:`cf-segmented-control`}}},V={name:`Small, more than one choice, with an option that is not available`,args:{disabled:!1,fullWidth:!1,label:`Show`,multiple:!0,options:[],size:`sm`,value:``,values:[`open`,`closed`],innerHTML:`<cf-segmented-control-option value="open">Open</cf-segmented-control-option><cf-segmented-control-option value="closed">Closed</cf-segmented-control-option><cf-segmented-control-option value="archived" disabled>Archived</cf-segmented-control-option>`},parameters:{confection:{tag:`cf-segmented-control`}}},it=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
   "name": "Options as content, with icons",
   "args": {
     "disabled": false,
@@ -701,8 +701,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- Moving between sections inside the page content: use \`link\` with an in-page anchor.
-- Opening a menu or a panel: use \`button\`.
+- Moving between sections inside the page content: use [\`link\`](?path=/docs/components-actions-link--docs) with an in-page anchor.
+- Opening a menu or a panel: use [\`button\`](?path=/docs/components-actions-button--docs).
 - A page with no repeated blocks before the content, such as a single-purpose sign-in page: omit the skip link.
 
 ## Content rules
@@ -715,16 +715,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - 2.4.1 Bypass blocks: the link is the mechanism that lets keyboard users skip the repeated blocks.
 - 2.4.7 Focus visible: the link is visible when focused, with a ring that meets 3:1 against the navy surface.
-- 1.4.3 Contrast (minimum): \`color.text.on-brand\` on \`color.background.brand\` meets 4.5:1 in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.on-brand\`](?path=/story/tokens-colors--all) on [\`color.background.brand\`](?path=/story/tokens-colors--all) meets 4.5:1 in both modes.
 - 2.5.8 Target size (minimum): the link is 48 px tall.
 - 4.1.2 Name, role, value: the native \`a\` element gives the role and the visible text gives the name.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`app-header\`: the skip link comes before it.
-- \`link\`: an in-page anchor inside the content.
-- \`primary-navigation\`: the repeated block that the skip link bypasses.`,components:{},events:[]}}},U={name:`Link to the main content, shown`,args:{innerHTML:`<a class="cf-skip-link cf-skip-link--visible" href="#main">Skip to main content</a>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W={name:`Link to the navigation, shown`,args:{innerHTML:`<a class="cf-skip-link cf-skip-link--visible" href="#navigation">Skip to navigation</a>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},G={name:`Link to the search, hidden until it has the focus`,args:{innerHTML:`<a class="cf-skip-link" href="#search">Skip to search</a><p>A link to the search is hidden above this line. It shows when the Tab key moves the focus to it.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},st=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+- [\`app-header\`](?path=/docs/components-navigation-app-header--docs): the skip link comes before it.
+- [\`link\`](?path=/docs/components-actions-link--docs): an in-page anchor inside the content.
+- [\`primary-navigation\`](?path=/docs/components-navigation-primary-navigation--docs): the repeated block that the skip link bypasses.`,components:{},events:[]}}},U={name:`Link to the main content, shown`,args:{innerHTML:`<a class="cf-skip-link cf-skip-link--visible" href="#main">Skip to main content</a>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W={name:`Link to the navigation, shown`,args:{innerHTML:`<a class="cf-skip-link cf-skip-link--visible" href="#navigation">Skip to navigation</a>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},G={name:`Link to the search, hidden until it has the focus`,args:{innerHTML:`<a class="cf-skip-link" href="#search">Skip to search</a><p>A link to the search is hidden above this line. It shows when the Tab key moves the focus to it.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},st=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
   "name": "Link to the main content, shown",
   "args": {
     "innerHTML": "<a class=\\"cf-skip-link cf-skip-link--visible\\" href=\\"#main\\">Skip to main content</a>"
@@ -765,25 +765,25 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   }
 }`,...G.parameters?.docs?.source}}}})))()}var lt=t({Sample1:()=>K,Sample2:()=>q,Sample3:()=>J,__namedExportsOrder:()=>Y,default:()=>ut}),ut,K,q,J,Y;function dt(){return(dt=e((()=>{n(),ut={render:r,title:`Components/Actions/Speed dial`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},icon:{control:`select`,options:`.info.warning.emergency.error.success.check.minus.plus.close.menu.search.chevron-down.chevron-up.chevron-left.chevron-right.arrow-right.arrow-left.arrow-up.arrow-down.sort.more-horizontal.external.download.upload.filter.edit.trash.copy.eye.eye-off.home.settings.bell.document.chart.lock.help.clock.printer.folder.sun.moon.globe.cloud.shield.calendar.person.building.mail.phone.map-pin.paste.cut.save.undo.redo.refresh.sync.share.link.unlink.attach.send.reply.forward.archive.pin.bookmark.flag.star.heart.thumbs-up.thumbs-down.zoom-in.zoom-out.expand.collapse.maximize.minimize.drag-handle.more-vertical.sort-ascending.sort-descending.add-circle.remove-circle.power.log-in.log-out.users.user-add.user-check.briefcase.chat.comment.map.compass.cloud-upload.cloud-download.database.server.folder-open.file.image.camera.video.microphone.speaker.volume.mute.headphones.book.tag.key.unlock.shield-check.credit-card.cart.bag.gift.truck.package.wallet.receipt.calculator.lightbulb.rocket.target.trophy.award.graduation-cap.play.pause.stop.skip-forward.skip-back.fast-forward.rewind.repeat.shuffle.bold.italic.underline.strikethrough.heading.list.list-ordered.checklist.quote.code.terminal.align-left.align-center.align-right.align-justify.indent.outdent.table.columns.grid.layout.chart-line.chart-pie.trending-up.trending-down.activity.gauge.bug.wrench.sliders.toggle.monitor.laptop.tablet.phone-device.wifi.bluetooth.battery.plug.qr-code.fingerprint.accessibility.language.hourglass.history`.split(`.`),name:`icon`,description:`The icon of the button while the actions are hidden.`,table:{category:`Settings`,type:{summary:`IconName`,detail:`"code" | "link" | "map" | "menu" | "search" | "table" | "video" | "filter" | "image" | "stop" | "success" | "warning" | "error" | "info" | "close" | "copy" | "cut" | "paste" | "pause" | "play" | "toggle" | "heading" | "key" | "document" | "external" | "history" | "sort" | "accessibility" | "activity" | "chart" | "columns" | "emergency" | "gauge" | "help" | "language" | "save" | "settings" | "share" | "target" | "repeat" | "bold" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-left" | "arrow-up" | "arrow-down" | "more-horizontal" | "download" | "upload" | "edit" | "trash" | "eye" | "eye-off" | "home" | "bell" | "lock" | "clock" | "printer" | "folder" | "sun" | "moon" | "globe" | "cloud" | "shield" | "calendar" | "person" | "building" | "mail" | "phone" | "map-pin" | "undo" | "redo" | "refresh" | "sync" | "unlink" | "attach" | "send" | "reply" | "forward" | "archive" | "pin" | "bookmark" | "flag" | "star" | "heart" | "thumbs-up" | "thumbs-down" | "zoom-in" | "zoom-out" | "expand" | "collapse" | "maximize" | "minimize" | "drag-handle" | "more-vertical" | "sort-ascending" | "sort-descending" | "add-circle" | "remove-circle" | "power" | "log-in" | "log-out" | "users" | "user-add" | "user-check" | "briefcase" | "chat" | "comment" | "compass" | "cloud-upload" | "cloud-download" | "database" | "server" | "folder-open" | "file" | "camera" | "microphone" | "speaker" | "volume" | "mute" | "headphones" | "book" | "tag" | "unlock" | "shield-check" | "credit-card" | "cart" | "bag" | "gift" | "truck" | "package" | "wallet" | "receipt" | "calculator" | "lightbulb" | "rocket" | "trophy" | "award" | "graduation-cap" | "skip-forward" | "skip-back" | "fast-forward" | "rewind" | "shuffle" | "italic" | "underline" | "strikethrough" | "list" | "list-ordered" | "checklist" | "quote" | "terminal" | "align-left" | "align-center" | "align-right" | "align-justify" | "indent" | "outdent" | "grid" | "layout" | "chart-line" | "chart-pie" | "trending-up" | "trending-down" | "bug" | "wrench" | "sliders" | "monitor" | "laptop" | "tablet" | "phone-device" | "wifi" | "bluetooth" | "battery" | "plug" | "qr-code" | "fingerprint" | "hourglass"`},defaultValue:{summary:`"plus"`}}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`DropdownMenuItem[]`,detail:`export interface DropdownMenuItem extends DropdownMenuEntry {
   items?: DropdownMenuEntry[];
-}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:`The accessible name of the button. It is also the text of the tooltip.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},open:{control:`boolean`,name:`open`,description:`Whether the menu is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-speed-dial event cf-select":{name:`cf-select`,description:"When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.",control:!1,table:{category:`Events`,type:{summary:`MenuChoice`}}}},parameters:{docs:{description:{component:"A floating button that opens 2 to 5 related actions above it, each with an icon and a name. It stays in the bottom corner of the window like `cf-floating-action-button`, and follows the Menu Button pattern of the WAI-ARIA Authoring Practices. Place it last in the page. It needs a `label`: the accessible name, and the text of the tooltip. Each entry of `items` is `{ label, value, icon, href, disabled }`.\n\n`<cf-speed-dial>`"}},confection:{guidance:`## When to use
+}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:`The accessible name of the button. It is also the text of the tooltip.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},open:{control:`boolean`,name:`open`,description:`Whether the menu is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-speed-dial event cf-select":{name:`cf-select`,description:"When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.",control:!1,table:{category:`Events`,type:{summary:`MenuChoice`}}}},parameters:{docs:{description:{component:"A floating button that opens 2 to 5 related actions above it, each with an icon and a name. It stays in the bottom corner of the window like [`cf-floating-action-button`](?path=/docs/components-actions-floating-action-button--docs), and follows the Menu Button pattern of the WAI-ARIA Authoring Practices. Place it last in the page. It needs a `label`: the accessible name, and the text of the tooltip. Each entry of `items` is `{ label, value, icon, href, disabled }`.\n\n`<cf-speed-dial>`"}},confection:{guidance:`## When to use
 
 - A page has 2 to 5 actions of one kind that people take often, such as the things they can add, and the page is long enough to scroll its buttons out of view.
 
 ## When not to use
 
-- There is one action: use \`floating-action-button\`.
-- There are more than 5 actions, or they are of different kinds: use \`dropdown-menu\` in the heading of the page.
-- The actions apply to one row or one card: place a \`dropdown-menu\` there.
-- The entries are the sections of the application: use \`bottom-navigation\`.
+- There is one action: use [\`floating-action-button\`](?path=/docs/components-actions-floating-action-button--docs).
+- There are more than 5 actions, or they are of different kinds: use [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs) in the heading of the page.
+- The actions apply to one row or one card: place a [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs) there.
+- The entries are the sections of the application: use [\`bottom-navigation\`](?path=/docs/components-navigation-bottom-navigation--docs).
 
 ## Content rules
 
-1. Use one on a page, and no \`floating-action-button\` next to it.
+1. Use one on a page, and no [\`floating-action-button\`](?path=/docs/components-actions-floating-action-button--docs) next to it.
 2. The \`label\` says what the actions have in common: "Add to the project".
 3. Name each action with a verb and a thing, and give each one its own icon.
 4. Put the action that people take most often last, nearest to the button.
 5. Leave out actions that delete. Place those next to the thing they delete.
-6. Place it in the page as the guidance of \`floating-action-button\` says, also on a page with a \`bottom-navigation\`.
+6. Place it in the page as the guidance of [\`floating-action-button\`](?path=/docs/components-actions-floating-action-button--docs) says, also on a page with a [\`bottom-navigation\`](?path=/docs/components-navigation-bottom-navigation--docs).
 
 ## Accessibility
 
@@ -794,9 +794,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`floating-action-button\`: a floating button for one action.
-- \`dropdown-menu\`: a list of actions in the flow of the page.
-- \`bottom-navigation\`: the main sections at the same edge.`,components:{"cf-speed-dial":{attributes:{icon:`icon`,label:`label`,open:`open`},defaults:{icon:`plus`,items:[],label:``,open:!1}}},events:[`cf-select`]}}},K={name:`Closed`,args:{icon:`plus`,items:[{label:`Add a folder`,value:`folder`,icon:`folder`},{label:`Upload a document`,value:`upload`,icon:`upload`},{label:`Write a note`,value:`note`,icon:`edit`}],label:`Add to the project`,open:!1,innerHTML:``},parameters:{confection:{tag:`cf-speed-dial`}}},q={name:`Open`,args:{icon:`plus`,items:[{label:`Add a folder`,value:`folder`,icon:`folder`},{label:`Upload a document`,value:`upload`,icon:`upload`},{label:`Write a note`,value:`note`,icon:`edit`}],label:`Add to the project`,open:!0,innerHTML:``},parameters:{confection:{tag:`cf-speed-dial`}}},J={name:`Another icon, with a link and an action that is not available`,args:{icon:`share`,items:[{label:`Copy the link`,value:`copy`,icon:`link`},{label:`Print`,value:`print`,icon:`printer`,disabled:!0},{label:`Download`,href:`#download`,icon:`download`}],label:`Share the report`,open:!1,innerHTML:``},parameters:{confection:{tag:`cf-speed-dial`}}},Y=[`Sample1`,`Sample2`,`Sample3`],K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
+- [\`floating-action-button\`](?path=/docs/components-actions-floating-action-button--docs): a floating button for one action.
+- [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): a list of actions in the flow of the page.
+- [\`bottom-navigation\`](?path=/docs/components-navigation-bottom-navigation--docs): the main sections at the same edge.`,components:{"cf-speed-dial":{attributes:{icon:`icon`,label:`label`,open:`open`},defaults:{icon:`plus`,items:[],label:``,open:!1}}},events:[`cf-select`]}}},K={name:`Closed`,args:{icon:`plus`,items:[{label:`Add a folder`,value:`folder`,icon:`folder`},{label:`Upload a document`,value:`upload`,icon:`upload`},{label:`Write a note`,value:`note`,icon:`edit`}],label:`Add to the project`,open:!1,innerHTML:``},parameters:{confection:{tag:`cf-speed-dial`}}},q={name:`Open`,args:{icon:`plus`,items:[{label:`Add a folder`,value:`folder`,icon:`folder`},{label:`Upload a document`,value:`upload`,icon:`upload`},{label:`Write a note`,value:`note`,icon:`edit`}],label:`Add to the project`,open:!0,innerHTML:``},parameters:{confection:{tag:`cf-speed-dial`}}},J={name:`Another icon, with a link and an action that is not available`,args:{icon:`share`,items:[{label:`Copy the link`,value:`copy`,icon:`link`},{label:`Print`,value:`print`,icon:`printer`,disabled:!0},{label:`Download`,href:`#download`,icon:`download`}],label:`Share the report`,open:!1,innerHTML:``},parameters:{confection:{tag:`cf-speed-dial`}}},Y=[`Sample1`,`Sample2`,`Sample3`],K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
   "name": "Closed",
   "args": {
     "icon": "plus",
@@ -902,10 +902,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- All actions have the same weight: use \`dropdown-menu\`.
-- There are 2 actions that fit on the screen: use \`button-group\`.
-- The user chooses a value for a field: use \`select\`.
-- The related actions are destructive and unrelated to the main action: use \`dropdown-menu\`.
+- All actions have the same weight: use [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs).
+- There are 2 actions that fit on the screen: use [\`button-group\`](?path=/docs/components-actions-button-group--docs).
+- The user chooses a value for a field: use [\`select\`](?path=/docs/components-inputs-select--docs).
+- The related actions are destructive and unrelated to the main action: use [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs).
 
 ## Content rules
 
@@ -913,7 +913,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 2. Each item starts with a verb and names a variation of the main action or a related action: "Save as draft".
 3. Use sentence case, no final period, and 1 to 4 words.
 4. Use at most 7 items. Put destructive items last, below a divider.
-5. A destructive item opens a \`confirmation-dialog\`.
+5. A destructive item opens a [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs).
 
 ## Accessibility
 
@@ -927,10 +927,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`dropdown-menu\`: a menu with no main action. Its menu pattern is copied here.
-- \`export-button\`: a menu of file formats.
-- \`button\`, \`button-group\`: the buttons it joins.
-- \`confirmation-dialog\`: confirms a destructive item.`,components:{"cf-split-button":{attributes:{align:`align`,disabled:`disabled`,iconStart:`icon-start`,loading:`loading`,menuLabel:`menu-label`,open:`open`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],loading:!1,open:!1,size:`md`,variant:`primary`}}},events:[`cf-select`]}}},X={name:`Primary action with more actions`,args:{align:`start`,disabled:!1,items:[{label:`Save as draft`,value:`draft`,icon:`document`},{label:`Save and request review`,value:`review`,icon:`person`},{label:`Schedule for later`,value:`schedule`,icon:`calendar`,disabled:!0},{label:`Discard changes`,value:`discard`,icon:`trash`,warning:!0,divider:!0}],loading:!1,open:!1,size:`md`,variant:`primary`,innerHTML:`Save request`},parameters:{confection:{tag:`cf-split-button`}}},Z={name:`Secondary, large, with an icon`,args:{align:`start`,disabled:!1,items:[{label:`Save as draft`,value:`draft`,icon:`document`},{label:`Save and request review`,value:`review`,icon:`person`},{label:`Schedule for later`,value:`schedule`,icon:`calendar`,disabled:!0},{label:`Discard changes`,value:`discard`,icon:`trash`,warning:!0,divider:!0}],loading:!1,open:!1,size:`lg`,variant:`secondary`,iconStart:`download`,menuLabel:`More ways to save`,innerHTML:`Save`},parameters:{confection:{tag:`cf-split-button`}}},Q={name:`Open`,args:{align:`start`,disabled:!1,items:[{label:`Save as draft`,value:`draft`,icon:`document`},{label:`Save and request review`,value:`review`,icon:`person`},{label:`Schedule for later`,value:`schedule`,icon:`calendar`,disabled:!0},{label:`Discard changes`,value:`discard`,icon:`trash`,warning:!0,divider:!0}],loading:!1,open:!0,size:`sm`,variant:`primary`,innerHTML:`Save request`},parameters:{confection:{tag:`cf-split-button`}}},nn=[`Sample1`,`Sample2`,`Sample3`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+- [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): a menu with no main action. Its menu pattern is copied here.
+- [\`export-button\`](?path=/docs/components-actions-export-button--docs): a menu of file formats.
+- [\`button\`](?path=/docs/components-actions-button--docs), [\`button-group\`](?path=/docs/components-actions-button-group--docs): the buttons it joins.
+- [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.`,components:{"cf-split-button":{attributes:{align:`align`,disabled:`disabled`,iconStart:`icon-start`,loading:`loading`,menuLabel:`menu-label`,open:`open`,size:`size`,variant:`variant`},defaults:{align:`start`,disabled:!1,items:[],loading:!1,open:!1,size:`md`,variant:`primary`}}},events:[`cf-select`]}}},X={name:`Primary action with more actions`,args:{align:`start`,disabled:!1,items:[{label:`Save as draft`,value:`draft`,icon:`document`},{label:`Save and request review`,value:`review`,icon:`person`},{label:`Schedule for later`,value:`schedule`,icon:`calendar`,disabled:!0},{label:`Discard changes`,value:`discard`,icon:`trash`,warning:!0,divider:!0}],loading:!1,open:!1,size:`md`,variant:`primary`,innerHTML:`Save request`},parameters:{confection:{tag:`cf-split-button`}}},Z={name:`Secondary, large, with an icon`,args:{align:`start`,disabled:!1,items:[{label:`Save as draft`,value:`draft`,icon:`document`},{label:`Save and request review`,value:`review`,icon:`person`},{label:`Schedule for later`,value:`schedule`,icon:`calendar`,disabled:!0},{label:`Discard changes`,value:`discard`,icon:`trash`,warning:!0,divider:!0}],loading:!1,open:!1,size:`lg`,variant:`secondary`,iconStart:`download`,menuLabel:`More ways to save`,innerHTML:`Save`},parameters:{confection:{tag:`cf-split-button`}}},Q={name:`Open`,args:{align:`start`,disabled:!1,items:[{label:`Save as draft`,value:`draft`,icon:`document`},{label:`Save and request review`,value:`review`,icon:`person`},{label:`Schedule for later`,value:`schedule`,icon:`calendar`,disabled:!0},{label:`Discard changes`,value:`discard`,icon:`trash`,warning:!0,divider:!0}],loading:!1,open:!0,size:`sm`,variant:`primary`,innerHTML:`Save request`},parameters:{confection:{tag:`cf-split-button`}}},nn=[`Sample1`,`Sample2`,`Sample3`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
   "name": "Primary action with more actions",
   "args": {
     "align": "start",

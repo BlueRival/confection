@@ -1,22 +1,40 @@
 // The page of documentation of a component: what it is, a sample with its controls, and then its guidance and the other samples. A page of the stories
 // that an application has itself stays as Storybook makes it.
-import { Controls, Description, DocsPage, Markdown, Primary, Stories, Title, useOf } from '@storybook/addon-docs/blocks';
-import { createElement } from 'react';
+import { Controls, Description, DocsContext, DocsPage, Markdown, Primary, Stories, Title, useOf } from '@storybook/addon-docs/blocks';
+import { createElement, useContext } from 'react';
+import type { MouseEvent } from 'react';
+import { NAVIGATE_URL } from 'storybook/internal/core-events';
 
 /** What the file of a component says for its page. */
 interface PageParameters {
   readonly confection?: { readonly guidance?: string };
 }
 
+/** The page of the browser that a plain click leads to, or nothing for any other click. A click with a key held down opens a new tab, as everywhere. */
+function pageOfClick(event: MouseEvent): string | undefined {
+  const isPlain = event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+  const link = event.target instanceof Element ? event.target.closest('a[href^="?path="]') : null;
+  return isPlain && !event.defaultPrevented ? (link?.getAttribute('href') ?? undefined) : undefined;
+}
+
 /** The page of the open component. */
 export function ComponentPage() {
   const { confection }: PageParameters = useOf('meta', ['meta']).preparedMeta.parameters;
+  const { channel } = useContext(DocsContext);
+  // Storybook follows the links of the guidance itself. It leaves those in the table of the settings to the frame, which would lose the menu.
+  const follow = (event: MouseEvent): void => {
+    const page = pageOfClick(event);
+    if (page !== undefined) {
+      event.preventDefault();
+      channel.emit(NAVIGATE_URL, page);
+    }
+  };
   if (confection === undefined) {
     return createElement(DocsPage);
   }
   return createElement(
     'div',
-    null,
+    { onClick: follow },
     createElement(Title),
     createElement(Description),
     createElement(Primary),

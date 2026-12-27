@@ -7,9 +7,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- Entering an address in a form: use \`address-entry\`.
+- Entering an address in a form: use [\`address-entry\`](?path=/docs/components-inputs-address-entry--docs).
 - A phone number or email address alone: write it as text.
-- Facts about a record, such as an owner and a date: use \`key-value-list\`.
+- Facts about a record, such as an owner and a date: use [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs).
 
 ## Content rules
 
@@ -22,16 +22,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.1 Info and relationships: the block is an \`address\` element. The \`address\` element names contact information for the nearest article or the body.
-- 1.4.3 Contrast (minimum): \`color.text.secondary\` at 9.75 pt meets 4.5:1 on \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.secondary\`](?path=/story/tokens-colors--all) at 9.75 pt meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.4 Resize text: lines wrap at 200 percent text and do not overflow.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`letterhead\`: uses the compact variant for the sender.
-- \`address-entry\`: the form that collects an address.
-- \`signature-block\`: the sender name at the end of a letter.
-- \`letter-document\`: places the window variant.`,components:{},events:[]}}},i={name:`Default address with a label`,args:{innerHTML:`<address class="cf-address-block"><p class="cf-address-block__label">Mailing address</p><p class="cf-address-block__name">Ms. Priya Raman, Director</p><p class="cf-address-block__line">Parks department</p><p class="cf-address-block__line">200 Sample Street</p><p class="cf-address-block__line">Exampleville, CO 80001</p></address>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a={name:`Window envelope address`,args:{innerHTML:`<div class="cf-letterhead cf-letterhead--preview"><div class="cf-letterhead__page">
+- [\`letterhead\`](?path=/docs/components-document-letterhead--docs): uses the compact variant for the sender.
+- [\`address-entry\`](?path=/docs/components-inputs-address-entry--docs): the form that collects an address.
+- [\`signature-block\`](?path=/docs/components-document-signature-block--docs): the sender name at the end of a letter.
+- [\`letter-document\`](?path=/docs/components-document-letter-document--docs): places the window variant.`,components:{},events:[]}}},i={name:`Default address with a label`,args:{innerHTML:`<address class="cf-address-block"><p class="cf-address-block__label">Mailing address</p><p class="cf-address-block__name">Ms. Priya Raman, Director</p><p class="cf-address-block__line">Parks department</p><p class="cf-address-block__line">200 Sample Street</p><p class="cf-address-block__line">Exampleville, CO 80001</p></address>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a={name:`Window envelope address`,args:{innerHTML:`<div class="cf-letterhead cf-letterhead--preview"><div class="cf-letterhead__page">
   <header class="cf-letterhead__header"><div class="cf-letterhead__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><div class="cf-letterhead__sender"><address class="cf-address-block cf-address-block--compact"><p class="cf-address-block__name">Records office</p><p class="cf-address-block__line">100 Example Avenue</p><p class="cf-address-block__line">Exampleville, CO 80000</p><p class="cf-address-block__line">records.example</p></address></div></header>
   <div class="cf-letterhead__body"><p class="cf-paragraph">November 2, 2026</p><address class="cf-address-block cf-address-block--window"><p class="cf-address-block__name">Ms. Priya Raman, Director</p><p class="cf-address-block__line">Parks department</p><p class="cf-address-block__line">200 Sample Street</p><p class="cf-address-block__line">Exampleville, CO 80001</p></address><p class="cf-paragraph">Dear Ms. Raman:</p></div>
 </div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o={name:`Compact address for a sender`,args:{innerHTML:`<address class="cf-address-block cf-address-block--compact"><p class="cf-address-block__label">Return address</p><p class="cf-address-block__name">Library district</p><p class="cf-address-block__line">300 Sample Road</p><p class="cf-address-block__line">Lakewood, CO 80215</p></address>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ne=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
@@ -79,15 +79,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - A full table that the body summarizes, such as cost by service project for every account in the quarterly cost report.
 - The method and data sources of a calculation, such as how shared network costs are split between accounts.
-- A list of every finding behind a \`findings-summary\`.
+- A list of every finding behind a [\`findings-summary\`](?path=/docs/components-document-findings-summary--docs).
 - A glossary of the terms a report uses.
 
 ## When not to use
 
-- A fact the reader needs to understand the conclusion: place it in a \`report-section\`.
+- A fact the reader needs to understand the conclusion: place it in a [\`report-section\`](?path=/docs/components-document-report-section--docs).
 - A finding, a recommendation, or a decision: these are always in the body.
 - A table of 5 rows or fewer that supports one section: place it in that section.
-- A page that is only a table: place the \`table\` on its own \`document-page\`.
+- A page that is only a table: place the [\`table\`](?path=/docs/components-data-display-table--docs) on its own [\`document-page\`](?path=/docs/components-document-document-page--docs).
 
 ## Content rules
 
@@ -112,11 +112,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`document-page\`: the sheet that holds the section.
-- \`report-section\`: the body sections that refer to appendices.
-- \`findings-summary\`: its full list of findings is an appendix.
-- \`table\`, \`numeric-cell\`, \`key-value-list\`: the content.
-- \`table-of-contents\`: lists the appendices.`,components:{},events:[]}}},s={name:`Appendix with a data table`,args:{innerHTML:`<section class="cf-appendix-section" aria-label="Appendix A, Cost by project"><p class="cf-appendix-section__eyebrow">Appendix A</p><h1 class="cf-appendix-section__heading">Cost by project</h1><p class="cf-appendix-section__purpose">This appendix lists the quarterly cost of the projects that support Section 3.</p><div class="cf-appendix-section__content"><div class="cf-table__wrapper">
+- [\`document-page\`](?path=/docs/components-document-document-page--docs): the sheet that holds the section.
+- [\`report-section\`](?path=/docs/components-document-report-section--docs): the body sections that refer to appendices.
+- [\`findings-summary\`](?path=/docs/components-document-findings-summary--docs): its full list of findings is an appendix.
+- [\`table\`](?path=/docs/components-data-display-table--docs), [\`numeric-cell\`](?path=/docs/components-data-display-numeric-cell--docs), [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs): the content.
+- [\`table-of-contents\`](?path=/docs/components-document-table-of-contents--docs): lists the appendices.`,components:{},events:[]}}},s={name:`Appendix with a data table`,args:{innerHTML:`<section class="cf-appendix-section" aria-label="Appendix A, Cost by project"><p class="cf-appendix-section__eyebrow">Appendix A</p><h1 class="cf-appendix-section__heading">Cost by project</h1><p class="cf-appendix-section__purpose">This appendix lists the quarterly cost of the projects that support Section 3.</p><div class="cf-appendix-section__content"><div class="cf-table__wrapper">
   <table class="cf-table cf-table--compact">
     <caption class="cf-table__caption">Cost by project, third quarter of 2026</caption>
     <thead class="cf-table__head"><tr class="cf-table__row"><th scope="col" class="cf-table__header-cell">Project</th><th scope="col" class="cf-table__header-cell">Department</th><th scope="col" class="cf-table__header-cell cf-numeric-cell">Q2 2026 (USD)</th><th scope="col" class="cf-table__header-cell cf-numeric-cell">Q3 2026 (USD)</th><th scope="col" class="cf-table__header-cell cf-numeric-cell">Change</th></tr></thead>
@@ -180,9 +180,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The source of a figure, a chart, or a table: use the source line under the caption in \`figure-and-caption\`.
-- The source of a slide figure: use \`slide-source-line\`.
-- A link to another page of the same site: use \`link\`.
+- The source of a figure, a chart, or a table: use the source line under the caption in [\`figure-and-caption\`](?path=/docs/components-content-figure-and-caption--docs).
+- The source of a slide figure: use [\`slide-source-line\`](?path=/docs/components-slides-slide-source-line--docs).
+- A link to another page of the same site: use [\`link\`](?path=/docs/components-actions-link--docs).
 - A note that adds information to the text: write it as a sentence in the text.
 
 ## Content rules
@@ -199,16 +199,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - 1.3.1 Info and relationships: the sources are an ordered list. The marker is a link with the text "[3]".
 - 2.4.4 Link purpose: the title is the link text. The marker is understood in context, and has \`aria-describedby\` pointing to the entry when the page has more than one list.
-- 1.4.3 Contrast (minimum): link and text colors meet 4.5:1 on \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): link and text colors meet 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 2.5.8 Target size (minimum): a marker in running text is an inline link and falls under the inline exception. A marker in a list of links is 24 px tall.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`figure-and-caption\`: the source line under a figure.
-- \`slide-source-line\`: the source of a slide.
-- \`link\`: the link style the marker and the title use.
-- \`ordered-list\`: the numbered list that the entries follow.`,components:{},events:[]}}},u={name:`Source list with links back`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+- [\`figure-and-caption\`](?path=/docs/components-content-figure-and-caption--docs): the source line under a figure.
+- [\`slide-source-line\`](?path=/docs/components-slides-slide-source-line--docs): the source of a slide.
+- [\`link\`](?path=/docs/components-actions-link--docs): the link style the marker and the title use.
+- [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs): the numbered list that the entries follow.`,components:{},events:[]}}},u={name:`Source list with links back`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header"><span class="cf-running-header-and-footer__start">Quarterly cost report</span><span class="cf-running-header-and-footer__end">Sources</span></header>
   <div class="cf-running-header-and-footer__body"><section class="cf-citation-reference" aria-labelledby="sources-headinga"><h2 class="cf-citation-reference__heading" id="sources-headinga">Sources</h2><ol class="cf-citation-reference__list"><li class="cf-citation-reference__entry" id="sourcea-1"><a class="cf-citation-reference__title" href="#source-link-1">Security and Privacy Controls, Revision 5</a><span class="cf-citation-reference__detail">Standards body, September 2020</span><a class="cf-citation-reference__url" href="https://standards.example.test/security-controls-5">https://standards.example.test/security-controls-5</a><a class="cf-citation-reference__backlink" href="#citea-1">Back to text</a></li><li class="cf-citation-reference__entry" id="sourcea-2"><a class="cf-citation-reference__title" href="#source-link-2">Information Security Policies</a><span class="cf-citation-reference__detail">Records office, 2026</span><a class="cf-citation-reference__url" href="https://records.example.test/security-policies">https://records.example.test/security-policies</a><a class="cf-citation-reference__backlink" href="#citea-2">Back to text</a></li><li class="cf-citation-reference__entry" id="sourcea-3"><a class="cf-citation-reference__title" href="#source-link-3">Resource hierarchy guide</a><span class="cf-citation-reference__detail">Platform documentation, accessed October 28, 2026</span><a class="cf-citation-reference__url" href="https://docs.example.test/resource-hierarchy">https://docs.example.test/resource-hierarchy</a><a class="cf-citation-reference__backlink" href="#citea-3">Back to text</a></li></ol></section></div>
   <footer class="cf-running-header-and-footer__footer"><span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end"><span class="cf-page-number"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">24</span></span></span></footer>
@@ -267,10 +267,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A document of 1 or 2 pages: use \`one-pager\`, \`memo-document\`, or \`letter-document\`.
-- A numbered policy with an owner: use \`policy-document\`, which has its own title block.
-- The first page of a newsletter: use \`two-column-document\`.
-- An internal note: use \`memo-document\`.
+- A document of 1 or 2 pages: use [\`one-pager\`](?path=/docs/components-document-one-pager--docs), [\`memo-document\`](?path=/docs/components-document-memo-document--docs), or [\`letter-document\`](?path=/docs/components-document-letter-document--docs).
+- A numbered policy with an owner: use [\`policy-document\`](?path=/docs/components-document-policy-document--docs), which has its own title block.
+- The first page of a newsletter: use [\`two-column-document\`](?path=/docs/components-document-two-column-document--docs).
+- An internal note: use [\`memo-document\`](?path=/docs/components-document-memo-document--docs).
 
 ## Content rules
 
@@ -279,7 +279,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 3. The \`subtitle\` states the scope in one sentence: "Spend by account and project for July 1 to September 30, 2026, with a recommendation on committed use discounts."
 4. The Date fact is the publication date in prose: "October 9, 2026".
 5. The Version fact is a number with a status when the document is not final: "1.0" or "0.3 draft".
-6. The Classification fact is one of the company's classification words: "Public", "Internal", "Confidential", or "Restricted", the same words \`confidential-label\` uses.
+6. The Classification fact is one of the company's classification words: "Public", "Internal", "Confidential", or "Restricted", the same words [\`confidential-label\`](?path=/docs/components-brand-identity-confidential-label--docs) uses.
 7. The Prepared by fact names the team: "Example Company support team".
 8. The cover has no tagline, no slogan, no photograph, and no illustration.
 9. The cover has one logo and one brand band.
@@ -288,7 +288,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - 1.1.1 Non-text content: the logo has the alt text "Example Company" or the account name. The band is decorative and has no alt text.
 - 1.3.1 Info and relationships: the title is the document's level 1 heading. The eyebrow, subtitle, and facts are text.
-- 1.4.3 Contrast (minimum): text meets 4.5:1 in both variants. White on \`color.background.brand\` is above 4.5:1.
+- 1.4.3 Contrast (minimum): text meets 4.5:1 in both variants. White on [\`color.background.brand\`](?path=/story/tokens-colors--all) is above 4.5:1.
 - 1.4.1 Use of color: no information depends on the band colors.
 - 2.4.2 Page titled: the document title property equals the cover title.
 - 3.1.1 Language of page: the document language is \`en-US\`.
@@ -296,11 +296,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`document-title-block\`: the title, subtitle, and facts.
-- \`brand-band\`: the band.
-- \`document-page\`, \`table-of-contents\`: the pages after the cover.
-- \`executive-summary\`: the usual page 2 or page 3.
-- \`site-identifier\`: the text identifier when no lockup is supplied.`,components:{},events:[]}}},p={name:`Standard cover`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page cf-cover-page" aria-label="Cover page">
+- [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs): the title, subtitle, and facts.
+- [\`brand-band\`](?path=/docs/components-brand-identity-brand-band--docs): the band.
+- [\`document-page\`](?path=/docs/components-document-document-page--docs), [\`table-of-contents\`](?path=/docs/components-document-table-of-contents--docs): the pages after the cover.
+- [\`executive-summary\`](?path=/docs/components-document-executive-summary--docs): the usual page 2 or page 3.
+- [\`site-identifier\`](?path=/docs/components-brand-identity-site-identifier--docs): the text identifier when no lockup is supplied.`,components:{},events:[]}}},p={name:`Standard cover`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page cf-cover-page" aria-label="Cover page">
   
   <div class="cf-document-page__body cf-cover-page__body"><div class="cf-cover-page__logo"><svg width="64" height="64" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><header class="cf-cover-page__title-area"><p class="cf-cover-page__eyebrow">Records office</p><h1 class="cf-cover-page__title">Quarterly platform report</h1><p class="cf-cover-page__subtitle">Spend, security findings, and recommendations for July 1 to September 30, 2026, with a decision on a virtual machine commitment.</p></header><dl class="cf-cover-page__facts"><div class="cf-cover-page__fact"><dt class="cf-cover-page__label">Date</dt><dd class="cf-cover-page__value">October 30, 2026</dd></div><div class="cf-cover-page__fact"><dt class="cf-cover-page__label">Version</dt><dd class="cf-cover-page__value">1.0</dd></div><div class="cf-cover-page__fact"><dt class="cf-cover-page__label">Classification</dt><dd class="cf-cover-page__value">Internal</dd></div><div class="cf-cover-page__fact"><dt class="cf-cover-page__label">Prepared by</dt><dd class="cf-cover-page__value">Records office platform team</dd></div></dl></div>
   
@@ -357,14 +357,14 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - A report or memo that needs an approval, such as a request to commit $18,500 per month to a 12-month Compute Engine discount.
 - A choice between 2 or 3 options with different costs or risks.
-- The \`decision\` block of an \`executive-summary\`.
+- The \`decision\` block of an [\`executive-summary\`](?path=/docs/components-document-executive-summary--docs).
 
 ## When not to use
 
-- One action that needs no approval: use \`recommendation-block\`.
+- One action that needs no approval: use [\`recommendation-block\`](?path=/docs/components-document-recommendation-block--docs).
 - A choice that the reader makes alone in an application: use a form layout.
-- A fact the reader needs to know: use \`callout\`.
-- More than 3 options: reduce them to the 3 that remain after screening, and list the others in an \`appendix-section\`.
+- A fact the reader needs to know: use [\`callout\`](?path=/docs/components-callouts-callout--docs).
+- More than 3 options: reduce them to the 3 that remain after screening, and list the others in an [\`appendix-section\`](?path=/docs/components-document-appendix-section--docs).
 
 ## Content rules
 
@@ -376,7 +376,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 6. The recommendation reads "Example Company recommends option A, because it saves about $61,000 and carries the lowest risk."
 7. The no-decision sentence states a consequence with a date: "If no decision is made by November 20, 2026, the discount price ends and Example Company pays on-demand prices."
 8. The \`approval\` lines read: Decision (Approve / Decline), Name, Title, Date. Each line is at least 36 pt tall.
-9. Do not argue for a rejected option in the block. Put the analysis in a \`report-section\`.
+9. Do not argue for a rejected option in the block. Put the analysis in a [\`report-section\`](?path=/docs/components-document-report-section--docs).
 10. Do not use more than 3 options.
 
 ## Accessibility
@@ -390,11 +390,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`executive-summary\`: holds the Short variant.
-- \`recommendation-block\`: used when no approval is needed.
-- \`report-section\`: holds the analysis behind the options.
-- \`memo-document\`: a memo is the usual home of a full request.
-- \`table\`, \`callout\`: the parts.`,components:{},events:[]}}},g={name:`Full decision request`,args:{innerHTML:`<div class="cf-container"><section class="cf-decision-request" aria-labelledby="decision-question-full">
+- [\`executive-summary\`](?path=/docs/components-document-executive-summary--docs): holds the Short variant.
+- [\`recommendation-block\`](?path=/docs/components-document-recommendation-block--docs): used when no approval is needed.
+- [\`report-section\`](?path=/docs/components-document-report-section--docs): holds the analysis behind the options.
+- [\`memo-document\`](?path=/docs/components-document-memo-document--docs): a memo is the usual home of a full request.
+- [\`table\`](?path=/docs/components-data-display-table--docs), [\`callout\`](?path=/docs/components-callouts-callout--docs): the parts.`,components:{},events:[]}}},g={name:`Full decision request`,args:{innerHTML:`<div class="cf-container"><section class="cf-decision-request" aria-labelledby="decision-question-full">
   <p class="cf-decision-request__eyebrow">Decision needed</p>
   <h2 class="cf-decision-request__question" id="decision-question-full">Do you approve a 12-month virtual machine commitment of $18,500 per month?</h2>
   <dl class="cf-decision-request__facts">
@@ -502,9 +502,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The date, version, classification, and author on a report cover: the \`meta\` row of \`document-title-block\` holds them.
-- The history of versions: use \`revision-history-table\`.
-- Facts about a record in an application: use \`key-value-list\`.
+- The date, version, classification, and author on a report cover: the \`meta\` row of [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs) holds them.
+- The history of versions: use [\`revision-history-table\`](?path=/docs/components-document-revision-history-table--docs).
+- Facts about a record in an application: use [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs).
 
 ## Content rules
 
@@ -519,16 +519,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - 1.3.1 Info and relationships: a description list with one \`dt\` and one \`dd\` per fact.
 - 1.4.1 Use of color: each status has a shape and a word. The color is a third cue.
-- 1.4.3 Contrast (minimum): \`color.text.secondary\` meets 4.5:1 on \`color.background.surface\` in both modes. Shapes meet 3:1.
+- 1.4.3 Contrast (minimum): [\`color.text.secondary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes. Shapes meet 3:1.
 - 1.4.10 Reflow: the grid keeps 2 columns at 320 CSS pixels and values wrap.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`document-title-block\`: the title above the control block.
-- \`revision-history-table\`: the full list of versions.
-- \`key-value-list\`: facts in an application.
-- \`policy-document\`: the layout that places the block.`,components:{},events:[]}}},y={name:`Approved document`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+- [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs): the title above the control block.
+- [\`revision-history-table\`](?path=/docs/components-document-revision-history-table--docs): the full list of versions.
+- [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs): facts in an application.
+- [\`policy-document\`](?path=/docs/components-document-policy-document--docs): the layout that places the block.`,components:{},events:[]}}},y={name:`Approved document`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header"><span class="cf-running-header-and-footer__start">Quarterly cost report</span><span class="cf-running-header-and-footer__end">Policy</span></header>
   <div class="cf-running-header-and-footer__body"><div class="cf-document-control-block"><dl class="cf-document-control-block__facts">
   <div class="cf-document-control-block__fact"><dt class="cf-document-control-block__label">Document ID</dt><dd class="cf-document-control-block__value cf-document-control-block__value--figure">PLAT-STD-007</dd></div>
@@ -605,7 +605,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   }
 }`,...x.parameters?.docs?.source}}}})))()}var en=t({Sample1:()=>S,Sample2:()=>C,Sample3:()=>w,__namedExportsOrder:()=>nn,default:()=>tn}),tn,S,C,w,nn;function rn(){return(rn=e((()=>{n(),tn={render:r,title:`Components/Document/Document page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A document page is the frame of one sheet of paper, with its size, margins, running header slot, body region, and running footer slot.
 
-\`.cf-document-page\``}},confection:{guidance:'## When to use\n\n- Every page of a document: the pages of a report, its contents page and its appendices, and the pages of a `cover-page`, `one-pager`, `letter-document`, `memo-document`, `policy-document`, and `two-column-document`.\n- A page that shows a report component in context, such as an `executive-summary` on a report page.\n- A Tabloid landscape sheet, 17 by 11 inches, for an architecture sheet.\n\n## When not to use\n\n- A web page or a screen: use `container` and the page layouts.\n- A slide: use the slide layouts.\n- Text that reflows in Word or Google Docs: those mediums set the page size and margins in the file.\n\n## Content rules\n\n1. A sheet holds one page of one document. Content never continues past the `footer`.\n2. The `header` shows the document title at the start and the section name at the end. The `footer` shows the classification at the start and "Page X of Y" at the end.\n3. A cover page and a one-pager have no `header`.\n4. The `band` holds one `brand-band` and nothing else.\n5. A `figures` strip shows values short enough for a quarter of the text area, such as "$1.28M" and "212".\n\n## Accessibility\n\n- 1.3.2 Meaningful sequence: the reading order is the `band`, the `header`, the `body`, and the `footer`. The `header`, `footer`, and `band` are artifacts in the tagged PDF.\n- 1.4.3 Contrast (minimum): text is `color.text.primary` on `color.background.surface` and meets 4.5:1.\n- 1.4.4 Resize text: the sheet grows taller when text wraps and clips nothing.\n- 1.4.11 Non-text contrast: the border of the sheet on screen is decorative. The shadow is decorative.\n- ARIA pattern: none. Each sheet is a `section` with an accessible name such as "Page 2 of 6".\n\n## Related items\n\n- `running-header-and-footer`, `page-number`: the rows in the `header` and `footer`.\n- `brand-band`: the content of the `band`.\n- `page-break-rule`: the break rules for blocks inside the `body`.\n- `cover-page`, `one-pager`, `letter-document`, `memo-document`, `policy-document`, `two-column-document`: the layouts that use the sheet.',components:{},events:[]}}},S={name:`Letter page with header and footer`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Page 5 of 26">
+\`.cf-document-page\``}},confection:{guidance:'## When to use\n\n- Every page of a document: the pages of a report, its contents page and its appendices, and the pages of a [`cover-page`](?path=/docs/components-document-cover-page--docs), [`one-pager`](?path=/docs/components-document-one-pager--docs), [`letter-document`](?path=/docs/components-document-letter-document--docs), [`memo-document`](?path=/docs/components-document-memo-document--docs), [`policy-document`](?path=/docs/components-document-policy-document--docs), and [`two-column-document`](?path=/docs/components-document-two-column-document--docs).\n- A page that shows a report component in context, such as an [`executive-summary`](?path=/docs/components-document-executive-summary--docs) on a report page.\n- A Tabloid landscape sheet, 17 by 11 inches, for an architecture sheet.\n\n## When not to use\n\n- A web page or a screen: use [`container`](?path=/docs/components-layout-primitives-container--docs) and the page layouts.\n- A slide: use the slide layouts.\n- Text that reflows in Word or Google Docs: those mediums set the page size and margins in the file.\n\n## Content rules\n\n1. A sheet holds one page of one document. Content never continues past the `footer`.\n2. The `header` shows the document title at the start and the section name at the end. The `footer` shows the classification at the start and "Page X of Y" at the end.\n3. A cover page and a one-pager have no `header`.\n4. The `band` holds one [`brand-band`](?path=/docs/components-brand-identity-brand-band--docs) and nothing else.\n5. A `figures` strip shows values short enough for a quarter of the text area, such as "$1.28M" and "212".\n\n## Accessibility\n\n- 1.3.2 Meaningful sequence: the reading order is the `band`, the `header`, the `body`, and the `footer`. The `header`, `footer`, and `band` are artifacts in the tagged PDF.\n- 1.4.3 Contrast (minimum): text is [`color.text.primary`](?path=/story/tokens-colors--all) on [`color.background.surface`](?path=/story/tokens-colors--all) and meets 4.5:1.\n- 1.4.4 Resize text: the sheet grows taller when text wraps and clips nothing.\n- 1.4.11 Non-text contrast: the border of the sheet on screen is decorative. The shadow is decorative.\n- ARIA pattern: none. Each sheet is a `section` with an accessible name such as "Page 2 of 6".\n\n## Related items\n\n- [`running-header-and-footer`](?path=/docs/components-document-running-header-and-footer--docs), [`page-number`](?path=/docs/components-document-page-number--docs): the rows in the `header` and `footer`.\n- [`brand-band`](?path=/docs/components-brand-identity-brand-band--docs): the content of the `band`.\n- [`page-break-rule`](?path=/docs/components-document-page-break-rule--docs): the break rules for blocks inside the `body`.\n- [`cover-page`](?path=/docs/components-document-cover-page--docs), [`one-pager`](?path=/docs/components-document-one-pager--docs), [`letter-document`](?path=/docs/components-document-letter-document--docs), [`memo-document`](?path=/docs/components-document-memo-document--docs), [`policy-document`](?path=/docs/components-document-policy-document--docs), [`two-column-document`](?path=/docs/components-document-two-column-document--docs): the layouts that use the sheet.',components:{},events:[]}}},S={name:`Letter page with header and footer`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Page 5 of 26">
   <div class="cf-document-page__header"><div class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Quarterly platform report</p><p class="cf-running-header-and-footer__end">Network settings</p></div></div>
   <div class="cf-document-page__body"><h2 class="cf-heading cf-heading--headline-sm">Network settings</h2><p class="cf-paragraph">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p></div>
   <div class="cf-document-page__footer"><div class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">26</span></span></p></div></div>
@@ -677,9 +677,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The title of a slide: use \`slide-title\`.
-- The top of a web page: use \`page-header-block\`.
-- Text repeated on every page: use \`running-header-and-footer\`.
+- The title of a slide: use [\`slide-title\`](?path=/docs/components-slides-slide-title--docs).
+- The top of a web page: use [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs).
+- Text repeated on every page: use [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs).
 
 ## Content rules
 
@@ -692,17 +692,17 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.1 Info and relationships: the title is the first heading (\`h1\`) of the document. The facts are a description list.
-- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.4 Resize text and 1.4.10 Reflow: the title wraps and does not overflow at 320 CSS pixels and 200 percent text.
 - 1.1.1 Non-text content: the brand band is decoration and carries \`aria-hidden="true"\`.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`brand-band\`: the thick band at the top edge.
-- \`running-header-and-footer\`: the repeated text on the pages after the cover.
-- \`page-number\`: the page number in the footer.
-- \`slide-title\`: the equivalent for a slide.`,components:{},events:[]}}},T={name:`Title block with all facts`,args:{innerHTML:`<header class="cf-document-title-block"><div class="cf-document-title-block__content"><p class="cf-document-title-block__eyebrow">Records office</p><h1 class="cf-document-title-block__title">Cloud landing zone assessment</h1><p class="cf-document-title-block__subtitle">Network, logging, and identity settings for 19 department workloads.</p><dl class="cf-document-title-block__meta"><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Date</dt><dd class="cf-document-title-block__value">October 28, 2026</dd></div><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Version</dt><dd class="cf-document-title-block__value">1.2</dd></div><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Classification</dt><dd class="cf-document-title-block__value">Internal</dd></div><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Prepared by</dt><dd class="cf-document-title-block__value">Platform team</dd></div></dl></div></header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},E={name:`Title block with the title only`,args:{innerHTML:`<header class="cf-document-title-block"><div class="cf-document-title-block__content"><h1 class="cf-document-title-block__title">Annual security report</h1></div></header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},D={name:`Title block for a review`,args:{innerHTML:`<header class="cf-document-title-block"><div class="cf-document-title-block__content"><p class="cf-document-title-block__eyebrow">Parks department</p><h1 class="cf-document-title-block__title">Portal migration review</h1><p class="cf-document-title-block__subtitle">Results of the production move on October 14, 2026.</p><dl class="cf-document-title-block__meta"><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Date</dt><dd class="cf-document-title-block__value">October 30, 2026</dd></div><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Version</dt><dd class="cf-document-title-block__value">2.0</dd></div><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Classification</dt><dd class="cf-document-title-block__value">Internal</dd></div><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Prepared by</dt><dd class="cf-document-title-block__value">Enterprise architecture</dd></div></dl></div></header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},sn=[`Sample1`,`Sample2`,`Sample3`],T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
+- [\`brand-band\`](?path=/docs/components-brand-identity-brand-band--docs): the thick band at the top edge.
+- [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs): the repeated text on the pages after the cover.
+- [\`page-number\`](?path=/docs/components-document-page-number--docs): the page number in the footer.
+- [\`slide-title\`](?path=/docs/components-slides-slide-title--docs): the equivalent for a slide.`,components:{},events:[]}}},T={name:`Title block with all facts`,args:{innerHTML:`<header class="cf-document-title-block"><div class="cf-document-title-block__content"><p class="cf-document-title-block__eyebrow">Records office</p><h1 class="cf-document-title-block__title">Cloud landing zone assessment</h1><p class="cf-document-title-block__subtitle">Network, logging, and identity settings for 19 department workloads.</p><dl class="cf-document-title-block__meta"><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Date</dt><dd class="cf-document-title-block__value">October 28, 2026</dd></div><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Version</dt><dd class="cf-document-title-block__value">1.2</dd></div><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Classification</dt><dd class="cf-document-title-block__value">Internal</dd></div><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Prepared by</dt><dd class="cf-document-title-block__value">Platform team</dd></div></dl></div></header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},E={name:`Title block with the title only`,args:{innerHTML:`<header class="cf-document-title-block"><div class="cf-document-title-block__content"><h1 class="cf-document-title-block__title">Annual security report</h1></div></header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},D={name:`Title block for a review`,args:{innerHTML:`<header class="cf-document-title-block"><div class="cf-document-title-block__content"><p class="cf-document-title-block__eyebrow">Parks department</p><h1 class="cf-document-title-block__title">Portal migration review</h1><p class="cf-document-title-block__subtitle">Results of the production move on October 14, 2026.</p><dl class="cf-document-title-block__meta"><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Date</dt><dd class="cf-document-title-block__value">October 30, 2026</dd></div><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Version</dt><dd class="cf-document-title-block__value">2.0</dd></div><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Classification</dt><dd class="cf-document-title-block__value">Internal</dd></div><div class="cf-document-title-block__fact"><dt class="cf-document-title-block__label">Prepared by</dt><dd class="cf-document-title-block__value">Enterprise architecture</dd></div></dl></div></header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},sn=[`Sample1`,`Sample2`,`Sample3`],T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
   "name": "Title block with all facts",
   "args": {
     "innerHTML": "<header class=\\"cf-document-title-block\\"><div class=\\"cf-document-title-block__content\\"><p class=\\"cf-document-title-block__eyebrow\\">Records office</p><h1 class=\\"cf-document-title-block__title\\">Cloud landing zone assessment</h1><p class=\\"cf-document-title-block__subtitle\\">Network, logging, and identity settings for 19 department workloads.</p><dl class=\\"cf-document-title-block__meta\\"><div class=\\"cf-document-title-block__fact\\"><dt class=\\"cf-document-title-block__label\\">Date</dt><dd class=\\"cf-document-title-block__value\\">October 28, 2026</dd></div><div class=\\"cf-document-title-block__fact\\"><dt class=\\"cf-document-title-block__label\\">Version</dt><dd class=\\"cf-document-title-block__value\\">1.2</dd></div><div class=\\"cf-document-title-block__fact\\"><dt class=\\"cf-document-title-block__label\\">Classification</dt><dd class=\\"cf-document-title-block__value\\">Internal</dd></div><div class=\\"cf-document-title-block__fact\\"><dt class=\\"cf-document-title-block__label\\">Prepared by</dt><dd class=\\"cf-document-title-block__value\\">Platform team</dd></div></dl></div></header>"
@@ -751,10 +751,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A report of 4 pages or fewer: open with the \`conclusion\` of the first \`report-section\`.
-- A summary of findings by severity only: use \`findings-summary\`.
-- A summary that sits inside one section: use the \`conclusion\` of that \`report-section\`.
-- A one-page document that stands alone: use the \`one-pager\` layout.
+- A report of 4 pages or fewer: open with the \`conclusion\` of the first [\`report-section\`](?path=/docs/components-document-report-section--docs).
+- A summary of findings by severity only: use [\`findings-summary\`](?path=/docs/components-document-findings-summary--docs).
+- A summary that sits inside one section: use the \`conclusion\` of that [\`report-section\`](?path=/docs/components-document-report-section--docs).
+- A one-page document that stands alone: use the [\`one-pager\`](?path=/docs/components-document-one-pager--docs) layout.
 
 ## Content rules
 
@@ -779,11 +779,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`report-section\`: the sections that the summary refers to.
-- \`decision-request\`: the full request that the \`decision\` block repeats.
-- \`findings-summary\`: the source of the figures in a security findings report.
-- \`document-page\`, \`stat-block\`, \`callout\`: the parts. The \`figures\` part belongs to \`document-page\`.
-- \`cover-page\`, \`document-page\`: the pages that hold the summary.`,components:{},events:[]}}},O={name:`Summary with a decision request`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Page 3 of 26">
+- [\`report-section\`](?path=/docs/components-document-report-section--docs): the sections that the summary refers to.
+- [\`decision-request\`](?path=/docs/components-document-decision-request--docs): the full request that the \`decision\` block repeats.
+- [\`findings-summary\`](?path=/docs/components-document-findings-summary--docs): the source of the figures in a security findings report.
+- [\`document-page\`](?path=/docs/components-document-document-page--docs), [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`callout\`](?path=/docs/components-callouts-callout--docs): the parts. The \`figures\` part belongs to [\`document-page\`](?path=/docs/components-document-document-page--docs).
+- [\`cover-page\`](?path=/docs/components-document-cover-page--docs), [\`document-page\`](?path=/docs/components-document-document-page--docs): the pages that hold the summary.`,components:{},events:[]}}},O={name:`Summary with a decision request`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Page 3 of 26">
   <div class="cf-document-page__header"><div class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Quarterly platform report</p><p class="cf-running-header-and-footer__end">Executive summary</p></div></div>
   <div class="cf-document-page__body"><section class="cf-executive-summary" aria-labelledby="exec-summary-decision">
   <h1 class="cf-executive-summary__heading" id="exec-summary-decision">Executive summary</h1>
@@ -917,7 +917,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   }
 }`,...A.parameters?.docs?.source}}}})))()}var tr=t({Sample1:()=>j,Sample2:()=>M,Sample3:()=>N,__namedExportsOrder:()=>rr,default:()=>nr}),nr,j,M,N,rr;function ir(){return(ir=e((()=>{n(),nr={render:r,title:`Components/Document/Findings summary`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A findings summary shows how many findings exist at each severity, how that changed since the last period, and which findings are overdue.
 
-\`.cf-findings-summary\``}},confection:{guidance:'## When to use\n\n- The opening section of a security findings report, such as the October 2026 Security Command Center report for the accounts on the service platform.\n- A compliance, audit, or vulnerability report that groups items by severity.\n- The `figures` of an `executive-summary` in a findings report.\n\n## When not to use\n\n- One finding with its fix: use `recommendation-block`.\n- A trend over many months: use a line chart in a `report-section`.\n- A list of every finding: use a `table` in an `appendix-section`.\n- Counts that have no severity, such as projects by account: use `kpi-strip`.\n\n## Content rules\n\n1. The `scope` line names the data source, the number of projects, the accounts, and the period.\n2. A severity label is a word: "Critical", "High", "Medium", "Low". A color or an icon alone never labels a row.\n3. Column names are 1 to 3 words: "Findings", "Overdue", "Fix target". The change column names the previous period.\n4. A finding in `top findings` has a plain name: "Cloud Storage bucket allows public access". Do not use the scanner\'s rule code as the name. Put the code in the ID column: "SEC-2026-1042".\n5. The project column holds the service project ID: "storefront-portal-prod".\n6. The owner column holds a team: "application team".\n7. The `note` states the most important change in one sentence: "Critical findings fell from 5 to 3, and 1 of the 3 is past its 7-day target."\n8. When the total is 0, replace the table with one sentence: "No findings were open on October 31, 2026."\n9. Write the age in days: "21 days".\n\n## Accessibility\n\n- 1.4.1 Use of color: every severity has a word and a shape in addition to its color. A grayscale print loses nothing.\n- 1.4.3 Contrast (minimum): label text meets 4.5:1 on its surface. The Critical label uses white text on the solid error fill.\n- 1.4.11 Non-text contrast: chart bars and severity marks meet 3:1 against white.\n- 1.3.1 Info and relationships: the severity table has a header row, `scope="col"` on column headers, and `scope="row"` on the severity cell.\n- 1.1.1 Non-text content: the chart has alt text that states the main finding, such as "Critical and High findings fell by 7 in October 2026", and the severity table is its data table.\n- ARIA pattern: None.\n\n## Related items\n\n- `executive-summary`: uses the `total` and the severity counts as its figures.\n- `report-section`: holds the findings summary as evidence.\n- `recommendation-block`: the fix for a finding.\n- `table`, `numeric-cell`, `stat-block`, `status-pill`, `callout`: the parts.',components:{},events:[]}}},j={name:`Severity table only`,args:{innerHTML:`<div class="cf-container"><div class="cf-findings-summary">
+\`.cf-findings-summary\``}},confection:{guidance:'## When to use\n\n- The opening section of a security findings report, such as the October 2026 Security Command Center report for the accounts on the service platform.\n- A compliance, audit, or vulnerability report that groups items by severity.\n- The `figures` of an [`executive-summary`](?path=/docs/components-document-executive-summary--docs) in a findings report.\n\n## When not to use\n\n- One finding with its fix: use [`recommendation-block`](?path=/docs/components-document-recommendation-block--docs).\n- A trend over many months: use a line chart in a [`report-section`](?path=/docs/components-document-report-section--docs).\n- A list of every finding: use a [`table`](?path=/docs/components-data-display-table--docs) in an [`appendix-section`](?path=/docs/components-document-appendix-section--docs).\n- Counts that have no severity, such as projects by account: use [`kpi-strip`](?path=/docs/components-data-display-kpi-strip--docs).\n\n## Content rules\n\n1. The `scope` line names the data source, the number of projects, the accounts, and the period.\n2. A severity label is a word: "Critical", "High", "Medium", "Low". A color or an icon alone never labels a row.\n3. Column names are 1 to 3 words: "Findings", "Overdue", "Fix target". The change column names the previous period.\n4. A finding in `top findings` has a plain name: "Cloud Storage bucket allows public access". Do not use the scanner\'s rule code as the name. Put the code in the ID column: "SEC-2026-1042".\n5. The project column holds the service project ID: "storefront-portal-prod".\n6. The owner column holds a team: "application team".\n7. The `note` states the most important change in one sentence: "Critical findings fell from 5 to 3, and 1 of the 3 is past its 7-day target."\n8. When the total is 0, replace the table with one sentence: "No findings were open on October 31, 2026."\n9. Write the age in days: "21 days".\n\n## Accessibility\n\n- 1.4.1 Use of color: every severity has a word and a shape in addition to its color. A grayscale print loses nothing.\n- 1.4.3 Contrast (minimum): label text meets 4.5:1 on its surface. The Critical label uses white text on the solid error fill.\n- 1.4.11 Non-text contrast: chart bars and severity marks meet 3:1 against white.\n- 1.3.1 Info and relationships: the severity table has a header row, `scope="col"` on column headers, and `scope="row"` on the severity cell.\n- 1.1.1 Non-text content: the chart has alt text that states the main finding, such as "Critical and High findings fell by 7 in October 2026", and the severity table is its data table.\n- ARIA pattern: None.\n\n## Related items\n\n- [`executive-summary`](?path=/docs/components-document-executive-summary--docs): uses the `total` and the severity counts as its figures.\n- [`report-section`](?path=/docs/components-document-report-section--docs): holds the findings summary as evidence.\n- [`recommendation-block`](?path=/docs/components-document-recommendation-block--docs): the fix for a finding.\n- [`table`](?path=/docs/components-data-display-table--docs), [`numeric-cell`](?path=/docs/components-data-display-numeric-cell--docs), [`stat-block`](?path=/docs/components-data-display-stat-block--docs), [`status-pill`](?path=/docs/components-status-status-pill--docs), [`callout`](?path=/docs/components-callouts-callout--docs): the parts.',components:{},events:[]}}},j={name:`Severity table only`,args:{innerHTML:`<div class="cf-container"><div class="cf-findings-summary">
   <p class="cf-findings-summary__scope">Security findings export, 212 projects in 4 departments, October 1 to October 28, 2026. Export read 2026-10-28 06:00 UTC.</p>
   <div class="cf-findings-summary__total"><div class="cf-stat-block"><p class="cf-stat-block__label">Open findings, October 28, 2026</p><p class="cf-stat-block__value">154</p><p class="cf-stat-block__footer"><span class="cf-stat-block__delta cf-stat-block__delta--increase"><span class="cf-visually-hidden-text">Increase of </span>2</span><span class="cf-stat-block__context">since September</span></p></div></div>
   <div class="cf-findings-summary__severity-table"><div class="cf-table__wrapper"><table class="cf-table cf-table--compact">
@@ -1028,11 +1028,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- An internal note between staff: use \`memo-document\`.
-- A report of 3 pages or more: use \`cover-page\`, then \`report-section\` on \`document-page\` sheets.
-- A one-page summary for many readers: use \`one-pager\`.
+- An internal note between staff: use [\`memo-document\`](?path=/docs/components-document-memo-document--docs).
+- A report of 3 pages or more: use [\`cover-page\`](?path=/docs/components-document-cover-page--docs), then [\`report-section\`](?path=/docs/components-document-report-section--docs) on [\`document-page\`](?path=/docs/components-document-document-page--docs) sheets.
+- A one-page summary for many readers: use [\`one-pager\`](?path=/docs/components-document-one-pager--docs).
 - A message sent by email: write an email, not a document.
-- A numbered rule: use \`policy-document\`.
+- A numbered rule: use [\`policy-document\`](?path=/docs/components-document-policy-document--docs).
 
 ## Content rules
 
@@ -1060,10 +1060,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`memo-document\`: for internal notes.
-- \`letterhead\`: the logo and the sender block of the first page.
-- \`running-header-and-footer\`, \`page-number\`: the continuation header.
-- \`report-section\`: the sections of a longer document.`,components:{},events:[]}}},P={name:`Letter for a window envelope`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Letter, page 1 of 2">
+- [\`memo-document\`](?path=/docs/components-document-memo-document--docs): for internal notes.
+- [\`letterhead\`](?path=/docs/components-document-letterhead--docs): the logo and the sender block of the first page.
+- [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs), [\`page-number\`](?path=/docs/components-document-page-number--docs): the continuation header.
+- [\`report-section\`](?path=/docs/components-document-report-section--docs): the sections of a longer document.`,components:{},events:[]}}},P={name:`Letter for a window envelope`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Letter, page 1 of 2">
   
   <div class="cf-document-page__body cf-letter-document__body"><header class="cf-letterhead__header"><div class="cf-letterhead__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><div class="cf-letterhead__sender"><address class="cf-address-block cf-address-block--compact"><p class="cf-address-block__name">Records office</p><p class="cf-address-block__line">100 Example Avenue</p><p class="cf-address-block__line">Exampleville, CO 80000</p><p class="cf-address-block__line">records.example</p></address></div></header><p class="cf-paragraph">November 2, 2026</p><address class="cf-address-block cf-address-block--window"><p class="cf-address-block__line">Ms. Priya Raman, Director</p><p class="cf-address-block__line">Parks department</p><p class="cf-address-block__line">200 Sample Street</p><p class="cf-address-block__line">Exampleville, CO 80001</p></address><p class="cf-paragraph cf-letter-document__subject">Re: Migration date for parks-portal-prod, November 14, 2026</p><p class="cf-paragraph">Dear Ms. Raman:</p><div class="cf-letter-document__paragraphs"><p class="cf-paragraph">The Records office will move the parks portal, the project parks-portal-prod, to the new organization on Saturday, November 14, 2026. The move starts at 6:00 a.m. UTC and ends by 2:00 p.m. UTC.</p><p class="cf-paragraph">The portal stays available for residents except for a 45-minute window between 9:00 a.m. and 10:00 a.m. UTC, when the production database moves. During that window the portal shows a maintenance page, and permit requests that are in progress resume afterward.</p><p class="cf-paragraph">The platform team has rehearsed the move in the test environment 3 times. The last rehearsal finished in 38 minutes and the Parks department application team confirmed the results.</p></div></div>
   
@@ -1131,9 +1131,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The title area of a report: use \`document-title-block\`.
-- Pages 2 and later of a letter: use \`running-header-and-footer\` for the continuation header.
-- The header of a web page: use \`page-header-block\`.
+- The title area of a report: use [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs).
+- Pages 2 and later of a letter: use [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs) for the continuation header.
+- The header of a web page: use [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs).
 - A memo: the memo layout places its own logo row.
 
 ## Content rules
@@ -1148,15 +1148,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - 1.1.1 Non-text content: the \`img\` in the slot has alternative text with the name of the sender. A logo repeated in the sender block is decoration with empty alternative text.
 - 1.3.2 Meaningful sequence: the reading order is the logo, then the sender block, then the letter.
-- 1.4.3 Contrast (minimum): \`color.text.secondary\` at 9.75 pt meets 4.5:1 on \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.secondary\`](?path=/story/tokens-colors--all) at 9.75 pt meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`address-block\`: the compact variant sets the sender block.
-- \`running-header-and-footer\`: the continuation header of pages 2 and later.
-- \`site-identifier\`: the identification line used on web pages.
-- \`letter-document\`: the layout that places the letterhead.`,components:{},events:[]}}},L={name:`Letterhead with a rule`,args:{innerHTML:`<div class="cf-letterhead"><header class="cf-letterhead__header"><div class="cf-letterhead__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><div class="cf-letterhead__sender"><address class="cf-address-block cf-address-block--compact"><p class="cf-address-block__name">Records office</p><p class="cf-address-block__line">100 Example Avenue</p><p class="cf-address-block__line">Exampleville, CO 80000</p><p class="cf-address-block__line">records.example</p></address></div></header><hr class="cf-letterhead__rule" /></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},R={name:`Letterhead on an empty page`,args:{innerHTML:`<div class="cf-letterhead cf-letterhead--preview"><div class="cf-letterhead__page"><header class="cf-letterhead__header"><div class="cf-letterhead__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><div class="cf-letterhead__sender"><address class="cf-address-block cf-address-block--compact"><p class="cf-address-block__name">Records office</p><p class="cf-address-block__line">100 Example Avenue</p><p class="cf-address-block__line">Exampleville, CO 80000</p><p class="cf-address-block__line">records.example</p></address></div></header><div class="cf-letterhead__body"></div></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},z={name:`Letterhead on a letter`,args:{innerHTML:`<div class="cf-letterhead cf-letterhead--preview"><div class="cf-letterhead__page"><header class="cf-letterhead__header"><div class="cf-letterhead__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><div class="cf-letterhead__sender"><address class="cf-address-block cf-address-block--compact"><p class="cf-address-block__name">Records office</p><p class="cf-address-block__line">100 Example Avenue</p><p class="cf-address-block__line">Exampleville, CO 80000</p><p class="cf-address-block__line">records.example</p></address></div></header><div class="cf-letterhead__body"><p class="cf-paragraph">November 2, 2026</p><address class="cf-address-block cf-address-block--window"><p class="cf-address-block__line">Ms. Priya Raman, Director</p><p class="cf-address-block__line">Parks department</p><p class="cf-address-block__line">200 Sample Street</p><p class="cf-address-block__line">Exampleville, CO 80001</p></address><p class="cf-paragraph"><strong>Re: Approval of project parks-portal-prod</strong></p><p class="cf-paragraph">Dear Ms. Raman:</p><p class="cf-paragraph">The Records office approved your request for the project parks-portal-prod on November 2, 2026. The platform team will create the project by November 9, 2026.</p></div></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},dr=[`Sample1`,`Sample2`,`Sample3`],L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
+- [\`address-block\`](?path=/docs/components-document-address-block--docs): the compact variant sets the sender block.
+- [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs): the continuation header of pages 2 and later.
+- [\`site-identifier\`](?path=/docs/components-brand-identity-site-identifier--docs): the identification line used on web pages.
+- [\`letter-document\`](?path=/docs/components-document-letter-document--docs): the layout that places the letterhead.`,components:{},events:[]}}},L={name:`Letterhead with a rule`,args:{innerHTML:`<div class="cf-letterhead"><header class="cf-letterhead__header"><div class="cf-letterhead__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><div class="cf-letterhead__sender"><address class="cf-address-block cf-address-block--compact"><p class="cf-address-block__name">Records office</p><p class="cf-address-block__line">100 Example Avenue</p><p class="cf-address-block__line">Exampleville, CO 80000</p><p class="cf-address-block__line">records.example</p></address></div></header><hr class="cf-letterhead__rule" /></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},R={name:`Letterhead on an empty page`,args:{innerHTML:`<div class="cf-letterhead cf-letterhead--preview"><div class="cf-letterhead__page"><header class="cf-letterhead__header"><div class="cf-letterhead__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><div class="cf-letterhead__sender"><address class="cf-address-block cf-address-block--compact"><p class="cf-address-block__name">Records office</p><p class="cf-address-block__line">100 Example Avenue</p><p class="cf-address-block__line">Exampleville, CO 80000</p><p class="cf-address-block__line">records.example</p></address></div></header><div class="cf-letterhead__body"></div></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},z={name:`Letterhead on a letter`,args:{innerHTML:`<div class="cf-letterhead cf-letterhead--preview"><div class="cf-letterhead__page"><header class="cf-letterhead__header"><div class="cf-letterhead__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><div class="cf-letterhead__sender"><address class="cf-address-block cf-address-block--compact"><p class="cf-address-block__name">Records office</p><p class="cf-address-block__line">100 Example Avenue</p><p class="cf-address-block__line">Exampleville, CO 80000</p><p class="cf-address-block__line">records.example</p></address></div></header><div class="cf-letterhead__body"><p class="cf-paragraph">November 2, 2026</p><address class="cf-address-block cf-address-block--window"><p class="cf-address-block__line">Ms. Priya Raman, Director</p><p class="cf-address-block__line">Parks department</p><p class="cf-address-block__line">200 Sample Street</p><p class="cf-address-block__line">Exampleville, CO 80001</p></address><p class="cf-paragraph"><strong>Re: Approval of project parks-portal-prod</strong></p><p class="cf-paragraph">Dear Ms. Raman:</p><p class="cf-paragraph">The Records office approved your request for the project parks-portal-prod on November 2, 2026. The platform team will create the project by November 9, 2026.</p></div></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},dr=[`Sample1`,`Sample2`,`Sample3`],L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
   "name": "Letterhead with a rule",
   "args": {
     "innerHTML": "<div class=\\"cf-letterhead\\"><header class=\\"cf-letterhead__header\\"><div class=\\"cf-letterhead__logo\\"><svg width=\\"48\\" height=\\"48\\" viewBox=\\"0 0 48 48\\" role=\\"img\\" aria-label=\\"Logo\\"><rect width=\\"48\\" height=\\"48\\" rx=\\"10\\" style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"></rect><circle cx=\\"24\\" cy=\\"24\\" r=\\"11\\" style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"></circle><circle cx=\\"24\\" cy=\\"24\\" r=\\"3\\" style=\\"fill: var(--cf-color-text-on-brand)\\"></circle></svg></div><div class=\\"cf-letterhead__sender\\"><address class=\\"cf-address-block cf-address-block--compact\\"><p class=\\"cf-address-block__name\\">Records office</p><p class=\\"cf-address-block__line\\">100 Example Avenue</p><p class=\\"cf-address-block__line\\">Exampleville, CO 80000</p><p class=\\"cf-address-block__line\\">records.example</p></address></div></header><hr class=\\"cf-letterhead__rule\\" /></div>"
@@ -1203,11 +1203,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A document of 3 pages or more: use \`cover-page\`, then \`report-section\` on \`document-page\` sheets.
-- Correspondence to a person outside the company, or one that needs a signature: use \`letter-document\`.
-- A page for many readers who need the facts at a glance: use \`one-pager\`.
+- A document of 3 pages or more: use [\`cover-page\`](?path=/docs/components-document-cover-page--docs), then [\`report-section\`](?path=/docs/components-document-report-section--docs) on [\`document-page\`](?path=/docs/components-document-document-page--docs) sheets.
+- Correspondence to a person outside the company, or one that needs a signature: use [\`letter-document\`](?path=/docs/components-document-letter-document--docs).
+- A page for many readers who need the facts at a glance: use [\`one-pager\`](?path=/docs/components-document-one-pager--docs).
 - A message sent by email: write an email, not a document.
-- A numbered rule with an owner and a review date: use \`policy-document\`.
+- A numbered rule with an owner and a review date: use [\`policy-document\`](?path=/docs/components-document-policy-document--docs).
 
 ## Content rules
 
@@ -1216,7 +1216,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 3. Date reads "November 2, 2026".
 4. Subject states the message in at most 14 words and has no final period.
 5. The \`purpose\` paragraph is at most 50 words: "The Example Company Services portal opens to all accounts on November 16, 2026. Accounts request service projects, track approvals, and see monthly cost there. Each account names 2 portal administrators by November 13, 2026."
-6. The \`callout\` title states the action and the date: "Name 2 portal administrators by November 13, 2026".
+6. The [\`callout\`](?path=/docs/components-callouts-callout--docs) title states the action and the date: "Name 2 portal administrators by November 13, 2026".
 7. Level 2 headings name the content: "What changes", "What you need to do", "Support".
 8. Steps are a numbered list of at most 5 steps. Each step names the exact page, button, or form.
 9. The support section gives a shared mailbox and the hours: "support@example.com, weekdays 8:00 to 17:00 UTC".
@@ -1235,10 +1235,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`letter-document\`: for correspondence outside the company.
-- \`decision-request\`: the body of a Decision memo.
-- \`callout\`, \`key-value-list\`: the parts.
-- \`running-header-and-footer\`, \`page-number\`: the page furniture.`,components:{},events:[]}}},B={name:`Memo that asks readers to act`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Memo, page 1 of 2">
+- [\`letter-document\`](?path=/docs/components-document-letter-document--docs): for correspondence outside the company.
+- [\`decision-request\`](?path=/docs/components-document-decision-request--docs): the body of a Decision memo.
+- [\`callout\`](?path=/docs/components-callouts-callout--docs), [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs): the parts.
+- [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs), [\`page-number\`](?path=/docs/components-document-page-number--docs): the page furniture.`,components:{},events:[]}}},B={name:`Memo that asks readers to act`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Memo, page 1 of 2">
   
   <div class="cf-document-page__body cf-memo-document__body"><div class="cf-memo-document__top-row"><div class="cf-memo-document__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><p class="cf-memo-document__classification">Internal</p></div><p class="cf-memo-document__eyebrow">Memorandum</p><dl class="cf-memo-document__memo-block"><div class="cf-memo-document__row"><dt class="cf-memo-document__label">To</dt><dd class="cf-memo-document__value">Department IT directors</dd></div><div class="cf-memo-document__row"><dt class="cf-memo-document__label">From</dt><dd class="cf-memo-document__value">Records office platform team</dd></div><div class="cf-memo-document__row"><dt class="cf-memo-document__label">Date</dt><dd class="cf-memo-document__value">November 2, 2026</dd></div><div class="cf-memo-document__row"><dt class="cf-memo-document__label">Subject</dt><dd class="cf-memo-document__value cf-memo-document__value--subject"><h1 class="cf-memo-document__subject">Project portal opens November 16, 2026</h1></dd></div></dl><hr class="cf-memo-document__rule" /><p class="cf-memo-document__purpose">The project portal opens to all departments on November 16, 2026. Departments request projects, track approvals, and see monthly cost there. Each department names 2 portal administrators by November 13, 2026.</p><div class="cf-callout cf-callout--brand" role="note"><svg class="cf-callout__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 7v6M12 16v1" stroke="currentColor" stroke-width="2"></path></svg><div class="cf-callout__content"><p class="cf-callout__title">Name 2 portal administrators by November 13, 2026</p><div class="cf-callout__body"><p>Send the 2 names to the Records office mailbox.</p></div></div></div><section class="cf-memo-document__section"><h2 class="cf-memo-document__section-heading">What changes</h2><p class="cf-paragraph">Starting November 16, 2026, departments request projects in the portal instead of by email. The portal shows the status of each request and the monthly cost of each project.</p><p class="cf-paragraph">The platform team approves a request in 2 business days on average.</p></section><section class="cf-memo-document__section"><h2 class="cf-memo-document__section-heading">What you need to do</h2><ol class="cf-ordered-list"><li class="cf-ordered-list__item">Name 2 portal administrators for your department by November 13, 2026.</li><li class="cf-ordered-list__item">Sign in to the portal and select <strong>Department settings</strong>.</li><li class="cf-ordered-list__item">Select <strong>Add administrator</strong> to confirm each name.</li></ol></section></div>
   <div class="cf-document-page__footer"><div class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">1</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">2</span></span></p></div></div>
@@ -1321,7 +1321,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...H.parameters?.docs?.source}}}})))()}var ai=t({Sample1:()=>U,Sample2:()=>W,Sample3:()=>si,__namedExportsOrder:()=>ci,default:()=>oi}),oi,U,W,si,ci;function li(){return(li=e((()=>{n(),oi={render:r,title:`Components/Document/One-pager`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A one-pager is a single US Letter page that summarizes one topic with a header band, key facts, short sections, and contacts.`}},confection:{guidance:'## When to use\n\n- A fact sheet about a service, such as the Example Company Services portal, handed to an account CTO.\n- A brief for a leader, such as the service platform at a glance, October 2026.\n- A page for a meeting, a mailing, or a wiki attachment that a reader finishes in 3 minutes.\n\n## When not to use\n\n- A document that needs more than 1 page: use `cover-page`, then `report-section` on `document-page` sheets.\n- A letter to one recipient: use `letter-document`.\n- An internal note with To, From, and Subject lines: use `memo-document`.\n- A numbered rule: use `policy-document`.\n- A page set as a newsletter: use `two-column-document`.\n\n## Content rules\n\n1. The `title` names the topic: "Example Company Services portal". It has at most 10 words and no final period.\n2. The `lead` is at most 40 words: "The Example Company Services portal is the single place where account staff request Service projects, track approvals, and see their monthly cost."\n3. Each key fact has a label, a value, and a period: "Accounts on the platform, 4", "Service projects, 212", "Quarterly spend, $1,284,600".\n4. The body holds at most 250 words. Each section holds at most 90 words.\n5. Section headings are questions or plain nouns: "Who can use the portal", "How to request a project".\n6. A section with steps uses a numbered list of at most 5 steps. Each step names the exact button or link.\n7. The `contacts` block names a team and a shared mailbox, never one person only: "Example Company support team, support@example.com".\n8. The `footer line` reads "Internal | Example Company-CS-FS-001 | Updated October 30, 2026".\n9. Do not use a photograph, an illustration, or a decorative icon.\n\n## Accessibility\n\n- 1.1.1 Non-text content: the logo has alt text. The band is decorative.\n- 1.3.1 Info and relationships: the title is the level 1 heading, section headings are level 2, and the `key facts` are a table or a list with labels.\n- 1.3.2 Meaningful sequence: reading order is the title, lead, key facts, sections, contacts.\n- 1.4.3 Contrast (minimum): all text meets 4.5:1. The 9.75 pt caption is the smallest text on the page.\n- 1.4.4 Resize text: the PDF uses real text.\n- 2.4.2 Page titled: the document title property equals the `title`.\n- 3.1.1 Language of page: the document language is `en-US`.\n- ARIA pattern: None.\n\n## Related items\n\n- `document-page`, `stat-block`: the key facts. The `figures` part belongs to `document-page`.\n- `brand-band`: the band.\n- `cover-page`, `report-section`: the parts of a longer document.\n- `site-identifier`: the text identifier when no lockup is supplied.\n- `callout`: used inside a section for one important note.',components:{},events:[]}}},U={name:`Fact sheet with two columns`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page cf-document-page--compact-margins" aria-label="One-pager, 1 page">
+}`,...H.parameters?.docs?.source}}}})))()}var ai=t({Sample1:()=>U,Sample2:()=>W,Sample3:()=>si,__namedExportsOrder:()=>ci,default:()=>oi}),oi,U,W,si,ci;function li(){return(li=e((()=>{n(),oi={render:r,title:`Components/Document/One-pager`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A one-pager is a single US Letter page that summarizes one topic with a header band, key facts, short sections, and contacts.`}},confection:{guidance:'## When to use\n\n- A fact sheet about a service, such as the Example Company Services portal, handed to an account CTO.\n- A brief for a leader, such as the service platform at a glance, October 2026.\n- A page for a meeting, a mailing, or a wiki attachment that a reader finishes in 3 minutes.\n\n## When not to use\n\n- A document that needs more than 1 page: use [`cover-page`](?path=/docs/components-document-cover-page--docs), then [`report-section`](?path=/docs/components-document-report-section--docs) on [`document-page`](?path=/docs/components-document-document-page--docs) sheets.\n- A letter to one recipient: use [`letter-document`](?path=/docs/components-document-letter-document--docs).\n- An internal note with To, From, and Subject lines: use [`memo-document`](?path=/docs/components-document-memo-document--docs).\n- A numbered rule: use [`policy-document`](?path=/docs/components-document-policy-document--docs).\n- A page set as a newsletter: use [`two-column-document`](?path=/docs/components-document-two-column-document--docs).\n\n## Content rules\n\n1. The `title` names the topic: "Example Company Services portal". It has at most 10 words and no final period.\n2. The `lead` is at most 40 words: "The Example Company Services portal is the single place where account staff request Service projects, track approvals, and see their monthly cost."\n3. Each key fact has a label, a value, and a period: "Accounts on the platform, 4", "Service projects, 212", "Quarterly spend, $1,284,600".\n4. The body holds at most 250 words. Each section holds at most 90 words.\n5. Section headings are questions or plain nouns: "Who can use the portal", "How to request a project".\n6. A section with steps uses a numbered list of at most 5 steps. Each step names the exact button or link.\n7. The `contacts` block names a team and a shared mailbox, never one person only: "Example Company support team, support@example.com".\n8. The `footer line` reads "Internal | Example Company-CS-FS-001 | Updated October 30, 2026".\n9. Do not use a photograph, an illustration, or a decorative icon.\n\n## Accessibility\n\n- 1.1.1 Non-text content: the logo has alt text. The band is decorative.\n- 1.3.1 Info and relationships: the title is the level 1 heading, section headings are level 2, and the `key facts` are a table or a list with labels.\n- 1.3.2 Meaningful sequence: reading order is the title, lead, key facts, sections, contacts.\n- 1.4.3 Contrast (minimum): all text meets 4.5:1. The 9.75 pt caption is the smallest text on the page.\n- 1.4.4 Resize text: the PDF uses real text.\n- 2.4.2 Page titled: the document title property equals the `title`.\n- 3.1.1 Language of page: the document language is `en-US`.\n- ARIA pattern: None.\n\n## Related items\n\n- [`document-page`](?path=/docs/components-document-document-page--docs), [`stat-block`](?path=/docs/components-data-display-stat-block--docs): the key facts. The `figures` part belongs to [`document-page`](?path=/docs/components-document-document-page--docs).\n- [`brand-band`](?path=/docs/components-brand-identity-brand-band--docs): the band.\n- [`cover-page`](?path=/docs/components-document-cover-page--docs), [`report-section`](?path=/docs/components-document-report-section--docs): the parts of a longer document.\n- [`site-identifier`](?path=/docs/components-brand-identity-site-identifier--docs): the text identifier when no lockup is supplied.\n- [`callout`](?path=/docs/components-callouts-callout--docs): used inside a section for one important note.',components:{},events:[]}}},U={name:`Fact sheet with two columns`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page cf-document-page--compact-margins" aria-label="One-pager, 1 page">
   
   <div class="cf-document-page__body cf-one-pager__body"><header class="cf-one-pager__header"><div class="cf-one-pager__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><p class="cf-one-pager__type-label">Fact sheet, October 30, 2026</p></header><h1 class="cf-one-pager__title">Project portal</h1><p class="cf-one-pager__lead">The project portal is the single place where department staff request projects, track approvals, and see their monthly cost.</p><section class="cf-document-page__figures" aria-label="Key facts">
   <p class="cf-document-page__figures-period">Third quarter of 2026, compared with the second quarter</p>
@@ -1407,7 +1407,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - The size and margins of the page: set them in the \`@page\` rule of the medium.
-- Space between blocks on a web page: use \`stack\`.
+- Space between blocks on a web page: use [\`stack\`](?path=/docs/components-layout-primitives-stack--docs).
 - A break that depends on how much space is left, such as "new page when less than 25 percent remains": the author checks it by hand, because CSS cannot test the remaining space.
 
 ## Content rules
@@ -1423,15 +1423,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.2 Meaningful sequence: a break rule never changes the reading order.
-- 1.4.3 Contrast (minimum): \`color.text.brand\` meets 4.5:1 on \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.brand\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - The marker states the rule in words. The dashed edge is a second cue and the meaning never depends on its color.
 - ARIA pattern: none. The marker is plain text and is hidden in print.
 
 ## Related items
 
-- \`running-header-and-footer\`: the page furniture that repeats on every page.
-- \`figure-and-caption\`, \`callout\`, \`table\`: blocks that use the keep together rule.
-- \`document-page\`: the sheet whose content follows these rules.`,components:{},events:[]}}},G={name:`Block kept together`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+- [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs): the page furniture that repeats on every page.
+- [\`figure-and-caption\`](?path=/docs/components-content-figure-and-caption--docs), [\`callout\`](?path=/docs/components-callouts-callout--docs), [\`table\`](?path=/docs/components-data-display-table--docs): blocks that use the keep together rule.
+- [\`document-page\`](?path=/docs/components-document-document-page--docs): the sheet whose content follows these rules.`,components:{},events:[]}}},G={name:`Block kept together`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header"><span class="cf-running-header-and-footer__start">Quarterly cost report</span><span class="cf-running-header-and-footer__end">Labeling</span></header>
   <div class="cf-running-header-and-footer__body"><div class="cf-page-break-rule cf-page-break-rule--keep-together cf-page-break-rule--annotated"><p class="cf-page-break-rule__marker">Kept together on one page</p><div class="cf-callout cf-callout--neutral"><div class="cf-callout__content"><p class="cf-callout__title">Required labels</p><p class="cf-callout__body">Every project must carry the labels department, workload, environment, cost-center, and owner-group.</p></div></div></div></div>
   <footer class="cf-running-header-and-footer__footer"><span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end"><span class="cf-page-number"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">24</span></span></span></footer>
@@ -1487,7 +1487,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 \`.cf-page-number\``}},confection:{guidance:`## When to use
 
 - Show the position of a page in a report, in the footer of each page.
-- Place it in the end slot of \`running-header-and-footer\`.
+- Place it in the end slot of [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs).
 
 ## When not to use
 
@@ -1503,13 +1503,13 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.1 Info and relationships: the full form is plain text that reads as a sentence.
-- 1.4.3 Contrast (minimum): \`color.text.secondary\` meets 4.5:1 on \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.secondary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`running-header-and-footer\`: holds the page number in its footer.
-- \`document-title-block\`: the cover page, which carries no number.`,components:{},events:[]}}},J={name:`Page number with total`,args:{innerHTML:`<p class="cf-page-number"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">3</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Y={name:`Short page number`,args:{innerHTML:`<p class="cf-page-number"><span class="cf-page-number__current">3</span></p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},X={name:`Tabular page numbers in footers`,args:{innerHTML:`<div class="cf-container"><div class="cf-stack"><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><div class="cf-running-header-and-footer__end"><p class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">1</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></p></div></footer><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><div class="cf-running-header-and-footer__end"><p class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">2</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></p></div></footer><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><div class="cf-running-header-and-footer__end"><p class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">10</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></p></div></footer><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><div class="cf-running-header-and-footer__end"><p class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">11</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></p></div></footer></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ia=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+- [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs): holds the page number in its footer.
+- [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs): the cover page, which carries no number.`,components:{},events:[]}}},J={name:`Page number with total`,args:{innerHTML:`<p class="cf-page-number"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">3</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Y={name:`Short page number`,args:{innerHTML:`<p class="cf-page-number"><span class="cf-page-number__current">3</span></p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},X={name:`Tabular page numbers in footers`,args:{innerHTML:`<div class="cf-container"><div class="cf-stack"><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><div class="cf-running-header-and-footer__end"><p class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">1</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></p></div></footer><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><div class="cf-running-header-and-footer__end"><p class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">2</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></p></div></footer><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><div class="cf-running-header-and-footer__end"><p class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">10</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></p></div></footer><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><div class="cf-running-header-and-footer__end"><p class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">11</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></p></div></footer></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ia=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
   "name": "Page number with total",
   "args": {
     "innerHTML": "<p class=\\"cf-page-number\\"><span class=\\"cf-page-number__label\\">Page </span><span class=\\"cf-page-number__current\\">3</span><span class=\\"cf-page-number__separator\\"> of </span><span class=\\"cf-page-number__total\\">12</span></p>"
@@ -1556,9 +1556,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A report that presents findings: use \`cover-page\`, then \`report-section\` on \`document-page\` sheets.
-- An announcement of a policy: use \`memo-document\`.
-- A one-page summary of a policy: use \`one-pager\`.
+- A report that presents findings: use [\`cover-page\`](?path=/docs/components-document-cover-page--docs), then [\`report-section\`](?path=/docs/components-document-report-section--docs) on [\`document-page\`](?path=/docs/components-document-document-page--docs) sheets.
+- An announcement of a policy: use [\`memo-document\`](?path=/docs/components-document-memo-document--docs).
+- A one-page summary of a policy: use [\`one-pager\`](?path=/docs/components-document-one-pager--docs).
 - A set of instructions with no rule and no owner: write a how-to guide.
 
 ## Content rules
@@ -1573,14 +1573,14 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 8. A clause that has an exception cites it: "see clause 6.2".
 9. A defined term in clause 3 is written in the same form in every clause.
 10. The \`revision history\` columns are Version, Date, Change, and Approved by. Dates are ISO dates: 2026-10-30.
-11. A policy of more than 6 pages has a \`table-of-contents\` after page 1.
+11. A policy of more than 6 pages has a [\`table-of-contents\`](?path=/docs/components-document-table-of-contents--docs) after page 1.
 
 ## Accessibility
 
 - 1.1.1 Non-text content: the lockup has alt text. The band is decorative.
 - 1.3.1 Info and relationships: section headings use heading styles. Clause numbers come from list numbering so assistive technology announces them with the clause.
 - 1.3.2 Meaningful sequence: reading order is the title block, sections 1 to 8, and the revision history.
-- 1.4.3 Contrast (minimum): all text meets 4.5:1. Clause numbers in \`color.text.brand\` meet 4.5:1 on white.
+- 1.4.3 Contrast (minimum): all text meets 4.5:1. Clause numbers in [\`color.text.brand\`](?path=/story/tokens-colors--all) meet 4.5:1 on white.
 - 2.4.2 Page titled: the document title property equals the policy title, and the Document ID is in the document subject property.
 - 2.4.4 Link purpose: a cross-reference reads "clause 4.2".
 - 3.1.1 Language of page: the document language is \`en-US\`.
@@ -1589,12 +1589,12 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`document-title-block\`: the title block, with 2 extra facts for policy documents.
-- \`running-header-and-footer\`, \`page-number\`: the page furniture.
-- \`table-of-contents\`: for a long policy.
-- \`table\`: the revision history.
-- \`ordered-list\`: the clauses in HTML.
-- \`memo-document\`: the usual announcement of a new version.`,components:{},events:[]}}},Z={name:`First page of a policy`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Project naming standard, page 1 of 3">
+- [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs): the title block, with 2 extra facts for policy documents.
+- [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs), [\`page-number\`](?path=/docs/components-document-page-number--docs): the page furniture.
+- [\`table-of-contents\`](?path=/docs/components-document-table-of-contents--docs): for a long policy.
+- [\`table\`](?path=/docs/components-data-display-table--docs): the revision history.
+- [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs): the clauses in HTML.
+- [\`memo-document\`](?path=/docs/components-document-memo-document--docs): the usual announcement of a new version.`,components:{},events:[]}}},Z={name:`First page of a policy`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Project naming standard, page 1 of 3">
   
   <div class="cf-document-page__body cf-policy-document__body cf-policy-document__body--first"><div class="cf-policy-document__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><header class="cf-policy-document__title-block"><p class="cf-policy-document__eyebrow">Records office</p><h1 class="cf-policy-document__title">Project naming standard</h1></header><div class="cf-document-control-block cf-policy-document__control-facts"><dl class="cf-document-control-block__facts"><div class="cf-document-control-block__fact"><dt class="cf-document-control-block__label">Document ID</dt><dd class="cf-document-control-block__value cf-document-control-block__value--figure">PLAT-STD-009</dd></div><div class="cf-document-control-block__fact"><dt class="cf-document-control-block__label">Version</dt><dd class="cf-document-control-block__value cf-document-control-block__value--figure">1.0</dd></div><div class="cf-document-control-block__fact"><dt class="cf-document-control-block__label">Effective date</dt><dd class="cf-document-control-block__value">November 16, 2026</dd></div><div class="cf-document-control-block__fact"><dt class="cf-document-control-block__label">Owner</dt><dd class="cf-document-control-block__value">Records office platform team lead</dd></div><div class="cf-document-control-block__fact"><dt class="cf-document-control-block__label">Approved by</dt><dd class="cf-document-control-block__value">Chief Technology Officer</dd></div><div class="cf-document-control-block__fact"><dt class="cf-document-control-block__label">Next review</dt><dd class="cf-document-control-block__value">November 16, 2027</dd></div></dl></div><ol class="cf-policy-document__sections" start="1"><li class="cf-policy-document__section"><h2 class="cf-policy-document__heading">Purpose</h2><ol class="cf-policy-document__clauses"><li class="cf-policy-document__clause">This standard sets how every project is named, so that the department, the workload, and the environment are readable from the project ID.</li></ol></li><li class="cf-policy-document__section"><h2 class="cf-policy-document__heading">Scope</h2><ol class="cf-policy-document__clauses"><li class="cf-policy-document__clause">This standard covers every project created on or after November 16, 2026.</li><li class="cf-policy-document__clause">This standard does not cover projects in the legacy organization.</li><li class="cf-policy-document__clause">In this standard:<ol class="cf-policy-document__subclauses"><li class="cf-policy-document__subclause"><span class="cf-policy-document__term">Must</span> means the rule is required.</li><li class="cf-policy-document__subclause"><span class="cf-policy-document__term">Should</span> means the rule is expected, and a team that does not follow it records the reason.</li><li class="cf-policy-document__subclause"><span class="cf-policy-document__term">May</span> means the choice is the team's.</li></ol></li></ol></li></ol></div>
   <div class="cf-document-page__footer"><div class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">1</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">3</span></span></p></div></div>
@@ -1649,14 +1649,14 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 \`.cf-recommendation-block\``}},confection:{guidance:`## When to use
 
-- The next step at the end of a \`report-section\`, such as "Delete 14 unattached disks in the sandbox projects".
+- The next step at the end of a [\`report-section\`](?path=/docs/components-document-report-section--docs), such as "Delete 14 unattached disks in the sandbox projects".
 - The fix for a finding in a security findings report.
 - A list of numbered recommendations at the end of a report.
 
 ## When not to use
 
-- A choice between options that needs an approval: use \`decision-request\`.
-- A fact the reader needs to know: use \`callout\`.
+- A choice between options that needs an approval: use [\`decision-request\`](?path=/docs/components-document-decision-request--docs).
+- A fact the reader needs to know: use [\`callout\`](?path=/docs/components-callouts-callout--docs).
 - A step in a procedure the reader follows once: use an ordered list.
 - A task that already has a ticket and needs tracking: link to the ticket in the block. Do not copy its status.
 
@@ -1683,11 +1683,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`report-section\`: holds the block as its next step.
-- \`executive-summary\`: holds the summary table of all recommendations.
-- \`decision-request\`: used when the action needs an approval.
-- \`findings-summary\`: the findings the actions close.
-- \`callout\`: the brand variant is the surface of the single variant.`,components:{},events:[]}}},eo={name:`One recommendation`,args:{innerHTML:`<div class="cf-container"><article class="cf-recommendation-block cf-recommendation-block--single">
+- [\`report-section\`](?path=/docs/components-document-report-section--docs): holds the block as its next step.
+- [\`executive-summary\`](?path=/docs/components-document-executive-summary--docs): holds the summary table of all recommendations.
+- [\`decision-request\`](?path=/docs/components-document-decision-request--docs): used when the action needs an approval.
+- [\`findings-summary\`](?path=/docs/components-document-findings-summary--docs): the findings the actions close.
+- [\`callout\`](?path=/docs/components-callouts-callout--docs): the brand variant is the surface of the single variant.`,components:{},events:[]}}},eo={name:`One recommendation`,args:{innerHTML:`<div class="cf-container"><article class="cf-recommendation-block cf-recommendation-block--single">
   <p class="cf-recommendation-block__eyebrow">Recommendation 1, do first</p>
   <p class="cf-recommendation-block__action">Remove public access from the object storage bucket parks-portal-exports.</p>
   <p class="cf-recommendation-block__reason">The bucket holds 2,300 files and any internet user can read them. The finding is 21 days old, which is 14 days past the 7-day target for Critical findings.</p>
@@ -1788,11 +1788,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The one-page summary at the front of a report: use \`executive-summary\`.
-- A count of findings by severity: use \`findings-summary\`.
-- One action with an owner and a due date: use \`recommendation-block\`.
-- A question that needs an approval: use \`decision-request\`.
-- Supporting data placed after the body: use \`appendix-section\`.
+- The one-page summary at the front of a report: use [\`executive-summary\`](?path=/docs/components-document-executive-summary--docs).
+- A count of findings by severity: use [\`findings-summary\`](?path=/docs/components-document-findings-summary--docs).
+- One action with an owner and a due date: use [\`recommendation-block\`](?path=/docs/components-document-recommendation-block--docs).
+- A question that needs an approval: use [\`decision-request\`](?path=/docs/components-document-decision-request--docs).
+- Supporting data placed after the body: use [\`appendix-section\`](?path=/docs/components-document-appendix-section--docs).
 
 ## Content rules
 
@@ -1803,8 +1803,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 5. Name the period and the unit in every number: "Q3 2026", "USD", "projects".
 6. The source line states the system, the dataset or report, and the date: "Source: Cloud Billing export, dataset billing_export, read 2026-10-02."
 7. Write dates in prose as "October 2, 2026" and in tables and source lines as 2026-10-02.
-8. A section has at most 1 \`table\` and 1 figure per subsection. Put further tables in an \`appendix-section\`.
-9. The next step names an owner and a date through a \`recommendation-block\`. "Monitor the situation" is not a next step.
+8. A section has at most 1 \`table\` and 1 figure per subsection. Put further tables in an [\`appendix-section\`](?path=/docs/components-document-appendix-section--docs).
+9. The next step names an owner and a date through a [\`recommendation-block\`](?path=/docs/components-document-recommendation-block--docs). "Monitor the situation" is not a next step.
 10. A section with nothing to report keeps its heading and states the fact in one sentence. It does not show a table with no rows.
 
 ## Accessibility
@@ -1818,9 +1818,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`executive-summary\`, \`findings-summary\`, \`recommendation-block\`, \`decision-request\`, \`appendix-section\`: other parts of a report.
-- \`document-page\`: the sheet that holds the section.
-- \`table\`, \`kpi-strip\`, \`callout\`, \`figure-and-caption\`: the evidence.`,components:{},events:[]}}},so={name:`Section with text evidence`,args:{innerHTML:`<section class="cf-report-section cf-report-section--opening" aria-labelledby="rs-text">
+- [\`executive-summary\`](?path=/docs/components-document-executive-summary--docs), [\`findings-summary\`](?path=/docs/components-document-findings-summary--docs), [\`recommendation-block\`](?path=/docs/components-document-recommendation-block--docs), [\`decision-request\`](?path=/docs/components-document-decision-request--docs), [\`appendix-section\`](?path=/docs/components-document-appendix-section--docs): other parts of a report.
+- [\`document-page\`](?path=/docs/components-document-document-page--docs): the sheet that holds the section.
+- [\`table\`](?path=/docs/components-data-display-table--docs), [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs), [\`callout\`](?path=/docs/components-callouts-callout--docs), [\`figure-and-caption\`](?path=/docs/components-content-figure-and-caption--docs): the evidence.`,components:{},events:[]}}},so={name:`Section with text evidence`,args:{innerHTML:`<section class="cf-report-section cf-report-section--opening" aria-labelledby="rs-text">
   <p class="cf-report-section__eyebrow">Section 3</p>
   <h1 class="cf-report-section__heading" id="rs-text">Shared network costs follow each department's traffic</h1>
   <p class="cf-report-section__conclusion">The shared networking project cost $76,900 in the third quarter of 2026, and each department paid the share of traffic it sent.</p>
@@ -1919,8 +1919,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - The release notes of a product: use the changelog page of the product.
-- The version of the document at the top of the first page: use \`document-control-block\`.
-- Comparing items across the same fields: use \`table\`.
+- The version of the document at the top of the first page: use [\`document-control-block\`](?path=/docs/components-document-document-control-block--docs).
+- Comparing items across the same fields: use [\`table\`](?path=/docs/components-data-display-table--docs).
 
 ## Content rules
 
@@ -1936,16 +1936,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - 1.3.1 Info and relationships: a real \`table\` with a \`th scope="col"\` for each column and a \`th scope="row"\` for each version.
 - 1.4.1 Use of color: the current row is marked by the word "Current", and the background is a second cue.
-- 1.4.3 Contrast (minimum): all text meets 4.5:1 on \`color.background.surface\` and on \`color.background.brand-subtle\` in both modes.
+- 1.4.3 Contrast (minimum): all text meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) and on [\`color.background.brand-subtle\`](?path=/story/tokens-colors--all) in both modes.
 - 2.1.1 Keyboard: the scroll wrapper takes focus so that the keyboard can scroll a wide table.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`table\`: the compact table that this item uses.
-- \`document-control-block\`: the current version and dates at the top of the document.
-- \`policy-document\`: the layout that places this table last.
-- \`page-break-rule\`: keeps a row on one page.`,components:{},events:[]}}},rs={name:`Three versions`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+- [\`table\`](?path=/docs/components-data-display-table--docs): the compact table that this item uses.
+- [\`document-control-block\`](?path=/docs/components-document-document-control-block--docs): the current version and dates at the top of the document.
+- [\`policy-document\`](?path=/docs/components-document-policy-document--docs): the layout that places this table last.
+- [\`page-break-rule\`](?path=/docs/components-document-page-break-rule--docs): keeps a row on one page.`,components:{},events:[]}}},rs={name:`Three versions`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header"><span class="cf-running-header-and-footer__start">Quarterly cost report</span><span class="cf-running-header-and-footer__end">Revision history</span></header>
   <div class="cf-running-header-and-footer__body"><section class="cf-revision-history-table" aria-labelledby="rev-heading-a"><h2 class="cf-revision-history-table__heading" id="rev-heading-a">Revision history</h2><div class="cf-table__wrapper" tabindex="0" role="region" aria-labelledby="rev-heading-a"><table class="cf-table cf-table--compact"><thead class="cf-table__head"><tr class="cf-table__row"><th scope="col" class="cf-table__header-cell">Version</th><th scope="col" class="cf-table__header-cell">Date</th><th scope="col" class="cf-table__header-cell">Change</th><th scope="col" class="cf-table__header-cell">Approved by</th></tr></thead><tbody class="cf-table__body"><tr class="cf-table__row cf-revision-history-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header cf-revision-history-table__version" data-label="Version">1.2</th><td class="cf-table__cell cf-revision-history-table__date" data-label="Date">2026-10-30</td><td class="cf-table__cell" data-label="Change">Added clause 4.6 on label values.</td><td class="cf-table__cell" data-label="Approved by">Chief Information Security Officer</td></tr><tr class="cf-table__row cf-revision-history-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header cf-revision-history-table__version" data-label="Version">1.1</th><td class="cf-table__cell cf-revision-history-table__date" data-label="Date">2026-08-14</td><td class="cf-table__cell" data-label="Change">Clarified the scope in clause 1.2 to include container services.</td><td class="cf-table__cell" data-label="Approved by">Chief Information Security Officer</td></tr><tr class="cf-table__row cf-revision-history-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header cf-revision-history-table__version" data-label="Version">1.0</th><td class="cf-table__cell cf-revision-history-table__date" data-label="Date">2026-05-07</td><td class="cf-table__cell" data-label="Change">First approved version.</td><td class="cf-table__cell" data-label="Approved by">Chief Technology Officer</td></tr></tbody></table></div></section></div>
   <footer class="cf-running-header-and-footer__footer"><span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end"><span class="cf-page-number"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">24</span></span></span></footer>
@@ -2005,8 +2005,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The cover or first page title area: use \`document-title-block\`.
-- The top and bottom of a web page: use \`page-header-block\` and \`page-footer-block\`.
+- The cover or first page title area: use [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs).
+- The top and bottom of a web page: use [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs) and [\`page-footer-block\`](?path=/docs/components-page-page-footer-block--docs).
 - Slides: the slide master supplies the slide number and the footer.
 
 ## Content rules
@@ -2019,15 +2019,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.1 Info and relationships: in HTML, the header row is a \`header\` element and the footer row is a \`footer\` element inside the page. They are not page landmarks.
-- 1.4.3 Contrast (minimum): \`color.text.secondary\` meets 4.5:1 on \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.secondary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.4 Resize text: the rows wrap at 200 percent text and do not overflow.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`page-number\`: the page number in the footer.
-- \`document-title-block\`: the cover, which has no running rows.
-- \`page-header-block\`, \`page-footer-block\`: the web equivalents.`,components:{},events:[]}}},us={name:`Page in a letter frame`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview"><header class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Cloud landing zone assessment</p><p class="cf-running-header-and-footer__end">Network settings</p></header><div class="cf-running-header-and-footer__body"><div class="cf-stack"><h2 class="cf-section-heading">Network settings</h2><p class="cf-paragraph cf-body-text">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph cf-body-text">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p><p class="cf-paragraph cf-body-text">Logs from every project flow to the organization log sink. The security operations team reads the sink and alerts on changes to firewall rules, peering, and routes.</p></div></div><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">3</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></span></p></footer></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ds={name:`Page in the flow`,args:{innerHTML:`<div class="cf-running-header-and-footer"><header class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Cloud landing zone assessment</p><p class="cf-running-header-and-footer__end">Network settings</p></header><div class="cf-running-header-and-footer__body"><div class="cf-stack"><h2 class="cf-section-heading">Network settings</h2><p class="cf-paragraph cf-body-text">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph cf-body-text">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p><p class="cf-paragraph cf-body-text">Logs from every project flow to the organization log sink. The security operations team reads the sink and alerts on changes to firewall rules, peering, and routes.</p></div></div><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">3</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></span></p></footer></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ec={name:`Two pages side by side`,args:{innerHTML:`<div class="cf-container"><div class="cf-grid cf-grid--cols-2"><div><div class="cf-running-header-and-footer cf-running-header-and-footer--preview"><header class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Portal migration review</p><p class="cf-running-header-and-footer__end">Results</p></header><div class="cf-running-header-and-footer__body"><div class="cf-stack"><h2 class="cf-section-heading">Results</h2><p class="cf-paragraph cf-body-text">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph cf-body-text">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p><p class="cf-paragraph cf-body-text">Logs from every project flow to the organization log sink. The security operations team reads the sink and alerts on changes to firewall rules, peering, and routes.</p></div></div><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Confidential</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">4</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">9</span></span></p></footer></div></div><div><div class="cf-running-header-and-footer cf-running-header-and-footer--preview"><header class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Portal migration review</p><p class="cf-running-header-and-footer__end">Next steps</p></header><div class="cf-running-header-and-footer__body"><div class="cf-stack"><h2 class="cf-section-heading">Next steps</h2><p class="cf-paragraph cf-body-text">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph cf-body-text">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p><p class="cf-paragraph cf-body-text">Logs from every project flow to the organization log sink. The security operations team reads the sink and alerts on changes to firewall rules, peering, and routes.</p></div></div><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Confidential</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">9</span></span></p></footer></div></div></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},tc=[`Sample1`,`Sample2`,`Sample3`],us.parameters={...us.parameters,docs:{...us.parameters?.docs,source:{originalSource:`{
+- [\`page-number\`](?path=/docs/components-document-page-number--docs): the page number in the footer.
+- [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs): the cover, which has no running rows.
+- [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs), [\`page-footer-block\`](?path=/docs/components-page-page-footer-block--docs): the web equivalents.`,components:{},events:[]}}},us={name:`Page in a letter frame`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview"><header class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Cloud landing zone assessment</p><p class="cf-running-header-and-footer__end">Network settings</p></header><div class="cf-running-header-and-footer__body"><div class="cf-stack"><h2 class="cf-section-heading">Network settings</h2><p class="cf-paragraph cf-body-text">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph cf-body-text">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p><p class="cf-paragraph cf-body-text">Logs from every project flow to the organization log sink. The security operations team reads the sink and alerts on changes to firewall rules, peering, and routes.</p></div></div><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">3</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></span></p></footer></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ds={name:`Page in the flow`,args:{innerHTML:`<div class="cf-running-header-and-footer"><header class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Cloud landing zone assessment</p><p class="cf-running-header-and-footer__end">Network settings</p></header><div class="cf-running-header-and-footer__body"><div class="cf-stack"><h2 class="cf-section-heading">Network settings</h2><p class="cf-paragraph cf-body-text">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph cf-body-text">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p><p class="cf-paragraph cf-body-text">Logs from every project flow to the organization log sink. The security operations team reads the sink and alerts on changes to firewall rules, peering, and routes.</p></div></div><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Internal</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">3</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">12</span></span></p></footer></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ec={name:`Two pages side by side`,args:{innerHTML:`<div class="cf-container"><div class="cf-grid cf-grid--cols-2"><div><div class="cf-running-header-and-footer cf-running-header-and-footer--preview"><header class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Portal migration review</p><p class="cf-running-header-and-footer__end">Results</p></header><div class="cf-running-header-and-footer__body"><div class="cf-stack"><h2 class="cf-section-heading">Results</h2><p class="cf-paragraph cf-body-text">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph cf-body-text">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p><p class="cf-paragraph cf-body-text">Logs from every project flow to the organization log sink. The security operations team reads the sink and alerts on changes to firewall rules, peering, and routes.</p></div></div><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Confidential</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">4</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">9</span></span></p></footer></div></div><div><div class="cf-running-header-and-footer cf-running-header-and-footer--preview"><header class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Portal migration review</p><p class="cf-running-header-and-footer__end">Next steps</p></header><div class="cf-running-header-and-footer__body"><div class="cf-stack"><h2 class="cf-section-heading">Next steps</h2><p class="cf-paragraph cf-body-text">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class="cf-paragraph cf-body-text">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p><p class="cf-paragraph cf-body-text">Logs from every project flow to the organization log sink. The security operations team reads the sink and alerts on changes to firewall rules, peering, and routes.</p></div></div><footer class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Confidential</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">9</span></span></p></footer></div></div></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},tc=[`Sample1`,`Sample2`,`Sample3`],us.parameters={...us.parameters,docs:{...us.parameters?.docs,source:{originalSource:`{
   "name": "Page in a letter frame",
   "args": {
     "innerHTML": "<div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\"><header class=\\"cf-running-header-and-footer__header\\"><p class=\\"cf-running-header-and-footer__start\\">Cloud landing zone assessment</p><p class=\\"cf-running-header-and-footer__end\\">Network settings</p></header><div class=\\"cf-running-header-and-footer__body\\"><div class=\\"cf-stack\\"><h2 class=\\"cf-section-heading\\">Network settings</h2><p class=\\"cf-paragraph cf-body-text\\">Every department workload connects to the shared networking project through peering. The platform team reviews each peering request and confirms that the address range does not overlap an existing range.</p><p class=\\"cf-paragraph cf-body-text\\">On-premises connectivity runs over the VPN in the networking project. Firewall rules default to deny, and each department owns the rules inside its own project.</p><p class=\\"cf-paragraph cf-body-text\\">Logs from every project flow to the organization log sink. The security operations team reads the sink and alerts on changes to firewall rules, peering, and routes.</p></div></div><footer class=\\"cf-running-header-and-footer__footer\\"><p class=\\"cf-running-header-and-footer__start\\">Internal</p><p class=\\"cf-running-header-and-footer__end\\"><span class=\\"cf-page-number cf-page-number--tabular\\"><span class=\\"cf-page-number__label\\">Page </span><span class=\\"cf-page-number__current\\">3</span><span class=\\"cf-page-number__separator\\"> of </span><span class=\\"cf-page-number__total\\">12</span></span></p></footer></div>"
@@ -2075,9 +2075,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The steps of a procedure: use \`ordered-list\`.
-- The page of a document: use \`page-number\`.
-- Numbers for the slides of a deck: use \`slide-number\`.
+- The steps of a procedure: use [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs).
+- The page of a document: use [\`page-number\`](?path=/docs/components-document-page-number--docs).
+- Numbers for the slides of a deck: use [\`slide-number\`](?path=/docs/components-slides-slide-number--docs).
 - A heading in a document that nobody cites: leave the number out.
 
 ## Content rules
@@ -2091,16 +2091,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.1 Info and relationships: in HTML the number is text inside the heading, so a screen reader reads "3.1 Spend by project". In a word processor the number is part of the list numbering and the heading style.
-- 1.4.3 Contrast (minimum): \`color.text.brand\` meets 4.5:1 on \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.brand\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.1 Use of color: the number is text. The brand color only supports it.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`heading\`: the text style of the heading that holds the number.
-- \`table-of-contents\`: lists each number with its title.
-- \`ordered-list\`: numbers steps, not sections.
-- \`policy-document\`: numbers its clauses with this item.`,components:{},events:[]}}},ac={name:`Section number in a heading`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+- [\`heading\`](?path=/docs/components-content-heading--docs): the text style of the heading that holds the number.
+- [\`table-of-contents\`](?path=/docs/components-document-table-of-contents--docs): lists each number with its title.
+- [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs): numbers steps, not sections.
+- [\`policy-document\`](?path=/docs/components-document-policy-document--docs): numbers its clauses with this item.`,components:{},events:[]}}},ac={name:`Section number in a heading`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header"><span class="cf-running-header-and-footer__start">Quarterly cost report</span><span class="cf-running-header-and-footer__end">Requirements</span></header>
   <div class="cf-running-header-and-footer__body"><h2 class="cf-heading"><span class="cf-section-number">4.2</span> Required labels</h2></div>
   <footer class="cf-running-header-and-footer__footer"><span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end"><span class="cf-page-number"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">24</span></span></span></footer>
@@ -2161,7 +2161,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - Approving in an application: use a button and a confirmation dialog.
-- The owner and approver facts at the top of a policy: use \`document-control-block\`.
+- The owner and approver facts at the top of a policy: use [\`document-control-block\`](?path=/docs/components-document-document-control-block--docs).
 - A list of authors in a byline: write them as text.
 
 ## Content rules
@@ -2176,16 +2176,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.2 Meaningful sequence: closing, then name, title, team, then date.
-- 1.4.3 Contrast (minimum): all text meets 4.5:1 on \`color.background.surface\` in both modes. The signature line meets 3:1.
+- 1.4.3 Contrast (minimum): all text meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes. The signature line meets 3:1.
 - 2.1.1 Keyboard: in a PDF the signature space is a form field that takes keyboard focus and has a name such as "Signature of Priya Raman".
 - ARIA pattern: none.
 
 ## Related items
 
-- \`address-block\`: the recipient above the letter body.
-- \`page-break-rule\`: keeps the block on one page.
-- \`document-control-block\`: the owner and approver facts.
-- \`letter-document\`: the layout that places the block.`,components:{},events:[]}}},el={name:`Letter signature`,args:{innerHTML:`<div class="cf-letterhead cf-letterhead--preview"><div class="cf-letterhead__page">
+- [\`address-block\`](?path=/docs/components-document-address-block--docs): the recipient above the letter body.
+- [\`page-break-rule\`](?path=/docs/components-document-page-break-rule--docs): keeps the block on one page.
+- [\`document-control-block\`](?path=/docs/components-document-document-control-block--docs): the owner and approver facts.
+- [\`letter-document\`](?path=/docs/components-document-letter-document--docs): the layout that places the block.`,components:{},events:[]}}},el={name:`Letter signature`,args:{innerHTML:`<div class="cf-letterhead cf-letterhead--preview"><div class="cf-letterhead__page">
   <header class="cf-letterhead__header"><div class="cf-letterhead__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><div class="cf-letterhead__sender"><address class="cf-address-block cf-address-block--compact"><p class="cf-address-block__name">Records office</p><p class="cf-address-block__line">100 Example Avenue</p><p class="cf-address-block__line">Exampleville, CO 80000</p><p class="cf-address-block__line">records.example</p></address></div></header>
   <div class="cf-letterhead__body"><p class="cf-paragraph">Dear Ms. Raman:</p><p class="cf-paragraph">The Records office approved your request for the project parks-portal-prod on November 2, 2026.</p><div class="cf-signature-block"><p class="cf-signature-block__closing">Sincerely,</p><div class="cf-signature-block__signers"><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Maria Torres</p><p class="cf-signature-block__title">Chief Technology Officer</p><p class="cf-signature-block__office">Records office</p></div></div></div></div>
 </div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},tl={name:`Approval with four signers`,args:{innerHTML:`<div class="cf-signature-block cf-signature-block--approval"><div class="cf-signature-block__signers"><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Maria Torres</p><p class="cf-signature-block__title">Chief Technology Officer</p><p class="cf-signature-block__office">Records office</p><p class="cf-signature-block__date">Date</p></div><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">James Whitfield</p><p class="cf-signature-block__title">Chief Information Security Officer</p><p class="cf-signature-block__office">Records office</p><p class="cf-signature-block__date">Date</p></div><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Priya Raman</p><p class="cf-signature-block__title">Director</p><p class="cf-signature-block__office">Parks department</p><p class="cf-signature-block__date">Date</p></div><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Daniel Ortiz</p><p class="cf-signature-block__title">Executive Director</p><p class="cf-signature-block__office">Library district</p><p class="cf-signature-block__date">Date</p></div></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nl={name:`Approval with two signers`,args:{innerHTML:`<div class="cf-signature-block cf-signature-block--approval"><div class="cf-signature-block__signers"><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Maria Torres</p><p class="cf-signature-block__title">Chief Technology Officer</p><p class="cf-signature-block__office">Records office</p><p class="cf-signature-block__date">Date</p></div><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">James Whitfield</p><p class="cf-signature-block__title">Chief Information Security Officer</p><p class="cf-signature-block__office">Records office</p><p class="cf-signature-block__date">Date</p></div></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},rl=[`Sample1`,`Sample2`,`Sample3`],el.parameters={...el.parameters,docs:{...el.parameters?.docs,source:{originalSource:`{
@@ -2237,10 +2237,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- Navigation inside a web application or a site: use \`side-navigation\` or \`primary-navigation\`.
-- The steps of a form: use \`multi-step-form\`.
+- Navigation inside a web application or a site: use [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs) or [\`primary-navigation\`](?path=/docs/components-navigation-primary-navigation--docs).
+- The steps of a form: use [\`multi-step-form\`](?path=/docs/components-page-multi-step-form--docs).
 - A document of 3 pages or fewer: leave the table out.
-- A short list of links to related pages: use \`unordered-list\`.
+- A short list of links to related pages: use [\`unordered-list\`](?path=/docs/components-content-unordered-list--docs).
 
 ## Content rules
 
@@ -2255,7 +2255,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.1 Info and relationships: the block is a \`nav\` element named by its heading with \`aria-labelledby\`. The entries are an ordered list.
-- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.surface\` in both modes. The leader is decoration and carries \`aria-hidden="true"\`.
+- 1.4.3 Contrast (minimum): [\`color.text.primary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes. The leader is decoration and carries \`aria-hidden="true"\`.
 - 2.4.5 Multiple ways: the table of contents is one way to find a section, next to the bookmarks of the PDF.
 - 2.5.8 Target size (minimum): each entry link is 24 px tall.
 - 1.4.4 Resize text: long titles wrap at 200 percent text and do not overflow.
@@ -2263,10 +2263,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`section-number\`: the number in each title.
-- \`page-number\`: the page number as printed in the footer.
-- \`running-header-and-footer\`: the page furniture on the contents page.
-- \`document-page\`: the sheet that holds the block on its own page.`,components:{},events:[]}}},sl={name:`Contents with two levels`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+- [\`section-number\`](?path=/docs/components-document-section-number--docs): the number in each title.
+- [\`page-number\`](?path=/docs/components-document-page-number--docs): the page number as printed in the footer.
+- [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs): the page furniture on the contents page.
+- [\`document-page\`](?path=/docs/components-document-document-page--docs): the sheet that holds the block on its own page.`,components:{},events:[]}}},sl={name:`Contents with two levels`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header"><span class="cf-running-header-and-footer__start">Quarterly cost report</span><span class="cf-running-header-and-footer__end">Contents</span></header>
   <div class="cf-running-header-and-footer__body"><nav class="cf-table-of-contents" aria-labelledby="toc-heading-a"><h2 class="cf-table-of-contents__heading" id="toc-heading-a">Contents</h2><ol class="cf-table-of-contents__list"><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">Executive summary</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">3</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">1 Spend by department</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">4</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-2"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">1.1 Parks department</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">4</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-2"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">1.2 Transit agency</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">6</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">2 Spend by service</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">8</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-2"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">2.1 Data warehouse and pipelines</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">9</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">3 Forecast for 2027</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">12</span></a></li><li class="cf-table-of-contents__entry cf-table-of-contents__entry--level-1"><a class="cf-table-of-contents__link" href="#section"><span class="cf-table-of-contents__title">Appendix A: Project list</span><span class="cf-table-of-contents__leader" aria-hidden="true"></span><span class="cf-table-of-contents__page">15</span></a></li></ol></nav></div>
   <footer class="cf-running-header-and-footer__footer"><span class="cf-running-header-and-footer__start">Internal</span><span class="cf-running-header-and-footer__end"><span class="cf-page-number"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">5</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">24</span></span></span></footer>
@@ -2325,16 +2325,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A report with long sections, tables, or figures: use \`report-section\` on \`document-page\` sheets, which have a line length that suits long text.
-- One page of key facts: use \`one-pager\`.
-- Text that is mostly tables: use \`appendix-section\`.
+- A report with long sections, tables, or figures: use [\`report-section\`](?path=/docs/components-document-report-section--docs) on [\`document-page\`](?path=/docs/components-document-document-page--docs) sheets, which have a line length that suits long text.
+- One page of key facts: use [\`one-pager\`](?path=/docs/components-document-one-pager--docs).
+- Text that is mostly tables: use [\`appendix-section\`](?path=/docs/components-document-appendix-section--docs).
 - A document that is read mostly in Google Docs pageless mode, where columns do not apply.
 
 ## Content rules
 
 1. The publication name is the same on every issue: "Example Company Service Update". The issue line reads "November 2026 | Issue 11".
 2. An article heading states the news in at most 10 words: "Example Company Services portal opens November 16".
-3. An article is at most 180 words. A longer article becomes a \`report-section\` and the newsletter links to it.
+3. An article is at most 180 words. A longer article becomes a [\`report-section\`](?path=/docs/components-document-report-section--docs) and the newsletter links to it.
 4. The first sentence of an article states the news and the date.
 5. A newsletter has 3 to 8 articles. The articles are in descending order of importance.
 6. A column line holds about 46 characters, which is the low end of the content measure. The layout accepts this measure and does not reduce the type size to widen it.
@@ -2356,10 +2356,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`report-section\`: for long sections.
-- \`one-pager\`: for one page of facts.
-- \`brand-band\`, \`running-header-and-footer\`, \`page-number\`: the parts.
-- \`callout\`, \`table\`, \`figure-and-caption\`: spanning blocks.`,components:{},events:[]}}},nu={name:`Newsletter first page`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page cf-document-page--narrow-margins" aria-label="Platform Update, page 1 of 2">
+- [\`report-section\`](?path=/docs/components-document-report-section--docs): for long sections.
+- [\`one-pager\`](?path=/docs/components-document-one-pager--docs): for one page of facts.
+- [\`brand-band\`](?path=/docs/components-brand-identity-brand-band--docs), [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs), [\`page-number\`](?path=/docs/components-document-page-number--docs): the parts.
+- [\`callout\`](?path=/docs/components-callouts-callout--docs), [\`table\`](?path=/docs/components-data-display-table--docs), [\`figure-and-caption\`](?path=/docs/components-content-figure-and-caption--docs): spanning blocks.`,components:{},events:[]}}},nu={name:`Newsletter first page`,args:{innerHTML:`<div class="cf-document-page__canvas"><section class="cf-document-page cf-document-page--narrow-margins" aria-label="Platform Update, page 1 of 2">
   
   <div class="cf-document-page__body cf-two-column-document__body cf-two-column-document__body--first"><div class="cf-two-column-document__logo"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg></div><header class="cf-two-column-document__masthead"><h1 class="cf-two-column-document__name">Platform Update</h1><p class="cf-two-column-document__issue-row"><span class="cf-two-column-document__issue">November 2026 | Issue 11</span><span class="cf-two-column-document__classification">Public</span></p></header><div class="cf-two-column-document__columns"><article class="cf-two-column-document__article"><h2 class="cf-two-column-document__heading cf-two-column-document__heading--lead">Project portal opens November 16</h2><p class="cf-two-column-document__lead">Requests move from email to the portal, and every department gets a monthly cost view.</p><p>The project portal opens to all departments on November 16, 2026. Staff request projects, track approvals, and see monthly cost in one place.</p><p>Each department names 2 portal administrators by November 13, 2026. Administrators add the project owners who may submit requests.</p></article><article class="cf-two-column-document__article"><h2 class="cf-two-column-document__heading">Project IDs follow a new naming standard</h2><p>Standard PLAT-STD-009 takes effect on November 16, 2026. Every new project ID has the form department-workload-environment, such as parks-portal-prod.</p><p>Existing projects keep their IDs. The portal rejects a request whose ID does not follow the standard.</p></article><article class="cf-two-column-document__article"><h2 class="cf-two-column-document__heading">Virtual machine discount ends November 30</h2><p>The current committed use discount price ends on November 30, 2026. The office asks the Chief Technology Officer for a decision by November 20.</p><p>A 12-month commitment of $18,500 per month saves about $61,000 over the year.</p></article><article class="cf-two-column-document__article"><h2 class="cf-two-column-document__heading">Critical findings fell to 3</h2><p>Open Critical security findings fell from 5 to 3 in October 2026. One of the 3 is past its 7-day fix target.</p></article></div></div>
   <div class="cf-document-page__footer"><div class="cf-running-header-and-footer__footer"><p class="cf-running-header-and-footer__start">Public</p><p class="cf-running-header-and-footer__end"><span class="cf-page-number cf-page-number--tabular"><span class="cf-page-number__label">Page </span><span class="cf-page-number__current">1</span><span class="cf-page-number__separator"> of </span><span class="cf-page-number__total">2</span></span></p></div></div>
