@@ -1,3 +1,7 @@
+## 0.4.37 - 2026-12-27
+
+- Internal: The website shows the demo libraries on one page with a brand selector.
+
 ## 0.4.36 - 2026-12-27
 
 - Added: `region-map` draws parts of a country far away, such as Alaska and Hawaii, in frames under the map.
