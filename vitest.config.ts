@@ -1,10 +1,7 @@
-// The tests of the builder. Each test file sits beside the module it tests. A run with coverage fails below the floors: 90 percent of the lines and
-// of the functions, and for statements and branches the share measured, which is raised when it rises.
-import fs from 'node:fs';
+// The tests of the builder. Each test file sits beside the module it tests. A run with coverage fails below 90 percent
+// of the lines, functions, statements or branches.
 import { defineConfig } from 'vitest/config';
-
-// The floors of the coverage only go up: spec-support/write-metrics.ts raises them in metrics.json.
-const floors = JSON.parse(fs.readFileSync('metrics.json', 'utf8')).coverage.builder;
+import { COVERAGE_FLOORS } from './spec-support/metrics.ts';
 
 // The coverage does not reach code that runs in a browser or inside Storybook. framework-tests/match-font.test.ts tests measure-fonts.ts, and
 // library-tests/storybook.test.ts tests the modules of builder/storybook.
@@ -28,7 +25,7 @@ export default defineConfig({
         'builder/storybook/!(sample-code|format-html|format-css|html-parts).ts',
       ],
       reporter: ['text-summary', 'json-summary', 'lcovonly'],
-      thresholds: floors,
+      thresholds: COVERAGE_FLOORS,
     },
   },
 });

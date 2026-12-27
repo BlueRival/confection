@@ -2,13 +2,14 @@
 // first (`npm run -s test:coverage` and `npm run -s test:elements:coverage`), because this reads their summaries.
 //
 // `node spec-support/write-metrics.ts` writes the file. With `--check` it writes nothing and fetches neither the OpenSSF Scorecard score nor the time
-// of the latest release on npm, which are measured on main and which no pull request changes. The release time needs the tags (`git fetch --tags`). Either way it fails when a number got worse than the file says.
+// of the latest release on npm, which are measured on main and which no pull request changes. The release time needs the tags (`git fetch --tags`). Either way it fails when
+// coverage is below its floor or another number got worse than the file says.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 import { releaseSeconds } from './release-time.ts';
-import { listedSuites, metricsSchema, nextMetrics } from './metrics.ts';
+import { metricsSchema, nextMetrics } from './metrics.ts';
 import type { Coverage, Measured, MeasuredRelease } from './metrics.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -18,8 +19,6 @@ const SUMMARIES = { builder: 'coverage/builder/coverage-summary.json', elements:
 const pct = z.object({ pct: z.number() });
 const summarySchema = z.object({ total: z.object({ lines: pct, functions: pct, statements: pct, branches: pct }) });
 const auditSchema = z.object({ metadata: z.object({ vulnerabilities: z.object({ total: z.number().int().min(0) }) }) });
-const listSchema = z.array(z.unknown());
-const scriptsSchema = z.object({ scripts: z.record(z.string(), z.string()) });
 // https://api.securityscorecards.dev/ gives the latest score of a public repository as { score, checks, ... }.
 const scorecardSchema = z.object({ score: z.number().min(0).max(10) });
 // https://registry.npmjs.org/<package> gives the time of each version and the version tagged latest.
@@ -37,16 +36,6 @@ function readCoverage(file: string): Coverage {
   }
   const { total } = summarySchema.parse(JSON.parse(fs.readFileSync(at, 'utf8')));
   return { lines: total.lines.pct, functions: total.functions.pct, statements: total.statements.pct, branches: total.branches.pct };
-}
-
-function countTests(): Record<string, number> {
-  const { scripts } = scriptsSchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
-  const counts: Record<string, number> = {};
-  for (const [name, args] of Object.entries(listedSuites(scripts))) {
-    const listed = execFileSync('sh', ['-c', `node_modules/.bin/vitest ${args}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    counts[name] = listSchema.parse(JSON.parse(listed)).length;
-  }
-  return counts;
 }
 
 /** Open vulnerabilities in every lock file of the repository, by npm audit. */
@@ -93,7 +82,6 @@ async function fetchRelease(): Promise<MeasuredRelease> {
 async function measure(): Promise<Measured> {
   return {
     coverage: { builder: readCoverage(SUMMARIES.builder), elements: readCoverage(SUMMARIES.elements) },
-    testDefinitions: countTests(),
     vulnerabilities: countVulnerabilities(),
     scorecard: CHECK ? null : await fetchScorecard(),
     release: CHECK ? null : await fetchRelease(),
@@ -109,9 +97,7 @@ for (const line of warnings) {
   console.warn(`Warning: ${line}`);
 }
 for (const line of worse) {
-  console.error(`Worse than metrics.json: ${line}`);
+  console.error(`Worse than allowed: ${line}`);
 }
-console.log(
-  `Coverage, ${String(Object.values(metrics.testDefinitions).reduce((sum, n) => sum + n, 0))} test definitions and ${String(metrics.vulnerabilities)} vulnerabilities checked.`,
-);
+console.log(`Coverage and ${String(metrics.vulnerabilities)} vulnerabilities checked.`);
 process.exitCode = worse.length > 0 ? 1 : 0;

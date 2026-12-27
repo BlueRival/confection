@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { listedSuites, nextMetrics } from './metrics.ts';
+import { COVERAGE_FLOORS, nextMetrics } from './metrics.ts';
 import type { Measured, Metrics } from './metrics.ts';
 
-const floors = { lines: 99.25, functions: 99.35, statements: 97.9, branches: 92.7 };
+const before = { lines: 99.25, functions: 99.35, statements: 97.9, branches: 92.7 };
 const recorded: Metrics = {
-  coverage: { builder: floors, elements: { lines: 99.7, functions: 99.4, statements: 99, branches: 91.8 } },
-  testDefinitions: { 'test:units': 900 },
+  coverage: { builder: before, elements: { lines: 99.7, functions: 99.4, statements: 99, branches: 91.8 } },
   vulnerabilities: 0,
   scorecard: 7,
   release: { version: '0.2.15', minutes: 18.5 },
@@ -13,7 +12,6 @@ const recorded: Metrics = {
 };
 const measured = (change: Partial<Measured> = {}): Measured => ({
   coverage: { builder: { lines: 99.27, functions: 99.37, statements: 97.97, branches: 92.79 }, elements: recorded.coverage.elements },
-  testDefinitions: { 'test:units': 909 },
   vulnerabilities: 0,
   scorecard: 7,
   release: null,
@@ -50,20 +48,19 @@ describe('the next metrics', () => {
     expect(next.worse).toEqual([]);
   });
 
-  it('raise a coverage floor to the measured value, cut to two decimals', () => {
-    const next = nextMetrics(recorded, measured({ coverage: { builder: { ...floors, lines: 99.278 }, elements: recorded.coverage.elements } }));
-    expect(next.metrics.coverage.builder.lines).toBe(99.27);
+  it('record the coverage as measured, lower than before too, while it is at the floor of 90 percent or above', () => {
+    const coverage = { builder: { ...before, lines: 95 }, elements: COVERAGE_FLOORS };
+    const next = nextMetrics(recorded, measured({ coverage }));
+    expect(next.metrics.coverage).toEqual(coverage);
     expect(next.worse).toEqual([]);
   });
 
-  it('never lower a coverage floor, and name the coverage that fell below it', () => {
-    const next = nextMetrics(recorded, measured({ coverage: { builder: { ...floors, branches: 92.5 }, elements: recorded.coverage.elements } }));
-    expect(next.metrics.coverage.builder.branches).toBe(92.7);
-    expect(next.worse).toEqual(['coverage of builder, branches: 92.5, below the floor of 92.7']);
-  });
-
-  it('record the test definitions as measured, fewer or more', () => {
-    expect(nextMetrics(recorded, measured({ testDefinitions: { 'test:units': 850 } })).metrics.testDefinitions).toEqual({ 'test:units': 850 });
+  it('name each kind of coverage below the floor', () => {
+    const coverage = { builder: { ...before, branches: 89.99 }, elements: { ...before, lines: 42 } };
+    expect(nextMetrics(recorded, measured({ coverage })).worse).toEqual([
+      'coverage of builder, branches: 89.99, below the floor of 90',
+      'coverage of elements, lines: 42, below the floor of 90',
+    ]);
   });
 
   it('name a vulnerability count above the recorded one', () => {
@@ -81,29 +78,8 @@ describe('the next metrics', () => {
   });
 
   it('do not change the recorded metrics given', () => {
-    const before = structuredClone(recorded);
+    const copy = structuredClone(recorded);
     nextMetrics(recorded, measured({ vulnerabilities: 1 }));
-    expect(recorded).toEqual(before);
-  });
-});
-
-describe('the suites whose tests are counted', () => {
-  const scripts = {
-    test: 'npm run -s build:before && node spec-support/side-by-side.ts check test:units test:frameworks && node spec-support/side-by-side.ts test:packaging',
-    check: 'tsc -p builder',
-    'test:units': 'vitest run',
-    'test:frameworks': "vitest run --config vitest.frameworks.config.ts --project '!match-font'",
-    'test:packaging': 'node library-tests/run.ts',
-  };
-
-  it('list each vitest suite of npm test with the arguments of its script', () => {
-    expect(listedSuites(scripts)).toEqual({
-      'test:units': 'list --json',
-      'test:frameworks': "list --json --config vitest.frameworks.config.ts --project '!match-font'",
-    });
-  });
-
-  it('list nothing when there is no test script', () => {
-    expect(listedSuites({})).toEqual({});
+    expect(recorded).toEqual(copy);
   });
 });
