@@ -32,7 +32,7 @@
 
 ## Related items
 
-- `button`, `icon-button`: the items in a group.
+- `button`: the items in a group.
 - `segmented-control`: a group of options where 1 stays selected.
 - `dropdown-menu`: actions that do not fit.
 - `pagination`: previous and next controls for pages of results.

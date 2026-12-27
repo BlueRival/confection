@@ -6,6 +6,12 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.8.0 - 2026-12-27
+
+- Added: `cf-button` has `show`, with the values `both`, `icon` and `label`, and the settings `toggle`, `pressed`, `badge`, `dot`, `badge-label`, `no-tooltip` and `tooltip-placement`.
+- Changed: `cf-icon-button` is removed, and `cf-button` no longer shows only its icon because it has a `label` and no text. To upgrade: replace `<cf-icon-button icon="bell" label="Watch">` with `<cf-button show="icon" variant="secondary" icon-start="bell" label="Watch">`, and add `show="icon"` to a `cf-button` that has an icon, a `label` and no text. A `label` without text between the tags is now the text of the button.
+- Internal: the build writes `src/components.d.ts` again.
+
 ## 0.7.0 - 2026-12-27
 
 - Changed: the decision request, document title block, executive summary, findings summary, letter document, memo document, one-pager, policy document and revision history table are examples, not components. To upgrade: replace the HTML with that of the example of the same name, in the group "Examples" of the component browser.

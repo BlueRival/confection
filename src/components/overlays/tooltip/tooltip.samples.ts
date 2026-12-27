@@ -8,10 +8,10 @@ export const samples: readonly Sample[] = [
     html: '<cf-button variant="secondary" icon-start="download">Export CSV</cf-button>',
   },
   {
-    name: 'Open above, on an icon button',
+    name: 'Open above, on a button with only an icon',
     tag: 'cf-tooltip',
     settings: { text: 'Watch this project', placement: 'top', open: true },
-    html: '<cf-icon-button icon="bell" label="Watch the project"></cf-icon-button>',
+    html: '<cf-button show="icon" variant="secondary" icon-start="bell" label="Watch the project" no-tooltip></cf-button>',
   },
   {
     name: 'Closed, shown on hover',

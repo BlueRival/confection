@@ -4,7 +4,7 @@ import { focusable, isEnabled, whenReady } from './button-group.helpers';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 
 /**
- * A set of related buttons shown as one unit. Put `cf-button`, `cf-icon-button`, or native buttons inside it. With
+ * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. With
  * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
  * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
  * button is a Tab stop.

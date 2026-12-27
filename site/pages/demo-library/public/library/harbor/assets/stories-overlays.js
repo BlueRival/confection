@@ -896,10 +896,16 @@ Rules for starting a tour:
 
 ## Related items
 
-- [\`icon-button\`](?path=/docs/components-actions-icon-button--docs): shows its label in a tooltip.
+- [\`button\`](?path=/docs/components-actions-button--docs): with only an icon, it shows its label in a tooltip.
 - [\`button\`](?path=/docs/components-actions-button--docs): a common trigger.
 - [\`form-field\`](?path=/docs/components-inputs-form-field--docs): its hint is for text that is needed to complete the task.
-- [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): a floating surface that opens on activation and holds actions.`,components:{"cf-tooltip":{attributes:{decorative:`decorative`,delay:`delay`,disabled:`disabled`,open:`open`,placement:`placement`,text:`text`},defaults:{decorative:!1,delay:500,disabled:!1,open:!1,placement:`bottom`,text:``}}},events:[]}}},Y={name:`Open below the button`,args:{decorative:!1,delay:500,disabled:!1,open:!0,placement:`bottom`,text:`Exports the 214 findings that match the current filters`,innerHTML:`<cf-button variant="secondary" icon-start="download">Export CSV</cf-button>`},parameters:{confection:{tag:`cf-tooltip`}}},X={name:`Open above, on an icon button`,args:{decorative:!1,delay:500,disabled:!1,open:!0,placement:`top`,text:`Watch this project`,innerHTML:`<cf-icon-button icon="bell" label="Watch the project"></cf-icon-button>`},parameters:{confection:{tag:`cf-tooltip`}}},Z={name:`Closed, shown on hover`,args:{decorative:!1,delay:200,disabled:!1,open:!1,placement:`bottom`,text:`Opens the billing report`,innerHTML:`<cf-button variant="tertiary">Billing</cf-button>`},parameters:{confection:{tag:`cf-tooltip`}}},Q=[`Sample1`,`Sample2`,`Sample3`],Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
+- [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): a floating surface that opens on activation and holds actions.`,components:{"cf-tooltip":{attributes:{decorative:`decorative`,delay:`delay`,disabled:`disabled`,open:`open`,placement:`placement`,text:`text`},defaults:{decorative:!1,delay:500,disabled:!1,open:!1,placement:`bottom`,text:``}}},events:[]}}},Y={name:`Open below the button`,args:{decorative:!1,delay:500,disabled:!1,open:!0,placement:`bottom`,text:`Exports the 214 findings that match the current filters`,innerHTML:`<cf-button variant="secondary" icon-start="download">Export CSV</cf-button>`},parameters:{confection:{tag:`cf-tooltip`}}},X={name:`Open above, on a button with only an icon`,args:{decorative:!1,delay:500,disabled:!1,open:!0,placement:`top`,text:`Watch this project`,innerHTML:`<cf-button
+  show="icon"
+  variant="secondary"
+  icon-start="bell"
+  label="Watch the project"
+  no-tooltip
+></cf-button>`},parameters:{confection:{tag:`cf-tooltip`}}},Z={name:`Closed, shown on hover`,args:{decorative:!1,delay:200,disabled:!1,open:!1,placement:`bottom`,text:`Opens the billing report`,innerHTML:`<cf-button variant="tertiary">Billing</cf-button>`},parameters:{confection:{tag:`cf-tooltip`}}},Q=[`Sample1`,`Sample2`,`Sample3`],Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
   "name": "Open below the button",
   "args": {
     "decorative": false,
@@ -916,7 +922,7 @@ Rules for starting a tour:
     }
   }
 }`,...Y.parameters?.docs?.source}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
-  "name": "Open above, on an icon button",
+  "name": "Open above, on a button with only an icon",
   "args": {
     "decorative": false,
     "delay": 500,
@@ -924,7 +930,7 @@ Rules for starting a tour:
     "open": true,
     "placement": "top",
     "text": "Watch this project",
-    "innerHTML": "<cf-icon-button icon=\\"bell\\" label=\\"Watch the project\\"></cf-icon-button>"
+    "innerHTML": "<cf-button\\n  show=\\"icon\\"\\n  variant=\\"secondary\\"\\n  icon-start=\\"bell\\"\\n  label=\\"Watch the project\\"\\n  no-tooltip\\n></cf-button>"
   },
   "parameters": {
     "confection": {

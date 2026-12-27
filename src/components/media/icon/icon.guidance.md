@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- The icon is the only content of a control: use `icon-button`, which names the action.
+- The icon is the only content of a control: use `button` with `show="icon"`, which names the action.
 - The symbol is a logo, seal, or emblem: use the logo items.
 - The symbol is a diagram node: use the diagram icon set.
 - The icon would be the only way to tell the reader something: add a text label.
@@ -28,6 +28,6 @@
 
 ## Related items
 
-- `icon-button`: a control whose only content is an icon.
+- `button`: with `show="icon"`, a control whose only content is an icon.
 - `badge`: a status label that can hold an icon.
 - `callout`: uses the large size.

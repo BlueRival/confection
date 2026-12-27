@@ -176,6 +176,7 @@ export class CfCodeBlock {
         class="cf-code-block__copy"
         variant="tertiary"
         size="sm"
+        show="icon"
         iconStart={this.copied ? 'check' : 'copy'}
         label={textOf(this.host, this.copied ? 'copied' : 'copy')}
         data-copied={this.copied}

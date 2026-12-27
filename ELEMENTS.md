@@ -80,7 +80,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (338)
+## Components and layouts (337)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -89,7 +89,6 @@ each spec file.
 | actions/copy-to-clipboard                    | [elements/components/actions/copy-to-clipboard.md](elements/components/actions/copy-to-clipboard.md)                                       |
 | actions/export-button                        | [elements/components/actions/export-button.md](elements/components/actions/export-button.md)                                               |
 | actions/floating-action-button               | [elements/components/actions/floating-action-button.md](elements/components/actions/floating-action-button.md)                             |
-| actions/icon-button                          | [elements/components/actions/icon-button.md](elements/components/actions/icon-button.md)                                                   |
 | actions/link                                 | [elements/components/actions/link.md](elements/components/actions/link.md)                                                                 |
 | actions/print-this-page                      | [elements/components/actions/print-this-page.md](elements/components/actions/print-this-page.md)                                           |
 | actions/segmented-control                    | [elements/components/actions/segmented-control.md](elements/components/actions/segmented-control.md)                                       |

@@ -217,7 +217,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The icon is the only content of a control: use [\`icon-button\`](?path=/docs/components-actions-icon-button--docs), which names the action.
+- The icon is the only content of a control: use [\`button\`](?path=/docs/components-actions-button--docs) with \`show="icon"\`, which names the action.
 - The symbol is a logo, seal, or emblem: use the logo items.
 - The symbol is a diagram node: use the diagram icon set.
 - The icon would be the only way to tell the reader something: add a text label.
@@ -240,7 +240,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- [\`icon-button\`](?path=/docs/components-actions-icon-button--docs): a control whose only content is an icon.
+- [\`button\`](?path=/docs/components-actions-button--docs): with \`show="icon"\`, a control whose only content is an icon.
 - [\`badge\`](?path=/docs/components-status-badge--docs): a status label that can hold an icon.
 - [\`callout\`](?path=/docs/components-callouts-callout--docs): uses the large size.`,components:{},events:[]}}},b={name:`Sizes`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
   <p class="cf-cluster cf-cluster--tight">
