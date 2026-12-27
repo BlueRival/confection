@@ -24,7 +24,7 @@
 
 - 2.1.1 Keyboard: the scroll region takes focus, and the copy button and `toggle` are native buttons.
 - 4.1.2 Name, role, value: `toggle` carries `aria-expanded` and `aria-controls`, which names the scroll region.
-- 4.1.3 Status messages: "Copied" is announced through a `role="status"` region.
+- 4.1.3 Status messages: "Copied" and "Could not copy" are announced through `live-region-announcer`.
 - 1.4.3 Contrast (minimum): code text and every color of a piece meet 4.5:1 on `color.background.surface-sunken` in both modes.
 - 1.4.10 Reflow: the block scrolls inside itself, so the page does not scroll in 2 directions. This is the allowed exception for code.
 - 2.5.8 Target size (minimum): the copy button is at least 24 by 24 px (`size.target.min`).
@@ -33,5 +33,5 @@
 ## Related items
 
 - `inline-code`: code inside a sentence.
-- `button`: the copy button.
+- `button`: the copy button, and the way to copy one value outside a block of code.
 - `icon`: the copy icon.

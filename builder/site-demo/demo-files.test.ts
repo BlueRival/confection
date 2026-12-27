@@ -29,6 +29,7 @@ describe('the files a script loads', () => {
   });
 
   it('ignores the comment that names a source map', () => {
+    expect(importsOf('({copyFrom:[1,"copy-from"],copyState:[1537,"copy-state"],start:[1,"from"],end:[1,"to"]})')).toEqual([]);
     expect(importsOf('export{};\n//# sourceMappingURL=cf-button.js.map')).toEqual([]);
   });
 });

@@ -1,23 +1,28 @@
 // A button starts an action. With `href` it renders a link that looks like a button.
-import { AttachInternals, Component, Element, Event, Prop, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, Method, Prop, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import type { ButtonVariant, Size } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
 import { isIconOnly, missingOf, nameOf, noteOf } from './button.helpers';
-import type { ButtonShow } from './button.helpers';
+import type { ButtonFacts, ButtonShow } from './button.helpers';
+import { copyText } from '../../../shared/clipboard';
+import { RESULT_ICONS, RESULT_MS, isCopier, textToCopy } from './button.copy';
+import type { CopyState } from './button.copy';
 
 export type ButtonType = 'button' | 'submit' | 'reset';
 
 /**
  * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
  * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
- * `pressed`.
+ * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
  *
  * @slot - The text of the button. It takes the place of `label` on the button.
  * @fires click - Native click. Not fired while disabled or loading.
  * @fires cf-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
+ * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
+ * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
  * @part button - The native button or link.
  * @part icon - Each icon it shows.
  * @part badge - The count or the dot on the corner of the button.
@@ -70,6 +75,12 @@ export class CfButton {
   @Prop({ reflect: true }) toggle = false;
   /** Whether a toggle button is on. */
   @Prop({ reflect: true, mutable: true }) pressed = false;
+  /** The text that a click copies to the clipboard. Without a label the button says "Copy" in the language of the page. */
+  @Prop() copyValue?: string;
+  /** A CSS selector of the element whose text a click copies, when there is no `copyValue`. */
+  @Prop() copyFrom?: string;
+  /** The result of the last copy, for two seconds: idle, copied, or failed. */
+  @Prop({ reflect: true, mutable: true }) copyState: CopyState = 'idle';
   /** The name the value is sent under with a form. */
   @Prop() name?: string;
   /** The value sent with the form under the name. */
@@ -78,14 +89,40 @@ export class CfButton {
   /** When the user changes a toggle button. `detail.pressed` is the new state. */
   @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ pressed: boolean }>;
 
+  /** After the text reaches the clipboard. `detail.value` is the copied text. */
+  @Event({ eventName: 'cf-copy', bubbles: true, composed: true, cancelable: false }) cfCopy!: EventEmitter<{ value: string }>;
+  /** When the copy fails. `detail.value` is the text that was not copied. */
+  @Event({ eventName: 'cf-copy-error', bubbles: true, composed: true, cancelable: false }) cfCopyError!: EventEmitter<{ value: string }>;
+
   private warned = false;
+  private resultTimer = 0;
+
+  disconnectedCallback(): void {
+    clearTimeout(this.resultTimer);
+  }
 
   componentWillRender(): void {
-    const missing = this.warned ? null : missingOf(this);
+    const missing = this.warned ? null : missingOf(this.facts());
     if (missing) {
       this.warned = true;
       console.warn(`cf-button needs a ${missing}`, this.host);
     }
+  }
+
+  /** Copies the text now, as a click does, and shows the result. Does nothing while the button is disabled or loading, or has nothing to copy. */
+  @Method()
+  async copy(): Promise<void> {
+    if (this.disabled || this.loading || !isCopier(this)) {
+      return;
+    }
+    const text = textToCopy(this.host, this);
+    const copied = text !== null && (await copyText(this.host, text));
+    this.copyState = copied ? 'copied' : 'failed';
+    (copied ? this.cfCopy : this.cfCopyError).emit({ value: text ?? '' });
+    clearTimeout(this.resultTimer);
+    this.resultTimer = window.setTimeout(() => {
+      this.copyState = 'idle';
+    }, RESULT_MS);
   }
 
   formDisabledCallback(disabled: boolean): void {
@@ -105,6 +142,7 @@ export class CfButton {
       this.pressed = !this.pressed;
       this.cfToggle.emit({ pressed: this.pressed });
     }
+    void this.copy();
     this.actOnForm();
   };
 
@@ -124,13 +162,36 @@ export class CfButton {
     }
   }
 
+  // The settings that name the button. A button that copies has its own icon and word until the page gives others, and shows its result in their place.
+  private facts(): ButtonFacts & { readonly iconStart?: IconName; readonly iconEnd?: IconName } {
+    const { show, badge, dot, badgeLabel, iconEnd } = this;
+    const copier = isCopier(this);
+    const resting = this.iconStart ?? (copier ? 'copy' : undefined);
+    const iconStart = this.copyState === 'idle' ? resting : RESULT_ICONS[this.copyState];
+    const label = this.label ?? (copier && show === 'icon' ? textOf(this.host, 'copy') : undefined);
+    return { show, badge, dot, badgeLabel, iconStart, iconEnd, label };
+  }
+
+  // The result of a copy in words, or nothing at rest.
+  private result(): string | undefined {
+    return this.copyState === 'idle' ? undefined : textOf(this.host, this.copyState === 'copied' ? 'copied' : 'couldNotCopy');
+  }
+
+  // The accessible name. A result that shows as text is the name while it shows.
+  private spokenName(): string | undefined {
+    const facts = this.facts();
+    return this.result() && !isIconOnly(facts) ? undefined : nameOf(facts);
+  }
+
   private classes(): Record<string, boolean> {
     return {
       'cf-button': true,
       [`cf-button--${this.variant}`]: true,
       [`cf-button--${this.size}`]: this.size !== 'md',
       'cf-button--full-width': this.fullWidth,
-      'cf-button--icon-only': isIconOnly(this),
+      'cf-button--icon-only': isIconOnly(this.facts()),
+      'cf-button--copied': this.copyState === 'copied',
+      'cf-button--failed': this.copyState === 'failed',
       'cf-button--loading': this.loading,
     };
   }
@@ -155,13 +216,18 @@ export class CfButton {
     return [this.loading ? textOf(this.host, 'loading') : '', note && !this.label ? `, ${note}` : ''].join('');
   }
 
+  private text() {
+    return this.result() ?? <slot>{this.label ?? (isCopier(this) ? textOf(this.host, 'copy') : undefined)}</slot>;
+  }
+
   private content() {
-    const only = isIconOnly(this);
+    const facts = this.facts();
+    const only = isIconOnly(facts);
     const spoken = this.spoken();
     return [
       this.loading && <span class="cf-button__spinner" aria-hidden="true"></span>,
-      this.icon(only ? (this.iconStart ?? this.iconEnd) : this.iconStart),
-      only ? null : <slot>{this.label}</slot>,
+      this.icon(only ? (facts.iconStart ?? facts.iconEnd) : facts.iconStart),
+      only ? null : this.text(),
       spoken && <span class="cf-visually-hidden-text">{spoken}</span>,
       only ? null : this.icon(this.iconEnd),
       this.mark(),
@@ -178,7 +244,7 @@ export class CfButton {
         target={this.target}
         role={inert ? 'link' : undefined}
         aria-disabled={inert ? 'true' : undefined}
-        aria-label={nameOf(this)}
+        aria-label={this.spokenName()}
         onClick={this.handleClick}
       >
         {this.content()}
@@ -188,17 +254,17 @@ export class CfButton {
 
   // A button that is loading, or shows only an icon, stays focusable, so focus does not jump and its label can be read. aria-disabled blocks it.
   private button() {
-    const focusable = this.loading || (this.disabled && isIconOnly(this));
+    const focusable = this.loading || (this.disabled && isIconOnly(this.facts()));
     return (
       <button
         part="button"
         class={this.classes()}
         type="button"
-        disabled={this.disabled && !isIconOnly(this)}
+        disabled={this.disabled && !focusable}
         aria-disabled={focusable ? 'true' : undefined}
         aria-busy={this.loading ? 'true' : undefined}
         aria-pressed={this.toggle ? String(this.pressed) : undefined}
-        aria-label={nameOf(this)}
+        aria-label={this.spokenName()}
         onClick={this.handleClick}
       >
         {this.content()}
@@ -208,11 +274,11 @@ export class CfButton {
 
   render() {
     const control = this.href ? this.link() : this.button();
-    if (!isIconOnly(this) || this.noTooltip) {
+    if (!isIconOnly(this.facts()) || this.noTooltip) {
       return control;
     }
     return (
-      <cf-tooltip text={nameOf(this)} placement={this.tooltipPlacement} decorative>
+      <cf-tooltip text={this.result() ?? this.spokenName()} placement={this.tooltipPlacement} decorative>
         {control}
       </cf-tooltip>
     );

@@ -3,11 +3,10 @@ import { Component, Element, Method, Prop, State, forceUpdate, h } from '@stenci
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { syntaxPieces } from '../../../shared/syntax';
-import { dedent, isWritten, shortenStart } from './code-block.helpers';
+import { copyText } from '../../../shared/clipboard';
+import { dedent, shortenStart } from './code-block.helpers';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
-
-const COPIED_MS = 2000;
 
 /**
  * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
@@ -22,7 +21,6 @@ const COPIED_MS = 2000;
  * @part copy - The copy button.
  * @part pre - The scroll region, a `pre` element that takes keyboard focus.
  * @part code - The `code` element that holds the text.
- * @part status - The visually hidden region that announces "Copied".
  * @part more - The row under the code that holds the button that shows all lines. Drawn only when the code has more lines than `max-lines`.
  * @part toggle - The button that shows all lines, and then the first lines again.
  */
@@ -53,10 +51,8 @@ export class CfCodeBlock {
   /** The number of lines shown at first. Longer code shows that many lines and a button that shows all. Without it, every line shows. */
   @Prop() maxLines = 0;
 
-  @State() copied = false;
   @State() open = false;
 
-  private timer = 0;
   private readonly observer = mutationObserver(() => forceUpdate(this.host));
   private readonly resizeObserver = resizeObserver(() => this.fitFile());
   private readonly fontsDone = (): void => this.fitFile();
@@ -71,7 +67,6 @@ export class CfCodeBlock {
     this.observer.disconnect();
     this.resizeObserver.disconnect();
     document.fonts?.removeEventListener?.('loadingdone', this.fontsDone);
-    clearTimeout(this.timer);
   }
 
   componentDidRender(): void {
@@ -99,26 +94,17 @@ export class CfCodeBlock {
     }
   }
 
-  /** Writes the code to the clipboard, turns the icon of the button to a check named Copied, and announces it. Nothing changes when the write fails. */
+  // The code without the indent that the page gives it.
+  private code(): string {
+    return dedent(this.host.textContent ?? '');
+  }
+
+  /** Writes the code to the clipboard and announces the result. The copy button shows the result for two seconds. */
   @Method()
   async copy(): Promise<void> {
-    await this.copyCode();
+    const button = this.host.shadowRoot?.querySelector('cf-button');
+    await (button ? button.copy() : copyText(this.host, this.code()));
   }
-
-  private async copyCode(): Promise<void> {
-    if (!(await isWritten(dedent(this.host.textContent ?? '')))) {
-      return;
-    }
-    this.copied = true;
-    clearTimeout(this.timer);
-    this.timer = window.setTimeout(() => {
-      this.copied = false;
-    }, COPIED_MS);
-  }
-
-  private readonly handleCopy = (): void => {
-    void this.copyCode();
-  };
 
   private readonly handleToggle = (): void => {
     this.open = !this.open;
@@ -170,19 +156,7 @@ export class CfCodeBlock {
     if (this.noCopy) {
       return null;
     }
-    return (
-      <cf-button
-        part="copy"
-        class="cf-code-block__copy"
-        variant="tertiary"
-        size="sm"
-        show="icon"
-        iconStart={this.copied ? 'check' : 'copy'}
-        label={textOf(this.host, this.copied ? 'copied' : 'copy')}
-        data-copied={this.copied}
-        onClick={this.handleCopy}
-      ></cf-button>
-    );
+    return <cf-button part="copy" class="cf-code-block__copy" variant="tertiary" size="sm" show="icon" copyValue={this.code()}></cf-button>;
   }
 
   private renderHeader(copyButton: VNode | null): VNode | null {
@@ -204,7 +178,7 @@ export class CfCodeBlock {
 
   render() {
     const copyButton = this.copyButton();
-    const lines = dedent(this.host.textContent ?? '').split('\n');
+    const lines = this.code().split('\n');
     const shown = this.isLong(lines.length) && !this.open ? lines.slice(0, this.maxLines) : lines;
     return (
       <figure part="base" class={{ 'cf-code-block': true, 'cf-code-block--bare': this.bare }}>
@@ -216,9 +190,6 @@ export class CfCodeBlock {
         </pre>
         {this.bare ? copyButton : null}
         {this.more(lines.length)}
-        <p part="status" class="cf-code-block__status" role="status">
-          {this.copied ? textOf(this.host, 'copied') : ''}
-        </p>
       </figure>
     );
   }

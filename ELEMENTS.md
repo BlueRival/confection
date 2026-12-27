@@ -80,13 +80,12 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (337)
+## Components and layouts (336)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | actions/button                               | [elements/components/actions/button.md](elements/components/actions/button.md)                                                             |
 | actions/button-group                         | [elements/components/actions/button-group.md](elements/components/actions/button-group.md)                                                 |
-| actions/copy-to-clipboard                    | [elements/components/actions/copy-to-clipboard.md](elements/components/actions/copy-to-clipboard.md)                                       |
 | actions/export-button                        | [elements/components/actions/export-button.md](elements/components/actions/export-button.md)                                               |
 | actions/floating-action-button               | [elements/components/actions/floating-action-button.md](elements/components/actions/floating-action-button.md)                             |
 | actions/link                                 | [elements/components/actions/link.md](elements/components/actions/link.md)                                                                 |
