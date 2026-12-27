@@ -1,5 +1,7 @@
 // The folder site, which bluerival.com reads for the page of this project: what the page says is true of the built library, its examples use only what
 // the library offers, and its demo works in each engine as a visitor uses it.
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Browser, BrowserContext } from 'playwright';
@@ -11,6 +13,7 @@ import { ENGINE_NAMES, launch } from './engines.ts';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PAGE = path.join(ROOT, 'site', 'pages', 'overview');
 const PUBLIC = path.join(PAGE, 'public');
+const GUIDE = path.join(ROOT, 'site', 'pages', 'how-to-use', 'page.md');
 const read = (...parts: string[]): string => fs.readFileSync(path.join(...parts), 'utf8');
 const libraryJson = z
   .object({ items: z.array(z.object({ components: z.array(z.object({ tag: z.string() })) })) })
@@ -18,7 +21,7 @@ const libraryJson = z
 const tags = new Set(libraryJson.items.flatMap((item) => item.components.map((component) => component.tag)));
 const exportsOf = z.object({ exports: z.record(z.string(), z.unknown()) }).parse(JSON.parse(read(ROOT, 'package.json'))).exports;
 const EXAMPLE_FILES = ['html/index.html', 'angular/angular.json', 'angular/main.ts', 'react/main.jsx', 'vue/main.js', 'vue/App.vue'];
-const EXAMPLES = EXAMPLE_FILES.map((file) => read(PUBLIC, file));
+const EXAMPLES = [...EXAMPLE_FILES, 'html/cdn.html', 'html/single.html'].map((file) => read(PUBLIC, file));
 const DEMO_PAGES = fs.readdirSync(path.join(PUBLIC, 'demo')).filter((file) => file.endsWith('.html'));
 
 // Each brand of the demo as the page lists it: its name, its file, and the sentence that says what the file holds.
@@ -68,14 +71,14 @@ describe('what the page says', () => {
   });
 
   it('shows a brand.json in the guide that the command takes', () => {
-    const [, block = ''] = /```javascript brand\.json\n(.*?)```/s.exec(read(PAGE, 'examples', '2-use.md')) ?? [];
+    const [, block = ''] = /```javascript brand\.json\n(.*?)```/s.exec(read(GUIDE)) ?? [];
     expect(() => parseConfig(JSON.parse(block))).not.toThrow();
   });
 });
 
 describe('the examples of the page', () => {
   it('are shown as their files have them, each in the accordion of its framework', () => {
-    const guide = read(PAGE, 'examples', '2-use.md');
+    const guide = read(GUIDE);
     const folds = Array.from(guide.matchAll(/<details[^>]*>\n<summary>(?<name>[^<]+)<\/summary>(?<text>.*?)<\/details>/gs), ({ groups }) => ({
       name: groups?.['name'],
       code: Array.from((groups?.['text'] ?? '').matchAll(/```\w+ \S+\n(.*?)```/gs), (match) => match[1]),
@@ -90,15 +93,46 @@ describe('the examples of the page', () => {
   });
 
   it('install and load the library from the folder that the build command names', () => {
-    const guide = read(PAGE, 'examples', '2-use.md');
+    const guide = read(GUIDE);
     const [, folder = 'none'] = /confection build brand\.json --out (\S+)/.exec(guide) ?? [];
     expect(guide).toContain(`\nnpm install ./${folder}\n`);
+    expect(guide).toContain(`"design-system": "confection build brand.json --out ${folder}",`);
+    expect(read(PUBLIC, 'html', 'single.html')).toContain(`from './${folder}/html/cf-button.js'`);
     expect(read(PUBLIC, 'html', 'index.html')).toContain(`from './${folder}/html/confection.js'`);
+  });
+
+  it('show the parts for a CDN and for single components as their files have them', () => {
+    const guide = read(GUIDE);
+    for (const file of ['cdn.html', 'single.html']) {
+      expect(guide).toContain(`\`\`\`markup index.html\n${read(PUBLIC, 'html', file)}\`\`\``);
+    }
+  });
+
+  it('print the checksum of the styles with a command that a browser accepts', () => {
+    const [, script = ''] = /\nnode -p "(.*crypto.*)"\n/.exec(read(GUIDE)) ?? [];
+    const printed = execFileSync(process.execPath, ['-p', script.replace('packages/design-system', 'dist')], { cwd: ROOT, encoding: 'utf8' });
+    const digest = createHash('sha384').update(fs.readFileSync(path.join(ROOT, 'dist', 'styles.css')));
+    expect(printed.trim()).toBe(`sha384-${digest.digest('base64')}`);
+    expect(read(PUBLIC, 'html', 'cdn.html')).toContain('integrity="PASTE_THE_PRINTED_VALUE"');
+  });
+
+  it('start in three commands on the project page, the same ones as in the guide', () => {
+    const [, commands = 'none'] = /```shell [^\n]+\n(.*?)```/s.exec(read(PAGE, 'examples', '2-use.md')) ?? [];
+    const guide = read(GUIDE);
+    expect(
+      commands
+        .trim()
+        .split('\n')
+        .filter((command) => !guide.includes(`\n${command}\n`)),
+    ).toEqual([]);
   });
 
   it('load only files and entries that the built library offers', () => {
     const named = EXAMPLES.flatMap((code) =>
-      Array.from(code.matchAll(/['"](?:\.\/)?(?:packages\/)?design-system\/([^'"]+)['"]/g), (match) => match[1] ?? ''),
+      Array.from(
+        code.matchAll(/['"](?:\.\/|https:\/\/cdn\.example\.com\/)?(?:packages\/)?design-system\/(?:1\.0\.0\/)?([^'"]+)['"]/g),
+        (match) => match[1] ?? '',
+      ),
     );
     const missing = named.filter((entry) => !(`./${entry}` in exportsOf) && !fs.existsSync(path.join(ROOT, 'dist', entry)));
     expect(named.length).toBeGreaterThan(5);

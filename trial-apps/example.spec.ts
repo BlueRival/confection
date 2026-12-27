@@ -3,15 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { removeWhole } from '../builder/pipeline/remove-tree.ts';
-import { examplePage, exampleStyles, placeExample } from './example.ts';
-
-describe('the example page of plain HTML', () => {
-  it('holds the example of the project page as it stands, in a whole document', () => {
-    const page = examplePage('<cf-button>Save</cf-button>\n');
-    expect(page).toMatch(/^<!doctype html>\n<html lang="en">/u);
-    expect(page).toContain('<body>\n<cf-button>Save</cf-button>\n</body>');
-  });
-});
+import { exampleStyles, placeExample } from './example.ts';
 
 describe('the styles of the Angular example', () => {
   it('are the list of the angular.json part on the project page', () => {

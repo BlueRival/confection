@@ -1,3 +1,4 @@
 "styles": [
-  "design-system/styles.css"
+  "design-system/styles.css",
+  "src/styles.css"
 ]

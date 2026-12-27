@@ -14,4 +14,4 @@ const App = () => (
   </div>
 );
 
-createRoot(document.getElementById('app')).render(<App />);
+createRoot(document.getElementById('root')).render(<App />);
