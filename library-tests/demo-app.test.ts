@@ -16,6 +16,7 @@ const VISITS = [
   ['webkit', 'voltage'],
   ['chromium', 'android'],
   ['webkit', 'ios'],
+  ['firefox', 'material'],
 ] as const;
 
 /** The heading of each screen. */

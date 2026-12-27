@@ -1,0 +1,2 @@
+const e={brand:{name:"Material",adjective:"Material",serviceName:"Services"},theme:{default:"light"},scales:{info:"azure"},fiscal:{startMonthNumber:1}};export{e as v};
+//# sourceMappingURL=p-CRleagO6.js.map

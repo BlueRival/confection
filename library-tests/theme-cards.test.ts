@@ -33,8 +33,8 @@ function between(text: string, start: string, end: string): string {
 }
 
 const cardOf = (id: string): string => between(page, `<li class="confection-card confection-look-${id}">`, '\n</li>');
-/** The brands that follow a platform. Their fonts are those of the device, so the library has no files of them. */
-const PLATFORMS = ['android', 'ios'];
+/** The themes that follow a known design system. */
+const PLATFORMS = ['android', 'ios', 'material'];
 const OWN_THEMES = ['harbor', 'orchard', 'voltage'];
 const DEVICE_FONTS: Readonly<Record<string, string>> = { 'System UI': 'system-ui, sans-serif', 'System Mono': 'ui-monospace, monospace' };
 

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "name": "Material",
+  "color": {
+    "palette": {
+      "light": {
+        "page": "#FFFFFF",
+        "surface": "#FFFFFF",
+        "raised": "#FFFFFF",
+        "quiet": "#F5F5F5",
+        "brand": "#1976D2",
+        "text": "#212121",
+        "mutedText": "#666666",
+        "line": "#E0E0E0",
+        "primary": "#1976D2",
+        "onPrimary": "#FFFFFF",
+        "selected": "#EDF4FB",
+        "accent": "#9C27B0",
+        "success": "#2E7D32",
+        "warning": "#ED6C02",
+        "error": "#D32F2F",
+        "info": "#0288D1"
+      },
+      "dark": {
+        "page": "#121212",
+        "surface": "#121212",
+        "raised": "#383838",
+        "quiet": "#252525",
+        "brand": "#272727",
+        "text": "#FFFFFF",
+        "mutedText": "#B8B8B8",
+        "line": "#2E2E2E",
+        "primary": "#90CAF9",
+        "onPrimary": "#131A20",
+        "selected": "#263038",
+        "accent": "#CE93D8",
+        "success": "#66BB6A",
+        "warning": "#FFA726",
+        "error": "#F44336",
+        "info": "#29B6F6"
+      }
+    }
+  },
+  "type": {
+    "headings": { "family": "Roboto" },
+    "body": { "family": "Roboto" },
+    "plain": { "family": "System Mono" }
+  },
+  "shape": { "corners": 4, "lines": "fine", "elevation": "soft" }
+}
