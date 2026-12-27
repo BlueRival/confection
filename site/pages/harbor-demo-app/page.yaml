@@ -1,6 +1,6 @@
 schema: 2
 type: content
-label: 'Harbor parcel app'
+label: 'Harbor app'
 title: 'Harbor parcel operations, confection - BlueRival'
 description: 'Track 240 shipments, monitor 6 hubs and plan deliveries in a sample back office built with the Harbor component library from confection.'
 hero:

@@ -366,20 +366,11 @@
   height: min(1000px, 90vh);
 }
 
-/* The heading and the text of each part of "Try confection". */
-.confection-part {
-  margin-block: 48px 0;
-}
-.confection-part h4 {
-  margin-block: 0 12px;
+/* The heading of each part of "Try confection". */
+.site-chapter[aria-labelledby="try-title"] .site-guide__step {
+  margin-block-start: 12px;
   font-size: 28px;
   line-height: 1.25;
-}
-.confection-part p {
-  margin: 0;
-  color: var(--br-color-text-secondary);
-  font-size: 18px;
-  line-height: 1.6;
 }
 
 /* A few lines and a button to ask for a component that the library does not have. */

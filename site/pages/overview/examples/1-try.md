@@ -51,10 +51,9 @@ confection is a free, open source tool that builds a component library from one 
 
 <p class="confection-note">The real companies are examples of a similar style. They have no connection with confection.</p>
 
-<div class="confection-part">
-<h4 class="confection-heading">Explore the component library</h4>
-<p>The component browser is a catalog with a page for each of the library's 350 components and layouts. Change a component's settings, read its code, look up design tokens (the named colors, sizes and fonts), and copy or download the brand file.</p>
-</div>
+### Explore the component library
+
+The component browser is a catalog with a page for each of the library's 350 components and layouts. Change a component's settings, read its code, look up design tokens (the named colors, sizes and fonts), and copy or download the brand file.
 
 <div class="confection-browsers">
 <a class="confection-browser confection-look-harbor" href="/oss/confection/harbor-demo-library"><strong>Harbor component browser</strong><em>Open component browser</em></a>
@@ -62,10 +61,9 @@ confection is a free, open source tool that builds a component library from one 
 <a class="confection-browser confection-look-voltage" href="/oss/confection/voltage-demo-library"><strong>Voltage component browser</strong><em>Open component browser</em></a>
 </div>
 
-<div class="confection-part">
-<h4 class="confection-heading">Explore the parcel app</h4>
-<p>The parcel app is a sample app for the office staff of a delivery company, with seven screens and made-up data. Search the shipments, point at a state on the map to see its deliveries, and approve a request.</p>
-</div>
+### Explore the parcel app
+
+The parcel app is a sample app for the office staff of a delivery company, with seven screens and made-up data. Search the shipments, point at a state on the map to see its deliveries, and approve a request.
 
 <div class="confection-browsers">
 <a class="confection-browser confection-look-harbor" href="/oss/confection/harbor-demo-app"><strong>Harbor parcel app</strong><em>Open parcel app</em></a>
@@ -73,30 +71,12 @@ confection is a free, open source tool that builds a component library from one 
 <a class="confection-browser confection-look-voltage" href="/oss/confection/voltage-demo-app"><strong>Voltage parcel app</strong><em>Open parcel app</em></a>
 </div>
 
-<div class="confection-part">
-<h4 class="confection-heading">Explore the support desk app</h4>
-<p>The support desk is a one-page sample app that uses the same library as the parcel app and runs right in this section. Switch the time range from Today to This week, fill out the form to save a wait-time alert, and turn on dark mode.</p>
+### Explore the support desk app
+
+A color swatch leaves you guessing how a ticket count or a button will look on screen. Choose Harbor, Orchard or Voltage to open the support desk. Switch brands there to compare the same ticket figures and alert form on one screen.
+
+<div class="confection-browsers">
+<a class="confection-browser confection-look-harbor" href="/oss/confection/support-desk-demo-app?brand=harbor"><strong>Harbor support desk app</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-orchard" href="/oss/confection/support-desk-demo-app?brand=orchard"><strong>Orchard support desk app</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-voltage" href="/oss/confection/support-desk-demo-app?brand=voltage"><strong>Voltage support desk app</strong><em>Open support desk app</em></a>
 </div>
-
-<div class="confection-theme-bar"><button type="button" class="confection-theme" aria-pressed="false" hidden>Dark mode</button></div>
-
-```oss-demo
-choice: Brand
-prefix: brand
-items:
-  - name: Harbor
-    page: demo/harbor
-    title: An app built with confection, brand Harbor
-    says: Navy and gold, a serif font for headings, corners of 4 pixels and fine lines.
-    file: brands/harbor.json
-  - name: Orchard
-    page: demo/orchard
-    title: An app built with confection, brand Orchard
-    says: Green and orange, Poppins for headings, corners of 24 pixels and regular lines.
-    file: brands/orchard.json
-  - name: Voltage
-    page: demo/voltage
-    title: An app built with confection, brand Voltage
-    says: Purple and pink, Montserrat for headings, square corners and strong lines.
-    file: brands/voltage.json
-```

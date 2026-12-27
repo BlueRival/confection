@@ -1,6 +1,6 @@
 schema: 2
 type: content
-label: 'Voltage parcel app'
+label: 'Voltage app'
 title: 'Voltage parcel operations, confection - BlueRival'
 description: 'Track 240 shipments, monitor 6 hubs and plan deliveries in a sample back office built with the Voltage component library from confection.'
 hero:
