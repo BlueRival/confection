@@ -9,7 +9,7 @@
 - The views are separate pages with their own address and their own place in the site: use `breadcrumb` and navigation links.
 - The user moves through steps in an order: use `stepper`.
 - The content is a long document with sections: use headings, or `accordion` for optional detail.
-- The choice changes how a single control or list is shown, such as table or chart: use `segmented-control`.
+- The choice changes how a single control or list is shown, such as table or chart: use `button-group` with `selection`.
 
 ## Content rules
 
@@ -39,6 +39,6 @@
 
 - `breadcrumb`: shows where the page sits in the site.
 - `link`: navigation between separate pages.
-- `segmented-control`: a choice that changes how one body of content is shown.
+- `button-group` with `selection`: a choice that changes how one body of content is shown.
 - `accordion`: panels the user opens one by one.
 - `card`: the contained variant sits on a card header.

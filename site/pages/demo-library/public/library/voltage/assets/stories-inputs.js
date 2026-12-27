@@ -3107,7 +3107,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - 7 or more options: use [\`select\`](?path=/docs/components-inputs-select--docs) or [\`combobox\`](?path=/docs/components-inputs-combobox--docs).
 - The user may choose more than one: use [\`checkbox\`](?path=/docs/components-inputs-checkbox--docs) in a group.
 - The answer is yes or no for a single setting: use [\`checkbox\`](?path=/docs/components-inputs-checkbox--docs) or [\`switch\`](?path=/docs/components-inputs-switch--docs).
-- The choice switches a view and does not set a value: use [\`tabs\`](?path=/docs/components-navigation-tabs--docs) or [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs).
+- The choice switches a view and does not set a value: use [\`tabs\`](?path=/docs/components-navigation-tabs--docs), or [\`button-group\`](?path=/docs/components-actions-button-group--docs) with \`selection\`.
 
 ## Content rules
 
@@ -3982,7 +3982,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - The answer is a lowest and a highest number, such as a price range: use [\`range-slider\`](?path=/docs/components-inputs-range-slider--docs).
 - The user must enter an exact value, such as a dollar amount or a count. Prefer [\`number-input\`](?path=/docs/components-inputs-number-input--docs). Typing an exact number is faster, easier to do with a keyboard or a screen reader, and easier to do with a tremor than placing a thumb on a track.
 - The range is unbounded or has very many steps.
-- The choice is between a few named options: use [\`radio-group\`](?path=/docs/components-inputs-radio-group--docs) or [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs).
+- The choice is between a few named options: use [\`radio-group\`](?path=/docs/components-inputs-radio-group--docs), or [\`button-group\`](?path=/docs/components-actions-button-group--docs) with \`selection\`.
 - A single yes or no: use [\`switch\`](?path=/docs/components-inputs-switch--docs).
 
 ## Content rules
@@ -4009,7 +4009,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`range-slider\`](?path=/docs/components-inputs-range-slider--docs): two thumbs on one track, for a lowest and a highest number.
 - [\`number-input\`](?path=/docs/components-inputs-number-input--docs): the item to prefer for an exact value, and the field beside the track.
 - [\`form-field\`](?path=/docs/components-inputs-form-field--docs): the label, hint, and error structure.
-- [\`radio-group\`](?path=/docs/components-inputs-radio-group--docs), [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs): choices between a few named options.
+- [\`radio-group\`](?path=/docs/components-inputs-radio-group--docs), [\`button-group\`](?path=/docs/components-actions-button-group--docs): choices between a few named options.
 - [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): shows a value that the user does not set.`,components:{"cf-slider":{attributes:{disabled:`disabled`,error:`error`,hideLabel:`hide-label`,hideScale:`hide-scale`,hint:`hint`,label:`label`,max:`max`,min:`min`,name:`name`,optional:`optional`,required:`required`,showInput:`show-input`,step:`step`,unit:`unit`,value:`value`},defaults:{disabled:!1,error:``,hideLabel:!1,hideScale:!1,hint:``,label:``,max:100,min:0,name:``,optional:!1,required:!1,showInput:!1,step:1,unit:``,value:``}}},events:[]}}},im={name:`Percent with a hint`,args:{disabled:!1,error:``,hideLabel:!1,hideScale:!1,hint:`We email the project owner when spending reaches this share of the monthly budget.`,label:`Alert when spending reaches`,max:100,min:0,name:``,optional:!1,required:!1,showInput:!1,step:5,unit:`%`,value:`80`,innerHTML:``},parameters:{confection:{tag:`cf-slider`}}},am={name:`With a number field`,args:{disabled:!1,error:``,hideLabel:!1,hideScale:!1,hint:`Security logs need at least 30 days.`,label:`Keep logs for`,max:365,min:30,name:``,optional:!1,required:!1,showInput:!0,step:1,unit:`days`,value:`90`,innerHTML:``},parameters:{confection:{tag:`cf-slider`}}},om={name:`Scale hidden, with an error`,args:{disabled:!1,error:`Set the alert to at least 50 percent so the owner has time to act`,hideLabel:!1,hideScale:!0,hint:``,label:`Alert when spending reaches`,max:100,min:0,name:``,optional:!1,required:!1,showInput:!1,step:5,unit:`%`,value:`10`,innerHTML:``},parameters:{confection:{tag:`cf-slider`}}},sm=[`Sample1`,`Sample2`,`Sample3`],im.parameters={...im.parameters,docs:{...im.parameters?.docs,source:{originalSource:`{
   "name": "Percent with a hint",
   "args": {

@@ -157,7 +157,7 @@ export class CfClockFace {
   // The event of the control inside stays inside. The page hears cf-select.
   private readonly handleHalf = (event: Event): void => {
     event.stopPropagation();
-    this.chooseHalf(this.host.shadowRoot?.querySelector('cf-segmented-control')?.value === 'pm');
+    this.chooseHalf(this.host.shadowRoot?.querySelector('cf-button-group')?.value === 'pm');
   };
 
   private indexOf(event: Event): number {
@@ -237,17 +237,21 @@ export class CfClockFace {
         </span>
         {this.renderUnit('minute', time === null ? '' : pad(time % 60))}
         {halfDays && (
-          <cf-segmented-control
+          <cf-button-group
             part="half"
             class="cf-clock-face__half"
+            selection="single"
             label={textIn(this.host, 'amOrPm')}
             value={this.late ? 'pm' : 'am'}
-            options={[
-              { value: 'am', label: textIn(this.host, 'am'), disabled: !this.hasTimes(false) },
-              { value: 'pm', label: textIn(this.host, 'pm'), disabled: !this.hasTimes(true) },
-            ]}
             onInput={this.handleHalf}
-          ></cf-segmented-control>
+          >
+            <cf-button value="am" disabled={!this.hasTimes(false)}>
+              {textIn(this.host, 'am')}
+            </cf-button>
+            <cf-button value="pm" disabled={!this.hasTimes(true)}>
+              {textIn(this.host, 'pm')}
+            </cf-button>
+          </cf-button-group>
         )}
       </div>
     );

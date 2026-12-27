@@ -956,7 +956,7 @@ cause.`},parameters:{confection:{tag:`cf-incident-communication`}}},L={name:`Res
 - The health of a system: use [\`status-pill\`](?path=/docs/components-status-status-pill--docs).
 - The filters of a list: use [\`filter-bar\`](?path=/docs/components-inputs-filter-bar--docs).
 - A field that takes several values: use [\`multiselect\`](?path=/docs/components-inputs-multiselect--docs).
-- A choice that stays on or off: use [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs) or a checkbox.
+- A choice that stays on or off: use [\`button-group\`](?path=/docs/components-actions-button-group--docs) with \`selection\`, or a checkbox.
 
 ## Content rules
 

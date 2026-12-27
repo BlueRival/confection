@@ -3,6 +3,18 @@
 /** Small, medium or large. */
 export type Size = 'sm' | 'md' | 'lg';
 
+/** What a group of buttons with a choice tells each of its buttons. */
+export interface ButtonChoice {
+  /** Whether one button of the group is chosen, or any number of them. */
+  readonly selection: 'single' | 'multiple';
+  readonly chosen: boolean;
+  /** Whether the whole group is blocked. */
+  readonly blocked: boolean;
+  /** The place of the button in the group, from 1, and how many there are. */
+  readonly position: number;
+  readonly count: number;
+}
+
 /** How a value is written: as a number, as a percent, or as an amount of money. */
 export type NumberFormat = 'number' | 'percent' | 'currency';
 

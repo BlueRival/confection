@@ -10,7 +10,7 @@
 ## When not to use
 
 - The action goes to another page and does nothing else: use `link`. A button with `href` is allowed only for a call to action that starts a task, such as "Request a project".
-- The user chooses 1 of several modes or choices: use `segmented-control` or `radio-group`.
+- The user chooses 1 of several modes or choices: use `button-group` with `selection`, or `radio-group`.
 - The action opens a list of actions: use `dropdown-menu`.
 - The action is one of several related actions in a toolbar: use `button-group`.
 - The icon is not a symbol that users know, or there is room for a label: show the label.

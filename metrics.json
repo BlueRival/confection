@@ -8,16 +8,16 @@
     },
     "elements": {
       "lines": 99.97,
-      "functions": 99.48,
+      "functions": 99.43,
       "statements": 99.96,
-      "branches": 93.64
+      "branches": 93.55
     }
   },
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.13.7",
-    "minutes": 9.4
+    "version": "0.13.9",
+    "minutes": 15.1
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",

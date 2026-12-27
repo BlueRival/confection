@@ -2754,7 +2754,7 @@ The service owner decides. When there is doubt, include it. The component is req
 - The views are separate pages with their own address and their own place in the site: use [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs) and navigation links.
 - The user moves through steps in an order: use [\`stepper\`](?path=/docs/components-navigation-stepper--docs).
 - The content is a long document with sections: use headings, or [\`accordion\`](?path=/docs/components-data-display-accordion--docs) for optional detail.
-- The choice changes how a single control or list is shown, such as table or chart: use [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs).
+- The choice changes how a single control or list is shown, such as table or chart: use [\`button-group\`](?path=/docs/components-actions-button-group--docs) with \`selection\`.
 
 ## Content rules
 
@@ -2784,7 +2784,7 @@ The service owner decides. When there is doubt, include it. The component is req
 
 - [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs): shows where the page sits in the site.
 - [\`link\`](?path=/docs/components-actions-link--docs): navigation between separate pages.
-- [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs): a choice that changes how one body of content is shown.
+- [\`button-group\`](?path=/docs/components-actions-button-group--docs) with \`selection\`: a choice that changes how one body of content is shown.
 - [\`accordion\`](?path=/docs/components-data-display-accordion--docs): panels the user opens one by one.
 - [\`card\`](?path=/docs/components-cards-card--docs): the contained variant sits on a card header.`,components:{"cf-tabs":{attributes:{label:`label`,orientation:`orientation`,selected:`selected`,variant:`variant`},defaults:{orientation:`horizontal`,selected:0,variant:`default`}},"cf-tabs-panel":{attributes:{badge:`badge`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,variant:`variant`},defaults:{disabled:!1,variant:`default`}}},events:[`cf-tab-change`]}}},us={name:`Default tabs`,args:{orientation:`horizontal`,selected:0,variant:`default`,label:`Project sections`,innerHTML:`<cf-tabs-panel label="Overview">A summary of the project.</cf-tabs-panel>
 <cf-tabs-panel label="Activity">Recent changes by the team.</cf-tabs-panel>

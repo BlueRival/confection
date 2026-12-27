@@ -86,6 +86,26 @@
     z-index: 1;
   }
 
+  /* A group with a choice is a track, and the chosen button is raised on it (button.states.css). */
+  .cf-button-group--choice {
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--cf-space-025);
+    padding: var(--cf-space-025);
+    border: var(--cf-border-width-thin) solid var(--cf-color-control-border);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface-sunken);
+  }
+
+  .cf-button-group--full-width {
+    inline-size: 100%;
+  }
+
+  .cf-button-group--full-width ::slotted(*) {
+    display: grid;
+    flex: 1 1 auto;
+  }
+
   /* A custom element button is as wide as its label. In a column the buttons fill the width of the widest one. */
   .cf-button-group--vertical ::slotted(*),
   .cf-button-group--stacked ::slotted(*) {
@@ -110,6 +130,10 @@
   }
 
   @media (forced-colors: active) {
+    .cf-button-group--choice {
+      border-color: ButtonText;
+    }
+
     .cf-button-group--attached .cf-button-group__item:focus-within {
       outline-color: Highlight;
     }

@@ -12,7 +12,7 @@
 - The health of a system: use `status-pill`.
 - The filters of a list: use `filter-bar`.
 - A field that takes several values: use `multiselect`.
-- A choice that stays on or off: use `segmented-control` or a checkbox.
+- A choice that stays on or off: use `button-group` with `selection`, or a checkbox.
 
 ## Content rules
 

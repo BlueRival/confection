@@ -25,6 +25,67 @@
     );
   }
 
+  /* One of the choices of a button group. The group draws the track around them, so a choice is lower than a button of its size by the edges of the track. */
+  .cf-button--choice {
+    --_button-background: transparent;
+    --_button-background-end: transparent;
+    --_button-background-hover: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
+    --_button-background-pressed: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
+    --_button-text: var(--cf-color-text-secondary);
+    --_track: calc(2 * (var(--cf-space-025) + var(--cf-border-width-thin)));
+
+    min-block-size: calc(var(--cf-size-control-md) - var(--_track));
+    min-inline-size: calc(var(--cf-size-control-md) - var(--_track));
+    padding: 0 var(--cf-space-200);
+    border: 0;
+    border-radius: var(--cf-radius-control);
+    /* The group stacks its buttons when their labels do not fit side by side. */
+    white-space: nowrap;
+  }
+
+  .cf-button--choice.cf-button--sm {
+    min-block-size: calc(var(--cf-size-control-sm) - var(--_track));
+    min-inline-size: calc(var(--cf-size-control-sm) - var(--_track));
+    padding-inline: var(--cf-space-150);
+  }
+
+  .cf-button--choice.cf-button--lg {
+    min-block-size: calc(var(--cf-size-control-lg) - var(--_track));
+    min-inline-size: calc(var(--cf-size-control-lg) - var(--_track));
+    padding-inline: var(--cf-space-250);
+  }
+
+  .cf-button--choice.cf-button--icon-only {
+    padding-inline: 0;
+  }
+
+  .cf-button--choice:is([disabled], [aria-disabled="true"]) {
+    background: transparent;
+  }
+
+  /* The chosen one is a raised surface with a 2 px border, so the state is not color alone. */
+  .cf-button.cf-button--choice.cf-button--chosen,
+  .cf-button.cf-button--choice.cf-button--chosen:is(:hover, :active) {
+    background: var(--cf-color-background-surface-raised);
+    box-shadow:
+      var(--cf-elevation-1),
+      inset 0 0 0 var(--cf-border-width-thick) var(--cf-color-control-selected);
+    color: var(--cf-color-text-primary);
+  }
+
+  .cf-button.cf-button--choice.cf-button--chosen:is([disabled], [aria-disabled="true"]) {
+    background: var(--cf-color-control-background-disabled);
+    box-shadow: inset 0 0 0 var(--cf-border-width-thick) var(--cf-color-control-border-disabled);
+    color: var(--cf-color-text-disabled);
+  }
+
+  @media (forced-colors: active) {
+    .cf-button.cf-button--choice.cf-button--chosen {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+
   /* The result of a copy changes the icon and the label as well as the color. */
   .cf-button--copied,
   .cf-button--copied:hover {

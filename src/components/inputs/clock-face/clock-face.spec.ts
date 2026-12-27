@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import './clock-face.tsx';
-import '../../actions/segmented-control/segmented-control.tsx';
+import '../../actions/button/button.tsx';
+import '../../actions/button-group/button-group.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
-import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, inside, press, sendSlotted, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './clock-face.samples.ts';
 
 interface ClockHost extends HTMLElement {
@@ -21,9 +22,8 @@ const shown = (host: HTMLElement): string => textsOf(host, '.cf-clock-face__unit
 const dial = (host: HTMLElement): string | null => inside(host, '[role="listbox"]').getAttribute('aria-label');
 const focused = (host: HTMLElement): string | null => host.shadowRoot?.activeElement?.getAttribute('aria-label') ?? null;
 const blocked = (host: HTMLElement): string[] => allInside(host, '[role="option"][aria-disabled="true"]').map((one) => one.textContent ?? '');
-const half = (host: HTMLElement): HTMLElement => inside(host, 'cf-segmented-control');
 const chooseHalf = (host: HTMLElement, text: 'a.m.' | 'p.m.'): Promise<MouseEvent> =>
-  click(inside(half(host), `[role="radio"]:nth-child(${text === 'a.m.' ? 1 : 2})`));
+  sendSlotted(inside(host, `[part="half"] > :nth-child(${text === 'a.m.' ? 1 : 2})`), new MouseEvent('click', { bubbles: true, cancelable: true }));
 
 describe('clock-face', () => {
   it('takes the hour, then the minute, and gives a time only when it has both', async () => {
@@ -39,7 +39,7 @@ describe('clock-face', () => {
   it('counts 24 hours on two rings and has no a.m. or p.m. where the language counts the day that way', async () => {
     const host = await clock({ lang: 'es' });
     const hours = allInside(host, '[role="option"]');
-    expect([allInside(host, 'cf-segmented-control').length, hours.length]).toEqual([0, 24]);
+    expect([allInside(host, 'cf-button-group').length, hours.length]).toEqual([0, 24]);
     expect(hours.map((one) => `${one.textContent}${one.classList.contains('cf-clock-face__option--inner') ? 'i' : ''}`)).toEqual([
       ...Array.from({ length: 12 }, (_, i) => String(i)),
       ...Array.from({ length: 12 }, (_, i) => `${i + 12}i`),

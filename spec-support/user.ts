@@ -73,3 +73,17 @@ export function sendThroughSlot<Sent extends Event>(from: Element, heardBy: Elem
   Object.defineProperty(event, 'composedPath', { value: () => [from, heardBy] });
   return send(heardBy, event);
 }
+
+/**
+ * Sends an event of an element that stands in the slot of its parent. The DOM of the specs does not send such an event through the slot, as a browser does,
+ * so it goes to the slot, and its path has the element in front.
+ */
+export async function sendSlotted<Sent extends Event>(element: HTMLElement, event: Sent): Promise<Sent> {
+  const path = event.composedPath.bind(event);
+  Object.defineProperty(event, 'composedPath', { value: () => [element, ...path()] });
+  const parent = element.parentElement;
+  if (parent === null) {
+    throw new Error(`<${element.localName}> stands in no component`);
+  }
+  return send(inside(parent, 'slot'), event);
+}
