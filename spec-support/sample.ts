@@ -44,15 +44,23 @@ export type SettingValue =
 const ID = /\sid="([^"]+)"/g;
 const idsIn = (samples: readonly Sample[]): string[] => samples.flatMap(({ html }) => [...html.matchAll(ID)].map(([, id = '']) => id));
 
+function checkIds(samples: readonly Sample[], context: z.RefinementCtx): void {
+  const ids = idsIn(samples);
+  const repeated = new Set(ids.filter((id, index) => ids.indexOf(id) !== index));
+  for (const id of repeated) {
+    context.addIssue({ code: 'custom', message: `more than one element of the samples has the id "${id}"` });
+  }
+}
+
 /** The samples of one element, as its file gives them. A page shows them together, so no two elements in them have the same id. */
-export const samplesSchema = z
-  .array(sampleSchema)
-  .length(SAMPLES_OF_AN_ELEMENT)
-  .superRefine((samples, context) => {
-    const ids = idsIn(samples);
-    const repeated = new Set(ids.filter((id, index) => ids.indexOf(id) !== index));
-    for (const id of repeated) {
-      context.addIssue({ code: 'custom', message: `more than one element of the samples has the id "${id}"` });
-    }
-  })
+export const samplesSchema = z.array(sampleSchema).length(SAMPLES_OF_AN_ELEMENT).superRefine(checkIds).readonly();
+
+/** How the name of a file with an example ends. */
+export const EXAMPLE_END = '.example.ts';
+
+/** An example: a complete layout made of parts of the library, to copy. It is no part of the library itself, so it has no tag, no class and no styles. */
+export const exampleSchema = z
+  .object({ title: z.string().min(1), description: z.string().min(1), samples: z.array(sampleSchema).min(1).superRefine(checkIds).readonly() })
+  .strict()
   .readonly();
+export type Example = z.infer<typeof exampleSchema>;

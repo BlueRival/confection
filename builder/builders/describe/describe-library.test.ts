@@ -16,6 +16,7 @@ const items = sourceItemsSchema.parse({
   ],
   palette: [],
   codeColors: [{ kind: 'comment', property: '--zz-code-block-syntax-comment', light: { value: '#555555' }, dark: { value: '#AAAAAA' } }],
+  examples: [],
   items: [
     { id: 'tabs', title: 'Tabs', category: 'navigation', classes: NONE, tokens: [{ name: 'space.4', uses: 2, properties: ['gap'] }], samples },
     {

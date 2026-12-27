@@ -70,6 +70,7 @@ const LIBRARY: LibraryDescription = {
   codeColors: [],
   bandStops: { property: '--x-band', value: 'none' },
   items: [TABLE, SKIP_LINK],
+  examples: [],
 };
 
 // The stories of a table whose samples have this HTML in an element with this tag.
@@ -161,9 +162,23 @@ describe('the pages of the tokens', () => {
 
 it('counts what the library has on the first page', () => {
   expect(files[0]?.path).toBe('start/overview.stories.js');
-  expect(files[0]?.text).toContain('"components": 2,\n  "categories": 2,\n  "tokens": 3,\n  "icons": 1');
+  expect(files[0]?.text).toContain('"components": 2,\n  "categories": 2,\n  "examples": 0,\n  "tokens": 3,\n  "icons": 1');
 });
 
 it('takes the colors around a component from the library', () => {
   expect(pageStyles('x')).toContain('background: var(--x-color-background-canvas);');
+});
+
+it('has a page for an example, in a group beside the components, with its HTML and no setting', () => {
+  const example = { title: 'Order form', description: 'Made of `data-table`.', samples: [{ name: 'One', html: '<p>One</p><p>Two</p>' }] };
+  const file = storyFiles({ ...LIBRARY, examples: [example] }).at(-1);
+  expect(file?.path).toBe('examples/order-form.stories.js');
+  expect(file?.text).toContain("from '../../show-sample.js'");
+  expect(file?.text).toContain('"title": "Examples/Order form"');
+  expect(file?.text).toContain(String.raw`"innerHTML": "<p>One</p>\n<p>Two</p>"`);
+  expect(file?.text).not.toContain('"Settings"');
+  expect(file?.text).toContain('Made of [`data-table`](?path=/docs/components-data-display-data-table--docs).');
+  const use = { whenToUse: 'x', whenNotToUse: 'See `order-form`.', contentRules: 'x', accessibility: 'x', relatedItems: 'x' };
+  const page = storyFiles({ ...LIBRARY, items: [{ ...SKIP_LINK, guidance: use }], examples: [example] }).at(-2)?.text;
+  expect(page).toContain('See [`order-form`](?path=/docs/examples-order-form--docs).');
 });

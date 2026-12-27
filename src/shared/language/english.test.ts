@@ -60,7 +60,7 @@ const COMMENT = /\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm;
 const files = (): string[] =>
   fs
     .readdirSync(SOURCE, { recursive: true, encoding: 'utf8' })
-    .filter((file) => /\.tsx?$/.test(file) && !/\.(spec|test|samples)\.ts$/.test(file) && !TABLE.test(file));
+    .filter((file) => /\.tsx?$/.test(file) && !/\.(spec|test|samples|example)\.ts$/.test(file) && !TABLE.test(file));
 const sources = (): string[] => files().map((file) => fs.readFileSync(path.join(SOURCE, file), 'utf8'));
 
 describe('the English texts', () => {

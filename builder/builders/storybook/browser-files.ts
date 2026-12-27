@@ -1,7 +1,7 @@
 // Every file of the browser of a library that is made from its description: the first page, the pages of the tokens, the pages of the components, and the
 // styles of the page around them. Decided here, without a file.
 import type { LibraryDescription } from '../../boundaries/library-description.ts';
-import { componentStories } from './component-stories.ts';
+import { componentStories, exampleStories } from './component-stories.ts';
 import { linkerOf } from './item-links.ts';
 import { literal } from './story-file.ts';
 import type { StoryFile } from './story-file.ts';
@@ -12,7 +12,7 @@ export const BROWSER_FOLDER = 'storybook';
 export const STORIES_FOLDER = 'stories';
 
 // The first page: what the browser is for and where to find what.
-const welcome = ({ items, tokens, icons, prefix }: LibraryDescription): StoryFile => ({
+const welcome = ({ items, examples, tokens, icons, prefix }: LibraryDescription): StoryFile => ({
   path: 'start/overview.stories.js',
   text: [
     "import { showOverview } from '../../overview.js';",
@@ -23,6 +23,7 @@ const welcome = ({ items, tokens, icons, prefix }: LibraryDescription): StoryFil
       prefix,
       components: items.length,
       categories: new Set(items.map(({ category }) => category)).size,
+      examples: examples.length,
       tokens: tokens.length,
       icons: icons.length,
     })};`,
@@ -34,7 +35,8 @@ const welcome = ({ items, tokens, icons, prefix }: LibraryDescription): StoryFil
 /** The files of the stories. Their paths start in the folder of the stories. */
 export function storyFiles(library: LibraryDescription): readonly StoryFile[] {
   const surroundings = { icons: library.icons, link: linkerOf(library) };
-  return [welcome(library), ...tokenStories(library), ...library.items.map((item) => componentStories(item, surroundings))];
+  const pages = library.items.map((item) => componentStories(item, surroundings));
+  return [welcome(library), ...tokenStories(library), ...pages, ...library.examples.map((example) => exampleStories(example, surroundings))];
 }
 
 /** The module that Storybook loads in the page of every story. */

@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
-import { SAMPLES_END, samplesSchema } from '../../../spec-support/sample.ts';
+import { EXAMPLE_END, exampleSchema, SAMPLES_END, samplesSchema } from '../../../spec-support/sample.ts';
+import type { Example } from '../../../spec-support/sample.ts';
 import { sourceItemSchema } from '../../boundaries/library-description.ts';
 import type { SourceItem } from '../../boundaries/library-description.ts';
 import { listFiles } from '../../pipeline/sorted-files.ts';
@@ -13,6 +14,7 @@ import { GUIDANCE_END, parseGuidance } from './guidance.ts';
 import { classesOf, descriptionIn, renameSample, titleOf } from './source-items.ts';
 
 const moduleSchema = z.object({ samples: samplesSchema });
+const exampleModuleSchema = z.object({ example: exampleSchema });
 
 /** How the items are given: the prefix and the names of the config. */
 export interface ItemRules {
@@ -51,3 +53,12 @@ async function readItem(componentsDir: string, file: string, { prefix, rename, r
 /** Every item under `componentsDir`, in the order of the paths. */
 export const readSourceItems = (componentsDir: string, rules: ItemRules): Promise<readonly SourceItem[]> =>
   Promise.all(listFiles(componentsDir, (file) => file.endsWith(SAMPLES_END)).map((file) => readItem(componentsDir, file, rules)));
+
+async function readExample(file: string, rename: (text: string) => string): Promise<Example> {
+  const { example } = exampleModuleSchema.parse(await import(pathToFileURL(file).href));
+  return { ...example, description: rename(example.description), samples: example.samples.map((sample) => renameSample(sample, rename)) };
+}
+
+/** Every example under `examplesDir`, in the names of a config and in the order of the paths. */
+export const readExamples = (examplesDir: string, rename: (text: string) => string): Promise<readonly Example[]> =>
+  Promise.all(listFiles(examplesDir, (file) => file.endsWith(EXAMPLE_END)).map((file) => readExample(file, rename)));

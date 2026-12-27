@@ -6,6 +6,7 @@ interface LibraryFacts {
   readonly prefix: string;
   readonly components: number;
   readonly categories: number;
+  readonly examples: number;
   readonly tokens: number;
   readonly icons: number;
 }
@@ -13,7 +14,7 @@ interface LibraryFacts {
 const point = (name: string, text: string): HTMLElement => make('li', '', make('strong', '', name), ` ${text}`);
 
 /** The first page. */
-export const showOverview = ({ prefix, components, categories, tokens, icons }: LibraryFacts): HTMLElement =>
+export const showOverview = ({ prefix, components, categories, examples, tokens, icons }: LibraryFacts): HTMLElement =>
   make(
     'div',
     'browser-page browser-text',
@@ -23,6 +24,7 @@ export const showOverview = ({ prefix, components, categories, tokens, icons }: 
       'ul',
       '',
       point('Components:', `${components} components and layouts in ${categories} groups. HTML tags and CSS classes use the ${prefix}- prefix.`),
+      point('Examples:', `Whole layouts made of components, with their HTML to copy. There ${examples === 1 ? 'is 1' : `are ${examples}`}.`),
       point('Tokens:', `${tokens} named values, such as colors, text styles, spacing and corners.`),
       point('Icons:', `Under Tokens, the Icons page lists all ${icons} icons by name.`),
     ),

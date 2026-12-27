@@ -1,0 +1,31 @@
+// The examples of the library: each is made of parts that the library has, and adds none.
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { libraryDescriptionSchema } from '../builder/boundaries/library-description.ts';
+
+const DIST = path.resolve(import.meta.dirname, '..', 'dist');
+const { items, examples, baseClasses, prefix } = libraryDescriptionSchema.parse(JSON.parse(fs.readFileSync(path.join(DIST, 'library.json'), 'utf8')));
+const classes = new Set(
+  [baseClasses, ...items.map((item) => item.classes)].flatMap(({ blocks, elements, variants }) => [...blocks, ...elements, ...variants]),
+);
+const tags = new Set(items.flatMap(({ components }) => components.map(({ tag }) => tag)));
+const named = (html: string, names: RegExp): string[] =>
+  Array.from(html.matchAll(names), ({ groups }) => groups?.['name'] ?? '').flatMap((name) => name.split(/\s+/u));
+
+describe.each(examples.map((example) => [example.title, example] as const))('the example %s', (title, { samples }) => {
+  const html = samples.map((sample) => `<${sample.tag ?? 'div'}>${sample.html}`).join('\n');
+
+  it('uses only classes and tags of the library', () => {
+    const used = named(html, /\sclass="(?<name>[^"]*)"/gu);
+    expect(used.length).toBeGreaterThan(0);
+    expect(used.filter((name) => !classes.has(name))).toEqual([]);
+    expect(named(html, new RegExp(`<(?<name>${prefix}-[a-z0-9-]+)`, 'gu')).filter((name) => !tags.has(name))).toEqual([]);
+  });
+
+  it('is no item, and is in no file that a page loads', () => {
+    expect(items.map((item) => item.title)).not.toContain(title);
+    const loaded = ['styles.css', 'html/confection.js'].map((file) => fs.readFileSync(path.join(DIST, file), 'utf8')).join('\n');
+    expect(loaded).not.toContain(`${prefix}-${title.toLowerCase().replaceAll(' ', '-')}`);
+  });
+});

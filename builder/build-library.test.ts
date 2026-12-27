@@ -171,6 +171,7 @@ describe('a config with another prefix and other color families', () => {
   it('leaves the files of samples out of the copy', () => {
     expect(fs.existsSync(at('lean', 'src', 'components', 'actions', 'button', 'button.samples.ts'))).toBe(true);
     expect(fs.existsSync(at('lean', '.build', 'src', 'components', 'actions', 'button', 'button.samples.ts'))).toBe(false);
+    expect(fs.existsSync(at('lean', '.build', 'src', 'examples', 'letterhead.example.ts'))).toBe(false);
   });
 
   it('leaves the tag types that the Stencil build writes out of the copy', () => {

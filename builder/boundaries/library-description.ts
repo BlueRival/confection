@@ -2,7 +2,7 @@
 // the Stencil build writes it as dist/library.json, and every reader of the file parses it with the schema here. All names in it are the names of the
 // config. It holds nothing of how the library was made: no time, no version of a tool, and no path.
 import { z } from 'zod';
-import { samplesSchema } from '../../spec-support/sample.ts';
+import { exampleSchema, samplesSchema } from '../../spec-support/sample.ts';
 import { customPropertyFields, tokenUseSchema } from './token-description.ts';
 
 /** The name of the file in the folder of the built library. */
@@ -89,12 +89,13 @@ export const itemSchema = z
   .readonly();
 export type Item = z.infer<typeof itemSchema>;
 
-/** What is true of the whole library. The name is that of the brand, when the config has one. The base classes are those of the base styles, which belong to no item. The icons are the names that a setting of the type IconName takes. */
+/** What is true of the whole library. The name is that of the brand, when the config has one. The base classes are those of the base styles, which belong to no item. The icons are the names that a setting of the type IconName takes. An example is a layout made of items. */
 const libraryFields = {
   prefix: textSchema,
   name: textSchema.optional(),
   baseClasses: classesSchema,
   icons: z.array(textSchema).min(1).readonly(),
+  examples: z.array(exampleSchema).readonly(),
   ...customPropertyFields,
 };
 

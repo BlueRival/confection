@@ -16,7 +16,7 @@ You describe a brand once: its colors, fonts, corners and line thickness. confec
 component needs styling of its own. It is for teams that build web applications, sites and emails and want one set of components in their
 brand.
 
-- **About 350 elements:** buttons and form fields up to data tables, charts, email parts and slides.
+- **Over 300 elements:** buttons and form fields up to data tables, charts, email parts and slides.
 - **Four frameworks:** custom elements for plain HTML, and typed wrappers for React, Vue and Angular.
 - **Light and dark:** every other color is worked out from the brand colors, for a light and a dark theme.
 - **Five languages built in:** English, Spanish, Mandarin Chinese, Hindi and Arabic, and any other one you add.

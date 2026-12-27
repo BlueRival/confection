@@ -1,3 +1,8 @@
+## 0.6.0 - 2026-12-27
+
+- Added: a group "Examples" in the component browser, with whole layouts to copy.
+- Changed: the letterhead is an example, not a component. To upgrade: replace its element with the HTML of the example "Letterhead", which uses the cluster, the address block and the divider.
+
 ## 0.5.6 - 2026-12-27
 
 - Internal: a component test no longer runs out of time on a busy machine.

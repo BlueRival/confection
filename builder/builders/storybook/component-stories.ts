@@ -1,12 +1,12 @@
 // The pages of the components in the browser of the library: one file of stories for each item, made from the description of the library alone. The files
 // are plain data in the format of Storybook, which reads the names in them without running them. Decided here, without a file.
 import type { Component, Guidance, Item, LibraryDescription, Property } from '../../boundaries/library-description.ts';
-import type { Sample } from '../../../spec-support/sample.ts';
+import type { Example, Sample } from '../../../spec-support/sample.ts';
 import { formatHtml } from '../../storybook/format-html.ts';
 import { isKept } from '../../storybook/html-parts.ts';
 import { controlOf } from './controls.ts';
 import type { Known } from './controls.ts';
-import { titleOf } from './item-links.ts';
+import { addressOf, titleOf, titleOfExample } from './item-links.ts';
 import type { Linker, Manner } from './item-links.ts';
 import { literal } from './story-file.ts';
 import type { StoryFile } from './story-file.ts';
@@ -118,7 +118,7 @@ const defaultsOf = ({ properties }: Component) =>
 const contentOf = ({ tag = '', html }: Sample): string => (isKept(tag) ? html : formatHtml(html));
 
 // One sample as a story. Its controls start at the settings of the sample, and at the default for every other setting.
-function storyOf(sample: Sample, item: Item) {
+function storyOf(sample: Sample, item: Pick<Item, 'components'>) {
   const component = item.components.find(({ tag }) => tag === sample.tag);
   const first = component !== undefined && component === item.components[0];
   return {
@@ -163,14 +163,40 @@ function metaOf(item: Item, { icons, link }: Surroundings) {
   };
 }
 
+// A file of stories: what holds for its page, and one story for each sample. `up` leads from its folder to that of the browser.
+const fileOf = (up: string, meta: object, stories: readonly object[]): string =>
+  [
+    `import { showSample } from '${up}/show-sample.js';`,
+    '',
+    `export default {\n  "render": showSample,${literal(meta).slice(1)};`,
+    '',
+    ...stories.map((story, index) => `export const Sample${index + 1} = ${literal(story)};\n`),
+  ].join('\n');
+
 /** The file of stories of an item. */
 export const componentStories = (item: Item, surroundings: Surroundings): StoryFile => ({
   path: `components/${item.category}/${item.id}.stories.js`,
-  text: [
-    "import { showSample } from '../../../show-sample.js';",
-    '',
-    `export default {\n  "render": showSample,${literal(metaOf(item, surroundings)).slice(1)};`,
-    '',
-    ...item.samples.map((sample, index) => `export const Sample${index + 1} = ${literal(storyOf(sample, item))};\n`),
-  ].join('\n'),
+  text: fileOf(
+    '../../..',
+    metaOf(item, surroundings),
+    item.samples.map((sample) => storyOf(sample, item)),
+  ),
+});
+
+/** The file of stories of an example. Its page has the text of the example, and its HTML to copy and to change. */
+export const exampleStories = (example: Example, { link }: Surroundings): StoryFile => ({
+  path: `examples/${addressOf(example.title)}.stories.js`,
+  text: fileOf(
+    '../..',
+    {
+      title: titleOfExample(example),
+      tags: ['autodocs'],
+      argTypes: CONTENT,
+      parameters: {
+        docs: { description: { component: link(asMarkdown(example.description), { id: '' }, 'use') } },
+        confection: { guidance: '', components: {}, events: [] },
+      },
+    },
+    example.samples.map((sample) => storyOf(sample, { components: [] })),
+  ),
 });

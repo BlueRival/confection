@@ -24,7 +24,7 @@ const token = (name: string): LibraryDescription['tokens'][number] => ({
   light: { value: '#000' },
   dark: { value: '#fff' },
 });
-const link = linkerOf({ items, tokens: [token('color.text.primary'), token('grid.columns')] });
+const link = linkerOf({ items, examples: [], tokens: [token('color.text.primary'), token('grid.columns')] });
 
 const TABLE = '[`table`](?path=/docs/components-data-display-table--docs)';
 const ERROR = '[`error-state`](?path=/docs/components-feedback-error-state--docs)';
