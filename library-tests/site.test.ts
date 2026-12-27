@@ -61,7 +61,12 @@ describe('what the page says', () => {
           .replaceAll(/^```.*?^```/gmsu, '')
           .split(/\n{2,}|<\/p>/u),
       )
-      .map((text) => text.replaceAll(/<[^>]+>|\]\([^)]*\)|[[`*]/gu, '').trim())
+      .map((text) =>
+        Array.from(text.matchAll(/(?:^|>)(?<words>[^<>]+)/gu), ({ groups }) => groups?.['words'] ?? '')
+          .join('')
+          .replaceAll(/\]\([^)]*\)|[[`*]/gu, '')
+          .trim(),
+      )
       .filter((text) => !/^(?:[-#|]|\d+\.)/u.test(text) && !text.includes('\n'));
     expect(paragraphs.length).toBeGreaterThan(50);
     expect(paragraphs.filter((text) => text.length > 260)).toEqual([]);
