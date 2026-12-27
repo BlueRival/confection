@@ -23,7 +23,7 @@ All the data is made up, and nothing is saved. You can compare three looks: Harb
 - Review the alert rules in Administration.
 
 <div class="confection-request">
-<h3>The same task, three ways</h3>
-<p>In one app, staff drag a job up the queue. In another they type a priority number, and in the third they send an email. One queue editor in your library could work the same way in all three.</p>
+<h3>Components that fit how your staff work</h3>
+<p>A ready-made component can look right and still not support the steps your staff follow. You can ask BlueRival for a custom component built for those steps.</p>
 <p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20Orchard%20app%20page%2C%20after%20the%20app">Request a custom component</a></p>
 </div>
