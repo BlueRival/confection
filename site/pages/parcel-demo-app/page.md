@@ -1,0 +1,37 @@
+## Inside the parcel delivery app {#about}
+
+confection reads a company's colors, fonts and corners from one brand file. It builds a component library: 350 ready-made parts for web apps and pages. Teams reuse its tables, charts and maps across apps for a consistent look without rebuilding each part.
+
+This sample is a back office app, the software a company's own staff use to run the business. The company is made up. Track shipments, plan deliveries or review finances to see how one library supplies the parts for every screen.
+
+All the data is made up, and nothing is saved. You can compare three looks: Harbor, Orchard and Voltage, each a sample brand. All three run the same app code. Only the brand file changes, the file with the colors, fonts, corners and line thickness.
+
+## Parcel app {#app}
+
+<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Sample brand</legend><label><input type="radio" name="confection-brand" value="harbor" data-page="/oss/confection/overview/_assets/app/harbor" checked><span>Harbor</span></label><label><input type="radio" name="confection-brand" value="orchard" data-page="/oss/confection/overview/_assets/app/orchard"><span>Orchard</span></label><label><input type="radio" name="confection-brand" value="voltage" data-page="/oss/confection/overview/_assets/app/voltage"><span>Voltage</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
+
+<iframe class="confection-library confection-app" name="demo" title="Parcel app" src="/oss/confection/overview/_assets/app/harbor"></iframe>
+
+<div class="confection-brand" data-brand="harbor">
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the Harbor Brand File</a> <a href="/oss/confection/overview/_assets/app/harbor">Open the Harbor app on its own page</a></p>
+</div>
+<div class="confection-brand" data-brand="orchard" hidden>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/orchard.json" download="orchard.json">Download the Orchard Brand File</a> <a href="/oss/confection/overview/_assets/app/orchard">Open the Orchard app on its own page</a></p>
+</div>
+<div class="confection-brand" data-brand="voltage" hidden>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/voltage.json" download="voltage.json">Download the Voltage Brand File</a> <a href="/oss/confection/overview/_assets/app/voltage">Open the Voltage app on its own page</a></p>
+</div>
+
+## Things to try {#try}
+
+- Compare the load across six hubs.
+- Check a state's figures on the delivery map.
+- Create a shipment.
+- Find a task's dates on the Gantt chart.
+- Review the alert rules in Administration.
+
+<div class="confection-request">
+<h3>Components that fit how your staff work</h3>
+<p>A ready-made component can look right and still not support the steps your staff follow. You can ask BlueRival for a custom component built for those steps.</p>
+<p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20Parcel%20app%20page%2C%20after%20the%20app">Request a custom component</a></p>
+</div>

@@ -18,7 +18,7 @@ Designers can see how each component looks in light and dark mode, and look up 5
 
 Choose a sample brand. The brand file and the library below change with it. To build a library of your own, download a brand file, change it to match your brand and use it with confection.
 
-<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Sample brand</legend><label><input type="radio" name="confection-brand" value="harbor" checked><span>Harbor</span></label><label><input type="radio" name="confection-brand" value="orchard"><span>Orchard</span></label><label><input type="radio" name="confection-brand" value="voltage"><span>Voltage</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
+<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Sample brand</legend><label><input type="radio" name="confection-brand" value="harbor" data-page="/oss/confection/demo-library/_assets/library/harbor/index" checked><span>Harbor</span></label><label><input type="radio" name="confection-brand" value="orchard" data-page="/oss/confection/demo-library/_assets/library/orchard/index"><span>Orchard</span></label><label><input type="radio" name="confection-brand" value="voltage" data-page="/oss/confection/demo-library/_assets/library/voltage/index"><span>Voltage</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
 
 <div class="confection-brand" data-brand="harbor">
 
@@ -43,7 +43,7 @@ Choose a sample brand. The brand file and the library below change with it. To b
 
 </details>
 
-<p class="confection-brand-links"><a href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download harbor.json</a> <a class="confection-full" href="/oss/confection/demo-library/_assets/library/harbor/index">Open the Harbor library on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the Harbor Brand File</a> <a href="/oss/confection/demo-library/_assets/library/harbor/index">Open the Harbor library on its own page</a></p>
 
 </div>
 
@@ -70,7 +70,7 @@ Choose a sample brand. The brand file and the library below change with it. To b
 
 </details>
 
-<p class="confection-brand-links"><a href="/oss/confection/overview/_assets/brands/orchard.json" download="orchard.json">Download orchard.json</a> <a class="confection-full" href="/oss/confection/demo-library/_assets/library/orchard/index">Open the Orchard library on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/orchard.json" download="orchard.json">Download the Orchard Brand File</a> <a href="/oss/confection/demo-library/_assets/library/orchard/index">Open the Orchard library on its own page</a></p>
 
 </div>
 
@@ -97,11 +97,11 @@ Choose a sample brand. The brand file and the library below change with it. To b
 
 </details>
 
-<p class="confection-brand-links"><a href="/oss/confection/overview/_assets/brands/voltage.json" download="voltage.json">Download voltage.json</a> <a class="confection-full" href="/oss/confection/demo-library/_assets/library/voltage/index">Open the Voltage library on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/voltage.json" download="voltage.json">Download the Voltage Brand File</a> <a href="/oss/confection/demo-library/_assets/library/voltage/index">Open the Voltage library on its own page</a></p>
 
 </div>
 
-<iframe class="confection-library" name="demo-library" title="Harbor component library" src="/oss/confection/demo-library/_assets/library/harbor/index"></iframe>
+<iframe class="confection-library" name="demo" title="Component library" src="/oss/confection/demo-library/_assets/library/harbor/index"></iframe>
 
 <div class="confection-request">
 <h3>A component your app still needs</h3>

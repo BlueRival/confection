@@ -1,4 +1,4 @@
-// A visitor of the page of the demo libraries, in each engine: finds a component in the menu, switches the theme and chooses another company. The engines do not wait for
+// A visitor of the page of the demo libraries, in each engine: finds a component in the menu, switches the theme and chooses another brand. The engines do not wait for
 // each other, so the test has an `expect` of its own.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,10 +21,12 @@ const TYPES: Readonly<Record<string, string>> = {
   '.svg': 'image/svg+xml',
 };
 // The page of the website, cut down to the HTML of our own, with its scripts.
-const AROUND = `<!doctype html><style>iframe{width:1200px;height:800px}</style>${fs.readFileSync(path.join(PAGE, 'page.md'), 'utf8').replaceAll(/^```.*$/gmu, '')}<script src="/theme.js"></script><script src="${ASSETS}demo-library.js"></script>`;
+const AROUND = `<!doctype html><style>iframe{width:1200px;height:800px}</style>${fs.readFileSync(path.join(PAGE, 'page.md'), 'utf8').replaceAll(/^```.*$/gmu, '')}<script src="/theme.js"></script><script src="/brand.js"></script>`;
 // The file of an address. The website serves a page without .html at its end.
 const fileOf = (pathname: string): string => {
-  const file = pathname === '/theme.js' ? path.join(ROOT, 'site', 'public', 'theme.js') : path.join(PAGE, 'public', pathname.replace(ASSETS, ''));
+  const file = ['/theme.js', '/brand.js'].includes(pathname)
+    ? path.join(ROOT, 'site', 'public', pathname)
+    : path.join(PAGE, 'public', pathname.replace(ASSETS, ''));
   return path.extname(file) === '' ? `${file}.html` : file;
 };
 
@@ -64,7 +66,7 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
 
     it('opens a component from the menu, and has one theme for the page and the demo', async ({ expect }) => {
       const page = await openPage();
-      const demo = page.frameLocator('iframe[name="demo-library"]');
+      const demo = page.frameLocator('iframe[name="demo"]');
       const shown = demo.frameLocator('#storybook-preview-iframe');
       await shown.getByRole('heading', { name: 'Component library' }).waitFor();
       await demo.locator('[data-item-id="components-actions"]').click();
@@ -88,9 +90,9 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
       expect(faults).toEqual([]);
     });
 
-    it('changes the brand file and the library with the company, by keyboard too, and keeps the component that is open', async ({ expect }) => {
+    it('changes the brand file and the library with the brand, by keyboard too, and keeps the component that is open', async ({ expect }) => {
       const page = await openPage();
-      const demo = page.frameLocator('iframe[name="demo-library"]');
+      const demo = page.frameLocator('iframe[name="demo"]');
       const shown = demo.frameLocator('#storybook-preview-iframe');
       const isOf = async (name: string): Promise<void> => {
         await expect.poll(() => page.getByRole('radio', { name }).isChecked()).toBe(true);
@@ -102,7 +104,7 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
       await demo.locator('[data-item-id="components-actions-button"]').click();
       await demo.locator('[data-item-id="components-actions-button--docs"]').click();
       await shown.locator('#storybook-docs h1', { hasText: 'Button' }).waitFor();
-      // The company beside this one. WebKit does not go from the last radio button on to the first.
+      // The brand beside this one. WebKit does not go from the last radio button on to the first.
       const back = brand === brands.at(-1);
       const next = brands[brands.indexOf(brand) + (back ? -1 : 1)] ?? '';
       await page.getByRole('radio', { name: brand }).focus();
