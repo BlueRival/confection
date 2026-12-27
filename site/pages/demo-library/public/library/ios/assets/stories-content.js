@@ -112,6 +112,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`inline-code\`](?path=/docs/components-content-inline-code--docs): code inside a sentence.
+- [\`plain-text\`](?path=/docs/components-content-plain-text--docs): a log, a message, or other text that is no code and keeps its line breaks.
 - [\`button\`](?path=/docs/components-actions-button--docs): the copy button, and the way to copy one value outside a block of code.
 - [\`icon\`](?path=/docs/components-media-icon--docs): the copy icon.`,components:{"cf-code-block":{attributes:{bare:`bare`,fileName:`file-name`,language:`language`,maxLines:`max-lines`,noCopy:`no-copy`,syntax:`syntax`},defaults:{bare:!1,fileName:``,language:``,maxLines:0,noCopy:!1,syntax:``}}},events:[]}}},s={name:`Shell command`,args:{bare:!1,fileName:``,language:`Shell`,maxLines:0,noCopy:!1,syntax:`shell`,innerHTML:`cloud config set project storefront-prod`},parameters:{confection:{tag:`cf-code-block`}}},c={name:`File with a name`,args:{bare:!1,fileName:`settings.json`,language:`JSON`,maxLines:0,noCopy:!1,syntax:`json`,innerHTML:`["central-1", "east-1", "europe-west1"]`},parameters:{confection:{tag:`cf-code-block`}}},l={name:`Bare, with the copy button over the corner`,args:{bare:!0,fileName:``,language:``,maxLines:0,noCopy:!1,syntax:`shell`,innerHTML:`automation login --project storefront-prod --region central-1 --profile platform-team --output json
 automation plan -out=plan.tfplan
@@ -649,7 +650,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       ]
     }
   }
-}`,...D.parameters?.docs?.source}}}})))()}var ln=t({Sample1:()=>O,Sample2:()=>dn,Sample3:()=>k,__namedExportsOrder:()=>er,default:()=>un}),un,O,dn,k,er;function tr(){return(tr=e((()=>{n(),un={render:r,title:`Components/Content/Key-value list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},rows:{control:`object`,name:`rows`,description:`The rows to show, as a list.`,table:{category:`Settings`,type:{summary:`KeyValueRow[]`,detail:`export interface KeyValueRow {
+}`,...D.parameters?.docs?.source}}}})))()}var ln=t({Sample1:()=>dn,Sample2:()=>O,Sample3:()=>k,__namedExportsOrder:()=>er,default:()=>un}),un,dn,O,k,er;function tr(){return(tr=e((()=>{n(),un={render:r,title:`Components/Content/Key-value list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},rows:{control:`object`,name:`rows`,description:`The rows to show, as a list.`,table:{category:`Settings`,type:{summary:`KeyValueRow[]`,detail:`export interface KeyValueRow {
   readonly label: string;
   readonly value: string;
 }`},defaultValue:{summary:`[]`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},skeletonRows:{control:`number`,name:`skeletonRows`,description:`The number of rows that the skeleton draws while it is a skeleton. The default is 5.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`5`}}},variant:{control:`select`,options:[`default`,`bordered`,`inline`],name:`variant`,description:`The look of the list: default, bordered, or inline.`,table:{category:`Settings`,type:{summary:`'default' | 'bordered' | 'inline'`},defaultValue:{summary:`"default"`}}},"cf-key-value-list slot ":{name:`default`,description:"The rows: `cf-key-value-list-row` elements.",control:!1,table:{category:`Slots`}},"cf-key-value-list method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}},"cf-key-value-list-row label":{control:!1,name:`label`,description:`The label of the pair. The content of the tag is the value.`,table:{category:`Settings of cf-key-value-list-row`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-key-value-list-row slot ":{name:`default`,description:`The value. Text, a link, or other inline content.`,control:!1,table:{category:`Slots of cf-key-value-list-row`}}},parameters:{docs:{description:{component:"A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces the terms and their descriptions.\n\n`<cf-key-value-list>` `<cf-key-value-list-row>`"}},confection:{guidance:`## When to use
@@ -685,12 +686,12 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
 
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): one important number with its label.
 - [\`table\`](?path=/docs/components-data-display-table--docs): many subjects across the same fields.
-- [\`card\`](?path=/docs/components-cards-card--docs): holds a key-value list in its body.`,components:{"cf-key-value-list":{attributes:{skeletonActive:`skeleton-active`,skeletonRows:`skeleton-rows`,variant:`variant`},defaults:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`}},"cf-key-value-list-row":{attributes:{label:`label`},defaults:{label:``}}},events:[]}}},O={name:`Default rows`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row>
+- [\`card\`](?path=/docs/components-cards-card--docs): holds a key-value list in its body.`,components:{"cf-key-value-list":{attributes:{skeletonActive:`skeleton-active`,skeletonRows:`skeleton-rows`,variant:`variant`},defaults:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`}},"cf-key-value-list-row":{attributes:{label:`label`},defaults:{label:``}}},events:[]}}},dn={name:`Default rows`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row>
 <cf-key-value-list-row label="Environment">Production</cf-key-value-list-row>
-<cf-key-value-list-row label="Renewal date">March 1, 2027</cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},dn={name:`Bordered, rows as a setting`,args:{rows:[{label:`Region`,value:`central-1`},{label:`Instances`,value:`2`}],skeletonActive:!1,skeletonRows:5,variant:`bordered`,innerHTML:``},parameters:{confection:{tag:`cf-key-value-list`}}},k={name:`Inline, with a link`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`inline`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row>
+<cf-key-value-list-row label="Renewal date">March 1, 2027</cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},O={name:`Bordered, rows as a setting`,args:{rows:[{label:`Region`,value:`central-1`},{label:`Instances`,value:`2`}],skeletonActive:!1,skeletonRows:5,variant:`bordered`,innerHTML:``},parameters:{confection:{tag:`cf-key-value-list`}}},k={name:`Inline, with a link`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`inline`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row>
 <cf-key-value-list-row label="Plan">
   <a href="#plan">Migration plan</a>
-</cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},er=[`Sample1`,`Sample2`,`Sample3`],O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
+</cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},er=[`Sample1`,`Sample2`,`Sample3`],dn.parameters={...dn.parameters,docs:{...dn.parameters?.docs,source:{originalSource:`{
   "name": "Default rows",
   "args": {
     "rows": [],
@@ -704,7 +705,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       "tag": "cf-key-value-list"
     }
   }
-}`,...O.parameters?.docs?.source}}},dn.parameters={...dn.parameters,docs:{...dn.parameters?.docs,source:{originalSource:`{
+}`,...dn.parameters?.docs?.source}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
   "name": "Bordered, rows as a setting",
   "args": {
     "rows": [
@@ -727,7 +728,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       "tag": "cf-key-value-list"
     }
   }
-}`,...dn.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
+}`,...O.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
   "name": "Inline, with a link",
   "args": {
     "rows": [],
@@ -1061,7 +1062,81 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       ]
     }
   }
-}`,...V.parameters?.docs?.source}}}})))()}var oi=t({Sample1:()=>H,Sample2:()=>U,Sample3:()=>W,__namedExportsOrder:()=>ci,default:()=>si}),si,H,U,W,ci;function li(){return(li=e((()=>{n(),si={render:r,title:`Components/Content/Process list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},compact:{control:`boolean`,name:`compact`,description:`Draws the item with less space.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},current:{control:`number`,name:`current`,description:`The number of the current step, counted from 1. 0 marks none.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`3`}}},steps:{control:`object`,name:`steps`,description:`The steps to show, as a list. Steps with plain text detail, drawn before the steps between the tags.`,table:{category:`Settings`,type:{summary:`ProcessListStep[]`,detail:`export interface ProcessListStep {
+}`,...V.parameters?.docs?.source}}}})))()}var oi=t({Sample1:()=>H,Sample2:()=>U,Sample3:()=>W,__namedExportsOrder:()=>ci,default:()=>si}),si,H,U,W,ci;function li(){return(li=e((()=>{n(),si={render:r,title:`Components/Content/Plain text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},bordered:{control:`boolean`,name:`bordered`,description:`Draws a border around the text.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},label:{control:`text`,name:`label`,description:`The name of the text for a screen reader, such as "Log of the last build". Give one to text that can scroll.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},wrap:{control:`boolean`,name:`wrap`,description:`Breaks a line that does not fit, in place of scrolling it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-plain-text slot ":{name:`default`,description:`The text. The element draws it, so markup between the tags is not shown.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"Plain text keeps the spaces and line breaks of the text between its tags, in the plain font of the brand, where every character is equally wide. It takes away the indent that the page gives the text. A line that does not fit scrolls sideways, and a keyboard user can reach the text to scroll it. With `wrap`, a long line goes on in the next one instead.\n\n`<cf-plain-text>`"}},confection:{guidance:`## When to use
+
+- Show text whose spaces and line breaks carry meaning: a log, the output of a command, a table made of characters, a poem.
+- Show a message exactly as a person typed it, such as the text of an email or a support request.
+
+## When not to use
+
+- The text is code, or a command to copy: use [\`code-block\`](?path=/docs/components-content-code-block--docs).
+- The text is a short term inside a sentence: use [\`inline-code\`](?path=/docs/components-content-inline-code--docs).
+- The spaces and line breaks do not matter: use [\`paragraph\`](?path=/docs/components-content-paragraph--docs).
+- The rows and columns are data of your own: use [\`table\`](?path=/docs/components-data-display-table--docs), which a screen reader can read by row and column.
+
+## Content rules
+
+1. Set \`wrap\` for text that people wrote, such as a message. Leave it out for columns and logs, which lose their alignment when a line wraps.
+2. Give text that can scroll a \`label\` that says what it is: "Log of the last backup".
+3. Set \`bordered\` where the text needs a clear start and end, such as a quoted message between paragraphs.
+
+## Accessibility
+
+- 1.4.10 Reflow: the text scrolls inside itself, so the page does not scroll in 2 directions. With \`wrap\` nothing scrolls sideways.
+- 2.1.1 Keyboard: text that scrolls takes the focus, so the arrow keys can scroll it. Text that fits is not a stop of the Tab key.
+- 2.4.7 Focus visible: the focus ring lies around the text.
+- 4.1.2 Name, role, value: \`label\` names the text, which is then a region.
+- ARIA pattern: none.
+
+## Related items
+
+- [\`code-block\`](?path=/docs/components-content-code-block--docs): code, with a copy button, a file name and colors.
+- [\`inline-code\`](?path=/docs/components-content-inline-code--docs): a literal inside a sentence.
+- [\`table\`](?path=/docs/components-data-display-table--docs): data in rows and columns.`,components:{"cf-plain-text":{attributes:{bordered:`bordered`,label:`label`,wrap:`wrap`},defaults:{bordered:!1,label:``,wrap:!1}}},events:[]}}},H={name:`A table made of characters`,args:{bordered:!1,label:`Storage by region`,wrap:!1,innerHTML:`Region Used Free --------- ------ ------ central-1 412 GB 88 GB east-1 96 GB 404
+GB west-1 7 GB 493 GB`},parameters:{confection:{tag:`cf-plain-text`}}},U={name:`A log with a border, in lines that scroll`,args:{bordered:!0,label:`Log of the last backup`,wrap:!1,innerHTML:`02:00:01 start nightly backup of storefront-prod to the storage bucket
+backup-central-1, 3 databases, 412 GB 02:14:37 copy orders 211 GB done 02:21:09
+copy customers 98 GB done 02:27:52 finish no errors`},parameters:{confection:{tag:`cf-plain-text`}}},W={name:`A message whose long lines wrap`,args:{bordered:!0,label:``,wrap:!0,innerHTML:`Hello Sam, the delivery for order 20418 arrives on Tuesday between 9 and 11.
+Please keep the loading dock free, because the truck is 12 meters long and
+cannot turn in the yard. - 4 pallets - 1 crate, fragile Thank you`},parameters:{confection:{tag:`cf-plain-text`}}},ci=[`Sample1`,`Sample2`,`Sample3`],H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+  "name": "A table made of characters",
+  "args": {
+    "bordered": false,
+    "label": "Storage by region",
+    "wrap": false,
+    "innerHTML": "Region Used Free --------- ------ ------ central-1 412 GB 88 GB east-1 96 GB 404\\nGB west-1 7 GB 493 GB"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-plain-text"
+    }
+  }
+}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+  "name": "A log with a border, in lines that scroll",
+  "args": {
+    "bordered": true,
+    "label": "Log of the last backup",
+    "wrap": false,
+    "innerHTML": "02:00:01 start nightly backup of storefront-prod to the storage bucket\\nbackup-central-1, 3 databases, 412 GB 02:14:37 copy orders 211 GB done 02:21:09\\ncopy customers 98 GB done 02:27:52 finish no errors"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-plain-text"
+    }
+  }
+}`,...U.parameters?.docs?.source}}},W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
+  "name": "A message whose long lines wrap",
+  "args": {
+    "bordered": true,
+    "label": "",
+    "wrap": true,
+    "innerHTML": "Hello Sam, the delivery for order 20418 arrives on Tuesday between 9 and 11.\\nPlease keep the loading dock free, because the truck is 12 meters long and\\ncannot turn in the yard. - 4 pallets - 1 crate, fragile Thank you"
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-plain-text"
+    }
+  }
+}`,...W.parameters?.docs?.source}}}})))()}var ui=t({Sample1:()=>G,Sample2:()=>K,Sample3:()=>q,__namedExportsOrder:()=>ea,default:()=>di}),di,G,K,q,ea;function ta(){return(ta=e((()=>{n(),di={render:r,title:`Components/Content/Process list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},compact:{control:`boolean`,name:`compact`,description:`Draws the item with less space.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},current:{control:`number`,name:`current`,description:`The number of the current step, counted from 1. 0 marks none.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`3`}}},steps:{control:`object`,name:`steps`,description:`The steps to show, as a list. Steps with plain text detail, drawn before the steps between the tags.`,table:{category:`Settings`,type:{summary:`ProcessListStep[]`,detail:`export interface ProcessListStep {
   readonly heading: string;
   readonly detail?: string;
 }`},defaultValue:{summary:`[]`}}},"cf-process-list slot ":{name:`default`,description:"The steps: `cf-process-list-step` elements.",control:!1,table:{category:`Slots`}},"cf-process-list-step heading":{control:!1,name:`heading`,description:`The text of the heading.`,table:{category:`Settings of cf-process-list-step`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-process-list-step slot ":{name:`default`,description:`The detail of the step: what to do and what to expect.`,control:!1,table:{category:`Slots of cf-process-list-step`}}},parameters:{docs:{description:{component:"A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also be set with the `steps` property. The `current` attribute marks one step as the current step.\n\n`<cf-process-list>` `<cf-process-list-step>`"}},confection:{guidance:`## When to use
@@ -1095,11 +1170,11 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
 
 - [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs): plain numbered text.
 - [\`heading\`](?path=/docs/components-content-heading--docs): the text style of the title.
-- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): the text in \`detail\`.`,components:{"cf-process-list":{attributes:{compact:`compact`,current:`current`,headingLevel:`heading-level`},defaults:{compact:!1,current:0,headingLevel:3,steps:[]}},"cf-process-list-step":{attributes:{heading:`heading`},defaults:{heading:``}}},events:[]}}},H={name:`Steps with detail`,args:{compact:!1,current:0,headingLevel:3,steps:[],innerHTML:`<cf-process-list-step heading="Request access">Send the form to the Records team.</cf-process-list-step>
+- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): the text in \`detail\`.`,components:{"cf-process-list":{attributes:{compact:`compact`,current:`current`,headingLevel:`heading-level`},defaults:{compact:!1,current:0,headingLevel:3,steps:[]}},"cf-process-list-step":{attributes:{heading:`heading`},defaults:{heading:``}}},events:[]}}},G={name:`Steps with detail`,args:{compact:!1,current:0,headingLevel:3,steps:[],innerHTML:`<cf-process-list-step heading="Request access">Send the form to the Records team.</cf-process-list-step>
 <cf-process-list-step heading="Review">The team replies within two days.</cf-process-list-step>
-<cf-process-list-step heading="Start work">You receive a project and a budget.</cf-process-list-step>`},parameters:{confection:{tag:`cf-process-list`}}},U={name:`Current step`,args:{compact:!1,current:2,headingLevel:3,steps:[],innerHTML:`<cf-process-list-step heading="Request access">Send the form to the Records team.</cf-process-list-step>
+<cf-process-list-step heading="Start work">You receive a project and a budget.</cf-process-list-step>`},parameters:{confection:{tag:`cf-process-list`}}},K={name:`Current step`,args:{compact:!1,current:2,headingLevel:3,steps:[],innerHTML:`<cf-process-list-step heading="Request access">Send the form to the Records team.</cf-process-list-step>
 <cf-process-list-step heading="Review">The team replies within two days.</cf-process-list-step>
-<cf-process-list-step heading="Start work">You receive a project and a budget.</cf-process-list-step>`},parameters:{confection:{tag:`cf-process-list`}}},W={name:`Compact, steps as a setting`,args:{compact:!0,current:0,headingLevel:3,steps:[{heading:`Plan`,detail:`Agree the scope.`},{heading:`Apply`},{heading:`Verify`,detail:`Check the results.`}],innerHTML:``},parameters:{confection:{tag:`cf-process-list`}}},ci=[`Sample1`,`Sample2`,`Sample3`],H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+<cf-process-list-step heading="Start work">You receive a project and a budget.</cf-process-list-step>`},parameters:{confection:{tag:`cf-process-list`}}},q={name:`Compact, steps as a setting`,args:{compact:!0,current:0,headingLevel:3,steps:[{heading:`Plan`,detail:`Agree the scope.`},{heading:`Apply`},{heading:`Verify`,detail:`Check the results.`}],innerHTML:``},parameters:{confection:{tag:`cf-process-list`}}},ea=[`Sample1`,`Sample2`,`Sample3`],G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
   "name": "Steps with detail",
   "args": {
     "compact": false,
@@ -1113,7 +1188,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       "tag": "cf-process-list"
     }
   }
-}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+}`,...G.parameters?.docs?.source}}},K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
   "name": "Current step",
   "args": {
     "compact": false,
@@ -1127,7 +1202,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       "tag": "cf-process-list"
     }
   }
-}`,...U.parameters?.docs?.source}}},W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
+}`,...K.parameters?.docs?.source}}},q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
   "name": "Compact, steps as a setting",
   "args": {
     "compact": true,
@@ -1153,7 +1228,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       "tag": "cf-process-list"
     }
   }
-}`,...W.parameters?.docs?.source}}}})))()}var ui=t({Sample1:()=>G,Sample2:()=>K,Sample3:()=>q,__namedExportsOrder:()=>ea,default:()=>di}),di,G,K,q,ea;function ta(){return(ta=e((()=>{n(),di={render:r,title:`Components/Content/Pull quote`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},centered:{control:`boolean`,name:`centered`,description:`Centers the quote.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},detail:{control:`text`,name:`detail`,description:`The role or organization of the person, after the name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},name:{control:`text`,name:`name`,description:`Who said it.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-pull-quote slot ":{name:`default`,description:`The excerpt, 25 words or fewer, which also appears in the page text.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:`A pull quote repeats a short excerpt of the page text in large type, to draw the eye. The excerpt is the content between the tags. The name and the detail are attributes. The quote repeats text that is already on the page, so assistive technology skips it.
+}`,...q.parameters?.docs?.source}}}})))()}var na=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>ia,default:()=>ra}),ra,J,Y,X,ia;function aa(){return(aa=e((()=>{n(),ra={render:r,title:`Components/Content/Pull quote`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},centered:{control:`boolean`,name:`centered`,description:`Centers the quote.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},detail:{control:`text`,name:`detail`,description:`The role or organization of the person, after the name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},name:{control:`text`,name:`name`,description:`Who said it.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-pull-quote slot ":{name:`default`,description:`The excerpt, 25 words or fewer, which also appears in the page text.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:`A pull quote repeats a short excerpt of the page text in large type, to draw the eye. The excerpt is the content between the tags. The name and the detail are attributes. The quote repeats text that is already on the page, so assistive technology skips it.
 
 \`<cf-pull-quote>\``}},confection:{guidance:`## When to use
 
@@ -1185,7 +1260,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
 
 - [\`block-quote\`](?path=/docs/components-content-block-quote--docs): a quotation that appears once.
 - [\`key-insight-box\`](?path=/docs/components-callouts-key-insight-box--docs): the main finding of a report.
-- [\`heading\`](?path=/docs/components-content-heading--docs): the text style source of the type.`,components:{"cf-pull-quote":{attributes:{centered:`centered`,detail:`detail`,name:`name`},defaults:{centered:!1,detail:``,name:``}}},events:[]}}},G={name:`With name and role`,args:{centered:!1,detail:`Operations lead`,name:`Dana Whitfield`,innerHTML:`The move took one weekend and no customer noticed.`},parameters:{confection:{tag:`cf-pull-quote`}}},K={name:`Centered`,args:{centered:!0,detail:``,name:`Records team`,innerHTML:`Every project now has an owner.`},parameters:{confection:{tag:`cf-pull-quote`}}},q={name:`Without attribution`,args:{centered:!1,detail:``,name:``,innerHTML:`Batch processing finishes 40 percent faster.`},parameters:{confection:{tag:`cf-pull-quote`}}},ea=[`Sample1`,`Sample2`,`Sample3`],G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
+- [\`heading\`](?path=/docs/components-content-heading--docs): the text style source of the type.`,components:{"cf-pull-quote":{attributes:{centered:`centered`,detail:`detail`,name:`name`},defaults:{centered:!1,detail:``,name:``}}},events:[]}}},J={name:`With name and role`,args:{centered:!1,detail:`Operations lead`,name:`Dana Whitfield`,innerHTML:`The move took one weekend and no customer noticed.`},parameters:{confection:{tag:`cf-pull-quote`}}},Y={name:`Centered`,args:{centered:!0,detail:``,name:`Records team`,innerHTML:`Every project now has an owner.`},parameters:{confection:{tag:`cf-pull-quote`}}},X={name:`Without attribution`,args:{centered:!1,detail:``,name:``,innerHTML:`Batch processing finishes 40 percent faster.`},parameters:{confection:{tag:`cf-pull-quote`}}},ia=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
   "name": "With name and role",
   "args": {
     "centered": false,
@@ -1198,7 +1273,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       "tag": "cf-pull-quote"
     }
   }
-}`,...G.parameters?.docs?.source}}},K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
+}`,...J.parameters?.docs?.source}}},Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
   "name": "Centered",
   "args": {
     "centered": true,
@@ -1211,7 +1286,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       "tag": "cf-pull-quote"
     }
   }
-}`,...K.parameters?.docs?.source}}},q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
+}`,...Y.parameters?.docs?.source}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
   "name": "Without attribution",
   "args": {
     "centered": false,
@@ -1224,9 +1299,9 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       "tag": "cf-pull-quote"
     }
   }
-}`,...q.parameters?.docs?.source}}}})))()}var na=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>ia,default:()=>ra}),ra,J,Y,X,ia;function aa(){return(aa=e((()=>{n(),ra={render:r,title:`Components/Content/Unordered list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},markers:{control:`text`,name:`markers`,description:"The marker of each level, split by spaces, for this list and the lists inside it, down to the third level: the name of an icon or a character for a bulleted list, as in `check - +`, and `1`, `a`, `i`, `A` or `I` for an ordered list.",table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},nested:{control:`boolean`,name:`nested`,description:`Marks a list that sits inside another list.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`default`,`plain`,`spaced`],name:`variant`,description:`The look of the list: default, plain, or spaced.`,table:{category:`Settings`,type:{summary:`'default' | 'plain' | 'spaced'`},defaultValue:{summary:`"default"`}}},"cf-unordered-list slot ":{name:`default`,description:"The list items: `li` elements. An item may hold a nested `cf-unordered-list`.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is another list with `nested`, bulleted or ordered, placed inside an item. In HTML that a browser reads, write the nested list as `<ul class="cf-unordered-list cf-unordered-list--nested">`: the browser ends an item at the first `li` inside any element that is not a list.\n\n`<cf-unordered-list>`'}},confection:{guidance:'## When to use\n\n- List 3 or more parallel items, such as the accounts in a program or the requirements for a service.\n- List short facts that a reader scans, such as the checks a pipeline runs.\n\n## When not to use\n\n- Items that happen in order: use [`ordered-list`](?path=/docs/components-content-ordered-list--docs).\n- Steps with a title and detail for each: use [`process-list`](?path=/docs/components-content-process-list--docs).\n- Links to related pages: use [`link-list`](?path=/docs/components-content-link-list--docs).\n- Pairs of labels and values: use [`key-value-list`](?path=/docs/components-content-key-value-list--docs).\n- Two items or fewer: write a sentence in a [`paragraph`](?path=/docs/components-content-paragraph--docs).\n\n## Content rules\n\n1. A list has 3 or more items. Items are in descending order of importance, with the most important first.\n2. Items are parallel: all noun phrases or all sentences.\n3. An item that is a full sentence ends with a period. An item that is a phrase has no final period.\n4. A list is no more than 3 levels deep. A nested list may be of the other kind: steps inside a bullet, or bullets inside a step.\n5. An introductory sentence ending in a colon sits before the list, in a [`paragraph`](?path=/docs/components-content-paragraph--docs).\n6. Without `markers`, the levels have a square, a circle and a dot. Set `markers` when the marker says something, such as `check` for a list of finished work.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: the list is a real `ul` element, and the `li` elements between the tags are its items, so assistive technology announces the item count.\n- The plain variant removes the markers. Some screen readers stop announcing a list with no markers, so the plain variant sets `role="list"` on the `ul` element.\n- 1.4.3 Contrast (minimum) and 1.4.11 Non-text contrast: markers use [`color.text.brand`](?path=/story/tokens-colors--all), which meets 4.5:1 in both modes.\n- An icon as the marker is decoration and is not read aloud. The items stay a list, with their count.\n- ARIA pattern: none.\n\n## Related items\n\n- [`body-text`](?path=/docs/components-text-styles-body-text--docs): the text style of the list.\n- [`ordered-list`](?path=/docs/components-content-ordered-list--docs): the list for items in sequence.\n- [`process-list`](?path=/docs/components-content-process-list--docs): numbered steps with a title and detail.\n- [`link-list`](?path=/docs/components-content-link-list--docs): a list of links to related pages.',components:{"cf-unordered-list":{attributes:{markers:`markers`,nested:`nested`,variant:`variant`},defaults:{markers:``,nested:!1,variant:`default`}}},events:[]}}},J={name:`Default`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>Production</li>
+}`,...X.parameters?.docs?.source}}}})))()}var oa=t({Sample1:()=>Z,Sample2:()=>Q,Sample3:()=>$,__namedExportsOrder:()=>ca,default:()=>sa}),sa,Z,Q,$,ca;function la(){return(la=e((()=>{n(),sa={render:r,title:`Components/Content/Unordered list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},markers:{control:`text`,name:`markers`,description:"The marker of each level, split by spaces, for this list and the lists inside it, down to the third level: the name of an icon or a character for a bulleted list, as in `check - +`, and `1`, `a`, `i`, `A` or `I` for an ordered list.",table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},nested:{control:`boolean`,name:`nested`,description:`Marks a list that sits inside another list.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`default`,`plain`,`spaced`],name:`variant`,description:`The look of the list: default, plain, or spaced.`,table:{category:`Settings`,type:{summary:`'default' | 'plain' | 'spaced'`},defaultValue:{summary:`"default"`}}},"cf-unordered-list slot ":{name:`default`,description:"The list items: `li` elements. An item may hold a nested `cf-unordered-list`.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is another list with `nested`, bulleted or ordered, placed inside an item. In HTML that a browser reads, write the nested list as `<ul class="cf-unordered-list cf-unordered-list--nested">`: the browser ends an item at the first `li` inside any element that is not a list.\n\n`<cf-unordered-list>`'}},confection:{guidance:'## When to use\n\n- List 3 or more parallel items, such as the accounts in a program or the requirements for a service.\n- List short facts that a reader scans, such as the checks a pipeline runs.\n\n## When not to use\n\n- Items that happen in order: use [`ordered-list`](?path=/docs/components-content-ordered-list--docs).\n- Steps with a title and detail for each: use [`process-list`](?path=/docs/components-content-process-list--docs).\n- Links to related pages: use [`link-list`](?path=/docs/components-content-link-list--docs).\n- Pairs of labels and values: use [`key-value-list`](?path=/docs/components-content-key-value-list--docs).\n- Two items or fewer: write a sentence in a [`paragraph`](?path=/docs/components-content-paragraph--docs).\n\n## Content rules\n\n1. A list has 3 or more items. Items are in descending order of importance, with the most important first.\n2. Items are parallel: all noun phrases or all sentences.\n3. An item that is a full sentence ends with a period. An item that is a phrase has no final period.\n4. A list is no more than 3 levels deep. A nested list may be of the other kind: steps inside a bullet, or bullets inside a step.\n5. An introductory sentence ending in a colon sits before the list, in a [`paragraph`](?path=/docs/components-content-paragraph--docs).\n6. Without `markers`, the levels have a square, a circle and a dot. Set `markers` when the marker says something, such as `check` for a list of finished work.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: the list is a real `ul` element, and the `li` elements between the tags are its items, so assistive technology announces the item count.\n- The plain variant removes the markers. Some screen readers stop announcing a list with no markers, so the plain variant sets `role="list"` on the `ul` element.\n- 1.4.3 Contrast (minimum) and 1.4.11 Non-text contrast: markers use [`color.text.brand`](?path=/story/tokens-colors--all), which meets 4.5:1 in both modes.\n- An icon as the marker is decoration and is not read aloud. The items stay a list, with their count.\n- ARIA pattern: none.\n\n## Related items\n\n- [`body-text`](?path=/docs/components-text-styles-body-text--docs): the text style of the list.\n- [`ordered-list`](?path=/docs/components-content-ordered-list--docs): the list for items in sequence.\n- [`process-list`](?path=/docs/components-content-process-list--docs): numbered steps with a title and detail.\n- [`link-list`](?path=/docs/components-content-link-list--docs): a list of links to related pages.',components:{"cf-unordered-list":{attributes:{markers:`markers`,nested:`nested`,variant:`variant`},defaults:{markers:``,nested:!1,variant:`default`}}},events:[]}}},Z={name:`Default`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>Production</li>
 <li>Staging</li>
-<li>Test</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},Y={name:`Three levels, with numbers in bullets`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>
+<li>Test</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},Q={name:`Three levels, with numbers in bullets`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>
   Before the release
   <ol class="cf-ordered-list cf-ordered-list--nested">
     <li>Freeze the code.</li>
@@ -1245,7 +1320,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
     <li>Watch the error rate for one hour.</li>
     <li>Tell the support team.</li>
   </ol>
-</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},X={name:`Three levels with their own markers`,args:{markers:`check A +`,nested:!1,variant:`default`,innerHTML:`<li>
+</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},$={name:`Three levels with their own markers`,args:{markers:`check A +`,nested:!1,variant:`default`,innerHTML:`<li>
   Before the release
   <ol class="cf-ordered-list cf-ordered-list--nested">
     <li>Freeze the code.</li>
@@ -1264,7 +1339,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
     <li>Watch the error rate for one hour.</li>
     <li>Tell the support team.</li>
   </ol>
-</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},ia=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},ca=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
   "name": "Default",
   "args": {
     "markers": "",
@@ -1277,7 +1352,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       "tag": "cf-unordered-list"
     }
   }
-}`,...J.parameters?.docs?.source}}},Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
+}`,...Z.parameters?.docs?.source}}},Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
   "name": "Three levels, with numbers in bullets",
   "args": {
     "markers": "",
@@ -1290,7 +1365,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       "tag": "cf-unordered-list"
     }
   }
-}`,...Y.parameters?.docs?.source}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+}`,...Q.parameters?.docs?.source}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
   "name": "Three levels with their own markers",
   "args": {
     "markers": "check A +",
@@ -1303,7 +1378,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       "tag": "cf-unordered-list"
     }
   }
-}`,...X.parameters?.docs?.source}}}})))()}var oa=t({Sample1:()=>Z,Sample2:()=>Q,Sample3:()=>$,__namedExportsOrder:()=>ca,default:()=>sa}),sa,Z,Q,$,ca;function la(){return(la=e((()=>{n(),sa={render:r,title:`Components/Content/Visually hidden text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Visually hidden text is words that a screen reader says and the screen does not show. Use it where people who see the page get the meaning from its layout or from a mark.
+}`,...$.parameters?.docs?.source}}}})))()}var ua=t({Sample1:()=>eo,Sample2:()=>to,Sample3:()=>no,__namedExportsOrder:()=>ro,default:()=>da}),da,eo,to,no,ro;function io(){return(io=e((()=>{n(),da={render:r,title:`Components/Content/Visually hidden text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Visually hidden text is words that a screen reader says and the screen does not show. Use it where people who see the page get the meaning from its layout or from a mark.
 
 \`.cf-visually-hidden-text\``}},confection:{guidance:`## When to use
 
@@ -1328,7 +1403,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
 
 ## Related items
 
-- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`delta-indicator\`](?path=/docs/components-data-display-delta-indicator--docs).`,components:{},events:[]}}},Z={name:`Link that names its project`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
+- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`delta-indicator\`](?path=/docs/components-data-display-delta-indicator--docs).`,components:{},events:[]}}},eo={name:`Link that names its project`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
   <p class="cf-paragraph cf-body-text">
     storefront-prod: <a href="#storefront">View
     costs<span class="cf-visually-hidden-text"> of storefront-prod</span></a>
@@ -1336,7 +1411,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
   <p class="cf-caption-text">
     A screen reader says: "View costs of storefront-prod, link"
   </p>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Q={name:`Meaning of an arrow`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},to={name:`Meaning of an arrow`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
   <p class="cf-paragraph cf-body-text">
     Costs this month:
     <span aria-hidden="true">&uarr;</span><span class="cf-visually-hidden-text">up</span>
@@ -1345,14 +1420,14 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
   <p class="cf-caption-text">
     A screen reader says: "Costs this month: up 12 percent"
   </p>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},$={name:`Button that names what it deletes`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},no={name:`Button that names what it deletes`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
   <div>
     <cf-button variant="secondary">Delete<span class="cf-visually-hidden-text"> storefront-prod</span></cf-button>
   </div>
   <p class="cf-caption-text">
     A screen reader says: "Delete storefront-prod, button"
   </p>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ca=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ro=[`Sample1`,`Sample2`,`Sample3`],eo.parameters={...eo.parameters,docs:{...eo.parameters?.docs,source:{originalSource:`{
   "name": "Link that names its project",
   "args": {
     "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\">\\n  <p class=\\"cf-paragraph cf-body-text\\">\\n    storefront-prod: <a href=\\"#storefront\\">View\\n    costs<span class=\\"cf-visually-hidden-text\\"> of storefront-prod</span></a>\\n  </p>\\n  <p class=\\"cf-caption-text\\">\\n    A screen reader says: \\"View costs of storefront-prod, link\\"\\n  </p>\\n</div>"
@@ -1365,7 +1440,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       ]
     }
   }
-}`,...Z.parameters?.docs?.source}}},Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
+}`,...eo.parameters?.docs?.source}}},to.parameters={...to.parameters,docs:{...to.parameters?.docs,source:{originalSource:`{
   "name": "Meaning of an arrow",
   "args": {
     "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\">\\n  <p class=\\"cf-paragraph cf-body-text\\">\\n    Costs this month:\\n    <span aria-hidden=\\"true\\">&uarr;</span><span class=\\"cf-visually-hidden-text\\">up</span>\\n    12 percent\\n  </p>\\n  <p class=\\"cf-caption-text\\">\\n    A screen reader says: \\"Costs this month: up 12 percent\\"\\n  </p>\\n</div>"
@@ -1378,7 +1453,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       ]
     }
   }
-}`,...Q.parameters?.docs?.source}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
+}`,...to.parameters?.docs?.source}}},no.parameters={...no.parameters,docs:{...no.parameters?.docs,source:{originalSource:`{
   "name": "Button that names what it deletes",
   "args": {
     "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\">\\n  <div>\\n    <cf-button variant=\\"secondary\\">Delete<span class=\\"cf-visually-hidden-text\\"> storefront-prod</span></cf-button>\\n  </div>\\n  <p class=\\"cf-caption-text\\">\\n    A screen reader says: \\"Delete storefront-prod, button\\"\\n  </p>\\n</div>"
@@ -1391,4 +1466,4 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},oe
       ]
     }
   }
-}`,...$.parameters?.docs?.source}}}})))()}export{ee as block_quote_stories_exports,ie as code_block_stories_exports,ce as divider_stories_exports,et as figure_and_caption_stories_exports,it as footnote_stories_exports,ct as heading_stories_exports,re as init_block_quote_stories,se as init_code_block_stories,de as init_divider_stories,rt as init_figure_and_caption_stories,st as init_footnote_stories,dt as init_heading_stories,rn as init_inline_code_stories,cn as init_inset_text_stories,tr as init_key_value_list_stories,ar as init_keyboard_key_stories,lr as init_link_list_stories,ti as init_ordered_list_stories,ai as init_paragraph_stories,li as init_process_list_stories,ta as init_pull_quote_stories,aa as init_unordered_list_stories,la as init_visually_hidden_text_stories,en as inline_code_stories_exports,an as inset_text_stories_exports,ln as key_value_list_stories_exports,nr as keyboard_key_stories_exports,or as link_list_stories_exports,ur as ordered_list_stories_exports,ni as paragraph_stories_exports,oi as process_list_stories_exports,ui as pull_quote_stories_exports,na as unordered_list_stories_exports,oa as visually_hidden_text_stories_exports};
+}`,...no.parameters?.docs?.source}}}})))()}export{ee as block_quote_stories_exports,ie as code_block_stories_exports,ce as divider_stories_exports,et as figure_and_caption_stories_exports,it as footnote_stories_exports,ct as heading_stories_exports,re as init_block_quote_stories,se as init_code_block_stories,de as init_divider_stories,rt as init_figure_and_caption_stories,st as init_footnote_stories,dt as init_heading_stories,rn as init_inline_code_stories,cn as init_inset_text_stories,tr as init_key_value_list_stories,ar as init_keyboard_key_stories,lr as init_link_list_stories,ti as init_ordered_list_stories,ai as init_paragraph_stories,li as init_plain_text_stories,ta as init_process_list_stories,aa as init_pull_quote_stories,la as init_unordered_list_stories,io as init_visually_hidden_text_stories,en as inline_code_stories_exports,an as inset_text_stories_exports,ln as key_value_list_stories_exports,nr as keyboard_key_stories_exports,or as link_list_stories_exports,ur as ordered_list_stories_exports,ni as paragraph_stories_exports,oi as plain_text_stories_exports,ui as process_list_stories_exports,na as pull_quote_stories_exports,oa as unordered_list_stories_exports,ua as visually_hidden_text_stories_exports};

@@ -59,29 +59,14 @@
     margin-inline-start: auto;
   }
 
-  /* The scroll region. It takes keyboard focus so a keyboard user can scroll a long line. A block is as tall as its code and scrolls sideways only. */
+  /* The scroll region, which is plain text. It takes keyboard focus so a keyboard user can scroll a long line. */
   .cf-code-block__pre {
-    box-sizing: border-box;
-    margin: 0;
     padding: var(--_padding);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    tab-size: 2;
-    white-space: pre;
-  }
-
-  .cf-code-block__pre:focus-visible {
-    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
-    outline-offset: calc(var(--cf-focus-ring-width) * -1);
   }
 
   .cf-code-block__code {
-    color: var(--cf-color-text-primary);
-    font-family: var(--cf-type-code-md-font-family);
-    font-weight: var(--cf-type-code-md-font-weight);
-    font-size: var(--cf-type-code-md-font-size);
-    line-height: var(--cf-type-code-md-line-height);
-    letter-spacing: var(--cf-type-code-md-letter-spacing);
+    font: inherit;
+    letter-spacing: inherit;
   }
 
   /* The colors of the code: a piece takes the color the build wrote for its kind (the properties at the end of this file), and with no such property the color of the

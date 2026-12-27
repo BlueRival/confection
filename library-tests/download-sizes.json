@@ -1,5 +1,5 @@
 {
-  "total": 1130,
+  "total": 1131,
   "components": {
     "cf-access-explainer-page": 27,
     "cf-access-explainer-section": 13,
@@ -47,7 +47,7 @@
     "cf-checkbox": 30,
     "cf-choropleth-map": 35,
     "cf-clock-face": 47,
-    "cf-code-block": 43,
+    "cf-code-block": 44,
     "cf-column-chart": 37,
     "cf-column-chooser": 31,
     "cf-combo-button": 37,
@@ -152,7 +152,7 @@
     "cf-onboarding-tour": 25,
     "cf-one-time-code-input": 30,
     "cf-ordered-list": 20,
-    "cf-page-footer-block": 26,
+    "cf-page-footer-block": 25,
     "cf-page-header-block": 23,
     "cf-page-header": 15,
     "cf-pagination": 30,
@@ -162,6 +162,7 @@
     "cf-period-picker": 47,
     "cf-period-selection": 58,
     "cf-pie-chart": 34,
+    "cf-plain-text": 14,
     "cf-popover": 32,
     "cf-previous-and-next-pager": 28,
     "cf-primary-navigation": 30,

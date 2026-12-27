@@ -7,7 +7,8 @@ import { click, inside, rootOf, send } from '../../../../spec-support/user.ts';
 import './code-block.tsx';
 import '../../actions/button/button.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
-import { ELLIPSIS, dedent, shortenStart } from './code-block.helpers.ts';
+import { dedent } from '../../../shared/plain-text.ts';
+import { ELLIPSIS, shortenStart } from './code-block.helpers.ts';
 import { samples } from './code-block.samples.ts';
 
 describe('code-block', () => {

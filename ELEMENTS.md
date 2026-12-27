@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (331)
+## Components and layouts (332)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -117,6 +117,7 @@ each spec file.
 | content/link-list                            | [elements/components/content/link-list.md](elements/components/content/link-list.md)                                                       |
 | content/ordered-list                         | [elements/components/content/ordered-list.md](elements/components/content/ordered-list.md)                                                 |
 | content/paragraph                            | [elements/components/content/paragraph.md](elements/components/content/paragraph.md)                                                       |
+| content/plain-text                           | [elements/components/content/plain-text.md](elements/components/content/plain-text.md)                                                     |
 | content/process-list                         | [elements/components/content/process-list.md](elements/components/content/process-list.md)                                                 |
 | content/pull-quote                           | [elements/components/content/pull-quote.md](elements/components/content/pull-quote.md)                                                     |
 | content/unordered-list                       | [elements/components/content/unordered-list.md](elements/components/content/unordered-list.md)                                             |

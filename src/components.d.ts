@@ -7698,6 +7698,28 @@ export namespace Components {
         "valueLabel"?: string;
     }
     /**
+     * Plain text keeps the spaces and line breaks of the text between its tags, in the plain font of the brand, where every character is equally wide. It takes
+     * away the indent that the page gives the text. A line that does not fit scrolls sideways, and a keyboard user can reach the text to scroll it. With `wrap`,
+     * a long line goes on in the next one instead.
+     */
+    interface CfPlainText {
+        /**
+          * Draws a border around the text.
+          * @default false
+         */
+        "bordered": boolean;
+        /**
+          * The name of the text for a screen reader, such as "Log of the last build". Give one to text that can scroll.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Breaks a line that does not fit, in place of scrolling it.
+          * @default false
+         */
+        "wrap": boolean;
+    }
+    /**
      * A floating panel anchored to a trigger. It holds interactive content, does not trap focus, and closes on Escape, on
      * a click outside, and when focus leaves. Follows the Dialog (Non-Modal) pattern of the WAI-ARIA Authoring Practices.
      * @fires cf-open - When the popover has opened and focus has moved inside.
@@ -15277,6 +15299,17 @@ declare global {
         prototype: HTMLCfPieChartElement;
         new (): HTMLCfPieChartElement;
     };
+    /**
+     * Plain text keeps the spaces and line breaks of the text between its tags, in the plain font of the brand, where every character is equally wide. It takes
+     * away the indent that the page gives the text. A line that does not fit scrolls sideways, and a keyboard user can reach the text to scroll it. With `wrap`,
+     * a long line goes on in the next one instead.
+     */
+    interface HTMLCfPlainTextElement extends Components.CfPlainText, HTMLStencilElement {
+    }
+    var HTMLCfPlainTextElement: {
+        prototype: HTMLCfPlainTextElement;
+        new (): HTMLCfPlainTextElement;
+    };
     interface HTMLCfPopoverElementEventMap {
         "cf-open": void;
         "cf-close": { reason: string };
@@ -16892,6 +16925,7 @@ declare global {
         "cf-period-picker": HTMLCfPeriodPickerElement;
         "cf-period-selection": HTMLCfPeriodSelectionElement;
         "cf-pie-chart": HTMLCfPieChartElement;
+        "cf-plain-text": HTMLCfPlainTextElement;
         "cf-popover": HTMLCfPopoverElement;
         "cf-previous-and-next-pager": HTMLCfPreviousAndNextPagerElement;
         "cf-primary-navigation": HTMLCfPrimaryNavigationElement;
@@ -24796,6 +24830,28 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
+     * Plain text keeps the spaces and line breaks of the text between its tags, in the plain font of the brand, where every character is equally wide. It takes
+     * away the indent that the page gives the text. A line that does not fit scrolls sideways, and a keyboard user can reach the text to scroll it. With `wrap`,
+     * a long line goes on in the next one instead.
+     */
+    interface CfPlainText {
+        /**
+          * Draws a border around the text.
+          * @default false
+         */
+        "bordered"?: boolean;
+        /**
+          * The name of the text for a screen reader, such as "Log of the last build". Give one to text that can scroll.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Breaks a line that does not fit, in place of scrolling it.
+          * @default false
+         */
+        "wrap"?: boolean;
+    }
+    /**
      * A floating panel anchored to a trigger. It holds interactive content, does not trap focus, and closes on Escape, on
      * a click outside, and when focus leaves. Follows the Dialog (Non-Modal) pattern of the WAI-ARIA Authoring Practices.
      * @fires cf-open - When the popover has opened and focus has moved inside.
@@ -30591,6 +30647,11 @@ declare namespace LocalJSX {
         "categoryLabel": string;
         "valueLabel": string;
     }
+    interface CfPlainTextAttributes {
+        "wrap": boolean;
+        "bordered": boolean;
+        "label": string;
+    }
     interface CfPopoverAttributes {
         "open": boolean;
         "heading": string;
@@ -31567,6 +31628,7 @@ declare namespace LocalJSX {
         "cf-period-picker": Omit<CfPeriodPicker, keyof CfPeriodPickerAttributes> & { [K in keyof CfPeriodPicker & keyof CfPeriodPickerAttributes]?: CfPeriodPicker[K] } & { [K in keyof CfPeriodPicker & keyof CfPeriodPickerAttributes as `attr:${K}`]?: CfPeriodPickerAttributes[K] } & { [K in keyof CfPeriodPicker & keyof CfPeriodPickerAttributes as `prop:${K}`]?: CfPeriodPicker[K] };
         "cf-period-selection": Omit<CfPeriodSelection, keyof CfPeriodSelectionAttributes> & { [K in keyof CfPeriodSelection & keyof CfPeriodSelectionAttributes]?: CfPeriodSelection[K] } & { [K in keyof CfPeriodSelection & keyof CfPeriodSelectionAttributes as `attr:${K}`]?: CfPeriodSelectionAttributes[K] } & { [K in keyof CfPeriodSelection & keyof CfPeriodSelectionAttributes as `prop:${K}`]?: CfPeriodSelection[K] };
         "cf-pie-chart": Omit<CfPieChart, keyof CfPieChartAttributes> & { [K in keyof CfPieChart & keyof CfPieChartAttributes]?: CfPieChart[K] } & { [K in keyof CfPieChart & keyof CfPieChartAttributes as `attr:${K}`]?: CfPieChartAttributes[K] } & { [K in keyof CfPieChart & keyof CfPieChartAttributes as `prop:${K}`]?: CfPieChart[K] };
+        "cf-plain-text": Omit<CfPlainText, keyof CfPlainTextAttributes> & { [K in keyof CfPlainText & keyof CfPlainTextAttributes]?: CfPlainText[K] } & { [K in keyof CfPlainText & keyof CfPlainTextAttributes as `attr:${K}`]?: CfPlainTextAttributes[K] } & { [K in keyof CfPlainText & keyof CfPlainTextAttributes as `prop:${K}`]?: CfPlainText[K] };
         "cf-popover": Omit<CfPopover, keyof CfPopoverAttributes> & { [K in keyof CfPopover & keyof CfPopoverAttributes]?: CfPopover[K] } & { [K in keyof CfPopover & keyof CfPopoverAttributes as `attr:${K}`]?: CfPopoverAttributes[K] } & { [K in keyof CfPopover & keyof CfPopoverAttributes as `prop:${K}`]?: CfPopover[K] };
         "cf-previous-and-next-pager": Omit<CfPreviousAndNextPager, keyof CfPreviousAndNextPagerAttributes> & { [K in keyof CfPreviousAndNextPager & keyof CfPreviousAndNextPagerAttributes]?: CfPreviousAndNextPager[K] } & { [K in keyof CfPreviousAndNextPager & keyof CfPreviousAndNextPagerAttributes as `attr:${K}`]?: CfPreviousAndNextPagerAttributes[K] } & { [K in keyof CfPreviousAndNextPager & keyof CfPreviousAndNextPagerAttributes as `prop:${K}`]?: CfPreviousAndNextPager[K] };
         "cf-primary-navigation": Omit<CfPrimaryNavigation, keyof CfPrimaryNavigationAttributes> & { [K in keyof CfPrimaryNavigation & keyof CfPrimaryNavigationAttributes]?: CfPrimaryNavigation[K] } & { [K in keyof CfPrimaryNavigation & keyof CfPrimaryNavigationAttributes as `attr:${K}`]?: CfPrimaryNavigationAttributes[K] } & { [K in keyof CfPrimaryNavigation & keyof CfPrimaryNavigationAttributes as `prop:${K}`]?: CfPrimaryNavigation[K] };
@@ -32849,6 +32911,12 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
              */
             "cf-pie-chart": LocalJSX.IntrinsicElements["cf-pie-chart"] & JSXBase.HTMLAttributes<HTMLCfPieChartElement>;
+            /**
+             * Plain text keeps the spaces and line breaks of the text between its tags, in the plain font of the brand, where every character is equally wide. It takes
+             * away the indent that the page gives the text. A line that does not fit scrolls sideways, and a keyboard user can reach the text to scroll it. With `wrap`,
+             * a long line goes on in the next one instead.
+             */
+            "cf-plain-text": LocalJSX.IntrinsicElements["cf-plain-text"] & JSXBase.HTMLAttributes<HTMLCfPlainTextElement>;
             /**
              * A floating panel anchored to a trigger. It holds interactive content, does not trap focus, and closes on Escape, on
              * a click outside, and when focus leaves. Follows the Dialog (Non-Modal) pattern of the WAI-ARIA Authoring Practices.
