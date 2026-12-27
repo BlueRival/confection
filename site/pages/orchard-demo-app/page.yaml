@@ -1,6 +1,6 @@
 schema: 2
 type: content
-label: 'Orchard parcel app'
+label: 'Orchard app'
 title: 'Orchard parcel operations, confection - BlueRival'
 description: 'Track 240 shipments, monitor 6 hubs and plan deliveries in a sample back office built with the Orchard component library from confection.'
 hero:

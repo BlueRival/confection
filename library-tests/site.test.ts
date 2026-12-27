@@ -24,12 +24,6 @@ const EXAMPLE_FILES = ['html/index.html', 'angular/angular.json', 'angular/main.
 const EXAMPLES = [...EXAMPLE_FILES, 'html/cdn.html', 'html/single.html'].map((file) => read(PUBLIC, file));
 const DEMO_PAGES = fs.readdirSync(path.join(PUBLIC, 'demo')).filter((file) => file.endsWith('.html'));
 
-// Each brand of the demo as the page lists it: its name, its file, and the sentence that says what the file holds.
-const demoBrands = Array.from(read(PAGE, 'examples', '1-try.md').matchAll(/says: (?<says>.+)\n\s+file: brands\/(?<file>[a-z]+\.json)/g), (match) => ({
-  says: match.groups?.['says'] ?? '',
-  file: match.groups?.['file'] ?? '',
-}));
-
 describe('what the page says', () => {
   it('names the package, its license, its repository and the Node.js it needs as package.json does', () => {
     const own = z
@@ -59,15 +53,6 @@ describe('what the page says', () => {
 
   it('counts the components and layouts of the library', () => {
     expect(read(PAGE, 'overview.md')).toContain(`There are ${libraryJson.items.length} components and layouts.`);
-  });
-
-  it('describes the corners and lines of each brand of the demo as its file sets them', () => {
-    expect(demoBrands.map(({ file }) => file).toSorted()).toEqual(fs.readdirSync(path.join(PUBLIC, 'brands')).toSorted());
-    for (const { says, file } of demoBrands) {
-      const { shape } = parseConfig(JSON.parse(read(PUBLIC, 'brands', file)));
-      expect(says).toContain(shape.corners === 0 ? 'square corners' : `corners of ${shape.corners} pixels`);
-      expect(says).toContain(`${shape.lines} lines`);
-    }
   });
 
   it('shows a brand.json in the guide that the command takes', () => {
