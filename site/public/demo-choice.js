@@ -1,7 +1,19 @@
 // The choice of the theme above a demo: the demo library, the parcel app and the support desk app. Each theme has a frame of its own. The chosen one
 // loads first and the others after it, so a later choice only shows a frame that is ready and hides the one before. The address can name the theme, such as
-// ?theme=orchard. The demos keep the open component or screen, and dark or light, the same in every frame (see their own scripts). Without this script the
+// ?theme=orchard. Each theme comes in dark or light, whichever its brand file names, until the visitor turns that on or off (see theme.js). The demos keep the open component or screen, and dark or light, the same in every frame (see their own scripts). Without this script the
 // page shows the first theme, and the choice stays hidden.
+
+/** Turns the page and its demos dark or light. The browser tells the frames about the stored choice, but not the page that stored it. */
+function setMode(mode) {
+  const key = 'confection-demo-theme';
+  try {
+    sessionStorage.setItem(key, mode);
+  } catch {
+    // Without storage the demos stay as they are, and the visitor can still choose a theme.
+    return;
+  }
+  dispatchEvent(new StorageEvent('storage', { key, newValue: mode }));
+}
 
 /** Resolves when the demo in a frame has loaded. */
 function demoLoaded(frame) {
@@ -61,10 +73,12 @@ function fitDemo(frame) {
 
     for (const radio of radios) {
       radio.addEventListener('change', () => {
+        setMode(radio.dataset.mode);
         show(radio);
         history.replaceState(null, '', `?theme=${radio.value}`);
       });
     }
+    setMode(chosen.dataset.mode);
     let opened = demoLoaded(first);
     if (chosen !== radios[0]) {
       opened = new Promise((resolve) => first.addEventListener('load', resolve, { once: true }));

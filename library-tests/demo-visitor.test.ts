@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Browser, BrowserContext, Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, describe, it } from 'vitest';
-import { MOCK_DEMO, markFrames, markedFrames } from './demo-frames.ts';
+import { MOCK_DEMO, markFrames, markedFrames, modeOf } from './demo-frames.ts';
 import { ENGINE_NAMES, launch } from './engines.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -96,17 +96,21 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
       const theme = shown.locator('html');
       const paper = (): Promise<string> => shown.locator('.sbdocs-wrapper').evaluate((one) => getComputedStyle(one).backgroundColor);
       const button = page.locator('.confection-theme');
-      await expect.poll(() => theme.getAttribute('data-theme')).toBe('dark');
-      expect(await button.getAttribute('aria-pressed')).toBe('true');
-      const dark = await paper();
+      const [mode, other] = modeOf(brand) === 'dark' ? (['dark', 'light'] as const) : (['light', 'dark'] as const);
+      await expect.poll(() => theme.getAttribute('data-theme')).toBe(mode);
+      expect(await button.getAttribute('aria-pressed')).toBe(String(mode === 'dark'));
+      const asOpened = await paper();
       await button.click();
-      await expect.poll(() => theme.getAttribute('data-theme')).toBe('light');
-      await expect.poll(paper).not.toBe(dark);
-      await demo.getByRole('button', { name: /light/i }).first().click();
-      await demo.getByRole('option', { name: 'Dark' }).click();
-      await expect.poll(() => theme.getAttribute('data-theme')).toBe('dark');
-      await expect.poll(() => button.getAttribute('aria-pressed')).toBe('true');
-      await expect.poll(paper).toBe(dark);
+      await expect.poll(() => theme.getAttribute('data-theme')).toBe(other);
+      await expect.poll(paper).not.toBe(asOpened);
+      await demo
+        .getByRole('button', { name: new RegExp(other, 'iu') })
+        .first()
+        .click();
+      await demo.getByRole('option', { name: mode === 'dark' ? 'Dark' : 'Light' }).click();
+      await expect.poll(() => theme.getAttribute('data-theme')).toBe(mode);
+      await expect.poll(() => button.getAttribute('aria-pressed')).toBe(String(mode === 'dark'));
+      await expect.poll(paper).toBe(asOpened);
       expect(faults).toEqual([]);
     });
 
