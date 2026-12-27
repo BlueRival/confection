@@ -1,3 +1,9 @@
+## 0.11.0 - 2026-12-27
+
+- Changed: `cf-combo-button` takes the place of `cf-split-button` and `cf-export-button`. To upgrade: rename `cf-split-button` to `cf-combo-button`. Write `<cf-export-button>` as `<cf-combo-button menu-only label="Export" icon-start="download" variant="secondary">` with the formats in `items`, such as `{ label: 'CSV (.csv)', value: 'csv' }`, and listen for `cf-select` (`detail.value`) in place of `cf-export` (`detail.format`). With one format, use `cf-button`.
+- Added: the menu of the combo button has headings, submenus, keys and items to check, as the dropdown menu has.
+- Added: `loading-label` of the combo button says what it is busy with.
+
 ## 0.10.0 - 2026-12-27
 
 - Added: `cf-print-this-page` has `show`, `icon-start`, `variant` and `size`.

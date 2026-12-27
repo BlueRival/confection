@@ -1,6 +1,21 @@
 // The dates and places of a Gantt chart: the month axis, the rows, and the words that describe a task.
 import { describe, expect, it } from 'vitest';
-import { barEnd, connectorPath, describeTask, endOf, layoutFor, phaseList, rangeOf, rowList, timelineOf } from './gantt-chart.helpers.ts';
+import {
+  barEnd,
+  barHeightOf,
+  barYOf,
+  connectorPath,
+  describeTask,
+  endOf,
+  headerBoxes,
+  layoutFor,
+  monthText,
+  nameBoxes,
+  phaseList,
+  rangeOf,
+  rowList,
+  timelineOf,
+} from './gantt-chart.helpers.ts';
 import type { GanttTask } from './gantt-chart.types.ts';
 
 const task = (id: string, start: string, end?: string, more: Partial<GanttTask> = {}): GanttTask => ({ id, label: id, start, end, ...more });
@@ -107,5 +122,47 @@ describe('the rows of a Gantt chart', () => {
         [],
       ).startsWith('M10,100V0'),
     ).toBe(true);
+  });
+});
+
+describe('a Gantt chart that is narrow or wide', () => {
+  const phases = [{ key: 'p1', label: 'Build' }];
+  const long = 'A very long name for a task that cannot stay on one line of a narrow drawing';
+  const rows = rowList(
+    [task('a', '2026-11-05', '2026-12-20', { phase: 'p1', label: long }), task('b', '2027-01-10', '2027-02-03', { phase: 'p1' })],
+    phases,
+  );
+  const at = (w: number): ReturnType<typeof layoutFor> => layoutFor(rows, w, { grouped: true, language: 'en' });
+
+  it('puts the bar of a narrow chart below the name of its task, and that of a wide chart beside it, inside its row', () => {
+    for (const w of [360, 900]) {
+      const { compact, rows: placed } = at(w);
+      const tasks = placed.filter(({ r }) => r.type === 'task');
+      const [barY, height] = [barYOf(compact), barHeightOf(compact)];
+      expect(tasks.every((g) => barY(g) >= g.top && barY(g) + height <= g.top + g.height)).toBe(true);
+      const lastLine = (g: (typeof tasks)[number]): number => g.baseline + (g.lines.length - 1) * 16;
+      expect(tasks.every((g) => barY(g) > lastLine(g))).toBe(compact);
+    }
+  });
+
+  it('writes the dates of a task at the end of its name only in a narrow chart, and moves a task in under its phase only in a wide one', () => {
+    const dates = [360, 900].map((w) => {
+      const { rows: placed, compact } = at(w);
+      return nameBoxes(placed, w, compact).length - placed.reduce((sum, g) => sum + g.lines.length, 0);
+    });
+    expect(dates).toEqual([2, 0]);
+    expect([360, 900].map((w) => at(w).rows.map(({ nameX }) => nameX))).toEqual([
+      [8, 8, 8],
+      [8, 20, 20],
+    ]);
+  });
+
+  it('writes the year at the first month and at each January, and a month as one letter where its name has no room', () => {
+    const tasks = [task('a', '2026-11-05', '2027-02-03')];
+    const wide = timelineOf(tasks, 0, 400);
+    expect(headerBoxes(wide, 'en')).toHaveLength(4 + 2);
+    expect(monthText(wide, wide.first, 'en')).toBe('Nov');
+    const narrow = timelineOf(tasks, 0, 30);
+    expect(monthText(narrow, narrow.first, 'en')).toBe('N');
   });
 });

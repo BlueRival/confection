@@ -397,7 +397,6 @@ export const spanish: Record<TextKey, Text> = {
   pm: 'p. m.',
   points: '{amount} puntos',
   positionOf: '{first} de {count}',
-  preparingExport: 'Preparando la exportación',
   previous: 'Anterior',
   previousAndNext: 'Páginas anterior y siguiente',
   previousMonth: 'Mes anterior',

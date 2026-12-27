@@ -1,7 +1,0 @@
-import type { Sample } from '../../../../spec-support/sample.ts';
-
-export const samples: readonly Sample[] = [
-  { name: 'Every format', tag: 'cf-export-button', settings: { formats: ['csv', 'xlsx', 'pdf'] }, html: '' },
-  { name: 'One format, primary', tag: 'cf-export-button', settings: { formats: ['csv'], variant: 'primary', label: 'Export findings' }, html: '' },
-  { name: 'Open, small, two formats', tag: 'cf-export-button', settings: { open: true, size: 'sm', formats: ['xlsx', 'pdf'] }, html: '' },
-];

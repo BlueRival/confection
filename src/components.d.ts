@@ -27,18 +27,16 @@ import { CollectionCard, SortOption } from "./components/data-display/card-colle
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 import { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
 import { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
+import { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
 import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 import { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 import { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
-import { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
 import { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
-import { MenuItem } from "./shared/split-button/split-button.types";
-import { ExportFormat } from "./components/actions/export-button/export-button.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
 import { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
@@ -123,18 +121,16 @@ export { CollectionCard, SortOption } from "./components/data-display/card-colle
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 export { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
 export { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
+export { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
 export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 export { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 export { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
-export { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
 export { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
-export { MenuItem } from "./shared/split-button/split-button.types";
-export { ExportFormat } from "./components/actions/export-button/export-button.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
 export { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
@@ -2326,6 +2322,73 @@ export namespace Components {
         "open": boolean;
     }
     /**
+     * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
+     * formats. The main part acts at once and the arrow beside it opens the menu. With `menuOnly` the whole button opens the menu.
+     * Each entry of `items` is an entry of the dropdown menu: `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`.
+     * @fires click - Native click on the main part. Not fired while disabled or loading, or with `menuOnly`. Clicks on the arrow and in the menu do not
+     * reach the host.
+     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+     */
+    interface CfComboButton {
+        /**
+          * The edge of the button that the menu lines up with.
+          * @default 'start'
+         */
+        "align": MenuAlign;
+        /**
+          * Blocks the button and the menu.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * The icon before the text of the main part.
+         */
+        "iconStart"?: IconName;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items": DropdownMenuItem[];
+        /**
+          * The text of the main part when there is none between the tags.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Shows a spinner and blocks the button while an action runs.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * What a screen reader says while an action runs, such as "Preparing the file". Without it, the text `loading` of the language of the page.
+         */
+        "loadingLabel"?: string;
+        /**
+          * The accessible name of the arrow. Without it, the text `moreActions` of the language of the page: "More actions" in English.
+         */
+        "menuLabel"?: string;
+        /**
+          * Opens the menu from the whole button: the main part has no action of its own.
+          * @default false
+         */
+        "menuOnly": boolean;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * The height of the button.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * How much the button stands out.
+          * @default 'primary'
+         */
+        "variant": MenuButtonVariant;
+    }
+    /**
      * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
      * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
      * [{ label, values: { [key]: number } }].
@@ -4143,58 +4206,6 @@ export namespace Components {
           * The text of the control. Without it, the text `exitPage` of the language of the page: "Exit this page" in English.
          */
         "label"?: string;
-    }
-    /**
-     * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
-     * plain button. The component does not create the file: the consumer listens for `cf-export`, produces the file, and
-     * sets `loading` while it works.
-     * @fires cf-export - When the user chooses a format. `detail.format` is the format, such as `csv`.
-     */
-    interface CfExportButton {
-        /**
-          * The edge of the trigger that the menu lines up with.
-          * @default 'start'
-         */
-        "align": MenuAlign;
-        /**
-          * Blocks the button and the menu.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The file formats offered, such as csv, xlsx, or pdf. With one format the button has no menu.
-          * @default [...DEFAULTS.formats]
-         */
-        "formats": ExportFormat[];
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items": MenuItem[];
-        /**
-          * The text of the button. Without it, the text `export` of the language of the page: "Export" in English.
-         */
-        "label"?: string;
-        /**
-          * Shows a spinner and blocks the button while an action runs.
-          * @default false
-         */
-        "loading": boolean;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * The height of the button.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * How much the button stands out.
-          * @default 'secondary'
-         */
-        "variant": MenuButtonVariant;
     }
     /**
      * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
@@ -9952,58 +9963,6 @@ export namespace Components {
         "size": Size;
     }
     /**
-     * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
-     * @fires click - Native click on the main button. Not fired while disabled or loading. Clicks inside the menu button
-     * and the menu do not reach the host.
-     * @fires cf-select - When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
-     */
-    interface CfSplitButton {
-        /**
-          * The edge of the trigger that the menu lines up with.
-          * @default 'start'
-         */
-        "align": MenuAlign;
-        /**
-          * Blocks the button and the menu.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The icon before the label of the main button.
-         */
-        "iconStart"?: IconName;
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items": MenuItem[];
-        /**
-          * Shows a spinner and blocks the button while an action runs.
-          * @default false
-         */
-        "loading": boolean;
-        /**
-          * The accessible name of the menu. Without it, the text `moreActions` of the language of the page: "More actions" in English.
-         */
-        "menuLabel"?: string;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * The height of the button.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * How much the button stands out.
-          * @default 'primary'
-         */
-        "variant": MenuButtonVariant;
-    }
-    /**
      * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
      * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
      * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
@@ -12123,6 +12082,10 @@ export interface CfColumnChooserCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfColumnChooserElement;
 }
+export interface CfComboButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfComboButtonElement;
+}
 export interface CfComboChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfComboChartElement;
@@ -12182,10 +12145,6 @@ export interface CfErrorSummaryCustomEvent<T> extends CustomEvent<T> {
 export interface CfExitThisPageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfExitThisPageElement;
-}
-export interface CfExportButtonCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfExportButtonElement;
 }
 export interface CfFeedbackWidgetCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -12390,10 +12349,6 @@ export interface CfSignInPageCustomEvent<T> extends CustomEvent<T> {
 export interface CfSpeedDialCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSpeedDialElement;
-}
-export interface CfSplitButtonCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfSplitButtonElement;
 }
 export interface CfSplitPanelScreenCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -13303,6 +13258,31 @@ declare global {
         prototype: HTMLCfColumnChooserElement;
         new (): HTMLCfColumnChooserElement;
     };
+    interface HTMLCfComboButtonElementEventMap {
+        "cf-select": MenuChoice;
+    }
+    /**
+     * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
+     * formats. The main part acts at once and the arrow beside it opens the menu. With `menuOnly` the whole button opens the menu.
+     * Each entry of `items` is an entry of the dropdown menu: `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`.
+     * @fires click - Native click on the main part. Not fired while disabled or loading, or with `menuOnly`. Clicks on the arrow and in the menu do not
+     * reach the host.
+     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+     */
+    interface HTMLCfComboButtonElement extends Components.CfComboButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfComboButtonElementEventMap>(type: K, listener: (this: HTMLCfComboButtonElement, ev: CfComboButtonCustomEvent<HTMLCfComboButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfComboButtonElementEventMap>(type: K, listener: (this: HTMLCfComboButtonElement, ev: CfComboButtonCustomEvent<HTMLCfComboButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfComboButtonElement: {
+        prototype: HTMLCfComboButtonElement;
+        new (): HTMLCfComboButtonElement;
+    };
     interface HTMLCfComboChartElementEventMap {
         "cf-point-focus": {
     index: number;
@@ -13967,30 +13947,6 @@ declare global {
     var HTMLCfExitThisPageElement: {
         prototype: HTMLCfExitThisPageElement;
         new (): HTMLCfExitThisPageElement;
-    };
-    interface HTMLCfExportButtonElementEventMap {
-        "cf-select": { value: string };
-        "cf-export": { format: string | undefined };
-    }
-    /**
-     * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
-     * plain button. The component does not create the file: the consumer listens for `cf-export`, produces the file, and
-     * sets `loading` while it works.
-     * @fires cf-export - When the user chooses a format. `detail.format` is the format, such as `csv`.
-     */
-    interface HTMLCfExportButtonElement extends Components.CfExportButton, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfExportButtonElementEventMap>(type: K, listener: (this: HTMLCfExportButtonElement, ev: CfExportButtonCustomEvent<HTMLCfExportButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfExportButtonElementEventMap>(type: K, listener: (this: HTMLCfExportButtonElement, ev: CfExportButtonCustomEvent<HTMLCfExportButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfExportButtonElement: {
-        prototype: HTMLCfExportButtonElement;
-        new (): HTMLCfExportButtonElement;
     };
     interface HTMLCfFeedbackWidgetElementEventMap {
         "cf-feedback": {
@@ -16180,30 +16136,6 @@ declare global {
         prototype: HTMLCfSpinnerElement;
         new (): HTMLCfSpinnerElement;
     };
-    interface HTMLCfSplitButtonElementEventMap {
-        "cf-select": { value: string };
-    }
-    /**
-     * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
-     * @fires click - Native click on the main button. Not fired while disabled or loading. Clicks inside the menu button
-     * and the menu do not reach the host.
-     * @fires cf-select - When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
-     */
-    interface HTMLCfSplitButtonElement extends Components.CfSplitButton, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSplitButtonElementEventMap>(type: K, listener: (this: HTMLCfSplitButtonElement, ev: CfSplitButtonCustomEvent<HTMLCfSplitButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSplitButtonElementEventMap>(type: K, listener: (this: HTMLCfSplitButtonElement, ev: CfSplitButtonCustomEvent<HTMLCfSplitButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfSplitButtonElement: {
-        prototype: HTMLCfSplitButtonElement;
-        new (): HTMLCfSplitButtonElement;
-    };
     interface HTMLCfSplitPanelScreenElementEventMap {
         "cf-close": void;
         "cf-resize": { size: number };
@@ -16962,6 +16894,7 @@ declare global {
         "cf-code-block": HTMLCfCodeBlockElement;
         "cf-column-chart": HTMLCfColumnChartElement;
         "cf-column-chooser": HTMLCfColumnChooserElement;
+        "cf-combo-button": HTMLCfComboButtonElement;
         "cf-combo-chart": HTMLCfComboChartElement;
         "cf-combobox": HTMLCfComboboxElement;
         "cf-command-palette": HTMLCfCommandPaletteElement;
@@ -16998,7 +16931,6 @@ declare global {
         "cf-error-state": HTMLCfErrorStateElement;
         "cf-error-summary": HTMLCfErrorSummaryElement;
         "cf-exit-this-page": HTMLCfExitThisPageElement;
-        "cf-export-button": HTMLCfExportButtonElement;
         "cf-feedback-widget": HTMLCfFeedbackWidgetElement;
         "cf-fieldset": HTMLCfFieldsetElement;
         "cf-figure-and-caption": HTMLCfFigureAndCaptionElement;
@@ -17123,7 +17055,6 @@ declare global {
         "cf-sparkline": HTMLCfSparklineElement;
         "cf-speed-dial": HTMLCfSpeedDialElement;
         "cf-spinner": HTMLCfSpinnerElement;
-        "cf-split-button": HTMLCfSplitButtonElement;
         "cf-split-panel-screen": HTMLCfSplitPanelScreenElement;
         "cf-split-panel-trigger": HTMLCfSplitPanelTriggerElement;
         "cf-stacked-area-chart": HTMLCfStackedAreaChartElement;
@@ -19385,6 +19316,77 @@ declare namespace LocalJSX {
         "open"?: boolean;
     }
     /**
+     * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
+     * formats. The main part acts at once and the arrow beside it opens the menu. With `menuOnly` the whole button opens the menu.
+     * Each entry of `items` is an entry of the dropdown menu: `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`.
+     * @fires click - Native click on the main part. Not fired while disabled or loading, or with `menuOnly`. Clicks on the arrow and in the menu do not
+     * reach the host.
+     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+     */
+    interface CfComboButton {
+        /**
+          * The edge of the button that the menu lines up with.
+          * @default 'start'
+         */
+        "align"?: MenuAlign;
+        /**
+          * Blocks the button and the menu.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The icon before the text of the main part.
+         */
+        "iconStart"?: IconName;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items"?: DropdownMenuItem[];
+        /**
+          * The text of the main part when there is none between the tags.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Shows a spinner and blocks the button while an action runs.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * What a screen reader says while an action runs, such as "Preparing the file". Without it, the text `loading` of the language of the page.
+         */
+        "loadingLabel"?: string;
+        /**
+          * The accessible name of the arrow. Without it, the text `moreActions` of the language of the page: "More actions" in English.
+         */
+        "menuLabel"?: string;
+        /**
+          * Opens the menu from the whole button: the main part has no action of its own.
+          * @default false
+         */
+        "menuOnly"?: boolean;
+        /**
+          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
+         */
+        "onCf-select"?: (event: CfComboButtonCustomEvent<MenuChoice>) => void;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * The height of the button.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * How much the button stands out.
+          * @default 'primary'
+         */
+        "variant"?: MenuButtonVariant;
+    }
+    /**
      * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
      * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
      * [{ label, values: { [key]: number } }].
@@ -21262,66 +21264,6 @@ declare namespace LocalJSX {
           * Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
          */
         "onCf-exit"?: (event: CfExitThisPageCustomEvent<{ reason: string }>) => void;
-    }
-    /**
-     * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
-     * plain button. The component does not create the file: the consumer listens for `cf-export`, produces the file, and
-     * sets `loading` while it works.
-     * @fires cf-export - When the user chooses a format. `detail.format` is the format, such as `csv`.
-     */
-    interface CfExportButton {
-        /**
-          * The edge of the trigger that the menu lines up with.
-          * @default 'start'
-         */
-        "align"?: MenuAlign;
-        /**
-          * Blocks the button and the menu.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The file formats offered, such as csv, xlsx, or pdf. With one format the button has no menu.
-          * @default [...DEFAULTS.formats]
-         */
-        "formats"?: ExportFormat[];
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items"?: MenuItem[];
-        /**
-          * The text of the button. Without it, the text `export` of the language of the page: "Export" in English.
-         */
-        "label"?: string;
-        /**
-          * Shows a spinner and blocks the button while an action runs.
-          * @default false
-         */
-        "loading"?: boolean;
-        /**
-          * When the user chooses a format. `detail.format` is the format, such as `csv`.
-         */
-        "onCf-export"?: (event: CfExportButtonCustomEvent<{ format: string | undefined }>) => void;
-        /**
-          * When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
-         */
-        "onCf-select"?: (event: CfExportButtonCustomEvent<{ value: string }>) => void;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * The height of the button.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * How much the button stands out.
-          * @default 'secondary'
-         */
-        "variant"?: MenuButtonVariant;
     }
     /**
      * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
@@ -27310,62 +27252,6 @@ declare namespace LocalJSX {
         "size"?: Size;
     }
     /**
-     * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
-     * @fires click - Native click on the main button. Not fired while disabled or loading. Clicks inside the menu button
-     * and the menu do not reach the host.
-     * @fires cf-select - When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
-     */
-    interface CfSplitButton {
-        /**
-          * The edge of the trigger that the menu lines up with.
-          * @default 'start'
-         */
-        "align"?: MenuAlign;
-        /**
-          * Blocks the button and the menu.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The icon before the label of the main button.
-         */
-        "iconStart"?: IconName;
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items"?: MenuItem[];
-        /**
-          * Shows a spinner and blocks the button while an action runs.
-          * @default false
-         */
-        "loading"?: boolean;
-        /**
-          * The accessible name of the menu. Without it, the text `moreActions` of the language of the page: "More actions" in English.
-         */
-        "menuLabel"?: string;
-        /**
-          * When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
-         */
-        "onCf-select"?: (event: CfSplitButtonCustomEvent<{ value: string }>) => void;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * The height of the button.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * How much the button stands out.
-          * @default 'primary'
-         */
-        "variant"?: MenuButtonVariant;
-    }
-    /**
      * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
      * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
      * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
@@ -29894,6 +29780,19 @@ declare namespace LocalJSX {
         "iconOnly": boolean;
         "open": boolean;
     }
+    interface CfComboButtonAttributes {
+        "open": boolean;
+        "label": string;
+        "menuOnly": boolean;
+        "iconStart": IconName;
+        "menuLabel": string;
+        "variant": MenuButtonVariant;
+        "size": Size;
+        "align": MenuAlign;
+        "disabled": boolean;
+        "loading": boolean;
+        "loadingLabel": string;
+    }
     interface CfComboChartAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -30228,15 +30127,6 @@ declare namespace LocalJSX {
         "href": string;
         "label": string;
         "hint": string;
-    }
-    interface CfExportButtonAttributes {
-        "size": Size;
-        "align": MenuAlign;
-        "disabled": boolean;
-        "loading": boolean;
-        "open": boolean;
-        "variant": MenuButtonVariant;
-        "label": string;
     }
     interface CfFeedbackWidgetAttributes {
         "question": string;
@@ -31320,16 +31210,6 @@ declare namespace LocalJSX {
         "size": Size;
         "showLabel": boolean;
     }
-    interface CfSplitButtonAttributes {
-        "variant": MenuButtonVariant;
-        "size": Size;
-        "align": MenuAlign;
-        "disabled": boolean;
-        "loading": boolean;
-        "open": boolean;
-        "iconStart": IconName;
-        "menuLabel": string;
-    }
     interface CfSplitPanelScreenAttributes {
         "variant": 'side' | 'bottom';
         "open": boolean;
@@ -31774,6 +31654,7 @@ declare namespace LocalJSX {
         "cf-code-block": Omit<CfCodeBlock, keyof CfCodeBlockAttributes> & { [K in keyof CfCodeBlock & keyof CfCodeBlockAttributes]?: CfCodeBlock[K] } & { [K in keyof CfCodeBlock & keyof CfCodeBlockAttributes as `attr:${K}`]?: CfCodeBlockAttributes[K] } & { [K in keyof CfCodeBlock & keyof CfCodeBlockAttributes as `prop:${K}`]?: CfCodeBlock[K] };
         "cf-column-chart": Omit<CfColumnChart, keyof CfColumnChartAttributes> & { [K in keyof CfColumnChart & keyof CfColumnChartAttributes]?: CfColumnChart[K] } & { [K in keyof CfColumnChart & keyof CfColumnChartAttributes as `attr:${K}`]?: CfColumnChartAttributes[K] } & { [K in keyof CfColumnChart & keyof CfColumnChartAttributes as `prop:${K}`]?: CfColumnChart[K] };
         "cf-column-chooser": Omit<CfColumnChooser, keyof CfColumnChooserAttributes> & { [K in keyof CfColumnChooser & keyof CfColumnChooserAttributes]?: CfColumnChooser[K] } & { [K in keyof CfColumnChooser & keyof CfColumnChooserAttributes as `attr:${K}`]?: CfColumnChooserAttributes[K] } & { [K in keyof CfColumnChooser & keyof CfColumnChooserAttributes as `prop:${K}`]?: CfColumnChooser[K] };
+        "cf-combo-button": Omit<CfComboButton, keyof CfComboButtonAttributes> & { [K in keyof CfComboButton & keyof CfComboButtonAttributes]?: CfComboButton[K] } & { [K in keyof CfComboButton & keyof CfComboButtonAttributes as `attr:${K}`]?: CfComboButtonAttributes[K] } & { [K in keyof CfComboButton & keyof CfComboButtonAttributes as `prop:${K}`]?: CfComboButton[K] };
         "cf-combo-chart": Omit<CfComboChart, keyof CfComboChartAttributes> & { [K in keyof CfComboChart & keyof CfComboChartAttributes]?: CfComboChart[K] } & { [K in keyof CfComboChart & keyof CfComboChartAttributes as `attr:${K}`]?: CfComboChartAttributes[K] } & { [K in keyof CfComboChart & keyof CfComboChartAttributes as `prop:${K}`]?: CfComboChart[K] };
         "cf-combobox": Omit<CfCombobox, keyof CfComboboxAttributes> & { [K in keyof CfCombobox & keyof CfComboboxAttributes]?: CfCombobox[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `attr:${K}`]?: CfComboboxAttributes[K] } & { [K in keyof CfCombobox & keyof CfComboboxAttributes as `prop:${K}`]?: CfCombobox[K] };
         "cf-command-palette": Omit<CfCommandPalette, keyof CfCommandPaletteAttributes> & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes]?: CfCommandPalette[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `attr:${K}`]?: CfCommandPaletteAttributes[K] } & { [K in keyof CfCommandPalette & keyof CfCommandPaletteAttributes as `prop:${K}`]?: CfCommandPalette[K] };
@@ -31810,7 +31691,6 @@ declare namespace LocalJSX {
         "cf-error-state": Omit<CfErrorState, keyof CfErrorStateAttributes> & { [K in keyof CfErrorState & keyof CfErrorStateAttributes]?: CfErrorState[K] } & { [K in keyof CfErrorState & keyof CfErrorStateAttributes as `attr:${K}`]?: CfErrorStateAttributes[K] } & { [K in keyof CfErrorState & keyof CfErrorStateAttributes as `prop:${K}`]?: CfErrorState[K] };
         "cf-error-summary": Omit<CfErrorSummary, keyof CfErrorSummaryAttributes> & { [K in keyof CfErrorSummary & keyof CfErrorSummaryAttributes]?: CfErrorSummary[K] } & { [K in keyof CfErrorSummary & keyof CfErrorSummaryAttributes as `attr:${K}`]?: CfErrorSummaryAttributes[K] } & { [K in keyof CfErrorSummary & keyof CfErrorSummaryAttributes as `prop:${K}`]?: CfErrorSummary[K] };
         "cf-exit-this-page": Omit<CfExitThisPage, keyof CfExitThisPageAttributes> & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes]?: CfExitThisPage[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `attr:${K}`]?: CfExitThisPageAttributes[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `prop:${K}`]?: CfExitThisPage[K] };
-        "cf-export-button": Omit<CfExportButton, keyof CfExportButtonAttributes> & { [K in keyof CfExportButton & keyof CfExportButtonAttributes]?: CfExportButton[K] } & { [K in keyof CfExportButton & keyof CfExportButtonAttributes as `attr:${K}`]?: CfExportButtonAttributes[K] } & { [K in keyof CfExportButton & keyof CfExportButtonAttributes as `prop:${K}`]?: CfExportButton[K] };
         "cf-feedback-widget": Omit<CfFeedbackWidget, keyof CfFeedbackWidgetAttributes> & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes]?: CfFeedbackWidget[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `attr:${K}`]?: CfFeedbackWidgetAttributes[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `prop:${K}`]?: CfFeedbackWidget[K] };
         "cf-fieldset": Omit<CfFieldset, keyof CfFieldsetAttributes> & { [K in keyof CfFieldset & keyof CfFieldsetAttributes]?: CfFieldset[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `attr:${K}`]?: CfFieldsetAttributes[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `prop:${K}`]?: CfFieldset[K] };
         "cf-figure-and-caption": Omit<CfFigureAndCaption, keyof CfFigureAndCaptionAttributes> & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes]?: CfFigureAndCaption[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `attr:${K}`]?: CfFigureAndCaptionAttributes[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `prop:${K}`]?: CfFigureAndCaption[K] };
@@ -31935,7 +31815,6 @@ declare namespace LocalJSX {
         "cf-sparkline": Omit<CfSparkline, keyof CfSparklineAttributes> & { [K in keyof CfSparkline & keyof CfSparklineAttributes]?: CfSparkline[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `attr:${K}`]?: CfSparklineAttributes[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `prop:${K}`]?: CfSparkline[K] };
         "cf-speed-dial": Omit<CfSpeedDial, keyof CfSpeedDialAttributes> & { [K in keyof CfSpeedDial & keyof CfSpeedDialAttributes]?: CfSpeedDial[K] } & { [K in keyof CfSpeedDial & keyof CfSpeedDialAttributes as `attr:${K}`]?: CfSpeedDialAttributes[K] } & { [K in keyof CfSpeedDial & keyof CfSpeedDialAttributes as `prop:${K}`]?: CfSpeedDial[K] };
         "cf-spinner": Omit<CfSpinner, keyof CfSpinnerAttributes> & { [K in keyof CfSpinner & keyof CfSpinnerAttributes]?: CfSpinner[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `attr:${K}`]?: CfSpinnerAttributes[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `prop:${K}`]?: CfSpinner[K] };
-        "cf-split-button": Omit<CfSplitButton, keyof CfSplitButtonAttributes> & { [K in keyof CfSplitButton & keyof CfSplitButtonAttributes]?: CfSplitButton[K] } & { [K in keyof CfSplitButton & keyof CfSplitButtonAttributes as `attr:${K}`]?: CfSplitButtonAttributes[K] } & { [K in keyof CfSplitButton & keyof CfSplitButtonAttributes as `prop:${K}`]?: CfSplitButton[K] };
         "cf-split-panel-screen": Omit<CfSplitPanelScreen, keyof CfSplitPanelScreenAttributes> & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes]?: CfSplitPanelScreen[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `attr:${K}`]?: CfSplitPanelScreenAttributes[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `prop:${K}`]?: CfSplitPanelScreen[K] };
         "cf-split-panel-trigger": Omit<CfSplitPanelTrigger, keyof CfSplitPanelTriggerAttributes> & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes]?: CfSplitPanelTrigger[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `attr:${K}`]?: CfSplitPanelTriggerAttributes[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `prop:${K}`]?: CfSplitPanelTrigger[K] };
         "cf-stacked-area-chart": Omit<CfStackedAreaChart, keyof CfStackedAreaChartAttributes> & { [K in keyof CfStackedAreaChart & keyof CfStackedAreaChartAttributes]?: CfStackedAreaChart[K] } & { [K in keyof CfStackedAreaChart & keyof CfStackedAreaChartAttributes as `attr:${K}`]?: CfStackedAreaChartAttributes[K] } & { [K in keyof CfStackedAreaChart & keyof CfStackedAreaChartAttributes as `prop:${K}`]?: CfStackedAreaChart[K] };
@@ -32312,6 +32191,15 @@ declare module "@stencil/core" {
              */
             "cf-column-chooser": LocalJSX.IntrinsicElements["cf-column-chooser"] & JSXBase.HTMLAttributes<HTMLCfColumnChooserElement>;
             /**
+             * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
+             * formats. The main part acts at once and the arrow beside it opens the menu. With `menuOnly` the whole button opens the menu.
+             * Each entry of `items` is an entry of the dropdown menu: `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`.
+             * @fires click - Native click on the main part. Not fired while disabled or loading, or with `menuOnly`. Clicks on the arrow and in the menu do not
+             * reach the host.
+             * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+             */
+            "cf-combo-button": LocalJSX.IntrinsicElements["cf-combo-button"] & JSXBase.HTMLAttributes<HTMLCfComboButtonElement>;
+            /**
              * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
              * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
              * [{ label, values: { [key]: number } }].
@@ -32596,13 +32484,6 @@ declare module "@stencil/core" {
              * Clear client storage here.
              */
             "cf-exit-this-page": LocalJSX.IntrinsicElements["cf-exit-this-page"] & JSXBase.HTMLAttributes<HTMLCfExitThisPageElement>;
-            /**
-             * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
-             * plain button. The component does not create the file: the consumer listens for `cf-export`, produces the file, and
-             * sets `loading` while it works.
-             * @fires cf-export - When the user chooses a format. `detail.format` is the format, such as `csv`.
-             */
-            "cf-export-button": LocalJSX.IntrinsicElements["cf-export-button"] & JSXBase.HTMLAttributes<HTMLCfExportButtonElement>;
             /**
              * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
              * shows a thank-you message. It does not send anything itself.
@@ -33495,14 +33376,6 @@ declare module "@stencil/core" {
              * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
              */
             "cf-spinner": LocalJSX.IntrinsicElements["cf-spinner"] & JSXBase.HTMLAttributes<HTMLCfSpinnerElement>;
-            /**
-             * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
-             * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
-             * @fires click - Native click on the main button. Not fired while disabled or loading. Clicks inside the menu button
-             * and the menu do not reach the host.
-             * @fires cf-select - When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
-             */
-            "cf-split-button": LocalJSX.IntrinsicElements["cf-split-button"] & JSXBase.HTMLAttributes<HTMLCfSplitButtonElement>;
             /**
              * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
              * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of

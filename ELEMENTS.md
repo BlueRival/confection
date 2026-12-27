@@ -80,20 +80,19 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (336)
+## Components and layouts (335)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | actions/button                               | [elements/components/actions/button.md](elements/components/actions/button.md)                                                             |
 | actions/button-group                         | [elements/components/actions/button-group.md](elements/components/actions/button-group.md)                                                 |
-| actions/export-button                        | [elements/components/actions/export-button.md](elements/components/actions/export-button.md)                                               |
+| actions/combo-button                         | [elements/components/actions/combo-button.md](elements/components/actions/combo-button.md)                                                 |
 | actions/floating-action-button               | [elements/components/actions/floating-action-button.md](elements/components/actions/floating-action-button.md)                             |
 | actions/link                                 | [elements/components/actions/link.md](elements/components/actions/link.md)                                                                 |
 | actions/print-this-page                      | [elements/components/actions/print-this-page.md](elements/components/actions/print-this-page.md)                                           |
 | actions/segmented-control                    | [elements/components/actions/segmented-control.md](elements/components/actions/segmented-control.md)                                       |
 | actions/skip-link                            | [elements/components/actions/skip-link.md](elements/components/actions/skip-link.md)                                                       |
 | actions/speed-dial                           | [elements/components/actions/speed-dial.md](elements/components/actions/speed-dial.md)                                                     |
-| actions/split-button                         | [elements/components/actions/split-button.md](elements/components/actions/split-button.md)                                                 |
 | callouts/callout                             | [elements/components/callouts/callout.md](elements/components/callouts/callout.md)                                                         |
 | callouts/error-callout                       | [elements/components/callouts/error-callout.md](elements/components/callouts/error-callout.md)                                             |
 | callouts/key-insight-box                     | [elements/components/callouts/key-insight-box.md](elements/components/callouts/key-insight-box.md)                                         |

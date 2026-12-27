@@ -10,6 +10,7 @@ import {
   rangeOf,
   roadmapCounts,
   statusOf,
+  textBoxes,
   todayX,
 } from './roadmap-chart.helpers.ts';
 import type { RoadmapInitiative, RoadmapLane, RoadmapStatus } from './roadmap-chart.types.ts';
@@ -75,5 +76,39 @@ describe('the places of a roadmap', () => {
     expect(todayX('2026-12-31', layout)).toBeLessThan(layout.x(quarter('2026-Q4') + 1));
     expect(todayX('2025-12-31', layout)).toBeNull();
     expect(todayX('2027-01-01', layout)).toBeNull();
+  });
+});
+
+describe('a roadmap that is narrow or wide', () => {
+  const words = { planned: 'Planned', 'in-progress': 'In progress', done: 'Done' };
+  const list = [
+    item('A name that is much too long for one line of a narrow drawing', 'a', '2026-Q3', '2027-Q1'),
+    item('Short', 'a', '2026-Q3', '2026-Q3', 'done'),
+    item('Last', 'b', '2027-Q2', '2027-Q2'),
+  ];
+  const at = (w: number): ReturnType<typeof layoutOf> => layoutOf(lanes, list, { range: rangeOf(list, '', ''), w, words });
+
+  it('gives each initiative of a narrow drawing a row of its own, with its name above its bar and the bar in the row', () => {
+    const { compact, bars, bottom } = at(320);
+    expect(compact).toBe(true);
+    expect(bars.map(({ lines }) => lines.length)).toEqual([1, 2, 1]);
+    const ends = bars.map(({ by, bh }) => by + bh);
+    expect(bars.every(({ y, by }, i) => by > y && y >= (ends[i - 1] ?? 0))).toBe(true);
+    expect(bottom).toBeGreaterThan(ends.at(-1) ?? 0);
+  });
+
+  it('writes the status in a wide bar that has room for it, and never in a narrow one', () => {
+    expect(at(320).bars.map(({ showStatus }) => showStatus)).toEqual([false, false, false]);
+    expect(at(1200).bars.map(({ showStatus }) => showStatus)).toEqual([true, true, true]);
+    expect(at(700).bars.map(({ showStatus, bw }) => showStatus === bw >= 130)).toEqual([true, true, true]);
+  });
+
+  it.each([320, 1200])('keeps every text inside a drawing %i px wide, with the year at the first quarter and at each January', (w) => {
+    const layout = at(w);
+    const boxes = textBoxes(layout);
+    expect(boxes.every(({ x0, x1 }) => x0 >= -8 && x1 <= w + 8)).toBe(true);
+    const names = layout.bars.reduce((sum, { lines }) => sum + lines.length, 0);
+    const [lanesDrawn, years, quarters, states] = [2, 2, 4, 3];
+    expect(boxes).toHaveLength(lanesDrawn + years + quarters + states + names);
   });
 });

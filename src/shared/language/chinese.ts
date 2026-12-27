@@ -398,7 +398,6 @@ export const chinese: Record<TextKey, Text> = {
   pm: '下午',
   points: '{amount} 点',
   positionOf: '第 {first} 个，共 {count} 个',
-  preparingExport: '正在准备导出',
   previous: '上一个',
   previousAndNext: '上一页和下一页',
   previousMonth: '上个月',

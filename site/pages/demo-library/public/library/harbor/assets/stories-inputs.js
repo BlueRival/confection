@@ -1363,7 +1363,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - The user imports data into a table or a chart. Use the import pattern of that screen.
 - The file is large, such as a video or a data set of many gigabytes. Use a transfer service and link to it.
-- The user downloads a file: use [\`export-button\`](?path=/docs/components-actions-export-button--docs) or [\`link\`](?path=/docs/components-actions-link--docs).
+- The user downloads a file: use [\`combo-button\`](?path=/docs/components-actions-combo-button--docs) or [\`link\`](?path=/docs/components-actions-link--docs).
 
 ## Content rules
 

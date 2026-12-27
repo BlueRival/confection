@@ -1,0 +1,47 @@
+/* The 2 buttons use the button classes and the menu those of the dropdown menu; this file joins the buttons. */
+@layer cf.elements {
+  .cf-combo-button__group {
+    display: inline-flex;
+    align-items: stretch;
+  }
+
+  /* The main button keeps its start corners; the menu button keeps its end corners. */
+  .cf-combo-button__main {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .cf-combo-button__toggle {
+    min-inline-size: var(--cf-size-control-md);
+    padding-inline: var(--cf-space-150);
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  .cf-combo-button--sm .cf-combo-button__toggle {
+    min-inline-size: var(--cf-size-control-sm);
+    padding-inline: var(--cf-space-100);
+  }
+
+  .cf-combo-button--lg .cf-combo-button__toggle {
+    min-inline-size: var(--cf-size-control-lg);
+    padding-inline: var(--cf-space-200);
+  }
+
+  /* A divider between the 2 buttons. On a solid primary button it is a line in the text color. On a secondary button
+     the buttons overlap by one border so the middle line is not doubled. */
+  .cf-combo-button--primary .cf-combo-button__toggle {
+    border-inline-start: var(--cf-border-width-thin) solid color-mix(in srgb, var(--cf-color-action-primary-text) 45%, transparent);
+  }
+
+  .cf-combo-button--secondary .cf-combo-button__toggle {
+    margin-inline-start: calc(var(--cf-border-width-thin) * -1);
+  }
+
+  /* Raise the button that has focus, so its ring is not covered by the neighbor. */
+  .cf-combo-button__main:focus-visible,
+  .cf-combo-button__toggle:focus-visible {
+    position: relative;
+    z-index: var(--cf-z-raised);
+  }
+}

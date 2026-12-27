@@ -28,7 +28,7 @@
 
 ## Related items
 
-- `button`, when it copies, `export-button`, `toast`: announce through this component.
+- `button`, when it copies, `combo-button`, when it is busy, `toast`: announce through this component.
 - `toast`: a visible message that also reaches screen readers.
 - `alert-banner`: a message that stays on the page.
 - `inline-validation-message`: a message about one field.
