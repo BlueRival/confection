@@ -7,12 +7,12 @@ import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 import { classLegend, classesOf, stepOf } from '../../../shared/value-classes';
 import type { ValueClasses } from '../../../shared/value-classes';
-import { drawMap } from './region-map.projection';
+import { drawMap } from './region-map.drawing';
 import type { DrawnCity, DrawnMap, DrawnRegion, MapFile, OpenedRegion } from './region-map.types';
 
 // The greatest height of a map for each size. A map that is wide and low takes less.
 const TALLEST = { sm: 280, md: 440, lg: 640 } as const;
-const NOTHING: DrawnMap = { height: 0, regions: [], cities: [] };
+const NOTHING: DrawnMap = { height: 0, frames: [], regions: [], cities: [] };
 
 /**
  * A map with true outlines, colored by value: the world by country, a country by state or province, with its largest cities. A click on a region opens the
@@ -191,7 +191,7 @@ export class CfRegionMap extends CfChart {
   }
 
   protected override renderPlot(): VNode {
-    const { regions, cities } = this.drawing;
+    const { frames, regions, cities } = this.drawing;
     const [{ values }, classes] = [this, this.classes];
     const active = regions[this.active];
     if (active) {
@@ -200,6 +200,9 @@ export class CfRegionMap extends CfChart {
     }
     return (
       <Fragment>
+        {frames.map((frame) => (
+          <rect class="cf-region-map__frame" {...frame}></rect>
+        ))}
         {regions.map((region, i) => this.renderRegion(region, i, stepOf(values.get(region.id), classes)))}
         {active ? <path class="cf-choropleth-map__outline" d={active.path} fill-rule="evenodd"></path> : null}
         <g pointer-events="none">{cities.map((city) => this.renderCity(city))}</g>

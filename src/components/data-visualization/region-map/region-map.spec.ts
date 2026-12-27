@@ -7,7 +7,7 @@ import { rendered } from '../../../../spec-support/mount.ts';
 import type { SampleValue } from '../../../../spec-support/sample.ts';
 import { allInside, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import './region-map.tsx';
-import { drawMap, largestCities } from './region-map.projection.ts';
+import { drawMap, largestCities } from './region-map.drawing.ts';
 import { samples } from './region-map.samples.ts';
 import type { MapFeature, MapFile, Place } from './region-map.types.ts';
 
@@ -50,6 +50,7 @@ const SETTINGS = {
 };
 const SIZE = { width: 606, tallest: 1000, cities: 0 };
 
+const framesWith = (insets: [number, number, number, number][]): number => drawMap({ ...WORLD, insets }, SIZE).frames.length;
 const live = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
 const names = (host: HTMLElement): readonly string[] => textsOf(host, 'tbody th');
 
@@ -59,6 +60,37 @@ describe('the drawing of a map', () => {
     expect(regions.map(({ name }) => name)).toEqual(['Alpha', 'Beta']);
     const [alpha, beta] = regions.map(({ path }) => path.match(/[\d.]+(?=,)/gu)?.map(Number) ?? []);
     expect(Math.max(...(alpha ?? []))).toBe(Math.min(...(beta ?? [])));
+  });
+
+  it('draws the parts far away in frames under the rest, which is larger then', () => {
+    const near = land('N', 'Near', box(0, 0, 10, 10));
+    const far = land('F', 'Far', box(-180, 0, -170, 10), box(170, 0, 180, 10));
+    const whole = drawMap(mapOf('Both', near, far, city(1, 5, [175, 5])), { ...SIZE, tallest: 400 });
+    const apart = drawMap({ ...mapOf('Both', near, far, city(1, 5, [175, 5])), insets: [[165, -5, -165, 15]] }, { ...SIZE, tallest: 400, cities: 1 });
+    expect([whole.frames, apart.frames.length]).toEqual([[], 1]);
+    const [frame] = apart.frames;
+    const [first, second] = apart.regions;
+    expect([first?.name, second?.name]).toEqual(['Far', 'Near']);
+    expect(first?.middle[1]).toBeGreaterThan(frame?.y ?? Number.NaN);
+    expect(apart.cities[0]?.y).toBeGreaterThan(frame?.y ?? Number.NaN);
+    expect(second?.middle[1]).toBeLessThan(frame?.y ?? Number.NaN);
+    expect(areaOf(second?.path ?? '')).toBeGreaterThan(4 * areaOf(whole.regions[1]?.path ?? ''));
+    expect(apart.height).toBeLessThanOrEqual(400);
+    const [named] = apart.cities;
+    expect(named?.label?.x).toBeLessThan((frame?.x ?? 0) + (frame?.width ?? 0));
+  });
+
+  it('leaves out the name of a city that is wider than its frame', () => {
+    const far = { ...city(1, 5, [175, 5]), properties: { type: 'city', id: 1, name: 'A city with a long name', population: 5 } } as const;
+    const map = {
+      ...mapOf('Both', land('N', 'Near', box(0, 0, 40, 10)), land('F', 'Far', box(170, 0, 180, 10)), far),
+      insets: [[165, -5, 180, 15]],
+    } as const;
+    expect(drawMap(map, { ...SIZE, tallest: 400, cities: 1 }).cities[0]?.label).toBeNull();
+  });
+
+  it('draws a map whose boxes hold nothing, or everything, in one part', () => {
+    expect([framesWith([[50, 50, 60, 60]]), framesWith([[-10, -10, 30, 30]])]).toEqual([0, 0]);
   });
 
   it('keeps a country on both sides of the date line in one piece', () => {
