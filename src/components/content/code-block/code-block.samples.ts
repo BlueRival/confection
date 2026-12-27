@@ -9,9 +9,11 @@ export const samples: readonly Sample[] = [
     html: '["central-1", "east-1", "europe-west1"]',
   },
   {
-    name: 'Bare, without copy button',
+    name: 'Bare, with the copy button over the corner',
     tag: 'cf-code-block',
-    settings: { bare: true, noCopy: true, syntax: 'shell' },
-    html: 'automation plan -out=plan.tfplan',
+    settings: { bare: true, syntax: 'shell' },
+    html: `automation login --project storefront-prod --region central-1 --profile platform-team --output json
+automation plan -out=plan.tfplan
+automation apply plan.tfplan`,
   },
 ];

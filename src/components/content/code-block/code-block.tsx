@@ -1,4 +1,4 @@
-// Implements components/code-block/spec.md, spec version 0.4.0. Renders the css-elements code block inside its shadow root.
+// A code block shows code or a command as text that scrolls inside itself, with a button that copies it.
 import { Component, Element, Method, Prop, State, forceUpdate, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
@@ -44,7 +44,7 @@ export class CfCodeBlock {
   @Prop() language = '';
   /** The kind of code, which decides the colors of the text. */
   @Prop() syntax = '';
-  /** Draws the block without a header. */
+  /** Draws the block without a header and a frame. The copy button then lies over the top corner of the code. */
   @Prop({ reflect: true }) bare = false;
   /** Leaves out the copy button. */
   @Prop({ reflect: true }) noCopy = false;
@@ -181,7 +181,7 @@ export class CfCodeBlock {
     const lines = this.code().split('\n');
     const shown = this.isLong(lines.length) && !this.open ? lines.slice(0, this.maxLines) : lines;
     return (
-      <figure part="base" class={{ 'cf-code-block': true, 'cf-code-block--bare': this.bare }}>
+      <figure part="base" class={{ 'cf-code-block': true, 'cf-code-block--bare': this.bare, 'cf-code-block--copy-over': this.bare && !this.noCopy }}>
         {this.renderHeader(copyButton)}
         <pre part="pre" id="code" class="cf-code-block__pre" tabIndex={0} role="region" aria-label={this.codeLabel()}>
           <code part="code" class="cf-code-block__code">
