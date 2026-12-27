@@ -10,22 +10,22 @@
       "lines": 99.97,
       "functions": 99.48,
       "statements": 99.96,
-      "branches": 93.63
+      "branches": 93.64
     }
   },
   "testDefinitions": {
     "test:units": 711,
-    "test:specs": 1857,
+    "test:specs": 1861,
     "test:minify": 4,
     "test:match-font": 4,
-    "test:packaging": 121,
+    "test:packaging": 122,
     "test:frameworks": 81
   },
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.13.4",
-    "minutes": 9.3
+    "version": "0.13.5",
+    "minutes": 12
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",

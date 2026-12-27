@@ -7,7 +7,9 @@ import { CfChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
-import { RADIUS, THICKNESS, SIDE, TOP, BELOW, GAP, toneNamed } from './gauge.helpers';
+import { TOP, GAP, toneNamed } from './gauge.helpers';
+import { EDGE_SPACE, layoutOf } from './gauge.layout';
+import type { GaugeLayout } from './gauge.layout';
 import type { GaugeBand, GaugeDial } from './gauge.types';
 import type { TextKey } from '../../../shared/language/english';
 import { textOf } from '../../../shared/language/language';
@@ -70,14 +72,29 @@ export class CfGauge extends CfChart {
     super.componentWillRender();
   }
 
-  // The radius of the size, or what the container's width leaves when that is less. Before the width is known it is the radius of the size: the most
-  // it can be, so the plot area reserves it from the first render. (A stand-in width of 360 px held every size below lg to its own radius, and lg to 136.)
-  private get radius(): number {
-    const full = RADIUS[this.size] ?? RADIUS.md;
-    return this.width ? Math.max(48, Math.min(full, (this.width - 2 * SIDE) / 2)) : full;
+  // The places of the parts in the width there is. Before the width is known they are those of the size: the most the dial can be, so the plot area
+  // reserves it from the first render.
+  private get layout(): GaugeLayout {
+    return layoutOf({
+      width: this.width,
+      size: this.size,
+      edges: this.edges.map((v) => ({ text: this.text(v), angle: this.angleOf(v), end: v === this.min || v === this.max })),
+      reading: this.text(this.value),
+      name: this.banded ? this.current.label : undefined,
+    });
   }
   override get height(): number {
-    return Math.round(this.radius + TOP + BELOW);
+    return this.layout.height;
+  }
+
+  // Where the bands start and end, from low to high.
+  private get edges(): number[] {
+    return [...new Set([this.min, ...this.ranges.flatMap((b) => [b.from, b.to]), this.max])].toSorted((a, b) => a - b);
+  }
+
+  private angleOf(v: number): number {
+    const span = this.max - this.min || 1;
+    return Math.PI * (1 - (Math.min(this.max, Math.max(this.min, v)) - this.min) / span);
   }
 
   private get ranges(): GaugeBand[] {
@@ -164,19 +181,16 @@ export class CfGauge extends CfChart {
     );
   }
 
-  private dial(w: number): GaugeDial {
-    const radius = this.radius;
-    const thickness = THICKNESS[this.size] ?? THICKNESS.md;
+  private dial(w: number, { radius, thickness }: GaugeLayout): GaugeDial {
     const cx = w / 2;
     const cy = TOP + radius;
-    const span = this.max - this.min || 1;
     return {
       radius,
       thickness,
       cx,
       cy,
       mid: radius - thickness / 2,
-      angle: (v) => Math.PI * (1 - (Math.min(this.max, Math.max(this.min, v)) - this.min) / span),
+      angle: (v) => this.angleOf(v),
       at: (r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)],
     };
   }
@@ -186,24 +200,17 @@ export class CfGauge extends CfChart {
   }
 
   protected override renderPlot(w: number): VNode {
-    const d = this.dial(w);
+    const { layout } = this;
+    const d = this.dial(w, layout);
     const ranges = this.ranges;
     const [mx, my] = d.at(d.mid, d.angle(this.value));
     this.placeAnchor(d, ranges, mx, my);
-    // Boundary labels: the ends sit under the arc ends, the others outside the arc.
-    const edges = [...new Set([this.min, ...ranges.flatMap((b) => [b.from, b.to]), this.max])].toSorted((a, b) => a - b);
     return (
       <Fragment>
         {ranges.map((b, i) => this.renderBand(d, ranges, b, i))}
-        {edges.map((v) => this.renderEdge(d, v))}
-        <text class="cf-gauge__reading" x={d.cx} y={d.cy - (this.banded ? 26 : 4)} text-anchor="middle" pointer-events="none">
-          {this.text(this.value)}
-        </text>
-        {this.banded && (
-          <text class="cf-gauge__band-name" x={d.cx} y={d.cy - 4} text-anchor="middle" pointer-events="none">
-            {this.current.label}
-          </text>
-        )}
+        {/* The ends sit under the ends of the arc, the others outside the arc. */}
+        {this.edges.map((v) => this.renderEdge(d, v))}
+        {this.renderReading(d, layout)}
         <circle
           class="cf-gauge__marker-ring"
           cx={mx}
@@ -214,6 +221,23 @@ export class CfGauge extends CfChart {
           }}
         ></circle>
         <circle class="cf-gauge__marker" cx={mx} cy={my} r="6" pointer-events="none"></circle>
+      </Fragment>
+    );
+  }
+
+  // The number, and the name of its band.
+  private renderReading({ cx, cy }: GaugeDial, { readingSize, readingUp, nameUp }: GaugeLayout): VNode {
+    const style = readingSize === undefined ? {} : { fontSize: `${readingSize}px` };
+    return (
+      <Fragment>
+        <text class="cf-gauge__reading" style={style} x={cx} y={cy - readingUp} text-anchor="middle" pointer-events="none">
+          {this.text(this.value)}
+        </text>
+        {this.banded && (
+          <text class="cf-gauge__band-name" x={cx} y={cy - nameUp} text-anchor="middle" pointer-events="none">
+            {this.current.label}
+          </text>
+        )}
       </Fragment>
     );
   }
@@ -257,7 +281,7 @@ export class CfGauge extends CfChart {
   private renderEdge(d: GaugeDial, v: number): VNode {
     const a = d.angle(v);
     const end = v === this.min || v === this.max;
-    const [x, y] = end ? [d.cx + (v === this.min ? -1 : 1) * d.mid, d.cy + 18] : d.at(d.radius + 10, a);
+    const [x, y] = end ? [d.cx + (v === this.min ? -1 : 1) * d.mid, d.cy + 18] : d.at(d.radius + EDGE_SPACE, a);
     const c = Math.cos(a);
     const anchor = end ? 'middle' : c > 0.25 ? 'start' : c < -0.25 ? 'end' : 'middle';
     return (
