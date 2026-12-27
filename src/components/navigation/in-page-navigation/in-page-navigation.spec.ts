@@ -135,11 +135,24 @@ describe('in-page-navigation', () => {
     expect(host.current).toBe('two');
     latest().see(['one']);
     latest().see([], ['one']);
-    latest().see([], ['two']);
-    latest().see(['three']);
+    latest().see(['three'], ['two']);
     await send(host, new Event('x'));
     expect(host.current).toBe('three');
     expect(changes).toEqual([{ id: 'two' }, { id: 'one' }, { id: 'two' }, { id: 'three' }]);
+  });
+
+  it('marks the last section above the view while no heading is in view, and what the page chose when there is none', async () => {
+    const { host, headings } = await page({ current: 'one' });
+    const place = (tops: readonly number[]): void =>
+      headings.forEach((heading, index) => vi.spyOn(heading, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, tops[index], 100, 20)));
+    place([-900, -300, 500]);
+    latest().see(['three']);
+    latest().see([], ['three']);
+    expect(host.current).toBe('two');
+    place([400, 1000, 1800]);
+    latest().see(['two']);
+    latest().see([], ['two']);
+    expect(host.current).toBe('one');
   });
 
   it('marks the last section at the end of the page, and not at the top of it', async () => {
@@ -150,6 +163,8 @@ describe('in-page-navigation', () => {
     expect(host.current).toBe('');
     await scrollTo(1400);
     expect(host.current).toBe('three');
+    await scrollTo(100);
+    expect(host.current).toBe('');
   });
 
   it('watches the headings of new items, and stops watching when it leaves the page', async () => {
