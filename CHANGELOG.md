@@ -6,6 +6,11 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.10.0 - 2026-12-27
+
+- Added: `cf-print-this-page` has `show`, `icon-start`, `variant` and `size`.
+- Changed: `cf-print-this-page` is made of `cf-button`. To upgrade: the parts `icon` and `label` and the class `cf-print-this-page` are gone; use the settings, or put `cf-button` classes on a plain button.
+
 ## 0.9.0 - 2026-12-27
 
 - Added: `cf-button` copies text to the clipboard, with `copy-value` or `copy-from`, the method `copy()`, and the events `cf-copy` and `cf-copy-error`.
