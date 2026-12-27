@@ -1,3 +1,7 @@
+## 0.4.13 - 2026-12-27
+
+- Internal: the website asks for custom components in a section of its own, with new text on every page.
+
 ## 0.4.12 - 2026-12-27
 
 - Added: a guide that walks through building a library and using it in an app, on its own page of the website.
