@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "name": "Nebular",
+  "color": {
+    "palette": {
+      "light": {
+        "page": "#EDF1F7",
+        "surface": "#FFFFFF",
+        "raised": "#FFFFFF",
+        "quiet": "#F7F9FC",
+        "brand": "#FFFFFF",
+        "text": "#222B45",
+        "line": "#E4E9F2",
+        "primary": "#3366FF",
+        "onPrimary": "#FFFFFF",
+        "selected": "#D9E4FF",
+        "accent": "#0095FF",
+        "success": "#00D68F",
+        "warning": "#FFAA00",
+        "error": "#FF3D71",
+        "info": "#0095FF"
+      },
+      "dark": {
+        "page": "#151A30",
+        "surface": "#222B45",
+        "raised": "#222B45",
+        "quiet": "#192038",
+        "brand": "#222B45",
+        "text": "#FFFFFF",
+        "line": "#101426",
+        "primary": "#3366FF",
+        "onPrimary": "#FFFFFF",
+        "accent": "#0095FF",
+        "success": "#00D68F",
+        "warning": "#FFAA00",
+        "error": "#FF3D71",
+        "info": "#0095FF"
+      }
+    }
+  },
+  "type": {
+    "headings": { "family": "Open Sans" },
+    "body": { "family": "Open Sans" },
+    "plain": { "family": "System Mono" }
+  },
+  "shape": { "corners": 4, "lines": "fine", "elevation": "soft" }
+}

@@ -128,6 +128,12 @@
   font-display: swap;
   src: url("/oss/confection/overview/_assets/demo/android/fonts/roboto/roboto-normal-400-800-latin.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Sample Open Sans";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/oss/confection/overview/_assets/demo/nebular/fonts/open-sans/open-sans-normal-400-800-latin.woff2") format("woff2");
+}
 .confection-look-harbor {
   --first: #0b2545;
   --second: #b8860b;
@@ -179,6 +185,7 @@
   --code-font: ui-monospace, monospace;
   --corner: 24px;
   --outline: 0;
+  --fill: #2a2a30;
 }
 .confection-look-material {
   --first: #1976d2;
@@ -189,6 +196,18 @@
   --code-font: ui-monospace, monospace;
   --corner: 4px;
   --outline: 1px;
+  --accent-line: 2px;
+}
+.confection-look-nebular {
+  --first: #3366ff;
+  --second: #0095ff;
+  --on-second: #0a0a0b;
+  --heading-font: "Sample Open Sans";
+  --text-font: "Sample Open Sans";
+  --code-font: ui-monospace, monospace;
+  --corner: 4px;
+  --outline: 0;
+  --fill: #2a2a30;
   --accent-line: 2px;
 }
 .confection-cards {
@@ -300,6 +319,7 @@
   min-height: 84px;
   padding: 16px 20px;
   border: var(--outline) solid #d4d4d8;
+  background: var(--fill, transparent);
   border-radius: var(--corner);
   color: #d4d4d8;
   font-size: 16px;

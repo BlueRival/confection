@@ -29,9 +29,18 @@ describe('the brand colors that a palette holds', () => {
   });
 
   it('adds the colors with a meaning to the key colors that are given, and points at one that is there already', () => {
-    const { color } = from({ seeds, palette: { light: { accent: '#2557D6', success: '#007A3D' } } });
-    expect(color.seeds?.keys?.map(({ hex }) => hex)).toEqual(['#2557D6', '#007A3D']);
-    expect(color.roles).toEqual({ accent: 'seed:1', success: 'seed:2' });
+    const { color } = from({
+      seeds: { from: 'keys', keys: [{ hex: '#2557D6' }, { hex: '#7A3E9D' }] },
+      palette: { light: { accent: '#7a3e9d', success: '#007A3D' } },
+    });
+    expect(color.seeds?.keys?.map(({ hex }) => hex)).toEqual(['#2557D6', '#7A3E9D', '#007A3D']);
+    expect(color.roles).toEqual({ accent: 'seed:2', success: 'seed:3' });
+  });
+
+  it('gives a color one meaning, when a brand states it for several', () => {
+    const { color } = from({ palette: { light: { primary: '#B3261E', error: '#B3261E', accent: '#0A7285', info: '#0A7285' } } });
+    expect(color.seeds?.keys?.map(({ hex }) => hex)).toEqual(['#B3261E', '#0A7285']);
+    expect(color.roles).toEqual({ accent: 'seed:2' });
   });
 
   it('leaves a role alone that the brand file names', () => {

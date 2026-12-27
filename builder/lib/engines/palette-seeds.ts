@@ -41,12 +41,16 @@ type Seeded = { readonly keys: readonly Key[]; readonly roles: NonNullable<Color
 // A color that is nearly gray gives no hue to make shades from. It is still used exactly where it is stated.
 const withHue = (hex: string | undefined): string | undefined => (hex === undefined || chromaOf(hex) < MIN_ACHROMATIC ? undefined : hex);
 
-// Adds the color of a meaning to the key colors, or points at the key color that it is already.
+// Adds the color of a meaning to the key colors, or points at the key color that it is already. A key color has one meaning: the main color, or one that has
+// a role, gets no second one. The shades of the second meaning are then derived, and the stated color itself is still used exactly.
 function withMeaning(seeded: Seeded, name: (typeof MEANINGS)[number], hex: string): Seeded {
   const there = seeded.keys.findIndex((key) => key.hex.toUpperCase() === hex.toUpperCase());
   const keys = there === -1 ? [...seeded.keys, { hex }] : seeded.keys;
-  const place = there === -1 ? keys.length : there + 1;
-  return { keys, roles: { ...seeded.roles, [name]: `seed:${place}` }, brandKeys: name === 'accent' ? keys.length : seeded.brandKeys };
+  const seed = `seed:${there === -1 ? keys.length : there + 1}`;
+  if (there === 0 || Object.values(seeded.roles).includes(seed)) {
+    return seeded;
+  }
+  return { keys, roles: { ...seeded.roles, [name]: seed }, brandKeys: name === 'accent' ? keys.length : seeded.brandKeys };
 }
 
 // The main color, or the strongest color of a palette that names none.

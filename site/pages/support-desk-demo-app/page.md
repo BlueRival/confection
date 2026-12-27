@@ -4,15 +4,15 @@ Your website and app may use different code and still need matching buttons. Fro
 
 At shift change, a support team lead checks whether waits are getting longer. This screen shows how many tickets are open, how long a first reply takes and how many customers have waited over an hour. Each figure shows the change from the previous period.
 
-Harbor, Orchard, Voltage, Android, iOS and Material are themes. The app runs the same code in every theme. Only the brand file changes. That file sets the colors, fonts, line thickness and how round the corners are. The data is made up and nothing is saved.
+Harbor, Orchard, Voltage, Android, iOS, Material and Nebular are themes. The app runs the same code in every theme. Only the brand file changes. That file sets the colors, fonts, corners and lines. The data is made up and nothing is saved.
 
 ## Team lead's support desk {#app}
 
-<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-page="/oss/confection/overview/_assets/demo/harbor" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-page="/oss/confection/overview/_assets/demo/orchard"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-page="/oss/confection/overview/_assets/demo/voltage"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="android" data-page="/oss/confection/overview/_assets/demo/android"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-page="/oss/confection/overview/_assets/demo/ios"><span>iOS</span></label><label><input type="radio" name="confection-choice" value="material" data-page="/oss/confection/overview/_assets/demo/material"><span>Material</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
+<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-page="/oss/confection/overview/_assets/demo/harbor" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-page="/oss/confection/overview/_assets/demo/orchard"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-page="/oss/confection/overview/_assets/demo/voltage"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="android" data-page="/oss/confection/overview/_assets/demo/android"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-page="/oss/confection/overview/_assets/demo/ios"><span>iOS</span></label><label><input type="radio" name="confection-choice" value="material" data-page="/oss/confection/overview/_assets/demo/material"><span>Material</span></label><label><input type="radio" name="confection-choice" value="nebular" data-page="/oss/confection/overview/_assets/demo/nebular"><span>Nebular</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
 
 <div class="confection-frames"><iframe class="confection-library confection-app" name="demo" data-fit title="Support desk app" src="/oss/confection/overview/_assets/demo/harbor"></iframe></div>
 
-<p class="confection-note">Android, iOS and Material are brands of their owners, who have no connection with confection or BlueRival. The three themes imitate the look of these systems.</p>
+<p class="confection-note">Android, iOS, Material and Nebular are brands of their owners, who have no connection with confection or BlueRival. The four themes imitate the look of these systems.</p>
 
 <div class="confection-chosen" data-brand="harbor">
 <p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the Harbor Brand File</a> <a href="/oss/confection/overview/_assets/demo/harbor">Open the app in Harbor style on its own page</a></p>
@@ -32,6 +32,10 @@ Harbor, Orchard, Voltage, Android, iOS and Material are themes. The app runs the
 
 <div class="confection-chosen" data-brand="material" hidden>
 <p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/material.json" download="material.json">Download the Material Brand File</a> <a href="/oss/confection/overview/_assets/demo/material">Open the app in Material style on its own page</a></p>
+</div>
+
+<div class="confection-chosen" data-brand="nebular" hidden>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/nebular.json" download="nebular.json">Download the Nebular Brand File</a> <a href="/oss/confection/overview/_assets/demo/nebular">Open the app in Nebular style on its own page</a></p>
 </div>
 
 ## Things to try {#try}

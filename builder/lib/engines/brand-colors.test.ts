@@ -55,6 +55,8 @@ const BRANDS: readonly (readonly [string, Record<string, JsonValue>])[] = [
     { palette: { light: { primary: '#6750A4', accent: '#625B71' }, dark: { accent: '#CCC2DC' } } },
   ],
   ['a black main color and no other', { palette: { light: { primary: '#000000', page: '#FFFFFF' } } }],
+  ['a second color that is also the color of information', { palette: { light: { primary: '#7A3E9D', accent: '#0A7285', info: '#0A7285' } } }],
+  ['a red main color that is also the color of errors', { palette: { light: { primary: '#B3261E', error: '#B3261E' } } }],
   ['a whole palette of the light theme', { palette: { light: WHOLE } }],
 ];
 

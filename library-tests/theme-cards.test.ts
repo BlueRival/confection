@@ -34,7 +34,7 @@ function between(text: string, start: string, end: string): string {
 
 const cardOf = (id: string): string => between(page, `<li class="confection-card confection-look-${id}">`, '\n</li>');
 /** The themes that follow a known design system. */
-const PLATFORMS = ['android', 'ios', 'material'];
+const PLATFORMS = ['android', 'ios', 'material', 'nebular'];
 const OWN_THEMES = ['harbor', 'orchard', 'voltage'];
 const DEVICE_FONTS: Readonly<Record<string, string>> = { 'System UI': 'system-ui, sans-serif', 'System Mono': 'ui-monospace, monospace' };
 
