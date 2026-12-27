@@ -1,9 +1,10 @@
 // The pages of the two sample apps, site/pages/parcel-demo-app and support-desk-demo-app: each opens the brand that its link names, and changes the brand
-// in place, with the button for the brand file.
+// in place, with the button for the brand file. Every brand is loaded before it is chosen, so a choice only shows what is there.
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, it } from 'vitest';
+import { MOCK_DEMO, markFrames, markedFrames } from './demo-frames.ts';
 import { ENGINE_NAMES, launch } from './engines.ts';
 
 const SITE = path.resolve(import.meta.dirname, '..', 'site');
@@ -16,7 +17,7 @@ const brands = fs.readdirSync(path.join(SHOWN, 'brands')).map((file) => path.bas
 const markdownOf = (app: string): string => fs.readFileSync(path.join(PAGES, `${app}-demo-app`, 'page.md'), 'utf8');
 // The page of the website, cut down to the HTML of our own, with the script of the choice.
 const bodyOf = (app: string): string =>
-  `<!doctype html><style>iframe { box-sizing: border-box; width: 1200px; height: 300px }</style>${markdownOf(app)}<script src="/brand.js"></script>`;
+  `<!doctype html><style>iframe { box-sizing: border-box; width: 1200px; height: 300px }${fs.readFileSync(path.join(SITE, 'public', 'theme.css'), 'utf8')}</style>${markdownOf(app)}<script src="/brand.js"></script>`;
 
 /** The file of the folder site for an address, as the website finds it: a page has no ending in its address. */
 const fileOf = (pathname: string): string => {
@@ -28,13 +29,27 @@ const fileOf = (pathname: string): string => {
 const shownBy = async (page: Page): Promise<string[]> => [
   await page.locator('input:checked').inputValue(),
   await page.getByRole('link', { name: /^Download the .+ Brand File$/u }).innerText(),
-  await page.evaluate(() => document.querySelector('iframe')?.contentWindow?.location.pathname ?? ''),
+  await page.evaluate(
+    () =>
+      [...document.querySelectorAll('iframe')].find((one) => one.checkVisibility({ visibilityProperty: true }))?.contentWindow?.location.pathname ??
+      '',
+  ),
 ];
 const brandOf = (app: 'demo' | 'app', brand: string, name: string): string[] => [
   brand,
   `Download the ${name} Brand File`,
   `${ASSETS}${app}/${brand}`,
 ];
+/** Waits until every app has loaded, and each that the test looks at has followed to this screen. */
+const everyAppIsAt = (page: Page, screen: string) =>
+  page.waitForFunction(
+    ([title, count]) =>
+      [...document.querySelectorAll('iframe')].filter(({ contentDocument }) => {
+        const isThere = contentDocument?.title === title && contentDocument.querySelector('.app-screen > *') !== null;
+        return isThere || Boolean(contentDocument?.querySelector('#mock-demo'));
+      }).length === count,
+    [screen, brands.length] as const,
+  );
 /** What a pattern finds in a text, in the order of the alphabet. */
 const linked = (text: string, link: RegExp): string[] => Array.from(text.matchAll(link), (match) => match[1] ?? '').toSorted();
 
@@ -45,12 +60,17 @@ describe.concurrent.each(ENGINE_NAMES)('the pages of the sample apps in %s', (en
   });
   afterAll(() => browser.close());
 
-  const open = async (app: string, search: string): Promise<Page> => {
+  // Opens the page of an app, with the demos that the test looks at.
+  const open = async (app: string, search: string, looksAt: readonly string[]): Promise<Page> => {
     const page = await browser.newPage({ viewport: { width: 1300, height: 900 } });
     await page.route('**/*', (route) => {
       const { pathname } = new URL(route.request().url());
       if (pathname === '/') {
         return route.fulfill({ contentType: 'text/html', body: bodyOf(app) });
+      }
+      const demo = /\/(?:demo|app)\/([a-z]+)$/u.exec(pathname)?.[1];
+      if (demo !== undefined && !looksAt.includes(demo)) {
+        return route.fulfill({ contentType: 'text/html', body: MOCK_DEMO });
       }
       const file = fileOf(pathname);
       return route.fulfill({ contentType: TYPES[path.extname(file)] ?? 'text/plain', body: fs.readFileSync(file) });
@@ -60,23 +80,23 @@ describe.concurrent.each(ENGINE_NAMES)('the pages of the sample apps in %s', (en
   };
 
   it('changes the brand of the support desk in place, and is as high as the app', async ({ expect }) => {
-    const page = await open('support-desk', '?brand=orchard');
+    const page = await open('support-desk', '?brand=orchard', ['orchard', 'voltage']);
     await expect.poll(() => shownBy(page)).toEqual(brandOf('demo', 'orchard', 'Orchard'));
     await page.getByRole('radio', { name: 'Voltage' }).check();
     await expect.poll(() => shownBy(page)).toEqual(brandOf('demo', 'voltage', 'Voltage'));
-    const main = page.frameLocator('iframe').locator('main');
+    const main = page.frameLocator('iframe:visible').locator('main');
     // The frame is as high as the app, rounded up to a whole pixel.
     const spare = async (): Promise<number> => {
       const height = await main.evaluate((one) => one.getBoundingClientRect().height);
-      return Math.floor((await page.locator('iframe').evaluate((one) => one.clientHeight)) - height);
+      return Math.floor((await page.locator('iframe:visible').evaluate((one) => one.clientHeight)) - height);
     };
     await expect.poll(spare).toBe(0);
   });
 
   it('changes the brand of the parcel app by keyboard, and keeps the screen that is open', async ({ expect }) => {
-    const page = await open('parcel', '');
+    const page = await open('parcel', '', ['harbor', 'orchard']);
     await expect.poll(() => shownBy(page)).toEqual(brandOf('app', 'harbor', 'Harbor'));
-    const app = page.frameLocator('iframe');
+    const app = page.frameLocator('iframe:visible');
     await app.getByRole('link', { name: 'Shipments' }).click();
     await app.getByRole('heading', { level: 1, name: 'Shipments' }).waitFor();
     await page.getByRole('radio', { name: 'Harbor' }).focus();
@@ -85,8 +105,21 @@ describe.concurrent.each(ENGINE_NAMES)('the pages of the sample apps in %s', (en
     await app.getByRole('heading', { level: 1, name: 'Shipments' }).waitFor();
   });
 
+  it('has every brand loaded: a choice loads nothing again, and shows the brand on the screen that is open', async ({ expect }) => {
+    const page = await open('parcel', '?brand=voltage', ['voltage', 'harbor', 'orchard']);
+    await page.frameLocator('iframe:visible').getByRole('link', { name: 'Finance' }).click();
+    await everyAppIsAt(page, 'Finance');
+    await markFrames(page);
+    for (const name of ['Harbor', 'Orchard']) {
+      await page.getByRole('radio', { name }).check();
+      expect((await shownBy(page)).at(-1)).toBe(`${ASSETS}app/${name.toLowerCase()}`);
+      expect(await page.frameLocator('iframe:visible').getByRole('heading', { level: 1, name: 'Finance' }).isVisible()).toBe(true);
+    }
+    expect(await markedFrames(page)).toBe(brands.length);
+  });
+
   it('shows the first brand for a name that is not a brand', async ({ expect }) => {
-    const page = await open('support-desk', '?brand=nobody');
+    const page = await open('support-desk', '?brand=nobody', ['harbor']);
     await expect.poll(() => shownBy(page)).toEqual(brandOf('demo', 'harbor', 'Harbor'));
   });
 });

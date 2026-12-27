@@ -1,58 +1,89 @@
-// The choice of the sample brand above a demo: the demo library, the parcel app and the support desk app. It opens the demo of the brand in the frame, at
-// the component or the screen that was open before, and shows what else the page has for the brand, such as the button for its brand file. The address
-// can name the brand, such as ?brand=orchard. Without this script the page shows the first brand, and the choice stays hidden.
+// The choice of the sample brand above a demo: the demo library, the parcel app and the support desk app. Each brand has a frame of its own. The chosen one
+// loads first and the others after it, so a later choice only shows a frame that is ready and hides the one before. The address can name the brand, such as
+// ?brand=orchard. The demos keep the open component or screen, and dark or light, the same in every frame (see their own scripts). Without this script the
+// page shows the first brand, and the choice stays hidden.
+
+/** Resolves when the demo in a frame has loaded. */
+function demoLoaded(frame) {
+  return new Promise((resolve) => {
+    if (frame.contentDocument?.readyState === 'complete' && frame.contentWindow.location.href !== 'about:blank') {
+      resolve();
+    } else {
+      frame.addEventListener('load', resolve, { once: true });
+    }
+  });
+}
+
+/** Makes a frame that is marked with data-fit as high as the app in it. */
+function fitDemo(frame) {
+  const app = frame.contentDocument?.querySelector('main');
+  if (frame.dataset.fit !== undefined && app) {
+    const size = () => {
+      frame.style.height = `${Math.ceil(app.getBoundingClientRect().height) + frame.offsetHeight - frame.clientHeight}px`;
+    };
+    size();
+    new frame.contentWindow.ResizeObserver(size).observe(app);
+  }
+}
+
 {
   const choice = document.querySelector('.confection-segments');
-  const frame = document.querySelector('iframe[name="demo"]');
+  const first = document.querySelector('iframe[name="demo"]');
 
-  // The library keeps the open component in its address as ?path=, and the parcel app keeps the open screen after #.
-  const placeInDemo = () => {
-    const { search, hash } = frame.contentWindow.location;
-    const component = new URLSearchParams(search).get('path');
-    return `${component === null ? '' : `?${new URLSearchParams({ path: component })}`}${hash}`;
-  };
-  const show = ({ value, dataset }) => {
-    for (const part of document.querySelectorAll('.confection-brand')) {
-      part.hidden = part.dataset.brand !== value;
-    }
-    // Replaced, so that the browser's Back button leaves the page and does not step through the brands.
-    frame.contentWindow.location.replace(`${dataset.page}${placeInDemo()}`);
-  };
-
-  // A frame marked with data-fit is as high as the app in it.
-  const fit = () => {
-    const app = frame.contentDocument?.querySelector('main');
-    if (app) {
-      const size = () => {
-        frame.style.height = `${Math.ceil(app.getBoundingClientRect().height) + frame.offsetHeight - frame.clientHeight}px`;
-      };
-      size();
-      new frame.contentWindow.ResizeObserver(size).observe(app);
-    }
-  };
-
-  const start = () => {
+  const start = async () => {
     const radios = [...choice.querySelectorAll('input')];
+    const named = new URLSearchParams(location.search).get('brand');
+    const chosen = radios.find(({ value }) => value === named) ?? radios[0];
+    const frames = new Map([[chosen.value, first]]);
+
+    const frameOf = ({ value, dataset }) => {
+      if (!frames.has(value)) {
+        const frame = first.cloneNode();
+        frame.name = `demo-${value}`;
+        frame.src = dataset.page;
+        frame.removeAttribute('style');
+        frames.set(value, frame);
+        // Hidden before it is on the page, so it never flashes. It is laid out all the same, so it is ready to show.
+        frame.classList.add('confection-waiting');
+        first.parentElement.append(frame);
+      }
+      return frames.get(value);
+    };
+    const show = (radio) => {
+      const shown = frameOf(radio);
+      for (const frame of frames.values()) {
+        frame.classList.toggle('confection-waiting', frame !== shown);
+      }
+      for (const part of document.querySelectorAll('.confection-brand')) {
+        part.hidden = part.dataset.brand !== radio.value;
+      }
+    };
+
     for (const radio of radios) {
       radio.addEventListener('change', () => {
         show(radio);
         history.replaceState(null, '', `?brand=${radio.value}`);
       });
     }
-    const named = new URLSearchParams(location.search).get('brand');
-    const first = radios.find(({ value }) => value === named) ?? radios[0];
-    first.checked = true;
-    if (first !== radios[0]) {
-      show(first);
+    let opened = demoLoaded(first);
+    if (chosen !== radios[0]) {
+      opened = new Promise((resolve) => first.addEventListener('load', resolve, { once: true }));
+      // Replaced, so that the browser's Back button leaves the page.
+      first.contentWindow.location.replace(chosen.dataset.page);
     }
+    chosen.checked = true;
+    show(chosen);
     choice.hidden = false;
-    if (frame.dataset.fit !== undefined) {
-      frame.addEventListener('load', fit);
-      // A frame that loaded before this script ran gets no load event.
-      fit();
+    await opened;
+    fitDemo(first);
+    // One after the other, so that the chosen demo stays quick while the rest loads.
+    for (const radio of radios.filter((one) => one !== chosen)) {
+      const frame = frameOf(radio);
+      await demoLoaded(frame);
+      fitDemo(frame);
     }
   };
-  if (choice && frame) {
-    start();
+  if (choice && first) {
+    void start();
   }
 }

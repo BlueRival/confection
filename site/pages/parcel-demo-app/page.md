@@ -10,7 +10,7 @@ All the data is made up, and nothing is saved. You can compare five sample brand
 
 <div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Sample brand</legend><label><input type="radio" name="confection-brand" value="harbor" data-page="/oss/confection/overview/_assets/app/harbor" checked><span>Harbor</span></label><label><input type="radio" name="confection-brand" value="orchard" data-page="/oss/confection/overview/_assets/app/orchard"><span>Orchard</span></label><label><input type="radio" name="confection-brand" value="voltage" data-page="/oss/confection/overview/_assets/app/voltage"><span>Voltage</span></label><label><input type="radio" name="confection-brand" value="android" data-page="/oss/confection/overview/_assets/app/android"><span>Android</span></label><label><input type="radio" name="confection-brand" value="ios" data-page="/oss/confection/overview/_assets/app/ios"><span>iOS</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
 
-<iframe class="confection-library confection-app" name="demo" title="Parcel app" src="/oss/confection/overview/_assets/app/harbor"></iframe>
+<div class="confection-frames"><iframe class="confection-library confection-app" name="demo" title="Parcel app" src="/oss/confection/overview/_assets/app/harbor"></iframe></div>
 
 <div class="confection-brand" data-brand="harbor">
 <p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the Harbor Brand File</a> <a href="/oss/confection/overview/_assets/app/harbor">Open the app in Harbor style on its own page</a></p>

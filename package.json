@@ -1,6 +1,6 @@
 {
   "name": "confection",
-  "version": "0.12.1",
+  "version": "0.12.2",
   "description": "Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.",
   "keywords": [
     "web-components",
@@ -167,7 +167,7 @@
     "test": "npm run -s build:before && node spec-support/side-by-side.ts build:compile check test:units test:specs test:minify test:match-font && node spec-support/side-by-side.ts test:packaging test:frameworks check:guidance",
     "test:builder": "npm run -s compile && npm run -s test:units",
     "test:source": "npm run -s build:before && node spec-support/side-by-side.ts check test:units check:guidance && npm run -s test:specs",
-    "test:library": "node spec-support/side-by-side.ts test:packaging test:match-font test:minify",
+    "test:font-and-minify": "node spec-support/side-by-side.ts test:match-font test:minify",
     "test:units": "vitest run --coverage",
     "test:coverage": "npm run -s compile && npm run -s test:units",
     "test:packaging": "vitest run --config vitest.library.config.ts",

@@ -54,6 +54,17 @@
 .confection-fold {
   margin-block-end: 16px;
 }
+/* A demo in every brand, one over the other. The ones that wait are laid out at their full size, so choosing one draws nothing anew. */
+.confection-frames {
+  position: relative;
+  overflow: clip;
+}
+.confection-waiting {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  visibility: hidden;
+}
 
 /* The three sample brands: the fonts of their libraries, and what each brand file sets. */
 @font-face {

@@ -19,7 +19,12 @@
     },
     {
       "name": "Library tests",
-      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium firefox webkit\" test:library",
+      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium firefox webkit\" test:packaging",
+      "on": [{ "node": "26" }]
+    },
+    {
+      "name": "Font match and minified library",
+      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium\" test:font-and-minify",
       "on": [{ "node": "26" }]
     },
     {
