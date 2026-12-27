@@ -6379,7 +6379,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The title of a document: use [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs).
+- The title of a document: use [\`document-title-block\`](?path=/docs/examples-document-title-block--docs).
 - The title of a page: use [\`page-title\`](?path=/docs/components-text-styles-page-title--docs).
 
 ## Content rules
@@ -6401,7 +6401,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`divider\`](?path=/docs/components-content-divider--docs): its brand look is the stripes.
-- [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs).
+- [\`document-title-block\`](?path=/docs/examples-document-title-block--docs).
 - [\`architecture-sheet\`](?path=/docs/components-diagram-architecture-sheet--docs).`,components:{},events:[]}}},B={name:`In review`,args:{innerHTML:`<div class="cf-drawing-title-block">
   <div class="cf-drawing-title-block__header">
     <h2 class="cf-drawing-title-block__title">

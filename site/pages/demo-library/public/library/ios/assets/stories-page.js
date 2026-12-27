@@ -3474,7 +3474,7 @@ rights reserved.</span>`},parameters:{confection:{tag:`cf-page-footer-block`}}},
 
 - An application header with menus, search, or account actions: use a navigation component.
 - The title of the page content: use a heading in the page body.
-- A header for a printed document: use [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs).
+- A header for a printed document: use [\`document-title-block\`](?path=/docs/examples-document-title-block--docs).
 
 ## Content rules
 

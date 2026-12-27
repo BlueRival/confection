@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- The date, version, classification, and author on a report cover: the `meta` row of `document-title-block` holds them.
+- The date, version, classification, and author on a report cover: the facts of `document-title-block` hold them.
 - The history of versions: use `revision-history-table`.
 - Facts about a record in an application: use `key-value-list`.
 
