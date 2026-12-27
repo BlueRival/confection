@@ -1,6 +1,8 @@
 /* Implements components/code-block/spec.md, spec version 0.4.0. */
 @layer cf.elements {
   .cf-code-block {
+    --_padding: var(--cf-space-200);
+
     position: relative;
     display: flex;
     flex-direction: column;
@@ -61,7 +63,7 @@
   .cf-code-block__pre {
     box-sizing: border-box;
     margin: 0;
-    padding: var(--cf-space-200);
+    padding: var(--_padding);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     tab-size: 2;
@@ -125,29 +127,36 @@
     color: var(--cf-code-block-syntax-punctuation, inherit);
   }
 
-  /* Bare: no header. The copy button sits in the top end corner of the block, beside the code and never over it, so a line that scrolls does not pass under it. */
+  /* Bare: no header and no frame. The copy button lies over the top end corner. The code has room for the button after its longest line, so a line under the
+     button scrolls out from under it. */
   .cf-code-block--bare {
-    flex-direction: row;
-    align-items: flex-start;
+    --_copy-room: calc(var(--cf-size-control-sm) + var(--cf-space-100));
+
+    border-color: transparent;
   }
 
-  .cf-code-block--bare .cf-code-block__pre {
-    flex: 1 1 auto;
-    min-inline-size: 0;
+  .cf-code-block--copy-over .cf-code-block__code {
+    display: inline-block;
+    box-sizing: border-box;
+    min-inline-size: 100%;
+    padding-inline-end: var(--_copy-room);
+    vertical-align: top;
   }
 
   .cf-code-block--bare .cf-code-block__copy {
-    flex: none;
-    margin: var(--cf-space-100);
+    position: absolute;
+    /* Its middle is the middle of the first line. */
+    inset-block-start: calc(var(--_padding) + 0.5lh);
+    transform: translateY(-50%);
+    font-size: var(--cf-type-code-md-font-size);
+    line-height: var(--cf-type-code-md-line-height);
+    inset-inline-end: var(--cf-space-100);
+    background: var(--cf-color-background-surface);
+    border-radius: var(--cf-radius-control);
   }
 
-  /* The row under the code that holds the button that shows all lines: across the whole block, under the code and its copy button in a bare block too. */
-  .cf-code-block--bare {
-    flex-wrap: wrap;
-  }
-
+  /* The row under the code that holds the button that shows all lines. */
   .cf-code-block__more {
-    flex: 1 0 100%;
     display: flex;
     padding: var(--cf-space-050) var(--cf-space-100);
     border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);
@@ -164,8 +173,8 @@
       padding-inline-start: var(--cf-space-250);
     }
 
-    .cf-code-block__pre {
-      padding: var(--cf-space-250);
+    .cf-code-block {
+      --_padding: var(--cf-space-250);
     }
   }
 }

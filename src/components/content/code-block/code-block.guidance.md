@@ -5,6 +5,8 @@
 - Show a sample of JSON or a log line.
 - Show a file of a project, with its name in the header. Show one file in one block: never two kinds of code in one block, and a command in its own block, apart from the file it changes.
 
+- Show a short command inside a card, a dialog or a step, where a header and a frame are too much: use `bare`. The copy button lies over the top corner, and a long line scrolls out from under it.
+
 ## When not to use
 
 - The code is a short term inside a sentence: use `inline-code`.

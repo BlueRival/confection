@@ -2225,7 +2225,7 @@ export namespace Components {
      */
     interface CfCodeBlock {
         /**
-          * Draws the block without a header.
+          * Draws the block without a header and a frame. The copy button then lies over the top corner of the code.
           * @default false
          */
         "bare": boolean;
@@ -19100,7 +19100,7 @@ declare namespace LocalJSX {
      */
     interface CfCodeBlock {
         /**
-          * Draws the block without a header.
+          * Draws the block without a header and a frame. The copy button then lies over the top corner of the code.
           * @default false
          */
         "bare"?: boolean;
