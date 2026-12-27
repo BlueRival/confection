@@ -30,7 +30,7 @@
 
 ## Related items
 
-- `skip-link`: comes before the banner and the header.
+- `link` with `variant="skip"`: comes before the banner and the header. `app-shell` brings it.
 - `primary-navigation`: fills the navigation slot, with `variant="on-brand"` on the navy bar.
 - `side-navigation`: the navigation for one section, below the header.
 - `app-footer`: the matching bottom of the page.

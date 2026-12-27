@@ -5980,6 +5980,9 @@ export namespace Components {
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
      * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
+     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
+     * the page layouts with a header bring this link themselves.
      */
     interface CfLink {
         /**
@@ -5998,10 +6001,10 @@ export namespace Components {
          */
         "href": string;
         /**
-          * How the link looks: default, standalone, subtle, or on-brand.
+          * How the link looks: default, standalone, subtle, on-brand, or skip.
           * @default 'default'
          */
-        "variant": 'default' | 'standalone' | 'subtle' | 'on-brand';
+        "variant": 'default' | 'standalone' | 'subtle' | 'on-brand' | 'skip';
     }
     /**
      * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
@@ -14624,6 +14627,9 @@ declare global {
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
      * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
+     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
+     * the page layouts with a header bring this link themselves.
      */
     interface HTMLCfLinkElement extends Components.CfLink, HTMLStencilElement {
     }
@@ -23009,6 +23015,9 @@ declare namespace LocalJSX {
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
      * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
+     * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
+     * the page layouts with a header bring this link themselves.
      */
     interface CfLink {
         /**
@@ -23027,10 +23036,10 @@ declare namespace LocalJSX {
          */
         "href"?: string;
         /**
-          * How the link looks: default, standalone, subtle, or on-brand.
+          * How the link looks: default, standalone, subtle, on-brand, or skip.
           * @default 'default'
          */
-        "variant"?: 'default' | 'standalone' | 'subtle' | 'on-brand';
+        "variant"?: 'default' | 'standalone' | 'subtle' | 'on-brand' | 'skip';
     }
     /**
      * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
@@ -30316,7 +30325,7 @@ declare namespace LocalJSX {
     }
     interface CfLinkAttributes {
         "href": string;
-        "variant": 'default' | 'standalone' | 'subtle' | 'on-brand';
+        "variant": 'default' | 'standalone' | 'subtle' | 'on-brand' | 'skip';
         "external": boolean;
         "arrow": boolean;
     }
@@ -32627,6 +32636,9 @@ declare module "@stencil/core" {
              * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
              * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
              * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+             * With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first
+             * in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. `cf-app-shell` and
+             * the page layouts with a header bring this link themselves.
              */
             "cf-link": LocalJSX.IntrinsicElements["cf-link"] & JSXBase.HTMLAttributes<HTMLCfLinkElement>;
             /**

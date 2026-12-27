@@ -6,6 +6,7 @@ import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import type { SignInHelpLink } from './sign-in-page.types';
+import { skipTo } from '../../../shared/skip-link/skip-link';
 import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -48,7 +49,7 @@ const DEFAULTS = { help: [] as SignInHelpLink[] };
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
-    '../../actions/skip-link/skip-link.css',
+    '../../../shared/skip-link/skip-link.css',
     'sign-in-page.css',
     'sign-in-page.host.css',
   ],
@@ -92,15 +93,7 @@ export class CfSignInPage {
     this.cfSignIn.emit();
   };
 
-  // The skip link names a region inside the shadow root, which a fragment link cannot reach, so it moves focus itself.
-  private readonly skip = (event: MouseEvent): void => {
-    event.preventDefault();
-    const main = this.host.shadowRoot?.querySelector('main');
-    if (main) {
-      main.focus();
-      main.scrollIntoView({ block: 'start' });
-    }
-  };
+  private readonly skip = (event: MouseEvent): void => skipTo(event, this.host.shadowRoot?.querySelector('main'));
 
   private headingGroup(): VNode {
     const Title = headingTag(this.headingLevel, 1);
