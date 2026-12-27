@@ -1,3 +1,7 @@
+## 0.4.32 - 2026-12-27
+
+- Internal: the tests of the time limit pass on a busy machine.
+
 ## 0.4.31 - 2026-12-27
 
 - Added: `annotations` on `burn-down-chart`, `burn-up-chart`, `combo-chart`, `throughput-chart`, `waterfall-chart` and `candlestick-chart`.
