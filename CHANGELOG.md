@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.12.2 - 2026-12-27
+
+- Internal: on the demo pages of the website, every brand is loaded before it is chosen.
+
 ## 0.12.1 - 2026-12-27
 
 - Fixed: the incident notice, the error page and the status page choose their columns by their own width, so nothing runs out of the box in a narrow column.
