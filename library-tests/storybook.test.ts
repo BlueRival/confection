@@ -259,6 +259,23 @@ describe('the menu of the browser', () => {
   });
 });
 
+describe('the links in a sample', () => {
+  it.each(['content-visually-hidden-text', 'content-link-list', 'navigation-breadcrumb', 'actions-skip-link'])('keep the page: %s', async (item) => {
+    const { page, faults } = await open(`components-${item}--docs`, '', 'docs');
+    const url = page.url();
+    // A locator finds the links in the components too.
+    const count = await page.locator('.docs-story a[href]').evaluateAll((links) => {
+      links.forEach((link) => link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true })));
+      return links.length;
+    });
+    expect(count).toBeGreaterThan(0);
+    await page.waitForTimeout(200);
+    expect(page.url()).toBe(url);
+    expect(faults).toEqual([]);
+    await page.close();
+  });
+});
+
 describe('the links to other items', () => {
   it('each lead to a page that exists', () => {
     const stories = path.join(ROOT, 'dist', 'storybook', 'stories');

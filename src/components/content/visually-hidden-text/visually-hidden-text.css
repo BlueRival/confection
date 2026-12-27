@@ -1,5 +1,5 @@
 /* Implements components/visually-hidden-text/spec.md, spec version 0.1.0. */
-/** Visually hidden text is read by screen readers and other assistive technology and is not shown on screen. */
+/** Visually hidden text is words that a screen reader says and the screen does not show. Use it where people who see the page get the meaning from its layout or from a mark. */
 @layer cf.elements {
   .cf-visually-hidden-text:not(:focus):not(:active) {
     position: absolute;
