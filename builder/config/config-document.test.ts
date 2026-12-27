@@ -24,14 +24,14 @@ it('names every setting of the schema once, and no other', () => {
 
 it('names the values of each choice', () => {
   const choices = settings.filter((setting) => setting.choices.length > 0);
-  expect(choices.length).toBeGreaterThan(20);
+  expect(choices.length).toBeGreaterThan(12);
   expect(choices.map(({ path: setting }) => [setting, rows.find((row) => row.setting === setting)?.values])).toEqual(
     choices.map(({ path: setting, choices: values }) => [setting, values.join(', ')]),
   );
 });
 
 it('names the default that the schema gives a setting', () => {
-  const { prefix, sourceMaps, minify, obfuscate, theme, color, terms, place, fiscal, brand } = parseConfig({});
+  const { prefix, sourceMaps, minify, obfuscate, theme, color, terms, fiscal, brand } = parseConfig({});
   const defaults = {
     prefix,
     sourceMaps,
@@ -40,15 +40,12 @@ it('names the default that the schema gives a setting', () => {
     'theme.default': theme.default,
     'color.ramp.chroma': color.ramp.chroma,
     'color.ramp.hueDrift': color.ramp.hueDrift,
+    'color.blend': color.blend,
     'color.seeds.keys[].hex': color.seeds?.keys?.[0]?.hex,
     'terms.tenant': terms.tenant,
-    'terms.identifier': terms.identifier,
     'terms.serviceName': terms.serviceName,
-    'place.region': place.region,
-    'place.postalCode': place.postalCode,
     'fiscal.startMonth': fiscal.startMonth,
     'brand.officialSite': brand.officialSite,
-    'brand.footerLink': brand.footerLink,
   };
   expect(Object.keys(defaults).map(written)).toEqual(Object.values(defaults).map(String));
 });

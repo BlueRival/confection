@@ -404,6 +404,7 @@ export const hindi: Record<TextKey, Text> = {
   primary: 'मुख्य',
   printPage: 'यह पेज प्रिंट करें',
   privacy: 'गोपनीयता',
+  terms: 'शर्तें',
   privacyHint: 'अपना पासवर्ड या पेमेंट कार्ड नंबर जैसी निजी जानकारी शामिल न करें।',
   problem: 'एक समस्या है',
   progress: 'प्रगति',

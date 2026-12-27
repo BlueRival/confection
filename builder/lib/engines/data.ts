@@ -121,10 +121,9 @@ function brandColorFacts(cfg: NormalizedConfig, semantic: Semantic, roles: Token
 // The token of the dark canvas and of the shadow color, by its path in the names of the template, for the sentences that state them. The canvas is read from the dark
 // semantic tokens. The shadow color is a value in the token files and not an alias, so its token is worked out the way the palette chooses the value (palette.mjs).
 function namedTokens(cfg: NormalizedConfig, semantic: Semantic, roles: TokenRoles) {
-  const neutral = (grade: number): string => templatePath(`color.${cfg.neutral.name}.${grade}`, cfg);
   const canvas = aliasAt(flatten(treeOf(semantic.dark)), tokenOf(roles, 'engines.dark-canvas'));
-  const ink = cfg.ink ? tokenOf(roles, 'engines.ink') : neutral(95);
-  return { darkCanvas: templatePath(canvas.slice(1, -1), cfg), shadow: cfg.shape.shadowColor === 'ink' ? ink : neutral(90) };
+  const shadow = cfg.roles.dark === 'ink' ? tokenOf(roles, 'engines.ink') : templatePath(`color.${cfg.neutral.name}.90`, cfg);
+  return { darkCanvas: templatePath(canvas.slice(1, -1), cfg), shadow };
 }
 
 function percentOf(count: number): number {
@@ -187,7 +186,7 @@ export function buildData(
       lineCapValue: iconStyle.lineCap,
       lineJoinValue: iconStyle.lineJoin,
     },
-    band: { name: cfg.band.name, style: cfg.band.style, count: stops.length, stops, percent: percentOf(stops.length) },
+    band: { style: cfg.band.style, count: stops.length, stops, percent: percentOf(stops.length) },
     theme: { default: cfg.theme.default },
     // For the pages that list the action tokens: how primary actions are filled, and whether the accent action is
     // filled with the brand color of the accent family or with a ramp grade.

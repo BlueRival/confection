@@ -58,16 +58,14 @@ export function fontFile(cfg: NormalizedConfig, registry: Registry): string {
   // The drawing style of the icons is a primitive of the type file, because the icons follow the typeface (config/icon-styles.ts).
   const sets = iconSetsOf(registry);
   Object.assign(file, iconStyleTokens(iconStyleOf(cfg.type.iconStyle, sets), sets));
-  if (cfg.compat.fontSizeOrder === 'ascending') {
-    const sizes = file.font.size;
-    Object.assign(file.font, {
-      size: new Map<string, Writable>([
-        ['050', sizes['050']],
-        ['075', sizes['075']],
-        ...Object.entries(sizes).filter(([k]) => k !== '050' && k !== '075'),
-      ]),
-    });
-  }
+  const sizes = file.font.size;
+  Object.assign(file.font, {
+    size: new Map<string, Writable>([
+      ['050', sizes['050']],
+      ['075', sizes['075']],
+      ...Object.entries(sizes).filter(([k]) => k !== '050' && k !== '075'),
+    ]),
+  });
   return toJson(renamePrefix(file, cfg.prefix, cfg.templatePrefix));
 }
 

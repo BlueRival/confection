@@ -1,4 +1,4 @@
 {
-  "color": { "seeds": { "from": "keys", "keys": [{ "hex": "#2557D6", "name": "blue" }, { "hex": "#C2255C", "name": "pink" }] } },
-  "brand": { "officialSite": true, "site": "example.gov" }
+  "color": { "seeds": { "from": "keys", "keys": [{ "hex": "#2557D6", "name": "blue" }, { "hex": "#C2255C", "name": "pink" }] }, "blend": "gradient" },
+  "brand": { "officialSite": true }
 }

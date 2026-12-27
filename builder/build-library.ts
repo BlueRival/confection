@@ -11,7 +11,7 @@ import { readExamples, readSourceItems } from './builders/describe/read-source-i
 import { SOURCE_ITEMS_FILE } from './boundaries/library-description.ts';
 import type { SourceItems } from './boundaries/library-description.ts';
 import { copySource } from './builders/prefix/copy-source.ts';
-import { hasTermRenames, renameTermPath, renameTerms } from './builders/prefix/rename-terms.ts';
+import { hasTermRenames, renameTerms } from './builders/prefix/rename-terms.ts';
 import type { Terms } from './builders/prefix/rename-terms.ts';
 import { hideNames } from './builders/obfuscate/hide-names.ts';
 import { renamePrefix } from './builders/prefix/rename.ts';
@@ -89,7 +89,6 @@ function prepareSource(at: Folders, names: Names, obfuscate: boolean): void {
   const copy = path.join(at.work, 'src');
   copySource(at.source, copy, {
     rename: (text) => (obfuscate ? hideNames(renamed(text, names)) : renamed(text, names)),
-    renamePath: (relative) => renameTermPath(relative, names.terms),
     asIs: at.generated,
     isLeftOut: (file) => file === at.tagTypes || BESIDE_THE_SOURCE.some((end) => file.endsWith(end)),
   });
@@ -154,7 +153,6 @@ export async function buildLibrary(root: string, config: Config, references: str
     items: await readSourceItems(at.components, {
       prefix: config.prefix,
       rename: inNames,
-      renamePath: (relative) => renameTermPath(relative, config.terms),
       written,
       tokens: tokenNames,
     }),

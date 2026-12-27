@@ -1,0 +1,2 @@
+const e={brand:{name:"Orchard",adjective:"Orchard",serviceName:"Services"},theme:{default:"light"},scales:{info:"cyan"},fiscal:{startMonthNumber:1}};export{e as v};
+//# sourceMappingURL=p-C62TjjxE.js.map

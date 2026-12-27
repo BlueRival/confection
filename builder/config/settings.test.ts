@@ -20,7 +20,6 @@ const ANCHORS = ['#2557D6', '#B9473E', '#984FA6', '#05893E', '#E6C13B', '#D2557F
 const families = NAMES.map((name, i) => (ANCHORS[i] === undefined ? { name } : { name, anchor: ANCHORS[i] }));
 const neutral = { name: 'slate', hueFrom: 'blue', tint: 'low' };
 const blue = { name: 'blue', hex: '#2557D6' };
-const ON_INK = { brandSurface: 'ink', darkCanvas: 'ink' };
 const INK = { name: 'ink', hex: '#101820' };
 const explicit = { brand: [blue], families, neutral };
 
@@ -29,11 +28,6 @@ const seeded = (change: object, base: object = {}): Pair => [{ color: { seeds, .
 const spelled = (change: object): Pair => [{ color: explicit }, { color: { ...explicit, ...change } }];
 const typed = (change: object): Pair => [{ type }, { type: { ...type, ...change } }];
 const top = (key: string, value: object): Pair => [{ name: 'Example' }, { name: 'Example', [key]: value }];
-const STOPS = [
-  { hex: '#112233', name: 'night' },
-  { hex: '#AA3344', name: 'dusk' },
-];
-const band = (change: object): Pair => [{ signature: { band: { stops: STOPS } } }, { signature: { band: { stops: STOPS, ...change } } }];
 const role = (name: string, family: string): readonly [string, Pair] => [`color.roles.${name}`, spelled({ roles: { [name]: family } })];
 
 const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
@@ -63,13 +57,7 @@ const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   ['color.brand[].hex', spelled({ brand: [{ ...blue, hex: '#2D6A4F' }] })],
   ['color.brand[].description', spelled({ brand: [{ ...blue, description: 'Our blue.' }] })],
   // The label is in the description of the ink, for a brand color of that name.
-  [
-    'color.brand[].label',
-    [spelled({ brand: [blue, INK], roles: ON_INK })[1], spelled({ brand: [blue, { ...INK, label: 'Our ink' }], roles: ON_INK })[1]],
-  ],
-  ['color.brand[].title', spelled({ brand: [{ ...blue, title: 'Our blue' }] })],
-  ['color.brand[].role', spelled({ brand: [{ ...blue, role: 'Our blue.' }] })],
-  ['color.brand[].summary', spelled({ brand: [{ ...blue, summary: 'Our blue.' }] })],
+  ['color.brand[].label', [spelled({ brand: [blue, INK] })[1], spelled({ brand: [blue, { ...INK, label: 'Our ink' }] })[1]]],
   ['color.official[].name', spelled({ official: [{ name: 'print', hex: '#112233' }] })],
   ['color.official[].hex', spelled({ official: [{ name: 'print', hex: '#112233' }] })],
   [
@@ -88,50 +76,25 @@ const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   role('warning', 'red'),
   role('accent', 'purple'),
   role('info', 'purple'),
-  [
-    'color.roles.gradientEnd',
-    [spelled({ roles: { primaryAction: 'gradient' } })[1], spelled({ roles: { primaryAction: 'gradient', gradientEnd: 'green' } })[1]],
-  ],
-  ['color.roles.brandSurface', seeded({ roles: { brandSurface: 'ink' } }, { ink: '#401020' })],
-  ['color.roles.darkCanvas', seeded({ roles: { darkCanvas: 'ink' } }, { ink: '#401020' })],
-  ['color.roles.primaryAction', seeded({ roles: { primaryAction: 'gradient' } })],
-  ['color.roles.accentAction', seeded({ roles: { accentAction: 'solid' } })],
-  ['color.officialCell', spelled({ officialCell: 'hex' })],
+  ['color.blend', seeded({ blend: 'gradient' })],
   ['type.headings.category', typed({ headings: { category: 'serif-slab' } })],
   ['type.headings.family', typed({ headings: { family: 'Aleo' } })],
   ['type.body.category', typed({ body: { category: 'serif-slab' } })],
   ['type.body.family', typed({ body: { family: 'Inter' } })],
   ['type.plain.family', typed({ plain: { family: 'JetBrains Mono' } })],
-  ['type.site', typed({ site: 'Inter' })],
-  ['type.host', typed({ host: 'google' })],
   ['type.iconStyle', typed({ iconStyle: 'sharp' })],
   ['shape.corners', [{}, { shape: { corners: 12 } }]],
   ['shape.lines', [{}, { shape: { lines: 'strong' } }]],
-  ['shape.containers', [{}, { shape: { containers: 'rounder' } }]],
-  ['shape.badges', [{}, { shape: { badges: 'same' } }]],
   ['shape.elevation', [{}, { shape: { elevation: 'flat' } }]],
-  ['shape.shadowColor', [{ color: { seeds, ink: '#401020' } }, { color: { seeds, ink: '#401020' }, shape: { shadowColor: 'ink' } }]],
-  ['signature.band.name', band({ name: 'ribbon' })],
-  ['signature.band.style', band({ style: 'stripes' })],
-  ['signature.band.description', band({ description: 'from the sign' })],
-  ['signature.band.note', band({ note: 'as on the sign' })],
-  ['signature.band.stops[]', band({ stops: ['#112233', '#33AA44'] })],
-  ['signature.band.stops[].hex', band({ stops: [STOPS[0], { hex: '#33AA44', name: 'dusk' }] })],
-  ['signature.band.stops[].name', band({ stops: [STOPS[0], { hex: '#AA3344', name: 'brick' }] })],
   ['brand.formalName', top('brand', { formalName: 'Example Incorporated' })],
   ['brand.reference', top('brand', { reference: 'the Example' })],
   ['brand.adjective', top('brand', { adjective: 'Exemplary' })],
-  ['brand.site', top('brand', { site: 'example.com' })],
   ['brand.officialSite', top('brand', { officialSite: true })],
-  ['brand.footerLink', top('brand', { footerLink: 'Legal' })],
   ['terms.serviceName', top('terms', { serviceName: 'Tools' })],
-  ['place.region', top('place', { region: 'CA' })],
-  ['place.postalCode', top('place', { postalCode: '94105' })],
   ['fiscal.startMonth', top('fiscal', { startMonth: 'July' })],
-  ['compat.fontSizeOrder', top('compat', { fontSizeOrder: 'trailing' })],
 ]);
-// What a theme does not show: build-library.test.ts builds a library with each of these. The last three allow one value.
-const ELSEWHERE = ['terms.tenant', 'terms.identifier', 'sourceMaps', 'minify', 'obfuscate', 'schema', 'color.chart', 'type.plain.category'];
+// What a theme does not show: build-library.test.ts builds a library with each of these. The last two allow one value.
+const ELSEWHERE = ['terms.tenant', 'sourceMaps', 'minify', 'obfuscate', 'schema', 'type.plain.category'];
 // These have an effect in one form of the color section alone, and the pair here is of that form.
 const IN_ONE_FORM = ['color.neutral.hue'];
 
@@ -174,4 +137,15 @@ describe('a setting of the config', () => {
 it('says that the neutral has no hue by name when the config lists its families', async () => {
   const { report } = await made({ color: { ...explicit, neutral: { ...neutral, hue: 'warm' } } });
   expect(report).toContain('color.neutral.hue has no effect: with color.families, set the hue of the neutral with hueFrom or hueHex.');
+});
+
+// A brand file states principles that hold for the whole library. Each component and part takes its look from them. The font of headings is one.
+it('has no setting for a single component or part', () => {
+  const folder = path.join(import.meta.dirname, '..', '..', 'src', 'components');
+  const components = fs.globSync('*/*/', { cwd: folder }).map((one) => path.basename(one).replaceAll('-', ''));
+  const parts = ['background', 'band', 'canvas', 'container', 'dialog', 'field', 'footer', 'header', 'identifier', 'link', 'surface'];
+  const words = settingsOfSchema().flatMap(({ path: setting }) => setting.toLowerCase().split(/[.[\]]+/));
+  const named = words.filter((word) => [...components, ...parts].some((part) => word === part || word === `${part}s`) || word.endsWith('action'));
+  expect(components.length).toBeGreaterThan(200);
+  expect([...new Set(named)]).toEqual(['headings']);
 });

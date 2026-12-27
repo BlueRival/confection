@@ -107,7 +107,7 @@ export class CfAppFooter {
                 <p class="cf-site-identifier__account">{this.accountName}</p>
               </div>
               <ul class="cf-site-identifier__links">
-                {(this.metaLinks ?? identifierLinks(this.host, '/terms')).map((link) => (
+                {(this.metaLinks ?? identifierLinks(this.host)).map((link) => (
                   <li>
                     <a class="cf-site-identifier__link" href={link.href}>
                       {link.label}

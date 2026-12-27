@@ -59,7 +59,7 @@ const IN_SOURCE_NAMES = {
       ],
     },
   },
-  brand: { officialSite: true, site: 'example.gov' },
+  brand: { officialSite: true },
 };
 
 // The four builds share nothing, so they run at the same time. Four builds take about 3 seconds here, more on a small, busy machine, so the
@@ -180,13 +180,13 @@ describe('a config with another prefix and other color families', () => {
 });
 
 describe('a config with words of its own', () => {
-  it('names the identifier and the account in its words, in the copy and in the stylesheet of the classes', () => {
-    const identifier = text('public', '.build', 'src', 'components', 'navigation', 'county-identifier', 'county-identifier.tsx');
-    expect(identifier).toContain("tag: 'ec-county-identifier'");
+  it('names the account in its words, in the copy and in the stylesheet of the classes', () => {
+    const identifier = text('public', '.build', 'src', 'components', 'navigation', 'site-identifier', 'site-identifier.tsx');
+    expect(identifier).toContain("tag: 'ec-site-identifier'");
     expect(identifier).toContain("@Prop() department = '';");
     const sheet = text('public', 'src', 'generated', 'elements.css');
-    expect(sheet).toContain('.ec-county-identifier__department');
-    expect(sheet).not.toContain('site-identifier');
+    expect(sheet).toContain('.ec-site-identifier__department');
+    expect(sheet).not.toContain('site-identifier__account');
   });
 
   it('names the values of the email templates in its words', () => {
@@ -240,9 +240,9 @@ describe('the items that the step before the build hands on', () => {
     expect(names('source', 'drill-down').map((token) => token.replaceAll('.', '-'))).toEqual(expect.arrayContaining(read));
   });
 
-  it('carry their guidance in the words of the config, every one of them', () => {
-    expect(itemOf('public', 'app-footer')?.guidance?.relatedItems).toContain('`county-identifier`');
-    expect(itemOf('source', 'app-footer')?.guidance?.relatedItems).toContain('`site-identifier`');
+  it('carry their guidance in the names of the config, every one of them', () => {
+    const guidanceOf = ['source', 'public'].map((name) => JSON.stringify(itemOf(name, 'chart-tooltip')?.guidance));
+    expect(guidanceOf).toEqual([expect.stringContaining('`cf-chart-tooltip`'), expect.stringContaining('`ec-chart-tooltip`')]);
     expect(
       itemsOf('source')
         .items.filter((item) => item.guidance === undefined)
@@ -250,10 +250,9 @@ describe('the items that the step before the build hands on', () => {
     ).toEqual([]);
   });
 
-  it('carry the words of the config in their id and in the settings of their samples', () => {
-    const identifier = itemOf('public', 'county-identifier');
-    expect(identifier?.title).toBe('County identifier');
-    expect(identifier?.samples[0]?.tag).toBe('ec-county-identifier');
+  it('carry the words of the config in the settings of their samples', () => {
+    const identifier = itemOf('public', 'site-identifier');
+    expect(identifier?.samples[0]?.tag).toBe('ec-site-identifier');
     expect(Object.keys(identifier?.samples[0]?.settings ?? {})).toContain('department');
   });
 });

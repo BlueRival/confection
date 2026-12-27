@@ -122,8 +122,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
     "body": { "family": "System UI" },
     "plain": { "family": "System Mono" }
   },
-  "shape": { "corners": 24, "lines": "fine" },
-  "signature": { "band": { "style": "none" } }
+  "shape": { "corners": 24, "lines": "fine" }
 }
 ```
 
@@ -152,8 +151,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
     "body": { "family": "System UI" },
     "plain": { "family": "System Mono" }
   },
-  "shape": { "corners": 24, "lines": "fine", "elevation": "flat" },
-  "signature": { "band": { "style": "none" } }
+  "shape": { "corners": 24, "lines": "fine", "elevation": "flat" }
 }
 ```
 

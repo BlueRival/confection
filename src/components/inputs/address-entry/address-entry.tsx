@@ -2,12 +2,11 @@
 // shadow root.
 import { AttachInternals, Component, Element, Method, Prop, State, Watch, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { DEFAULT_STATE, FIELDS, STATES } from './address-entry.helpers';
+import { DEFAULT_STATE, EXAMPLE_ZIP, FIELDS, STATES } from './address-entry.helpers';
 import type { AddressErrors, AddressField, AddressValues } from './address-entry.types';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
 import { textOf } from '../../../shared/language/language';
-import { values } from '../../../generated/values';
 import { fieldText } from '../../../shared/event-target';
 
 /**
@@ -135,7 +134,7 @@ export class CfAddressEntry {
   // The error message for the value of a field, in the language of the page, or an empty string.
   private problem(field: AddressField, value: string): string {
     const key = field.check(value);
-    return key ? textOf(this.host, key, { example: values.place.postalCode }) : '';
+    return key ? textOf(this.host, key, { example: EXAMPLE_ZIP }) : '';
   }
 
   private check(): boolean {

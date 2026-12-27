@@ -104,6 +104,10 @@ describe('the command', () => {
     expect(printed).toEqual([message]);
   });
 
+  it('stops when the font of the brand was not measured', async () => {
+    await expect(matchFont(import.meta.filename, async () => Promise.resolve([]))).rejects.toThrow('match-font.test.ts was not measured');
+  });
+
   it('prints the report and ends well', async () => {
     const printed: string[] = [];
     expect(

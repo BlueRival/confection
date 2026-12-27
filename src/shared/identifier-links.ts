@@ -8,11 +8,11 @@ export interface IdentifierLink {
   href: string;
 }
 
-/** The four standard links. Their addresses stay the same in every language. The config names the terms link; the caller gives its address. */
-export const identifierLinks = (where: Element, terms: string): IdentifierLink[] => [
+/** The four standard links. Their addresses stay the same in every language. */
+export const identifierLinks = (where: Element): IdentifierLink[] => [
   { label: textOf(where, 'accessibility'), href: '/accessibility' },
   { label: textOf(where, 'privacy'), href: '/privacy' },
-  { label: values.brand.footerLink, href: terms },
+  { label: textOf(where, 'terms'), href: '/terms' },
   { label: textOf(where, 'contact'), href: '/contact' },
 ];
 

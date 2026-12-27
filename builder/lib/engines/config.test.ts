@@ -15,7 +15,6 @@ const context = { templatePrefix: 'tp' };
 type Color = Config['color'];
 type Family = NonNullable<Color['families']>[number];
 type Role = Config['type']['body'];
-type Band = NonNullable<Config['signature']>['band'];
 
 const FAMILIES: readonly Family[] = [
   { name: 'blue' },
@@ -29,12 +28,10 @@ const FAMILIES: readonly Family[] = [
 ];
 const BRAND = [{ name: 'blue', hex: '#2557d6' }];
 const NEUTRAL = { name: 'slate', hueFrom: 'blue', tint: 'low' } as const;
-const SIGNATURE = { band: { style: 'gradient', stops: ['#112233', 'brand:blue'] } } as const;
 
-const base: Config = parseConfig({ color: { brand: BRAND, families: FAMILIES, neutral: NEUTRAL }, signature: SIGNATURE });
+const base: Config = parseConfig({ color: { brand: BRAND, families: FAMILIES, neutral: NEUTRAL } });
 
 const withColor = (patch: Partial<Color>): Config => ({ ...base, color: { ...base.color, ...patch } });
-const withBand = (band: Band): Config => ({ ...base, signature: { band } });
 const withType = (patch: Partial<Config['type']>): Config => ({ ...base, type: { ...base.type, ...patch } });
 const withRoles = (roles: NonNullable<Color['roles']>): Config => withColor({ roles });
 const run = (config: Config) => normalizeConfig(config, context, registry);
@@ -53,7 +50,7 @@ describe('normalizeConfig of a full explicit config', () => {
     const result = run({
       ...withColor({
         brand: [
-          { name: 'blue', hex: '#2557d6', label: 'Blue', role: 'Primary' },
+          { name: 'blue', hex: '#2557d6', label: 'Blue' },
           { name: 'ink', hex: '#101820' },
         ],
         official: [{ name: 'gold', hex: '#aa8800', description: 'A record.' }],
@@ -62,7 +59,7 @@ describe('normalizeConfig of a full explicit config', () => {
       theme: { default: 'dark' },
     });
     expect(result.brand).toEqual([
-      { name: 'blue', hex: '#2557D6', label: 'Blue', role: 'Primary' },
+      { name: 'blue', hex: '#2557D6', label: 'Blue' },
       { name: 'ink', hex: '#101820' },
     ]);
     expect(result.official).toEqual([{ name: 'gold', hex: '#AA8800', description: 'A record.' }]);
@@ -82,21 +79,14 @@ describe('normalizeConfig of a full explicit config', () => {
   it('keeps every default and says each one in a note, in the order the sections are read', () => {
     const result = run(base);
     expect(result.notes).toEqual([
-      'color.roles.brandSurface is not set. The builder used "primary".',
-      'color.roles.darkCanvas is not set. The builder used "neutral".',
-      'color.roles.primaryAction is not set. The builder used "solid".',
       'type.body.family is not set. The builder took Atkinson Hyperlegible Next, the first tested family in sans-humanist.',
       'type.headings.family is not set. The builder took Atkinson Hyperlegible Next, the first tested family in sans-humanist.',
       'type.plain.family is not set. The builder took Fira Code, the first tested family in mono.',
       'shape.corners is not set. The builder used 4.',
       'shape.lines is not set. The builder used "regular".',
-      'shape.containers is not set. The builder used "same".',
-      'shape.badges is not set. The builder used "pill".',
       'shape.elevation is not set. The builder used "soft".',
-      'shape.shadowColor is not set. The builder used "neutral".',
     ]);
-    expect(result.shape).toEqual({ corners: 4, lines: 'regular', containers: 'same', badges: 'pill', elevation: 'soft', shadowColor: 'neutral' });
-    expect(result.compat).toEqual({ fontSizeOrder: 'ascending' });
+    expect(result.shape).toEqual({ corners: 4, lines: 'regular', elevation: 'soft' });
   });
 });
 
@@ -213,57 +203,46 @@ describe('normalizeConfig neutral', () => {
   });
 });
 
+const FAMILY_OF_ROLE = {
+  primary: 'blue',
+  error: 'red',
+  visited: 'purple',
+  success: 'green',
+  warning: 'yellow',
+  accent: 'pink',
+  info: 'cyan',
+  neutral: 'slate',
+};
+
 describe('normalizeConfig roles', () => {
-  it('takes the family each role names, the options, the accent action, and the end of the gradient', () => {
-    const result = run(
-      withRoles({
-        primary: 'cyan',
-        error: 'pink',
-        brandSurface: 'ink',
-        darkCanvas: 'ink',
-        primaryAction: 'bright',
-        accentAction: 'solid',
-        gradientEnd: 'green',
-      }),
-    );
-    expect(result.roles).toEqual({
-      primary: 'cyan',
-      error: 'pink',
-      visited: 'purple',
-      success: 'green',
-      warning: 'yellow',
-      accent: 'pink',
-      info: 'cyan',
-      neutral: 'slate',
-      brandSurface: 'ink',
-      darkCanvas: 'ink',
-      primaryAction: 'bright',
-      accentAction: 'solid',
-      gradientEnd: 'green',
-    });
-    expect(result.notes.filter((note) => note.startsWith('color.roles'))).toEqual([]);
+  it('takes the family each role names', () => {
+    const { primary, error, success } = run(withRoles({ primary: 'cyan', error: 'pink' })).roles;
+    expect([primary, error, success]).toEqual(['cyan', 'pink', 'green']);
   });
 
-  it('gives the info family to the gradient end and turns the accent action off with no note when the config says neither', () => {
-    expect(run(base).roles).toEqual({
-      primary: 'blue',
-      error: 'red',
-      visited: 'purple',
-      success: 'green',
-      warning: 'yellow',
-      accent: 'pink',
-      info: 'cyan',
-      neutral: 'slate',
-      brandSurface: 'primary',
-      darkCanvas: 'neutral',
-      primaryAction: 'solid',
-      accentAction: 'none',
-      gradientEnd: 'cyan',
-    });
+  it('gives a brand with one color no ink, a solid main action and no accent action', () => {
+    expect(run(base).roles).toEqual({ ...FAMILY_OF_ROLE, dark: 'none', primaryAction: 'solid', accentAction: 'none' });
   });
 
-  it('keeps an accent action of none the config gives', () => {
-    expect(run(withRoles({ accentAction: 'none' })).roles.accentAction).toBe('none');
+  it.each([
+    ['the ink of the config', withColor({ ink: '#101820' })],
+    ['a brand color named ink', withColor({ brand: [...BRAND, { name: 'ink', hex: '#101820' }] })],
+  ])('uses %s for the dark surfaces', (_what, config) => {
+    expect(run(config).roles.dark).toBe('ink');
+  });
+
+  it('fills the main action with a gradient when the colors of the brand blend', () => {
+    expect((['none', 'gradient', 'stripes'] as const).map((blend) => run(withColor({ blend })).roles.primaryAction)).toEqual([
+      'solid',
+      'gradient',
+      'solid',
+    ]);
+  });
+
+  it('has an accent action when the brand states an accent color, and none when the builder made it', () => {
+    const config = withColor({ brand: [...BRAND, { name: 'pink', hex: '#9E1F55' }] });
+    const made = normalizeConfig(config, { ...context, stated: ['blue'] }, registry);
+    expect([run(config).roles.accentAction, made.roles.accentAction]).toEqual(['solid', 'none']);
   });
 
   it.each([
@@ -271,11 +250,6 @@ describe('normalizeConfig roles', () => {
       'a role family that does not exist',
       withRoles({ warning: 'teal' }),
       'config.color.roles.warning: expected one of the families: blue, red, purple, green, yellow, pink, cyan, slate',
-    ],
-    [
-      'a gradient end that does not exist',
-      withRoles({ gradientEnd: 'teal' }),
-      'config.color.roles.gradientEnd: expected one of the families: blue, red, purple, green, yellow, pink, cyan, slate',
     ],
   ])('stops on %s', (_what, config, message) => {
     expect(failure(config)).toBe(message);
@@ -322,54 +296,25 @@ describe('normalizeConfig ramp and chart', () => {
 });
 
 describe('normalizeConfig band', () => {
-  it('turns each kind of stop into a hex, with the brand color it points to', () => {
-    const result = run(
-      withBand({
-        name: 'edge',
-        style: 'stripes',
-        description: 'Two bars.',
-        note: 'Keep.',
-        stops: ['brand:blue', '#aabbcc', { hex: '#ddeeff', name: 'pale' }],
-      }),
-    );
-    expect(result.band).toEqual({
-      name: 'edge',
+  const colors = [...BRAND, ...['one', 'two', 'three', 'four', 'five', 'six'].map((name) => ({ name, hex: '#aabbcc' }))];
+
+  it('has the colors that the brand states, and no color that the builder made', () => {
+    const config = withColor({ brand: colors.slice(0, 3), blend: 'stripes' });
+    expect(normalizeConfig(config, { ...context, stated: ['blue', 'two'] }, registry).band).toEqual({
       style: 'stripes',
-      description: 'Two bars.',
-      note: 'Keep.',
-      stops: [{ ref: 'blue', hex: '#2557D6', name: 'blue' }, { hex: '#AABBCC' }, { hex: '#DDEEFF', name: 'pale' }],
+      stops: [
+        { hex: '#2557D6', name: 'blue' },
+        { hex: '#AABBCC', name: 'two' },
+      ],
     });
   });
 
-  it('names a band that has no name, and drops the stops of a band of none', () => {
-    expect(run(withBand({ style: 'none', stops: ['#aabbcc'] })).band).toEqual({ name: 'brand band', style: 'none', stops: [] });
-    expect(run(withBand({ name: 'plain', style: 'none' })).band.name).toBe('plain');
-    expect(run(withBand({ style: 'gradient', stops: ['#aabbcc'] })).band.name).toBe('brand band');
+  it('has six colors at most', () => {
+    expect(run(withColor({ brand: colors, blend: 'gradient' })).band.stops).toHaveLength(6);
   });
 
-  it.each<[string, Band, string]>([
-    ['no band', undefined, 'config.signature.band: expected a mapping with style and stops'],
-    ['no style', { stops: ['#aabbcc'] }, 'config.signature.band.style: expected "gradient", "stripes", or "none"'],
-    ['no stops', { style: 'gradient' }, 'config.signature.band.stops: expected 1 to 6 stops'],
-    ['no stop in the list', { style: 'gradient', stops: [] }, 'config.signature.band.stops: expected 1 to 6 stops'],
-    ['seven stops', { style: 'gradient', stops: Array.from({ length: 7 }, () => '#aabbcc') }, 'config.signature.band.stops: expected 1 to 6 stops'],
-    [
-      'a stop of a brand color that does not exist',
-      { style: 'gradient', stops: ['brand:teal'] },
-      'config.signature.band.stops[0]: brand:teal does not name a color in color.brand',
-    ],
-    [
-      'a stop that is not a hex',
-      { style: 'gradient', stops: ['#aabbcc', 'blue'] },
-      'config.signature.band.stops[1]: expected a 6-digit hex color such as #0052D8, got "blue"',
-    ],
-    [
-      'a stop mapping with a bad hex',
-      { style: 'gradient', stops: [{ hex: 'z' }] },
-      'config.signature.band.stops[0].hex: expected a 6-digit hex color such as #0052D8, got "z"',
-    ],
-  ])('stops on %s', (_what, band, message) => {
-    expect(failure(withBand(band))).toBe(message);
+  it('has none when the colors do not blend', () => {
+    expect(run(withColor({ brand: colors })).band).toEqual({ style: 'none', stops: [] });
   });
 });
 
@@ -456,25 +401,13 @@ describe('normalizeConfig type', () => {
     };
     expect(() => normalizeConfig(base, context, stock)).toThrow('families.Inter.weights');
   });
-
-  it('stops on the removed size scale order', () => {
-    // A key the type no longer has, as an old config file holds it.
-    const removed = { sizeScaleOrder: 'trailing' };
-    const type: Config['type'] = { ...base.type, ...removed };
-    expect(failure({ ...base, type })).toBe('config.type.sizeScaleOrder: moved to compat.fontSizeOrder');
-  });
 });
 
-describe('normalizeConfig compat and shape', () => {
-  it('reads the font size order and the shape the config gives, and notes nothing for them', () => {
-    const shape = { corners: 0, lines: 'strong', containers: 'rounder', badges: 'same', elevation: 'layered', shadowColor: 'ink' } as const;
-    const result = run({ ...base, compat: { fontSizeOrder: 'trailing' }, shape });
-    expect(result.compat).toEqual({ fontSizeOrder: 'trailing' });
+describe('normalizeConfig shape', () => {
+  it('keeps the shape the config gives, and notes nothing for it', () => {
+    const shape = { corners: 0, lines: 'strong', elevation: 'layered' } as const;
+    const result = run({ ...base, shape });
     expect(result.shape).toEqual(shape);
     expect(result.notes.filter((note) => note.startsWith('shape.'))).toEqual([]);
-  });
-
-  it('uses the default font size order for a compat section with no order', () => {
-    expect(run({ ...base, compat: {} }).compat).toEqual({ fontSizeOrder: 'ascending' });
   });
 });

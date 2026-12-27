@@ -6,7 +6,7 @@
 
 - The top of a web page: use `site-identifier` or `app-header`.
 - The top of a printed document: use `document-title-block`.
-- The 4 color stripe above the band: use the brand band row of the email layout.
+- The line in the brand colors above the band: use the brand band row of the email layout.
 
 ## Content rules
 

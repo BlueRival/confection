@@ -23,7 +23,6 @@ const FAMILIES = [
 ];
 const config = parseConfig({
   color: { brand: [{ name: 'blue', hex: '#2557d6' }], families: FAMILIES, neutral: { name: 'slate', hueFrom: 'blue', tint: 'low' } },
-  signature: { band: { style: 'gradient', stops: ['#112233', '#445566'] } },
 });
 const files: ReadonlyMap<string, string> = generateTokens(config, { templatePrefix: 'tp', prefix: 'zz', registry, tokenRoles: roles }).files;
 const RAMPS = 'foundations/tokens/primitive/color-ramps.tokens.json';

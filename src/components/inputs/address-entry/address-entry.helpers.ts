@@ -1,4 +1,3 @@
-import { values } from '../../../generated/values';
 import type { AddressField, StateOption } from './address-entry.types';
 
 // The 50 states and the District of Columbia.
@@ -57,7 +56,10 @@ export const STATES: StateOption[] = [
 ].map(([value, label]) => ({ value: value ?? '', label: label ?? '' }));
 
 // The state that shows before the user chooses one.
-export const DEFAULT_STATE = values.place.region;
+export const DEFAULT_STATE = 'NY';
+
+// The ZIP code that a message shows as an example.
+export const EXAMPLE_ZIP = '10001';
 
 // The five fields, in order. The messages are the ones in the content rules of the specification.
 export const FIELDS: AddressField[] = [

@@ -26,16 +26,19 @@ it.each([
   }
 });
 
-it('stops at token values that have no surface of the code block', () => {
+it.each([
+  ['the surface of the code block', {}, 'The tokens have no color.background.surface-sunken, the surface of the code block.'],
+  ['the colors of the code', { 'color.background.surface-sunken': '#FFFFFF' }, 'The palette has no neutral family'],
+])('stops at token values that do not have %s', (_what, light, message) => {
   const choices = parseCodeColorChoices(registryOf(STOCK_FOLDER).text(CODE_COLOR_CHOICES_FILE));
   const source = {
     prefix: 'zz',
     theme: 'light' as const,
     roles: { primary: 'blue', neutral: 'slate' },
     surface: 'color.background.surface-sunken',
-    light: {},
-    dark: {},
+    light,
+    dark: light,
     choices,
   };
-  expect(() => describeCodeColors(source)).toThrow('The tokens have no color.background.surface-sunken, the surface of the code block.');
+  expect(() => describeCodeColors(source)).toThrow(message);
 });

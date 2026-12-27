@@ -1,7 +1,5 @@
 // The config at the edge that takes it: what a wrong config is told, and what a config with nothing in it becomes.
 import { describe, expect, it } from 'vitest';
-import fs from 'node:fs';
-import path from 'node:path';
 import { parseConfig } from './parse-config.ts';
 import type { JsonValue } from '../pipeline/schemas.ts';
 
@@ -19,8 +17,8 @@ describe('a config with nothing in it', () => {
     const config = parseConfig({});
     expect(config.prefix).toBe('cf');
     expect(config.theme.default).toBe('light');
-    expect(config.brand).toEqual({ officialSite: false, footerLink: 'Terms' });
-    expect(config.terms).toEqual({ tenant: 'account', identifier: 'site', serviceName: 'Services' });
+    expect(config.brand).toEqual({ officialSite: false });
+    expect(config.terms).toEqual({ tenant: 'account', serviceName: 'Services' });
     expect(config.fiscal.startMonth).toBe('January');
   });
 });
@@ -84,12 +82,6 @@ describe('a wrong config', () => {
     ],
   ])('with %s is told what is wrong', (_what, raw, message) => {
     expect(problemsOf(raw)).toContain(message);
-  });
-
-  it('with a band stop that names no brand color is told the brand colors', () => {
-    const raw = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'fixtures', 'public.json'), 'utf8'));
-    const stopped = { ...raw, signature: { ...raw.signature, band: { ...raw.signature?.band, stops: ['brand:mauve'] } } };
-    expect(problemsOf(stopped)).toContain('signature.band.stops.0: "mauve" is not in color.brand (red, blue, ');
   });
 
   it('is told every problem, one on each line', () => {

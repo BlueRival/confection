@@ -64,11 +64,8 @@ export function list<Item extends z.ZodType>(item: Item, { min, max }: Size = {}
 }
 
 const KINDS = ['text', 'map', 'list'] as const;
-const kindSchema = z.enum(KINDS);
-type Kind = z.infer<typeof kindSchema>;
-const schemaOfAny = z.custom<z.ZodType>((value) => value instanceof z.ZodType);
-const byKindSchema = z.object({ text: schemaOfAny.optional(), map: schemaOfAny.optional(), list: schemaOfAny.optional() });
-type ByKind = z.infer<typeof byKindSchema>;
+type Kind = (typeof KINDS)[number];
+type ByKind = { readonly [K in Kind]?: z.ZodType };
 
 const kindOf = <Value>(value: Value, emptyIsText: boolean): Kind | undefined => {
   if (typeof value === 'string' || (emptyIsText && value === null)) {

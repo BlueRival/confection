@@ -26,16 +26,16 @@ export const BRANDS = {
   sharp: {
     color: { ...keys('#0A0A0A'), neutral: { tint: 'none' } },
     type: fonts('Cardo', 'Cardo', 'Atkinson Hyperlegible Mono'),
-    shape: { corners: 0, lines: 'fine', containers: 'same', badges: 'same', elevation: 'flat' },
+    shape: { corners: 0, lines: 'fine', elevation: 'flat' },
   },
   round: {
-    color: { ...keys('#FFE600', '#FF2E93'), neutral: { tint: 'medium' } },
+    color: { ...keys('#FFE600', '#FF2E93'), neutral: { tint: 'medium' }, blend: 'gradient' },
     type: fonts('Montserrat', 'Montserrat', 'Fira Code'),
-    shape: { corners: 24, lines: 'strong', containers: 'rounder', badges: 'pill', elevation: 'layered' },
+    shape: { corners: 24, lines: 'strong', elevation: 'layered' },
   },
   bank: { color: keys('#0B2545', '#B8860B'), type: fonts('Source Serif 4', 'Work Sans', 'JetBrains Mono'), shape: { corners: 4, lines: 'fine' } },
-  clinic: { color: keys('#00857C', '#F26B4E'), type: fonts('Manrope', 'Manrope', 'JetBrains Mono'), shape: { corners: 12, containers: 'rounder' } },
-  shop: { color: keys('#D7263D'), type: fonts('Aleo', 'DM Sans', 'Fira Code'), shape: { corners: 2, lines: 'strong', badges: 'same' } },
+  clinic: { color: keys('#00857C', '#F26B4E'), type: fonts('Manrope', 'Manrope', 'JetBrains Mono'), shape: { corners: 12 } },
+  shop: { color: keys('#D7263D'), type: fonts('Aleo', 'DM Sans', 'Fira Code'), shape: { corners: 2, lines: 'strong' } },
   software: { color: keys('#5B3DF5', '#14B8A6'), type: fonts('Poppins', 'Inter', 'JetBrains Mono'), shape: { corners: 8, elevation: 'layered' } },
 } as const;
 export type Brand = keyof typeof BRANDS;

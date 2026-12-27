@@ -12,7 +12,6 @@ export const libraryValuesSchema = z
         officialSite: z.boolean(),
         // What an official site is, after the words "An official": "Example website", or "website of the Example Office".
         officialWebsite: z.string(),
-        footerLink: z.string(),
         serviceName: z.string(),
       })
       .readonly(),
@@ -22,7 +21,6 @@ export const libraryValuesSchema = z
     band: z.object({ count: z.number().int().min(0) }).readonly(),
     // The names of the color families that the tokens of the sequential scales are named after.
     scales: z.object({ info: z.string().min(1) }).readonly(),
-    place: z.object({ region: z.string(), postalCode: z.string() }).readonly(),
     fiscal: z.object({ startMonth: z.string(), startMonthNumber: z.number().int().min(1).max(12) }).readonly(),
   })
   .readonly();

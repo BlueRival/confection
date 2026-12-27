@@ -26,7 +26,6 @@ const FAMILIES = [
 const cfg = normalizeConfig(
   parseConfig({
     color: { brand: [{ name: 'blue', hex: '#2557d6' }], families: FAMILIES, neutral: { name: 'slate', hueFrom: 'blue', tint: 'low' } },
-    signature: { band: { style: 'none' } },
   }),
   { templatePrefix: 'tp', prefix: 'zz' },
   registry,

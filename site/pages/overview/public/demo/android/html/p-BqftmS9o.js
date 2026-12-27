@@ -1,2 +1,0 @@
-const e={brand:{name:"Android",adjective:"Android",footerLink:"Terms",serviceName:"Services"},theme:{default:"light"},scales:{info:"cyan"},place:{region:"NY",postalCode:"10001"},fiscal:{startMonthNumber:1}};export{e as v};
-//# sourceMappingURL=p-BqftmS9o.js.map

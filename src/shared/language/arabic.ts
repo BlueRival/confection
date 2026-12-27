@@ -433,6 +433,7 @@ export const arabic: Record<TextKey, Text> = {
   primary: 'الأساسي',
   printPage: 'طباعة هذه الصفحة',
   privacy: 'الخصوصية',
+  terms: 'الشروط',
   privacyHint: 'لا تُدرج معلومات شخصية، مثل كلمة المرور أو رقم بطاقة الدفع.',
   problem: 'توجد مشكلة',
   progress: 'التقدم',

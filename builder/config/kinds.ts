@@ -69,7 +69,3 @@ export function choice<const Values extends readonly [string | number, ...(strin
   marks.add(schema, { choices: values });
   return schema;
 }
-
-const SITE_NAME = /^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)*$/;
-/** A site, mail domain, or service domain: host names separated by dots, with no scheme, port, or path. */
-export const siteName = () => pattern(SITE_NAME, 'a host name such as example.com');
