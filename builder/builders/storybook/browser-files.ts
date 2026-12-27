@@ -50,8 +50,94 @@ export { decorators, globalTypes, initialGlobals } from './preview-settings.js';
 export const parameters = parametersOf(LOOKS);
 `;
 
+// The edges of the window of a sample, which a person drags. The rule for a frame fills the window with it, whatever height the story asks for.
+const windowStyles = (prefix: string): string => `[data-window] {
+  box-sizing: border-box;
+  padding-inline-end: 1rem;
+  padding-block-end: 1.75rem;
+}
+[data-window='sized'] .docs-story {
+  box-sizing: border-box;
+}
+[data-window='sized'] .docs-story:has(iframe) :is(div, iframe) {
+  block-size: 100% !important;
+}
+.browser-edge {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0 auto;
+  display: grid;
+  place-items: center;
+  background: var(--${prefix}-color-background-surface-subtle);
+  touch-action: none;
+}
+.browser-edge::before {
+  border-radius: 1rem;
+  background: var(--${prefix}-color-border-strong);
+  content: '';
+}
+.browser-edge-width {
+  inset-block: 0 1.75rem;
+  inline-size: 1rem;
+  cursor: ew-resize;
+}
+.browser-edge-width::before {
+  block-size: 2rem;
+  inline-size: 4px;
+}
+.browser-edge-height {
+  inset-inline: 0 1rem;
+  block-size: 1.75rem;
+  cursor: ns-resize;
+}
+.browser-edge-height::before {
+  block-size: 4px;
+  inline-size: 2rem;
+}
+.browser-edge-both {
+  block-size: 1.75rem;
+  inline-size: 1rem;
+  cursor: nwse-resize;
+}
+.browser-edge:hover::before,
+.browser-edge:focus-visible::before {
+  background: var(--${prefix}-color-text-link);
+}
+.browser-edge:focus-visible {
+  outline: 2px solid var(--${prefix}-color-border-focus);
+  outline-offset: -2px;
+}
+.browser-measure {
+  position: absolute;
+  z-index: 2;
+  inset: auto auto 0 0.75rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  block-size: 1.75rem;
+  color: var(--${prefix}-color-text-secondary);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.browser-reset {
+  display: none;
+  padding: 0.125rem 0.375rem;
+  border: 0;
+  background: none;
+  color: var(--${prefix}-color-text-link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  pointer-events: auto;
+}
+[data-window='sized'] .browser-reset {
+  display: block;
+}
+`;
+
 /** The styles of what is around a component: its canvas has the page color, the text color and the text font of the library, light or dark. */
-export const pageStyles = (prefix: string): string => `.sb-show-main,
+export const pageStyles = (prefix: string): string => `${windowStyles(prefix)}.sb-show-main,
 .docs-story {
   background: var(--${prefix}-color-background-canvas);
   color: var(--${prefix}-color-text-primary);
