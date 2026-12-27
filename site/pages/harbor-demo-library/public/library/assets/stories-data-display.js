@@ -804,7 +804,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): shows the same delta in its footer, with the same marks and colors.
-- [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs): a row of stat blocks.
+- [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs): a row of stat blocks.
 - [\`table\`](?path=/docs/components-data-display-table--docs): the usual place for a column of indicators. A table cell takes \`{ amount, direction, sentiment }\` and draws one.
 - [\`numeric-cell\`](?path=/docs/components-data-display-numeric-cell--docs): end-aligns the cell that holds the indicator.`,components:{"cf-delta-indicator":{attributes:{amount:`amount`,direction:`direction`,sentiment:`sentiment`,size:`size`},defaults:{amount:``,direction:`none`,sentiment:`neutral`,size:`medium`}}},events:[]}}},g={name:`Increase that is good`,args:{amount:`12.4%`,direction:`increase`,sentiment:`positive`,size:`medium`,innerHTML:``},parameters:{confection:{tag:`cf-delta-indicator`}}},_={name:`Increase that is bad, small`,args:{amount:`8 incidents`,direction:`increase`,sentiment:`negative`,size:`small`,innerHTML:``},parameters:{confection:{tag:`cf-delta-indicator`}}},v={name:`Decrease that is good`,args:{amount:`3.1%`,direction:`decrease`,sentiment:`positive`,size:`medium`,innerHTML:``},parameters:{confection:{tag:`cf-delta-indicator`}}},ot=[`Sample1`,`Sample2`,`Sample3`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
   "name": "Increase that is good",
@@ -970,7 +970,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs): shows the path taken.
 - [\`period-selection\`](?path=/docs/components-inputs-period-selection--docs): the period that every level carries.
 - [\`filtering-and-search\`](?path=/docs/components-inputs-filtering-and-search--docs): the filters that every level carries.
-- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs), [\`data-table\`](?path=/docs/components-data-display-data-table--docs): the sources.
+- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs), [\`data-table\`](?path=/docs/components-data-display-data-table--docs): the sources.
 - [\`link\`](?path=/docs/components-actions-link--docs): the link style.`,components:{"cf-drill-down":{attributes:{eyebrow:`eyebrow`,filter:`filter`,filterLabel:`filter-label`,fixedFilter:`fixed-filter`,heading:`heading`,headingLevel:`heading-level`,level:`level`,period:`period`},defaults:{eyebrow:``,filter:``,filters:[],fixedFilter:!1,heading:``,headingLevel:1,level:``,period:``,trail:[]}}},events:[`cf-drill-back`,`cf-drill-open`,`cf-filter-change`]}}},S={name:`Top level with links to the next level`,args:{eyebrow:`Spend`,filter:`all`,filters:[{value:`all`,label:`All teams`,text:`all teams`},{value:`records`,label:`Records team`,text:`the Records team`},{value:`data`,label:`Data team`,text:`the Data team`},{value:`finance`,label:`Finance team`,text:`the Finance team`}],fixedFilter:!1,heading:`Spend by team`,headingLevel:1,level:`teams`,period:`November 2026`,trail:[],innerHTML:`<cf-stat-block label="Records team" value="$14,400" href="#records"></cf-stat-block><cf-stat-block label="Data team" value="$8,340" href="#data"></cf-stat-block><cf-stat-block label="Finance team" value="$2,115" href="#finance"></cf-stat-block>`},parameters:{confection:{tag:`cf-drill-down`}}},C={name:`Second level with a trail`,args:{eyebrow:`Spend`,filter:`records`,filters:[{value:`all`,label:`All teams`,text:`all teams`},{value:`records`,label:`Records team`,text:`the Records team`},{value:`data`,label:`Data team`,text:`the Data team`},{value:`finance`,label:`Finance team`,text:`the Finance team`}],fixedFilter:!1,heading:`Records team`,headingLevel:2,level:`records`,period:`November 2026`,trail:[{id:`teams`,title:`Spend by team`}],innerHTML:`<cf-stat-block label="storefront-prod" value="$12,480" href="#storefront-prod"></cf-stat-block><cf-stat-block label="storefront-test" value="$1,920" href="#storefront-test"></cf-stat-block>`},parameters:{confection:{tag:`cf-drill-down`}}},w={name:`Fixed filter, two levels deep`,args:{eyebrow:``,filter:`records`,filters:[{value:`all`,label:`All teams`,text:`all teams`},{value:`records`,label:`Records team`,text:`the Records team`},{value:`data`,label:`Data team`,text:`the Data team`},{value:`finance`,label:`Finance team`,text:`the Finance team`}],fixedFilter:!0,heading:`storefront-prod`,headingLevel:1,level:`storefront-prod`,period:`November 2026`,trail:[{id:`teams`,title:`Spend by team`},{id:`records`,title:`Records team`}],filterLabel:`Team`,innerHTML:`<cf-stat-block label="Compute" value="$7,900" href="#compute"></cf-stat-block><cf-stat-block label="Storage" value="$3,100" href="#storage"></cf-stat-block><cf-stat-block label="Network" value="$1,480" href="#network"></cf-stat-block>`},parameters:{confection:{tag:`cf-drill-down`}}},nn=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "Top level with links to the next level",
   "args": {
@@ -1106,7 +1106,223 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-drill-down"
     }
   }
-}`,...w.parameters?.docs?.source}}}})))()}var an=t({Sample1:()=>T,Sample2:()=>E,Sample3:()=>D,__namedExportsOrder:()=>sn,default:()=>on}),on,T,E,D,sn;function cn(){return(cn=e((()=>{n(),on={render:r,title:`Components/Data display/KPI strip`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`StatBlockData[]`,detail:`export interface StatBlockData {
+}`,...w.parameters?.docs?.source}}}})))()}var an=t({Sample1:()=>T,Sample2:()=>E,Sample3:()=>D,__namedExportsOrder:()=>sn,default:()=>on}),on,T,E,D,sn;function cn(){return(cn=e((()=>{n(),on={render:r,title:`Components/Data display/Legend`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`LegendItem[]`,detail:`export interface LegendItem {
+  readonly label: string;
+  readonly value?: string;
+  readonly slot?: number | string;
+  readonly color?: string;
+}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the legend, read by a screen reader. Without it, the text `chartLegend` of the language of the page: "Chart legend" in English.',table:{category:`Settings`,type:{summary:`string`}}},layout:{control:`select`,options:[`horizontal`,`vertical`],name:`layout`,description:`The direction of the entries: horizontal or vertical.`,table:{category:`Settings`,type:{summary:`'horizontal' | 'vertical'`},defaultValue:{summary:`"horizontal"`}}},shape:{control:`select`,options:[`square`,`line`,`dot`],name:`shape`,description:`The shape of the swatches: square, line, or dot.`,table:{category:`Settings`,type:{summary:`'square' | 'line' | 'dot'`},defaultValue:{summary:`"square"`}}},showValues:{control:`boolean`,name:`showValues`,description:`Shows the value of each entry after its label.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}}},parameters:{docs:{description:{component:"A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries are a property: `items` is \\[{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of its position. `color` is a palette color name, for a category that is not a chart series.\n\n`<cf-legend>`"}},confection:{guidance:`## When to use
+
+- Name the series of a chart when direct labels on the chart do not fit.
+- Show the value of each series next to its name, such as spend by service.
+- Explain a map or a diagram that uses color to separate categories.
+
+## When not to use
+
+- A chart with room for direct labels: label the marks directly.
+- Status meanings: use [\`status-pill\`](?path=/docs/components-status-status-pill--docs) or [\`badge\`](?path=/docs/components-status-badge--docs), which carry text and a shape.
+- A list of categories on a card: use [\`tag\`](?path=/docs/components-status-tag--docs).
+
+## Content rules
+
+1. A label is the series name in the same words as the chart, in sentence case, 1 to 3 words, with no final period.
+2. The order of the entries equals the order of the series in the chart.
+3. Use at most 8 entries. Group the rest as "Other", which takes color 8.
+4. A value uses the same format as the chart data labels and the same unit for every entry.
+5. A chart with more than 3 series adds a second cue to the marks, such as direct labels or patterns, because the swatch color alone does not separate them.
+
+## Accessibility
+
+- 1.4.1 Use of color: the swatch shape separates areas, lines, and points from each other, and the label gives the name. A chart with more than 3 series adds a second cue to the marks.
+- 1.4.11 Non-text contrast: every swatch color meets 3:1 against [\`color.background.canvas\`](?path=/story/tokens-colors--all) in both modes.
+- 1.3.1 Info and relationships: the legend is a list. The swatch has \`aria-hidden="true"\`. The chart itself carries the text description of its data.
+- In forced colors mode the swatch keeps its color, because the color is the content of the legend.
+- ARIA pattern: none.
+
+## Related items
+
+- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs): figures shown beside a chart.
+- [\`status-pill\`](?path=/docs/components-status-status-pill--docs), [\`badge\`](?path=/docs/components-status-badge--docs): status words, which a legend does not state.`,components:{"cf-legend":{attributes:{label:`label`,layout:`layout`,shape:`shape`,showValues:`show-values`},defaults:{items:[],layout:`horizontal`,shape:`square`,showValues:!1}}},events:[]}}},T={name:`Horizontal squares`,args:{items:[{label:`Compute`,value:`$7,900`},{label:`Storage`,value:`$3,100`},{label:`Network`,value:`$1,480`},{label:`Support`,value:`$640`}],layout:`horizontal`,shape:`square`,showValues:!1,label:`Spend by service`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},E={name:`Vertical dots with values`,args:{items:[{label:`Compute`,value:`$7,900`},{label:`Storage`,value:`$3,100`},{label:`Network`,value:`$1,480`},{label:`Support`,value:`$640`}],layout:`vertical`,shape:`dot`,showValues:!0,label:`Spend by service`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},D={name:`Lines and severity colors`,args:{items:[{label:`Critical`,slot:`severity-critical`},{label:`High`,slot:`severity-high`},{label:`Medium`,slot:`severity-medium`},{label:`Low`,slot:`severity-low`}],layout:`horizontal`,shape:`line`,showValues:!1,label:`Findings by severity`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},sn=[`Sample1`,`Sample2`,`Sample3`],T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
+  "name": "Horizontal squares",
+  "args": {
+    "items": [
+      {
+        "label": "Compute",
+        "value": "$7,900"
+      },
+      {
+        "label": "Storage",
+        "value": "$3,100"
+      },
+      {
+        "label": "Network",
+        "value": "$1,480"
+      },
+      {
+        "label": "Support",
+        "value": "$640"
+      }
+    ],
+    "layout": "horizontal",
+    "shape": "square",
+    "showValues": false,
+    "label": "Spend by service",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-legend"
+    }
+  }
+}`,...T.parameters?.docs?.source}}},E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
+  "name": "Vertical dots with values",
+  "args": {
+    "items": [
+      {
+        "label": "Compute",
+        "value": "$7,900"
+      },
+      {
+        "label": "Storage",
+        "value": "$3,100"
+      },
+      {
+        "label": "Network",
+        "value": "$1,480"
+      },
+      {
+        "label": "Support",
+        "value": "$640"
+      }
+    ],
+    "layout": "vertical",
+    "shape": "dot",
+    "showValues": true,
+    "label": "Spend by service",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-legend"
+    }
+  }
+}`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+  "name": "Lines and severity colors",
+  "args": {
+    "items": [
+      {
+        "label": "Critical",
+        "slot": "severity-critical"
+      },
+      {
+        "label": "High",
+        "slot": "severity-high"
+      },
+      {
+        "label": "Medium",
+        "slot": "severity-medium"
+      },
+      {
+        "label": "Low",
+        "slot": "severity-low"
+      }
+    ],
+    "layout": "horizontal",
+    "shape": "line",
+    "showValues": false,
+    "label": "Findings by severity",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-legend"
+    }
+  }
+}`,...D.parameters?.docs?.source}}}})))()}var ln=t({Sample1:()=>O,Sample2:()=>k,Sample3:()=>A,__namedExportsOrder:()=>dn,default:()=>un}),un,O,k,A,dn;function er(){return(er=e((()=>{n(),un={render:r,title:`Components/Data display/Meter bar`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:`What is measured.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},percent:{control:`number`,name:`percent`,description:`The used part of the limit, from 0 to 100.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},size:{control:`select`,options:[`medium`,`small`],name:`size`,description:`The size of the meter: medium or small.`,table:{category:`Settings`,type:{summary:`'medium' | 'small'`},defaultValue:{summary:`"medium"`}}},state:{control:`select`,options:[`normal`,`warning`,`error`],name:`state`,description:`The state of the meter: normal, warning, or error.`,table:{category:`Settings`,type:{summary:`'normal' | 'warning' | 'error'`},defaultValue:{summary:`"normal"`}}},status:{control:`text`,name:`status`,description:`The line that names the state. It is drawn for a warning or an error.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},value:{control:`text`,name:`value`,description:`The figures in words, such as "42 GB of 100 GB".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}}},parameters:{docs:{description:{component:`A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error, a line that names the state. The consumer sets the state from its own thresholds.
+
+\`<cf-meter-bar>\``}},confection:{guidance:`## When to use
+
+- Show budget used against a budget, such as $412K of $500K.
+- Show quota, storage, or capacity used against its limit.
+
+## When not to use
+
+- A task that is running and will finish: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs).
+- A share of a whole across several parts: use a stacked bar chart.
+- Items compared with each other: use [\`ranked-bar-list\`](?path=/docs/components-data-display-ranked-bar-list--docs).
+- A value with no limit: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
+
+## Content rules
+
+1. The label names the measure in sentence case: "Monthly budget", "Storage used".
+2. The value states the used amount, the limit, and the percentage: "$412K of $500K used (82 percent)".
+3. The status text names the state and the threshold: "Over 80 percent of budget". It does not use "Warning" alone.
+4. Use the same thresholds for the same measure in every product.
+
+## Accessibility
+
+- 1.4.1 Use of color: the warning and error states have a shape and words in \`status\`. The color of the fill is an extra cue.
+- 1.1.1 Non-text content: the figures are text, so the bar needs no text alternative.
+- 1.4.11 Non-text contrast: the fill and the track edge meet 3:1 on the surface.
+- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) and [\`color.background.canvas\`](?path=/story/tokens-colors--all) in both modes.
+- 1.4.4 Resize text and 1.4.10 Reflow: the content wraps and does not overflow at 320 CSS pixels and 200 percent text.
+- In forced colors mode the track has an outline and the fill uses the highlight color.
+- ARIA pattern: none. The bar is decorative and the text carries the meaning.
+
+## Related items
+
+- [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): a bar for a task that is running.
+- [\`ranked-bar-list\`](?path=/docs/components-data-display-ranked-bar-list--docs): bars that compare items.
+- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): the figure without a bar.
+- [\`status-dot\`](?path=/docs/components-status-status-dot--docs): a state mark beside text.`,components:{"cf-meter-bar":{attributes:{label:`label`,percent:`percent`,size:`size`,state:`state`,status:`status`,value:`value`},defaults:{label:``,percent:0,size:`medium`,state:`normal`,status:``,value:``}}},events:[]}}},O={name:`Normal`,args:{label:`Storage used`,percent:42,size:`medium`,state:`normal`,status:``,value:`42 GB of 100 GB`,innerHTML:``},parameters:{confection:{tag:`cf-meter-bar`}}},k={name:`Warning, with a status line`,args:{label:`Monthly budget`,percent:84,size:`medium`,state:`warning`,status:`Close to the limit`,value:`$8,400 of $10,000`,innerHTML:``},parameters:{confection:{tag:`cf-meter-bar`}}},A={name:`Error, small`,args:{label:`API quota`,percent:100,size:`small`,state:`error`,status:`Limit reached`,value:`10,000 of 10,000 calls`,innerHTML:``},parameters:{confection:{tag:`cf-meter-bar`}}},dn=[`Sample1`,`Sample2`,`Sample3`],O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
+  "name": "Normal",
+  "args": {
+    "label": "Storage used",
+    "percent": 42,
+    "size": "medium",
+    "state": "normal",
+    "status": "",
+    "value": "42 GB of 100 GB",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-meter-bar"
+    }
+  }
+}`,...O.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
+  "name": "Warning, with a status line",
+  "args": {
+    "label": "Monthly budget",
+    "percent": 84,
+    "size": "medium",
+    "state": "warning",
+    "status": "Close to the limit",
+    "value": "$8,400 of $10,000",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-meter-bar"
+    }
+  }
+}`,...k.parameters?.docs?.source}}},A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
+  "name": "Error, small",
+  "args": {
+    "label": "API quota",
+    "percent": 100,
+    "size": "small",
+    "state": "error",
+    "status": "Limit reached",
+    "value": "10,000 of 10,000 calls",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-meter-bar"
+    }
+  }
+}`,...A.parameters?.docs?.source}}}})))()}var tr=t({Sample1:()=>j,Sample2:()=>M,Sample3:()=>rr,__namedExportsOrder:()=>ir,default:()=>nr}),nr,j,M,rr,ir;function ar(){return(ar=e((()=>{n(),nr={render:r,title:`Components/Data display/Metric strip`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`StatBlockData[]`,detail:`export interface StatBlockData {
   readonly label?: string;
   readonly value?: string;
   readonly unit?: string;
@@ -1117,7 +1333,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   readonly delta?: string;
   readonly context?: string;
   readonly href?: string;
-}`},defaultValue:{summary:`[]`}}},period:{control:`text`,name:`period`,description:`The period that all items share. It is also the name of the strip for assistive technology.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-kpi-strip slot ":{name:`default`,description:"The stat blocks, as [`cf-stat-block`](?path=/docs/components-data-display-stat-block--docs) tags.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A KPI strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are [`cf-stat-block`](?path=/docs/components-data-display-stat-block--docs) tags between the tags, or the `items` property: \\[{ label, value, direction, sentiment, delta, context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.\n\n`<cf-kpi-strip>`"}},confection:{guidance:`## When to use
+}`},defaultValue:{summary:`[]`}}},period:{control:`text`,name:`period`,description:`The period that all items share. It is also the name of the strip for assistive technology.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-metric-strip slot ":{name:`default`,description:"The stat blocks, as [`cf-stat-block`](?path=/docs/components-data-display-stat-block--docs) tags.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are [`cf-stat-block`](?path=/docs/components-data-display-stat-block--docs) tags between the tags, or the `items` property: \\[{ label, value, direction, sentiment, delta, context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.\n\n`<cf-metric-strip>`"}},confection:{guidance:`## When to use
 
 - Open a report or dashboard with 2 to 4 headline figures, such as projects, spend, findings, and accounts onboarded.
 - Compare figures that cover the same period and the same scope.
@@ -1147,7 +1363,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): the item that the strip holds.
 - [\`metric-card\`](?path=/docs/components-cards-metric-card--docs): a stat block in a card with a chart or a link.
-- [\`table\`](?path=/docs/components-data-display-table--docs): figures that need more than 4 items or more detail.`,components:{"cf-kpi-strip":{attributes:{period:`period`},defaults:{items:[],period:``}}},events:[]}}},T={name:`Entries as a setting`,args:{items:[{label:`Active projects`,value:`128`,direction:`increase`,sentiment:`positive`,delta:`6`,context:`vs last month`},{label:`Monthly spend`,value:`$41,200`,direction:`increase`,sentiment:`negative`,delta:`4.2%`,context:`vs last month`},{label:`Open requests`,value:`17`,direction:`decrease`,sentiment:`positive`,delta:`3`,context:`vs last week`},{label:`Uptime`,value:`99.97`,unit:`%`,direction:`none`}],period:`November 2026`,innerHTML:``},parameters:{confection:{tag:`cf-kpi-strip`}}},E={name:`Stat blocks as content`,args:{items:[],period:`Last 7 days`,innerHTML:`<cf-stat-block label="Requests" value="1,204"></cf-stat-block><cf-stat-block label="Errors" value="12" direction="decrease" sentiment="positive" delta="5"></cf-stat-block><cf-stat-block label="Median time" value="240" unit="ms"></cf-stat-block>`},parameters:{confection:{tag:`cf-kpi-strip`}}},D={name:`Large blocks with links`,args:{items:[{label:`Revenue`,value:`$2.1M`,size:`large`,href:`#revenue`,direction:`increase`,sentiment:`positive`,delta:`9%`},{label:`Costs`,value:`$1.4M`,size:`large`,href:`#costs`,direction:`increase`,sentiment:`negative`,delta:`2%`}],period:`Q4 2026`,innerHTML:``},parameters:{confection:{tag:`cf-kpi-strip`}}},sn=[`Sample1`,`Sample2`,`Sample3`],T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
+- [\`table\`](?path=/docs/components-data-display-table--docs): figures that need more than 4 items or more detail.`,components:{"cf-metric-strip":{attributes:{period:`period`},defaults:{items:[],period:``}}},events:[]}}},j={name:`Entries as a setting`,args:{items:[{label:`Active projects`,value:`128`,direction:`increase`,sentiment:`positive`,delta:`6`,context:`vs last month`},{label:`Monthly spend`,value:`$41,200`,direction:`increase`,sentiment:`negative`,delta:`4.2%`,context:`vs last month`},{label:`Open requests`,value:`17`,direction:`decrease`,sentiment:`positive`,delta:`3`,context:`vs last week`},{label:`Uptime`,value:`99.97`,unit:`%`,direction:`none`}],period:`November 2026`,innerHTML:``},parameters:{confection:{tag:`cf-metric-strip`}}},M={name:`Stat blocks as content`,args:{items:[],period:`Last 7 days`,innerHTML:`<cf-stat-block label="Requests" value="1,204"></cf-stat-block><cf-stat-block label="Errors" value="12" direction="decrease" sentiment="positive" delta="5"></cf-stat-block><cf-stat-block label="Median time" value="240" unit="ms"></cf-stat-block>`},parameters:{confection:{tag:`cf-metric-strip`}}},rr={name:`Large blocks with links`,args:{items:[{label:`Revenue`,value:`$2.1M`,size:`large`,href:`#revenue`,direction:`increase`,sentiment:`positive`,delta:`9%`},{label:`Costs`,value:`$1.4M`,size:`large`,href:`#costs`,direction:`increase`,sentiment:`negative`,delta:`2%`}],period:`Q4 2026`,innerHTML:``},parameters:{confection:{tag:`cf-metric-strip`}}},ir=[`Sample1`,`Sample2`,`Sample3`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
   "name": "Entries as a setting",
   "args": {
     "items": [
@@ -1187,10 +1403,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   },
   "parameters": {
     "confection": {
-      "tag": "cf-kpi-strip"
+      "tag": "cf-metric-strip"
     }
   }
-}`,...T.parameters?.docs?.source}}},E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
+}`,...j.parameters?.docs?.source}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
   "name": "Stat blocks as content",
   "args": {
     "items": [],
@@ -1199,10 +1415,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   },
   "parameters": {
     "confection": {
-      "tag": "cf-kpi-strip"
+      "tag": "cf-metric-strip"
     }
   }
-}`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+}`,...M.parameters?.docs?.source}}},rr.parameters={...rr.parameters,docs:{...rr.parameters?.docs,source:{originalSource:`{
   "name": "Large blocks with links",
   "args": {
     "items": [
@@ -1230,223 +1446,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   },
   "parameters": {
     "confection": {
-      "tag": "cf-kpi-strip"
-    }
-  }
-}`,...D.parameters?.docs?.source}}}})))()}var ln=t({Sample1:()=>O,Sample2:()=>k,Sample3:()=>A,__namedExportsOrder:()=>dn,default:()=>un}),un,O,k,A,dn;function er(){return(er=e((()=>{n(),un={render:r,title:`Components/Data display/Legend`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},items:{control:`object`,name:`items`,description:`The entries to show, as a list.`,table:{category:`Settings`,type:{summary:`LegendItem[]`,detail:`export interface LegendItem {
-  readonly label: string;
-  readonly value?: string;
-  readonly slot?: number | string;
-  readonly color?: string;
-}`},defaultValue:{summary:`[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the legend, read by a screen reader. Without it, the text `chartLegend` of the language of the page: "Chart legend" in English.',table:{category:`Settings`,type:{summary:`string`}}},layout:{control:`select`,options:[`horizontal`,`vertical`],name:`layout`,description:`The direction of the entries: horizontal or vertical.`,table:{category:`Settings`,type:{summary:`'horizontal' | 'vertical'`},defaultValue:{summary:`"horizontal"`}}},shape:{control:`select`,options:[`square`,`line`,`dot`],name:`shape`,description:`The shape of the swatches: square, line, or dot.`,table:{category:`Settings`,type:{summary:`'square' | 'line' | 'dot'`},defaultValue:{summary:`"square"`}}},showValues:{control:`boolean`,name:`showValues`,description:`Shows the value of each entry after its label.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}}},parameters:{docs:{description:{component:"A legend names the series of a chart: a swatch with the color and the shape of the series, and its label. The entries are a property: `items` is \\[{ label, value, slot, color }]. `slot` is the chart color from 1 to 8, or a severity level (`severity-critical`, `severity-high`, `severity-medium`, or `severity-low`). An entry with no `slot` takes the color of its position. `color` is a palette color name, for a category that is not a chart series.\n\n`<cf-legend>`"}},confection:{guidance:`## When to use
-
-- Name the series of a chart when direct labels on the chart do not fit.
-- Show the value of each series next to its name, such as spend by service.
-- Explain a map or a diagram that uses color to separate categories.
-
-## When not to use
-
-- A chart with room for direct labels: label the marks directly.
-- Status meanings: use [\`status-pill\`](?path=/docs/components-status-status-pill--docs) or [\`badge\`](?path=/docs/components-status-badge--docs), which carry text and a shape.
-- A list of categories on a card: use [\`tag\`](?path=/docs/components-status-tag--docs).
-
-## Content rules
-
-1. A label is the series name in the same words as the chart, in sentence case, 1 to 3 words, with no final period.
-2. The order of the entries equals the order of the series in the chart.
-3. Use at most 8 entries. Group the rest as "Other", which takes color 8.
-4. A value uses the same format as the chart data labels and the same unit for every entry.
-5. A chart with more than 3 series adds a second cue to the marks, such as direct labels or patterns, because the swatch color alone does not separate them.
-
-## Accessibility
-
-- 1.4.1 Use of color: the swatch shape separates areas, lines, and points from each other, and the label gives the name. A chart with more than 3 series adds a second cue to the marks.
-- 1.4.11 Non-text contrast: every swatch color meets 3:1 against [\`color.background.canvas\`](?path=/story/tokens-colors--all) in both modes.
-- 1.3.1 Info and relationships: the legend is a list. The swatch has \`aria-hidden="true"\`. The chart itself carries the text description of its data.
-- In forced colors mode the swatch keeps its color, because the color is the content of the legend.
-- ARIA pattern: none.
-
-## Related items
-
-- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs): figures shown beside a chart.
-- [\`status-pill\`](?path=/docs/components-status-status-pill--docs), [\`badge\`](?path=/docs/components-status-badge--docs): status words, which a legend does not state.`,components:{"cf-legend":{attributes:{label:`label`,layout:`layout`,shape:`shape`,showValues:`show-values`},defaults:{items:[],layout:`horizontal`,shape:`square`,showValues:!1}}},events:[]}}},O={name:`Horizontal squares`,args:{items:[{label:`Compute`,value:`$7,900`},{label:`Storage`,value:`$3,100`},{label:`Network`,value:`$1,480`},{label:`Support`,value:`$640`}],layout:`horizontal`,shape:`square`,showValues:!1,label:`Spend by service`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},k={name:`Vertical dots with values`,args:{items:[{label:`Compute`,value:`$7,900`},{label:`Storage`,value:`$3,100`},{label:`Network`,value:`$1,480`},{label:`Support`,value:`$640`}],layout:`vertical`,shape:`dot`,showValues:!0,label:`Spend by service`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},A={name:`Lines and severity colors`,args:{items:[{label:`Critical`,slot:`severity-critical`},{label:`High`,slot:`severity-high`},{label:`Medium`,slot:`severity-medium`},{label:`Low`,slot:`severity-low`}],layout:`horizontal`,shape:`line`,showValues:!1,label:`Findings by severity`,innerHTML:``},parameters:{confection:{tag:`cf-legend`}}},dn=[`Sample1`,`Sample2`,`Sample3`],O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
-  "name": "Horizontal squares",
-  "args": {
-    "items": [
-      {
-        "label": "Compute",
-        "value": "$7,900"
-      },
-      {
-        "label": "Storage",
-        "value": "$3,100"
-      },
-      {
-        "label": "Network",
-        "value": "$1,480"
-      },
-      {
-        "label": "Support",
-        "value": "$640"
-      }
-    ],
-    "layout": "horizontal",
-    "shape": "square",
-    "showValues": false,
-    "label": "Spend by service",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-legend"
-    }
-  }
-}`,...O.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
-  "name": "Vertical dots with values",
-  "args": {
-    "items": [
-      {
-        "label": "Compute",
-        "value": "$7,900"
-      },
-      {
-        "label": "Storage",
-        "value": "$3,100"
-      },
-      {
-        "label": "Network",
-        "value": "$1,480"
-      },
-      {
-        "label": "Support",
-        "value": "$640"
-      }
-    ],
-    "layout": "vertical",
-    "shape": "dot",
-    "showValues": true,
-    "label": "Spend by service",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-legend"
-    }
-  }
-}`,...k.parameters?.docs?.source}}},A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
-  "name": "Lines and severity colors",
-  "args": {
-    "items": [
-      {
-        "label": "Critical",
-        "slot": "severity-critical"
-      },
-      {
-        "label": "High",
-        "slot": "severity-high"
-      },
-      {
-        "label": "Medium",
-        "slot": "severity-medium"
-      },
-      {
-        "label": "Low",
-        "slot": "severity-low"
-      }
-    ],
-    "layout": "horizontal",
-    "shape": "line",
-    "showValues": false,
-    "label": "Findings by severity",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-legend"
-    }
-  }
-}`,...A.parameters?.docs?.source}}}})))()}var tr=t({Sample1:()=>j,Sample2:()=>M,Sample3:()=>rr,__namedExportsOrder:()=>ir,default:()=>nr}),nr,j,M,rr,ir;function ar(){return(ar=e((()=>{n(),nr={render:r,title:`Components/Data display/Meter bar`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:`What is measured.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},percent:{control:`number`,name:`percent`,description:`The used part of the limit, from 0 to 100.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`0`}}},size:{control:`select`,options:[`medium`,`small`],name:`size`,description:`The size of the meter: medium or small.`,table:{category:`Settings`,type:{summary:`'medium' | 'small'`},defaultValue:{summary:`"medium"`}}},state:{control:`select`,options:[`normal`,`warning`,`error`],name:`state`,description:`The state of the meter: normal, warning, or error.`,table:{category:`Settings`,type:{summary:`'normal' | 'warning' | 'error'`},defaultValue:{summary:`"normal"`}}},status:{control:`text`,name:`status`,description:`The line that names the state. It is drawn for a warning or an error.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},value:{control:`text`,name:`value`,description:`The figures in words, such as "42 GB of 100 GB".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}}},parameters:{docs:{description:{component:`A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error, a line that names the state. The consumer sets the state from its own thresholds.
-
-\`<cf-meter-bar>\``}},confection:{guidance:`## When to use
-
-- Show budget used against a budget, such as $412K of $500K.
-- Show quota, storage, or capacity used against its limit.
-
-## When not to use
-
-- A task that is running and will finish: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs).
-- A share of a whole across several parts: use a stacked bar chart.
-- Items compared with each other: use [\`ranked-bar-list\`](?path=/docs/components-data-display-ranked-bar-list--docs).
-- A value with no limit: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
-
-## Content rules
-
-1. The label names the measure in sentence case: "Monthly budget", "Storage used".
-2. The value states the used amount, the limit, and the percentage: "$412K of $500K used (82 percent)".
-3. The status text names the state and the threshold: "Over 80 percent of budget". It does not use "Warning" alone.
-4. Use the same thresholds for the same measure in every product.
-
-## Accessibility
-
-- 1.4.1 Use of color: the warning and error states have a shape and words in \`status\`. The color of the fill is an extra cue.
-- 1.1.1 Non-text content: the figures are text, so the bar needs no text alternative.
-- 1.4.11 Non-text contrast: the fill and the track edge meet 3:1 on the surface.
-- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) and [\`color.background.canvas\`](?path=/story/tokens-colors--all) in both modes.
-- 1.4.4 Resize text and 1.4.10 Reflow: the content wraps and does not overflow at 320 CSS pixels and 200 percent text.
-- In forced colors mode the track has an outline and the fill uses the highlight color.
-- ARIA pattern: none. The bar is decorative and the text carries the meaning.
-
-## Related items
-
-- [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): a bar for a task that is running.
-- [\`ranked-bar-list\`](?path=/docs/components-data-display-ranked-bar-list--docs): bars that compare items.
-- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): the figure without a bar.
-- [\`status-dot\`](?path=/docs/components-status-status-dot--docs): a state mark beside text.`,components:{"cf-meter-bar":{attributes:{label:`label`,percent:`percent`,size:`size`,state:`state`,status:`status`,value:`value`},defaults:{label:``,percent:0,size:`medium`,state:`normal`,status:``,value:``}}},events:[]}}},j={name:`Normal`,args:{label:`Storage used`,percent:42,size:`medium`,state:`normal`,status:``,value:`42 GB of 100 GB`,innerHTML:``},parameters:{confection:{tag:`cf-meter-bar`}}},M={name:`Warning, with a status line`,args:{label:`Monthly budget`,percent:84,size:`medium`,state:`warning`,status:`Close to the limit`,value:`$8,400 of $10,000`,innerHTML:``},parameters:{confection:{tag:`cf-meter-bar`}}},rr={name:`Error, small`,args:{label:`API quota`,percent:100,size:`small`,state:`error`,status:`Limit reached`,value:`10,000 of 10,000 calls`,innerHTML:``},parameters:{confection:{tag:`cf-meter-bar`}}},ir=[`Sample1`,`Sample2`,`Sample3`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
-  "name": "Normal",
-  "args": {
-    "label": "Storage used",
-    "percent": 42,
-    "size": "medium",
-    "state": "normal",
-    "status": "",
-    "value": "42 GB of 100 GB",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-meter-bar"
-    }
-  }
-}`,...j.parameters?.docs?.source}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
-  "name": "Warning, with a status line",
-  "args": {
-    "label": "Monthly budget",
-    "percent": 84,
-    "size": "medium",
-    "state": "warning",
-    "status": "Close to the limit",
-    "value": "$8,400 of $10,000",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-meter-bar"
-    }
-  }
-}`,...M.parameters?.docs?.source}}},rr.parameters={...rr.parameters,docs:{...rr.parameters?.docs,source:{originalSource:`{
-  "name": "Error, small",
-  "args": {
-    "label": "API quota",
-    "percent": 100,
-    "size": "small",
-    "state": "error",
-    "status": "Limit reached",
-    "value": "10,000 of 10,000 calls",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-meter-bar"
+      "tag": "cf-metric-strip"
     }
   }
 }`,...rr.parameters?.docs?.source}}}})))()}var or=t({Sample1:()=>N,Sample2:()=>P,Sample3:()=>F,__namedExportsOrder:()=>cr,default:()=>sr}),sr,N,P,F,cr;function lr(){return(lr=e((()=>{n(),sr={render:r,title:`Components/Data display/Numeric cell`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A numeric cell aligns a number at the end of a table cell with digits of equal width.
@@ -1989,7 +1989,7 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
 
 ## When not to use
 
-- Several stat blocks in one row that share a period: use [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs).
+- Several stat blocks in one row that share a period: use [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs).
 - A number inside a bordered panel with a chart or a link: use [\`metric-card\`](?path=/docs/components-cards-metric-card--docs).
 - A number that a reader compares across many rows: use [\`table\`](?path=/docs/components-data-display-table--docs) with [\`numeric-cell\`](?path=/docs/components-data-display-numeric-cell--docs).
 - A trend over time: use a line or bar chart.
@@ -2011,7 +2011,7 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
 
 ## Related items
 
-- [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs): a row of stat blocks that share a period.
+- [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs): a row of stat blocks that share a period.
 - [\`metric-card\`](?path=/docs/components-cards-metric-card--docs): a stat block inside a card with an optional chart and link.
 - [\`delta-indicator\`](?path=/docs/components-data-display-delta-indicator--docs): the delta part on its own, for use inside tables.`,components:{"cf-stat-block":{attributes:{centered:`centered`,context:`context`,delta:`delta`,direction:`direction`,href:`href`,label:`label`,sentiment:`sentiment`,size:`size`,unit:`unit`,value:`value`},defaults:{centered:!1,context:``,delta:``,direction:`none`,href:``,label:``,sentiment:`neutral`,size:`medium`,unit:``,value:``}}},events:[]}}},H={name:`Figure with a good increase`,args:{centered:!1,context:`vs last month`,delta:`6`,direction:`increase`,href:``,label:`Active projects`,sentiment:`positive`,size:`medium`,unit:``,value:`128`,innerHTML:``},parameters:{confection:{tag:`cf-stat-block`}}},U={name:`Large, centered, with a unit`,args:{centered:!0,context:``,delta:``,direction:`none`,href:``,label:`Uptime`,sentiment:`neutral`,size:`large`,unit:`%`,value:`99.97`,innerHTML:``},parameters:{confection:{tag:`cf-stat-block`}}},W={name:`Link with a bad change`,args:{centered:!1,context:`vs last month`,delta:`4.2%`,direction:`increase`,href:`#spend`,label:`Monthly spend`,sentiment:`negative`,size:`medium`,unit:``,value:`$41,200`,innerHTML:``},parameters:{confection:{tag:`cf-stat-block`}}},ci=[`Sample1`,`Sample2`,`Sample3`],H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
   "name": "Figure with a good increase",
@@ -2976,4 +2976,4 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
       "tag": "cf-tree-view"
     }
   }
-}`,...as.parameters?.docs?.source}}}})))()}export{ee as accordion_stories_exports,ie as card_collection_stories_exports,ce as column_chooser_stories_exports,et as data_table_stories_exports,it as delta_indicator_stories_exports,ct as disclosure_stories_exports,en as drill_down_stories_exports,re as init_accordion_stories,se as init_card_collection_stories,de as init_column_chooser_stories,rt as init_data_table_stories,st as init_delta_indicator_stories,dt as init_disclosure_stories,rn as init_drill_down_stories,cn as init_kpi_strip_stories,er as init_legend_stories,ar as init_meter_bar_stories,lr as init_numeric_cell_stories,ti as init_ranked_bar_list_stories,ai as init_selectable_table_stories,li as init_stat_block_stories,ta as init_table_caption_stories,la as init_table_stories,aa as init_table_totals_row_stories,io as init_task_list_stories,es as init_timeline_stories,ss as init_tree_view_stories,an as kpi_strip_stories_exports,ln as legend_stories_exports,tr as meter_bar_stories_exports,or as numeric_cell_stories_exports,ur as ranked_bar_list_stories_exports,ni as selectable_table_stories_exports,oi as stat_block_stories_exports,ui as table_caption_stories_exports,oa as table_stories_exports,na as table_totals_row_stories_exports,ua as task_list_stories_exports,ao as timeline_stories_exports,ts as tree_view_stories_exports};
+}`,...as.parameters?.docs?.source}}}})))()}export{ee as accordion_stories_exports,ie as card_collection_stories_exports,ce as column_chooser_stories_exports,et as data_table_stories_exports,it as delta_indicator_stories_exports,ct as disclosure_stories_exports,en as drill_down_stories_exports,re as init_accordion_stories,se as init_card_collection_stories,de as init_column_chooser_stories,rt as init_data_table_stories,st as init_delta_indicator_stories,dt as init_disclosure_stories,rn as init_drill_down_stories,cn as init_legend_stories,er as init_meter_bar_stories,ar as init_metric_strip_stories,lr as init_numeric_cell_stories,ti as init_ranked_bar_list_stories,ai as init_selectable_table_stories,li as init_stat_block_stories,ta as init_table_caption_stories,la as init_table_stories,aa as init_table_totals_row_stories,io as init_task_list_stories,es as init_timeline_stories,ss as init_tree_view_stories,an as legend_stories_exports,ln as meter_bar_stories_exports,tr as metric_strip_stories_exports,or as numeric_cell_stories_exports,ur as ranked_bar_list_stories_exports,ni as selectable_table_stories_exports,oi as stat_block_stories_exports,ui as table_caption_stories_exports,oa as table_stories_exports,na as table_totals_row_stories_exports,ua as task_list_stories_exports,ao as timeline_stories_exports,ts as tree_view_stories_exports};

@@ -7,7 +7,7 @@
 ## When not to use
 
 - A label in a table or list for a finished item, such as an approval state: use `status-pill`.
-- A count or a measure: use `stat-block` or `kpi-strip`.
+- A count or a measure: use `stat-block` or `metric-strip`.
 - A message that explains a problem: use `inline-message`, `callout`, or `alert-banner`.
 - Work in progress with no known state: use `spinner`.
 

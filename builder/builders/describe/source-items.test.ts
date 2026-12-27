@@ -25,7 +25,7 @@ describe('descriptionIn', () => {
 describe('titleOf', () => {
   it.each([
     ['modal-dialog', 'Modal dialog'],
-    ['kpi-slide', 'KPI slide'],
+    ['one-pager', 'One-pager'],
     ['two-column-slide', 'Two-column slide'],
     ['sign-in-page', 'Sign-in page'],
   ])('writes %s as %s', (id, title) => {

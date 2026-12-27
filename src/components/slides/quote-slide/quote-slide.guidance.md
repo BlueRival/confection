@@ -6,7 +6,7 @@
 ## When not to use
 
 - A statement that needs evidence on the same slide: use `content-slide`.
-- A number: use `kpi-slide`.
+- A number: use `metric-slide`.
 - More than one statement: use one quote slide for each.
 
 ## Content rules

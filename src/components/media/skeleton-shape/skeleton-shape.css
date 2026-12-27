@@ -35,8 +35,8 @@
 
   .cf-skeleton-shape--value {
     inline-size: 35%;
-    font-size: var(--cf-type-kpi-md-font-size);
-    block-size: calc(1em * var(--cf-type-kpi-md-line-height));
+    font-size: var(--cf-type-metric-md-font-size);
+    block-size: calc(1em * var(--cf-type-metric-md-line-height));
   }
 
   .cf-skeleton-shape--bar {

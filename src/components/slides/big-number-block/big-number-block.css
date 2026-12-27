@@ -22,12 +22,12 @@
   .cf-big-number-block__value {
     margin: 0;
     color: var(--cf-color-text-primary);
-    font-family: var(--cf-type-kpi-lg-font-family);
-    font-weight: var(--cf-type-kpi-lg-font-weight);
-    font-size: var(--cf-type-kpi-lg-font-size);
-    line-height: var(--cf-type-kpi-lg-line-height);
-    letter-spacing: var(--cf-type-kpi-lg-letter-spacing);
-    font-variant-numeric: var(--cf-type-kpi-lg-font-variant-numeric);
+    font-family: var(--cf-type-metric-lg-font-family);
+    font-weight: var(--cf-type-metric-lg-font-weight);
+    font-size: var(--cf-type-metric-lg-font-size);
+    line-height: var(--cf-type-metric-lg-line-height);
+    letter-spacing: var(--cf-type-metric-lg-letter-spacing);
+    font-variant-numeric: var(--cf-type-metric-lg-font-variant-numeric);
     overflow-wrap: anywhere;
   }
 
@@ -104,9 +104,9 @@
   }
 
   .cf-big-number-block--compact .cf-big-number-block__value {
-    font-size: var(--cf-type-kpi-md-font-size);
-    line-height: var(--cf-type-kpi-md-line-height);
-    letter-spacing: var(--cf-type-kpi-md-letter-spacing);
+    font-size: var(--cf-type-metric-md-font-size);
+    line-height: var(--cf-type-metric-md-line-height);
+    letter-spacing: var(--cf-type-metric-md-letter-spacing);
   }
 
   .cf-big-number-block--centered {

@@ -33,4 +33,4 @@
 
 - `alert-banner`: for page-wide messages that are not about data age.
 - `incident-communication`: the status entry when a refresh job is down.
-- `kpi-strip`, `data-table`, `metric-card`: the data the banner describes.
+- `metric-strip`, `data-table`, `metric-card`: the data the banner describes.

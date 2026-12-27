@@ -92,7 +92,7 @@
   }
 
   .cf-ring-progress--lg .cf-ring-progress__value {
-    font-family: var(--cf-type-kpi-md-font-family);
+    font-family: var(--cf-type-metric-md-font-family);
     font-size: var(--cf-font-size-600);
   }
 

@@ -57,10 +57,10 @@
 
   .cf-donut-chart__total {
     fill: var(--cf-color-text-primary);
-    font-family: var(--cf-type-kpi-md-font-family);
-    font-weight: var(--cf-type-kpi-md-font-weight);
-    font-size: var(--cf-type-kpi-md-font-size);
-    font-variant-numeric: var(--cf-type-kpi-md-font-variant-numeric);
+    font-family: var(--cf-type-metric-md-font-family);
+    font-weight: var(--cf-type-metric-md-font-weight);
+    font-size: var(--cf-type-metric-md-font-size);
+    font-variant-numeric: var(--cf-type-metric-md-font-variant-numeric);
   }
 
   .cf-donut-chart__center-label {

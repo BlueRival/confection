@@ -36,4 +36,4 @@
 - `filtering-and-search`: filters that apply together with the period.
 - `drill-down`: carries the period to the next level.
 - `form-field`, `select`, `text-input`, `button`, `error-summary`: the parts.
-- `kpi-strip`: shows the period above its stat blocks.
+- `metric-strip`: shows the period above its stat blocks.

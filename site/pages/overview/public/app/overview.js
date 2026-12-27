@@ -3,7 +3,7 @@ import { count, hubs, onTimeShare, total, volume } from './data.js';
 import { chartCard, el, grid } from './dom.js';
 
 const keyFigures = () =>
-  el('cf-kpi-strip', {
+  el('cf-metric-strip', {
     period: 'Today, November 20, 2026, compared with last Friday',
     items: [
       { label: 'Parcels today', value: count(total), delta: '4.1%', direction: 'increase', sentiment: 'positive', context: 'vs last Friday' },

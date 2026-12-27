@@ -139,7 +139,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - The message is a risk or a status: use a status callout.
 - The content is a figure only, with no conclusion: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs) or [\`metric-card\`](?path=/docs/components-cards-metric-card--docs).
 - The excerpt repeats page text: use [\`pull-quote\`](?path=/docs/components-content-pull-quote--docs).
-- More than one finding must be shown: use [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs).
+- More than one finding must be shown: use [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs).
 
 ## Content rules
 

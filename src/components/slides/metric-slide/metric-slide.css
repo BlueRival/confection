@@ -1,8 +1,8 @@
-/* Implements layouts/kpi-slide/spec.md, spec version 0.1.0. */
-/** The KPI slide shows 3 to 6 key figures for one period, each with a label and a comparison, under a title that states what they add up to. */
+/* Implements layouts/metric-slide/spec.md, spec version 0.1.0. */
+/** The metric slide shows 3 to 6 key figures for one period, each with a label and a comparison, under a title that states what they add up to. */
 @layer cf.elements {
   /* 1 column on narrow screens. From the wide range: 3 figures in 1 row, 4 figures in 2 by 2, 5 or 6 figures in 2 rows of 3. */
-  .cf-kpi-slide__grid {
+  .cf-metric-slide__grid {
     display: grid;
     flex: 1;
     grid-template-columns: minmax(0, 1fr);
@@ -10,7 +10,7 @@
     min-block-size: 0;
   }
 
-  .cf-kpi-slide__cell {
+  .cf-metric-slide__cell {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -22,16 +22,16 @@
   }
 
   @container (min-width: 800px) {
-    .cf-kpi-slide__grid {
+    .cf-metric-slide__grid {
       grid-auto-rows: 1fr;
     }
 
-    .cf-kpi-slide__grid--3,
-    .cf-kpi-slide__grid--6 {
+    .cf-metric-slide__grid--3,
+    .cf-metric-slide__grid--6 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .cf-kpi-slide__grid--4 {
+    .cf-metric-slide__grid--4 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

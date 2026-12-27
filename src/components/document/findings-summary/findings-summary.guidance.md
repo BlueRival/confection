@@ -9,7 +9,7 @@
 - One finding with its fix: use `recommendation-block`.
 - A trend over many months: use a line chart in a `report-section`.
 - A list of every finding: use a `table` in an `appendix-section`.
-- Counts that have no severity, such as projects by account: use `kpi-strip`.
+- Counts that have no severity, such as projects by account: use `metric-strip`.
 
 ## Content rules
 

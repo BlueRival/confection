@@ -133,9 +133,9 @@ each spec file.
 | data-display/delta-indicator                 | [elements/components/data-display/delta-indicator.md](elements/components/data-display/delta-indicator.md)                                 |
 | data-display/disclosure                      | [elements/components/data-display/disclosure.md](elements/components/data-display/disclosure.md)                                           |
 | data-display/drill-down                      | [elements/components/data-display/drill-down.md](elements/components/data-display/drill-down.md)                                           |
-| data-display/kpi-strip                       | [elements/components/data-display/kpi-strip.md](elements/components/data-display/kpi-strip.md)                                             |
 | data-display/legend                          | [elements/components/data-display/legend.md](elements/components/data-display/legend.md)                                                   |
 | data-display/meter-bar                       | [elements/components/data-display/meter-bar.md](elements/components/data-display/meter-bar.md)                                             |
+| data-display/metric-strip                    | [elements/components/data-display/metric-strip.md](elements/components/data-display/metric-strip.md)                                       |
 | data-display/numeric-cell                    | [elements/components/data-display/numeric-cell.md](elements/components/data-display/numeric-cell.md)                                       |
 | data-display/ranked-bar-list                 | [elements/components/data-display/ranked-bar-list.md](elements/components/data-display/ranked-bar-list.md)                                 |
 | data-display/selectable-table                | [elements/components/data-display/selectable-table.md](elements/components/data-display/selectable-table.md)                               |
@@ -393,8 +393,8 @@ each spec file.
 | slides/comparison-slide                      | [elements/components/slides/comparison-slide.md](elements/components/slides/comparison-slide.md)                                           |
 | slides/content-slide                         | [elements/components/slides/content-slide.md](elements/components/slides/content-slide.md)                                                 |
 | slides/image-slide                           | [elements/components/slides/image-slide.md](elements/components/slides/image-slide.md)                                                     |
-| slides/kpi-slide                             | [elements/components/slides/kpi-slide.md](elements/components/slides/kpi-slide.md)                                                         |
 | slides/layer-stack-slide                     | [elements/components/slides/layer-stack-slide.md](elements/components/slides/layer-stack-slide.md)                                         |
+| slides/metric-slide                          | [elements/components/slides/metric-slide.md](elements/components/slides/metric-slide.md)                                                   |
 | slides/phased-plan-sequence                  | [elements/components/slides/phased-plan-sequence.md](elements/components/slides/phased-plan-sequence.md)                                   |
 | slides/quote-slide                           | [elements/components/slides/quote-slide.md](elements/components/slides/quote-slide.md)                                                     |
 | slides/slide-eyebrow                         | [elements/components/slides/slide-eyebrow.md](elements/components/slides/slide-eyebrow.md)                                                 |

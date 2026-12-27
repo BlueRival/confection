@@ -262,7 +262,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- Several figures that share a period and need no chart or link: use [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs).
+- Several figures that share a period and need no chart or link: use [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs).
 - A number with no border and no chart: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
 - A chart that needs axes, a legend, or a data table: use [\`chart-card\`](?path=/docs/components-data-visualization-chart-card--docs).
 - Several facts about one subject: use [\`summary-card\`](?path=/docs/components-cards-summary-card--docs).
@@ -290,7 +290,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`card\`](?path=/docs/components-cards-card--docs): the shell.
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): the figure.
 - [\`sparkline\`](?path=/docs/components-data-visualization-sparkline--docs): the chart on its own.
-- [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs): a row of stat blocks without cards.
+- [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs): a row of stat blocks without cards.
 - [\`summary-card\`](?path=/docs/components-cards-summary-card--docs): a card with several labeled facts.`,components:{"cf-metric-card":{attributes:{context:`context`,delta:`delta`,direction:`direction`,href:`href`,label:`label`,linkText:`link-text`,sentiment:`sentiment`,value:`value`,variant:`variant`},defaults:{context:``,delta:``,direction:`none`,href:``,label:``,linkText:``,sentiment:`neutral`,value:``,variant:`outlined`}}},events:[]}}},D={name:`A rise that is bad, with a chart and a link`,args:{context:`compared with September`,delta:`8.2%`,direction:`increase`,href:`#cost-report`,label:`Spend this month`,linkText:`View the cost report`,sentiment:`negative`,value:`$68,400`,variant:`outlined`,innerHTML:`<svg slot="chart" viewBox="0 0 160 32" role="img" aria-label="Spend rose through October"><path d="M0 26 L27 22 L53 24 L80 15 L107 17 L133 8 L160 6" style="fill: none; stroke: var(--cf-color-dataviz-categorical-1); stroke-width: 2; vector-effect: non-scaling-stroke"></path></svg>`},parameters:{confection:{tag:`cf-metric-card`}}},O={name:`A fall that is good, accent`,args:{context:`since last week`,delta:`11`,direction:`decrease`,href:``,label:`Open findings`,linkText:``,sentiment:`positive`,value:`42`,variant:`accent`,innerHTML:``},parameters:{confection:{tag:`cf-metric-card`}}},k={name:`No change, subtle`,args:{context:`as of October 31, 2026`,delta:``,direction:`none`,href:``,label:`Active projects`,linkText:``,sentiment:`neutral`,value:`214`,variant:`subtle`,innerHTML:``},parameters:{confection:{tag:`cf-metric-card`}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "A rise that is bad, with a chart and a link",
   "args": {

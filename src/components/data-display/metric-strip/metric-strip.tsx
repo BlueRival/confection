@@ -1,4 +1,4 @@
-// Implements components/kpi-strip/spec.md, spec version 0.2.0. Renders the css-elements KPI strip inside its shadow root.
+// Implements components/metric-strip/spec.md, spec version 0.2.0. Renders the css-elements metric strip inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
@@ -12,7 +12,7 @@ const DEFAULTS = {
 };
 
 /**
- * A KPI strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
+ * A metric strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
  * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
  * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
  *
@@ -30,18 +30,18 @@ const DEFAULTS = {
  * @part value - The number of an item and its unit.
  */
 @Component({
-  tag: 'cf-kpi-strip',
+  tag: 'cf-metric-strip',
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
-    'kpi-strip.css',
+    'metric-strip.css',
     '../stat-block/stat-block.css',
     '../drill-down/drill-down.css',
-    'kpi-strip.host.css',
+    'metric-strip.host.css',
   ],
   shadow: true,
 })
-export class CfKpiStrip {
+export class CfMetricStrip {
   @Element() host!: HTMLElement;
 
   /** The period that all items share. It is also the name of the strip for assistive technology. */
@@ -50,7 +50,7 @@ export class CfKpiStrip {
   @Prop({ mutable: true }) items: StatBlockData[] = [];
 
   componentWillRender(): void {
-    applyDefaults<CfKpiStrip>(this, DEFAULTS);
+    applyDefaults<CfMetricStrip>(this, DEFAULTS);
   }
 
   // A stat block between the tags is a list item for assistive technology.
@@ -64,15 +64,15 @@ export class CfKpiStrip {
 
   render(): VNode {
     return (
-      <section part="base" class="cf-kpi-strip" aria-label={this.period || textOf(this.host, 'keyFigures')}>
+      <section part="base" class="cf-metric-strip" aria-label={this.period || textOf(this.host, 'keyFigures')}>
         {this.period ? (
-          <p part="period" class="cf-kpi-strip__period">
+          <p part="period" class="cf-metric-strip__period">
             {this.period}
           </p>
         ) : null}
-        <ul part="items" class="cf-kpi-strip__items" role="list">
+        <ul part="items" class="cf-metric-strip__items" role="list">
           {this.items.map((item) => (
-            <li part="item" class={{ 'cf-kpi-strip__item': true, 'cf-drill-down__item': Boolean(item.href) }}>
+            <li part="item" class={{ 'cf-metric-strip__item': true, 'cf-drill-down__item': Boolean(item.href) }}>
               {statBlockTemplate(item, false)}
             </li>
           ))}

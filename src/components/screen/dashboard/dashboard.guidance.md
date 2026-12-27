@@ -33,7 +33,7 @@
 ## Related items
 
 - `app-shell`: the frame around the dashboard.
-- `kpi-strip`, `stat-block`, `metric-card`: the key figures.
+- `metric-strip`, `stat-block`, `metric-card`: the key figures.
 - `data-table`, `progress-bar`, `status-pill`, `key-value-list`: the card bodies.
 - `period-selection`: the rules for the period control.
 - `list-page`: for a long list.
