@@ -41,10 +41,13 @@ export function storyFiles(library: LibraryDescription): readonly StoryFile[] {
 export const PREVIEW = `import '../styles.css';
 import './page.css';
 import { loadConfection } from '../html/confection.js';
+import { LOOKS } from './looks.js';
+import { parametersOf } from './preview-settings.js';
 
 loadConfection();
 
-export * from './preview-settings.js';
+export { decorators, globalTypes, initialGlobals } from './preview-settings.js';
+export const parameters = parametersOf(LOOKS);
 `;
 
 /** The styles of what is around a component: its canvas has the page color, the text color and the text font of the library, light or dark. */

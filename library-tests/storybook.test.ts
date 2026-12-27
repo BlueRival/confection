@@ -88,6 +88,38 @@ const pageColorsIn = async (theme: string): Promise<readonly string[]> => {
   return colors;
 };
 
+// One computed style of a part of a page.
+const styleOf = (page: Page, part: string, style: string, pseudo?: string): Promise<string> =>
+  page
+    .locator(part)
+    .first()
+    .evaluate((one, [name, before]) => getComputedStyle(one, before).getPropertyValue(name), [style, pseudo] as const);
+
+// A value of a token as the browser writes it.
+const asDrawn = (page: Page, style: string, value: string): Promise<string> =>
+  page.evaluate(
+    ([name = '', text = '']) => {
+      const probe = document.body.appendChild(document.createElement('i'));
+      probe.style.setProperty(name, text);
+      const drawn = getComputedStyle(probe).getPropertyValue(name);
+      probe.remove();
+      return drawn;
+    },
+    [style, value],
+  );
+
+const CHOSEN = '.sidebar-container [data-selected="true"]';
+// The parts of the menu, each with a style and the token that gives its value.
+const MENU = [
+  ['body', 'color', 'color.text.primary'],
+  ['body', 'background-color', 'color.background.surface-subtle'],
+  ['.sidebar-container', 'font-family', 'font.family.text'],
+  [CHOSEN, 'color', 'color.control.on-selected'],
+  [CHOSEN, 'background-color', 'color.control.selected', '::before'],
+  [CHOSEN, 'border-top-left-radius', 'radius.control', '::before'],
+  ['.sidebar-container .sidebar-item:not([data-selected]) svg[type]', 'color', 'color.text.link'],
+] as const;
+
 describe('the browser of the library', () => {
   it('has a page of documentation and every sample of every item, and the tokens', () => {
     const titles = new Set(entries.filter(({ type }) => type === 'docs').map(({ title }) => title.split('/').at(-1)));
@@ -156,6 +188,26 @@ describe('the browser of the library', () => {
     const [light, dark] = await Promise.all([pageColorsIn('light'), pageColorsIn('dark')]);
     expect(light[0]).toBe('rgb(255, 255, 255)');
     expect(dark.filter((color, index) => color === light[index])).toEqual([]);
+  });
+});
+
+describe('the menu of the browser', () => {
+  it.each(['light', 'dark'] as const)('has the colors and the font of the library: %s', async (theme) => {
+    const { page } = await newPage(BUTTON);
+    await page.goto(`${ORIGIN}/index.html?path=/story/${BUTTON}&globals=theme:${theme}`);
+    await page.locator(CHOSEN).waitFor();
+    for (const [part, style, name, pseudo] of MENU) {
+      const token = library.tokens.find((one) => one.name === name)?.[theme].value ?? '';
+      const wanted = await asDrawn(page, style, token);
+      await expect.poll(() => styleOf(page, part, style, pseudo), { message: `${part} ${style}` }).toBe(wanted);
+    }
+    await page.close();
+  });
+
+  it('has the icon of the library in the tab', () => {
+    expect(fs.readFileSync(path.join(folder, 'favicon.svg'), 'utf8')).toBe(
+      fs.readFileSync(path.join(ROOT, 'dist', 'storybook', 'favicon.svg'), 'utf8'),
+    );
   });
 });
 

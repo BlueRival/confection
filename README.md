@@ -145,7 +145,8 @@ npm run -s match:font -- path/to/font.ttf
 ### The component browser
 
 A built library opens in [Storybook](https://storybook.js.org), where developers and designers find a component, read when to use it, and
-change its settings, data and HTML in the page. It shows your brand, in light and dark.
+change its settings, data and HTML in the page. The components, the menu around them and the icon of the browser tab show your brand, in light and
+dark. To use your own menu theme or icon, set them in Storybook as usual.
 
 ```sh
 npm install --save-dev storybook @storybook/web-components-vite @storybook/addon-docs

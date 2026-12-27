@@ -30,7 +30,7 @@ const browse: BuildBrowser = async (application, out) => {
   await Promise.resolve();
   fs.mkdirSync(out);
   fs.copyFileSync(path.join(application, 'node_modules', 'design-system', 'library.json'), path.join(out, 'index.html'));
-  fs.copyFileSync(path.join(application, '.storybook', 'brand.js'), path.join(out, 'brand.js'));
+  fs.copyFileSync(path.join(application, '.storybook', 'main.js'), path.join(out, 'main.js'));
 };
 const run = (): Promise<string[]> => writeDemoLibraries(folders, build, browse);
 
@@ -44,11 +44,11 @@ beforeEach(() => {
 afterEach(() => removeWhole(root));
 
 describe('the demo library of each brand', () => {
-  it('is the Storybook of the library of that brand, with the name of the brand', async () => {
+  it('is the Storybook of the library of that brand, set up as the README says', async () => {
     expect((await run()).toSorted()).toEqual(['Wrote the demo library of harbor.', 'Wrote the demo library of orchard.']);
     expect(read('pages/harbor-demo-library/public/library/index.html')).toBe('harbor.json');
     expect(read('pages/orchard-demo-library/public/library/index.html')).toBe('orchard.json');
-    expect(read('pages/orchard-demo-library/public/library/brand.js')).toBe('export const BRAND = "Orchard component library";\n');
+    expect(read('pages/orchard-demo-library/public/library/main.js')).toContain("'design-system/storybook'");
   });
 
   it('has the licenses of the library and its fonts', async () => {

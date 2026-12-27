@@ -144,6 +144,7 @@ export async function buildLibrary(root: string, config: Config, references: str
   const tokenNames = new Map(outputs.described.map(({ name, property }) => [property, name]));
   const described: SourceItems = {
     prefix: config.prefix,
+    ...(config.name !== undefined && { name: config.name }),
     baseClasses: classesOf([inNames(sheets.base)], config.prefix),
     icons: Object.keys(ICON_PATHS),
     tokens: outputs.described,

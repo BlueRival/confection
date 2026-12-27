@@ -8,3 +8,10 @@ export const stories = (existing: readonly string[] = []): readonly string[] => 
   ...existing,
   ...['start', 'tokens', 'components/**'].map((folder) => path.posix.join(STORIES.replaceAll('\\', '/'), folder, '*.stories.js')),
 ];
+
+// The icon that Storybook shows when an application has none of its own.
+const USUAL_ICON = '/storybook/assets/browser/favicon.svg';
+
+/** The icon of the tab: that of the application, or else that of the library. */
+export const favicon = (existing?: string): string =>
+  existing === undefined || existing.replaceAll('\\', '/').endsWith(USUAL_ICON) ? path.join(import.meta.dirname, 'favicon.svg') : existing;
