@@ -318,6 +318,23 @@ describe('a button that copies', () => {
   });
 });
 
+describe('a button in a group with a choice', () => {
+  it('looks chosen, is blocked with its group, and leaves the click to the group: it is no toggle and sends no form', async () => {
+    const choice = { selection: 'single', chosen: true, blocked: false, position: 1, count: 2 };
+    const host = await mountElement('cf-button', { toggle: true, choice }, 'List');
+    const toggles = heard(host, 'cf-toggle');
+    const button = inside(host, 'button');
+    await click(button);
+    expect([toggles.length, button.getAttribute('aria-pressed'), button.getAttribute('aria-checked')]).toEqual([0, null, 'true']);
+    expect([...button.classList]).toEqual(expect.arrayContaining(['cf-button--choice', 'cf-button--chosen']));
+    expect(button.classList.contains('cf-button--primary')).toBe(false);
+    Reflect.set(host, 'choice', { ...choice, blocked: true });
+    await rendered();
+    expect(button.hasAttribute('disabled')).toBe(true);
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
+  classes: ['cf-button--choice', 'cf-button--chosen'],
   settings: ['badgeLabel', 'name', 'noTooltip', 'pressed', 'show', 'target', 'tooltipPlacement', 'type', 'value'],
 });

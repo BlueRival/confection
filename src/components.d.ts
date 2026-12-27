@@ -8,7 +8,7 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-import { ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
+import { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -85,7 +85,6 @@ import { ReviewCheck } from "./components/inputs/review-decision/review-decision
 import { RoadmapInitiative, RoadmapLane, RoadmapPointFocus } from "./components/data-visualization/roadmap-chart/roadmap-chart.types";
 import { SearchType } from "./components/page/search-results-page/search-results-page.types";
 import { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
-import { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 import { SelectItem } from "./components/inputs/select/select.types";
 import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
 import { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.types";
@@ -102,7 +101,7 @@ import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-export { ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
+export { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -179,7 +178,6 @@ export { ReviewCheck } from "./components/inputs/review-decision/review-decision
 export { RoadmapInitiative, RoadmapLane, RoadmapPointFocus } from "./components/data-visualization/roadmap-chart/roadmap-chart.types";
 export { SearchType } from "./components/page/search-results-page/search-results-page.types";
 export { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
-export { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 export { SelectItem } from "./components/inputs/select/select.types";
 export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
 export { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.types";
@@ -1138,6 +1136,10 @@ export namespace Components {
          */
         "badgeLabel"?: string;
         /**
+          * The state of the button in a `cf-button-group` with a `selection`. The group sets it.
+         */
+        "choice"?: ButtonChoice;
+        /**
           * Copies the text now, as a click does, and shows the result. Does nothing while the button is disabled or loading, or has nothing to copy.
          */
         "copy": () => Promise<void>;
@@ -1234,7 +1236,7 @@ export namespace Components {
          */
         "type": ButtonType;
         /**
-          * The value sent with the form under the name.
+          * The value sent with the form under the name. In a `cf-button-group` with a `selection` it is the value of the choice.
          */
         "value"?: string;
         /**
@@ -1248,25 +1250,60 @@ export namespace Components {
      * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
      * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
      * button is a Tab stop.
+     * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
+     * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
+     * buttons on and off, and the choice is in `values`. Put `cf-button` elements inside it, each with a `value`. Without one, the label is
+     * the value.
+     * @fires change - With `selection`, when the user changes the choice. `detail.value` is the value of the button, and with several choices
+     * `detail.values` holds all chosen values. The `value` or `values` property already holds them.
+     * @fires input - With `selection`, when the user changes the choice, before `change`. `detail` is the same.
      */
     interface CfButtonGroup {
+        /**
+          * Blocks the whole choice.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Fills the width of its container. The buttons share it.
+          * @default false
+         */
+        "fullWidth": boolean;
         /**
           * The accessible name of the group.
           * @default ''
          */
         "label": string;
         /**
+          * The name the choice is sent under with a form.
+         */
+        "name"?: string;
+        /**
           * The direction of the buttons: horizontal or vertical.
           * @default 'horizontal'
          */
         "orientation": 'horizontal' | 'vertical';
+        /**
+          * Keeps a choice: single for one chosen button, multiple for any number of them.
+         */
+        "selection"?: 'single' | 'multiple';
         /**
           * Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
           * @default false
          */
         "toolbar": boolean;
         /**
-          * How the buttons sit: attached or spaced.
+          * The value of the chosen button, with `selection="single"`.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The values of the chosen buttons, with `selection="multiple"`.
+          * @default []
+         */
+        "values": string[];
+        /**
+          * How the buttons sit: attached or spaced. A group with a `selection` has a look of its own.
           * @default 'attached'
          */
         "variant": 'attached' | 'spaced';
@@ -9254,82 +9291,6 @@ export namespace Components {
         "lead": string;
     }
     /**
-     * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
-     * Calendar. Put one `cf-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
-     * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
-     * With `multiple` the user chooses any number of options, such as Bold and Italic. Each segment is then a button that is on or
-     * off, and the choice is in `values` in place of `value`.
-     * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
-     * @fires change - When the user chooses an option. `detail.value` is the value of the new option, and with `multiple`
-     * `detail.values` holds all chosen values. The `value` or `values` property already holds them.
-     * @fires input - When the user chooses an option, before `change`. `detail` is the same.
-     */
-    interface CfSegmentedControl {
-        /**
-          * Blocks the whole control.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * Fills the width of its container.
-          * @default false
-         */
-        "fullWidth": boolean;
-        /**
-          * The accessible name of the group.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * Lets the user choose any number of options. The choice is in `values`.
-          * @default false
-         */
-        "multiple": boolean;
-        /**
-          * The name the value is sent under with a form.
-         */
-        "name"?: string;
-        /**
-          * The choices, as a list.
-          * @default []
-         */
-        "options": SegmentOption[];
-        /**
-          * The size of the control: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * The value of the chosen option.
-          * @default ''
-         */
-        "value": string;
-        /**
-          * The values of the chosen options, when `multiple` is on.
-          * @default []
-         */
-        "values": string[];
-    }
-    /**
-     * One option of a `cf-segmented-control`. The text inside it is the label. It draws nothing itself: the segmented
-     * control reads its `value`, `icon`, `disabled`, and text.
-     */
-    interface CfSegmentedControlOption {
-        /**
-          * Turns the item off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The icon to show.
-         */
-        "icon"?: string;
-        /**
-          * The value of the option, which becomes the value of the control when chosen.
-         */
-        "value"?: string;
-    }
-    /**
      * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
      * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
      * in the top layer of the page, so no parent clips it. Follows the Select-Only Combobox pattern of the WAI-ARIA Authoring
@@ -12847,6 +12808,13 @@ declare global {
      * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
      * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
      * button is a Tab stop.
+     * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
+     * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
+     * buttons on and off, and the choice is in `values`. Put `cf-button` elements inside it, each with a `value`. Without one, the label is
+     * the value.
+     * @fires change - With `selection`, when the user changes the choice. `detail.value` is the value of the button, and with several choices
+     * `detail.values` holds all chosen values. The `value` or `values` property already holds them.
+     * @fires input - With `selection`, when the user changes the choice, before `change`. `detail` is the same.
      */
     interface HTMLCfButtonGroupElement extends Components.CfButtonGroup, HTMLStencilElement {
     }
@@ -15860,33 +15828,6 @@ declare global {
         new (): HTMLCfSectionLandingPageElement;
     };
     /**
-     * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
-     * Calendar. Put one `cf-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
-     * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
-     * With `multiple` the user chooses any number of options, such as Bold and Italic. Each segment is then a button that is on or
-     * off, and the choice is in `values` in place of `value`.
-     * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
-     * @fires change - When the user chooses an option. `detail.value` is the value of the new option, and with `multiple`
-     * `detail.values` holds all chosen values. The `value` or `values` property already holds them.
-     * @fires input - When the user chooses an option, before `change`. `detail` is the same.
-     */
-    interface HTMLCfSegmentedControlElement extends Components.CfSegmentedControl, HTMLStencilElement {
-    }
-    var HTMLCfSegmentedControlElement: {
-        prototype: HTMLCfSegmentedControlElement;
-        new (): HTMLCfSegmentedControlElement;
-    };
-    /**
-     * One option of a `cf-segmented-control`. The text inside it is the label. It draws nothing itself: the segmented
-     * control reads its `value`, `icon`, `disabled`, and text.
-     */
-    interface HTMLCfSegmentedControlOptionElement extends Components.CfSegmentedControlOption, HTMLStencilElement {
-    }
-    var HTMLCfSegmentedControlOptionElement: {
-        prototype: HTMLCfSegmentedControlOptionElement;
-        new (): HTMLCfSegmentedControlOptionElement;
-    };
-    /**
      * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
      * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
      * in the top layer of the page, so no parent clips it. Follows the Select-Only Combobox pattern of the WAI-ARIA Authoring
@@ -17007,8 +16948,6 @@ declare global {
         "cf-section-landing-card": HTMLCfSectionLandingCardElement;
         "cf-section-landing-group": HTMLCfSectionLandingGroupElement;
         "cf-section-landing-page": HTMLCfSectionLandingPageElement;
-        "cf-segmented-control": HTMLCfSegmentedControlElement;
-        "cf-segmented-control-option": HTMLCfSegmentedControlOptionElement;
         "cf-select": HTMLCfSelectElement;
         "cf-selectable-table": HTMLCfSelectableTableElement;
         "cf-settings-actions": HTMLCfSettingsActionsElement;
@@ -18050,6 +17989,10 @@ declare namespace LocalJSX {
          */
         "badgeLabel"?: string;
         /**
+          * The state of the button in a `cf-button-group` with a `selection`. The group sets it.
+         */
+        "choice"?: ButtonChoice;
+        /**
           * A CSS selector of the element whose text a click copies, when there is no `copyValue`.
          */
         "copyFrom"?: string;
@@ -18158,7 +18101,7 @@ declare namespace LocalJSX {
          */
         "type"?: ButtonType;
         /**
-          * The value sent with the form under the name.
+          * The value sent with the form under the name. In a `cf-button-group` with a `selection` it is the value of the choice.
          */
         "value"?: string;
         /**
@@ -18172,25 +18115,64 @@ declare namespace LocalJSX {
      * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
      * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
      * button is a Tab stop.
+     * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
+     * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
+     * buttons on and off, and the choice is in `values`. Put `cf-button` elements inside it, each with a `value`. Without one, the label is
+     * the value.
+     * @fires change - With `selection`, when the user changes the choice. `detail.value` is the value of the button, and with several choices
+     * `detail.values` holds all chosen values. The `value` or `values` property already holds them.
+     * @fires input - With `selection`, when the user changes the choice, before `change`. `detail` is the same.
      */
     interface CfButtonGroup {
+        /**
+          * Blocks the whole choice.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Fills the width of its container. The buttons share it.
+          * @default false
+         */
+        "fullWidth"?: boolean;
         /**
           * The accessible name of the group.
           * @default ''
          */
         "label"?: string;
         /**
+          * The name the choice is sent under with a form.
+         */
+        "name"?: string;
+        /**
           * The direction of the buttons: horizontal or vertical.
           * @default 'horizontal'
          */
         "orientation"?: 'horizontal' | 'vertical';
+        /**
+          * Keeps a choice: single for one chosen button, multiple for any number of them.
+         */
+        "selection"?: 'single' | 'multiple';
         /**
           * Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
           * @default false
          */
         "toolbar"?: boolean;
         /**
-          * How the buttons sit: attached or spaced.
+          * The value of the chosen button, with `selection="single"`.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The values of the chosen buttons, with `selection="multiple"`.
+          * @default []
+         */
+        "values"?: string[];
+        /**
+          * How the buttons sit: attached or spaced. A group with a `selection` has a look of its own.
           * @default 'attached'
          */
         "variant"?: 'attached' | 'spaced';
@@ -26486,86 +26468,6 @@ declare namespace LocalJSX {
         "lead"?: string;
     }
     /**
-     * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
-     * Calendar. Put one `cf-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
-     * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
-     * With `multiple` the user chooses any number of options, such as Bold and Italic. Each segment is then a button that is on or
-     * off, and the choice is in `values` in place of `value`.
-     * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
-     * @fires change - When the user chooses an option. `detail.value` is the value of the new option, and with `multiple`
-     * `detail.values` holds all chosen values. The `value` or `values` property already holds them.
-     * @fires input - When the user chooses an option, before `change`. `detail` is the same.
-     */
-    interface CfSegmentedControl {
-        /**
-          * Blocks the whole control.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * Fills the width of its container.
-          * @default false
-         */
-        "fullWidth"?: boolean;
-        /**
-          * The accessible name of the group.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * Lets the user choose any number of options. The choice is in `values`.
-          * @default false
-         */
-        "multiple"?: boolean;
-        /**
-          * The name the value is sent under with a form.
-         */
-        "name"?: string;
-        /**
-          * The choices, as a list.
-          * @default []
-         */
-        "options"?: SegmentOption[];
-        /**
-          * The size of the control: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * The value of the chosen option.
-          * @default ''
-         */
-        "value"?: string;
-        /**
-          * The values of the chosen options, when `multiple` is on.
-          * @default []
-         */
-        "values"?: string[];
-    }
-    /**
-     * One option of a `cf-segmented-control`. The text inside it is the label. It draws nothing itself: the segmented
-     * control reads its `value`, `icon`, `disabled`, and text.
-     */
-    interface CfSegmentedControlOption {
-        /**
-          * Turns the item off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The icon to show.
-         */
-        "icon"?: string;
-        /**
-          * The value of the option, which becomes the value of the control when chosen.
-         */
-        "value"?: string;
-    }
-    /**
      * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
      * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
      * in the top layer of the page, so no parent clips it. Follows the Select-Only Combobox pattern of the WAI-ARIA Authoring
@@ -29532,6 +29434,11 @@ declare namespace LocalJSX {
         "toolbar": boolean;
         "orientation": 'horizontal' | 'vertical';
         "variant": 'attached' | 'spaced';
+        "selection": 'single' | 'multiple';
+        "value": string;
+        "name": string;
+        "disabled": boolean;
+        "fullWidth": boolean;
     }
     interface CfCalendarAttributes {
         "value": string;
@@ -31035,20 +30942,6 @@ declare namespace LocalJSX {
         "lead": string;
         "label": string;
     }
-    interface CfSegmentedControlAttributes {
-        "value": string;
-        "multiple": boolean;
-        "label": string;
-        "name": string;
-        "size": Size;
-        "fullWidth": boolean;
-        "disabled": boolean;
-    }
-    interface CfSegmentedControlOptionAttributes {
-        "value": string;
-        "icon": string;
-        "disabled": boolean;
-    }
     interface CfSelectAttributes {
         "label": string;
         "hint": string;
@@ -31757,8 +31650,6 @@ declare namespace LocalJSX {
         "cf-section-landing-card": Omit<CfSectionLandingCard, keyof CfSectionLandingCardAttributes> & { [K in keyof CfSectionLandingCard & keyof CfSectionLandingCardAttributes]?: CfSectionLandingCard[K] } & { [K in keyof CfSectionLandingCard & keyof CfSectionLandingCardAttributes as `attr:${K}`]?: CfSectionLandingCardAttributes[K] } & { [K in keyof CfSectionLandingCard & keyof CfSectionLandingCardAttributes as `prop:${K}`]?: CfSectionLandingCard[K] };
         "cf-section-landing-group": Omit<CfSectionLandingGroup, keyof CfSectionLandingGroupAttributes> & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes]?: CfSectionLandingGroup[K] } & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes as `attr:${K}`]?: CfSectionLandingGroupAttributes[K] } & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes as `prop:${K}`]?: CfSectionLandingGroup[K] };
         "cf-section-landing-page": Omit<CfSectionLandingPage, keyof CfSectionLandingPageAttributes> & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes]?: CfSectionLandingPage[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `attr:${K}`]?: CfSectionLandingPageAttributes[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `prop:${K}`]?: CfSectionLandingPage[K] };
-        "cf-segmented-control": Omit<CfSegmentedControl, keyof CfSegmentedControlAttributes> & { [K in keyof CfSegmentedControl & keyof CfSegmentedControlAttributes]?: CfSegmentedControl[K] } & { [K in keyof CfSegmentedControl & keyof CfSegmentedControlAttributes as `attr:${K}`]?: CfSegmentedControlAttributes[K] } & { [K in keyof CfSegmentedControl & keyof CfSegmentedControlAttributes as `prop:${K}`]?: CfSegmentedControl[K] };
-        "cf-segmented-control-option": Omit<CfSegmentedControlOption, keyof CfSegmentedControlOptionAttributes> & { [K in keyof CfSegmentedControlOption & keyof CfSegmentedControlOptionAttributes]?: CfSegmentedControlOption[K] } & { [K in keyof CfSegmentedControlOption & keyof CfSegmentedControlOptionAttributes as `attr:${K}`]?: CfSegmentedControlOptionAttributes[K] } & { [K in keyof CfSegmentedControlOption & keyof CfSegmentedControlOptionAttributes as `prop:${K}`]?: CfSegmentedControlOption[K] };
         "cf-select": Omit<CfSelect, keyof CfSelectAttributes> & { [K in keyof CfSelect & keyof CfSelectAttributes]?: CfSelect[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `attr:${K}`]?: CfSelectAttributes[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `prop:${K}`]?: CfSelect[K] };
         "cf-selectable-table": Omit<CfSelectableTable, keyof CfSelectableTableAttributes> & { [K in keyof CfSelectableTable & keyof CfSelectableTableAttributes]?: CfSelectableTable[K] } & { [K in keyof CfSelectableTable & keyof CfSelectableTableAttributes as `attr:${K}`]?: CfSelectableTableAttributes[K] } & { [K in keyof CfSelectableTable & keyof CfSelectableTableAttributes as `prop:${K}`]?: CfSelectableTable[K] };
         "cf-settings-actions": Omit<CfSettingsActions, keyof CfSettingsActionsAttributes> & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes]?: CfSettingsActions[K] } & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes as `attr:${K}`]?: CfSettingsActionsAttributes[K] } & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes as `prop:${K}`]?: CfSettingsActions[K] };
@@ -31994,6 +31885,13 @@ declare module "@stencil/core" {
              * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
              * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
              * button is a Tab stop.
+             * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
+             * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
+             * buttons on and off, and the choice is in `values`. Put `cf-button` elements inside it, each with a `value`. Without one, the label is
+             * the value.
+             * @fires change - With `selection`, when the user changes the choice. `detail.value` is the value of the button, and with several choices
+             * `detail.values` holds all chosen values. The `value` or `values` property already holds them.
+             * @fires input - With `selection`, when the user changes the choice, before `change`. `detail` is the same.
              */
             "cf-button-group": LocalJSX.IntrinsicElements["cf-button-group"] & JSXBase.HTMLAttributes<HTMLCfButtonGroupElement>;
             /**
@@ -33212,23 +33110,6 @@ declare module "@stencil/core" {
              * heading in a flat page.
              */
             "cf-section-landing-page": LocalJSX.IntrinsicElements["cf-section-landing-page"] & JSXBase.HTMLAttributes<HTMLCfSectionLandingPageElement>;
-            /**
-             * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
-             * Calendar. Put one `cf-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
-             * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
-             * With `multiple` the user chooses any number of options, such as Bold and Italic. Each segment is then a button that is on or
-             * off, and the choice is in `values` in place of `value`.
-             * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
-             * @fires change - When the user chooses an option. `detail.value` is the value of the new option, and with `multiple`
-             * `detail.values` holds all chosen values. The `value` or `values` property already holds them.
-             * @fires input - When the user chooses an option, before `change`. `detail` is the same.
-             */
-            "cf-segmented-control": LocalJSX.IntrinsicElements["cf-segmented-control"] & JSXBase.HTMLAttributes<HTMLCfSegmentedControlElement>;
-            /**
-             * One option of a `cf-segmented-control`. The text inside it is the label. It draws nothing itself: the segmented
-             * control reads its `value`, `icon`, `disabled`, and text.
-             */
-            "cf-segmented-control-option": LocalJSX.IntrinsicElements["cf-segmented-control-option"] & JSXBase.HTMLAttributes<HTMLCfSegmentedControlOptionElement>;
             /**
              * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
              * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,

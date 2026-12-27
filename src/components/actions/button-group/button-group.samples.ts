@@ -1,26 +1,32 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
-const button = (settings: string, text: string): string => `<cf-button variant="secondary" ${settings}>${text}</cf-button>`;
+const button = (settings: string, text: string): string => `<cf-button ${settings}>${text}</cf-button>`;
 
 export const samples: readonly Sample[] = [
   {
     name: 'Attached actions on one report',
     tag: 'cf-button-group',
     settings: { label: 'Share the October cost report' },
-    html: [button('icon-start="download"', 'Download'), button('icon-start="copy"', 'Copy link'), button('icon-start="mail"', 'Email report')].join(
-      '',
-    ),
+    html: [
+      button('variant="secondary" icon-start="download"', 'Download'),
+      button('variant="secondary" icon-start="copy"', 'Copy link'),
+      button('variant="secondary" icon-start="mail"', 'Email report'),
+    ].join(''),
   },
   {
-    name: 'Spaced actions of a form',
+    name: 'One choice: the view of a list',
     tag: 'cf-button-group',
-    settings: { label: 'Submit the request', variant: 'spaced' },
-    html: `<cf-button>Submit request</cf-button>${button('', 'Save draft')}`,
+    settings: { label: 'View', selection: 'single', value: 'list' },
+    html: [
+      button('value="list" icon-start="document"', 'List'),
+      button('value="board" icon-start="chart"', 'Board'),
+      button('value="calendar" icon-start="calendar"', 'Calendar'),
+    ].join(''),
   },
   {
-    name: 'Vertical toolbar',
+    name: 'Any number of choices, one of them not available',
     tag: 'cf-button-group',
-    settings: { label: 'Pages of results', orientation: 'vertical', toolbar: true },
-    html: [button('icon-start="arrow-left"', 'Previous'), button('icon-end="arrow-right"', 'Next')].join(''),
+    settings: { label: 'Show', selection: 'multiple', values: ['open', 'closed'], fullWidth: true },
+    html: [button('value="open"', 'Open'), button('value="closed"', 'Closed'), button('value="archived" disabled', 'Archived')].join(''),
   },
 ];

@@ -3,9 +3,9 @@ import { AttachInternals, Component, Element, Event, Method, Prop, h } from '@st
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
-import type { ButtonShow, ButtonVariant, Size } from '../../../shared/setting-types';
+import type { ButtonChoice, ButtonShow, ButtonVariant, Size } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
-import { isIconOnly, missingOf, nameOf, noteOf } from './button.helpers';
+import { isIconOnly, missingOf, nameOf, noteOf, stateOf } from './button.helpers';
 import type { ButtonFacts } from './button.helpers';
 import { copyText } from '../../../shared/clipboard';
 import { RESULT_ICONS, RESULT_MS, isCopier, textToCopy } from './button.copy';
@@ -83,8 +83,13 @@ export class CfButton {
   @Prop({ reflect: true, mutable: true }) copyState: CopyState = 'idle';
   /** The name the value is sent under with a form. */
   @Prop() name?: string;
-  /** The value sent with the form under the name. */
+  /** The value sent with the form under the name. In a `cf-button-group` with a `selection` it is the value of the choice. */
   @Prop() value?: string;
+  /**
+   * The state of the button in a `cf-button-group` with a `selection`. The group sets it.
+   * @internal
+   */
+  @Prop() choice?: ButtonChoice;
 
   /** When the user changes a toggle button. `detail.pressed` is the new state. */
   @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ pressed: boolean }>;
@@ -130,12 +135,13 @@ export class CfButton {
   }
 
   private readonly handleClick = (event: MouseEvent): void => {
-    if (this.disabled || this.loading) {
+    if (this.blocked() || this.loading) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
     }
-    if (this.href) {
+    // The group of a choice hears the click itself.
+    if (this.href || this.choice) {
       return;
     }
     if (this.toggle) {
@@ -183,10 +189,15 @@ export class CfButton {
     return this.result() && !isIconOnly(facts) ? undefined : nameOf(facts);
   }
 
+  private blocked(): boolean {
+    return this.disabled || Boolean(this.choice?.blocked);
+  }
+
   private classes(): Record<string, boolean> {
     return {
       'cf-button': true,
-      [`cf-button--${this.variant}`]: true,
+      [`cf-button--${this.choice ? 'choice' : this.variant}`]: true,
+      'cf-button--chosen': Boolean(this.choice?.chosen),
       [`cf-button--${this.size}`]: this.size !== 'md',
       'cf-button--full-width': this.fullWidth,
       'cf-button--icon-only': isIconOnly(this.facts()),
@@ -254,16 +265,16 @@ export class CfButton {
 
   // A button that is loading, or shows only an icon, stays focusable, so focus does not jump and its label can be read. aria-disabled blocks it.
   private button() {
-    const focusable = this.loading || (this.disabled && isIconOnly(this.facts()));
+    const focusable = this.loading || (this.blocked() && isIconOnly(this.facts()));
     return (
       <button
         part="button"
         class={this.classes()}
         type="button"
-        disabled={this.disabled && !focusable}
+        disabled={this.blocked() && !focusable}
         aria-disabled={focusable ? 'true' : undefined}
         aria-busy={this.loading ? 'true' : undefined}
-        aria-pressed={this.toggle ? String(this.pressed) : undefined}
+        {...stateOf(this.choice, this.toggle, this.pressed)}
         aria-label={this.spokenName()}
         onClick={this.handleClick}
       >

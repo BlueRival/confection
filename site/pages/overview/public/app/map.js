@@ -88,12 +88,11 @@ export const map = () => {
     side.replaceChildren(details(states.find(({ state }) => state === 'Colorado')), ranking(measure));
     place.replaceChildren(mapCard(measure, show));
   };
-  const choice = el('cf-segmented-control', {
-    label: 'Measure',
-    value: 'lateShare',
-    options: Object.entries(MEASURES).map(([value, { label }]) => ({ value, label })),
-    on: { change: ({ target }) => draw(target.value) },
-  });
+  const choice = el(
+    'cf-button-group',
+    { label: 'Measure', selection: 'single', value: 'lateShare', on: { change: ({ target }) => draw(target.value) } },
+    Object.entries(MEASURES).map(([value, { label }]) => el('cf-button', { value }, label)),
+  );
   draw('lateShare');
   return [
     el('cf-page-header', { heading: 'Delivery map', lead: 'Point at a state to see how its deliveries go today.' }),

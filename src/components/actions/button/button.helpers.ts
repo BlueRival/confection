@@ -1,4 +1,4 @@
-import type { ButtonShow } from '../../../shared/setting-types';
+import type { ButtonChoice, ButtonShow } from '../../../shared/setting-types';
 
 /** The settings of a button that give it its name. */
 export interface ButtonFacts {
@@ -29,4 +29,19 @@ export const missingOf = (facts: ButtonFacts): string | null => {
     return 'icon-start: with show="icon" it is all that shows.';
   }
   return facts.dot && !noteOf(facts) ? 'badge-label: it says what the dot means.' : null;
+};
+
+/** What a screen reader is told about a button that keeps a state: a toggle is pressed or not, and one of several choices is chosen and has a place among them. */
+export const stateOf = (choice: ButtonChoice | undefined, toggle: boolean, pressed: boolean): Record<string, string | undefined> => {
+  if (choice?.selection === 'single') {
+    return {
+      role: 'radio',
+      'aria-checked': String(choice.chosen),
+      'aria-posinset': String(choice.position),
+      'aria-setsize': String(choice.count),
+      'aria-pressed': undefined,
+    };
+  }
+  const on = choice ? choice.chosen : pressed;
+  return { 'aria-pressed': choice || toggle ? String(on) : undefined };
 };

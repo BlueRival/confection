@@ -8,7 +8,7 @@
 - 7 or more options: use `select` or `combobox`.
 - The user may choose more than one: use `checkbox` in a group.
 - The answer is yes or no for a single setting: use `checkbox` or `switch`.
-- The choice switches a view and does not set a value: use `tabs` or `segmented-control`.
+- The choice switches a view and does not set a value: use `tabs`, or `button-group` with `selection`.
 
 ## Content rules
 

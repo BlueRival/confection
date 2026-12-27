@@ -6,6 +6,11 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.14.0 - 2026-12-27
+
+- Changed: `cf-button-group` keeps a choice with `selection="single"` or `selection="multiple"`, and `cf-segmented-control` and `cf-segmented-control-option` are removed. To upgrade: write `<cf-button-group selection="single">` for `<cf-segmented-control>`, `selection="multiple"` for `multiple`, and a `<cf-button value="...">` for each option, also for those in `options`. `icon` on an option is `icon-start` on the button, and `size` goes on each button. `label`, `name`, `value`, `values`, `disabled` and `full-width` stay on the group, as do the events `input` and `change`. The parts `container`, `segment` and `label` are now the part `group` of the group and `button` of each button.
+- Added: `full-width` on `cf-button-group`.
+
 ## 0.13.9 - 2026-12-27
 
 - Internal: coverage has a floor of 90 percent, and the number of tests is no longer recorded.
