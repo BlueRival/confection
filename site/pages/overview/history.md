@@ -1,3 +1,7 @@
+## 0.12.1 - 2026-12-27
+
+- Fixed: the incident notice, the error page and the status page choose their columns by their own width, so nothing runs out of the box in a narrow column.
+
 ## 0.12.0 - 2026-12-27
 
 - Changed: `cf-floating-button-group` takes the place of `cf-floating-action-button` and `cf-speed-dial`. To upgrade: write `<cf-floating-action-button icon="plus" label="Add a project">` as `<cf-floating-button-group label="Add a project"><cf-button size="lg" show="icon" icon-start="plus" label="Add a project"></cf-button></cf-floating-button-group>`, without `show="icon"` where `extended` was set. Write `<cf-speed-dial>` as `<cf-floating-button-group collapsible>` with a `cf-button` for each entry of `items`, and listen for `click` on each button in place of `cf-select`.
