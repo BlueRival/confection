@@ -87,6 +87,11 @@
     padding-inline: var(--_margin-inline);
   }
 
+  /* The gap is the only space between two parts of the body. */
+  .cf-document-page__body > p {
+    margin-block: 0;
+  }
+
   .cf-document-page__header + .cf-document-page__body {
     padding-block-start: var(--cf-space-200);
   }

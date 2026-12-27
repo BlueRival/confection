@@ -30,4 +30,4 @@
 - `heading`: the text style of the heading that holds the number.
 - `table-of-contents`: lists each number with its title.
 - `ordered-list`: numbers steps, not sections.
-- `policy-document`: numbers its clauses with this item.
+- `policy-document`: an example that numbers its clauses with an `ordered-list`.

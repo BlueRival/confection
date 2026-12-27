@@ -7,7 +7,7 @@ import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts'
 
 const prefix = readPrefix();
 const NOTICES = ['callout', 'error-callout', 'warning-callout', 'success-callout', 'key-insight-box', 'restricted-access-notice', 'alert-banner'];
-const DOCUMENT_BOXES = ['decision-request', 'recommendation-block'];
+const DOCUMENT_BOXES = ['recommendation-block'];
 
 describe('a box with a message', () => {
   let browser: Browser;

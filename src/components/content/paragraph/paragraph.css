@@ -1,7 +1,8 @@
 /* Implements components/paragraph/spec.md, spec version 0.1.0. */
 /** A paragraph is a block of running text with spacing between paragraphs and styles for links, code, and strong text inside it. */
 @layer cf.elements {
-  .cf-paragraph + .cf-paragraph {
+  /* The weakest rule: a layout with a gap between its children takes this space away. */
+  :where(.cf-paragraph + .cf-paragraph) {
     margin-block-start: var(--cf-space-200);
   }
 

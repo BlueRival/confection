@@ -25,7 +25,6 @@ const HAD_A_FAULT: Readonly<Record<string, string>> = {
   echart: 'the chart kept its old width when the window became narrower',
   'hover-card': 'a card with a stack in it was a few pixels wide and its text ran off it at every width',
   'keyboard-key': 'the keys of two lines touched at every width in a wide font',
-  'policy-document': 'a long word of a heading ran off the sheet at 320',
   tooltip: 'a bubble open at load kept the place it was given for another font or another width',
   'user-menu': 'a menu open at load ran off the start side of the window at every width',
 };

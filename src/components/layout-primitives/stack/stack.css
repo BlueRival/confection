@@ -8,6 +8,11 @@
     container-type: inline-size;
   }
 
+  /* The gap is the only space between two children. */
+  .cf-stack > p {
+    margin-block: 0;
+  }
+
   .cf-stack--tight {
     gap: var(--cf-space-100);
   }

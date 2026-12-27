@@ -6960,7 +6960,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A web page or a report page: use the page layouts and [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs).
+- A web page or a report page: use the page layouts and [\`document-title-block\`](?path=/docs/examples-document-title-block--docs).
 - A single title area with no canvas: use [\`slide-title\`](?path=/docs/components-slides-slide-title--docs).
 - A footer alone: use [\`slide-footer\`](?path=/docs/components-slides-slide-footer--docs).
 
@@ -7294,7 +7294,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The title of a printed report cover: use [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs).
+- The title of a printed report cover: use [\`document-title-block\`](?path=/docs/examples-document-title-block--docs).
 - The top of a web page: use [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs).
 - A caption or label inside the slide body: use a text style.
 
@@ -7316,7 +7316,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`divider\`](?path=/docs/components-content-divider--docs): its brand look is the thick band at the top edge.
-- [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs): the equivalent for a report cover.
+- [\`document-title-block\`](?path=/docs/examples-document-title-block--docs): the equivalent for a report cover.
 - [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs): the equivalent for a web page.`,components:{},events:[]}}},us={name:`Title slide heading`,args:{innerHTML:`<section class="cf-slide-title cf-slide-title--title-slide cf-slide-title--preview">
   <div class="cf-slide-title__heading">
     <p class="cf-slide-title__eyebrow">Records team</p>
@@ -8878,7 +8878,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - The last slide of a deck: use [\`closing-slide\`](?path=/docs/components-slides-closing-slide--docs).
-- A report cover: use [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs).
+- A report cover: use [\`document-title-block\`](?path=/docs/examples-document-title-block--docs).
 
 ## Content rules
 

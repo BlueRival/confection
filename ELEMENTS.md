@@ -80,7 +80,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (347)
+## Components and layouts (338)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -233,21 +233,12 @@ each spec file.
 | document/appendix-section                    | [elements/components/document/appendix-section.md](elements/components/document/appendix-section.md)                                       |
 | document/citation-reference                  | [elements/components/document/citation-reference.md](elements/components/document/citation-reference.md)                                   |
 | document/cover-page                          | [elements/components/document/cover-page.md](elements/components/document/cover-page.md)                                                   |
-| document/decision-request                    | [elements/components/document/decision-request.md](elements/components/document/decision-request.md)                                       |
 | document/document-control-block              | [elements/components/document/document-control-block.md](elements/components/document/document-control-block.md)                           |
 | document/document-page                       | [elements/components/document/document-page.md](elements/components/document/document-page.md)                                             |
-| document/document-title-block                | [elements/components/document/document-title-block.md](elements/components/document/document-title-block.md)                               |
-| document/executive-summary                   | [elements/components/document/executive-summary.md](elements/components/document/executive-summary.md)                                     |
-| document/findings-summary                    | [elements/components/document/findings-summary.md](elements/components/document/findings-summary.md)                                       |
-| document/letter-document                     | [elements/components/document/letter-document.md](elements/components/document/letter-document.md)                                         |
-| document/memo-document                       | [elements/components/document/memo-document.md](elements/components/document/memo-document.md)                                             |
-| document/one-pager                           | [elements/components/document/one-pager.md](elements/components/document/one-pager.md)                                                     |
 | document/page-break-rule                     | [elements/components/document/page-break-rule.md](elements/components/document/page-break-rule.md)                                         |
 | document/page-number                         | [elements/components/document/page-number.md](elements/components/document/page-number.md)                                                 |
-| document/policy-document                     | [elements/components/document/policy-document.md](elements/components/document/policy-document.md)                                         |
 | document/recommendation-block                | [elements/components/document/recommendation-block.md](elements/components/document/recommendation-block.md)                               |
 | document/report-section                      | [elements/components/document/report-section.md](elements/components/document/report-section.md)                                           |
-| document/revision-history-table              | [elements/components/document/revision-history-table.md](elements/components/document/revision-history-table.md)                           |
 | document/running-header-and-footer           | [elements/components/document/running-header-and-footer.md](elements/components/document/running-header-and-footer.md)                     |
 | document/section-number                      | [elements/components/document/section-number.md](elements/components/document/section-number.md)                                           |
 | document/signature-block                     | [elements/components/document/signature-block.md](elements/components/document/signature-block.md)                                         |
