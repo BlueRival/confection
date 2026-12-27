@@ -1,3 +1,7 @@
+## 0.4.14 - 2026-12-27
+
+- Internal: the website shows the three sample companies with samples of their colors, fonts, corners and lines.
+
 ## 0.4.13 - 2026-12-27
 
 - Internal: the website asks for custom components in a section of its own, with new text on every page.

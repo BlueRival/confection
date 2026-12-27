@@ -1,0 +1,65 @@
+// The three made-up companies on the project page: what each card says and shows is what the brand file of the company sets, in the built library too.
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
+
+const SITE = path.resolve(import.meta.dirname, '..', 'site');
+const PUBLIC = path.join(SITE, 'pages', 'overview', 'public');
+const read = (...parts: string[]): string => fs.readFileSync(path.join(...parts), 'utf8');
+const font = z.object({ family: z.string() });
+const brandSchema = z.object({
+  name: z.string(),
+  color: z.object({ seeds: z.object({ keys: z.tuple([z.object({ hex: z.string() }), z.object({ hex: z.string() })]) }) }),
+  type: z.object({ display: font, text: font, mono: font }),
+  shape: z.object({ corners: z.number(), lines: z.string() }),
+});
+
+const page = read(SITE, 'pages', 'overview', 'examples', '1-try.md');
+const theme = read(SITE, 'public', 'theme.css');
+
+/** The text between two marks, the first time it stands there. */
+function between(text: string, start: string, end: string): string {
+  const [, after = ''] = text.split(start, 2);
+  return after.slice(0, after.indexOf(end));
+}
+
+describe.each(['harbor', 'orchard', 'voltage'])('the card of %s', (id) => {
+  const brand = brandSchema.parse(JSON.parse(read(PUBLIC, 'brands', `${id}.json`)));
+  const styles = read(PUBLIC, 'demo', id, 'styles.css');
+  const card = between(page, `<li class="confection-company confection-look-${id}">`, '\n</li>');
+  const look = between(theme, `.confection-look-${id} {`, '}');
+  const [primary, secondary] = brand.color.seeds.keys;
+  const width = (name: string): string => /^\d+px/u.exec(between(styles, `--cf-border-width-${name}:`, ';').trim())?.[0] ?? 'none';
+
+  it('names the company, its kind, and real companies of a similar style', () => {
+    expect(card).toContain(`<h4>${brand.name}</h4>`);
+    expect(card).toMatch(/<p class="confection-company-type">A made-up [^<]+<\/p>/u);
+    expect(card).toContain('<p>The look could suit a company like ');
+  });
+
+  it('shows the two colors of the brand file with their values', () => {
+    expect(card).toMatch(new RegExp(`Primary.*${primary.hex}.*Secondary.*${secondary.hex}`, 'u'));
+    expect(look).toContain(`--first: ${primary.hex.toLowerCase()};`);
+    expect(look).toContain(`--second: ${secondary.hex.toLowerCase()};`);
+  });
+
+  it('writes the name of each font in that font, from the files of the library', () => {
+    for (const [use, { family }] of Object.entries({ heading: brand.type.display, text: brand.type.text, code: brand.type.mono })) {
+      expect(card).toContain(`<dd class="confection-font-${use}">${family}</dd>`);
+      expect(look).toContain(`--${use}-font: "Sample ${family}";`);
+      const file = between(between(theme, `font-family: "Sample ${family}";`, '}'), '/overview/_assets/', '"');
+      expect(fs.existsSync(path.join(PUBLIC, file)), file).toBe(true);
+    }
+  });
+
+  it('shows the corner and the lines of the library, each with its size', () => {
+    const { corners } = brand.shape;
+    expect(card).toContain(corners === 0 ? 'Square corners' : `<span>${corners}px corners</span>`);
+    expect(look).toContain(corners === 0 ? '--corner: 0;' : `--corner: ${corners}px;`);
+    expect(card).toContain(`<span>${width('thin')} outline</span>`);
+    expect(look).toContain(`--outline: ${width('thin')};`);
+    expect(card).toContain(`<span>${width('heavy')} accent line</span>`);
+    expect(look).toContain(`--accent-line: ${width('heavy')};`);
+  });
+});
