@@ -375,7 +375,7 @@ npm install ../../packages/design-system
 
 Yes, for plain HTML and for any page that uses the components as HTML tags. Upload the whole `support-desk/packages/design-system/` folder so its contents sit under a versioned address such as `https://cdn.example.com/design-system/1.0.0/`.
 
-The command prints the `sha384-` checksum of `packages/design-system/styles.css`. Copy it. With this value in your page, the browser refuses to load `styles.css` if someone changes it on the CDN.
+Before you change the page, run the next command. It prints a checksum of `packages/design-system/styles.css` that starts with `sha384-`. Copy it. With this value in your page, the browser refuses to load `styles.css` if someone changes it on the CDN.
 
 ```shell Print the checksum, in support-desk
 node -p "'sha384-' + crypto.createHash('sha384').update(fs.readFileSync('packages/design-system/styles.css')).digest('base64')"
