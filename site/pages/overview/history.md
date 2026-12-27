@@ -1,3 +1,7 @@
+## 0.5.2 - 2026-12-27
+
+- Internal: three paragraphs of the website pages are shorter, so the website takes the pages again.
+
 ## 0.5.1 - 2026-12-27
 
 - Internal: the website shows two more sample brands, Android and iOS, with brand files to download.
