@@ -5,7 +5,7 @@ export const samples: readonly Sample[] = [
     name: 'With name and role',
     tag: 'cf-block-quote',
     settings: { name: 'Dana Whitfield', detail: 'Operations lead, Records team' },
-    html: '<p>The move took one weekend and no customer noticed.</p>',
+    html: '<p>The move took one weekend and no customer noticed. We had planned for a week of problems, with people on call day and night. What helped most was the trial run two weeks before, because it showed us the three jobs that nobody had written down.</p>',
   },
   {
     name: 'With a source label',
