@@ -1,3 +1,7 @@
+## 0.4.9 - 2026-12-27
+
+- Internal: the project page shows the three component browsers first, and each demo library page explains itself.
+
 ## 0.4.8 - 2026-12-26
 
 - Fixed: in the component browser, the page of a component stayed white in the dark theme.
