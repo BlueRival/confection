@@ -1,4 +1,4 @@
-// The three made-up companies on the project page: what each card says and shows is what the brand file of the company sets, in the built library too.
+// The sample brands on the project page: what each card says and shows is what the brand file of the brand sets, in the built library too.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -32,10 +32,17 @@ describe.each(['harbor', 'orchard', 'voltage'])('the card of %s', (id) => {
   const [primary, secondary] = brand.color.seeds.keys;
   const width = (name: string): string => /^\d+px/u.exec(between(styles, `--cf-border-width-${name}:`, ';').trim())?.[0] ?? 'none';
 
-  it('names the company, its kind, and real companies of a similar style', () => {
+  it('names the brand, offers its file, and lists real companies of a similar style, each with a drawing of its logo', () => {
     expect(card).toContain(`<h4>${brand.name}</h4>`);
-    expect(card).toMatch(/<p class="confection-company-type">A made-up [^<]+<\/p>/u);
-    expect(card).toContain('<p>The look could suit a company like ');
+    expect(card).toContain(`<a href="/oss/confection/overview/_assets/brands/${id}.json" download="${id}.json">Download the brand file</a>`);
+    const companies = between(card, '<ul class="confection-company-like">', '</ul>').match(/<li>.*<\/li>/gu) ?? [];
+    expect(companies.length).toBeGreaterThan(2);
+    expect(companies.filter((company) => !/^<li><svg [^>]*aria-hidden="true"[^>]*>.+<\/svg><span>[^<]+<\/span><\/li>$/u.test(company))).toEqual([]);
+  });
+
+  it('says that the list of names is a list of fonts, and what each is for', () => {
+    const fonts = between(card, '<h5>Fonts</h5>', '</dl>');
+    expect(Array.from(fonts.matchAll(/<dt>([^<]+)<\/dt>/gu), ([, use]) => use)).toEqual(['Headings', 'Body', 'Plain']);
   });
 
   it('shows the two colors of the brand file with their values', () => {
