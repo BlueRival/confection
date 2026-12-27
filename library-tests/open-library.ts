@@ -37,7 +37,7 @@ async function register(page: Page, from: { readonly module: string; readonly na
     await page
       .locator(`${element}.hydrated`)
       .nth((await page.locator(element).count()) - 1)
-      .waitFor();
+      .waitFor({ state: 'attached' });
   }
 }
 

@@ -1,5 +1,5 @@
 {
-  "total": 1134,
+  "total": 1132,
   "components": {
     "cf-access-explainer-page": 27,
     "cf-access-explainer-section": 13,
@@ -93,7 +93,7 @@
     "cf-file-upload": 34,
     "cf-filter-bar": 35,
     "cf-filtering-and-search": 47,
-    "cf-floating-action-button": 24,
+    "cf-floating-button-group": 25,
     "cf-footnote-item": 28,
     "cf-footnote-ref": 22,
     "cf-footnote": 15,
@@ -209,7 +209,6 @@
     "cf-slider": 33,
     "cf-source-reference-line": 19,
     "cf-sparkline": 27,
-    "cf-speed-dial": 38,
     "cf-spinner": 21,
     "cf-split-panel-screen": 43,
     "cf-split-panel-trigger": 22,

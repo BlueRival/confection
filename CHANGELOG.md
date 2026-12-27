@@ -6,6 +6,11 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.12.0 - 2026-12-27
+
+- Changed: `cf-floating-button-group` takes the place of `cf-floating-action-button` and `cf-speed-dial`. To upgrade: write `<cf-floating-action-button icon="plus" label="Add a project">` as `<cf-floating-button-group label="Add a project"><cf-button size="lg" show="icon" icon-start="plus" label="Add a project"></cf-button></cf-floating-button-group>`, without `show="icon"` where `extended` was set. Write `<cf-speed-dial>` as `<cf-floating-button-group collapsible>` with a `cf-button` for each entry of `items`, and listen for `click` on each button in place of `cf-select`.
+- Added: floating buttons can be in any corner of the window or of one element, in a row or a column.
+
 ## 0.11.1 - 2026-12-27
 
 - Internal: a failed SonarQube check stops a merge.
