@@ -85,6 +85,10 @@ const windowStyles = (prefix: string): string => `[data-window] {
   box-sizing: border-box;
   padding-inline-end: 1rem;
 }
+[data-window] > [role='toolbar'] {
+  inset-inline-end: 1rem;
+  inline-size: auto;
+}
 .browser-bar {
   position: relative;
   block-size: 1.75rem;

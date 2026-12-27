@@ -225,6 +225,22 @@ describe('the window of a sample', () => {
     await page.close();
   });
 
+  it('has the same space at both ends of its toolbar, before the edge that a person drags', async () => {
+    const { page } = await open('components-actions-button--docs', '', 'docs');
+    const boxOf = async (part: string): Promise<{ readonly left: number; readonly right: number }> => {
+      const { x = 0, width = 0 } = (await page.locator(part).first().boundingBox()) ?? {};
+      return { left: x, right: x + width };
+    };
+    await page.locator('.browser-edge-width').first().waitFor();
+    const [frame, first, last, edge] = await Promise.all(
+      ['.sbdocs-preview', '[role=toolbar] button', '[role=toolbar] a', '.browser-edge-width'].map(boxOf),
+    );
+    const before = (first?.left ?? 0) - (frame?.left ?? 0);
+    expect(before).toBeGreaterThan(5);
+    expect(Math.abs((edge?.left ?? 0) - (last?.right ?? 0) - before)).toBeLessThanOrEqual(2);
+    await page.close();
+  });
+
   it('follows the arrow keys, and says its size', async () => {
     const { page } = await open('components-actions-button--docs', '', 'docs');
     const [width, height] = ['Width', 'Height'].map((side) => page.getByRole('separator', { name: `${side} of the example` }).first());
