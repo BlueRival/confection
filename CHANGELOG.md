@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.13.6 - 2026-12-27
+
+- Internal: the demos on the website open each theme in dark or light, whichever suits it.
+
 ## 0.13.5 - 2026-12-27
 
 - Internal: the guide speaks of your app instead of a made-up one.
