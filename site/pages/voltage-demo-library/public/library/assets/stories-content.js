@@ -1,4 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_U3SVJJFR as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>ne,default:()=>te}),te,i,a,o,ne;function re(){return(re=e((()=>{n(),te={render:r,title:`Components/Content/Block quote`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},detail:{control:`text`,name:`detail`,description:`The role, organization, or date of the source, after the name. Needs a name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},name:{control:`text`,name:`name`,description:`The name of the source of the quote. Without it no source line is shown.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},sourceLabel:{control:`text`,name:`sourceLabel`,description:`Where and when it was said or published, at the end of the source line. Needs a name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-block-quote slot ":{name:`default`,description:"The quoted passage, exactly as the source wrote it. Use one `p` element for each paragraph.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A block quote sets a passage from another source apart from the text around it. The quote is the content between the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.\n\n`<cf-block-quote>`"}},confection:{guidance:`## When to use
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_LQOWSNCX as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>ne,default:()=>te}),te,i,a,o,ne;function re(){return(re=e((()=>{n(),te={render:r,title:`Components/Content/Block quote`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},detail:{control:`text`,name:`detail`,description:`The role, organization, or date of the source, after the name. Needs a name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},name:{control:`text`,name:`name`,description:`The name of the source of the quote. Without it no source line is shown.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},sourceLabel:{control:`text`,name:`sourceLabel`,description:`Where and when it was said or published, at the end of the source line. Needs a name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-block-quote slot ":{name:`default`,description:"The quoted passage, exactly as the source wrote it. Use one `p` element for each paragraph.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A block quote sets a passage from another source apart from the text around it. The quote is the content between the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.\n\n`<cf-block-quote>`"}},confection:{guidance:`## When to use
 
 - Quote a person, such as an account director describing a project, in the words the person used.
 - Quote a passage from a contract, a policy, or a report.
@@ -1066,7 +1066,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-unordered-list"
     }
   }
-}`,...X.parameters?.docs?.source}}}})))()}var oa=t({Sample1:()=>Z,Sample2:()=>Q,Sample3:()=>$,__namedExportsOrder:()=>ca,default:()=>sa}),sa,Z,Q,$,ca;function la(){return(la=e((()=>{n(),sa={render:r,title:`Components/Content/Visually hidden text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Visually hidden text is read by screen readers and other assistive technology and is not shown on screen.
+}`,...X.parameters?.docs?.source}}}})))()}var oa=t({Sample1:()=>Z,Sample2:()=>Q,Sample3:()=>$,__namedExportsOrder:()=>ca,default:()=>sa}),sa,Z,Q,$,ca;function la(){return(la=e((()=>{n(),sa={render:r,title:`Components/Content/Visually hidden text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Visually hidden text is words that a screen reader says and the screen does not show. Use it where people who see the page get the meaning from its layout or from a mark.
 
 \`.cf-visually-hidden-text\``}},confection:{guidance:`## When to use
 
@@ -1077,6 +1077,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - Text that everyone needs: show it.
 - An accessible name for a control that has a visible label: use the label.
+- Text that opens and closes: use [\`disclosure\`](?path=/docs/components-data-display-disclosure--docs). Nothing makes hidden text visible.
 
 ## Content rules
 
@@ -1085,15 +1086,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.1.1 Non-text content and 1.4.1 Use of color: supplies the text form of a visual cue.
-- The text becomes visible when it receives focus, so a hidden skip link appears on keyboard focus.
+- An element with this class that takes the focus itself, such as a skip link, is visible while it has the focus.
 - ARIA pattern: none. Do not use \`aria-hidden\` on this element.
 
 ## Related items
 
-- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`delta-indicator\`](?path=/docs/components-data-display-delta-indicator--docs).`,components:{},events:[]}}},Z={name:`Link with hidden context`,args:{innerHTML:`<a href="#report">Read more<span class="cf-visually-hidden-text"> about the October report</span></a>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Q={name:`Button with hidden label`,args:{innerHTML:`<cf-button variant="secondary">Delete<span class="cf-visually-hidden-text"> storefront-prod</span></cf-button>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},$={name:`Table heading hidden`,args:{innerHTML:`<table><tr><th><span class="cf-visually-hidden-text">Actions</span></th><td>Edit</td></tr></table>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ca=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
-  "name": "Link with hidden context",
+- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`delta-indicator\`](?path=/docs/components-data-display-delta-indicator--docs).`,components:{},events:[]}}},Z={name:`Link that names its project`,args:{innerHTML:`<div class="cf-stack cf-stack--tight"><p class="cf-paragraph cf-body-text">storefront-prod: <a href="#storefront">View costs<span class="cf-visually-hidden-text"> of storefront-prod</span></a></p><p class="cf-caption-text">A screen reader says: "View costs of storefront-prod, link"</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Q={name:`Meaning of an arrow`,args:{innerHTML:`<div class="cf-stack cf-stack--tight"><p class="cf-paragraph cf-body-text">Costs this month: <span aria-hidden="true">&uarr;</span><span class="cf-visually-hidden-text">up</span> 12 percent</p><p class="cf-caption-text">A screen reader says: "Costs this month: up 12 percent"</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},$={name:`Button that names what it deletes`,args:{innerHTML:`<div class="cf-stack cf-stack--tight"><div><cf-button variant="secondary">Delete<span class="cf-visually-hidden-text"> storefront-prod</span></cf-button></div><p class="cf-caption-text">A screen reader says: "Delete storefront-prod, button"</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ca=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
+  "name": "Link that names its project",
   "args": {
-    "innerHTML": "<a href=\\"#report\\">Read more<span class=\\"cf-visually-hidden-text\\"> about the October report</span></a>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\"><p class=\\"cf-paragraph cf-body-text\\">storefront-prod: <a href=\\"#storefront\\">View costs<span class=\\"cf-visually-hidden-text\\"> of storefront-prod</span></a></p><p class=\\"cf-caption-text\\">A screen reader says: \\"View costs of storefront-prod, link\\"</p></div>"
   },
   "parameters": {
     "controls": {
@@ -1104,9 +1105,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...Z.parameters?.docs?.source}}},Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
-  "name": "Button with hidden label",
+  "name": "Meaning of an arrow",
   "args": {
-    "innerHTML": "<cf-button variant=\\"secondary\\">Delete<span class=\\"cf-visually-hidden-text\\"> storefront-prod</span></cf-button>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\"><p class=\\"cf-paragraph cf-body-text\\">Costs this month: <span aria-hidden=\\"true\\">&uarr;</span><span class=\\"cf-visually-hidden-text\\">up</span> 12 percent</p><p class=\\"cf-caption-text\\">A screen reader says: \\"Costs this month: up 12 percent\\"</p></div>"
   },
   "parameters": {
     "controls": {
@@ -1117,9 +1118,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...Q.parameters?.docs?.source}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
-  "name": "Table heading hidden",
+  "name": "Button that names what it deletes",
   "args": {
-    "innerHTML": "<table><tr><th><span class=\\"cf-visually-hidden-text\\">Actions</span></th><td>Edit</td></tr></table>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\"><div><cf-button variant=\\"secondary\\">Delete<span class=\\"cf-visually-hidden-text\\"> storefront-prod</span></cf-button></div><p class=\\"cf-caption-text\\">A screen reader says: \\"Delete storefront-prod, button\\"</p></div>"
   },
   "parameters": {
     "controls": {

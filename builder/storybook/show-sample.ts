@@ -3,6 +3,7 @@ import { action } from 'storybook/actions';
 import type { SampleValue } from '../../spec-support/sample.ts';
 import type { KnownComponent, Settings, ShownSample } from './sample-code.ts';
 import { sampleCode } from './sample-code.ts';
+import { keepPage } from './sample-links.ts';
 
 /** The controls of a story: the settings of the component, the HTML in it, and the data of the components in that HTML. */
 interface Args {
@@ -49,6 +50,7 @@ export function showSample(args: Args, context: StoryContext): Element {
   for (const event of context.parameters.confection?.events ?? []) {
     element.addEventListener(event, action(event));
   }
+  keepPage(element);
   return element;
 }
 

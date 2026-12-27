@@ -7,6 +7,7 @@
 
 - Text that everyone needs: show it.
 - An accessible name for a control that has a visible label: use the label.
+- Text that opens and closes: use `disclosure`. Nothing makes hidden text visible.
 
 ## Content rules
 
@@ -15,7 +16,7 @@
 ## Accessibility
 
 - 1.1.1 Non-text content and 1.4.1 Use of color: supplies the text form of a visual cue.
-- The text becomes visible when it receives focus, so a hidden skip link appears on keyboard focus.
+- An element with this class that takes the focus itself, such as a skip link, is visible while it has the focus.
 - ARIA pattern: none. Do not use `aria-hidden` on this element.
 
 ## Related items
