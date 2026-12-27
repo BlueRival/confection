@@ -1,8 +1,10 @@
 ## Find a component for your app {#about}
 
-confection reads a brand file that sets a company's colors, fonts and corners. It builds a component library, a set of ready-made components for web apps and pages. Teams can keep a consistent look across apps without building the same buttons and tables again.
+confection reads a brand file that sets a company's colors, fonts and corners. It builds a component library, a set of ready-made components for web apps and pages. Teams keep one look across their apps and do not build the same buttons and tables again.
 
-This page shows that library in five styles. Harbor, Orchard and Voltage are made-up companies, and Android and iOS have the colors and font of each platform. All five have the same 350 components and layouts, each built from its own brand file. Every confection library comes with its own catalog.
+This page shows that library in five styles. Harbor, Orchard and Voltage are made-up companies, and Android and iOS have the colors and font of each platform.
+
+All five have the same 350 components and layouts, each built from its own brand file. Every confection library comes with its own catalog.
 
 Developers can browse 21 groups or search by name. Find a data table, read when to use it and try it with your own data. You can change a sample's settings, data or HTML, see the result as you edit and read the sample code.
 

@@ -51,6 +51,27 @@ describe('what the page says', () => {
     expect(read(ROOT, '.github', 'workflows', 'release.yml')).not.toContain('deploy-pages');
   });
 
+  // bluerival.com takes no page with a longer paragraph, and then none of the pages change there.
+  it('has no paragraph of more than 260 characters', () => {
+    const paragraphs = fs
+      .readdirSync(path.join(ROOT, 'site', 'pages'), { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.md') && !file.includes('public') && !file.endsWith('history.md'))
+      .flatMap((file) =>
+        read(ROOT, 'site', 'pages', file)
+          .replaceAll(/^```.*?^```/gmsu, '')
+          .split(/\n{2,}|<\/p>/u),
+      )
+      .map((text) =>
+        Array.from(text.matchAll(/(?:^|>)(?<words>[^<>]+)/gu), ({ groups }) => groups?.['words'] ?? '')
+          .join('')
+          .replaceAll(/\]\([^)]*\)|[[`*]/gu, '')
+          .trim(),
+      )
+      .filter((text) => !/^(?:[-#|]|\d+\.)/u.test(text) && !text.includes('\n'));
+    expect(paragraphs.length).toBeGreaterThan(50);
+    expect(paragraphs.filter((text) => text.length > 260)).toEqual([]);
+  });
+
   it('gives the number of components and layouts of the library wherever it names one', () => {
     const texts = fs
       .readdirSync(path.join(ROOT, 'site', 'pages'), { recursive: true, encoding: 'utf8' })
