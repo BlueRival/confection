@@ -301,3 +301,22 @@ describe('the links to other items', () => {
     await page.close();
   });
 });
+
+describe('a page whose samples are in frames', () => {
+  it('is dark with its samples from the start, and follows the switch', async () => {
+    const { page } = await newPage('framed');
+    await page.goto(`${ORIGIN}/index.html?path=/docs/components-overlays-confirmation-dialog--docs&globals=theme:dark`);
+    const docs = page.frameLocator('#storybook-preview-iframe');
+    const themes = async (): Promise<readonly (string | null)[]> =>
+      Promise.all(
+        [docs.locator('html'), docs.frameLocator('.docs-story iframe').first().locator('html')].map((one) => one.getAttribute('data-theme')),
+      );
+    await expect.poll(themes, { timeout: 15_000 }).toEqual(['dark', 'dark']);
+    const color = await docs.locator('.sbdocs-wrapper').evaluate((one) => getComputedStyle(one).backgroundColor);
+    await page.getByRole('button', { name: /theme/iu }).click();
+    await page.getByRole('option', { name: 'Light' }).click();
+    await expect.poll(themes).toEqual(['light', 'light']);
+    expect(await docs.locator('.sbdocs-wrapper').evaluate((one) => getComputedStyle(one).backgroundColor)).not.toBe(color);
+    await page.close();
+  });
+});
