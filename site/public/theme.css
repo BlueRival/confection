@@ -55,7 +55,7 @@
   margin-block-end: 16px;
 }
 
-/* The three made-up companies of the samples: the fonts of their libraries, and what each brand file sets. */
+/* The three sample brands: the fonts of their libraries, and what each brand file sets. */
 @font-face {
   font-family: "Sample Source Serif 4";
   font-weight: 400 800;
@@ -154,7 +154,7 @@
 }
 .confection-company {
   display: grid;
-  grid-row: span 8;
+  grid-row: span 10;
   grid-template-rows: subgrid;
   gap: 0;
   padding: 0 24px 28px;
@@ -172,12 +172,14 @@
   font-size: 28px;
   line-height: 1.25;
 }
-.confection-company p {
-  margin: 0 0 14px;
-}
-.confection-company .confection-company-type {
+.confection-company h5 {
+  margin: 24px 0 12px;
   color: var(--br-color-text-primary);
-  font-weight: var(--br-font-weight-semibold);
+  font-size: 17px;
+  line-height: 1.3;
+}
+.confection-company .confection-company-file {
+  margin: 6px 0 0;
 }
 
 /* The two colors, large, each with its role, its name and its value. */
@@ -213,9 +215,7 @@
 .confection-company-fonts {
   display: grid;
   gap: 10px;
-  margin: 10px 0 22px;
-  padding-block: 18px 0;
-  border-block-start: 1px solid var(--br-color-border-default);
+  margin: 0;
 }
 .confection-company-fonts div {
   display: grid;
@@ -263,6 +263,27 @@
   border-block-start: var(--accent-line) solid #d4d4d8;
   color: #d4d4d8;
   font-size: 16px;
+}
+/* Real companies with a similar style, each with a simplified drawing of its logo in one color. */
+.confection-company-like {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.confection-company-like li {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 15px;
+}
+.confection-company-like svg {
+  width: 80px;
+  height: 50px;
+  fill: currentColor;
+  color: #d4d4d8;
 }
 .confection-note {
   margin: 14px 0 0;
