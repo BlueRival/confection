@@ -1,3 +1,7 @@
+## 0.12.3 - 2026-12-27
+
+- Internal: the website calls its sample looks themes.
+
 ## 0.12.2 - 2026-12-27
 
 - Internal: on the demo pages of the website, every brand is loaded before it is chosen.
