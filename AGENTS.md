@@ -62,8 +62,9 @@ The library achieves compatibility with as many valid, polished corporate brands
   `## Change scope` holds one line, `change_scope: revision`, `minor` or `major`. Never set the version, a tag, `CHANGELOG.md` or
   `site/pages/overview/history.md` by hand: the release queue writes them (`RELEASING.md`).
 - Run `npm run -s sizes:write` and `npm run -s build:site-demo` before committing a change to the library, so the recorded download sizes and the
-  demo libraries of the website match it. After a change to code or
-  tests, run `npm test` and then `npm run -s metrics:write` (`CONTRIBUTING.md`), so `metrics.json` holds the new numbers.
+  demo libraries of the website match it.
+- Coverage stays at 90 percent or more for lines, functions, statements and branches. `npm run -s metrics:write` records the numbers of
+  `metrics.json` (`CONTRIBUTING.md`); a change of the coverage alone does not need it.
 
 ## Procedures
 

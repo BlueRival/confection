@@ -1,13 +1,13 @@
-# The floors of the coverage are in metrics.json, and the tests fail below them. Codecov shows on each pull
+# The tests fail when a kind of coverage is below 90 percent, and so does Codecov. It shows on each pull
 # request what the change does to the coverage. The style sheets are in the report as modules with nothing to cover.
 coverage:
   status:
     project:
       default:
-        target: auto
+        target: 90%
     patch:
       default:
-        target: auto
+        target: 90%
 ignore:
   - '**/*.css'
   - 'src/generated'

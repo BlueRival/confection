@@ -52,9 +52,10 @@ built from an older library.
 
 New code comes with its tests, written first. A test that passes only some of the time is a bug.
 
-`metrics.json` holds the health numbers of the project: the coverage floors, the tests of each suite, and the open vulnerabilities. Each number only
-holds or improves. `npm test` measures the coverage. After it, `npm run -s metrics:write` records the new numbers and fails
-when one got worse; the check of a pull request does the same without writing. In `.github/pipeline.json`, `testTimeMinutes` is the limit of all checks
+`metrics.json` holds the health numbers of the project: the coverage, the open vulnerabilities, the OpenSSF Scorecard score and the
+time of the latest release. Coverage stays at 90 percent or more for lines, functions, statements and branches; above that it may rise and fall. The
+vulnerabilities and the score only hold or improve. `npm test` measures the coverage. After it, `npm run -s metrics:write` records the numbers and
+fails when one is worse than it may be; the check of a pull request does the same without writing. In `.github/pipeline.json`, `testTimeMinutes` is the limit of all checks
 of a pull request and `releaseTimeMinutes` the limit of a release, from its merge to npm. A run that takes longer gets a warning.
 
 ## Open a pull request
