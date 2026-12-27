@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.16.2 - 2026-12-27
+
+- Added: `cf-plain-text` shows text with its spaces and line breaks, with the settings `wrap`, `bordered` and `label`.
+
 ## 0.16.1 - 2026-12-27
 
 - Changed: `bare` on `cf-code-block` takes the frame away as well as the header, and the copy button lies over the top corner of the code.
