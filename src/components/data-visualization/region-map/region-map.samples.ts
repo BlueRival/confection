@@ -11,8 +11,14 @@ const COUNTRIES = 'US CA MX BR AR CL PE CO ES FR DE IT GB PL SE NO FI UA TR EG Z
   ' ',
 );
 const STATES =
-  'AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY';
+  'AL AK AZ AR CA CO CT DC DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY';
 const REGIONS_OF_ITALY = '21 23 25 32 34 36 42 45 52 55 57 62 65 67 72 75 77 78 82 88'.split(' ').map((code) => `IT-${code}`);
+
+const ORDERS_BY_STATE = made(
+  STATES.split(' ').map((state) => `US-${state}`),
+  40,
+  900,
+);
 
 export const samples: readonly Sample[] = [
   {
@@ -21,32 +27,24 @@ export const samples: readonly Sample[] = [
     settings: {
       label: 'Orders by country, 2026',
       valueLabel: 'Orders',
+      cities: 6,
       maps: { world: WORLD, US: UNITED_STATES, KE: KENYA, IT: ITALY },
-      data: [
-        ...made(COUNTRIES, 200, 9800),
-        ...made(
-          STATES.split(' ').map((state) => `US-${state}`),
-          40,
-          900,
-        ),
-        ...made(numbered('KE', 47), 2, 60),
-        ...made(REGIONS_OF_ITALY, 20, 400),
-      ],
+      data: [...made(COUNTRIES, 200, 9800), ...ORDERS_BY_STATE, ...made(numbered('KE', 47), 2, 60), ...made(REGIONS_OF_ITALY, 20, 400)],
       summary: 'Orders came from 40 countries. Open the United States, Kenya or Italy to see their regions.',
     },
     html: '',
   },
   {
-    name: 'A country with its largest cities',
+    name: 'The United States with its largest cities, and Alaska and Hawaii in frames',
     tag: 'cf-region-map',
     settings: {
-      label: 'Stores by region, Italy',
-      valueLabel: 'Stores',
-      place: 'IT',
-      cities: 6,
-      maps: { IT: ITALY },
-      data: made(REGIONS_OF_ITALY, 1, 48),
-      summary: 'Every region of Italy has a store.',
+      label: 'Orders by state, 2026',
+      valueLabel: 'Orders',
+      place: 'US',
+      cities: 8,
+      maps: { US: UNITED_STATES },
+      data: ORDERS_BY_STATE,
+      summary: 'Every state and the District of Columbia ordered.',
     },
     html: '',
   },

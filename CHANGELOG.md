@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.36 - 2026-12-27
+
+- Added: `region-map` draws parts of a country far away, such as Alaska and Hawaii, in frames under the map.
+
 ## 0.4.35 - 2026-12-27
 
 - Fixed: `references` and `reference` draw a line in `grouped-bar-chart` and `stacked-area-chart`.

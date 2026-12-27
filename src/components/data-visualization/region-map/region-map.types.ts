@@ -21,10 +21,15 @@ export interface MapFeature {
     | { type: 'Point'; coordinates: Place };
 }
 
+/** A part of the globe, in degrees. A box whose west is greater than its east crosses the date line. */
+export type MapBox = readonly [west: number, south: number, east: number, north: number];
+
 /** The content of a map file. */
 export interface MapFile {
   type: 'FeatureCollection';
   name: string;
+  /** The parts that lie far from the rest, such as Alaska and Hawaii. The map draws them apart, so the rest is larger. */
+  insets?: readonly MapBox[];
   features: readonly MapFeature[];
 }
 
@@ -52,9 +57,18 @@ export interface CityLabel {
   anchor: 'start' | 'middle' | 'end';
 }
 
+/** The frame around a part of the map that is drawn apart. */
+export interface DrawnFrame {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 /** A map that fits the width of its component. */
 export interface DrawnMap {
   height: number;
+  frames: readonly DrawnFrame[];
   regions: readonly DrawnRegion[];
   cities: readonly DrawnCity[];
 }

@@ -22,6 +22,8 @@ map.addEventListener('cf-region-open', async ({ detail }) => {
 });
 ```
 
+Parts of a country that lie far from the rest, such as Alaska and Hawaii, stand in frames under the map. The `insets` of a map file name them.
+
 ## When not to use
 
 - Comparing exact values or ranking places: use `horizontal-bar-chart`.

@@ -37,6 +37,13 @@
     stroke-dasharray: none;
   }
 
+  /* A part of the country that lies far from the rest. */
+  .cf-region-map__frame {
+    fill: none;
+    stroke: var(--cf-color-border-default);
+    stroke-width: var(--cf-border-width-thin);
+  }
+
   .cf-region-map__region--opens {
     cursor: pointer;
   }
