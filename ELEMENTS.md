@@ -186,6 +186,7 @@ each spec file.
 | data-visualization/radial-bar-chart          | [elements/components/data-visualization/radial-bar-chart.md](elements/components/data-visualization/radial-bar-chart.md)                   |
 | data-visualization/radial-line-chart         | [elements/components/data-visualization/radial-line-chart.md](elements/components/data-visualization/radial-line-chart.md)                 |
 | data-visualization/range-bar-chart           | [elements/components/data-visualization/range-bar-chart.md](elements/components/data-visualization/range-bar-chart.md)                     |
+| data-visualization/region-map                | [elements/components/data-visualization/region-map.md](elements/components/data-visualization/region-map.md)                               |
 | data-visualization/reference-line            | [elements/components/data-visualization/reference-line.md](elements/components/data-visualization/reference-line.md)                       |
 | data-visualization/ring-progress             | [elements/components/data-visualization/ring-progress.md](elements/components/data-visualization/ring-progress.md)                         |
 | data-visualization/roadmap-chart             | [elements/components/data-visualization/roadmap-chart.md](elements/components/data-visualization/roadmap-chart.md)                         |

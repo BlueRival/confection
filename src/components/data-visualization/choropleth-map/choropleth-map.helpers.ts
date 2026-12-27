@@ -60,16 +60,6 @@ export const STATES: StateTile[] = PLACES.map(([name, abbr, col, row]) => ({ nam
 export const COLS = 12;
 export const ROWS = 8;
 export const MAX_CELL = 60;
-export const MAX_BINS = 6;
-// Steps of the sequential blue ramp for 1 to 6 classes, spread evenly from light to dark.
-export const STEPS: Readonly<Record<number, readonly number[] | undefined>> = {
-  1: [5],
-  2: [3, 7],
-  3: [2, 5, 8],
-  4: [2, 4, 6, 8],
-  5: [1, 3, 5, 7, 9],
-  6: [1, 3, 4, 6, 7, 9],
-};
 
 // Row by row, west to east: the order of the arrow keys.
 export const READING: StateTile[] = [...STATES].toSorted((a, b) => a.row - b.row || a.col - b.col);

@@ -13,9 +13,3 @@ export interface StatePoint extends ChartPoint {
   value: number | null;
   state: StateTile;
 }
-
-// The class edges of the legend and the ramp step of each class.
-export interface ValueClasses {
-  edges: number[];
-  steps: number[];
-}
