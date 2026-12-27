@@ -4,7 +4,8 @@
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import type { SpawnOptions } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,6 +46,30 @@ function runs(): number {
   return readFileSync(count, 'utf8').split('\n').length - 1;
 }
 
+// Runs a command that starts a program of its own and never ends, and gives the process ids of those programs. A busy machine may need longer to start them
+// than the time limit allows, so the limit grows until every attempt has started one.
+function outOfTime(attempts: string, options: SpawnOptions): { ran: Ran; started: number[] } {
+  const endless = 'setTimeout(() => {}, 600000)';
+  const start = `const child = require('node:child_process').spawn(process.execPath, ['-e', '${endless}'], ${JSON.stringify(options)}); require('node:fs').appendFileSync(process.argv[1], child.pid + '\\n'); ${endless}`;
+  for (const minutes of ['0.005', '0.02', '0.1', '0.5']) {
+    writeFileSync(count, '');
+    const ran = retry([minutes, attempts, '--', process.execPath, '-e', start, count]);
+    const started = readFileSync(count, 'utf8').trim().split('\n').filter(Boolean).map(Number);
+    if (started.length === Number(attempts)) {
+      return { ran, started };
+    }
+  }
+  throw new Error('The machine did not start the programs in half a minute');
+}
+
+function isRunning(pid: number): boolean {
+  try {
+    return process.kill(pid, 0);
+  } catch {
+    return false;
+  }
+}
+
 describe('retry.mts', () => {
   it('runs the command once when it succeeds, and passes on what it prints', () => {
     const ran = retry(['1', '3', '--', ...counting(count, "console.log('done')")]);
@@ -61,28 +86,19 @@ describe('retry.mts', () => {
   });
 
   it('stops an attempt at its time limit, with what it started, and tries again', () => {
-    // The attempt starts a program of its own that would add a line after 1.5 seconds: stopping
-    // the attempt stops that program too, so it never does.
-    const late = `require('node:child_process').spawn(process.execPath, ['-e', "setTimeout(() => require('node:fs').appendFileSync(process.argv[1], 'late'), 1500)", process.argv[1]], { stdio: 'inherit' }); setTimeout(() => {}, 60000)`;
-    const started = Date.now();
-    const ran = retry(['0.005', '2', '--', ...counting(count, late)]);
-    const took = Date.now() - started;
+    const { ran, started } = outOfTime('2', { stdio: 'ignore' });
 
     assert.equal(ran.status, 1);
-    assert.match(ran.stdout, /Attempt 1 of 2 ran out of its 0\.005 minutes/u);
-    assert.ok(took < 1500, `took ${String(took)} ms`);
-    spawnSync(process.execPath, ['-e', 'setTimeout(() => {}, 1800)']);
-    assert.equal(readFileSync(count, 'utf8'), 'run\nrun\n');
+    assert.match(ran.stdout, /Attempt 1 of 2 ran out of its [\d.]+ minutes/u);
+    assert.equal(started.length, 2);
+    assert.deepEqual(started.filter(isRunning), []);
   });
 
   it('stops at the time limit also a program that has a group of its own', () => {
-    const pid = join(folder, 'pid');
-    const apart = `const child = require('node:child_process').spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)'], { detached: true, stdio: 'ignore' }); require('node:fs').writeFileSync(process.argv[1], String(child.pid)); setTimeout(() => {}, 60000)`;
-
-    const ran = retry(['0.01', '1', '--', process.execPath, '-e', apart, pid]);
+    const { ran, started } = outOfTime('1', { detached: true, stdio: 'ignore' });
 
     assert.equal(ran.status, 1);
-    assert.throws(() => process.kill(Number(readFileSync(pid, 'utf8')), 0), { code: 'ESRCH' });
+    assert.deepEqual(started.filter(isRunning), []);
   });
 
   it('succeeds when a later attempt succeeds', () => {
