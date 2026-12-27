@@ -1,3 +1,7 @@
+## 0.4.39 - 2026-12-27
+
+- Internal: Clearer brand cards on the project page.
+
 ## 0.4.38 - 2026-12-27
 
 - Internal: Clearer texts above the custom component buttons on the website.
