@@ -56,7 +56,7 @@
       "reason": "The demo libraries of the website, written by npm run build:site-demo with the ready-built files of Storybook. Our own code is in src/ and builder/."
     }
   ],
-  "outside": ["socket"],
+  "outside": ["sonarcloud", "socket"],
   "testTimeMinutes": 8,
   "releaseTimeMinutes": 20,
   "tell": ["website"]

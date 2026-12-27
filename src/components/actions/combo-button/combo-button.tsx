@@ -193,7 +193,7 @@ export class CfComboButton extends CfMenuBase {
           {this.main()}
           {this.menuOnly ? null : this.toggle()}
         </div>
-        <div onClick={stopClick}>{this.renderMenu()}</div>
+        {this.renderMenu(stopClick)}
       </div>
     );
   }

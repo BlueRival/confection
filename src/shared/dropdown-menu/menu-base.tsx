@@ -185,8 +185,8 @@ export abstract class CfMenuBase {
     };
   }
 
-  /** The list of items. The button that opens it has the id `trigger`, and names it. */
-  protected renderMenu() {
+  /** The list of items. The button that opens it has the id `trigger`, and names it. `onClick` hears each click in it. */
+  protected renderMenu(onClick?: (event: Event) => void) {
     return (
       <div
         part="menu"
@@ -194,6 +194,7 @@ export abstract class CfMenuBase {
         class="cf-dropdown-menu__menu"
         role="menu"
         aria-labelledby="trigger"
+        onClick={onClick}
         onKeyDown={this.list.handleKeydown}
       >
         {this.list.render()}
