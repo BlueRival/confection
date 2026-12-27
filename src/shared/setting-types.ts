@@ -41,3 +41,6 @@ export type ToastVariant = 'info' | 'success' | 'warning' | 'error';
 
 /** The look of a button. */
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | 'accent';
+
+/** What a button shows: its icons and its label, only the icon, or only the label. */
+export type ButtonShow = 'both' | 'icon' | 'label';

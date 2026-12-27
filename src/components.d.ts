@@ -8,7 +8,7 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-import { ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
+import { ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -19,7 +19,6 @@ import { BottomNavigationItem } from "./components/navigation/bottom-navigation/
 import { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 import { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatter-plot/scatter-plot.types";
 import { ButtonType } from "./components/actions/button/button";
-import { ButtonShow } from "./components/actions/button/button.helpers";
 import { IconName } from "./shared/icon/icon-paths";
 import { CopyState } from "./components/actions/button/button.copy";
 import { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
@@ -105,7 +104,7 @@ import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-export { ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
+export { ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -116,7 +115,6 @@ export { BottomNavigationItem } from "./components/navigation/bottom-navigation/
 export { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 export { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatter-plot/scatter-plot.types";
 export { ButtonType } from "./components/actions/button/button";
-export { ButtonShow } from "./components/actions/button/button.helpers";
 export { IconName } from "./shared/icon/icon-paths";
 export { CopyState } from "./components/actions/button/button.copy";
 export { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
@@ -7764,9 +7762,29 @@ export namespace Components {
      */
     interface CfPrintThisPage {
         /**
+          * The icon of the button.
+          * @default 'printer'
+         */
+        "iconStart": IconName;
+        /**
           * The text of the button. Without it, the text `printPage` of the language of the page: "Print this page" in English.
          */
         "label"?: string;
+        /**
+          * What the button shows: both, icon, or label. With `show="icon"` the text is the accessible name and the text of a tooltip.
+          * @default 'both'
+         */
+        "show": ButtonShow;
+        /**
+          * The height of the button.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * How much the button stands out.
+          * @default 'secondary'
+         */
+        "variant": ButtonVariant;
     }
     /**
      * A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with
@@ -25023,6 +25041,11 @@ declare namespace LocalJSX {
      */
     interface CfPrintThisPage {
         /**
+          * The icon of the button.
+          * @default 'printer'
+         */
+        "iconStart"?: IconName;
+        /**
           * The text of the button. Without it, the text `printPage` of the language of the page: "Print this page" in English.
          */
         "label"?: string;
@@ -25030,6 +25053,21 @@ declare namespace LocalJSX {
           * When the button is pressed, before the print dialog opens. Cancelable.
          */
         "onCf-print"?: (event: CfPrintThisPageCustomEvent<void>) => void;
+        /**
+          * What the button shows: both, icon, or label. With `show="icon"` the text is the accessible name and the text of a tooltip.
+          * @default 'both'
+         */
+        "show"?: ButtonShow;
+        /**
+          * The height of the button.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * How much the button stands out.
+          * @default 'secondary'
+         */
+        "variant"?: ButtonVariant;
     }
     /**
      * A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with
@@ -30866,7 +30904,11 @@ declare namespace LocalJSX {
         "moreLabel": string;
     }
     interface CfPrintThisPageAttributes {
+        "show": ButtonShow;
+        "iconStart": IconName;
         "label": string;
+        "variant": ButtonVariant;
+        "size": Size;
     }
     interface CfProcessListAttributes {
         "compact": boolean;
