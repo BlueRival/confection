@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './button.tsx';
 import { internalsOf } from '../../../../spec-support/setup.ts';
@@ -70,19 +70,114 @@ describe('button', () => {
     expect([link.hasAttribute('href'), link.getAttribute('aria-disabled'), link.getAttribute('role')]).toEqual([false, 'true', 'link']);
   });
 
-  it('gives its label to a screen reader, and is icon only when it has a label and no text', async () => {
-    const icon = await mountElement('cf-button', { label: 'Download', iconStart: 'download' });
-    expect(inside(icon, 'button').getAttribute('aria-label')).toBe('Download');
-    expect(inside(icon, 'button').classList.contains('cf-button--icon-only')).toBe(true);
-    const text = await mountElement('cf-button', { label: 'Download' }, 'Download file');
-    expect(inside(text, 'button').classList.contains('cf-button--icon-only')).toBe(false);
-  });
-
   it('is blocked by the form, and follows the form when it is enabled again', async () => {
     const host = await mountElement('cf-button', {}, 'Send');
     Reflect.apply(Reflect.get(host, 'formDisabledCallback') as (disabled: boolean) => void, host, [true]);
     await rendered();
     expect([Reflect.get(host, 'disabled'), inside(host, 'button').hasAttribute('disabled')]).toEqual([true, true]);
+  });
+});
+
+const ICON = { show: 'icon', iconStart: 'mail', label: 'Inbox' };
+const iconsIn = (host: HTMLElement): number => host.shadowRoot?.querySelectorAll('[part="icon"]').length ?? 0;
+
+describe('what a button shows', () => {
+  it.each([
+    [{}, 2, 'Inbox'],
+    [{ show: 'both' }, 2, 'Inbox'],
+    [{ show: 'label' }, 0, 'Inbox'],
+    [{ show: 'icon' }, 1, ''],
+    [{ show: 'icon', iconStart: undefined }, 1, ''],
+  ])('is the icons, the label or both: %o', async (settings, icons, text) => {
+    const host = await mountElement('cf-button', { iconStart: 'mail', iconEnd: 'arrow-right', label: 'Inbox', ...settings });
+    const button = inside(host, 'button');
+    expect([iconsIn(host), button.textContent, button.getAttribute('aria-label')]).toEqual([icons, text, 'Inbox']);
+  });
+
+  it('is the icon with the label in a tooltip, which can be left out and placed', async () => {
+    const host = await mountElement('cf-button', { ...ICON, tooltipPlacement: 'top' });
+    const tooltip = inside(host, 'cf-tooltip');
+    expect([Reflect.get(tooltip, 'text'), Reflect.get(tooltip, 'placement')]).toEqual(['Inbox', 'top']);
+    for (const settings of [
+      { ...ICON, noTooltip: true },
+      { ...ICON, show: 'both' },
+    ]) {
+      const plain = await mountElement('cf-button', settings);
+      expect(plain.shadowRoot?.querySelector('cf-tooltip')).toBeNull();
+    }
+  });
+
+  it('stays focusable as an icon that is disabled, so its label can be read, and blocks the click', async () => {
+    const host = await mountElement('cf-button', { ...ICON, disabled: true });
+    const button = inside(host, 'button');
+    const event = await click(button);
+    expect([button.getAttribute('aria-disabled'), button.hasAttribute('disabled'), event.defaultPrevented]).toEqual(['true', false, true]);
+  });
+
+  it('is the label when it has no icon to show', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const host = await mountElement('cf-button', { show: 'icon', label: 'Inbox' });
+    warn.mockRestore();
+    expect(inside(host, 'button').textContent).toBe('Inbox');
+  });
+});
+
+describe('a button that stays on or off', () => {
+  it.each([ICON, { label: 'Bold' }])('changes on a click, tells the page once, and says it in aria-pressed: %o', async (settings) => {
+    const host = await mountElement<HTMLElement & { pressed: boolean }>('cf-button', { ...settings, toggle: true });
+    const toggles = heard(host, 'cf-toggle');
+    const button = inside(host, 'button');
+    await click(button);
+    expect([host.pressed, button.getAttribute('aria-pressed'), toggles]).toEqual([true, 'true', [{ pressed: true }]]);
+    await click(button);
+    expect([host.pressed, button.getAttribute('aria-pressed'), toggles.length]).toEqual([false, 'false', 2]);
+  });
+
+  it.each([{ disabled: true }, { loading: true }, { href: '/inbox' }])('does not change when it is %o', async (settings) => {
+    const host = await mountElement('cf-button', { ...ICON, toggle: true, ...settings });
+    const toggles = heard(host, 'cf-toggle');
+    await click(inside(host, 'href' in settings ? 'a' : 'button'));
+    expect(toggles).toHaveLength(0);
+  });
+});
+
+describe('the count or the dot of a button', () => {
+  it.each([
+    [{ badge: '3', badgeLabel: '3 unread' }, 'Inbox, 3 unread', '3'],
+    [{ badge: '3' }, 'Inbox, 3', '3'],
+    [{ dot: true, badgeLabel: 'new mail' }, 'Inbox, new mail', ''],
+    [{ dot: true, badge: '3' }, 'Inbox, 3', '3'],
+    [{ badgeLabel: 'new mail' }, 'Inbox', undefined],
+  ])('is part of its name and its tooltip: %o', async (settings, name, shown) => {
+    const host = await mountElement('cf-button', { ...ICON, ...settings });
+    const mark = host.shadowRoot?.querySelector('[part="badge"]');
+    expect([inside(host, 'button').getAttribute('aria-label'), Reflect.get(inside(host, 'cf-tooltip'), 'text'), mark?.textContent]).toEqual([
+      name,
+      name,
+      shown,
+    ]);
+  });
+
+  it('follows the text between the tags in the name', async () => {
+    const host = await mountElement('cf-button', { badge: '3', badgeLabel: '3 unread' }, 'Inbox');
+    const button = inside(host, 'button');
+    expect([button.hasAttribute('aria-label'), button.querySelector('.cf-visually-hidden-text')?.textContent]).toEqual([false, ', 3 unread']);
+  });
+});
+
+describe('the warning to the developer', () => {
+  it.each([
+    [{ show: 'icon', iconStart: 'mail' }, 'label: with show="icon" it is the accessible name of the button.'],
+    [{ show: 'icon', label: 'Inbox' }, 'icon-start: with show="icon" it is all that shows.'],
+    [{ ...ICON, dot: true }, 'badge-label: it says what the dot means.'],
+  ])('names what a screen reader user or a reader would miss, once: %o', async (settings, missing) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const host = await mountElement('cf-button', settings);
+    Reflect.set(host, 'size', 'lg');
+    await rendered();
+    const calls = warn.mock.calls.map(([text]) => text);
+    warn.mockRestore();
+    expect(calls).toEqual([`cf-button needs a ${missing}`]);
   });
 });
 
@@ -101,6 +196,5 @@ describe('a submit button that has no form to submit', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['name', 'target', 'type', 'value'],
-  classes: ['cf-button--icon-only'],
+  settings: ['badgeLabel', 'name', 'noTooltip', 'pressed', 'show', 'target', 'tooltipPlacement', 'type', 'value'],
 });

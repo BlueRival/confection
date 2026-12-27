@@ -209,5 +209,5 @@ describe('the focus of inline-edit', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['error', 'headingLevel', 'note', 'saving'],
+  settings: ['error', 'fieldLabel', 'headingLevel', 'note', 'rowName', 'saving'],
 });

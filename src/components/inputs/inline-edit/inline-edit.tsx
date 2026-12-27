@@ -328,9 +328,9 @@ export class CfInlineEdit {
           class="cf-inline-edit__save"
           type="submit"
           size="sm"
+          show="icon"
           iconStart="check"
           label={textOf(this.host, 'save')}
-          title={textOf(this.host, 'save')}
           loading={this.saving}
         ></cf-button>
         <cf-button
@@ -338,9 +338,9 @@ export class CfInlineEdit {
           class="cf-inline-edit__cancel"
           variant="secondary"
           size="sm"
+          show="icon"
           iconStart="close"
           label={textOf(this.host, 'cancel')}
-          title={textOf(this.host, 'cancel')}
           disabled={this.saving}
           onClick={() => this.cancelEditor()}
         ></cf-button>
@@ -368,9 +368,9 @@ export class CfInlineEdit {
         class="cf-inline-edit__edit-action"
         variant="tertiary"
         size="sm"
+        show="icon"
         iconStart="edit"
         label={label}
-        title={label}
         onClick={() => this.openEditor()}
       ></cf-button>,
     ];

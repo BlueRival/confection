@@ -6,7 +6,7 @@
 
 - The page has room for the action in its heading, and people see it there: use `button`.
 - The button would open 2 to 5 related actions: use `speed-dial`.
-- The action applies to one row or one card: place an `icon-button` there.
+- The action applies to one row or one card: place a `button` with only an icon there.
 - The action deletes or cannot be undone. A button that is always under the thumb is pressed by mistake.
 
 ## Content rules
@@ -28,6 +28,6 @@
 ## Related items
 
 - `button`: an action in the flow of the page.
-- `icon-button`: a small action with only an icon.
+- `button`: a small action, which can show only its icon.
 - `speed-dial`: a floating button that opens a few actions.
 - `bottom-navigation`: the main sections at the same edge.

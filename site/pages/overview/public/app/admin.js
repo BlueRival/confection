@@ -62,9 +62,10 @@ const team = () => {
       key: 'id',
       label: 'Actions',
       render: (_, row) =>
-        el('cf-icon-button', {
+        el('cf-button', {
+          show: 'icon',
           label: `Remove ${row.name}`,
-          icon: 'trash',
+          iconStart: 'trash',
           size: 'sm',
           variant: 'tertiary',
           on: { click: () => remove(table, row) },

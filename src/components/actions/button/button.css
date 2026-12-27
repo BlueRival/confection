@@ -114,6 +114,7 @@
   }
 
   .cf-button--icon-only {
+    flex: none;
     padding-inline: 0;
   }
 

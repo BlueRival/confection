@@ -33,7 +33,7 @@
 
 ## Related items
 
-- `icon-button`: shows its label in a tooltip.
+- `button`: with only an icon, it shows its label in a tooltip.
 - `button`: a common trigger.
 - `form-field`: its hint is for text that is needed to complete the task.
 - `dropdown-menu`: a floating surface that opens on activation and holds actions.
