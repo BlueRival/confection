@@ -3,6 +3,7 @@
 // exists. A failure names every part, slot, setting, class or property that is wrong.
 // A spec file calls checkContract once. What its samples cannot show, it names in the exceptions and tests itself; an exception that the samples do
 // show fails, so the list stays true. A setting it names has a value that changes nothing in the first sample.
+import { brokenIn } from './broken-values.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import { format } from 'node:util';
@@ -150,7 +151,7 @@ async function failuresWithUnlistedValues(sample: Sample, settings: readonly Set
       Reflect.set(host, setting.name, value);
       await rendered();
       const [error] = errors.mock.calls;
-      const [broken] = shown(host).text.match(BROKEN) ?? [];
+      const [broken] = brokenIn(shown(host).text);
       if (error !== undefined || broken !== undefined) {
         failed.push(`${setting.name} as ${value === undefined ? 'undefined' : JSON.stringify(value)}: ${broken ?? format(...(error ?? []))}`);
       }
@@ -202,9 +203,6 @@ function allShown(seen: Seen): Shown[] {
 const declaredOnly = (names: readonly string[] | undefined, declared: readonly string[]): string[] =>
   (names ?? []).filter((name) => declared.includes(name)).toSorted();
 
-// What a missing value looks like once it is written into the page.
-const BROKEN = /.{0,30}(?:\bNaN\b|\bundefined\b|\[object Object\]|\bInfinity\b|\bInvalid Date\b).{0,10}/g;
-
 // The parts and the slots that the samples of one component do not show although it declares them, and the parts they show that it does not declare.
 // The docs list a part they find in the render even when no @part line declares it, with an empty description, so only a described name is declared.
 function checkNames(component: Component, seen: readonly Shown[], exceptions: Exceptions): void {
@@ -214,7 +212,7 @@ function checkNames(component: Component, seen: readonly Shown[], exceptions: Ex
   expect({
     partsNotShown: missing(parts, shownParts),
     partsNotDeclared: missing(shownParts, new Set(parts)),
-    brokenValues: [...new Set(seen.flatMap((one) => one.text.match(BROKEN) ?? []))],
+    brokenValues: [...new Set(seen.flatMap((one) => brokenIn(one.text)))],
     slotsNotShown: missing(slots, union(seen.map((one) => one.slots))),
   }).toEqual({
     partsNotShown: declaredOnly(exceptions.parts, parts),

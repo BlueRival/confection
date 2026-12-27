@@ -15,7 +15,7 @@
   },
   "testDefinitions": {
     "test:units": 680,
-    "test:specs": 1894,
+    "test:specs": 1896,
     "test:minify": 4,
     "test:match-font": 4,
     "test:packaging": 106,
@@ -24,8 +24,8 @@
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.5.2",
-    "minutes": 36.7
+    "version": "0.5.4",
+    "minutes": 26.6
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
