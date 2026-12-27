@@ -6,6 +6,14 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.13.1 - 2026-12-27
+
+- Added: `color.palette` in the brand file, with the exact colors of the light and the dark theme. It works alone, or together with a few brand colors. What it leaves out is made from what it states.
+- Added: the tokens `border.width.edge`, `color.border.container`, `color.control.track`, `color.control.thumb` and the `edge` color of each status.
+- Changed: with corners of 12 or more, menus mark the selected item with a round shape in place of a bar, and callouts have an even border.
+- Changed: with fine lines, a switch that is off has a filled track. The chosen tab has the main color.
+- Changed: the gold of the charts is a little darker, so it shows on a tinted page.
+
 ## 0.13.0 - 2026-12-27
 
 - Added: `color.blend` in the brand file, with `none`, `gradient` or `stripes`. The brand line and the main button follow it.
