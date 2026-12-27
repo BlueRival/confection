@@ -1,3 +1,8 @@
+## 0.4.19 - 2026-12-27
+
+- Added: `cf-divider--vertical` for an upright line, and `cf-divider--brand` with `cf-divider--thick` for a line in the brand colors.
+- Changed: `cf-brand-band` is gone. Use `cf-divider cf-divider--brand` in its place, and add `cf-divider--thick` for `cf-brand-band--thick`. Where you used `var(--cf-signature-band-image)`, write `linear-gradient(to right, var(--cf-signature-band-stops))`.
+
 ## 0.4.18 - 2026-12-27
 
 - Changed: the component browser has no group "Brand identity". Its six items are in Navigation, Actions, Status and Content. Their names and addresses in the package stay; a saved link to one of their pages in a component browser changes.
