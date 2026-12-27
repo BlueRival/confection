@@ -46,7 +46,7 @@ each spec file.
 | type             | [elements/tokens/type.md](elements/tokens/type.md)                         |
 | z                | [elements/tokens/z.md](elements/tokens/z.md)                               |
 
-## Font families (13)
+## Font families (18)
 
 | Element                    | Entry                                                                                        |
 | -------------------------- | -------------------------------------------------------------------------------------------- |
@@ -65,6 +65,7 @@ each spec file.
 | manrope                    | [elements/fonts/manrope.md](elements/fonts/manrope.md)                                       |
 | montserrat                 | [elements/fonts/montserrat.md](elements/fonts/montserrat.md)                                 |
 | poppins                    | [elements/fonts/poppins.md](elements/fonts/poppins.md)                                       |
+| roboto                     | [elements/fonts/roboto.md](elements/fonts/roboto.md)                                         |
 | source-serif-4             | [elements/fonts/source-serif-4.md](elements/fonts/source-serif-4.md)                         |
 | work-sans                  | [elements/fonts/work-sans.md](elements/fonts/work-sans.md)                                   |
 

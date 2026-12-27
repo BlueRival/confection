@@ -354,6 +354,26 @@
       ],
       "tested": true
     },
+    "Roboto": {
+      "category": "sans-grotesque",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "Roboto:ital,wght@0,400..800;1,400..800",
+      "fallback": [
+        "Helvetica Neue",
+        "Arial",
+        "system-ui",
+        "sans-serif"
+      ],
+      "tested": true
+    },
     "System UI": {
       "category": "sans-grotesque",
       "system": true,

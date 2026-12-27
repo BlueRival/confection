@@ -1,3 +1,10 @@
+## 0.13.2 - 2026-12-27
+
+- Added: the font Roboto.
+- Changed: the themes Android and iOS look like the systems they are named after.
+- Fixed: a nearly gray `accent`, `success`, `warning`, `error` or `info` color in `color.palette` stopped the build.
+- Internal: the checks of the 18 font families stand in one place.
+
 ## 0.13.1 - 2026-12-27
 
 - Added: `color.palette` in the brand file, with the exact colors of the light and the dark theme. It works alone, or together with a few brand colors. What it leaves out is made from what it states.
