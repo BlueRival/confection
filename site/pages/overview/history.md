@@ -1,3 +1,7 @@
+## 0.4.35 - 2026-12-27
+
+- Fixed: `references` and `reference` draw a line in `grouped-bar-chart` and `stacked-area-chart`.
+
 ## 0.4.34 - 2026-12-27
 
 - Added: `region-map`, a map of the world, or of a country by region, with cities and one level down on a click.
