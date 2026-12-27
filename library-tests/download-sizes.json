@@ -1,5 +1,5 @@
 {
-  "total": 1132,
+  "total": 1133,
   "components": {
     "cf-access-explainer-page": 27,
     "cf-access-explainer-section": 13,
@@ -104,7 +104,7 @@
     "cf-freshness-timestamp": 13,
     "cf-funnel-chart": 34,
     "cf-gantt-chart": 46,
-    "cf-gauge": 33,
+    "cf-gauge": 35,
     "cf-global-search": 31,
     "cf-grouped-bar-chart": 41,
     "cf-heatmap": 44,
