@@ -9,7 +9,7 @@ const NODES: SampleValue = [
       {
         id: 'records',
         label: 'Records team',
-        detail: '3 projects',
+        detail: '2 projects',
         icon: 'folder-open',
         children: [
           { id: 'storefront-prod', label: 'storefront-prod', icon: 'document' },
@@ -19,7 +19,7 @@ const NODES: SampleValue = [
       {
         id: 'data',
         label: 'Data team',
-        detail: '2 projects',
+        detail: '1 project',
         icon: 'folder-open',
         children: [{ id: 'analytics-prod', label: 'analytics-prod', icon: 'document' }],
       },
@@ -34,8 +34,40 @@ const NODES: SampleValue = [
   },
 ];
 
+// Labels alone: no node has a detail or an icon.
+const PAGES: SampleValue = [
+  {
+    id: 'guide',
+    label: 'Handbook',
+    children: [
+      { id: 'start', label: 'First week', children: [{ id: 'accounts', label: 'Accounts and access' }] },
+      { id: 'travel', label: 'Travel' },
+      { id: 'expenses', label: 'Expenses' },
+    ],
+  },
+];
+
+const FILES: SampleValue = [
+  {
+    id: 'shared',
+    label: 'Shared drive',
+    detail: '4.2 GB',
+    icon: 'folder-open',
+    children: [
+      {
+        id: 'contracts',
+        label: 'Contracts',
+        detail: '12 files',
+        icon: 'folder-open',
+        children: [{ id: 'lease', label: 'Office lease.pdf', detail: '1.8 MB', icon: 'document' }],
+      },
+      { id: 'photos', label: 'Photos', detail: '640 files, archived', icon: 'folder-open' },
+      { id: 'notes', label: 'Notes.txt', icon: 'document' },
+    ],
+  },
+];
+
 export const samples: readonly Sample[] = [
-  { name: 'Collapsed', tag: 'cf-tree-view', settings: { nodes: NODES, label: 'Organization' }, html: '' },
   {
     name: 'Branches open, one selected',
     tag: 'cf-tree-view',
@@ -43,9 +75,15 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'All open',
+    name: 'Files with a size or a count',
     tag: 'cf-tree-view',
-    settings: { nodes: NODES, expanded: ['org', 'records', 'data', 'finance'], selected: 'finance', label: 'Projects by team' },
+    settings: { nodes: FILES, expanded: ['shared', 'contracts'], label: 'Shared drive' },
+    html: '',
+  },
+  {
+    name: 'Labels alone',
+    tag: 'cf-tree-view',
+    settings: { nodes: PAGES, expanded: ['guide', 'start'], selected: 'travel', label: 'Handbook' },
     html: '',
   },
 ];

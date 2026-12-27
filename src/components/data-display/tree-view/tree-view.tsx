@@ -18,7 +18,7 @@ const DEFAULTS = { nodes: [] as TreeNode[], expanded: [] as string[] };
  * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
  * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
  *
- * `nodes` is an array of `{ id, label, detail, icon, children }`. `expanded` is the array of expanded node ids.
+ * `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.
  *
  * @fires cf-select - The user selected a node. `detail.id` is its id and `detail.node` is the node.
  * @fires cf-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
