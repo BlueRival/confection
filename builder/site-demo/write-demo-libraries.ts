@@ -1,5 +1,5 @@
 // Writes the demo library of each brand of the website: the library of the brand, built by the command a user runs, opened in Storybook as the README
-// says, and built into the folder public/library of the page of the brand. The page is site/pages/<brand>-demo-library.
+// says, and built into the folder public/library/<brand> of the page site/pages/demo-library.
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,8 +17,8 @@ export interface DemoFolders {
   readonly root: string;
   /** The brand files, <brand>.json. */
   readonly brands: string;
-  /** The pages of the website, with one folder <brand>-demo-library for each brand. */
-  readonly pages: string;
+  /** The folder of the demo libraries on the website, which gets one folder for each brand. */
+  readonly libraries: string;
   /** Where the applications are made. */
   readonly work: string;
 }
@@ -50,8 +50,13 @@ async function makeApplication(application: string, brandFile: string, build: Bu
 }
 
 /** Writes the demo library of every brand, all at once, and returns one line for each. */
-export async function writeDemoLibraries({ root, brands, pages, work }: DemoFolders, build: BuildLibrary, browse: BuildBrowser): Promise<string[]> {
+export async function writeDemoLibraries(
+  { root, brands, libraries, work }: DemoFolders,
+  build: BuildLibrary,
+  browse: BuildBrowser,
+): Promise<string[]> {
   fs.mkdirSync(work, { recursive: true });
+  fs.mkdirSync(libraries, { recursive: true });
   const names = fs.readdirSync(brands).filter((file) => file.endsWith('.json'));
   return Promise.all(
     names.map(async (file) => {
@@ -61,14 +66,13 @@ export async function writeDemoLibraries({ root, brands, pages, work }: DemoFold
       await makeApplication(application, brandFile, build);
       const built = path.join(application, 'browser');
       await browse(application, built);
-      const page = path.join(pages, `${brand}-demo-library`, 'public');
-      fs.mkdirSync(page, { recursive: true });
-      removeInside(page, path.join(page, 'library'));
-      fs.cpSync(built, path.join(page, 'library'), { recursive: true });
+      const library = path.join(libraries, brand);
+      removeInside(libraries, library);
+      fs.cpSync(built, library, { recursive: true });
       for (const name of LICENSES) {
-        fs.copyFileSync(path.join(application, 'design-system', name), path.join(page, 'library', name));
+        fs.copyFileSync(path.join(application, 'design-system', name), path.join(library, name));
       }
-      fs.writeFileSync(path.join(page, 'library', MADE_FROM), `${JSON.stringify({ source: sourceOf(root, brandFile) }, null, 2)}\n`);
+      fs.writeFileSync(path.join(library, MADE_FROM), `${JSON.stringify({ source: sourceOf(root, brandFile) }, null, 2)}\n`);
       return `Wrote the demo library of ${brand}.`;
     }),
   );

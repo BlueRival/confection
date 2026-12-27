@@ -1,6 +1,6 @@
 // The dark mode switch above the demos and the demo libraries. Each of them reads the choice from the key below when it
 // loads and follows every change of it, so all brands show the same theme. A demo library has a switch of its own, and
-// this one follows it. Without this script the switch stays hidden and the demos follow the computer.
+// this one follows it. Dark is on until the visitor turns it off. Without this script the switch stays hidden.
 {
   const key = 'confection-demo-theme';
   const button = document.querySelector('.confection-theme');
@@ -20,7 +20,7 @@
   };
   if (button) {
     const show = (on) => button.setAttribute('aria-pressed', String(on));
-    show(stored() === null ? matchMedia('(prefers-color-scheme: dark)').matches : stored() === 'dark');
+    show(stored() !== 'light');
     button.addEventListener('click', () => {
       const on = button.getAttribute('aria-pressed') !== 'true';
       show(on);

@@ -23,14 +23,11 @@ const message = find('#saved-message');
 const showTheme = (on) => {
   document.documentElement.dataset.theme = on ? 'dark' : 'light';
 };
-const startDark = () => {
-  const stored = sessionStorage.getItem(themeKey);
-  return stored === null ? matchMedia('(prefers-color-scheme: dark)').matches : stored === 'dark';
-};
 
 const labelOf = (list, value) => list.find((item) => item.value === value)?.phrase ?? '';
 
-showTheme(startDark());
+// Dark is on until the visitor turns it off.
+showTheme(sessionStorage.getItem(themeKey) !== 'light');
 find('cf-select').options = channels.map(({ value, label }) => ({ value, label }));
 find('cf-radio-group').options = often.map(({ value, label }) => ({ value, label }));
 

@@ -15,7 +15,7 @@ const PLACE = 'confection-demo-app-screen';
 const showTheme = (name) => {
   document.documentElement.dataset.theme = name === 'dark' ? 'dark' : 'light';
 };
-showTheme(sessionStorage.getItem(THEME) ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+showTheme(sessionStorage.getItem(THEME) ?? 'dark');
 addEventListener('storage', ({ key, newValue }) => key === THEME && showTheme(newValue));
 
 const show = frame(document.documentElement.dataset.brand, [
