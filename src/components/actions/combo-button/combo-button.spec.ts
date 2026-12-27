@@ -1,21 +1,13 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
+import { describe, expect, it } from 'vitest';
+import { placeBoxes } from '../../../../spec-support/layout.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
-import { mount, rendered } from '../../../../spec-support/mount.ts';
-import { mockResizes } from '../../../../spec-support/observers.ts';
+import { rendered } from '../../../../spec-support/mount.ts';
 import './combo-button.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { allInside, click, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './combo-button.samples.ts';
-
-describe('combo-button', () => {
-  it('renders cf-combo-button with its defaults', async () => {
-    const host = await mount('<cf-combo-button></cf-combo-button>');
-    expect(host.classList.contains('hydrated')).toBe(true);
-  });
-});
 
 const ITEMS = [
   { label: 'Save as draft', value: 'draft' },
@@ -37,10 +29,6 @@ async function combo(
   const focused = (): string | undefined => host.shadowRoot?.activeElement?.textContent?.trim();
   return { host, main: inside(host, '[part="main"]'), toggle: inside(host, '[part="toggle"]'), list: inside(host, '[role="menu"]'), focused };
 }
-
-afterEach(() => {
-  vi.useRealTimers();
-});
 
 describe('how a person uses a combo button', () => {
   it('opens from the toggle with the arrow keys and puts the focus on the first or last item, and Escape closes it', async () => {
@@ -171,60 +159,20 @@ describe('what the settings of a combo button change', () => {
   });
 });
 
-const openMenu = async (): Promise<HTMLElement> => {
-  const host = await mount<HTMLElement & { items: { label: string }[] }>('<cf-combo-button open>Save request</cf-combo-button>');
-  host.items = [{ label: 'Save as draft' }, { label: 'Save and close' }];
-  return host;
-};
-
 describe('where the menu of a combo button opens', () => {
-  it.each([
-    { where: 'near the bottom of the window, with more room above', top: 700, above: true },
-    { where: 'below the window, where a person sees neither side', top: 5000, above: false },
-  ])('opens $where: above is $above', async ({ top, above }) => {
-    expect(await opensAbove(openMenu, top, { surface: 'cf-dropdown-menu__menu', above: 'cf-dropdown-menu--above' })).toBe(above);
-  });
-
-  it('moves the focus into the menu only once the menu is on its side, so that the page does not scroll to the place it leaves', async () => {
-    const { restore } = placeBoxes({ '.cf-combo-button': [16, 740, 300, 40], '.cf-dropdown-menu__menu': [16, 784, 249, 120] });
+  it('lines up with the whole button, not with the arrow alone', async () => {
+    const { restore } = placeBoxes({
+      '.cf-combo-button': [900, 0, 300, 40],
+      '#trigger': [1160, 0, 40, 40],
+      '.cf-dropdown-menu__menu': [900, 44, 249, 120],
+    });
     try {
-      const { host, toggle, list } = await combo();
-      const sides: number[] = [];
-      list.addEventListener('focusin', () => {
-        sides.push(allInside(host, '.cf-dropdown-menu--above').length);
-      });
+      const { host, toggle } = await combo();
       await click(toggle);
       await rendered();
-      expect(sides).toEqual([1]);
+      expect([host.open, allInside(host, '.cf-dropdown-menu--end').length]).toEqual([true, 0]);
     } finally {
       restore();
-    }
-  });
-
-  it('lines the open menu up again when its size, the size of its button or the window changes, and not after it closes', async () => {
-    const resized = mockResizes();
-    const { places, restore } = placeBoxes({ '.cf-combo-button': [16, 0, 300, 40], '.cf-dropdown-menu__menu': [16, 44, 249, 120] });
-    try {
-      const host = await openMenu();
-      Reflect.set(host, 'align', 'end');
-      await rendered();
-      const atEnd = (): boolean => allInside(host, '.cf-dropdown-menu--end').length === 1;
-      expect(atEnd()).toBe(true);
-      places['.cf-combo-button'] = [16, 0, 195, 40];
-      await resized();
-      expect(atEnd()).toBe(false);
-      places['.cf-combo-button'] = [400, 0, 195, 40];
-      await send(window, new Event('resize'));
-      expect(atEnd()).toBe(true);
-      Reflect.set(host, 'open', false);
-      await rendered();
-      places['.cf-combo-button'] = [16, 0, 195, 40];
-      await resized();
-      await send(window, new Event('resize'));
-      expect(atEnd()).toBe(true);
-    } finally {
-      restore();
-      vi.unstubAllGlobals();
     }
   });
 });

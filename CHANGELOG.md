@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.11.1 - 2026-12-27
+
+- Internal: a failed SonarQube check stops a merge.
+
 ## 0.11.0 - 2026-12-27
 
 - Changed: `cf-combo-button` takes the place of `cf-split-button` and `cf-export-button`. To upgrade: rename `cf-split-button` to `cf-combo-button`. Write `<cf-export-button>` as `<cf-combo-button menu-only label="Export" icon-start="download" variant="secondary">` with the formats in `items`, such as `{ label: 'CSV (.csv)', value: 'csv' }`, and listen for `cf-select` (`detail.value`) in place of `cf-export` (`detail.format`). With one format, use `cf-button`.

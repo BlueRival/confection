@@ -10,7 +10,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (...parts: string[]): string => fs.readFileSync(path.join(ROOT, ...parts), 'utf8');
 const { scripts } = z.object({ scripts: z.record(z.string(), z.string()) }).parse(JSON.parse(read('package.json')));
 const pipeline = z
-  .object({ test: z.object({ run: z.string() }), real: z.array(z.object({ run: z.string() })) })
+  .object({ outside: z.array(z.string()), test: z.object({ run: z.string() }), real: z.array(z.object({ run: z.string() })) })
   .parse(JSON.parse(read('.github', 'pipeline.json')));
 const commands = [pipeline.test.run, ...pipeline.real.map(({ run }) => run)];
 const namesIn = (text: string): string[] => text.match(/\b(?:test|check)(?::[a-z-]+)*\b/gu) ?? [];
@@ -35,4 +35,9 @@ it('write the coverage of the units and of the components in folders that do not
   const [units = '', components = ''] = folders;
   expect(`${components}/`.startsWith(`${units}/`)).toBe(false);
   expect(`${units}/`.startsWith(`${components}/`)).toBe(false);
+});
+
+// The release queue merges past a failed check of another company that is not in this list.
+it('come with the checks of every company that looks at a pull request', () => {
+  expect(pipeline.outside.toSorted()).toEqual(['socket', 'sonarcloud']);
 });
