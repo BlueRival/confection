@@ -28,3 +28,11 @@ it('are the framework tests of every engine, and every trial application', () =>
   expect(chosen.toSorted()).toEqual([...ENGINE_NAMES, 'angular-html', 'react-vue'].toSorted());
   expect(['angular-html', 'react-vue'].flatMap((name) => name.split('-')).toSorted()).toEqual(APPLICATIONS.toSorted());
 });
+
+// Both run at the same time, and vitest empties the folder of a run when it starts.
+it('write the coverage of the units and of the components in folders that do not hold each other', () => {
+  const folders = ['vitest.config.ts', 'vitest.spec.config.ts'].map((file) => /reportsDirectory: '([^']+)'/u.exec(read(file))?.[1] ?? 'coverage');
+  const [units = '', components = ''] = folders;
+  expect(`${components}/`.startsWith(`${units}/`)).toBe(false);
+  expect(`${units}/`.startsWith(`${components}/`)).toBe(false);
+});

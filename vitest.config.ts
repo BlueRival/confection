@@ -15,6 +15,8 @@ export default defineConfig({
     include: ['builder/**/*.test.ts', 'release-tests/**/*.test.mts', 'lint/**/*.test.mts'],
     env: { TMPDIR: '/tmp' },
     coverage: {
+      // A run empties its folder first, and the component tests run at the same time: neither folder holds the other.
+      reportsDirectory: 'coverage/builder',
       provider: 'v8',
       include: ['builder/**/*.ts', 'lint/*.mts'],
       exclude: [

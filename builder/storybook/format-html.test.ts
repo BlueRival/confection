@@ -105,7 +105,9 @@ describe('the format of HTML', () => {
     const texts = ['<!--', '<a ', '<a "'].map((part) => part.repeat(20_000));
     const start = performance.now();
     expect(texts.map((text) => formatHtml(text) === text)).toEqual([true, true, true]);
-    expect(formatHtml(`<style>${'/*'.repeat(20_000)}</style>`)).toContain('/*/*');
+    for (const part of ['/*', '(', 'a/', '\'"']) {
+      expect(formatHtml(`<style>${part.repeat(20_000)}</style>`)).toContain(part.repeat(20_000));
+    }
     expect(performance.now() - start).toBeLessThan(500);
   });
 
