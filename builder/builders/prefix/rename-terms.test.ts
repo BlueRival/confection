@@ -44,8 +44,8 @@ describe('renameTerms', () => {
 
 describe('renameTermPath', () => {
   it('renames the folder and the file of the identifier', () => {
-    expect(renameTermPath('brand-identity/site-identifier/site-identifier.types.ts', TERMS)).toBe(
-      'brand-identity/county-identifier/county-identifier.types.ts',
+    expect(renameTermPath('navigation/site-identifier/site-identifier.types.ts', TERMS)).toBe(
+      'navigation/county-identifier/county-identifier.types.ts',
     );
   });
 

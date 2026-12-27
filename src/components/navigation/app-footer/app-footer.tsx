@@ -28,9 +28,9 @@ const DEFAULTS = {
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
-    '../../brand-identity/brand-band/brand-band.css',
+    '../../content/brand-band/brand-band.css',
     '../../layout-primitives/container/container.css',
-    '../../brand-identity/site-identifier/site-identifier.css',
+    '../../navigation/site-identifier/site-identifier.css',
     'app-footer.css',
     'app-footer.host.css',
   ],

@@ -28,7 +28,7 @@ import { textOf } from '../../../shared/language/language';
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
-    '../../brand-identity/brand-band/brand-band.css',
+    '../../content/brand-band/brand-band.css',
     'app-header.css',
     'app-header.host.css',
   ],
