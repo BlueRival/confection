@@ -17,7 +17,7 @@ const DEFAULTS = { items: [] as InPageItem[] };
  * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.
  * With `sticky`, the list stays at the top of its column. Put it in a column as tall as the content.
  *
- * @fires cf-section-change - The section in view changed. `detail.id` is the id of the section.
+ * @fires cf-section-change - The section in view changed. `detail.id` is the id of the section, or empty before the first one.
  * @part nav - The nav element.
  * @part heading - The "On this page" heading.
  * @part list - The list of links.
@@ -40,18 +40,23 @@ export class CfInPageNavigation {
   @Prop() label = '';
   /** Keeps the list at the top of its column while the page scrolls. */
   @Prop({ reflect: true }) sticky = false;
-  /** The id of the section that is in view. */
+  /** The id of the section that is in view. The value that the page sets holds until a section comes into view, and above the first section. */
   @Prop({ reflect: true, mutable: true }) current = '';
-  /** The section in view changed. `detail.id` is the id of the section. */
+  /** The section in view changed. `detail.id` is the id of the section, or empty before the first one. */
   @Event({ eventName: 'cf-section-change', bubbles: true, composed: true, cancelable: false }) cfSectionChange!: EventEmitter<{ id: string }>;
 
   private readonly visible = new Set<string>();
+  private given = '';
   private observer: IntersectionWatch | null = null;
-  private readonly onScroll = (): void => this.checkEnd();
+  private readonly onScroll = (): void => this.mark();
 
   @Watch('items')
   itemsChanged(): void {
     this.observe();
+  }
+
+  componentWillLoad(): void {
+    this.given = this.current;
   }
 
   componentWillRender(): void {
@@ -79,7 +84,28 @@ export class CfInPageNavigation {
     return null;
   }
 
-  // The band is the top third of the window. The first section in list order that has its heading in the band is current.
+  private isAbove({ id }: InPageItem): boolean {
+    const top = this.section(id)?.getBoundingClientRect().top;
+    return top !== undefined && top < 0;
+  }
+
+  // The band is the top third of the window. The first section in list order that has its heading in the band is current. With no heading in the band,
+  // the reader is in the text under the last heading above it.
+  private inView(): InPageItem | undefined {
+    const items = this.items ?? [];
+    // At the end of the page the last heading may never reach the band, so the last section is current.
+    const isAtEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (isAtEnd) {
+      return items.at(-1);
+    }
+    return items.find((item) => this.visible.has(item.id)) ?? items.findLast((item) => this.isAbove(item));
+  }
+
+  // Marks the section in view. Before the first heading, the value that the page gave holds.
+  private mark(): void {
+    this.setCurrent(this.inView()?.id ?? this.given);
+  }
+
   private observe(): void {
     this.observer?.disconnect();
     this.visible.clear();
@@ -93,11 +119,7 @@ export class CfInPageNavigation {
             this.visible.delete(entry.target.id);
           }
         }
-        const first = items.find((item) => this.visible.has(item.id));
-        if (first) {
-          this.setCurrent(first.id);
-        }
-        this.checkEnd();
+        this.mark();
       },
       { rootMargin: '0px 0px -66% 0px' },
     );
@@ -106,18 +128,6 @@ export class CfInPageNavigation {
       if (target) {
         this.observer.observe(target);
       }
-    }
-  }
-
-  // At the end of the page the last heading may never reach the band, so the last section becomes current.
-  private checkEnd(): void {
-    const last = (this.items ?? []).at(-1);
-    if (!last) {
-      return;
-    }
-    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    if (atEnd && window.scrollY > 0) {
-      this.setCurrent(last.id);
     }
   }
 

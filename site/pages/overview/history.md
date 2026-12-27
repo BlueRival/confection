@@ -1,3 +1,7 @@
+## 0.4.24 - 2026-12-27
+
+- Fixed: `in-page-navigation` marks the section the reader is in after scrolling up. `cf-section-change` has an empty `id` above the first section.
+
 ## 0.4.23 - 2026-12-27
 
 - Fixed: `pull-quote` has a closing quotation mark, and both marks are those of the language of the page.
