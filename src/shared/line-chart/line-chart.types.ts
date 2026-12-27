@@ -4,10 +4,3 @@ export interface LineSeries {
   label: string;
   slot?: number;
 }
-
-// A note placed on the point of a series at a date.
-export interface LineAnnotation {
-  date: string;
-  series?: string;
-  text: string;
-}

@@ -59,6 +59,7 @@ export const samples: readonly Sample[] = [
       size: 'lg',
       categoryLabel: 'Step',
       data: TICKETS,
+      annotations: [{ label: 'Opened', text: 'Password change for everyone' }],
       summary: 'The queue grew from 58 to 62 open tickets in September.',
     },
     html: '',

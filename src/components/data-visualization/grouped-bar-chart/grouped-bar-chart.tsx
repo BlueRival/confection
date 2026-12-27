@@ -3,9 +3,10 @@
 // bar chart, and grouped bar chart classes inside its shadow root.
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { GLYPH, barPath, formatValue, linearScale } from '../../../shared/chart.helpers';
+import { GLYPH, barBox, barPath, formatValue, linearScale } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
-import { categoryText } from '../../../shared/chart-parts/chart-parts';
+import { holdOfBar } from '../../../shared/chart-notes';
+import { categoryText, chartAnnotation, labelBoxes } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { CfBarChartBase } from '../../../shared/bar-chart/bar-chart-base';
 import { barFrame } from '../../../shared/bar-chart/bar-chart.helpers';
@@ -32,6 +33,7 @@ interface GroupFrame extends BarFrame {
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The list of series.
  * @part plot - The focusable plot area.
+ * @part annotation - A note at a mark.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */
@@ -131,6 +133,7 @@ export class CfGroupedBarChart extends CfBarChartBase {
             </div>
           ))}
         </div>
+        {this.renderNoteLine()}
       </div>
     );
   }
@@ -161,17 +164,51 @@ export class CfGroupedBarChart extends CfBarChartBase {
     return this.labels === 'all' ? text.length * FONT * GLYPH + 4 <= mark + (k > 1 ? GAP : band) : this.labels === 'auto' && v === max;
   }
 
+  // The width of a bar, and where the first bar of group `i` starts.
+  private barsOf(f: GroupFrame, i: number): { mark: number; from: number } {
+    const k = this.parts.length;
+    const mark = Math.max(2, Math.min(MAX_MARK, (f.x.band * 0.7 - (k - 1) * GAP) / k));
+    return { mark, from: f.x.center(i) - (k * mark + (k - 1) * GAP) / 2 };
+  }
+
+  // The bars of group `i` that have a value: the series, the value, and the middle of the bar.
+  private drawnBars(f: GroupFrame, i: number): { key: string; v: number; center: number; mark: number }[] {
+    const { mark, from } = this.barsOf(f, i);
+    const point = this.points[i];
+    return this.parts.flatMap((s, j) => {
+      const v = point ? this.num(point, s) : null;
+      return v === null ? [] : [{ key: s.key, v, mark, center: from + j * (mark + GAP) + mark / 2 }];
+    });
+  }
+
+  // A note at a group takes hold of the bar of its series, or else of the highest bar. The notes keep clear of the bars and of the values that show.
+  private renderNotes(f: GroupFrame, w: number, base: number, y: (v: number) => number): VNode {
+    const taken = this.points.flatMap((_, i) =>
+      this.drawnBars(f, i).flatMap(({ v, center, mark }) => {
+        const bar = barBox({ center, mark, zero: y(0), end: y(v) });
+        const value = { x: Math.min(w - 12, center), y: v >= 0 ? y(v) - 6 : y(v) + 14, text: formatValue(v, { ...this.fmt, compact: true }) };
+        return this.showsValue(v, Math.max(...f.values), mark, f.x.band) ? [bar, ...labelBoxes({ values: [value] })] : [bar];
+      }),
+    );
+    const drawn = (this.annotations ?? []).map((a) => {
+      const bars = this.drawnBars(
+        f,
+        this.points.findIndex((p) => p.label === a.label),
+      );
+      const bar = bars.find(({ key }) => key === a.series) ?? bars.toSorted((one, other) => other.v - one.v)[0];
+      return bar ? chartAnnotation({ x: bar.center, y: holdOfBar(y(0), y(bar.v)), text: a.text, bounds: [f.left, 0, w, base], taken }) : null;
+    });
+    return <g pointer-events="none">{drawn}</g>;
+  }
+
   // One group: its hit area, a bar for each series, and the name of its category.
   private renderGroup(p: GroupPoint, i: number, f: GroupFrame, w: number, plotH: number, y: (v: number) => number, max: number): VNode {
     const { x, names, negative, bottom } = f;
     const top = 24;
     const parts = this.parts;
-    const k = parts.length;
-    const mark = Math.max(2, Math.min(MAX_MARK, (x.band * 0.7 - (k - 1) * GAP) / k));
-    const groupW = k * mark + (k - 1) * GAP;
+    const { mark, from: gx } = this.barsOf(f, i);
     const zero = y(0);
     const active = i === this.active;
-    const gx = x.center(i) - groupW / 2;
     let tip = zero;
     const bars = parts.map((s, j) => {
       const v = this.num(p, s);
@@ -252,6 +289,7 @@ export class CfGroupedBarChart extends CfBarChartBase {
           </Fragment>
         ))}
         {pts.map((p, i) => this.renderGroup(p, i, f, w, plotH, y, max))}
+        {this.renderNotes(f, w, plotH - bottom, y)}
       </Fragment>
     );
   }

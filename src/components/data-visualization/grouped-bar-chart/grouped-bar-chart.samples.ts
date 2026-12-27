@@ -22,6 +22,7 @@ export const samples: readonly Sample[] = [
         { budget: 34000, actual: 29890 },
         { budget: 26000, actual: 24010 },
       ]),
+      annotations: [{ label: 'Storefront', series: 'actual', text: 'Extra machines for the sale' }],
       summary: 'Storefront spent $3,910 over budget. The other 4 projects stayed under budget.',
     },
     html: '',

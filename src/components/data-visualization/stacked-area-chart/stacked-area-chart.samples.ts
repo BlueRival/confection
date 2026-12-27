@@ -57,6 +57,7 @@ export const samples: readonly Sample[] = [
         { key: 'tablet', label: 'Tablet' },
       ],
       data: SESSIONS,
+      annotations: [{ date: day(24), text: 'Weekend' }],
       summary: 'Sessions drop on weekends, most of all on desktop.',
     },
     html: '',

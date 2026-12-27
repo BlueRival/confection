@@ -12,6 +12,7 @@ export const samples: readonly Sample[] = [
       label: 'Roadmap items completed, document intake project',
       doneLabel: 'Items completed',
       data: build([0, 2, 3, 6, 8, 8, 8, 11, 13, 15, 17, 19, 19, 19, 22, 25, 27], { index: 9, from: 40, to: 46 }),
+      annotations: [{ date: '2026-10-14', series: 'scope', text: 'Six items added' }],
       summary: 'On October 21, 27 of 46 items are done. Scope grew by 6 items on October 14.',
     },
     html: '',

@@ -1,9 +1,11 @@
 import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
-import { formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
+import { barBox, formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
-import { categoryAxis, categoryText, tickColumn } from '../../../shared/chart-parts/chart-parts';
+import { textsOfNotes } from '../../../shared/chart-notes';
+import type { CategoryNote } from '../../../shared/chart-notes';
+import { categoryAxis, categoryText, chartAnnotation, tickColumn } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { LABEL_LINE, LINE, MOVES, SMALLEST_BODY, TOP, candlesOf, moveOf } from './candlestick-chart.helpers';
 import type { Candle, CandlePointFocus, CandlestickPlot, Prices } from './candlestick-chart.types';
@@ -19,6 +21,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The key to the bodies of the candles.
  * @part plot - The focusable plot area.
+ * @part annotation - A note at a mark.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */
@@ -32,6 +35,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
     '../chart-data-table/chart-data-table.css',
+    '../chart-annotation/chart-annotation.css',
     'candlestick-chart.css',
     '../../media/skeleton-shape/skeleton-shape.css',
     '../../feedback/skeleton-loader/skeleton-loader.css',
@@ -52,6 +56,8 @@ export class CfCandlestickChart extends CfChart {
   @Prop() lowLabel?: string;
   /** The name of the last value of a period. Without it, the text `closingPrice` of the language of the page: "Close" in English. */
   @Prop() closeLabel?: string;
+  /** Notes to place on the chart, each at a data point. */
+  @Prop() annotations: CategoryNote[] = [];
   /** When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<CandlePointFocus>;
 
@@ -74,6 +80,9 @@ export class CfCandlestickChart extends CfChart {
       this.lowLabel ?? textOf(this.host, 'low'),
       this.closeLabel ?? textOf(this.host, 'closingPrice'),
     ];
+  }
+  protected override get notes(): string[] {
+    return textsOfNotes(this.annotations, this.candles, (note, { label }) => note.label === label);
   }
   protected override get tableRows(): string[][] {
     return this.candles.map(({ label, prices }) => [label, ...this.named(prices).map(([, text]) => text)]);
@@ -153,6 +162,7 @@ export class CfCandlestickChart extends CfChart {
             </Fragment>
           ))}
         </dl>
+        {this.renderNoteLine()}
       </div>
     );
   }
@@ -181,8 +191,22 @@ export class CfCandlestickChart extends CfChart {
       <Fragment>
         {m.ticks.map((t) => this.renderTick(m, t))}
         {m.candles.map((candle, i) => this.renderPeriod(m, candle, i))}
+        {this.renderAnnotations(m)}
       </Fragment>
     );
+  }
+
+  // A note takes hold of the highest value of its period, and keeps clear of every candle.
+  private renderAnnotations(m: CandlestickPlot): VNode {
+    const taken = m.candles.flatMap(({ prices }, i) =>
+      prices ? [barBox({ center: m.x.center(i), mark: m.x.mark, zero: m.y(prices.low), end: m.y(prices.high) })] : [],
+    );
+    const drawn = (this.annotations ?? []).map((a) => {
+      const i = m.candles.findIndex((candle) => candle.label === a.label);
+      const prices = m.candles[i]?.prices;
+      return prices ? chartAnnotation({ x: m.x.center(i), y: m.y(prices.high), text: a.text, bounds: [m.left, 0, m.right, m.bottom], taken }) : null;
+    });
+    return <g pointer-events="none">{drawn}</g>;
   }
 
   private renderTick(m: CandlestickPlot, t: number): VNode {

@@ -8,7 +8,9 @@ import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
 import { GLYPH, formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../chart.helpers';
-import { dateAxisLabels, tickColumn, time } from '../chart-parts/chart-parts';
+import { textsOfNotes } from '../chart-notes';
+import type { DateNote } from '../chart-notes';
+import { chartAnnotation, dateAxisLabels, tickColumn, time, valueBox } from '../chart-parts/chart-parts';
 import { dateFormat } from '../language/formats';
 import { nth } from '../chart-parts/chart-parts.labels';
 import { FONT, burnPath, burnRuns, idealValues, labelEnds, lastEnd } from './burn-chart.helpers';
@@ -18,6 +20,8 @@ import { textOf } from '../language/language';
 export abstract class CfBurnChartBase extends CfChart {
   /** The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English. */
   @Prop() dateLabel?: string;
+  /** Notes to place on the chart, each at a data point. */
+  @Prop() annotations: DateNote[] = [];
 
   /** When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
@@ -44,6 +48,9 @@ export abstract class CfBurnChartBase extends CfChart {
 
   protected override get points(): ChartPoint[] {
     return this.dates.map((d) => ({ label: dateFormat(this.language, 'long').format(time(d.date)), value: null }));
+  }
+  protected override get notes(): string[] {
+    return textsOfNotes(this.annotations, this.dates, (note, { date }) => note.date === date);
   }
   protected override get tableColumns(): string[] {
     return [this.dateLabel ?? textOf(getElement(this), 'date'), ...this.lines.map((l) => l.label)];
@@ -136,6 +143,7 @@ export abstract class CfBurnChartBase extends CfChart {
             <span class="cf-chart-tooltip__label">{l.label}</span>
           </div>
         ))}
+        {this.renderNoteLine()}
       </div>
     );
   }
@@ -247,6 +255,18 @@ export abstract class CfBurnChartBase extends CfChart {
       .filter((node): node is VNode => node !== null);
   }
 
+  // A note at a date, on the line of its series, or else on the first line that is not the ideal one. Its box keeps clear of the lines and of their labels.
+  private renderAnnotation(a: DateNote, f: BurnFrame): VNode | null {
+    const i = this.dates.findIndex((d) => d.date === a.date);
+    const v = (f.lines.find((l) => l.key === a.series) ?? f.actual[0])?.values[i];
+    if (typeof v !== 'number') {
+      return null;
+    }
+    const avoid = f.lines.flatMap((l) => l.values.flatMap((value, n) => (typeof value === 'number' ? [[nth(f.xs, n), f.y(value), 2] as const] : [])));
+    const taken = f.labelled.flatMap(({ end, place }) => (place ? [valueBox({ ...place, text: this.labelOf(end.v) })] : []));
+    return chartAnnotation({ x: nth(f.xs, i), y: f.y(v), text: a.text, bounds: [f.left, 0, f.w, f.base], avoid, taken });
+  }
+
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const f = this.measure(w, plotH);
     if (!f) {
@@ -267,6 +287,7 @@ export abstract class CfBurnChartBase extends CfChart {
         ))}
         {this.renderEnds(f)}
         {this.active >= 0 ? this.renderActive(f) : null}
+        <g pointer-events="none">{(this.annotations ?? []).map((a) => this.renderAnnotation(a, f))}</g>
         <rect
           class="cf-chart-axis__hit"
           x={f.left}

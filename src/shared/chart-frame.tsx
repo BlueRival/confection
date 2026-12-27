@@ -153,6 +153,28 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     return { value: formatValue(p.value, this.fmt), label: p.series ? `${p.series}, ${p.label}` : p.label };
   }
 
+  // The text of the notes at each point, or an empty list. A chart that takes `annotations` overrides it.
+  protected get notes(): string[] {
+    return [];
+  }
+
+  // The note of the active point, as the last line of the tooltip.
+  protected renderNoteLine(): VNode | null {
+    const note = this.notes[this.active];
+    return note ? <span class="cf-chart-tooltip__label">{note}</span> : null;
+  }
+
+  // The rows of the table, with a column for the notes when there is one.
+  private notedTable(): { columns: string[]; rows: string[][]; numeric: boolean[] } {
+    const [columns, rows, numeric] = [this.tableColumns, this.tableRows, this.tableNumeric];
+    const { notes } = this;
+    if (notes.every((note) => note === '')) {
+      return { columns, rows, numeric };
+    }
+    const none = textOf(this.host, 'none');
+    return { columns: [...columns, textOf(this.host, 'note')], rows: rows.map((row, i) => [...row, notes[i] || none]), numeric: [...numeric, false] };
+  }
+
   // The boxes of the labels of the drawing, in the pixels of the plot area, that a tooltip keeps clear of. A text with `data-under-tooltip` may be covered:
   // where it stands, keeping clear of it would put the tooltip far from its mark.
   protected labelBoxes(plot: Element): Box[] {
@@ -188,6 +210,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__value">{r.value}</span>
         <span class="cf-chart-tooltip__label">{r.label}</span>
+        {this.renderNoteLine()}
       </div>
     ) : null;
   }
@@ -196,7 +219,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     if (this.hideTable) {
       return null;
     }
-    const numeric = this.tableNumeric;
+    const { columns, rows, numeric } = this.notedTable();
     const end = (i: number): Record<string, boolean> => ({ 'cf-chart-data-table__number': numeric[i] === true });
     return (
       <details class="cf-chart-data-table" part="table">
@@ -206,7 +229,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
             <caption class="cf-visually-hidden-text">{this.label}</caption>
             <thead class="cf-table__head">
               <tr class="cf-table__row">
-                {this.tableColumns.map((c, i) => (
+                {columns.map((c, i) => (
                   <th scope="col" class={{ 'cf-table__header-cell': true, ...end(i) }}>
                     {c}
                   </th>
@@ -214,7 +237,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
               </tr>
             </thead>
             <tbody class="cf-table__body">
-              {this.tableRows.map((row) => (
+              {rows.map((row) => (
                 <tr class="cf-table__row">
                   {row.map((cell, i) =>
                     i ? (
@@ -306,7 +329,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
           </figcaption>
         ) : null}
         <p class="cf-visually-hidden-text" aria-live="polite">
-          {r ? `${r.label}: ${r.value}` : ''}
+          {r ? [`${r.label}: ${r.value}`, this.notes[this.active] ?? ''].filter((text) => text !== '').join('. ') : ''}
         </p>
         {this.renderTable()}
       </figure>

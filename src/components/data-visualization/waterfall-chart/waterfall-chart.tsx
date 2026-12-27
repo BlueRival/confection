@@ -4,9 +4,19 @@ import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
-import { niceTicks, linearScale, tickFormat, formatValue, barPath } from '../../../shared/chart.helpers';
+import { niceTicks, linearScale, tickFormat, formatValue, barBox, barPath } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
-import { categoryAxis, categoryText, tickColumn, keepInside, keepValuesClear } from '../../../shared/chart-parts/chart-parts';
+import { holdOfBar, textsOfNotes } from '../../../shared/chart-notes';
+import type { CategoryNote } from '../../../shared/chart-notes';
+import {
+  categoryAxis,
+  categoryText,
+  chartAnnotation,
+  tickColumn,
+  keepInside,
+  keepValuesClear,
+  valueBox,
+} from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { LABEL_LINE, signed, waterfallSteps } from './waterfall-chart.helpers';
 import type { WaterfallPlace, WaterfallPlot, WaterfallStep } from './waterfall-chart.types';
@@ -22,6 +32,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The key to total, increase, and decrease.
  * @part plot - The focusable plot area.
+ * @part annotation - A note at a mark.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */
@@ -35,6 +46,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
     '../chart-data-table/chart-data-table.css',
+    '../chart-annotation/chart-annotation.css',
     'waterfall-chart.css',
     '../../media/skeleton-shape/skeleton-shape.css',
     '../../feedback/skeleton-loader/skeleton-loader.css',
@@ -47,6 +59,8 @@ export class CfWaterfallChart extends CfChart {
 
   /** The name of the category column in the table of the data. Without it, the text `step` of the language of the page: "Step" in English. */
   @Prop() categoryLabel?: string;
+  /** Notes to place on the chart, each at a data point. */
+  @Prop() annotations: CategoryNote[] = [];
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{
     index: number;
@@ -64,6 +78,10 @@ export class CfWaterfallChart extends CfChart {
 
   protected override get points(): ChartPoint[] {
     return this.steps.map((s) => ({ label: s.label, value: s.kind === 'total' ? s.end : s.change }));
+  }
+
+  protected override get notes(): string[] {
+    return textsOfNotes(this.annotations, this.steps, (note, { label }) => note.label === label);
   }
 
   protected override get tableColumns(): string[] {
@@ -156,8 +174,30 @@ export class CfWaterfallChart extends CfChart {
       <Fragment>
         {m.ticks.map((t) => this.renderTick(m, t))}
         {m.steps.map((s, i) => this.renderStep(m, s, i))}
+        {this.renderAnnotations(m)}
       </Fragment>
     );
+  }
+
+  // The notes keep clear of the bars and of the values that show.
+  private renderAnnotations(m: WaterfallPlot): VNode {
+    const taken = m.steps.flatMap((s, i) => {
+      const { barTop, barH, labelY } = m.place(s);
+      const bar = barBox({ center: m.x.center(i), mark: m.x.mark, zero: barTop + barH, end: barTop });
+      const value = valueBox({ x: keepInside(m.x.center(i), m.text(s), [m.left, m.w]), y: labelY, text: m.text(s), anchor: 'middle' });
+      return m.kept[i] ? [bar, value] : [bar];
+    });
+    const drawn = (this.annotations ?? []).map((a) => {
+      const i = m.steps.findIndex((s) => s.label === a.label);
+      const step = m.steps[i];
+      if (!step) {
+        return null;
+      }
+      const { barTop, barH } = m.place(step);
+      const bounds = [m.left, 0, m.w, m.h - m.bottom] as const;
+      return chartAnnotation({ x: m.x.center(i), y: holdOfBar(barTop + barH, barTop), text: a.text, bounds, taken });
+    });
+    return <g pointer-events="none">{drawn}</g>;
   }
 
   private renderTick(m: WaterfallPlot, t: number): VNode {

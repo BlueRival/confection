@@ -1,3 +1,11 @@
+## 0.4.31 - 2026-12-27
+
+- Added: `annotations` on `burn-down-chart`, `burn-up-chart`, `combo-chart`, `throughput-chart`, `waterfall-chart` and `candlestick-chart`.
+- Added: `series` in a note of a grouped bar chart names the bar it belongs to.
+- Fixed: `grouped-bar-chart` and `stacked-area-chart` draw their `annotations`.
+- Fixed: the text of a note is in the tooltip, the reading and the data table of every chart that takes notes.
+- Changed: the page of chart annotation lists the charts that take notes, with a live sample of each kind.
+
 ## 0.4.30 - 2026-12-27
 
 - Changed: The pages of `chart-tooltip` and `chart-with-table-fallback` say that the charts of the library have both built in, show live charts, and give the steps for a chart from elsewhere.
