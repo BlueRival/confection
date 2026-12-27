@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.22 - 2026-12-27
+
+- Added: In the component browser, the window of a sample can be dragged to another width and height, also with the arrow keys.
+
 ## 0.4.21 - 2026-12-27
 
 - Added: The menu, the toolbar, the documentation pages and the tab icon of the component browser show the brand of the library.

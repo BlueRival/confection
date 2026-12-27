@@ -191,6 +191,54 @@ describe('the browser of the library', () => {
   });
 });
 
+// The first window on the page of a component: its size, and the size of the sample or the frame in it.
+async function windowOf(page: Page, inside: string) {
+  const [frame, sample] = [page.locator('[data-window]').first(), page.locator(`[data-window] ${inside}`).first()];
+  await sample.waitFor();
+  const [outer, inner] = await Promise.all([frame, sample].map((part) => part.evaluate((one) => [one.clientWidth, one.clientHeight])));
+  return { width: outer?.[0] ?? 0, height: outer?.[1] ?? 0, inner: { width: inner?.[0] ?? 0, height: inner?.[1] ?? 0 } };
+}
+
+describe('the window of a sample', () => {
+  it.each([
+    ['in the page', 'components-actions-button--docs', '.sb-story'],
+    ['in a frame', 'components-overlays-confirmation-dialog--docs', 'iframe'],
+  ])('follows its edge under the pointer, and goes back: %s', async (_, id, inside) => {
+    const { page, faults } = await open(id, '', 'docs');
+    const before = await windowOf(page, inside);
+    const handle = page.locator('.browser-edge-both').first();
+    await handle.evaluate((one) => one.scrollIntoView({ block: 'center' }));
+    const corner = await handle.boundingBox();
+    const [x, y] = [(corner?.x ?? 0) + 4, (corner?.y ?? 0) + 4];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x - 304, y + 146, { steps: 3 });
+    const during = await windowOf(page, inside);
+    await page.mouse.up();
+    expect([during.width, during.height]).toEqual([before.width - 304, before.height + 146]);
+    expect(during.inner.width).toBeLessThan(before.inner.width - 250);
+    expect(inside === 'iframe' ? during.inner.height - before.inner.height : 101).toBeGreaterThan(100);
+    await page.getByRole('button', { name: 'Reset size' }).first().click();
+    // Storybook measures a frame again a moment later.
+    await expect.poll(() => windowOf(page, inside)).toEqual(before);
+    expect(faults).toEqual([]);
+    await page.close();
+  });
+
+  it('follows the arrow keys, and says its size', async () => {
+    const { page } = await open('components-actions-button--docs', '', 'docs');
+    const [width, height] = ['Width', 'Height'].map((side) => page.getByRole('separator', { name: `${side} of the example` }).first());
+    const now = async (): Promise<readonly number[]> =>
+      Promise.all([width, height].map(async (one) => Number(await one?.getAttribute('aria-valuenow'))));
+    await expect.poll(async () => (await now())[0]).toBeGreaterThan(0);
+    const [wide = 0, high = 0] = await now();
+    await width?.press('Shift+ArrowLeft');
+    await height?.press('ArrowDown');
+    await expect.poll(now).toEqual([wide - 100, high + 10]);
+    await page.close();
+  });
+});
+
 describe('the menu of the browser', () => {
   it.each(['light', 'dark'] as const)('has the colors and the font of the library: %s', async (theme) => {
     const { page } = await newPage(BUTTON);
