@@ -1,3 +1,9 @@
+## 0.4.28 - 2026-12-27
+
+- Added: `markers` on `unordered-list` and `ordered-list` sets the marker of each level: an icon, a character, or a style of number.
+- Changed: Lists nested to a third level have a marker of their own. An ordered list inside bulleted lists only has the numbers 1, 2, 3, where it had letters.
+- Changed: The default bullet is smaller, so bulleted and numbered items have the same distance.
+
 ## 0.4.27 - 2026-12-27
 
 - Changed: The page of `tree-view` explains the optional text beside a node and shows a tree with sizes and one with labels alone.
