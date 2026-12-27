@@ -30,8 +30,9 @@ interface DrawnEvent {
 /**
  * A timeline shows events in the order they happened, joined by a line. Each event is a `cf-timeline-event` between the
  * tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the
- * content. A list of events with plain text detail can also be set with the `events` property. The time is above the
- * heading, and beside the line where there is room.
+ * content. A list of events with plain text detail can also be set with the `events` property. Where there is room, the
+ * time is on the other side of the line from the text of its event. In a narrow place every timeline is vertical, with the
+ * time above the heading.
  *
  * @slot - The events: `cf-timeline-event` elements.
  * @part base - The list, an `ol` element.
@@ -52,6 +53,10 @@ export class CfTimeline {
 
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
   @Prop({ reflect: true }) headingLevel = 3;
+  /** The direction of the line: from top to bottom, or along the row. A horizontal line goes on in a new row when the events do not fit in one. */
+  @Prop({ reflect: true }) orientation: 'vertical' | 'horizontal' = 'vertical';
+  /** The events change sides, one after the other: before and after a vertical line, above and below a horizontal one. */
+  @Prop({ reflect: true }) alternate = false;
   /** The events to show, as a list. Events with plain text detail, drawn before the events between the tags. */
   @Prop({ mutable: true }) events: TimelineEvent[] = [];
 
@@ -120,9 +125,17 @@ export class CfTimeline {
 
   render() {
     const events = this.drawnEvents();
+    const isHorizontal = this.orientation === 'horizontal';
+    const classes = {
+      'cf-timeline__list': true,
+      'cf-timeline__list--timed': events.some(({ time }) => time !== ''),
+      'cf-timeline__list--vertical': !isHorizontal,
+      'cf-timeline__list--horizontal': isHorizontal,
+      'cf-timeline__list--alternate': this.alternate,
+    };
     return (
       <div class="cf-timeline">
-        <ol part="base" class={{ 'cf-timeline__list': true, 'cf-timeline__list--timed': events.some(({ time }) => time !== '') }} role="list">
+        <ol part="base" class={classes} role="list">
           {events.map((event) => this.renderEvent(event))}
         </ol>
       </div>

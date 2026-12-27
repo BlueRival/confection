@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.29 - 2026-12-27
+
+- Added: `orientation` on `timeline` draws the line along the row, and `alternate` puts the events on changing sides of it.
+
 ## 0.4.28 - 2026-12-27
 
 - Added: `markers` on `unordered-list` and `ordered-list` sets the marker of each level: an icon, a character, or a style of number.
