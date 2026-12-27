@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.16 - 2026-12-27
+
+- Fixed: notices, callouts and the selected item of the side navigation have the corners and lines of the brand on all sides. Set `edge-to-edge` on an `alert-banner` that runs over the full width of the window.
+
 ## 0.4.15 - 2026-12-27
 
 - Added: in the component browser, the names of other components and of tokens are links to their pages.
