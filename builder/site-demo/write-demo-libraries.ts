@@ -4,7 +4,6 @@ import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { parseConfig } from '../config/parse-config.ts';
 import { removeInside } from '../pipeline/remove-tree.ts';
 import { sourceOf } from './source-of-demos.ts';
 import type { BuildLibrary } from './write-demos.ts';
@@ -42,14 +41,12 @@ export function commandBrowser(command: string): BuildBrowser {
 
 // Makes the application of a brand: its library, installed as npm installs a folder, and the set-up of its Storybook.
 async function makeApplication(application: string, brandFile: string, build: BuildLibrary): Promise<void> {
-  const { name } = parseConfig(JSON.parse(fs.readFileSync(brandFile, 'utf8')));
   removeInside(path.dirname(application), application);
   fs.mkdirSync(path.join(application, 'node_modules'), { recursive: true });
   await build(brandFile, path.join(application, 'design-system'));
   fs.symlinkSync(path.join('..', 'design-system'), path.join(application, 'node_modules', 'design-system'), 'dir');
   fs.writeFileSync(path.join(application, 'package.json'), '{ "name": "demo", "private": true, "type": "module" }\n');
   fs.cpSync(path.join(import.meta.dirname, 'browser'), path.join(application, '.storybook'), { recursive: true });
-  fs.writeFileSync(path.join(application, '.storybook', 'brand.js'), `export const BRAND = ${JSON.stringify(`${name} component library`)};\n`);
 }
 
 /** Writes the demo library of every brand, all at once, and returns one line for each. */

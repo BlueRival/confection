@@ -1,7 +1,8 @@
 // The settings of the page of every story: the switch between light and dark, and the code of a sample. The module preview.js of a built library loads the
 // styles and the components of the library, and gives these settings to Storybook.
 import { ComponentPage } from './docs-page.ts';
-import { ThemedPage } from './docs-theme.ts';
+import type { BrandLooks } from './brand-look.ts';
+import { pageWith } from './docs-theme.ts';
 import { codeOf } from './show-sample.ts';
 
 const THEMES = [
@@ -22,9 +23,10 @@ function withTheme<Story>(story: () => Story, { globals }: { readonly globals: {
 }
 export const decorators = [withTheme];
 
-export const parameters = {
+/** The parameters of every story, with the look of the library on the pages of documentation. */
+export const parametersOf = (looks: BrandLooks) => ({
   // The page color comes from the library.
   backgrounds: { disable: true },
   controls: { expanded: true },
-  docs: { container: ThemedPage, page: ComponentPage, source: { language: 'html', transform: codeOf } },
-};
+  docs: { container: pageWith(looks), page: ComponentPage, source: { language: 'html', transform: codeOf } },
+});

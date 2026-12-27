@@ -118,6 +118,8 @@ function readDeclarations(folder: string): Declarations {
   );
 }
 
+const read = (...at: readonly string[]): string => fs.readFileSync(path.join(...at), 'utf8');
+
 // The description of the library: the items that the step before the build wrote, with the components that the Stencil build lists. The browser of the library
 // is made from it.
 function writeDescription(root: string): void {
@@ -125,10 +127,8 @@ function writeDescription(root: string): void {
   const docs = stencilDocsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, 'dist', 'docs.json'), 'utf8')));
   const description = describeLibrary(items, docs, readDeclarations(path.join(root, 'dist', 'types')));
   fs.writeFileSync(path.join(root, 'dist', DESCRIPTION_FILE), `${JSON.stringify(description, null, 2)}\n`);
-  writeBrowser(description, path.join(root, 'dist', BROWSER_FOLDER));
+  writeBrowser(description, read(root, '.build', FONTS_SHEET), path.join(root, 'dist', BROWSER_FOLDER));
 }
-
-const read = (...at: readonly string[]): string => fs.readFileSync(path.join(...at), 'utf8');
 
 // What an application loads for the look of the library: the one stylesheet with the font files beside it, and the media rules for its build tools.
 function writeStyles(root: string): void {

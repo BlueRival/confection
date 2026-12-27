@@ -13,7 +13,7 @@ let output = '';
 const text = (...parts: string[]): string => fs.readFileSync(path.join(output, ...parts), 'utf8');
 // The packages that a file imports, without the modules of Node and the files beside it.
 const packagesOf = (source: string): readonly string[] => {
-  const names = [...source.matchAll(/^(?:import|export)\b[^'"]*["']([^'"$]+)["'];?$/gm)].map((found) => found[1] ?? '');
+  const names = [...source.matchAll(/^(?:import|export)\b[^'";]*["']([^'"$]+)["'];?$/gm)].map((found) => found[1] ?? '');
   return [...new Set(names.filter((name) => !name.startsWith('.') && !name.startsWith('node:') && !builtinModules.includes(name)))].toSorted();
 };
 const NAME = /^(?:@[^/]+\/)?[^/]+/;

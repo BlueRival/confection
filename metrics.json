@@ -1,8 +1,8 @@
 {
   "coverage": {
     "builder": {
-      "lines": 99.51,
-      "functions": 99.74,
+      "lines": 99.52,
+      "functions": 99.75,
       "statements": 99.5,
       "branches": 96.17
     },
@@ -14,11 +14,11 @@
     }
   },
   "testDefinitions": {
-    "test:units": 643,
+    "test:units": 655,
     "test:specs": 1860,
     "test:minify": 4,
     "test:match-font": 4,
-    "test:packaging": 86,
+    "test:packaging": 88,
     "test:frameworks": 81
   },
   "vulnerabilities": 0,
