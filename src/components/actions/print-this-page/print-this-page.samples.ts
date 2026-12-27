@@ -7,9 +7,9 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'Custom label',
+    name: 'Only the icon, small, with another text',
     tag: 'cf-print-this-page',
-    settings: { label: 'Print your confirmation' },
+    settings: { show: 'icon', label: 'Print your confirmation', variant: 'tertiary', size: 'sm' },
     html: '',
   },
   {

@@ -3,10 +3,10 @@ import { AttachInternals, Component, Element, Event, Method, Prop, h } from '@st
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
-import type { ButtonVariant, Size } from '../../../shared/setting-types';
+import type { ButtonShow, ButtonVariant, Size } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
 import { isIconOnly, missingOf, nameOf, noteOf } from './button.helpers';
-import type { ButtonFacts, ButtonShow } from './button.helpers';
+import type { ButtonFacts } from './button.helpers';
 import { copyText } from '../../../shared/clipboard';
 import { RESULT_ICONS, RESULT_MS, isCopier, textToCopy } from './button.copy';
 import type { CopyState } from './button.copy';

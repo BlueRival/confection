@@ -1,5 +1,4 @@
-/** What a button shows: its icons and its label, only the icon, or only the label. */
-export type ButtonShow = 'both' | 'icon' | 'label';
+import type { ButtonShow } from '../../../shared/setting-types';
 
 /** The settings of a button that give it its name. */
 export interface ButtonFacts {

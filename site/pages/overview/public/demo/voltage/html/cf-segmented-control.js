@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-BJZaZ7kk.js";const t=o;const a=s;export{t as CfSegmentedControl,a as defineCustomElement};
+import{C as s,d as o}from"./p-G8Xypsn7.js";const p=s;const t=o;export{p as CfSegmentedControl,t as defineCustomElement};
 //# sourceMappingURL=cf-segmented-control.js.map
