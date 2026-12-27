@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.5.5 - 2026-12-27
+
+- Fixed: In the component browser, "Open canvas in new tab" has the same space beside it as the first icon of the toolbar, and no longer lies under the handle for the width.
+
 ## 0.5.4 - 2026-12-27
 
 - Internal: A pull request is tested on several machines at once, and no test runs twice.
