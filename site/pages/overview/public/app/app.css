@@ -4,6 +4,18 @@ body {
   background: var(--cf-color-background-canvas);
   color: var(--cf-color-text-primary);
 }
+/* A component whose script is not there yet would show its content as bare text. */
+:not(:defined) {
+  visibility: hidden;
+}
+.app-loading {
+  animation: app-appear 0s 300ms both;
+}
+@keyframes app-appear {
+  from {
+    visibility: hidden;
+  }
+}
 .app-screen {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -2,15 +2,20 @@
 
 // Each brand has its own library. The page of the app names the brand.
 const LIBRARY = new URL(`../demo/${document.documentElement.dataset.brand.toLowerCase()}/html/`, import.meta.url).href;
-const known = new Set();
+const known = new Map();
 
 /** Loads the script of a component when the app first uses it. */
 function load(tag) {
   if (tag.startsWith('cf-') && !known.has(tag)) {
-    known.add(tag);
-    void import(`${LIBRARY}${tag}.js`).then(({ defineCustomElement }) => defineCustomElement());
+    known.set(
+      tag,
+      import(`${LIBRARY}${tag}.js`).then(({ defineCustomElement }) => defineCustomElement()),
+    );
   }
 }
+
+/** Resolves when the script of every component that the app has used so far is there. */
+export const loaded = () => Promise.allSettled(known.values());
 
 /** An element with its settings and children. `on` holds listeners, and a name with a dash is an attribute. */
 export function el(tag, settings = {}, ...children) {

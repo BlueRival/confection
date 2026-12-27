@@ -1,5 +1,5 @@
 // The frame around every screen: the header, the menu on the left, the command palette, and the messages in the corner.
-import { el } from './dom.js';
+import { el, loaded } from './dom.js';
 
 export const MENU = [
   { id: 'overview', label: 'Overview', icon: 'home' },
@@ -10,6 +10,9 @@ export const MENU = [
   { id: 'finance', label: 'Finance', icon: 'chart' },
   { id: 'admin', label: 'Administration', icon: 'settings' },
 ];
+
+/** The name of a screen. */
+export const titleOf = (screen) => MENU.find(({ id }) => id === screen).label;
 
 /** Shows a message in the corner, with an action when it has one. */
 export function say(message, { variant = 'success', actionLabel, onAction } = {}) {
@@ -69,8 +72,17 @@ export function frame(brand, commands) {
     main,
   );
   document.body.replaceChildren(shell, search, el('cf-toast-region'));
-  return (id, content) => {
+  let asked;
+  return async (id, content) => {
+    asked = content;
     menu.items = MENU.map(({ id: item, label, icon }) => ({ label, icon, href: `#${item}`, current: item === id }));
-    main.replaceChildren(...content);
+    // A screen appears complete: once the scripts of all its parts are there. The note shows only when that takes a while (app.css).
+    main.replaceChildren(el('p', { class: 'cf-paragraph cf-body-text app-loading', role: 'status' }, `Loading ${titleOf(id)}`));
+    await loaded();
+    // The visitor may have asked for another screen since.
+    if (asked === content) {
+      main.replaceChildren(...content);
+      scrollTo(0, 0);
+    }
   };
 }
