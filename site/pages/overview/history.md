@@ -1,3 +1,7 @@
+## 0.13.3 - 2026-12-27
+
+- Internal: the website shows a sixth theme, Material.
+
 ## 0.13.2 - 2026-12-27
 
 - Added: the font Roboto.
