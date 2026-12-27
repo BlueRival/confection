@@ -38,7 +38,7 @@
 ## Related items
 
 - `document-page`, `stat-block`: the key facts. The `figures` part belongs to `document-page`.
-- `brand-band`: the band.
+- `divider`: its brand look is the band.
 - `cover-page`, `report-section`: the parts of a longer document.
 - `site-identifier`: the text identifier when no lockup is supplied.
 - `callout`: used inside a section for one important note.

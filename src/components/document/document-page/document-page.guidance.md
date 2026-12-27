@@ -15,7 +15,7 @@
 1. A sheet holds one page of one document. Content never continues past the `footer`.
 2. The `header` shows the document title at the start and the section name at the end. The `footer` shows the classification at the start and "Page X of Y" at the end.
 3. A cover page and a one-pager have no `header`.
-4. The `band` holds one `brand-band` and nothing else.
+4. The `band` holds one `divider` in the brand look and nothing else.
 5. A `figures` strip shows values short enough for a quarter of the text area, such as "$1.28M" and "212".
 
 ## Accessibility
@@ -29,6 +29,6 @@
 ## Related items
 
 - `running-header-and-footer`, `page-number`: the rows in the `header` and `footer`.
-- `brand-band`: the content of the `band`.
+- `divider`: its brand look is the content of the `band`.
 - `page-break-rule`: the break rules for blocks inside the `body`.
 - `cover-page`, `one-pager`, `letter-document`, `memo-document`, `policy-document`, `two-column-document`: the layouts that use the sheet.

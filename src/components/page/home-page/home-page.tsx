@@ -62,7 +62,7 @@ const DEFAULTS = { tasks: [] as HomeTask[], news: [] as HomeNewsItem[] };
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     'home-page.css',
-    '../../content/brand-band/brand-band.css',
+    '../../content/divider/divider.css',
     '../../cards/card/card.css',
     '../../layout-primitives/cluster/cluster.css',
     '../../layout-primitives/grid/grid.css',
@@ -240,7 +240,7 @@ export class CfHomePage {
     const Title = headingTag(this.headingLevel, 1);
     return (
       <section part="hero" class="cf-home-page__hero" aria-labelledby="home-title">
-        {values.band.count > 0 ? <div part="band" class="cf-brand-band cf-brand-band--thick" aria-hidden="true"></div> : null}
+        {values.band.count > 0 ? <div part="band" class="cf-divider cf-divider--brand cf-divider--thick" aria-hidden="true"></div> : null}
         <div class={hasAside ? 'cf-home-page__hero-body' : 'cf-home-page__hero-body cf-home-page__hero-body--solo'}>
           <div part="hero-text" class="cf-home-page__hero-text">
             {this.eyebrow ? (

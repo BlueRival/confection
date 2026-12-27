@@ -27,4 +27,4 @@
 - `email-preheader`: the hidden text before the band.
 - `email-footer-with-legal-text`: the end of the email.
 - `site-identifier`: the web form of an account identity block.
-- `brand-band`: the web form of the 4 color stripe.
+- `divider`: its brand look is the web form of the 4 color stripe.

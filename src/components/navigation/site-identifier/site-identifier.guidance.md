@@ -27,5 +27,5 @@
 ## Related items
 
 - `page-footer-block`: contains this item above its legal line.
-- `brand-band`: marks the top of a page. The identifier does not use it.
+- `divider`: its brand look marks the top of a page. The identifier does not use it.
 - `page-header-block`: the top of the page.

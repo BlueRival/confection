@@ -68,7 +68,7 @@ const LIBRARY: LibraryDescription = {
   tokens: [token('color.text'), token('space.100'), token('type.body.font-family', 'type.body')],
   palette: [],
   codeColors: [],
-  bandImage: { property: '--x-band', value: 'none' },
+  bandStops: { property: '--x-band', value: 'none' },
   items: [TABLE, SKIP_LINK],
 };
 

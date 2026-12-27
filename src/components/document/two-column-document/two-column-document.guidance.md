@@ -39,5 +39,5 @@
 
 - `report-section`: for long sections.
 - `one-pager`: for one page of facts.
-- `brand-band`, `running-header-and-footer`, `page-number`: the parts.
+- `divider`, `running-header-and-footer`, `page-number`: the parts.
 - `callout`, `table`, `figure-and-caption`: spanning blocks.

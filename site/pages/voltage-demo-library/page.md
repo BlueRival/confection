@@ -2,7 +2,7 @@
 
 confection reads a brand file that sets a company's colors, fonts and corners. It builds a component library, a set of ready-made parts for web apps and pages. Teams can keep a consistent look across apps without building the same buttons and tables again.
 
-This page is a catalog of the library of Voltage, a made-up company. Try all 350 parts and layouts and change their settings to see which fit your app. You can also read the brand file used to build them. Every confection library comes with its own catalog.
+This page is a catalog of the library of Voltage, a made-up company. Try all 349 parts and layouts and change their settings to see which fit your app. You can also read the brand file used to build them. Every confection library comes with its own catalog.
 
 You can also look up 506 tokens (named values such as colors and sizes) and 184 icons.
 

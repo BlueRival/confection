@@ -110,7 +110,6 @@ each spec file.
 | cards/status-card                            | [elements/components/cards/status-card.md](elements/components/cards/status-card.md)                                                       |
 | cards/summary-card                           | [elements/components/cards/summary-card.md](elements/components/cards/summary-card.md)                                                     |
 | content/block-quote                          | [elements/components/content/block-quote.md](elements/components/content/block-quote.md)                                                   |
-| content/brand-band                           | [elements/components/content/brand-band.md](elements/components/content/brand-band.md)                                                     |
 | content/code-block                           | [elements/components/content/code-block.md](elements/components/content/code-block.md)                                                     |
 | content/divider                              | [elements/components/content/divider.md](elements/components/content/divider.md)                                                           |
 | content/figure-and-caption                   | [elements/components/content/figure-and-caption.md](elements/components/content/figure-and-caption.md)                                     |

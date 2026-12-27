@@ -1,21 +1,66 @@
-/* Implements components/divider/spec.md, spec version 0.1.0. */
-/** A divider is a horizontal line that separates content. */
+/* Implements components/divider/spec.md, spec version 0.3.0. */
+/** A divider is a line between two things: across the page or upright, plain or in the brand colors. */
 @layer cf.elements {
   .cf-divider {
+    display: block;
+    flex: none;
     inline-size: 100%;
     block-size: 0;
     margin: 0;
     padding: 0;
-    border: 0;
-    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border: 0 solid var(--cf-color-border-subtle);
+    border-block-start-width: var(--cf-border-width-thin);
+    border-radius: var(--cf-radius-none);
     overflow: visible;
   }
 
   .cf-divider--strong {
-    border-block-start: var(--cf-border-width-thick) solid var(--cf-color-border-strong);
+    border-color: var(--cf-color-border-strong);
+    border-block-start-width: var(--cf-border-width-thick);
   }
 
   .cf-divider--spaced {
     margin-block: var(--cf-space-400);
+  }
+
+  /* Upright: as high as the row it stands in. */
+  .cf-divider--vertical {
+    align-self: stretch;
+    inline-size: 0;
+    block-size: auto;
+    border-block-start-width: 0;
+    border-inline-start-width: var(--cf-border-width-thin);
+  }
+
+  .cf-divider--vertical.cf-divider--strong {
+    border-inline-start-width: var(--cf-border-width-thick);
+  }
+
+  .cf-divider--vertical.cf-divider--spaced {
+    margin-block: 0;
+    margin-inline: var(--cf-space-400);
+  }
+
+  /* The brand colors, one after the other along the line. */
+  .cf-divider--brand {
+    block-size: var(--cf-border-width-heavy);
+    border-width: 0;
+    background: linear-gradient(to right, var(--cf-signature-band-stops));
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cf-divider--brand.cf-divider--thick {
+    block-size: var(--cf-space-100);
+  }
+
+  .cf-divider--vertical.cf-divider--brand {
+    inline-size: var(--cf-border-width-heavy);
+    block-size: auto;
+    background: linear-gradient(to bottom, var(--cf-signature-band-stops));
+  }
+
+  .cf-divider--vertical.cf-divider--brand.cf-divider--thick {
+    inline-size: var(--cf-space-100);
   }
 }

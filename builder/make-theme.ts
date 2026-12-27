@@ -13,7 +13,7 @@ import { codeColorsCss, surfaceTokenOf } from './builders/palette/code-colors.ts
 import type { CodeColorsSource } from './builders/palette/code-colors.ts';
 import { buildTokens } from './builders/tokens/build-tokens.ts';
 import type { TokenOutputs } from './builders/tokens/build-tokens.ts';
-import { bandImageOf, bandImageRule } from './builders/values/band-image.ts';
+import { bandStopsOf, bandStopsRule } from './builders/values/band-stops.ts';
 import { generateTokens } from './lib/engines/index.ts';
 import { registryOf } from './lib/engines/registry.ts';
 import { referenceReader } from './pipeline/read-reference.ts';
@@ -39,7 +39,7 @@ export interface Theme {
   readonly outputs: TokenOutputs;
   readonly palette: PaletteOutput;
   readonly codeColors: CodeColorsSource;
-  readonly bandImage: ReturnType<typeof bandImageOf>;
+  readonly bandStops: ReturnType<typeof bandStopsOf>;
   /** The custom properties of the config as one minified stylesheet: the tokens, the picture of the band, the palette, and the colors of code. */
   readonly css: string;
   /** The stylesheet of the icons, drawn in the style of the config. */
@@ -80,8 +80,8 @@ export async function makeTheme(config: Config, at: ThemePlace): Promise<Theme> 
     dark: outputs.dark,
     choices: parseCodeColorChoices(registry.text(CODE_COLOR_CHOICES_FILE)),
   };
-  const bandImage = bandImageOf(data, prefix);
-  const css = (await transform(outputs.css + bandImageRule(bandImage) + palette.css + codeColorsCss(codeColors), { loader: 'css', minify: true }))
+  const bandStops = bandStopsOf(data, prefix);
+  const css = (await transform(outputs.css + bandStopsRule(bandStops) + palette.css + codeColorsCss(codeColors), { loader: 'css', minify: true }))
     .code;
   return {
     data,
@@ -89,7 +89,7 @@ export async function makeTheme(config: Config, at: ThemePlace): Promise<Theme> 
     outputs,
     palette,
     codeColors,
-    bandImage,
+    bandStops,
     css,
     icons: iconSheet(prefix, Object.entries(ICON_PATHS), readIconStyle(outputs.light)),
   };

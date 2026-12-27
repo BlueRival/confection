@@ -27,7 +27,7 @@
 
 ## Related items
 
-- `brand-band`: the thick band at the top edge.
+- `divider`: its brand look is the thick band at the top edge.
 - `running-header-and-footer`: the repeated text on the pages after the cover.
 - `page-number`: the page number in the footer.
 - `slide-title`: the equivalent for a slide.

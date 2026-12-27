@@ -30,4 +30,4 @@
 - `slide-title`: the title area, shown on its own.
 - `slide-footer`: the footer row of the frame.
 - `slide-eyebrow`, `slide-source-line`, `slide-number`: the small parts of the frame.
-- `brand-band`: the band at the top edge.
+- `divider`: its brand look is the band at the top edge.

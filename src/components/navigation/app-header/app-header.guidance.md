@@ -34,5 +34,5 @@
 - `primary-navigation`: fills the navigation slot, with `variant="on-brand"` on the navy bar.
 - `side-navigation`: the navigation for one section, below the header.
 - `app-footer`: the matching bottom of the page.
-- `brand-band`, `site-identifier`: parts the header and footer reuse.
+- `divider`, `site-identifier`: parts the header and footer reuse.
 - `button`, `text-input`: fill the actions and search slots.
