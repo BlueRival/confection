@@ -5,9 +5,13 @@ import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
-import { VALUE_FONT, VALUE_GLYPH, bandScale, barPath, formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
+import { VALUE_FONT, VALUE_GLYPH, bandScale, barBox, barPath, formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
 import type { ChartPoint, ChartReading } from '../chart.helpers';
+import { holdOfBar, textsOfNotes } from '../chart-notes';
+import type { CategoryNote } from '../chart-notes';
+import type { Box } from '../chart-parts/chart-parts.labels';
 import {
+  chartAnnotation,
   AXIS_GLYPH,
   endLabel,
   keepClear,
@@ -24,9 +28,14 @@ import type { BarLineFrame, BarLinePart, BarLineRow, BarLineSeries } from './com
 import { textOf } from '../language/language';
 import type { Printable } from '../printable';
 
+// A place on a line that the notes keep clear of: x, y, and the distance around it.
+type LinePoint = readonly [number, number, number];
+
 export abstract class CfBarLineChartBase extends CfChart {
   /** The series to draw, each with its name and values. */
   @Prop() series: BarLineSeries[] = [];
+  /** Notes to place on the chart, each at a data point. */
+  @Prop() annotations: CategoryNote[] = [];
   /** The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English. */
   @Prop() categoryLabel?: string;
 
@@ -58,6 +67,9 @@ export abstract class CfBarLineChartBase extends CfChart {
 
   protected override get points(): ChartPoint[] {
     return this.rows.map((r) => ({ label: this.longText(r.label), value: null }));
+  }
+  protected override get notes(): string[] {
+    return textsOfNotes(this.annotations, this.rows, (note, { label }) => note.label === label);
   }
   /** The header of the first column when `categoryLabel` is not set. */
   protected get categoryWord(): string {
@@ -125,6 +137,7 @@ export abstract class CfBarLineChartBase extends CfChart {
             <span class="cf-chart-tooltip__label">{s.label}</span>
           </div>
         ))}
+        {this.renderNoteLine()}
       </div>
     );
   }
@@ -222,6 +235,44 @@ export abstract class CfBarLineChartBase extends CfChart {
     );
     const linePaths = lines.map((s) => pathsOf(rows, s, (i) => x.center(i), y));
     return { ...f, barLabels: this.keptBarLabels(f, rows, linePaths, endBoxes) };
+  }
+
+  // The middle of bar `n` of category `i`.
+  private barCenter(f: BarLineFrame, i: number, n: number): number {
+    return f.x.center(i) - f.groupW / 2 + n * (f.markW + BAR_GAP) + f.markW / 2;
+  }
+
+  // A note at a category, on its bar or its line: that of the series it names, or else of the first series with a value.
+  private renderAnnotation(a: CategoryNote, f: BarLineFrame, avoid: readonly LinePoint[], taken: readonly Box[]): VNode | null {
+    const i = this.rows.findIndex((row) => row.label === a.label);
+    const row = this.rows[i];
+    const s = row && [...f.bars, ...f.lines].find((one) => (a.series === undefined || one.key === a.series) && valueOf(row, one) !== null);
+    if (!row || !s) {
+      return null;
+    }
+    const end = f.y(valueOf(row, s) ?? 0);
+    const n = f.bars.indexOf(s);
+    const at = n < 0 ? { x: f.x.center(i), y: end } : { x: this.barCenter(f, i, n), y: holdOfBar(f.y(0), end) };
+    return chartAnnotation({ ...at, text: a.text, bounds: [f.left, 0, f.w, f.plotH - f.bottom], avoid, taken });
+  }
+
+  // The notes keep clear of the bars, the lines, and the values that show.
+  private renderAnnotations(rows: readonly BarLineRow[], f: BarLineFrame): VNode {
+    const bars = rows.flatMap((row, i) =>
+      f.bars.flatMap((s, n) => {
+        const v = valueOf(row, s);
+        return v === null ? [] : [barBox({ center: this.barCenter(f, i, n), mark: f.markW, zero: f.y(0), end: f.y(v) })];
+      }),
+    );
+    const values = [...f.barLabels].map((i) => {
+      const v = f.barValues[i] ?? 0;
+      return valueBox({ x: f.x.center(i), y: v >= 0 ? f.y(v) - 6 : f.y(v) + 16, text: f.labelOf(v), anchor: 'middle' });
+    });
+    const ends = f.ends.map(({ end }, n) =>
+      valueBox({ x: f.x.center(end.i) + f.endOffset, y: (f.endYs[n] ?? 0) + 0.32 * VALUE_FONT, text: f.labelOf(end.v) }),
+    );
+    const points = f.lines.flatMap((s) => pathsOf(rows, s, (i) => f.x.center(i), f.y).flat()).map(([x, y]): LinePoint => [x, y, 2]);
+    return <g pointer-events="none">{(this.annotations ?? []).map((a) => this.renderAnnotation(a, f, points, [...bars, ...values, ...ends]))}</g>;
   }
 
   private renderBar(s: BarLinePart, n: number, r: BarLineRow, i: number, active: boolean, f: BarLineFrame): VNode | null {
@@ -364,6 +415,7 @@ export abstract class CfBarLineChartBase extends CfChart {
               return v === null ? null : this.renderDot(s, this.active, v, f);
             })
           : null}
+        {this.renderAnnotations(rows, f)}
       </Fragment>
     );
   }

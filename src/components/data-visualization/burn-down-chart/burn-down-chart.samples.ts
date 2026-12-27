@@ -14,6 +14,7 @@ export const samples: readonly Sample[] = [
       total: 54,
       remainingLabel: 'Story points remaining',
       data: rows([54, 50, 47, 41, 38, 38, 38, 33, 29]),
+      annotations: [{ date: day(10), text: 'Weekend' }],
       summary: 'On October 13, 29 of 54 story points remain, 11 more than the ideal line of 18.',
     },
     html: '',

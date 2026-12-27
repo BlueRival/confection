@@ -15,6 +15,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The key to the remaining line and the ideal line.
  * @part plot - The focusable plot area.
+ * @part annotation - A note at a mark.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */
@@ -28,6 +29,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
     '../chart-data-table/chart-data-table.css',
+    '../chart-annotation/chart-annotation.css',
     'burn-down-chart.css',
     '../../media/skeleton-shape/skeleton-shape.css',
     '../../feedback/skeleton-loader/skeleton-loader.css',

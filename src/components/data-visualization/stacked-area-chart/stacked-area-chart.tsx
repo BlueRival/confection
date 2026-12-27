@@ -4,7 +4,17 @@ import { Component, Element, Fragment, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartReading, ChartRow } from '../../../shared/chart.helpers';
-import { AXIS_GLYPH, FONT as LABEL_FONT, NAME_SHARE, dateAxisLabels, tickColumn, time, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
+import type { DateNote } from '../../../shared/chart-notes';
+import {
+  AXIS_GLYPH,
+  FONT as LABEL_FONT,
+  NAME_SHARE,
+  chartAnnotation,
+  dateAxisLabels,
+  tickColumn,
+  time,
+  wrapOrCut,
+} from '../../../shared/chart-parts/chart-parts';
 import { dateFormat } from '../../../shared/language/formats';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { CfLineChartBase } from '../../../shared/line-chart/line-chart-base';
@@ -43,6 +53,7 @@ interface Stack {
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The list of series.
  * @part plot - The focusable plot area.
+ * @part annotation - A note at a mark.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */
@@ -139,6 +150,7 @@ export class CfStackedAreaChart extends CfLineChartBase {
             <span class="cf-stacked-area-chart__tip-value">{formatValue(this.total(d), this.fmt)}</span>
           </div>
         </div>
+        {this.renderNoteLine()}
       </div>
     );
   }
@@ -259,6 +271,19 @@ export class CfStackedAreaChart extends CfLineChartBase {
     ]);
   }
 
+  // A note at a date takes hold of the upper edge of the band of its series, or else of the whole stack.
+  // Its box keeps clear of the edges of the bands where it can.
+  private renderStackNote(a: DateNote, p: Stack): VNode | null {
+    const i = this.dates.findIndex((row) => row.date === a.date);
+    const band = this.series.findIndex((s) => s.key === a.series);
+    const top = p.tops.at(band)?.[i];
+    if (top === undefined) {
+      return null;
+    }
+    const avoid = p.tops.flatMap((tops) => tops.map((v, n) => [nth(p.xs, n), p.y(v), 2] as const));
+    return chartAnnotation({ x: nth(p.xs, i), y: p.y(top), text: a.text, bounds: [p.left, 0, p.w - p.right, p.base], avoid });
+  }
+
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const p = this.measureStack(w, plotH);
     if (!p) {
@@ -280,6 +305,7 @@ export class CfStackedAreaChart extends CfLineChartBase {
         ))}
         {this.renderNames(p)}
         {activeRow ? this.renderStackActive(p) : null}
+        <g pointer-events="none">{(this.annotations ?? []).map((a) => this.renderStackNote(a, p))}</g>
         <rect
           class="cf-chart-axis__hit"
           x={p.left}

@@ -28,6 +28,7 @@ export const samples: readonly Sample[] = [
         'spend',
         'budget',
       ),
+      annotations: [{ label: 'Jul', series: 'budget', text: 'New budget year' }],
       summary: 'Spend passed the monthly budget in September and again in October.',
     },
     html: '',

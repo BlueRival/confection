@@ -24,6 +24,7 @@ export const samples: readonly Sample[] = [
         { label: 'Mar 30', open: 103, high: 108, low: 100, close: 103 },
         { label: 'Apr 6', open: 103, high: 118, low: 102, close: 116 },
       ],
+      annotations: [{ label: 'Mar 16', text: 'Results below forecast' }],
       summary: 'The share price closed at $116 in the week of April 6, its highest close in the period.',
     },
     html: '',

@@ -1,4 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_LQOWSNCX as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>ne,Sample2:()=>i,Sample3:()=>a,__namedExportsOrder:()=>re,default:()=>te}),te,ne,i,a,re;function ie(){return(ie=e((()=>{n(),te={render:r,title:`Components/Data visualization/Area chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`LineAnnotation[]`,detail:`export interface LineAnnotation {
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_LQOWSNCX as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>ne,Sample2:()=>i,Sample3:()=>a,__namedExportsOrder:()=>re,default:()=>te}),te,ne,i,a,re;function ie(){return(ie=e((()=>{n(),te={render:r,title:`Components/Data visualization/Area chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`DateNote[]`,detail:`export interface DateNote {
   date: string;
   series?: string;
   text: string;
@@ -607,8 +607,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-area-chart"
     }
   }
-}`,...a.parameters?.docs?.source}}}})))()}var ae=t({Sample1:()=>o,Sample2:()=>s,Sample3:()=>c,__namedExportsOrder:()=>se,default:()=>oe}),oe,o,s,c,se;function ce(){return(ce=e((()=>{n(),oe={render:r,title:`Components/Data visualization/Bar chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`BarAnnotation[]`,detail:`export interface BarAnnotation {
+}`,...a.parameters?.docs?.source}}}})))()}var ae=t({Sample1:()=>o,Sample2:()=>s,Sample3:()=>c,__namedExportsOrder:()=>se,default:()=>oe}),oe,o,s,c,se;function ce(){return(ce=e((()=>{n(),oe={render:r,title:`Components/Data visualization/Bar chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`CategoryNote[]`,detail:`export interface CategoryNote {
   label: string;
+  series?: string;
   text: string;
 }`},defaultValue:{summary:`[]`}}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.',table:{category:`Settings`,type:{summary:`string`}}},color:{control:`number`,name:`color`,description:`The categorical color of the bars, from 1 to 8.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
   label?: string;
@@ -1172,7 +1173,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-bubble-chart"
     }
   }
-}`,...d.parameters?.docs?.source}}}})))()}var pe=t({Sample1:()=>f,Sample2:()=>p,Sample3:()=>m,__namedExportsOrder:()=>he,default:()=>me}),me,f,p,m,he;function ge(){return(ge=e((()=>{n(),me={render:r,title:`Components/Data visualization/Burn-down chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
+}`,...d.parameters?.docs?.source}}}})))()}var pe=t({Sample1:()=>f,Sample2:()=>p,Sample3:()=>m,__namedExportsOrder:()=>he,default:()=>me}),me,f,p,m,he;function ge(){return(ge=e((()=>{n(),me={render:r,title:`Components/Data visualization/Burn-down chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`DateNote[]`,detail:`export interface DateNote {
+  date: string;
+  series?: string;
+  text: string;
+}`},defaultValue:{summary:`[]`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
   label?: string;
   value?: number | null;
   date?: string;
@@ -1218,9 +1223,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`burn-up-chart\`](?path=/docs/components-data-visualization-burn-up-chart--docs): the same period with a scope line that can grow.
 - [\`line-chart\`](?path=/docs/components-data-visualization-line-chart--docs): any other value over dates.
 - [\`throughput-chart\`](?path=/docs/components-data-visualization-throughput-chart--docs): items completed in each week.
-- [\`chart-axis\`](?path=/docs/components-data-visualization-chart-axis--docs), [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs), [\`chart-data-table\`](?path=/docs/components-data-visualization-chart-data-table--docs), [\`legend\`](?path=/docs/components-data-display-legend--docs): the parts it reuses.`,components:{"cf-burn-down-chart":{attributes:{dateLabel:`date-label`,format:`format`,hideTable:`hide-table`,label:`label`,remainingLabel:`remaining-label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,total:`total`,unit:`unit`},defaults:{data:[],format:`number`,hideTable:!1,label:``,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},f={name:`Sprint in progress`,args:{data:[{date:`2026-10-05`,remaining:54},{date:`2026-10-06`,remaining:50},{date:`2026-10-07`,remaining:47},{date:`2026-10-08`,remaining:41},{date:`2026-10-09`,remaining:38},{date:`2026-10-10`,remaining:38},{date:`2026-10-11`,remaining:38},{date:`2026-10-12`,remaining:33},{date:`2026-10-13`,remaining:29},{date:`2026-10-14`,remaining:null},{date:`2026-10-15`,remaining:null},{date:`2026-10-16`,remaining:null}],format:`number`,hideTable:!1,label:`Story points remaining, sprint 41`,size:`md`,skeletonActive:!1,summary:`On October 13, 29 of 54 story points remain, 11 more than the ideal line of 18.`,unit:``,total:54,remainingLabel:`Story points remaining`,innerHTML:``},parameters:{confection:{tag:`cf-burn-down-chart`}}},p={name:`Sprint finished late, large`,args:{data:[{date:`2026-10-05`,remaining:48},{date:`2026-10-06`,remaining:46},{date:`2026-10-07`,remaining:44},{date:`2026-10-08`,remaining:41},{date:`2026-10-09`,remaining:40},{date:`2026-10-10`,remaining:40},{date:`2026-10-11`,remaining:40},{date:`2026-10-12`,remaining:34},{date:`2026-10-13`,remaining:29},{date:`2026-10-14`,remaining:21},{date:`2026-10-15`,remaining:14},{date:`2026-10-16`,remaining:9}],format:`number`,hideTable:!1,label:`Story points remaining, sprint 40`,size:`lg`,skeletonActive:!1,summary:`The sprint ended with 9 of 48 story points remaining.`,unit:``,total:48,remainingLabel:`Story points remaining`,innerHTML:``},parameters:{confection:{tag:`cf-burn-down-chart`}}},m={name:`Early in the sprint, small`,args:{data:[{date:`2026-10-05`,remaining:36},{date:`2026-10-06`,remaining:34},{date:`2026-10-07`,remaining:31},{date:`2026-10-08`,remaining:null},{date:`2026-10-09`,remaining:null},{date:`2026-10-10`,remaining:null},{date:`2026-10-11`,remaining:null},{date:`2026-10-12`,remaining:null},{date:`2026-10-13`,remaining:null},{date:`2026-10-14`,remaining:null},{date:`2026-10-15`,remaining:null},{date:`2026-10-16`,remaining:null}],format:`number`,hideTable:!1,label:`Story points remaining, sprint 42`,size:`sm`,skeletonActive:!1,summary:`On October 7, 31 of 36 story points remain.`,unit:``,total:36,remainingLabel:`Points left`,innerHTML:``},parameters:{confection:{tag:`cf-burn-down-chart`}}},he=[`Sample1`,`Sample2`,`Sample3`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+- [\`chart-axis\`](?path=/docs/components-data-visualization-chart-axis--docs), [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs), [\`chart-data-table\`](?path=/docs/components-data-visualization-chart-data-table--docs), [\`legend\`](?path=/docs/components-data-display-legend--docs): the parts it reuses.`,components:{"cf-burn-down-chart":{attributes:{dateLabel:`date-label`,format:`format`,hideTable:`hide-table`,label:`label`,remainingLabel:`remaining-label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,total:`total`,unit:`unit`},defaults:{annotations:[],data:[],format:`number`,hideTable:!1,label:``,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},f={name:`Sprint in progress`,args:{annotations:[{date:`2026-10-10`,text:`Weekend`}],data:[{date:`2026-10-05`,remaining:54},{date:`2026-10-06`,remaining:50},{date:`2026-10-07`,remaining:47},{date:`2026-10-08`,remaining:41},{date:`2026-10-09`,remaining:38},{date:`2026-10-10`,remaining:38},{date:`2026-10-11`,remaining:38},{date:`2026-10-12`,remaining:33},{date:`2026-10-13`,remaining:29},{date:`2026-10-14`,remaining:null},{date:`2026-10-15`,remaining:null},{date:`2026-10-16`,remaining:null}],format:`number`,hideTable:!1,label:`Story points remaining, sprint 41`,size:`md`,skeletonActive:!1,summary:`On October 13, 29 of 54 story points remain, 11 more than the ideal line of 18.`,unit:``,total:54,remainingLabel:`Story points remaining`,innerHTML:``},parameters:{confection:{tag:`cf-burn-down-chart`}}},p={name:`Sprint finished late, large`,args:{annotations:[],data:[{date:`2026-10-05`,remaining:48},{date:`2026-10-06`,remaining:46},{date:`2026-10-07`,remaining:44},{date:`2026-10-08`,remaining:41},{date:`2026-10-09`,remaining:40},{date:`2026-10-10`,remaining:40},{date:`2026-10-11`,remaining:40},{date:`2026-10-12`,remaining:34},{date:`2026-10-13`,remaining:29},{date:`2026-10-14`,remaining:21},{date:`2026-10-15`,remaining:14},{date:`2026-10-16`,remaining:9}],format:`number`,hideTable:!1,label:`Story points remaining, sprint 40`,size:`lg`,skeletonActive:!1,summary:`The sprint ended with 9 of 48 story points remaining.`,unit:``,total:48,remainingLabel:`Story points remaining`,innerHTML:``},parameters:{confection:{tag:`cf-burn-down-chart`}}},m={name:`Early in the sprint, small`,args:{annotations:[],data:[{date:`2026-10-05`,remaining:36},{date:`2026-10-06`,remaining:34},{date:`2026-10-07`,remaining:31},{date:`2026-10-08`,remaining:null},{date:`2026-10-09`,remaining:null},{date:`2026-10-10`,remaining:null},{date:`2026-10-11`,remaining:null},{date:`2026-10-12`,remaining:null},{date:`2026-10-13`,remaining:null},{date:`2026-10-14`,remaining:null},{date:`2026-10-15`,remaining:null},{date:`2026-10-16`,remaining:null}],format:`number`,hideTable:!1,label:`Story points remaining, sprint 42`,size:`sm`,skeletonActive:!1,summary:`On October 7, 31 of 36 story points remain.`,unit:``,total:36,remainingLabel:`Points left`,innerHTML:``},parameters:{confection:{tag:`cf-burn-down-chart`}}},he=[`Sample1`,`Sample2`,`Sample3`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
   "name": "Sprint in progress",
   "args": {
+    "annotations": [
+      {
+        "date": "2026-10-10",
+        "text": "Weekend"
+      }
+    ],
     "data": [
       {
         "date": "2026-10-05",
@@ -1290,6 +1301,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Sprint finished late, large",
   "args": {
+    "annotations": [],
     "data": [
       {
         "date": "2026-10-05",
@@ -1359,6 +1371,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
   "name": "Early in the sprint, small",
   "args": {
+    "annotations": [],
     "data": [
       {
         "date": "2026-10-05",
@@ -1425,7 +1438,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-burn-down-chart"
     }
   }
-}`,...m.parameters?.docs?.source}}}})))()}var _e=t({Sample1:()=>h,Sample2:()=>g,Sample3:()=>_,__namedExportsOrder:()=>tt,default:()=>et}),et,h,g,_,tt;function nt(){return(nt=e((()=>{n(),et={render:r,title:`Components/Data visualization/Burn-up chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
+}`,...m.parameters?.docs?.source}}}})))()}var _e=t({Sample1:()=>h,Sample2:()=>g,Sample3:()=>_,__namedExportsOrder:()=>tt,default:()=>et}),et,h,g,_,tt;function nt(){return(nt=e((()=>{n(),et={render:r,title:`Components/Data visualization/Burn-up chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`DateNote[]`,detail:`export interface DateNote {
+  date: string;
+  series?: string;
+  text: string;
+}`},defaultValue:{summary:`[]`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
   label?: string;
   value?: number | null;
   date?: string;
@@ -1471,9 +1488,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`burn-down-chart\`](?path=/docs/components-data-visualization-burn-down-chart--docs): the work remaining against an ideal line, for a fixed scope.
 - [\`line-chart\`](?path=/docs/components-data-visualization-line-chart--docs): any other value over dates.
 - [\`throughput-chart\`](?path=/docs/components-data-visualization-throughput-chart--docs): items completed in each week.
-- [\`chart-axis\`](?path=/docs/components-data-visualization-chart-axis--docs), [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs), [\`chart-data-table\`](?path=/docs/components-data-visualization-chart-data-table--docs), [\`legend\`](?path=/docs/components-data-display-legend--docs): the parts it reuses.`,components:{"cf-burn-up-chart":{attributes:{dateLabel:`date-label`,doneLabel:`done-label`,format:`format`,hideTable:`hide-table`,label:`label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{data:[],format:`number`,hideTable:!1,label:``,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},h={name:`Scope grew mid-project`,args:{data:[{date:`2026-10-05`,done:0,scope:40},{date:`2026-10-06`,done:2,scope:40},{date:`2026-10-07`,done:3,scope:40},{date:`2026-10-08`,done:6,scope:40},{date:`2026-10-09`,done:8,scope:40},{date:`2026-10-10`,done:8,scope:40},{date:`2026-10-11`,done:8,scope:40},{date:`2026-10-12`,done:11,scope:40},{date:`2026-10-13`,done:13,scope:40},{date:`2026-10-14`,done:15,scope:46},{date:`2026-10-15`,done:17,scope:46},{date:`2026-10-16`,done:19,scope:46},{date:`2026-10-17`,done:19,scope:46},{date:`2026-10-18`,done:19,scope:46},{date:`2026-10-19`,done:22,scope:46},{date:`2026-10-20`,done:25,scope:46},{date:`2026-10-21`,done:27,scope:46},{date:`2026-10-22`,done:null,scope:46},{date:`2026-10-23`,done:null,scope:46},{date:`2026-10-24`,done:null,scope:46},{date:`2026-10-25`,done:null,scope:46},{date:`2026-10-26`,done:null,scope:46},{date:`2026-10-27`,done:null,scope:46},{date:`2026-10-28`,done:null,scope:46},{date:`2026-10-29`,done:null,scope:46},{date:`2026-10-30`,done:null,scope:46}],format:`number`,hideTable:!1,label:`Roadmap items completed, document intake project`,size:`md`,skeletonActive:!1,summary:`On October 21, 27 of 46 items are done. Scope grew by 6 items on October 14.`,unit:``,doneLabel:`Items completed`,innerHTML:``},parameters:{confection:{tag:`cf-burn-up-chart`}}},g={name:`Fixed scope, large`,args:{data:[{date:`2026-10-05`,done:0,scope:40},{date:`2026-10-06`,done:3,scope:40},{date:`2026-10-07`,done:5,scope:40},{date:`2026-10-08`,done:8,scope:40},{date:`2026-10-09`,done:11,scope:40},{date:`2026-10-10`,done:11,scope:40},{date:`2026-10-11`,done:11,scope:40},{date:`2026-10-12`,done:15,scope:40},{date:`2026-10-13`,done:18,scope:40},{date:`2026-10-14`,done:20,scope:40},{date:`2026-10-15`,done:24,scope:40},{date:`2026-10-16`,done:27,scope:40},{date:`2026-10-17`,done:27,scope:40},{date:`2026-10-18`,done:27,scope:40},{date:`2026-10-19`,done:30,scope:40},{date:`2026-10-20`,done:34,scope:40},{date:`2026-10-21`,done:36,scope:40},{date:`2026-10-22`,done:38,scope:40},{date:`2026-10-23`,done:40,scope:40},{date:`2026-10-24`,done:null,scope:40},{date:`2026-10-25`,done:null,scope:40},{date:`2026-10-26`,done:null,scope:40},{date:`2026-10-27`,done:null,scope:40},{date:`2026-10-28`,done:null,scope:40},{date:`2026-10-29`,done:null,scope:40},{date:`2026-10-30`,done:null,scope:40}],format:`number`,hideTable:!1,label:`Roadmap items completed, billing project`,size:`lg`,skeletonActive:!1,summary:`On October 23, all 40 items are done.`,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-burn-up-chart`}}},_={name:`Project just started, small`,args:{data:[{date:`2026-10-05`,done:0,scope:24},{date:`2026-10-06`,done:1,scope:24},{date:`2026-10-07`,done:2,scope:24},{date:`2026-10-08`,done:4,scope:24},{date:`2026-10-09`,done:null,scope:24},{date:`2026-10-10`,done:null,scope:24},{date:`2026-10-11`,done:null,scope:24},{date:`2026-10-12`,done:null,scope:24},{date:`2026-10-13`,done:null,scope:24},{date:`2026-10-14`,done:null,scope:24},{date:`2026-10-15`,done:null,scope:24},{date:`2026-10-16`,done:null,scope:24},{date:`2026-10-17`,done:null,scope:24},{date:`2026-10-18`,done:null,scope:24},{date:`2026-10-19`,done:null,scope:24},{date:`2026-10-20`,done:null,scope:24},{date:`2026-10-21`,done:null,scope:24},{date:`2026-10-22`,done:null,scope:24},{date:`2026-10-23`,done:null,scope:24},{date:`2026-10-24`,done:null,scope:24},{date:`2026-10-25`,done:null,scope:24},{date:`2026-10-26`,done:null,scope:24},{date:`2026-10-27`,done:null,scope:24},{date:`2026-10-28`,done:null,scope:24},{date:`2026-10-29`,done:null,scope:24},{date:`2026-10-30`,done:null,scope:24}],format:`number`,hideTable:!1,label:`Roadmap items completed, search project`,size:`sm`,skeletonActive:!1,summary:`On October 8, 4 of 24 items are done.`,unit:``,doneLabel:`Done`,innerHTML:``},parameters:{confection:{tag:`cf-burn-up-chart`}}},tt=[`Sample1`,`Sample2`,`Sample3`],h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+- [\`chart-axis\`](?path=/docs/components-data-visualization-chart-axis--docs), [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs), [\`chart-data-table\`](?path=/docs/components-data-visualization-chart-data-table--docs), [\`legend\`](?path=/docs/components-data-display-legend--docs): the parts it reuses.`,components:{"cf-burn-up-chart":{attributes:{dateLabel:`date-label`,doneLabel:`done-label`,format:`format`,hideTable:`hide-table`,label:`label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{annotations:[],data:[],format:`number`,hideTable:!1,label:``,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},h={name:`Scope grew mid-project`,args:{annotations:[{date:`2026-10-14`,series:`scope`,text:`Six items added`}],data:[{date:`2026-10-05`,done:0,scope:40},{date:`2026-10-06`,done:2,scope:40},{date:`2026-10-07`,done:3,scope:40},{date:`2026-10-08`,done:6,scope:40},{date:`2026-10-09`,done:8,scope:40},{date:`2026-10-10`,done:8,scope:40},{date:`2026-10-11`,done:8,scope:40},{date:`2026-10-12`,done:11,scope:40},{date:`2026-10-13`,done:13,scope:40},{date:`2026-10-14`,done:15,scope:46},{date:`2026-10-15`,done:17,scope:46},{date:`2026-10-16`,done:19,scope:46},{date:`2026-10-17`,done:19,scope:46},{date:`2026-10-18`,done:19,scope:46},{date:`2026-10-19`,done:22,scope:46},{date:`2026-10-20`,done:25,scope:46},{date:`2026-10-21`,done:27,scope:46},{date:`2026-10-22`,done:null,scope:46},{date:`2026-10-23`,done:null,scope:46},{date:`2026-10-24`,done:null,scope:46},{date:`2026-10-25`,done:null,scope:46},{date:`2026-10-26`,done:null,scope:46},{date:`2026-10-27`,done:null,scope:46},{date:`2026-10-28`,done:null,scope:46},{date:`2026-10-29`,done:null,scope:46},{date:`2026-10-30`,done:null,scope:46}],format:`number`,hideTable:!1,label:`Roadmap items completed, document intake project`,size:`md`,skeletonActive:!1,summary:`On October 21, 27 of 46 items are done. Scope grew by 6 items on October 14.`,unit:``,doneLabel:`Items completed`,innerHTML:``},parameters:{confection:{tag:`cf-burn-up-chart`}}},g={name:`Fixed scope, large`,args:{annotations:[],data:[{date:`2026-10-05`,done:0,scope:40},{date:`2026-10-06`,done:3,scope:40},{date:`2026-10-07`,done:5,scope:40},{date:`2026-10-08`,done:8,scope:40},{date:`2026-10-09`,done:11,scope:40},{date:`2026-10-10`,done:11,scope:40},{date:`2026-10-11`,done:11,scope:40},{date:`2026-10-12`,done:15,scope:40},{date:`2026-10-13`,done:18,scope:40},{date:`2026-10-14`,done:20,scope:40},{date:`2026-10-15`,done:24,scope:40},{date:`2026-10-16`,done:27,scope:40},{date:`2026-10-17`,done:27,scope:40},{date:`2026-10-18`,done:27,scope:40},{date:`2026-10-19`,done:30,scope:40},{date:`2026-10-20`,done:34,scope:40},{date:`2026-10-21`,done:36,scope:40},{date:`2026-10-22`,done:38,scope:40},{date:`2026-10-23`,done:40,scope:40},{date:`2026-10-24`,done:null,scope:40},{date:`2026-10-25`,done:null,scope:40},{date:`2026-10-26`,done:null,scope:40},{date:`2026-10-27`,done:null,scope:40},{date:`2026-10-28`,done:null,scope:40},{date:`2026-10-29`,done:null,scope:40},{date:`2026-10-30`,done:null,scope:40}],format:`number`,hideTable:!1,label:`Roadmap items completed, billing project`,size:`lg`,skeletonActive:!1,summary:`On October 23, all 40 items are done.`,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-burn-up-chart`}}},_={name:`Project just started, small`,args:{annotations:[],data:[{date:`2026-10-05`,done:0,scope:24},{date:`2026-10-06`,done:1,scope:24},{date:`2026-10-07`,done:2,scope:24},{date:`2026-10-08`,done:4,scope:24},{date:`2026-10-09`,done:null,scope:24},{date:`2026-10-10`,done:null,scope:24},{date:`2026-10-11`,done:null,scope:24},{date:`2026-10-12`,done:null,scope:24},{date:`2026-10-13`,done:null,scope:24},{date:`2026-10-14`,done:null,scope:24},{date:`2026-10-15`,done:null,scope:24},{date:`2026-10-16`,done:null,scope:24},{date:`2026-10-17`,done:null,scope:24},{date:`2026-10-18`,done:null,scope:24},{date:`2026-10-19`,done:null,scope:24},{date:`2026-10-20`,done:null,scope:24},{date:`2026-10-21`,done:null,scope:24},{date:`2026-10-22`,done:null,scope:24},{date:`2026-10-23`,done:null,scope:24},{date:`2026-10-24`,done:null,scope:24},{date:`2026-10-25`,done:null,scope:24},{date:`2026-10-26`,done:null,scope:24},{date:`2026-10-27`,done:null,scope:24},{date:`2026-10-28`,done:null,scope:24},{date:`2026-10-29`,done:null,scope:24},{date:`2026-10-30`,done:null,scope:24}],format:`number`,hideTable:!1,label:`Roadmap items completed, search project`,size:`sm`,skeletonActive:!1,summary:`On October 8, 4 of 24 items are done.`,unit:``,doneLabel:`Done`,innerHTML:``},parameters:{confection:{tag:`cf-burn-up-chart`}}},tt=[`Sample1`,`Sample2`,`Sample3`],h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
   "name": "Scope grew mid-project",
   "args": {
+    "annotations": [
+      {
+        "date": "2026-10-14",
+        "series": "scope",
+        "text": "Six items added"
+      }
+    ],
     "data": [
       {
         "date": "2026-10-05",
@@ -1624,6 +1648,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
   "name": "Fixed scope, large",
   "args": {
+    "annotations": [],
     "data": [
       {
         "date": "2026-10-05",
@@ -1773,6 +1798,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
   "name": "Project just started, small",
   "args": {
+    "annotations": [],
     "data": [
       {
         "date": "2026-10-05",
@@ -1920,7 +1946,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-burn-up-chart"
     }
   }
-}`,..._.parameters?.docs?.source}}}})))()}var rt=t({Sample1:()=>v,Sample2:()=>y,Sample3:()=>b,__namedExportsOrder:()=>at,default:()=>it}),it,v,y,b,at;function ot(){return(ot=e((()=>{n(),it={render:r,title:`Components/Data visualization/Candlestick chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the column of periods in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.',table:{category:`Settings`,type:{summary:`string`}}},closeLabel:{control:`text`,name:`closeLabel`,description:'The name of the last value of a period. Without it, the text `closingPrice` of the language of the page: "Close" in English.',table:{category:`Settings`,type:{summary:`string`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
+}`,..._.parameters?.docs?.source}}}})))()}var rt=t({Sample1:()=>v,Sample2:()=>y,Sample3:()=>b,__namedExportsOrder:()=>at,default:()=>it}),it,v,y,b,at;function ot(){return(ot=e((()=>{n(),it={render:r,title:`Components/Data visualization/Candlestick chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`CategoryNote[]`,detail:`export interface CategoryNote {
+  label: string;
+  series?: string;
+  text: string;
+}`},defaultValue:{summary:`[]`}}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the column of periods in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.',table:{category:`Settings`,type:{summary:`string`}}},closeLabel:{control:`text`,name:`closeLabel`,description:'The name of the last value of a period. Without it, the text `closingPrice` of the language of the page: "Close" in English.',table:{category:`Settings`,type:{summary:`string`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
   label?: string;
   value?: number | null;
   date?: string;
@@ -1973,9 +2003,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`chart-axis\`](?path=/docs/components-data-visualization-chart-axis--docs), [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs), [\`chart-data-table\`](?path=/docs/components-data-visualization-chart-data-table--docs), [\`legend\`](?path=/docs/components-data-display-legend--docs): the parts it reuses.
 - [\`line-chart\`](?path=/docs/components-data-visualization-line-chart--docs): the trend of one value over time.
 - [\`range-bar-chart\`](?path=/docs/components-data-visualization-range-bar-chart--docs): a low and a high value for each category.
-- [\`column-chart\`](?path=/docs/components-data-visualization-column-chart--docs): one value for each period.`,components:{"cf-candlestick-chart":{attributes:{categoryLabel:`category-label`,closeLabel:`close-label`,format:`format`,hideTable:`hide-table`,highLabel:`high-label`,label:`label`,lowLabel:`low-label`,openLabel:`open-label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{data:[],format:`number`,hideTable:!1,label:``,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},v={name:`Share price by week`,args:{data:[{label:`Mar 2`,open:102,high:109,low:99,close:107},{label:`Mar 9`,open:107,high:111,low:103,close:104},{label:`Mar 16`,open:104,high:106,low:94,close:96},{label:`Mar 23`,open:96,high:105,low:95,close:103},{label:`Mar 30`,open:103,high:108,low:100,close:103},{label:`Apr 6`,open:103,high:118,low:102,close:116}],format:`currency`,hideTable:!1,label:`Share price by week`,size:`md`,skeletonActive:!1,summary:`The share price closed at $116 in the week of April 6, its highest close in the period.`,unit:``,categoryLabel:`Week`,innerHTML:``},parameters:{confection:{tag:`cf-candlestick-chart`}}},y={name:`Electricity price by day, 24 days, large`,args:{data:[{label:`Sep 1`,open:62,high:66,low:61,close:65},{label:`Sep 2`,open:65,high:67,low:61,close:63},{label:`Sep 3`,open:63,high:70,low:62,close:67},{label:`Sep 4`,open:67,high:69,low:65,close:68},{label:`Sep 5`,open:68,high:70,low:62,close:63},{label:`Sep 6`,open:63,high:68,low:61,close:65},{label:`Sep 7`,open:65,high:72,low:64,close:71},{label:`Sep 8`,open:71,high:73,low:66,close:68},{label:`Sep 9`,open:68,high:71,low:66,close:67},{label:`Sep 10`,open:67,high:73,low:65,close:72},{label:`Sep 11`,open:72,high:74,low:71,close:72},{label:`Sep 12`,open:72,high:75,low:66,close:68},{label:`Sep 13`,open:68,high:72,low:67,close:71},{label:`Sep 14`,open:71,high:75,low:69,close:73},{label:`Sep 15`,open:73,high:76,low:70,close:71},{label:`Sep 16`,open:71,high:76,low:69,close:75},{label:`Sep 17`,open:75,high:77,low:68,close:69},{label:`Sep 18`,open:69,high:73,low:67,close:70},{label:`Sep 19`,open:70,high:74,low:69,close:73},{label:`Sep 20`,open:73,high:77,low:71,close:75},{label:`Sep 21`,open:75,high:78,low:73,close:74},{label:`Sep 22`,open:74,high:79,low:72,close:78},{label:`Sep 23`,open:78,high:80,low:74,close:75},{label:`Sep 24`,open:75,high:83,low:73,close:80}],format:`currency`,hideTable:!1,label:`Electricity price by day`,size:`lg`,skeletonActive:!1,summary:`The price rose from $62 to $80 over 24 days.`,unit:``,categoryLabel:`Day`,innerHTML:``},parameters:{confection:{tag:`cf-candlestick-chart`}}},b={name:`Exchange rate by month, one with no data, small`,args:{data:[{label:`January`,open:1.08,high:1.12,low:1.07,close:1.11},{label:`February`,open:1.11,high:1.13,low:1.05,close:1.06},{label:`March`,open:null,high:null,low:null,close:null},{label:`April`,open:1.07,high:1.1,low:1.04,close:1.09}],format:`number`,hideTable:!1,label:`Exchange rate by month`,size:`sm`,skeletonActive:!1,summary:`The rate ended April at 1.09. March has no data.`,unit:``,categoryLabel:`Month`,openLabel:`First`,highLabel:`Highest`,lowLabel:`Lowest`,closeLabel:`Last`,innerHTML:``},parameters:{confection:{tag:`cf-candlestick-chart`}}},at=[`Sample1`,`Sample2`,`Sample3`],v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+- [\`column-chart\`](?path=/docs/components-data-visualization-column-chart--docs): one value for each period.`,components:{"cf-candlestick-chart":{attributes:{categoryLabel:`category-label`,closeLabel:`close-label`,format:`format`,hideTable:`hide-table`,highLabel:`high-label`,label:`label`,lowLabel:`low-label`,openLabel:`open-label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{annotations:[],data:[],format:`number`,hideTable:!1,label:``,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},v={name:`Share price by week`,args:{annotations:[{label:`Mar 16`,text:`Results below forecast`}],data:[{label:`Mar 2`,open:102,high:109,low:99,close:107},{label:`Mar 9`,open:107,high:111,low:103,close:104},{label:`Mar 16`,open:104,high:106,low:94,close:96},{label:`Mar 23`,open:96,high:105,low:95,close:103},{label:`Mar 30`,open:103,high:108,low:100,close:103},{label:`Apr 6`,open:103,high:118,low:102,close:116}],format:`currency`,hideTable:!1,label:`Share price by week`,size:`md`,skeletonActive:!1,summary:`The share price closed at $116 in the week of April 6, its highest close in the period.`,unit:``,categoryLabel:`Week`,innerHTML:``},parameters:{confection:{tag:`cf-candlestick-chart`}}},y={name:`Electricity price by day, 24 days, large`,args:{annotations:[],data:[{label:`Sep 1`,open:62,high:66,low:61,close:65},{label:`Sep 2`,open:65,high:67,low:61,close:63},{label:`Sep 3`,open:63,high:70,low:62,close:67},{label:`Sep 4`,open:67,high:69,low:65,close:68},{label:`Sep 5`,open:68,high:70,low:62,close:63},{label:`Sep 6`,open:63,high:68,low:61,close:65},{label:`Sep 7`,open:65,high:72,low:64,close:71},{label:`Sep 8`,open:71,high:73,low:66,close:68},{label:`Sep 9`,open:68,high:71,low:66,close:67},{label:`Sep 10`,open:67,high:73,low:65,close:72},{label:`Sep 11`,open:72,high:74,low:71,close:72},{label:`Sep 12`,open:72,high:75,low:66,close:68},{label:`Sep 13`,open:68,high:72,low:67,close:71},{label:`Sep 14`,open:71,high:75,low:69,close:73},{label:`Sep 15`,open:73,high:76,low:70,close:71},{label:`Sep 16`,open:71,high:76,low:69,close:75},{label:`Sep 17`,open:75,high:77,low:68,close:69},{label:`Sep 18`,open:69,high:73,low:67,close:70},{label:`Sep 19`,open:70,high:74,low:69,close:73},{label:`Sep 20`,open:73,high:77,low:71,close:75},{label:`Sep 21`,open:75,high:78,low:73,close:74},{label:`Sep 22`,open:74,high:79,low:72,close:78},{label:`Sep 23`,open:78,high:80,low:74,close:75},{label:`Sep 24`,open:75,high:83,low:73,close:80}],format:`currency`,hideTable:!1,label:`Electricity price by day`,size:`lg`,skeletonActive:!1,summary:`The price rose from $62 to $80 over 24 days.`,unit:``,categoryLabel:`Day`,innerHTML:``},parameters:{confection:{tag:`cf-candlestick-chart`}}},b={name:`Exchange rate by month, one with no data, small`,args:{annotations:[],data:[{label:`January`,open:1.08,high:1.12,low:1.07,close:1.11},{label:`February`,open:1.11,high:1.13,low:1.05,close:1.06},{label:`March`,open:null,high:null,low:null,close:null},{label:`April`,open:1.07,high:1.1,low:1.04,close:1.09}],format:`number`,hideTable:!1,label:`Exchange rate by month`,size:`sm`,skeletonActive:!1,summary:`The rate ended April at 1.09. March has no data.`,unit:``,categoryLabel:`Month`,openLabel:`First`,highLabel:`Highest`,lowLabel:`Lowest`,closeLabel:`Last`,innerHTML:``},parameters:{confection:{tag:`cf-candlestick-chart`}}},at=[`Sample1`,`Sample2`,`Sample3`],v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
   "name": "Share price by week",
   "args": {
+    "annotations": [
+      {
+        "label": "Mar 16",
+        "text": "Results below forecast"
+      }
+    ],
     "data": [
       {
         "label": "Mar 2",
@@ -2038,6 +2074,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...v.parameters?.docs?.source}}},y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
   "name": "Electricity price by day, 24 days, large",
   "args": {
+    "annotations": [],
     "data": [
       {
         "label": "Sep 1",
@@ -2226,6 +2263,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...y.parameters?.docs?.source}}},b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
   "name": "Exchange rate by month, one with no data, small",
   "args": {
+    "annotations": [],
     "data": [
       {
         "label": "January",
@@ -2275,43 +2313,38 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-candlestick-chart"
     }
   }
-}`,...b.parameters?.docs?.source}}}})))()}var st=t({Sample1:()=>x,Sample2:()=>S,Sample3:()=>C,__namedExportsOrder:()=>lt,default:()=>ct}),ct,x,S,C,lt;function ut(){return(ut=e((()=>{n(),ct={render:r,title:`Components/Data visualization/Chart annotation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A chart annotation attaches a short sentence to one point in a chart, so the reader sees what is unusual about that point without searching for it.`}},confection:{guidance:`## When to use
-
-- One point that needs an explanation, such as a project with far more findings than its spend predicts.
-- An event that explains a change in the data, such as a launch.
-- At most 3 annotations in one chart.
-
-## When not to use
-
-- A label for every point: use direct labels or the tooltip.
-- A long explanation: put it in the \`summary\` of the chart.
-- A value to compare against: use [\`reference-line\`](?path=/docs/components-data-visualization-reference-line--docs).
-- A range of dates or values: describe the range in the \`summary\`.
-
-## Content rules
-
-1. State the point and its reason in a fact: "Most findings: 31, after the Q3 launch". Do not write "Look here".
-2. Use the same number format as the chart.
-3. Name the point the way the data names it: "storefront-prod".
-4. No exclamation marks, no humor, and no blame.
-
-## Accessibility
-
-- 1.1.1 Non-text content: the annotation is inside the \`aria-hidden\` plot, so its text is also read with the point, shown in the tooltip, and listed in the data table.
-- 1.4.1 Use of color: the annotation uses a ring and a line, not a color.
-- 1.4.3 Contrast (minimum): the text is [\`color.text.primary\`](?path=/story/tokens-colors--all) on [\`color.background.surface\`](?path=/story/tokens-colors--all).
-- 1.4.11 Non-text contrast: the ring, the leader, and the box outline have at least 3:1 contrast with the surface.
-- ARIA pattern: None. The annotation is part of a drawing that is \`aria-hidden\`.
-
-## Related items
-
-- [\`scatter-plot\`](?path=/docs/components-data-visualization-scatter-plot--docs), [\`bubble-chart\`](?path=/docs/components-data-visualization-bubble-chart--docs): charts that take \`annotations\`.
-- [\`reference-line\`](?path=/docs/components-data-visualization-reference-line--docs): a line at a value or a date.
-- [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs): the hover reading that also shows the note.
-- [\`chart-data-table\`](?path=/docs/components-data-visualization-chart-data-table--docs): the table that lists the note.`,components:{},events:[]}}},x={name:`Note to the right of a mark`,args:{innerHTML:`<svg viewBox="0 0 320 120" width="320" height="120" role="img" aria-label="An annotation on a mark"><circle cx="60" cy="80" r="5" fill="currentColor"></circle><circle class="cf-chart-annotation__ring" cx="60" cy="80" r="10"></circle><line class="cf-chart-annotation__leader" x1="60" y1="80" x2="110" y2="36"></line><rect class="cf-chart-annotation__box" x="110" y="20" width="150" height="32" rx="4"></rect><text class="cf-chart-annotation__text" x="118" y="40">Most findings: 31</text></svg>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`Note to the left of a mark`,args:{innerHTML:`<svg viewBox="0 0 320 120" width="320" height="120" role="img" aria-label="An annotation on a mark"><circle cx="260" cy="80" r="5" fill="currentColor"></circle><circle class="cf-chart-annotation__ring" cx="260" cy="80" r="10"></circle><line class="cf-chart-annotation__leader" x1="260" y1="80" x2="210" y2="36"></line><rect class="cf-chart-annotation__box" x="60" y="20" width="150" height="32" rx="4"></rect><text class="cf-chart-annotation__text" x="68" y="40">Highest spend, $11,800</text></svg>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C={name:`Note below a mark`,args:{innerHTML:`<svg viewBox="0 0 320 120" width="320" height="120" role="img" aria-label="An annotation on a mark"><circle cx="160" cy="30" r="5" fill="currentColor"></circle><circle class="cf-chart-annotation__ring" cx="160" cy="30" r="10"></circle><line class="cf-chart-annotation__leader" x1="160" y1="30" x2="160" y2="70"></line><rect class="cf-chart-annotation__box" x="85" y="70" width="150" height="32" rx="4"></rect><text class="cf-chart-annotation__text" x="93" y="90">Only project over limit</text></svg>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},lt=[`Sample1`,`Sample2`,`Sample3`],x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
-  "name": "Note to the right of a mark",
+}`,...b.parameters?.docs?.source}}}})))()}var st=t({Sample1:()=>x,Sample2:()=>S,Sample3:()=>C,__namedExportsOrder:()=>lt,default:()=>ct}),ct,x,S,C,lt;function ut(){return(ut=e((()=>{n(),ct={render:r,title:`Components/Data visualization/Chart annotation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A chart annotation is a short note at one mark of a chart, so that a reader sees what is unusual about it without searching. Give the note to the chart in its `annotations` setting: the chart draws it, finds a clear place for it, and repeats it in the tooltip and in the table. Use these classes only for a chart that you draw yourself."}},confection:{guidance:'## When to use\n\n- One point that needs an explanation, such as a project with far more findings than its spend predicts.\n- An event that explains a change in the data, such as a launch.\n- At most 3 annotations in one chart.\n\n### Charts that take notes\n\nSet `annotations` to a list. Each note has a `text`, and it names its mark in one of three ways.\n\n- By category, `{ label, text }`: [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`candlestick-chart`](?path=/docs/components-data-visualization-candlestick-chart--docs), [`column-chart`](?path=/docs/components-data-visualization-column-chart--docs), [`combo-chart`](?path=/docs/components-data-visualization-combo-chart--docs), [`grouped-bar-chart`](?path=/docs/components-data-visualization-grouped-bar-chart--docs), [`throughput-chart`](?path=/docs/components-data-visualization-throughput-chart--docs), [`waterfall-chart`](?path=/docs/components-data-visualization-waterfall-chart--docs).\n- By date, `{ date, text }`: [`area-chart`](?path=/docs/components-data-visualization-area-chart--docs), [`burn-down-chart`](?path=/docs/components-data-visualization-burn-down-chart--docs), [`burn-up-chart`](?path=/docs/components-data-visualization-burn-up-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`stacked-area-chart`](?path=/docs/components-data-visualization-stacked-area-chart--docs).\n- By point, `{ id, text }`: [`bubble-chart`](?path=/docs/components-data-visualization-bubble-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs).\n\nIn a chart with several series, `series` holds the key of the one that the note belongs to.\n\n### Charts without notes\n\n- Their marks lie close together, so a note would cover the ones beside it: [`choropleth-map`](?path=/docs/components-data-visualization-choropleth-map--docs), [`diverging-bar-chart`](?path=/docs/components-data-visualization-diverging-bar-chart--docs), [`gantt-chart`](?path=/docs/components-data-visualization-gantt-chart--docs), [`heatmap`](?path=/docs/components-data-visualization-heatmap--docs), [`horizontal-bar-chart`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs), [`matrix-grid`](?path=/docs/components-data-visualization-matrix-grid--docs), [`pyramid-chart`](?path=/docs/components-data-visualization-pyramid-chart--docs), [`range-bar-chart`](?path=/docs/components-data-visualization-range-bar-chart--docs), [`roadmap-chart`](?path=/docs/components-data-visualization-roadmap-chart--docs), [`stacked-bar-chart`](?path=/docs/components-data-visualization-stacked-bar-chart--docs), [`stacked-column-chart`](?path=/docs/components-data-visualization-stacked-column-chart--docs), [`status-strip`](?path=/docs/components-data-visualization-status-strip--docs), [`treemap`](?path=/docs/components-data-visualization-treemap--docs).\n- The room around the circle belongs to the names of the parts: [`donut-chart`](?path=/docs/components-data-visualization-donut-chart--docs), [`pie-chart`](?path=/docs/components-data-visualization-pie-chart--docs), [`radar-chart`](?path=/docs/components-data-visualization-radar-chart--docs), [`radial-bar-chart`](?path=/docs/components-data-visualization-radial-bar-chart--docs), [`radial-line-chart`](?path=/docs/components-data-visualization-radial-line-chart--docs).\n- Every part already has its name and its value beside it: [`funnel-chart`](?path=/docs/components-data-visualization-funnel-chart--docs), [`gauge`](?path=/docs/components-data-visualization-gauge--docs), [`meter-and-progress-chart`](?path=/docs/components-data-visualization-meter-and-progress-chart--docs), [`proportion-bar`](?path=/docs/components-data-visualization-proportion-bar--docs).\n- A bar is a range of values and not one thing: [`histogram`](?path=/docs/components-data-visualization-histogram--docs).\n- The chart is a small picture beside a number: [`mini-bars`](?path=/docs/components-data-visualization-mini-bars--docs), [`percent-sparkline`](?path=/docs/components-data-visualization-percent-sparkline--docs), [`ring-progress`](?path=/docs/components-data-visualization-ring-progress--docs), [`sparkline`](?path=/docs/components-data-visualization-sparkline--docs).\n- Another component draws it: [`multi-series-line-chart`](?path=/docs/components-data-visualization-multi-series-line-chart--docs) holds line charts, and [`echart`](?path=/docs/components-data-visualization-echarts-chart--docs) takes the marks of ECharts in its `option`.\n\nFor these, write the note in the `summary` of the chart.\n\n## When not to use\n\n- A label for every point: use direct labels or the tooltip.\n- A long explanation: put it in the `summary` of the chart.\n- A value to compare against: use [`reference-line`](?path=/docs/components-data-visualization-reference-line--docs).\n- A range of dates or values: describe the range in the `summary`.\n\n## Content rules\n\n1. State the point and its reason in a fact: "Most findings: 31, after the Q3 launch". Do not write "Look here".\n2. Use the same number format as the chart.\n3. Name the point the way the data names it: "storefront-prod".\n4. No exclamation marks, no humor, and no blame.\n\n## Accessibility\n\n- 1.1.1 Non-text content: the annotation is inside the `aria-hidden` plot, so the chart also reads its text with the point, shows it in the tooltip, and lists it in the data table.\n- 1.4.1 Use of color: the annotation uses a ring and a line, not a color.\n- 1.4.3 Contrast (minimum): the text is [`color.text.primary`](?path=/story/tokens-colors--all) on [`color.background.surface`](?path=/story/tokens-colors--all).\n- 1.4.11 Non-text contrast: the ring, the leader, and the box outline have at least 3:1 contrast with the surface.\n- ARIA pattern: None. The annotation is part of a drawing that is `aria-hidden`.\n\n## Related items\n\n- [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs): a chart of each kind that takes notes.\n- [`reference-line`](?path=/docs/components-data-visualization-reference-line--docs): a line at a value or a date.\n- [`chart-tooltip`](?path=/docs/components-data-visualization-chart-tooltip--docs): the hover reading that also shows the note.\n- [`chart-data-table`](?path=/docs/components-data-visualization-chart-data-table--docs): the table that lists the note.',components:{},events:[]}}},x={name:`On a category`,args:{innerHTML:`<cf-bar-chart data-inner="spend" label="Spend by team, October 2026" format="currency" category-label="Team" value-label="Spend" summary="Billing spent the most in October."></cf-bar-chart>`,innerSettings:{spend:{data:[{label:`Records`,value:58280},{label:`Storefront`,value:43490},{label:`Billing`,value:73910},{label:`Support`,value:29890}],annotations:[{label:`Billing`,text:`Loaded two years of old bills`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`On a date`,args:{innerHTML:`<cf-line-chart data-inner="visits" label="Visits a day, October 2026" summary="Visits rose by half on October 17 and stayed high."></cf-line-chart>`,innerSettings:{visits:{series:[{key:`visits`,label:`Visits`}],data:[{date:`2026-10-12`,values:{visits:410}},{date:`2026-10-13`,values:{visits:430}},{date:`2026-10-14`,values:{visits:425}},{date:`2026-10-15`,values:{visits:440}},{date:`2026-10-16`,values:{visits:435}},{date:`2026-10-17`,values:{visits:690}},{date:`2026-10-18`,values:{visits:640}},{date:`2026-10-19`,values:{visits:610}},{date:`2026-10-20`,values:{visits:595}},{date:`2026-10-21`,values:{visits:600}}],annotations:[{date:`2026-10-17`,text:`New booking page`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C={name:`On a point`,args:{innerHTML:`<cf-scatter-plot data-inner="projects" label="Open findings and monthly spend by project" x-label="Monthly spend" x-format="currency" y-label="Open findings" name-label="Project" summary="Records has twice as many findings as its spend suggests."></cf-scatter-plot>`,innerSettings:{projects:{data:[{id:`Storefront`,label:`Storefront`,x:5200,y:14,group:`live`},{id:`Booking`,label:`Booking`,x:3100,y:9,group:`live`},{id:`Records`,label:`Records`,x:6400,y:31,group:`live`},{id:`Billing`,label:`Billing`,x:7100,y:17,group:`live`},{id:`Search`,label:`Search`,x:1900,y:4,group:`live`},{id:`Mobile`,label:`Mobile`,x:4300,y:11,group:`live`}],groups:[{key:`live`,label:`Live projects`}],annotations:[{id:`Records`,text:`Most findings: 31, after the summer launch`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},lt=[`Sample1`,`Sample2`,`Sample3`],x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+  "name": "On a category",
   "args": {
-    "innerHTML": "<svg viewBox=\\"0 0 320 120\\" width=\\"320\\" height=\\"120\\" role=\\"img\\" aria-label=\\"An annotation on a mark\\"><circle cx=\\"60\\" cy=\\"80\\" r=\\"5\\" fill=\\"currentColor\\"></circle><circle class=\\"cf-chart-annotation__ring\\" cx=\\"60\\" cy=\\"80\\" r=\\"10\\"></circle><line class=\\"cf-chart-annotation__leader\\" x1=\\"60\\" y1=\\"80\\" x2=\\"110\\" y2=\\"36\\"></line><rect class=\\"cf-chart-annotation__box\\" x=\\"110\\" y=\\"20\\" width=\\"150\\" height=\\"32\\" rx=\\"4\\"></rect><text class=\\"cf-chart-annotation__text\\" x=\\"118\\" y=\\"40\\">Most findings: 31</text></svg>"
+    "innerHTML": "<cf-bar-chart data-inner=\\"spend\\" label=\\"Spend by team, October 2026\\" format=\\"currency\\" category-label=\\"Team\\" value-label=\\"Spend\\" summary=\\"Billing spent the most in October.\\"></cf-bar-chart>",
+    "innerSettings": {
+      "spend": {
+        "data": [
+          {
+            "label": "Records",
+            "value": 58280
+          },
+          {
+            "label": "Storefront",
+            "value": 43490
+          },
+          {
+            "label": "Billing",
+            "value": 73910
+          },
+          {
+            "label": "Support",
+            "value": 29890
+          }
+        ],
+        "annotations": [
+          {
+            "label": "Billing",
+            "text": "Loaded two years of old bills"
+          }
+        ]
+      }
+    }
   },
   "parameters": {
     "controls": {
@@ -2322,9 +2355,87 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
-  "name": "Note to the left of a mark",
+  "name": "On a date",
   "args": {
-    "innerHTML": "<svg viewBox=\\"0 0 320 120\\" width=\\"320\\" height=\\"120\\" role=\\"img\\" aria-label=\\"An annotation on a mark\\"><circle cx=\\"260\\" cy=\\"80\\" r=\\"5\\" fill=\\"currentColor\\"></circle><circle class=\\"cf-chart-annotation__ring\\" cx=\\"260\\" cy=\\"80\\" r=\\"10\\"></circle><line class=\\"cf-chart-annotation__leader\\" x1=\\"260\\" y1=\\"80\\" x2=\\"210\\" y2=\\"36\\"></line><rect class=\\"cf-chart-annotation__box\\" x=\\"60\\" y=\\"20\\" width=\\"150\\" height=\\"32\\" rx=\\"4\\"></rect><text class=\\"cf-chart-annotation__text\\" x=\\"68\\" y=\\"40\\">Highest spend, $11,800</text></svg>"
+    "innerHTML": "<cf-line-chart data-inner=\\"visits\\" label=\\"Visits a day, October 2026\\" summary=\\"Visits rose by half on October 17 and stayed high.\\"></cf-line-chart>",
+    "innerSettings": {
+      "visits": {
+        "series": [
+          {
+            "key": "visits",
+            "label": "Visits"
+          }
+        ],
+        "data": [
+          {
+            "date": "2026-10-12",
+            "values": {
+              "visits": 410
+            }
+          },
+          {
+            "date": "2026-10-13",
+            "values": {
+              "visits": 430
+            }
+          },
+          {
+            "date": "2026-10-14",
+            "values": {
+              "visits": 425
+            }
+          },
+          {
+            "date": "2026-10-15",
+            "values": {
+              "visits": 440
+            }
+          },
+          {
+            "date": "2026-10-16",
+            "values": {
+              "visits": 435
+            }
+          },
+          {
+            "date": "2026-10-17",
+            "values": {
+              "visits": 690
+            }
+          },
+          {
+            "date": "2026-10-18",
+            "values": {
+              "visits": 640
+            }
+          },
+          {
+            "date": "2026-10-19",
+            "values": {
+              "visits": 610
+            }
+          },
+          {
+            "date": "2026-10-20",
+            "values": {
+              "visits": 595
+            }
+          },
+          {
+            "date": "2026-10-21",
+            "values": {
+              "visits": 600
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "date": "2026-10-17",
+            "text": "New booking page"
+          }
+        ]
+      }
+    }
   },
   "parameters": {
     "controls": {
@@ -2335,9 +2446,69 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
-  "name": "Note below a mark",
+  "name": "On a point",
   "args": {
-    "innerHTML": "<svg viewBox=\\"0 0 320 120\\" width=\\"320\\" height=\\"120\\" role=\\"img\\" aria-label=\\"An annotation on a mark\\"><circle cx=\\"160\\" cy=\\"30\\" r=\\"5\\" fill=\\"currentColor\\"></circle><circle class=\\"cf-chart-annotation__ring\\" cx=\\"160\\" cy=\\"30\\" r=\\"10\\"></circle><line class=\\"cf-chart-annotation__leader\\" x1=\\"160\\" y1=\\"30\\" x2=\\"160\\" y2=\\"70\\"></line><rect class=\\"cf-chart-annotation__box\\" x=\\"85\\" y=\\"70\\" width=\\"150\\" height=\\"32\\" rx=\\"4\\"></rect><text class=\\"cf-chart-annotation__text\\" x=\\"93\\" y=\\"90\\">Only project over limit</text></svg>"
+    "innerHTML": "<cf-scatter-plot data-inner=\\"projects\\" label=\\"Open findings and monthly spend by project\\" x-label=\\"Monthly spend\\" x-format=\\"currency\\" y-label=\\"Open findings\\" name-label=\\"Project\\" summary=\\"Records has twice as many findings as its spend suggests.\\"></cf-scatter-plot>",
+    "innerSettings": {
+      "projects": {
+        "data": [
+          {
+            "id": "Storefront",
+            "label": "Storefront",
+            "x": 5200,
+            "y": 14,
+            "group": "live"
+          },
+          {
+            "id": "Booking",
+            "label": "Booking",
+            "x": 3100,
+            "y": 9,
+            "group": "live"
+          },
+          {
+            "id": "Records",
+            "label": "Records",
+            "x": 6400,
+            "y": 31,
+            "group": "live"
+          },
+          {
+            "id": "Billing",
+            "label": "Billing",
+            "x": 7100,
+            "y": 17,
+            "group": "live"
+          },
+          {
+            "id": "Search",
+            "label": "Search",
+            "x": 1900,
+            "y": 4,
+            "group": "live"
+          },
+          {
+            "id": "Mobile",
+            "label": "Mobile",
+            "x": 4300,
+            "y": 11,
+            "group": "live"
+          }
+        ],
+        "groups": [
+          {
+            "key": "live",
+            "label": "Live projects"
+          }
+        ],
+        "annotations": [
+          {
+            "id": "Records",
+            "text": "Most findings: 31, after the summer launch"
+          }
+        ]
+      }
+    }
   },
   "parameters": {
     "controls": {
@@ -3941,8 +4112,9 @@ There is nothing to add. Set \`summary\` to the sentence. The chart makes the ta
       "tag": "cf-choropleth-map"
     }
   }
-}`,...W.parameters?.docs?.source}}}})))()}var ir=t({Sample1:()=>G,Sample2:()=>K,Sample3:()=>q,__namedExportsOrder:()=>or,default:()=>ar}),ar,G,K,q,or;function sr(){return(sr=e((()=>{n(),ar={render:r,title:`Components/Data visualization/Column chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`ColumnAnnotation[]`,detail:`export interface ColumnAnnotation {
+}`,...W.parameters?.docs?.source}}}})))()}var ir=t({Sample1:()=>G,Sample2:()=>K,Sample3:()=>q,__namedExportsOrder:()=>or,default:()=>ar}),ar,G,K,q,or;function sr(){return(sr=e((()=>{n(),ar={render:r,title:`Components/Data visualization/Column chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`CategoryNote[]`,detail:`export interface CategoryNote {
   label: string;
+  series?: string;
   text: string;
 }`},defaultValue:{summary:`[]`}}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English.',table:{category:`Settings`,type:{summary:`string`}}},color:{control:`number`,name:`color`,description:`The categorical color of the columns, from 1 to 8.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
   label?: string;
@@ -4215,7 +4387,11 @@ There is nothing to add. Set \`summary\` to the sentence. The chart makes the ta
       "tag": "cf-column-chart"
     }
   }
-}`,...q.parameters?.docs?.source}}}})))()}var cr=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>ur,default:()=>lr}),lr,J,Y,X,ur;function dr(){return(dr=e((()=>{n(),lr={render:r,title:`Components/Data visualization/Combo chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.',table:{category:`Settings`,type:{summary:`string`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
+}`,...q.parameters?.docs?.source}}}})))()}var cr=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>ur,default:()=>lr}),lr,J,Y,X,ur;function dr(){return(dr=e((()=>{n(),lr={render:r,title:`Components/Data visualization/Combo chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`CategoryNote[]`,detail:`export interface CategoryNote {
+  label: string;
+  series?: string;
+  text: string;
+}`},defaultValue:{summary:`[]`}}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.',table:{category:`Settings`,type:{summary:`string`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
   label?: string;
   value?: number | null;
   date?: string;
@@ -4268,9 +4444,16 @@ There is nothing to add. Set \`summary\` to the sentence. The chart makes the ta
 - [\`column-chart\`](?path=/docs/components-data-visualization-column-chart--docs): bars only.
 - [\`stacked-column-chart\`](?path=/docs/components-data-visualization-stacked-column-chart--docs): parts of a whole.
 - [\`throughput-chart\`](?path=/docs/components-data-visualization-throughput-chart--docs): weekly counts with a rolling average.
-- [\`chart-axis\`](?path=/docs/components-data-visualization-chart-axis--docs), [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs), [\`chart-data-table\`](?path=/docs/components-data-visualization-chart-data-table--docs), [\`legend\`](?path=/docs/components-data-display-legend--docs): the parts it reuses.`,components:{"cf-combo-chart":{attributes:{categoryLabel:`category-label`,format:`format`,hideTable:`hide-table`,label:`label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{data:[],format:`number`,hideTable:!1,label:``,series:[],size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},J={name:`Spend bars with a budget line`,args:{data:[{label:`Apr`,values:{spend:286e3,budget:33e4}},{label:`May`,values:{spend:301500,budget:33e4}},{label:`Jun`,values:{spend:324800,budget:33e4}},{label:`Jul`,values:{spend:318200,budget:36e4}},{label:`Aug`,values:{spend:352600,budget:36e4}},{label:`Sep`,values:{spend:371900,budget:36e4}},{label:`Oct`,values:{spend:389400,budget:36e4}}],format:`currency`,hideTable:!1,label:`Monthly cloud spend and budget, April to October 2026`,series:[{key:`spend`,label:`Spend`,type:`bar`},{key:`budget`,label:`Budget`,type:`line`}],size:`md`,skeletonActive:!1,summary:`Spend passed the monthly budget in September and again in October.`,unit:``,categoryLabel:`Month`,innerHTML:``},parameters:{confection:{tag:`cf-combo-chart`}}},Y={name:`Findings opened and closed, large`,args:{data:[{label:`May`,values:{opened:64,closed:41}},{label:`Jun`,values:{opened:58,closed:52}},{label:`Jul`,values:{opened:71,closed:66}},{label:`Aug`,values:{opened:49,closed:63}},{label:`Sep`,values:{opened:52,closed:74}},{label:`Oct`,values:{opened:47,closed:69}}],format:`number`,hideTable:!1,label:`Security findings opened and closed each month, 2026`,series:[{key:`opened`,label:`Opened`,type:`bar`,slot:3},{key:`closed`,label:`Closed`,type:`line`,slot:2}],size:`lg`,skeletonActive:!1,summary:`From August on, more findings were closed than opened each month.`,unit:``,categoryLabel:`Month`,innerHTML:``},parameters:{confection:{tag:`cf-combo-chart`}}},X={name:`Visits and sign-ups, small`,args:{data:[{label:`Q1`,values:{visits:120,signups:48}},{label:`Q2`,values:{visits:135,signups:61}},{label:`Q3`,values:{visits:150,signups:55}},{label:`Q4`,values:{visits:182,signups:92}}],format:`number`,hideTable:!0,label:`Visits and sign-ups by quarter, in thousands`,series:[{key:`visits`,label:`Visits (thousands)`,type:`bar`},{key:`signups`,label:`Sign-ups (thousands)`,type:`line`}],size:`sm`,skeletonActive:!1,summary:`Visits grew every quarter. Sign-ups fell in Q3 and were highest in Q4.`,unit:``,categoryLabel:`Quarter`,innerHTML:``},parameters:{confection:{tag:`cf-combo-chart`}}},ur=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+- [\`chart-axis\`](?path=/docs/components-data-visualization-chart-axis--docs), [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs), [\`chart-data-table\`](?path=/docs/components-data-visualization-chart-data-table--docs), [\`legend\`](?path=/docs/components-data-display-legend--docs): the parts it reuses.`,components:{"cf-combo-chart":{attributes:{categoryLabel:`category-label`,format:`format`,hideTable:`hide-table`,label:`label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{annotations:[],data:[],format:`number`,hideTable:!1,label:``,series:[],size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},J={name:`Spend bars with a budget line`,args:{annotations:[{label:`Jul`,series:`budget`,text:`New budget year`}],data:[{label:`Apr`,values:{spend:286e3,budget:33e4}},{label:`May`,values:{spend:301500,budget:33e4}},{label:`Jun`,values:{spend:324800,budget:33e4}},{label:`Jul`,values:{spend:318200,budget:36e4}},{label:`Aug`,values:{spend:352600,budget:36e4}},{label:`Sep`,values:{spend:371900,budget:36e4}},{label:`Oct`,values:{spend:389400,budget:36e4}}],format:`currency`,hideTable:!1,label:`Monthly cloud spend and budget, April to October 2026`,series:[{key:`spend`,label:`Spend`,type:`bar`},{key:`budget`,label:`Budget`,type:`line`}],size:`md`,skeletonActive:!1,summary:`Spend passed the monthly budget in September and again in October.`,unit:``,categoryLabel:`Month`,innerHTML:``},parameters:{confection:{tag:`cf-combo-chart`}}},Y={name:`Findings opened and closed, large`,args:{annotations:[],data:[{label:`May`,values:{opened:64,closed:41}},{label:`Jun`,values:{opened:58,closed:52}},{label:`Jul`,values:{opened:71,closed:66}},{label:`Aug`,values:{opened:49,closed:63}},{label:`Sep`,values:{opened:52,closed:74}},{label:`Oct`,values:{opened:47,closed:69}}],format:`number`,hideTable:!1,label:`Security findings opened and closed each month, 2026`,series:[{key:`opened`,label:`Opened`,type:`bar`,slot:3},{key:`closed`,label:`Closed`,type:`line`,slot:2}],size:`lg`,skeletonActive:!1,summary:`From August on, more findings were closed than opened each month.`,unit:``,categoryLabel:`Month`,innerHTML:``},parameters:{confection:{tag:`cf-combo-chart`}}},X={name:`Visits and sign-ups, small`,args:{annotations:[],data:[{label:`Q1`,values:{visits:120,signups:48}},{label:`Q2`,values:{visits:135,signups:61}},{label:`Q3`,values:{visits:150,signups:55}},{label:`Q4`,values:{visits:182,signups:92}}],format:`number`,hideTable:!0,label:`Visits and sign-ups by quarter, in thousands`,series:[{key:`visits`,label:`Visits (thousands)`,type:`bar`},{key:`signups`,label:`Sign-ups (thousands)`,type:`line`}],size:`sm`,skeletonActive:!1,summary:`Visits grew every quarter. Sign-ups fell in Q3 and were highest in Q4.`,unit:``,categoryLabel:`Quarter`,innerHTML:``},parameters:{confection:{tag:`cf-combo-chart`}}},ur=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
   "name": "Spend bars with a budget line",
   "args": {
+    "annotations": [
+      {
+        "label": "Jul",
+        "series": "budget",
+        "text": "New budget year"
+      }
+    ],
     "data": [
       {
         "label": "Apr",
@@ -4352,6 +4535,7 @@ There is nothing to add. Set \`summary\` to the sentence. The chart makes the ta
 }`,...J.parameters?.docs?.source}}},Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
   "name": "Findings opened and closed, large",
   "args": {
+    "annotations": [],
     "data": [
       {
         "label": "May",
@@ -4428,6 +4612,7 @@ There is nothing to add. Set \`summary\` to the sentence. The chart makes the ta
 }`,...Y.parameters?.docs?.source}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
   "name": "Visits and sign-ups, small",
   "args": {
+    "annotations": [],
     "data": [
       {
         "label": "Q1",
@@ -7311,8 +7496,9 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-gauge"
     }
   }
-}`,...fa.parameters?.docs?.source}}}})))()}var ha=t({Sample1:()=>_a,Sample2:()=>eo,Sample3:()=>to,__namedExportsOrder:()=>no,default:()=>ga}),ga,_a,eo,to,no;function ro(){return(ro=e((()=>{n(),ga={render:r,title:`Components/Data visualization/Grouped bar chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`BarAnnotation[]`,detail:`export interface BarAnnotation {
+}`,...fa.parameters?.docs?.source}}}})))()}var ha=t({Sample1:()=>_a,Sample2:()=>eo,Sample3:()=>to,__namedExportsOrder:()=>no,default:()=>ga}),ga,_a,eo,to,no;function ro(){return(ro=e((()=>{n(),ga={render:r,title:`Components/Data visualization/Grouped bar chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`CategoryNote[]`,detail:`export interface CategoryNote {
   label: string;
+  series?: string;
   text: string;
 }`},defaultValue:{summary:`[]`}}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English.',table:{category:`Settings`,type:{summary:`string`}}},color:{control:`number`,name:`color`,description:`The categorical color of the bars, from 1 to 8.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
   label?: string;
@@ -7373,10 +7559,16 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 - [\`stacked-column-chart\`](?path=/docs/components-data-visualization-stacked-column-chart--docs): the series stacked into a total.
 - [\`horizontal-bar-chart\`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs): the same comparison with long category names.
 - [\`legend\`](?path=/docs/components-data-display-legend--docs): names the series.
-- \`chart-axis, chart-tooltip, chart-data-table\`: the parts every chart shares.`,components:{"cf-grouped-bar-chart":{attributes:{categoryLabel:`category-label`,color:`color`,format:`format`,hideTable:`hide-table`,label:`label`,labels:`labels`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`,valueLabel:`value-label`},defaults:{annotations:[],color:1,data:[],format:`number`,hideTable:!1,label:``,labels:`auto`,references:[],series:[],size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},_a={name:`Budget and actual spend`,args:{annotations:[],color:1,data:[{label:`Records team`,values:{budget:62e3,actual:58280}},{label:`Orders`,values:{budget:48e3,actual:43490}},{label:`Storefront`,values:{budget:7e4,actual:73910}},{label:`Booking`,values:{budget:34e3,actual:29890}},{label:`Platform`,values:{budget:26e3,actual:24010}}],format:`currency`,hideTable:!1,label:`Budget and actual spend`,labels:`auto`,references:[],series:[{key:`budget`,label:`Budget`},{key:`actual`,label:`Actual`}],size:`md`,skeletonActive:!1,summary:`Storefront spent $3,910 over budget. The other 4 projects stayed under budget.`,unit:``,categoryLabel:`Project`,innerHTML:``},parameters:{confection:{tag:`cf-grouped-bar-chart`}}},eo={name:`Spend by service, 4 series, large`,args:{annotations:[],color:1,data:[{label:`Records team`,values:{compute:31200,storage:9800,network:5100,warehouse:12180}},{label:`Orders`,values:{compute:22400,storage:8300,network:4200,warehouse:8590}},{label:`Storefront`,values:{compute:38600,storage:14700,network:6900,warehouse:13710}},{label:`Booking`,values:{compute:14100,storage:6200,network:3300,warehouse:6290}},{label:`Platform`,values:{compute:11800,storage:4400,network:2800,warehouse:5010}}],format:`currency`,hideTable:!1,label:`Spend by service`,labels:`auto`,references:[],series:[{key:`compute`,label:`Compute`},{key:`storage`,label:`Storage`},{key:`network`,label:`Networking`},{key:`warehouse`,label:`Analytics`}],size:`lg`,skeletonActive:!1,summary:`Compute is the largest cost in every project.`,unit:``,categoryLabel:`Project`,innerHTML:``},parameters:{confection:{tag:`cf-grouped-bar-chart`}}},to={name:`Open findings by quarter, small`,args:{annotations:[],color:1,data:[{label:`Critical`,values:{q1:9,q2:6,q3:3}},{label:`High`,values:{q1:31,q2:22,q3:14}},{label:`Medium`,values:{q1:58,q2:49,q3:41}},{label:`Low`,values:{q1:72,q2:70,q3:67}}],format:`number`,hideTable:!1,label:`Open findings by quarter`,labels:`auto`,references:[],series:[{key:`q1`,label:`Q1 2026`},{key:`q2`,label:`Q2 2026`},{key:`q3`,label:`Q3 2026`}],size:`sm`,skeletonActive:!1,summary:`Critical and high findings fell every quarter.`,unit:``,categoryLabel:`Severity`,innerHTML:``},parameters:{confection:{tag:`cf-grouped-bar-chart`}}},no=[`Sample1`,`Sample2`,`Sample3`],_a.parameters={..._a.parameters,docs:{..._a.parameters?.docs,source:{originalSource:`{
+- \`chart-axis, chart-tooltip, chart-data-table\`: the parts every chart shares.`,components:{"cf-grouped-bar-chart":{attributes:{categoryLabel:`category-label`,color:`color`,format:`format`,hideTable:`hide-table`,label:`label`,labels:`labels`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`,valueLabel:`value-label`},defaults:{annotations:[],color:1,data:[],format:`number`,hideTable:!1,label:``,labels:`auto`,references:[],series:[],size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},_a={name:`Budget and actual spend`,args:{annotations:[{label:`Storefront`,series:`actual`,text:`Extra machines for the sale`}],color:1,data:[{label:`Records team`,values:{budget:62e3,actual:58280}},{label:`Orders`,values:{budget:48e3,actual:43490}},{label:`Storefront`,values:{budget:7e4,actual:73910}},{label:`Booking`,values:{budget:34e3,actual:29890}},{label:`Platform`,values:{budget:26e3,actual:24010}}],format:`currency`,hideTable:!1,label:`Budget and actual spend`,labels:`auto`,references:[],series:[{key:`budget`,label:`Budget`},{key:`actual`,label:`Actual`}],size:`md`,skeletonActive:!1,summary:`Storefront spent $3,910 over budget. The other 4 projects stayed under budget.`,unit:``,categoryLabel:`Project`,innerHTML:``},parameters:{confection:{tag:`cf-grouped-bar-chart`}}},eo={name:`Spend by service, 4 series, large`,args:{annotations:[],color:1,data:[{label:`Records team`,values:{compute:31200,storage:9800,network:5100,warehouse:12180}},{label:`Orders`,values:{compute:22400,storage:8300,network:4200,warehouse:8590}},{label:`Storefront`,values:{compute:38600,storage:14700,network:6900,warehouse:13710}},{label:`Booking`,values:{compute:14100,storage:6200,network:3300,warehouse:6290}},{label:`Platform`,values:{compute:11800,storage:4400,network:2800,warehouse:5010}}],format:`currency`,hideTable:!1,label:`Spend by service`,labels:`auto`,references:[],series:[{key:`compute`,label:`Compute`},{key:`storage`,label:`Storage`},{key:`network`,label:`Networking`},{key:`warehouse`,label:`Analytics`}],size:`lg`,skeletonActive:!1,summary:`Compute is the largest cost in every project.`,unit:``,categoryLabel:`Project`,innerHTML:``},parameters:{confection:{tag:`cf-grouped-bar-chart`}}},to={name:`Open findings by quarter, small`,args:{annotations:[],color:1,data:[{label:`Critical`,values:{q1:9,q2:6,q3:3}},{label:`High`,values:{q1:31,q2:22,q3:14}},{label:`Medium`,values:{q1:58,q2:49,q3:41}},{label:`Low`,values:{q1:72,q2:70,q3:67}}],format:`number`,hideTable:!1,label:`Open findings by quarter`,labels:`auto`,references:[],series:[{key:`q1`,label:`Q1 2026`},{key:`q2`,label:`Q2 2026`},{key:`q3`,label:`Q3 2026`}],size:`sm`,skeletonActive:!1,summary:`Critical and high findings fell every quarter.`,unit:``,categoryLabel:`Severity`,innerHTML:``},parameters:{confection:{tag:`cf-grouped-bar-chart`}}},no=[`Sample1`,`Sample2`,`Sample3`],_a.parameters={..._a.parameters,docs:{..._a.parameters?.docs,source:{originalSource:`{
   "name": "Budget and actual spend",
   "args": {
-    "annotations": [],
+    "annotations": [
+      {
+        "label": "Storefront",
+        "series": "actual",
+        "text": "Extra machines for the sale"
+      }
+    ],
     "color": 1,
     "data": [
       {
@@ -9709,7 +9901,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-interactive-legend"
     }
   }
-}`,...fs.parameters?.docs?.source}}}})))()}var hs=t({Sample1:()=>_s,Sample2:()=>ec,Sample3:()=>tc,__namedExportsOrder:()=>nc,default:()=>gs}),gs,_s,ec,tc,nc;function rc(){return(rc=e((()=>{n(),gs={render:r,title:`Components/Data visualization/Line chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`LineAnnotation[]`,detail:`export interface LineAnnotation {
+}`,...fs.parameters?.docs?.source}}}})))()}var hs=t({Sample1:()=>_s,Sample2:()=>ec,Sample3:()=>tc,__namedExportsOrder:()=>nc,default:()=>gs}),gs,_s,ec,tc,nc;function rc(){return(rc=e((()=>{n(),gs={render:r,title:`Components/Data visualization/Line chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`DateNote[]`,detail:`export interface DateNote {
   date: string;
   series?: string;
   text: string;
@@ -15927,7 +16119,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-sparkline"
     }
   }
-}`,...pm.parameters?.docs?.source}}}})))()}var gm=t({Sample1:()=>eh,Sample2:()=>th,Sample3:()=>nh,__namedExportsOrder:()=>rh,default:()=>_m}),_m,eh,th,nh,rh;function ih(){return(ih=e((()=>{n(),_m={render:r,title:`Components/Data visualization/Stacked area chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`LineAnnotation[]`,detail:`export interface LineAnnotation {
+}`,...pm.parameters?.docs?.source}}}})))()}var gm=t({Sample1:()=>eh,Sample2:()=>th,Sample3:()=>nh,__namedExportsOrder:()=>rh,default:()=>_m}),_m,eh,th,nh,rh;function ih(){return(ih=e((()=>{n(),_m={render:r,title:`Components/Data visualization/Stacked area chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`DateNote[]`,detail:`export interface DateNote {
   date: string;
   series?: string;
   text: string;
@@ -15993,7 +16185,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 - [\`stacked-column-chart\`](?path=/docs/components-data-visualization-stacked-column-chart--docs): the same parts as columns, for measures counted per period.
 - [\`multi-series-line-chart\`](?path=/docs/components-data-visualization-multi-series-line-chart--docs): the paths of the parts on one scale.
 - [\`legend\`](?path=/docs/components-data-display-legend--docs): names the parts.
-- \`chart-axis, chart-tooltip, chart-data-table\`: the parts every chart shares.`,components:{"cf-stacked-area-chart":{attributes:{area:`area`,dateLabel:`date-label`,format:`format`,hideLegend:`hide-legend`,hideTable:`hide-table`,label:`label`,max:`max`,min:`min`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{annotations:[],area:!1,data:[],format:`number`,hideLegend:!1,hideTable:!1,label:``,references:[],series:[],size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},eh={name:`Daily spend by service`,args:{annotations:[],area:!1,data:[{date:`2026-10-01`,values:{compute:980,analytics:345,storage:345,network:188}},{date:`2026-10-02`,values:{compute:1025,analytics:374,storage:326,network:203}},{date:`2026-10-03`,values:{compute:972,analytics:392,storage:354,network:182}},{date:`2026-10-04`,values:{compute:1062,analytics:366,storage:343,network:194}},{date:`2026-10-05`,values:{compute:1022,analytics:383,storage:365,network:201}},{date:`2026-10-06`,values:{compute:968,analytics:385,storage:340,network:185}},{date:`2026-10-07`,values:{compute:1051,analytics:409,storage:358,network:192}},{date:`2026-10-08`,values:{compute:1021,analytics:384,storage:369,network:190}},{date:`2026-10-09`,values:{compute:1088,analytics:431,storage:350,network:200}},{date:`2026-10-10`,values:{compute:1012,analytics:412,storage:360,network:185}},{date:`2026-10-11`,values:{compute:1067,analytics:387,storage:360,network:205}},{date:`2026-10-12`,values:{compute:1101,analytics:430,storage:375,network:194}},{date:`2026-10-13`,values:{compute:1045,analytics:416,storage:357,network:178}},{date:`2026-10-14`,values:{compute:1077,analytics:451,storage:386,network:197}},{date:`2026-10-15`,values:{compute:1078,analytics:415,storage:373,network:188}},{date:`2026-10-16`,values:{compute:1123,analytics:444,storage:354,network:203}},{date:`2026-10-17`,values:{compute:1070,analytics:462,storage:382,network:182}},{date:`2026-10-18`,values:{compute:1160,analytics:436,storage:371,network:194}},{date:`2026-10-19`,values:{compute:1120,analytics:453,storage:393,network:201}},{date:`2026-10-20`,values:{compute:1066,analytics:455,storage:368,network:185}},{date:`2026-10-21`,values:{compute:1149,analytics:479,storage:386,network:192}},{date:`2026-10-22`,values:{compute:1119,analytics:454,storage:397,network:190}},{date:`2026-10-23`,values:{compute:1186,analytics:501,storage:378,network:200}},{date:`2026-10-24`,values:{compute:1110,analytics:482,storage:388,network:185}},{date:`2026-10-25`,values:{compute:1165,analytics:457,storage:388,network:205}},{date:`2026-10-26`,values:{compute:1199,analytics:500,storage:403,network:194}},{date:`2026-10-27`,values:{compute:1143,analytics:486,storage:385,network:178}},{date:`2026-10-28`,values:{compute:1175,analytics:521,storage:414,network:197}},{date:`2026-10-29`,values:{compute:1176,analytics:485,storage:401,network:188}},{date:`2026-10-30`,values:{compute:1221,analytics:514,storage:382,network:203}}],format:`currency`,hideLegend:!1,hideTable:!1,label:`Daily spend by service, October 2026`,references:[],series:[{key:`compute`,label:`Compute`},{key:`analytics`,label:`Analytics`},{key:`storage`,label:`Storage`},{key:`network`,label:`Networking`}],size:`md`,skeletonActive:!1,summary:`Compute is the largest service every day and total spend rises through October.`,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-stacked-area-chart`}}},th={name:`Sessions by device, small`,args:{annotations:[],area:!1,data:[{date:`2026-10-17`,values:{desktop:1600,phone:1144,tablet:438}},{date:`2026-10-18`,values:{desktop:1904,phone:956,tablet:364}},{date:`2026-10-19`,values:{desktop:3124,phone:1312,tablet:484}},{date:`2026-10-20`,values:{desktop:3788,phone:1616,tablet:318}},{date:`2026-10-21`,values:{desktop:3412,phone:1468,tablet:414}},{date:`2026-10-22`,values:{desktop:2924,phone:1708,tablet:468}},{date:`2026-10-23`,values:{desktop:3532,phone:1376,tablet:342}},{date:`2026-10-24`,values:{desktop:1536,phone:968,tablet:392}},{date:`2026-10-25`,values:{desktop:2016,phone:1076,tablet:380}},{date:`2026-10-26`,values:{desktop:3052,phone:1424,tablet:456}},{date:`2026-10-27`,values:{desktop:3436,phone:1524,tablet:336}},{date:`2026-10-28`,values:{desktop:3652,phone:1500,tablet:502}},{date:`2026-10-29`,values:{desktop:3148,phone:1652,tablet:408}},{date:`2026-10-30`,values:{desktop:3348,phone:1412,tablet:286}}],format:`number`,hideLegend:!1,hideTable:!1,label:`Signed-in sessions by device, last 14 days`,references:[],series:[{key:`desktop`,label:`Desktop`},{key:`phone`,label:`Phone`},{key:`tablet`,label:`Tablet`}],size:`sm`,skeletonActive:!1,summary:`Sessions drop on weekends, most of all on desktop.`,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-stacked-area-chart`}}},nh={name:`With a missing value, large`,args:{annotations:[],area:!1,data:[{date:`2026-10-01`,values:{compute:1e3,analytics:380,storage:340}},{date:`2026-10-02`,values:{compute:1012,analytics:386,storage:342}},{date:`2026-10-03`,values:{compute:1024,analytics:392,storage:344}},{date:`2026-10-04`,values:{compute:1036,analytics:398,storage:346}},{date:`2026-10-05`,values:{compute:1048,analytics:404,storage:348}},{date:`2026-10-06`,values:{compute:1060,analytics:null,storage:350}},{date:`2026-10-07`,values:{compute:1072,analytics:416,storage:352}},{date:`2026-10-08`,values:{compute:1084,analytics:422,storage:354}},{date:`2026-10-09`,values:{compute:1096,analytics:428,storage:356}},{date:`2026-10-10`,values:{compute:1108,analytics:434,storage:358}},{date:`2026-10-11`,values:{compute:1120,analytics:440,storage:360}},{date:`2026-10-12`,values:{compute:1132,analytics:446,storage:362}}],format:`currency`,hideLegend:!1,hideTable:!1,label:`Daily spend by service, October 2026`,references:[],series:[{key:`compute`,label:`Compute`},{key:`analytics`,label:`Analytics`},{key:`storage`,label:`Storage`}],size:`lg`,skeletonActive:!1,summary:`Analytics has no value on October 6.`,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-stacked-area-chart`}}},rh=[`Sample1`,`Sample2`,`Sample3`],eh.parameters={...eh.parameters,docs:{...eh.parameters?.docs,source:{originalSource:`{
+- \`chart-axis, chart-tooltip, chart-data-table\`: the parts every chart shares.`,components:{"cf-stacked-area-chart":{attributes:{area:`area`,dateLabel:`date-label`,format:`format`,hideLegend:`hide-legend`,hideTable:`hide-table`,label:`label`,max:`max`,min:`min`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{annotations:[],area:!1,data:[],format:`number`,hideLegend:!1,hideTable:!1,label:``,references:[],series:[],size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},eh={name:`Daily spend by service`,args:{annotations:[],area:!1,data:[{date:`2026-10-01`,values:{compute:980,analytics:345,storage:345,network:188}},{date:`2026-10-02`,values:{compute:1025,analytics:374,storage:326,network:203}},{date:`2026-10-03`,values:{compute:972,analytics:392,storage:354,network:182}},{date:`2026-10-04`,values:{compute:1062,analytics:366,storage:343,network:194}},{date:`2026-10-05`,values:{compute:1022,analytics:383,storage:365,network:201}},{date:`2026-10-06`,values:{compute:968,analytics:385,storage:340,network:185}},{date:`2026-10-07`,values:{compute:1051,analytics:409,storage:358,network:192}},{date:`2026-10-08`,values:{compute:1021,analytics:384,storage:369,network:190}},{date:`2026-10-09`,values:{compute:1088,analytics:431,storage:350,network:200}},{date:`2026-10-10`,values:{compute:1012,analytics:412,storage:360,network:185}},{date:`2026-10-11`,values:{compute:1067,analytics:387,storage:360,network:205}},{date:`2026-10-12`,values:{compute:1101,analytics:430,storage:375,network:194}},{date:`2026-10-13`,values:{compute:1045,analytics:416,storage:357,network:178}},{date:`2026-10-14`,values:{compute:1077,analytics:451,storage:386,network:197}},{date:`2026-10-15`,values:{compute:1078,analytics:415,storage:373,network:188}},{date:`2026-10-16`,values:{compute:1123,analytics:444,storage:354,network:203}},{date:`2026-10-17`,values:{compute:1070,analytics:462,storage:382,network:182}},{date:`2026-10-18`,values:{compute:1160,analytics:436,storage:371,network:194}},{date:`2026-10-19`,values:{compute:1120,analytics:453,storage:393,network:201}},{date:`2026-10-20`,values:{compute:1066,analytics:455,storage:368,network:185}},{date:`2026-10-21`,values:{compute:1149,analytics:479,storage:386,network:192}},{date:`2026-10-22`,values:{compute:1119,analytics:454,storage:397,network:190}},{date:`2026-10-23`,values:{compute:1186,analytics:501,storage:378,network:200}},{date:`2026-10-24`,values:{compute:1110,analytics:482,storage:388,network:185}},{date:`2026-10-25`,values:{compute:1165,analytics:457,storage:388,network:205}},{date:`2026-10-26`,values:{compute:1199,analytics:500,storage:403,network:194}},{date:`2026-10-27`,values:{compute:1143,analytics:486,storage:385,network:178}},{date:`2026-10-28`,values:{compute:1175,analytics:521,storage:414,network:197}},{date:`2026-10-29`,values:{compute:1176,analytics:485,storage:401,network:188}},{date:`2026-10-30`,values:{compute:1221,analytics:514,storage:382,network:203}}],format:`currency`,hideLegend:!1,hideTable:!1,label:`Daily spend by service, October 2026`,references:[],series:[{key:`compute`,label:`Compute`},{key:`analytics`,label:`Analytics`},{key:`storage`,label:`Storage`},{key:`network`,label:`Networking`}],size:`md`,skeletonActive:!1,summary:`Compute is the largest service every day and total spend rises through October.`,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-stacked-area-chart`}}},th={name:`Sessions by device, small`,args:{annotations:[{date:`2026-10-24`,text:`Weekend`}],area:!1,data:[{date:`2026-10-17`,values:{desktop:1600,phone:1144,tablet:438}},{date:`2026-10-18`,values:{desktop:1904,phone:956,tablet:364}},{date:`2026-10-19`,values:{desktop:3124,phone:1312,tablet:484}},{date:`2026-10-20`,values:{desktop:3788,phone:1616,tablet:318}},{date:`2026-10-21`,values:{desktop:3412,phone:1468,tablet:414}},{date:`2026-10-22`,values:{desktop:2924,phone:1708,tablet:468}},{date:`2026-10-23`,values:{desktop:3532,phone:1376,tablet:342}},{date:`2026-10-24`,values:{desktop:1536,phone:968,tablet:392}},{date:`2026-10-25`,values:{desktop:2016,phone:1076,tablet:380}},{date:`2026-10-26`,values:{desktop:3052,phone:1424,tablet:456}},{date:`2026-10-27`,values:{desktop:3436,phone:1524,tablet:336}},{date:`2026-10-28`,values:{desktop:3652,phone:1500,tablet:502}},{date:`2026-10-29`,values:{desktop:3148,phone:1652,tablet:408}},{date:`2026-10-30`,values:{desktop:3348,phone:1412,tablet:286}}],format:`number`,hideLegend:!1,hideTable:!1,label:`Signed-in sessions by device, last 14 days`,references:[],series:[{key:`desktop`,label:`Desktop`},{key:`phone`,label:`Phone`},{key:`tablet`,label:`Tablet`}],size:`sm`,skeletonActive:!1,summary:`Sessions drop on weekends, most of all on desktop.`,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-stacked-area-chart`}}},nh={name:`With a missing value, large`,args:{annotations:[],area:!1,data:[{date:`2026-10-01`,values:{compute:1e3,analytics:380,storage:340}},{date:`2026-10-02`,values:{compute:1012,analytics:386,storage:342}},{date:`2026-10-03`,values:{compute:1024,analytics:392,storage:344}},{date:`2026-10-04`,values:{compute:1036,analytics:398,storage:346}},{date:`2026-10-05`,values:{compute:1048,analytics:404,storage:348}},{date:`2026-10-06`,values:{compute:1060,analytics:null,storage:350}},{date:`2026-10-07`,values:{compute:1072,analytics:416,storage:352}},{date:`2026-10-08`,values:{compute:1084,analytics:422,storage:354}},{date:`2026-10-09`,values:{compute:1096,analytics:428,storage:356}},{date:`2026-10-10`,values:{compute:1108,analytics:434,storage:358}},{date:`2026-10-11`,values:{compute:1120,analytics:440,storage:360}},{date:`2026-10-12`,values:{compute:1132,analytics:446,storage:362}}],format:`currency`,hideLegend:!1,hideTable:!1,label:`Daily spend by service, October 2026`,references:[],series:[{key:`compute`,label:`Compute`},{key:`analytics`,label:`Analytics`},{key:`storage`,label:`Storage`}],size:`lg`,skeletonActive:!1,summary:`Analytics has no value on October 6.`,unit:``,innerHTML:``},parameters:{confection:{tag:`cf-stacked-area-chart`}}},rh=[`Sample1`,`Sample2`,`Sample3`],eh.parameters={...eh.parameters,docs:{...eh.parameters?.docs,source:{originalSource:`{
   "name": "Daily spend by service",
   "args": {
     "annotations": [],
@@ -16307,7 +16499,12 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 }`,...eh.parameters?.docs?.source}}},th.parameters={...th.parameters,docs:{...th.parameters?.docs,source:{originalSource:`{
   "name": "Sessions by device, small",
   "args": {
-    "annotations": [],
+    "annotations": [
+      {
+        "date": "2026-10-24",
+        "text": "Weekend"
+      }
+    ],
     "area": false,
     "data": [
       {
@@ -18739,7 +18936,11 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-status-strip"
     }
   }
-}`,...ag.parameters?.docs?.source}}}})))()}var cg=t({Sample1:()=>ug,Sample2:()=>dg,Sample3:()=>fg,__namedExportsOrder:()=>pg,default:()=>lg}),lg,ug,dg,fg,pg;function mg(){return(mg=e((()=>{n(),lg={render:r,title:`Components/Data visualization/Throughput chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},averageWeeks:{control:`number`,name:`averageWeeks`,description:`How many weeks the rolling average covers.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`4`}}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.',table:{category:`Settings`,type:{summary:`string`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
+}`,...ag.parameters?.docs?.source}}}})))()}var cg=t({Sample1:()=>ug,Sample2:()=>dg,Sample3:()=>fg,__namedExportsOrder:()=>pg,default:()=>lg}),lg,ug,dg,fg,pg;function mg(){return(mg=e((()=>{n(),lg={render:r,title:`Components/Data visualization/Throughput chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`CategoryNote[]`,detail:`export interface CategoryNote {
+  label: string;
+  series?: string;
+  text: string;
+}`},defaultValue:{summary:`[]`}}},averageWeeks:{control:`number`,name:`averageWeeks`,description:`How many weeks the rolling average covers.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`4`}}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English.',table:{category:`Settings`,type:{summary:`string`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
   label?: string;
   value?: number | null;
   date?: string;
@@ -18791,9 +18992,15 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 - [\`combo-chart\`](?path=/docs/components-data-visualization-combo-chart--docs): any other mix of columns and lines on one scale.
 - [\`column-chart\`](?path=/docs/components-data-visualization-column-chart--docs): the weekly counts with no average.
 - [\`burn-down-chart\`](?path=/docs/components-data-visualization-burn-down-chart--docs), [\`burn-up-chart\`](?path=/docs/components-data-visualization-burn-up-chart--docs): progress toward a fixed end date.
-- [\`chart-axis\`](?path=/docs/components-data-visualization-chart-axis--docs), [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs), [\`chart-data-table\`](?path=/docs/components-data-visualization-chart-data-table--docs), [\`legend\`](?path=/docs/components-data-display-legend--docs): the parts it reuses.`,components:{"cf-throughput-chart":{attributes:{averageWeeks:`average-weeks`,categoryLabel:`category-label`,format:`format`,hideTable:`hide-table`,itemLabel:`item-label`,label:`label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{averageWeeks:4,data:[],format:`number`,hideTable:!1,label:``,series:[],size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},ug={name:`Fourteen weeks, 4-week average`,args:{averageWeeks:4,data:[{label:`2026-07-27`,value:9},{label:`2026-08-03`,value:12},{label:`2026-08-10`,value:7},{label:`2026-08-17`,value:11},{label:`2026-08-24`,value:14},{label:`2026-08-31`,value:10},{label:`2026-09-07`,value:8},{label:`2026-09-14`,value:13},{label:`2026-09-21`,value:15},{label:`2026-09-28`,value:12},{label:`2026-10-05`,value:9},{label:`2026-10-12`,value:16},{label:`2026-10-19`,value:14},{label:`2026-10-26`,value:17}],format:`number`,hideTable:!1,label:`Tickets closed each week, July to October 2026`,series:[],size:`md`,skeletonActive:!1,summary:`The team closed 17 tickets in the week of October 26, its highest week.`,unit:``,itemLabel:`Tickets closed`,innerHTML:``},parameters:{confection:{tag:`cf-throughput-chart`}}},dg={name:`Eight weeks, 2-week average, small`,args:{averageWeeks:2,data:[{label:`2026-09-07`,value:8},{label:`2026-09-14`,value:13},{label:`2026-09-21`,value:15},{label:`2026-09-28`,value:12},{label:`2026-10-05`,value:9},{label:`2026-10-12`,value:16},{label:`2026-10-19`,value:14},{label:`2026-10-26`,value:17}],format:`number`,hideTable:!1,label:`Tickets closed each week, September and October 2026`,series:[],size:`sm`,skeletonActive:!1,summary:`The team closed between 8 and 17 tickets a week since September 7.`,unit:``,itemLabel:`Tickets closed`,innerHTML:``},parameters:{confection:{tag:`cf-throughput-chart`}}},fg={name:`Ten weeks, large`,args:{averageWeeks:4,data:[{label:`2026-08-24`,value:14},{label:`2026-08-31`,value:10},{label:`2026-09-07`,value:8},{label:`2026-09-14`,value:13},{label:`2026-09-21`,value:15},{label:`2026-09-28`,value:12},{label:`2026-10-05`,value:9},{label:`2026-10-12`,value:16},{label:`2026-10-19`,value:14},{label:`2026-10-26`,value:17}],format:`number`,hideTable:!1,label:`Tickets closed each week, August to October 2026`,series:[],size:`lg`,skeletonActive:!1,summary:`Weekly closed tickets rose from 14 to 17 over ten weeks.`,unit:``,itemLabel:`Tickets closed`,innerHTML:``},parameters:{confection:{tag:`cf-throughput-chart`}}},pg=[`Sample1`,`Sample2`,`Sample3`],ug.parameters={...ug.parameters,docs:{...ug.parameters?.docs,source:{originalSource:`{
+- [\`chart-axis\`](?path=/docs/components-data-visualization-chart-axis--docs), [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs), [\`chart-data-table\`](?path=/docs/components-data-visualization-chart-data-table--docs), [\`legend\`](?path=/docs/components-data-display-legend--docs): the parts it reuses.`,components:{"cf-throughput-chart":{attributes:{averageWeeks:`average-weeks`,categoryLabel:`category-label`,format:`format`,hideTable:`hide-table`,itemLabel:`item-label`,label:`label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{annotations:[],averageWeeks:4,data:[],format:`number`,hideTable:!1,label:``,series:[],size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},ug={name:`Fourteen weeks, 4-week average`,args:{annotations:[{label:`2026-09-07`,text:`Labor Day week`}],averageWeeks:4,data:[{label:`2026-07-27`,value:9},{label:`2026-08-03`,value:12},{label:`2026-08-10`,value:7},{label:`2026-08-17`,value:11},{label:`2026-08-24`,value:14},{label:`2026-08-31`,value:10},{label:`2026-09-07`,value:8},{label:`2026-09-14`,value:13},{label:`2026-09-21`,value:15},{label:`2026-09-28`,value:12},{label:`2026-10-05`,value:9},{label:`2026-10-12`,value:16},{label:`2026-10-19`,value:14},{label:`2026-10-26`,value:17}],format:`number`,hideTable:!1,label:`Tickets closed each week, July to October 2026`,series:[],size:`md`,skeletonActive:!1,summary:`The team closed 17 tickets in the week of October 26, its highest week.`,unit:``,itemLabel:`Tickets closed`,innerHTML:``},parameters:{confection:{tag:`cf-throughput-chart`}}},dg={name:`Eight weeks, 2-week average, small`,args:{annotations:[],averageWeeks:2,data:[{label:`2026-09-07`,value:8},{label:`2026-09-14`,value:13},{label:`2026-09-21`,value:15},{label:`2026-09-28`,value:12},{label:`2026-10-05`,value:9},{label:`2026-10-12`,value:16},{label:`2026-10-19`,value:14},{label:`2026-10-26`,value:17}],format:`number`,hideTable:!1,label:`Tickets closed each week, September and October 2026`,series:[],size:`sm`,skeletonActive:!1,summary:`The team closed between 8 and 17 tickets a week since September 7.`,unit:``,itemLabel:`Tickets closed`,innerHTML:``},parameters:{confection:{tag:`cf-throughput-chart`}}},fg={name:`Ten weeks, large`,args:{annotations:[],averageWeeks:4,data:[{label:`2026-08-24`,value:14},{label:`2026-08-31`,value:10},{label:`2026-09-07`,value:8},{label:`2026-09-14`,value:13},{label:`2026-09-21`,value:15},{label:`2026-09-28`,value:12},{label:`2026-10-05`,value:9},{label:`2026-10-12`,value:16},{label:`2026-10-19`,value:14},{label:`2026-10-26`,value:17}],format:`number`,hideTable:!1,label:`Tickets closed each week, August to October 2026`,series:[],size:`lg`,skeletonActive:!1,summary:`Weekly closed tickets rose from 14 to 17 over ten weeks.`,unit:``,itemLabel:`Tickets closed`,innerHTML:``},parameters:{confection:{tag:`cf-throughput-chart`}}},pg=[`Sample1`,`Sample2`,`Sample3`],ug.parameters={...ug.parameters,docs:{...ug.parameters?.docs,source:{originalSource:`{
   "name": "Fourteen weeks, 4-week average",
   "args": {
+    "annotations": [
+      {
+        "label": "2026-09-07",
+        "text": "Labor Day week"
+      }
+    ],
     "averageWeeks": 4,
     "data": [
       {
@@ -18872,6 +19079,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 }`,...ug.parameters?.docs?.source}}},dg.parameters={...dg.parameters,docs:{...dg.parameters?.docs,source:{originalSource:`{
   "name": "Eight weeks, 2-week average, small",
   "args": {
+    "annotations": [],
     "averageWeeks": 2,
     "data": [
       {
@@ -18926,6 +19134,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 }`,...dg.parameters?.docs?.source}}},fg.parameters={...fg.parameters,docs:{...fg.parameters?.docs,source:{originalSource:`{
   "name": "Ten weeks, large",
   "args": {
+    "annotations": [],
     "averageWeeks": 4,
     "data": [
       {
@@ -19381,7 +19590,11 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-treemap"
     }
   }
-}`,...t_.parameters?.docs?.source}}}})))()}var i_=t({Sample1:()=>o_,Sample2:()=>s_,Sample3:()=>c_,__namedExportsOrder:()=>l_,default:()=>a_}),a_,o_,s_,c_,l_;function u_(){return(u_=e((()=>{n(),a_={render:r,title:`Components/Data visualization/Waterfall chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `step` of the language of the page: "Step" in English.',table:{category:`Settings`,type:{summary:`string`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
+}`,...t_.parameters?.docs?.source}}}})))()}var i_=t({Sample1:()=>o_,Sample2:()=>s_,Sample3:()=>c_,__namedExportsOrder:()=>l_,default:()=>a_}),a_,o_,s_,c_,l_;function u_(){return(u_=e((()=>{n(),a_={render:r,title:`Components/Data visualization/Waterfall chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`CategoryNote[]`,detail:`export interface CategoryNote {
+  label: string;
+  series?: string;
+  text: string;
+}`},defaultValue:{summary:`[]`}}},categoryLabel:{control:`text`,name:`categoryLabel`,description:'The name of the category column in the table of the data. Without it, the text `step` of the language of the page: "Step" in English.',table:{category:`Settings`,type:{summary:`string`}}},data:{control:`object`,name:`data`,description:`The data to draw, as a list of rows.`,table:{category:`Settings`,type:{summary:`ChartRow[]`,detail:`export interface ChartRow {
   label?: string;
   value?: number | null;
   date?: string;
@@ -19435,9 +19648,10 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 - [\`line-chart\`](?path=/docs/components-data-visualization-line-chart--docs): a trend over time.
 - [\`stacked-bar-chart\`](?path=/docs/components-data-visualization-stacked-bar-chart--docs): parts of a whole.
 - [\`treemap\`](?path=/docs/components-data-visualization-treemap--docs): parts of a whole with many parts.
-- [\`diverging-bar-chart\`](?path=/docs/components-data-visualization-diverging-bar-chart--docs): changes compared across categories.`,components:{"cf-waterfall-chart":{attributes:{categoryLabel:`category-label`,format:`format`,hideTable:`hide-table`,label:`label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{data:[],format:`number`,hideTable:!1,label:``,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},o_={name:`Budget to actual spend`,args:{data:[{label:`FY2026 budget`,value:42e5,total:!0},{label:`Compute`,value:115e4},{label:`Analytics`,value:26e5},{label:`Storage`,value:-38e4},{label:`Networking`,value:26e4},{label:`Committed use discounts`,value:-97e4},{label:`Actual spend`,total:!0}],format:`currency`,hideTable:!1,label:`Budget to actual spend, FY2026`,size:`md`,skeletonActive:!1,summary:`Actual spend was $6.9 million, $2.7 million over the $4.2 million budget.`,unit:``,categoryLabel:`Step`,innerHTML:``},parameters:{confection:{tag:`cf-waterfall-chart`}}},s_={name:`Findings backlog, small`,args:{data:[{label:`Open on October 1`,value:412,total:!0},{label:`New findings`,value:96},{label:`Fixed`,value:-171},{label:`Accepted risk`,value:-38},{label:`Open on October 31`,total:!0}],format:`number`,hideTable:!1,label:`Open security findings, October 2026`,size:`sm`,skeletonActive:!1,summary:`Open findings fell from 412 to 299 in October.`,unit:``,categoryLabel:`Step`,innerHTML:``},parameters:{confection:{tag:`cf-waterfall-chart`}}},c_={name:`Ticket queue, large`,args:{data:[{label:`Open on September 1`,value:58,total:!0},{label:`Opened`,value:140},{label:`Closed`,value:-127},{label:`Merged`,value:-9},{label:`Open on September 30`,total:!0}],format:`number`,hideTable:!1,label:`Open tickets, September 2026`,size:`lg`,skeletonActive:!1,summary:`The queue grew from 58 to 62 open tickets in September.`,unit:``,categoryLabel:`Step`,innerHTML:``},parameters:{confection:{tag:`cf-waterfall-chart`}}},l_=[`Sample1`,`Sample2`,`Sample3`],o_.parameters={...o_.parameters,docs:{...o_.parameters?.docs,source:{originalSource:`{
+- [\`diverging-bar-chart\`](?path=/docs/components-data-visualization-diverging-bar-chart--docs): changes compared across categories.`,components:{"cf-waterfall-chart":{attributes:{categoryLabel:`category-label`,format:`format`,hideTable:`hide-table`,label:`label`,size:`size`,skeletonActive:`skeleton-active`,summary:`summary`,unit:`unit`},defaults:{annotations:[],data:[],format:`number`,hideTable:!1,label:``,size:`md`,skeletonActive:!1,summary:``,unit:``}}},events:[`cf-point-focus`]}}},o_={name:`Budget to actual spend`,args:{annotations:[],data:[{label:`FY2026 budget`,value:42e5,total:!0},{label:`Compute`,value:115e4},{label:`Analytics`,value:26e5},{label:`Storage`,value:-38e4},{label:`Networking`,value:26e4},{label:`Committed use discounts`,value:-97e4},{label:`Actual spend`,total:!0}],format:`currency`,hideTable:!1,label:`Budget to actual spend, FY2026`,size:`md`,skeletonActive:!1,summary:`Actual spend was $6.9 million, $2.7 million over the $4.2 million budget.`,unit:``,categoryLabel:`Step`,innerHTML:``},parameters:{confection:{tag:`cf-waterfall-chart`}}},s_={name:`Findings backlog, small`,args:{annotations:[],data:[{label:`Open on October 1`,value:412,total:!0},{label:`New findings`,value:96},{label:`Fixed`,value:-171},{label:`Accepted risk`,value:-38},{label:`Open on October 31`,total:!0}],format:`number`,hideTable:!1,label:`Open security findings, October 2026`,size:`sm`,skeletonActive:!1,summary:`Open findings fell from 412 to 299 in October.`,unit:``,categoryLabel:`Step`,innerHTML:``},parameters:{confection:{tag:`cf-waterfall-chart`}}},c_={name:`Ticket queue, large`,args:{annotations:[{label:`Opened`,text:`Password change for everyone`}],data:[{label:`Open on September 1`,value:58,total:!0},{label:`Opened`,value:140},{label:`Closed`,value:-127},{label:`Merged`,value:-9},{label:`Open on September 30`,total:!0}],format:`number`,hideTable:!1,label:`Open tickets, September 2026`,size:`lg`,skeletonActive:!1,summary:`The queue grew from 58 to 62 open tickets in September.`,unit:``,categoryLabel:`Step`,innerHTML:``},parameters:{confection:{tag:`cf-waterfall-chart`}}},l_=[`Sample1`,`Sample2`,`Sample3`],o_.parameters={...o_.parameters,docs:{...o_.parameters?.docs,source:{originalSource:`{
   "name": "Budget to actual spend",
   "args": {
+    "annotations": [],
     "data": [
       {
         "label": "FY2026 budget",
@@ -19487,6 +19701,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 }`,...o_.parameters?.docs?.source}}},s_.parameters={...s_.parameters,docs:{...s_.parameters?.docs,source:{originalSource:`{
   "name": "Findings backlog, small",
   "args": {
+    "annotations": [],
     "data": [
       {
         "label": "Open on October 1",
@@ -19528,6 +19743,12 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 }`,...s_.parameters?.docs?.source}}},c_.parameters={...c_.parameters,docs:{...c_.parameters?.docs,source:{originalSource:`{
   "name": "Ticket queue, large",
   "args": {
+    "annotations": [
+      {
+        "label": "Opened",
+        "text": "Password change for everyone"
+      }
+    ],
     "data": [
       {
         "label": "Open on September 1",

@@ -8,6 +8,7 @@ import { CfChart } from '../chart';
 import { formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
 import type { ChartPoint, ChartReading, FormatOptions, RowFocus } from '../chart.helpers';
 import { applyDefaults } from '../defaults';
+import { textsOfNotes } from '../chart-notes';
 import { AXIS_GLYPH, chartAnnotation, labelBox, referenceLabelAt, referenceLine, tickColumn } from '../chart-parts/chart-parts';
 import type { Box } from '../chart-parts/chart-parts.labels';
 import { MARK_REACH, groupFor, groupListOf, itemsOf, legendItemsOf, nearestMark } from './scatter-plot.helpers';
@@ -86,8 +87,8 @@ export abstract class CfScatterPlotBase extends CfChart {
   protected get hasData(): boolean {
     return (this.data ?? []).length > 0;
   }
-  protected noteOf(p: ScatterItem): string {
-    return (this.annotations ?? []).find((a) => a.id === p.id)?.text ?? '';
+  protected override get notes(): string[] {
+    return textsOfNotes(this.annotations, this.visible, (note, { id }) => note.id === id);
   }
   // Extra readings for a mark, as [label, text]; the text is empty for the header. The bubble chart adds its size here.
   protected extras(_p: ScatterItem | null): [string, string][] {
@@ -98,25 +99,21 @@ export abstract class CfScatterPlotBase extends CfChart {
     return this.visible.map((p) => ({ label: p.label, value: p.y, series: this.groupOf(p).label }));
   }
   protected override get tableColumns(): string[] {
-    const notes = (this.annotations ?? []).length > 0;
     return [
       this.nameLabel ?? textOf(getElement(this), 'name'),
       this.groupLabel ?? textOf(getElement(this), 'group'),
       this.xLabel ?? textOf(getElement(this), 'xAxis'),
       this.yLabel ?? textOf(getElement(this), 'yAxis'),
       ...this.extras(null).map(([l]) => l),
-      ...(notes ? [textOf(getElement(this), 'note')] : []),
     ];
   }
   protected override get tableRows(): string[][] {
-    const notes = (this.annotations ?? []).length > 0;
     return this.visible.map((p) => [
       p.label,
       this.groupOf(p).label,
       formatValue(p.x, this.xFmt),
       formatValue(p.y, this.fmt),
       ...this.extras(p).map(([, v]) => v),
-      ...(notes ? [this.noteOf(p) || textOf(getElement(this), 'none')] : []),
     ]);
   }
 
@@ -130,8 +127,7 @@ export abstract class CfScatterPlotBase extends CfChart {
       `${this.yLabel ?? textOf(getElement(this), 'yAxis')} ${formatValue(p.y, this.fmt)}`,
       ...this.extras(p).map(([l, v]) => `${l} ${v}`),
     ];
-    const note = this.noteOf(p);
-    return { value: parts.join(', ') + (note ? `. ${note}` : ''), label: `${p.label}, ${this.groupOf(p).label}` };
+    return { value: parts.join(', '), label: `${p.label}, ${this.groupOf(p).label}` };
   }
 
   override componentDidRender(): void {
@@ -208,7 +204,6 @@ export abstract class CfScatterPlotBase extends CfChart {
       return null;
     }
     const g = this.groupOf(p);
-    const note = this.noteOf(p);
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__value">{p.label}</span>
@@ -224,7 +219,7 @@ export abstract class CfScatterPlotBase extends CfChart {
             {l}: {v}
           </span>
         ))}
-        {note ? <span class="cf-chart-tooltip__label">{note}</span> : null}
+        {this.renderNoteLine()}
       </div>
     );
   }

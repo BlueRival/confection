@@ -5,11 +5,13 @@ import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import { niceTicks, linearScale, bandScale, tickFormat, formatValue, barPath, barBox, GLYPH } from '../../../shared/chart.helpers';
+import { holdOfBar, textsOfNotes } from '../../../shared/chart-notes';
+import type { CategoryNote } from '../../../shared/chart-notes';
 import { referenceLine, chartAnnotation, tickColumn, labelBoxes } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import type { ChartReference } from '../reference-line/reference-line.types';
 import { FONT, short, long } from '../../../shared/column-chart/column-chart.helpers';
-import type { ColumnAnnotation, ColumnPlot, ColumnPoint } from './column-chart.types';
+import type { ColumnPlot, ColumnPoint } from './column-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
@@ -52,7 +54,7 @@ export class CfColumnChart extends CfChart {
   /** Reference lines to draw across the chart, each with a value and a label. */
   @Prop() references: ChartReference[] = [];
   /** Notes to place on the chart, each at a data point. */
-  @Prop() annotations: ColumnAnnotation[] = [];
+  @Prop() annotations: CategoryNote[] = [];
   /** The name of the category column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English. */
   @Prop() categoryLabel?: string;
   /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
@@ -69,6 +71,9 @@ export class CfColumnChart extends CfChart {
 
   protected override get points(): ColumnPoint[] {
     return (this.data ?? []).map((d) => ({ label: long(d.label, this.language), axis: short(d.label, this.language), value: d.value }));
+  }
+  protected override get notes(): string[] {
+    return textsOfNotes(this.annotations, this.data ?? [], (note, { label }) => note.label === label);
   }
   protected override get tableColumns(): string[] {
     return [this.categoryLabel ?? textOf(this.host, 'date'), this.valueLabel ?? textOf(this.host, 'value')];
@@ -220,15 +225,14 @@ export class CfColumnChart extends CfChart {
     );
   }
 
-  private renderAnnotation(m: ColumnPlot, a: ColumnAnnotation, taken: ReturnType<typeof labelBoxes>): VNode | null {
+  private renderAnnotation(m: ColumnPlot, a: CategoryNote, taken: ReturnType<typeof labelBoxes>): VNode | null {
     const i = (this.data ?? []).findIndex((d) => d.label === a.label);
     if (i < 0) {
       return null;
     }
-    const vy = m.y(nth(m.values, i));
     return chartAnnotation({
       x: m.x.center(i),
-      y: Math.abs(m.zero - vy) > 24 ? vy + Math.sign(m.zero - vy) * 14 : vy,
+      y: holdOfBar(m.zero, m.y(nth(m.values, i))),
       text: a.text,
       bounds: [m.left, 0, m.w, m.h - m.bottom],
       taken,

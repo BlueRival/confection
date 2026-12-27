@@ -28,6 +28,7 @@ export const samples: readonly Sample[] = [
       label: 'Tickets closed each week, July to October 2026',
       itemLabel: 'Tickets closed',
       data: rows(14),
+      annotations: [{ label: '2026-09-07', text: 'Labor Day week' }],
       summary: 'The team closed 17 tickets in the week of October 26, its highest week.',
     },
     html: '',

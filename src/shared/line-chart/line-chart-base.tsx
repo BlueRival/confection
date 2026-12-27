@@ -26,7 +26,9 @@ import type { Path } from '../chart-parts/chart-parts.labels';
 import type { ChartReference } from '../../components/data-visualization/reference-line/reference-line.types';
 import { valueAxis, lastValuesOf, endRoom, clampedScale, pathsOf, pathFor } from './line-chart.helpers';
 import type { LastValue } from './line-chart.helpers';
-import type { LineSeries, LineAnnotation } from './line-chart.types';
+import { textsOfNotes } from '../chart-notes';
+import type { DateNote } from '../chart-notes';
+import type { LineSeries } from './line-chart.types';
 import { textOf } from '../language/language';
 import type { TextKey } from '../language/english';
 
@@ -63,7 +65,7 @@ export abstract class CfLineChartBase extends CfChart {
   /** Reference lines to draw across the chart, each with a value and a label. */
   @Prop() references: ChartReference[] = [];
   /** Notes to place on the chart, each at a data point. */
-  @Prop() annotations: LineAnnotation[] = [];
+  @Prop() annotations: DateNote[] = [];
   /** The lowest value of the value axis. */
   @Prop() min?: number;
   /** The highest value of the value axis. */
@@ -96,6 +98,9 @@ export abstract class CfLineChartBase extends CfChart {
   // One reading per date. The value text lists every series at that date, so the live announcement reads them all.
   protected override get points(): ChartPoint[] {
     return this.dates.map((d) => ({ label: dateFormat(this.language, 'long').format(time(d.date)), value: null, date: d.date }));
+  }
+  protected override get notes(): string[] {
+    return textsOfNotes(this.annotations, this.dates, (note, { date }) => note.date === date);
   }
   protected override get tableColumns(): string[] {
     return [this.dateLabel ?? textOf(getElement(this), 'date'), ...this.series.map((s) => s.label)];
@@ -191,6 +196,7 @@ export abstract class CfLineChartBase extends CfChart {
             <span class="cf-chart-tooltip__label">{s.label}</span>
           </div>
         ))}
+        {this.renderNoteLine()}
       </div>
     );
   }
@@ -337,7 +343,7 @@ export abstract class CfLineChartBase extends CfChart {
     });
   }
 
-  private renderAnnotation(a: LineAnnotation, p: Plot): VNode | null {
+  private renderAnnotation(a: DateNote, p: Plot): VNode | null {
     const i = this.dates.findIndex((row) => row.date === a.date);
     const key = a.series ?? this.series[0]?.key ?? '';
     const v = i < 0 ? undefined : this.dates[i]?.values?.[key];

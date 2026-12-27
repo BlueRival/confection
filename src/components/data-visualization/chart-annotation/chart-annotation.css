@@ -1,5 +1,9 @@
 /* Implements components/chart-annotation/spec.md, spec version 0.1.0. */
-/** A chart annotation attaches a short sentence to one point in a chart, so the reader sees what is unusual about that point without searching for it. */
+/**
+ * A chart annotation is a short note at one mark of a chart, so that a reader sees what is unusual about it without searching. Give the note to the
+ * chart in its `annotations` setting: the chart draws it, finds a clear place for it, and repeats it in the tooltip and in the table. Use these classes
+ * only for a chart that you draw yourself.
+ */
 @layer cf.elements {
   .cf-chart-annotation__ring {
     fill: none;
