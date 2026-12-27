@@ -1,4 +1,4 @@
-// Pure helpers of the code block: the text of the code, the shortened file name, and the clipboard write.
+// Pure helpers of the code block: the text of the code and the shortened file name.
 
 /** The mark at the start of a file name that was cut at its start. */
 export const ELLIPSIS = '...';
@@ -38,13 +38,3 @@ export function shortenStart(name: string, fits: (text: string) => boolean): str
   }
   return ELLIPSIS + name.slice(-best);
 }
-
-/** Whether the text was written to the clipboard. A browser that refuses the write (no permission, a page that is not in focus) did not write it. */
-export const isWritten = async (text: string): Promise<boolean> => {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
-  }
-};

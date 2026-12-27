@@ -5,8 +5,9 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import { click, inside, rootOf, send } from '../../../../spec-support/user.ts';
 import './code-block.tsx';
+import '../../actions/button/button.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
-import { ELLIPSIS, dedent, isWritten, shortenStart } from './code-block.helpers.ts';
+import { ELLIPSIS, dedent, shortenStart } from './code-block.helpers.ts';
 import { samples } from './code-block.samples.ts';
 
 describe('code-block', () => {
@@ -18,6 +19,7 @@ describe('code-block', () => {
 
 type CodeBlock = HTMLElement & { copy(): Promise<void> };
 const CODE = '\n    one\n      two\n    three\n  ';
+const resultOf = (host: HTMLElement): string => String(Reflect.get(inside(host, 'cf-button'), 'copyState'));
 const codeOf = (host: HTMLElement): string => inside(host, '[part="code"]').textContent ?? '';
 
 // Puts a mock in place of the clipboard, which takes the text or refuses it.
@@ -42,18 +44,24 @@ describe('a code block', () => {
     const host = await mountElement<CodeBlock>('cf-code-block', { maxLines: 1 }, CODE);
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     await host.copy();
-    expect(written).toEqual(['one\n  two\nthree']);
-    await vi.waitFor(() => expect(inside(host, '[part="status"]').textContent).toBe('Copied'));
+    expect([written, resultOf(host)]).toEqual([['one\n  two\nthree'], 'copied']);
     vi.advanceTimersByTime(2000);
-    await vi.waitFor(() => expect(inside(host, '[part="status"]').textContent).toBe(''));
+    expect(resultOf(host)).toBe('idle');
   });
 
-  it('does not say that the code is copied when the browser refuses', async () => {
+  it('says that it could not copy when the browser refuses', async () => {
     mockClipboard(() => Promise.reject(new Error('refused')));
     const host = await mountElement<CodeBlock>('cf-code-block', {}, CODE);
     await host.copy();
-    await click(inside(host, '[part="copy"]'));
-    expect(inside(host, '[part="status"]').textContent).toBe('');
+    expect(resultOf(host)).toBe('failed');
+  });
+
+  it('copies without its button too', async () => {
+    const written: string[] = [];
+    mockClipboard(async (text) => void written.push(text));
+    const host = await mountElement<CodeBlock>('cf-code-block', { noCopy: true }, CODE);
+    await host.copy();
+    expect(written).toEqual(['one\n  two\nthree']);
   });
 
   it('shows the first lines of long code, all of them on request, and the first lines again', async () => {
@@ -126,24 +134,6 @@ describe('a code block', () => {
 describe('the text of the code in a code block', () => {
   it('loses the indent that the page gives it, and keeps the indent inside the code', () => {
     expect(dedent('\n    if (a) {\n      go();\n    }\n  ')).toBe('if (a) {\n  go();\n}');
-  });
-});
-
-const clipboard = (writeText: (text: string) => Promise<void>): void => {
-  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-};
-
-describe('the write of a code block to the clipboard', () => {
-  it('is written when the browser takes the text, and is not when the browser refuses it', async () => {
-    const taken: string[] = [];
-    clipboard((text) => {
-      taken.push(text);
-      return Promise.resolve();
-    });
-    expect(await isWritten('npm ci')).toBe(true);
-    expect(taken).toEqual(['npm ci']);
-    clipboard(() => Promise.reject(new Error('refused')));
-    expect(await isWritten('npm ci')).toBe(false);
   });
 });
 

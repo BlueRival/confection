@@ -21,6 +21,7 @@ import { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatt
 import { ButtonType } from "./components/actions/button/button";
 import { ButtonShow } from "./components/actions/button/button.helpers";
 import { IconName } from "./shared/icon/icon-paths";
+import { CopyState } from "./components/actions/button/button.copy";
 import { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 import { CandlePointFocus } from "./components/data-visualization/candlestick-chart/candlestick-chart.types";
 import { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
@@ -117,6 +118,7 @@ export { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatt
 export { ButtonType } from "./components/actions/button/button";
 export { ButtonShow } from "./components/actions/button/button.helpers";
 export { IconName } from "./shared/icon/icon-paths";
+export { CopyState } from "./components/actions/button/button.copy";
 export { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 export { CandlePointFocus } from "./components/data-visualization/candlestick-chart/candlestick-chart.types";
 export { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
@@ -1126,9 +1128,11 @@ export namespace Components {
     /**
      * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
      * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
-     * `pressed`.
+     * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
      * @fires click - Native click. Not fired while disabled or loading.
      * @fires cf-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
+     * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
+     * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
      */
     interface CfButton {
         /**
@@ -1139,6 +1143,23 @@ export namespace Components {
           * What the count or the dot means, such as "3 unread". It follows the label in the accessible name and the tooltip.
          */
         "badgeLabel"?: string;
+        /**
+          * Copies the text now, as a click does, and shows the result. Does nothing while the button is disabled or loading, or has nothing to copy.
+         */
+        "copy": () => Promise<void>;
+        /**
+          * A CSS selector of the element whose text a click copies, when there is no `copyValue`.
+         */
+        "copyFrom"?: string;
+        /**
+          * The result of the last copy, for two seconds: idle, copied, or failed.
+          * @default 'idle'
+         */
+        "copyState": CopyState;
+        /**
+          * The text that a click copies to the clipboard. Without a label the button says "Copy" in the language of the page.
+         */
+        "copyValue"?: string;
         /**
           * Blocks the button. With `show="icon"` it stays focusable, so a keyboard user can still read its label.
           * @default false
@@ -2160,7 +2181,7 @@ export namespace Components {
          */
         "bare": boolean;
         /**
-          * Writes the code to the clipboard, turns the icon of the button to a check named Copied, and announces it. Nothing changes when the write fails.
+          * Writes the code to the clipboard and announces the result. The copy button shows the result for two seconds.
          */
         "copy": () => Promise<void>;
         /**
@@ -2742,67 +2763,6 @@ export namespace Components {
           * @default false
          */
         "open": boolean;
-    }
-    /**
-     * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
-     * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
-     * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
-     * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
-     */
-    interface CfCopyToClipboard {
-        /**
-          * Copies the text now, as a click on the button does, and shows the result. Does nothing while disabled.
-         */
-        "copy": () => Promise<void>;
-        /**
-          * Blocks the button.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * How long the result shows before the button returns to rest, in milliseconds.
-          * @default 2000
-         */
-        "duration": number;
-        /**
-          * Shows the icon alone. The label becomes the accessible name.
-          * @default false
-         */
-        "iconOnly": boolean;
-        /**
-          * Shows the value next to the button.
-          * @default false
-         */
-        "inline": boolean;
-        /**
-          * The text of the button while it is at rest. Without it, the text `copy` of the language of the page: "Copy" in English.
-         */
-        "label"?: string;
-        /**
-          * The height of the button.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * The state of the button: idle, copied, or failed.
-          * @default 'idle'
-         */
-        "state": 'idle' | 'copied' | 'failed';
-        /**
-          * A CSS selector of the element whose text is copied, when no value is set.
-          * @default ''
-         */
-        "target": string;
-        /**
-          * The text to copy. When empty, the text comes from `target`, then from the text of the element.
-          * @default ''
-         */
-        "value": string;
-        /**
-          * How much the button stands out.
-          * @default 'secondary'
-         */
-        "variant": 'secondary' | 'tertiary';
     }
     /**
      * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
@@ -12165,10 +12125,6 @@ export interface CfContextMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfContextMenuElement;
 }
-export interface CfCopyToClipboardCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfCopyToClipboardElement;
-}
 export interface CfCreateResourceFlowCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfCreateResourceFlowElement;
@@ -12895,13 +12851,17 @@ declare global {
     };
     interface HTMLCfButtonElementEventMap {
         "cf-toggle": { pressed: boolean };
+        "cf-copy": { value: string };
+        "cf-copy-error": { value: string };
     }
     /**
      * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
      * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
-     * `pressed`.
+     * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
      * @fires click - Native click. Not fired while disabled or loading.
      * @fires cf-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
+     * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
+     * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
      */
     interface HTMLCfButtonElement extends Components.CfButton, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfButtonElementEventMap>(type: K, listener: (this: HTMLCfButtonElement, ev: CfButtonCustomEvent<HTMLCfButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -13510,30 +13470,6 @@ declare global {
     var HTMLCfContextMenuElement: {
         prototype: HTMLCfContextMenuElement;
         new (): HTMLCfContextMenuElement;
-    };
-    interface HTMLCfCopyToClipboardElementEventMap {
-        "cf-copy": { value: string };
-        "cf-copy-error": { value: string };
-    }
-    /**
-     * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
-     * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
-     * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
-     * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
-     */
-    interface HTMLCfCopyToClipboardElement extends Components.CfCopyToClipboard, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfCopyToClipboardElementEventMap>(type: K, listener: (this: HTMLCfCopyToClipboardElement, ev: CfCopyToClipboardCustomEvent<HTMLCfCopyToClipboardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfCopyToClipboardElementEventMap>(type: K, listener: (this: HTMLCfCopyToClipboardElement, ev: CfCopyToClipboardCustomEvent<HTMLCfCopyToClipboardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfCopyToClipboardElement: {
-        prototype: HTMLCfCopyToClipboardElement;
-        new (): HTMLCfCopyToClipboardElement;
     };
     /**
      * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
@@ -17017,7 +16953,6 @@ declare global {
         "cf-confirmation-page": HTMLCfConfirmationPageElement;
         "cf-contact-card": HTMLCfContactCardElement;
         "cf-context-menu": HTMLCfContextMenuElement;
-        "cf-copy-to-clipboard": HTMLCfCopyToClipboardElement;
         "cf-count-pill": HTMLCfCountPillElement;
         "cf-create-resource-flow": HTMLCfCreateResourceFlowElement;
         "cf-dashboard": HTMLCfDashboardElement;
@@ -18182,9 +18117,11 @@ declare namespace LocalJSX {
     /**
      * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
      * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
-     * `pressed`.
+     * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
      * @fires click - Native click. Not fired while disabled or loading.
      * @fires cf-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
+     * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
+     * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
      */
     interface CfButton {
         /**
@@ -18195,6 +18132,19 @@ declare namespace LocalJSX {
           * What the count or the dot means, such as "3 unread". It follows the label in the accessible name and the tooltip.
          */
         "badgeLabel"?: string;
+        /**
+          * A CSS selector of the element whose text a click copies, when there is no `copyValue`.
+         */
+        "copyFrom"?: string;
+        /**
+          * The result of the last copy, for two seconds: idle, copied, or failed.
+          * @default 'idle'
+         */
+        "copyState"?: CopyState;
+        /**
+          * The text that a click copies to the clipboard. Without a label the button says "Copy" in the language of the page.
+         */
+        "copyValue"?: string;
         /**
           * Blocks the button. With `show="icon"` it stays focusable, so a keyboard user can still read its label.
           * @default false
@@ -18244,6 +18194,14 @@ declare namespace LocalJSX {
           * @default false
          */
         "noTooltip"?: boolean;
+        /**
+          * After the text reaches the clipboard. `detail.value` is the copied text.
+         */
+        "onCf-copy"?: (event: CfButtonCustomEvent<{ value: string }>) => void;
+        /**
+          * When the copy fails. `detail.value` is the text that was not copied.
+         */
+        "onCf-copy-error"?: (event: CfButtonCustomEvent<{ value: string }>) => void;
         /**
           * When the user changes a toggle button. `detail.pressed` is the new state.
          */
@@ -19867,71 +19825,6 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
-    }
-    /**
-     * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
-     * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
-     * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
-     * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
-     */
-    interface CfCopyToClipboard {
-        /**
-          * Blocks the button.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * How long the result shows before the button returns to rest, in milliseconds.
-          * @default 2000
-         */
-        "duration"?: number;
-        /**
-          * Shows the icon alone. The label becomes the accessible name.
-          * @default false
-         */
-        "iconOnly"?: boolean;
-        /**
-          * Shows the value next to the button.
-          * @default false
-         */
-        "inline"?: boolean;
-        /**
-          * The text of the button while it is at rest. Without it, the text `copy` of the language of the page: "Copy" in English.
-         */
-        "label"?: string;
-        /**
-          * After the text reaches the clipboard. `detail.value` is the copied text.
-         */
-        "onCf-copy"?: (event: CfCopyToClipboardCustomEvent<{ value: string }>) => void;
-        /**
-          * When the copy fails. `detail.value` is the text that was not copied.
-         */
-        "onCf-copy-error"?: (event: CfCopyToClipboardCustomEvent<{ value: string }>) => void;
-        /**
-          * The height of the button.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * The state of the button: idle, copied, or failed.
-          * @default 'idle'
-         */
-        "state"?: 'idle' | 'copied' | 'failed';
-        /**
-          * A CSS selector of the element whose text is copied, when no value is set.
-          * @default ''
-         */
-        "target"?: string;
-        /**
-          * The text to copy. When empty, the text comes from `target`, then from the text of the element.
-          * @default ''
-         */
-        "value"?: string;
-        /**
-          * How much the button stands out.
-          * @default 'secondary'
-         */
-        "variant"?: 'secondary' | 'tertiary';
     }
     /**
      * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
@@ -29744,6 +29637,9 @@ declare namespace LocalJSX {
         "badgeLabel": string;
         "toggle": boolean;
         "pressed": boolean;
+        "copyValue": string;
+        "copyFrom": string;
+        "copyState": CopyState;
         "name": string;
         "value": string;
     }
@@ -30038,18 +29934,6 @@ declare namespace LocalJSX {
     interface CfContextMenuAttributes {
         "label": string;
         "open": boolean;
-    }
-    interface CfCopyToClipboardAttributes {
-        "value": string;
-        "target": string;
-        "label": string;
-        "variant": 'secondary' | 'tertiary';
-        "size": Size;
-        "iconOnly": boolean;
-        "inline": boolean;
-        "disabled": boolean;
-        "duration": number;
-        "state": 'idle' | 'copied' | 'failed';
     }
     interface CfCountPillAttributes {
         "count": string;
@@ -31857,7 +31741,6 @@ declare namespace LocalJSX {
         "cf-confirmation-page": Omit<CfConfirmationPage, keyof CfConfirmationPageAttributes> & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes]?: CfConfirmationPage[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `attr:${K}`]?: CfConfirmationPageAttributes[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `prop:${K}`]?: CfConfirmationPage[K] };
         "cf-contact-card": Omit<CfContactCard, keyof CfContactCardAttributes> & { [K in keyof CfContactCard & keyof CfContactCardAttributes]?: CfContactCard[K] } & { [K in keyof CfContactCard & keyof CfContactCardAttributes as `attr:${K}`]?: CfContactCardAttributes[K] } & { [K in keyof CfContactCard & keyof CfContactCardAttributes as `prop:${K}`]?: CfContactCard[K] };
         "cf-context-menu": Omit<CfContextMenu, keyof CfContextMenuAttributes> & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes]?: CfContextMenu[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `attr:${K}`]?: CfContextMenuAttributes[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `prop:${K}`]?: CfContextMenu[K] };
-        "cf-copy-to-clipboard": Omit<CfCopyToClipboard, keyof CfCopyToClipboardAttributes> & { [K in keyof CfCopyToClipboard & keyof CfCopyToClipboardAttributes]?: CfCopyToClipboard[K] } & { [K in keyof CfCopyToClipboard & keyof CfCopyToClipboardAttributes as `attr:${K}`]?: CfCopyToClipboardAttributes[K] } & { [K in keyof CfCopyToClipboard & keyof CfCopyToClipboardAttributes as `prop:${K}`]?: CfCopyToClipboard[K] };
         "cf-count-pill": Omit<CfCountPill, keyof CfCountPillAttributes> & { [K in keyof CfCountPill & keyof CfCountPillAttributes]?: CfCountPill[K] } & { [K in keyof CfCountPill & keyof CfCountPillAttributes as `attr:${K}`]?: CfCountPillAttributes[K] } & { [K in keyof CfCountPill & keyof CfCountPillAttributes as `prop:${K}`]?: CfCountPill[K] };
         "cf-create-resource-flow": Omit<CfCreateResourceFlow, keyof CfCreateResourceFlowAttributes> & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes]?: CfCreateResourceFlow[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `attr:${K}`]?: CfCreateResourceFlowAttributes[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `prop:${K}`]?: CfCreateResourceFlow[K] };
         "cf-dashboard": Omit<CfDashboard, keyof CfDashboardAttributes> & { [K in keyof CfDashboard & keyof CfDashboardAttributes]?: CfDashboard[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `attr:${K}`]?: CfDashboardAttributes[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `prop:${K}`]?: CfDashboard[K] };
@@ -32220,9 +32103,11 @@ declare module "@stencil/core" {
             /**
              * A button starts an action. With `href` it renders a link that looks like a button. With `show="icon"` only its icon
              * shows, and its label is the accessible name and the text of a tooltip. With `toggle` it keeps an on and off state in
-             * `pressed`.
+             * `pressed`. With `copyValue` or `copyFrom` it copies text to the clipboard and shows whether that worked.
              * @fires click - Native click. Not fired while disabled or loading.
              * @fires cf-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
+             * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
+             * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
              */
             "cf-button": LocalJSX.IntrinsicElements["cf-button"] & JSXBase.HTMLAttributes<HTMLCfButtonElement>;
             /**
@@ -32460,13 +32345,6 @@ declare module "@stencil/core" {
              * @fires cf-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
              */
             "cf-context-menu": LocalJSX.IntrinsicElements["cf-context-menu"] & JSXBase.HTMLAttributes<HTMLCfContextMenuElement>;
-            /**
-             * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
-             * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
-             * @fires cf-copy - After the text reaches the clipboard. `detail.value` is the copied text.
-             * @fires cf-copy-error - When the copy fails. `detail.value` is the text that was not copied.
-             */
-            "cf-copy-to-clipboard": LocalJSX.IntrinsicElements["cf-copy-to-clipboard"] & JSXBase.HTMLAttributes<HTMLCfCopyToClipboardElement>;
             /**
              * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
              * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.

@@ -25,6 +25,21 @@
     );
   }
 
+  /* The result of a copy changes the icon and the label as well as the color. */
+  .cf-button--copied,
+  .cf-button--copied:hover {
+    border-color: var(--cf-color-status-success-border);
+    background: var(--cf-color-status-success-background);
+    color: var(--cf-color-status-success-text);
+  }
+
+  .cf-button--failed,
+  .cf-button--failed:hover {
+    border-color: var(--cf-color-border-error);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-error);
+  }
+
   .cf-button--icon-only.cf-button--lg .cf-button__icon {
     inline-size: 1.5em;
     block-size: 1.5em;

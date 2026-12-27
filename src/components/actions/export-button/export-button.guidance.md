@@ -6,7 +6,7 @@
 ## When not to use
 
 - The user downloads a fixed file such as a form: use a `link` with the download icon.
-- The user copies one value: use `copy-to-clipboard`.
+- The user copies one value: use `button` with `copy-value`.
 - The page has other actions in the same menu: use `dropdown-menu` or `split-button`.
 
 ## Content rules

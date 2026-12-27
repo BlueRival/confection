@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './button.tsx';
 import { internalsOf } from '../../../../spec-support/setup.ts';
@@ -7,6 +7,7 @@ import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
+import type { SettingValue } from '../../../../spec-support/sample.ts';
 import { samples } from './button.samples.ts';
 
 describe('button', () => {
@@ -192,6 +193,128 @@ describe('a submit button that has no form to submit', () => {
     await click(inside(present(form.querySelector('cf-button')), 'a'));
     document.removeEventListener('submit', onSubmit);
     expect(submits).toHaveLength(0);
+  });
+});
+
+interface CopyButton extends HTMLElement {
+  copyState: string;
+  copyFrom?: string;
+  copy: () => Promise<void>;
+}
+
+// Gives navigator a clipboard that writes to the list, or that refuses.
+function clipboard(refuse = false): string[] {
+  const written: string[] = [];
+  vi.stubGlobal('navigator', {
+    clipboard: { writeText: (text: string) => (refuse ? Promise.reject(new Error('denied')) : Promise.resolve(void written.push(text))) },
+  });
+  return written;
+}
+// A screen reader announcer on the page, which records what it is told.
+function listener(): Array<[string, string | undefined]> {
+  const told: Array<[string, string | undefined]> = [];
+  document.body.append(
+    Object.assign(document.createElement('cf-live-region-announcer'), {
+      announce: (message: string, politeness?: string) => Promise.resolve(void told.push([message, politeness])),
+    }),
+  );
+  return told;
+}
+const copier = (settings: Record<string, SettingValue>, html = ''): Promise<CopyButton> => mountElement<CopyButton>('cf-button', settings, html);
+const nameOf = (host: HTMLElement): (string | null)[] => {
+  const button = inside(host, 'button');
+  return [button.textContent, button.getAttribute('aria-label')];
+};
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  document.querySelector('cf-live-region-announcer')?.remove();
+});
+
+describe('a button that copies', () => {
+  it('copies the value on a click, says so, tells the page once, and is at rest again two seconds after the last copy', async () => {
+    const written = clipboard();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const host = await copier({ copyValue: 'abc', label: 'Copy ID' });
+    const [copies, errors, told] = [heard(host, 'cf-copy'), heard(host, 'cf-copy-error'), listener()];
+    await click(inside(host, 'button'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect([written, copies, errors, host.copyState, nameOf(host)]).toEqual([['abc'], [{ value: 'abc' }], [], 'copied', ['Copied', null]]);
+    expect(told).toEqual([['Copied', 'polite']]);
+    await vi.advanceTimersByTimeAsync(1500);
+    await host.copy();
+    await vi.advanceTimersByTimeAsync(1999);
+    expect(host.copyState).toBe('copied');
+    await vi.advanceTimersByTimeAsync(1);
+    expect([host.copyState, nameOf(host)]).toEqual(['idle', ['Copy ID', 'Copy ID']]);
+  });
+
+  it('says that it could not copy, and tells the page with the text, when the browser refuses', async () => {
+    clipboard(true);
+    const host = await copier({ copyValue: 'abc' });
+    const [copies, errors, told] = [heard(host, 'cf-copy'), heard(host, 'cf-copy-error'), listener()];
+    await host.copy();
+    expect([host.copyState, copies, errors, told]).toEqual(['failed', [], [{ value: 'abc' }], [['Could not copy', 'assertive']]]);
+  });
+
+  it('copies the text of the element it points to, and fails when there is none', async () => {
+    const written = clipboard();
+    const field = Object.assign(document.createElement('input'), { id: 'source', value: ' from field ' });
+    const command = Object.assign(document.createElement('pre'), { id: 'command', textContent: ' npm test ' });
+    const host = await copier({ copyFrom: '#source' });
+    document.body.append(field, command);
+    await host.copy();
+    host.copyFrom = '#command';
+    await host.copy();
+    expect([written, host.copyState]).toEqual([['from field', 'npm test'], 'copied']);
+    host.copyFrom = '#nothing';
+    await host.copy();
+    expect([written.length, host.copyState]).toEqual([2, 'failed']);
+    field.remove();
+    command.remove();
+  });
+
+  it.each([
+    [{}, 'Copy', null],
+    [{ label: 'Copy ID' }, 'Copy ID', 'Copy ID'],
+    [{ show: 'icon' }, '', 'Copy'],
+    [{ show: 'icon', label: 'Copy ID' }, '', 'Copy ID'],
+  ])('has the word Copy and its icon until the page gives others: %o', async (settings, text, name) => {
+    const host = await copier({ copyValue: 'abc', ...settings });
+    expect([...nameOf(host), host.shadowRoot?.querySelectorAll('[part="icon"]').length]).toEqual([text, name, 1]);
+  });
+
+  it('uses the older command in a browser that has no clipboard, cleans up, and gives the focus back', async () => {
+    vi.stubGlobal('navigator', {});
+    const run = vi.fn((_command: string): boolean => true);
+    Object.defineProperty(document, 'execCommand', { value: run, configurable: true });
+    const host = await copier({ copyValue: 'abc' });
+    const field = document.body.appendChild(document.createElement('input'));
+    field.focus();
+    await host.copy();
+    expect([host.copyState, document.querySelectorAll('textarea').length, document.activeElement]).toEqual(['copied', 0, field]);
+    expect(run).toHaveBeenCalledWith('copy');
+    run.mockReturnValue(false);
+    await host.copy();
+    expect(host.copyState).toBe('failed');
+    field.remove();
+  });
+
+  it('says the result in the tooltip and keeps its name when only the icon shows', async () => {
+    clipboard();
+    const host = await copier({ copyValue: 'abc', show: 'icon', label: 'Copy ID' });
+    await host.copy();
+    await vi.waitFor(() => expect(Reflect.get(inside(host, 'cf-tooltip'), 'text')).toBe('Copied'));
+    expect(nameOf(host)).toEqual(['', 'Copy ID']);
+  });
+
+  it.each([{ copyValue: 'abc', disabled: true }, { copyValue: 'abc', loading: true }, {}])('copies nothing when it is %o', async (settings) => {
+    const written = clipboard();
+    const host = await copier(settings, 'Send');
+    await click(inside(host, 'button'));
+    await host.copy();
+    expect([written, host.copyState]).toEqual([[], 'idle']);
   });
 });
 

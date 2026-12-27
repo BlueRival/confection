@@ -125,17 +125,6 @@
     color: var(--cf-code-block-syntax-punctuation, inherit);
   }
 
-  .cf-code-block__status {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
   /* Bare: no header. The copy button sits in the top end corner of the block, beside the code and never over it, so a line that scrolls does not pass under it. */
   .cf-code-block--bare {
     flex-direction: row;
@@ -162,15 +151,6 @@
     display: flex;
     padding: var(--cf-space-050) var(--cf-space-100);
     border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);
-  }
-
-  .cf-code-block__copy[data-copied] {
-    color: var(--cf-color-text-success);
-  }
-
-  /* The copy button is a cf-button. Its text color is set through its button part. */
-  .cf-code-block__copy[data-copied]::part(button) {
-    color: var(--cf-color-text-success);
   }
 
   /* The copy button is its icon alone at every width, with a target of the minimum size. */
