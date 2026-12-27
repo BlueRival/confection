@@ -1,3 +1,7 @@
+## 0.13.7 - 2026-12-27
+
+- Fixed: in a narrow box, the number of a gauge covered the arc and a label left the box.
+
 ## 0.13.6 - 2026-12-27
 
 - Internal: the demos on the website open each theme in dark or light, whichever suits it.
