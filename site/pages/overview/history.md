@@ -1,3 +1,7 @@
+## 0.5.3 - 2026-12-27
+
+- Added: the component browser shows all code formatted, in a panel below the sample, in the code colors of your brand. The code follows every setting you change.
+
 ## 0.5.2 - 2026-12-27
 
 - Internal: three paragraphs of the website pages are shorter, so the website takes the pages again.

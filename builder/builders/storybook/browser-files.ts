@@ -50,11 +50,61 @@ export { decorators, globalTypes, initialGlobals } from './preview-settings.js';
 export const parameters = parametersOf(LOOKS);
 `;
 
+// The kinds of code that Storybook marks, each with the color that the code block of the library has for it.
+const CODE_COLORS: readonly (readonly [string, string])[] = [
+  ['tag', 'tag'],
+  ['attr-name', 'attribute'],
+  ['attr-value', 'string'],
+  ['string', 'string'],
+  ['selector', 'keyword'],
+  ['atrule', 'keyword'],
+  ['keyword', 'keyword'],
+  ['boolean', 'number'],
+  ['number', 'number'],
+  ['function', 'function'],
+  ['property', 'property'],
+  ['string-property', 'property'],
+  ['property-access', 'property'],
+  ['comment', 'comment'],
+  ['punctuation', 'punctuation'],
+  ['operator', 'punctuation'],
+];
+
+// The code of a sample, in the colors of the library for code.
+const codeStyles = (prefix: string): string => `.browser-bar ~ div > div {
+  background: none;
+}
+.browser-bar ~ div pre,
+.browser-bar ~ div pre * {
+  color: var(--${prefix}-color-text-primary);
+}
+${CODE_COLORS.map(([mark, name]) => `.browser-bar ~ div pre .token.${mark} {\n  color: var(--${prefix}-code-block-syntax-${name});\n}\n`).join('')}`;
+
 // The edges of the window of a sample, which a person drags. The rule for a frame fills the window with it, whatever height the story asks for.
 const windowStyles = (prefix: string): string => `[data-window] {
   box-sizing: border-box;
   padding-inline-end: 1rem;
-  padding-block-end: 1.75rem;
+}
+.browser-bar {
+  position: relative;
+  block-size: 1.75rem;
+  margin-inline-end: -1rem;
+  border-block-start: 1px solid var(--${prefix}-color-border-default);
+}
+.browser-bar ~ div {
+  margin-inline-end: -1rem;
+  border-block-start: 2px solid var(--${prefix}-color-border-strong);
+  background: var(--${prefix}-color-background-surface);
+}
+.browser-bar ~ div::before {
+  display: block;
+  padding: 0.75rem 1.25rem 0;
+  color: var(--${prefix}-color-text-secondary);
+  font: 600 0.8125rem/1.5 var(--${prefix}-font-family-text);
+  content: 'Code';
+}
+${codeStyles(prefix)}.sbdocs pre {
+  font-variant-ligatures: none;
 }
 [data-window='sized'] .docs-story {
   box-sizing: border-box;
@@ -77,7 +127,7 @@ const windowStyles = (prefix: string): string => `[data-window] {
   content: '';
 }
 .browser-edge-width {
-  inset-block: 0 1.75rem;
+  inset-block: 0 auto;
   inline-size: 1rem;
   cursor: ew-resize;
 }
@@ -133,6 +183,15 @@ const windowStyles = (prefix: string): string => `[data-window] {
 }
 [data-window='sized'] .browser-reset {
   display: block;
+}
+textarea[id$='-innerHTML'] {
+  min-inline-size: 18rem;
+  max-block-size: 24rem;
+  overflow: auto;
+  font-family: var(--${prefix}-font-family-mono);
+  font-size: 0.8125rem;
+  font-variant-ligatures: none;
+  white-space: pre;
 }
 `;
 

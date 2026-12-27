@@ -1,4 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_LQOWSNCX as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>s,default:()=>te}),te,i,a,o,s;function c(){return(c=e((()=>{n(),te={render:r,title:`Components/Status/Badge`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A badge shows a count or one short status word on or beside another element.
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_GV3GD7JQ as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>s,default:()=>te}),te,i,a,o,s;function c(){return(c=e((()=>{n(),te={render:r,title:`Components/Status/Badge`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A badge shows a count or one short status word on or beside another element.
 
 \`.cf-badge\``}},confection:{guidance:`## When to use
 
@@ -33,10 +33,14 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`status-pill\`](?path=/docs/components-status-status-pill--docs): the health of a system, with a leading shape.
 - [\`tag\`](?path=/docs/components-status-tag--docs): a category label.
-- [\`status-dot\`](?path=/docs/components-status-status-dot--docs): a status mark with no text.`,components:{},events:[]}}},i={name:`Neutral, subtle and solid`,args:{innerHTML:`<span class="cf-badge">Archived</span> <span class="cf-badge cf-badge--solid">12</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a={name:`Success and warning`,args:{innerHTML:`<span class="cf-badge cf-badge--success">Approved</span> <span class="cf-badge cf-badge--warning cf-badge--solid">7</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o={name:`Error, info, and brand`,args:{innerHTML:`<span class="cf-badge cf-badge--error">Blocked</span> <span class="cf-badge cf-badge--info">Read only</span> <span class="cf-badge cf-badge--brand cf-badge--solid">Beta</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+- [\`status-dot\`](?path=/docs/components-status-status-dot--docs): a status mark with no text.`,components:{},events:[]}}},i={name:`Neutral, subtle and solid`,args:{innerHTML:`<span class="cf-badge">Archived</span>
+<span class="cf-badge cf-badge--solid">12</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a={name:`Success and warning`,args:{innerHTML:`<span class="cf-badge cf-badge--success">Approved</span>
+<span class="cf-badge cf-badge--warning cf-badge--solid">7</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o={name:`Error, info, and brand`,args:{innerHTML:`<span class="cf-badge cf-badge--error">Blocked</span>
+<span class="cf-badge cf-badge--info">Read only</span>
+<span class="cf-badge cf-badge--brand cf-badge--solid">Beta</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
   "name": "Neutral, subtle and solid",
   "args": {
-    "innerHTML": "<span class=\\"cf-badge\\">Archived</span> <span class=\\"cf-badge cf-badge--solid\\">12</span>"
+    "innerHTML": "<span class=\\"cf-badge\\">Archived</span>\\n<span class=\\"cf-badge cf-badge--solid\\">12</span>"
   },
   "parameters": {
     "controls": {
@@ -49,7 +53,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...i.parameters?.docs?.source}}},a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{
   "name": "Success and warning",
   "args": {
-    "innerHTML": "<span class=\\"cf-badge cf-badge--success\\">Approved</span> <span class=\\"cf-badge cf-badge--warning cf-badge--solid\\">7</span>"
+    "innerHTML": "<span class=\\"cf-badge cf-badge--success\\">Approved</span>\\n<span class=\\"cf-badge cf-badge--warning cf-badge--solid\\">7</span>"
   },
   "parameters": {
     "controls": {
@@ -62,7 +66,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...a.parameters?.docs?.source}}},o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
   "name": "Error, info, and brand",
   "args": {
-    "innerHTML": "<span class=\\"cf-badge cf-badge--error\\">Blocked</span> <span class=\\"cf-badge cf-badge--info\\">Read only</span> <span class=\\"cf-badge cf-badge--brand cf-badge--solid\\">Beta</span>"
+    "innerHTML": "<span class=\\"cf-badge cf-badge--error\\">Blocked</span>\\n<span class=\\"cf-badge cf-badge--info\\">Read only</span>\\n<span class=\\"cf-badge cf-badge--brand cf-badge--solid\\">Beta</span>"
   },
   "parameters": {
     "controls": {
@@ -549,7 +553,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`status-pill\`](?path=/docs/components-status-status-pill--docs): the stage and service status words.
 - [\`status-page\`](?path=/docs/components-page-status-page--docs): where the entry lives.
 - [\`error-page\`](?path=/docs/components-page-error-page--docs): a 503 page can link to the entry.
-- [\`freshness-banner\`](?path=/docs/components-status-freshness-banner--docs): data is late because of the incident.`,components:{"cf-incident-communication":{attributes:{action:`action`,eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,nextUpdate:`next-update`,nextUpdateDatetime:`next-update-datetime`,stage:`stage`},defaults:{action:``,affected:[],eyebrow:``,heading:``,headingLevel:2,nextUpdate:``,nextUpdateDatetime:``,stage:``,updates:[]}}},events:[]}}},F={name:`Identified, with updates and services`,args:{action:`You can still file. Wait for the confirmation before you pay again.`,affected:[{name:`Payment confirmations`,status:`Degraded`},{name:`Online filing`,status:`Operational`}],eyebrow:`Incident on October 30, 2026`,heading:`Payment confirmations are slow`,headingLevel:2,nextUpdate:`11:00 a.m. UTC`,nextUpdateDatetime:`2026-10-30T11:00:00Z`,stage:`Identified`,updates:[{stage:`Identified`,at:`10:20 a.m. UTC`,datetime:`2026-10-30T10:20:00Z`,text:`A full disk on the payment queue is the cause. Engineers are adding capacity.`},{stage:`Investigating`,at:`9:45 a.m. UTC`,datetime:`2026-10-30T09:45:00Z`,text:`Payment confirmations are slow. Engineers are looking for the cause.`}],innerHTML:`Payment confirmations take up to 90 seconds. Filings are not affected.`},parameters:{confection:{tag:`cf-incident-communication`}}},I={name:`Investigating, the first notice`,args:{action:``,affected:[{name:`Booking phone line`,status:`Outage`}],eyebrow:``,heading:`The booking phone line is down`,headingLevel:3,nextUpdate:``,nextUpdateDatetime:``,stage:`Investigating`,updates:[],innerHTML:`Callers cannot reach the booking line. The on-call team is looking for the cause.`},parameters:{confection:{tag:`cf-incident-communication`}}},L={name:`Resolved`,args:{action:``,affected:[],eyebrow:`Incident on October 30, 2026`,heading:`Payment confirmations are back to normal`,headingLevel:2,nextUpdate:``,nextUpdateDatetime:``,stage:`Resolved`,updates:[{stage:`Resolved`,at:`11:40 a.m. UTC`,datetime:`2026-10-30T11:40:00Z`,text:`Capacity was added and confirmations take under 2 seconds again.`}],innerHTML:`The incident lasted 1 hour and 55 minutes.`},parameters:{confection:{tag:`cf-incident-communication`}}},ct=[`Sample1`,`Sample2`,`Sample3`],F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
+- [\`freshness-banner\`](?path=/docs/components-status-freshness-banner--docs): data is late because of the incident.`,components:{"cf-incident-communication":{attributes:{action:`action`,eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,nextUpdate:`next-update`,nextUpdateDatetime:`next-update-datetime`,stage:`stage`},defaults:{action:``,affected:[],eyebrow:``,heading:``,headingLevel:2,nextUpdate:``,nextUpdateDatetime:``,stage:``,updates:[]}}},events:[]}}},F={name:`Identified, with updates and services`,args:{action:`You can still file. Wait for the confirmation before you pay again.`,affected:[{name:`Payment confirmations`,status:`Degraded`},{name:`Online filing`,status:`Operational`}],eyebrow:`Incident on October 30, 2026`,heading:`Payment confirmations are slow`,headingLevel:2,nextUpdate:`11:00 a.m. UTC`,nextUpdateDatetime:`2026-10-30T11:00:00Z`,stage:`Identified`,updates:[{stage:`Identified`,at:`10:20 a.m. UTC`,datetime:`2026-10-30T10:20:00Z`,text:`A full disk on the payment queue is the cause. Engineers are adding capacity.`},{stage:`Investigating`,at:`9:45 a.m. UTC`,datetime:`2026-10-30T09:45:00Z`,text:`Payment confirmations are slow. Engineers are looking for the cause.`}],innerHTML:`Payment confirmations take up to 90 seconds. Filings are not affected.`},parameters:{confection:{tag:`cf-incident-communication`}}},I={name:`Investigating, the first notice`,args:{action:``,affected:[{name:`Booking phone line`,status:`Outage`}],eyebrow:``,heading:`The booking phone line is down`,headingLevel:3,nextUpdate:``,nextUpdateDatetime:``,stage:`Investigating`,updates:[],innerHTML:`Callers cannot reach the booking line. The on-call team is looking for the
+cause.`},parameters:{confection:{tag:`cf-incident-communication`}}},L={name:`Resolved`,args:{action:``,affected:[],eyebrow:`Incident on October 30, 2026`,heading:`Payment confirmations are back to normal`,headingLevel:2,nextUpdate:``,nextUpdateDatetime:``,stage:`Resolved`,updates:[{stage:`Resolved`,at:`11:40 a.m. UTC`,datetime:`2026-10-30T11:40:00Z`,text:`Capacity was added and confirmations take under 2 seconds again.`}],innerHTML:`The incident lasted 1 hour and 55 minutes.`},parameters:{confection:{tag:`cf-incident-communication`}}},ct=[`Sample1`,`Sample2`,`Sample3`],F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
   "name": "Identified, with updates and services",
   "args": {
     "action": "You can still file. Wait for the confirmation before you pay again.",
@@ -607,7 +612,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "nextUpdateDatetime": "",
     "stage": "Investigating",
     "updates": [],
-    "innerHTML": "Callers cannot reach the booking line. The on-call team is looking for the cause."
+    "innerHTML": "Callers cannot reach the booking line. The on-call team is looking for the\\ncause."
   },
   "parameters": {
     "confection": {
@@ -674,10 +679,20 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`tag\`](?path=/docs/components-status-tag--docs): a category label.
 - [\`status-pill\`](?path=/docs/components-status-status-pill--docs): the health of a running system.
 - [\`badge\`](?path=/docs/components-status-badge--docs): a count or a short state.
-- [\`cluster\`](?path=/docs/components-layout-primitives-cluster--docs): lays out a phase banner.`,components:{},events:[]}}},R={name:`Alpha`,args:{innerHTML:`<div class="cf-cluster"><span class="cf-phase-tag cf-phase-tag--alpha">Alpha</span></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},z={name:`Beta`,args:{innerHTML:`<div class="cf-cluster"><span class="cf-phase-tag cf-phase-tag--beta">Beta</span></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`Pilot in a banner`,args:{innerHTML:`<cf-card variant="subtle"><p class="cf-body-text"><span class="cf-phase-tag cf-phase-tag--pilot">Pilot</span> This is a new service. Your feedback will help us improve it. <cf-link href="#feedback">Send feedback about the request form</cf-link></p></cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},en=[`Sample1`,`Sample2`,`Sample3`],R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
+- [\`cluster\`](?path=/docs/components-layout-primitives-cluster--docs): lays out a phase banner.`,components:{},events:[]}}},R={name:`Alpha`,args:{innerHTML:`<div class="cf-cluster">
+  <span class="cf-phase-tag cf-phase-tag--alpha">Alpha</span>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},z={name:`Beta`,args:{innerHTML:`<div class="cf-cluster">
+  <span class="cf-phase-tag cf-phase-tag--beta">Beta</span>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`Pilot in a banner`,args:{innerHTML:`<cf-card variant="subtle">
+  <p class="cf-body-text">
+    <span class="cf-phase-tag cf-phase-tag--pilot">Pilot</span> This is a new
+    service. Your feedback will help us improve it.
+    <cf-link href="#feedback">Send feedback about the request form</cf-link>
+  </p>
+</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},en=[`Sample1`,`Sample2`,`Sample3`],R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
   "name": "Alpha",
   "args": {
-    "innerHTML": "<div class=\\"cf-cluster\\"><span class=\\"cf-phase-tag cf-phase-tag--alpha\\">Alpha</span></div>"
+    "innerHTML": "<div class=\\"cf-cluster\\">\\n  <span class=\\"cf-phase-tag cf-phase-tag--alpha\\">Alpha</span>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -690,7 +705,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...R.parameters?.docs?.source}}},z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
   "name": "Beta",
   "args": {
-    "innerHTML": "<div class=\\"cf-cluster\\"><span class=\\"cf-phase-tag cf-phase-tag--beta\\">Beta</span></div>"
+    "innerHTML": "<div class=\\"cf-cluster\\">\\n  <span class=\\"cf-phase-tag cf-phase-tag--beta\\">Beta</span>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -703,7 +718,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...z.parameters?.docs?.source}}},B.parameters={...B.parameters,docs:{...B.parameters?.docs,source:{originalSource:`{
   "name": "Pilot in a banner",
   "args": {
-    "innerHTML": "<cf-card variant=\\"subtle\\"><p class=\\"cf-body-text\\"><span class=\\"cf-phase-tag cf-phase-tag--pilot\\">Pilot</span> This is a new service. Your feedback will help us improve it. <cf-link href=\\"#feedback\\">Send feedback about the request form</cf-link></p></cf-card>"
+    "innerHTML": "<cf-card variant=\\"subtle\\">\\n  <p class=\\"cf-body-text\\">\\n    <span class=\\"cf-phase-tag cf-phase-tag--pilot\\">Pilot</span> This is a new\\n    service. Your feedback will help us improve it.\\n    <cf-link href=\\"#feedback\\">Send feedback about the request form</cf-link>\\n  </p>\\n</cf-card>"
   },
   "parameters": {
     "controls": {
@@ -744,7 +759,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`status-dot\`](?path=/docs/components-status-status-dot--docs): a state with a circle.
 - [\`status-pill\`](?path=/docs/components-status-status-pill--docs): a health state with a shape.
-- [\`count-pill\`](?path=/docs/components-status-count-pill--docs): a number beside a heading.`,components:{},events:[]}}},V={name:`Critical`,args:{innerHTML:`<span class="cf-severity-swatch cf-severity-swatch--critical">Critical</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},H={name:`High and medium`,args:{innerHTML:`<span class="cf-severity-swatch cf-severity-swatch--high">High</span> <span class="cf-severity-swatch cf-severity-swatch--medium">Medium</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},U={name:`Low`,args:{innerHTML:`<span class="cf-severity-swatch cf-severity-swatch--low">Low</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},an=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+- [\`count-pill\`](?path=/docs/components-status-count-pill--docs): a number beside a heading.`,components:{},events:[]}}},V={name:`Critical`,args:{innerHTML:`<span class="cf-severity-swatch cf-severity-swatch--critical">Critical</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},H={name:`High and medium`,args:{innerHTML:`<span class="cf-severity-swatch cf-severity-swatch--high">High</span>
+<span class="cf-severity-swatch cf-severity-swatch--medium">Medium</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},U={name:`Low`,args:{innerHTML:`<span class="cf-severity-swatch cf-severity-swatch--low">Low</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},an=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
   "name": "Critical",
   "args": {
     "innerHTML": "<span class=\\"cf-severity-swatch cf-severity-swatch--critical\\">Critical</span>"
@@ -760,7 +776,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...V.parameters?.docs?.source}}},H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
   "name": "High and medium",
   "args": {
-    "innerHTML": "<span class=\\"cf-severity-swatch cf-severity-swatch--high\\">High</span> <span class=\\"cf-severity-swatch cf-severity-swatch--medium\\">Medium</span>"
+    "innerHTML": "<span class=\\"cf-severity-swatch cf-severity-swatch--high\\">High</span>\\n<span class=\\"cf-severity-swatch cf-severity-swatch--medium\\">Medium</span>"
   },
   "parameters": {
     "controls": {
@@ -885,10 +901,12 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`badge\`](?path=/docs/components-status-badge--docs): a count or a short state with no leading shape.
 - [\`status-dot\`](?path=/docs/components-status-status-dot--docs): a dot with a short word, for dense lists. Severity levels use [\`severity-swatch\`](?path=/docs/components-status-severity-swatch--docs), with the same shapes.
-- [\`table\`](?path=/docs/components-data-display-table--docs): the usual place for a column of pills.`,components:{},events:[]}}},q={name:`Neutral and success`,args:{innerHTML:`<span class="cf-status-pill">Unknown</span> <span class="cf-status-pill cf-status-pill--success">Healthy</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},J={name:`Warning and error`,args:{innerHTML:`<span class="cf-status-pill cf-status-pill--warning">Degraded</span> <span class="cf-status-pill cf-status-pill--error">Outage</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Y={name:`Info`,args:{innerHTML:`<span class="cf-status-pill cf-status-pill--info">Maintenance</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},X=[`Sample1`,`Sample2`,`Sample3`],q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
+- [\`table\`](?path=/docs/components-data-display-table--docs): the usual place for a column of pills.`,components:{},events:[]}}},q={name:`Neutral and success`,args:{innerHTML:`<span class="cf-status-pill">Unknown</span>
+<span class="cf-status-pill cf-status-pill--success">Healthy</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},J={name:`Warning and error`,args:{innerHTML:`<span class="cf-status-pill cf-status-pill--warning">Degraded</span>
+<span class="cf-status-pill cf-status-pill--error">Outage</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Y={name:`Info`,args:{innerHTML:`<span class="cf-status-pill cf-status-pill--info">Maintenance</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},X=[`Sample1`,`Sample2`,`Sample3`],q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
   "name": "Neutral and success",
   "args": {
-    "innerHTML": "<span class=\\"cf-status-pill\\">Unknown</span> <span class=\\"cf-status-pill cf-status-pill--success\\">Healthy</span>"
+    "innerHTML": "<span class=\\"cf-status-pill\\">Unknown</span>\\n<span class=\\"cf-status-pill cf-status-pill--success\\">Healthy</span>"
   },
   "parameters": {
     "controls": {
@@ -901,7 +919,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...q.parameters?.docs?.source}}},J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
   "name": "Warning and error",
   "args": {
-    "innerHTML": "<span class=\\"cf-status-pill cf-status-pill--warning\\">Degraded</span> <span class=\\"cf-status-pill cf-status-pill--error\\">Outage</span>"
+    "innerHTML": "<span class=\\"cf-status-pill cf-status-pill--warning\\">Degraded</span>\\n<span class=\\"cf-status-pill cf-status-pill--error\\">Outage</span>"
   },
   "parameters": {
     "controls": {

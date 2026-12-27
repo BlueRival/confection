@@ -1,4 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_LQOWSNCX as n,showSample as r}from"./library.js";var i=t({Sample1:()=>o,Sample2:()=>s,Sample3:()=>c,__namedExportsOrder:()=>l,default:()=>a}),a,o,s,c,l;function u(){return(u=e((()=>{n(),a={render:r,title:`Components/Media/Avatar group`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:`The accessible name of the group, such as "Members of the project".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},max:{control:`number`,name:`max`,description:`The largest number of people to show.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`4`}}},people:{control:`object`,name:`people`,description:`The people, the most important first.`,table:{category:`Settings`,type:{summary:`GroupPerson[]`,detail:`export interface GroupPerson {
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_GV3GD7JQ as n,showSample as r}from"./library.js";var i=t({Sample1:()=>o,Sample2:()=>s,Sample3:()=>c,__namedExportsOrder:()=>l,default:()=>a}),a,o,s,c,l;function u(){return(u=e((()=>{n(),a={render:r,title:`Components/Media/Avatar group`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},label:{control:`text`,name:`label`,description:`The accessible name of the group, such as "Members of the project".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},max:{control:`number`,name:`max`,description:`The largest number of people to show.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`4`}}},people:{control:`object`,name:`people`,description:`The people, the most important first.`,table:{category:`Settings`,type:{summary:`GroupPerson[]`,detail:`export interface GroupPerson {
   /** The name of the person. A screen reader reads it, and the initials come from it. */
   name: string;
   /** The address of a photo of the person. */
@@ -242,10 +242,153 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`icon-button\`](?path=/docs/components-actions-icon-button--docs): a control whose only content is an icon.
 - [\`badge\`](?path=/docs/components-status-badge--docs): a status label that can hold an icon.
-- [\`callout\`](?path=/docs/components-callouts-callout--docs): uses the large size.`,components:{},events:[]}}},b={name:`Sizes`,args:{innerHTML:`<div class="cf-stack cf-stack--tight"><p class="cf-cluster cf-cluster--tight"><svg class="cf-icon cf-icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg><span>Size sm: 1em</span></p><p class="cf-cluster cf-cluster--tight"><svg class="cf-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg><span>Size md: 1.25em (default)</span></p><p class="cf-cluster cf-cluster--tight"><svg class="cf-icon cf-icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg><span>Size lg: 1.5em</span></p><p class="cf-cluster cf-cluster--tight"><svg class="cf-icon cf-icon--xl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg><span>Size xl: 2em</span></p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Status colors`,args:{innerHTML:`<div class="cf-stack cf-stack--tight"><p class="cf-cluster cf-cluster--tight"><svg class="cf-icon cf-icon--lg cf-icon--success" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z" fill="currentColor"/></svg><span>Healthy</span></p><p class="cf-cluster cf-cluster--tight"><svg class="cf-icon cf-icon--lg cf-icon--warning" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z" fill="currentColor"/></svg><span>Certificate expires soon</span></p><p class="cf-cluster cf-cluster--tight"><svg class="cf-icon cf-icon--lg cf-icon--error" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z" fill="currentColor"/></svg><span>Deployment failed</span></p><p class="cf-cluster cf-cluster--tight"><svg class="cf-icon cf-icon--lg cf-icon--info" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg><span>Maintenance on November 7</span></p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`Brand color, and one with a name for assistive technology`,args:{innerHTML:`<div class="cf-stack cf-stack--tight"><p class="cf-cluster cf-cluster--tight"><svg class="cf-icon cf-icon--lg cf-icon--brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z" fill="currentColor"/></svg><span>Protected by the network</span></p><p class="cf-cluster cf-cluster--tight"><svg class="cf-icon cf-icon--lg cf-icon--error" viewBox="0 0 24 24" role="img" aria-label="Deployment failed"><path d="M12 2 1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z" fill="currentColor"/></svg><span>storefront-prod</span></p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+- [\`callout\`](?path=/docs/components-callouts-callout--docs): uses the large size.`,components:{},events:[]}}},b={name:`Sizes`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
+  <p class="cf-cluster cf-cluster--tight">
+    <svg
+      class="cf-icon cf-icon--sm"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"
+        fill="currentColor"
+      />
+    </svg>
+    <span>Size sm: 1em</span>
+  </p>
+  <p class="cf-cluster cf-cluster--tight">
+    <svg
+      class="cf-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"
+        fill="currentColor"
+      />
+    </svg>
+    <span>Size md: 1.25em (default)</span>
+  </p>
+  <p class="cf-cluster cf-cluster--tight">
+    <svg
+      class="cf-icon cf-icon--lg"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"
+        fill="currentColor"
+      />
+    </svg>
+    <span>Size lg: 1.5em</span>
+  </p>
+  <p class="cf-cluster cf-cluster--tight">
+    <svg
+      class="cf-icon cf-icon--xl"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"
+        fill="currentColor"
+      />
+    </svg>
+    <span>Size xl: 2em</span>
+  </p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Status colors`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
+  <p class="cf-cluster cf-cluster--tight">
+    <svg
+      class="cf-icon cf-icon--lg cf-icon--success"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"
+        fill="currentColor"
+      />
+    </svg>
+    <span>Healthy</span>
+  </p>
+  <p class="cf-cluster cf-cluster--tight">
+    <svg
+      class="cf-icon cf-icon--lg cf-icon--warning"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M12 2 1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z"
+        fill="currentColor"
+      />
+    </svg>
+    <span>Certificate expires soon</span>
+  </p>
+  <p class="cf-cluster cf-cluster--tight">
+    <svg
+      class="cf-icon cf-icon--lg cf-icon--error"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M12 2 1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z"
+        fill="currentColor"
+      />
+    </svg>
+    <span>Deployment failed</span>
+  </p>
+  <p class="cf-cluster cf-cluster--tight">
+    <svg
+      class="cf-icon cf-icon--lg cf-icon--info"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"
+        fill="currentColor"
+      />
+    </svg>
+    <span>Maintenance on November 7</span>
+  </p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`Brand color, and one with a name for assistive technology`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
+  <p class="cf-cluster cf-cluster--tight">
+    <svg
+      class="cf-icon cf-icon--lg cf-icon--brand"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"
+        fill="currentColor"
+      />
+    </svg>
+    <span>Protected by the network</span>
+  </p>
+  <p class="cf-cluster cf-cluster--tight">
+    <svg
+      class="cf-icon cf-icon--lg cf-icon--error"
+      viewBox="0 0 24 24"
+      role="img"
+      aria-label="Deployment failed"
+    >
+      <path
+        d="M12 2 1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z"
+        fill="currentColor"
+      />
+    </svg>
+    <span>storefront-prod</span>
+  </p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
   "name": "Sizes",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\"><p class=\\"cf-cluster cf-cluster--tight\\"><svg class=\\"cf-icon cf-icon--sm\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\" focusable=\\"false\\"><path d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z\\" fill=\\"currentColor\\"/></svg><span>Size sm: 1em</span></p><p class=\\"cf-cluster cf-cluster--tight\\"><svg class=\\"cf-icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\" focusable=\\"false\\"><path d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z\\" fill=\\"currentColor\\"/></svg><span>Size md: 1.25em (default)</span></p><p class=\\"cf-cluster cf-cluster--tight\\"><svg class=\\"cf-icon cf-icon--lg\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\" focusable=\\"false\\"><path d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z\\" fill=\\"currentColor\\"/></svg><span>Size lg: 1.5em</span></p><p class=\\"cf-cluster cf-cluster--tight\\"><svg class=\\"cf-icon cf-icon--xl\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\" focusable=\\"false\\"><path d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z\\" fill=\\"currentColor\\"/></svg><span>Size xl: 2em</span></p></div>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\">\\n  <p class=\\"cf-cluster cf-cluster--tight\\">\\n    <svg\\n      class=\\"cf-icon cf-icon--sm\\"\\n      viewBox=\\"0 0 24 24\\"\\n      aria-hidden=\\"true\\"\\n      focusable=\\"false\\"\\n    >\\n      <path\\n        d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z\\"\\n        fill=\\"currentColor\\"\\n      />\\n    </svg>\\n    <span>Size sm: 1em</span>\\n  </p>\\n  <p class=\\"cf-cluster cf-cluster--tight\\">\\n    <svg\\n      class=\\"cf-icon\\"\\n      viewBox=\\"0 0 24 24\\"\\n      aria-hidden=\\"true\\"\\n      focusable=\\"false\\"\\n    >\\n      <path\\n        d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z\\"\\n        fill=\\"currentColor\\"\\n      />\\n    </svg>\\n    <span>Size md: 1.25em (default)</span>\\n  </p>\\n  <p class=\\"cf-cluster cf-cluster--tight\\">\\n    <svg\\n      class=\\"cf-icon cf-icon--lg\\"\\n      viewBox=\\"0 0 24 24\\"\\n      aria-hidden=\\"true\\"\\n      focusable=\\"false\\"\\n    >\\n      <path\\n        d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z\\"\\n        fill=\\"currentColor\\"\\n      />\\n    </svg>\\n    <span>Size lg: 1.5em</span>\\n  </p>\\n  <p class=\\"cf-cluster cf-cluster--tight\\">\\n    <svg\\n      class=\\"cf-icon cf-icon--xl\\"\\n      viewBox=\\"0 0 24 24\\"\\n      aria-hidden=\\"true\\"\\n      focusable=\\"false\\"\\n    >\\n      <path\\n        d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z\\"\\n        fill=\\"currentColor\\"\\n      />\\n    </svg>\\n    <span>Size xl: 2em</span>\\n  </p>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -258,7 +401,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
   "name": "Status colors",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\"><p class=\\"cf-cluster cf-cluster--tight\\"><svg class=\\"cf-icon cf-icon--lg cf-icon--success\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\" focusable=\\"false\\"><path d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z\\" fill=\\"currentColor\\"/></svg><span>Healthy</span></p><p class=\\"cf-cluster cf-cluster--tight\\"><svg class=\\"cf-icon cf-icon--lg cf-icon--warning\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\" focusable=\\"false\\"><path d=\\"M12 2 1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z\\" fill=\\"currentColor\\"/></svg><span>Certificate expires soon</span></p><p class=\\"cf-cluster cf-cluster--tight\\"><svg class=\\"cf-icon cf-icon--lg cf-icon--error\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\" focusable=\\"false\\"><path d=\\"M12 2 1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z\\" fill=\\"currentColor\\"/></svg><span>Deployment failed</span></p><p class=\\"cf-cluster cf-cluster--tight\\"><svg class=\\"cf-icon cf-icon--lg cf-icon--info\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\" focusable=\\"false\\"><path d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z\\" fill=\\"currentColor\\"/></svg><span>Maintenance on November 7</span></p></div>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\">\\n  <p class=\\"cf-cluster cf-cluster--tight\\">\\n    <svg\\n      class=\\"cf-icon cf-icon--lg cf-icon--success\\"\\n      viewBox=\\"0 0 24 24\\"\\n      aria-hidden=\\"true\\"\\n      focusable=\\"false\\"\\n    >\\n      <path\\n        d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z\\"\\n        fill=\\"currentColor\\"\\n      />\\n    </svg>\\n    <span>Healthy</span>\\n  </p>\\n  <p class=\\"cf-cluster cf-cluster--tight\\">\\n    <svg\\n      class=\\"cf-icon cf-icon--lg cf-icon--warning\\"\\n      viewBox=\\"0 0 24 24\\"\\n      aria-hidden=\\"true\\"\\n      focusable=\\"false\\"\\n    >\\n      <path\\n        d=\\"M12 2 1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z\\"\\n        fill=\\"currentColor\\"\\n      />\\n    </svg>\\n    <span>Certificate expires soon</span>\\n  </p>\\n  <p class=\\"cf-cluster cf-cluster--tight\\">\\n    <svg\\n      class=\\"cf-icon cf-icon--lg cf-icon--error\\"\\n      viewBox=\\"0 0 24 24\\"\\n      aria-hidden=\\"true\\"\\n      focusable=\\"false\\"\\n    >\\n      <path\\n        d=\\"M12 2 1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z\\"\\n        fill=\\"currentColor\\"\\n      />\\n    </svg>\\n    <span>Deployment failed</span>\\n  </p>\\n  <p class=\\"cf-cluster cf-cluster--tight\\">\\n    <svg\\n      class=\\"cf-icon cf-icon--lg cf-icon--info\\"\\n      viewBox=\\"0 0 24 24\\"\\n      aria-hidden=\\"true\\"\\n      focusable=\\"false\\"\\n    >\\n      <path\\n        d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z\\"\\n        fill=\\"currentColor\\"\\n      />\\n    </svg>\\n    <span>Maintenance on November 7</span>\\n  </p>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -271,7 +414,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "Brand color, and one with a name for assistive technology",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\"><p class=\\"cf-cluster cf-cluster--tight\\"><svg class=\\"cf-icon cf-icon--lg cf-icon--brand\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\" focusable=\\"false\\"><path d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z\\" fill=\\"currentColor\\"/></svg><span>Protected by the network</span></p><p class=\\"cf-cluster cf-cluster--tight\\"><svg class=\\"cf-icon cf-icon--lg cf-icon--error\\" viewBox=\\"0 0 24 24\\" role=\\"img\\" aria-label=\\"Deployment failed\\"><path d=\\"M12 2 1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z\\" fill=\\"currentColor\\"/></svg><span>storefront-prod</span></p></div>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\">\\n  <p class=\\"cf-cluster cf-cluster--tight\\">\\n    <svg\\n      class=\\"cf-icon cf-icon--lg cf-icon--brand\\"\\n      viewBox=\\"0 0 24 24\\"\\n      aria-hidden=\\"true\\"\\n      focusable=\\"false\\"\\n    >\\n      <path\\n        d=\\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z\\"\\n        fill=\\"currentColor\\"\\n      />\\n    </svg>\\n    <span>Protected by the network</span>\\n  </p>\\n  <p class=\\"cf-cluster cf-cluster--tight\\">\\n    <svg\\n      class=\\"cf-icon cf-icon--lg cf-icon--error\\"\\n      viewBox=\\"0 0 24 24\\"\\n      role=\\"img\\"\\n      aria-label=\\"Deployment failed\\"\\n    >\\n      <path\\n        d=\\"M12 2 1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z\\"\\n        fill=\\"currentColor\\"\\n      />\\n    </svg>\\n    <span>storefront-prod</span>\\n  </p>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -473,14 +616,79 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`figure-and-caption\`](?path=/docs/components-content-figure-and-caption--docs): an image with a caption and a credit as one unit.
 - [\`card\`](?path=/docs/components-cards-card--docs): holds an image in the \`media\` part.
 - [\`icon\`](?path=/docs/components-media-icon--docs): small symbols.
-- [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): lays out several images.`,components:{"cf-image":{attributes:{caption:`caption`,corners:`corners`,framed:`framed`,ratio:`ratio`},defaults:{caption:``,corners:`rounded`,framed:!1,ratio:`16x9`}}},events:[]}}},P={name:`Default ratio with a caption`,args:{caption:`Mountain landscape.`,corners:`rounded`,framed:!1,ratio:`16x9`,innerHTML:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of snow-capped peaks above a pine forest under a clear sky"><rect width="640" height="360" fill="#dbe8f4"/><circle cx="500" cy="82" r="30" fill="#f2b84b"/><path d="M0 250 L90 150 L150 200 L240 110 L340 220 L420 160 L520 240 L640 170 V360 H0Z" fill="#8fb8dc"/><path d="M-20 280 L120 120 L200 200 L290 70 L420 250 L520 150 L660 280 V360 H-20Z" fill="#4a82b8"/><path d="M290 70 L248 132 L276 122 L290 140 L306 118 L336 134Z" fill="#ffffff"/><path d="M0 320 Q160 270 320 310 T640 290 V360 H0Z" fill="#1f4468"/><path d="M40 300 l-18 52 h36z M92 314 l-18 52 h36z M470 300 l-18 52 h36z M540 314 l-18 52 h36z" fill="#2f6b4f"/></svg>`},parameters:{confection:{tag:`cf-image`}}},F={name:`Ratio 4:3, framed`,args:{caption:`Alpine lake.`,corners:`rounded`,framed:!0,ratio:`4x3`,innerHTML:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of an alpine lake reflecting a mountain ridge"><rect width="640" height="360" fill="#dbe8f4"/><circle cx="140" cy="70" r="24" fill="#f2b84b"/><path d="M0 200 L110 120 L190 170 L300 80 L420 190 L520 130 L640 200 V210 H0Z" fill="#4a82b8"/><path d="M300 80 L268 124 L292 118 L304 134 L318 114 L338 126Z" fill="#ffffff"/><rect y="205" width="640" height="155" fill="#8fb8dc"/><path d="M0 330 Q80 318 160 330 T320 330 T480 330 T640 330" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.7"/><path d="M0 360 V292 Q110 268 250 360Z" fill="#2f6b4f"/></svg>`},parameters:{confection:{tag:`cf-image`}}},I={name:`Wide, square corners`,args:{caption:``,corners:`square`,framed:!1,ratio:`21x9`,innerHTML:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of plains with crop fields running to a low horizon under a clear sky"><rect width="640" height="360" fill="#dbe8f4"/><circle cx="470" cy="150" r="34" fill="#f2b84b"/><path d="M0 200 Q120 170 240 192 T480 188 T640 196 V220 H0Z" fill="#8fb8dc"/><rect y="204" width="640" height="156" fill="#8fb35a"/><path d="M300 204 H340 L520 360 H200Z" fill="#6f9a4a"/><rect y="200" width="640" height="6" fill="#4a82b8"/></svg>`},parameters:{confection:{tag:`cf-image`}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+- [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): lays out several images.`,components:{"cf-image":{attributes:{caption:`caption`,corners:`corners`,framed:`framed`,ratio:`ratio`},defaults:{caption:``,corners:`rounded`,framed:!1,ratio:`16x9`}}},events:[]}}},P={name:`Default ratio with a caption`,args:{caption:`Mountain landscape.`,corners:`rounded`,framed:!1,ratio:`16x9`,innerHTML:`<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 640 360"
+  preserveAspectRatio="xMidYMid slice"
+  role="img"
+  aria-label="Illustration of snow-capped peaks above a pine forest under a clear sky"
+>
+  <rect width="640" height="360" fill="#dbe8f4" />
+  <circle cx="500" cy="82" r="30" fill="#f2b84b" />
+  <path
+    d="M0 250 L90 150 L150 200 L240 110 L340 220 L420 160 L520 240 L640 170 V360 H0Z"
+    fill="#8fb8dc"
+  />
+  <path
+    d="M-20 280 L120 120 L200 200 L290 70 L420 250 L520 150 L660 280 V360 H-20Z"
+    fill="#4a82b8"
+  />
+  <path
+    d="M290 70 L248 132 L276 122 L290 140 L306 118 L336 134Z"
+    fill="#ffffff"
+  />
+  <path d="M0 320 Q160 270 320 310 T640 290 V360 H0Z" fill="#1f4468" />
+  <path
+    d="M40 300 l-18 52 h36z M92 314 l-18 52 h36z M470 300 l-18 52 h36z M540 314 l-18 52 h36z"
+    fill="#2f6b4f"
+  />
+</svg>`},parameters:{confection:{tag:`cf-image`}}},F={name:`Ratio 4:3, framed`,args:{caption:`Alpine lake.`,corners:`rounded`,framed:!0,ratio:`4x3`,innerHTML:`<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 640 360"
+  preserveAspectRatio="xMidYMid slice"
+  role="img"
+  aria-label="Illustration of an alpine lake reflecting a mountain ridge"
+>
+  <rect width="640" height="360" fill="#dbe8f4" />
+  <circle cx="140" cy="70" r="24" fill="#f2b84b" />
+  <path
+    d="M0 200 L110 120 L190 170 L300 80 L420 190 L520 130 L640 200 V210 H0Z"
+    fill="#4a82b8"
+  />
+  <path
+    d="M300 80 L268 124 L292 118 L304 134 L318 114 L338 126Z"
+    fill="#ffffff"
+  />
+  <rect y="205" width="640" height="155" fill="#8fb8dc" />
+  <path
+    d="M0 330 Q80 318 160 330 T320 330 T480 330 T640 330"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="3"
+    opacity="0.7"
+  />
+  <path d="M0 360 V292 Q110 268 250 360Z" fill="#2f6b4f" />
+</svg>`},parameters:{confection:{tag:`cf-image`}}},I={name:`Wide, square corners`,args:{caption:``,corners:`square`,framed:!1,ratio:`21x9`,innerHTML:`<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 640 360"
+  preserveAspectRatio="xMidYMid slice"
+  role="img"
+  aria-label="Illustration of plains with crop fields running to a low horizon under a clear sky"
+>
+  <rect width="640" height="360" fill="#dbe8f4" />
+  <circle cx="470" cy="150" r="34" fill="#f2b84b" />
+  <path d="M0 200 Q120 170 240 192 T480 188 T640 196 V220 H0Z" fill="#8fb8dc" />
+  <rect y="204" width="640" height="156" fill="#8fb35a" />
+  <path d="M300 204 H340 L520 360 H200Z" fill="#6f9a4a" />
+  <rect y="200" width="640" height="6" fill="#4a82b8" />
+</svg>`},parameters:{confection:{tag:`cf-image`}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
   "name": "Default ratio with a caption",
   "args": {
     "caption": "Mountain landscape.",
     "corners": "rounded",
     "framed": false,
     "ratio": "16x9",
-    "innerHTML": "<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 640 360\\" preserveAspectRatio=\\"xMidYMid slice\\" role=\\"img\\" aria-label=\\"Illustration of snow-capped peaks above a pine forest under a clear sky\\"><rect width=\\"640\\" height=\\"360\\" fill=\\"#dbe8f4\\"/><circle cx=\\"500\\" cy=\\"82\\" r=\\"30\\" fill=\\"#f2b84b\\"/><path d=\\"M0 250 L90 150 L150 200 L240 110 L340 220 L420 160 L520 240 L640 170 V360 H0Z\\" fill=\\"#8fb8dc\\"/><path d=\\"M-20 280 L120 120 L200 200 L290 70 L420 250 L520 150 L660 280 V360 H-20Z\\" fill=\\"#4a82b8\\"/><path d=\\"M290 70 L248 132 L276 122 L290 140 L306 118 L336 134Z\\" fill=\\"#ffffff\\"/><path d=\\"M0 320 Q160 270 320 310 T640 290 V360 H0Z\\" fill=\\"#1f4468\\"/><path d=\\"M40 300 l-18 52 h36z M92 314 l-18 52 h36z M470 300 l-18 52 h36z M540 314 l-18 52 h36z\\" fill=\\"#2f6b4f\\"/></svg>"
+    "innerHTML": "<svg\\n  xmlns=\\"http://www.w3.org/2000/svg\\"\\n  viewBox=\\"0 0 640 360\\"\\n  preserveAspectRatio=\\"xMidYMid slice\\"\\n  role=\\"img\\"\\n  aria-label=\\"Illustration of snow-capped peaks above a pine forest under a clear sky\\"\\n>\\n  <rect width=\\"640\\" height=\\"360\\" fill=\\"#dbe8f4\\" />\\n  <circle cx=\\"500\\" cy=\\"82\\" r=\\"30\\" fill=\\"#f2b84b\\" />\\n  <path\\n    d=\\"M0 250 L90 150 L150 200 L240 110 L340 220 L420 160 L520 240 L640 170 V360 H0Z\\"\\n    fill=\\"#8fb8dc\\"\\n  />\\n  <path\\n    d=\\"M-20 280 L120 120 L200 200 L290 70 L420 250 L520 150 L660 280 V360 H-20Z\\"\\n    fill=\\"#4a82b8\\"\\n  />\\n  <path\\n    d=\\"M290 70 L248 132 L276 122 L290 140 L306 118 L336 134Z\\"\\n    fill=\\"#ffffff\\"\\n  />\\n  <path d=\\"M0 320 Q160 270 320 310 T640 290 V360 H0Z\\" fill=\\"#1f4468\\" />\\n  <path\\n    d=\\"M40 300 l-18 52 h36z M92 314 l-18 52 h36z M470 300 l-18 52 h36z M540 314 l-18 52 h36z\\"\\n    fill=\\"#2f6b4f\\"\\n  />\\n</svg>"
   },
   "parameters": {
     "confection": {
@@ -494,7 +702,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "corners": "rounded",
     "framed": true,
     "ratio": "4x3",
-    "innerHTML": "<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 640 360\\" preserveAspectRatio=\\"xMidYMid slice\\" role=\\"img\\" aria-label=\\"Illustration of an alpine lake reflecting a mountain ridge\\"><rect width=\\"640\\" height=\\"360\\" fill=\\"#dbe8f4\\"/><circle cx=\\"140\\" cy=\\"70\\" r=\\"24\\" fill=\\"#f2b84b\\"/><path d=\\"M0 200 L110 120 L190 170 L300 80 L420 190 L520 130 L640 200 V210 H0Z\\" fill=\\"#4a82b8\\"/><path d=\\"M300 80 L268 124 L292 118 L304 134 L318 114 L338 126Z\\" fill=\\"#ffffff\\"/><rect y=\\"205\\" width=\\"640\\" height=\\"155\\" fill=\\"#8fb8dc\\"/><path d=\\"M0 330 Q80 318 160 330 T320 330 T480 330 T640 330\\" fill=\\"none\\" stroke=\\"#ffffff\\" stroke-width=\\"3\\" opacity=\\"0.7\\"/><path d=\\"M0 360 V292 Q110 268 250 360Z\\" fill=\\"#2f6b4f\\"/></svg>"
+    "innerHTML": "<svg\\n  xmlns=\\"http://www.w3.org/2000/svg\\"\\n  viewBox=\\"0 0 640 360\\"\\n  preserveAspectRatio=\\"xMidYMid slice\\"\\n  role=\\"img\\"\\n  aria-label=\\"Illustration of an alpine lake reflecting a mountain ridge\\"\\n>\\n  <rect width=\\"640\\" height=\\"360\\" fill=\\"#dbe8f4\\" />\\n  <circle cx=\\"140\\" cy=\\"70\\" r=\\"24\\" fill=\\"#f2b84b\\" />\\n  <path\\n    d=\\"M0 200 L110 120 L190 170 L300 80 L420 190 L520 130 L640 200 V210 H0Z\\"\\n    fill=\\"#4a82b8\\"\\n  />\\n  <path\\n    d=\\"M300 80 L268 124 L292 118 L304 134 L318 114 L338 126Z\\"\\n    fill=\\"#ffffff\\"\\n  />\\n  <rect y=\\"205\\" width=\\"640\\" height=\\"155\\" fill=\\"#8fb8dc\\" />\\n  <path\\n    d=\\"M0 330 Q80 318 160 330 T320 330 T480 330 T640 330\\"\\n    fill=\\"none\\"\\n    stroke=\\"#ffffff\\"\\n    stroke-width=\\"3\\"\\n    opacity=\\"0.7\\"\\n  />\\n  <path d=\\"M0 360 V292 Q110 268 250 360Z\\" fill=\\"#2f6b4f\\" />\\n</svg>"
   },
   "parameters": {
     "confection": {
@@ -508,7 +716,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "corners": "square",
     "framed": false,
     "ratio": "21x9",
-    "innerHTML": "<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 640 360\\" preserveAspectRatio=\\"xMidYMid slice\\" role=\\"img\\" aria-label=\\"Illustration of plains with crop fields running to a low horizon under a clear sky\\"><rect width=\\"640\\" height=\\"360\\" fill=\\"#dbe8f4\\"/><circle cx=\\"470\\" cy=\\"150\\" r=\\"34\\" fill=\\"#f2b84b\\"/><path d=\\"M0 200 Q120 170 240 192 T480 188 T640 196 V220 H0Z\\" fill=\\"#8fb8dc\\"/><rect y=\\"204\\" width=\\"640\\" height=\\"156\\" fill=\\"#8fb35a\\"/><path d=\\"M300 204 H340 L520 360 H200Z\\" fill=\\"#6f9a4a\\"/><rect y=\\"200\\" width=\\"640\\" height=\\"6\\" fill=\\"#4a82b8\\"/></svg>"
+    "innerHTML": "<svg\\n  xmlns=\\"http://www.w3.org/2000/svg\\"\\n  viewBox=\\"0 0 640 360\\"\\n  preserveAspectRatio=\\"xMidYMid slice\\"\\n  role=\\"img\\"\\n  aria-label=\\"Illustration of plains with crop fields running to a low horizon under a clear sky\\"\\n>\\n  <rect width=\\"640\\" height=\\"360\\" fill=\\"#dbe8f4\\" />\\n  <circle cx=\\"470\\" cy=\\"150\\" r=\\"34\\" fill=\\"#f2b84b\\" />\\n  <path d=\\"M0 200 Q120 170 240 192 T480 188 T640 196 V220 H0Z\\" fill=\\"#8fb8dc\\" />\\n  <rect y=\\"204\\" width=\\"640\\" height=\\"156\\" fill=\\"#8fb35a\\" />\\n  <path d=\\"M300 204 H340 L520 360 H200Z\\" fill=\\"#6f9a4a\\" />\\n  <rect y=\\"200\\" width=\\"640\\" height=\\"6\\" fill=\\"#4a82b8\\" />\\n</svg>"
   },
   "parameters": {
     "confection": {
@@ -550,10 +758,26 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`skeleton-loader\`](?path=/docs/components-feedback-skeleton-loader--docs): the component that swaps placeholders for content. It draws every placeholder with \`skeleton-shape\`.
 - [\`card\`](?path=/docs/components-cards-card--docs): the shell of a placeholder card.
 - [\`avatar\`](?path=/docs/components-media-avatar--docs), [\`image\`](?path=/docs/components-media-image--docs): the content that a circle or a block stands for.
-- [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): the indicator for a job with a known length.`,components:{},events:[]}}},V={name:`Lines of text, three widths`,args:{innerHTML:`<div class="cf-stack cf-stack--tight" aria-busy="true"><span aria-hidden="true" class="cf-skeleton-shape"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--medium"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--short"></span><p class="cf-visually-hidden-text" role="status">Loading the project summary</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},H={name:`A loading card`,args:{innerHTML:`<div class="cf-stack" aria-busy="true"><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--circle"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--title"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--block"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--value"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--bar"></span><p class="cf-visually-hidden-text" role="status">Loading the project summary</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},U={name:`A loading panel`,args:{innerHTML:`<div class="cf-stack" aria-busy="true"><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--panel"></span><div class="cf-stack cf-stack--tight"><span aria-hidden="true" class="cf-skeleton-shape"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--medium"></span></div><p class="cf-visually-hidden-text" role="status">Loading the findings</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+- [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): the indicator for a job with a known length.`,components:{},events:[]}}},V={name:`Lines of text, three widths`,args:{innerHTML:`<div class="cf-stack cf-stack--tight" aria-busy="true">
+  <span aria-hidden="true" class="cf-skeleton-shape"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--medium"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--short"></span>
+  <p class="cf-visually-hidden-text" role="status">
+    Loading the project summary
+  </p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},H={name:`A loading card`,args:{innerHTML:`<div class="cf-stack" aria-busy="true">
+  <span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--circle"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--title"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--block"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--value"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--bar"></span>
+  <p class="cf-visually-hidden-text" role="status">
+    Loading the project summary
+  </p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},U={name:`A loading panel`,args:{innerHTML:`<div class="cf-stack" aria-busy="true">
+  <span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--panel"></span>
+  <div class="cf-stack cf-stack--tight">
+    <span aria-hidden="true" class="cf-skeleton-shape"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--medium"></span>
+  </div>
+  <p class="cf-visually-hidden-text" role="status">Loading the findings</p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
   "name": "Lines of text, three widths",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\" aria-busy=\\"true\\"><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--medium\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--short\\"></span><p class=\\"cf-visually-hidden-text\\" role=\\"status\\">Loading the project summary</p></div>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\" aria-busy=\\"true\\">\\n  <span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--medium\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--short\\"></span>\\n  <p class=\\"cf-visually-hidden-text\\" role=\\"status\\">\\n    Loading the project summary\\n  </p>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -566,7 +790,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...V.parameters?.docs?.source}}},H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
   "name": "A loading card",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack\\" aria-busy=\\"true\\"><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--circle\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--title\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--block\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--value\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--bar\\"></span><p class=\\"cf-visually-hidden-text\\" role=\\"status\\">Loading the project summary</p></div>"
+    "innerHTML": "<div class=\\"cf-stack\\" aria-busy=\\"true\\">\\n  <span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--circle\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--title\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--block\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--value\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--bar\\"></span>\\n  <p class=\\"cf-visually-hidden-text\\" role=\\"status\\">\\n    Loading the project summary\\n  </p>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -579,7 +803,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
   "name": "A loading panel",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack\\" aria-busy=\\"true\\"><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--panel\\"></span><div class=\\"cf-stack cf-stack--tight\\"><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--medium\\"></span></div><p class=\\"cf-visually-hidden-text\\" role=\\"status\\">Loading the findings</p></div>"
+    "innerHTML": "<div class=\\"cf-stack\\" aria-busy=\\"true\\">\\n  <span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--panel\\"></span>\\n  <div class=\\"cf-stack cf-stack--tight\\">\\n    <span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--medium\\"></span>\\n  </div>\\n  <p class=\\"cf-visually-hidden-text\\" role=\\"status\\">Loading the findings</p>\\n</div>"
   },
   "parameters": {
     "controls": {

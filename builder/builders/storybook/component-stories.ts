@@ -2,6 +2,8 @@
 // are plain data in the format of Storybook, which reads the names in them without running them. Decided here, without a file.
 import type { Component, Guidance, Item, LibraryDescription, Property } from '../../boundaries/library-description.ts';
 import type { Sample } from '../../../spec-support/sample.ts';
+import { formatHtml } from '../../storybook/format-html.ts';
+import { isKept } from '../../storybook/html-parts.ts';
 import { controlOf } from './controls.ts';
 import type { Known } from './controls.ts';
 import { titleOf } from './item-links.ts';
@@ -112,6 +114,9 @@ const attributesOf = ({ properties }: Component) =>
 const defaultsOf = ({ properties }: Component) =>
   Object.fromEntries(properties.flatMap((property) => (property.default === undefined ? [] : [[property.name, property.default]])));
 
+// The HTML in a sample, with the line breaks that a person sees in its control. A component whose spaces count keeps them.
+const contentOf = ({ tag = '', html }: Sample): string => (isKept(tag) ? html : formatHtml(html));
+
 // One sample as a story. Its controls start at the settings of the sample, and at the default for every other setting.
 function storyOf(sample: Sample, item: Item) {
   const component = item.components.find(({ tag }) => tag === sample.tag);
@@ -121,7 +126,7 @@ function storyOf(sample: Sample, item: Item) {
     args: {
       ...(component && defaultsOf(component)),
       ...sample.settings,
-      [HTML]: sample.html,
+      [HTML]: contentOf(sample),
       ...(sample.inner && { [INNER]: sample.inner }),
     },
     parameters: {

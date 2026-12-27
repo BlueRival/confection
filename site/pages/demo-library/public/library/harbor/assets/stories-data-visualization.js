@@ -1,4 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_LQOWSNCX as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>ne,Sample2:()=>i,Sample3:()=>a,__namedExportsOrder:()=>re,default:()=>te}),te,ne,i,a,re;function ie(){return(ie=e((()=>{n(),te={render:r,title:`Components/Data visualization/Area chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`DateNote[]`,detail:`export interface DateNote {
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_GV3GD7JQ as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>ne,Sample2:()=>i,Sample3:()=>a,__namedExportsOrder:()=>re,default:()=>te}),te,ne,i,a,re;function ie(){return(ie=e((()=>{n(),te={render:r,title:`Components/Data visualization/Area chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},annotations:{control:`object`,name:`annotations`,description:`Notes to place on the chart, each at a data point.`,table:{category:`Settings`,type:{summary:`DateNote[]`,detail:`export interface DateNote {
   date: string;
   series?: string;
   text: string;
@@ -2313,10 +2313,29 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-candlestick-chart"
     }
   }
-}`,...b.parameters?.docs?.source}}}})))()}var st=t({Sample1:()=>x,Sample2:()=>S,Sample3:()=>C,__namedExportsOrder:()=>lt,default:()=>ct}),ct,x,S,C,lt;function ut(){return(ut=e((()=>{n(),ct={render:r,title:`Components/Data visualization/Chart annotation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A chart annotation is a short note at one mark of a chart, so that a reader sees what is unusual about it without searching. Give the note to the chart in its `annotations` setting: the chart draws it, finds a clear place for it, and repeats it in the tooltip and in the table. Use these classes only for a chart that you draw yourself."}},confection:{guidance:'## When to use\n\n- One point that needs an explanation, such as a project with far more findings than its spend predicts.\n- An event that explains a change in the data, such as a launch.\n- At most 3 annotations in one chart.\n\n### Charts that take notes\n\nSet `annotations` to a list. Each note has a `text`, and it names its mark in one of three ways.\n\n- By category, `{ label, text }`: [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`candlestick-chart`](?path=/docs/components-data-visualization-candlestick-chart--docs), [`column-chart`](?path=/docs/components-data-visualization-column-chart--docs), [`combo-chart`](?path=/docs/components-data-visualization-combo-chart--docs), [`grouped-bar-chart`](?path=/docs/components-data-visualization-grouped-bar-chart--docs), [`throughput-chart`](?path=/docs/components-data-visualization-throughput-chart--docs), [`waterfall-chart`](?path=/docs/components-data-visualization-waterfall-chart--docs).\n- By date, `{ date, text }`: [`area-chart`](?path=/docs/components-data-visualization-area-chart--docs), [`burn-down-chart`](?path=/docs/components-data-visualization-burn-down-chart--docs), [`burn-up-chart`](?path=/docs/components-data-visualization-burn-up-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`stacked-area-chart`](?path=/docs/components-data-visualization-stacked-area-chart--docs).\n- By point, `{ id, text }`: [`bubble-chart`](?path=/docs/components-data-visualization-bubble-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs).\n\nIn a chart with several series, `series` holds the key of the one that the note belongs to.\n\n### Charts without notes\n\n- Their marks lie close together, so a note would cover the ones beside it: [`choropleth-map`](?path=/docs/components-data-visualization-choropleth-map--docs), [`diverging-bar-chart`](?path=/docs/components-data-visualization-diverging-bar-chart--docs), [`gantt-chart`](?path=/docs/components-data-visualization-gantt-chart--docs), [`heatmap`](?path=/docs/components-data-visualization-heatmap--docs), [`horizontal-bar-chart`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs), [`matrix-grid`](?path=/docs/components-data-visualization-matrix-grid--docs), [`pyramid-chart`](?path=/docs/components-data-visualization-pyramid-chart--docs), [`range-bar-chart`](?path=/docs/components-data-visualization-range-bar-chart--docs), [`region-map`](?path=/docs/components-data-visualization-region-map--docs), [`roadmap-chart`](?path=/docs/components-data-visualization-roadmap-chart--docs), [`stacked-bar-chart`](?path=/docs/components-data-visualization-stacked-bar-chart--docs), [`stacked-column-chart`](?path=/docs/components-data-visualization-stacked-column-chart--docs), [`status-strip`](?path=/docs/components-data-visualization-status-strip--docs), [`treemap`](?path=/docs/components-data-visualization-treemap--docs).\n- The room around the circle belongs to the names of the parts: [`donut-chart`](?path=/docs/components-data-visualization-donut-chart--docs), [`pie-chart`](?path=/docs/components-data-visualization-pie-chart--docs), [`radar-chart`](?path=/docs/components-data-visualization-radar-chart--docs), [`radial-bar-chart`](?path=/docs/components-data-visualization-radial-bar-chart--docs), [`radial-line-chart`](?path=/docs/components-data-visualization-radial-line-chart--docs).\n- Every part already has its name and its value beside it: [`funnel-chart`](?path=/docs/components-data-visualization-funnel-chart--docs), [`gauge`](?path=/docs/components-data-visualization-gauge--docs), [`meter-and-progress-chart`](?path=/docs/components-data-visualization-meter-and-progress-chart--docs), [`proportion-bar`](?path=/docs/components-data-visualization-proportion-bar--docs).\n- A bar is a range of values and not one thing: [`histogram`](?path=/docs/components-data-visualization-histogram--docs).\n- The chart is a small picture beside a number: [`mini-bars`](?path=/docs/components-data-visualization-mini-bars--docs), [`percent-sparkline`](?path=/docs/components-data-visualization-percent-sparkline--docs), [`ring-progress`](?path=/docs/components-data-visualization-ring-progress--docs), [`sparkline`](?path=/docs/components-data-visualization-sparkline--docs).\n- Another component draws it: [`multi-series-line-chart`](?path=/docs/components-data-visualization-multi-series-line-chart--docs) holds line charts, and [`echart`](?path=/docs/components-data-visualization-echarts-chart--docs) takes the marks of ECharts in its `option`.\n\nFor these, write the note in the `summary` of the chart.\n\n## When not to use\n\n- A label for every point: use direct labels or the tooltip.\n- A long explanation: put it in the `summary` of the chart.\n- A value to compare against: use [`reference-line`](?path=/docs/components-data-visualization-reference-line--docs).\n- A range of dates or values: describe the range in the `summary`.\n\n## Content rules\n\n1. State the point and its reason in a fact: "Most findings: 31, after the Q3 launch". Do not write "Look here".\n2. Use the same number format as the chart.\n3. Name the point the way the data names it: "storefront-prod".\n4. No exclamation marks, no humor, and no blame.\n\n## Accessibility\n\n- 1.1.1 Non-text content: the annotation is inside the `aria-hidden` plot, so the chart also reads its text with the point, shows it in the tooltip, and lists it in the data table.\n- 1.4.1 Use of color: the annotation uses a ring and a line, not a color.\n- 1.4.3 Contrast (minimum): the text is [`color.text.primary`](?path=/story/tokens-colors--all) on [`color.background.surface`](?path=/story/tokens-colors--all).\n- 1.4.11 Non-text contrast: the ring, the leader, and the box outline have at least 3:1 contrast with the surface.\n- ARIA pattern: None. The annotation is part of a drawing that is `aria-hidden`.\n\n## Related items\n\n- [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs): a chart of each kind that takes notes.\n- [`reference-line`](?path=/docs/components-data-visualization-reference-line--docs): a line at a value or a date.\n- [`chart-tooltip`](?path=/docs/components-data-visualization-chart-tooltip--docs): the hover reading that also shows the note.\n- [`chart-data-table`](?path=/docs/components-data-visualization-chart-data-table--docs): the table that lists the note.',components:{},events:[]}}},x={name:`On a category`,args:{innerHTML:`<cf-bar-chart data-inner="spend" label="Spend by team, October 2026" format="currency" category-label="Team" value-label="Spend" summary="Billing spent the most in October."></cf-bar-chart>`,innerSettings:{spend:{data:[{label:`Records`,value:58280},{label:`Storefront`,value:43490},{label:`Billing`,value:73910},{label:`Support`,value:29890}],annotations:[{label:`Billing`,text:`Loaded two years of old bills`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`On a date`,args:{innerHTML:`<cf-line-chart data-inner="visits" label="Visits a day, October 2026" summary="Visits rose by half on October 17 and stayed high."></cf-line-chart>`,innerSettings:{visits:{series:[{key:`visits`,label:`Visits`}],data:[{date:`2026-10-12`,values:{visits:410}},{date:`2026-10-13`,values:{visits:430}},{date:`2026-10-14`,values:{visits:425}},{date:`2026-10-15`,values:{visits:440}},{date:`2026-10-16`,values:{visits:435}},{date:`2026-10-17`,values:{visits:690}},{date:`2026-10-18`,values:{visits:640}},{date:`2026-10-19`,values:{visits:610}},{date:`2026-10-20`,values:{visits:595}},{date:`2026-10-21`,values:{visits:600}}],annotations:[{date:`2026-10-17`,text:`New booking page`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C={name:`On a point`,args:{innerHTML:`<cf-scatter-plot data-inner="projects" label="Open findings and monthly spend by project" x-label="Monthly spend" x-format="currency" y-label="Open findings" name-label="Project" summary="Records has twice as many findings as its spend suggests."></cf-scatter-plot>`,innerSettings:{projects:{data:[{id:`Storefront`,label:`Storefront`,x:5200,y:14,group:`live`},{id:`Booking`,label:`Booking`,x:3100,y:9,group:`live`},{id:`Records`,label:`Records`,x:6400,y:31,group:`live`},{id:`Billing`,label:`Billing`,x:7100,y:17,group:`live`},{id:`Search`,label:`Search`,x:1900,y:4,group:`live`},{id:`Mobile`,label:`Mobile`,x:4300,y:11,group:`live`}],groups:[{key:`live`,label:`Live projects`}],annotations:[{id:`Records`,text:`Most findings: 31, after the summer launch`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},lt=[`Sample1`,`Sample2`,`Sample3`],x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+}`,...b.parameters?.docs?.source}}}})))()}var st=t({Sample1:()=>x,Sample2:()=>S,Sample3:()=>C,__namedExportsOrder:()=>lt,default:()=>ct}),ct,x,S,C,lt;function ut(){return(ut=e((()=>{n(),ct={render:r,title:`Components/Data visualization/Chart annotation`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A chart annotation is a short note at one mark of a chart, so that a reader sees what is unusual about it without searching. Give the note to the chart in its `annotations` setting: the chart draws it, finds a clear place for it, and repeats it in the tooltip and in the table. Use these classes only for a chart that you draw yourself."}},confection:{guidance:'## When to use\n\n- One point that needs an explanation, such as a project with far more findings than its spend predicts.\n- An event that explains a change in the data, such as a launch.\n- At most 3 annotations in one chart.\n\n### Charts that take notes\n\nSet `annotations` to a list. Each note has a `text`, and it names its mark in one of three ways.\n\n- By category, `{ label, text }`: [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`candlestick-chart`](?path=/docs/components-data-visualization-candlestick-chart--docs), [`column-chart`](?path=/docs/components-data-visualization-column-chart--docs), [`combo-chart`](?path=/docs/components-data-visualization-combo-chart--docs), [`grouped-bar-chart`](?path=/docs/components-data-visualization-grouped-bar-chart--docs), [`throughput-chart`](?path=/docs/components-data-visualization-throughput-chart--docs), [`waterfall-chart`](?path=/docs/components-data-visualization-waterfall-chart--docs).\n- By date, `{ date, text }`: [`area-chart`](?path=/docs/components-data-visualization-area-chart--docs), [`burn-down-chart`](?path=/docs/components-data-visualization-burn-down-chart--docs), [`burn-up-chart`](?path=/docs/components-data-visualization-burn-up-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`stacked-area-chart`](?path=/docs/components-data-visualization-stacked-area-chart--docs).\n- By point, `{ id, text }`: [`bubble-chart`](?path=/docs/components-data-visualization-bubble-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs).\n\nIn a chart with several series, `series` holds the key of the one that the note belongs to.\n\n### Charts without notes\n\n- Their marks lie close together, so a note would cover the ones beside it: [`choropleth-map`](?path=/docs/components-data-visualization-choropleth-map--docs), [`diverging-bar-chart`](?path=/docs/components-data-visualization-diverging-bar-chart--docs), [`gantt-chart`](?path=/docs/components-data-visualization-gantt-chart--docs), [`heatmap`](?path=/docs/components-data-visualization-heatmap--docs), [`horizontal-bar-chart`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs), [`matrix-grid`](?path=/docs/components-data-visualization-matrix-grid--docs), [`pyramid-chart`](?path=/docs/components-data-visualization-pyramid-chart--docs), [`range-bar-chart`](?path=/docs/components-data-visualization-range-bar-chart--docs), [`region-map`](?path=/docs/components-data-visualization-region-map--docs), [`roadmap-chart`](?path=/docs/components-data-visualization-roadmap-chart--docs), [`stacked-bar-chart`](?path=/docs/components-data-visualization-stacked-bar-chart--docs), [`stacked-column-chart`](?path=/docs/components-data-visualization-stacked-column-chart--docs), [`status-strip`](?path=/docs/components-data-visualization-status-strip--docs), [`treemap`](?path=/docs/components-data-visualization-treemap--docs).\n- The room around the circle belongs to the names of the parts: [`donut-chart`](?path=/docs/components-data-visualization-donut-chart--docs), [`pie-chart`](?path=/docs/components-data-visualization-pie-chart--docs), [`radar-chart`](?path=/docs/components-data-visualization-radar-chart--docs), [`radial-bar-chart`](?path=/docs/components-data-visualization-radial-bar-chart--docs), [`radial-line-chart`](?path=/docs/components-data-visualization-radial-line-chart--docs).\n- Every part already has its name and its value beside it: [`funnel-chart`](?path=/docs/components-data-visualization-funnel-chart--docs), [`gauge`](?path=/docs/components-data-visualization-gauge--docs), [`meter-and-progress-chart`](?path=/docs/components-data-visualization-meter-and-progress-chart--docs), [`proportion-bar`](?path=/docs/components-data-visualization-proportion-bar--docs).\n- A bar is a range of values and not one thing: [`histogram`](?path=/docs/components-data-visualization-histogram--docs).\n- The chart is a small picture beside a number: [`mini-bars`](?path=/docs/components-data-visualization-mini-bars--docs), [`percent-sparkline`](?path=/docs/components-data-visualization-percent-sparkline--docs), [`ring-progress`](?path=/docs/components-data-visualization-ring-progress--docs), [`sparkline`](?path=/docs/components-data-visualization-sparkline--docs).\n- Another component draws it: [`multi-series-line-chart`](?path=/docs/components-data-visualization-multi-series-line-chart--docs) holds line charts, and [`echart`](?path=/docs/components-data-visualization-echarts-chart--docs) takes the marks of ECharts in its `option`.\n\nFor these, write the note in the `summary` of the chart.\n\n## When not to use\n\n- A label for every point: use direct labels or the tooltip.\n- A long explanation: put it in the `summary` of the chart.\n- A value to compare against: use [`reference-line`](?path=/docs/components-data-visualization-reference-line--docs).\n- A range of dates or values: describe the range in the `summary`.\n\n## Content rules\n\n1. State the point and its reason in a fact: "Most findings: 31, after the Q3 launch". Do not write "Look here".\n2. Use the same number format as the chart.\n3. Name the point the way the data names it: "storefront-prod".\n4. No exclamation marks, no humor, and no blame.\n\n## Accessibility\n\n- 1.1.1 Non-text content: the annotation is inside the `aria-hidden` plot, so the chart also reads its text with the point, shows it in the tooltip, and lists it in the data table.\n- 1.4.1 Use of color: the annotation uses a ring and a line, not a color.\n- 1.4.3 Contrast (minimum): the text is [`color.text.primary`](?path=/story/tokens-colors--all) on [`color.background.surface`](?path=/story/tokens-colors--all).\n- 1.4.11 Non-text contrast: the ring, the leader, and the box outline have at least 3:1 contrast with the surface.\n- ARIA pattern: None. The annotation is part of a drawing that is `aria-hidden`.\n\n## Related items\n\n- [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs): a chart of each kind that takes notes.\n- [`reference-line`](?path=/docs/components-data-visualization-reference-line--docs): a line at a value or a date.\n- [`chart-tooltip`](?path=/docs/components-data-visualization-chart-tooltip--docs): the hover reading that also shows the note.\n- [`chart-data-table`](?path=/docs/components-data-visualization-chart-data-table--docs): the table that lists the note.',components:{},events:[]}}},x={name:`On a category`,args:{innerHTML:`<cf-bar-chart
+  data-inner="spend"
+  label="Spend by team, October 2026"
+  format="currency"
+  category-label="Team"
+  value-label="Spend"
+  summary="Billing spent the most in October."
+></cf-bar-chart>`,innerSettings:{spend:{data:[{label:`Records`,value:58280},{label:`Storefront`,value:43490},{label:`Billing`,value:73910},{label:`Support`,value:29890}],annotations:[{label:`Billing`,text:`Loaded two years of old bills`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`On a date`,args:{innerHTML:`<cf-line-chart
+  data-inner="visits"
+  label="Visits a day, October 2026"
+  summary="Visits rose by half on October 17 and stayed high."
+></cf-line-chart>`,innerSettings:{visits:{series:[{key:`visits`,label:`Visits`}],data:[{date:`2026-10-12`,values:{visits:410}},{date:`2026-10-13`,values:{visits:430}},{date:`2026-10-14`,values:{visits:425}},{date:`2026-10-15`,values:{visits:440}},{date:`2026-10-16`,values:{visits:435}},{date:`2026-10-17`,values:{visits:690}},{date:`2026-10-18`,values:{visits:640}},{date:`2026-10-19`,values:{visits:610}},{date:`2026-10-20`,values:{visits:595}},{date:`2026-10-21`,values:{visits:600}}],annotations:[{date:`2026-10-17`,text:`New booking page`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C={name:`On a point`,args:{innerHTML:`<cf-scatter-plot
+  data-inner="projects"
+  label="Open findings and monthly spend by project"
+  x-label="Monthly spend"
+  x-format="currency"
+  y-label="Open findings"
+  name-label="Project"
+  summary="Records has twice as many findings as its spend suggests."
+></cf-scatter-plot>`,innerSettings:{projects:{data:[{id:`Storefront`,label:`Storefront`,x:5200,y:14,group:`live`},{id:`Booking`,label:`Booking`,x:3100,y:9,group:`live`},{id:`Records`,label:`Records`,x:6400,y:31,group:`live`},{id:`Billing`,label:`Billing`,x:7100,y:17,group:`live`},{id:`Search`,label:`Search`,x:1900,y:4,group:`live`},{id:`Mobile`,label:`Mobile`,x:4300,y:11,group:`live`}],groups:[{key:`live`,label:`Live projects`}],annotations:[{id:`Records`,text:`Most findings: 31, after the summer launch`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},lt=[`Sample1`,`Sample2`,`Sample3`],x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
   "name": "On a category",
   "args": {
-    "innerHTML": "<cf-bar-chart data-inner=\\"spend\\" label=\\"Spend by team, October 2026\\" format=\\"currency\\" category-label=\\"Team\\" value-label=\\"Spend\\" summary=\\"Billing spent the most in October.\\"></cf-bar-chart>",
+    "innerHTML": "<cf-bar-chart\\n  data-inner=\\"spend\\"\\n  label=\\"Spend by team, October 2026\\"\\n  format=\\"currency\\"\\n  category-label=\\"Team\\"\\n  value-label=\\"Spend\\"\\n  summary=\\"Billing spent the most in October.\\"\\n></cf-bar-chart>",
     "innerSettings": {
       "spend": {
         "data": [
@@ -2357,7 +2376,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "On a date",
   "args": {
-    "innerHTML": "<cf-line-chart data-inner=\\"visits\\" label=\\"Visits a day, October 2026\\" summary=\\"Visits rose by half on October 17 and stayed high.\\"></cf-line-chart>",
+    "innerHTML": "<cf-line-chart\\n  data-inner=\\"visits\\"\\n  label=\\"Visits a day, October 2026\\"\\n  summary=\\"Visits rose by half on October 17 and stayed high.\\"\\n></cf-line-chart>",
     "innerSettings": {
       "visits": {
         "series": [
@@ -2448,7 +2467,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
   "name": "On a point",
   "args": {
-    "innerHTML": "<cf-scatter-plot data-inner=\\"projects\\" label=\\"Open findings and monthly spend by project\\" x-label=\\"Monthly spend\\" x-format=\\"currency\\" y-label=\\"Open findings\\" name-label=\\"Project\\" summary=\\"Records has twice as many findings as its spend suggests.\\"></cf-scatter-plot>",
+    "innerHTML": "<cf-scatter-plot\\n  data-inner=\\"projects\\"\\n  label=\\"Open findings and monthly spend by project\\"\\n  x-label=\\"Monthly spend\\"\\n  x-format=\\"currency\\"\\n  y-label=\\"Open findings\\"\\n  name-label=\\"Project\\"\\n  summary=\\"Records has twice as many findings as its spend suggests.\\"\\n></cf-scatter-plot>",
     "innerSettings": {
       "projects": {
         "data": [
@@ -2520,10 +2539,214 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   }
 }`,...C.parameters?.docs?.source}}}})))()}var dt=t({Sample1:()=>w,Sample2:()=>T,Sample3:()=>E,__namedExportsOrder:()=>pt,default:()=>ft}),ft,w,T,E,pt;function mt(){return(mt=e((()=>{n(),ft={render:r,title:`Components/Data visualization/Chart axis`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A chart axis draws the tick labels, gridlines, baseline, category labels, and value labels that a chart shares.
 
-\`.cf-chart-axis\``}},confection:{guidance:"## When to use\n\n- Every chart with a scale uses the axis parts: [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`horizontal-bar-chart`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs), [`column-chart`](?path=/docs/components-data-visualization-column-chart--docs), [`stacked-bar-chart`](?path=/docs/components-data-visualization-stacked-bar-chart--docs), and [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs).\n- The same parts set the plot frame, the focus ring, the hover tint, and the summary line of every chart.\n\n## When not to use\n\n- A chart without a scale, such as [`donut-chart`](?path=/docs/components-data-visualization-donut-chart--docs) and [`sparkline`](?path=/docs/components-data-visualization-sparkline--docs), uses only the frame, the summary, and the tooltip.\n- Do not use these parts outside a chart. A table of figures uses [`data-table`](?path=/docs/components-data-display-data-table--docs).\n\n## Content rules\n\n1. State the unit once, in the chart title or the value label of the data table, and let ticks carry the number.\n2. Write tick labels as the reader writes numbers: $20K, 1,200, 94.8%.\n3. Write category names in sentence case, as the people of the account say them.\n4. Write the summary as one sentence that states the main finding, and end it with a period.\n\n## Accessibility\n\n- 1.4.3 Contrast (minimum): tick labels, category labels, and the summary use [`color.text.secondary`](?path=/story/tokens-colors--all) or [`color.text.primary`](?path=/story/tokens-colors--all) and meet 4.5:1 against the surface in both modes.\n- 1.4.11 Non-text contrast: the baseline meets 3:1 against the surface. Gridlines are decorative, because every value is also in text.\n- 1.4.4 Resize text: labels keep the type size of the system and do not shrink with the chart.\n- 2.4.7 Focus visible: the plot shows the focus ring.\n- 1.4.1 Use of color: the axis labels state the categories and values in text.\n- ARIA pattern: no APG pattern. The drawing is hidden from assistive technology, and the plot is a named group.\n\n## Related items\n\n- [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`horizontal-bar-chart`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs), [`column-chart`](?path=/docs/components-data-visualization-column-chart--docs), [`stacked-bar-chart`](?path=/docs/components-data-visualization-stacked-bar-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs): use the axis.\n- [`chart-tooltip`](?path=/docs/components-data-visualization-chart-tooltip--docs): the panel that shows a value.\n- [`chart-data-table`](?path=/docs/components-data-visualization-chart-data-table--docs): the same values as a table.",components:{},events:[]}}},w={name:`Money ticks`,args:{innerHTML:`<figure class="cf-chart-axis"><div class="cf-chart-axis__plot" style="--chart-axis-plot-block-size: 160px"><svg class="cf-chart-axis__svg" viewBox="0 0 400 160" width="400" height="160" role="img" aria-label="Axis"><line class="cf-chart-axis__baseline" x1="50" x2="380" y1="130" y2="130"></line><text class="cf-chart-axis__tick" x="44" y="134" text-anchor="end">$0</text><line class="cf-chart-axis__grid" x1="50" x2="380" y1="102.5" y2="102.5"></line><text class="cf-chart-axis__tick" x="44" y="106.5" text-anchor="end">$20K</text><line class="cf-chart-axis__grid" x1="50" x2="380" y1="75" y2="75"></line><text class="cf-chart-axis__tick" x="44" y="79" text-anchor="end">$40K</text><line class="cf-chart-axis__grid" x1="50" x2="380" y1="47.5" y2="47.5"></line><text class="cf-chart-axis__tick" x="44" y="51.5" text-anchor="end">$60K</text><line class="cf-chart-axis__grid" x1="50" x2="380" y1="20" y2="20"></line><text class="cf-chart-axis__tick" x="44" y="24" text-anchor="end">$80K</text><text class="cf-chart-axis__category" x="91.25" y="150" text-anchor="middle">Records</text><text class="cf-chart-axis__category cf-chart-axis__category--active" x="173.75" y="150" text-anchor="middle">Billing</text><text class="cf-chart-axis__category" x="256.25" y="150" text-anchor="middle">Support</text><text class="cf-chart-axis__category" x="338.75" y="150" text-anchor="middle">Platform</text></svg></div><figcaption class="cf-chart-axis__summary">The value axis runs from $0 to $80K in steps of $20K. Billing is the active category.</figcaption></figure>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},T={name:`Count ticks`,args:{innerHTML:`<figure class="cf-chart-axis"><div class="cf-chart-axis__plot" style="--chart-axis-plot-block-size: 160px"><svg class="cf-chart-axis__svg" viewBox="0 0 400 160" width="400" height="160" role="img" aria-label="Axis"><line class="cf-chart-axis__baseline" x1="50" x2="380" y1="130" y2="130"></line><text class="cf-chart-axis__tick" x="44" y="134" text-anchor="end">0</text><line class="cf-chart-axis__grid" x1="50" x2="380" y1="102.5" y2="102.5"></line><text class="cf-chart-axis__tick" x="44" y="106.5" text-anchor="end">20</text><line class="cf-chart-axis__grid" x1="50" x2="380" y1="75" y2="75"></line><text class="cf-chart-axis__tick" x="44" y="79" text-anchor="end">40</text><line class="cf-chart-axis__grid" x1="50" x2="380" y1="47.5" y2="47.5"></line><text class="cf-chart-axis__tick" x="44" y="51.5" text-anchor="end">60</text><line class="cf-chart-axis__grid" x1="50" x2="380" y1="20" y2="20"></line><text class="cf-chart-axis__tick" x="44" y="24" text-anchor="end">80</text><text class="cf-chart-axis__category" x="91.25" y="150" text-anchor="middle">Critical</text><text class="cf-chart-axis__category cf-chart-axis__category--active" x="173.75" y="150" text-anchor="middle">High</text><text class="cf-chart-axis__category" x="256.25" y="150" text-anchor="middle">Medium</text><text class="cf-chart-axis__category" x="338.75" y="150" text-anchor="middle">Low</text></svg></div><figcaption class="cf-chart-axis__summary">The value axis runs from 0 to 80 in steps of 20. High is the active category.</figcaption></figure>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},E={name:`Percent ticks`,args:{innerHTML:`<figure class="cf-chart-axis"><div class="cf-chart-axis__plot" style="--chart-axis-plot-block-size: 160px"><svg class="cf-chart-axis__svg" viewBox="0 0 400 160" width="400" height="160" role="img" aria-label="Axis"><line class="cf-chart-axis__baseline" x1="50" x2="380" y1="130" y2="130"></line><text class="cf-chart-axis__tick" x="44" y="134" text-anchor="end">90%</text><line class="cf-chart-axis__grid" x1="50" x2="380" y1="102.5" y2="102.5"></line><text class="cf-chart-axis__tick" x="44" y="106.5" text-anchor="end">92.5%</text><line class="cf-chart-axis__grid" x1="50" x2="380" y1="75" y2="75"></line><text class="cf-chart-axis__tick" x="44" y="79" text-anchor="end">95%</text><line class="cf-chart-axis__grid" x1="50" x2="380" y1="47.5" y2="47.5"></line><text class="cf-chart-axis__tick" x="44" y="51.5" text-anchor="end">97.5%</text><line class="cf-chart-axis__grid" x1="50" x2="380" y1="20" y2="20"></line><text class="cf-chart-axis__tick" x="44" y="24" text-anchor="end">100%</text><text class="cf-chart-axis__category" x="91.25" y="150" text-anchor="middle">Records</text><text class="cf-chart-axis__category cf-chart-axis__category--active" x="173.75" y="150" text-anchor="middle">Billing</text><text class="cf-chart-axis__category" x="256.25" y="150" text-anchor="middle">Support</text><text class="cf-chart-axis__category" x="338.75" y="150" text-anchor="middle">Platform</text></svg></div><figcaption class="cf-chart-axis__summary">The value axis starts at 90%, not at 0, and runs to 100% in steps of 2.5%. Billing is the active category.</figcaption></figure>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},pt=[`Sample1`,`Sample2`,`Sample3`],w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
+\`.cf-chart-axis\``}},confection:{guidance:"## When to use\n\n- Every chart with a scale uses the axis parts: [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`horizontal-bar-chart`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs), [`column-chart`](?path=/docs/components-data-visualization-column-chart--docs), [`stacked-bar-chart`](?path=/docs/components-data-visualization-stacked-bar-chart--docs), and [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs).\n- The same parts set the plot frame, the focus ring, the hover tint, and the summary line of every chart.\n\n## When not to use\n\n- A chart without a scale, such as [`donut-chart`](?path=/docs/components-data-visualization-donut-chart--docs) and [`sparkline`](?path=/docs/components-data-visualization-sparkline--docs), uses only the frame, the summary, and the tooltip.\n- Do not use these parts outside a chart. A table of figures uses [`data-table`](?path=/docs/components-data-display-data-table--docs).\n\n## Content rules\n\n1. State the unit once, in the chart title or the value label of the data table, and let ticks carry the number.\n2. Write tick labels as the reader writes numbers: $20K, 1,200, 94.8%.\n3. Write category names in sentence case, as the people of the account say them.\n4. Write the summary as one sentence that states the main finding, and end it with a period.\n\n## Accessibility\n\n- 1.4.3 Contrast (minimum): tick labels, category labels, and the summary use [`color.text.secondary`](?path=/story/tokens-colors--all) or [`color.text.primary`](?path=/story/tokens-colors--all) and meet 4.5:1 against the surface in both modes.\n- 1.4.11 Non-text contrast: the baseline meets 3:1 against the surface. Gridlines are decorative, because every value is also in text.\n- 1.4.4 Resize text: labels keep the type size of the system and do not shrink with the chart.\n- 2.4.7 Focus visible: the plot shows the focus ring.\n- 1.4.1 Use of color: the axis labels state the categories and values in text.\n- ARIA pattern: no APG pattern. The drawing is hidden from assistive technology, and the plot is a named group.\n\n## Related items\n\n- [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`horizontal-bar-chart`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs), [`column-chart`](?path=/docs/components-data-visualization-column-chart--docs), [`stacked-bar-chart`](?path=/docs/components-data-visualization-stacked-bar-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs): use the axis.\n- [`chart-tooltip`](?path=/docs/components-data-visualization-chart-tooltip--docs): the panel that shows a value.\n- [`chart-data-table`](?path=/docs/components-data-visualization-chart-data-table--docs): the same values as a table.",components:{},events:[]}}},w={name:`Money ticks`,args:{innerHTML:`<figure class="cf-chart-axis">
+  <div class="cf-chart-axis__plot" style="--chart-axis-plot-block-size: 160px">
+    <svg
+      class="cf-chart-axis__svg"
+      viewBox="0 0 400 160"
+      width="400"
+      height="160"
+      role="img"
+      aria-label="Axis"
+    >
+      <line class="cf-chart-axis__baseline" x1="50" x2="380" y1="130" y2="130"></line>
+      <text class="cf-chart-axis__tick" x="44" y="134" text-anchor="end">
+        $0
+      </text>
+      <line class="cf-chart-axis__grid" x1="50" x2="380" y1="102.5" y2="102.5"></line>
+      <text class="cf-chart-axis__tick" x="44" y="106.5" text-anchor="end">
+        $20K
+      </text>
+      <line class="cf-chart-axis__grid" x1="50" x2="380" y1="75" y2="75"></line>
+      <text class="cf-chart-axis__tick" x="44" y="79" text-anchor="end">
+        $40K
+      </text>
+      <line class="cf-chart-axis__grid" x1="50" x2="380" y1="47.5" y2="47.5"></line>
+      <text class="cf-chart-axis__tick" x="44" y="51.5" text-anchor="end">
+        $60K
+      </text>
+      <line class="cf-chart-axis__grid" x1="50" x2="380" y1="20" y2="20"></line>
+      <text class="cf-chart-axis__tick" x="44" y="24" text-anchor="end">
+        $80K
+      </text>
+      <text
+        class="cf-chart-axis__category"
+        x="91.25"
+        y="150"
+        text-anchor="middle"
+      >
+        Records
+      </text>
+      <text
+        class="cf-chart-axis__category cf-chart-axis__category--active"
+        x="173.75"
+        y="150"
+        text-anchor="middle"
+      >
+        Billing
+      </text>
+      <text
+        class="cf-chart-axis__category"
+        x="256.25"
+        y="150"
+        text-anchor="middle"
+      >
+        Support
+      </text>
+      <text
+        class="cf-chart-axis__category"
+        x="338.75"
+        y="150"
+        text-anchor="middle"
+      >
+        Platform
+      </text>
+    </svg>
+  </div>
+  <figcaption class="cf-chart-axis__summary">
+    The value axis runs from $0 to $80K in steps of $20K. Billing is the active
+    category.
+  </figcaption>
+</figure>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},T={name:`Count ticks`,args:{innerHTML:`<figure class="cf-chart-axis">
+  <div class="cf-chart-axis__plot" style="--chart-axis-plot-block-size: 160px">
+    <svg
+      class="cf-chart-axis__svg"
+      viewBox="0 0 400 160"
+      width="400"
+      height="160"
+      role="img"
+      aria-label="Axis"
+    >
+      <line class="cf-chart-axis__baseline" x1="50" x2="380" y1="130" y2="130"></line>
+      <text class="cf-chart-axis__tick" x="44" y="134" text-anchor="end">
+        0
+      </text>
+      <line class="cf-chart-axis__grid" x1="50" x2="380" y1="102.5" y2="102.5"></line>
+      <text class="cf-chart-axis__tick" x="44" y="106.5" text-anchor="end">
+        20
+      </text>
+      <line class="cf-chart-axis__grid" x1="50" x2="380" y1="75" y2="75"></line>
+      <text class="cf-chart-axis__tick" x="44" y="79" text-anchor="end">
+        40
+      </text>
+      <line class="cf-chart-axis__grid" x1="50" x2="380" y1="47.5" y2="47.5"></line>
+      <text class="cf-chart-axis__tick" x="44" y="51.5" text-anchor="end">
+        60
+      </text>
+      <line class="cf-chart-axis__grid" x1="50" x2="380" y1="20" y2="20"></line>
+      <text class="cf-chart-axis__tick" x="44" y="24" text-anchor="end">
+        80
+      </text>
+      <text
+        class="cf-chart-axis__category"
+        x="91.25"
+        y="150"
+        text-anchor="middle"
+      >
+        Critical
+      </text>
+      <text
+        class="cf-chart-axis__category cf-chart-axis__category--active"
+        x="173.75"
+        y="150"
+        text-anchor="middle"
+      >
+        High
+      </text>
+      <text
+        class="cf-chart-axis__category"
+        x="256.25"
+        y="150"
+        text-anchor="middle"
+      >
+        Medium
+      </text>
+      <text
+        class="cf-chart-axis__category"
+        x="338.75"
+        y="150"
+        text-anchor="middle"
+      >
+        Low
+      </text>
+    </svg>
+  </div>
+  <figcaption class="cf-chart-axis__summary">
+    The value axis runs from 0 to 80 in steps of 20. High is the active
+    category.
+  </figcaption>
+</figure>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},E={name:`Percent ticks`,args:{innerHTML:`<figure class="cf-chart-axis">
+  <div class="cf-chart-axis__plot" style="--chart-axis-plot-block-size: 160px">
+    <svg
+      class="cf-chart-axis__svg"
+      viewBox="0 0 400 160"
+      width="400"
+      height="160"
+      role="img"
+      aria-label="Axis"
+    >
+      <line class="cf-chart-axis__baseline" x1="50" x2="380" y1="130" y2="130"></line>
+      <text class="cf-chart-axis__tick" x="44" y="134" text-anchor="end">
+        90%
+      </text>
+      <line class="cf-chart-axis__grid" x1="50" x2="380" y1="102.5" y2="102.5"></line>
+      <text class="cf-chart-axis__tick" x="44" y="106.5" text-anchor="end">
+        92.5%
+      </text>
+      <line class="cf-chart-axis__grid" x1="50" x2="380" y1="75" y2="75"></line>
+      <text class="cf-chart-axis__tick" x="44" y="79" text-anchor="end">
+        95%
+      </text>
+      <line class="cf-chart-axis__grid" x1="50" x2="380" y1="47.5" y2="47.5"></line>
+      <text class="cf-chart-axis__tick" x="44" y="51.5" text-anchor="end">
+        97.5%
+      </text>
+      <line class="cf-chart-axis__grid" x1="50" x2="380" y1="20" y2="20"></line>
+      <text class="cf-chart-axis__tick" x="44" y="24" text-anchor="end">
+        100%
+      </text>
+      <text
+        class="cf-chart-axis__category"
+        x="91.25"
+        y="150"
+        text-anchor="middle"
+      >
+        Records
+      </text>
+      <text
+        class="cf-chart-axis__category cf-chart-axis__category--active"
+        x="173.75"
+        y="150"
+        text-anchor="middle"
+      >
+        Billing
+      </text>
+      <text
+        class="cf-chart-axis__category"
+        x="256.25"
+        y="150"
+        text-anchor="middle"
+      >
+        Support
+      </text>
+      <text
+        class="cf-chart-axis__category"
+        x="338.75"
+        y="150"
+        text-anchor="middle"
+      >
+        Platform
+      </text>
+    </svg>
+  </div>
+  <figcaption class="cf-chart-axis__summary">
+    The value axis starts at 90%, not at 0, and runs to 100% in steps of 2.5%.
+    Billing is the active category.
+  </figcaption>
+</figure>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},pt=[`Sample1`,`Sample2`,`Sample3`],w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
   "name": "Money ticks",
   "args": {
-    "innerHTML": "<figure class=\\"cf-chart-axis\\"><div class=\\"cf-chart-axis__plot\\" style=\\"--chart-axis-plot-block-size: 160px\\"><svg class=\\"cf-chart-axis__svg\\" viewBox=\\"0 0 400 160\\" width=\\"400\\" height=\\"160\\" role=\\"img\\" aria-label=\\"Axis\\"><line class=\\"cf-chart-axis__baseline\\" x1=\\"50\\" x2=\\"380\\" y1=\\"130\\" y2=\\"130\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"134\\" text-anchor=\\"end\\">$0</text><line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"102.5\\" y2=\\"102.5\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"106.5\\" text-anchor=\\"end\\">$20K</text><line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"75\\" y2=\\"75\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"79\\" text-anchor=\\"end\\">$40K</text><line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"47.5\\" y2=\\"47.5\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"51.5\\" text-anchor=\\"end\\">$60K</text><line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"20\\" y2=\\"20\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"24\\" text-anchor=\\"end\\">$80K</text><text class=\\"cf-chart-axis__category\\" x=\\"91.25\\" y=\\"150\\" text-anchor=\\"middle\\">Records</text><text class=\\"cf-chart-axis__category cf-chart-axis__category--active\\" x=\\"173.75\\" y=\\"150\\" text-anchor=\\"middle\\">Billing</text><text class=\\"cf-chart-axis__category\\" x=\\"256.25\\" y=\\"150\\" text-anchor=\\"middle\\">Support</text><text class=\\"cf-chart-axis__category\\" x=\\"338.75\\" y=\\"150\\" text-anchor=\\"middle\\">Platform</text></svg></div><figcaption class=\\"cf-chart-axis__summary\\">The value axis runs from $0 to $80K in steps of $20K. Billing is the active category.</figcaption></figure>"
+    "innerHTML": "<figure class=\\"cf-chart-axis\\">\\n  <div class=\\"cf-chart-axis__plot\\" style=\\"--chart-axis-plot-block-size: 160px\\">\\n    <svg\\n      class=\\"cf-chart-axis__svg\\"\\n      viewBox=\\"0 0 400 160\\"\\n      width=\\"400\\"\\n      height=\\"160\\"\\n      role=\\"img\\"\\n      aria-label=\\"Axis\\"\\n    >\\n      <line class=\\"cf-chart-axis__baseline\\" x1=\\"50\\" x2=\\"380\\" y1=\\"130\\" y2=\\"130\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"134\\" text-anchor=\\"end\\">\\n        $0\\n      </text>\\n      <line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"102.5\\" y2=\\"102.5\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"106.5\\" text-anchor=\\"end\\">\\n        $20K\\n      </text>\\n      <line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"75\\" y2=\\"75\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"79\\" text-anchor=\\"end\\">\\n        $40K\\n      </text>\\n      <line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"47.5\\" y2=\\"47.5\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"51.5\\" text-anchor=\\"end\\">\\n        $60K\\n      </text>\\n      <line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"20\\" y2=\\"20\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"24\\" text-anchor=\\"end\\">\\n        $80K\\n      </text>\\n      <text\\n        class=\\"cf-chart-axis__category\\"\\n        x=\\"91.25\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n      >\\n        Records\\n      </text>\\n      <text\\n        class=\\"cf-chart-axis__category cf-chart-axis__category--active\\"\\n        x=\\"173.75\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n      >\\n        Billing\\n      </text>\\n      <text\\n        class=\\"cf-chart-axis__category\\"\\n        x=\\"256.25\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n      >\\n        Support\\n      </text>\\n      <text\\n        class=\\"cf-chart-axis__category\\"\\n        x=\\"338.75\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n      >\\n        Platform\\n      </text>\\n    </svg>\\n  </div>\\n  <figcaption class=\\"cf-chart-axis__summary\\">\\n    The value axis runs from $0 to $80K in steps of $20K. Billing is the active\\n    category.\\n  </figcaption>\\n</figure>"
   },
   "parameters": {
     "controls": {
@@ -2536,7 +2759,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...w.parameters?.docs?.source}}},T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
   "name": "Count ticks",
   "args": {
-    "innerHTML": "<figure class=\\"cf-chart-axis\\"><div class=\\"cf-chart-axis__plot\\" style=\\"--chart-axis-plot-block-size: 160px\\"><svg class=\\"cf-chart-axis__svg\\" viewBox=\\"0 0 400 160\\" width=\\"400\\" height=\\"160\\" role=\\"img\\" aria-label=\\"Axis\\"><line class=\\"cf-chart-axis__baseline\\" x1=\\"50\\" x2=\\"380\\" y1=\\"130\\" y2=\\"130\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"134\\" text-anchor=\\"end\\">0</text><line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"102.5\\" y2=\\"102.5\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"106.5\\" text-anchor=\\"end\\">20</text><line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"75\\" y2=\\"75\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"79\\" text-anchor=\\"end\\">40</text><line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"47.5\\" y2=\\"47.5\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"51.5\\" text-anchor=\\"end\\">60</text><line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"20\\" y2=\\"20\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"24\\" text-anchor=\\"end\\">80</text><text class=\\"cf-chart-axis__category\\" x=\\"91.25\\" y=\\"150\\" text-anchor=\\"middle\\">Critical</text><text class=\\"cf-chart-axis__category cf-chart-axis__category--active\\" x=\\"173.75\\" y=\\"150\\" text-anchor=\\"middle\\">High</text><text class=\\"cf-chart-axis__category\\" x=\\"256.25\\" y=\\"150\\" text-anchor=\\"middle\\">Medium</text><text class=\\"cf-chart-axis__category\\" x=\\"338.75\\" y=\\"150\\" text-anchor=\\"middle\\">Low</text></svg></div><figcaption class=\\"cf-chart-axis__summary\\">The value axis runs from 0 to 80 in steps of 20. High is the active category.</figcaption></figure>"
+    "innerHTML": "<figure class=\\"cf-chart-axis\\">\\n  <div class=\\"cf-chart-axis__plot\\" style=\\"--chart-axis-plot-block-size: 160px\\">\\n    <svg\\n      class=\\"cf-chart-axis__svg\\"\\n      viewBox=\\"0 0 400 160\\"\\n      width=\\"400\\"\\n      height=\\"160\\"\\n      role=\\"img\\"\\n      aria-label=\\"Axis\\"\\n    >\\n      <line class=\\"cf-chart-axis__baseline\\" x1=\\"50\\" x2=\\"380\\" y1=\\"130\\" y2=\\"130\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"134\\" text-anchor=\\"end\\">\\n        0\\n      </text>\\n      <line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"102.5\\" y2=\\"102.5\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"106.5\\" text-anchor=\\"end\\">\\n        20\\n      </text>\\n      <line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"75\\" y2=\\"75\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"79\\" text-anchor=\\"end\\">\\n        40\\n      </text>\\n      <line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"47.5\\" y2=\\"47.5\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"51.5\\" text-anchor=\\"end\\">\\n        60\\n      </text>\\n      <line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"20\\" y2=\\"20\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"24\\" text-anchor=\\"end\\">\\n        80\\n      </text>\\n      <text\\n        class=\\"cf-chart-axis__category\\"\\n        x=\\"91.25\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n      >\\n        Critical\\n      </text>\\n      <text\\n        class=\\"cf-chart-axis__category cf-chart-axis__category--active\\"\\n        x=\\"173.75\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n      >\\n        High\\n      </text>\\n      <text\\n        class=\\"cf-chart-axis__category\\"\\n        x=\\"256.25\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n      >\\n        Medium\\n      </text>\\n      <text\\n        class=\\"cf-chart-axis__category\\"\\n        x=\\"338.75\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n      >\\n        Low\\n      </text>\\n    </svg>\\n  </div>\\n  <figcaption class=\\"cf-chart-axis__summary\\">\\n    The value axis runs from 0 to 80 in steps of 20. High is the active\\n    category.\\n  </figcaption>\\n</figure>"
   },
   "parameters": {
     "controls": {
@@ -2549,7 +2772,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...T.parameters?.docs?.source}}},E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
   "name": "Percent ticks",
   "args": {
-    "innerHTML": "<figure class=\\"cf-chart-axis\\"><div class=\\"cf-chart-axis__plot\\" style=\\"--chart-axis-plot-block-size: 160px\\"><svg class=\\"cf-chart-axis__svg\\" viewBox=\\"0 0 400 160\\" width=\\"400\\" height=\\"160\\" role=\\"img\\" aria-label=\\"Axis\\"><line class=\\"cf-chart-axis__baseline\\" x1=\\"50\\" x2=\\"380\\" y1=\\"130\\" y2=\\"130\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"134\\" text-anchor=\\"end\\">90%</text><line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"102.5\\" y2=\\"102.5\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"106.5\\" text-anchor=\\"end\\">92.5%</text><line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"75\\" y2=\\"75\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"79\\" text-anchor=\\"end\\">95%</text><line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"47.5\\" y2=\\"47.5\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"51.5\\" text-anchor=\\"end\\">97.5%</text><line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"20\\" y2=\\"20\\"></line><text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"24\\" text-anchor=\\"end\\">100%</text><text class=\\"cf-chart-axis__category\\" x=\\"91.25\\" y=\\"150\\" text-anchor=\\"middle\\">Records</text><text class=\\"cf-chart-axis__category cf-chart-axis__category--active\\" x=\\"173.75\\" y=\\"150\\" text-anchor=\\"middle\\">Billing</text><text class=\\"cf-chart-axis__category\\" x=\\"256.25\\" y=\\"150\\" text-anchor=\\"middle\\">Support</text><text class=\\"cf-chart-axis__category\\" x=\\"338.75\\" y=\\"150\\" text-anchor=\\"middle\\">Platform</text></svg></div><figcaption class=\\"cf-chart-axis__summary\\">The value axis starts at 90%, not at 0, and runs to 100% in steps of 2.5%. Billing is the active category.</figcaption></figure>"
+    "innerHTML": "<figure class=\\"cf-chart-axis\\">\\n  <div class=\\"cf-chart-axis__plot\\" style=\\"--chart-axis-plot-block-size: 160px\\">\\n    <svg\\n      class=\\"cf-chart-axis__svg\\"\\n      viewBox=\\"0 0 400 160\\"\\n      width=\\"400\\"\\n      height=\\"160\\"\\n      role=\\"img\\"\\n      aria-label=\\"Axis\\"\\n    >\\n      <line class=\\"cf-chart-axis__baseline\\" x1=\\"50\\" x2=\\"380\\" y1=\\"130\\" y2=\\"130\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"134\\" text-anchor=\\"end\\">\\n        90%\\n      </text>\\n      <line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"102.5\\" y2=\\"102.5\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"106.5\\" text-anchor=\\"end\\">\\n        92.5%\\n      </text>\\n      <line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"75\\" y2=\\"75\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"79\\" text-anchor=\\"end\\">\\n        95%\\n      </text>\\n      <line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"47.5\\" y2=\\"47.5\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"51.5\\" text-anchor=\\"end\\">\\n        97.5%\\n      </text>\\n      <line class=\\"cf-chart-axis__grid\\" x1=\\"50\\" x2=\\"380\\" y1=\\"20\\" y2=\\"20\\"></line>\\n      <text class=\\"cf-chart-axis__tick\\" x=\\"44\\" y=\\"24\\" text-anchor=\\"end\\">\\n        100%\\n      </text>\\n      <text\\n        class=\\"cf-chart-axis__category\\"\\n        x=\\"91.25\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n      >\\n        Records\\n      </text>\\n      <text\\n        class=\\"cf-chart-axis__category cf-chart-axis__category--active\\"\\n        x=\\"173.75\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n      >\\n        Billing\\n      </text>\\n      <text\\n        class=\\"cf-chart-axis__category\\"\\n        x=\\"256.25\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n      >\\n        Support\\n      </text>\\n      <text\\n        class=\\"cf-chart-axis__category\\"\\n        x=\\"338.75\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n      >\\n        Platform\\n      </text>\\n    </svg>\\n  </div>\\n  <figcaption class=\\"cf-chart-axis__summary\\">\\n    The value axis starts at 90%, not at 0, and runs to 100% in steps of 2.5%.\\n    Billing is the active category.\\n  </figcaption>\\n</figure>"
   },
   "parameters": {
     "controls": {
@@ -2596,7 +2819,44 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): the actions menu.
 - [\`legend\`](?path=/docs/components-data-display-legend--docs): the legend slot.
 - [\`chart-with-table-fallback\`](?path=/docs/components-data-visualization-chart-with-table-fallback--docs): every chart has a text summary and a data table.
-- [\`chart-page\`](?path=/docs/components-page-chart-page--docs): a page of chart cards.`,components:{"cf-chart-card":{attributes:{asOf:`as-of`,eyebrow:`eyebrow`,heading:`heading`,level:`level`,source:`source`,takeaway:`takeaway`},defaults:{asOf:``,eyebrow:``,heading:``,level:3,source:``,takeaway:``}}},events:[]}}},D={name:`Line chart with an actions menu`,args:{asOf:`October 30, 2026, 6:00 a.m. UTC`,eyebrow:`October 2026`,heading:`Daily cloud spend by team`,level:3,source:`Billing export`,takeaway:`Records team spend grew fastest and no team passed the $2,600 daily budget.`,innerHTML:`<cf-dropdown-menu slot="actions" data-inner="menu" icon-only variant="tertiary" size="sm" align="end" label="Actions for Daily cloud spend by team"></cf-dropdown-menu><cf-line-chart data-inner="spend" label="Daily spend, October 2026" format="currency" summary="Storefront spent the most each day. Records team spend grew fastest."></cf-line-chart>`,innerSettings:{menu:{items:[{label:`Download CSV`,value:`csv`,icon:`download`},{label:`View full screen`,value:`fullscreen`,icon:`external`}]},spend:{series:[{key:`storefront`,label:`Storefront`},{key:`booking`,label:`Booking`},{key:`records`,label:`Records team`}],data:[{date:`2026-10-01`,values:{storefront:2230,booking:1736,records:1558}},{date:`2026-10-02`,values:{storefront:2312,booking:1892,records:1663}},{date:`2026-10-03`,values:{storefront:2198,booking:1822,records:1726}},{date:`2026-10-04`,values:{storefront:2370,booking:1946,records:1609}},{date:`2026-10-05`,values:{storefront:2282,booking:1784,records:1668}},{date:`2026-10-06`,values:{storefront:2166,booking:1884,records:1665}},{date:`2026-10-07`,values:{storefront:2324,booking:1942,records:1750}},{date:`2026-10-08`,values:{storefront:2256,booking:1820,records:1639}},{date:`2026-10-09`,values:{storefront:2382,booking:1874,records:1814}},{date:`2026-10-10`,values:{storefront:2222,booking:1866,records:1729}},{date:`2026-10-11`,values:{storefront:2324,booking:1946,records:1616}},{date:`2026-10-12`,values:{storefront:2384,booking:1830,records:1777}},{date:`2026-10-13`,values:{storefront:2264,booking:2e3,records:1712}},{date:`2026-10-14`,values:{storefront:2320,booking:1910,records:1841}},{date:`2026-10-15`,values:{storefront:2314,booking:1792,records:1684}},{date:`2026-10-16`,values:{storefront:2396,booking:1948,records:1789}},{date:`2026-10-17`,values:{storefront:2282,booking:1878,records:1852}},{date:`2026-10-18`,values:{storefront:2454,booking:2002,records:1735}},{date:`2026-10-19`,values:{storefront:2366,booking:1840,records:1794}},{date:`2026-10-20`,values:{storefront:2250,booking:1940,records:1791}},{date:`2026-10-21`,values:{storefront:2408,booking:1998,records:1876}},{date:`2026-10-22`,values:{storefront:2340,booking:1876,records:1765}},{date:`2026-10-23`,values:{storefront:2466,booking:1930,records:1940}},{date:`2026-10-24`,values:{storefront:2306,booking:1922,records:1855}},{date:`2026-10-25`,values:{storefront:2408,booking:2002,records:1742}},{date:`2026-10-26`,values:{storefront:2468,booking:1886,records:1903}},{date:`2026-10-27`,values:{storefront:2348,booking:2056,records:1838}},{date:`2026-10-28`,values:{storefront:2404,booking:1966,records:1967}},{date:`2026-10-29`,values:{storefront:2398,booking:1848,records:1810}},{date:`2026-10-30`,values:{storefront:2480,booking:2004,records:1915}}],reference:{value:2600,label:`Daily budget`}}}},parameters:{confection:{tag:`cf-chart-card`}}},O={name:`Bar chart without an eyebrow, level 2`,args:{asOf:`October 30, 2026, 6:00 a.m. UTC`,eyebrow:``,heading:`Open security findings by severity`,level:2,source:`Security scanner`,takeaway:`3 critical findings need a fix by November 6, 2026.`,innerHTML:`<cf-dropdown-menu slot="actions" data-inner="menu" icon-only variant="tertiary" size="sm" align="end" label="Actions for Open security findings by severity"></cf-dropdown-menu><cf-bar-chart data-inner="findings" label="Open findings by severity" category-label="Severity" value-label="Open findings" summary="Low severity findings are the most common."></cf-bar-chart>`,innerSettings:{menu:{items:[{label:`Download CSV`,value:`csv`,icon:`download`},{label:`View full screen`,value:`fullscreen`,icon:`external`}]},findings:{data:[{label:`Critical`,value:3},{label:`High`,value:14},{label:`Medium`,value:41},{label:`Low`,value:67}]}}},parameters:{confection:{tag:`cf-chart-card`}}},k={name:`Heading only`,args:{asOf:``,eyebrow:`Last 8 days`,heading:`Signed-in sessions`,level:3,source:``,takeaway:``,innerHTML:`<cf-bar-chart data-inner="sessions" label="Signed-in sessions" category-label="Day" value-label="Sessions" size="sm" color="2" summary="Sessions drop on weekends."></cf-bar-chart>`,innerSettings:{sessions:{data:[{label:`Oct 17`,value:460},{label:`Oct 18`,value:410},{label:`Oct 19`,value:1210},{label:`Oct 20`,value:1340},{label:`Oct 21`,value:1380},{label:`Oct 22`,value:1425},{label:`Oct 23`,value:1390},{label:`Oct 24`,value:470}]}}},parameters:{confection:{tag:`cf-chart-card`}}},_t=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+- [\`chart-page\`](?path=/docs/components-page-chart-page--docs): a page of chart cards.`,components:{"cf-chart-card":{attributes:{asOf:`as-of`,eyebrow:`eyebrow`,heading:`heading`,level:`level`,source:`source`,takeaway:`takeaway`},defaults:{asOf:``,eyebrow:``,heading:``,level:3,source:``,takeaway:``}}},events:[]}}},D={name:`Line chart with an actions menu`,args:{asOf:`October 30, 2026, 6:00 a.m. UTC`,eyebrow:`October 2026`,heading:`Daily cloud spend by team`,level:3,source:`Billing export`,takeaway:`Records team spend grew fastest and no team passed the $2,600 daily budget.`,innerHTML:`<cf-dropdown-menu
+  slot="actions"
+  data-inner="menu"
+  icon-only
+  variant="tertiary"
+  size="sm"
+  align="end"
+  label="Actions for Daily cloud spend by team"
+></cf-dropdown-menu>
+<cf-line-chart
+  data-inner="spend"
+  label="Daily spend, October 2026"
+  format="currency"
+  summary="Storefront spent the most each day. Records team spend grew fastest."
+></cf-line-chart>`,innerSettings:{menu:{items:[{label:`Download CSV`,value:`csv`,icon:`download`},{label:`View full screen`,value:`fullscreen`,icon:`external`}]},spend:{series:[{key:`storefront`,label:`Storefront`},{key:`booking`,label:`Booking`},{key:`records`,label:`Records team`}],data:[{date:`2026-10-01`,values:{storefront:2230,booking:1736,records:1558}},{date:`2026-10-02`,values:{storefront:2312,booking:1892,records:1663}},{date:`2026-10-03`,values:{storefront:2198,booking:1822,records:1726}},{date:`2026-10-04`,values:{storefront:2370,booking:1946,records:1609}},{date:`2026-10-05`,values:{storefront:2282,booking:1784,records:1668}},{date:`2026-10-06`,values:{storefront:2166,booking:1884,records:1665}},{date:`2026-10-07`,values:{storefront:2324,booking:1942,records:1750}},{date:`2026-10-08`,values:{storefront:2256,booking:1820,records:1639}},{date:`2026-10-09`,values:{storefront:2382,booking:1874,records:1814}},{date:`2026-10-10`,values:{storefront:2222,booking:1866,records:1729}},{date:`2026-10-11`,values:{storefront:2324,booking:1946,records:1616}},{date:`2026-10-12`,values:{storefront:2384,booking:1830,records:1777}},{date:`2026-10-13`,values:{storefront:2264,booking:2e3,records:1712}},{date:`2026-10-14`,values:{storefront:2320,booking:1910,records:1841}},{date:`2026-10-15`,values:{storefront:2314,booking:1792,records:1684}},{date:`2026-10-16`,values:{storefront:2396,booking:1948,records:1789}},{date:`2026-10-17`,values:{storefront:2282,booking:1878,records:1852}},{date:`2026-10-18`,values:{storefront:2454,booking:2002,records:1735}},{date:`2026-10-19`,values:{storefront:2366,booking:1840,records:1794}},{date:`2026-10-20`,values:{storefront:2250,booking:1940,records:1791}},{date:`2026-10-21`,values:{storefront:2408,booking:1998,records:1876}},{date:`2026-10-22`,values:{storefront:2340,booking:1876,records:1765}},{date:`2026-10-23`,values:{storefront:2466,booking:1930,records:1940}},{date:`2026-10-24`,values:{storefront:2306,booking:1922,records:1855}},{date:`2026-10-25`,values:{storefront:2408,booking:2002,records:1742}},{date:`2026-10-26`,values:{storefront:2468,booking:1886,records:1903}},{date:`2026-10-27`,values:{storefront:2348,booking:2056,records:1838}},{date:`2026-10-28`,values:{storefront:2404,booking:1966,records:1967}},{date:`2026-10-29`,values:{storefront:2398,booking:1848,records:1810}},{date:`2026-10-30`,values:{storefront:2480,booking:2004,records:1915}}],reference:{value:2600,label:`Daily budget`}}}},parameters:{confection:{tag:`cf-chart-card`}}},O={name:`Bar chart without an eyebrow, level 2`,args:{asOf:`October 30, 2026, 6:00 a.m. UTC`,eyebrow:``,heading:`Open security findings by severity`,level:2,source:`Security scanner`,takeaway:`3 critical findings need a fix by November 6, 2026.`,innerHTML:`<cf-dropdown-menu
+  slot="actions"
+  data-inner="menu"
+  icon-only
+  variant="tertiary"
+  size="sm"
+  align="end"
+  label="Actions for Open security findings by severity"
+></cf-dropdown-menu>
+<cf-bar-chart
+  data-inner="findings"
+  label="Open findings by severity"
+  category-label="Severity"
+  value-label="Open findings"
+  summary="Low severity findings are the most common."
+></cf-bar-chart>`,innerSettings:{menu:{items:[{label:`Download CSV`,value:`csv`,icon:`download`},{label:`View full screen`,value:`fullscreen`,icon:`external`}]},findings:{data:[{label:`Critical`,value:3},{label:`High`,value:14},{label:`Medium`,value:41},{label:`Low`,value:67}]}}},parameters:{confection:{tag:`cf-chart-card`}}},k={name:`Heading only`,args:{asOf:``,eyebrow:`Last 8 days`,heading:`Signed-in sessions`,level:3,source:``,takeaway:``,innerHTML:`<cf-bar-chart
+  data-inner="sessions"
+  label="Signed-in sessions"
+  category-label="Day"
+  value-label="Sessions"
+  size="sm"
+  color="2"
+  summary="Sessions drop on weekends."
+></cf-bar-chart>`,innerSettings:{sessions:{data:[{label:`Oct 17`,value:460},{label:`Oct 18`,value:410},{label:`Oct 19`,value:1210},{label:`Oct 20`,value:1340},{label:`Oct 21`,value:1380},{label:`Oct 22`,value:1425},{label:`Oct 23`,value:1390},{label:`Oct 24`,value:470}]}}},parameters:{confection:{tag:`cf-chart-card`}}},_t=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "Line chart with an actions menu",
   "args": {
     "asOf": "October 30, 2026, 6:00 a.m. UTC",
@@ -2605,7 +2865,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "level": 3,
     "source": "Billing export",
     "takeaway": "Records team spend grew fastest and no team passed the $2,600 daily budget.",
-    "innerHTML": "<cf-dropdown-menu slot=\\"actions\\" data-inner=\\"menu\\" icon-only variant=\\"tertiary\\" size=\\"sm\\" align=\\"end\\" label=\\"Actions for Daily cloud spend by team\\"></cf-dropdown-menu><cf-line-chart data-inner=\\"spend\\" label=\\"Daily spend, October 2026\\" format=\\"currency\\" summary=\\"Storefront spent the most each day. Records team spend grew fastest.\\"></cf-line-chart>",
+    "innerHTML": "<cf-dropdown-menu\\n  slot=\\"actions\\"\\n  data-inner=\\"menu\\"\\n  icon-only\\n  variant=\\"tertiary\\"\\n  size=\\"sm\\"\\n  align=\\"end\\"\\n  label=\\"Actions for Daily cloud spend by team\\"\\n></cf-dropdown-menu>\\n<cf-line-chart\\n  data-inner=\\"spend\\"\\n  label=\\"Daily spend, October 2026\\"\\n  format=\\"currency\\"\\n  summary=\\"Storefront spent the most each day. Records team spend grew fastest.\\"\\n></cf-line-chart>",
     "innerSettings": {
       "menu": {
         "items": [
@@ -2899,7 +3159,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "level": 2,
     "source": "Security scanner",
     "takeaway": "3 critical findings need a fix by November 6, 2026.",
-    "innerHTML": "<cf-dropdown-menu slot=\\"actions\\" data-inner=\\"menu\\" icon-only variant=\\"tertiary\\" size=\\"sm\\" align=\\"end\\" label=\\"Actions for Open security findings by severity\\"></cf-dropdown-menu><cf-bar-chart data-inner=\\"findings\\" label=\\"Open findings by severity\\" category-label=\\"Severity\\" value-label=\\"Open findings\\" summary=\\"Low severity findings are the most common.\\"></cf-bar-chart>",
+    "innerHTML": "<cf-dropdown-menu\\n  slot=\\"actions\\"\\n  data-inner=\\"menu\\"\\n  icon-only\\n  variant=\\"tertiary\\"\\n  size=\\"sm\\"\\n  align=\\"end\\"\\n  label=\\"Actions for Open security findings by severity\\"\\n></cf-dropdown-menu>\\n<cf-bar-chart\\n  data-inner=\\"findings\\"\\n  label=\\"Open findings by severity\\"\\n  category-label=\\"Severity\\"\\n  value-label=\\"Open findings\\"\\n  summary=\\"Low severity findings are the most common.\\"\\n></cf-bar-chart>",
     "innerSettings": {
       "menu": {
         "items": [
@@ -2951,7 +3211,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "level": 3,
     "source": "",
     "takeaway": "",
-    "innerHTML": "<cf-bar-chart data-inner=\\"sessions\\" label=\\"Signed-in sessions\\" category-label=\\"Day\\" value-label=\\"Sessions\\" size=\\"sm\\" color=\\"2\\" summary=\\"Sessions drop on weekends.\\"></cf-bar-chart>",
+    "innerHTML": "<cf-bar-chart\\n  data-inner=\\"sessions\\"\\n  label=\\"Signed-in sessions\\"\\n  category-label=\\"Day\\"\\n  value-label=\\"Sessions\\"\\n  size=\\"sm\\"\\n  color=\\"2\\"\\n  summary=\\"Sessions drop on weekends.\\"\\n></cf-bar-chart>",
     "innerSettings": {
       "sessions": {
         "data": [
@@ -3030,10 +3290,158 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`data-table\`](?path=/docs/components-data-display-data-table--docs): a table that is the content of the page.
 - [\`table\`](?path=/docs/components-data-display-table--docs): the element that draws the grid.
 - [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs), [\`horizontal-bar-chart\`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs), [\`column-chart\`](?path=/docs/components-data-visualization-column-chart--docs), [\`stacked-bar-chart\`](?path=/docs/components-data-visualization-stacked-bar-chart--docs), [\`donut-chart\`](?path=/docs/components-data-visualization-donut-chart--docs), [\`line-chart\`](?path=/docs/components-data-visualization-line-chart--docs): carry it.
-- [\`chart-with-table-fallback\`](?path=/docs/components-data-visualization-chart-with-table-fallback--docs): the component that pairs a chart with its table.`,components:{},events:[]}}},A={name:`Open table of spend`,args:{innerHTML:`<details class="cf-chart-data-table" open><summary class="cf-chart-data-table__toggle">Show the data as a table</summary><div class="cf-table__wrapper cf-chart-data-table__scroll"><table class="cf-table cf-table--compact cf-chart-data-table__table"><caption class="cf-visually-hidden-text">Spend by team, October 2026</caption><thead class="cf-table__head"><tr class="cf-table__row"><th scope="col" class="cf-table__header-cell">Team</th><th scope="col" class="cf-table__header-cell cf-chart-data-table__number">Spend, October 2026</th></tr></thead><tbody class="cf-table__body"><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">Records team</th><td class="cf-table__cell cf-chart-data-table__number">$58,280</td></tr><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">Storefront</th><td class="cf-table__cell cf-chart-data-table__number">$43,490</td></tr><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">Billing</th><td class="cf-table__cell cf-chart-data-table__number">$73,910</td></tr><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">Support</th><td class="cf-table__cell cf-chart-data-table__number">$29,890</td></tr><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">Platform</th><td class="cf-table__cell cf-chart-data-table__number">$24,010</td></tr></tbody></table></div></details>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},j={name:`Open table of counts`,args:{innerHTML:`<details class="cf-chart-data-table" open><summary class="cf-chart-data-table__toggle">Show the data as a table</summary><div class="cf-table__wrapper cf-chart-data-table__scroll"><table class="cf-table cf-table--compact cf-chart-data-table__table"><caption class="cf-visually-hidden-text">Open findings by severity</caption><thead class="cf-table__head"><tr class="cf-table__row"><th scope="col" class="cf-table__header-cell">Severity</th><th scope="col" class="cf-table__header-cell cf-chart-data-table__number">Open findings</th></tr></thead><tbody class="cf-table__body"><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">Critical</th><td class="cf-table__cell cf-chart-data-table__number">3</td></tr><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">High</th><td class="cf-table__cell cf-chart-data-table__number">14</td></tr><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">Medium</th><td class="cf-table__cell cf-chart-data-table__number">41</td></tr><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">Low</th><td class="cf-table__cell cf-chart-data-table__number">67</td></tr></tbody></table></div></details>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},M={name:`Closed table of rates`,args:{innerHTML:`<details class="cf-chart-data-table"><summary class="cf-chart-data-table__toggle">Show the data as a table</summary><div class="cf-table__wrapper cf-chart-data-table__scroll"><table class="cf-table cf-table--compact cf-chart-data-table__table"><caption class="cf-visually-hidden-text">Backup success rate</caption><thead class="cf-table__head"><tr class="cf-table__row"><th scope="col" class="cf-table__header-cell">Team</th><th scope="col" class="cf-table__header-cell cf-chart-data-table__number">Backups that succeeded</th></tr></thead><tbody class="cf-table__body"><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">Records team</th><td class="cf-table__cell cf-chart-data-table__number">99.6%</td></tr><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">Billing</th><td class="cf-table__cell cf-chart-data-table__number">98.9%</td></tr><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">Support</th><td class="cf-table__cell cf-chart-data-table__number">97.2%</td></tr><tr class="cf-table__row"><th scope="row" class="cf-table__cell cf-table__cell--row-header">Storefront</th><td class="cf-table__cell cf-chart-data-table__number">94.8%</td></tr></tbody></table></div></details>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},rn=[`Sample1`,`Sample2`,`Sample3`],A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
+- [\`chart-with-table-fallback\`](?path=/docs/components-data-visualization-chart-with-table-fallback--docs): the component that pairs a chart with its table.`,components:{},events:[]}}},A={name:`Open table of spend`,args:{innerHTML:`<details class="cf-chart-data-table" open>
+  <summary class="cf-chart-data-table__toggle">
+    Show the data as a table
+  </summary>
+  <div class="cf-table__wrapper cf-chart-data-table__scroll">
+    <table class="cf-table cf-table--compact cf-chart-data-table__table">
+      <caption class="cf-visually-hidden-text">
+        Spend by team, October 2026
+      </caption>
+      <thead class="cf-table__head">
+        <tr class="cf-table__row">
+          <th scope="col" class="cf-table__header-cell">Team</th>
+          <th
+            scope="col"
+            class="cf-table__header-cell cf-chart-data-table__number"
+          >
+            Spend, October 2026
+          </th>
+        </tr>
+      </thead>
+      <tbody class="cf-table__body">
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            Records team
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">$58,280</td>
+        </tr>
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            Storefront
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">$43,490</td>
+        </tr>
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            Billing
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">$73,910</td>
+        </tr>
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            Support
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">$29,890</td>
+        </tr>
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            Platform
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">$24,010</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</details>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},j={name:`Open table of counts`,args:{innerHTML:`<details class="cf-chart-data-table" open>
+  <summary class="cf-chart-data-table__toggle">
+    Show the data as a table
+  </summary>
+  <div class="cf-table__wrapper cf-chart-data-table__scroll">
+    <table class="cf-table cf-table--compact cf-chart-data-table__table">
+      <caption class="cf-visually-hidden-text">
+        Open findings by severity
+      </caption>
+      <thead class="cf-table__head">
+        <tr class="cf-table__row">
+          <th scope="col" class="cf-table__header-cell">Severity</th>
+          <th
+            scope="col"
+            class="cf-table__header-cell cf-chart-data-table__number"
+          >
+            Open findings
+          </th>
+        </tr>
+      </thead>
+      <tbody class="cf-table__body">
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            Critical
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">3</td>
+        </tr>
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            High
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">14</td>
+        </tr>
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            Medium
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">41</td>
+        </tr>
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            Low
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">67</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</details>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},M={name:`Closed table of rates`,args:{innerHTML:`<details class="cf-chart-data-table">
+  <summary class="cf-chart-data-table__toggle">
+    Show the data as a table
+  </summary>
+  <div class="cf-table__wrapper cf-chart-data-table__scroll">
+    <table class="cf-table cf-table--compact cf-chart-data-table__table">
+      <caption class="cf-visually-hidden-text">Backup success rate</caption>
+      <thead class="cf-table__head">
+        <tr class="cf-table__row">
+          <th scope="col" class="cf-table__header-cell">Team</th>
+          <th
+            scope="col"
+            class="cf-table__header-cell cf-chart-data-table__number"
+          >
+            Backups that succeeded
+          </th>
+        </tr>
+      </thead>
+      <tbody class="cf-table__body">
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            Records team
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">99.6%</td>
+        </tr>
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            Billing
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">98.9%</td>
+        </tr>
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            Support
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">97.2%</td>
+        </tr>
+        <tr class="cf-table__row">
+          <th scope="row" class="cf-table__cell cf-table__cell--row-header">
+            Storefront
+          </th>
+          <td class="cf-table__cell cf-chart-data-table__number">94.8%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</details>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},rn=[`Sample1`,`Sample2`,`Sample3`],A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
   "name": "Open table of spend",
   "args": {
-    "innerHTML": "<details class=\\"cf-chart-data-table\\" open><summary class=\\"cf-chart-data-table__toggle\\">Show the data as a table</summary><div class=\\"cf-table__wrapper cf-chart-data-table__scroll\\"><table class=\\"cf-table cf-table--compact cf-chart-data-table__table\\"><caption class=\\"cf-visually-hidden-text\\">Spend by team, October 2026</caption><thead class=\\"cf-table__head\\"><tr class=\\"cf-table__row\\"><th scope=\\"col\\" class=\\"cf-table__header-cell\\">Team</th><th scope=\\"col\\" class=\\"cf-table__header-cell cf-chart-data-table__number\\">Spend, October 2026</th></tr></thead><tbody class=\\"cf-table__body\\"><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">Records team</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">$58,280</td></tr><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">Storefront</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">$43,490</td></tr><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">Billing</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">$73,910</td></tr><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">Support</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">$29,890</td></tr><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">Platform</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">$24,010</td></tr></tbody></table></div></details>"
+    "innerHTML": "<details class=\\"cf-chart-data-table\\" open>\\n  <summary class=\\"cf-chart-data-table__toggle\\">\\n    Show the data as a table\\n  </summary>\\n  <div class=\\"cf-table__wrapper cf-chart-data-table__scroll\\">\\n    <table class=\\"cf-table cf-table--compact cf-chart-data-table__table\\">\\n      <caption class=\\"cf-visually-hidden-text\\">\\n        Spend by team, October 2026\\n      </caption>\\n      <thead class=\\"cf-table__head\\">\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Team</th>\\n          <th\\n            scope=\\"col\\"\\n            class=\\"cf-table__header-cell cf-chart-data-table__number\\"\\n          >\\n            Spend, October 2026\\n          </th>\\n        </tr>\\n      </thead>\\n      <tbody class=\\"cf-table__body\\">\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            Records team\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">$58,280</td>\\n        </tr>\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            Storefront\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">$43,490</td>\\n        </tr>\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            Billing\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">$73,910</td>\\n        </tr>\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            Support\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">$29,890</td>\\n        </tr>\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            Platform\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">$24,010</td>\\n        </tr>\\n      </tbody>\\n    </table>\\n  </div>\\n</details>"
   },
   "parameters": {
     "controls": {
@@ -3046,7 +3454,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...A.parameters?.docs?.source}}},j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
   "name": "Open table of counts",
   "args": {
-    "innerHTML": "<details class=\\"cf-chart-data-table\\" open><summary class=\\"cf-chart-data-table__toggle\\">Show the data as a table</summary><div class=\\"cf-table__wrapper cf-chart-data-table__scroll\\"><table class=\\"cf-table cf-table--compact cf-chart-data-table__table\\"><caption class=\\"cf-visually-hidden-text\\">Open findings by severity</caption><thead class=\\"cf-table__head\\"><tr class=\\"cf-table__row\\"><th scope=\\"col\\" class=\\"cf-table__header-cell\\">Severity</th><th scope=\\"col\\" class=\\"cf-table__header-cell cf-chart-data-table__number\\">Open findings</th></tr></thead><tbody class=\\"cf-table__body\\"><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">Critical</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">3</td></tr><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">High</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">14</td></tr><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">Medium</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">41</td></tr><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">Low</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">67</td></tr></tbody></table></div></details>"
+    "innerHTML": "<details class=\\"cf-chart-data-table\\" open>\\n  <summary class=\\"cf-chart-data-table__toggle\\">\\n    Show the data as a table\\n  </summary>\\n  <div class=\\"cf-table__wrapper cf-chart-data-table__scroll\\">\\n    <table class=\\"cf-table cf-table--compact cf-chart-data-table__table\\">\\n      <caption class=\\"cf-visually-hidden-text\\">\\n        Open findings by severity\\n      </caption>\\n      <thead class=\\"cf-table__head\\">\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Severity</th>\\n          <th\\n            scope=\\"col\\"\\n            class=\\"cf-table__header-cell cf-chart-data-table__number\\"\\n          >\\n            Open findings\\n          </th>\\n        </tr>\\n      </thead>\\n      <tbody class=\\"cf-table__body\\">\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            Critical\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">3</td>\\n        </tr>\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            High\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">14</td>\\n        </tr>\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            Medium\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">41</td>\\n        </tr>\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            Low\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">67</td>\\n        </tr>\\n      </tbody>\\n    </table>\\n  </div>\\n</details>"
   },
   "parameters": {
     "controls": {
@@ -3059,7 +3467,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...j.parameters?.docs?.source}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
   "name": "Closed table of rates",
   "args": {
-    "innerHTML": "<details class=\\"cf-chart-data-table\\"><summary class=\\"cf-chart-data-table__toggle\\">Show the data as a table</summary><div class=\\"cf-table__wrapper cf-chart-data-table__scroll\\"><table class=\\"cf-table cf-table--compact cf-chart-data-table__table\\"><caption class=\\"cf-visually-hidden-text\\">Backup success rate</caption><thead class=\\"cf-table__head\\"><tr class=\\"cf-table__row\\"><th scope=\\"col\\" class=\\"cf-table__header-cell\\">Team</th><th scope=\\"col\\" class=\\"cf-table__header-cell cf-chart-data-table__number\\">Backups that succeeded</th></tr></thead><tbody class=\\"cf-table__body\\"><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">Records team</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">99.6%</td></tr><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">Billing</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">98.9%</td></tr><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">Support</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">97.2%</td></tr><tr class=\\"cf-table__row\\"><th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">Storefront</th><td class=\\"cf-table__cell cf-chart-data-table__number\\">94.8%</td></tr></tbody></table></div></details>"
+    "innerHTML": "<details class=\\"cf-chart-data-table\\">\\n  <summary class=\\"cf-chart-data-table__toggle\\">\\n    Show the data as a table\\n  </summary>\\n  <div class=\\"cf-table__wrapper cf-chart-data-table__scroll\\">\\n    <table class=\\"cf-table cf-table--compact cf-chart-data-table__table\\">\\n      <caption class=\\"cf-visually-hidden-text\\">Backup success rate</caption>\\n      <thead class=\\"cf-table__head\\">\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Team</th>\\n          <th\\n            scope=\\"col\\"\\n            class=\\"cf-table__header-cell cf-chart-data-table__number\\"\\n          >\\n            Backups that succeeded\\n          </th>\\n        </tr>\\n      </thead>\\n      <tbody class=\\"cf-table__body\\">\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            Records team\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">99.6%</td>\\n        </tr>\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            Billing\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">98.9%</td>\\n        </tr>\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            Support\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">97.2%</td>\\n        </tr>\\n        <tr class=\\"cf-table__row\\">\\n          <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n            Storefront\\n          </th>\\n          <td class=\\"cf-table__cell cf-chart-data-table__number\\">94.8%</td>\\n        </tr>\\n      </tbody>\\n    </table>\\n  </div>\\n</details>"
   },
   "parameters": {
     "controls": {
@@ -3118,10 +3526,78 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   }
 }`,...F.parameters?.docs?.source}}}})))()}var un=t({Sample1:()=>I,Sample2:()=>L,Sample3:()=>R,__namedExportsOrder:()=>fn,default:()=>dn}),dn,I,L,R,fn;function pn(){return(pn=e((()=>{n(),dn={render:r,title:`Components/Data visualization/Chart tooltip`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A chart tooltip is a small panel next to a mark of a chart, with its value and its name. The charts of the library make it themselves, for the mark under the pointer or the mark that the arrow keys have reached, so with them there is nothing to add. Use these classes only for a chart that you draw yourself.
 
-\`.cf-chart-tooltip\``}},confection:{guidance:'## When to use\n\n- A chart that you draw yourself, to show the exact value of a mark while the pointer is over it or the arrow keys have reached it.\n\n### With a chart of the library\n\nThere is nothing to do. The chart makes the tooltip, places it beside the mark and keeps it inside the chart.\n\n- With a pointer: move over the chart.\n- With a keyboard: press Tab to reach the chart, then the arrow keys. Home and End go to the first and the last mark. Escape hides the tooltip.\n- `format` sets how the value is written: `number`, `currency` or `percent`. `unit` adds a word after it, such as "ms". The axis, the tooltip and the table use the same format. A scatter plot has `xFormat` and `xUnit` for its horizontal axis.\n- The charts without a tooltip are [`mini-bars`](?path=/docs/components-data-visualization-mini-bars--docs), [`percent-sparkline`](?path=/docs/components-data-visualization-percent-sparkline--docs), [`ring-progress`](?path=/docs/components-data-visualization-ring-progress--docs) and [`sparkline`](?path=/docs/components-data-visualization-sparkline--docs). They stand beside the number that they show.\n- [`echart`](?path=/docs/components-data-visualization-echarts-chart--docs) takes the tooltip settings of ECharts in its `option`.\n\n### With a chart from elsewhere\n\n1. Put the chart in an element with `position: relative`.\n2. When the pointer or the arrow keys reach a mark, add a `cf-chart-tooltip` to that element, and set its `inset-inline-start` and `inset-block-start` to a place beside the mark.\n3. Put the value in `cf-chart-tooltip__value` and the name in `cf-chart-tooltip__label`.\n4. Write the same words to a hidden element with `aria-live="polite"`, and give the tooltip `aria-hidden="true"`.\n5. Take the tooltip away when the pointer or the focus leaves, and on Escape.\n\nAdd the table with [`chart-with-table-fallback`](?path=/docs/components-data-visualization-chart-with-table-fallback--docs).\n\n## When not to use\n\n- A control needs a hint: use [`tooltip`](?path=/docs/components-overlays-tooltip--docs).\n- A value must be seen without any action: print it on the chart as a label, or put it in [`chart-data-table`](?path=/docs/components-data-visualization-chart-data-table--docs).\n- A message must be read: use [`toast`](?path=/docs/components-feedback-toast--docs) or [`inline-validation-message`](?path=/docs/components-feedback-inline-validation-message--docs). A chart tooltip takes no pointer or focus.\n\n## Content rules\n\n1. The value comes first and uses the chart\'s number format: $73,910, 94.8%, 41.\n2. The label names the mark in plain words: "Ridgeline Outfitters", "Thu, Oct 1, 2026".\n3. For a part of a whole, add the share to the label: "Harbor Supply Company, 29.3% of 437".\n4. Do not repeat the chart title or add a sentence. Use sentence case and no final period.\n\n## Accessibility\n\n- 1.4.3 Contrast (minimum): [`color.text.inverse`](?path=/story/tokens-colors--all) on [`color.background.inverse`](?path=/story/tokens-colors--all) meets 4.5:1 in both modes.\n- 1.4.13 Content on hover or focus: Escape dismisses it, and it stays until the pointer leaves or focus moves. It does not take the pointer, because it repeats values that the live region and the data table also give.\n- 1.3.1 Info and relationships: the tooltip has no information that the reading and the data table lack.\n- 4.1.3 Status messages: the live region of the chart announces the active reading, and the tooltip is hidden from assistive technology.\n- ARIA pattern: none. The tooltip is a visual duplicate of the live region and has no role.\n\n## Related items\n\n- [`tooltip`](?path=/docs/components-overlays-tooltip--docs): the hint for a control.\n- [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs): three of the charts that make it themselves.\n- [`chart-with-table-fallback`](?path=/docs/components-data-visualization-chart-with-table-fallback--docs): the sentence and the table for a chart from elsewhere.\n- [`chart-data-table`](?path=/docs/components-data-visualization-chart-data-table--docs): the same values without a pointer.',components:{},events:[]}}},I={name:`Line chart: point at a day, or press Tab and the arrow keys`,args:{innerHTML:`<cf-line-chart data-inner="spend" label="Daily spend, October 2026" format="currency" summary="Billing spends more than Support every day."></cf-line-chart>`,innerSettings:{spend:{series:[{key:`billing`,label:`Billing`},{key:`support`,label:`Support`}],data:[{date:`2026-10-12`,values:{billing:2310,support:1870}},{date:`2026-10-13`,values:{billing:2350,support:1820}},{date:`2026-10-14`,values:{billing:2290,support:1910}},{date:`2026-10-15`,values:{billing:2420,support:1890}},{date:`2026-10-16`,values:{billing:2460,support:1960}},{date:`2026-10-17`,values:{billing:2380,support:2010}},{date:`2026-10-18`,values:{billing:2510,support:1950}},{date:`2026-10-19`,values:{billing:2560,support:2040}},{date:`2026-10-20`,values:{billing:2490,support:2090}},{date:`2026-10-21`,values:{billing:2620,support:2056}}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},L={name:`Bar chart and scatter plot: point at a bar or a point, or press Tab and the arrow keys`,args:{innerHTML:`<div class="cf-stack cf-stack--loose"><cf-bar-chart data-inner="findings" label="Open findings by severity" size="sm" category-label="Severity" value-label="Open findings" summary="Most open findings are low severity."></cf-bar-chart><cf-scatter-plot data-inner="projects" label="Open findings and monthly spend by project" size="sm" x-label="Monthly spend" x-format="currency" y-label="Open findings" name-label="Project" summary="Projects with more spend tend to have more open findings."></cf-scatter-plot></div>`,innerSettings:{findings:{data:[{label:`Critical`,value:3},{label:`High`,value:14},{label:`Medium`,value:41},{label:`Low`,value:67}]},projects:{data:[{id:`Storefront`,label:`Storefront`,x:5200,y:14,group:`live`},{id:`Booking`,label:`Booking`,x:3100,y:9,group:`live`},{id:`Records`,label:`Records`,x:6400,y:21,group:`live`},{id:`Billing`,label:`Billing`,x:7100,y:17,group:`live`},{id:`Search`,label:`Search`,x:1900,y:4,group:`live`},{id:`Mobile`,label:`Mobile`,x:4300,y:15,group:`live`}],groups:[{key:`live`,label:`Live projects`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},R={name:`The markup for a chart that you draw yourself`,args:{innerHTML:`<div style="position: relative; inline-size: 25rem; max-inline-size: 100%"><svg viewBox="0 0 400 130" style="display: block; inline-size: 100%" role="img" aria-label="Bar chart of visits in four weeks"><rect x="20" y="76" width="44" height="44" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><rect x="90" y="62" width="44" height="58" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><rect x="160" y="49" width="44" height="71" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><rect x="230" y="12" width="44" height="108" style="fill: var(--cf-color-dataviz-categorical-1)"></rect></svg><div class="cf-chart-tooltip" aria-hidden="true" style="inset-inline-start: 71%; inset-block-start: 0.5rem"><span class="cf-chart-tooltip__value">1,080</span><span class="cf-chart-tooltip__label"><span class="cf-chart-tooltip__key" style="background: var(--cf-color-text-inverse)"></span>Week 4</span></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fn=[`Sample1`,`Sample2`,`Sample3`],I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
+\`.cf-chart-tooltip\``}},confection:{guidance:'## When to use\n\n- A chart that you draw yourself, to show the exact value of a mark while the pointer is over it or the arrow keys have reached it.\n\n### With a chart of the library\n\nThere is nothing to do. The chart makes the tooltip, places it beside the mark and keeps it inside the chart.\n\n- With a pointer: move over the chart.\n- With a keyboard: press Tab to reach the chart, then the arrow keys. Home and End go to the first and the last mark. Escape hides the tooltip.\n- `format` sets how the value is written: `number`, `currency` or `percent`. `unit` adds a word after it, such as "ms". The axis, the tooltip and the table use the same format. A scatter plot has `xFormat` and `xUnit` for its horizontal axis.\n- The charts without a tooltip are [`mini-bars`](?path=/docs/components-data-visualization-mini-bars--docs), [`percent-sparkline`](?path=/docs/components-data-visualization-percent-sparkline--docs), [`ring-progress`](?path=/docs/components-data-visualization-ring-progress--docs) and [`sparkline`](?path=/docs/components-data-visualization-sparkline--docs). They stand beside the number that they show.\n- [`echart`](?path=/docs/components-data-visualization-echarts-chart--docs) takes the tooltip settings of ECharts in its `option`.\n\n### With a chart from elsewhere\n\n1. Put the chart in an element with `position: relative`.\n2. When the pointer or the arrow keys reach a mark, add a `cf-chart-tooltip` to that element, and set its `inset-inline-start` and `inset-block-start` to a place beside the mark.\n3. Put the value in `cf-chart-tooltip__value` and the name in `cf-chart-tooltip__label`.\n4. Write the same words to a hidden element with `aria-live="polite"`, and give the tooltip `aria-hidden="true"`.\n5. Take the tooltip away when the pointer or the focus leaves, and on Escape.\n\nAdd the table with [`chart-with-table-fallback`](?path=/docs/components-data-visualization-chart-with-table-fallback--docs).\n\n## When not to use\n\n- A control needs a hint: use [`tooltip`](?path=/docs/components-overlays-tooltip--docs).\n- A value must be seen without any action: print it on the chart as a label, or put it in [`chart-data-table`](?path=/docs/components-data-visualization-chart-data-table--docs).\n- A message must be read: use [`toast`](?path=/docs/components-feedback-toast--docs) or [`inline-validation-message`](?path=/docs/components-feedback-inline-validation-message--docs). A chart tooltip takes no pointer or focus.\n\n## Content rules\n\n1. The value comes first and uses the chart\'s number format: $73,910, 94.8%, 41.\n2. The label names the mark in plain words: "Ridgeline Outfitters", "Thu, Oct 1, 2026".\n3. For a part of a whole, add the share to the label: "Harbor Supply Company, 29.3% of 437".\n4. Do not repeat the chart title or add a sentence. Use sentence case and no final period.\n\n## Accessibility\n\n- 1.4.3 Contrast (minimum): [`color.text.inverse`](?path=/story/tokens-colors--all) on [`color.background.inverse`](?path=/story/tokens-colors--all) meets 4.5:1 in both modes.\n- 1.4.13 Content on hover or focus: Escape dismisses it, and it stays until the pointer leaves or focus moves. It does not take the pointer, because it repeats values that the live region and the data table also give.\n- 1.3.1 Info and relationships: the tooltip has no information that the reading and the data table lack.\n- 4.1.3 Status messages: the live region of the chart announces the active reading, and the tooltip is hidden from assistive technology.\n- ARIA pattern: none. The tooltip is a visual duplicate of the live region and has no role.\n\n## Related items\n\n- [`tooltip`](?path=/docs/components-overlays-tooltip--docs): the hint for a control.\n- [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs): three of the charts that make it themselves.\n- [`chart-with-table-fallback`](?path=/docs/components-data-visualization-chart-with-table-fallback--docs): the sentence and the table for a chart from elsewhere.\n- [`chart-data-table`](?path=/docs/components-data-visualization-chart-data-table--docs): the same values without a pointer.',components:{},events:[]}}},I={name:`Line chart: point at a day, or press Tab and the arrow keys`,args:{innerHTML:`<cf-line-chart
+  data-inner="spend"
+  label="Daily spend, October 2026"
+  format="currency"
+  summary="Billing spends more than Support every day."
+></cf-line-chart>`,innerSettings:{spend:{series:[{key:`billing`,label:`Billing`},{key:`support`,label:`Support`}],data:[{date:`2026-10-12`,values:{billing:2310,support:1870}},{date:`2026-10-13`,values:{billing:2350,support:1820}},{date:`2026-10-14`,values:{billing:2290,support:1910}},{date:`2026-10-15`,values:{billing:2420,support:1890}},{date:`2026-10-16`,values:{billing:2460,support:1960}},{date:`2026-10-17`,values:{billing:2380,support:2010}},{date:`2026-10-18`,values:{billing:2510,support:1950}},{date:`2026-10-19`,values:{billing:2560,support:2040}},{date:`2026-10-20`,values:{billing:2490,support:2090}},{date:`2026-10-21`,values:{billing:2620,support:2056}}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},L={name:`Bar chart and scatter plot: point at a bar or a point, or press Tab and the arrow keys`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
+  <cf-bar-chart
+    data-inner="findings"
+    label="Open findings by severity"
+    size="sm"
+    category-label="Severity"
+    value-label="Open findings"
+    summary="Most open findings are low severity."
+  ></cf-bar-chart>
+  <cf-scatter-plot
+    data-inner="projects"
+    label="Open findings and monthly spend by project"
+    size="sm"
+    x-label="Monthly spend"
+    x-format="currency"
+    y-label="Open findings"
+    name-label="Project"
+    summary="Projects with more spend tend to have more open findings."
+  ></cf-scatter-plot>
+</div>`,innerSettings:{findings:{data:[{label:`Critical`,value:3},{label:`High`,value:14},{label:`Medium`,value:41},{label:`Low`,value:67}]},projects:{data:[{id:`Storefront`,label:`Storefront`,x:5200,y:14,group:`live`},{id:`Booking`,label:`Booking`,x:3100,y:9,group:`live`},{id:`Records`,label:`Records`,x:6400,y:21,group:`live`},{id:`Billing`,label:`Billing`,x:7100,y:17,group:`live`},{id:`Search`,label:`Search`,x:1900,y:4,group:`live`},{id:`Mobile`,label:`Mobile`,x:4300,y:15,group:`live`}],groups:[{key:`live`,label:`Live projects`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},R={name:`The markup for a chart that you draw yourself`,args:{innerHTML:`<div style="position: relative; inline-size: 25rem; max-inline-size: 100%">
+  <svg
+    viewBox="0 0 400 130"
+    style="display: block; inline-size: 100%"
+    role="img"
+    aria-label="Bar chart of visits in four weeks"
+  >
+    <rect
+      x="20"
+      y="76"
+      width="44"
+      height="44"
+      style="fill: var(--cf-color-dataviz-categorical-1)"
+    ></rect>
+    <rect
+      x="90"
+      y="62"
+      width="44"
+      height="58"
+      style="fill: var(--cf-color-dataviz-categorical-1)"
+    ></rect>
+    <rect
+      x="160"
+      y="49"
+      width="44"
+      height="71"
+      style="fill: var(--cf-color-dataviz-categorical-1)"
+    ></rect>
+    <rect
+      x="230"
+      y="12"
+      width="44"
+      height="108"
+      style="fill: var(--cf-color-dataviz-categorical-1)"
+    ></rect>
+  </svg>
+  <div
+    class="cf-chart-tooltip"
+    aria-hidden="true"
+    style="inset-inline-start: 71%; inset-block-start: 0.5rem"
+  >
+    <span class="cf-chart-tooltip__value">1,080</span><span class="cf-chart-tooltip__label"><span class="cf-chart-tooltip__key" style="background: var(--cf-color-text-inverse)"></span>Week
+    4</span>
+  </div>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},fn=[`Sample1`,`Sample2`,`Sample3`],I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
   "name": "Line chart: point at a day, or press Tab and the arrow keys",
   "args": {
-    "innerHTML": "<cf-line-chart data-inner=\\"spend\\" label=\\"Daily spend, October 2026\\" format=\\"currency\\" summary=\\"Billing spends more than Support every day.\\"></cf-line-chart>",
+    "innerHTML": "<cf-line-chart\\n  data-inner=\\"spend\\"\\n  label=\\"Daily spend, October 2026\\"\\n  format=\\"currency\\"\\n  summary=\\"Billing spends more than Support every day.\\"\\n></cf-line-chart>",
     "innerSettings": {
       "spend": {
         "series": [
@@ -3220,7 +3696,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...I.parameters?.docs?.source}}},L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
   "name": "Bar chart and scatter plot: point at a bar or a point, or press Tab and the arrow keys",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\"><cf-bar-chart data-inner=\\"findings\\" label=\\"Open findings by severity\\" size=\\"sm\\" category-label=\\"Severity\\" value-label=\\"Open findings\\" summary=\\"Most open findings are low severity.\\"></cf-bar-chart><cf-scatter-plot data-inner=\\"projects\\" label=\\"Open findings and monthly spend by project\\" size=\\"sm\\" x-label=\\"Monthly spend\\" x-format=\\"currency\\" y-label=\\"Open findings\\" name-label=\\"Project\\" summary=\\"Projects with more spend tend to have more open findings.\\"></cf-scatter-plot></div>",
+    "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <cf-bar-chart\\n    data-inner=\\"findings\\"\\n    label=\\"Open findings by severity\\"\\n    size=\\"sm\\"\\n    category-label=\\"Severity\\"\\n    value-label=\\"Open findings\\"\\n    summary=\\"Most open findings are low severity.\\"\\n  ></cf-bar-chart>\\n  <cf-scatter-plot\\n    data-inner=\\"projects\\"\\n    label=\\"Open findings and monthly spend by project\\"\\n    size=\\"sm\\"\\n    x-label=\\"Monthly spend\\"\\n    x-format=\\"currency\\"\\n    y-label=\\"Open findings\\"\\n    name-label=\\"Project\\"\\n    summary=\\"Projects with more spend tend to have more open findings.\\"\\n  ></cf-scatter-plot>\\n</div>",
     "innerSettings": {
       "findings": {
         "data": [
@@ -3307,7 +3783,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...L.parameters?.docs?.source}}},R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
   "name": "The markup for a chart that you draw yourself",
   "args": {
-    "innerHTML": "<div style=\\"position: relative; inline-size: 25rem; max-inline-size: 100%\\"><svg viewBox=\\"0 0 400 130\\" style=\\"display: block; inline-size: 100%\\" role=\\"img\\" aria-label=\\"Bar chart of visits in four weeks\\"><rect x=\\"20\\" y=\\"76\\" width=\\"44\\" height=\\"44\\" style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"></rect><rect x=\\"90\\" y=\\"62\\" width=\\"44\\" height=\\"58\\" style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"></rect><rect x=\\"160\\" y=\\"49\\" width=\\"44\\" height=\\"71\\" style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"></rect><rect x=\\"230\\" y=\\"12\\" width=\\"44\\" height=\\"108\\" style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"></rect></svg><div class=\\"cf-chart-tooltip\\" aria-hidden=\\"true\\" style=\\"inset-inline-start: 71%; inset-block-start: 0.5rem\\"><span class=\\"cf-chart-tooltip__value\\">1,080</span><span class=\\"cf-chart-tooltip__label\\"><span class=\\"cf-chart-tooltip__key\\" style=\\"background: var(--cf-color-text-inverse)\\"></span>Week 4</span></div></div>"
+    "innerHTML": "<div style=\\"position: relative; inline-size: 25rem; max-inline-size: 100%\\">\\n  <svg\\n    viewBox=\\"0 0 400 130\\"\\n    style=\\"display: block; inline-size: 100%\\"\\n    role=\\"img\\"\\n    aria-label=\\"Bar chart of visits in four weeks\\"\\n  >\\n    <rect\\n      x=\\"20\\"\\n      y=\\"76\\"\\n      width=\\"44\\"\\n      height=\\"44\\"\\n      style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n    ></rect>\\n    <rect\\n      x=\\"90\\"\\n      y=\\"62\\"\\n      width=\\"44\\"\\n      height=\\"58\\"\\n      style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n    ></rect>\\n    <rect\\n      x=\\"160\\"\\n      y=\\"49\\"\\n      width=\\"44\\"\\n      height=\\"71\\"\\n      style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n    ></rect>\\n    <rect\\n      x=\\"230\\"\\n      y=\\"12\\"\\n      width=\\"44\\"\\n      height=\\"108\\"\\n      style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n    ></rect>\\n  </svg>\\n  <div\\n    class=\\"cf-chart-tooltip\\"\\n    aria-hidden=\\"true\\"\\n    style=\\"inset-inline-start: 71%; inset-block-start: 0.5rem\\"\\n  >\\n    <span class=\\"cf-chart-tooltip__value\\">1,080</span><span class=\\"cf-chart-tooltip__label\\"><span class=\\"cf-chart-tooltip__key\\" style=\\"background: var(--cf-color-text-inverse)\\"></span>Week\\n    4</span>\\n  </div>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -3365,10 +3841,205 @@ There is nothing to add. Set \`summary\` to the sentence. The chart makes the ta
 - [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs), [\`line-chart\`](?path=/docs/components-data-visualization-line-chart--docs), [\`scatter-plot\`](?path=/docs/components-data-visualization-scatter-plot--docs): three of the charts that have both built in.
 - [\`chart-tooltip\`](?path=/docs/components-data-visualization-chart-tooltip--docs): the value of one mark, for a chart that you draw yourself.
 - [\`chart-data-table\`](?path=/docs/components-data-visualization-chart-data-table--docs): the table.
-- [\`chart-card\`](?path=/docs/components-data-visualization-chart-card--docs): the card around a chart that applies the component.`,components:{},events:[]}}},z={name:`A chart of the library has the sentence and the table built in`,args:{innerHTML:`<cf-bar-chart data-inner="findings" label="Open findings by severity" size="sm" category-label="Severity" value-label="Open findings" summary="Most open findings are low severity."></cf-bar-chart>`,innerSettings:{findings:{data:[{label:`Critical`,value:3},{label:`High`,value:14},{label:`Medium`,value:41},{label:`Low`,value:67}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`A chart from elsewhere, with the table closed`,args:{innerHTML:`<figure class="cf-chart-with-table-fallback"><div class="cf-chart-with-table-fallback__chart"><svg viewBox="0 0 480 160" style="inline-size: 100%; block-size: 100%" role="img" aria-label="Line chart of daily spend"><polyline points="30,60 210,48 390,22" style="fill: none; stroke: var(--cf-color-dataviz-categorical-1); stroke-width: 2"></polyline><text x="398" y="26" style="fill: var(--cf-color-text-secondary); font-size: 11px">Billing</text><polyline points="30,122 210,116 390,87" style="fill: none; stroke: var(--cf-color-dataviz-categorical-2); stroke-width: 2"></polyline><text x="398" y="91" style="fill: var(--cf-color-text-secondary); font-size: 11px">Support</text><line x1="20" y1="132" x2="460" y2="132" style="stroke: var(--cf-color-border-strong)"></line></svg></div><figcaption class="cf-chart-with-table-fallback__summary">Billing stayed the highest, at $2,480 on October 30.</figcaption><details><summary class="cf-chart-with-table-fallback__toggle">Show the data as a table</summary><div class="cf-chart-with-table-fallback__table"><table class="cf-table cf-table--compact"><thead class="cf-table__head"><tr class="cf-table__row"><th scope="col" class="cf-table__header-cell">Date</th><th scope="col" class="cf-table__header-cell">Billing</th><th scope="col" class="cf-table__header-cell">Support</th></tr></thead><tbody class="cf-table__body"><tr class="cf-table__row"><td class="cf-table__cell">Oct 1</td><td class="cf-table__cell">$2,230</td><td class="cf-table__cell">$1,830</td></tr><tr class="cf-table__row"><td class="cf-table__cell">Oct 15</td><td class="cf-table__cell">$2,310</td><td class="cf-table__cell">$1,870</td></tr><tr class="cf-table__row"><td class="cf-table__cell">Oct 30</td><td class="cf-table__cell">$2,480</td><td class="cf-table__cell">$2,056</td></tr></tbody></table></div></details></figure>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},V={name:`A chart from elsewhere, with the table open`,args:{innerHTML:`<figure class="cf-chart-with-table-fallback"><div class="cf-chart-with-table-fallback__chart"><svg viewBox="0 0 480 160" style="inline-size: 100%; block-size: 100%" role="img" aria-label="Bar chart of spend by team"><rect x="45" y="47" width="60" height="85" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><text x="75" y="150" text-anchor="middle" style="fill: var(--cf-color-text-secondary); font-size: 11px">Records team</text><rect x="155" y="68" width="60" height="64" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><text x="185" y="150" text-anchor="middle" style="fill: var(--cf-color-text-secondary); font-size: 11px">Storefront</text><rect x="265" y="24" width="60" height="108" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><text x="295" y="150" text-anchor="middle" style="fill: var(--cf-color-text-secondary); font-size: 11px">Billing</text><rect x="375" y="88" width="60" height="44" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><text x="405" y="150" text-anchor="middle" style="fill: var(--cf-color-text-secondary); font-size: 11px">Support</text><line x1="20" y1="132" x2="460" y2="132" style="stroke: var(--cf-color-border-strong)"></line></svg></div><figcaption class="cf-chart-with-table-fallback__summary">Billing spent the most in October 2026, $73,910.</figcaption><details open><summary class="cf-chart-with-table-fallback__toggle">Show the data as a table</summary><div class="cf-chart-with-table-fallback__table"><table class="cf-table cf-table--compact"><thead class="cf-table__head"><tr class="cf-table__row"><th scope="col" class="cf-table__header-cell">Team</th><th scope="col" class="cf-table__header-cell">Spend</th></tr></thead><tbody class="cf-table__body"><tr class="cf-table__row"><td class="cf-table__cell">Records team</td><td class="cf-table__cell">$58,280</td></tr><tr class="cf-table__row"><td class="cf-table__cell">Storefront</td><td class="cf-table__cell">$43,490</td></tr><tr class="cf-table__row"><td class="cf-table__cell">Billing</td><td class="cf-table__cell">$73,910</td></tr><tr class="cf-table__row"><td class="cf-table__cell">Support</td><td class="cf-table__cell">$29,890</td></tr></tbody></table></div></details></figure>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gn=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
+- [\`chart-card\`](?path=/docs/components-data-visualization-chart-card--docs): the card around a chart that applies the component.`,components:{},events:[]}}},z={name:`A chart of the library has the sentence and the table built in`,args:{innerHTML:`<cf-bar-chart
+  data-inner="findings"
+  label="Open findings by severity"
+  size="sm"
+  category-label="Severity"
+  value-label="Open findings"
+  summary="Most open findings are low severity."
+></cf-bar-chart>`,innerSettings:{findings:{data:[{label:`Critical`,value:3},{label:`High`,value:14},{label:`Medium`,value:41},{label:`Low`,value:67}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`A chart from elsewhere, with the table closed`,args:{innerHTML:`<figure class="cf-chart-with-table-fallback">
+  <div class="cf-chart-with-table-fallback__chart">
+    <svg
+      viewBox="0 0 480 160"
+      style="inline-size: 100%; block-size: 100%"
+      role="img"
+      aria-label="Line chart of daily spend"
+    >
+      <polyline
+        points="30,60 210,48 390,22"
+        style="fill: none; stroke: var(--cf-color-dataviz-categorical-1); stroke-width: 2"
+      ></polyline>
+      <text
+        x="398"
+        y="26"
+        style="fill: var(--cf-color-text-secondary); font-size: 11px"
+      >
+        Billing
+      </text>
+      <polyline
+        points="30,122 210,116 390,87"
+        style="fill: none; stroke: var(--cf-color-dataviz-categorical-2); stroke-width: 2"
+      ></polyline>
+      <text
+        x="398"
+        y="91"
+        style="fill: var(--cf-color-text-secondary); font-size: 11px"
+      >
+        Support
+      </text>
+      <line
+        x1="20"
+        y1="132"
+        x2="460"
+        y2="132"
+        style="stroke: var(--cf-color-border-strong)"
+      ></line>
+    </svg>
+  </div>
+  <figcaption class="cf-chart-with-table-fallback__summary">
+    Billing stayed the highest, at $2,480 on October 30.
+  </figcaption>
+  <details>
+    <summary class="cf-chart-with-table-fallback__toggle">
+      Show the data as a table
+    </summary>
+    <div class="cf-chart-with-table-fallback__table">
+      <table class="cf-table cf-table--compact">
+        <thead class="cf-table__head">
+          <tr class="cf-table__row">
+            <th scope="col" class="cf-table__header-cell">Date</th>
+            <th scope="col" class="cf-table__header-cell">Billing</th>
+            <th scope="col" class="cf-table__header-cell">Support</th>
+          </tr>
+        </thead>
+        <tbody class="cf-table__body">
+          <tr class="cf-table__row">
+            <td class="cf-table__cell">Oct 1</td>
+            <td class="cf-table__cell">$2,230</td>
+            <td class="cf-table__cell">$1,830</td>
+          </tr>
+          <tr class="cf-table__row">
+            <td class="cf-table__cell">Oct 15</td>
+            <td class="cf-table__cell">$2,310</td>
+            <td class="cf-table__cell">$1,870</td>
+          </tr>
+          <tr class="cf-table__row">
+            <td class="cf-table__cell">Oct 30</td>
+            <td class="cf-table__cell">$2,480</td>
+            <td class="cf-table__cell">$2,056</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},V={name:`A chart from elsewhere, with the table open`,args:{innerHTML:`<figure class="cf-chart-with-table-fallback">
+  <div class="cf-chart-with-table-fallback__chart">
+    <svg
+      viewBox="0 0 480 160"
+      style="inline-size: 100%; block-size: 100%"
+      role="img"
+      aria-label="Bar chart of spend by team"
+    >
+      <rect
+        x="45"
+        y="47"
+        width="60"
+        height="85"
+        style="fill: var(--cf-color-dataviz-categorical-1)"
+      ></rect>
+      <text
+        x="75"
+        y="150"
+        text-anchor="middle"
+        style="fill: var(--cf-color-text-secondary); font-size: 11px"
+      >
+        Records team
+      </text>
+      <rect
+        x="155"
+        y="68"
+        width="60"
+        height="64"
+        style="fill: var(--cf-color-dataviz-categorical-1)"
+      ></rect>
+      <text
+        x="185"
+        y="150"
+        text-anchor="middle"
+        style="fill: var(--cf-color-text-secondary); font-size: 11px"
+      >
+        Storefront
+      </text>
+      <rect
+        x="265"
+        y="24"
+        width="60"
+        height="108"
+        style="fill: var(--cf-color-dataviz-categorical-1)"
+      ></rect>
+      <text
+        x="295"
+        y="150"
+        text-anchor="middle"
+        style="fill: var(--cf-color-text-secondary); font-size: 11px"
+      >
+        Billing
+      </text>
+      <rect
+        x="375"
+        y="88"
+        width="60"
+        height="44"
+        style="fill: var(--cf-color-dataviz-categorical-1)"
+      ></rect>
+      <text
+        x="405"
+        y="150"
+        text-anchor="middle"
+        style="fill: var(--cf-color-text-secondary); font-size: 11px"
+      >
+        Support
+      </text>
+      <line
+        x1="20"
+        y1="132"
+        x2="460"
+        y2="132"
+        style="stroke: var(--cf-color-border-strong)"
+      ></line>
+    </svg>
+  </div>
+  <figcaption class="cf-chart-with-table-fallback__summary">
+    Billing spent the most in October 2026, $73,910.
+  </figcaption>
+  <details open>
+    <summary class="cf-chart-with-table-fallback__toggle">
+      Show the data as a table
+    </summary>
+    <div class="cf-chart-with-table-fallback__table">
+      <table class="cf-table cf-table--compact">
+        <thead class="cf-table__head">
+          <tr class="cf-table__row">
+            <th scope="col" class="cf-table__header-cell">Team</th>
+            <th scope="col" class="cf-table__header-cell">Spend</th>
+          </tr>
+        </thead>
+        <tbody class="cf-table__body">
+          <tr class="cf-table__row">
+            <td class="cf-table__cell">Records team</td>
+            <td class="cf-table__cell">$58,280</td>
+          </tr>
+          <tr class="cf-table__row">
+            <td class="cf-table__cell">Storefront</td>
+            <td class="cf-table__cell">$43,490</td>
+          </tr>
+          <tr class="cf-table__row">
+            <td class="cf-table__cell">Billing</td>
+            <td class="cf-table__cell">$73,910</td>
+          </tr>
+          <tr class="cf-table__row">
+            <td class="cf-table__cell">Support</td>
+            <td class="cf-table__cell">$29,890</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},gn=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
   "name": "A chart of the library has the sentence and the table built in",
   "args": {
-    "innerHTML": "<cf-bar-chart data-inner=\\"findings\\" label=\\"Open findings by severity\\" size=\\"sm\\" category-label=\\"Severity\\" value-label=\\"Open findings\\" summary=\\"Most open findings are low severity.\\"></cf-bar-chart>",
+    "innerHTML": "<cf-bar-chart\\n  data-inner=\\"findings\\"\\n  label=\\"Open findings by severity\\"\\n  size=\\"sm\\"\\n  category-label=\\"Severity\\"\\n  value-label=\\"Open findings\\"\\n  summary=\\"Most open findings are low severity.\\"\\n></cf-bar-chart>",
     "innerSettings": {
       "findings": {
         "data": [
@@ -3403,7 +4074,7 @@ There is nothing to add. Set \`summary\` to the sentence. The chart makes the ta
 }`,...z.parameters?.docs?.source}}},B.parameters={...B.parameters,docs:{...B.parameters?.docs,source:{originalSource:`{
   "name": "A chart from elsewhere, with the table closed",
   "args": {
-    "innerHTML": "<figure class=\\"cf-chart-with-table-fallback\\"><div class=\\"cf-chart-with-table-fallback__chart\\"><svg viewBox=\\"0 0 480 160\\" style=\\"inline-size: 100%; block-size: 100%\\" role=\\"img\\" aria-label=\\"Line chart of daily spend\\"><polyline points=\\"30,60 210,48 390,22\\" style=\\"fill: none; stroke: var(--cf-color-dataviz-categorical-1); stroke-width: 2\\"></polyline><text x=\\"398\\" y=\\"26\\" style=\\"fill: var(--cf-color-text-secondary); font-size: 11px\\">Billing</text><polyline points=\\"30,122 210,116 390,87\\" style=\\"fill: none; stroke: var(--cf-color-dataviz-categorical-2); stroke-width: 2\\"></polyline><text x=\\"398\\" y=\\"91\\" style=\\"fill: var(--cf-color-text-secondary); font-size: 11px\\">Support</text><line x1=\\"20\\" y1=\\"132\\" x2=\\"460\\" y2=\\"132\\" style=\\"stroke: var(--cf-color-border-strong)\\"></line></svg></div><figcaption class=\\"cf-chart-with-table-fallback__summary\\">Billing stayed the highest, at $2,480 on October 30.</figcaption><details><summary class=\\"cf-chart-with-table-fallback__toggle\\">Show the data as a table</summary><div class=\\"cf-chart-with-table-fallback__table\\"><table class=\\"cf-table cf-table--compact\\"><thead class=\\"cf-table__head\\"><tr class=\\"cf-table__row\\"><th scope=\\"col\\" class=\\"cf-table__header-cell\\">Date</th><th scope=\\"col\\" class=\\"cf-table__header-cell\\">Billing</th><th scope=\\"col\\" class=\\"cf-table__header-cell\\">Support</th></tr></thead><tbody class=\\"cf-table__body\\"><tr class=\\"cf-table__row\\"><td class=\\"cf-table__cell\\">Oct 1</td><td class=\\"cf-table__cell\\">$2,230</td><td class=\\"cf-table__cell\\">$1,830</td></tr><tr class=\\"cf-table__row\\"><td class=\\"cf-table__cell\\">Oct 15</td><td class=\\"cf-table__cell\\">$2,310</td><td class=\\"cf-table__cell\\">$1,870</td></tr><tr class=\\"cf-table__row\\"><td class=\\"cf-table__cell\\">Oct 30</td><td class=\\"cf-table__cell\\">$2,480</td><td class=\\"cf-table__cell\\">$2,056</td></tr></tbody></table></div></details></figure>"
+    "innerHTML": "<figure class=\\"cf-chart-with-table-fallback\\">\\n  <div class=\\"cf-chart-with-table-fallback__chart\\">\\n    <svg\\n      viewBox=\\"0 0 480 160\\"\\n      style=\\"inline-size: 100%; block-size: 100%\\"\\n      role=\\"img\\"\\n      aria-label=\\"Line chart of daily spend\\"\\n    >\\n      <polyline\\n        points=\\"30,60 210,48 390,22\\"\\n        style=\\"fill: none; stroke: var(--cf-color-dataviz-categorical-1); stroke-width: 2\\"\\n      ></polyline>\\n      <text\\n        x=\\"398\\"\\n        y=\\"26\\"\\n        style=\\"fill: var(--cf-color-text-secondary); font-size: 11px\\"\\n      >\\n        Billing\\n      </text>\\n      <polyline\\n        points=\\"30,122 210,116 390,87\\"\\n        style=\\"fill: none; stroke: var(--cf-color-dataviz-categorical-2); stroke-width: 2\\"\\n      ></polyline>\\n      <text\\n        x=\\"398\\"\\n        y=\\"91\\"\\n        style=\\"fill: var(--cf-color-text-secondary); font-size: 11px\\"\\n      >\\n        Support\\n      </text>\\n      <line\\n        x1=\\"20\\"\\n        y1=\\"132\\"\\n        x2=\\"460\\"\\n        y2=\\"132\\"\\n        style=\\"stroke: var(--cf-color-border-strong)\\"\\n      ></line>\\n    </svg>\\n  </div>\\n  <figcaption class=\\"cf-chart-with-table-fallback__summary\\">\\n    Billing stayed the highest, at $2,480 on October 30.\\n  </figcaption>\\n  <details>\\n    <summary class=\\"cf-chart-with-table-fallback__toggle\\">\\n      Show the data as a table\\n    </summary>\\n    <div class=\\"cf-chart-with-table-fallback__table\\">\\n      <table class=\\"cf-table cf-table--compact\\">\\n        <thead class=\\"cf-table__head\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Date</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Billing</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Support</th>\\n          </tr>\\n        </thead>\\n        <tbody class=\\"cf-table__body\\">\\n          <tr class=\\"cf-table__row\\">\\n            <td class=\\"cf-table__cell\\">Oct 1</td>\\n            <td class=\\"cf-table__cell\\">$2,230</td>\\n            <td class=\\"cf-table__cell\\">$1,830</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <td class=\\"cf-table__cell\\">Oct 15</td>\\n            <td class=\\"cf-table__cell\\">$2,310</td>\\n            <td class=\\"cf-table__cell\\">$1,870</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <td class=\\"cf-table__cell\\">Oct 30</td>\\n            <td class=\\"cf-table__cell\\">$2,480</td>\\n            <td class=\\"cf-table__cell\\">$2,056</td>\\n          </tr>\\n        </tbody>\\n      </table>\\n    </div>\\n  </details>\\n</figure>"
   },
   "parameters": {
     "controls": {
@@ -3416,7 +4087,7 @@ There is nothing to add. Set \`summary\` to the sentence. The chart makes the ta
 }`,...B.parameters?.docs?.source}}},V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
   "name": "A chart from elsewhere, with the table open",
   "args": {
-    "innerHTML": "<figure class=\\"cf-chart-with-table-fallback\\"><div class=\\"cf-chart-with-table-fallback__chart\\"><svg viewBox=\\"0 0 480 160\\" style=\\"inline-size: 100%; block-size: 100%\\" role=\\"img\\" aria-label=\\"Bar chart of spend by team\\"><rect x=\\"45\\" y=\\"47\\" width=\\"60\\" height=\\"85\\" style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"></rect><text x=\\"75\\" y=\\"150\\" text-anchor=\\"middle\\" style=\\"fill: var(--cf-color-text-secondary); font-size: 11px\\">Records team</text><rect x=\\"155\\" y=\\"68\\" width=\\"60\\" height=\\"64\\" style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"></rect><text x=\\"185\\" y=\\"150\\" text-anchor=\\"middle\\" style=\\"fill: var(--cf-color-text-secondary); font-size: 11px\\">Storefront</text><rect x=\\"265\\" y=\\"24\\" width=\\"60\\" height=\\"108\\" style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"></rect><text x=\\"295\\" y=\\"150\\" text-anchor=\\"middle\\" style=\\"fill: var(--cf-color-text-secondary); font-size: 11px\\">Billing</text><rect x=\\"375\\" y=\\"88\\" width=\\"60\\" height=\\"44\\" style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"></rect><text x=\\"405\\" y=\\"150\\" text-anchor=\\"middle\\" style=\\"fill: var(--cf-color-text-secondary); font-size: 11px\\">Support</text><line x1=\\"20\\" y1=\\"132\\" x2=\\"460\\" y2=\\"132\\" style=\\"stroke: var(--cf-color-border-strong)\\"></line></svg></div><figcaption class=\\"cf-chart-with-table-fallback__summary\\">Billing spent the most in October 2026, $73,910.</figcaption><details open><summary class=\\"cf-chart-with-table-fallback__toggle\\">Show the data as a table</summary><div class=\\"cf-chart-with-table-fallback__table\\"><table class=\\"cf-table cf-table--compact\\"><thead class=\\"cf-table__head\\"><tr class=\\"cf-table__row\\"><th scope=\\"col\\" class=\\"cf-table__header-cell\\">Team</th><th scope=\\"col\\" class=\\"cf-table__header-cell\\">Spend</th></tr></thead><tbody class=\\"cf-table__body\\"><tr class=\\"cf-table__row\\"><td class=\\"cf-table__cell\\">Records team</td><td class=\\"cf-table__cell\\">$58,280</td></tr><tr class=\\"cf-table__row\\"><td class=\\"cf-table__cell\\">Storefront</td><td class=\\"cf-table__cell\\">$43,490</td></tr><tr class=\\"cf-table__row\\"><td class=\\"cf-table__cell\\">Billing</td><td class=\\"cf-table__cell\\">$73,910</td></tr><tr class=\\"cf-table__row\\"><td class=\\"cf-table__cell\\">Support</td><td class=\\"cf-table__cell\\">$29,890</td></tr></tbody></table></div></details></figure>"
+    "innerHTML": "<figure class=\\"cf-chart-with-table-fallback\\">\\n  <div class=\\"cf-chart-with-table-fallback__chart\\">\\n    <svg\\n      viewBox=\\"0 0 480 160\\"\\n      style=\\"inline-size: 100%; block-size: 100%\\"\\n      role=\\"img\\"\\n      aria-label=\\"Bar chart of spend by team\\"\\n    >\\n      <rect\\n        x=\\"45\\"\\n        y=\\"47\\"\\n        width=\\"60\\"\\n        height=\\"85\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"75\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"fill: var(--cf-color-text-secondary); font-size: 11px\\"\\n      >\\n        Records team\\n      </text>\\n      <rect\\n        x=\\"155\\"\\n        y=\\"68\\"\\n        width=\\"60\\"\\n        height=\\"64\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"185\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"fill: var(--cf-color-text-secondary); font-size: 11px\\"\\n      >\\n        Storefront\\n      </text>\\n      <rect\\n        x=\\"265\\"\\n        y=\\"24\\"\\n        width=\\"60\\"\\n        height=\\"108\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"295\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"fill: var(--cf-color-text-secondary); font-size: 11px\\"\\n      >\\n        Billing\\n      </text>\\n      <rect\\n        x=\\"375\\"\\n        y=\\"88\\"\\n        width=\\"60\\"\\n        height=\\"44\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <text\\n        x=\\"405\\"\\n        y=\\"150\\"\\n        text-anchor=\\"middle\\"\\n        style=\\"fill: var(--cf-color-text-secondary); font-size: 11px\\"\\n      >\\n        Support\\n      </text>\\n      <line\\n        x1=\\"20\\"\\n        y1=\\"132\\"\\n        x2=\\"460\\"\\n        y2=\\"132\\"\\n        style=\\"stroke: var(--cf-color-border-strong)\\"\\n      ></line>\\n    </svg>\\n  </div>\\n  <figcaption class=\\"cf-chart-with-table-fallback__summary\\">\\n    Billing spent the most in October 2026, $73,910.\\n  </figcaption>\\n  <details open>\\n    <summary class=\\"cf-chart-with-table-fallback__toggle\\">\\n      Show the data as a table\\n    </summary>\\n    <div class=\\"cf-chart-with-table-fallback__table\\">\\n      <table class=\\"cf-table cf-table--compact\\">\\n        <thead class=\\"cf-table__head\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Team</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Spend</th>\\n          </tr>\\n        </thead>\\n        <tbody class=\\"cf-table__body\\">\\n          <tr class=\\"cf-table__row\\">\\n            <td class=\\"cf-table__cell\\">Records team</td>\\n            <td class=\\"cf-table__cell\\">$58,280</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <td class=\\"cf-table__cell\\">Storefront</td>\\n            <td class=\\"cf-table__cell\\">$43,490</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <td class=\\"cf-table__cell\\">Billing</td>\\n            <td class=\\"cf-table__cell\\">$73,910</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <td class=\\"cf-table__cell\\">Support</td>\\n            <td class=\\"cf-table__cell\\">$29,890</td>\\n          </tr>\\n        </tbody>\\n      </table>\\n    </div>\\n  </details>\\n</figure>"
   },
   "parameters": {
     "controls": {
@@ -14613,10 +15284,81 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
       "tag": "cf-range-bar-chart"
     }
   }
-}`,...mf.parameters?.docs?.source}}}})))()}var _f=t({Sample1:()=>tp,Sample2:()=>np,Sample3:()=>rp,__namedExportsOrder:()=>ip,default:()=>ep}),ep,tp,np,rp,ip;function ap(){return(ap=e((()=>{n(),ep={render:r,title:`Components/Data visualization/Reference line`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A reference line marks one fixed value or one date across a chart, such as a budget, a limit, or today, so a reader sees how the data compares with it.`}},confection:{guidance:'## When to use\n\n- A target the data should reach, such as a daily budget or a compliance floor.\n- A limit the data should stay under, such as a maximum number of open findings.\n- The current date on a chart with a date axis, such as a plan or a schedule.\n\n## When not to use\n\n- A range of acceptable values: describe the range in the `summary` and use two lines with their own labels.\n- A value that is different for each category: use a second series in a line chart.\n- A comparison with a previous period: use a second series with its own legend entry.\n- More than 2 reference lines in one chart. A third line makes the chart hard to read.\n\n## Content rules\n\n1. The label names the line and gives the value: "Daily budget, $2,600" and "Finding limit, 25".\n2. Use the same number format as the axis. Currency shows whole dollars.\n3. Today\'s label is "Today". Do not print the date in the chip; the axis shows it.\n4. Name what the line is, not what it means: "Compliance floor, 90%" and not "Good".\n\n## Accessibility\n\n- 1.1.1 Non-text content: the line is inside the `aria-hidden` plot. The chart\'s `summary` and data table state the reference value, such as "No account passed the $2,600 daily budget".\n- 1.4.1 Use of color: the line is never read by color. The label states the name and the value, and the line style (solid or dashed) separates a target from a threshold.\n- 1.4.11 Non-text contrast: the line colors have at least 3:1 contrast with the surface in both modes.\n- 1.4.3 Contrast (minimum): the label text and the chip text have at least 4.5:1 contrast.\n- ARIA pattern: None. The line is part of a drawing that is `aria-hidden`.\n\n## Related items\n\n- [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`column-chart`](?path=/docs/components-data-visualization-column-chart--docs), [`grouped-bar-chart`](?path=/docs/components-data-visualization-grouped-bar-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`area-chart`](?path=/docs/components-data-visualization-area-chart--docs), [`stacked-area-chart`](?path=/docs/components-data-visualization-stacked-area-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs), [`bubble-chart`](?path=/docs/components-data-visualization-bubble-chart--docs): charts that take `references`.\n- [`gantt-chart`](?path=/docs/components-data-visualization-gantt-chart--docs), [`roadmap-chart`](?path=/docs/components-data-visualization-roadmap-chart--docs): charts that draw a today line.\n- [`chart-annotation`](?path=/docs/components-data-visualization-chart-annotation--docs): a label attached to a point.\n- [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`area-chart`](?path=/docs/components-data-visualization-area-chart--docs), [`stacked-area-chart`](?path=/docs/components-data-visualization-stacked-area-chart--docs): also have `reference`, for one line.\n- [`chart-axis`](?path=/docs/components-data-visualization-chart-axis--docs): the axis the line crosses.',components:{},events:[]}}},tp={name:`Target line`,args:{innerHTML:`<svg width="360" height="120" viewBox="0 0 360 120" role="img" aria-label="Spend target, $5,000"><g class="cf-reference-line"><line class="cf-reference-line__line cf-reference-line__line--target" x1="20" y1="60" x2="340" y2="60"></line><text class="cf-reference-line__label" x="340" y="44" text-anchor="end">Spend target, $5,000</text></g></svg>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},np={name:`Threshold line, dashed`,args:{innerHTML:`<svg width="360" height="120" viewBox="0 0 360 120" role="img" aria-label="Finding limit, 25"><g class="cf-reference-line"><line class="cf-reference-line__line cf-reference-line__line--threshold" x1="20" y1="60" x2="340" y2="60"></line><text class="cf-reference-line__label" x="340" y="44" text-anchor="end">Finding limit, 25</text></g></svg>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},rp={name:`Today line with a label chip`,args:{innerHTML:`<svg width="360" height="120" viewBox="0 0 360 120" role="img" aria-label="Today, October 31"><g class="cf-reference-line"><line class="cf-reference-line__line cf-reference-line__line--today" x1="180" y1="30" x2="180" y2="110"></line><rect class="cf-reference-line__chip" x="150" y="8" width="60" height="20" rx="4"></rect><text class="cf-reference-line__chip-text" x="180" y="18" dy="0.32em" text-anchor="middle">Today</text></g></svg>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ip=[`Sample1`,`Sample2`,`Sample3`],tp.parameters={...tp.parameters,docs:{...tp.parameters?.docs,source:{originalSource:`{
+}`,...mf.parameters?.docs?.source}}}})))()}var _f=t({Sample1:()=>tp,Sample2:()=>np,Sample3:()=>rp,__namedExportsOrder:()=>ip,default:()=>ep}),ep,tp,np,rp,ip;function ap(){return(ap=e((()=>{n(),ep={render:r,title:`Components/Data visualization/Reference line`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A reference line marks one fixed value or one date across a chart, such as a budget, a limit, or today, so a reader sees how the data compares with it.`}},confection:{guidance:'## When to use\n\n- A target the data should reach, such as a daily budget or a compliance floor.\n- A limit the data should stay under, such as a maximum number of open findings.\n- The current date on a chart with a date axis, such as a plan or a schedule.\n\n## When not to use\n\n- A range of acceptable values: describe the range in the `summary` and use two lines with their own labels.\n- A value that is different for each category: use a second series in a line chart.\n- A comparison with a previous period: use a second series with its own legend entry.\n- More than 2 reference lines in one chart. A third line makes the chart hard to read.\n\n## Content rules\n\n1. The label names the line and gives the value: "Daily budget, $2,600" and "Finding limit, 25".\n2. Use the same number format as the axis. Currency shows whole dollars.\n3. Today\'s label is "Today". Do not print the date in the chip; the axis shows it.\n4. Name what the line is, not what it means: "Compliance floor, 90%" and not "Good".\n\n## Accessibility\n\n- 1.1.1 Non-text content: the line is inside the `aria-hidden` plot. The chart\'s `summary` and data table state the reference value, such as "No account passed the $2,600 daily budget".\n- 1.4.1 Use of color: the line is never read by color. The label states the name and the value, and the line style (solid or dashed) separates a target from a threshold.\n- 1.4.11 Non-text contrast: the line colors have at least 3:1 contrast with the surface in both modes.\n- 1.4.3 Contrast (minimum): the label text and the chip text have at least 4.5:1 contrast.\n- ARIA pattern: None. The line is part of a drawing that is `aria-hidden`.\n\n## Related items\n\n- [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`column-chart`](?path=/docs/components-data-visualization-column-chart--docs), [`grouped-bar-chart`](?path=/docs/components-data-visualization-grouped-bar-chart--docs), [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`area-chart`](?path=/docs/components-data-visualization-area-chart--docs), [`stacked-area-chart`](?path=/docs/components-data-visualization-stacked-area-chart--docs), [`scatter-plot`](?path=/docs/components-data-visualization-scatter-plot--docs), [`bubble-chart`](?path=/docs/components-data-visualization-bubble-chart--docs): charts that take `references`.\n- [`gantt-chart`](?path=/docs/components-data-visualization-gantt-chart--docs), [`roadmap-chart`](?path=/docs/components-data-visualization-roadmap-chart--docs): charts that draw a today line.\n- [`chart-annotation`](?path=/docs/components-data-visualization-chart-annotation--docs): a label attached to a point.\n- [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`area-chart`](?path=/docs/components-data-visualization-area-chart--docs), [`stacked-area-chart`](?path=/docs/components-data-visualization-stacked-area-chart--docs): also have `reference`, for one line.\n- [`chart-axis`](?path=/docs/components-data-visualization-chart-axis--docs): the axis the line crosses.',components:{},events:[]}}},tp={name:`Target line`,args:{innerHTML:`<svg
+  width="360"
+  height="120"
+  viewBox="0 0 360 120"
+  role="img"
+  aria-label="Spend target, $5,000"
+>
+  <g class="cf-reference-line">
+    <line
+      class="cf-reference-line__line cf-reference-line__line--target"
+      x1="20"
+      y1="60"
+      x2="340"
+      y2="60"
+    ></line>
+    <text class="cf-reference-line__label" x="340" y="44" text-anchor="end">
+      Spend target, $5,000
+    </text>
+  </g>
+</svg>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},np={name:`Threshold line, dashed`,args:{innerHTML:`<svg
+  width="360"
+  height="120"
+  viewBox="0 0 360 120"
+  role="img"
+  aria-label="Finding limit, 25"
+>
+  <g class="cf-reference-line">
+    <line
+      class="cf-reference-line__line cf-reference-line__line--threshold"
+      x1="20"
+      y1="60"
+      x2="340"
+      y2="60"
+    ></line>
+    <text class="cf-reference-line__label" x="340" y="44" text-anchor="end">
+      Finding limit, 25
+    </text>
+  </g>
+</svg>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},rp={name:`Today line with a label chip`,args:{innerHTML:`<svg
+  width="360"
+  height="120"
+  viewBox="0 0 360 120"
+  role="img"
+  aria-label="Today, October 31"
+>
+  <g class="cf-reference-line">
+    <line
+      class="cf-reference-line__line cf-reference-line__line--today"
+      x1="180"
+      y1="30"
+      x2="180"
+      y2="110"
+    ></line>
+    <rect
+      class="cf-reference-line__chip"
+      x="150"
+      y="8"
+      width="60"
+      height="20"
+      rx="4"
+    ></rect>
+    <text
+      class="cf-reference-line__chip-text"
+      x="180"
+      y="18"
+      dy="0.32em"
+      text-anchor="middle"
+    >
+      Today
+    </text>
+  </g>
+</svg>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ip=[`Sample1`,`Sample2`,`Sample3`],tp.parameters={...tp.parameters,docs:{...tp.parameters?.docs,source:{originalSource:`{
   "name": "Target line",
   "args": {
-    "innerHTML": "<svg width=\\"360\\" height=\\"120\\" viewBox=\\"0 0 360 120\\" role=\\"img\\" aria-label=\\"Spend target, $5,000\\"><g class=\\"cf-reference-line\\"><line class=\\"cf-reference-line__line cf-reference-line__line--target\\" x1=\\"20\\" y1=\\"60\\" x2=\\"340\\" y2=\\"60\\"></line><text class=\\"cf-reference-line__label\\" x=\\"340\\" y=\\"44\\" text-anchor=\\"end\\">Spend target, $5,000</text></g></svg>"
+    "innerHTML": "<svg\\n  width=\\"360\\"\\n  height=\\"120\\"\\n  viewBox=\\"0 0 360 120\\"\\n  role=\\"img\\"\\n  aria-label=\\"Spend target, $5,000\\"\\n>\\n  <g class=\\"cf-reference-line\\">\\n    <line\\n      class=\\"cf-reference-line__line cf-reference-line__line--target\\"\\n      x1=\\"20\\"\\n      y1=\\"60\\"\\n      x2=\\"340\\"\\n      y2=\\"60\\"\\n    ></line>\\n    <text class=\\"cf-reference-line__label\\" x=\\"340\\" y=\\"44\\" text-anchor=\\"end\\">\\n      Spend target, $5,000\\n    </text>\\n  </g>\\n</svg>"
   },
   "parameters": {
     "controls": {
@@ -14629,7 +15371,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 }`,...tp.parameters?.docs?.source}}},np.parameters={...np.parameters,docs:{...np.parameters?.docs,source:{originalSource:`{
   "name": "Threshold line, dashed",
   "args": {
-    "innerHTML": "<svg width=\\"360\\" height=\\"120\\" viewBox=\\"0 0 360 120\\" role=\\"img\\" aria-label=\\"Finding limit, 25\\"><g class=\\"cf-reference-line\\"><line class=\\"cf-reference-line__line cf-reference-line__line--threshold\\" x1=\\"20\\" y1=\\"60\\" x2=\\"340\\" y2=\\"60\\"></line><text class=\\"cf-reference-line__label\\" x=\\"340\\" y=\\"44\\" text-anchor=\\"end\\">Finding limit, 25</text></g></svg>"
+    "innerHTML": "<svg\\n  width=\\"360\\"\\n  height=\\"120\\"\\n  viewBox=\\"0 0 360 120\\"\\n  role=\\"img\\"\\n  aria-label=\\"Finding limit, 25\\"\\n>\\n  <g class=\\"cf-reference-line\\">\\n    <line\\n      class=\\"cf-reference-line__line cf-reference-line__line--threshold\\"\\n      x1=\\"20\\"\\n      y1=\\"60\\"\\n      x2=\\"340\\"\\n      y2=\\"60\\"\\n    ></line>\\n    <text class=\\"cf-reference-line__label\\" x=\\"340\\" y=\\"44\\" text-anchor=\\"end\\">\\n      Finding limit, 25\\n    </text>\\n  </g>\\n</svg>"
   },
   "parameters": {
     "controls": {
@@ -14642,7 +15384,7 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 }`,...np.parameters?.docs?.source}}},rp.parameters={...rp.parameters,docs:{...rp.parameters?.docs,source:{originalSource:`{
   "name": "Today line with a label chip",
   "args": {
-    "innerHTML": "<svg width=\\"360\\" height=\\"120\\" viewBox=\\"0 0 360 120\\" role=\\"img\\" aria-label=\\"Today, October 31\\"><g class=\\"cf-reference-line\\"><line class=\\"cf-reference-line__line cf-reference-line__line--today\\" x1=\\"180\\" y1=\\"30\\" x2=\\"180\\" y2=\\"110\\"></line><rect class=\\"cf-reference-line__chip\\" x=\\"150\\" y=\\"8\\" width=\\"60\\" height=\\"20\\" rx=\\"4\\"></rect><text class=\\"cf-reference-line__chip-text\\" x=\\"180\\" y=\\"18\\" dy=\\"0.32em\\" text-anchor=\\"middle\\">Today</text></g></svg>"
+    "innerHTML": "<svg\\n  width=\\"360\\"\\n  height=\\"120\\"\\n  viewBox=\\"0 0 360 120\\"\\n  role=\\"img\\"\\n  aria-label=\\"Today, October 31\\"\\n>\\n  <g class=\\"cf-reference-line\\">\\n    <line\\n      class=\\"cf-reference-line__line cf-reference-line__line--today\\"\\n      x1=\\"180\\"\\n      y1=\\"30\\"\\n      x2=\\"180\\"\\n      y2=\\"110\\"\\n    ></line>\\n    <rect\\n      class=\\"cf-reference-line__chip\\"\\n      x=\\"150\\"\\n      y=\\"8\\"\\n      width=\\"60\\"\\n      height=\\"20\\"\\n      rx=\\"4\\"\\n    ></rect>\\n    <text\\n      class=\\"cf-reference-line__chip-text\\"\\n      x=\\"180\\"\\n      y=\\"18\\"\\n      dy=\\"0.32em\\"\\n      text-anchor=\\"middle\\"\\n    >\\n      Today\\n    </text>\\n  </g>\\n</svg>"
   },
   "parameters": {
     "controls": {

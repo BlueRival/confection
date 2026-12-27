@@ -1,4 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_LQOWSNCX as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>ne,default:()=>te}),te,i,a,o,ne;function re(){return(re=e((()=>{n(),te={render:r,title:`Components/Navigation/App footer`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},accountName:{control:`text`,name:`accountName`,description:`The name of the account.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},copyright:{control:`text`,name:`copyright`,description:`The copyright line.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},hideBrandBand:{control:`boolean`,name:`hideBrandBand`,description:`Hides the brand band.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},metaLinks:{control:`object`,name:`metaLinks`,description:`The standard links in the identifier row, each with an address and a label. Without it, the links to accessibility, privacy, terms and contact, in the language of the page.`,table:{category:`Settings`,type:{summary:`FooterLink[]`,detail:`export interface FooterLink {
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_GV3GD7JQ as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>ne,default:()=>te}),te,i,a,o,ne;function re(){return(re=e((()=>{n(),te={render:r,title:`Components/Navigation/App footer`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},accountName:{control:`text`,name:`accountName`,description:`The name of the account.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},copyright:{control:`text`,name:`copyright`,description:`The copyright line.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},hideBrandBand:{control:`boolean`,name:`hideBrandBand`,description:`Hides the brand band.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},metaLinks:{control:`object`,name:`metaLinks`,description:`The standard links in the identifier row, each with an address and a label. Without it, the links to accessibility, privacy, terms and contact, in the language of the page.`,table:{category:`Settings`,type:{summary:`FooterLink[]`,detail:`export interface FooterLink {
   label: string;
   href: string;
 }`}}},sections:{control:`object`,name:`sections`,description:`The columns of links, each with a heading.`,table:{category:`Settings`,type:{summary:`FooterSection[]`,detail:`export interface FooterSection {
@@ -196,7 +196,24 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   }
 }`,...o.parameters?.docs?.source}}}})))()}var ie=t({Sample1:()=>s,Sample2:()=>c,Sample3:()=>l,__namedExportsOrder:()=>oe,default:()=>ae}),ae,s,c,l,oe;function se(){return(se=e((()=>{n(),ae={render:r,title:`Components/Navigation/App header`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},accountName:{control:`text`,name:`accountName`,description:`The name of the account.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},hideBrandBand:{control:`boolean`,name:`hideBrandBand`,description:`Hides the brand band along the top edge.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},href:{control:`text`,name:`href`,description:`The address the link opens.`,table:{category:`Settings`,type:{summary:`string`}}},menuLabel:{control:`text`,name:`menuLabel`,description:'The accessible name of the menu. Without it, the text `menu` of the language of the page: "Menu" in English.',table:{category:`Settings`,type:{summary:`string`}}},menuOpen:{control:`boolean`,name:`menuOpen`,description:`Whether the navigation panel is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},serviceName:{control:`text`,name:`serviceName`,description:`The name of the service.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},variant:{control:`select`,options:[`default`,`light`],name:`variant`,description:`The look of the header: default or light.`,table:{category:`Settings`,type:{summary:`'default' | 'light'`},defaultValue:{summary:`"default"`}}},"cf-app-header slot actions":{name:`actions`,description:`Buttons for the user menu and help.`,control:!1,table:{category:`Slots`}},"cf-app-header slot logo":{name:`logo`,description:`An img with the logo, supplied by the consumer and used as supplied. Use the mark on a light surface and the lockup on a dark one.`,control:!1,table:{category:`Slots`}},"cf-app-header slot navigation":{name:`navigation`,description:'The main sections, normally a [`cf-primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs) with `variant="on-brand"`.',control:!1,table:{category:`Slots`}},"cf-app-header slot search":{name:`search`,description:`A search field.`,control:!1,table:{category:`Slots`}},"cf-app-header event cf-toggle":{name:`cf-toggle`,description:"When the navigation panel opens or closes. The detail holds `open`.",control:!1,table:{category:`Events`,type:{summary:`{ open: boolean; }`}}}},parameters:{docs:{description:{component:`The top of an application: the brand band, the account and service name, navigation, search, and actions. Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
 
-\`<cf-app-header>\``}},confection:{guidance:'## When to use\n\n- Place 1 app header at the top of every company application and every multi-page company service.\n- Use the default variant for customer-facing services and the `light` variant for internal tools that want less color.\n\n## When not to use\n\n- A page of an editorial or informational site with only a title and a few links: use [`page-header-block`](?path=/docs/components-page-page-header-block--docs).\n- The navigation links of one section: use [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs).\n- The identity statement at the foot of a page: use [`site-identifier`](?path=/docs/components-navigation-site-identifier--docs) through [`app-footer`](?path=/docs/components-navigation-app-footer--docs).\n- The title of a document: use [`document-title-block`](?path=/docs/components-document-document-title-block--docs).\n\n## Content rules\n\n1. The service name names what the user does or uses, such as "Example Company Services". It is not the account name.\n2. The account name is the full legal name, such as "Example Company". No acronym alone.\n3. Use at most 6 navigation items. Name each with a noun in sentence case.\n4. Action buttons at narrow show an icon with an accessible name. Name the action, such as "Help".\n\n## Accessibility\n\n- 1.4.3 Contrast (minimum): [`color.text.on-brand`](?path=/story/tokens-colors--all) on [`color.background.brand`](?path=/story/tokens-colors--all) meets 4.5:1 in both modes.\n- 1.4.11 Non-text contrast: the on-brand focus ring meets 3:1 against the navy bar.\n- 2.1.1 Keyboard: Tab moves through the menu button, the home link, the navigation, the search field, and the actions, in that order. Enter activates the focused button or link, and Space activates the menu button. Escape closes the open navigation panel and returns focus to the menu button.\n- 2.4.7 Focus visible: all controls show a focus ring.\n- 2.5.8 Target size (minimum): the menu button is 44 px and each action is 40 px.\n- 4.1.2 Name, role, value: the menu button exposes its name and `aria-expanded`.\n- 1.4.10 Reflow: the header reflows to 320 CSS pixels with no two-dimensional scrolling.\n- ARIA pattern: Disclosure Navigation (WAI-ARIA Authoring Practices) for the menu button and panel. The header is a `header` element, and the navigation inside it is a `nav` landmark with its own name.\n\n## Related items\n\n- [`skip-link`](?path=/docs/components-actions-skip-link--docs): comes before the banner and the header.\n- [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs): fills the navigation slot, with `variant="on-brand"` on the navy bar.\n- [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs): the navigation for one section, below the header.\n- [`app-footer`](?path=/docs/components-navigation-app-footer--docs): the matching bottom of the page.\n- [`divider`](?path=/docs/components-content-divider--docs), [`site-identifier`](?path=/docs/components-navigation-site-identifier--docs): parts the header and footer reuse.\n- [`button`](?path=/docs/components-actions-button--docs), [`text-input`](?path=/docs/components-inputs-text-input--docs): fill the actions and search slots.',components:{"cf-app-header":{attributes:{accountName:`account-name`,hideBrandBand:`hide-brand-band`,href:`href`,menuLabel:`menu-label`,menuOpen:`menu-open`,serviceName:`service-name`,variant:`variant`},defaults:{accountName:``,hideBrandBand:!1,menuOpen:!1,serviceName:``,variant:`default`}}},events:[`cf-toggle`]}}},s={name:`Header with its navigation`,args:{accountName:`Records team`,hideBrandBand:!1,menuOpen:!1,serviceName:`Records portal`,variant:`default`,href:`#home`,innerHTML:`<cf-primary-navigation slot="navigation" variant="on-brand" data-inner="navigation"></cf-primary-navigation>`,innerSettings:{navigation:{items:[{href:`#home`,label:`Home`,current:!0},{label:`Projects`,children:[{href:`#active`,label:`Active projects`},{href:`#closed`,label:`Closed projects`}]},{href:`#reports`,label:`Reports`}]}}},parameters:{confection:{tag:`cf-app-header`}}},c={name:`Light header`,args:{accountName:`Storefront`,hideBrandBand:!1,menuOpen:!1,serviceName:`Storefront admin`,variant:`light`,href:`#home`,innerHTML:``},parameters:{confection:{tag:`cf-app-header`}}},l={name:`Narrow header with the menu open and no brand band`,args:{innerHTML:`<div style="max-inline-size: 26rem"><cf-app-header service-name="Operations console" hide-brand-band menu-label="Sections" menu-open><cf-primary-navigation slot="navigation" variant="on-brand" data-inner="navigation"></cf-primary-navigation></cf-app-header></div>`,innerSettings:{navigation:{items:[{href:`#home`,label:`Home`,current:!0},{label:`Projects`,children:[{href:`#active`,label:`Active projects`},{href:`#closed`,label:`Closed projects`}]},{href:`#reports`,label:`Reports`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},oe=[`Sample1`,`Sample2`,`Sample3`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+\`<cf-app-header>\``}},confection:{guidance:'## When to use\n\n- Place 1 app header at the top of every company application and every multi-page company service.\n- Use the default variant for customer-facing services and the `light` variant for internal tools that want less color.\n\n## When not to use\n\n- A page of an editorial or informational site with only a title and a few links: use [`page-header-block`](?path=/docs/components-page-page-header-block--docs).\n- The navigation links of one section: use [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs).\n- The identity statement at the foot of a page: use [`site-identifier`](?path=/docs/components-navigation-site-identifier--docs) through [`app-footer`](?path=/docs/components-navigation-app-footer--docs).\n- The title of a document: use [`document-title-block`](?path=/docs/components-document-document-title-block--docs).\n\n## Content rules\n\n1. The service name names what the user does or uses, such as "Example Company Services". It is not the account name.\n2. The account name is the full legal name, such as "Example Company". No acronym alone.\n3. Use at most 6 navigation items. Name each with a noun in sentence case.\n4. Action buttons at narrow show an icon with an accessible name. Name the action, such as "Help".\n\n## Accessibility\n\n- 1.4.3 Contrast (minimum): [`color.text.on-brand`](?path=/story/tokens-colors--all) on [`color.background.brand`](?path=/story/tokens-colors--all) meets 4.5:1 in both modes.\n- 1.4.11 Non-text contrast: the on-brand focus ring meets 3:1 against the navy bar.\n- 2.1.1 Keyboard: Tab moves through the menu button, the home link, the navigation, the search field, and the actions, in that order. Enter activates the focused button or link, and Space activates the menu button. Escape closes the open navigation panel and returns focus to the menu button.\n- 2.4.7 Focus visible: all controls show a focus ring.\n- 2.5.8 Target size (minimum): the menu button is 44 px and each action is 40 px.\n- 4.1.2 Name, role, value: the menu button exposes its name and `aria-expanded`.\n- 1.4.10 Reflow: the header reflows to 320 CSS pixels with no two-dimensional scrolling.\n- ARIA pattern: Disclosure Navigation (WAI-ARIA Authoring Practices) for the menu button and panel. The header is a `header` element, and the navigation inside it is a `nav` landmark with its own name.\n\n## Related items\n\n- [`skip-link`](?path=/docs/components-actions-skip-link--docs): comes before the banner and the header.\n- [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs): fills the navigation slot, with `variant="on-brand"` on the navy bar.\n- [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs): the navigation for one section, below the header.\n- [`app-footer`](?path=/docs/components-navigation-app-footer--docs): the matching bottom of the page.\n- [`divider`](?path=/docs/components-content-divider--docs), [`site-identifier`](?path=/docs/components-navigation-site-identifier--docs): parts the header and footer reuse.\n- [`button`](?path=/docs/components-actions-button--docs), [`text-input`](?path=/docs/components-inputs-text-input--docs): fill the actions and search slots.',components:{"cf-app-header":{attributes:{accountName:`account-name`,hideBrandBand:`hide-brand-band`,href:`href`,menuLabel:`menu-label`,menuOpen:`menu-open`,serviceName:`service-name`,variant:`variant`},defaults:{accountName:``,hideBrandBand:!1,menuOpen:!1,serviceName:``,variant:`default`}}},events:[`cf-toggle`]}}},s={name:`Header with its navigation`,args:{accountName:`Records team`,hideBrandBand:!1,menuOpen:!1,serviceName:`Records portal`,variant:`default`,href:`#home`,innerHTML:`<cf-primary-navigation
+  slot="navigation"
+  variant="on-brand"
+  data-inner="navigation"
+></cf-primary-navigation>`,innerSettings:{navigation:{items:[{href:`#home`,label:`Home`,current:!0},{label:`Projects`,children:[{href:`#active`,label:`Active projects`},{href:`#closed`,label:`Closed projects`}]},{href:`#reports`,label:`Reports`}]}}},parameters:{confection:{tag:`cf-app-header`}}},c={name:`Light header`,args:{accountName:`Storefront`,hideBrandBand:!1,menuOpen:!1,serviceName:`Storefront admin`,variant:`light`,href:`#home`,innerHTML:``},parameters:{confection:{tag:`cf-app-header`}}},l={name:`Narrow header with the menu open and no brand band`,args:{innerHTML:`<div style="max-inline-size: 26rem">
+  <cf-app-header
+    service-name="Operations console"
+    hide-brand-band
+    menu-label="Sections"
+    menu-open
+  >
+    <cf-primary-navigation
+      slot="navigation"
+      variant="on-brand"
+      data-inner="navigation"
+    ></cf-primary-navigation>
+  </cf-app-header>
+</div>`,innerSettings:{navigation:{items:[{href:`#home`,label:`Home`,current:!0},{label:`Projects`,children:[{href:`#active`,label:`Active projects`},{href:`#closed`,label:`Closed projects`}]},{href:`#reports`,label:`Reports`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},oe=[`Sample1`,`Sample2`,`Sample3`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
   "name": "Header with its navigation",
   "args": {
     "accountName": "Records team",
@@ -205,7 +222,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "serviceName": "Records portal",
     "variant": "default",
     "href": "#home",
-    "innerHTML": "<cf-primary-navigation slot=\\"navigation\\" variant=\\"on-brand\\" data-inner=\\"navigation\\"></cf-primary-navigation>",
+    "innerHTML": "<cf-primary-navigation\\n  slot=\\"navigation\\"\\n  variant=\\"on-brand\\"\\n  data-inner=\\"navigation\\"\\n></cf-primary-navigation>",
     "innerSettings": {
       "navigation": {
         "items": [
@@ -259,7 +276,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
   "name": "Narrow header with the menu open and no brand band",
   "args": {
-    "innerHTML": "<div style=\\"max-inline-size: 26rem\\"><cf-app-header service-name=\\"Operations console\\" hide-brand-band menu-label=\\"Sections\\" menu-open><cf-primary-navigation slot=\\"navigation\\" variant=\\"on-brand\\" data-inner=\\"navigation\\"></cf-primary-navigation></cf-app-header></div>",
+    "innerHTML": "<div style=\\"max-inline-size: 26rem\\">\\n  <cf-app-header\\n    service-name=\\"Operations console\\"\\n    hide-brand-band\\n    menu-label=\\"Sections\\"\\n    menu-open\\n  >\\n    <cf-primary-navigation\\n      slot=\\"navigation\\"\\n      variant=\\"on-brand\\"\\n      data-inner=\\"navigation\\"\\n    ></cf-primary-navigation>\\n  </cf-app-header>\\n</div>",
     "innerSettings": {
       "navigation": {
         "items": [
@@ -544,7 +561,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`link\`](?path=/docs/components-actions-link--docs): the back link and the trail links are links.
 - [\`tabs\`](?path=/docs/components-navigation-tabs--docs): peers on one level.
 - [\`pagination\`](?path=/docs/components-navigation-pagination--docs): moves between pages of results.
-- [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs): the breadcrumb sits below it, above the page title.`,components:{"cf-breadcrumb":{attributes:{label:`label`},defaults:{trail:[]}},"cf-breadcrumb-item":{attributes:{href:`href`},defaults:{href:``}}},events:[]}}},g={name:`Trail as a setting`,args:{trail:[{text:`Home`,href:`#home`},{text:`Projects`,href:`#projects`},{text:`Storefront`,href:`#storefront`},{text:`Budget`}],innerHTML:``},parameters:{confection:{tag:`cf-breadcrumb`}}},_={name:`Trail as items, with a label`,args:{trail:[],label:`You are here`,innerHTML:`<cf-breadcrumb-item href="#home">Home</cf-breadcrumb-item><cf-breadcrumb-item href="#reports">Reports</cf-breadcrumb-item><cf-breadcrumb-item>Quarterly summary</cf-breadcrumb-item>`},parameters:{confection:{tag:`cf-breadcrumb`}}},v={name:`Short trail`,args:{trail:[{text:`Dashboard`,href:`#dashboard`},{text:`Settings`}],innerHTML:``},parameters:{confection:{tag:`cf-breadcrumb`}}},ot=[`Sample1`,`Sample2`,`Sample3`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+- [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs): the breadcrumb sits below it, above the page title.`,components:{"cf-breadcrumb":{attributes:{label:`label`},defaults:{trail:[]}},"cf-breadcrumb-item":{attributes:{href:`href`},defaults:{href:``}}},events:[]}}},g={name:`Trail as a setting`,args:{trail:[{text:`Home`,href:`#home`},{text:`Projects`,href:`#projects`},{text:`Storefront`,href:`#storefront`},{text:`Budget`}],innerHTML:``},parameters:{confection:{tag:`cf-breadcrumb`}}},_={name:`Trail as items, with a label`,args:{trail:[],label:`You are here`,innerHTML:`<cf-breadcrumb-item href="#home">Home</cf-breadcrumb-item>
+<cf-breadcrumb-item href="#reports">Reports</cf-breadcrumb-item>
+<cf-breadcrumb-item>Quarterly summary</cf-breadcrumb-item>`},parameters:{confection:{tag:`cf-breadcrumb`}}},v={name:`Short trail`,args:{trail:[{text:`Dashboard`,href:`#dashboard`},{text:`Settings`}],innerHTML:``},parameters:{confection:{tag:`cf-breadcrumb`}}},ot=[`Sample1`,`Sample2`,`Sample3`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
   "name": "Trail as a setting",
   "args": {
     "trail": [
@@ -576,7 +595,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   "args": {
     "trail": [],
     "label": "You are here",
-    "innerHTML": "<cf-breadcrumb-item href=\\"#home\\">Home</cf-breadcrumb-item><cf-breadcrumb-item href=\\"#reports\\">Reports</cf-breadcrumb-item><cf-breadcrumb-item>Quarterly summary</cf-breadcrumb-item>"
+    "innerHTML": "<cf-breadcrumb-item href=\\"#home\\">Home</cf-breadcrumb-item>\\n<cf-breadcrumb-item href=\\"#reports\\">Reports</cf-breadcrumb-item>\\n<cf-breadcrumb-item>Quarterly summary</cf-breadcrumb-item>"
   },
   "parameters": {
     "confection": {
@@ -773,7 +792,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): the visible control with the same actions.
 - [\`menu-button\`](?path=/docs/components-navigation-menu-button--docs): a menu opened by a button.
 - [\`data-table\`](?path=/docs/components-data-display-data-table--docs): rows that open a context menu.
-- [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.`,components:{"cf-context-menu":{attributes:{label:`label`,open:`open`},defaults:{items:[],open:!1}}},events:[`cf-context-open`,`cf-select`]}}},S={name:`Menu with five actions, opens by right click`,args:{items:[{label:`Open`,value:`open`,icon:`folder-open`},{label:`Rename`,value:`rename`,icon:`edit`,shortcut:`F2`},{label:`Copy link`,value:`copy`,icon:`link`,divider:!0},{label:`Archive`,value:`archive`,icon:`archive`,disabled:!0},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0}],open:!1,label:`File actions`,innerHTML:`<p data-context="file-1">Right click this row to open the menu: budget-2026.csv</p>`},parameters:{confection:{tag:`cf-context-menu`}}},C={name:`Menu with a short list, opens by right click`,args:{items:[{label:`Open`,value:`open`,icon:`folder-open`},{label:`Rename`,value:`rename`,icon:`edit`,shortcut:`F2`}],open:!1,innerHTML:`<p data-context="note-1">Right click this row to open the menu: Meeting notes</p>`},parameters:{confection:{tag:`cf-context-menu`}}},w={name:`Menu on an invoice row, opens by right click`,args:{items:[{label:`Open`,value:`open`,icon:`folder-open`},{label:`Rename`,value:`rename`,icon:`edit`,shortcut:`F2`},{label:`Copy link`,value:`copy`,icon:`link`,divider:!0},{label:`Archive`,value:`archive`,icon:`archive`,disabled:!0},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0},{label:`Paid`,value:`paid`,type:`checkbox`,checked:!0,heading:`Status`,divider:!0}],open:!1,label:`Row actions`,innerHTML:`<p data-context="row-1">Right click this row to open the menu: Invoice 1001</p>`},parameters:{confection:{tag:`cf-context-menu`}}},nn=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+- [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): confirms a destructive item.`,components:{"cf-context-menu":{attributes:{label:`label`,open:`open`},defaults:{items:[],open:!1}}},events:[`cf-context-open`,`cf-select`]}}},S={name:`Menu with five actions, opens by right click`,args:{items:[{label:`Open`,value:`open`,icon:`folder-open`},{label:`Rename`,value:`rename`,icon:`edit`,shortcut:`F2`},{label:`Copy link`,value:`copy`,icon:`link`,divider:!0},{label:`Archive`,value:`archive`,icon:`archive`,disabled:!0},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0}],open:!1,label:`File actions`,innerHTML:`<p data-context="file-1">
+  Right click this row to open the menu: budget-2026.csv
+</p>`},parameters:{confection:{tag:`cf-context-menu`}}},C={name:`Menu with a short list, opens by right click`,args:{items:[{label:`Open`,value:`open`,icon:`folder-open`},{label:`Rename`,value:`rename`,icon:`edit`,shortcut:`F2`}],open:!1,innerHTML:`<p data-context="note-1">
+  Right click this row to open the menu: Meeting notes
+</p>`},parameters:{confection:{tag:`cf-context-menu`}}},w={name:`Menu on an invoice row, opens by right click`,args:{items:[{label:`Open`,value:`open`,icon:`folder-open`},{label:`Rename`,value:`rename`,icon:`edit`,shortcut:`F2`},{label:`Copy link`,value:`copy`,icon:`link`,divider:!0},{label:`Archive`,value:`archive`,icon:`archive`,disabled:!0},{label:`Delete`,value:`delete`,icon:`trash`,warning:!0},{label:`Paid`,value:`paid`,type:`checkbox`,checked:!0,heading:`Status`,divider:!0}],open:!1,label:`Row actions`,innerHTML:`<p data-context="row-1">Right click this row to open the menu: Invoice 1001</p>`},parameters:{confection:{tag:`cf-context-menu`}}},nn=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "Menu with five actions, opens by right click",
   "args": {
     "items": [
@@ -809,7 +832,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     ],
     "open": false,
     "label": "File actions",
-    "innerHTML": "<p data-context=\\"file-1\\">Right click this row to open the menu: budget-2026.csv</p>"
+    "innerHTML": "<p data-context=\\"file-1\\">\\n  Right click this row to open the menu: budget-2026.csv\\n</p>"
   },
   "parameters": {
     "confection": {
@@ -833,7 +856,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       }
     ],
     "open": false,
-    "innerHTML": "<p data-context=\\"note-1\\">Right click this row to open the menu: Meeting notes</p>"
+    "innerHTML": "<p data-context=\\"note-1\\">\\n  Right click this row to open the menu: Meeting notes\\n</p>"
   },
   "parameters": {
     "confection": {
@@ -1093,7 +1116,11 @@ The service owner decides. When there is doubt, include it. The component is req
 - [\`skip-link\`](?path=/docs/components-actions-skip-link--docs): the first link for keyboard users.
 - [\`print-this-page\`](?path=/docs/components-actions-print-this-page--docs): another control for content pages.
 - [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): a message for a whole page.
-- [\`link\`](?path=/docs/components-actions-link--docs): a plain link.`,components:{"cf-exit-this-page":{attributes:{hint:`hint`,href:`href`,label:`label`},defaults:{href:`https://www.google.com`}}},events:[`cf-exit`]}}},O={name:`Default bar`,args:{href:`#safe-page`,innerHTML:``},parameters:{confection:{tag:`cf-exit-this-page`}}},k={name:`Custom label and hint`,args:{href:`#safe-page`,label:`Leave now`,hint:`Press Shift 3 times to leave`,innerHTML:``},parameters:{confection:{tag:`cf-exit-this-page`}}},A={name:`Bar above page content`,args:{innerHTML:`<cf-exit-this-page href="#safe-page"></cf-exit-this-page><div class="cf-container cf-stack"><p class="cf-eyebrow-label">Support team</p><h1 class="cf-page-title">Get help in private</h1></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},dn=[`Sample1`,`Sample2`,`Sample3`],O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
+- [\`link\`](?path=/docs/components-actions-link--docs): a plain link.`,components:{"cf-exit-this-page":{attributes:{hint:`hint`,href:`href`,label:`label`},defaults:{href:`https://www.google.com`}}},events:[`cf-exit`]}}},O={name:`Default bar`,args:{href:`#safe-page`,innerHTML:``},parameters:{confection:{tag:`cf-exit-this-page`}}},k={name:`Custom label and hint`,args:{href:`#safe-page`,label:`Leave now`,hint:`Press Shift 3 times to leave`,innerHTML:``},parameters:{confection:{tag:`cf-exit-this-page`}}},A={name:`Bar above page content`,args:{innerHTML:`<cf-exit-this-page href="#safe-page"></cf-exit-this-page>
+<div class="cf-container cf-stack">
+  <p class="cf-eyebrow-label">Support team</p>
+  <h1 class="cf-page-title">Get help in private</h1>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},dn=[`Sample1`,`Sample2`,`Sample3`],O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
   "name": "Default bar",
   "args": {
     "href": "#safe-page",
@@ -1120,7 +1147,7 @@ The service owner decides. When there is doubt, include it. The component is req
 }`,...k.parameters?.docs?.source}}},A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
   "name": "Bar above page content",
   "args": {
-    "innerHTML": "<cf-exit-this-page href=\\"#safe-page\\"></cf-exit-this-page><div class=\\"cf-container cf-stack\\"><p class=\\"cf-eyebrow-label\\">Support team</p><h1 class=\\"cf-page-title\\">Get help in private</h1></div>"
+    "innerHTML": "<cf-exit-this-page href=\\"#safe-page\\"></cf-exit-this-page>\\n<div class=\\"cf-container cf-stack\\">\\n  <p class=\\"cf-eyebrow-label\\">Support team</p>\\n  <h1 class=\\"cf-page-title\\">Get help in private</h1>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -2083,7 +2110,14 @@ The service owner decides. When there is doubt, include it. The component is req
 - [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): a menu of actions, not of pages.
 - [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs): the navigation for the pages inside one section.
 - [\`tabs\`](?path=/docs/components-navigation-tabs--docs): switches views on one page.
-- [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs): shows the path to the current page.`,components:{"cf-primary-navigation":{attributes:{label:`label`,moreLabel:`more-label`,overflow:`overflow`,variant:`variant`},defaults:{items:[],overflow:`wrap`,variant:`default`}}},events:[]}}},Z={name:`Default navigation`,args:{items:[{href:`#home`,label:`Home`,current:!0},{href:`#projects`,label:`Projects`},{href:`#reports`,label:`Reports`},{href:`#team`,label:`Team`},{href:`#help`,label:`Help`}],overflow:`wrap`,variant:`default`,innerHTML:``},parameters:{confection:{tag:`cf-primary-navigation`}}},Q={name:`Navigation on a brand color, with a More button for the entries that do not fit`,args:{innerHTML:`<div style="max-inline-size: 54rem; background: var(--cf-color-background-brand)"><cf-primary-navigation variant="on-brand" overflow="more" label="Main" data-inner="navigation"></cf-primary-navigation></div>`,innerSettings:{navigation:{items:[{href:`#home`,label:`Home`},{href:`#records`,label:`Records and requests`,current:!0},{href:`#reports`,label:`Reports and statistics`},{href:`#funding`,label:`Grants and funding`},{label:`Community programs`,children:[{href:`#events`,label:`Events`},{href:`#volunteers`,label:`Volunteers`}]},{href:`#help`,label:`Help and support`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},$={name:`Groups that open a panel`,args:{items:[{href:`#home`,label:`Home`},{label:`Records`,children:[{href:`#search`,label:`Search records`},{href:`#requests`,label:`Requests`,current:!0},{href:`#archive`,label:`Archive`}]},{href:`#reports`,label:`Reports`},{label:`Help`,children:[{href:`#guides`,label:`Guides`},{href:`#contact`,label:`Contact the support team`}]}],overflow:`wrap`,variant:`default`,label:`Sections`,innerHTML:``},parameters:{confection:{tag:`cf-primary-navigation`}}},ca=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
+- [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs): shows the path to the current page.`,components:{"cf-primary-navigation":{attributes:{label:`label`,moreLabel:`more-label`,overflow:`overflow`,variant:`variant`},defaults:{items:[],overflow:`wrap`,variant:`default`}}},events:[]}}},Z={name:`Default navigation`,args:{items:[{href:`#home`,label:`Home`,current:!0},{href:`#projects`,label:`Projects`},{href:`#reports`,label:`Reports`},{href:`#team`,label:`Team`},{href:`#help`,label:`Help`}],overflow:`wrap`,variant:`default`,innerHTML:``},parameters:{confection:{tag:`cf-primary-navigation`}}},Q={name:`Navigation on a brand color, with a More button for the entries that do not fit`,args:{innerHTML:`<div style="max-inline-size: 54rem; background: var(--cf-color-background-brand)">
+  <cf-primary-navigation
+    variant="on-brand"
+    overflow="more"
+    label="Main"
+    data-inner="navigation"
+  ></cf-primary-navigation>
+</div>`,innerSettings:{navigation:{items:[{href:`#home`,label:`Home`},{href:`#records`,label:`Records and requests`,current:!0},{href:`#reports`,label:`Reports and statistics`},{href:`#funding`,label:`Grants and funding`},{label:`Community programs`,children:[{href:`#events`,label:`Events`},{href:`#volunteers`,label:`Volunteers`}]},{href:`#help`,label:`Help and support`}]}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},$={name:`Groups that open a panel`,args:{items:[{href:`#home`,label:`Home`},{label:`Records`,children:[{href:`#search`,label:`Search records`},{href:`#requests`,label:`Requests`,current:!0},{href:`#archive`,label:`Archive`}]},{href:`#reports`,label:`Reports`},{label:`Help`,children:[{href:`#guides`,label:`Guides`},{href:`#contact`,label:`Contact the support team`}]}],overflow:`wrap`,variant:`default`,label:`Sections`,innerHTML:``},parameters:{confection:{tag:`cf-primary-navigation`}}},ca=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
   "name": "Default navigation",
   "args": {
     "items": [
@@ -2121,7 +2155,7 @@ The service owner decides. When there is doubt, include it. The component is req
 }`,...Z.parameters?.docs?.source}}},Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
   "name": "Navigation on a brand color, with a More button for the entries that do not fit",
   "args": {
-    "innerHTML": "<div style=\\"max-inline-size: 54rem; background: var(--cf-color-background-brand)\\"><cf-primary-navigation variant=\\"on-brand\\" overflow=\\"more\\" label=\\"Main\\" data-inner=\\"navigation\\"></cf-primary-navigation></div>",
+    "innerHTML": "<div style=\\"max-inline-size: 54rem; background: var(--cf-color-background-brand)\\">\\n  <cf-primary-navigation\\n    variant=\\"on-brand\\"\\n    overflow=\\"more\\"\\n    label=\\"Main\\"\\n    data-inner=\\"navigation\\"\\n  ></cf-primary-navigation>\\n</div>",
     "innerSettings": {
       "navigation": {
         "items": [
@@ -2438,7 +2472,56 @@ The service owner decides. When there is doubt, include it. The component is req
 
 - [\`page-footer-block\`](?path=/docs/components-page-page-footer-block--docs): contains this item above its legal line.
 - [\`divider\`](?path=/docs/components-content-divider--docs): its brand look marks the top of a page. The identifier does not use it.
-- [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs): the top of the page.`,components:{"cf-site-identifier":{attributes:{account:`account`,product:`product`,statement:`statement`},defaults:{account:``,links:[],product:``,statement:``}}},events:[]}}},so={name:`Account, product, and logo`,args:{account:`Example service`,links:[{label:`Privacy`,href:`#privacy`},{label:`Refund policy`,href:`#refunds`},{label:`Terms and conditions`,href:`#terms`},{label:`Contact us`,href:`#contact`},{label:`Accessibility statement`,href:`#accessibility`}],product:`Example hosting`,statement:``,innerHTML:`<svg slot="logo" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Example service logo"><circle cx="32" cy="32" r="28" style="fill: var(--cf-color-text-on-brand)"/><circle cx="32" cy="32" r="13" style="fill: none; stroke: var(--cf-color-background-brand); stroke-width: 6"/><circle cx="32" cy="32" r="4" style="fill: var(--cf-color-background-brand)"/></svg>`},parameters:{confection:{tag:`cf-site-identifier`}}},co={name:`No product`,args:{account:`Example service`,links:[{label:`Privacy`,href:`#privacy`},{label:`Refund policy`,href:`#refunds`},{label:`Terms and conditions`,href:`#terms`}],product:``,statement:``,innerHTML:`<svg slot="logo" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Example service logo"><rect x="8" y="8" width="48" height="48" rx="6" style="fill: var(--cf-color-text-on-brand)"/><circle cx="32" cy="32" r="13" style="fill: none; stroke: var(--cf-color-background-brand); stroke-width: 6"/><circle cx="32" cy="32" r="4" style="fill: var(--cf-color-background-brand)"/></svg>`},parameters:{confection:{tag:`cf-site-identifier`}}},lo={name:`With a statement and no logo`,args:{account:`Example service`,links:[{label:`Privacy`,href:`#privacy`},{label:`Refund policy`,href:`#refunds`},{label:`Terms and conditions`,href:`#terms`},{label:`Contact us`,href:`#contact`},{label:`Accessibility statement`,href:`#accessibility`}],product:`Example hosting`,statement:`An official example website`,innerHTML:``},parameters:{confection:{tag:`cf-site-identifier`}}},uo=[`Sample1`,`Sample2`,`Sample3`],so.parameters={...so.parameters,docs:{...so.parameters?.docs,source:{originalSource:`{
+- [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs): the top of the page.`,components:{"cf-site-identifier":{attributes:{account:`account`,product:`product`,statement:`statement`},defaults:{account:``,links:[],product:``,statement:``}}},events:[]}}},so={name:`Account, product, and logo`,args:{account:`Example service`,links:[{label:`Privacy`,href:`#privacy`},{label:`Refund policy`,href:`#refunds`},{label:`Terms and conditions`,href:`#terms`},{label:`Contact us`,href:`#contact`},{label:`Accessibility statement`,href:`#accessibility`}],product:`Example hosting`,statement:``,innerHTML:`<svg
+  slot="logo"
+  width="64"
+  height="64"
+  viewBox="0 0 64 64"
+  role="img"
+  aria-label="Example service logo"
+>
+  <circle cx="32" cy="32" r="28" style="fill: var(--cf-color-text-on-brand)" />
+  <circle
+    cx="32"
+    cy="32"
+    r="13"
+    style="fill: none; stroke: var(--cf-color-background-brand); stroke-width: 6"
+  />
+  <circle
+    cx="32"
+    cy="32"
+    r="4"
+    style="fill: var(--cf-color-background-brand)"
+  />
+</svg>`},parameters:{confection:{tag:`cf-site-identifier`}}},co={name:`No product`,args:{account:`Example service`,links:[{label:`Privacy`,href:`#privacy`},{label:`Refund policy`,href:`#refunds`},{label:`Terms and conditions`,href:`#terms`}],product:``,statement:``,innerHTML:`<svg
+  slot="logo"
+  width="64"
+  height="64"
+  viewBox="0 0 64 64"
+  role="img"
+  aria-label="Example service logo"
+>
+  <rect
+    x="8"
+    y="8"
+    width="48"
+    height="48"
+    rx="6"
+    style="fill: var(--cf-color-text-on-brand)"
+  />
+  <circle
+    cx="32"
+    cy="32"
+    r="13"
+    style="fill: none; stroke: var(--cf-color-background-brand); stroke-width: 6"
+  />
+  <circle
+    cx="32"
+    cy="32"
+    r="4"
+    style="fill: var(--cf-color-background-brand)"
+  />
+</svg>`},parameters:{confection:{tag:`cf-site-identifier`}}},lo={name:`With a statement and no logo`,args:{account:`Example service`,links:[{label:`Privacy`,href:`#privacy`},{label:`Refund policy`,href:`#refunds`},{label:`Terms and conditions`,href:`#terms`},{label:`Contact us`,href:`#contact`},{label:`Accessibility statement`,href:`#accessibility`}],product:`Example hosting`,statement:`An official example website`,innerHTML:``},parameters:{confection:{tag:`cf-site-identifier`}}},uo=[`Sample1`,`Sample2`,`Sample3`],so.parameters={...so.parameters,docs:{...so.parameters?.docs,source:{originalSource:`{
   "name": "Account, product, and logo",
   "args": {
     "account": "Example service",
@@ -2466,7 +2549,7 @@ The service owner decides. When there is doubt, include it. The component is req
     ],
     "product": "Example hosting",
     "statement": "",
-    "innerHTML": "<svg slot=\\"logo\\" width=\\"64\\" height=\\"64\\" viewBox=\\"0 0 64 64\\" role=\\"img\\" aria-label=\\"Example service logo\\"><circle cx=\\"32\\" cy=\\"32\\" r=\\"28\\" style=\\"fill: var(--cf-color-text-on-brand)\\"/><circle cx=\\"32\\" cy=\\"32\\" r=\\"13\\" style=\\"fill: none; stroke: var(--cf-color-background-brand); stroke-width: 6\\"/><circle cx=\\"32\\" cy=\\"32\\" r=\\"4\\" style=\\"fill: var(--cf-color-background-brand)\\"/></svg>"
+    "innerHTML": "<svg\\n  slot=\\"logo\\"\\n  width=\\"64\\"\\n  height=\\"64\\"\\n  viewBox=\\"0 0 64 64\\"\\n  role=\\"img\\"\\n  aria-label=\\"Example service logo\\"\\n>\\n  <circle cx=\\"32\\" cy=\\"32\\" r=\\"28\\" style=\\"fill: var(--cf-color-text-on-brand)\\" />\\n  <circle\\n    cx=\\"32\\"\\n    cy=\\"32\\"\\n    r=\\"13\\"\\n    style=\\"fill: none; stroke: var(--cf-color-background-brand); stroke-width: 6\\"\\n  />\\n  <circle\\n    cx=\\"32\\"\\n    cy=\\"32\\"\\n    r=\\"4\\"\\n    style=\\"fill: var(--cf-color-background-brand)\\"\\n  />\\n</svg>"
   },
   "parameters": {
     "confection": {
@@ -2493,7 +2576,7 @@ The service owner decides. When there is doubt, include it. The component is req
     ],
     "product": "",
     "statement": "",
-    "innerHTML": "<svg slot=\\"logo\\" width=\\"64\\" height=\\"64\\" viewBox=\\"0 0 64 64\\" role=\\"img\\" aria-label=\\"Example service logo\\"><rect x=\\"8\\" y=\\"8\\" width=\\"48\\" height=\\"48\\" rx=\\"6\\" style=\\"fill: var(--cf-color-text-on-brand)\\"/><circle cx=\\"32\\" cy=\\"32\\" r=\\"13\\" style=\\"fill: none; stroke: var(--cf-color-background-brand); stroke-width: 6\\"/><circle cx=\\"32\\" cy=\\"32\\" r=\\"4\\" style=\\"fill: var(--cf-color-background-brand)\\"/></svg>"
+    "innerHTML": "<svg\\n  slot=\\"logo\\"\\n  width=\\"64\\"\\n  height=\\"64\\"\\n  viewBox=\\"0 0 64 64\\"\\n  role=\\"img\\"\\n  aria-label=\\"Example service logo\\"\\n>\\n  <rect\\n    x=\\"8\\"\\n    y=\\"8\\"\\n    width=\\"48\\"\\n    height=\\"48\\"\\n    rx=\\"6\\"\\n    style=\\"fill: var(--cf-color-text-on-brand)\\"\\n  />\\n  <circle\\n    cx=\\"32\\"\\n    cy=\\"32\\"\\n    r=\\"13\\"\\n    style=\\"fill: none; stroke: var(--cf-color-background-brand); stroke-width: 6\\"\\n  />\\n  <circle\\n    cx=\\"32\\"\\n    cy=\\"32\\"\\n    r=\\"4\\"\\n    style=\\"fill: var(--cf-color-background-brand)\\"\\n  />\\n</svg>"
   },
   "parameters": {
     "confection": {
@@ -2578,7 +2661,9 @@ The service owner decides. When there is doubt, include it. The component is req
 - [\`multi-step-form\`](?path=/docs/components-page-multi-step-form--docs): the layout that shows a stepper at the top of each step.
 - [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): a share of work done, with no step names.
 - [\`task-list\`](?path=/docs/components-data-display-task-list--docs): steps in any order.
-- [\`tabs\`](?path=/docs/components-navigation-tabs--docs): peer views, not a sequence.`,components:{"cf-stepper":{attributes:{current:`current`,errorStep:`error-step`,label:`label`,noLinks:`no-links`,vertical:`vertical`},defaults:{current:1,errorStep:0,noLinks:!1,steps:[],vertical:!1}},"cf-stepper-step":{attributes:{href:`href`},defaults:{href:``}}},events:[]}}},rs={name:`Steps as a setting, second step current`,args:{current:2,errorStep:0,noLinks:!1,steps:[{label:`Details`,href:`#details`},{label:`Documents`,href:`#documents`},{label:`Review`,href:`#review`},{label:`Payment`,href:`#payment`}],vertical:!1,innerHTML:``},parameters:{confection:{tag:`cf-stepper`}}},is={name:`Vertical steps as items, one with an error`,args:{current:3,errorStep:2,noLinks:!1,steps:[],vertical:!0,label:`Application progress`,innerHTML:`<cf-stepper-step href="#account">Account</cf-stepper-step><cf-stepper-step href="#profile">Profile</cf-stepper-step><cf-stepper-step href="#confirm">Confirm</cf-stepper-step>`},parameters:{confection:{tag:`cf-stepper`}}},as={name:`Steps without links`,args:{current:3,errorStep:0,noLinks:!0,steps:[{label:`Details`,href:`#details`},{label:`Documents`,href:`#documents`},{label:`Review`,href:`#review`},{label:`Payment`,href:`#payment`}],vertical:!1,innerHTML:``},parameters:{confection:{tag:`cf-stepper`}}},os=[`Sample1`,`Sample2`,`Sample3`],rs.parameters={...rs.parameters,docs:{...rs.parameters?.docs,source:{originalSource:`{
+- [\`tabs\`](?path=/docs/components-navigation-tabs--docs): peer views, not a sequence.`,components:{"cf-stepper":{attributes:{current:`current`,errorStep:`error-step`,label:`label`,noLinks:`no-links`,vertical:`vertical`},defaults:{current:1,errorStep:0,noLinks:!1,steps:[],vertical:!1}},"cf-stepper-step":{attributes:{href:`href`},defaults:{href:``}}},events:[]}}},rs={name:`Steps as a setting, second step current`,args:{current:2,errorStep:0,noLinks:!1,steps:[{label:`Details`,href:`#details`},{label:`Documents`,href:`#documents`},{label:`Review`,href:`#review`},{label:`Payment`,href:`#payment`}],vertical:!1,innerHTML:``},parameters:{confection:{tag:`cf-stepper`}}},is={name:`Vertical steps as items, one with an error`,args:{current:3,errorStep:2,noLinks:!1,steps:[],vertical:!0,label:`Application progress`,innerHTML:`<cf-stepper-step href="#account">Account</cf-stepper-step>
+<cf-stepper-step href="#profile">Profile</cf-stepper-step>
+<cf-stepper-step href="#confirm">Confirm</cf-stepper-step>`},parameters:{confection:{tag:`cf-stepper`}}},as={name:`Steps without links`,args:{current:3,errorStep:0,noLinks:!0,steps:[{label:`Details`,href:`#details`},{label:`Documents`,href:`#documents`},{label:`Review`,href:`#review`},{label:`Payment`,href:`#payment`}],vertical:!1,innerHTML:``},parameters:{confection:{tag:`cf-stepper`}}},os=[`Sample1`,`Sample2`,`Sample3`],rs.parameters={...rs.parameters,docs:{...rs.parameters?.docs,source:{originalSource:`{
   "name": "Steps as a setting, second step current",
   "args": {
     "current": 2,
@@ -2619,7 +2704,7 @@ The service owner decides. When there is doubt, include it. The component is req
     "steps": [],
     "vertical": true,
     "label": "Application progress",
-    "innerHTML": "<cf-stepper-step href=\\"#account\\">Account</cf-stepper-step><cf-stepper-step href=\\"#profile\\">Profile</cf-stepper-step><cf-stepper-step href=\\"#confirm\\">Confirm</cf-stepper-step>"
+    "innerHTML": "<cf-stepper-step href=\\"#account\\">Account</cf-stepper-step>\\n<cf-stepper-step href=\\"#profile\\">Profile</cf-stepper-step>\\n<cf-stepper-step href=\\"#confirm\\">Confirm</cf-stepper-step>"
   },
   "parameters": {
     "confection": {
@@ -2701,14 +2786,21 @@ The service owner decides. When there is doubt, include it. The component is req
 - [\`link\`](?path=/docs/components-actions-link--docs): navigation between separate pages.
 - [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs): a choice that changes how one body of content is shown.
 - [\`accordion\`](?path=/docs/components-data-display-accordion--docs): panels the user opens one by one.
-- [\`card\`](?path=/docs/components-cards-card--docs): the contained variant sits on a card header.`,components:{"cf-tabs":{attributes:{label:`label`,orientation:`orientation`,selected:`selected`,variant:`variant`},defaults:{orientation:`horizontal`,selected:0,variant:`default`}},"cf-tabs-panel":{attributes:{badge:`badge`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,variant:`variant`},defaults:{disabled:!1,variant:`default`}}},events:[`cf-tab-change`]}}},us={name:`Default tabs`,args:{orientation:`horizontal`,selected:0,variant:`default`,label:`Project sections`,innerHTML:`<cf-tabs-panel label="Overview">A summary of the project.</cf-tabs-panel><cf-tabs-panel label="Activity">Recent changes by the team.</cf-tabs-panel><cf-tabs-panel label="Files">Documents and exports.</cf-tabs-panel>`},parameters:{confection:{tag:`cf-tabs`}}},ds={name:`Contained tabs with a count and a tab that is not available`,args:{orientation:`horizontal`,selected:0,variant:`contained`,innerHTML:`<cf-tabs-panel label="Inbox" badge="12">Twelve new messages.</cf-tabs-panel><cf-tabs-panel label="Sent">Messages you sent.</cf-tabs-panel><cf-tabs-panel label="Archive" disabled>Nothing here.</cf-tabs-panel>`},parameters:{confection:{tag:`cf-tabs`}}},ec={name:`Vertical tabs with icons, second tab selected`,args:{orientation:`vertical`,selected:1,variant:`default`,label:`Settings`,innerHTML:`<cf-tabs-panel label="General" icon-start="settings">Name and language.</cf-tabs-panel><cf-tabs-panel label="Notifications" icon-start="bell" badge="3">Email and alerts.</cf-tabs-panel><cf-tabs-panel label="Security" icon-start="lock">Password and sign in.</cf-tabs-panel><cf-tabs-panel label="Billing" icon-start="credit-card">Plan and invoices.</cf-tabs-panel>`},parameters:{confection:{tag:`cf-tabs`}}},tc=[`Sample1`,`Sample2`,`Sample3`],us.parameters={...us.parameters,docs:{...us.parameters?.docs,source:{originalSource:`{
+- [\`card\`](?path=/docs/components-cards-card--docs): the contained variant sits on a card header.`,components:{"cf-tabs":{attributes:{label:`label`,orientation:`orientation`,selected:`selected`,variant:`variant`},defaults:{orientation:`horizontal`,selected:0,variant:`default`}},"cf-tabs-panel":{attributes:{badge:`badge`,disabled:`disabled`,iconStart:`icon-start`,label:`label`,variant:`variant`},defaults:{disabled:!1,variant:`default`}}},events:[`cf-tab-change`]}}},us={name:`Default tabs`,args:{orientation:`horizontal`,selected:0,variant:`default`,label:`Project sections`,innerHTML:`<cf-tabs-panel label="Overview">A summary of the project.</cf-tabs-panel>
+<cf-tabs-panel label="Activity">Recent changes by the team.</cf-tabs-panel>
+<cf-tabs-panel label="Files">Documents and exports.</cf-tabs-panel>`},parameters:{confection:{tag:`cf-tabs`}}},ds={name:`Contained tabs with a count and a tab that is not available`,args:{orientation:`horizontal`,selected:0,variant:`contained`,innerHTML:`<cf-tabs-panel label="Inbox" badge="12">Twelve new messages.</cf-tabs-panel>
+<cf-tabs-panel label="Sent">Messages you sent.</cf-tabs-panel>
+<cf-tabs-panel label="Archive" disabled>Nothing here.</cf-tabs-panel>`},parameters:{confection:{tag:`cf-tabs`}}},ec={name:`Vertical tabs with icons, second tab selected`,args:{orientation:`vertical`,selected:1,variant:`default`,label:`Settings`,innerHTML:`<cf-tabs-panel label="General" icon-start="settings">Name and language.</cf-tabs-panel>
+<cf-tabs-panel label="Notifications" icon-start="bell" badge="3">Email and alerts.</cf-tabs-panel>
+<cf-tabs-panel label="Security" icon-start="lock">Password and sign in.</cf-tabs-panel>
+<cf-tabs-panel label="Billing" icon-start="credit-card">Plan and invoices.</cf-tabs-panel>`},parameters:{confection:{tag:`cf-tabs`}}},tc=[`Sample1`,`Sample2`,`Sample3`],us.parameters={...us.parameters,docs:{...us.parameters?.docs,source:{originalSource:`{
   "name": "Default tabs",
   "args": {
     "orientation": "horizontal",
     "selected": 0,
     "variant": "default",
     "label": "Project sections",
-    "innerHTML": "<cf-tabs-panel label=\\"Overview\\">A summary of the project.</cf-tabs-panel><cf-tabs-panel label=\\"Activity\\">Recent changes by the team.</cf-tabs-panel><cf-tabs-panel label=\\"Files\\">Documents and exports.</cf-tabs-panel>"
+    "innerHTML": "<cf-tabs-panel label=\\"Overview\\">A summary of the project.</cf-tabs-panel>\\n<cf-tabs-panel label=\\"Activity\\">Recent changes by the team.</cf-tabs-panel>\\n<cf-tabs-panel label=\\"Files\\">Documents and exports.</cf-tabs-panel>"
   },
   "parameters": {
     "confection": {
@@ -2721,7 +2813,7 @@ The service owner decides. When there is doubt, include it. The component is req
     "orientation": "horizontal",
     "selected": 0,
     "variant": "contained",
-    "innerHTML": "<cf-tabs-panel label=\\"Inbox\\" badge=\\"12\\">Twelve new messages.</cf-tabs-panel><cf-tabs-panel label=\\"Sent\\">Messages you sent.</cf-tabs-panel><cf-tabs-panel label=\\"Archive\\" disabled>Nothing here.</cf-tabs-panel>"
+    "innerHTML": "<cf-tabs-panel label=\\"Inbox\\" badge=\\"12\\">Twelve new messages.</cf-tabs-panel>\\n<cf-tabs-panel label=\\"Sent\\">Messages you sent.</cf-tabs-panel>\\n<cf-tabs-panel label=\\"Archive\\" disabled>Nothing here.</cf-tabs-panel>"
   },
   "parameters": {
     "confection": {
@@ -2735,7 +2827,7 @@ The service owner decides. When there is doubt, include it. The component is req
     "selected": 1,
     "variant": "default",
     "label": "Settings",
-    "innerHTML": "<cf-tabs-panel label=\\"General\\" icon-start=\\"settings\\">Name and language.</cf-tabs-panel><cf-tabs-panel label=\\"Notifications\\" icon-start=\\"bell\\" badge=\\"3\\">Email and alerts.</cf-tabs-panel><cf-tabs-panel label=\\"Security\\" icon-start=\\"lock\\">Password and sign in.</cf-tabs-panel><cf-tabs-panel label=\\"Billing\\" icon-start=\\"credit-card\\">Plan and invoices.</cf-tabs-panel>"
+    "innerHTML": "<cf-tabs-panel label=\\"General\\" icon-start=\\"settings\\">Name and language.</cf-tabs-panel>\\n<cf-tabs-panel label=\\"Notifications\\" icon-start=\\"bell\\" badge=\\"3\\">Email and alerts.</cf-tabs-panel>\\n<cf-tabs-panel label=\\"Security\\" icon-start=\\"lock\\">Password and sign in.</cf-tabs-panel>\\n<cf-tabs-panel label=\\"Billing\\" icon-start=\\"credit-card\\">Plan and invoices.</cf-tabs-panel>"
   },
   "parameters": {
     "confection": {
