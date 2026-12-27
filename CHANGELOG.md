@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.13.8 - 2026-12-27
+
+- Internal: the parcel app on the website shows no unfinished parts while a screen loads.
+
 ## 0.13.7 - 2026-12-27
 
 - Fixed: in a narrow box, the number of a gauge covered the arc and a label left the box.
