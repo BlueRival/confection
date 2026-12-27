@@ -72,8 +72,7 @@
     gap: var(--cf-space-150);
     padding: var(--cf-space-300);
     border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-status-success-icon);
-    border-start-end-radius: var(--cf-radius-container);
-    border-end-end-radius: var(--cf-radius-container);
+    border-radius: var(--cf-radius-container);
     background: var(--cf-color-status-success-background);
     color: var(--cf-color-status-success-text);
   }

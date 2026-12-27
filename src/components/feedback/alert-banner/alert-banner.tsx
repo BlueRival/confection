@@ -44,6 +44,8 @@ export class CfAlertBanner {
   @Prop({ reflect: true }) dismissible = false;
   /** Announces the banner to assistive technology as an alert, in place of a status. */
   @Prop({ reflect: true }) live = false;
+  /** For a banner from one edge of the window to the other, such as one above the header: square corners and no line at the end. */
+  @Prop({ reflect: true }) edgeToEdge = false;
 
   @State() hasActions = false;
 
@@ -82,7 +84,11 @@ export class CfAlertBanner {
 
   render() {
     const variant = isVariant(this.variant) ? this.variant : 'info';
-    const classes = { 'cf-alert-banner': true, [`cf-alert-banner--${variant}`]: variant !== 'info' };
+    const classes = {
+      'cf-alert-banner': true,
+      [`cf-alert-banner--${variant}`]: variant !== 'info',
+      'cf-alert-banner--edge-to-edge': this.edgeToEdge,
+    };
     return (
       <div part="container" class={classes} role={this.live ? 'alert' : 'status'}>
         <Icon name={ICONS[variant]} class="cf-alert-banner__icon" />

@@ -88,6 +88,7 @@
     min-block-size: var(--cf-size-target-comfortable);
     padding-inline: var(--cf-space-150);
     border-inline-start: var(--cf-border-width-heavy) solid transparent;
+    border-radius: var(--cf-radius-control);
     color: var(--cf-color-text-primary);
     font-family: var(--cf-type-body-md-font-family);
     font-weight: var(--cf-font-weight-medium);

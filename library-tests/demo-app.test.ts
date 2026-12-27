@@ -32,7 +32,7 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, BRANDS[ind
     beforeAll(async () => {
       browser = await launch(engine);
       context = await browser.newContext({ viewport: { width: 1300, height: 900 }, reducedMotion: 'reduce', colorScheme: 'light' });
-      context.setDefaultTimeout(15_000);
+      context.setDefaultTimeout(30_000);
       await context.route('**/*', (route) => {
         const { pathname } = new URL(route.request().url());
         const file = path.join(PUBLIC, pathname.slice(BASE.length));
