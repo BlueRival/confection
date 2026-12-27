@@ -14,13 +14,13 @@ import { nth } from '../chart-parts/chart-parts.labels';
 import type { ChartReference } from '../../components/data-visualization/reference-line/reference-line.types';
 import { barFrame } from './bar-chart.helpers';
 import type { BarFrame } from './bar-chart.helpers';
+import type { Box } from '../label-boxes';
 import type { BarFocus } from './bar-chart.types';
 import { textOf } from '../language/language';
 import type { TextKey } from '../language/english';
 
 interface BarFrameWithValues extends BarFrame {
   values: number[];
-  refs: ChartReference[];
 }
 
 export abstract class CfBarChartBase extends CfChart {
@@ -80,7 +80,7 @@ export abstract class CfBarChartBase extends CfChart {
       fmt: this.fmt,
       padding: 0.35,
     });
-    return { ...frame, values, refs };
+    return { ...frame, values };
   }
 
   // The drawing is taller by what the names of the categories need beyond the usual room, so long names never take the height of the plot.
@@ -93,12 +93,23 @@ export abstract class CfBarChartBase extends CfChart {
     return [w, plotH + bottom - usual];
   }
 
-  private valueText(v: number): string {
+  protected valueText(v: number): string {
     return formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
   }
 
-  private referenceText(r: ChartReference): string {
-    return `${r.label}, ${this.valueText(r.value)}`;
+  // The reference lines from `from` to `to`, whose labels keep clear of `marks`, and the boxes that the notes keep clear of.
+  protected drawReferences(y: (v: number) => number, [from, to]: readonly [number, number], marks: readonly Box[]): { lines: VNode[]; boxes: Box[] } {
+    const lines = (this.references ?? []).map((r) => ({
+      at: y(r.value),
+      from,
+      to,
+      text: `${r.label}, ${this.valueText(r.value)}`,
+      variant: r.variant,
+    }));
+    return {
+      lines: lines.map(({ text, ...line }) => referenceLine({ ...line, axis: 'y', label: text, taken: marks })),
+      boxes: labelBoxes({ references: lines, marks }),
+    };
   }
 
   // The indexes of the bars that have a value label wanted.
@@ -115,7 +126,7 @@ export abstract class CfBarChartBase extends CfChart {
       return null;
     }
     const f = this.frame(w);
-    const { values, refs, ticks, fmtTick, left, x, bottom } = f;
+    const { values, ticks, fmtTick, left, x, bottom } = f;
     const y = linearScale([nth(ticks, 0), nth(ticks, -1)], [plotH - bottom, 24]);
     const wanted = this.wantedValues(values);
     // A value shows over its bar unless it would touch the value of a taller bar.
@@ -132,16 +143,12 @@ export abstract class CfBarChartBase extends CfChart {
       ...values.map((v, i) => barBox({ center: x.center(i), mark: x.mark, zero: y(0), end: y(v) })),
       ...labelBoxes({ values: valueLabels.filter((_, k) => kept[k]) }),
     ];
-    const taken = [
-      ...marks,
-      ...labelBoxes({ references: refs.map((r) => ({ at: y(r.value), from: left, to: w, text: this.referenceText(r) })), marks }),
-    ];
+    const references = this.drawReferences(y, [left, w], marks);
+    const taken = [...marks, ...references.boxes];
     return (
       <Fragment>
         {ticks.map((t) => this.renderTick(t, y(t), left, w, fmtTick(t)))}
-        {refs.map((r) =>
-          referenceLine({ axis: 'y', at: y(r.value), from: left, to: w, label: this.referenceText(r), variant: r.variant, taken: marks }),
-        )}
+        {references.lines}
         {pts.map((p, i) => this.renderBar(i, f, w, plotH, y, shown.has(i)))}
         <g pointer-events="none">{(this.annotations ?? []).map((a) => this.renderAnnotation(a, f, y, w, plotH, taken))}</g>
       </Fragment>

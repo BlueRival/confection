@@ -53,6 +53,19 @@ describe('grouped-bar-chart by a person', () => {
     expect(bars).toHaveLength(5);
   });
 
+  it('draws a reference line at its value, with a label, on an axis that reaches it', async () => {
+    const references = [
+      { value: 20, label: 'Goal' },
+      { value: 45, label: 'Limit' },
+    ];
+    const root = await drawn('cf-grouped-bar-chart', { series: SERIES, data: DATA, format: 'number', references }, [600, 300]);
+    expect([...root.querySelectorAll('.cf-reference-line__label')].map((one) => one.textContent)).toEqual(['Goal, 20', 'Limit, 45']);
+    const [goal = 0, limit = 0] = [...root.querySelectorAll('.cf-reference-line__line')].map((line) => Number(line.getAttribute('y1')));
+    expect(Math.abs(goal - (boxesOf(root, '.cf-bar-chart__bar')[4]?.y0 ?? 0))).toBeLessThanOrEqual(1);
+    expect(limit).toBeGreaterThan(0);
+    expect(limit).toBeLessThan(goal);
+  });
+
   it('writes the value on the highest bar, on every bar with room when labels is all, and below a negative bar', async () => {
     const values = async (settings: object): Promise<(string | null)[]> =>
       [

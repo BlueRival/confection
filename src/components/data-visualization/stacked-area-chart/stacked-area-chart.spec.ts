@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading, indexesOf, readKeys } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './stacked-area-chart.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { drawn } from '../../../../spec-support/drawn.ts';
 import { textsOf } from '../../../../spec-support/user.ts';
 
 describe('stacked-area-chart', () => {
@@ -38,6 +39,21 @@ describe('stacked-area-chart by a person', () => {
       'October 3, 2026: Alpha 20, Beta No data. Total 20',
     ]);
     expect(indexesOf(told)).toEqual([0, 1, 2, 0, 2]);
+  });
+
+  it('draws every reference line, on an axis that reaches it', async () => {
+    const settings = {
+      series: SERIES,
+      data: DATA,
+      format: 'number',
+      reference: { value: 15, label: 'Goal' },
+      references: [{ value: 40, label: 'Limit' }],
+    };
+    const root = await drawn('cf-stacked-area-chart', settings, [600, 300]);
+    expect([...root.querySelectorAll('.cf-reference-line__label')].map((one) => one.textContent)).toEqual(['Goal, 15', 'Limit, 40']);
+    const [goal = 0, limit = 0] = [...root.querySelectorAll('.cf-reference-line__line')].map((line) => Number(line.getAttribute('y1')));
+    expect(limit).toBeGreaterThan(0);
+    expect(limit).toBeLessThan(goal);
   });
 
   it('writes a total column in the table that adds the series of each date', async () => {

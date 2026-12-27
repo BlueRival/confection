@@ -50,10 +50,12 @@ interface Plot {
   ticks: number[];
   fmtTick: (v: number) => string;
   labelOf: (v: number) => string;
-  refs: ChartReference[];
   last: (LastValue | null)[];
   paths: Path[][];
 }
+
+// The part of a drawing that a reference line needs: the plot, and its value axis.
+export type AxisPlot = Pick<Plot, 'w' | 'left' | 'right' | 'y' | 'ticks' | 'fmtTick'>;
 
 export abstract class CfLineChartBase extends CfChart {
   /** The series to draw, each with its name and values. */
@@ -201,6 +203,15 @@ export abstract class CfLineChartBase extends CfChart {
     );
   }
 
+  // The one reference line and the list of them together.
+  protected get allReferences(): ChartReference[] {
+    return [...(this.reference ? [this.reference] : []), ...(this.references ?? [])];
+  }
+
+  private valueText(v: number): string {
+    return formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
+  }
+
   // Measures the drawing: the ends of the axis, the room at its sides, and the pixel of every date and value. Null when there is nothing to draw.
   private measure(w: number, plotH: number): Plot | null {
     const dates = this.dates;
@@ -209,14 +220,13 @@ export abstract class CfLineChartBase extends CfChart {
     }
     const ts = dates.map((d) => time(d.date));
     const all = dates.flatMap((d) => this.series.map((s) => d.values?.[s.key])).filter((v): v is number => typeof v === 'number');
-    const refs = [...(this.reference ? [this.reference] : []), ...(this.references ?? [])];
-    all.push(...refs.map((r) => r.value));
+    all.push(...this.allReferences.map((r) => r.value));
     if (!all.length) {
       return null;
     }
     const { ticks, axisLo, axisHi, fmtTick } = valueAxis(all, { min: this.min, max: this.max, area: this.area, height: plotH, fmt: this.fmt });
     const left = tickColumn(ticks, fmtTick);
-    const labelOf = (v: number): string => formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
+    const labelOf = (v: number): string => this.valueText(v);
     const last = lastValuesOf(dates, this.series);
     const right = endRoom(last, labelOf);
     const top = 16;
@@ -240,7 +250,6 @@ export abstract class CfLineChartBase extends CfChart {
       ticks,
       fmtTick,
       labelOf,
-      refs,
       last,
       paths: this.series.map((s) => pathsOf(dates, s.key, xs, y)),
     };
@@ -282,20 +291,20 @@ export abstract class CfLineChartBase extends CfChart {
     ));
   }
 
-  private renderReferences(p: Plot): VNode[] {
+  protected renderReferences(p: AxisPlot, avoid: readonly Path[]): VNode[] {
     // The tick labels of the value axis, for the labels that keep clear of them.
     const taken = p.ticks.map((t) =>
       labelBox({ x: p.left - 8, y: p.y(t) + 0.32 * LABEL_FONT, text: p.fmtTick(t), size: LABEL_FONT, glyph: AXIS_GLYPH, anchor: 'end' }),
     );
-    return p.refs.map((r) =>
+    return this.allReferences.map((r) =>
       referenceLine({
         axis: 'y',
         at: p.y(r.value),
         from: p.left,
         to: p.w - p.right + 8,
-        label: `${r.label}, ${p.labelOf(r.value)}`,
+        label: `${r.label}, ${this.valueText(r.value)}`,
         variant: r.variant,
-        avoid: p.paths.flat(),
+        avoid,
         taken,
       }),
     );
@@ -364,7 +373,7 @@ export abstract class CfLineChartBase extends CfChart {
       <Fragment>
         {this.renderTicks(p)}
         {this.renderDateLabels(p, plotH)}
-        {this.renderReferences(p)}
+        {this.renderReferences(p, p.paths.flat())}
         {this.renderArea(p)}
         {activeRow ? <line class="cf-line-chart__crosshair" x1={hit} x2={hit} y1={p.top} y2={p.base}></line> : null}
         {this.series.map((s, i) => (
