@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "iOS",
+  "color": {
+    "seeds": { "from": "keys", "keys": [{ "hex": "#0088FF" }, { "hex": "#34C759" }, { "hex": "#FF383C" }] },
+    "roles": { "error": "seed:3", "success": "seed:2" },
+    "neutral": { "hue": "cool", "tint": "low" }
+  },
+  "type": {
+    "headings": { "family": "System UI" },
+    "body": { "family": "System UI" },
+    "plain": { "family": "System Mono" }
+  },
+  "shape": { "corners": 24, "lines": "fine", "elevation": "flat" },
+  "signature": { "band": { "style": "none" } }
+}

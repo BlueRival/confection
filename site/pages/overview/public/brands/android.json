@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "Android",
+  "color": {
+    "seeds": { "from": "keys", "keys": [{ "hex": "#6750A4" }, { "hex": "#625B71" }, { "hex": "#B3261E" }] },
+    "roles": { "error": "seed:3" },
+    "neutral": { "hue": "primary", "tint": "medium" }
+  },
+  "type": {
+    "headings": { "family": "System UI" },
+    "body": { "family": "System UI" },
+    "plain": { "family": "System Mono" }
+  },
+  "shape": { "corners": 24, "lines": "fine" },
+  "signature": { "band": { "style": "none" } }
+}

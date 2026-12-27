@@ -10,7 +10,9 @@ const read = (...parts: string[]): string => fs.readFileSync(path.join(...parts)
 const font = z.object({ family: z.string() });
 const brandSchema = z.object({
   name: z.string(),
-  color: z.object({ seeds: z.object({ keys: z.tuple([z.object({ hex: z.string() }), z.object({ hex: z.string() })]) }) }),
+  color: z.object({
+    seeds: z.object({ keys: z.tuple([z.object({ hex: z.string() }), z.object({ hex: z.string() })]).rest(z.object({ hex: z.string() })) }),
+  }),
   type: z.object({ headings: font, body: font, plain: font }),
   shape: z.object({ corners: z.number(), lines: z.string() }),
 });
@@ -24,20 +26,23 @@ function between(text: string, start: string, end: string): string {
   return after.slice(0, after.indexOf(end));
 }
 
-describe.each(['harbor', 'orchard', 'voltage'])('the card of %s', (id) => {
+const cardOf = (id: string): string => between(page, `<li class="confection-company confection-look-${id}">`, '\n</li>');
+/** The brands that follow a platform. Their fonts are those of the device, so the library has no files of them. */
+const PLATFORMS = ['android', 'ios'];
+const COMPANIES = ['harbor', 'orchard', 'voltage'];
+const DEVICE_FONTS: Readonly<Record<string, string>> = { 'System UI': 'system-ui, sans-serif', 'System Mono': 'ui-monospace, monospace' };
+
+describe.each([...COMPANIES, ...PLATFORMS])('the card of %s', (id) => {
   const brand = brandSchema.parse(JSON.parse(read(PUBLIC, 'brands', `${id}.json`)));
   const styles = read(PUBLIC, 'demo', id, 'styles.css');
-  const card = between(page, `<li class="confection-company confection-look-${id}">`, '\n</li>');
+  const card = cardOf(id);
   const look = between(theme, `.confection-look-${id} {`, '}');
   const [primary, secondary] = brand.color.seeds.keys;
   const width = (name: string): string => /^\d+px/u.exec(between(styles, `--cf-border-width-${name}:`, ';').trim())?.[0] ?? 'none';
 
-  it('names the brand, offers its file, and lists real companies of a similar style, each with a drawing of its logo', () => {
+  it('names the brand and offers its file', () => {
     expect(card).toContain(`<h4>${brand.name}</h4>`);
     expect(card).toContain(`<a href="/oss/confection/overview/_assets/brands/${id}.json" download="${id}.json">Download the brand file</a>`);
-    const companies = between(card, '<ul class="confection-company-like">', '</ul>').match(/<li>.*<\/li>/gu) ?? [];
-    expect(companies.length).toBeGreaterThan(2);
-    expect(companies.filter((company) => !/^<li><svg [^>]*aria-hidden="true"[^>]*>.+<\/svg><span>[^<]+<\/span><\/li>$/u.test(company))).toEqual([]);
   });
 
   it('says that the list of names is a list of fonts, and what each is for', () => {
@@ -54,9 +59,10 @@ describe.each(['harbor', 'orchard', 'voltage'])('the card of %s', (id) => {
   it('writes the name of each font in that font, from the files of the library', () => {
     for (const [use, { family }] of Object.entries({ heading: brand.type.headings, text: brand.type.body, code: brand.type.plain })) {
       expect(card).toContain(`<dd class="confection-font-${use}">${family}</dd>`);
-      expect(look).toContain(`--${use}-font: "Sample ${family}";`);
-      const file = between(between(theme, `font-family: "Sample ${family}";`, '}'), '/overview/_assets/', '"');
-      expect(fs.existsSync(path.join(PUBLIC, file)), file).toBe(true);
+      const device = DEVICE_FONTS[family];
+      expect(look).toContain(`--${use}-font: ${device ?? `"Sample ${family}"`};`);
+      const file = device ?? between(between(theme, `font-family: "Sample ${family}";`, '}'), '/overview/_assets/', '"');
+      expect(device !== undefined || fs.existsSync(path.join(PUBLIC, file)), file).toBe(true);
     }
   });
 
@@ -68,5 +74,20 @@ describe.each(['harbor', 'orchard', 'voltage'])('the card of %s', (id) => {
     expect(look).toContain(`--outline: ${width('thin')};`);
     expect(card).toContain(`<span>${width('heavy')} accent line</span>`);
     expect(look).toContain(`--accent-line: ${width('heavy')};`);
+  });
+});
+
+describe.each(PLATFORMS)('the card of the platform %s', (id) => {
+  it('names the design system and the component library that it follows', () => {
+    const follows = between(cardOf(id), '<div class="confection-company-platform">', '</div>');
+    expect(follows).toMatch(/<li>[^<]+, the design system<\/li>\n<li>[^<]+, the component library<\/li>/u);
+  });
+});
+
+describe.each(COMPANIES)('the card of the company %s', (id) => {
+  it('lists real companies of a similar style, each with a drawing of its logo', () => {
+    const companies = between(cardOf(id), '<ul class="confection-company-like">', '</ul>').match(/<li>.*<\/li>/gu) ?? [];
+    expect(companies.length).toBeGreaterThan(2);
+    expect(companies.filter((company) => !/^<li><svg [^>]*aria-hidden="true"[^>]*>.+<\/svg><span>[^<]+<\/span><\/li>$/u.test(company))).toEqual([]);
   });
 });

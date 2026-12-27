@@ -105,8 +105,9 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
       await demo.locator('[data-item-id="components-actions-button--docs"]').click();
       await shown.locator('#storybook-docs h1', { hasText: 'Button' }).waitFor();
       // The brand beside this one. WebKit does not go from the last radio button on to the first.
-      const back = brand === brands.at(-1);
-      const next = brands[brands.indexOf(brand) + (back ? -1 : 1)] ?? '';
+      const order = await page.getByRole('radio').evaluateAll((radios) => radios.map((radio) => radio.getAttribute('value') ?? ''));
+      const back = brand === order.at(-1);
+      const next = order[order.indexOf(brand) + (back ? -1 : 1)] ?? '';
       await page.getByRole('radio', { name: brand }).focus();
       await page.keyboard.press(back ? 'ArrowLeft' : 'ArrowRight');
       await isOf(next);

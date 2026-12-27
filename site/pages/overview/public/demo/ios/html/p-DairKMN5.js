@@ -1,0 +1,2 @@
+const t="data-cf-scroll-locked";let e=0;let n=null;const l=()=>{if(n!==null){return}n=new CSSStyleSheet;n.replaceSync(`html[${t}] { overflow: hidden; }`);document.adoptedStyleSheets=[...document.adoptedStyleSheets,n]};const o=()=>{if(e++!==0){return}l();document.documentElement.setAttribute(t,"")};const c=()=>{if(e<=0||--e!==0){return}document.documentElement.removeAttribute(t)};export{o as l,c as u};
+//# sourceMappingURL=p-DairKMN5.js.map
