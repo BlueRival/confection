@@ -96,6 +96,19 @@ describe('the format of HTML', () => {
     );
   });
 
+  it('leaves CSS that is not complete as it is, and keeps a comment in it', () => {
+    expect(formatHtml('<style>a{color:url(x</style>')).toBe(lines('<style>', '  a{color:url(x', '</style>'));
+    expect(formatHtml('<style>a{/* b; */color:red}</style>')).toBe(lines('<style>', '  a {', '    /* b; */color:red;', '  }', '</style>'));
+  });
+
+  it('reads long text that is no HTML in no time', () => {
+    const texts = ['<!--', '<a ', '<a "'].map((part) => part.repeat(20_000));
+    const start = performance.now();
+    expect(texts.map((text) => formatHtml(text) === text)).toEqual([true, true, true]);
+    expect(formatHtml(`<style>${'/*'.repeat(20_000)}</style>`)).toContain('/*/*');
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
   it('changes nothing the second time', () => {
     const once = formatHtml('<div><p>Some <b>text</b></p><ul><li>One<ul><li>Two</li></ul></li></ul></div>');
     expect(formatHtml(once)).toBe(once);

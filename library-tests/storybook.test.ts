@@ -257,7 +257,7 @@ describe('the code of a sample', () => {
       expect.stringMatching(/^ {2}<cf-button .*<\/cf-button>$/u),
     ]);
     await page.getByLabel('toolbar').first().click({ force: true });
-    await expect.poll(async () => (await code()).split('\n').slice(0, 2)).toEqual([first.replace('>', ' toolbar>'), second]);
+    await expect.poll(async () => (await code()).split('\n').slice(0, 2)).toEqual([`${first.slice(0, -1)} toolbar>`, second]);
     await page.locator('textarea[id$="-innerHTML"]').first().fill('<cf-button>One</cf-button><cf-button>Two</cf-button>');
     await expect
       .poll(async () => (await code()).split('\n').slice(1))

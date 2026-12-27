@@ -9,7 +9,7 @@ export interface Part {
   end: number;
 }
 
-const TOKEN = /<!--.*?-->|<\/?[a-z][^\s/>]*(?:"[^"]*"|'[^']*'|[^'">])*>|[^<]+/gisu;
+const TOKEN = /<!--(?:(?!-->|<!--).)*-->|<\/?[a-z](?:"[^"]*"|'[^']*'|[^'"<>])*>|[^<]+/gisu;
 const VOID = new Set(['area', 'br', 'col', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 // What is in these is text of another kind, or text whose spaces count.
 const KEPT = /^(?:pre|textarea|style|script)$|-code-block$/u;
