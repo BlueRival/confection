@@ -1,0 +1,2 @@
+const e={brand:{name:"Voltage",adjective:"Voltage",serviceName:"Services"},theme:{default:"dark"},scales:{info:"cyan"},fiscal:{startMonthNumber:1}};export{e as v};
+//# sourceMappingURL=p-CKDwQ5w5.js.map

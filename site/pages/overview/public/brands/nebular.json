@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "name": "Nebular",
+  "theme": { "default": "dark" },
   "color": {
     "palette": {
       "light": {

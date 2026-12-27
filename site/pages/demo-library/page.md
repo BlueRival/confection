@@ -20,7 +20,7 @@ Designers can see how each component looks in light and dark mode, and look up 5
 
 Choose a theme. The brand file and the library below change with it. To build a library of your own, download a brand file, change it to match your brand and use it with confection.
 
-<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-page="/oss/confection/demo-library/_assets/library/harbor/index" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-page="/oss/confection/demo-library/_assets/library/orchard/index"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-page="/oss/confection/demo-library/_assets/library/voltage/index"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="android" data-page="/oss/confection/demo-library/_assets/library/android/index"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-page="/oss/confection/demo-library/_assets/library/ios/index"><span>iOS</span></label><label><input type="radio" name="confection-choice" value="material" data-page="/oss/confection/demo-library/_assets/library/material/index"><span>Material</span></label><label><input type="radio" name="confection-choice" value="nebular" data-page="/oss/confection/demo-library/_assets/library/nebular/index"><span>Nebular</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
+<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/harbor/index" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/orchard/index"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-mode="dark" data-page="/oss/confection/demo-library/_assets/library/voltage/index"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="android" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/android/index"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/ios/index"><span>iOS</span></label><label><input type="radio" name="confection-choice" value="material" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/material/index"><span>Material</span></label><label><input type="radio" name="confection-choice" value="nebular" data-mode="dark" data-page="/oss/confection/demo-library/_assets/library/nebular/index"><span>Nebular</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
 
 <div class="confection-chosen" data-brand="harbor">
 
@@ -85,6 +85,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
 {
   "schema": 1,
   "name": "Voltage",
+  "theme": { "default": "dark" },
   "color": {
     "seeds": { "from": "keys", "keys": [{ "hex": "#7A1FA2" }, { "hex": "#D81B60" }] }
   },
@@ -294,6 +295,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
 {
   "schema": 1,
   "name": "Nebular",
+  "theme": { "default": "dark" },
   "color": {
     "palette": {
       "light": {

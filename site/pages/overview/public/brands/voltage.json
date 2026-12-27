@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "name": "Voltage",
+  "theme": { "default": "dark" },
   "color": {
     "seeds": { "from": "keys", "keys": [{ "hex": "#7A1FA2" }, { "hex": "#D81B60" }] }
   },

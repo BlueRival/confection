@@ -1,3 +1,7 @@
+## 0.13.6 - 2026-12-27
+
+- Internal: the demos on the website open each theme in dark or light, whichever suits it.
+
 ## 0.13.5 - 2026-12-27
 
 - Internal: the guide speaks of your app instead of a made-up one.
