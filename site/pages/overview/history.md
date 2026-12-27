@@ -1,3 +1,7 @@
+## 0.4.11 - 2026-12-27
+
+- Internal: the pages of the website have buttons to request a custom component.
+
 ## 0.4.10 - 2026-12-27
 
 - Internal: the website shows a complete sample back office app in three brands.

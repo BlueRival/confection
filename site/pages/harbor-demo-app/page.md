@@ -21,3 +21,9 @@ All the data is made up, and nothing is saved. You can compare three looks: Harb
 - Create a shipment.
 - Find a task's dates on the Gantt chart.
 - Review the alert rules in Administration.
+
+<div class="confection-request">
+<h3>A component for your app</h3>
+<p>If your app needs another component, tell BlueRival where you'd use it. Describe what the component should do there.</p>
+<p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20Harbor%20app%20page%2C%20after%20the%20app">Request a custom component</a></p>
+</div>

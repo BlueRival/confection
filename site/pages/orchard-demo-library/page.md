@@ -10,6 +10,12 @@ Developers can browse 22 groups or search by name. Find a data table, check when
 
 Designers can browse the elements and see how each looks in light and dark. Orchard uses green and orange, regular lines and a 24-pixel corner radius. Headings use Poppins, body text uses DM Sans and code uses Atkinson Hyperlegible Mono.
 
+<div class="confection-request">
+<h3>Find the behavior you need</h3>
+<p>As you browse, try a component's settings to see what it can do. You can request a component if the behavior you need is missing from the library.</p>
+<p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20Orchard%20library%20page%2C%20under%20the%20introduction">Request a custom component</a></p>
+</div>
+
 ## The Orchard brand file {#brand}
 
 Copy or download the complete Orchard brand file. Change the settings to match your brand, then use confection to build your own library for plain HTML, React, Vue and Angular.
@@ -44,3 +50,9 @@ Copy or download the complete Orchard brand file. Change the settings to match y
 <iframe class="confection-library" title="Orchard component library in Storybook" src="/oss/confection/orchard-demo-library/_assets/library/index"></iframe>
 
 [Full-size Orchard component library](/oss/confection/orchard-demo-library/_assets/library/index)
+
+<div class="confection-request">
+<h3>A component you couldn't find</h3>
+<p>You can email BlueRival if you didn't find what you needed. If a component came close, mention what else you need it to do.</p>
+<p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20Orchard%20library%20page%2C%20under%20the%20browser">Request a custom component</a></p>
+</div>

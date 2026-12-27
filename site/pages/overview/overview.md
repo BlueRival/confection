@@ -16,4 +16,10 @@ There are 350 components and layouts. They include forms, tables, charts, diagra
 
 You choose your brand colors. Then confection works out the remaining colors for the light and dark themes.
 
+<div class="confection-request">
+<h3>Custom components</h3>
+<p>Library components take their fonts, colors, corners and lines from your brand file. You can ask BlueRival for a component the library doesn't have.</p>
+<p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20confection%20page%2C%20after%20the%20overview">Request a custom component</a></p>
+</div>
+
 [The documentation: how to install confection, set up your brand and use the components](https://github.com/BlueRival/confection#readme)
