@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.40 - 2026-12-27
+
+- Internal: The website shows the parcel app on one page with a brand selector, and offers each brand file with a button.
+
 ## 0.4.39 - 2026-12-27
 
 - Internal: Clearer brand cards on the project page.
