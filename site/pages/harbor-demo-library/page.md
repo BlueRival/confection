@@ -1,6 +1,10 @@
-## Find and test a component {#about}
+## Find a part for your app {#about}
 
-confection built this component library browser and everything in it from the single Harbor brand file below. You can test every component and look up 506 tokens (named values) and 184 icons. Your own library comes with the same browser.
+confection reads a brand file that sets a company's colors, fonts and corners. It builds a component library, a set of ready-made parts for web apps and pages. Teams can keep a consistent look across apps without building the same buttons and tables again.
+
+This page is a catalog of the library of Harbor, a made-up company. Try all 350 parts and layouts and change their settings to see which fit your app. You can also read the brand file used to build them. Every confection library comes with its own catalog.
+
+You can also look up 506 tokens (named values such as colors and sizes) and 184 icons.
 
 Developers can browse 22 groups or search by name. Find a data table, check when to use it and try your own rows. You can change a sample's settings, data or HTML, see the result as you edit and read the sample code.
 
