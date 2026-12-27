@@ -114,7 +114,7 @@
   }
 
   .cf-tabs__tab[aria-selected="true"] {
-    color: var(--cf-color-text-primary);
+    color: var(--cf-color-text-brand);
     font-weight: var(--cf-font-weight-semibold);
   }
 

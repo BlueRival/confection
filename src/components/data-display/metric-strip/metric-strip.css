@@ -5,7 +5,7 @@
     container-type: inline-size;
     overflow: hidden;
     background: var(--cf-color-background-surface);
-    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-container);
     border-radius: var(--cf-radius-container);
     color: var(--cf-color-text-primary);
   }

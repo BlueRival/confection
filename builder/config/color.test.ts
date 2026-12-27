@@ -61,6 +61,13 @@ describe('a valid color', () => {
 });
 
 describe('the shape of the keys', () => {
+  it('takes exact colors, and the color of a text only with the color that it stands on', () => {
+    expect(problems(derived({ palette: { light: { page: '#FEF7FF' }, dark: { primary: '#D0BCFF', onPrimary: '#381E72' } } }))).toEqual([]);
+    expect(problems(derived({ palette: { light: { onPrimary: '#FFFFFF' } } }))).toEqual([
+      { path: 'palette.light.onPrimary', message: 'onPrimary is the text on primary, so primary is required' },
+    ]);
+  });
+
   it('tells the key that the section does not have', () => {
     expect(problems(explicit({ brnad: [] }))).toEqual([{ path: 'brnad', message: 'unknown key "brnad". Nearest valid key: "brand".' }]);
   });
@@ -103,7 +110,9 @@ describe('the shape of the keys', () => {
 
 describe('the keys that belong to one form', () => {
   it('refuses the brand key when it is missing and there are no seeds', () => {
-    expect(problems({ families: families() })).toEqual([{ path: '', message: 'missing required key "brand" in color (or use color.seeds instead)' }]);
+    expect(problems({ families: families() })).toEqual([
+      { path: '', message: 'missing required key "brand" in color (or use color.seeds or color.palette instead)' },
+    ]);
   });
 
   it.each(['fit', 'harmony'])('refuses %s without seeds', (key) => {

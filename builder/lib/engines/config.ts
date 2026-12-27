@@ -1,5 +1,7 @@
 // Reads the config sections the token engines use (theme, color, signature, type, shape), checks them, and
 // returns one normalized object. Every problem stops the build with the config path of the bad value.
+import { surfaceOn } from './complete-palette.ts';
+import { statedPaletteSchema } from './stated-colors.ts';
 import { z } from 'zod';
 import { BLENDS, RESERVED_TOKEN_NAMES } from '../../config/names.ts';
 import { CATEGORIES } from '../../config/categories.ts';
@@ -64,6 +66,12 @@ export const rolesSchema = z
     primaryAction: z.enum(['solid', 'gradient']),
     // A brand that states an accent color has a second filled action.
     accentAction: z.enum(['none', 'solid']),
+    // Fine lines are too thin to draw a switch with, so its track is filled.
+    track: z.enum(['filled', 'outlined']),
+    // A card needs no border when its color sets it apart from the page.
+    cards: z.enum(['filled', 'outlined']),
+    // Round corners leave no room for a straight edge at the start of an item.
+    edge: z.enum(['bar', 'none']),
   })
   .readonly();
 
@@ -132,6 +140,8 @@ export const normalizedConfigSchema = z
     ramp: rampStyleSchema,
     ink: inkSchema,
     roles: rolesSchema,
+    // The exact colors that the brand states for each theme.
+    palette: z.object({ light: statedPaletteSchema, dark: statedPaletteSchema }).readonly(),
     band: bandSchema,
     type: typeSchema,
     shape: shapeSchema,
@@ -272,7 +282,7 @@ function normalizeNeutral(color: Config['color'], families: readonly Family[]): 
 function roleFamilies(
   roles: Config['color']['roles'],
   families: readonly Family[],
-): Omit<z.infer<typeof rolesSchema>, 'dark' | 'primaryAction' | 'accentAction'> {
+): Omit<z.infer<typeof rolesSchema>, 'dark' | 'primaryAction' | 'accentAction' | 'track' | 'cards' | 'edge'> {
   const names = families.map((f) => f.name);
   const family = (role: (typeof ROLE_BY_POSITION)[number], position: number): string => {
     const given = roles?.[role];
@@ -294,7 +304,11 @@ function roleFamilies(
 }
 
 // What follows from the colors that the brand states: no setting names a surface or a button.
-function normalizeRoles(color: Config['color'], families: readonly Family[], stated: readonly BrandColor[]): z.infer<typeof rolesSchema> {
+function normalizeRoles(
+  color: Config['color'],
+  families: readonly Family[],
+  stated: readonly BrandColor[],
+): Omit<z.infer<typeof rolesSchema>, 'track' | 'cards' | 'edge'> {
   const named = roleFamilies(isObject(color.roles) ? color.roles : undefined, families);
   const states = (name: string): boolean => stated.some((one) => one.name === name);
   return {
@@ -316,6 +330,11 @@ function normalizeInk(color: Config['color'], brand: readonly BrandColor[]): z.i
   const hex = isObject(color.ink) ? color.ink.hex : color.ink;
   return { hex: normalizeHex(hex, 'color.ink'), inBrand: false, description: isObject(color.ink) ? color.ink.description : undefined };
 }
+
+const normalizePalette = (color: Config['color'], mode: 'light' | 'dark'): z.infer<typeof statedPaletteSchema> =>
+  statedPaletteSchema.parse(
+    Object.fromEntries(Object.entries(color.palette?.[mode] ?? {}).map(([name, hex]) => [name, normalizeHex(hex, `color.palette.${mode}.${name}`)])),
+  );
 
 const normalizeBand = (blend: BandStyle, stated: readonly BrandColor[]): z.infer<typeof bandSchema> => ({
   style: blend,
@@ -401,6 +420,20 @@ function rejectDerivedForm(color: Config['color']): void {
   }
 }
 
+// From this size of corner on, a straight edge would bend around the corner.
+const ROUND = 12;
+
+const rolesOfLook = (color: Config['color'], shape: z.infer<typeof shapeSchema>): Pick<z.infer<typeof rolesSchema>, 'track' | 'cards' | 'edge'> => {
+  const isFine = shape.lines === 'fine';
+  const { page, surface } = color.palette?.light ?? {};
+  const standsOut = page !== undefined && (surface ?? surfaceOn(page)).toUpperCase() !== page.toUpperCase();
+  return {
+    track: isFine ? 'filled' : 'outlined',
+    cards: isFine && standsOut ? 'filled' : 'outlined',
+    edge: shape.corners >= ROUND ? 'none' : 'bar',
+  };
+};
+
 export function normalizeConfig(config: Config, context: ConfigContext, stock: Registry): NormalizedConfig {
   const notes: string[] = [];
   const color = config.color;
@@ -417,6 +450,8 @@ export function normalizeConfig(config: Config, context: ConfigContext, stock: R
       fail('color.families', `family ${f.name} has no anchor and no brand color of that name`);
     }
   }
+  const type = normalizeType(config.type, notes, stock);
+  const shape = normalizeShape(config.shape, notes);
   return {
     prefix: checkPrefix(context.prefix ?? config.prefix),
     templatePrefix: context.templatePrefix,
@@ -428,10 +463,11 @@ export function normalizeConfig(config: Config, context: ConfigContext, stock: R
     neutral: normalizeNeutral(color, families),
     ramp: color.ramp,
     ink: normalizeInk(color, brand),
-    roles: normalizeRoles(color, families, stated),
+    roles: { ...normalizeRoles(color, families, stated), ...rolesOfLook(color, shape) },
+    palette: { light: normalizePalette(color, 'light'), dark: normalizePalette(color, 'dark') },
     band: normalizeBand(color.blend, stated),
-    type: normalizeType(config.type, notes, stock),
-    shape: normalizeShape(config.shape, notes),
+    type,
+    shape,
     notes,
   };
 }

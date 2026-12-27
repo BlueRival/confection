@@ -7,6 +7,8 @@ import type { Registry } from './registry.ts';
 import { stockFileName } from '../../pipeline/stock-folder.ts';
 import { blend, contrast, dtcgColor } from './color.ts';
 import { statesOf } from './color-states.ts';
+import { completePalette } from './complete-palette.ts';
+import { statedColor, statedPaletteSchema } from './stated-colors.ts';
 import { GRADES } from './ramps.ts';
 import { stopLead } from './descriptions.ts';
 import { normalizedConfigSchema } from './config.ts';
@@ -67,6 +69,8 @@ const entrySchema = z
     path: z.string(),
     light: specSchema,
     dark: specSchema,
+    // The color of color.palette that this token takes when the brand states it.
+    stated: z.string().optional(),
     desc: descriptionSchema,
     descDark: z.string().optional(),
     when: z.record(z.string(), z.string()).readonly().optional(),
@@ -132,7 +136,9 @@ const registrySchema = z
 
 const alphaSchema = z.object({ $value: z.number() });
 /** The alphas that the choosers need, from the tokens of them: the backdrop behind modal content, and the tint of an item in each state. */
-const opacitySchema = z.object({ opacity: z.object({ scrim: alphaSchema, state: z.record(z.string(), alphaSchema) }) });
+const opacitySchema = z.object({
+  opacity: z.object({ scrim: alphaSchema, state: z.object({ hover: alphaSchema, pressed: alphaSchema }).catchall(alphaSchema) }),
+});
 
 /** The family of each role by its letter in the role table. */
 const familiesSchema = z
@@ -147,10 +153,13 @@ const contextSchema = z
     ramp: functionOf<(role: string, grade: number | string) => string>(),
     inkAlias: z.string(),
     shadowHex: z.string(),
+    // The colors that the brand states for each theme, with those that follow from them.
+    palettes: z.object({ light: statedPaletteSchema, dark: statedPaletteSchema }).readonly(),
     hexOfAlias: functionOf<(alias: string) => string>(),
     label: z.string(),
     scrimAlpha: z.number(),
     stateAlpha: z.number(),
+    alphas: z.object({ hover: z.number(), pressed: z.number() }).readonly(),
     registry: z.custom<Registry>(),
     roles: tokenRolesSchema,
     notes: z.array(z.string()),
@@ -164,7 +173,8 @@ type Context = z.infer<typeof contextSchema>;
 const OPACITY_FILE = 'tokens/primitive/opacity.tokens.json';
 const alphasOf = (registry: Registry) => {
   const { scrim, state } = parsed(opacitySchema, registry.json(OPACITY_FILE), stockFileName(OPACITY_FILE)).opacity;
-  return { scrimAlpha: scrim.$value, stateAlpha: Math.max(...Object.values(state).map((alpha) => alpha.$value)) };
+  const alphas = { hover: state.hover.$value, pressed: state.pressed.$value };
+  return { alphas, scrimAlpha: scrim.$value, stateAlpha: Math.max(...Object.values(state).map((alpha) => alpha.$value)) };
 };
 
 function listWords(words: readonly string[]): string {
@@ -207,8 +217,14 @@ function makeContext(cfg: NormalizedConfig, palette: Palette, from: Sources): Co
   const fam = { n: r.neutral, p: r.primary, e: r.error, v: r.visited, s: r.success, w: r.warning, a: r.accent, i: r.info };
   const ramp = (role: string, grade: number | string) => `{color.${familyOf(fam, role)}.${grade}}`;
   const inkAlias = cfg.ink ? '{color.brand.ink}' : ramp('n', 95);
+  const hexAt = (grade: number): string => palette.hexOfAlias(ramp('n', grade));
+  const [lightText, darkText] = [hexAt(5), hexAt(90)];
   return {
     cfg,
+    palettes: {
+      light: completePalette(cfg.palette.light, { surface: '#FFFFFF', text: darkText, other: lightText }),
+      dark: completePalette(cfg.palette.dark, { surface: darkText, text: lightText, other: darkText }),
+    },
     fam,
     ramp,
     inkAlias,
@@ -225,6 +241,16 @@ function makeContext(cfg: NormalizedConfig, palette: Palette, from: Sources): Co
 
 function darkNeutral(ctx: Context, mode: Mode): string {
   return ctx.ramp('n', DARK_NEUTRAL_GRADE[mode]);
+}
+
+// The exact color that the brand states for a token, when it states one.
+function statedValue(entry: Entry, mode: Mode, ctx: Context): Value | undefined {
+  if (entry.stated === undefined) {
+    return undefined;
+  }
+  const inks = [ctx.hexOfAlias('{color.white}'), ctx.hexOfAlias(darkNeutral(ctx, mode))] as const;
+  const hex = statedColor(entry.stated, { palette: ctx.palettes[mode], inks, alphas: ctx.alphas });
+  return hex === undefined ? undefined : dtcgColor(hex);
 }
 
 // The better of the candidates: the one with the higher lowest contrast across the fills the text sits on.
@@ -352,9 +378,9 @@ function decideBrandFill(ctx: Context): string {
 // The color that tints an item on the brand background under the pointer, pressed, or selected. The color of the text
 // shows on every brand, also on one that is nearly black, and it takes contrast away from the text. Where the text
 // would then fall below 4.5:1, the opposite color tints the item, which adds contrast.
-function decideBrandTint(ctx: Context, brandFill: string): string {
-  const fillHex = ctx.hexOfAlias(ctx.cfg.roles.dark === 'ink' ? ctx.inkAlias : brandFill);
-  const texts = MODES.map((mode) => hexOf(ctx, pickOn(ctx, neutralInks(ctx, mode), [fillHex])));
+function decideBrandTint(ctx: Context, brandFill: string, mode: Mode): string {
+  const fillHex = ctx.palettes[mode].brand ?? ctx.hexOfAlias(ctx.cfg.roles.dark === 'ink' ? ctx.inkAlias : brandFill);
+  const texts = MODES.map((one) => hexOf(ctx, pickOn(ctx, neutralInks(ctx, one), [fillHex])));
   const white = ctx.hexOfAlias('{color.white}');
   const [own, opposite] = texts.includes(white) ? ['white', 'black'] : ['black', 'white'];
   const tinted = blend(ctx.hexOfAlias(`{color.${own}}`), ctx.stateAlpha, fillHex);
@@ -507,7 +533,7 @@ function buildMode(mode: Mode, entries: readonly Entry[], ctx: Context): Record<
   const values = new Map<string, Value>();
   const texts: { readonly path: string; readonly on: OnSpec }[] = [];
   for (const e of entries) {
-    const v = resolveSpec(e[mode], ctx);
+    const v = statedValue(e, mode, ctx) ?? resolveSpec(e[mode], ctx);
     if (isOn(v)) {
       texts.push({ path: e.path, on: v });
     } else {
@@ -622,7 +648,8 @@ export function buildSemanticColor(cfg: NormalizedConfig, palette: Palette, from
   ctx.decided['$brandText'] = decideBrandText(ctx);
   const brandFill = decideBrandFill(ctx);
   ctx.decided['$brandFill'] = brandFill;
-  ctx.decided['$brandTint'] = decideBrandTint(ctx, brandFill);
+  ctx.decided['$brandTint'] = decideBrandTint(ctx, brandFill, 'light');
+  ctx.decided['$brandTintDark'] = decideBrandTint(ctx, brandFill, 'dark');
   ctx.decided['$warningBrand'] = decideWarning(ctx, byPath);
   Object.assign(ctx.decided, decideActions(ctx));
   ctx.decided['$accentFill'] = decideAccentFill(ctx, byPath);

@@ -12,6 +12,7 @@ import { buildSemanticColor } from './color.tokens.ts';
 import { shadowFile, elevationDarkFile } from './shadow.tokens.ts';
 import { borderFile, shapeFile } from './shape.tokens.ts';
 import { fontFile, typeFile, untestedReport, weightReport } from './fonts.ts';
+import { seedsFromPalette } from './palette-seeds.ts';
 import { checkContrast, describeFailure } from './contrast.ts';
 import { buildData } from './data.ts';
 import { deriveExplicit, fillFamilies } from './derive.ts';
@@ -99,12 +100,13 @@ type Expanded = { readonly config: Config; readonly report: readonly string[]; r
 
 // Turns the derived color form into the explicit one. The explicit form may give fewer colors than it has families: the families with none get one.
 function expandDerivedForm(config: Config, context: TokenContext, registry: Registry): Expanded {
-  if (config.color.seeds === undefined) {
-    const { color, report } = fillFamilies(config.color, registry);
+  const { color: section, statedKeys } = seedsFromPalette(config.color);
+  if (section.seeds === undefined) {
+    const { color, report } = fillFamilies(section, registry);
     return { config: { ...config, color }, report };
   }
-  const { color, report, stated } = deriveExplicit(config.color, context, registry);
-  return { config: { ...config, color }, report, stated };
+  const { color, report, stated } = deriveExplicit(section, context, registry);
+  return { config: { ...config, color }, report, stated: stated.slice(0, statedKeys) };
 }
 
 /** The token files that the engines write for the config given (an object of the config file), by their path from the work directory, with their text. */

@@ -24,6 +24,14 @@
           "unit": "px"
         },
         "$description": "The brand band, and accent edges on one side of a container."
+      },
+      "edge": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "The edge at the start of a selected item or a callout. It is 0 for a brand with round corners, where a straight edge would bend around the corner."
       }
     }
   }

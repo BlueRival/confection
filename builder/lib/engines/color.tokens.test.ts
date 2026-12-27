@@ -267,6 +267,67 @@ describe('the primary action', () => {
   });
 });
 
+/** The hex of each of these tokens, or its alias when it is one. */
+const hexesOf = (result: Result, mode: 'light' | 'dark', paths: readonly string[]) =>
+  Object.values(valuesOf(result, mode, paths)).map((value) => (typeof value === 'object' && 'hex' in value ? value.hex : value));
+
+describe('the exact colors that a brand states', () => {
+  const light = { page: '#FEF7FF', surface: '#FFFBFE', outline: '#79747E', primary: '#6750A4', onPrimary: '#FFFFFF', brand: '#F3EDF7' };
+  const result = build(make([NAVY], { palette: { light } }));
+
+  it('are the colors of every token that has their role', () => {
+    expect(hexesOf(result, 'light', ['color.background.canvas', 'color.control.background', 'color.control.border'])).toEqual([
+      light.page,
+      light.surface,
+      light.outline,
+    ]);
+    expect(hexesOf(result, 'light', ['color.action.primary.background', 'color.control.selected', 'color.text.link'])).toEqual(
+      Array.from({ length: 3 }, () => light.primary),
+    );
+  });
+
+  it('leave the other theme and the colors with another meaning as they are', () => {
+    const without = build(make([NAVY]));
+    expect(result.dark).toEqual(without.dark);
+    const paths = ['color.status.success.solid', 'color.text.link-visited', 'color.dataviz.categorical.1'];
+    expect(valuesOf(result, 'light', paths)).toEqual(valuesOf(without, 'light', paths));
+  });
+
+  it('decide the text and the tint on a brand surface', () => {
+    expect(valuesOf(result, 'light', ['color.text.on-brand', 'color.state.on-brand'])).toEqual({
+      'color.text.on-brand': '{color.slate.90}',
+      'color.state.on-brand': '{color.black}',
+    });
+  });
+});
+
+/** The border of a card for a choice of lines and a light palette. */
+const borderOf = (lines: string, light: Record<string, string>) =>
+  valuesOf(build(make([NAVY], { palette: { light } }, { shape: { lines } })), 'light', ['color.border.container'])['color.border.container'];
+
+describe('the border of a card', () => {
+  it('has the color of the card when fine lines meet cards that stand out from the page', () => {
+    expect(borderOf('fine', { page: '#F2F2F7', surface: '#FFFFFF' })).toBe('{color.background.surface}');
+    expect(borderOf('fine', { page: '#F2F2F7' })).toBe('{color.background.surface}');
+  });
+
+  it('is a line when the cards have the color of the page, or when the lines are thicker', () => {
+    expect(borderOf('fine', { page: '#fef7ff', surface: '#FEF7FF' })).toBe('{color.border.subtle}');
+    expect(borderOf('regular', { page: '#F2F2F7', surface: '#FFFFFF' })).toBe('{color.border.subtle}');
+  });
+});
+
+describe('the switch that is off', () => {
+  const PATHS = ['color.control.track', 'color.control.thumb'];
+  const trackOf = (lines: string) => Object.values(valuesOf(build(make([NAVY], {}, { shape: { lines } })), 'light', PATHS));
+
+  it('has a filled track and a light thumb with fine lines, and an outline with thicker ones', () => {
+    expect(trackOf('fine')).toEqual(['{color.control.border}', '{color.white}']);
+    expect(trackOf('regular')).toEqual(['{color.control.background}', '{color.control.border}']);
+    expect(trackOf('strong')).toEqual(trackOf('regular'));
+  });
+});
+
 describe('fixed values of the role table', () => {
   const light = build(make([NAVY]));
   const withInk = build(make([NAVY, { name: 'ink', hex: '#101820' }]));

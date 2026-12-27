@@ -71,7 +71,7 @@
     flex-direction: column;
     gap: var(--cf-space-150);
     padding: var(--cf-space-300);
-    border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-status-success-icon);
+    border-inline-start: var(--cf-border-width-edge) solid var(--cf-color-status-success-icon);
     border-radius: var(--cf-radius-container);
     background: var(--cf-color-status-success-background);
     color: var(--cf-color-status-success-text);

@@ -13,7 +13,7 @@
     gap: var(--cf-space-200);
     padding: var(--cf-space-250);
     background: var(--cf-color-background-surface);
-    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-container);
     border-radius: var(--cf-radius-container);
   }
 

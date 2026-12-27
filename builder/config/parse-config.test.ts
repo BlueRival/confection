@@ -78,7 +78,7 @@ describe('a wrong config', () => {
     [
       'explicit colors with no families',
       { color: { brand: [{ name: 'red', hex: '#AD2F22' }] } },
-      'color: missing required key "families" in color (or use color.seeds instead)',
+      'color: missing required key "families" in color (or use color.seeds or color.palette instead)',
     ],
   ])('with %s is told what is wrong', (_what, raw, message) => {
     expect(problemsOf(raw)).toContain(message);

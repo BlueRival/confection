@@ -54,7 +54,7 @@ type Snapped = { readonly grade: number; readonly hex: string; readonly distance
 type Ramp = ReturnType<typeof neutralRamp>;
 /** What a key color is fitted against: the neutral ramp, and the style of the ramp it can snap to. */
 type Fitting = { readonly neutrals: Ramp; readonly style: RampStyle };
-type Passed = Pick<ColorSection, 'roles' | 'ink' | 'ramp' | 'blend'>;
+type Passed = Pick<ColorSection, 'roles' | 'ink' | 'ramp' | 'blend' | 'palette'>;
 type Problem = { readonly seed: Seed; readonly text: string; readonly job: 'primary' | 'text' };
 
 const toOklch = converter('oklch');
@@ -62,7 +62,7 @@ const toOklab = converter('oklab');
 const toRgb = converter('rgb');
 
 const HARMONY_STEP = { analogous: 30, complementary: 180, 'split-complementary': 150, triadic: 120, tetradic: 90, monochromatic: 15 };
-const DERIVED_KEYS = ['seeds', 'fit', 'harmony', 'neutral', 'roles', 'ink', 'ramp', 'blend'];
+const DERIVED_KEYS = ['seeds', 'fit', 'harmony', 'neutral', 'roles', 'ink', 'ramp', 'blend', 'palette'];
 
 // The families of the explicit form, in template order. The error, warning, success, info, and visited roles
 // each lie in a hue zone.
@@ -561,6 +561,7 @@ function passThrough(color: ColorSection): Passed {
   return {
     ...(color.roles !== undefined ? { roles: color.roles } : {}),
     ...(color.ink !== undefined ? { ink: color.ink } : {}),
+    ...(color.palette !== undefined ? { palette: color.palette } : {}),
     ramp: color.ramp,
     blend: color.blend,
   };

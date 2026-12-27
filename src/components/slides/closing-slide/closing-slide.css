@@ -57,7 +57,7 @@
     margin: 0;
     padding: var(--cf-space-200) var(--cf-space-300);
     background: var(--cf-color-background-brand-subtle);
-    border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
+    border-inline-start: var(--cf-border-width-edge) solid var(--cf-color-border-brand);
     border-radius: var(--cf-radius-container);
     color: var(--cf-color-text-primary);
     font-family: var(--cf-type-title-lg-font-family);

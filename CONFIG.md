@@ -19,8 +19,14 @@ The tables name every setting by its path: `shape.corners` is the key `corners` 
 has 6 digits, such as `#0B2545`. A setting that does not exist, or a value that does not fit, stops the build with a message that names it. After
 a build, the command lists what it worked out from the config, and each setting that has no effect.
 
-Colors are given in one of two ways. With `color.seeds` you give the brand colors and the builder makes the rest; most brands need no more. With
-`color.brand`, `color.families` and `color.neutral` you name every color family yourself.
+Give as many colors as the brand has. The builder makes the rest from them:
+
+- **A few brand colors:** `color.seeds`. Most brands need no more.
+- **A whole set:** `color.palette` holds the exact colors for pages, text, borders, buttons and messages. It needs no `color.seeds`.
+- **Anything between:** brand colors together with some exact ones, or some exact ones alone. A missing color is made from the nearest ones that you gave:
+  borders from your text and surface colors, the dark theme from the light one.
+
+To name every color family yourself, use `color.brand`, `color.families` and `color.neutral`.
 
 ## The library
 
@@ -67,6 +73,49 @@ Colors are given in one of two ways. With `color.seeds` you give the brand color
 | `color.roles.warning` | name of a family or a brand color | chosen by hue                                | The color of warnings.                                                                                                          |
 | `color.roles.accent`  | name of a family or a brand color | the second brand color, or made by `harmony` | The accent color. When you give a brand color for it, there is a button in that color.                                          |
 | `color.roles.info`    | name of a family or a brand color | chosen by hue                                | The color of information.                                                                                                       |
+
+## Exact colors
+
+Each color is optional and is used exactly as you give it, in every component. The colors under the pointer and while pressed are made from it, and so are
+the exact colors that you leave out. The build reports every color of yours that is hard to read where it is used, with its contrast, and does not change
+it.
+
+| Setting                         | Values    | Default                    | What it does                                                                                                                             |
+| ------------------------------- | --------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `color.palette.light.page`      | hex color | made from the brand colors | The page behind everything.                                                                                                              |
+| `color.palette.light.surface`   | hex color | made from the brand colors | What lies on the page: cards, panels, text fields, side menus.                                                                           |
+| `color.palette.light.raised`    | hex color | made from the brand colors | What lies above the page: menus and dialogs.                                                                                             |
+| `color.palette.light.quiet`     | hex color | made from the brand colors | Areas that step back, and an item under the pointer.                                                                                     |
+| `color.palette.light.brand`     | hex color | made from the brand colors | Surfaces in the color of the brand: the header and the footer of an app. The text on them is light or dark, whichever is easier to read. |
+| `color.palette.light.text`      | hex color | made from the brand colors | Text.                                                                                                                                    |
+| `color.palette.light.mutedText` | hex color | made from the brand colors | Text that matters less: hints, captions, placeholders.                                                                                   |
+| `color.palette.light.line`      | hex color | made from the brand colors | Borders of cards, and lines between rows.                                                                                                |
+| `color.palette.light.outline`   | hex color | made from the brand colors | The border of what a person can operate, such as a text field or a checkbox.                                                             |
+| `color.palette.light.primary`   | hex color | made from the brand colors | What a person acts on: the main button, a checked box, the chosen tab. Links have it too where it can be read.                           |
+| `color.palette.light.onPrimary` | hex color | light or dark, by contrast | The text on `primary`. Without it, light or dark text is chosen, whichever is easier to read.                                            |
+| `color.palette.light.selected`  | hex color | made from the brand colors | The background of what is chosen, such as a row or a menu item.                                                                          |
+| `color.palette.light.accent`    | hex color | made from the brand colors | A second color of the brand, for a second kind of button.                                                                                |
+| `color.palette.light.success`   | hex color | made from the brand colors | What says that something went well.                                                                                                      |
+| `color.palette.light.warning`   | hex color | made from the brand colors | What asks for care.                                                                                                                      |
+| `color.palette.light.error`     | hex color | made from the brand colors | What says that something is wrong, and deleting.                                                                                         |
+| `color.palette.light.info`      | hex color | made from the brand colors | What informs.                                                                                                                            |
+| `color.palette.dark.page`       | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.surface`    | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.raised`     | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.quiet`      | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.brand`      | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.text`       | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.mutedText`  | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.line`       | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.outline`    | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.primary`    | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.onPrimary`  | hex color | light or dark, by contrast | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.selected`   | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.accent`     | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.success`    | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.warning`    | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.error`      | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
+| `color.palette.dark.info`       | hex color | made from the brand colors | The same, in the dark theme.                                                                                                             |
 
 ## Every color by hand
 

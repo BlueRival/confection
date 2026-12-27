@@ -51,6 +51,12 @@ const widthsFor = (lines: 'fine' | 'regular' | 'strong') => {
   return ['thin', 'thick', 'heavy'].map((name) => Object(tokens.get(`border.width.${name}`)?.$value).value);
 };
 
+/** The width of the edge at the start of an item, for a size of corners. */
+const edgeFor = (corners: 0 | 8 | 12 | 24) => {
+  const config = normalizeConfig({ ...BASE, shape: { corners } }, { templatePrefix: 'tp' }, registry);
+  return Object(flatten(tokenTreeSchema.parse(borderFile(config, registry))).get('border.width.edge')?.$value).value;
+};
+
 describe('borderFile', () => {
   it('makes every line thinner or thicker with the lines of the config, and keeps the focus ring at 2 px or more', () => {
     expect([widthsFor('fine'), widthsFor('regular'), widthsFor('strong')]).toEqual([
@@ -58,6 +64,10 @@ describe('borderFile', () => {
       [1, 2, 4],
       [2, 3, 6],
     ]);
+  });
+
+  it('has a straight edge at the start of an item until the corners are too round for one', () => {
+    expect(([0, 8, 12, 24] as const).map(edgeFor)).toEqual([4, 4, 0, 0]);
   });
 
   it('keeps the brand band out of the words when the brand has none', () => {

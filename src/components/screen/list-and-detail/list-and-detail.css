@@ -18,7 +18,7 @@
   .cf-list-and-detail__list-pane,
   .cf-list-and-detail__detail {
     min-width: 0;
-    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-container);
     border-radius: var(--cf-radius-container);
     background: var(--cf-color-background-surface);
   }

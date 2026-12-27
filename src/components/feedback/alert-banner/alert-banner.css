@@ -7,7 +7,7 @@
     --_banner-body: var(--cf-color-text-primary);
     background: var(--cf-color-status-info-background);
     border-color: var(--cf-color-status-info-border);
-    border-inline-start-color: var(--cf-color-status-info-icon);
+    border-inline-start-color: var(--cf-color-status-info-edge);
     color: var(--cf-color-status-info-text);
   }
 
@@ -21,7 +21,7 @@
     padding: var(--cf-space-150) var(--cf-space-200);
     border-style: solid;
     border-width: var(--cf-border-width-thin);
-    border-inline-start-width: var(--cf-border-width-heavy);
+    border-inline-start-width: max(var(--cf-border-width-edge), var(--cf-border-width-thin));
     border-radius: var(--cf-radius-container);
   }
 
@@ -35,7 +35,7 @@
     --_banner-title: var(--cf-color-status-success-text);
     background: var(--cf-color-status-success-background);
     border-color: var(--cf-color-status-success-border);
-    border-inline-start-color: var(--cf-color-status-success-icon);
+    border-inline-start-color: var(--cf-color-status-success-edge);
     color: var(--cf-color-status-success-text);
   }
 
@@ -43,7 +43,7 @@
     --_banner-title: var(--cf-color-status-warning-text);
     background: var(--cf-color-status-warning-background);
     border-color: var(--cf-color-status-warning-border);
-    border-inline-start-color: var(--cf-color-status-warning-icon);
+    border-inline-start-color: var(--cf-color-status-warning-edge);
     color: var(--cf-color-status-warning-text);
   }
 
@@ -51,7 +51,7 @@
     --_banner-title: var(--cf-color-status-error-text);
     background: var(--cf-color-status-error-background);
     border-color: var(--cf-color-status-error-border);
-    border-inline-start-color: var(--cf-color-status-error-icon);
+    border-inline-start-color: var(--cf-color-status-error-edge);
     color: var(--cf-color-status-error-text);
   }
 

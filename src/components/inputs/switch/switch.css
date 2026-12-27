@@ -72,7 +72,7 @@
     block-size: 1.5em;
     border: var(--cf-border-width-thick) solid var(--cf-color-control-border);
     border-radius: var(--cf-radius-pill);
-    background: var(--cf-color-control-background);
+    background: var(--cf-color-control-track);
     transition:
       background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
       border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
@@ -95,7 +95,7 @@
 
   .cf-switch__thumb {
     border-radius: var(--cf-radius-pill);
-    background: var(--cf-color-control-border);
+    background: var(--cf-color-control-thumb);
   }
 
   /* The check shows inside the thumb when the switch is on, so the state is not shown by color alone. */
@@ -111,10 +111,6 @@
   /* Hover */
   .cf-switch__input:hover ~ .cf-switch__track {
     border-color: var(--cf-color-control-border-hover);
-  }
-
-  .cf-switch__input:hover ~ .cf-switch__thumb {
-    background: var(--cf-color-control-border-hover);
   }
 
   /* On */
