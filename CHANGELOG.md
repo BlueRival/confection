@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.20 - 2026-12-27
+
+- Changed: `cf-kpi-strip` is `cf-metric-strip`, and the slide `cf-kpi-slide` is `cf-metric-slide`. In the dashboard, `slot="kpi"` is `slot="metrics"`, and the part `kpi` is `metrics`. The properties `--cf-type-kpi-*` are `--cf-type-metric-*`. Replace the old names with the new ones; nothing else changes.
+
 ## 0.4.19 - 2026-12-27
 
 - Added: `cf-divider--vertical` for an upright line, and `cf-divider--brand` with `cf-divider--thick` for a line in the brand colors.
