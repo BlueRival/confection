@@ -1,3 +1,7 @@
+## 0.4.33 - 2026-12-27
+
+- Fixed: in the component browser, the dark theme reaches the pages of components whose samples are in frames, and the samples in them.
+
 ## 0.4.32 - 2026-12-27
 
 - Internal: the tests of the time limit pass on a busy machine.
