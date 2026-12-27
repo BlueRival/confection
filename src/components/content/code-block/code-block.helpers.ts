@@ -1,20 +1,7 @@
-// Pure helpers of the code block: the text of the code and the shortened file name.
+// Pure helpers of the code block: the shortened file name.
 
 /** The mark at the start of a file name that was cut at its start. */
 export const ELLIPSIS = '...';
-
-const indentOf = (line: string): number => (/^[ \t]*/.exec(line)?.[0] ?? '').length;
-
-/** The text between the tags, without the blank lines around it and without the indent the page gives it. */
-export const dedent = (text: string): string => {
-  const lines = text
-    .replace(/^\s*\n/, '')
-    .trimEnd()
-    .split('\n');
-  const indents = lines.filter((line) => line.trim()).map(indentOf);
-  const cut = indents.length ? Math.min(...indents) : 0;
-  return lines.map((line) => line.slice(cut)).join('\n');
-};
 
 /**
  * The name when it fits (`fits` says so for a text), else the longest end of it that fits behind the ellipsis, at least its last character. It asks about a few lengths only

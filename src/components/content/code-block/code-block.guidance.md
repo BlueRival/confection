@@ -35,5 +35,6 @@
 ## Related items
 
 - `inline-code`: code inside a sentence.
+- `plain-text`: a log, a message, or other text that is no code and keeps its line breaks.
 - `button`: the copy button, and the way to copy one value outside a block of code.
 - `icon`: the copy icon.

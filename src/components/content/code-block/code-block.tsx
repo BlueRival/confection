@@ -4,7 +4,8 @@ import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { syntaxPieces } from '../../../shared/syntax';
 import { copyText } from '../../../shared/clipboard';
-import { dedent, shortenStart } from './code-block.helpers';
+import { dedent } from '../../../shared/plain-text';
+import { shortenStart } from './code-block.helpers';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
 
@@ -30,6 +31,7 @@ import { textOf } from '../../../shared/language/language';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../actions/button/button.css',
+    '../plain-text/plain-text.css',
     'code-block.css',
     'code-block.host.css',
   ],
@@ -183,7 +185,7 @@ export class CfCodeBlock {
     return (
       <figure part="base" class={{ 'cf-code-block': true, 'cf-code-block--bare': this.bare, 'cf-code-block--copy-over': this.bare && !this.noCopy }}>
         {this.renderHeader(copyButton)}
-        <pre part="pre" id="code" class="cf-code-block__pre" tabIndex={0} role="region" aria-label={this.codeLabel()}>
+        <pre part="pre" id="code" class="cf-plain-text cf-code-block__pre" tabIndex={0} role="region" aria-label={this.codeLabel()}>
           <code part="code" class="cf-code-block__code">
             {this.pieces(shown.join('\n'))}
           </code>

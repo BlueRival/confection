@@ -1,0 +1,33 @@
+/* Text whose spaces and line breaks matter. The code block uses these rules for its code. */
+@layer cf.elements {
+  .cf-plain-text {
+    box-sizing: border-box;
+    margin: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-code-md-font-family);
+    font-weight: var(--cf-type-code-md-font-weight);
+    font-size: var(--cf-type-code-md-font-size);
+    line-height: var(--cf-type-code-md-line-height);
+    letter-spacing: var(--cf-type-code-md-letter-spacing);
+    tab-size: 2;
+    white-space: pre;
+  }
+
+  .cf-plain-text--wrap {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .cf-plain-text--bordered {
+    padding: var(--cf-space-200);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+  }
+
+  .cf-plain-text:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(var(--cf-focus-ring-width) * -1);
+  }
+}
