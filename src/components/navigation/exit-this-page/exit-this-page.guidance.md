@@ -36,7 +36,7 @@ The service owner decides. When there is doubt, include it. The component is req
 
 ## Related items
 
-- `skip-link`: the first link for keyboard users.
+- `link` with `variant="skip"`: the first link for keyboard users.
 - `print-this-page`: another control for content pages.
 - `alert-banner`: a message for a whole page.
 - `link`: a plain link.

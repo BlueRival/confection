@@ -2,6 +2,7 @@
 import { Component, Element, Prop, Watch, h } from '@stencil/core';
 import { resizeObserver } from '../../../shared/observers';
 import { SlotWatcher } from '../../../shared/slots';
+import { skipTo } from '../../../shared/skip-link/skip-link';
 import { textOf } from '../../../shared/language/language';
 
 /**
@@ -35,7 +36,7 @@ import { textOf } from '../../../shared/language/language';
     '../../../shared/slotted-container.css',
     '../../../shared/visually-hidden-text.css',
     'app-shell.css',
-    '../../actions/skip-link/skip-link.css',
+    '../../../shared/skip-link/skip-link.css',
     'app-shell.host.css',
   ],
   shadow: true,
@@ -91,15 +92,7 @@ export class CfAppShell {
     }
   }
 
-  // The skip link names a region inside the shadow root, which a fragment link cannot reach, so it moves focus itself.
-  private readonly skip = (event: MouseEvent): void => {
-    event.preventDefault();
-    const main = this.host.shadowRoot?.querySelector('main');
-    if (main) {
-      main.focus();
-      main.scrollIntoView({ block: 'start' });
-    }
-  };
+  private readonly skip = (event: MouseEvent): void => skipTo(event, this.host.shadowRoot?.querySelector('main'));
 
   render() {
     const hasNav = this.slots.has('nav');

@@ -326,7 +326,7 @@ describe('the menu of the browser', () => {
 });
 
 describe('the links in a sample', () => {
-  it.each(['content-visually-hidden-text', 'content-link-list', 'navigation-breadcrumb', 'actions-skip-link'])('keep the page: %s', async (item) => {
+  it.each(['content-visually-hidden-text', 'content-link-list', 'navigation-breadcrumb', 'actions-link'])('keep the page: %s', async (item) => {
     const { page, faults } = await open(`components-${item}--docs`, '', 'docs');
     const url = page.url();
     // A locator finds the links in the components too.

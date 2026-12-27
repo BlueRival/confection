@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.15.0 - 2026-12-27
+
+- Changed: the skip link is `<cf-link variant="skip">`, and the classes `cf-skip-link` and `cf-skip-link--visible` are removed. To upgrade: write `<cf-link variant="skip"></cf-link>` for `<a class="cf-skip-link" href="#main">Skip to main content</a>`. Keep `href` and the text only if the link goes to something other than the `main` element. Remove the link where the page uses `cf-app-shell`, which brings its own.
+
 ## 0.14.0 - 2026-12-27
 
 - Changed: `cf-button-group` keeps a choice with `selection="single"` or `selection="multiple"`, and `cf-segmented-control` and `cf-segmented-control-option` are removed. To upgrade: write `<cf-button-group selection="single">` for `<cf-segmented-control>`, `selection="multiple"` for `multiple`, and a `<cf-button value="...">` for each option, also for those in `options`. `icon` on an option is `icon-start` on the button, and `size` goes on each button. `label`, `name`, `value`, `values`, `disabled` and `full-width` stay on the group, as do the events `input` and `change`. The parts `container`, `segment` and `label` are now the part `group` of the group and `button` of each button.

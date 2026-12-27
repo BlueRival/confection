@@ -328,10 +328,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...k.parameters?.docs?.source}}}})))()}var M=t({Sample1:()=>P,Sample2:()=>F,Sample3:()=>I,__namedExportsOrder:()=>L,default:()=>N}),N,P,F,I,L;function R(){return(R=e((()=>{n(),N={render:r,title:`Components/Actions/Link`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},arrow:{control:`boolean`,name:`arrow`,description:`Adds a trailing arrow.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},external:{control:`boolean`,name:`external`,description:`Opens the address in a new tab, shows the external-site icon, and names that in hidden text.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},href:{control:`text`,name:`href`,description:`The address the link goes to.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},variant:{control:`select`,options:[`default`,`standalone`,`subtle`,`on-brand`],name:`variant`,description:`How the link looks: default, standalone, subtle, or on-brand.`,table:{category:`Settings`,type:{summary:`'default' | 'standalone' | 'subtle' | 'on-brand'`},defaultValue:{summary:`"default"`}}},"cf-link slot ":{name:`default`,description:`The link text. It names the destination.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text. An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.\n\n`<cf-link>`"}},confection:{guidance:`## When to use
+}`,...k.parameters?.docs?.source}}}})))()}var M=t({Sample1:()=>P,Sample2:()=>F,Sample3:()=>I,__namedExportsOrder:()=>L,default:()=>N}),N,P,F,I,L;function R(){return(R=e((()=>{n(),N={render:r,title:`Components/Actions/Link`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},arrow:{control:`boolean`,name:`arrow`,description:`Adds a trailing arrow.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},external:{control:`boolean`,name:`external`,description:`Opens the address in a new tab, shows the external-site icon, and names that in hidden text.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},href:{control:`text`,name:`href`,description:`The address the link goes to.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},variant:{control:`select`,options:[`default`,`standalone`,`subtle`,`on-brand`,`skip`],name:`variant`,description:`How the link looks: default, standalone, subtle, on-brand, or skip.`,table:{category:`Settings`,type:{summary:`'default' | 'standalone' | 'subtle' | 'on-brand' | 'skip'`},defaultValue:{summary:`"default"`}}},"cf-link slot ":{name:`default`,description:`The link text. It names the destination.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text. An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link. With `variant="skip"` it is the link that takes a keyboard user past the header and the menu. It is hidden until the Tab key reaches it. Place it first in the page. Without `href` it goes to the `main` element, and without text it says "Skip to main content" in the language of the page. [`cf-app-shell`](?path=/docs/components-screen-app-shell--docs) and the page layouts with a header bring this link themselves.\n\n`<cf-link>`'}},confection:{guidance:`## When to use
 
 - Send the user to another page, a section of the current page, a file, or an external site.
 - Refer to a related page inside a sentence or paragraph.
+- Let a keyboard user go past the header and the menu: set \`variant="skip"\` on the first link of a page that has a header or a menu before its content. [\`app-shell\`](?path=/docs/components-screen-app-shell--docs) and the page layouts with a header bring this link themselves.
 - Offer a low-emphasis way forward at the end of a card or section, such as "View all findings".
 
 ## When not to use
@@ -351,10 +352,13 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 6. A link to another domain always opens in a new tab: give it the \`external\` attribute. A link to another domain never opens in the same tab.
 7. A link within the company opens in the same tab. It opens a new tab only for a specific reason, such as a file or a full-size picture the user keeps beside the page, and then it carries the hidden text "(opens in a new tab)".
 
+8. The text of a skip link is "Skip to main content", which it has by itself. Add a second skip link only for a long block of controls that users reach often, and name that block: "Skip to search".
+
 ## Accessibility
 
 - 1.4.1 Use of color: the default, on brand, and subtle variants are underlined. The standalone variant is semibold and gains its underline on hover and focus; it stands alone on its own line, so color is not its only cue.
 - 1.4.3 Contrast (minimum): every variant meets 4.5:1 against the surface it is used on, in both modes.
+- 2.4.1 Bypass blocks: a skip link takes the keyboard user past the blocks that every page repeats. It is hidden until it has the focus.
 - 2.4.4 Link purpose (in context): the link text names the destination.
 - 2.4.7 Focus visible: the focus ring meets 3:1 against the surface.
 - 2.5.8 Target size (minimum): an inline link is exempt as part of a sentence. A standalone link is at least 24 px tall, the height of one line of body text.
@@ -366,7 +370,18 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`button\`](?path=/docs/components-actions-button--docs): starts an action.
 - [\`breadcrumb\`](?path=/docs/components-navigation-breadcrumb--docs), [\`tabs\`](?path=/docs/components-navigation-tabs--docs), [\`pagination\`](?path=/docs/components-navigation-pagination--docs): navigation between pages and views.
 - [\`icon\`](?path=/docs/components-media-icon--docs): the icons used for the trailing arrow and the external-site mark.
-- [\`visually-hidden-text\`](?path=/docs/components-content-visually-hidden-text--docs): the hidden "(opens in a new tab)" text.`,components:{"cf-link":{attributes:{arrow:`arrow`,external:`external`,href:`href`,variant:`variant`},defaults:{arrow:!1,external:!1,href:``,variant:`default`}}},events:[]}}},P={name:`Link in a line of text`,args:{arrow:!1,external:!1,href:`#cost-report`,variant:`default`,innerHTML:`Read the October cost report`},parameters:{confection:{tag:`cf-link`}}},F={name:`Link with an arrow`,args:{arrow:!0,external:!1,href:`#findings`,variant:`standalone`,innerHTML:`View all findings`},parameters:{confection:{tag:`cf-link`}}},I={name:`Link to another site`,args:{arrow:!1,external:!0,href:`#guide`,variant:`default`,innerHTML:`Open the security guide`},parameters:{confection:{tag:`cf-link`}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+- [\`visually-hidden-text\`](?path=/docs/components-content-visually-hidden-text--docs): the hidden "(opens in a new tab)" text.`,components:{"cf-link":{attributes:{arrow:`arrow`,external:`external`,href:`href`,variant:`variant`},defaults:{arrow:!1,external:!1,href:``,variant:`default`}}},events:[]}}},P={name:`Link in a line of text`,args:{arrow:!1,external:!1,href:`#cost-report`,variant:`default`,innerHTML:`Read the October cost report`},parameters:{confection:{tag:`cf-link`}}},F={name:`Link to another site, on a line of its own`,args:{arrow:!1,external:!0,href:`#guide`,variant:`standalone`,innerHTML:`Open the security guide`},parameters:{confection:{tag:`cf-link`}}},I={name:`Link past the menu, hidden until the Tab key reaches it`,args:{innerHTML:`<cf-link variant="skip" href="#content"></cf-link>
+<nav aria-label="Reports">
+  <a href="#costs">Costs</a>
+  <a href="#findings">Findings</a>
+  <a href="#audits">Audits</a>
+</nav>
+<div id="content">
+  <p>
+    Click here, then press Shift and Tab until the link shows above the menu.
+    Press Enter, and the focus comes back to this text.
+  </p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
   "name": "Link in a line of text",
   "args": {
     "arrow": false,
@@ -381,13 +396,13 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...P.parameters?.docs?.source}}},F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
-  "name": "Link with an arrow",
+  "name": "Link to another site, on a line of its own",
   "args": {
-    "arrow": true,
-    "external": false,
-    "href": "#findings",
+    "arrow": false,
+    "external": true,
+    "href": "#guide",
     "variant": "standalone",
-    "innerHTML": "View all findings"
+    "innerHTML": "Open the security guide"
   },
   "parameters": {
     "confection": {
@@ -395,17 +410,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...F.parameters?.docs?.source}}},I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
-  "name": "Link to another site",
+  "name": "Link past the menu, hidden until the Tab key reaches it",
   "args": {
-    "arrow": false,
-    "external": true,
-    "href": "#guide",
-    "variant": "default",
-    "innerHTML": "Open the security guide"
+    "innerHTML": "<cf-link variant=\\"skip\\" href=\\"#content\\"></cf-link>\\n<nav aria-label=\\"Reports\\">\\n  <a href=\\"#costs\\">Costs</a>\\n  <a href=\\"#findings\\">Findings</a>\\n  <a href=\\"#audits\\">Audits</a>\\n</nav>\\n<div id=\\"content\\">\\n  <p>\\n    Click here, then press Shift and Tab until the link shows above the menu.\\n    Press Enter, and the focus comes back to this text.\\n  </p>\\n</div>"
   },
   "parameters": {
-    "confection": {
-      "tag": "cf-link"
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
     }
   }
 }`,...I.parameters?.docs?.source}}}})))()}var z=t({Sample1:()=>V,Sample2:()=>H,Sample3:()=>U,__namedExportsOrder:()=>W,default:()=>B}),B,V,H,U,W;function G(){return(G=e((()=>{n(),B={render:r,title:`Components/Actions/Print this page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},iconStart:{control:`select`,options:`.info.warning.emergency.error.success.check.minus.plus.close.menu.search.chevron-down.chevron-up.chevron-left.chevron-right.arrow-right.arrow-left.arrow-up.arrow-down.sort.more-horizontal.external.download.upload.filter.edit.trash.copy.eye.eye-off.home.settings.bell.document.chart.lock.help.clock.printer.folder.sun.moon.globe.cloud.shield.calendar.person.building.mail.phone.map-pin.paste.cut.save.undo.redo.refresh.sync.share.link.unlink.attach.send.reply.forward.archive.pin.bookmark.flag.star.heart.thumbs-up.thumbs-down.zoom-in.zoom-out.expand.collapse.maximize.minimize.drag-handle.more-vertical.sort-ascending.sort-descending.add-circle.remove-circle.power.log-in.log-out.users.user-add.user-check.briefcase.chat.comment.map.compass.cloud-upload.cloud-download.database.server.folder-open.file.image.camera.video.microphone.speaker.volume.mute.headphones.book.tag.key.unlock.shield-check.credit-card.cart.bag.gift.truck.package.wallet.receipt.calculator.lightbulb.rocket.target.trophy.award.graduation-cap.play.pause.stop.skip-forward.skip-back.fast-forward.rewind.repeat.shuffle.bold.italic.underline.strikethrough.heading.list.list-ordered.checklist.quote.code.terminal.align-left.align-center.align-right.align-justify.indent.outdent.table.columns.grid.layout.chart-line.chart-pie.trending-up.trending-down.activity.gauge.bug.wrench.sliders.toggle.monitor.laptop.tablet.phone-device.wifi.bluetooth.battery.plug.qr-code.fingerprint.accessibility.language.hourglass.history`.split(`.`),name:`iconStart`,description:`The icon of the button.`,table:{category:`Settings`,type:{summary:`IconName`,detail:`"code" | "link" | "map" | "menu" | "search" | "table" | "video" | "filter" | "image" | "stop" | "success" | "warning" | "error" | "info" | "close" | "copy" | "cut" | "paste" | "pause" | "play" | "toggle" | "heading" | "key" | "document" | "external" | "history" | "sort" | "accessibility" | "activity" | "chart" | "columns" | "emergency" | "gauge" | "help" | "language" | "save" | "settings" | "share" | "target" | "repeat" | "bold" | "check" | "minus" | "plus" | "chevron-down" | "chevron-up" | "chevron-left" | "chevron-right" | "arrow-right" | "arrow-left" | "arrow-up" | "arrow-down" | "more-horizontal" | "download" | "upload" | "edit" | "trash" | "eye" | "eye-off" | "home" | "bell" | "lock" | "clock" | "printer" | "folder" | "sun" | "moon" | "globe" | "cloud" | "shield" | "calendar" | "person" | "building" | "mail" | "phone" | "map-pin" | "undo" | "redo" | "refresh" | "sync" | "unlink" | "attach" | "send" | "reply" | "forward" | "archive" | "pin" | "bookmark" | "flag" | "star" | "heart" | "thumbs-up" | "thumbs-down" | "zoom-in" | "zoom-out" | "expand" | "collapse" | "maximize" | "minimize" | "drag-handle" | "more-vertical" | "sort-ascending" | "sort-descending" | "add-circle" | "remove-circle" | "power" | "log-in" | "log-out" | "users" | "user-add" | "user-check" | "briefcase" | "chat" | "comment" | "compass" | "cloud-upload" | "cloud-download" | "database" | "server" | "folder-open" | "file" | "camera" | "microphone" | "speaker" | "volume" | "mute" | "headphones" | "book" | "tag" | "unlock" | "shield-check" | "credit-card" | "cart" | "bag" | "gift" | "truck" | "package" | "wallet" | "receipt" | "calculator" | "lightbulb" | "rocket" | "trophy" | "award" | "graduation-cap" | "skip-forward" | "skip-back" | "fast-forward" | "rewind" | "shuffle" | "italic" | "underline" | "strikethrough" | "list" | "list-ordered" | "checklist" | "quote" | "terminal" | "align-left" | "align-center" | "align-right" | "align-justify" | "indent" | "outdent" | "grid" | "layout" | "chart-line" | "chart-pie" | "trending-up" | "trending-down" | "bug" | "wrench" | "sliders" | "monitor" | "laptop" | "tablet" | "phone-device" | "wifi" | "bluetooth" | "battery" | "plug" | "qr-code" | "fingerprint" | "hourglass"`},defaultValue:{summary:`"printer"`}}},label:{control:`text`,name:`label`,description:'The text of the button. Without it, the text `printPage` of the language of the page: "Print this page" in English.',table:{category:`Settings`,type:{summary:`string`}}},show:{control:`select`,options:[`both`,`icon`,`label`],name:`show`,description:'What the button shows: both, icon, or label. With `show="icon"` the text is the accessible name and the text of a tooltip.',table:{category:`Settings`,type:{summary:`ButtonShow`,detail:`export type ButtonShow = 'both' | 'icon' | 'label';`},defaultValue:{summary:`"both"`}}},size:{control:`select`,options:[`sm`,`md`,`lg`],name:`size`,description:`The height of the button.`,table:{category:`Settings`,type:{summary:`Size`,detail:`export type Size = 'sm' | 'md' | 'lg';`},defaultValue:{summary:`"md"`}}},variant:{control:`select`,options:[`primary`,`secondary`,`tertiary`,`warning`,`accent`],name:`variant`,description:`How much the button stands out.`,table:{category:`Settings`,type:{summary:`ButtonVariant`,detail:`export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | 'accent';`},defaultValue:{summary:`"secondary"`}}},"cf-print-this-page event cf-print":{name:`cf-print`,description:`When the button is pressed, before the print dialog opens. Cancelable.`,control:!1,table:{category:`Events`,type:{summary:`void`}}}},parameters:{docs:{description:{component:`A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
@@ -501,83 +515,4 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...U.parameters?.docs?.source}}}})))()}var K=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>Z,default:()=>q}),q,J,Y,X,Z;function Q(){return(Q=e((()=>{n(),q={render:r,title:`Components/Actions/Skip link`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A skip link lets a keyboard user jump past the repeated header and navigation to the main content of the page.
-
-\`.cf-skip-link\``}},confection:{guidance:`## When to use
-
-- Place 1 skip link as the first focusable element of every page that has a header or navigation before the main content.
-- Point it at the \`main\` element of the page.
-
-## When not to use
-
-- Moving between sections inside the page content: use [\`link\`](?path=/docs/components-actions-link--docs) with an in-page anchor.
-- Opening a menu or a panel: use [\`button\`](?path=/docs/components-actions-button--docs).
-- A page with no repeated blocks before the content, such as a single-purpose sign-in page: omit the skip link.
-
-## Content rules
-
-1. The text is exactly "Skip to main content".
-2. Use sentence case and no final period.
-3. Do not add a second skip link for each block. Add one only when a page has a long block of controls before the content that users reach often, and name that block in the link text.
-
-## Accessibility
-
-- 2.4.1 Bypass blocks: the link is the mechanism that lets keyboard users skip the repeated blocks.
-- 2.4.7 Focus visible: the link is visible when focused, with a ring that meets 3:1 against the navy surface.
-- 1.4.3 Contrast (minimum): [\`color.text.on-brand\`](?path=/story/tokens-colors--all) on [\`color.background.brand\`](?path=/story/tokens-colors--all) meets 4.5:1 in both modes.
-- 2.5.8 Target size (minimum): the link is 48 px tall.
-- 4.1.2 Name, role, value: the native \`a\` element gives the role and the visible text gives the name.
-- ARIA pattern: none.
-
-## Related items
-
-- [\`app-header\`](?path=/docs/components-navigation-app-header--docs): the skip link comes before it.
-- [\`link\`](?path=/docs/components-actions-link--docs): an in-page anchor inside the content.
-- [\`primary-navigation\`](?path=/docs/components-navigation-primary-navigation--docs): the repeated block that the skip link bypasses.`,components:{},events:[]}}},J={name:`Link to the main content, shown`,args:{innerHTML:`<a class="cf-skip-link cf-skip-link--visible" href="#main">
-  Skip to main content
-</a>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Y={name:`Link to the navigation, shown`,args:{innerHTML:`<a class="cf-skip-link cf-skip-link--visible" href="#navigation">
-  Skip to navigation
-</a>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},X={name:`Link to the search, hidden until it has the focus`,args:{innerHTML:`<a class="cf-skip-link" href="#search">Skip to search</a>
-<p>
-  A link to the search is hidden above this line. It shows when the Tab key
-  moves the focus to it.
-</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Z=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
-  "name": "Link to the main content, shown",
-  "args": {
-    "innerHTML": "<a class=\\"cf-skip-link cf-skip-link--visible\\" href=\\"#main\\">\\n  Skip to main content\\n</a>"
-  },
-  "parameters": {
-    "controls": {
-      "include": [
-        "HTML",
-        "Data in the HTML"
-      ]
-    }
-  }
-}`,...J.parameters?.docs?.source}}},Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
-  "name": "Link to the navigation, shown",
-  "args": {
-    "innerHTML": "<a class=\\"cf-skip-link cf-skip-link--visible\\" href=\\"#navigation\\">\\n  Skip to navigation\\n</a>"
-  },
-  "parameters": {
-    "controls": {
-      "include": [
-        "HTML",
-        "Data in the HTML"
-      ]
-    }
-  }
-}`,...Y.parameters?.docs?.source}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
-  "name": "Link to the search, hidden until it has the focus",
-  "args": {
-    "innerHTML": "<a class=\\"cf-skip-link\\" href=\\"#search\\">Skip to search</a>\\n<p>\\n  A link to the search is hidden above this line. It shows when the Tab key\\n  moves the focus to it.\\n</p>"
-  },
-  "parameters": {
-    "controls": {
-      "include": [
-        "HTML",
-        "Data in the HTML"
-      ]
-    }
-  }
-}`,...X.parameters?.docs?.source}}}})))()}export{i as button_group_stories_exports,d as button_stories_exports,v as combo_button_stories_exports,T as floating_button_group_stories_exports,u as init_button_group_stories,_ as init_button_stories,w as init_combo_button_stories,j as init_floating_button_group_stories,R as init_link_stories,G as init_print_this_page_stories,Q as init_skip_link_stories,M as link_stories_exports,z as print_this_page_stories_exports,K as skip_link_stories_exports};
+}`,...U.parameters?.docs?.source}}}})))()}export{i as button_group_stories_exports,d as button_stories_exports,v as combo_button_stories_exports,T as floating_button_group_stories_exports,u as init_button_group_stories,_ as init_button_stories,w as init_combo_button_stories,j as init_floating_button_group_stories,R as init_link_stories,G as init_print_this_page_stories,M as link_stories_exports,z as print_this_page_stories_exports};

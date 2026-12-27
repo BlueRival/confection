@@ -2,6 +2,7 @@
 
 - Send the user to another page, a section of the current page, a file, or an external site.
 - Refer to a related page inside a sentence or paragraph.
+- Let a keyboard user go past the header and the menu: set `variant="skip"` on the first link of a page that has a header or a menu before its content. `app-shell` and the page layouts with a header bring this link themselves.
 - Offer a low-emphasis way forward at the end of a card or section, such as "View all findings".
 
 ## When not to use
@@ -21,10 +22,13 @@
 6. A link to another domain always opens in a new tab: give it the `external` attribute. A link to another domain never opens in the same tab.
 7. A link within the company opens in the same tab. It opens a new tab only for a specific reason, such as a file or a full-size picture the user keeps beside the page, and then it carries the hidden text "(opens in a new tab)".
 
+8. The text of a skip link is "Skip to main content", which it has by itself. Add a second skip link only for a long block of controls that users reach often, and name that block: "Skip to search".
+
 ## Accessibility
 
 - 1.4.1 Use of color: the default, on brand, and subtle variants are underlined. The standalone variant is semibold and gains its underline on hover and focus; it stands alone on its own line, so color is not its only cue.
 - 1.4.3 Contrast (minimum): every variant meets 4.5:1 against the surface it is used on, in both modes.
+- 2.4.1 Bypass blocks: a skip link takes the keyboard user past the blocks that every page repeats. It is hidden until it has the focus.
 - 2.4.4 Link purpose (in context): the link text names the destination.
 - 2.4.7 Focus visible: the focus ring meets 3:1 against the surface.
 - 2.5.8 Target size (minimum): an inline link is exempt as part of a sentence. A standalone link is at least 24 px tall, the height of one line of body text.

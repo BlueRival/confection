@@ -1,5 +1,5 @@
 {
-  "total": 1130,
+  "total": 1131,
   "components": {
     "cf-access-explainer-page": 27,
     "cf-access-explainer-section": 13,
@@ -129,7 +129,7 @@
     "cf-link-card": 21,
     "cf-link-list-item": 13,
     "cf-link-list": 21,
-    "cf-link": 20,
+    "cf-link": 28,
     "cf-list-and-detail-item": 13,
     "cf-list-and-detail": 31,
     "cf-list-page": 25,
@@ -201,7 +201,7 @@
     "cf-settings-screen": 32,
     "cf-settings-section": 20,
     "cf-side-navigation": 29,
-    "cf-sign-in-page": 42,
+    "cf-sign-in-page": 43,
     "cf-site-identifier": 23,
     "cf-skeleton-loader": 22,
     "cf-slider": 33,
@@ -218,7 +218,7 @@
     "cf-status-dot": 13,
     "cf-status-indicator": 28,
     "cf-status-notice": 13,
-    "cf-status-page": 33,
+    "cf-status-page": 34,
     "cf-status-service": 13,
     "cf-status-strip": 42,
     "cf-stepper-step": 13,
