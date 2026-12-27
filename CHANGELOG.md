@@ -6,6 +6,11 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.21 - 2026-12-27
+
+- Added: The menu, the toolbar, the documentation pages and the tab icon of the component browser show the brand of the library.
+- Added: `library.json` has the `name` of the config.
+
 ## 0.4.20 - 2026-12-27
 
 - Changed: `cf-kpi-strip` is `cf-metric-strip`, and the slide `cf-kpi-slide` is `cf-metric-slide`. In the dashboard, `slot="kpi"` is `slot="metrics"`, and the part `kpi` is `metrics`. The properties `--cf-type-kpi-*` are `--cf-type-metric-*`. Replace the old names with the new ones; nothing else changes.
