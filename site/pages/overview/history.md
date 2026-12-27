@@ -1,3 +1,7 @@
+## 0.5.0 - 2026-12-27
+
+- Changed: the brand file names its fonts `headings`, `body` and `plain`. To upgrade: in `type`, rename `display` to `headings`, `text` to `body` and `mono` to `plain`.
+
 ## 0.4.40 - 2026-12-27
 
 - Internal: The website shows the parcel app on one page with a brand selector, and offers each brand file with a button.
