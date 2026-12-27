@@ -380,7 +380,7 @@ function normalizeBand(signature: NonNullable<Config['signature']>, brand: reado
   };
 }
 
-function normalizeFont(spec: Config['type']['display'], role: 'display' | 'text' | 'mono', registry: FontRegistry, notes: string[]): Font {
+function normalizeFont(spec: Config['type']['headings'], role: 'headings' | 'body' | 'plain', registry: FontRegistry, notes: string[]): Font {
   const at = `type.${role}`;
   let family = spec.family;
   if (family === undefined) {
@@ -397,12 +397,12 @@ function normalizeFont(spec: Config['type']['display'], role: 'display' | 'text'
   if (spec.category !== undefined && spec.category !== entry.category) {
     fail(`${at}.category`, `${family} is ${entry.category}, not ${spec.category}`);
   }
-  if (role === 'mono' && entry.category !== 'mono') {
-    fail(at, `the mono role needs a mono family. ${family} is ${entry.category}`);
+  if (role === 'plain' && entry.category !== 'mono') {
+    fail(at, `the plain role needs a mono family. ${family} is ${entry.category}`);
   }
-  // A mono family may set headings: some brands use fixed-width display type. Body text in mono reads badly, so the
-  // text role still refuses it.
-  if (role === 'text' && entry.category === 'mono') {
+  // A mono family may set headings: some brands use fixed-width type for them. Body text in mono reads badly, so the
+  // body role still refuses it.
+  if (role === 'body' && entry.category === 'mono') {
     fail(at, `${family} is a mono family and cannot serve the ${role} role`);
   }
   return { family, ...entry };
@@ -413,7 +413,7 @@ function normalizeType(type: Config['type'], notes: string[], stock: Registry): 
   if (Object.entries(type).some(([key, value]) => key === 'sizeScaleOrder' && value !== undefined)) {
     fail('type.sizeScaleOrder', 'moved to compat.fontSizeOrder');
   }
-  const text = normalizeFont(type.text, 'text', registry, notes);
+  const text = normalizeFont(type.body, 'body', registry, notes);
   // The icons follow the typeface of the text, unless the brand names another set.
   const sets = iconSetsOf(stock);
   const iconStyle = type.iconStyle ?? iconSetOf(text.category, sets);
@@ -421,11 +421,12 @@ function normalizeType(type: Config['type'], notes: string[], stock: Registry): 
   if (!names.includes(iconStyle)) {
     fail('type.iconStyle', `expected one of ${names.join(', ')}, got ${JSON.stringify(iconStyle)}`);
   }
+  // The names on the left are those of the tokens, such as font.family.display.
   return {
     registry,
-    display: normalizeFont(type.display, 'display', registry, notes),
+    display: normalizeFont(type.headings, 'headings', registry, notes),
     text,
-    mono: normalizeFont(type.mono, 'mono', registry, notes),
+    mono: normalizeFont(type.plain, 'plain', registry, notes),
     iconStyle,
   };
 }

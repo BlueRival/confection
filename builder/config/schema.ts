@@ -20,7 +20,7 @@ const keys = {
   color: color.prefault({ seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }] } }),
   signature: signature.prefault({}),
   compat: compat.optional(),
-  type: type.prefault({ display: { category: 'sans-humanist' }, text: { category: 'sans-humanist' }, mono: { category: 'mono' } }),
+  type: type.prefault({ headings: { category: 'sans-humanist' }, body: { category: 'sans-humanist' }, plain: { category: 'mono' } }),
   shape: shape.prefault({}),
   brand: brand.prefault({}),
   terms: terms.prefault({}),

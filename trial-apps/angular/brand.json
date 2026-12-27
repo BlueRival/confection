@@ -10,13 +10,13 @@
     }
   },
   "type": {
-    "display": {
+    "headings": {
       "family": "Aleo"
     },
-    "text": {
+    "body": {
       "family": "DM Sans"
     },
-    "mono": {
+    "plain": {
       "family": "Fira Code"
     }
   },

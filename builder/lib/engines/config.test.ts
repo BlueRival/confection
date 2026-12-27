@@ -14,7 +14,7 @@ const sets = iconSetsOf(registry);
 const context = { templatePrefix: 'tp' };
 type Color = Config['color'];
 type Family = NonNullable<Color['families']>[number];
-type Role = Config['type']['text'];
+type Role = Config['type']['body'];
 type Band = NonNullable<Config['signature']>['band'];
 
 const FAMILIES: readonly Family[] = [
@@ -85,9 +85,9 @@ describe('normalizeConfig of a full explicit config', () => {
       'color.roles.brandSurface is not set. The builder used "primary".',
       'color.roles.darkCanvas is not set. The builder used "neutral".',
       'color.roles.primaryAction is not set. The builder used "solid".',
-      'type.text.family is not set. The builder took Atkinson Hyperlegible Next, the first tested family in sans-humanist.',
-      'type.display.family is not set. The builder took Atkinson Hyperlegible Next, the first tested family in sans-humanist.',
-      'type.mono.family is not set. The builder took Fira Code, the first tested family in mono.',
+      'type.body.family is not set. The builder took Atkinson Hyperlegible Next, the first tested family in sans-humanist.',
+      'type.headings.family is not set. The builder took Atkinson Hyperlegible Next, the first tested family in sans-humanist.',
+      'type.plain.family is not set. The builder took Fira Code, the first tested family in mono.',
       'shape.corners is not set. The builder used 4.',
       'shape.lines is not set. The builder used "regular".',
       'shape.containers is not set. The builder used "same".',
@@ -374,9 +374,9 @@ describe('normalizeConfig band', () => {
 });
 
 describe('normalizeConfig type', () => {
-  it('reads each role from its family, keeps what the registry says of it, and picks the icon set of the text category', () => {
+  it('reads each role from its family, keeps what the registry says of it, and picks the icon set of the body category', () => {
     const result = run(
-      withType({ display: { family: 'Cardo' }, text: { family: 'Inter', category: 'sans-grotesque' }, mono: { family: 'Fira Code' } }),
+      withType({ headings: { family: 'Cardo' }, body: { family: 'Inter', category: 'sans-grotesque' }, plain: { family: 'Fira Code' } }),
     );
     expect([result.type.display.family, result.type.display.category, result.type.text.family, result.type.mono.family]).toEqual([
       'Cardo',
@@ -386,18 +386,18 @@ describe('normalizeConfig type', () => {
     ]);
     expect(result.type.display.fallback).toEqual(result.type.registry.families['Cardo']?.fallback);
     expect(result.type.iconStyle).toBe(iconSetOf('sans-grotesque', sets));
-    expect(run(withType({ text: { family: 'Cardo' } })).type.iconStyle).toBe(iconSetOf('serif-oldstyle', sets));
+    expect(run(withType({ body: { family: 'Cardo' } })).type.iconStyle).toBe(iconSetOf('serif-oldstyle', sets));
     expect(result.notes.filter((note) => note.startsWith('type.'))).toEqual([]);
   });
 
-  it('takes an icon set the config names when the stock has it, in place of the one of the text category', () => {
+  it('takes an icon set the config names when the stock has it, in place of the one of the body category', () => {
     const named = sets.names.find((name) => name !== iconSetOf('sans-humanist', sets));
     expect(named).not.toBe(undefined);
     expect(run(withType({ iconStyle: named })).type.iconStyle).toBe(named);
   });
 
   it.each(CATEGORIES)('finds a tested family for headings in the category %s', (category) => {
-    const { display } = run(withType({ display: roleOf(category) })).type;
+    const { display } = run(withType({ headings: roleOf(category) })).type;
     expect([display.category, display.tested]).toEqual([category, true]);
   });
 
@@ -407,34 +407,34 @@ describe('normalizeConfig type', () => {
       json: (file: string) => JSON.parse(JSON.stringify(registry.json(file)).replaceAll('"tested":true', '"tested":false')),
     };
     expect(() =>
-      normalizeConfig(withType({ display: roleOf('serif-slab'), text: { family: 'Inter' }, mono: { family: 'Fira Code' } }), context, untested),
-    ).toThrow('config.type.display: no tested family has the category "serif-slab"');
+      normalizeConfig(withType({ headings: roleOf('serif-slab'), body: { family: 'Inter' }, plain: { family: 'Fira Code' } }), context, untested),
+    ).toThrow('config.type.headings: no tested family has the category "serif-slab"');
   });
 
   it('lets a mono family set the headings', () => {
-    expect(run(withType({ display: { family: 'Fira Code' } })).type.display.category).toBe('mono');
+    expect(run(withType({ headings: { family: 'Fira Code' } })).type.display.category).toBe('mono');
   });
 
   it.each([
     [
       'a family that is not in the registry',
-      withType({ text: { family: 'Nowhere' } }),
-      'config.type.text.family: "Nowhere" is not in the font registry. Families: Cardo, Inter, Fira Code, Aleo, Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono, Manrope, Work Sans, Source Serif 4, JetBrains Mono, Montserrat, Poppins, DM Sans, Jost, Bodoni Moda, Archivo Narrow, Courier Prime, System UI, System Mono',
+      withType({ body: { family: 'Nowhere' } }),
+      'config.type.body.family: "Nowhere" is not in the font registry. Families: Cardo, Inter, Fira Code, Aleo, Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono, Manrope, Work Sans, Source Serif 4, JetBrains Mono, Montserrat, Poppins, DM Sans, Jost, Bodoni Moda, Archivo Narrow, Courier Prime, System UI, System Mono',
     ],
     [
       'a category that is not the one of the family',
-      withType({ display: { family: 'Inter', category: 'mono' } }),
-      'config.type.display.category: Inter is sans-grotesque, not mono',
+      withType({ headings: { family: 'Inter', category: 'mono' } }),
+      'config.type.headings.category: Inter is sans-grotesque, not mono',
     ],
     [
-      'a mono role with a family that is not mono',
-      withType({ mono: { family: 'Inter' } }),
-      'config.type.mono: the mono role needs a mono family. Inter is sans-grotesque',
+      'a plain role with a family that is not mono',
+      withType({ plain: { family: 'Inter' } }),
+      'config.type.plain: the plain role needs a mono family. Inter is sans-grotesque',
     ],
     [
-      'a text role with a mono family',
-      withType({ text: { family: 'Fira Code' } }),
-      'config.type.text: Fira Code is a mono family and cannot serve the text role',
+      'a body role with a mono family',
+      withType({ body: { family: 'Fira Code' } }),
+      'config.type.body: Fira Code is a mono family and cannot serve the body role',
     ],
     [
       'an icon set that the stock does not have',

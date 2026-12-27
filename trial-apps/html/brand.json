@@ -13,13 +13,13 @@
     }
   },
   "type": {
-    "display": {
+    "headings": {
       "family": "Poppins"
     },
-    "text": {
+    "body": {
       "family": "Inter"
     },
-    "mono": {
+    "plain": {
       "family": "JetBrains Mono"
     }
   },

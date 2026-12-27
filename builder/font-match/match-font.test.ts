@@ -60,7 +60,7 @@ describe('the report', () => {
       '1. Font 1: close, difference 0.00',
       '2. Font 1.1: close, difference 0.10',
       '3. Font 1.2: close, difference 0.18',
-      'Config for Font 1: {"type":{"display":{"family":"Font 1"},"text":{"family":"Font 1"}}}',
+      'Config for Font 1: {"type":{"headings":{"family":"Font 1"},"body":{"family":"Font 1"}}}',
     ]);
   });
 
@@ -68,7 +68,7 @@ describe('the report', () => {
     const mono = { narrow: 0.6, wide: 0.6 };
     expect(reportLines('brand.ttf', { ...SANS, ...mono }, [font('Code', { ...mono, width: 2 })]).slice(2)).toEqual([
       'No font of the stock is close to this one. Code is the nearest.',
-      'Config for Code: {"type":{"mono":{"family":"Code"}}}',
+      'Config for Code: {"type":{"plain":{"family":"Code"}}}',
     ]);
     expect(reportLines('brand.ttf', SERIF, [])).toContain('The stock has no serif font.');
   });

@@ -13,13 +13,13 @@
     }
   },
   "type": {
-    "display": {
+    "headings": {
       "family": "Source Serif 4"
     },
-    "text": {
+    "body": {
       "family": "Work Sans"
     },
-    "mono": {
+    "plain": {
       "family": "JetBrains Mono"
     }
   },

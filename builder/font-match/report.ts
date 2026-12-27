@@ -15,7 +15,7 @@ const matchLine = ({ family, difference, likeness }: Match, index: number): stri
 
 const settingFor = (kind: Kind, family: string): string => {
   const role = { family };
-  return JSON.stringify({ type: kind === 'monospace' ? { mono: role } : { display: role, text: role } });
+  return JSON.stringify({ type: kind === 'monospace' ? { plain: role } : { headings: role, body: role } });
 };
 
 function adviceLines(kind: Kind, best: Match | undefined): readonly string[] {

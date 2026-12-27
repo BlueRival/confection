@@ -85,16 +85,16 @@ Create `brand.json` next to `package.json` in `support-desk`. Paste the followin
     "seeds": { "from": "keys", "keys": [{ "hex": "#0B2545" }, { "hex": "#B8860B" }] }
   },
   "type": {
-    "display": { "family": "Source Serif 4" },
-    "text": { "family": "Work Sans" },
-    "mono": { "family": "JetBrains Mono" }
+    "headings": { "family": "Source Serif 4" },
+    "body": { "family": "Work Sans" },
+    "plain": { "family": "JetBrains Mono" }
   },
   "shape": { "corners": 4, "lines": "fine" }
 }
 ```
 
 - `color` sets the colors your components use.
-- `type` sets the fonts for headings, text and code.
+- `type` sets the fonts for headings, body text and plain text. Plain text is any block of aligned text, code or not.
 - `shape` sets the corner radius (0, 2, 4, 8, 12, 16 or 24) and line weight (`fine`, `regular` or `strong`).
 
 <h3 class="confection-step">Step 3. Build the component library</h3>

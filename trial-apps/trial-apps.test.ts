@@ -17,7 +17,7 @@ import type { ExampleVisit, Visit } from './use-app.ts';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PICTURES = path.join(ROOT, '.trial');
 const family = z.object({ family: z.string() });
-const brandSchema = z.object({ type: z.object({ display: family, text: family, mono: family }).partial() });
+const brandSchema = z.object({ type: z.object({ headings: family, body: family, plain: family }) });
 
 let browsers: readonly (readonly [Engine, Browser])[] = [];
 let work = '';
@@ -63,9 +63,8 @@ describe.concurrent.each(APPLICATIONS)('the %s application', (name) => {
 
     it('is drawn in the fonts of its own brand', () => {
       const { type } = brandSchema.parse(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, name, 'brand.json'), 'utf8')));
-      const text = type.text?.family ?? type.display?.family ?? '';
-      expect(visitIn(engine).titleFont).toContain(type.display?.family ?? text);
-      expect(visitIn(engine).fontsLoaded).toEqual(expect.arrayContaining([type.display?.family ?? text, text]));
+      expect(visitIn(engine).titleFont).toContain(type.headings.family);
+      expect(visitIn(engine).fontsLoaded).toEqual(expect.arrayContaining([type.headings.family, type.body.family]));
     });
 
     it('reads what a person types, chooses and checks', () => {

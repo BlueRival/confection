@@ -5,9 +5,9 @@
     "seeds": { "from": "keys", "keys": [{ "hex": "#0B2545" }, { "hex": "#B8860B" }] }
   },
   "type": {
-    "display": { "family": "Source Serif 4" },
-    "text": { "family": "Inter" },
-    "mono": { "family": "Fira Code" }
+    "headings": { "family": "Source Serif 4" },
+    "body": { "family": "Inter" },
+    "plain": { "family": "Fira Code" }
   },
   "shape": { "corners": 4, "lines": "fine" }
 }

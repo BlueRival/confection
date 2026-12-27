@@ -13,13 +13,13 @@
     }
   },
   "type": {
-    "display": {
+    "headings": {
       "family": "Manrope"
     },
-    "text": {
+    "body": {
       "family": "Manrope"
     },
-    "mono": {
+    "plain": {
       "family": "JetBrains Mono"
     }
   },

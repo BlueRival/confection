@@ -24,7 +24,7 @@ const FAMILIES = [
   { name: 'slate' },
 ];
 const NEUTRAL = { name: 'slate', hueFrom: 'blue', tint: 'low' } as const;
-const DEFAULT_TYPE = { display: { category: 'sans-humanist' }, text: { category: 'sans-humanist' }, mono: { category: 'mono' } };
+const DEFAULT_TYPE = { headings: { category: 'sans-humanist' }, body: { category: 'sans-humanist' }, plain: { category: 'mono' } };
 const make = (type: Record<string, JsonValue>, extra: Record<string, JsonValue> = {}): NormalizedConfig =>
   normalizeConfig(
     parseConfig({
@@ -36,7 +36,8 @@ const make = (type: Record<string, JsonValue>, extra: Record<string, JsonValue> 
     { templatePrefix: 'tp', prefix: 'zz' },
     registry,
   );
-const named = (display: string, text: string, mono: string) => make({ display: { family: display }, text: { family: text }, mono: { family: mono } });
+const named = (headings: string, body: string, plain: string) =>
+  make({ headings: { family: headings }, body: { family: body }, plain: { family: plain } });
 /** The config with the weights of the text role replaced. */
 const withTextWeights = (cfg: NormalizedConfig, weights: readonly number[]): NormalizedConfig => ({
   ...cfg,
