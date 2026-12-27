@@ -11,7 +11,6 @@ const DIST = path.join(ROOT, 'dist');
 const COMPONENTS = path.join(DIST, 'html');
 
 /** The list of components that the build writes, as far as these tests read it. */
-const docsSchema = z.object({ components: z.array(z.object({ tag: z.string(), encapsulation: z.enum(['shadow', 'scoped', 'none']) })).min(1) });
 /** What the server rendering gives back, as far as these tests read it. */
 const renderedSchema = z.object({
   html: z.string(),
@@ -48,8 +47,8 @@ beforeAll(async () => {
   if (!fs.existsSync(path.join(DIST, 'hydrate', 'index.mjs'))) {
     throw new Error('There is no built library in dist. Build it first: npm run build:all');
   }
-  const docs = docsSchema.parse(JSON.parse(read(path.join(DIST, 'docs.json'))));
-  tags = docs.components.map((component) => component.tag);
+  const { items } = libraryDescriptionSchema.parse(JSON.parse(read(path.join(DIST, DESCRIPTION_FILE))));
+  tags = items.flatMap(({ components }) => components.map(({ tag }) => tag));
   prefix = (tags[0] ?? '').split('-')[0] ?? '';
   const hydrate = hydrateSchema.parse(await import(path.join(DIST, 'hydrate', 'index.mjs')));
   render = async (html) => renderedSchema.parse(await hydrate.renderToString(html, { fullDocument: false }));

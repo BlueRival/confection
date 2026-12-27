@@ -4,15 +4,22 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type { Browser } from 'playwright';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
 import { z } from 'zod';
 import { removeInside, removeWhole } from '../builder/pipeline/remove-tree.ts';
 import { ENGINE_NAMES, launch } from '../library-tests/engines.ts';
 import type { Engine } from '../library-tests/engines.ts';
-import { APPLICATIONS, installApp, missingExports, packLibrary } from './install-app.ts';
-import type { Packed } from './install-app.ts';
+import { installApp, missingExports, packLibrary } from './install-app.ts';
+import type { Application, Packed } from './install-app.ts';
 import { useApp, useExample } from './use-app.ts';
 import type { ExampleVisit, Visit } from './use-app.ts';
+
+declare module 'vitest' {
+  interface ProvidedContext {
+    /** The applications of this half: vitest.trial.config.ts. */
+    applications: readonly Application[];
+  }
+}
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PICTURES = path.join(ROOT, '.trial');
@@ -24,8 +31,10 @@ let work = '';
 let packed: Packed = { file: '', paths: [] };
 
 beforeAll(async () => {
-  removeInside(ROOT, PICTURES);
-  fs.mkdirSync(PICTURES);
+  fs.mkdirSync(PICTURES, { recursive: true });
+  for (const name of inject('applications')) {
+    ENGINE_NAMES.forEach((engine) => removeInside(PICTURES, path.join(PICTURES, `${name}-${engine}`)));
+  }
   work = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'trial-')));
   packed = await packLibrary(work);
   browsers = await Promise.all(ENGINE_NAMES.map(async (engine) => [engine, await launch(engine)] as const));
@@ -41,7 +50,7 @@ it('packs every file that exports names', () => {
   expect(missingExports(exports, packed.paths)).toEqual([]);
 });
 
-describe.concurrent.each(APPLICATIONS)('the %s application', (name) => {
+describe.concurrent.each(inject('applications'))('the %s application', (name) => {
   const visits = new Map<Engine, Visit>();
   const examples = new Map<Engine, ExampleVisit>();
   const visitIn = (engine: Engine): Visit => visits.get(engine) ?? expect.fail(`${name} was not used in ${engine}`);
