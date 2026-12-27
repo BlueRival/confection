@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.13.9 - 2026-12-27
+
+- Internal: coverage has a floor of 90 percent, and the number of tests is no longer recorded.
+
 ## 0.13.8 - 2026-12-27
 
 - Internal: the parcel app on the website shows no unfinished parts while a screen loads.
