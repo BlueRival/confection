@@ -13,8 +13,6 @@ const TITLES: Readonly<Record<string, string>> = {
   echart: 'ECharts chart',
   'in-page-navigation': 'In-page navigation',
   'key-value-list': 'Key-value list',
-  'kpi-slide': 'KPI slide',
-  'kpi-strip': 'KPI strip',
   'multi-series-line-chart': 'Multi-series line chart',
   'multi-step-form': 'Multi-step form',
   'one-pager': 'One-pager',

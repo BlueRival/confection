@@ -7,15 +7,15 @@ import { SlotWatcher } from '../../../shared/slots';
  * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
  * a grid of cards. The title and the eyebrow are attributes. The cards are `cf-dashboard-card` tags between the tags.
  * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
- * the `kpi` slot, normally a `cf-kpi-strip`.
+ * the `metrics` slot, normally a `cf-metric-strip`.
  *
  * @slot - The cards, as `cf-dashboard-card` tags.
  * @slot controls - The controls of the page: a period filter and an export button.
- * @slot kpi - The strip of key figures above the cards.
+ * @slot metrics - The strip of key figures above the cards.
  * @part base - The dashboard.
  * @part header - The page header.
  * @part controls - The region of the controls.
- * @part kpi - The region of the key figures.
+ * @part metrics - The region of the key figures.
  * @part grid - The grid of cards.
  */
 @Component({
@@ -53,9 +53,9 @@ export class CfDashboard {
             </div>
           ) : null}
         </cf-page-header>
-        {this.slots.has('kpi') ? (
-          <div part="kpi">
-            <slot name="kpi"></slot>
+        {this.slots.has('metrics') ? (
+          <div part="metrics">
+            <slot name="metrics"></slot>
           </div>
         ) : null}
         <div part="grid" class="cf-dashboard__grid">

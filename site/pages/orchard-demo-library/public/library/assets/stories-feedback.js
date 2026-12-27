@@ -890,7 +890,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - A label in a table or list for a finished item, such as an approval state: use [\`status-pill\`](?path=/docs/components-status-status-pill--docs).
-- A count or a measure: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs) or [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs).
+- A count or a measure: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs) or [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs).
 - A message that explains a problem: use [\`inline-message\`](?path=/docs/components-feedback-inline-message--docs), [\`callout\`](?path=/docs/components-callouts-callout--docs), or [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs).
 - Work in progress with no known state: use [\`spinner\`](?path=/docs/components-feedback-spinner--docs).
 

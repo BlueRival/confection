@@ -1,6 +1,6 @@
 ## When to use
 
-- Show each key figure of a `kpi-slide`.
+- Show each key figure of a `metric-slide`.
 - Show the one figure that is the message of a slide.
 
 ## When not to use
@@ -26,6 +26,6 @@
 
 ## Related items
 
-- `kpi-slide`: the layout that places 3 to 6 blocks.
+- `metric-slide`: the layout that places 3 to 6 blocks.
 - `stat-block`: the equivalent for a web page.
 - `slide-source-line`: the source of the figure.

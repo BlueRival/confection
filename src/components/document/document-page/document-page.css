@@ -98,7 +98,7 @@
   }
 
   /* The figures strip is one row of 3 or 4 key figures. The text area of a page is narrower than the width at which
-     kpi-strip shows one row, so the page has its own strip. */
+     metric-strip shows one row, so the page has its own strip. */
   .cf-document-page__figures {
     min-width: 0;
     overflow: hidden;

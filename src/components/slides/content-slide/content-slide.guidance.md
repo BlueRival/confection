@@ -6,7 +6,7 @@
 ## When not to use
 
 - Two things set side by side: use `two-column-slide` or `three-column-slide`.
-- Key numbers: use `kpi-slide`.
+- Key numbers: use `metric-slide`.
 - A chart, a table, or a diagram: use `chart-slide`, `table-slide`, or `architecture-diagram-slide`.
 - A single statement with no support: use `quote-slide`.
 
@@ -29,6 +29,6 @@
 
 ## Related items
 
-- `kpi-slide`, `two-column-slide`, `three-column-slide`: layouts for specific content shapes.
+- `metric-slide`, `two-column-slide`, `three-column-slide`: layouts for specific content shapes.
 - `appendix-slide`: holds detail that does not fit.
 - `slide-title`, `slide-eyebrow`, `slide-footer`: the parts.

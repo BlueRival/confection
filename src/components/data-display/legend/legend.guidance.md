@@ -28,5 +28,5 @@
 
 ## Related items
 
-- `stat-block`, `kpi-strip`: figures shown beside a chart.
+- `stat-block`, `metric-strip`: figures shown beside a chart.
 - `status-pill`, `badge`: status words, which a legend does not state.

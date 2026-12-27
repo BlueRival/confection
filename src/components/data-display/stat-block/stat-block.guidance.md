@@ -6,7 +6,7 @@
 
 ## When not to use
 
-- Several stat blocks in one row that share a period: use `kpi-strip`.
+- Several stat blocks in one row that share a period: use `metric-strip`.
 - A number inside a bordered panel with a chart or a link: use `metric-card`.
 - A number that a reader compares across many rows: use `table` with `numeric-cell`.
 - A trend over time: use a line or bar chart.
@@ -28,6 +28,6 @@
 
 ## Related items
 
-- `kpi-strip`: a row of stat blocks that share a period.
+- `metric-strip`: a row of stat blocks that share a period.
 - `metric-card`: a stat block inside a card with an optional chart and link.
 - `delta-indicator`: the delta part on its own, for use inside tables.

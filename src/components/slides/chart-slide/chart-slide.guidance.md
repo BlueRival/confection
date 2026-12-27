@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- A few key numbers: use `kpi-slide`.
+- A few key numbers: use `metric-slide`.
 - Exact values that readers look up: use `table-slide`.
 - Two charts: use 2 slides, or `two-column-slide` with one chart and one list.
 
@@ -30,5 +30,5 @@
 
 ## Related items
 
-- `kpi-slide`: the headline numbers behind the chart.
+- `metric-slide`: the headline numbers behind the chart.
 - `appendix-slide`: holds the data table.

@@ -172,7 +172,7 @@ describe('the links to other items', () => {
   // The guidance and the table of the settings are drawn by two parts of Storybook, and only the first one follows a link by itself.
   it.each([
     ['the guidance', 'li', 'components-status-incident-communication--docs', 'components-feedback-error-state--docs', 'Error state'],
-    ['the settings', '.docblock-argstable', 'components-data-display-kpi-strip--docs', 'components-data-display-stat-block--docs', 'Stat block'],
+    ['the settings', '.docblock-argstable', 'components-data-display-metric-strip--docs', 'components-data-display-stat-block--docs', 'Stat block'],
   ])('open in the browser with its menu, from %s', async (_, part, from, to, heading) => {
     const { page, faults } = await newPage(from);
     await page.goto(`${ORIGIN}/index.html?path=/docs/${from}`);

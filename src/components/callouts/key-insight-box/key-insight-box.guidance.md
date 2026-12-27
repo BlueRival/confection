@@ -8,7 +8,7 @@
 - The message is a risk or a status: use a status callout.
 - The content is a figure only, with no conclusion: use `stat-block` or `metric-card`.
 - The excerpt repeats page text: use `pull-quote`.
-- More than one finding must be shown: use `kpi-strip`.
+- More than one finding must be shown: use `metric-strip`.
 
 ## Content rules
 

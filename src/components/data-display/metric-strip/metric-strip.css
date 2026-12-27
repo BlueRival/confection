@@ -1,7 +1,7 @@
-/* Implements components/kpi-strip/spec.md, spec version 0.1.0. */
+/* Implements components/metric-strip/spec.md, spec version 0.1.0. */
 @layer cf.elements {
   /* The strip is a container, so its columns follow its own width. */
-  .cf-kpi-strip {
+  .cf-metric-strip {
     container-type: inline-size;
     overflow: hidden;
     background: var(--cf-color-background-surface);
@@ -10,7 +10,7 @@
     color: var(--cf-color-text-primary);
   }
 
-  .cf-kpi-strip__period {
+  .cf-metric-strip__period {
     padding: var(--cf-space-150) var(--cf-space-250);
     background: var(--cf-color-background-surface-subtle);
     border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
@@ -22,7 +22,7 @@
     letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
-  .cf-kpi-strip__items {
+  .cf-metric-strip__items {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     margin: 0;
@@ -31,71 +31,71 @@
   }
 
   /* Each item is a container, so the stat block inside responds to the item width. */
-  .cf-kpi-strip__item {
+  .cf-metric-strip__item {
     container-type: inline-size;
     min-width: 0;
     padding: var(--cf-space-250);
   }
 
-  .cf-kpi-strip__item:not(:first-child) {
+  .cf-metric-strip__item:not(:first-child) {
     border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
   /* A stat block that the page puts between the tags is an item. It carries the same padding and rules. */
-  .cf-kpi-strip__items ::slotted(*) {
+  .cf-metric-strip__items ::slotted(*) {
     container-type: inline-size;
     min-width: 0;
     padding: var(--cf-space-250);
   }
 
-  .cf-kpi-strip__items ::slotted(:not(:first-child)) {
+  .cf-metric-strip__items ::slotted(:not(:first-child)) {
     border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
   @container (min-width: 480px) {
-    .cf-kpi-strip__items {
+    .cf-metric-strip__items {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .cf-kpi-strip__item:nth-child(2) {
+    .cf-metric-strip__item:nth-child(2) {
       border-block-start: 0;
     }
 
-    .cf-kpi-strip__item:nth-child(even) {
+    .cf-metric-strip__item:nth-child(even) {
       border-inline-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     }
 
-    .cf-kpi-strip__items ::slotted(:nth-child(2)) {
+    .cf-metric-strip__items ::slotted(:nth-child(2)) {
       border-block-start: 0;
     }
 
-    .cf-kpi-strip__items ::slotted(:nth-child(even)) {
+    .cf-metric-strip__items ::slotted(:nth-child(even)) {
       border-inline-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     }
   }
 
   @container (min-width: 800px) {
-    .cf-kpi-strip__items {
+    .cf-metric-strip__items {
       grid-template-columns: none;
       grid-auto-flow: column;
       grid-auto-columns: minmax(0, 1fr);
     }
 
-    .cf-kpi-strip__item:not(:first-child) {
+    .cf-metric-strip__item:not(:first-child) {
       border-block-start: 0;
       border-inline-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     }
 
-    .cf-kpi-strip__period {
+    .cf-metric-strip__period {
       padding-inline: var(--cf-space-300);
     }
 
-    .cf-kpi-strip__item,
-    .cf-kpi-strip__items ::slotted(*) {
+    .cf-metric-strip__item,
+    .cf-metric-strip__items ::slotted(*) {
       padding: var(--cf-space-300);
     }
 
-    .cf-kpi-strip__items ::slotted(:not(:first-child)) {
+    .cf-metric-strip__items ::slotted(:not(:first-child)) {
       border-block-start: 0;
       border-inline-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     }

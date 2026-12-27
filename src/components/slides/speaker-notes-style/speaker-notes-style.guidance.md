@@ -26,6 +26,6 @@
 
 ## Related items
 
-- `content-slide`, `kpi-slide`: layouts whose notes use this style.
+- `content-slide`, `metric-slide`: layouts whose notes use this style.
 - `body-text`: the text style it follows.
 - `slide-title`: the slide the notes belong to.

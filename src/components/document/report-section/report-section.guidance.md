@@ -38,4 +38,4 @@
 
 - `executive-summary`, `findings-summary`, `recommendation-block`, `decision-request`, `appendix-section`: other parts of a report.
 - `document-page`: the sheet that holds the section.
-- `table`, `kpi-strip`, `callout`, `figure-and-caption`: the evidence.
+- `table`, `metric-strip`, `callout`, `figure-and-caption`: the evidence.

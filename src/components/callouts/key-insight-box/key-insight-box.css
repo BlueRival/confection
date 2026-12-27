@@ -33,12 +33,12 @@
 
   .cf-key-insight-box__figure {
     color: var(--cf-color-text-brand);
-    font-family: var(--cf-type-kpi-lg-font-family);
-    font-weight: var(--cf-type-kpi-lg-font-weight);
-    font-size: var(--cf-type-kpi-lg-font-size);
-    line-height: var(--cf-type-kpi-lg-line-height);
-    letter-spacing: var(--cf-type-kpi-lg-letter-spacing);
-    font-variant-numeric: var(--cf-type-kpi-lg-font-variant-numeric);
+    font-family: var(--cf-type-metric-lg-font-family);
+    font-weight: var(--cf-type-metric-lg-font-weight);
+    font-size: var(--cf-type-metric-lg-font-size);
+    line-height: var(--cf-type-metric-lg-line-height);
+    letter-spacing: var(--cf-type-metric-lg-letter-spacing);
+    font-variant-numeric: var(--cf-type-metric-lg-font-variant-numeric);
   }
 
   .cf-key-insight-box__text {

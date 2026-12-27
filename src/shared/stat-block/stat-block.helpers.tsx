@@ -1,4 +1,4 @@
-// The stat block markup. `cf-stat-block` draws it, and so does `cf-kpi-strip` for each entry of its `items`.
+// The stat block markup. `cf-stat-block` draws it, and so does `cf-metric-strip` for each entry of its `items`.
 import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import type { StatBlockData } from './stat-block.types';

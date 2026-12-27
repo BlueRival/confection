@@ -8,16 +8,16 @@ const ITEMS: SampleValue = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Entries as a setting', tag: 'cf-kpi-strip', settings: { period: 'November 2026', items: ITEMS }, html: '' },
+  { name: 'Entries as a setting', tag: 'cf-metric-strip', settings: { period: 'November 2026', items: ITEMS }, html: '' },
   {
     name: 'Stat blocks as content',
-    tag: 'cf-kpi-strip',
+    tag: 'cf-metric-strip',
     settings: { period: 'Last 7 days' },
     html: '<cf-stat-block label="Requests" value="1,204"></cf-stat-block><cf-stat-block label="Errors" value="12" direction="decrease" sentiment="positive" delta="5"></cf-stat-block><cf-stat-block label="Median time" value="240" unit="ms"></cf-stat-block>',
   },
   {
     name: 'Large blocks with links',
-    tag: 'cf-kpi-strip',
+    tag: 'cf-metric-strip',
     settings: {
       period: 'Q4 2026',
       items: [

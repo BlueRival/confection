@@ -262,7 +262,7 @@
         }
       }
     },
-    "kpi": {
+    "metric": {
       "lg": {
         "$type": "typography",
         "$value": {

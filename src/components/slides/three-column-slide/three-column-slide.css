@@ -24,10 +24,10 @@
     border-radius: var(--cf-radius-pill);
     background: var(--cf-color-background-brand-subtle);
     color: var(--cf-color-text-brand);
-    font-family: var(--cf-type-kpi-md-font-family);
-    font-weight: var(--cf-type-kpi-md-font-weight);
+    font-family: var(--cf-type-metric-md-font-family);
+    font-weight: var(--cf-type-metric-md-font-weight);
     font-size: var(--cf-type-headline-sm-font-size);
-    line-height: var(--cf-type-kpi-md-line-height);
+    line-height: var(--cf-type-metric-md-line-height);
   }
 
   .cf-three-column-slide__icon {

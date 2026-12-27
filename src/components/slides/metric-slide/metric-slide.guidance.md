@@ -30,6 +30,6 @@
 
 ## Related items
 
-- `kpi-strip`, `stat-block`, `metric-card`: the web equivalents of a figure cell.
+- `metric-strip`, `stat-block`, `metric-card`: the web equivalents of a figure cell.
 - `chart-slide`: the trend behind a figure.
 - `big-number-block`: the large figure part.

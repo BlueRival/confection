@@ -1,6 +1,6 @@
 import type { ChangeDirection, ChangeSentiment } from '../setting-types';
 
-/** The settings of one stat block, as a stat block and each entry of a KPI strip take them. */
+/** The settings of one stat block, as a stat block and each entry of a metric strip take them. */
 export interface StatBlockData {
   readonly label?: string;
   readonly value?: string;
