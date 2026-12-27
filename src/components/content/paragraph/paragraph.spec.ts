@@ -15,10 +15,9 @@ describe('paragraph', () => {
 describe('the samples of paragraph', () => {
   // A line of body text holds about 14 words, so this many words fill three lines.
   it.each(samples)('have three lines or more in each paragraph: $name', ({ html }) => {
-    const words = html
-      .split('</p>')
-      .slice(0, -1)
-      .map((paragraph) => paragraph.replaceAll(/<[^>]*>/gu, '').split(/\s+/u).length);
+    const page = document.createElement('div');
+    page.innerHTML = html;
+    const words = [...page.querySelectorAll('p')].map((paragraph) => paragraph.textContent.split(/\s+/u).length);
     expect(Math.min(...words)).toBeGreaterThan(30);
   });
 });
