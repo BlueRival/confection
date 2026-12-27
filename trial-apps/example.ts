@@ -27,11 +27,6 @@ const workspaceSchema = z
   })
   .loose();
 
-/** The plain HTML example, which is the inside of a page, as a whole document. */
-export function examplePage(example: string): string {
-  return `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Example</title>\n<link rel="icon" href="data:,">\n</head>\n<body>\n${example}</body>\n</html>\n`;
-}
-
 /** The styles that the angular.json part of the project page lists. */
 export function exampleStyles(part: string): string[] {
   return stylesSchema.parse(JSON.parse(`{${part}}`)).styles;
@@ -42,7 +37,7 @@ const read = (file: string): string => fs.readFileSync(path.join(PAGE, file), 'u
 /** Puts the example into the folder of an application, before the application is built. */
 export function placeExample(name: Application, folder: string): void {
   if (name === 'html') {
-    fs.writeFileSync(path.join(folder, 'example.html'), examplePage(read('html/index.html')));
+    fs.copyFileSync(path.join(PAGE, 'html/index.html'), path.join(folder, 'example.html'));
     return;
   }
   fs.mkdirSync(path.join(folder, 'example'), { recursive: true });

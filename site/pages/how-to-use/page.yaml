@@ -1,0 +1,8 @@
+schema: 2
+type: content
+label: 'How to use'
+title: 'How to use confection in your app - BlueRival'
+description: "Build a component library with confection. Use complete examples for plain HTML, React, Vue and Angular to show buttons in your brand's colors and font."
+hero:
+  title: 'Use confection in your app'
+  lead: "confection is a free, open source tool for making reusable web app parts in your company's style. This guide shows how to build a library of these parts and use two of its buttons in your app."
