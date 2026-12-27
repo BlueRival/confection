@@ -2,7 +2,9 @@
 
 confection is a free, open source tool that builds a component library from one brand file. The file sets the colors, fonts, corner radius and line thickness for 350 ready-made web app parts, including buttons, forms, tables, charts and maps.
 
-<p class="confection-intro">There are five sample brands. Harbor, Orchard and Voltage are made-up companies that look very different. Android and iOS bring the colors and font of each platform to a web app. Each has its own brand file, and everything below is built from the same code. Pick a brand in any section to see what the brand file changes.</p>
+<p class="confection-intro">There are five sample brands. Harbor, Orchard and Voltage are made-up companies that look very different. Android and iOS bring the colors and font of each platform to a web app.</p>
+
+<p class="confection-intro">Each has its own brand file, and everything below is built from the same code. Pick a brand in any section to see what the brand file changes.</p>
 
 <ul class="confection-companies">
 <li class="confection-company confection-look-harbor">
