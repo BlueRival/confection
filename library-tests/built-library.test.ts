@@ -128,9 +128,9 @@ describe('the description of the library', () => {
   });
 
   it('holds every custom property that the stylesheet of the tokens sets, and no other', () => {
-    const { tokens, palette, codeColors, bandImage } = described();
+    const { tokens, palette, codeColors, bandStops } = described();
     const parts = palette.flatMap(({ name, light }) => Object.keys(light).map((part) => `--${prefix}-palette-${name}-${part}`));
-    const held = [...tokens, ...codeColors, ...(bandImage ? [bandImage] : [])].map((one) => one.property);
+    const held = [...tokens, ...codeColors, ...(bandStops ? [bandStops] : [])].map((one) => one.property);
     // The four properties with no name of a color are what the attribute data-color sets on one element.
     const onElement = ['background', 'foreground', 'border', 'icon'].map((part) => `--${prefix}-palette-${part}`);
     const set = [...read(path.join(ROOT, 'src', 'generated', 'tokens.css')).matchAll(/(?<=[{;])(--[\w-]+):/g)].map((found) => found[1] ?? '');

@@ -28,7 +28,7 @@ const DEFAULTS = {
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
-    '../../content/brand-band/brand-band.css',
+    '../../content/divider/divider.css',
     '../../layout-primitives/container/container.css',
     '../../navigation/site-identifier/site-identifier.css',
     'app-footer.css',
@@ -131,7 +131,7 @@ export class CfAppFooter {
     };
     return (
       <footer part="footer" class={classes}>
-        {this.hideBrandBand ? null : <div part="band" class="cf-brand-band" aria-hidden="true"></div>}
+        {this.hideBrandBand ? null : <div part="band" class="cf-divider cf-divider--brand" aria-hidden="true"></div>}
         {this.renderSections()}
         {this.renderIdentifier()}
         {this.copyright ? (

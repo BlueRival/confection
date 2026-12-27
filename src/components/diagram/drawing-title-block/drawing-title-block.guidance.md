@@ -25,6 +25,6 @@
 
 ## Related items
 
-- `brand-band`: the stripes.
+- `divider`: its brand look is the stripes.
 - `document-title-block`.
 - `architecture-sheet`.

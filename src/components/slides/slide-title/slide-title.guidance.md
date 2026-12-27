@@ -26,6 +26,6 @@
 
 ## Related items
 
-- `brand-band`: the thick band at the top edge.
+- `divider`: its brand look is the thick band at the top edge.
 - `document-title-block`: the equivalent for a report cover.
 - `page-header-block`: the equivalent for a web page.

@@ -28,7 +28,7 @@ import { textOf } from '../../../shared/language/language';
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
-    '../../content/brand-band/brand-band.css',
+    '../../content/divider/divider.css',
     'app-header.css',
     'app-header.host.css',
   ],
@@ -146,7 +146,7 @@ export class CfAppHeader {
     };
     return (
       <header part="header" class={classes}>
-        {this.hideBrandBand ? null : <div part="band" class="cf-brand-band" aria-hidden="true"></div>}
+        {this.hideBrandBand ? null : <div part="band" class="cf-divider cf-divider--brand" aria-hidden="true"></div>}
         <div part="bar" class="cf-app-header__bar">
           <div class="cf-app-header__inner">
             <div class="cf-app-header__start">

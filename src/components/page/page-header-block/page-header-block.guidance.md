@@ -27,7 +27,7 @@
 
 ## Related items
 
-- `brand-band`: the band at the top edge.
+- `divider`: its brand look is the band at the top edge.
 - `container`: the page margins.
 - `page-footer-block`: the bottom of the page.
 - `site-identifier`: the identification at the foot of the page.

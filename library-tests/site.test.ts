@@ -51,8 +51,16 @@ describe('what the page says', () => {
     expect(read(ROOT, '.github', 'workflows', 'release.yml')).not.toContain('deploy-pages');
   });
 
-  it('counts the components and layouts of the library', () => {
-    expect(read(PAGE, 'overview.md')).toContain(`There are ${libraryJson.items.length} components and layouts.`);
+  it('gives the number of components and layouts of the library wherever it names one', () => {
+    const texts = fs
+      .readdirSync(path.join(ROOT, 'site', 'pages'), { recursive: true, encoding: 'utf8' })
+      .filter((file) => /\.(?:md|yaml)$/u.test(file) && !file.includes('public'))
+      .map((file) => read(ROOT, 'site', 'pages', file));
+    const named = texts.flatMap((text) =>
+      Array.from(text.matchAll(/(?<count>\d+) (?:ready-made|components and layouts|parts and layouts)/gu), ({ groups }) => groups?.['count']),
+    );
+    expect(named.length).toBeGreaterThan(1);
+    expect(new Set(named)).toEqual(new Set([String(libraryJson.items.length)]));
   });
 
   it('shows a brand.json in the guide that the command takes', () => {

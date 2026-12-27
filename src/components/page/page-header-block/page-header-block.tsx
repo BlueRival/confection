@@ -32,7 +32,7 @@ const DEFAULTS = { links: [] as HeaderLink[] };
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
-    '../../content/brand-band/brand-band.css',
+    '../../content/divider/divider.css',
     '../../layout-primitives/container/container.css',
     'page-header-block.css',
     'page-header-block.host.css',
@@ -89,7 +89,7 @@ export class CfPageHeaderBlock {
   render() {
     return (
       <header part="base" class="cf-page-header-block">
-        {values.band.count > 0 ? <div part="band" class="cf-brand-band cf-brand-band--thin" aria-hidden="true"></div> : null}
+        {values.band.count > 0 ? <div part="band" class="cf-divider cf-divider--brand" aria-hidden="true"></div> : null}
         <div part="bar" class="cf-page-header-block__bar">
           <div class="cf-container">
             <div part="layout" class="cf-page-header-block__layout">

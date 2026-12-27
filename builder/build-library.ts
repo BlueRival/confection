@@ -110,7 +110,7 @@ export async function buildLibrary(root: string, config: Config, references: str
   const at = foldersOf(root);
   removeInside(at.root, at.work);
   removeInside(at.root, at.dist);
-  const { data, report, outputs, palette, codeColors, bandImage, css, icons } = await makeTheme(config, { ...at, references });
+  const { data, report, outputs, palette, codeColors, bandStops, css, icons } = await makeTheme(config, { ...at, references });
   removeInside(at.root, at.generated);
   const values = buildValues(config, data);
   const infoScale = infoScaleSheet(values, config.prefix);
@@ -149,7 +149,7 @@ export async function buildLibrary(root: string, config: Config, references: str
     tokens: outputs.described,
     palette: palette.colors,
     codeColors: describeCodeColors(codeColors),
-    ...(bandImage && { bandImage }),
+    ...(bandStops && { bandStops }),
     items: await readSourceItems(at.components, {
       prefix: config.prefix,
       rename: inNames,

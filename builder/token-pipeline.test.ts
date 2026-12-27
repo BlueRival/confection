@@ -12,7 +12,7 @@ import { ICON_SHEET, iconSheet, readIconStyle } from './builders/icons/icon-shee
 import { PALETTE_CHOICES_FILE, buildPalette } from './builders/palette/build-palette.ts';
 import { codeColorsCss, describeCodeColors } from './builders/palette/code-colors.ts';
 import { renamesOf } from './builders/prefix/rename-families.ts';
-import { bandImageOf, bandImageRule } from './builders/values/band-image.ts';
+import { bandStopsOf, bandStopsRule } from './builders/values/band-stops.ts';
 import { buildValues } from './builders/values/build-values.ts';
 import { fixtureConfig, runTokens } from './fixtures/token-pipeline.ts';
 import type { TokenRun } from './fixtures/token-pipeline.ts';
@@ -129,10 +129,10 @@ describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primar
     }
   });
 
-  it('gives the picture of the band with one stop for each band color', () => {
+  it('gives the colors of the band with one stop for each band color', () => {
     const run = runOf(name);
     const { band } = buildValues(run.config, run.data);
-    const stops = bandImageRule(bandImageOf(run.data, prefix)).match(/signature-band-\d+/g) ?? [];
+    const stops = bandStopsRule(bandStopsOf(run.data, prefix)).match(/signature-band-\d+/g) ?? [];
     expect(stops).toHaveLength(band.count);
   });
 

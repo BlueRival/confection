@@ -2555,7 +2555,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- [\`brand-band\`](?path=/docs/components-content-brand-band--docs): the band at the top edge.
+- [\`divider\`](?path=/docs/components-content-divider--docs): its brand look is the band at the top edge.
 - [\`container\`](?path=/docs/components-layout-primitives-container--docs): the page margins.
 - [\`page-footer-block\`](?path=/docs/components-page-page-footer-block--docs): the bottom of the page.
 - [\`site-identifier\`](?path=/docs/components-navigation-site-identifier--docs): the identification at the foot of the page.`,components:{"cf-page-header-block":{attributes:{account:`account`,current:`current`,site:`site`},defaults:{account:``,current:``,links:[],site:``}}},events:[]}}},J={name:`Navigation with a current page`,args:{account:`Records Department`,current:`Guides`,links:[{label:`Guides`,href:`#guides`},{label:`Standards`,href:`#standards`},{label:`Services`,href:`#services`},{label:`Support`,href:`#support`}],site:`Hosting portal`,innerHTML:``},parameters:{confection:{tag:`cf-page-header-block`}}},Y={name:`Without navigation`,args:{account:``,current:``,links:[],site:`Storefront Operations`,innerHTML:``},parameters:{confection:{tag:`cf-page-header-block`}}},X={name:`Another current page`,args:{account:`Billing Department`,current:`Standards`,links:[{label:`Guides`,href:`#guides`},{label:`Standards`,href:`#standards`},{label:`Services`,href:`#services`},{label:`Support`,href:`#support`}],site:`Hosting portal`,innerHTML:``},parameters:{confection:{tag:`cf-page-header-block`}}},ia=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{

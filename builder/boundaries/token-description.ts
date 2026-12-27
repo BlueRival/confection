@@ -55,15 +55,15 @@ export const codeColorSchema = z
 export type CodeColor = z.infer<typeof codeColorSchema>;
 
 /** The picture of the brand band, which is the same in both themes. */
-export const bandImageSchema = z.object({ property: textSchema, value: textSchema }).strict().readonly();
-export type BandImage = z.infer<typeof bandImageSchema>;
+export const bandStopsSchema = z.object({ property: textSchema, value: textSchema }).strict().readonly();
+export type BandStops = z.infer<typeof bandStopsSchema>;
 
 /** What the description of the library says of its custom properties. A config with no brand band has no picture of it. */
 export const customPropertyFields = {
   tokens: z.array(describedTokenSchema).min(1).readonly(),
   palette: z.array(paletteColorSchema).readonly(),
   codeColors: z.array(codeColorSchema).min(1).readonly(),
-  bandImage: bandImageSchema.optional(),
+  bandStops: bandStopsSchema.optional(),
 };
 
 /**

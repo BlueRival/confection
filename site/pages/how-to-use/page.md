@@ -1,6 +1,6 @@
 ## What you'll build {#goal}
 
-confection takes your company's colors, fonts, corners and line thickness and builds a component library: 350 ready-made parts for web apps and pages. Your apps share one look, and your team doesn't build the same buttons and tables again for each app.
+confection takes your company's colors, fonts, corners and line thickness and builds a component library: 349 ready-made parts for web apps and pages. Your apps share one look, and your team doesn't build the same buttons and tables again for each app.
 
 Start with an app that doesn't use the library. Follow the steps for plain HTML, React, Vue or Angular to show Save and Cancel buttons in your company's colors and font. The guide ends with answers to questions about the library's files.
 
