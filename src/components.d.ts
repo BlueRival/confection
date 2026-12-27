@@ -1483,10 +1483,23 @@ export namespace Components {
     /**
      * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
      * attributes. The body is the content between the tags.
+     * With `href`, the whole card is one link and its heading is the text of the link, so such a card needs a heading. A button or another link inside the
+     * card keeps its own click. An `external` card opens a new tab, shows the external-site icon after its heading, and names that in hidden text. `cue` adds a
+     * line with an arrow at the bottom.
      * With `skeleton`, the heading, eyebrow, and meta line are drawn as shapes and what is placed inside the card is left as it is.
      * With `skeleton="cascade"`, every component inside the card that takes the flag is a skeleton too.
      */
     interface CfCard {
+        /**
+          * The text at the bottom of a card with an address, before an arrow, such as "Read the guide". Without it no such line is shown.
+          * @default ''
+         */
+        "cue": string;
+        /**
+          * The address is on another site: the link opens a new tab.
+          * @default false
+         */
+        "external": boolean;
         /**
           * The category line above the heading.
           * @default ''
@@ -1507,6 +1520,11 @@ export namespace Components {
           * @default false
          */
         "horizontal": boolean;
+        /**
+          * The address that a click anywhere on the card opens. The heading is the text of the link.
+          * @default ''
+         */
+        "href": string;
         /**
           * The line of supporting facts under the heading.
           * @default ''
@@ -6005,47 +6023,6 @@ export namespace Components {
           * @default 'default'
          */
         "variant": 'default' | 'standalone' | 'subtle' | 'on-brand' | 'skip';
-    }
-    /**
-     * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
-     * attribute. The body is the content between the tags. An `external` card opens a new tab, shows the external-site icon after the link text, and names that in hidden text, as the link does.
-     */
-    interface CfLinkCard {
-        /**
-          * The text of the cue at the bottom of the card, before the arrow. Without it no cue is shown.
-          * @default ''
-         */
-        "cue": string;
-        /**
-          * The address is on another site: the link opens a new tab.
-          * @default false
-         */
-        "external": boolean;
-        /**
-          * The category line above the heading.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The heading of the card. It is the text of the link.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel": number;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant": CardVariant;
     }
     /**
      * A link list shows several links to related pages under a heading. Each link is a `cf-link-list-item` between the
@@ -12887,6 +12864,9 @@ declare global {
     /**
      * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
      * attributes. The body is the content between the tags.
+     * With `href`, the whole card is one link and its heading is the text of the link, so such a card needs a heading. A button or another link inside the
+     * card keeps its own click. An `external` card opens a new tab, shows the external-site icon after its heading, and names that in hidden text. `cue` adds a
+     * line with an arrow at the bottom.
      * With `skeleton`, the heading, eyebrow, and meta line are drawn as shapes and what is placed inside the card is left as it is.
      * With `skeleton="cascade"`, every component inside the card that takes the flag is a skeleton too.
      */
@@ -14636,16 +14616,6 @@ declare global {
     var HTMLCfLinkElement: {
         prototype: HTMLCfLinkElement;
         new (): HTMLCfLinkElement;
-    };
-    /**
-     * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
-     * attribute. The body is the content between the tags. An `external` card opens a new tab, shows the external-site icon after the link text, and names that in hidden text, as the link does.
-     */
-    interface HTMLCfLinkCardElement extends Components.CfLinkCard, HTMLStencilElement {
-    }
-    var HTMLCfLinkCardElement: {
-        prototype: HTMLCfLinkCardElement;
-        new (): HTMLCfLinkCardElement;
     };
     /**
      * A link list shows several links to related pages under a heading. Each link is a `cf-link-list-item` between the
@@ -16887,7 +16857,6 @@ declare global {
         "cf-legend": HTMLCfLegendElement;
         "cf-line-chart": HTMLCfLineChartElement;
         "cf-link": HTMLCfLinkElement;
-        "cf-link-card": HTMLCfLinkCardElement;
         "cf-link-list": HTMLCfLinkListElement;
         "cf-link-list-item": HTMLCfLinkListItemElement;
         "cf-list-and-detail": HTMLCfListAndDetailElement;
@@ -18354,10 +18323,23 @@ declare namespace LocalJSX {
     /**
      * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
      * attributes. The body is the content between the tags.
+     * With `href`, the whole card is one link and its heading is the text of the link, so such a card needs a heading. A button or another link inside the
+     * card keeps its own click. An `external` card opens a new tab, shows the external-site icon after its heading, and names that in hidden text. `cue` adds a
+     * line with an arrow at the bottom.
      * With `skeleton`, the heading, eyebrow, and meta line are drawn as shapes and what is placed inside the card is left as it is.
      * With `skeleton="cascade"`, every component inside the card that takes the flag is a skeleton too.
      */
     interface CfCard {
+        /**
+          * The text at the bottom of a card with an address, before an arrow, such as "Read the guide". Without it no such line is shown.
+          * @default ''
+         */
+        "cue"?: string;
+        /**
+          * The address is on another site: the link opens a new tab.
+          * @default false
+         */
+        "external"?: boolean;
         /**
           * The category line above the heading.
           * @default ''
@@ -18378,6 +18360,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "horizontal"?: boolean;
+        /**
+          * The address that a click anywhere on the card opens. The heading is the text of the link.
+          * @default ''
+         */
+        "href"?: string;
         /**
           * The line of supporting facts under the heading.
           * @default ''
@@ -23040,47 +23027,6 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: 'default' | 'standalone' | 'subtle' | 'on-brand' | 'skip';
-    }
-    /**
-     * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
-     * attribute. The body is the content between the tags. An `external` card opens a new tab, shows the external-site icon after the link text, and names that in hidden text, as the link does.
-     */
-    interface CfLinkCard {
-        /**
-          * The text of the cue at the bottom of the card, before the arrow. Without it no cue is shown.
-          * @default ''
-         */
-        "cue"?: string;
-        /**
-          * The address is on another site: the link opens a new tab.
-          * @default false
-         */
-        "external"?: boolean;
-        /**
-          * The category line above the heading.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The heading of the card. It is the text of the link.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel"?: number;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant"?: CardVariant;
     }
     /**
      * A link list shows several links to related pages under a heading. Each link is a `cf-link-list-item` between the
@@ -29488,6 +29434,9 @@ declare namespace LocalJSX {
         "heading": string;
         "headingLevel": number;
         "meta": string;
+        "href": string;
+        "external": boolean;
+        "cue": string;
     }
     interface CfCardCollectionAttributes {
         "sort": string;
@@ -30328,15 +30277,6 @@ declare namespace LocalJSX {
         "variant": 'default' | 'standalone' | 'subtle' | 'on-brand' | 'skip';
         "external": boolean;
         "arrow": boolean;
-    }
-    interface CfLinkCardAttributes {
-        "variant": CardVariant;
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "href": string;
-        "external": boolean;
-        "cue": string;
     }
     interface CfLinkListAttributes {
         "heading": string;
@@ -31592,7 +31532,6 @@ declare namespace LocalJSX {
         "cf-legend": Omit<CfLegend, keyof CfLegendAttributes> & { [K in keyof CfLegend & keyof CfLegendAttributes]?: CfLegend[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `attr:${K}`]?: CfLegendAttributes[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `prop:${K}`]?: CfLegend[K] };
         "cf-line-chart": Omit<CfLineChart, keyof CfLineChartAttributes> & { [K in keyof CfLineChart & keyof CfLineChartAttributes]?: CfLineChart[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `attr:${K}`]?: CfLineChartAttributes[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `prop:${K}`]?: CfLineChart[K] };
         "cf-link": Omit<CfLink, keyof CfLinkAttributes> & { [K in keyof CfLink & keyof CfLinkAttributes]?: CfLink[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `attr:${K}`]?: CfLinkAttributes[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `prop:${K}`]?: CfLink[K] };
-        "cf-link-card": Omit<CfLinkCard, keyof CfLinkCardAttributes> & { [K in keyof CfLinkCard & keyof CfLinkCardAttributes]?: CfLinkCard[K] } & { [K in keyof CfLinkCard & keyof CfLinkCardAttributes as `attr:${K}`]?: CfLinkCardAttributes[K] } & { [K in keyof CfLinkCard & keyof CfLinkCardAttributes as `prop:${K}`]?: CfLinkCard[K] };
         "cf-link-list": Omit<CfLinkList, keyof CfLinkListAttributes> & { [K in keyof CfLinkList & keyof CfLinkListAttributes]?: CfLinkList[K] } & { [K in keyof CfLinkList & keyof CfLinkListAttributes as `attr:${K}`]?: CfLinkListAttributes[K] } & { [K in keyof CfLinkList & keyof CfLinkListAttributes as `prop:${K}`]?: CfLinkList[K] };
         "cf-link-list-item": Omit<CfLinkListItem, keyof CfLinkListItemAttributes> & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes]?: CfLinkListItem[K] } & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes as `attr:${K}`]?: CfLinkListItemAttributes[K] } & { [K in keyof CfLinkListItem & keyof CfLinkListItemAttributes as `prop:${K}`]?: CfLinkListItem[K] };
         "cf-list-and-detail": Omit<CfListAndDetail, keyof CfListAndDetailAttributes> & { [K in keyof CfListAndDetail & keyof CfListAndDetailAttributes]?: CfListAndDetail[K] } & { [K in keyof CfListAndDetail & keyof CfListAndDetailAttributes as `attr:${K}`]?: CfListAndDetailAttributes[K] } & { [K in keyof CfListAndDetail & keyof CfListAndDetailAttributes as `prop:${K}`]?: CfListAndDetail[K] };
@@ -31928,6 +31867,9 @@ declare module "@stencil/core" {
             /**
              * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
              * attributes. The body is the content between the tags.
+             * With `href`, the whole card is one link and its heading is the text of the link, so such a card needs a heading. A button or another link inside the
+             * card keeps its own click. An `external` card opens a new tab, shows the external-site icon after its heading, and names that in hidden text. `cue` adds a
+             * line with an arrow at the bottom.
              * With `skeleton`, the heading, eyebrow, and meta line are drawn as shapes and what is placed inside the card is left as it is.
              * With `skeleton="cascade"`, every component inside the card that takes the flag is a skeleton too.
              */
@@ -32641,11 +32583,6 @@ declare module "@stencil/core" {
              * the page layouts with a header bring this link themselves.
              */
             "cf-link": LocalJSX.IntrinsicElements["cf-link"] & JSXBase.HTMLAttributes<HTMLCfLinkElement>;
-            /**
-             * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
-             * attribute. The body is the content between the tags. An `external` card opens a new tab, shows the external-site icon after the link text, and names that in hidden text, as the link does.
-             */
-            "cf-link-card": LocalJSX.IntrinsicElements["cf-link-card"] & JSXBase.HTMLAttributes<HTMLCfLinkCardElement>;
             /**
              * A link list shows several links to related pages under a heading. Each link is a `cf-link-list-item` between the
              * tags, with the address as `href`, the link text as its content, and an optional `description`. A list of links with

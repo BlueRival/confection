@@ -6,7 +6,7 @@
 
 - There are 1 or 2 pictures: use `image`.
 - The pictures have to be seen in one order, or next to their text: use `image` in the text at the place it belongs to.
-- The small pictures are links to other pages: use `link-card`.
+- The small pictures are links to other pages: use `card` with `href`.
 - The pictures are decoration. Leave them out of the gallery.
 
 ## Content rules
@@ -31,6 +31,6 @@
 ## Related items
 
 - `image`: one picture in a frame, with a caption.
-- `link-card`: a card that leads to another page.
+- `card` with `href`: a card that leads to another page.
 - `masonry`: pictures of different heights side by side, each one whole.
 - `modal-dialog`: the dialog the large picture opens in.

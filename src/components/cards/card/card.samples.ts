@@ -22,10 +22,17 @@ export const samples: readonly Sample[] = [
     html: '<p>Fill in the request form. The platform team reviews each request within two working days.</p>',
   },
   {
-    name: 'Accent, with a footer',
+    name: 'Accent, the whole card is a link, with a button of its own',
     tag: 'cf-card',
-    settings: { variant: 'accent', eyebrow: 'Featured', heading: 'The landing zone reaches 19 teams', headingLevel: 2 },
-    html: '<p>Nineteen teams now run their workloads in the shared landing zone.</p><span slot="footer">Published October 2026</span>',
+    settings: {
+      variant: 'accent',
+      eyebrow: 'Guide',
+      heading: 'Landing zone quick start',
+      headingLevel: 2,
+      href: '#quick-start',
+      cue: 'Read the guide',
+    },
+    html: '<p>Set up a first project in the landing zone in about ten minutes.</p><cf-button slot="footer" variant="secondary" size="sm" icon-start="bookmark">Save for later</cf-button>',
   },
   {
     name: 'Elevated, horizontal, with media',

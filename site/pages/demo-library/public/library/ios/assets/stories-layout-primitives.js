@@ -16,7 +16,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 1. Set \`heading\` to say what the items are: "Related guides". When the page already has that heading, set \`label\` to the same words.
 2. Put the most important items first. Many readers see only the first ones.
-3. Give every item the same build, such as one [\`link-card\`](?path=/docs/components-cards-link-card--docs) each. They all take the height of the tallest one.
+3. Give every item the same build, such as one [\`card\`](?path=/docs/components-cards-card--docs) with \`href\` each. They all take the height of the tallest one.
 4. Use at most 12 items. Link to the full list for more.
 5. Set \`item-width\` to \`full\` only when each item needs the whole width, such as a wide picture.
 
@@ -35,23 +35,13 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): every item in view, in rows and columns.
 - [\`image-gallery\`](?path=/docs/components-media-image-gallery--docs): small pictures that open large.
 - [\`masonry\`](?path=/docs/components-layout-primitives-masonry--docs): items of different heights in columns.
-- [\`link-card\`](?path=/docs/components-cards-link-card--docs): an item that leads to another page.`,components:{"cf-carousel":{attributes:{heading:`heading`,headingLevel:`heading-level`,itemWidth:`item-width`,label:`label`},defaults:{heading:``,headingLevel:2,itemWidth:`md`,label:``}}},events:[`cf-items-change`]}}},o={name:`Guides`,args:{heading:`Related guides`,headingLevel:2,itemWidth:`md`,label:``,innerHTML:`<cf-link-card heading="Request a new project" href="#request">
-  What to prepare, who approves, and how long it takes.
-</cf-link-card>
-<cf-link-card heading="Give a person access" href="#access">
-  Add a person to a project and choose what they can do.
-</cf-link-card>
-<cf-link-card heading="Read the cost report" href="#costs">
-  What each line means, and when the figures are final.
-</cf-link-card>
-<cf-link-card heading="Restore a backup" href="#backup">Bring back a file, a folder, or a whole project.</cf-link-card>
-<cf-link-card heading="Set up alerts" href="#alerts">Get a message before a limit is reached.</cf-link-card>
-<cf-link-card heading="Close a project" href="#close">
-  What is kept, what is deleted, and after how many days.
-</cf-link-card>
-<cf-link-card heading="Prepare for an audit" href="#audit">
-  The records to have ready, and where each one is.
-</cf-link-card>`},parameters:{confection:{tag:`cf-carousel`}}},s={name:`One picture at a time, without a heading`,args:{heading:``,headingLevel:2,itemWidth:`full`,label:`Pictures of the trail`,innerHTML:`<cf-image ratio="21x9" caption="The trail head below the ridge.">
+- [\`card\`](?path=/docs/components-cards-card--docs) with \`href\`: an item that leads to another page.`,components:{"cf-carousel":{attributes:{heading:`heading`,headingLevel:`heading-level`,itemWidth:`item-width`,label:`label`},defaults:{heading:``,headingLevel:2,itemWidth:`md`,label:``}}},events:[`cf-items-change`]}}},o={name:`Guides`,args:{heading:`Related guides`,headingLevel:2,itemWidth:`md`,label:``,innerHTML:`<cf-card heading="Request a new project" href="#request">What to prepare, who approves, and how long it takes.</cf-card>
+<cf-card heading="Give a person access" href="#access">Add a person to a project and choose what they can do.</cf-card>
+<cf-card heading="Read the cost report" href="#costs">What each line means, and when the figures are final.</cf-card>
+<cf-card heading="Restore a backup" href="#backup">Bring back a file, a folder, or a whole project.</cf-card>
+<cf-card heading="Set up alerts" href="#alerts">Get a message before a limit is reached.</cf-card>
+<cf-card heading="Close a project" href="#close">What is kept, what is deleted, and after how many days.</cf-card>
+<cf-card heading="Prepare for an audit" href="#audit">The records to have ready, and where each one is.</cf-card>`},parameters:{confection:{tag:`cf-carousel`}}},s={name:`One picture at a time, without a heading`,args:{heading:``,headingLevel:2,itemWidth:`full`,label:`Pictures of the trail`,innerHTML:`<cf-image ratio="21x9" caption="The trail head below the ridge.">
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 840 360"
@@ -120,7 +110,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "headingLevel": 2,
     "itemWidth": "md",
     "label": "",
-    "innerHTML": "<cf-link-card heading=\\"Request a new project\\" href=\\"#request\\">\\n  What to prepare, who approves, and how long it takes.\\n</cf-link-card>\\n<cf-link-card heading=\\"Give a person access\\" href=\\"#access\\">\\n  Add a person to a project and choose what they can do.\\n</cf-link-card>\\n<cf-link-card heading=\\"Read the cost report\\" href=\\"#costs\\">\\n  What each line means, and when the figures are final.\\n</cf-link-card>\\n<cf-link-card heading=\\"Restore a backup\\" href=\\"#backup\\">Bring back a file, a folder, or a whole project.</cf-link-card>\\n<cf-link-card heading=\\"Set up alerts\\" href=\\"#alerts\\">Get a message before a limit is reached.</cf-link-card>\\n<cf-link-card heading=\\"Close a project\\" href=\\"#close\\">\\n  What is kept, what is deleted, and after how many days.\\n</cf-link-card>\\n<cf-link-card heading=\\"Prepare for an audit\\" href=\\"#audit\\">\\n  The records to have ready, and where each one is.\\n</cf-link-card>"
+    "innerHTML": "<cf-card heading=\\"Request a new project\\" href=\\"#request\\">What to prepare, who approves, and how long it takes.</cf-card>\\n<cf-card heading=\\"Give a person access\\" href=\\"#access\\">Add a person to a project and choose what they can do.</cf-card>\\n<cf-card heading=\\"Read the cost report\\" href=\\"#costs\\">What each line means, and when the figures are final.</cf-card>\\n<cf-card heading=\\"Restore a backup\\" href=\\"#backup\\">Bring back a file, a folder, or a whole project.</cf-card>\\n<cf-card heading=\\"Set up alerts\\" href=\\"#alerts\\">Get a message before a limit is reached.</cf-card>\\n<cf-card heading=\\"Close a project\\" href=\\"#close\\">What is kept, what is deleted, and after how many days.</cf-card>\\n<cf-card heading=\\"Prepare for an audit\\" href=\\"#audit\\">The records to have ready, and where each one is.</cf-card>"
   },
   "parameters": {
     "confection": {

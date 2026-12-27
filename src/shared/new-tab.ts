@@ -1,4 +1,4 @@
-// What a link that opens a new tab says and sets, the same for every item that draws one (the link, the link card, the link list). Components import these from here, so the words and the attributes are in one place.
+// What a link that opens a new tab says and sets, the same for every item that draws one (the link, the card, the link list). Components import these from here, so the words and the attributes are in one place.
 
 /** The visually hidden text that names a link that opens a new tab. */
 export const NEW_TAB_TEXT = ' (opens in a new tab)';

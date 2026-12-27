@@ -14,7 +14,7 @@
 
 1. Set `heading` to say what the items are: "Related guides". When the page already has that heading, set `label` to the same words.
 2. Put the most important items first. Many readers see only the first ones.
-3. Give every item the same build, such as one `link-card` each. They all take the height of the tallest one.
+3. Give every item the same build, such as one `card` with `href` each. They all take the height of the tallest one.
 4. Use at most 12 items. Link to the full list for more.
 5. Set `item-width` to `full` only when each item needs the whole width, such as a wide picture.
 
@@ -33,4 +33,4 @@
 - `grid`: every item in view, in rows and columns.
 - `image-gallery`: small pictures that open large.
 - `masonry`: items of different heights in columns.
-- `link-card`: an item that leads to another page.
+- `card` with `href`: an item that leads to another page.

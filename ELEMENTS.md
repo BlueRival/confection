@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (332)
+## Components and layouts (331)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -101,7 +101,6 @@ each spec file.
 | callouts/warning-callout                     | [elements/components/callouts/warning-callout.md](elements/components/callouts/warning-callout.md)                                         |
 | cards/card                                   | [elements/components/cards/card.md](elements/components/cards/card.md)                                                                     |
 | cards/contact-card                           | [elements/components/cards/contact-card.md](elements/components/cards/contact-card.md)                                                     |
-| cards/link-card                              | [elements/components/cards/link-card.md](elements/components/cards/link-card.md)                                                           |
 | cards/metric-card                            | [elements/components/cards/metric-card.md](elements/components/cards/metric-card.md)                                                       |
 | cards/status-card                            | [elements/components/cards/status-card.md](elements/components/cards/status-card.md)                                                       |
 | cards/summary-card                           | [elements/components/cards/summary-card.md](elements/components/cards/summary-card.md)                                                     |

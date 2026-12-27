@@ -1,0 +1,100 @@
+/* A card that is one link: the link in its heading covers the card. */
+@layer cf.elements {
+  .cf-card--link {
+    isolation: isolate;
+    transition:
+      border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      box-shadow var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+  }
+
+  .cf-card--link:hover {
+    border-color: var(--cf-color-border-brand);
+    box-shadow: var(--cf-elevation-2);
+  }
+
+  .cf-card__link {
+    color: var(--cf-color-text-link);
+    text-decoration-line: underline;
+  }
+
+  .cf-card__link:visited {
+    color: var(--cf-color-text-link-visited);
+  }
+
+  .cf-card--link:hover .cf-card__link {
+    color: var(--cf-color-text-link-hover);
+    text-decoration-thickness: 0.125em;
+  }
+
+  /* The hit area. The link covers the whole card, so the card is one tab stop. */
+  .cf-card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--cf-radius-container);
+  }
+
+  /* A region with a control in it lies above the link, so the control takes its own clicks. The card hands the other clicks to the link. */
+  .cf-card__region--above {
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+  }
+
+  .cf-card__link:focus-visible {
+    outline: none;
+  }
+
+  .cf-card--link:has(.cf-card__link:focus-visible) {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
+  }
+
+  /* The external-site icon after the link text of an external card, the size and place it has in the link item. */
+  .cf-card__new-tab-icon {
+    display: inline-block;
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    margin-inline-start: 0.25em;
+    vertical-align: -0.05em;
+  }
+
+  .cf-card__cue {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cf-space-050);
+    margin-block-start: auto;
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+  }
+
+  .cf-card__cue + .cf-card__footer {
+    margin-block-start: 0;
+  }
+
+  .cf-card__cue-icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    transition: transform var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+  }
+
+  .cf-card--link:hover .cf-card__cue-icon {
+    transform: translateX(var(--cf-space-050));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-card--link,
+    .cf-card__cue-icon {
+      transition: none;
+    }
+
+    .cf-card--link:hover .cf-card__cue-icon {
+      transform: none;
+    }
+  }
+}
