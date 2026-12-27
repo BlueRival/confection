@@ -1,3 +1,7 @@
+## 0.5.4 - 2026-12-27
+
+- Internal: A pull request is tested on several machines at once, and no test runs twice.
+
 ## 0.5.3 - 2026-12-27
 
 - Added: the component browser shows all code formatted, in a panel below the sample, in the code colors of your brand. The code follows every setting you change.
