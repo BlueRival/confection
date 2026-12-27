@@ -9,6 +9,12 @@ export function elementsOf(page: string, prefix: string): string[] {
   return [...new Set(Array.from(page.matchAll(tag), (match) => match[1] ?? ''))].toSorted();
 }
 
+/** The elements with the prefix that a script of the sample app makes with its function `el`, each once, in order of name. */
+export function elementsMadeBy(code: string, prefix: string): string[] {
+  const call = new RegExp(`\\bel\\(\\s*'(${prefix}-[a-z0-9-]+)'`, 'gu');
+  return [...new Set(Array.from(code.matchAll(call), (match) => match[1] ?? ''))].toSorted();
+}
+
 /** The files of the same folder that a script imports. An import from anywhere else throws: the demo serves one folder. */
 export function importsOf(code: string): string[] {
   return Array.from(code.matchAll(IMPORT), (match) => {

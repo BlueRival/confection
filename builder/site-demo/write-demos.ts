@@ -1,6 +1,6 @@
 // Writes the demo of each brand of the website's page: the library of the brand, built by the command a user runs, cut down to the files that the demo
-// page of the brand needs. Each brand has its file in public/brands/<brand>.json, its page in public/demo/<brand>.html, and gets its folder
-// public/demo/<brand>/.
+// page of the brand and the sample app need. Each brand has its file in public/brands/<brand>.json, its page in public/demo/<brand>.html, and gets its
+// folder public/demo/<brand>/. The scripts of the sample app are in public/app/, the same ones for every brand.
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,7 +8,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { parseConfig } from '../config/parse-config.ts';
 import { removeInside, removeWhole } from '../pipeline/remove-tree.ts';
-import { elementsOf, filesNeeded } from './demo-files.ts';
+import { elementsMadeBy, elementsOf, filesNeeded } from './demo-files.ts';
 
 /** What a demo has of the library besides its scripts. */
 const BESIDE = ['styles.css', 'fonts', 'THIRD-PARTY-LICENSES.txt', 'LICENSE'];
@@ -23,14 +23,22 @@ export function commandBuild(command: string): BuildLibrary {
   };
 }
 
-/** Copies what the demo page of a brand needs from its built library (the folder the command wrote) into a new folder of the brand, and returns how many
- * scripts that is. */
-export function writeDemo(demoFolder: string, brandFile: string, library: string): number {
+/** The code of the sample app, all its scripts in one text. */
+function codeOfApp(appFolder: string): string {
+  const scripts = fs.readdirSync(appFolder).filter((name) => name.endsWith('.js'));
+  return scripts.map((name) => fs.readFileSync(path.join(appFolder, name), 'utf8')).join('\n');
+}
+
+/** Copies what the demo page of a brand and the sample app need from its built library (the folder the command wrote) into a new folder of the brand,
+ * and returns how many scripts that is. */
+export function writeDemo(publicFolder: string, brandFile: string, library: string): number {
   const brand = path.basename(brandFile, '.json');
   const { prefix } = parseConfig(JSON.parse(fs.readFileSync(brandFile, 'utf8')));
   const components = path.join(library, 'html');
+  const demoFolder = path.join(publicFolder, 'demo');
   const page = fs.readFileSync(path.join(demoFolder, `${brand}.html`), 'utf8');
-  const scripts = filesNeeded(elementsOf(page, prefix), (name) => fs.readFileSync(path.join(components, name), 'utf8'));
+  const elements = [...elementsOf(page, prefix), ...elementsMadeBy(codeOfApp(path.join(publicFolder, 'app')), prefix)];
+  const scripts = filesNeeded(elements, (name) => fs.readFileSync(path.join(components, name), 'utf8'));
   const target = path.join(demoFolder, brand);
   removeInside(demoFolder, target);
   fs.mkdirSync(path.join(target, 'html'), { recursive: true });
@@ -57,7 +65,7 @@ export async function writeDemos(publicFolder: string, build: BuildLibrary): Pro
         const brandFile = path.join(publicFolder, 'brands', `${brand}.json`);
         const library = path.join(work, brand);
         await build(brandFile, library);
-        return `Wrote the demo of ${brand}: ${writeDemo(path.join(publicFolder, 'demo'), brandFile, library)} scripts.`;
+        return `Wrote the demo of ${brand}: ${writeDemo(publicFolder, brandFile, library)} scripts.`;
       }),
     );
   } finally {

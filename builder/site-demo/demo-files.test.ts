@@ -1,6 +1,6 @@
 // Which files of a built library a demo page needs: the elements it names, and every file those load.
 import { describe, expect, it } from 'vitest';
-import { elementsOf, importsOf, filesNeeded } from './demo-files.ts';
+import { elementsMadeBy, elementsOf, importsOf, filesNeeded } from './demo-files.ts';
 
 describe('the elements a page names', () => {
   it('lists each tag with the prefix once, in order of name, those in a template included', () => {
@@ -56,5 +56,12 @@ describe('the files a page needs', () => {
 
   it('fails on an element that the library does not have', () => {
     expect(() => filesNeeded(['cf-missing'], read)).toThrow('no file cf-missing.js');
+  });
+});
+
+describe('the elements that a script of the sample app makes', () => {
+  it('are the ones its function el makes, on one line or several, each once', () => {
+    const code = "el('cf-tabs', { on: { 'cf-close': stop } }, el(\n  'cf-card', { class: 'cf-stack' }), el('cf-card'), el('div'))";
+    expect(elementsMadeBy(code, 'cf')).toEqual(['cf-card', 'cf-tabs']);
   });
 });

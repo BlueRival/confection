@@ -22,8 +22,19 @@ confection is a free, open source tool that builds a component library from one 
 </div>
 
 <div class="confection-part">
+<h4 class="confection-heading">Explore the parcel app</h4>
+<p>The parcel app is a sample app for the office staff of a delivery company, with seven screens and made-up data. Search the shipments, point at a state on the map to see its deliveries, and approve a request.</p>
+</div>
+
+<div class="confection-browsers">
+<a class="confection-browser confection-look-harbor" href="/oss/confection/harbor-demo-app"><strong>Harbor parcel app</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-orchard" href="/oss/confection/orchard-demo-app"><strong>Orchard parcel app</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-voltage" href="/oss/confection/voltage-demo-app"><strong>Voltage parcel app</strong><em>Open parcel app</em></a>
+</div>
+
+<div class="confection-part">
 <h4 class="confection-heading">Explore the support desk app</h4>
-<p>The support desk is a one-page sample app that uses the same library and runs right in this section. Switch the time range from Today to This week, fill out the form to save a wait-time alert, and turn on dark mode.</p>
+<p>The support desk is a one-page sample app that uses the same library as the parcel app and runs right in this section. Switch the time range from Today to This week, fill out the form to save a wait-time alert, and turn on dark mode.</p>
 </div>
 
 <div class="confection-theme-bar"><button type="button" class="confection-theme" aria-pressed="false" hidden>Dark mode</button></div>

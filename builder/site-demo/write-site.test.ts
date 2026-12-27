@@ -38,6 +38,7 @@ beforeEach(() => {
   write('node_modules/storybook/dist/bin/dispatcher.js', STORYBOOK);
   write('site/pages/overview/public/brands/harbor.json', '{"name":"Harbor"}');
   write('site/pages/overview/public/demo/harbor.html', '<cf-button>Save</cf-button>');
+  write('site/pages/overview/public/app/app.js', "el('cf-button')");
 });
 afterEach(() => removeWhole(root));
 

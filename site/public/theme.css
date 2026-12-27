@@ -152,6 +152,44 @@
   line-height: 1.6;
 }
 
+/* The bar above the sample back office app: a link for each brand, and the dark mode switch. */
+.confection-app-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 20px 14px;
+}
+.confection-app-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.confection-app-bar a {
+  padding: 10px 22px;
+  border: 1px solid var(--br-color-border-default);
+  border-radius: 999px;
+  color: var(--br-color-text-primary);
+  line-height: 1.3;
+  text-decoration: none;
+}
+.confection-app-bar a:hover {
+  border-color: var(--br-color-brand-cyan);
+}
+.confection-app-bar a[aria-current] {
+  border-color: var(--br-color-brand-cyan);
+  background: var(--br-color-brand-cyan);
+  color: var(--br-color-brand-ink);
+  font-weight: var(--br-font-weight-semibold);
+}
+.confection-app-bar .confection-theme {
+  margin: 0;
+}
+.confection-app {
+  height: min(1000px, 90vh);
+}
+
 /* The heading and the text of each part of "Try confection". */
 .confection-part {
   margin-block: 48px 0;

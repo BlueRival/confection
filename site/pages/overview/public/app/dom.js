@@ -1,0 +1,55 @@
+// Small helpers to make elements. A setting of a cf- element is a property, so it can be a list or a function.
+
+// Each brand has its own library. The page of the app names the brand.
+const LIBRARY = new URL(`../demo/${document.documentElement.dataset.brand.toLowerCase()}/html/`, import.meta.url).href;
+const known = new Set();
+
+/** Loads the script of a component when the app first uses it. */
+function load(tag) {
+  if (tag.startsWith('cf-') && !known.has(tag)) {
+    known.add(tag);
+    void import(`${LIBRARY}${tag}.js`).then(({ defineCustomElement }) => defineCustomElement());
+  }
+}
+
+/** An element with its settings and children. `on` holds listeners, and a name with a dash is an attribute. */
+export function el(tag, settings = {}, ...children) {
+  load(tag);
+  const element = document.createElement(tag);
+  for (const [name, value] of Object.entries(settings)) {
+    if (name === 'on') {
+      Object.entries(value).forEach(([event, listener]) => element.addEventListener(event, listener));
+    } else if (name === 'class' || name === 'slot' || name.includes('-')) {
+      element.setAttribute(name, value);
+    } else {
+      element[name] = value;
+    }
+  }
+  element.append(...children.flat().filter((child) => child !== undefined && child !== null));
+  return element;
+}
+
+/** A row of parts side by side, which wraps. */
+export const cluster = (...children) => el('div', { class: 'cf-cluster' }, ...children);
+
+/** Parts under each other. */
+export const stack = (...children) => el('div', { class: 'cf-stack' }, ...children);
+
+/** Parts of equal width, side by side while there is room. */
+export const grid = (columns, ...children) => el('div', { class: `app-grid app-grid--${columns}` }, ...children);
+
+/** A word in a colored pill: success, warning, error, info, or none. */
+export const pill = (text, tone) => el('span', { class: tone ? `cf-status-pill cf-status-pill--${tone}` : 'cf-status-pill' }, text);
+
+export const text = (words) => el('p', { class: 'cf-paragraph cf-body-text' }, words);
+
+/** A chart in its card. */
+export const chartCard = (settings, ...children) => el('cf-chart-card', { level: 2, ...settings }, ...children);
+
+/** A list of names and values. */
+export const facts = (entries) =>
+  el(
+    'cf-key-value-list',
+    { variant: 'bordered' },
+    entries.map(([label, value]) => el('cf-key-value-list-row', { label }, value)),
+  );
