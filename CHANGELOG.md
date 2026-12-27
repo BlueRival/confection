@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.27 - 2026-12-27
+
+- Changed: The page of `tree-view` explains the optional text beside a node and shows a tree with sizes and one with labels alone.
+
 ## 0.4.26 - 2026-12-27
 
 - Changed: The samples of `paragraph`, `body-text`, `inset-text` and `block-quote` show running text of several lines.
