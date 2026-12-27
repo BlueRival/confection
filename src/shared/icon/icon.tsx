@@ -30,7 +30,7 @@ const shapes =
 export const ICON_JOINER = '\u2060';
 
 // An arrow to the left or right means back or forward in the reading order, so it is mirrored in a language written right to left (shadow-base.css).
-const MIRRORED: ReadonlySet<string> = new Set(['arrow-left', 'arrow-right', 'chevron-left', 'chevron-right']);
+export const MIRRORED: ReadonlySet<string> = new Set(['arrow-left', 'arrow-right', 'chevron-left', 'chevron-right']);
 
 export const Icon: FunctionalComponent<IconProps> = ({ name, class: className = 'cf-icon', label = '' }) => (
   <svg

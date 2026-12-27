@@ -730,7 +730,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-link-list"
     }
   }
-}`,...F.parameters?.docs?.source}}}})))()}var ur=t({Sample1:()=>I,Sample2:()=>L,Sample3:()=>R,__namedExportsOrder:()=>ei,default:()=>dr}),dr,I,L,R,ei;function ti(){return(ti=e((()=>{n(),dr={render:r,title:`Components/Content/Ordered list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},nested:{control:`boolean`,name:`nested`,description:`Marks a list that sits inside another list.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`default`,`plain`,`spaced`],name:`variant`,description:`The look of the list: default, plain, or spaced.`,table:{category:`Settings`,type:{summary:`'default' | 'plain' | 'spaced'`},defaultValue:{summary:`"default"`}}},"cf-ordered-list slot ":{name:`default`,description:"The list items: `li` elements. An item may hold a nested `cf-ordered-list`.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is another `cf-ordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list as `<ol class="cf-ordered-list cf-ordered-list--nested">`: the browser ends an item at the first `li` inside any element that is not a list.\n\n`<cf-ordered-list>`'}},confection:{guidance:`## When to use
+}`,...F.parameters?.docs?.source}}}})))()}var ur=t({Sample1:()=>I,Sample2:()=>L,Sample3:()=>R,__namedExportsOrder:()=>ei,default:()=>dr}),dr,I,L,R,ei;function ti(){return(ti=e((()=>{n(),dr={render:r,title:`Components/Content/Ordered list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},markers:{control:`text`,name:`markers`,description:"The marker of each level, split by spaces, for this list and the lists inside it, down to the third level: `1`, `a`, `i`, `A` or `I` for an ordered list, as in `1 a i`, and the name of an icon or a character for a bulleted list.",table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},nested:{control:`boolean`,name:`nested`,description:`Marks a list that sits inside another list.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`default`,`plain`,`spaced`],name:`variant`,description:`The look of the list: default, plain, or spaced.`,table:{category:`Settings`,type:{summary:`'default' | 'plain' | 'spaced'`},defaultValue:{summary:`"default"`}}},"cf-ordered-list slot ":{name:`default`,description:"The list items: `li` elements. An item may hold a nested `cf-ordered-list`.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is another list with `nested`, bulleted or ordered, placed inside an item. In HTML that a browser reads, write the nested list as `<ol class="cf-ordered-list cf-ordered-list--nested">`: the browser ends an item at the first `li` inside any element that is not a list.\n\n`<cf-ordered-list>`'}},confection:{guidance:`## When to use
 
 - Show steps that a reader performs in order, such as the commands to run to deploy a change.
 - Show a ranking, such as the 5 most expensive projects in descending order of cost.
@@ -747,7 +747,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 1. A list has 3 or more items. The order is the sequence. Do not reorder items for emphasis.
 2. A step starts with a verb in the imperative: "Run \`terraform init\`."
 3. Each step states 1 action and names the exact command, file, or button.
-4. A list is no more than 2 levels deep.
+4. A list is no more than 3 levels deep. A nested list may be of the other kind: steps inside a bullet, or bullets inside a step.
+5. Without \`markers\`, ordered lists inside each other have the numbers 1, a and i. Set \`markers\` when other text refers to an item in another style, such as "section II, item B".
 
 ## Accessibility
 
@@ -761,12 +762,13 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`body-text\`](?path=/docs/components-text-styles-body-text--docs): the text style of the list.
 - [\`unordered-list\`](?path=/docs/components-content-unordered-list--docs): the list for items with no sequence.
-- [\`process-list\`](?path=/docs/components-content-process-list--docs): numbered steps with a title and detail.`,components:{"cf-ordered-list":{attributes:{nested:`nested`,variant:`variant`},defaults:{nested:!1,variant:`default`}}},events:[]}}},I={name:`Default`,args:{nested:!1,variant:`default`,innerHTML:`<li>Create the project.</li><li>Set the budget.</li><li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},L={name:`Spaced`,args:{nested:!1,variant:`spaced`,innerHTML:`<li>Create the project.</li><li>Set the budget.</li><li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},R={name:`Nested`,args:{nested:!1,variant:`default`,innerHTML:`<li>Prepare</li><li>Deploy<ol class="cf-ordered-list cf-ordered-list--nested"><li>Plan the change.</li><li>Apply the change.</li></ol></li><li>Verify</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},ei=[`Sample1`,`Sample2`,`Sample3`],I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
-  "name": "Default",
+- [\`process-list\`](?path=/docs/components-content-process-list--docs): numbered steps with a title and detail.`,components:{"cf-ordered-list":{attributes:{markers:`markers`,nested:`nested`,variant:`variant`},defaults:{markers:``,nested:!1,variant:`default`}}},events:[]}}},I={name:`Three levels of numbers`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>Prepare the project.<ol class="cf-ordered-list cf-ordered-list--nested"><li>Choose a name.</li><li>Set the budget.<ol class="cf-ordered-list cf-ordered-list--nested"><li>Ask for last year's costs.</li><li>Add 10 percent.</li></ol></li></ol></li><li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},L={name:`Three levels with their own markers`,args:{markers:`I A 1`,nested:!1,variant:`default`,innerHTML:`<li>Prepare the project.<ol class="cf-ordered-list cf-ordered-list--nested"><li>Choose a name.</li><li>Set the budget.<ol class="cf-ordered-list cf-ordered-list--nested"><li>Ask for last year's costs.</li><li>Add 10 percent.</li></ol></li></ol></li><li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},R={name:`Three levels, with bullets in numbers`,args:{markers:`1 arrow-right a`,nested:!1,variant:`default`,innerHTML:`<li>Prepare the project.<ul class="cf-unordered-list cf-unordered-list--nested"><li>Name</li><li>Budget<ol class="cf-ordered-list cf-ordered-list--nested"><li>Ask for last year's costs.</li><li>Add 10 percent.</li></ol></li></ul></li><li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},ei=[`Sample1`,`Sample2`,`Sample3`],I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
+  "name": "Three levels of numbers",
   "args": {
+    "markers": "",
     "nested": false,
     "variant": "default",
-    "innerHTML": "<li>Create the project.</li><li>Set the budget.</li><li>Invite the owner.</li>"
+    "innerHTML": "<li>Prepare the project.<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Choose a name.</li><li>Set the budget.<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Ask for last year's costs.</li><li>Add 10 percent.</li></ol></li></ol></li><li>Invite the owner.</li>"
   },
   "parameters": {
     "confection": {
@@ -774,11 +776,12 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...I.parameters?.docs?.source}}},L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
-  "name": "Spaced",
+  "name": "Three levels with their own markers",
   "args": {
+    "markers": "I A 1",
     "nested": false,
-    "variant": "spaced",
-    "innerHTML": "<li>Create the project.</li><li>Set the budget.</li><li>Invite the owner.</li>"
+    "variant": "default",
+    "innerHTML": "<li>Prepare the project.<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Choose a name.</li><li>Set the budget.<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Ask for last year's costs.</li><li>Add 10 percent.</li></ol></li></ol></li><li>Invite the owner.</li>"
   },
   "parameters": {
     "confection": {
@@ -786,11 +789,12 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...L.parameters?.docs?.source}}},R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
-  "name": "Nested",
+  "name": "Three levels, with bullets in numbers",
   "args": {
+    "markers": "1 arrow-right a",
     "nested": false,
     "variant": "default",
-    "innerHTML": "<li>Prepare</li><li>Deploy<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Plan the change.</li><li>Apply the change.</li></ol></li><li>Verify</li>"
+    "innerHTML": "<li>Prepare the project.<ul class=\\"cf-unordered-list cf-unordered-list--nested\\"><li>Name</li><li>Budget<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Ask for last year's costs.</li><li>Add 10 percent.</li></ol></li></ul></li><li>Invite the owner.</li>"
   },
   "parameters": {
     "confection": {
@@ -997,42 +1001,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-pull-quote"
     }
   }
-}`,...q.parameters?.docs?.source}}}})))()}var na=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>ia,default:()=>ra}),ra,J,Y,X,ia;function aa(){return(aa=e((()=>{n(),ra={render:r,title:`Components/Content/Unordered list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},nested:{control:`boolean`,name:`nested`,description:`Marks a list that sits inside another list.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`default`,`plain`,`spaced`],name:`variant`,description:`The look of the list: default, plain, or spaced.`,table:{category:`Settings`,type:{summary:`'default' | 'plain' | 'spaced'`},defaultValue:{summary:`"default"`}}},"cf-unordered-list slot ":{name:`default`,description:"The list items: `li` elements. An item may hold a nested `cf-unordered-list`.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is another `cf-unordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list as `<ul class="cf-unordered-list cf-unordered-list--nested">`: the browser ends an item at the first `li` inside any element that is not a list.\n\n`<cf-unordered-list>`'}},confection:{guidance:`## When to use
-
-- List 3 or more parallel items, such as the accounts in a program or the requirements for a service.
-- List short facts that a reader scans, such as the checks a pipeline runs.
-
-## When not to use
-
-- Items that happen in order: use [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs).
-- Steps with a title and detail for each: use [\`process-list\`](?path=/docs/components-content-process-list--docs).
-- Links to related pages: use [\`link-list\`](?path=/docs/components-content-link-list--docs).
-- Pairs of labels and values: use [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs).
-- Two items or fewer: write a sentence in a [\`paragraph\`](?path=/docs/components-content-paragraph--docs).
-
-## Content rules
-
-1. A list has 3 or more items. Items are in descending order of importance, with the most important first.
-2. Items are parallel: all noun phrases or all sentences.
-3. An item that is a full sentence ends with a period. An item that is a phrase has no final period.
-4. A list is no more than 2 levels deep.
-5. An introductory sentence ending in a colon sits before the list, in a [\`paragraph\`](?path=/docs/components-content-paragraph--docs).
-
-## Accessibility
-
-- 1.3.1 Info and relationships: the list is a real \`ul\` element, and the \`li\` elements between the tags are its items, so assistive technology announces the item count.
-- The plain variant removes the markers. Some screen readers stop announcing a list with no markers, so the plain variant sets \`role="list"\` on the \`ul\` element.
-- 1.4.3 Contrast (minimum) and 1.4.11 Non-text contrast: markers use [\`color.text.brand\`](?path=/story/tokens-colors--all), which meets 4.5:1 in both modes.
-- ARIA pattern: none.
-
-## Related items
-
-- [\`body-text\`](?path=/docs/components-text-styles-body-text--docs): the text style of the list.
-- [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs): the list for items in sequence.
-- [\`process-list\`](?path=/docs/components-content-process-list--docs): numbered steps with a title and detail.
-- [\`link-list\`](?path=/docs/components-content-link-list--docs): a list of links to related pages.`,components:{"cf-unordered-list":{attributes:{nested:`nested`,variant:`variant`},defaults:{nested:!1,variant:`default`}}},events:[]}}},J={name:`Default`,args:{nested:!1,variant:`default`,innerHTML:`<li>Production</li><li>Staging</li><li>Test</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},Y={name:`Plain`,args:{nested:!1,variant:`plain`,innerHTML:`<li>Production</li><li>Staging</li><li>Test</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},X={name:`Nested`,args:{nested:!1,variant:`default`,innerHTML:`<li>Environments<ul class="cf-unordered-list cf-unordered-list--nested"><li>Production</li><li>Staging</li></ul></li><li>Owners</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},ia=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+}`,...q.parameters?.docs?.source}}}})))()}var na=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>ia,default:()=>ra}),ra,J,Y,X,ia;function aa(){return(aa=e((()=>{n(),ra={render:r,title:`Components/Content/Unordered list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},markers:{control:`text`,name:`markers`,description:"The marker of each level, split by spaces, for this list and the lists inside it, down to the third level: the name of an icon or a character for a bulleted list, as in `check - +`, and `1`, `a`, `i`, `A` or `I` for an ordered list.",table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},nested:{control:`boolean`,name:`nested`,description:`Marks a list that sits inside another list.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`default`,`plain`,`spaced`],name:`variant`,description:`The look of the list: default, plain, or spaced.`,table:{category:`Settings`,type:{summary:`'default' | 'plain' | 'spaced'`},defaultValue:{summary:`"default"`}}},"cf-unordered-list slot ":{name:`default`,description:"The list items: `li` elements. An item may hold a nested `cf-unordered-list`.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is another list with `nested`, bulleted or ordered, placed inside an item. In HTML that a browser reads, write the nested list as `<ul class="cf-unordered-list cf-unordered-list--nested">`: the browser ends an item at the first `li` inside any element that is not a list.\n\n`<cf-unordered-list>`'}},confection:{guidance:'## When to use\n\n- List 3 or more parallel items, such as the accounts in a program or the requirements for a service.\n- List short facts that a reader scans, such as the checks a pipeline runs.\n\n## When not to use\n\n- Items that happen in order: use [`ordered-list`](?path=/docs/components-content-ordered-list--docs).\n- Steps with a title and detail for each: use [`process-list`](?path=/docs/components-content-process-list--docs).\n- Links to related pages: use [`link-list`](?path=/docs/components-content-link-list--docs).\n- Pairs of labels and values: use [`key-value-list`](?path=/docs/components-content-key-value-list--docs).\n- Two items or fewer: write a sentence in a [`paragraph`](?path=/docs/components-content-paragraph--docs).\n\n## Content rules\n\n1. A list has 3 or more items. Items are in descending order of importance, with the most important first.\n2. Items are parallel: all noun phrases or all sentences.\n3. An item that is a full sentence ends with a period. An item that is a phrase has no final period.\n4. A list is no more than 3 levels deep. A nested list may be of the other kind: steps inside a bullet, or bullets inside a step.\n5. An introductory sentence ending in a colon sits before the list, in a [`paragraph`](?path=/docs/components-content-paragraph--docs).\n6. Without `markers`, the levels have a square, a circle and a dot. Set `markers` when the marker says something, such as `check` for a list of finished work.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: the list is a real `ul` element, and the `li` elements between the tags are its items, so assistive technology announces the item count.\n- The plain variant removes the markers. Some screen readers stop announcing a list with no markers, so the plain variant sets `role="list"` on the `ul` element.\n- 1.4.3 Contrast (minimum) and 1.4.11 Non-text contrast: markers use [`color.text.brand`](?path=/story/tokens-colors--all), which meets 4.5:1 in both modes.\n- An icon as the marker is decoration and is not read aloud. The items stay a list, with their count.\n- ARIA pattern: none.\n\n## Related items\n\n- [`body-text`](?path=/docs/components-text-styles-body-text--docs): the text style of the list.\n- [`ordered-list`](?path=/docs/components-content-ordered-list--docs): the list for items in sequence.\n- [`process-list`](?path=/docs/components-content-process-list--docs): numbered steps with a title and detail.\n- [`link-list`](?path=/docs/components-content-link-list--docs): a list of links to related pages.',components:{"cf-unordered-list":{attributes:{markers:`markers`,nested:`nested`,variant:`variant`},defaults:{markers:``,nested:!1,variant:`default`}}},events:[]}}},J={name:`Default`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>Production</li><li>Staging</li><li>Test</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},Y={name:`Three levels, with numbers in bullets`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>Before the release<ol class="cf-ordered-list cf-ordered-list--nested"><li>Freeze the code.</li><li>Run the full test.<ul class="cf-unordered-list cf-unordered-list--nested"><li>On the staging system</li><li>With a copy of real data</li></ul></li></ol></li><li>After the release<ol class="cf-ordered-list cf-ordered-list--nested"><li>Watch the error rate for one hour.</li><li>Tell the support team.</li></ol></li>`},parameters:{confection:{tag:`cf-unordered-list`}}},X={name:`Three levels with their own markers`,args:{markers:`check A +`,nested:!1,variant:`default`,innerHTML:`<li>Before the release<ol class="cf-ordered-list cf-ordered-list--nested"><li>Freeze the code.</li><li>Run the full test.<ul class="cf-unordered-list cf-unordered-list--nested"><li>On the staging system</li><li>With a copy of real data</li></ul></li></ol></li><li>After the release<ol class="cf-ordered-list cf-ordered-list--nested"><li>Watch the error rate for one hour.</li><li>Tell the support team.</li></ol></li>`},parameters:{confection:{tag:`cf-unordered-list`}}},ia=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
   "name": "Default",
   "args": {
+    "markers": "",
     "nested": false,
     "variant": "default",
     "innerHTML": "<li>Production</li><li>Staging</li><li>Test</li>"
@@ -1043,11 +1015,12 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...J.parameters?.docs?.source}}},Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
-  "name": "Plain",
+  "name": "Three levels, with numbers in bullets",
   "args": {
+    "markers": "",
     "nested": false,
-    "variant": "plain",
-    "innerHTML": "<li>Production</li><li>Staging</li><li>Test</li>"
+    "variant": "default",
+    "innerHTML": "<li>Before the release<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Freeze the code.</li><li>Run the full test.<ul class=\\"cf-unordered-list cf-unordered-list--nested\\"><li>On the staging system</li><li>With a copy of real data</li></ul></li></ol></li><li>After the release<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Watch the error rate for one hour.</li><li>Tell the support team.</li></ol></li>"
   },
   "parameters": {
     "confection": {
@@ -1055,11 +1028,12 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...Y.parameters?.docs?.source}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
-  "name": "Nested",
+  "name": "Three levels with their own markers",
   "args": {
+    "markers": "check A +",
     "nested": false,
     "variant": "default",
-    "innerHTML": "<li>Environments<ul class=\\"cf-unordered-list cf-unordered-list--nested\\"><li>Production</li><li>Staging</li></ul></li><li>Owners</li>"
+    "innerHTML": "<li>Before the release<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Freeze the code.</li><li>Run the full test.<ul class=\\"cf-unordered-list cf-unordered-list--nested\\"><li>On the staging system</li><li>With a copy of real data</li></ul></li></ol></li><li>After the release<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Watch the error rate for one hour.</li><li>Tell the support team.</li></ol></li>"
   },
   "parameters": {
     "confection": {

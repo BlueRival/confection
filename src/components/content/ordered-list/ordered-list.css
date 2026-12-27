@@ -1,32 +1,52 @@
 /* Implements components/ordered-list/spec.md, spec version 0.2.0. */
 @layer cf.elements {
+  /* Each level of a list takes the marker that the outer list gives to that level (src/shared/list-markers.ts), or else one of its own. */
   .cf-ordered-list {
+    --_number: var(--_list-number-1, decimal);
+
     padding-inline-start: var(--cf-space-400);
-    list-style-type: decimal;
+    list-style-type: var(--_number);
   }
 
-  .cf-ordered-list__item::marker {
+  /* The style of number changes with each ordered list around this one. With only bulleted lists around it, a list has the numbers 1, 2, 3. */
+  .cf-ordered-list--nested {
+    --_number: var(--_list-number-2, var(--_own, decimal));
+
+    margin-block-start: var(--cf-space-100);
+  }
+
+  .cf-ordered-list--deep,
+  :is(.cf-unordered-list--nested, .cf-ordered-list--nested) .cf-ordered-list--nested {
+    --_number: var(--_list-number-3, var(--_own, decimal));
+  }
+
+  .cf-ordered-list--letters,
+  :is(cf-ordered-list, .cf-ordered-list) .cf-ordered-list--nested {
+    --_own: lower-alpha;
+  }
+
+  .cf-ordered-list--roman,
+  :is(cf-ordered-list, .cf-ordered-list) .cf-ordered-list--nested .cf-ordered-list--nested {
+    --_own: lower-roman;
+  }
+
+  .cf-ordered-list > li::marker {
     color: var(--cf-color-text-brand);
     font-weight: var(--cf-font-weight-semibold);
     font-variant-numeric: tabular-nums;
   }
 
-  .cf-ordered-list__item + .cf-ordered-list__item {
+  .cf-ordered-list > li + li {
     margin-block-start: var(--cf-space-100);
   }
 
-  .cf-ordered-list--spaced .cf-ordered-list__item + .cf-ordered-list__item {
+  .cf-ordered-list--spaced > li + li {
     margin-block-start: var(--cf-space-200);
   }
 
   .cf-ordered-list--plain {
     padding-inline-start: 0;
     list-style-type: none;
-  }
-
-  .cf-ordered-list--nested {
-    margin-block-start: var(--cf-space-100);
-    list-style-type: lower-alpha;
   }
 
   /* The consumer supplies the items, so the item rules also apply to the li elements in the default slot. */

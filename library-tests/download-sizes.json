@@ -1,5 +1,5 @@
 {
-  "total": 1131,
+  "total": 1133,
   "components": {
     "cf-access-explainer-page": 27,
     "cf-access-explainer-section": 13,
@@ -154,7 +154,7 @@
     "cf-number-input": 33,
     "cf-onboarding-tour": 25,
     "cf-one-time-code-input": 30,
-    "cf-ordered-list": 13,
+    "cf-ordered-list": 20,
     "cf-page-footer-block": 26,
     "cf-page-header-block": 23,
     "cf-page-header": 15,
@@ -250,7 +250,7 @@
     "cf-transfer-list": 32,
     "cf-tree-view": 29,
     "cf-treemap": 34,
-    "cf-unordered-list": 13,
+    "cf-unordered-list": 20,
     "cf-user-menu": 36,
     "cf-video-embed": 21,
     "cf-warning-callout": 20,

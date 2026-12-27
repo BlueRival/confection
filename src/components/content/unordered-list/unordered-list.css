@@ -1,37 +1,80 @@
 /* Implements components/unordered-list/spec.md, spec version 0.2.0. */
 @layer cf.elements {
+  /* Each level of a list takes the marker that the outer list gives to that level (src/shared/list-markers.ts), or else one of its own. */
   .cf-unordered-list {
+    --_bullet: var(--_list-bullet-1, square);
+    --_icon: var(--_list-icon-1, none);
+    --_drawn: var(--_list-drawn-1, none);
+
     padding-inline-start: var(--cf-space-300);
-    list-style-type: square;
+    list-style-type: var(--_bullet);
   }
 
-  .cf-unordered-list__item::marker {
-    color: var(--cf-color-text-brand);
-    font-size: 1.25em;
-  }
+  .cf-unordered-list--nested {
+    --_bullet: var(--_list-bullet-2, circle);
+    --_icon: var(--_list-icon-2, none);
+    --_drawn: var(--_list-drawn-2, none);
 
-  .cf-unordered-list__item + .cf-unordered-list__item {
     margin-block-start: var(--cf-space-100);
   }
 
-  .cf-unordered-list--spaced .cf-unordered-list__item + .cf-unordered-list__item {
+  .cf-unordered-list--deep,
+  :is(.cf-unordered-list--nested, .cf-ordered-list--nested) .cf-unordered-list--nested {
+    --_bullet: var(--_list-bullet-3, disc);
+    --_icon: var(--_list-icon-3, none);
+    --_drawn: var(--_list-drawn-3, none);
+  }
+
+  .cf-unordered-list > li,
+  ::slotted(li) {
+    position: relative;
+  }
+
+  /* An icon as the marker. The marker of a browser cannot take the brand color for a picture, so the item draws it. */
+  .cf-unordered-list > li::before {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(var(--cf-space-300) * -1);
+    inline-size: 1.125em;
+    block-size: 1lh;
+    background: var(--cf-color-text-brand);
+    mask: var(--_icon) center / contain no-repeat;
+    content: var(--_drawn);
+  }
+
+  ::slotted(li)::before {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(var(--cf-space-300) * -1);
+    inline-size: 1.125em;
+    block-size: 1lh;
+    background: var(--cf-color-text-brand);
+    mask: var(--_icon) center / contain no-repeat;
+    content: var(--_drawn);
+  }
+
+  .cf-unordered-list > li::marker {
+    color: var(--cf-color-text-brand);
+  }
+
+  .cf-unordered-list > li + li {
+    margin-block-start: var(--cf-space-100);
+  }
+
+  .cf-unordered-list--spaced > li + li {
     margin-block-start: var(--cf-space-200);
   }
 
   .cf-unordered-list--plain {
+    --_drawn: none;
+
     padding-inline-start: 0;
     list-style-type: none;
-  }
-
-  .cf-unordered-list--nested {
-    margin-block-start: var(--cf-space-100);
-    list-style-type: circle;
   }
 
   /* The consumer supplies the items, so the item rules also apply to the li elements in the default slot. */
   ::slotted(li)::marker {
     color: var(--cf-color-text-brand);
-    font-size: 1.25em;
   }
 
   ::slotted(li:not(:first-child)) {
@@ -40,5 +83,15 @@
 
   .cf-unordered-list--spaced ::slotted(li:not(:first-child)) {
     margin-block-start: var(--cf-space-200);
+  }
+
+  @media (forced-colors: active) {
+    .cf-unordered-list > li::before {
+      background: CanvasText;
+    }
+
+    ::slotted(li)::before {
+      background: CanvasText;
+    }
   }
 }
