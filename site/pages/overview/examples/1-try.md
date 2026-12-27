@@ -2,7 +2,7 @@
 
 confection is a free, open source tool that builds a component library from one brand file. The file sets the colors, fonts, corner radius and line thickness for 350 ready-made web app parts, including buttons, forms, tables, charts and maps.
 
-<p class="confection-intro">Harbor, Orchard and Voltage are three sample brands. Each has its own brand file, and everything below is built from the same code. Pick a brand in any section to see what the brand file changes.</p>
+<p class="confection-intro">There are five sample brands. Harbor, Orchard and Voltage are made-up companies that look very different. Android and iOS bring the colors and font of each platform to a web app. Each has its own brand file, and everything below is built from the same code. Pick a brand in any section to see what the brand file changes.</p>
 
 <ul class="confection-companies">
 <li class="confection-company confection-look-harbor">
@@ -68,6 +68,52 @@ confection is a free, open source tool that builds a component library from one 
 <li><svg viewBox="17 0 64 40" aria-hidden="true" focusable="false"><text x="32" y="33" font-family="Sample Montserrat" font-weight="800" font-size="34" text-anchor="middle" letter-spacing="-1">y!</text></svg><span>Yahoo</span></li>
 </ul>
 </li>
+<li class="confection-company confection-look-android">
+<ul class="confection-company-colors"><li><strong>Primary</strong><span>Purple</span><span>#6750A4</span></li><li><strong>Secondary</strong><span>Gray purple</span><span>#625B71</span></li></ul>
+<h4>Android</h4>
+<p class="confection-company-file"><a href="/oss/confection/overview/_assets/brands/android.json" download="android.json">Download the brand file</a></p>
+<h5>Fonts</h5>
+<dl class="confection-company-fonts">
+<div><dt>Headings</dt><dd class="confection-font-heading">System UI</dd></div>
+<div><dt>Body</dt><dd class="confection-font-text">System UI</dd></div>
+<div><dt>Plain</dt><dd class="confection-font-code">System Mono</dd></div>
+</dl>
+<h5>Corners and lines</h5>
+<div class="confection-company-shape"><span>24px corners</span><span>1px outline</span></div>
+<div class="confection-company-line"><span>2px accent line</span></div>
+<h5>Colors and font from</h5>
+<div class="confection-company-platform">
+<svg viewBox="0 0 48 40" aria-hidden="true" focusable="false"><path d="M4 33C4 21.5 12.5 13 24 13C35.5 13 44 21.5 44 33Z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M13 8L17 15M35 8L31 15"/><circle cx="15" cy="25" r="2.2" fill="#0a0a0b"/><circle cx="33" cy="25" r="2.2" fill="#0a0a0b"/></svg>
+<ul>
+<li>Material Design 3, the design system</li>
+<li>Jetpack Compose Material 3, the component library</li>
+</ul>
+</div>
+<p class="confection-company-system">System UI is the font of the device: Roboto on most Android phones.</p>
+</li>
+<li class="confection-company confection-look-ios">
+<ul class="confection-company-colors"><li><strong>Primary</strong><span>Blue</span><span>#0088FF</span></li><li><strong>Secondary</strong><span>Green</span><span>#34C759</span></li></ul>
+<h4>iOS</h4>
+<p class="confection-company-file"><a href="/oss/confection/overview/_assets/brands/ios.json" download="ios.json">Download the brand file</a></p>
+<h5>Fonts</h5>
+<dl class="confection-company-fonts">
+<div><dt>Headings</dt><dd class="confection-font-heading">System UI</dd></div>
+<div><dt>Body</dt><dd class="confection-font-text">System UI</dd></div>
+<div><dt>Plain</dt><dd class="confection-font-code">System Mono</dd></div>
+</dl>
+<h5>Corners and lines</h5>
+<div class="confection-company-shape"><span>24px corners</span><span>1px outline</span></div>
+<div class="confection-company-line"><span>2px accent line</span></div>
+<h5>Colors and font from</h5>
+<div class="confection-company-platform">
+<svg viewBox="0 0 48 40" aria-hidden="true" focusable="false"><path d="M24.3 11.5C26.5 11.5 28.5 9.8 32 10.2C34.8 10.5 36.8 11.7 38.2 13.7C32.2 17.3 33.2 25.3 39.2 27.7C37.9 31.2 34.7 37.5 31 37.5C28.5 37.5 27.7 36 24.6 36C21.5 36 20.5 37.5 18.2 37.5C13.8 37.5 8.5 28.3 8.5 21.5C8.5 14.5 13 10.7 17.3 10.7C20.2 10.7 22.3 11.5 24.3 11.5Z"/><path d="M23.8 9.5C23.5 5.5 26.8 2 30.8 1.7C31.3 6 27.6 9.5 23.8 9.5Z"/></svg>
+<ul>
+<li>Human Interface Guidelines, the design system</li>
+<li>SwiftUI, the component library</li>
+</ul>
+</div>
+<p class="confection-company-system">System UI is the font of the device: San Francisco on an iPhone.</p>
+</li>
 </ul>
 
 <p class="confection-note">The logos are simplified drawings of trademarks that belong to their owners. These companies have no connection with confection.</p>
@@ -77,9 +123,11 @@ confection is a free, open source tool that builds a component library from one 
 The component browser is a catalog with a page for each of the library's 350 components and layouts. Change a component's settings, read its code, look up design tokens (the named colors, sizes and fonts), and copy or download the brand file.
 
 <div class="confection-browsers">
-<a class="confection-browser confection-look-harbor" href="/oss/confection/demo-library?brand=harbor"><strong>Harbor component browser</strong><em>Open component browser</em></a>
-<a class="confection-browser confection-look-orchard" href="/oss/confection/demo-library?brand=orchard"><strong>Orchard component browser</strong><em>Open component browser</em></a>
-<a class="confection-browser confection-look-voltage" href="/oss/confection/demo-library?brand=voltage"><strong>Voltage component browser</strong><em>Open component browser</em></a>
+<a class="confection-browser confection-look-harbor" href="/oss/confection/demo-library?brand=harbor"><strong>Component browser in Harbor style</strong><em>Open component browser</em></a>
+<a class="confection-browser confection-look-orchard" href="/oss/confection/demo-library?brand=orchard"><strong>Component browser in Orchard style</strong><em>Open component browser</em></a>
+<a class="confection-browser confection-look-voltage" href="/oss/confection/demo-library?brand=voltage"><strong>Component browser in Voltage style</strong><em>Open component browser</em></a>
+<a class="confection-browser confection-look-android" href="/oss/confection/demo-library?brand=android"><strong>Component browser in Android style</strong><em>Open component browser</em></a>
+<a class="confection-browser confection-look-ios" href="/oss/confection/demo-library?brand=ios"><strong>Component browser in iOS style</strong><em>Open component browser</em></a>
 </div>
 
 ### Explore the parcel app
@@ -87,17 +135,21 @@ The component browser is a catalog with a page for each of the library's 350 com
 The parcel app has the seven screens that most back office apps need, such as a dashboard, a searchable table, a map, a form and requests to approve. It tracks parcels, and all its data is made up.
 
 <div class="confection-browsers">
-<a class="confection-browser confection-look-harbor" href="/oss/confection/parcel-demo-app?brand=harbor"><strong>Harbor parcel app</strong><em>Open parcel app</em></a>
-<a class="confection-browser confection-look-orchard" href="/oss/confection/parcel-demo-app?brand=orchard"><strong>Orchard parcel app</strong><em>Open parcel app</em></a>
-<a class="confection-browser confection-look-voltage" href="/oss/confection/parcel-demo-app?brand=voltage"><strong>Voltage parcel app</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-harbor" href="/oss/confection/parcel-demo-app?brand=harbor"><strong>Parcel app in Harbor style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-orchard" href="/oss/confection/parcel-demo-app?brand=orchard"><strong>Parcel app in Orchard style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-voltage" href="/oss/confection/parcel-demo-app?brand=voltage"><strong>Parcel app in Voltage style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-android" href="/oss/confection/parcel-demo-app?brand=android"><strong>Parcel app in Android style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-ios" href="/oss/confection/parcel-demo-app?brand=ios"><strong>Parcel app in iOS style</strong><em>Open parcel app</em></a>
 </div>
 
 ### Explore the support desk app
 
-The support desk app has one screen for a customer support team: how many tickets are open, how long customers wait, and a form that sets an alert. Switch between the three brands to compare the same screen.
+The support desk app has one screen for a customer support team: how many tickets are open, how long customers wait, and a form that sets an alert. Switch between the five brands to compare the same screen.
 
 <div class="confection-browsers">
-<a class="confection-browser confection-look-harbor" href="/oss/confection/support-desk-demo-app?brand=harbor"><strong>Harbor support desk app</strong><em>Open support desk app</em></a>
-<a class="confection-browser confection-look-orchard" href="/oss/confection/support-desk-demo-app?brand=orchard"><strong>Orchard support desk app</strong><em>Open support desk app</em></a>
-<a class="confection-browser confection-look-voltage" href="/oss/confection/support-desk-demo-app?brand=voltage"><strong>Voltage support desk app</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-harbor" href="/oss/confection/support-desk-demo-app?brand=harbor"><strong>Support desk app in Harbor style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-orchard" href="/oss/confection/support-desk-demo-app?brand=orchard"><strong>Support desk app in Orchard style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-voltage" href="/oss/confection/support-desk-demo-app?brand=voltage"><strong>Support desk app in Voltage style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-android" href="/oss/confection/support-desk-demo-app?brand=android"><strong>Support desk app in Android style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-ios" href="/oss/confection/support-desk-demo-app?brand=ios"><strong>Support desk app in iOS style</strong><em>Open support desk app</em></a>
 </div>

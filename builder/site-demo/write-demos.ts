@@ -1,6 +1,6 @@
 // Writes the demo of each brand of the website's page: the library of the brand, built by the command a user runs, cut down to the files that the demo
 // page of the brand and the sample app need. Each brand has its file in public/brands/<brand>.json, its page in public/demo/<brand>.html, and gets its
-// folder public/demo/<brand>/. The scripts of the sample app are in public/app/, the same ones for every brand.
+// folder public/demo/<brand>/. The scripts of public/demo/ and those of the sample app in public/app/ are the same ones for every brand.
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -23,10 +23,10 @@ export function commandBuild(command: string): BuildLibrary {
   };
 }
 
-/** The code of the sample app, all its scripts in one text. */
-function codeOfApp(appFolder: string): string {
-  const scripts = fs.readdirSync(appFolder).filter((name) => name.endsWith('.js'));
-  return scripts.map((name) => fs.readFileSync(path.join(appFolder, name), 'utf8')).join('\n');
+/** The code of a demo that every brand shares, all the scripts of its folder in one text. */
+function sharedCode(demo: string): string {
+  const scripts = fs.readdirSync(demo).filter((name) => name.endsWith('.js'));
+  return scripts.map((name) => fs.readFileSync(path.join(demo, name), 'utf8')).join('\n');
 }
 
 /** Copies what the demo page of a brand and the sample app need from its built library (the folder the command wrote) into a new folder of the brand,
@@ -37,7 +37,7 @@ export function writeDemo(publicFolder: string, brandFile: string, library: stri
   const components = path.join(library, 'html');
   const demoFolder = path.join(publicFolder, 'demo');
   const page = fs.readFileSync(path.join(demoFolder, `${brand}.html`), 'utf8');
-  const elements = [...elementsOf(page, prefix), ...elementsMadeBy(codeOfApp(path.join(publicFolder, 'app')), prefix)];
+  const elements = [...elementsOf(`${page}${sharedCode(demoFolder)}`, prefix), ...elementsMadeBy(sharedCode(path.join(publicFolder, 'app')), prefix)];
   const scripts = filesNeeded(elements, (name) => fs.readFileSync(path.join(components, name), 'utf8'));
   const target = path.join(demoFolder, brand);
   removeInside(demoFolder, target);

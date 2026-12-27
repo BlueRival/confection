@@ -144,9 +144,31 @@
   --outline: 2px;
   --accent-line: 6px;
 }
+.confection-look-android {
+  --first: #6750a4;
+  --second: #625b71;
+  --on-second: #ffffff;
+  --heading-font: system-ui, sans-serif;
+  --text-font: system-ui, sans-serif;
+  --code-font: ui-monospace, monospace;
+  --corner: 24px;
+  --outline: 1px;
+  --accent-line: 2px;
+}
+.confection-look-ios {
+  --first: #0088ff;
+  --second: #34c759;
+  --on-second: #0a0a0b;
+  --heading-font: system-ui, sans-serif;
+  --text-font: system-ui, sans-serif;
+  --code-font: ui-monospace, monospace;
+  --corner: 24px;
+  --outline: 1px;
+  --accent-line: 2px;
+}
 .confection-companies {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 20px;
   margin-block: 8px 0;
   padding: 0;
@@ -154,7 +176,7 @@
 }
 .confection-company {
   display: grid;
-  grid-row: span 10;
+  grid-row: span 11;
   grid-template-rows: subgrid;
   gap: 0;
   padding: 0 24px 28px;
@@ -285,6 +307,34 @@
   fill: currentColor;
   color: #d4d4d8;
 }
+/* The design system and the component library that a platform sample follows. */
+.confection-company-platform {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.confection-company-platform svg {
+  width: 60px;
+  height: 50px;
+  fill: currentColor;
+  color: #d4d4d8;
+}
+.confection-company-platform ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.confection-company-platform li,
+.confection-company .confection-company-system {
+  margin: 0;
+  font-size: 15px;
+}
+.confection-company .confection-company-system {
+  margin-block-start: 16px;
+}
 .confection-note {
   margin: 14px 0 0;
   color: var(--br-color-text-secondary);
@@ -294,7 +344,7 @@
 /* A part of "Try confection": one large link for each company, with its two colors on top. */
 .confection-browsers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 20px;
   margin-block: 0;
 }
@@ -365,11 +415,12 @@
 /* The choice of the brand, as one row of joined parts. */
 .confection-segments {
   display: flex;
+  flex-wrap: wrap;
   min-width: 0;
   margin: 0;
   padding: 4px;
   border: 1px solid var(--br-color-border-default);
-  border-radius: 999px;
+  border-radius: 24px;
 }
 .confection-segments[hidden] {
   display: none;

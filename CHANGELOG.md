@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.5.1 - 2026-12-27
+
+- Internal: the website shows two more sample brands, Android and iOS, with brand files to download.
+
 ## 0.5.0 - 2026-12-27
 
 - Changed: the brand file names its fonts `headings`, `body` and `plain`. To upgrade: in `type`, rename `display` to `headings`, `text` to `body` and `mono` to `plain`.
