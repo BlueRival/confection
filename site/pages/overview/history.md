@@ -1,3 +1,7 @@
+## 0.4.23 - 2026-12-27
+
+- Fixed: `pull-quote` has a closing quotation mark, and both marks are those of the language of the page.
+
 ## 0.4.22 - 2026-12-27
 
 - Added: In the component browser, the window of a sample can be dragged to another width and height, also with the arrow keys.
