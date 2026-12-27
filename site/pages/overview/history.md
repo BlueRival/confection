@@ -1,3 +1,7 @@
+## 0.4.26 - 2026-12-27
+
+- Changed: The samples of `paragraph`, `body-text`, `inset-text` and `block-quote` show running text of several lines.
+
 ## 0.4.25 - 2026-12-27
 
 - Fixed: A link in a sample of the component browser no longer loads another page.
