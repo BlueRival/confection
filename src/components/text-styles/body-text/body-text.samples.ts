@@ -11,6 +11,6 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Paragraph about ownership',
-    html: '<p class="cf-body-text">The platform team owns the landing zone and the organization policies. The workload team owns the workload, including the code and the data.</p>',
+    html: '<p class="cf-body-text">The platform team owns the landing zone and the organization policies. The workload team owns the workload, including the code and the data. When a fault crosses that line, the team that finds it opens the ticket, and both teams stay on it until the service runs again.</p>',
   },
 ];
