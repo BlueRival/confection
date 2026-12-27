@@ -30,7 +30,7 @@
     min-block-size: var(--cf-size-control-md);
     padding-block: max(var(--cf-space-050), calc((var(--cf-size-control-md) - var(--_line)) / 2));
     padding-inline: calc(var(--cf-space-150) + var(--_indent) * var(--cf-space-300)) var(--cf-space-150);
-    border-inline-start: var(--cf-border-width-heavy) solid transparent;
+    border-inline-start: var(--cf-border-width-edge) solid transparent;
     border-radius: var(--cf-radius-control);
     cursor: pointer;
     transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);

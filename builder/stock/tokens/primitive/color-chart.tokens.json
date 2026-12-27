@@ -46,11 +46,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.74118,
-              0.52941,
+              0.7098,
+              0.50588,
               0
             ],
-            "hex": "#BD8700"
+            "hex": "#B58100"
           },
           "$description": "Chart gold for the light theme, categorical slot 4, at 3:1 or more on the light surface."
         },

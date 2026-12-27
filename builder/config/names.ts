@@ -28,3 +28,24 @@ export const RESERVED_BRAND_NAMES = ['spectrum', 'official'] as const;
 
 /** How the colors that the brand states meet. `none`: each stands alone. `gradient`: one runs into the next. `stripes`: they stand side by side. */
 export const BLENDS = ['none', 'gradient', 'stripes'] as const;
+
+/** The colors of the whole system that a brand can state for a theme. */
+export const PALETTE_COLORS = [
+  'page',
+  'surface',
+  'raised',
+  'quiet',
+  'brand',
+  'text',
+  'mutedText',
+  'line',
+  'outline',
+  'primary',
+  'onPrimary',
+  'selected',
+  'accent',
+  'success',
+  'warning',
+  'error',
+  'info',
+] as const;

@@ -1,7 +1,8 @@
 // color: the brand's colors in one of two forms, the explicit form (brand and families) or the derived form (seeds). Rules: docs/spec/tokens.md.
+import type { z } from 'zod';
 import { choice, hex, pattern, reference, text } from './kinds.ts';
 import { kindUnion, list, section, whenValid } from './structure.ts';
-import { BLENDS, HUE_DRIFTS, RAMP_CHROMAS, RESERVED_BRAND_NAMES, RESERVED_TOKEN_NAMES } from './names.ts';
+import { BLENDS, HUE_DRIFTS, type PALETTE_COLORS, RAMP_CHROMAS, RESERVED_BRAND_NAMES, RESERVED_TOKEN_NAMES } from './names.ts';
 import { nearest } from './values.ts';
 
 // The template has 8 ramp families, and the engines build one ramp for each.
@@ -71,6 +72,31 @@ const roles = section(
   },
 );
 
+// The exact colors of one theme. The color of a text has a meaning only with the color it stands on.
+const palette = section({
+  page: hex().optional(),
+  surface: hex().optional(),
+  raised: hex().optional(),
+  quiet: hex().optional(),
+  brand: hex().optional(),
+  text: hex().optional(),
+  mutedText: hex().optional(),
+  line: hex().optional(),
+  outline: hex().optional(),
+  primary: hex().optional(),
+  onPrimary: hex().optional(),
+  selected: hex().optional(),
+  accent: hex().optional(),
+  success: hex().optional(),
+  warning: hex().optional(),
+  error: hex().optional(),
+  info: hex().optional(),
+} satisfies Record<(typeof PALETTE_COLORS)[number], z.ZodType>).superRefine((value, context) => {
+  if (value.onPrimary !== undefined && value.primary === undefined) {
+    context.addIssue({ code: 'custom', path: ['onPrimary'], message: 'onPrimary is the text on primary, so primary is required' });
+  }
+});
+
 const inkMap = section({ hex: hex(), description: text().optional() });
 
 export const color = section(
@@ -85,6 +111,7 @@ export const color = section(
     ramp,
     ink: kindUnion({ text: hex(), map: inkMap }, 'a hex color, or a map with hex and description').optional(),
     roles: roles.optional(),
+    palette: section({ light: palette.optional(), dark: palette.optional() }).optional(),
     // How the colors that the brand states meet wherever they appear together: not at all, one running into the next, or side by side.
     blend: choice(BLENDS).default('none'),
   },
@@ -95,18 +122,8 @@ export const color = section(
   if (explicit && value.seeds) {
     report(['seeds'], 'color uses both the explicit lists (brand, families) and seeds. Use one of the two ways.');
   }
-  if (!value.seeds) {
-    for (const key of ['brand', 'families'] as const) {
-      if (!value[key]) {
-        report([], `missing required key "${key}" in color (or use color.seeds instead)`);
-      }
-    }
-    for (const key of ['fit', 'harmony'] as const) {
-      if (value[key] !== undefined) {
-        report([key], `color.${key} belongs to the derived form and needs color.seeds`);
-      }
-    }
-  } else {
+  const statesPalette = [value.palette?.light, value.palette?.dark].some((theme) => Object.keys(theme ?? {}).length > 0);
+  if (value.seeds) {
     if (value.seeds.from === 'keys' && !value.seeds.keys) {
       report(['seeds'], 'seeds.from is "keys", so seeds.keys is required');
     }
@@ -128,6 +145,17 @@ export const color = section(
       const n = Number(/^seed:(\d+)$/.exec(given)?.[1] ?? 0);
       if (n < 1 || (count !== undefined && n > count)) {
         report(['roles', role], `"${given}" is not a key color. Use seed:1${count === undefined ? '' : ` to seed:${count}`}, or a key color name`);
+      }
+    }
+  } else if (explicit || !statesPalette) {
+    for (const key of ['brand', 'families'] as const) {
+      if (!value[key]) {
+        report([], `missing required key "${key}" in color (or use color.seeds or color.palette instead)`);
+      }
+    }
+    for (const key of ['fit', 'harmony'] as const) {
+      if (value[key] !== undefined) {
+        report([key], `color.${key} belongs to the derived form and needs color.seeds`);
       }
     }
   }

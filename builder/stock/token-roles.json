@@ -138,6 +138,7 @@
       { "fg": "color.control.border", "bg": "color.background.surface-subtle", "min": 3 },
       { "fg": "color.control.selected", "bg": "color.background.surface-subtle", "min": 3 },
       { "fg": "color.state.selected-border", "bg": "color.background.surface-subtle", "min": 3 },
+      { "fg": "color.control.thumb", "bg": "color.control.track", "min": 3 },
       { "fg": "color.control.on-selected", "bg": "color.control.selected", "min": 4.5 },
       { "fg": "color.control.on-selected", "bg": "color.control.selected-hover", "min": 4.5 },
       { "fg": "color.text.primary", "bg": "color.control.background", "min": 4.5 },

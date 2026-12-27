@@ -5,7 +5,7 @@
   :where(.cf-callout) {
     background: var(--cf-color-status-info-background);
     border-color: var(--cf-color-status-info-border);
-    border-inline-start-color: var(--cf-color-status-info-icon);
+    border-inline-start-color: var(--cf-color-status-info-edge);
     color: var(--cf-color-status-info-text);
   }
 
@@ -18,21 +18,21 @@
     padding: var(--cf-space-200) var(--cf-space-250);
     border-style: solid;
     border-width: var(--cf-border-width-thin);
-    border-inline-start-width: var(--cf-border-width-heavy);
+    border-inline-start-width: max(var(--cf-border-width-edge), var(--cf-border-width-thin));
     border-radius: var(--cf-radius-container);
   }
 
   .cf-callout--success {
     background: var(--cf-color-status-success-background);
     border-color: var(--cf-color-status-success-border);
-    border-inline-start-color: var(--cf-color-status-success-icon);
+    border-inline-start-color: var(--cf-color-status-success-edge);
     color: var(--cf-color-status-success-text);
   }
 
   .cf-callout--neutral {
     background: var(--cf-color-status-neutral-background);
     border-color: var(--cf-color-status-neutral-border);
-    border-inline-start-color: var(--cf-color-status-neutral-icon);
+    border-inline-start-color: var(--cf-color-status-neutral-edge);
     color: var(--cf-color-status-neutral-text);
   }
 

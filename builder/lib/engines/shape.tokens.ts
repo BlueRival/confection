@@ -59,5 +59,10 @@ export function borderFile(cfg: NormalizedConfig, registry: Registry): TokenTree
     $description: words,
   });
   const heavy = cfg.band.stops.length === 0 ? line('heavy', 'Accent edges on one side of a container.') : line('heavy');
-  return { border: { width: { thin: line('thin'), thick: line('thick'), heavy } } };
+  const edge: Token = {
+    $type: 'dimension',
+    $value: { value: cfg.roles.edge === 'none' ? 0 : LINE_WIDTHS[cfg.shape.lines].heavy, unit: 'px' },
+    $description: stock.get('border.width.edge')?.$description,
+  };
+  return { border: { width: { thin: line('thin'), thick: line('thick'), heavy, edge } } };
 }

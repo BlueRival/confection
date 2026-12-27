@@ -221,7 +221,15 @@ describe('normalizeConfig roles', () => {
   });
 
   it('gives a brand with one color no ink, a solid main action and no accent action', () => {
-    expect(run(base).roles).toEqual({ ...FAMILY_OF_ROLE, dark: 'none', primaryAction: 'solid', accentAction: 'none' });
+    expect(run(base).roles).toEqual({
+      ...FAMILY_OF_ROLE,
+      dark: 'none',
+      primaryAction: 'solid',
+      accentAction: 'none',
+      track: 'outlined',
+      cards: 'outlined',
+      edge: 'bar',
+    });
   });
 
   it.each([

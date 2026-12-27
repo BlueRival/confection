@@ -129,7 +129,7 @@
     column-gap: var(--cf-space-150);
     align-items: start;
     padding: var(--cf-space-200) var(--cf-space-250);
-    border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
+    border-inline-start: var(--cf-border-width-edge) solid var(--cf-color-border-brand);
     border-start-end-radius: var(--cf-radius-container);
     border-end-end-radius: var(--cf-radius-container);
     background: var(--cf-color-background-surface-subtle);

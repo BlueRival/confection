@@ -17,7 +17,7 @@
     padding: var(--cf-space-100) var(--cf-space-200);
     border-style: solid;
     border-width: var(--cf-border-width-thin);
-    border-inline-start-width: var(--cf-border-width-heavy);
+    border-inline-start-width: max(var(--cf-border-width-edge), var(--cf-border-width-thin));
     border-radius: var(--cf-radius-control);
     font-family: var(--cf-type-body-sm-font-family);
     font-size: var(--cf-type-body-sm-font-size);
@@ -26,7 +26,7 @@
 
   .cf-freshness-banner--stale {
     border-color: var(--cf-color-status-warning-border);
-    border-inline-start-color: var(--cf-color-status-warning-icon);
+    border-inline-start-color: var(--cf-color-status-warning-edge);
     background: var(--cf-color-status-warning-background);
     color: var(--cf-color-status-warning-text);
     --_freshness-strong: var(--cf-color-status-warning-text);

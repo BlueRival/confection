@@ -41,7 +41,7 @@
     min-width: 0;
     min-block-size: 0;
     overflow: hidden;
-    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-container);
     border-radius: var(--cf-radius-container);
     background: var(--cf-color-background-surface);
   }
@@ -126,7 +126,7 @@
     min-block-size: var(--cf-size-target-min);
     padding: var(--cf-space-050) var(--cf-space-100);
     border: 0;
-    border-inline-start: var(--cf-border-width-heavy) solid transparent;
+    border-inline-start: var(--cf-border-width-edge) solid transparent;
     border-radius: var(--cf-radius-control);
     background: transparent;
     color: var(--cf-color-text-link);
@@ -150,6 +150,13 @@
     color: var(--cf-color-text-primary);
     font-weight: var(--cf-font-weight-bold);
     text-decoration-line: none;
+  }
+
+  /* Forced colors drop the background, and a brand with round corners has no bar. */
+  @media (forced-colors: active) {
+    .cf-split-panel-screen__trigger[aria-expanded="true"] {
+      border-inline-start: var(--cf-border-width-heavy) solid Highlight;
+    }
   }
 
   /* Wide: main and panel share the width. The divider is a column between them. */

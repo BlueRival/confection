@@ -10,6 +10,7 @@ import { settingsOfSchema } from '../fixtures/setting-paths.ts';
 import { makeTheme } from '../make-theme.ts';
 import { removeWhole } from '../pipeline/remove-tree.ts';
 import { IGNORED_SETTINGS } from './ignored-settings.ts';
+import { PALETTE_COLORS } from './names.ts';
 import { parseConfig } from './parse-config.ts';
 
 const codeBlockSheet = path.join(import.meta.dirname, '..', '..', 'src', 'components', 'content', 'code-block', 'code-block.css');
@@ -30,6 +31,12 @@ const typed = (change: object): Pair => [{ type }, { type: { ...type, ...change 
 const top = (key: string, value: object): Pair => [{ name: 'Example' }, { name: 'Example', [key]: value }];
 const role = (name: string, family: string): readonly [string, Pair] => [`color.roles.${name}`, spelled({ roles: { [name]: family } })];
 
+// The text on the main color is a setting only together with that color.
+const exact = (mode: string, name: string, hex: string): readonly [string, Pair] => {
+  const base = name === 'onPrimary' ? { primary: '#1D6F42' } : {};
+  return [`color.palette.${mode}.${name}`, seeded({ palette: { [mode]: { ...base, [name]: hex } } }, { palette: { [mode]: base } })];
+};
+
 const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   ['prefix', [{}, { prefix: 'acme' }]],
   ['name', [{}, { name: 'Example' }]],
@@ -45,6 +52,7 @@ const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   ['color.harmony', seeded({ harmony: 'triadic' })],
   ['color.ramp.chroma', seeded({ ramp: { chroma: 'vivid' } })],
   ['color.ramp.hueDrift', seeded({ ramp: { hueDrift: 'natural' } })],
+  ...['light', 'dark'].flatMap((mode) => PALETTE_COLORS.map((name) => exact(mode, name, '#7A2E8E'))),
   ['color.ink', seeded({ ink: '#401020' })],
   ['color.ink.hex', seeded({ ink: { hex: '#401020' } })],
   ['color.ink.description', seeded({ ink: { hex: '#401020', description: 'The ink.' } }, { ink: { hex: '#401020' } })],
@@ -139,7 +147,8 @@ it('says that the neutral has no hue by name when the config lists its families'
   expect(report).toContain('color.neutral.hue has no effect: with color.families, set the hue of the neutral with hueFrom or hueHex.');
 });
 
-// A brand file states principles that hold for the whole library. Each component and part takes its look from them. The font of headings is one.
+// A brand file states principles that hold for the whole library. Each component and part takes its look from them. The font of headings is one,
+// and so is the color of surfaces, which every card, field and panel shares.
 it('has no setting for a single component or part', () => {
   const folder = path.join(import.meta.dirname, '..', '..', 'src', 'components');
   const components = fs.globSync('*/*/', { cwd: folder }).map((one) => path.basename(one).replaceAll('-', ''));
@@ -147,5 +156,5 @@ it('has no setting for a single component or part', () => {
   const words = settingsOfSchema().flatMap(({ path: setting }) => setting.toLowerCase().split(/[.[\]]+/));
   const named = words.filter((word) => [...components, ...parts].some((part) => word === part || word === `${part}s`) || word.endsWith('action'));
   expect(components.length).toBeGreaterThan(200);
-  expect([...new Set(named)]).toEqual(['headings']);
+  expect([...new Set(named)]).toEqual(['headings', 'surface']);
 });

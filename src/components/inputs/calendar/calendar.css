@@ -4,7 +4,7 @@
     inline-size: fit-content;
     max-inline-size: 100%;
     padding: var(--cf-space-200);
-    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-container);
     border-radius: var(--cf-radius-container);
     background: var(--cf-color-background-surface);
     color: var(--cf-color-text-primary);

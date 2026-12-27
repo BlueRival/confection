@@ -87,8 +87,8 @@
     min-width: 0;
     min-block-size: var(--cf-size-target-comfortable);
     padding-inline: var(--cf-space-150);
-    border-inline-start: var(--cf-border-width-heavy) solid transparent;
-    border-radius: var(--cf-radius-control);
+    border-inline-start: var(--cf-border-width-edge) solid transparent;
+    border-radius: var(--cf-radius-action);
     color: var(--cf-color-text-primary);
     font-family: var(--cf-type-body-md-font-family);
     font-weight: var(--cf-font-weight-medium);
@@ -223,7 +223,7 @@
 
   @media (forced-colors: active) {
     .cf-side-navigation__link[aria-current="page"] {
-      border-inline-start-color: Highlight;
+      border-inline-start: var(--cf-border-width-heavy) solid Highlight;
     }
   }
 }

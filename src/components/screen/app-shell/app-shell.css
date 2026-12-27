@@ -71,7 +71,7 @@
     flex: 1 1 calc(var(--cf-space-1200) * 3);
     min-width: 0;
     padding: var(--cf-space-250);
-    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-container);
     border-radius: var(--cf-radius-container);
     background: var(--cf-color-background-surface);
   }

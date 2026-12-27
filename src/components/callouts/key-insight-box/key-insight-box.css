@@ -9,7 +9,7 @@
     padding: var(--cf-space-250);
     background: var(--cf-color-background-brand-subtle);
     border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
-    border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
+    border-inline-start: max(var(--cf-border-width-edge), var(--cf-border-width-thin)) solid var(--cf-color-border-brand);
     border-radius: var(--cf-radius-container);
     color: var(--cf-color-text-primary);
   }
