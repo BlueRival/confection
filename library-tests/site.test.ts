@@ -117,7 +117,7 @@ describe('the examples of the page', () => {
   });
 
   it('start in three commands on the project page, the same ones as in the guide', () => {
-    const [, commands = 'none'] = /```shell [^\n]+\n(.*?)```/s.exec(read(PAGE, 'examples', '2-use.md')) ?? [];
+    const [, commands = 'none'] = /```shell [^\n]+\n(.*?)```/s.exec(read(PAGE, 'examples', '3-use.md')) ?? [];
     const guide = read(GUIDE);
     expect(
       commands
