@@ -1,4 +1,7 @@
-// The demo page of one brand. Every brand folder has the same page; only its library differs.
+// The demo page of one brand. Every brand has the same screen; only its library differs.
+import { screen } from './screen.js';
+
+document.body.innerHTML = screen;
 
 const channels = [
   { value: 'email', label: 'By email', phrase: 'by email' },

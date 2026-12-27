@@ -140,8 +140,8 @@ describe('the examples of the page', () => {
     expect(missing).toEqual([]);
   });
 
-  it('use only elements of the library, in the examples and in each demo page', () => {
-    const used = [...EXAMPLES, ...DEMO_PAGES.map((file) => read(PUBLIC, 'demo', file))].flatMap((code) => [
+  it('use only elements of the library, in the examples and in the demo', () => {
+    const used = [...EXAMPLES, read(PUBLIC, 'demo', 'screen.js')].flatMap((code) => [
       ...Array.from(code.matchAll(/<(cf-[a-z0-9-]+)/g), (match) => match[1] ?? ''),
       ...Array.from(code.matchAll(/\bCf([A-Z][A-Za-z]*)\b/g), (match) => `cf-${(match[1] ?? '').replaceAll(/(?<!^)([A-Z])/g, '-$1').toLowerCase()}`),
     ]);

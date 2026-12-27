@@ -82,6 +82,12 @@ describe('the demo of each brand', () => {
     expect(fs.readFileSync(path.join(folder, 'public/demo/acme/styles.css'), 'utf8')).toContain('acme.json');
   });
 
+  it('has the scripts of the screen that the demo pages share', async () => {
+    write('public/demo/screen.js', 'export const screen = `<cf-card></cf-card>`;');
+    await run();
+    expect(filesIn('public/demo/harbor')).toContain('html/cf-card.js');
+  });
+
   it('has the scripts of the sample app too', async () => {
     write('public/app/screen.js', "el('cf-card', {}, el('cf-button'))");
     await run();
