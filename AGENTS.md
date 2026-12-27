@@ -25,7 +25,8 @@ The library achieves compatibility with as many valid, polished corporate brands
 - The library is open source. People outside this project depend on it.
 - Names of tags, settings, slots, events, tokens and config keys are stable. A change that breaks a user of the library comes with an upgrade note.
 - Defaults suit the public. What staff tools need, such as compact tables, is a setting.
-- Nothing in this repository names a company, an account, a host or a customer.
+- Nothing in this repository names a company, an account, a host or a customer. One exception: the project page names real companies whose
+  public design is similar to a sample company, as examples, and says that they have no connection with confection.
 
 ## Tests of brands and frameworks
 
