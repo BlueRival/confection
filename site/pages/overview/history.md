@@ -1,3 +1,7 @@
+## 0.4.38 - 2026-12-27
+
+- Internal: Clearer texts above the custom component buttons on the website.
+
 ## 0.4.37 - 2026-12-27
 
 - Internal: The website shows the demo libraries on one page with a brand selector.
