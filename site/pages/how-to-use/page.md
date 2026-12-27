@@ -419,8 +419,8 @@ npm uninstall design-system confection
 Delete `packages/design-system/` and `brand.json`. Remove the library's imports, tags and stylesheet links from your app. If you added a `prebuild` entry for confection, remove it from `package.json`.
 
 <div class="confection-request">
-<h3>One screen left on the old framework</h3>
-<p>Every screen has moved except one. It holds the pricing grid, and the person who wrote it has left. A grid built for your library could run in the old page today and in the new one later.</p>
+<h3>When your app needs one more component</h3>
+<p>An app can need something that no ready-made library has. You can ask BlueRival for a custom component that works with your confection library.</p>
 <p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20How%20to%20use%20page%2C%20after%20the%20questions">Request a custom component</a></p>
 </div>
 

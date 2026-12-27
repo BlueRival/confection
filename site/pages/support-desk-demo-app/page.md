@@ -23,7 +23,7 @@ The brand files: [Harbor](/oss/confection/overview/_assets/brands/harbor.json), 
 - Select Save to see your alert settings in one sentence.
 
 <div class="confection-request">
-<h3>One bad row at a time</h3>
-<p>When you test a ticket import, you fix the row named in the error message and try again, only to find the next bad row. An import preview in your library could mark all the rows that need fixing at once.</p>
+<h3>Custom components in your brand's style</h3>
+<p>A component added from another library often looks different from the rest of the app. You can ask BlueRival for one that uses the colors, fonts and corners in your brand file.</p>
 <p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20Support%20desk%20app%20page%2C%20after%20the%20app">Request a custom component</a></p>
 </div>

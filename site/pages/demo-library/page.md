@@ -9,8 +9,8 @@ Developers can browse 21 groups or search by name. Find a data table, read when 
 Designers can see how each component looks in light and dark mode, and look up 506 tokens (named values such as colors and sizes) and 184 icons.
 
 <div class="confection-request">
-<h3>On next sprint's list again</h3>
-<p>The scheduler has been on the list since spring, and people still keep the bookings in a spreadsheet. A scheduler in your library could handle the bookings in this app and in the next one.</p>
+<h3>Ask for a component to be changed or made</h3>
+<p>If you have looked through several component libraries, you have seen good ones that were not quite right for your app. You can ask BlueRival to change a confection component or make a new one.</p>
 <p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20Demo%20library%20page%2C%20under%20the%20introduction">Request a custom component</a></p>
 </div>
 
@@ -104,7 +104,7 @@ Choose a sample brand. The brand file and the library below change with it. To b
 <iframe class="confection-library" name="demo-library" title="Harbor component library" src="/oss/confection/demo-library/_assets/library/harbor/index"></iframe>
 
 <div class="confection-request">
-<h3>The sketch showed more</h3>
-<p>The design had a seat map. The release had a dropdown of seat numbers, because the library had no seat map. A component made from the original sketch could show which seats are side by side.</p>
+<h3>A component your app still needs</h3>
+<p>This library may have most of what your app needs and still lack one thing. You can ask BlueRival to make that component to match your brand.</p>
 <p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20Demo%20library%20page%2C%20under%20the%20browser">Request a custom component</a></p>
 </div>
