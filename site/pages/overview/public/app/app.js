@@ -6,7 +6,7 @@ import { map } from './map.js';
 import { monitoring } from './monitoring.js';
 import { overview } from './overview.js';
 import { planning } from './planning.js';
-import { MENU, frame } from './shell.js';
+import { frame, titleOf } from './shell.js';
 import { newShipment, shipmentList } from './shipments.js';
 
 const SCREENS = { overview, monitoring, map, shipments: shipmentList, planning, finance, admin };
@@ -32,9 +32,8 @@ function open() {
   if (!isWaiting()) {
     sessionStorage.setItem(PLACE, id);
   }
-  document.title = MENU.find((item) => item.id === id).label;
-  show(id, SCREENS[id]());
-  scrollTo(0, 0);
+  document.title = titleOf(id);
+  void show(id, SCREENS[id]());
 }
 addEventListener('hashchange', open);
 addEventListener('storage', ({ key, newValue }) => key === PLACE && isWaiting() && location.replace(`#${newValue}`));
