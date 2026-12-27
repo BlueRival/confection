@@ -4,15 +4,23 @@ Your website and app may use different code and still need matching buttons. Fro
 
 At shift change, a support team lead checks whether waits are getting longer. This screen shows how many tickets are open, how long a first reply takes and how many customers have waited over an hour. Each figure shows the change from the previous period.
 
-Harbor, Orchard and Voltage are made-up companies. All three use the same app code. Only the brand file changes. That file sets the colors, fonts, line thickness and how round the corners are. The data is made up and nothing is saved.
+Harbor, Orchard and Voltage are sample brands. All three use the same app code. Only the brand file changes. That file sets the colors, fonts, line thickness and how round the corners are. The data is made up and nothing is saved.
 
 ## Team lead's support desk {#app}
 
-<div class="confection-app-bar"><nav aria-label="Support desk brands"><a href="/oss/confection/overview/_assets/demo/harbor" target="support-desk" data-brand="harbor" aria-current="true">Harbor</a><a href="/oss/confection/overview/_assets/demo/orchard" target="support-desk" data-brand="orchard">Orchard</a><a href="/oss/confection/overview/_assets/demo/voltage" target="support-desk" data-brand="voltage">Voltage</a></nav><button type="button" class="confection-theme" aria-pressed="false" hidden>Dark mode</button></div>
+<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Sample brand</legend><label><input type="radio" name="confection-brand" value="harbor" data-page="/oss/confection/overview/_assets/demo/harbor" checked><span>Harbor</span></label><label><input type="radio" name="confection-brand" value="orchard" data-page="/oss/confection/overview/_assets/demo/orchard"><span>Orchard</span></label><label><input type="radio" name="confection-brand" value="voltage" data-page="/oss/confection/overview/_assets/demo/voltage"><span>Voltage</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
 
-<iframe class="confection-library confection-app" name="support-desk" title="Support desk app" src="/oss/confection/overview/_assets/demo/harbor"></iframe>
+<iframe class="confection-library confection-app" name="demo" data-fit title="Support desk app" src="/oss/confection/overview/_assets/demo/harbor"></iframe>
 
-The brand files: [Harbor](/oss/confection/overview/_assets/brands/harbor.json), [Orchard](/oss/confection/overview/_assets/brands/orchard.json), [Voltage](/oss/confection/overview/_assets/brands/voltage.json)
+<div class="confection-brand" data-brand="harbor">
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the Harbor Brand File</a> <a href="/oss/confection/overview/_assets/demo/harbor">Open the Harbor app on its own page</a></p>
+</div>
+<div class="confection-brand" data-brand="orchard" hidden>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/orchard.json" download="orchard.json">Download the Orchard Brand File</a> <a href="/oss/confection/overview/_assets/demo/orchard">Open the Orchard app on its own page</a></p>
+</div>
+<div class="confection-brand" data-brand="voltage" hidden>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/voltage.json" download="voltage.json">Download the Voltage Brand File</a> <a href="/oss/confection/overview/_assets/demo/voltage">Open the Voltage app on its own page</a></p>
+</div>
 
 ## Things to try {#try}
 

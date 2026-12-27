@@ -427,5 +427,5 @@ Delete `packages/design-system/` and `brand.json`. Remove the library's imports,
 ## Next steps {#next}
 
 - [Demo component library in three styles](/oss/confection/demo-library)
-- [Harbor sample back office app](/oss/confection/harbor-demo-app)
+- [Parcel app, a sample back office app](/oss/confection/parcel-demo-app)
 - [Full confection documentation](https://github.com/BlueRival/confection#readme)

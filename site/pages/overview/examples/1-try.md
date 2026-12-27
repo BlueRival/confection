@@ -87,9 +87,9 @@ The component browser is a catalog with a page for each of the library's 350 com
 The parcel app has the seven screens that most back office apps need, such as a dashboard, a searchable table, a map, a form and requests to approve. It tracks parcels, and all its data is made up.
 
 <div class="confection-browsers">
-<a class="confection-browser confection-look-harbor" href="/oss/confection/harbor-demo-app"><strong>Harbor parcel app</strong><em>Open parcel app</em></a>
-<a class="confection-browser confection-look-orchard" href="/oss/confection/orchard-demo-app"><strong>Orchard parcel app</strong><em>Open parcel app</em></a>
-<a class="confection-browser confection-look-voltage" href="/oss/confection/voltage-demo-app"><strong>Voltage parcel app</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-harbor" href="/oss/confection/parcel-demo-app?brand=harbor"><strong>Harbor parcel app</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-orchard" href="/oss/confection/parcel-demo-app?brand=orchard"><strong>Orchard parcel app</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-voltage" href="/oss/confection/parcel-demo-app?brand=voltage"><strong>Voltage parcel app</strong><em>Open parcel app</em></a>
 </div>
 
 ### Explore the support desk app
