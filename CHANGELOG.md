@@ -6,6 +6,13 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.9.0 - 2026-12-27
+
+- Added: `cf-button` copies text to the clipboard, with `copy-value` or `copy-from`, the method `copy()`, and the events `cf-copy` and `cf-copy-error`.
+- Changed: `cf-copy-to-clipboard` is removed. To upgrade: use `<cf-button variant="secondary" copy-value="..." label="...">`. `target` is now `copy-from`, `icon-only` is `show="icon"`, and `state` is `copy-state`. `duration` is gone: the result always shows for two seconds. For `inline`, see the example "Value to copy".
+- Changed: the part `status` of `cf-code-block` is removed, because the copy button announces the result. To upgrade: remove styles for `::part(status)`.
+- Fixed: the copy button of a code block says "Could not copy" when the browser refuses. It said nothing.
+
 ## 0.8.0 - 2026-12-27
 
 - Added: `cf-button` has `show`, with the values `both`, `icon` and `label`, and the settings `toggle`, `pressed`, `badge`, `dot`, `badge-label`, `no-tooltip` and `tooltip-placement`.
