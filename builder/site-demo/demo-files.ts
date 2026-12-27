@@ -3,10 +3,21 @@
 
 const IMPORT = /(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/gu;
 
+/** What the first group of a pattern finds in a text, each once, in order of name. */
+function namesFound(text: string, pattern: RegExp): string[] {
+  return [...new Set(Array.from(text.matchAll(pattern), (match) => match[1] ?? ''))].toSorted((a, b) => (a < b ? -1 : 1));
+}
+
 /** The elements with the prefix that a page names, the ones in templates included, each once, in order of name. */
 export function elementsOf(page: string, prefix: string): string[] {
   const tag = new RegExp(`<(${prefix}-[a-z0-9-]+)[\\s>/]`, 'gu');
-  return [...new Set(Array.from(page.matchAll(tag), (match) => match[1] ?? ''))].toSorted();
+  return namesFound(page, tag);
+}
+
+/** The elements with the prefix that a script of the sample app makes with its function `el`, each once, in order of name. */
+export function elementsMadeBy(code: string, prefix: string): string[] {
+  const call = new RegExp(`\\bel\\(\\s*'(${prefix}-[a-z0-9-]+)'`, 'gu');
+  return namesFound(code, call);
 }
 
 /** The files of the same folder that a script imports. An import from anywhere else throws: the demo serves one folder. */

@@ -1,0 +1,23 @@
+## Inside the parcel delivery app {#about}
+
+confection reads a company's colors, fonts and corners from one brand file. It builds a component library: 350 ready-made parts for web apps and pages. Teams reuse its tables, charts and maps across apps for a consistent look without rebuilding each part.
+
+This sample is a back office app, the software a company's own staff use to run the business. The company, Voltage Parcel, is made up. Track shipments, plan deliveries or review finances to see how one library supplies the parts for every screen.
+
+All the data is made up, and nothing is saved. You can compare three looks: Harbor, Orchard and Voltage, each a made-up company. All three run the same app code. Only the brand file changes, the file with the colors, fonts, corners and line thickness.
+
+## Voltage back office {#app}
+
+<div class="confection-app-bar"><nav aria-label="Parcel app brands"><a href="/oss/confection/harbor-demo-app">Harbor</a><a href="/oss/confection/orchard-demo-app">Orchard</a><a href="/oss/confection/voltage-demo-app" aria-current="page">Voltage</a></nav><button type="button" class="confection-theme" aria-pressed="false" hidden>Dark mode</button></div>
+
+<iframe class="confection-library confection-app" title="Voltage back office" src="/oss/confection/overview/_assets/app/voltage"></iframe>
+
+[Full-page Voltage app](/oss/confection/overview/_assets/app/voltage)
+
+## Things to try {#try}
+
+- Compare the load across six hubs.
+- Check a state's figures on the delivery map.
+- Create a shipment.
+- Find a task's dates on the Gantt chart.
+- Review the alert rules in Administration.

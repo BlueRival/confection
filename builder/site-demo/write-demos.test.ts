@@ -52,6 +52,7 @@ beforeEach(() => {
   write('public/demo/harbor.html', '<cf-button>Save</cf-button>');
   write('public/demo/acme.html', '<acme-card></acme-card>');
   write('public/demo/harbor/html/p-old.js', '');
+  write('public/app/app.js', '');
 });
 afterEach(() => removeWhole(folder));
 
@@ -79,6 +80,17 @@ describe('the demo of each brand', () => {
     await run();
     expect(filesIn('public/demo/acme').filter((file) => file.endsWith('.js'))).toEqual(['html/acme-card.js', 'html/p-2.js']);
     expect(fs.readFileSync(path.join(folder, 'public/demo/acme/styles.css'), 'utf8')).toContain('acme.json');
+  });
+
+  it('has the scripts of the sample app too', async () => {
+    write('public/app/screen.js', "el('cf-card', {}, el('cf-button'))");
+    await run();
+    expect(filesIn('public/demo/harbor').filter((file) => file.endsWith('.js'))).toEqual([
+      'html/cf-button.js',
+      'html/cf-card.js',
+      'html/p-1.js',
+      'html/p-2.js',
+    ]);
   });
 
   it('removes what an earlier run wrote', async () => {

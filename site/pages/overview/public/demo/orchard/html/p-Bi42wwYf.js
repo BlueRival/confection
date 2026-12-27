@@ -1,0 +1,2 @@
+const t=500;function n({labels:t,current:n,key:e,typed:s}){const c=s+e.toLowerCase();const o=c.length>1&&[...c].every((t=>t===c.charAt(0)))?c.charAt(0):c;const r=Math.max(0,o.length>1?n:n+1);const a=[...t.keys()].map((n=>(r+n)%t.length)).find((n=>(t[n]??"").trim().toLowerCase().startsWith(o)));return{typed:c,index:a??-1}}export{t as T,n as t};
+//# sourceMappingURL=p-Bi42wwYf.js.map

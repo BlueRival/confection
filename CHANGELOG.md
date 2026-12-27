@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.10 - 2026-12-27
+
+- Internal: the website shows a complete sample back office app in three brands.
+
 ## 0.4.9 - 2026-12-27
 
 - Internal: the project page shows the three component browsers first, and each demo library page explains itself.

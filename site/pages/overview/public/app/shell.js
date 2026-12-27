@@ -1,0 +1,76 @@
+// The frame around every screen: the header, the menu on the left, the command palette, and the messages in the corner.
+import { el } from './dom.js';
+
+export const MENU = [
+  { id: 'overview', label: 'Overview', icon: 'home' },
+  { id: 'monitoring', label: 'Monitoring', icon: 'activity' },
+  { id: 'map', label: 'Delivery map', icon: 'map' },
+  { id: 'shipments', label: 'Shipments', icon: 'package' },
+  { id: 'planning', label: 'Planning', icon: 'calendar' },
+  { id: 'finance', label: 'Finance', icon: 'chart' },
+  { id: 'admin', label: 'Administration', icon: 'settings' },
+];
+
+/** Shows a message in the corner, with an action when it has one. */
+export function say(message, { variant = 'success', actionLabel, onAction } = {}) {
+  const toast = el('cf-toast', { variant, duration: 6000, ...(actionLabel ? { actionLabel, on: { 'cf-action': onAction } } : {}) }, message);
+  document.querySelector('cf-toast-region').append(toast);
+}
+
+const header = (brand, openPalette) =>
+  el(
+    'cf-app-header',
+    { slot: 'header', serviceName: `${brand} Parcel`, accountName: 'Operations', href: '#overview' },
+    el('cf-button', { slot: 'actions', variant: 'secondary', size: 'sm', iconStart: 'search', on: { click: openPalette } }, 'Search'),
+    el('cf-user-menu', {
+      slot: 'actions',
+      name: 'Dana Ortiz',
+      account: 'Administrator',
+      avatarOnly: true,
+      items: [
+        { label: 'Your settings', value: 'admin', icon: 'settings' },
+        { label: 'Sign out', value: 'out', icon: 'log-out', divider: true },
+      ],
+      on: {
+        'cf-select': ({ detail }) =>
+          detail.value === 'admin' ? (location.hash = '#admin') : say('This is a sample app, so you stay signed in.', { variant: 'info' }),
+      },
+    }),
+  );
+
+const palette = (commands) =>
+  el('cf-command-palette', {
+    hotkey: 'k',
+    label: 'Search the app',
+    placeholder: 'Search screens and actions',
+    commands: [
+      ...MENU.map(({ id, label, icon }) => ({ label, icon, group: 'Go to', value: id })),
+      ...commands.map(({ label, icon, value }) => ({ label, icon, group: 'Actions', value })),
+    ],
+    on: {
+      'cf-select': ({ detail }) => {
+        const action = commands.find(({ value }) => value === detail.value);
+        location.hash = action ? action.screen : detail.value;
+        action?.run();
+      },
+    },
+  });
+
+/** Puts the frame on the page and returns the function that shows a screen in it. */
+export function frame(brand, commands) {
+  const search = palette(commands);
+  const menu = el('cf-side-navigation', { slot: 'nav', label: 'Screens' });
+  const main = el('div', { class: 'app-screen' });
+  const shell = el(
+    'cf-app-shell',
+    {},
+    header(brand, () => (search.open = true)),
+    menu,
+    main,
+  );
+  document.body.replaceChildren(shell, search, el('cf-toast-region'));
+  return (id, content) => {
+    menu.items = MENU.map(({ id: item, label, icon }) => ({ label, icon, href: `#${item}`, current: item === id }));
+    main.replaceChildren(...content);
+  };
+}
