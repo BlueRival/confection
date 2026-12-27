@@ -1,3 +1,7 @@
+## 0.6.1 - 2026-12-27
+
+- Internal: a slow npm no longer stops the releases after it.
+
 ## 0.6.0 - 2026-12-27
 
 - Added: a group "Examples" in the component browser, with whole layouts to copy.
