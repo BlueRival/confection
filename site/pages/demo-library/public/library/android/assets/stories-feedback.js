@@ -1,4 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_LQOWSNCX as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>s,default:()=>te}),te,i,a,o,s;function ne(){return(ne=e((()=>{n(),te={render:r,title:`Components/Feedback/Alert banner`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},dismissible:{control:`boolean`,name:`dismissible`,description:`Shows a button that dismisses the banner.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},edgeToEdge:{control:`boolean`,name:`edgeToEdge`,description:`For a banner from one edge of the window to the other, such as one above the header: square corners and no line at the end.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},heading:{control:`text`,name:`heading`,description:`The title of the message.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},live:{control:`boolean`,name:`live`,description:`Announces the banner to assistive technology as an alert, in place of a status.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`info`,`success`,`warning`,`error`,`emergency`],name:`variant`,description:`The kind of message: info, success, warning, error, or emergency.`,table:{category:`Settings`,type:{summary:`'info' | 'success' | 'warning' | 'error' | 'emergency'`},defaultValue:{summary:`"info"`}}},"cf-alert-banner slot ":{name:`default`,description:`The message body.`,control:!1,table:{category:`Slots`}},"cf-alert-banner slot actions":{name:`actions`,description:`Links or buttons for the next step.`,control:!1,table:{category:`Slots`}},"cf-alert-banner event cf-close":{name:`cf-close`,description:`When the user dismisses the banner. Cancelable.`,control:!1,table:{category:`Events`,type:{summary:`{ reason: "close-button"; }`}}}},parameters:{layout:`fullscreen`,docs:{description:{component:`A message for a whole page or service, full width at the top of the content.
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_FRFFSHHU as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>s,default:()=>te}),te,i,a,o,s;function ne(){return(ne=e((()=>{n(),te={render:r,title:`Components/Feedback/Alert banner`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},dismissible:{control:`boolean`,name:`dismissible`,description:`Shows a button that dismisses the banner.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},edgeToEdge:{control:`boolean`,name:`edgeToEdge`,description:`For a banner from one edge of the window to the other, such as one above the header: square corners and no line at the end.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},heading:{control:`text`,name:`heading`,description:`The title of the message.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},live:{control:`boolean`,name:`live`,description:`Announces the banner to assistive technology as an alert, in place of a status.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`info`,`success`,`warning`,`error`,`emergency`],name:`variant`,description:`The kind of message: info, success, warning, error, or emergency.`,table:{category:`Settings`,type:{summary:`'info' | 'success' | 'warning' | 'error' | 'emergency'`},defaultValue:{summary:`"info"`}}},"cf-alert-banner slot ":{name:`default`,description:`The message body.`,control:!1,table:{category:`Slots`}},"cf-alert-banner slot actions":{name:`actions`,description:`Links or buttons for the next step.`,control:!1,table:{category:`Slots`}},"cf-alert-banner event cf-close":{name:`cf-close`,description:`When the user dismisses the banner. Cancelable.`,control:!1,table:{category:`Events`,type:{summary:`{ reason: "close-button"; }`}}}},parameters:{layout:`fullscreen`,docs:{description:{component:`A message for a whole page or service, full width at the top of the content.
 
 \`<cf-alert-banner>\``},story:{inline:!1,height:`320px`}},confection:{guidance:`## When to use
 
@@ -40,7 +40,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`callout\`](?path=/docs/components-callouts-callout--docs), [\`warning-callout\`](?path=/docs/components-callouts-warning-callout--docs), [\`error-callout\`](?path=/docs/components-callouts-error-callout--docs): the same family, for a section of a page.
 - [\`toast\`](?path=/docs/components-feedback-toast--docs): a message about an action that just happened.
 - [\`error-summary\`](?path=/docs/components-inputs-error-summary--docs): the list of errors on a form page.
-- [\`button\`](?path=/docs/components-actions-button--docs), [\`link\`](?path=/docs/components-actions-link--docs): the actions inside the banner.`,components:{"cf-alert-banner":{attributes:{dismissible:`dismissible`,edgeToEdge:`edge-to-edge`,heading:`heading`,live:`live`,variant:`variant`},defaults:{dismissible:!1,edgeToEdge:!1,heading:``,live:!1,variant:`info`}}},events:[`cf-close`]}}},i={name:`Information with a link`,args:{dismissible:!0,edgeToEdge:!1,heading:`Scheduled maintenance Saturday, 6:00 to 9:00 a.m. UTC`,live:!1,variant:`info`,innerHTML:`The request portal is unavailable during this time. Workloads that are already running are not affected.<a slot="actions" href="#notice">Read the maintenance notice</a>`},parameters:{confection:{tag:`cf-alert-banner`}}},a={name:`Warning that is announced`,args:{dismissible:!1,edgeToEdge:!1,heading:`Certificate expires in 14 days`,live:!0,variant:`warning`,innerHTML:`The TLS certificate for storefront-prod expires on November 13. Renew it before then to avoid an outage.<a slot="actions" href="#renew">Renew certificate</a>`},parameters:{confection:{tag:`cf-alert-banner`}}},o={name:`Error without actions`,args:{dismissible:!1,edgeToEdge:!1,heading:`Billing is detached from 3 projects`,live:!1,variant:`error`,innerHTML:`Workloads in these projects cannot start new resources until a billing account is linked again.`},parameters:{confection:{tag:`cf-alert-banner`}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+- [\`button\`](?path=/docs/components-actions-button--docs), [\`link\`](?path=/docs/components-actions-link--docs): the actions inside the banner.`,components:{"cf-alert-banner":{attributes:{dismissible:`dismissible`,edgeToEdge:`edge-to-edge`,heading:`heading`,live:`live`,variant:`variant`},defaults:{dismissible:!1,edgeToEdge:!1,heading:``,live:!1,variant:`info`}}},events:[`cf-close`]}}},i={name:`Information with a link`,args:{dismissible:!0,edgeToEdge:!1,heading:`Scheduled maintenance Saturday, 6:00 to 9:00 a.m. UTC`,live:!1,variant:`info`,innerHTML:`The request portal is unavailable during this time. Workloads that are already
+running are not affected.<a slot="actions" href="#notice">Read the maintenance
+notice</a>`},parameters:{confection:{tag:`cf-alert-banner`}}},a={name:`Warning that is announced`,args:{dismissible:!1,edgeToEdge:!1,heading:`Certificate expires in 14 days`,live:!0,variant:`warning`,innerHTML:`The TLS certificate for storefront-prod expires on November 13. Renew it before
+then to avoid an outage.<a slot="actions" href="#renew">Renew certificate</a>`},parameters:{confection:{tag:`cf-alert-banner`}}},o={name:`Error without actions`,args:{dismissible:!1,edgeToEdge:!1,heading:`Billing is detached from 3 projects`,live:!1,variant:`error`,innerHTML:`Workloads in these projects cannot start new resources until a billing account
+is linked again.`},parameters:{confection:{tag:`cf-alert-banner`}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
   "name": "Information with a link",
   "args": {
     "dismissible": true,
@@ -48,7 +52,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "heading": "Scheduled maintenance Saturday, 6:00 to 9:00 a.m. UTC",
     "live": false,
     "variant": "info",
-    "innerHTML": "The request portal is unavailable during this time. Workloads that are already running are not affected.<a slot=\\"actions\\" href=\\"#notice\\">Read the maintenance notice</a>"
+    "innerHTML": "The request portal is unavailable during this time. Workloads that are already\\nrunning are not affected.<a slot=\\"actions\\" href=\\"#notice\\">Read the maintenance\\nnotice</a>"
   },
   "parameters": {
     "confection": {
@@ -63,7 +67,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "heading": "Certificate expires in 14 days",
     "live": true,
     "variant": "warning",
-    "innerHTML": "The TLS certificate for storefront-prod expires on November 13. Renew it before then to avoid an outage.<a slot=\\"actions\\" href=\\"#renew\\">Renew certificate</a>"
+    "innerHTML": "The TLS certificate for storefront-prod expires on November 13. Renew it before\\nthen to avoid an outage.<a slot=\\"actions\\" href=\\"#renew\\">Renew certificate</a>"
   },
   "parameters": {
     "confection": {
@@ -78,7 +82,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "heading": "Billing is detached from 3 projects",
     "live": false,
     "variant": "error",
-    "innerHTML": "Workloads in these projects cannot start new resources until a billing account is linked again."
+    "innerHTML": "Workloads in these projects cannot start new resources until a billing account\\nis linked again."
   },
   "parameters": {
     "confection": {
@@ -116,14 +120,20 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`no-results-state\`](?path=/docs/components-feedback-no-results-state--docs), [\`error-state\`](?path=/docs/components-feedback-error-state--docs), [\`loading-state\`](?path=/docs/components-feedback-loading-state--docs): other reasons for no content.
 - [\`data-table\`](?path=/docs/components-data-display-data-table--docs): shows its own empty message, which follows these content rules.
-- [\`button\`](?path=/docs/components-actions-button--docs): the actions.`,components:{"cf-empty-state":{attributes:{bordered:`bordered`,heading:`heading`,headingLevel:`heading-level`,iconName:`icon-name`},defaults:{bordered:!1,heading:``,headingLevel:2,iconName:`folder`}}},events:[]}}},c={name:`First use with an action`,args:{bordered:!1,heading:`You have no projects yet`,headingLevel:2,iconName:`cloud`,innerHTML:`A project holds the resources for one workload in one environment. Request your first project and the records team sets it up within 2 business days.<cf-button slot="actions">Request a project</cf-button><a slot="actions" href="#guide">Read the guide</a>`},parameters:{confection:{tag:`cf-empty-state`}}},l={name:`Cleared list with a border`,args:{bordered:!0,heading:`No approvals waiting`,headingLevel:2,iconName:`success`,innerHTML:`You have approved or returned every request assigned to you. New requests appear here and arrive by email.<a slot="actions" href="#history">View approval history</a>`},parameters:{confection:{tag:`cf-empty-state`}}},u={name:`Nothing shared yet`,args:{bordered:!0,heading:`No budgets are shared with you`,headingLevel:3,iconName:`lock`,innerHTML:`Budgets appear here when a project owner adds you as a viewer. Ask the owner of the project.`},parameters:{confection:{tag:`cf-empty-state`}}},d=[`Sample1`,`Sample2`,`Sample3`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+- [\`button\`](?path=/docs/components-actions-button--docs): the actions.`,components:{"cf-empty-state":{attributes:{bordered:`bordered`,heading:`heading`,headingLevel:`heading-level`,iconName:`icon-name`},defaults:{bordered:!1,heading:``,headingLevel:2,iconName:`folder`}}},events:[]}}},c={name:`First use with an action`,args:{bordered:!1,heading:`You have no projects yet`,headingLevel:2,iconName:`cloud`,innerHTML:`A project holds the resources for one workload in one environment. Request your
+first project and the records team sets it up within 2 business
+days.<cf-button slot="actions">Request a
+project</cf-button><a slot="actions" href="#guide">Read the guide</a>`},parameters:{confection:{tag:`cf-empty-state`}}},l={name:`Cleared list with a border`,args:{bordered:!0,heading:`No approvals waiting`,headingLevel:2,iconName:`success`,innerHTML:`You have approved or returned every request assigned to you. New requests appear
+here and arrive by email.<a slot="actions" href="#history">View approval
+history</a>`},parameters:{confection:{tag:`cf-empty-state`}}},u={name:`Nothing shared yet`,args:{bordered:!0,heading:`No budgets are shared with you`,headingLevel:3,iconName:`lock`,innerHTML:`Budgets appear here when a project owner adds you as a viewer. Ask the owner of
+the project.`},parameters:{confection:{tag:`cf-empty-state`}}},d=[`Sample1`,`Sample2`,`Sample3`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
   "name": "First use with an action",
   "args": {
     "bordered": false,
     "heading": "You have no projects yet",
     "headingLevel": 2,
     "iconName": "cloud",
-    "innerHTML": "A project holds the resources for one workload in one environment. Request your first project and the records team sets it up within 2 business days.<cf-button slot=\\"actions\\">Request a project</cf-button><a slot=\\"actions\\" href=\\"#guide\\">Read the guide</a>"
+    "innerHTML": "A project holds the resources for one workload in one environment. Request your\\nfirst project and the records team sets it up within 2 business\\ndays.<cf-button slot=\\"actions\\">Request a\\nproject</cf-button><a slot=\\"actions\\" href=\\"#guide\\">Read the guide</a>"
   },
   "parameters": {
     "confection": {
@@ -137,7 +147,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "heading": "No approvals waiting",
     "headingLevel": 2,
     "iconName": "success",
-    "innerHTML": "You have approved or returned every request assigned to you. New requests appear here and arrive by email.<a slot=\\"actions\\" href=\\"#history\\">View approval history</a>"
+    "innerHTML": "You have approved or returned every request assigned to you. New requests appear\\nhere and arrive by email.<a slot=\\"actions\\" href=\\"#history\\">View approval\\nhistory</a>"
   },
   "parameters": {
     "confection": {
@@ -151,7 +161,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "heading": "No budgets are shared with you",
     "headingLevel": 3,
     "iconName": "lock",
-    "innerHTML": "Budgets appear here when a project owner adds you as a viewer. Ask the owner of the project."
+    "innerHTML": "Budgets appear here when a project owner adds you as a viewer. Ask the owner of\\nthe project."
   },
   "parameters": {
     "confection": {
@@ -197,7 +207,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`error-page\`](?path=/docs/components-page-error-page--docs): the full-page version for 404, 500, and 503.
 - [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs), [\`no-results-state\`](?path=/docs/components-feedback-no-results-state--docs), [\`loading-state\`](?path=/docs/components-feedback-loading-state--docs): other reasons for no content.
 - [\`incident-communication\`](?path=/docs/components-status-incident-communication--docs): the status entry that explains a wider failure.
-- [\`button\`](?path=/docs/components-actions-button--docs), [\`link\`](?path=/docs/components-actions-link--docs): the actions.`,components:{"cf-error-state":{attributes:{heading:`heading`,headingLevel:`heading-level`,reference:`reference`,retrying:`retrying`,statusHref:`status-href`,time:`time`,variant:`variant`},defaults:{heading:``,reference:``,retrying:!1,statusHref:`#status`,time:``,variant:`region`}}},events:[`retry`]}}},f={name:`Region error with a reference`,args:{heading:`We could not load the budget summary`,reference:`7F3K-92QD`,retrying:!1,statusHref:`#status`,time:`14:32 UTC`,variant:`region`,innerHTML:`Your data is safe and nothing was changed. Try again in a few minutes. If the problem continues, contact the records team.`},parameters:{confection:{tag:`cf-error-state`}}},p={name:`Page error`,args:{heading:`We could not load your projects`,reference:``,retrying:!1,statusHref:`#status`,time:``,variant:`page`,innerHTML:`Your projects and their settings are safe. Try again in a few minutes. If the problem continues, contact the records team and give them the reference code.`},parameters:{confection:{tag:`cf-error-state`}}},m={name:`Retrying after a failed save`,args:{heading:`We could not save your changes`,reference:`Q82M-41TB`,retrying:!0,statusHref:`#status`,time:``,variant:`region`,innerHTML:`Your changes are not saved. They stay on this page, so you can try again without entering them a second time.`},parameters:{confection:{tag:`cf-error-state`}}},ce=[`Sample1`,`Sample2`,`Sample3`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+- [\`button\`](?path=/docs/components-actions-button--docs), [\`link\`](?path=/docs/components-actions-link--docs): the actions.`,components:{"cf-error-state":{attributes:{heading:`heading`,headingLevel:`heading-level`,reference:`reference`,retrying:`retrying`,statusHref:`status-href`,time:`time`,variant:`variant`},defaults:{heading:``,reference:``,retrying:!1,statusHref:`#status`,time:``,variant:`region`}}},events:[`retry`]}}},f={name:`Region error with a reference`,args:{heading:`We could not load the budget summary`,reference:`7F3K-92QD`,retrying:!1,statusHref:`#status`,time:`14:32 UTC`,variant:`region`,innerHTML:`Your data is safe and nothing was changed. Try again in a few minutes. If the
+problem continues, contact the records team.`},parameters:{confection:{tag:`cf-error-state`}}},p={name:`Page error`,args:{heading:`We could not load your projects`,reference:``,retrying:!1,statusHref:`#status`,time:``,variant:`page`,innerHTML:`Your projects and their settings are safe. Try again in a few minutes. If the
+problem continues, contact the records team and give them the reference code.`},parameters:{confection:{tag:`cf-error-state`}}},m={name:`Retrying after a failed save`,args:{heading:`We could not save your changes`,reference:`Q82M-41TB`,retrying:!0,statusHref:`#status`,time:``,variant:`region`,innerHTML:`Your changes are not saved. They stay on this page, so you can try again without
+entering them a second time.`},parameters:{confection:{tag:`cf-error-state`}}},ce=[`Sample1`,`Sample2`,`Sample3`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
   "name": "Region error with a reference",
   "args": {
     "heading": "We could not load the budget summary",
@@ -206,7 +219,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "statusHref": "#status",
     "time": "14:32 UTC",
     "variant": "region",
-    "innerHTML": "Your data is safe and nothing was changed. Try again in a few minutes. If the problem continues, contact the records team."
+    "innerHTML": "Your data is safe and nothing was changed. Try again in a few minutes. If the\\nproblem continues, contact the records team."
   },
   "parameters": {
     "confection": {
@@ -222,7 +235,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "statusHref": "#status",
     "time": "",
     "variant": "page",
-    "innerHTML": "Your projects and their settings are safe. Try again in a few minutes. If the problem continues, contact the records team and give them the reference code."
+    "innerHTML": "Your projects and their settings are safe. Try again in a few minutes. If the\\nproblem continues, contact the records team and give them the reference code."
   },
   "parameters": {
     "confection": {
@@ -238,7 +251,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "statusHref": "#status",
     "time": "",
     "variant": "region",
-    "innerHTML": "Your changes are not saved. They stay on this page, so you can try again without entering them a second time."
+    "innerHTML": "Your changes are not saved. They stay on this page, so you can try again without\\nentering them a second time."
   },
   "parameters": {
     "confection": {
@@ -429,10 +442,22 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`copy-to-clipboard\`](?path=/docs/components-actions-copy-to-clipboard--docs), [\`export-button\`](?path=/docs/components-actions-export-button--docs), [\`toast\`](?path=/docs/components-feedback-toast--docs): announce through this component.
 - [\`toast\`](?path=/docs/components-feedback-toast--docs): a visible message that also reaches screen readers.
 - [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): a message that stays on the page.
-- [\`inline-validation-message\`](?path=/docs/components-feedback-inline-validation-message--docs): a message about one field.`,components:{"cf-live-region-announcer":{attributes:{},defaults:{}}},events:[`cf-announce`]}}},E={name:`Announcer on the page`,args:{innerHTML:`<p>An announcer is on this page. It draws nothing: it reads messages to people who use a screen reader.</p><cf-live-region-announcer></cf-live-region-announcer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},D={name:`Announcer beside content`,args:{innerHTML:`<p>12 results for "firewall". The announcer below this line reads the count aloud and draws nothing.</p><cf-live-region-announcer></cf-live-region-announcer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Announcer with a status line`,args:{innerHTML:`<p role="status">Saved 3 changes.</p><p>The announcer below this line reads the same words aloud and draws nothing.</p><cf-live-region-announcer></cf-live-region-announcer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k=[`Sample1`,`Sample2`,`Sample3`],E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
+- [\`inline-validation-message\`](?path=/docs/components-feedback-inline-validation-message--docs): a message about one field.`,components:{"cf-live-region-announcer":{attributes:{},defaults:{}}},events:[`cf-announce`]}}},E={name:`Announcer on the page`,args:{innerHTML:`<p>
+  An announcer is on this page. It draws nothing: it reads messages to people
+  who use a screen reader.
+</p>
+<cf-live-region-announcer></cf-live-region-announcer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},D={name:`Announcer beside content`,args:{innerHTML:`<p>
+  12 results for "firewall". The announcer below this line reads the count aloud
+  and draws nothing.
+</p>
+<cf-live-region-announcer></cf-live-region-announcer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Announcer with a status line`,args:{innerHTML:`<p role="status">Saved 3 changes.</p>
+<p>
+  The announcer below this line reads the same words aloud and draws nothing.
+</p>
+<cf-live-region-announcer></cf-live-region-announcer>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k=[`Sample1`,`Sample2`,`Sample3`],E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
   "name": "Announcer on the page",
   "args": {
-    "innerHTML": "<p>An announcer is on this page. It draws nothing: it reads messages to people who use a screen reader.</p><cf-live-region-announcer></cf-live-region-announcer>"
+    "innerHTML": "<p>\\n  An announcer is on this page. It draws nothing: it reads messages to people\\n  who use a screen reader.\\n</p>\\n<cf-live-region-announcer></cf-live-region-announcer>"
   },
   "parameters": {
     "controls": {
@@ -445,7 +470,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "Announcer beside content",
   "args": {
-    "innerHTML": "<p>12 results for \\"firewall\\". The announcer below this line reads the count aloud and draws nothing.</p><cf-live-region-announcer></cf-live-region-announcer>"
+    "innerHTML": "<p>\\n  12 results for \\"firewall\\". The announcer below this line reads the count aloud\\n  and draws nothing.\\n</p>\\n<cf-live-region-announcer></cf-live-region-announcer>"
   },
   "parameters": {
     "controls": {
@@ -458,7 +483,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...D.parameters?.docs?.source}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
   "name": "Announcer with a status line",
   "args": {
-    "innerHTML": "<p role=\\"status\\">Saved 3 changes.</p><p>The announcer below this line reads the same words aloud and draws nothing.</p><cf-live-region-announcer></cf-live-region-announcer>"
+    "innerHTML": "<p role=\\"status\\">Saved 3 changes.</p>\\n<p>\\n  The announcer below this line reads the same words aloud and draws nothing.\\n</p>\\n<cf-live-region-announcer></cf-live-region-announcer>"
   },
   "parameters": {
     "controls": {
@@ -764,7 +789,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): a job of known length.
 - [\`loading-state\`](?path=/docs/components-feedback-loading-state--docs): the component that decides when to show a skeleton, and for how long.
 - [\`error-state\`](?path=/docs/components-feedback-error-state--docs): replaces the skeleton when the load fails.
-- [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs): replaces the skeleton when there is no content.`,components:{"cf-skeleton-loader":{attributes:{label:`label`,loadedLabel:`loaded-label`,loading:`loading`,preset:`preset`},defaults:{loading:!1,preset:`text`}}},events:[]}}},V={name:`Text layout loading`,args:{loading:!0,preset:`text`,label:`Loading summary`,innerHTML:`<p>Summary text.</p>`},parameters:{confection:{tag:`cf-skeleton-loader`}}},H={name:`Table rows loading`,args:{loading:!0,preset:`table-rows`,label:`Loading rows`,innerHTML:`<p>Rows.</p>`},parameters:{confection:{tag:`cf-skeleton-loader`}}},U={name:`Own shapes loading`,args:{loading:!0,preset:`text`,label:`Loading profile`,innerHTML:`<div slot="skeleton" style="width:4rem;height:4rem;border-radius:50%;background:#d0d5dd"></div><p>Profile.</p>`},parameters:{confection:{tag:`cf-skeleton-loader`}}},er=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+- [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs): replaces the skeleton when there is no content.`,components:{"cf-skeleton-loader":{attributes:{label:`label`,loadedLabel:`loaded-label`,loading:`loading`,preset:`preset`},defaults:{loading:!1,preset:`text`}}},events:[]}}},V={name:`Text layout loading`,args:{loading:!0,preset:`text`,label:`Loading summary`,innerHTML:`<p>Summary text.</p>`},parameters:{confection:{tag:`cf-skeleton-loader`}}},H={name:`Table rows loading`,args:{loading:!0,preset:`table-rows`,label:`Loading rows`,innerHTML:`<p>Rows.</p>`},parameters:{confection:{tag:`cf-skeleton-loader`}}},U={name:`Own shapes loading`,args:{loading:!0,preset:`text`,label:`Loading profile`,innerHTML:`<div
+  slot="skeleton"
+  style="width:4rem;height:4rem;border-radius:50%;background:#d0d5dd"
+></div>
+<p>Profile.</p>`},parameters:{confection:{tag:`cf-skeleton-loader`}}},er=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
   "name": "Text layout loading",
   "args": {
     "loading": true,
@@ -796,7 +825,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "loading": true,
     "preset": "text",
     "label": "Loading profile",
-    "innerHTML": "<div slot=\\"skeleton\\" style=\\"width:4rem;height:4rem;border-radius:50%;background:#d0d5dd\\"></div><p>Profile.</p>"
+    "innerHTML": "<div\\n  slot=\\"skeleton\\"\\n  style=\\"width:4rem;height:4rem;border-radius:50%;background:#d0d5dd\\"\\n></div>\\n<p>Profile.</p>"
   },
   "parameters": {
     "confection": {
@@ -996,7 +1025,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): a message that stays on the page.
 - [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs), [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): messages that need a decision.
-- [\`button\`](?path=/docs/components-actions-button--docs): the Undo action is a text button.`,components:{"cf-toast":{attributes:{actionLabel:`action-label`,duration:`duration`,leaving:`leaving`,variant:`variant`},defaults:{actionLabel:``,duration:6e3,leaving:!1,variant:`info`}},"cf-toast-region":{attributes:{},defaults:{}}},events:[`cf-action`,`cf-close`]}}},X={name:`Success with an action`,args:{actionLabel:`Undo`,duration:0,leaving:!1,variant:`success`,innerHTML:`Project storefront-prod created`},parameters:{confection:{tag:`cf-toast`}}},Z={name:`Error message`,args:{actionLabel:``,duration:0,leaving:!1,variant:`error`,innerHTML:`The export failed. Try again.`},parameters:{confection:{tag:`cf-toast`}}},Q={name:`Toasts in a region`,args:{innerHTML:`<cf-toast variant="info" duration="0">Costs updated</cf-toast><cf-toast variant="warning" duration="0">Budget is at 90 percent</cf-toast>`},parameters:{confection:{tag:`cf-toast-region`},controls:{include:[`HTML`,`Data in the HTML`]}}},ei=[`Sample1`,`Sample2`,`Sample3`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+- [\`button\`](?path=/docs/components-actions-button--docs): the Undo action is a text button.`,components:{"cf-toast":{attributes:{actionLabel:`action-label`,duration:`duration`,leaving:`leaving`,variant:`variant`},defaults:{actionLabel:``,duration:6e3,leaving:!1,variant:`info`}},"cf-toast-region":{attributes:{},defaults:{}}},events:[`cf-action`,`cf-close`]}}},X={name:`Success with an action`,args:{actionLabel:`Undo`,duration:0,leaving:!1,variant:`success`,innerHTML:`Project storefront-prod created`},parameters:{confection:{tag:`cf-toast`}}},Z={name:`Error message`,args:{actionLabel:``,duration:0,leaving:!1,variant:`error`,innerHTML:`The export failed. Try again.`},parameters:{confection:{tag:`cf-toast`}}},Q={name:`Toasts in a region`,args:{innerHTML:`<cf-toast variant="info" duration="0">Costs updated</cf-toast>
+<cf-toast variant="warning" duration="0">Budget is at 90 percent</cf-toast>`},parameters:{confection:{tag:`cf-toast-region`},controls:{include:[`HTML`,`Data in the HTML`]}}},ei=[`Sample1`,`Sample2`,`Sample3`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
   "name": "Success with an action",
   "args": {
     "actionLabel": "Undo",
@@ -1027,7 +1057,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...Z.parameters?.docs?.source}}},Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
   "name": "Toasts in a region",
   "args": {
-    "innerHTML": "<cf-toast variant=\\"info\\" duration=\\"0\\">Costs updated</cf-toast><cf-toast variant=\\"warning\\" duration=\\"0\\">Budget is at 90 percent</cf-toast>"
+    "innerHTML": "<cf-toast variant=\\"info\\" duration=\\"0\\">Costs updated</cf-toast>\\n<cf-toast variant=\\"warning\\" duration=\\"0\\">Budget is at 90 percent</cf-toast>"
   },
   "parameters": {
     "confection": {

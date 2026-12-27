@@ -28,8 +28,14 @@ describe('the code of a sample', () => {
 
   it('sets a list in a script, because an attribute cannot hold it', () => {
     expect(code({ settings: { rows: [1] } })).toBe(
-      ['<x-table></x-table>', '', '<script type="module">', `document.querySelector('x-table').rows = [\n  1\n];`, '</script>'].join('\n'),
+      ['<x-table></x-table>', '', '<script type="module">', `  document.querySelector('x-table').rows = [\n    1\n  ];`, '</script>'].join('\n'),
     );
+  });
+
+  it('has a line for each element, with every change of a setting', () => {
+    const html = '<p>One</p><p>Two</p>';
+    expect(code({ html })).toBe('<x-table>\n  <p>One</p>\n  <p>Two</p>\n</x-table>');
+    expect(code({ html, settings: { open: true } })).toBe('<x-table open>\n  <p>One</p>\n  <p>Two</p>\n</x-table>');
   });
 
   it('is the HTML itself when the sample has no component, with the data of the components in it', () => {

@@ -239,6 +239,56 @@ describe('the window of a sample', () => {
   });
 });
 
+// The code of the first sample on a page, after a person opened it.
+async function openCode(page: Page): Promise<() => Promise<string>> {
+  await page.getByText('Show code').first().click();
+  const code = page.locator('.browser-bar ~ div pre').first();
+  await code.waitFor();
+  return () => code.innerText();
+}
+
+describe('the code of a sample', () => {
+  it('has a line for each element, and follows a setting and the HTML that a person changes', async () => {
+    const { page, faults } = await open('components-actions-button-group--docs', '', 'docs');
+    const code = await openCode(page);
+    const [first = '', second = ''] = (await code()).split('\n');
+    expect([first, second]).toEqual([
+      expect.stringMatching(/^<cf-button-group label="[^"]+">$/u),
+      expect.stringMatching(/^ {2}<cf-button .*<\/cf-button>$/u),
+    ]);
+    await page.getByLabel('toolbar').first().click({ force: true });
+    await expect.poll(async () => (await code()).split('\n').slice(0, 2)).toEqual([first.replace('>', ' toolbar>'), second]);
+    await page.locator('textarea[id$="-innerHTML"]').first().fill('<cf-button>One</cf-button><cf-button>Two</cf-button>');
+    await expect
+      .poll(async () => (await code()).split('\n').slice(1))
+      .toEqual(['  <cf-button>One</cf-button>', '  <cf-button>Two</cf-button>', '</cf-button-group>']);
+    expect(faults).toEqual([]);
+    await page.close();
+  });
+
+  it.each(['light', 'dark'])('stands under the sample, behind a line and the size of the window: %s', async (theme) => {
+    const { page } = await open('components-document-page-number--docs', `&globals=theme:${theme}`, 'docs');
+    await openCode(page);
+    const [sample, bar, panel] = await Promise.all(
+      ['.docs-story', '.browser-bar', '.browser-bar ~ div'].map((part) => page.locator(`[data-window] ${part}`).first().boundingBox()),
+    );
+    expect(bar?.y).toBeGreaterThanOrEqual((sample?.y ?? 0) + (sample?.height ?? 0));
+    expect(panel?.y).toBeGreaterThanOrEqual((bar?.y ?? 0) + (bar?.height ?? 0));
+    const token = library.tokens.find(({ name }) => name === 'color.border.strong')?.[theme === 'dark' ? 'dark' : 'light'].value ?? '';
+    expect(await styleOf(page, '.browser-bar ~ div', 'border-top-color')).toBe(await asDrawn(page, 'color', token));
+    expect(await styleOf(page, '.browser-bar ~ div', 'border-top-width')).toBe('2px');
+    for (const [mark, name] of [
+      ['tag:not(.punctuation)', 'tag'],
+      ['punctuation', 'punctuation'],
+      ['attr-name', 'attribute'],
+    ]) {
+      const wanted = await asDrawn(page, 'color', `var(--cf-code-block-syntax-${name})`);
+      expect(await styleOf(page, `.browser-bar ~ div pre .token.${mark}`, 'color'), name).toBe(wanted);
+    }
+    await page.close();
+  });
+});
+
 describe('the menu of the browser', () => {
   it.each(['light', 'dark'] as const)('has the colors and the font of the library: %s', async (theme) => {
     const { page } = await newPage(BUTTON);

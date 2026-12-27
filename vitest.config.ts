@@ -23,7 +23,7 @@ export default defineConfig({
         'builder/**/*.spec.ts',
         'builder/compiled/**',
         'builder/font-match/measure-fonts.ts',
-        'builder/storybook/!(sample-code).ts',
+        'builder/storybook/!(sample-code|format-html|format-css|html-parts).ts',
       ],
       reporter: ['text-summary', 'json-summary', 'lcovonly'],
       thresholds: floors,

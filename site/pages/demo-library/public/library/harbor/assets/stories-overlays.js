@@ -1,4 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_LQOWSNCX as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>a,Sample2:()=>o,Sample3:()=>s,__namedExportsOrder:()=>c,default:()=>i}),i,a,o,s,c;function l(){return(l=e((()=>{n(),i={render:r,title:`Components/Overlays/Confirmation dialog`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},cancelLabel:{control:`text`,name:`cancelLabel`,description:'The text of the cancel button. Without it, the text `cancel` of the language of the page: "Cancel" in English.',table:{category:`Settings`,type:{summary:`string`}}},confirmLabel:{control:`text`,name:`confirmLabel`,description:'The text of the confirm button. Without it, the text `confirm` of the language of the page: "Confirm" in English.',table:{category:`Settings`,type:{summary:`string`}}},heading:{control:`text`,name:`heading`,description:`The heading of the dialog.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},message:{control:`text`,name:`message`,description:`The question or the warning the user confirms.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},open:{control:`boolean`,name:`open`,description:`Whether the dialog is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},requireText:{control:`text`,name:`requireText`,description:`Text the user must type before the confirm button turns on. Empty for no typing.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},variant:{control:`select`,options:[`default`,`warning`],name:`variant`,description:`The look of the dialog: default, or warning, which adds a warning icon and a warning confirm button.`,table:{category:`Settings`,type:{summary:`ConfirmationVariant`,detail:`export type ConfirmationVariant = 'default' | 'warning';`},defaultValue:{summary:`"default"`}}},"cf-confirmation-dialog event cf-cancel":{name:`cf-cancel`,description:`When the user cancels with the cancel button, Escape, the close button, or the backdrop.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-confirmation-dialog event cf-confirm":{name:`cf-confirm`,description:`When the user presses the confirm button.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-confirmation-dialog method close":{name:`close`,description:`Closes the dialog. It counts as a cancel.`,control:!1,table:{category:`Methods`,type:{summary:`close() => Promise<void>`}}},"cf-confirmation-dialog method show":{name:`show`,description:`Opens the dialog.`,control:!1,table:{category:`Methods`,type:{summary:`show() => Promise<void>`}}}},parameters:{layout:`fullscreen`,docs:{description:{component:"A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true or false.\n\n`<cf-confirmation-dialog>`"},story:{inline:!1,height:`480px`}},confection:{guidance:`## When to use
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_FRFFSHHU as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>a,Sample2:()=>o,Sample3:()=>s,__namedExportsOrder:()=>c,default:()=>i}),i,a,o,s,c;function l(){return(l=e((()=>{n(),i={render:r,title:`Components/Overlays/Confirmation dialog`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},cancelLabel:{control:`text`,name:`cancelLabel`,description:'The text of the cancel button. Without it, the text `cancel` of the language of the page: "Cancel" in English.',table:{category:`Settings`,type:{summary:`string`}}},confirmLabel:{control:`text`,name:`confirmLabel`,description:'The text of the confirm button. Without it, the text `confirm` of the language of the page: "Confirm" in English.',table:{category:`Settings`,type:{summary:`string`}}},heading:{control:`text`,name:`heading`,description:`The heading of the dialog.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},message:{control:`text`,name:`message`,description:`The question or the warning the user confirms.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},open:{control:`boolean`,name:`open`,description:`Whether the dialog is open.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},requireText:{control:`text`,name:`requireText`,description:`Text the user must type before the confirm button turns on. Empty for no typing.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},variant:{control:`select`,options:[`default`,`warning`],name:`variant`,description:`The look of the dialog: default, or warning, which adds a warning icon and a warning confirm button.`,table:{category:`Settings`,type:{summary:`ConfirmationVariant`,detail:`export type ConfirmationVariant = 'default' | 'warning';`},defaultValue:{summary:`"default"`}}},"cf-confirmation-dialog event cf-cancel":{name:`cf-cancel`,description:`When the user cancels with the cancel button, Escape, the close button, or the backdrop.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-confirmation-dialog event cf-confirm":{name:`cf-confirm`,description:`When the user presses the confirm button.`,control:!1,table:{category:`Events`,type:{summary:`void`}}},"cf-confirmation-dialog method close":{name:`close`,description:`Closes the dialog. It counts as a cancel.`,control:!1,table:{category:`Methods`,type:{summary:`close() => Promise<void>`}}},"cf-confirmation-dialog method show":{name:`show`,description:`Opens the dialog.`,control:!1,table:{category:`Methods`,type:{summary:`show() => Promise<void>`}}}},parameters:{layout:`fullscreen`,docs:{description:{component:"A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true or false.\n\n`<cf-confirmation-dialog>`"},story:{inline:!1,height:`480px`}},confection:{guidance:`## When to use
 
 - Confirm an action that deletes data or cannot be undone, such as "Delete project storefront-prod".
 - Confirm an action that affects other people, such as removing a person's access.
@@ -123,10 +123,67 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`toast\`](?path=/docs/components-feedback-toast--docs): the message and Undo action for level 1.
 - [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs): a dialog that needs fields.
 - [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): the failure message.
-- [\`button\`](?path=/docs/components-actions-button--docs): the trigger, as a secondary button. The warning variant is the confirm button of the dialog.`,components:{},events:[]}}},d={name:`Saved views that can be removed`,args:{innerHTML:`<ul class="cf-destructive-confirmation__list" role="list"><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Open findings</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">High severity this month</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Records team projects</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li></ul>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`People with access`,args:{innerHTML:`<ul class="cf-destructive-confirmation__list" role="list"><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Jordan Reyes</span><cf-button variant="tertiary" size="sm">Remove access</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Maria Santos</span><cf-button variant="tertiary" size="sm">Remove access</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Priya Natarajan</span><cf-button variant="tertiary" size="sm">Remove access</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Daniel Ortiz</span><cf-button variant="tertiary" size="sm">Remove access</cf-button></li></ul>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p={name:`One long name in the list`,args:{innerHTML:`<ul class="cf-destructive-confirmation__list" role="list"><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">storefront-prod-exports-archive-2026-with-a-very-long-name-that-wraps-onto-more-than-one-line</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">storefront-dev</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li></ul>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m=[`Sample1`,`Sample2`,`Sample3`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+- [\`button\`](?path=/docs/components-actions-button--docs): the trigger, as a secondary button. The warning variant is the confirm button of the dialog.`,components:{},events:[]}}},d={name:`Saved views that can be removed`,args:{innerHTML:`<ul class="cf-destructive-confirmation__list" role="list">
+  <li class="cf-destructive-confirmation__row">
+    <span class="cf-body-text cf-destructive-confirmation__name">
+      Open findings
+    </span>
+    <cf-button variant="tertiary" size="sm">Remove</cf-button>
+  </li>
+  <li class="cf-destructive-confirmation__row">
+    <span class="cf-body-text cf-destructive-confirmation__name">
+      High severity this month
+    </span>
+    <cf-button variant="tertiary" size="sm">Remove</cf-button>
+  </li>
+  <li class="cf-destructive-confirmation__row">
+    <span class="cf-body-text cf-destructive-confirmation__name">
+      Records team projects
+    </span>
+    <cf-button variant="tertiary" size="sm">Remove</cf-button>
+  </li>
+</ul>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`People with access`,args:{innerHTML:`<ul class="cf-destructive-confirmation__list" role="list">
+  <li class="cf-destructive-confirmation__row">
+    <span class="cf-body-text cf-destructive-confirmation__name">
+      Jordan Reyes
+    </span>
+    <cf-button variant="tertiary" size="sm">Remove access</cf-button>
+  </li>
+  <li class="cf-destructive-confirmation__row">
+    <span class="cf-body-text cf-destructive-confirmation__name">
+      Maria Santos
+    </span>
+    <cf-button variant="tertiary" size="sm">Remove access</cf-button>
+  </li>
+  <li class="cf-destructive-confirmation__row">
+    <span class="cf-body-text cf-destructive-confirmation__name">
+      Priya Natarajan
+    </span>
+    <cf-button variant="tertiary" size="sm">Remove access</cf-button>
+  </li>
+  <li class="cf-destructive-confirmation__row">
+    <span class="cf-body-text cf-destructive-confirmation__name">
+      Daniel Ortiz
+    </span>
+    <cf-button variant="tertiary" size="sm">Remove access</cf-button>
+  </li>
+</ul>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p={name:`One long name in the list`,args:{innerHTML:`<ul class="cf-destructive-confirmation__list" role="list">
+  <li class="cf-destructive-confirmation__row">
+    <span class="cf-body-text cf-destructive-confirmation__name">
+      storefront-prod-exports-archive-2026-with-a-very-long-name-that-wraps-onto-more-than-one-line
+    </span>
+    <cf-button variant="tertiary" size="sm">Remove</cf-button>
+  </li>
+  <li class="cf-destructive-confirmation__row">
+    <span class="cf-body-text cf-destructive-confirmation__name">
+      storefront-dev
+    </span>
+    <cf-button variant="tertiary" size="sm">Remove</cf-button>
+  </li>
+</ul>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m=[`Sample1`,`Sample2`,`Sample3`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
   "name": "Saved views that can be removed",
   "args": {
-    "innerHTML": "<ul class=\\"cf-destructive-confirmation__list\\" role=\\"list\\"><li class=\\"cf-destructive-confirmation__row\\"><span class=\\"cf-body-text cf-destructive-confirmation__name\\">Open findings</span><cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button></li><li class=\\"cf-destructive-confirmation__row\\"><span class=\\"cf-body-text cf-destructive-confirmation__name\\">High severity this month</span><cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button></li><li class=\\"cf-destructive-confirmation__row\\"><span class=\\"cf-body-text cf-destructive-confirmation__name\\">Records team projects</span><cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button></li></ul>"
+    "innerHTML": "<ul class=\\"cf-destructive-confirmation__list\\" role=\\"list\\">\\n  <li class=\\"cf-destructive-confirmation__row\\">\\n    <span class=\\"cf-body-text cf-destructive-confirmation__name\\">\\n      Open findings\\n    </span>\\n    <cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button>\\n  </li>\\n  <li class=\\"cf-destructive-confirmation__row\\">\\n    <span class=\\"cf-body-text cf-destructive-confirmation__name\\">\\n      High severity this month\\n    </span>\\n    <cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button>\\n  </li>\\n  <li class=\\"cf-destructive-confirmation__row\\">\\n    <span class=\\"cf-body-text cf-destructive-confirmation__name\\">\\n      Records team projects\\n    </span>\\n    <cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button>\\n  </li>\\n</ul>"
   },
   "parameters": {
     "controls": {
@@ -139,7 +196,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
   "name": "People with access",
   "args": {
-    "innerHTML": "<ul class=\\"cf-destructive-confirmation__list\\" role=\\"list\\"><li class=\\"cf-destructive-confirmation__row\\"><span class=\\"cf-body-text cf-destructive-confirmation__name\\">Jordan Reyes</span><cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove access</cf-button></li><li class=\\"cf-destructive-confirmation__row\\"><span class=\\"cf-body-text cf-destructive-confirmation__name\\">Maria Santos</span><cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove access</cf-button></li><li class=\\"cf-destructive-confirmation__row\\"><span class=\\"cf-body-text cf-destructive-confirmation__name\\">Priya Natarajan</span><cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove access</cf-button></li><li class=\\"cf-destructive-confirmation__row\\"><span class=\\"cf-body-text cf-destructive-confirmation__name\\">Daniel Ortiz</span><cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove access</cf-button></li></ul>"
+    "innerHTML": "<ul class=\\"cf-destructive-confirmation__list\\" role=\\"list\\">\\n  <li class=\\"cf-destructive-confirmation__row\\">\\n    <span class=\\"cf-body-text cf-destructive-confirmation__name\\">\\n      Jordan Reyes\\n    </span>\\n    <cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove access</cf-button>\\n  </li>\\n  <li class=\\"cf-destructive-confirmation__row\\">\\n    <span class=\\"cf-body-text cf-destructive-confirmation__name\\">\\n      Maria Santos\\n    </span>\\n    <cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove access</cf-button>\\n  </li>\\n  <li class=\\"cf-destructive-confirmation__row\\">\\n    <span class=\\"cf-body-text cf-destructive-confirmation__name\\">\\n      Priya Natarajan\\n    </span>\\n    <cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove access</cf-button>\\n  </li>\\n  <li class=\\"cf-destructive-confirmation__row\\">\\n    <span class=\\"cf-body-text cf-destructive-confirmation__name\\">\\n      Daniel Ortiz\\n    </span>\\n    <cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove access</cf-button>\\n  </li>\\n</ul>"
   },
   "parameters": {
     "controls": {
@@ -152,7 +209,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "One long name in the list",
   "args": {
-    "innerHTML": "<ul class=\\"cf-destructive-confirmation__list\\" role=\\"list\\"><li class=\\"cf-destructive-confirmation__row\\"><span class=\\"cf-body-text cf-destructive-confirmation__name\\">storefront-prod-exports-archive-2026-with-a-very-long-name-that-wraps-onto-more-than-one-line</span><cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button></li><li class=\\"cf-destructive-confirmation__row\\"><span class=\\"cf-body-text cf-destructive-confirmation__name\\">storefront-dev</span><cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button></li></ul>"
+    "innerHTML": "<ul class=\\"cf-destructive-confirmation__list\\" role=\\"list\\">\\n  <li class=\\"cf-destructive-confirmation__row\\">\\n    <span class=\\"cf-body-text cf-destructive-confirmation__name\\">\\n      storefront-prod-exports-archive-2026-with-a-very-long-name-that-wraps-onto-more-than-one-line\\n    </span>\\n    <cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button>\\n  </li>\\n  <li class=\\"cf-destructive-confirmation__row\\">\\n    <span class=\\"cf-body-text cf-destructive-confirmation__name\\">\\n      storefront-dev\\n    </span>\\n    <cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button>\\n  </li>\\n</ul>"
   },
   "parameters": {
     "controls": {
@@ -202,7 +259,21 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`popover\`](?path=/docs/components-overlays-popover--docs): a small panel next to one control.
 - [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): asks the user to confirm one action.
 - [\`button\`](?path=/docs/components-actions-button--docs): opens the drawer and holds its actions.
-- [\`data-table\`](?path=/docs/components-data-display-data-table--docs): rows whose details open in a drawer.`,components:{"cf-drawer":{attributes:{heading:`heading`,open:`open`,persistent:`persistent`,placement:`placement`,size:`size`},defaults:{heading:``,open:!1,persistent:!1,placement:`end`,size:`md`}}},events:[`cf-close`,`cf-open`]}}},v={name:`Open, with actions`,args:{heading:`Finding 2026-0412`,open:!0,persistent:!1,placement:`end`,size:`md`,innerHTML:`<p class="cf-paragraph cf-body-text">Storage bucket storefront-exports allows public access. Remove public access or record an exception with the Records team security officer.</p><cf-button slot="footer" variant="tertiary">Cancel</cf-button><cf-button slot="footer" icon-start="document">Record exception</cf-button>`},parameters:{confection:{tag:`cf-drawer`}}},y={name:`Open at the start, small`,args:{heading:`Filter findings`,open:!0,persistent:!1,placement:`start`,size:`sm`,innerHTML:`<div class="cf-stack"><p class="cf-paragraph cf-body-text">Choose the severity of the findings to show.</p></div><cf-button slot="footer" variant="tertiary">Cancel</cf-button><cf-button slot="footer">Apply filters</cf-button>`},parameters:{confection:{tag:`cf-drawer`}}},b={name:`Open, large, persistent, no actions`,args:{heading:`About this project`,open:!0,persistent:!0,placement:`end`,size:`lg`,innerHTML:`<p class="cf-paragraph cf-body-text">storefront-prod belongs to the Records team. The platform team manages its network and policies. A click outside this drawer does not close it.</p>`},parameters:{confection:{tag:`cf-drawer`}}},x=[`Sample1`,`Sample2`,`Sample3`],v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+- [\`data-table\`](?path=/docs/components-data-display-data-table--docs): rows whose details open in a drawer.`,components:{"cf-drawer":{attributes:{heading:`heading`,open:`open`,persistent:`persistent`,placement:`placement`,size:`size`},defaults:{heading:``,open:!1,persistent:!1,placement:`end`,size:`md`}}},events:[`cf-close`,`cf-open`]}}},v={name:`Open, with actions`,args:{heading:`Finding 2026-0412`,open:!0,persistent:!1,placement:`end`,size:`md`,innerHTML:`<p class="cf-paragraph cf-body-text">
+  Storage bucket storefront-exports allows public access. Remove public access
+  or record an exception with the Records team security officer.
+</p>
+<cf-button slot="footer" variant="tertiary">Cancel</cf-button>
+<cf-button slot="footer" icon-start="document">Record exception</cf-button>`},parameters:{confection:{tag:`cf-drawer`}}},y={name:`Open at the start, small`,args:{heading:`Filter findings`,open:!0,persistent:!1,placement:`start`,size:`sm`,innerHTML:`<div class="cf-stack">
+  <p class="cf-paragraph cf-body-text">
+    Choose the severity of the findings to show.
+  </p>
+</div>
+<cf-button slot="footer" variant="tertiary">Cancel</cf-button>
+<cf-button slot="footer">Apply filters</cf-button>`},parameters:{confection:{tag:`cf-drawer`}}},b={name:`Open, large, persistent, no actions`,args:{heading:`About this project`,open:!0,persistent:!0,placement:`end`,size:`lg`,innerHTML:`<p class="cf-paragraph cf-body-text">
+  storefront-prod belongs to the Records team. The platform team manages its
+  network and policies. A click outside this drawer does not close it.
+</p>`},parameters:{confection:{tag:`cf-drawer`}}},x=[`Sample1`,`Sample2`,`Sample3`],v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
   "name": "Open, with actions",
   "args": {
     "heading": "Finding 2026-0412",
@@ -210,7 +281,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "persistent": false,
     "placement": "end",
     "size": "md",
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">Storage bucket storefront-exports allows public access. Remove public access or record an exception with the Records team security officer.</p><cf-button slot=\\"footer\\" variant=\\"tertiary\\">Cancel</cf-button><cf-button slot=\\"footer\\" icon-start=\\"document\\">Record exception</cf-button>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  Storage bucket storefront-exports allows public access. Remove public access\\n  or record an exception with the Records team security officer.\\n</p>\\n<cf-button slot=\\"footer\\" variant=\\"tertiary\\">Cancel</cf-button>\\n<cf-button slot=\\"footer\\" icon-start=\\"document\\">Record exception</cf-button>"
   },
   "parameters": {
     "confection": {
@@ -225,7 +296,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "persistent": false,
     "placement": "start",
     "size": "sm",
-    "innerHTML": "<div class=\\"cf-stack\\"><p class=\\"cf-paragraph cf-body-text\\">Choose the severity of the findings to show.</p></div><cf-button slot=\\"footer\\" variant=\\"tertiary\\">Cancel</cf-button><cf-button slot=\\"footer\\">Apply filters</cf-button>"
+    "innerHTML": "<div class=\\"cf-stack\\">\\n  <p class=\\"cf-paragraph cf-body-text\\">\\n    Choose the severity of the findings to show.\\n  </p>\\n</div>\\n<cf-button slot=\\"footer\\" variant=\\"tertiary\\">Cancel</cf-button>\\n<cf-button slot=\\"footer\\">Apply filters</cf-button>"
   },
   "parameters": {
     "confection": {
@@ -240,7 +311,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "persistent": true,
     "placement": "end",
     "size": "lg",
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">storefront-prod belongs to the Records team. The platform team manages its network and policies. A click outside this drawer does not close it.</p>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  storefront-prod belongs to the Records team. The platform team manages its\\n  network and policies. A click outside this drawer does not close it.\\n</p>"
   },
   "parameters": {
     "confection": {
@@ -285,13 +356,29 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`tooltip\`](?path=/docs/components-overlays-tooltip--docs): a short name or hint.
 - [\`link\`](?path=/docs/components-actions-link--docs): the trigger.
 - [\`contact-card\`](?path=/docs/components-cards-contact-card--docs): the details of a person, on the page.`,components:{"cf-hover-card":{attributes:{delay:`delay`,label:`label`,open:`open`},defaults:{delay:500,label:``,open:!1}}},events:[`cf-close`,`cf-open`]}}},w={name:`Person, open`,args:{delay:500,label:`About Dana Ortiz`,open:!0,innerHTML:`<cf-link slot="trigger" href="#dana">Dana Ortiz</cf-link>
-<div class="cf-stack cf-stack--tight"><div class="cf-cluster cf-cluster--nowrap"><cf-avatar name="Dana Ortiz" decorative></cf-avatar><div><strong>Dana Ortiz</strong><br>Records manager, Denver</div></div><p>Usually replies within 1 business day.</p><cf-link href="mailto:dana@example.com">Send an email</cf-link></div>`},parameters:{confection:{tag:`cf-hover-card`}}},T={name:`Project in a sentence, closed`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">The report covers <cf-hover-card label="About Storefront"><cf-link slot="trigger" href="#storefront">Storefront</cf-link><strong>Storefront</strong><br>In production since March 2024. Owned by the Records team.</cf-hover-card> and two smaller projects.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},E={name:`Definition of a term, opens at once`,args:{delay:0,label:`What uptime means`,open:!1,innerHTML:`<cf-link slot="trigger" href="#uptime">Uptime</cf-link>The share of the month in which the service answered every check.`},parameters:{confection:{tag:`cf-hover-card`}}},D=[`Sample1`,`Sample2`,`Sample3`],w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
+<div class="cf-stack cf-stack--tight">
+  <div class="cf-cluster cf-cluster--nowrap">
+    <cf-avatar name="Dana Ortiz" decorative></cf-avatar>
+    <div><strong>Dana Ortiz</strong><br>Records manager, Denver</div>
+  </div>
+  <p>Usually replies within 1 business day.</p>
+  <cf-link href="mailto:dana@example.com">Send an email</cf-link>
+</div>`},parameters:{confection:{tag:`cf-hover-card`}}},T={name:`Project in a sentence, closed`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">
+  The report covers
+  <cf-hover-card label="About Storefront">
+    <cf-link slot="trigger" href="#storefront">Storefront</cf-link>
+    <strong>Storefront</strong><br>In production since March 2024. Owned by the
+    Records team.
+  </cf-hover-card>
+  and two smaller projects.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},E={name:`Definition of a term, opens at once`,args:{delay:0,label:`What uptime means`,open:!1,innerHTML:`<cf-link slot="trigger" href="#uptime">Uptime</cf-link>The share of the month in
+which the service answered every check.`},parameters:{confection:{tag:`cf-hover-card`}}},D=[`Sample1`,`Sample2`,`Sample3`],w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
   "name": "Person, open",
   "args": {
     "delay": 500,
     "label": "About Dana Ortiz",
     "open": true,
-    "innerHTML": "<cf-link slot=\\"trigger\\" href=\\"#dana\\">Dana Ortiz</cf-link>\\n<div class=\\"cf-stack cf-stack--tight\\"><div class=\\"cf-cluster cf-cluster--nowrap\\"><cf-avatar name=\\"Dana Ortiz\\" decorative></cf-avatar><div><strong>Dana Ortiz</strong><br>Records manager, Denver</div></div><p>Usually replies within 1 business day.</p><cf-link href=\\"mailto:dana@example.com\\">Send an email</cf-link></div>"
+    "innerHTML": "<cf-link slot=\\"trigger\\" href=\\"#dana\\">Dana Ortiz</cf-link>\\n<div class=\\"cf-stack cf-stack--tight\\">\\n  <div class=\\"cf-cluster cf-cluster--nowrap\\">\\n    <cf-avatar name=\\"Dana Ortiz\\" decorative></cf-avatar>\\n    <div><strong>Dana Ortiz</strong><br>Records manager, Denver</div>\\n  </div>\\n  <p>Usually replies within 1 business day.</p>\\n  <cf-link href=\\"mailto:dana@example.com\\">Send an email</cf-link>\\n</div>"
   },
   "parameters": {
     "confection": {
@@ -301,7 +388,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...w.parameters?.docs?.source}}},T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
   "name": "Project in a sentence, closed",
   "args": {
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">The report covers <cf-hover-card label=\\"About Storefront\\"><cf-link slot=\\"trigger\\" href=\\"#storefront\\">Storefront</cf-link><strong>Storefront</strong><br>In production since March 2024. Owned by the Records team.</cf-hover-card> and two smaller projects.</p>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  The report covers\\n  <cf-hover-card label=\\"About Storefront\\">\\n    <cf-link slot=\\"trigger\\" href=\\"#storefront\\">Storefront</cf-link>\\n    <strong>Storefront</strong><br>In production since March 2024. Owned by the\\n    Records team.\\n  </cf-hover-card>\\n  and two smaller projects.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -317,7 +404,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "delay": 0,
     "label": "What uptime means",
     "open": false,
-    "innerHTML": "<cf-link slot=\\"trigger\\" href=\\"#uptime\\">Uptime</cf-link>The share of the month in which the service answered every check."
+    "innerHTML": "<cf-link slot=\\"trigger\\" href=\\"#uptime\\">Uptime</cf-link>The share of the month in\\nwhich the service answered every check."
   },
   "parameters": {
     "confection": {
@@ -362,7 +449,20 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): a dialog that asks the user to confirm one action.
 - [\`button\`](?path=/docs/components-actions-button--docs): opens the dialog and holds its actions.
 - [\`form-field\`](?path=/docs/components-inputs-form-field--docs), [\`text-input\`](?path=/docs/components-inputs-text-input--docs): the fields inside a dialog form.
-- [\`toast\`](?path=/docs/components-feedback-toast--docs): reports the result after the dialog closes.`,components:{"cf-modal-dialog":{attributes:{alert:`alert`,heading:`heading`,open:`open`,persistent:`persistent`,size:`size`},defaults:{alert:!1,heading:``,open:!1,persistent:!1,size:`md`}}},events:[`cf-close`,`cf-open`]}}},j={name:`Open, with actions`,args:{alert:!1,heading:`Edit budget alert`,open:!0,persistent:!1,size:`md`,innerHTML:`<p class="cf-paragraph cf-body-text">The alert emails the project owners when spending reaches the amount you choose. Changes apply to the next billing day.</p><cf-button slot="footer" variant="tertiary">Cancel</cf-button><cf-button slot="footer">Save alert</cf-button>`},parameters:{confection:{tag:`cf-modal-dialog`}}},M={name:`Open, small, persistent`,args:{alert:!1,heading:`Unsaved changes`,open:!0,persistent:!0,size:`sm`,innerHTML:`<p class="cf-paragraph cf-body-text">A click outside this dialog does not close it. Press Escape or choose Cancel to leave.</p><cf-button slot="footer" variant="tertiary">Cancel</cf-button><cf-button slot="footer">Save changes</cf-button>`},parameters:{confection:{tag:`cf-modal-dialog`}}},N={name:`Open, large alert, no actions`,args:{alert:!0,heading:`Review firewall rules`,open:!0,persistent:!1,size:`lg`,innerHTML:`<p class="cf-paragraph cf-body-text">This dialog is wide enough for a table of rules. Use the large size for content that needs 2 columns.</p>`},parameters:{confection:{tag:`cf-modal-dialog`}}},P=[`Sample1`,`Sample2`,`Sample3`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
+- [\`toast\`](?path=/docs/components-feedback-toast--docs): reports the result after the dialog closes.`,components:{"cf-modal-dialog":{attributes:{alert:`alert`,heading:`heading`,open:`open`,persistent:`persistent`,size:`size`},defaults:{alert:!1,heading:``,open:!1,persistent:!1,size:`md`}}},events:[`cf-close`,`cf-open`]}}},j={name:`Open, with actions`,args:{alert:!1,heading:`Edit budget alert`,open:!0,persistent:!1,size:`md`,innerHTML:`<p class="cf-paragraph cf-body-text">
+  The alert emails the project owners when spending reaches the amount you
+  choose. Changes apply to the next billing day.
+</p>
+<cf-button slot="footer" variant="tertiary">Cancel</cf-button>
+<cf-button slot="footer">Save alert</cf-button>`},parameters:{confection:{tag:`cf-modal-dialog`}}},M={name:`Open, small, persistent`,args:{alert:!1,heading:`Unsaved changes`,open:!0,persistent:!0,size:`sm`,innerHTML:`<p class="cf-paragraph cf-body-text">
+  A click outside this dialog does not close it. Press Escape or choose Cancel
+  to leave.
+</p>
+<cf-button slot="footer" variant="tertiary">Cancel</cf-button>
+<cf-button slot="footer">Save changes</cf-button>`},parameters:{confection:{tag:`cf-modal-dialog`}}},N={name:`Open, large alert, no actions`,args:{alert:!0,heading:`Review firewall rules`,open:!0,persistent:!1,size:`lg`,innerHTML:`<p class="cf-paragraph cf-body-text">
+  This dialog is wide enough for a table of rules. Use the large size for
+  content that needs 2 columns.
+</p>`},parameters:{confection:{tag:`cf-modal-dialog`}}},P=[`Sample1`,`Sample2`,`Sample3`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
   "name": "Open, with actions",
   "args": {
     "alert": false,
@@ -370,7 +470,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "open": true,
     "persistent": false,
     "size": "md",
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">The alert emails the project owners when spending reaches the amount you choose. Changes apply to the next billing day.</p><cf-button slot=\\"footer\\" variant=\\"tertiary\\">Cancel</cf-button><cf-button slot=\\"footer\\">Save alert</cf-button>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  The alert emails the project owners when spending reaches the amount you\\n  choose. Changes apply to the next billing day.\\n</p>\\n<cf-button slot=\\"footer\\" variant=\\"tertiary\\">Cancel</cf-button>\\n<cf-button slot=\\"footer\\">Save alert</cf-button>"
   },
   "parameters": {
     "confection": {
@@ -385,7 +485,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "open": true,
     "persistent": true,
     "size": "sm",
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">A click outside this dialog does not close it. Press Escape or choose Cancel to leave.</p><cf-button slot=\\"footer\\" variant=\\"tertiary\\">Cancel</cf-button><cf-button slot=\\"footer\\">Save changes</cf-button>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  A click outside this dialog does not close it. Press Escape or choose Cancel\\n  to leave.\\n</p>\\n<cf-button slot=\\"footer\\" variant=\\"tertiary\\">Cancel</cf-button>\\n<cf-button slot=\\"footer\\">Save changes</cf-button>"
   },
   "parameters": {
     "confection": {
@@ -400,7 +500,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "open": true,
     "persistent": false,
     "size": "lg",
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">This dialog is wide enough for a table of rules. Use the large size for content that needs 2 columns.</p>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  This dialog is wide enough for a table of rules. Use the large size for\\n  content that needs 2 columns.\\n</p>"
   },
   "parameters": {
     "confection": {
@@ -466,10 +566,67 @@ Rules for starting a tour:
 - [\`popover\`](?path=/docs/components-overlays-popover--docs): one anchored panel with interactive content.
 - [\`tooltip\`](?path=/docs/components-overlays-tooltip--docs): one short label for one control.
 - [\`button\`](?path=/docs/components-actions-button--docs): the "Take a tour" control and the panel buttons.
-- [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs): a window that blocks the page, which a tour does not.`,components:{"cf-onboarding-tour":{attributes:{index:`index`,open:`open`},defaults:{index:0,open:!1,steps:[]}}},events:[`cf-complete`,`cf-skip`,`cf-step-change`]}}},L={name:`First step, beside the search field`,args:{innerHTML:`<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem"><div id="tour-first-search"><cf-search-input label="Search projects"></cf-search-input></div><div id="tour-first-budget"><cf-number-input label="Budget alert, in dollars" prefix-text="$" width="10" value="50,000"></cf-number-input></div><div id="tour-first-findings"><cf-stat-block label="Open findings" value="24"></cf-stat-block></div><div id="tour-first-export"><cf-button variant="secondary">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>`,innerSettings:{tour:{open:!0,steps:[{target:`#tour-first-search`,placement:`end`,heading:`Search projects`,body:`Type a project name or ID to find a project in your team. Results update as you type.`},{target:`#tour-first-budget`,placement:`end`,heading:`Budget alerts`,body:`Set the amount that emails the project owners. Alerts apply from the next billing day.`},{target:`#tour-first-findings`,placement:`end`,heading:`Open findings`,body:`This figure counts the security findings that need action.`},{target:`#tour-first-export`,placement:`end`,heading:`Export a report`,body:`Download the October findings as a CSV file for your records.`}],index:0}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},R={name:`Second step, beside the budget field`,args:{innerHTML:`<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem"><div id="tour-second-search"><cf-search-input label="Search projects"></cf-search-input></div><div id="tour-second-budget"><cf-number-input label="Budget alert, in dollars" prefix-text="$" width="10" value="50,000"></cf-number-input></div><div id="tour-second-findings"><cf-stat-block label="Open findings" value="24"></cf-stat-block></div><div id="tour-second-export"><cf-button variant="secondary">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>`,innerSettings:{tour:{open:!0,steps:[{target:`#tour-second-search`,placement:`end`,heading:`Search projects`,body:`Type a project name or ID to find a project in your team. Results update as you type.`},{target:`#tour-second-budget`,placement:`end`,heading:`Budget alerts`,body:`Set the amount that emails the project owners. Alerts apply from the next billing day.`},{target:`#tour-second-findings`,placement:`end`,heading:`Open findings`,body:`This figure counts the security findings that need action.`},{target:`#tour-second-export`,placement:`end`,heading:`Export a report`,body:`Download the October findings as a CSV file for your records.`}],index:1}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},z={name:`Last step, beside the export button`,args:{innerHTML:`<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem"><div id="tour-last-search"><cf-search-input label="Search projects"></cf-search-input></div><div id="tour-last-budget"><cf-number-input label="Budget alert, in dollars" prefix-text="$" width="10" value="50,000"></cf-number-input></div><div id="tour-last-findings"><cf-stat-block label="Open findings" value="24"></cf-stat-block></div><div id="tour-last-export"><cf-button variant="secondary">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>`,innerSettings:{tour:{open:!0,steps:[{target:`#tour-last-search`,placement:`end`,heading:`Search projects`,body:`Type a project name or ID to find a project in your team. Results update as you type.`},{target:`#tour-last-budget`,placement:`end`,heading:`Budget alerts`,body:`Set the amount that emails the project owners. Alerts apply from the next billing day.`},{target:`#tour-last-findings`,placement:`end`,heading:`Open findings`,body:`This figure counts the security findings that need action.`},{target:`#tour-last-export`,placement:`end`,heading:`Export a report`,body:`Download the October findings as a CSV file for your records.`}],index:3}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B=[`Sample1`,`Sample2`,`Sample3`],L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
+- [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs): a window that blocks the page, which a tour does not.`,components:{"cf-onboarding-tour":{attributes:{index:`index`,open:`open`},defaults:{index:0,open:!1,steps:[]}}},events:[`cf-complete`,`cf-skip`,`cf-step-change`]}}},L={name:`First step, beside the search field`,args:{innerHTML:`<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem">
+  <div id="tour-first-search">
+    <cf-search-input label="Search projects"></cf-search-input>
+  </div>
+  <div id="tour-first-budget">
+    <cf-number-input
+      label="Budget alert, in dollars"
+      prefix-text="$"
+      width="10"
+      value="50,000"
+    ></cf-number-input>
+  </div>
+  <div id="tour-first-findings">
+    <cf-stat-block label="Open findings" value="24"></cf-stat-block>
+  </div>
+  <div id="tour-first-export">
+    <cf-button variant="secondary">Export the findings</cf-button>
+  </div>
+</div>
+<cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>`,innerSettings:{tour:{open:!0,steps:[{target:`#tour-first-search`,placement:`end`,heading:`Search projects`,body:`Type a project name or ID to find a project in your team. Results update as you type.`},{target:`#tour-first-budget`,placement:`end`,heading:`Budget alerts`,body:`Set the amount that emails the project owners. Alerts apply from the next billing day.`},{target:`#tour-first-findings`,placement:`end`,heading:`Open findings`,body:`This figure counts the security findings that need action.`},{target:`#tour-first-export`,placement:`end`,heading:`Export a report`,body:`Download the October findings as a CSV file for your records.`}],index:0}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},R={name:`Second step, beside the budget field`,args:{innerHTML:`<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem">
+  <div id="tour-second-search">
+    <cf-search-input label="Search projects"></cf-search-input>
+  </div>
+  <div id="tour-second-budget">
+    <cf-number-input
+      label="Budget alert, in dollars"
+      prefix-text="$"
+      width="10"
+      value="50,000"
+    ></cf-number-input>
+  </div>
+  <div id="tour-second-findings">
+    <cf-stat-block label="Open findings" value="24"></cf-stat-block>
+  </div>
+  <div id="tour-second-export">
+    <cf-button variant="secondary">Export the findings</cf-button>
+  </div>
+</div>
+<cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>`,innerSettings:{tour:{open:!0,steps:[{target:`#tour-second-search`,placement:`end`,heading:`Search projects`,body:`Type a project name or ID to find a project in your team. Results update as you type.`},{target:`#tour-second-budget`,placement:`end`,heading:`Budget alerts`,body:`Set the amount that emails the project owners. Alerts apply from the next billing day.`},{target:`#tour-second-findings`,placement:`end`,heading:`Open findings`,body:`This figure counts the security findings that need action.`},{target:`#tour-second-export`,placement:`end`,heading:`Export a report`,body:`Download the October findings as a CSV file for your records.`}],index:1}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},z={name:`Last step, beside the export button`,args:{innerHTML:`<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem">
+  <div id="tour-last-search">
+    <cf-search-input label="Search projects"></cf-search-input>
+  </div>
+  <div id="tour-last-budget">
+    <cf-number-input
+      label="Budget alert, in dollars"
+      prefix-text="$"
+      width="10"
+      value="50,000"
+    ></cf-number-input>
+  </div>
+  <div id="tour-last-findings">
+    <cf-stat-block label="Open findings" value="24"></cf-stat-block>
+  </div>
+  <div id="tour-last-export">
+    <cf-button variant="secondary">Export the findings</cf-button>
+  </div>
+</div>
+<cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>`,innerSettings:{tour:{open:!0,steps:[{target:`#tour-last-search`,placement:`end`,heading:`Search projects`,body:`Type a project name or ID to find a project in your team. Results update as you type.`},{target:`#tour-last-budget`,placement:`end`,heading:`Budget alerts`,body:`Set the amount that emails the project owners. Alerts apply from the next billing day.`},{target:`#tour-last-findings`,placement:`end`,heading:`Open findings`,body:`This figure counts the security findings that need action.`},{target:`#tour-last-export`,placement:`end`,heading:`Export a report`,body:`Download the October findings as a CSV file for your records.`}],index:3}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B=[`Sample1`,`Sample2`,`Sample3`],L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
   "name": "First step, beside the search field",
   "args": {
-    "innerHTML": "<div style=\\"display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem\\"><div id=\\"tour-first-search\\"><cf-search-input label=\\"Search projects\\"></cf-search-input></div><div id=\\"tour-first-budget\\"><cf-number-input label=\\"Budget alert, in dollars\\" prefix-text=\\"$\\" width=\\"10\\" value=\\"50,000\\"></cf-number-input></div><div id=\\"tour-first-findings\\"><cf-stat-block label=\\"Open findings\\" value=\\"24\\"></cf-stat-block></div><div id=\\"tour-first-export\\"><cf-button variant=\\"secondary\\">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner=\\"tour\\"></cf-onboarding-tour>",
+    "innerHTML": "<div style=\\"display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem\\">\\n  <div id=\\"tour-first-search\\">\\n    <cf-search-input label=\\"Search projects\\"></cf-search-input>\\n  </div>\\n  <div id=\\"tour-first-budget\\">\\n    <cf-number-input\\n      label=\\"Budget alert, in dollars\\"\\n      prefix-text=\\"$\\"\\n      width=\\"10\\"\\n      value=\\"50,000\\"\\n    ></cf-number-input>\\n  </div>\\n  <div id=\\"tour-first-findings\\">\\n    <cf-stat-block label=\\"Open findings\\" value=\\"24\\"></cf-stat-block>\\n  </div>\\n  <div id=\\"tour-first-export\\">\\n    <cf-button variant=\\"secondary\\">Export the findings</cf-button>\\n  </div>\\n</div>\\n<cf-onboarding-tour data-inner=\\"tour\\"></cf-onboarding-tour>",
     "innerSettings": {
       "tour": {
         "open": true,
@@ -514,7 +671,7 @@ Rules for starting a tour:
 }`,...L.parameters?.docs?.source}}},R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
   "name": "Second step, beside the budget field",
   "args": {
-    "innerHTML": "<div style=\\"display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem\\"><div id=\\"tour-second-search\\"><cf-search-input label=\\"Search projects\\"></cf-search-input></div><div id=\\"tour-second-budget\\"><cf-number-input label=\\"Budget alert, in dollars\\" prefix-text=\\"$\\" width=\\"10\\" value=\\"50,000\\"></cf-number-input></div><div id=\\"tour-second-findings\\"><cf-stat-block label=\\"Open findings\\" value=\\"24\\"></cf-stat-block></div><div id=\\"tour-second-export\\"><cf-button variant=\\"secondary\\">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner=\\"tour\\"></cf-onboarding-tour>",
+    "innerHTML": "<div style=\\"display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem\\">\\n  <div id=\\"tour-second-search\\">\\n    <cf-search-input label=\\"Search projects\\"></cf-search-input>\\n  </div>\\n  <div id=\\"tour-second-budget\\">\\n    <cf-number-input\\n      label=\\"Budget alert, in dollars\\"\\n      prefix-text=\\"$\\"\\n      width=\\"10\\"\\n      value=\\"50,000\\"\\n    ></cf-number-input>\\n  </div>\\n  <div id=\\"tour-second-findings\\">\\n    <cf-stat-block label=\\"Open findings\\" value=\\"24\\"></cf-stat-block>\\n  </div>\\n  <div id=\\"tour-second-export\\">\\n    <cf-button variant=\\"secondary\\">Export the findings</cf-button>\\n  </div>\\n</div>\\n<cf-onboarding-tour data-inner=\\"tour\\"></cf-onboarding-tour>",
     "innerSettings": {
       "tour": {
         "open": true,
@@ -559,7 +716,7 @@ Rules for starting a tour:
 }`,...R.parameters?.docs?.source}}},z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
   "name": "Last step, beside the export button",
   "args": {
-    "innerHTML": "<div style=\\"display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem\\"><div id=\\"tour-last-search\\"><cf-search-input label=\\"Search projects\\"></cf-search-input></div><div id=\\"tour-last-budget\\"><cf-number-input label=\\"Budget alert, in dollars\\" prefix-text=\\"$\\" width=\\"10\\" value=\\"50,000\\"></cf-number-input></div><div id=\\"tour-last-findings\\"><cf-stat-block label=\\"Open findings\\" value=\\"24\\"></cf-stat-block></div><div id=\\"tour-last-export\\"><cf-button variant=\\"secondary\\">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner=\\"tour\\"></cf-onboarding-tour>",
+    "innerHTML": "<div style=\\"display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem\\">\\n  <div id=\\"tour-last-search\\">\\n    <cf-search-input label=\\"Search projects\\"></cf-search-input>\\n  </div>\\n  <div id=\\"tour-last-budget\\">\\n    <cf-number-input\\n      label=\\"Budget alert, in dollars\\"\\n      prefix-text=\\"$\\"\\n      width=\\"10\\"\\n      value=\\"50,000\\"\\n    ></cf-number-input>\\n  </div>\\n  <div id=\\"tour-last-findings\\">\\n    <cf-stat-block label=\\"Open findings\\" value=\\"24\\"></cf-stat-block>\\n  </div>\\n  <div id=\\"tour-last-export\\">\\n    <cf-button variant=\\"secondary\\">Export the findings</cf-button>\\n  </div>\\n</div>\\n<cf-onboarding-tour data-inner=\\"tour\\"></cf-onboarding-tour>",
     "innerSettings": {
       "tour": {
         "open": true,
@@ -644,7 +801,19 @@ Rules for starting a tour:
 - [\`onboarding-tour\`](?path=/docs/components-overlays-onboarding-tour--docs): a sequence of popover-like tips.
 - [\`drawer\`](?path=/docs/components-overlays-drawer--docs): a side panel for longer content.
 - [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs): a window that blocks the page.
-- [\`button\`](?path=/docs/components-actions-button--docs): the usual trigger and the footer actions.`,components:{"cf-popover":{attributes:{closable:`closable`,heading:`heading`,label:`label`,open:`open`,placement:`placement`,triggerLabel:`trigger-label`},defaults:{closable:!1,heading:``,label:``,open:!1,placement:`start`}}},events:[`cf-close`,`cf-open`]}}},U={name:`Open, with close button and actions`,args:{closable:!0,heading:`Project owner`,label:``,open:!0,placement:`start`,triggerLabel:`Project details`,innerHTML:`<p class="cf-paragraph cf-body-text">The Records team owns storefront-prod. Ask the project owner for access to its budget and findings.</p><cf-button slot="footer" variant="tertiary" size="sm">Copy project ID</cf-button><cf-button slot="footer" size="sm">Email owner</cf-button>`},parameters:{confection:{tag:`cf-popover`}}},W={name:`Open at the end, named by a label`,args:{closable:!1,heading:``,label:`Project details`,open:!0,placement:`end`,triggerLabel:`Details`,innerHTML:`<p class="cf-paragraph cf-body-text">The Records team owns storefront-prod. Ask the project owner for access to its budget and findings.</p>`},parameters:{confection:{tag:`cf-popover`}}},G={name:`Closed, with its own trigger`,args:{closable:!1,heading:`Project owner`,label:``,open:!1,placement:`center`,triggerLabel:`Who owns this?`,innerHTML:`<cf-button slot="trigger" variant="tertiary" icon-start="info">Who owns this?</cf-button><p class="cf-paragraph cf-body-text">The Records team owns storefront-prod. Ask the project owner for access to its budget and findings.</p>`},parameters:{confection:{tag:`cf-popover`}}},K=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+- [\`button\`](?path=/docs/components-actions-button--docs): the usual trigger and the footer actions.`,components:{"cf-popover":{attributes:{closable:`closable`,heading:`heading`,label:`label`,open:`open`,placement:`placement`,triggerLabel:`trigger-label`},defaults:{closable:!1,heading:``,label:``,open:!1,placement:`start`}}},events:[`cf-close`,`cf-open`]}}},U={name:`Open, with close button and actions`,args:{closable:!0,heading:`Project owner`,label:``,open:!0,placement:`start`,triggerLabel:`Project details`,innerHTML:`<p class="cf-paragraph cf-body-text">
+  The Records team owns storefront-prod. Ask the project owner for access to its
+  budget and findings.
+</p>
+<cf-button slot="footer" variant="tertiary" size="sm">Copy project ID</cf-button>
+<cf-button slot="footer" size="sm">Email owner</cf-button>`},parameters:{confection:{tag:`cf-popover`}}},W={name:`Open at the end, named by a label`,args:{closable:!1,heading:``,label:`Project details`,open:!0,placement:`end`,triggerLabel:`Details`,innerHTML:`<p class="cf-paragraph cf-body-text">
+  The Records team owns storefront-prod. Ask the project owner for access to its
+  budget and findings.
+</p>`},parameters:{confection:{tag:`cf-popover`}}},G={name:`Closed, with its own trigger`,args:{closable:!1,heading:`Project owner`,label:``,open:!1,placement:`center`,triggerLabel:`Who owns this?`,innerHTML:`<cf-button slot="trigger" variant="tertiary" icon-start="info">Who owns this?</cf-button>
+<p class="cf-paragraph cf-body-text">
+  The Records team owns storefront-prod. Ask the project owner for access to its
+  budget and findings.
+</p>`},parameters:{confection:{tag:`cf-popover`}}},K=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
   "name": "Open, with close button and actions",
   "args": {
     "closable": true,
@@ -653,7 +822,7 @@ Rules for starting a tour:
     "open": true,
     "placement": "start",
     "triggerLabel": "Project details",
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">The Records team owns storefront-prod. Ask the project owner for access to its budget and findings.</p><cf-button slot=\\"footer\\" variant=\\"tertiary\\" size=\\"sm\\">Copy project ID</cf-button><cf-button slot=\\"footer\\" size=\\"sm\\">Email owner</cf-button>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  The Records team owns storefront-prod. Ask the project owner for access to its\\n  budget and findings.\\n</p>\\n<cf-button slot=\\"footer\\" variant=\\"tertiary\\" size=\\"sm\\">Copy project ID</cf-button>\\n<cf-button slot=\\"footer\\" size=\\"sm\\">Email owner</cf-button>"
   },
   "parameters": {
     "confection": {
@@ -669,7 +838,7 @@ Rules for starting a tour:
     "open": true,
     "placement": "end",
     "triggerLabel": "Details",
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">The Records team owns storefront-prod. Ask the project owner for access to its budget and findings.</p>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  The Records team owns storefront-prod. Ask the project owner for access to its\\n  budget and findings.\\n</p>"
   },
   "parameters": {
     "confection": {
@@ -685,7 +854,7 @@ Rules for starting a tour:
     "open": false,
     "placement": "center",
     "triggerLabel": "Who owns this?",
-    "innerHTML": "<cf-button slot=\\"trigger\\" variant=\\"tertiary\\" icon-start=\\"info\\">Who owns this?</cf-button><p class=\\"cf-paragraph cf-body-text\\">The Records team owns storefront-prod. Ask the project owner for access to its budget and findings.</p>"
+    "innerHTML": "<cf-button slot=\\"trigger\\" variant=\\"tertiary\\" icon-start=\\"info\\">Who owns this?</cf-button>\\n<p class=\\"cf-paragraph cf-body-text\\">\\n  The Records team owns storefront-prod. Ask the project owner for access to its\\n  budget and findings.\\n</p>"
   },
   "parameters": {
     "confection": {

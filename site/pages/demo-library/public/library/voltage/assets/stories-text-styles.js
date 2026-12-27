@@ -1,4 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_LQOWSNCX as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>s,default:()=>te}),te,i,a,o,s;function c(){return(c=e((()=>{n(),te={render:r,title:`Components/Text styles/Body text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Body text is the default text style for reading.
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_FRFFSHHU as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>s,default:()=>te}),te,i,a,o,s;function c(){return(c=e((()=>{n(),te={render:r,title:`Components/Text styles/Body text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Body text is the default text style for reading.
 
 \`.cf-body-text\``}},confection:{guidance:`## When to use
 
@@ -31,10 +31,24 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`lead-paragraph\`](?path=/docs/components-text-styles-lead-paragraph--docs): the larger style for the first paragraph.
 - [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs): the smaller style for figures.
 - [\`paragraph\`](?path=/docs/components-content-paragraph--docs): adds spacing, link styles, and inline styles to body text.
-- [\`unordered-list\`](?path=/docs/components-content-unordered-list--docs), [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs): lists whose items use body text.`,components:{},events:[]}}},i={name:`Paragraph about project structure`,args:{innerHTML:`<p class="cf-body-text">Each team workload runs in its own project inside the team folder. The project holds the workload resources, its service accounts, and its budget. The platform team manages the folder structure, and the workload team manages everything inside the project. Access is granted to groups, and each group maps to a role in the identity provider.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a={name:`Short paragraph`,args:{innerHTML:`<p class="cf-body-text">Access is granted to groups. Each group maps to a role in the identity provider, and the mapping is reviewed every quarter.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o={name:`Paragraph about ownership`,args:{innerHTML:`<p class="cf-body-text">The platform team owns the landing zone and the organization policies. The workload team owns the workload, including the code and the data. When a fault crosses that line, the team that finds it opens the ticket, and both teams stay on it until the service runs again.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+- [\`unordered-list\`](?path=/docs/components-content-unordered-list--docs), [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs): lists whose items use body text.`,components:{},events:[]}}},i={name:`Paragraph about project structure`,args:{innerHTML:`<p class="cf-body-text">
+  Each team workload runs in its own project inside the team folder. The project
+  holds the workload resources, its service accounts, and its budget. The
+  platform team manages the folder structure, and the workload team manages
+  everything inside the project. Access is granted to groups, and each group
+  maps to a role in the identity provider.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a={name:`Short paragraph`,args:{innerHTML:`<p class="cf-body-text">
+  Access is granted to groups. Each group maps to a role in the identity
+  provider, and the mapping is reviewed every quarter.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o={name:`Paragraph about ownership`,args:{innerHTML:`<p class="cf-body-text">
+  The platform team owns the landing zone and the organization policies. The
+  workload team owns the workload, including the code and the data. When a fault
+  crosses that line, the team that finds it opens the ticket, and both teams
+  stay on it until the service runs again.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
   "name": "Paragraph about project structure",
   "args": {
-    "innerHTML": "<p class=\\"cf-body-text\\">Each team workload runs in its own project inside the team folder. The project holds the workload resources, its service accounts, and its budget. The platform team manages the folder structure, and the workload team manages everything inside the project. Access is granted to groups, and each group maps to a role in the identity provider.</p>"
+    "innerHTML": "<p class=\\"cf-body-text\\">\\n  Each team workload runs in its own project inside the team folder. The project\\n  holds the workload resources, its service accounts, and its budget. The\\n  platform team manages the folder structure, and the workload team manages\\n  everything inside the project. Access is granted to groups, and each group\\n  maps to a role in the identity provider.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -47,7 +61,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...i.parameters?.docs?.source}}},a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{
   "name": "Short paragraph",
   "args": {
-    "innerHTML": "<p class=\\"cf-body-text\\">Access is granted to groups. Each group maps to a role in the identity provider, and the mapping is reviewed every quarter.</p>"
+    "innerHTML": "<p class=\\"cf-body-text\\">\\n  Access is granted to groups. Each group maps to a role in the identity\\n  provider, and the mapping is reviewed every quarter.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -60,7 +74,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...a.parameters?.docs?.source}}},o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
   "name": "Paragraph about ownership",
   "args": {
-    "innerHTML": "<p class=\\"cf-body-text\\">The platform team owns the landing zone and the organization policies. The workload team owns the workload, including the code and the data. When a fault crosses that line, the team that finds it opens the ticket, and both teams stay on it until the service runs again.</p>"
+    "innerHTML": "<p class=\\"cf-body-text\\">\\n  The platform team owns the landing zone and the organization policies. The\\n  workload team owns the workload, including the code and the data. When a fault\\n  crosses that line, the team that finds it opens the ticket, and both teams\\n  stay on it until the service runs again.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -101,10 +115,14 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`figure-and-caption\`](?path=/docs/components-content-figure-and-caption--docs): a figure whose caption uses this style.
 - [\`body-text\`](?path=/docs/components-text-styles-body-text--docs): the style for text that readers need.
-- [\`helper-text\`](?path=/docs/components-text-styles-helper-text--docs): help text for form fields.`,components:{},events:[]}}},u={name:`Caption for a figure`,args:{innerHTML:`<p class="cf-caption-text">Figure 1. Open findings fell from 68 in July to 47 in September 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d={name:`Source line`,args:{innerHTML:`<p class="cf-caption-text">Source: Billing export, October 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`Caption for a chart`,args:{innerHTML:`<p class="cf-caption-text">Monthly cloud spend by team, July to October 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},re=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+- [\`helper-text\`](?path=/docs/components-text-styles-helper-text--docs): help text for form fields.`,components:{},events:[]}}},u={name:`Caption for a figure`,args:{innerHTML:`<p class="cf-caption-text">
+  Figure 1. Open findings fell from 68 in July to 47 in September 2026.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d={name:`Source line`,args:{innerHTML:`<p class="cf-caption-text">Source: Billing export, October 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`Caption for a chart`,args:{innerHTML:`<p class="cf-caption-text">
+  Monthly cloud spend by team, July to October 2026.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},re=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
   "name": "Caption for a figure",
   "args": {
-    "innerHTML": "<p class=\\"cf-caption-text\\">Figure 1. Open findings fell from 68 in July to 47 in September 2026.</p>"
+    "innerHTML": "<p class=\\"cf-caption-text\\">\\n  Figure 1. Open findings fell from 68 in July to 47 in September 2026.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -130,7 +148,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
   "name": "Caption for a chart",
   "args": {
-    "innerHTML": "<p class=\\"cf-caption-text\\">Monthly cloud spend by team, July to October 2026.</p>"
+    "innerHTML": "<p class=\\"cf-caption-text\\">\\n  Monthly cloud spend by team, July to October 2026.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -243,10 +261,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs): small text for figures, tables, and charts.
 - [\`label-text\`](?path=/docs/components-text-styles-label-text--docs): the name of the field that the helper text explains.
-- [\`body-text\`](?path=/docs/components-text-styles-body-text--docs): the style for text that readers need.`,components:{},events:[]}}},y={name:`Hint under a field`,args:{innerHTML:`<p class="cf-helper-text">Use the 12-digit project number from the console. For example, 483517844487.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},b={name:`Note under a heading`,args:{innerHTML:`<p class="cf-helper-text">The platform team reviews each request within 2 business days.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Hint for a naming rule`,args:{innerHTML:`<p class="cf-helper-text">Use lowercase letters, digits, and hyphens. The ID cannot change later.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ce=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+- [\`body-text\`](?path=/docs/components-text-styles-body-text--docs): the style for text that readers need.`,components:{},events:[]}}},y={name:`Hint under a field`,args:{innerHTML:`<p class="cf-helper-text">
+  Use the 12-digit project number from the console. For example, 483517844487.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},b={name:`Note under a heading`,args:{innerHTML:`<p class="cf-helper-text">
+  The platform team reviews each request within 2 business days.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Hint for a naming rule`,args:{innerHTML:`<p class="cf-helper-text">
+  Use lowercase letters, digits, and hyphens. The ID cannot change later.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ce=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
   "name": "Hint under a field",
   "args": {
-    "innerHTML": "<p class=\\"cf-helper-text\\">Use the 12-digit project number from the console. For example, 483517844487.</p>"
+    "innerHTML": "<p class=\\"cf-helper-text\\">\\n  Use the 12-digit project number from the console. For example, 483517844487.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -259,7 +283,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...y.parameters?.docs?.source}}},b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
   "name": "Note under a heading",
   "args": {
-    "innerHTML": "<p class=\\"cf-helper-text\\">The platform team reviews each request within 2 business days.</p>"
+    "innerHTML": "<p class=\\"cf-helper-text\\">\\n  The platform team reviews each request within 2 business days.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -272,7 +296,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
   "name": "Hint for a naming rule",
   "args": {
-    "innerHTML": "<p class=\\"cf-helper-text\\">Use lowercase letters, digits, and hyphens. The ID cannot change later.</p>"
+    "innerHTML": "<p class=\\"cf-helper-text\\">\\n  Use lowercase letters, digits, and hyphens. The ID cannot change later.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -355,10 +379,19 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`page-title\`](?path=/docs/components-text-styles-page-title--docs): the title above the lead paragraph.
 - [\`body-text\`](?path=/docs/components-text-styles-body-text--docs): the style of every paragraph that follows.
-- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): the content element that adds spacing and inline styles to a lead paragraph.`,components:{},events:[]}}},D={name:`Summary of a platform`,args:{innerHTML:`<p class="cf-lead-paragraph">The storefront platform runs in the new organization. Batch processing finishes 40 percent faster than on the old cluster.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Summary of a report`,args:{innerHTML:`<p class="cf-lead-paragraph">19 teams run workloads in the new organization. Monthly cloud spend fell to 412 thousand dollars, and open security findings fell by 31 percent.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k={name:`Short summary`,args:{innerHTML:`<p class="cf-lead-paragraph">Ingestion pipelines are in test. Production cutover is planned for January 2027.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): the content element that adds spacing and inline styles to a lead paragraph.`,components:{},events:[]}}},D={name:`Summary of a platform`,args:{innerHTML:`<p class="cf-lead-paragraph">
+  The storefront platform runs in the new organization. Batch processing
+  finishes 40 percent faster than on the old cluster.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Summary of a report`,args:{innerHTML:`<p class="cf-lead-paragraph">
+  19 teams run workloads in the new organization. Monthly cloud spend fell to
+  412 thousand dollars, and open security findings fell by 31 percent.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k={name:`Short summary`,args:{innerHTML:`<p class="cf-lead-paragraph">
+  Ingestion pipelines are in test. Production cutover is planned for January
+  2027.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "Summary of a platform",
   "args": {
-    "innerHTML": "<p class=\\"cf-lead-paragraph\\">The storefront platform runs in the new organization. Batch processing finishes 40 percent faster than on the old cluster.</p>"
+    "innerHTML": "<p class=\\"cf-lead-paragraph\\">\\n  The storefront platform runs in the new organization. Batch processing\\n  finishes 40 percent faster than on the old cluster.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -371,7 +404,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...D.parameters?.docs?.source}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
   "name": "Summary of a report",
   "args": {
-    "innerHTML": "<p class=\\"cf-lead-paragraph\\">19 teams run workloads in the new organization. Monthly cloud spend fell to 412 thousand dollars, and open security findings fell by 31 percent.</p>"
+    "innerHTML": "<p class=\\"cf-lead-paragraph\\">\\n  19 teams run workloads in the new organization. Monthly cloud spend fell to\\n  412 thousand dollars, and open security findings fell by 31 percent.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -384,7 +417,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...O.parameters?.docs?.source}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
   "name": "Short summary",
   "args": {
-    "innerHTML": "<p class=\\"cf-lead-paragraph\\">Ingestion pipelines are in test. Production cutover is planned for January 2027.</p>"
+    "innerHTML": "<p class=\\"cf-lead-paragraph\\">\\n  Ingestion pipelines are in test. Production cutover is planned for January\\n  2027.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -427,7 +460,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`paragraph\`](?path=/docs/components-content-paragraph--docs): inline code inside running text.
 - [\`code-block\`](?path=/docs/components-content-code-block--docs): multi-line code.
-- [\`numeric-text\`](?path=/docs/components-text-styles-numeric-text--docs): aligned digits for numbers.`,components:{},events:[]}}},N={name:`Project identifier`,args:{innerHTML:`<p class="cf-monospace-text">records-storefront-prod</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},P={name:`Long resource path`,args:{innerHTML:`<p class="cf-monospace-text">projects/483517844487/locations/region-one/services/records-storefront-api/revisions/records-storefront-api-00042-xaz</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},F={name:`Command`,args:{innerHTML:`<p class="cf-monospace-text">list-projects --filter="labels.team=records" --format="value(projectId)"</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},I=[`Sample1`,`Sample2`,`Sample3`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+- [\`numeric-text\`](?path=/docs/components-text-styles-numeric-text--docs): aligned digits for numbers.`,components:{},events:[]}}},N={name:`Project identifier`,args:{innerHTML:`<p class="cf-monospace-text">records-storefront-prod</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},P={name:`Long resource path`,args:{innerHTML:`<p class="cf-monospace-text">
+  projects/483517844487/locations/region-one/services/records-storefront-api/revisions/records-storefront-api-00042-xaz
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},F={name:`Command`,args:{innerHTML:`<p class="cf-monospace-text">
+  list-projects --filter="labels.team=records" --format="value(projectId)"
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},I=[`Sample1`,`Sample2`,`Sample3`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
   "name": "Project identifier",
   "args": {
     "innerHTML": "<p class=\\"cf-monospace-text\\">records-storefront-prod</p>"
@@ -443,7 +480,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...N.parameters?.docs?.source}}},P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
   "name": "Long resource path",
   "args": {
-    "innerHTML": "<p class=\\"cf-monospace-text\\">projects/483517844487/locations/region-one/services/records-storefront-api/revisions/records-storefront-api-00042-xaz</p>"
+    "innerHTML": "<p class=\\"cf-monospace-text\\">\\n  projects/483517844487/locations/region-one/services/records-storefront-api/revisions/records-storefront-api-00042-xaz\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -456,7 +493,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...P.parameters?.docs?.source}}},F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
   "name": "Command",
   "args": {
-    "innerHTML": "<p class=\\"cf-monospace-text\\">list-projects --filter=\\"labels.team=records\\" --format=\\"value(projectId)\\"</p>"
+    "innerHTML": "<p class=\\"cf-monospace-text\\">\\n  list-projects --filter=\\"labels.team=records\\" --format=\\"value(projectId)\\"\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -570,7 +607,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`eyebrow-label\`](?path=/docs/components-text-styles-eyebrow-label--docs): the line above a page title.
 - [\`lead-paragraph\`](?path=/docs/components-text-styles-lead-paragraph--docs): the paragraph under a page title.
 - [\`heading\`](?path=/docs/components-content-heading--docs): sets heading level and size separately.
-- [\`section-heading\`](?path=/docs/components-text-styles-section-heading--docs), [\`subheading\`](?path=/docs/components-text-styles-subheading--docs): the next levels of the outline.`,components:{},events:[]}}},U={name:`Status page title`,args:{innerHTML:`<h1 class="cf-page-title">Landing zone status</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W={name:`Project status title`,args:{innerHTML:`<h1 class="cf-page-title">Records data lake project status</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},G={name:`Long title`,args:{innerHTML:`<h1 class="cf-page-title">Quarterly cloud platform results, onboarding progress, and open security findings for the third quarter of 2026</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},st=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+- [\`section-heading\`](?path=/docs/components-text-styles-section-heading--docs), [\`subheading\`](?path=/docs/components-text-styles-subheading--docs): the next levels of the outline.`,components:{},events:[]}}},U={name:`Status page title`,args:{innerHTML:`<h1 class="cf-page-title">Landing zone status</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W={name:`Project status title`,args:{innerHTML:`<h1 class="cf-page-title">Records data lake project status</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},G={name:`Long title`,args:{innerHTML:`<h1 class="cf-page-title">
+  Quarterly cloud platform results, onboarding progress, and open security
+  findings for the third quarter of 2026
+</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},st=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
   "name": "Status page title",
   "args": {
     "innerHTML": "<h1 class=\\"cf-page-title\\">Landing zone status</h1>"
@@ -599,7 +639,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...W.parameters?.docs?.source}}},G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
   "name": "Long title",
   "args": {
-    "innerHTML": "<h1 class=\\"cf-page-title\\">Quarterly cloud platform results, onboarding progress, and open security findings for the third quarter of 2026</h1>"
+    "innerHTML": "<h1 class=\\"cf-page-title\\">\\n  Quarterly cloud platform results, onboarding progress, and open security\\n  findings for the third quarter of 2026\\n</h1>"
   },
   "parameters": {
     "controls": {

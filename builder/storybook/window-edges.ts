@@ -129,9 +129,12 @@ function addEdges(window: Window): void {
   });
   // Not a class: Storybook writes the classes of the frame again whenever it draws it.
   frame.dataset['window'] = '';
-  frame.append(edges.width, edges.height, edges.both, make('div', 'browser-measure', shown, reset));
+  // The bar stands under the sample. Storybook puts the code after it, when a person opens the code.
+  frame.append(edges.width, make('div', 'browser-bar', edges.height, edges.both, make('div', 'browser-measure', shown, reset)));
   const watcher = new ResizeObserver(() => {
     shown.textContent = tell(window, edges);
+    // The code under the sample is no part of the window, so this edge ends above it.
+    edges.width.style.setProperty('block-size', `${sample.offsetTop + sample.offsetHeight}px`);
   });
   watcher.observe(frame);
   watcher.observe(sample);

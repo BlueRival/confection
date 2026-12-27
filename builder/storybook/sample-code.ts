@@ -1,6 +1,7 @@
 // The code of a sample as a person would write it in a page of HTML: the element with its settings as attributes, its content, and a script for the settings
 // that an attribute cannot hold. Decided here, without a page.
 import type { SampleValue } from '../../spec-support/sample.ts';
+import { formatHtml } from './format-html.ts';
 
 /** The settings of an element by name. */
 export type Settings = Readonly<Record<string, SampleValue | undefined>>;
@@ -43,7 +44,7 @@ export function sampleCode({ tag, settings, html, inner }: ShownSample, { attrib
     ...Object.entries(inner).flatMap(([name, values]) => assignments(`document.querySelector('[data-inner="${name}"]')`, Object.entries(values))),
   ];
   return [
-    tag === undefined ? html : `<${tag}${inTag.join('')}>${html}</${tag}>`,
-    ...(script.length > 0 ? ['', '<script type="module">', ...script, '</script>'] : []),
+    formatHtml(tag === undefined ? html : `<${tag}${inTag.join('')}>${html}</${tag}>`),
+    ...(script.length > 0 ? ['', '<script type="module">', ...script.map((line) => line.replaceAll(/^/gmu, '  ')), '</script>'] : []),
   ].join('\n');
 }

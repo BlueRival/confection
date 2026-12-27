@@ -1,4 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_LQOWSNCX as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>ne,default:()=>te}),te,i,a,o,ne;function re(){return(re=e((()=>{n(),te={render:r,title:`Components/Content/Block quote`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},detail:{control:`text`,name:`detail`,description:`The role, organization, or date of the source, after the name. Needs a name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},name:{control:`text`,name:`name`,description:`The name of the source of the quote. Without it no source line is shown.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},sourceLabel:{control:`text`,name:`sourceLabel`,description:`Where and when it was said or published, at the end of the source line. Needs a name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-block-quote slot ":{name:`default`,description:"The quoted passage, exactly as the source wrote it. Use one `p` element for each paragraph.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A block quote sets a passage from another source apart from the text around it. The quote is the content between the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.\n\n`<cf-block-quote>`"}},confection:{guidance:`## When to use
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_FRFFSHHU as n,showSample as r}from"./library.js";var ee=t({Sample1:()=>i,Sample2:()=>a,Sample3:()=>o,__namedExportsOrder:()=>ne,default:()=>te}),te,i,a,o,ne;function re(){return(re=e((()=>{n(),te={render:r,title:`Components/Content/Block quote`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},detail:{control:`text`,name:`detail`,description:`The role, organization, or date of the source, after the name. Needs a name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},name:{control:`text`,name:`name`,description:`The name of the source of the quote. Without it no source line is shown.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},sourceLabel:{control:`text`,name:`sourceLabel`,description:`Where and when it was said or published, at the end of the source line. Needs a name.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-block-quote slot ":{name:`default`,description:"The quoted passage, exactly as the source wrote it. Use one `p` element for each paragraph.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A block quote sets a passage from another source apart from the text around it. The quote is the content between the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.\n\n`<cf-block-quote>`"}},confection:{guidance:`## When to use
 
 - Quote a person, such as an account director describing a project, in the words the person used.
 - Quote a passage from a contract, a policy, or a report.
@@ -28,13 +28,19 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`pull-quote\`](?path=/docs/components-content-pull-quote--docs): a short excerpt set large.
 - [\`inset-text\`](?path=/docs/components-content-inset-text--docs): an aside from the author.
-- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): the text style of the page around the quote.`,components:{"cf-block-quote":{attributes:{detail:`detail`,name:`name`,sourceLabel:`source-label`},defaults:{detail:``,name:``,sourceLabel:``}}},events:[]}}},i={name:`With name and role`,args:{detail:`Operations lead, Records team`,name:`Dana Whitfield`,sourceLabel:``,innerHTML:`<p>The move took one weekend and no customer noticed. We had planned for a week of problems, with people on call day and night. What helped most was the trial run two weeks before, because it showed us the three jobs that nobody had written down.</p>`},parameters:{confection:{tag:`cf-block-quote`}}},a={name:`With a source label`,args:{detail:`Quarterly review`,name:`Records team`,sourceLabel:`October 2026`,innerHTML:`<p>Every project now has an owner.</p><p>Every owner has a budget.</p>`},parameters:{confection:{tag:`cf-block-quote`}}},o={name:`Without attribution`,args:{detail:``,name:``,sourceLabel:``,innerHTML:`<p>Batch processing now finishes 40 percent faster than on the old cluster.</p>`},parameters:{confection:{tag:`cf-block-quote`}}},ne=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): the text style of the page around the quote.`,components:{"cf-block-quote":{attributes:{detail:`detail`,name:`name`,sourceLabel:`source-label`},defaults:{detail:``,name:``,sourceLabel:``}}},events:[]}}},i={name:`With name and role`,args:{detail:`Operations lead, Records team`,name:`Dana Whitfield`,sourceLabel:``,innerHTML:`<p>
+  The move took one weekend and no customer noticed. We had planned for a week
+  of problems, with people on call day and night. What helped most was the trial
+  run two weeks before, because it showed us the three jobs that nobody had
+  written down.
+</p>`},parameters:{confection:{tag:`cf-block-quote`}}},a={name:`With a source label`,args:{detail:`Quarterly review`,name:`Records team`,sourceLabel:`October 2026`,innerHTML:`<p>Every project now has an owner.</p>
+<p>Every owner has a budget.</p>`},parameters:{confection:{tag:`cf-block-quote`}}},o={name:`Without attribution`,args:{detail:``,name:``,sourceLabel:``,innerHTML:`<p>Batch processing now finishes 40 percent faster than on the old cluster.</p>`},parameters:{confection:{tag:`cf-block-quote`}}},ne=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
   "name": "With name and role",
   "args": {
     "detail": "Operations lead, Records team",
     "name": "Dana Whitfield",
     "sourceLabel": "",
-    "innerHTML": "<p>The move took one weekend and no customer noticed. We had planned for a week of problems, with people on call day and night. What helped most was the trial run two weeks before, because it showed us the three jobs that nobody had written down.</p>"
+    "innerHTML": "<p>\\n  The move took one weekend and no customer noticed. We had planned for a week\\n  of problems, with people on call day and night. What helped most was the trial\\n  run two weeks before, because it showed us the three jobs that nobody had\\n  written down.\\n</p>"
   },
   "parameters": {
     "confection": {
@@ -47,7 +53,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "detail": "Quarterly review",
     "name": "Records team",
     "sourceLabel": "October 2026",
-    "innerHTML": "<p>Every project now has an owner.</p><p>Every owner has a budget.</p>"
+    "innerHTML": "<p>Every project now has an owner.</p>\\n<p>Every owner has a budget.</p>"
   },
   "parameters": {
     "confection": {
@@ -155,10 +161,62 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   }
 }`,...l.parameters?.docs?.source}}}})))()}var ce=t({Sample1:()=>u,Sample2:()=>d,Sample3:()=>f,__namedExportsOrder:()=>ue,default:()=>le}),le,u,d,f,ue;function de(){return(de=e((()=>{n(),le={render:r,title:`Components/Content/Divider`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A divider is a line between two things: across the page or upright, plain or in the brand colors.
 
-\`.cf-divider\``}},confection:{guidance:'## When to use\n\n- Separate two topics that sit in the same section and have no heading between them.\n- Separate items beside each other in a row, such as figures or links, with the vertical line.\n- Mark the top edge of a page header, a document cover, a slide or an email with the brand line.\n\n## When not to use\n\n- The start of a new section: use [`section-heading`](?path=/docs/components-text-styles-section-heading--docs) and spacing from [`stack`](?path=/docs/components-layout-primitives-stack--docs).\n- A line between rows of a table or list: use the border of that item.\n- Spacing only: use [`stack`](?path=/docs/components-layout-primitives-stack--docs), [`cluster`](?path=/docs/components-layout-primitives-cluster--docs), or the space scale.\n- A progress bar, a status or a part of a chart in the brand colors: the brand line has no such meaning.\n\n## Content rules\n\n1. A divider holds no text, and no text stands on it.\n2. Add `cf-divider--vertical` for an upright line. It stands in a row, such as a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs), and is as high as the row.\n3. Choose one look: the subtle line, `cf-divider--strong`, or `cf-divider--brand`. The brand line can be thicker with `cf-divider--thick`.\n4. A surface has one brand line, at an edge. It is never a border around a box, and never stands beside the company logo so that the two read as one mark.\n5. The brand line keeps the brand colors in their order.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: a line that separates content is an `hr` element, which assistive technology announces as a separator. An upright one has `aria-orientation="vertical"` too.\n- 1.1.1 Non-text content: a line that is only decoration, such as the brand line at the top of a page, is a `div` with `aria-hidden="true"`.\n- 1.4.1 Use of color: the brand line conveys no information.\n- 1.4.11 Non-text contrast: a divider that conveys a break between topics uses the strong look, whose line meets 3:1 on [`color.background.canvas`](?path=/story/tokens-colors--all) in both modes. The subtle look is decoration, and the content around it keeps its meaning without the line.\n- ARIA pattern: separator, from the `hr` element.\n\n## Related items\n\n- [`stack`](?path=/docs/components-layout-primitives-stack--docs): spaces blocks without a line.\n- [`cluster`](?path=/docs/components-layout-primitives-cluster--docs): the row that a vertical line stands in.\n- [`section-heading`](?path=/docs/components-text-styles-section-heading--docs): opens a new section.\n- [`page-header-block`](?path=/docs/components-page-page-header-block--docs), [`document-title-block`](?path=/docs/components-document-document-title-block--docs), [`slide-title`](?path=/docs/components-slides-slide-title--docs): each has the brand line at its top edge.',components:{},events:[]}}},u={name:`Lines across the page: subtle, strong, and with space around it`,args:{innerHTML:`<div class="cf-stack cf-stack--tight"><p class="cf-body-text">Production moved on October 14, 2026.</p><hr class="cf-divider"><p class="cf-body-text">The old cluster retires on December 15, 2026.</p><hr class="cf-divider cf-divider--strong"><p class="cf-body-text">Open work.</p><hr class="cf-divider cf-divider--spaced"><p class="cf-body-text">Related pages.</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d={name:`Upright lines in a row`,args:{innerHTML:`<div class="cf-stack"><div class="cf-cluster"><span class="cf-body-text">Denver</span><hr class="cf-divider cf-divider--vertical" aria-orientation="vertical"><span class="cf-body-text">Phoenix</span><hr class="cf-divider cf-divider--vertical" aria-orientation="vertical"><span class="cf-body-text">Dallas</span></div><div class="cf-cluster"><p class="cf-body-text">Summary<br>of the month</p><hr class="cf-divider cf-divider--vertical cf-divider--strong cf-divider--spaced" aria-orientation="vertical"><p class="cf-body-text">Open<br>work</p></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`In the brand colors: at the top of a card, thick, and upright`,args:{innerHTML:`<div class="cf-stack cf-stack--loose"><cf-card heading="Page header or email"><div slot="media" class="cf-divider cf-divider--brand" aria-hidden="true"></div><p>The line sits at the top edge and is as thick as the heavy lines of the brand.</p></cf-card><cf-card heading="Document cover or slide"><div slot="media" class="cf-divider cf-divider--brand cf-divider--thick" aria-hidden="true"></div><p>The thick line is 8 pixels.</p></cf-card><div class="cf-cluster"><div class="cf-divider cf-divider--vertical cf-divider--brand" aria-hidden="true"></div><p class="cf-body-text">An upright line<br>beside a short text</p><div class="cf-divider cf-divider--vertical cf-divider--brand cf-divider--thick" aria-hidden="true"></div><p class="cf-body-text">The same line,<br>thick</p></div></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ue=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+\`.cf-divider\``}},confection:{guidance:'## When to use\n\n- Separate two topics that sit in the same section and have no heading between them.\n- Separate items beside each other in a row, such as figures or links, with the vertical line.\n- Mark the top edge of a page header, a document cover, a slide or an email with the brand line.\n\n## When not to use\n\n- The start of a new section: use [`section-heading`](?path=/docs/components-text-styles-section-heading--docs) and spacing from [`stack`](?path=/docs/components-layout-primitives-stack--docs).\n- A line between rows of a table or list: use the border of that item.\n- Spacing only: use [`stack`](?path=/docs/components-layout-primitives-stack--docs), [`cluster`](?path=/docs/components-layout-primitives-cluster--docs), or the space scale.\n- A progress bar, a status or a part of a chart in the brand colors: the brand line has no such meaning.\n\n## Content rules\n\n1. A divider holds no text, and no text stands on it.\n2. Add `cf-divider--vertical` for an upright line. It stands in a row, such as a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs), and is as high as the row.\n3. Choose one look: the subtle line, `cf-divider--strong`, or `cf-divider--brand`. The brand line can be thicker with `cf-divider--thick`.\n4. A surface has one brand line, at an edge. It is never a border around a box, and never stands beside the company logo so that the two read as one mark.\n5. The brand line keeps the brand colors in their order.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: a line that separates content is an `hr` element, which assistive technology announces as a separator. An upright one has `aria-orientation="vertical"` too.\n- 1.1.1 Non-text content: a line that is only decoration, such as the brand line at the top of a page, is a `div` with `aria-hidden="true"`.\n- 1.4.1 Use of color: the brand line conveys no information.\n- 1.4.11 Non-text contrast: a divider that conveys a break between topics uses the strong look, whose line meets 3:1 on [`color.background.canvas`](?path=/story/tokens-colors--all) in both modes. The subtle look is decoration, and the content around it keeps its meaning without the line.\n- ARIA pattern: separator, from the `hr` element.\n\n## Related items\n\n- [`stack`](?path=/docs/components-layout-primitives-stack--docs): spaces blocks without a line.\n- [`cluster`](?path=/docs/components-layout-primitives-cluster--docs): the row that a vertical line stands in.\n- [`section-heading`](?path=/docs/components-text-styles-section-heading--docs): opens a new section.\n- [`page-header-block`](?path=/docs/components-page-page-header-block--docs), [`document-title-block`](?path=/docs/components-document-document-title-block--docs), [`slide-title`](?path=/docs/components-slides-slide-title--docs): each has the brand line at its top edge.',components:{},events:[]}}},u={name:`Lines across the page: subtle, strong, and with space around it`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
+  <p class="cf-body-text">Production moved on October 14, 2026.</p>
+  <hr class="cf-divider">
+  <p class="cf-body-text">The old cluster retires on December 15, 2026.</p>
+  <hr class="cf-divider cf-divider--strong">
+  <p class="cf-body-text">Open work.</p>
+  <hr class="cf-divider cf-divider--spaced">
+  <p class="cf-body-text">Related pages.</p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d={name:`Upright lines in a row`,args:{innerHTML:`<div class="cf-stack">
+  <div class="cf-cluster">
+    <span class="cf-body-text">Denver</span>
+    <hr class="cf-divider cf-divider--vertical" aria-orientation="vertical">
+    <span class="cf-body-text">Phoenix</span>
+    <hr class="cf-divider cf-divider--vertical" aria-orientation="vertical">
+    <span class="cf-body-text">Dallas</span>
+  </div>
+  <div class="cf-cluster">
+    <p class="cf-body-text">Summary<br>of the month</p>
+    <hr
+      class="cf-divider cf-divider--vertical cf-divider--strong cf-divider--spaced"
+      aria-orientation="vertical"
+    >
+    <p class="cf-body-text">Open<br>work</p>
+  </div>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`In the brand colors: at the top of a card, thick, and upright`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
+  <cf-card heading="Page header or email">
+    <div slot="media" class="cf-divider cf-divider--brand" aria-hidden="true"></div>
+    <p>
+      The line sits at the top edge and is as thick as the heavy lines of the
+      brand.
+    </p>
+  </cf-card>
+  <cf-card heading="Document cover or slide">
+    <div
+      slot="media"
+      class="cf-divider cf-divider--brand cf-divider--thick"
+      aria-hidden="true"
+    ></div>
+    <p>The thick line is 8 pixels.</p>
+  </cf-card>
+  <div class="cf-cluster">
+    <div
+      class="cf-divider cf-divider--vertical cf-divider--brand"
+      aria-hidden="true"
+    ></div>
+    <p class="cf-body-text">An upright line<br>beside a short text</p>
+    <div
+      class="cf-divider cf-divider--vertical cf-divider--brand cf-divider--thick"
+      aria-hidden="true"
+    ></div>
+    <p class="cf-body-text">The same line,<br>thick</p>
+  </div>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ue=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
   "name": "Lines across the page: subtle, strong, and with space around it",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\"><p class=\\"cf-body-text\\">Production moved on October 14, 2026.</p><hr class=\\"cf-divider\\"><p class=\\"cf-body-text\\">The old cluster retires on December 15, 2026.</p><hr class=\\"cf-divider cf-divider--strong\\"><p class=\\"cf-body-text\\">Open work.</p><hr class=\\"cf-divider cf-divider--spaced\\"><p class=\\"cf-body-text\\">Related pages.</p></div>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\">\\n  <p class=\\"cf-body-text\\">Production moved on October 14, 2026.</p>\\n  <hr class=\\"cf-divider\\">\\n  <p class=\\"cf-body-text\\">The old cluster retires on December 15, 2026.</p>\\n  <hr class=\\"cf-divider cf-divider--strong\\">\\n  <p class=\\"cf-body-text\\">Open work.</p>\\n  <hr class=\\"cf-divider cf-divider--spaced\\">\\n  <p class=\\"cf-body-text\\">Related pages.</p>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -171,7 +229,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...u.parameters?.docs?.source}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
   "name": "Upright lines in a row",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack\\"><div class=\\"cf-cluster\\"><span class=\\"cf-body-text\\">Denver</span><hr class=\\"cf-divider cf-divider--vertical\\" aria-orientation=\\"vertical\\"><span class=\\"cf-body-text\\">Phoenix</span><hr class=\\"cf-divider cf-divider--vertical\\" aria-orientation=\\"vertical\\"><span class=\\"cf-body-text\\">Dallas</span></div><div class=\\"cf-cluster\\"><p class=\\"cf-body-text\\">Summary<br>of the month</p><hr class=\\"cf-divider cf-divider--vertical cf-divider--strong cf-divider--spaced\\" aria-orientation=\\"vertical\\"><p class=\\"cf-body-text\\">Open<br>work</p></div></div>"
+    "innerHTML": "<div class=\\"cf-stack\\">\\n  <div class=\\"cf-cluster\\">\\n    <span class=\\"cf-body-text\\">Denver</span>\\n    <hr class=\\"cf-divider cf-divider--vertical\\" aria-orientation=\\"vertical\\">\\n    <span class=\\"cf-body-text\\">Phoenix</span>\\n    <hr class=\\"cf-divider cf-divider--vertical\\" aria-orientation=\\"vertical\\">\\n    <span class=\\"cf-body-text\\">Dallas</span>\\n  </div>\\n  <div class=\\"cf-cluster\\">\\n    <p class=\\"cf-body-text\\">Summary<br>of the month</p>\\n    <hr\\n      class=\\"cf-divider cf-divider--vertical cf-divider--strong cf-divider--spaced\\"\\n      aria-orientation=\\"vertical\\"\\n    >\\n    <p class=\\"cf-body-text\\">Open<br>work</p>\\n  </div>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -184,7 +242,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
   "name": "In the brand colors: at the top of a card, thick, and upright",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\"><cf-card heading=\\"Page header or email\\"><div slot=\\"media\\" class=\\"cf-divider cf-divider--brand\\" aria-hidden=\\"true\\"></div><p>The line sits at the top edge and is as thick as the heavy lines of the brand.</p></cf-card><cf-card heading=\\"Document cover or slide\\"><div slot=\\"media\\" class=\\"cf-divider cf-divider--brand cf-divider--thick\\" aria-hidden=\\"true\\"></div><p>The thick line is 8 pixels.</p></cf-card><div class=\\"cf-cluster\\"><div class=\\"cf-divider cf-divider--vertical cf-divider--brand\\" aria-hidden=\\"true\\"></div><p class=\\"cf-body-text\\">An upright line<br>beside a short text</p><div class=\\"cf-divider cf-divider--vertical cf-divider--brand cf-divider--thick\\" aria-hidden=\\"true\\"></div><p class=\\"cf-body-text\\">The same line,<br>thick</p></div></div>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <cf-card heading=\\"Page header or email\\">\\n    <div slot=\\"media\\" class=\\"cf-divider cf-divider--brand\\" aria-hidden=\\"true\\"></div>\\n    <p>\\n      The line sits at the top edge and is as thick as the heavy lines of the\\n      brand.\\n    </p>\\n  </cf-card>\\n  <cf-card heading=\\"Document cover or slide\\">\\n    <div\\n      slot=\\"media\\"\\n      class=\\"cf-divider cf-divider--brand cf-divider--thick\\"\\n      aria-hidden=\\"true\\"\\n    ></div>\\n    <p>The thick line is 8 pixels.</p>\\n  </cf-card>\\n  <div class=\\"cf-cluster\\">\\n    <div\\n      class=\\"cf-divider cf-divider--vertical cf-divider--brand\\"\\n      aria-hidden=\\"true\\"\\n    ></div>\\n    <p class=\\"cf-body-text\\">An upright line<br>beside a short text</p>\\n    <div\\n      class=\\"cf-divider cf-divider--vertical cf-divider--brand cf-divider--thick\\"\\n      aria-hidden=\\"true\\"\\n    ></div>\\n    <p class=\\"cf-body-text\\">The same line,<br>thick</p>\\n  </div>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -229,12 +287,45 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs): the text style of the caption.
 - [\`image\`](?path=/docs/components-media-image--docs): the image on its own.
 - [\`table-caption\`](?path=/docs/components-data-display-table-caption--docs): the caption of a table that is not a figure.
-- [\`chart-with-table-fallback\`](?path=/docs/components-data-visualization-chart-with-table-fallback--docs): a chart with a data table for readers who cannot see the chart.`,components:{"cf-figure-and-caption":{attributes:{label:`label`,source:`source`},defaults:{label:``,source:``}}},events:[]}}},p={name:`Label and source`,args:{label:`Figure 1.`,source:`Source: billing export, October 2026.`,innerHTML:`<svg viewBox="0 0 120 60" width="240" height="120" role="img" aria-label="Three bars"><rect x="10" y="30" width="25" height="30" fill="#3366cc"/><rect x="45" y="15" width="25" height="45" fill="#3366cc"/><rect x="80" y="5" width="25" height="55" fill="#3366cc"/></svg><span slot="caption">Monthly spend grew each month.</span>`},parameters:{confection:{tag:`cf-figure-and-caption`}}},m={name:`Label only`,args:{label:`Figure 2.`,source:``,innerHTML:`<svg viewBox="0 0 120 60" width="240" height="120" role="img" aria-label="Three bars"><rect x="10" y="30" width="25" height="30" fill="#3366cc"/><rect x="45" y="15" width="25" height="45" fill="#3366cc"/><rect x="80" y="5" width="25" height="55" fill="#3366cc"/></svg><span slot="caption">Requests by region.</span>`},parameters:{confection:{tag:`cf-figure-and-caption`}}},h={name:`Caption in the slot only`,args:{label:``,source:``,innerHTML:`<svg viewBox="0 0 120 60" width="240" height="120" role="img" aria-label="Three bars"><rect x="10" y="30" width="25" height="30" fill="#3366cc"/><rect x="45" y="15" width="25" height="45" fill="#3366cc"/><rect x="80" y="5" width="25" height="55" fill="#3366cc"/></svg><span slot="caption">Three bars, rising from left to right.</span>`},parameters:{confection:{tag:`cf-figure-and-caption`}}},nt=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+- [\`chart-with-table-fallback\`](?path=/docs/components-data-visualization-chart-with-table-fallback--docs): a chart with a data table for readers who cannot see the chart.`,components:{"cf-figure-and-caption":{attributes:{label:`label`,source:`source`},defaults:{label:``,source:``}}},events:[]}}},p={name:`Label and source`,args:{label:`Figure 1.`,source:`Source: billing export, October 2026.`,innerHTML:`<svg
+  viewBox="0 0 120 60"
+  width="240"
+  height="120"
+  role="img"
+  aria-label="Three bars"
+>
+  <rect x="10" y="30" width="25" height="30" fill="#3366cc" />
+  <rect x="45" y="15" width="25" height="45" fill="#3366cc" />
+  <rect x="80" y="5" width="25" height="55" fill="#3366cc" />
+</svg>
+<span slot="caption">Monthly spend grew each month.</span>`},parameters:{confection:{tag:`cf-figure-and-caption`}}},m={name:`Label only`,args:{label:`Figure 2.`,source:``,innerHTML:`<svg
+  viewBox="0 0 120 60"
+  width="240"
+  height="120"
+  role="img"
+  aria-label="Three bars"
+>
+  <rect x="10" y="30" width="25" height="30" fill="#3366cc" />
+  <rect x="45" y="15" width="25" height="45" fill="#3366cc" />
+  <rect x="80" y="5" width="25" height="55" fill="#3366cc" />
+</svg>
+<span slot="caption">Requests by region.</span>`},parameters:{confection:{tag:`cf-figure-and-caption`}}},h={name:`Caption in the slot only`,args:{label:``,source:``,innerHTML:`<svg
+  viewBox="0 0 120 60"
+  width="240"
+  height="120"
+  role="img"
+  aria-label="Three bars"
+>
+  <rect x="10" y="30" width="25" height="30" fill="#3366cc" />
+  <rect x="45" y="15" width="25" height="45" fill="#3366cc" />
+  <rect x="80" y="5" width="25" height="55" fill="#3366cc" />
+</svg>
+<span slot="caption">Three bars, rising from left to right.</span>`},parameters:{confection:{tag:`cf-figure-and-caption`}}},nt=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Label and source",
   "args": {
     "label": "Figure 1.",
     "source": "Source: billing export, October 2026.",
-    "innerHTML": "<svg viewBox=\\"0 0 120 60\\" width=\\"240\\" height=\\"120\\" role=\\"img\\" aria-label=\\"Three bars\\"><rect x=\\"10\\" y=\\"30\\" width=\\"25\\" height=\\"30\\" fill=\\"#3366cc\\"/><rect x=\\"45\\" y=\\"15\\" width=\\"25\\" height=\\"45\\" fill=\\"#3366cc\\"/><rect x=\\"80\\" y=\\"5\\" width=\\"25\\" height=\\"55\\" fill=\\"#3366cc\\"/></svg><span slot=\\"caption\\">Monthly spend grew each month.</span>"
+    "innerHTML": "<svg\\n  viewBox=\\"0 0 120 60\\"\\n  width=\\"240\\"\\n  height=\\"120\\"\\n  role=\\"img\\"\\n  aria-label=\\"Three bars\\"\\n>\\n  <rect x=\\"10\\" y=\\"30\\" width=\\"25\\" height=\\"30\\" fill=\\"#3366cc\\" />\\n  <rect x=\\"45\\" y=\\"15\\" width=\\"25\\" height=\\"45\\" fill=\\"#3366cc\\" />\\n  <rect x=\\"80\\" y=\\"5\\" width=\\"25\\" height=\\"55\\" fill=\\"#3366cc\\" />\\n</svg>\\n<span slot=\\"caption\\">Monthly spend grew each month.</span>"
   },
   "parameters": {
     "confection": {
@@ -246,7 +337,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   "args": {
     "label": "Figure 2.",
     "source": "",
-    "innerHTML": "<svg viewBox=\\"0 0 120 60\\" width=\\"240\\" height=\\"120\\" role=\\"img\\" aria-label=\\"Three bars\\"><rect x=\\"10\\" y=\\"30\\" width=\\"25\\" height=\\"30\\" fill=\\"#3366cc\\"/><rect x=\\"45\\" y=\\"15\\" width=\\"25\\" height=\\"45\\" fill=\\"#3366cc\\"/><rect x=\\"80\\" y=\\"5\\" width=\\"25\\" height=\\"55\\" fill=\\"#3366cc\\"/></svg><span slot=\\"caption\\">Requests by region.</span>"
+    "innerHTML": "<svg\\n  viewBox=\\"0 0 120 60\\"\\n  width=\\"240\\"\\n  height=\\"120\\"\\n  role=\\"img\\"\\n  aria-label=\\"Three bars\\"\\n>\\n  <rect x=\\"10\\" y=\\"30\\" width=\\"25\\" height=\\"30\\" fill=\\"#3366cc\\" />\\n  <rect x=\\"45\\" y=\\"15\\" width=\\"25\\" height=\\"45\\" fill=\\"#3366cc\\" />\\n  <rect x=\\"80\\" y=\\"5\\" width=\\"25\\" height=\\"55\\" fill=\\"#3366cc\\" />\\n</svg>\\n<span slot=\\"caption\\">Requests by region.</span>"
   },
   "parameters": {
     "confection": {
@@ -258,7 +349,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   "args": {
     "label": "",
     "source": "",
-    "innerHTML": "<svg viewBox=\\"0 0 120 60\\" width=\\"240\\" height=\\"120\\" role=\\"img\\" aria-label=\\"Three bars\\"><rect x=\\"10\\" y=\\"30\\" width=\\"25\\" height=\\"30\\" fill=\\"#3366cc\\"/><rect x=\\"45\\" y=\\"15\\" width=\\"25\\" height=\\"45\\" fill=\\"#3366cc\\"/><rect x=\\"80\\" y=\\"5\\" width=\\"25\\" height=\\"55\\" fill=\\"#3366cc\\"/></svg><span slot=\\"caption\\">Three bars, rising from left to right.</span>"
+    "innerHTML": "<svg\\n  viewBox=\\"0 0 120 60\\"\\n  width=\\"240\\"\\n  height=\\"120\\"\\n  role=\\"img\\"\\n  aria-label=\\"Three bars\\"\\n>\\n  <rect x=\\"10\\" y=\\"30\\" width=\\"25\\" height=\\"30\\" fill=\\"#3366cc\\" />\\n  <rect x=\\"45\\" y=\\"15\\" width=\\"25\\" height=\\"45\\" fill=\\"#3366cc\\" />\\n  <rect x=\\"80\\" y=\\"5\\" width=\\"25\\" height=\\"55\\" fill=\\"#3366cc\\" />\\n</svg>\\n<span slot=\\"caption\\">Three bars, rising from left to right.</span>"
   },
   "parameters": {
     "confection": {
@@ -297,12 +388,25 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`source-reference-line\`](?path=/docs/components-callouts-source-reference-line--docs): one source for a whole block.
 - [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs): the text style of the note.
-- [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs): the list structure the notes follow.`,components:{"cf-footnote":{attributes:{heading:`heading`,headingLevel:`heading-level`},defaults:{heading:``,headingLevel:2}},"cf-footnote-item":{attributes:{number:`number`,reference:`reference`},defaults:{number:0,reference:``}},"cf-footnote-ref":{attributes:{note:`note`},defaults:{note:``}}},events:[]}}},g={name:`Notes with the default heading level`,args:{heading:`Notes`,headingLevel:2,innerHTML:`<cf-footnote-item>Figures are rounded to the nearest percent.</cf-footnote-item><cf-footnote-item>Measured in October 2026.</cf-footnote-item>`},parameters:{confection:{tag:`cf-footnote`}}},_={name:`Notes with a link, level three`,args:{heading:`References`,headingLevel:3,innerHTML:`<cf-footnote-item>See the <a href="#plan">migration plan</a>.</cf-footnote-item><cf-footnote-item>Reviewed by the Records team.</cf-footnote-item><cf-footnote-item>Budget figures are monthly.</cf-footnote-item>`},parameters:{confection:{tag:`cf-footnote`}}},v={name:`References in a sentence, with the notes they lead to`,args:{innerHTML:`<div class="cf-stack"><p>Spending fell 12 percent<cf-footnote-ref id="ref-1" note="note-1">1</cf-footnote-ref> in October 2026<cf-footnote-ref id="ref-2" note="note-2">2</cf-footnote-ref>.</p><cf-footnote heading="Notes"><cf-footnote-item id="note-1" reference="ref-1">Compared with September 2026.</cf-footnote-item><cf-footnote-item id="note-2" reference="ref-2">Budget figures are monthly.</cf-footnote-item></cf-footnote></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ot=[`Sample1`,`Sample2`,`Sample3`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+- [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs): the list structure the notes follow.`,components:{"cf-footnote":{attributes:{heading:`heading`,headingLevel:`heading-level`},defaults:{heading:``,headingLevel:2}},"cf-footnote-item":{attributes:{number:`number`,reference:`reference`},defaults:{number:0,reference:``}},"cf-footnote-ref":{attributes:{note:`note`},defaults:{note:``}}},events:[]}}},g={name:`Notes with the default heading level`,args:{heading:`Notes`,headingLevel:2,innerHTML:`<cf-footnote-item>Figures are rounded to the nearest percent.</cf-footnote-item>
+<cf-footnote-item>Measured in October 2026.</cf-footnote-item>`},parameters:{confection:{tag:`cf-footnote`}}},_={name:`Notes with a link, level three`,args:{heading:`References`,headingLevel:3,innerHTML:`<cf-footnote-item>See the <a href="#plan">migration plan</a>.</cf-footnote-item>
+<cf-footnote-item>Reviewed by the Records team.</cf-footnote-item>
+<cf-footnote-item>Budget figures are monthly.</cf-footnote-item>`},parameters:{confection:{tag:`cf-footnote`}}},v={name:`References in a sentence, with the notes they lead to`,args:{innerHTML:`<div class="cf-stack">
+  <p>
+    Spending fell 12
+    percent<cf-footnote-ref id="ref-1" note="note-1">1</cf-footnote-ref> in
+    October 2026<cf-footnote-ref id="ref-2" note="note-2">2</cf-footnote-ref>.
+  </p>
+  <cf-footnote heading="Notes">
+    <cf-footnote-item id="note-1" reference="ref-1">Compared with September 2026.</cf-footnote-item>
+    <cf-footnote-item id="note-2" reference="ref-2">Budget figures are monthly.</cf-footnote-item>
+  </cf-footnote>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ot=[`Sample1`,`Sample2`,`Sample3`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
   "name": "Notes with the default heading level",
   "args": {
     "heading": "Notes",
     "headingLevel": 2,
-    "innerHTML": "<cf-footnote-item>Figures are rounded to the nearest percent.</cf-footnote-item><cf-footnote-item>Measured in October 2026.</cf-footnote-item>"
+    "innerHTML": "<cf-footnote-item>Figures are rounded to the nearest percent.</cf-footnote-item>\\n<cf-footnote-item>Measured in October 2026.</cf-footnote-item>"
   },
   "parameters": {
     "confection": {
@@ -314,7 +418,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   "args": {
     "heading": "References",
     "headingLevel": 3,
-    "innerHTML": "<cf-footnote-item>See the <a href=\\"#plan\\">migration plan</a>.</cf-footnote-item><cf-footnote-item>Reviewed by the Records team.</cf-footnote-item><cf-footnote-item>Budget figures are monthly.</cf-footnote-item>"
+    "innerHTML": "<cf-footnote-item>See the <a href=\\"#plan\\">migration plan</a>.</cf-footnote-item>\\n<cf-footnote-item>Reviewed by the Records team.</cf-footnote-item>\\n<cf-footnote-item>Budget figures are monthly.</cf-footnote-item>"
   },
   "parameters": {
     "confection": {
@@ -324,7 +428,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,..._.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
   "name": "References in a sentence, with the notes they lead to",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack\\"><p>Spending fell 12 percent<cf-footnote-ref id=\\"ref-1\\" note=\\"note-1\\">1</cf-footnote-ref> in October 2026<cf-footnote-ref id=\\"ref-2\\" note=\\"note-2\\">2</cf-footnote-ref>.</p><cf-footnote heading=\\"Notes\\"><cf-footnote-item id=\\"note-1\\" reference=\\"ref-1\\">Compared with September 2026.</cf-footnote-item><cf-footnote-item id=\\"note-2\\" reference=\\"ref-2\\">Budget figures are monthly.</cf-footnote-item></cf-footnote></div>"
+    "innerHTML": "<div class=\\"cf-stack\\">\\n  <p>\\n    Spending fell 12\\n    percent<cf-footnote-ref id=\\"ref-1\\" note=\\"note-1\\">1</cf-footnote-ref> in\\n    October 2026<cf-footnote-ref id=\\"ref-2\\" note=\\"note-2\\">2</cf-footnote-ref>.\\n  </p>\\n  <cf-footnote heading=\\"Notes\\">\\n    <cf-footnote-item id=\\"note-1\\" reference=\\"ref-1\\">Compared with September 2026.</cf-footnote-item>\\n    <cf-footnote-item id=\\"note-2\\" reference=\\"ref-2\\">Budget figures are monthly.</cf-footnote-item>\\n  </cf-footnote>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -407,10 +511,20 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`code-block\`](?path=/docs/components-content-code-block--docs): multiline code.
 - [\`paragraph\`](?path=/docs/components-content-paragraph--docs): styles \`code\` inside a paragraph.
-- [\`body-text\`](?path=/docs/components-text-styles-body-text--docs): the text style around the code.`,components:{},events:[]}}},S={name:`Command`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">Run <code class="cf-inline-code">cloud config get-value project</code> to check which project is active.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C={name:`File name in a sentence`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">Store state in the bucket named in <code class="cf-inline-code">backend.tf</code>.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},w={name:`Long value wraps`,args:{innerHTML:`<p class="cf-paragraph cf-body-text"><code class="cf-inline-code">projects/records-storefront-prod/locations/central-1/services/storefront-batch-processor</code></p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nn=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+- [\`body-text\`](?path=/docs/components-text-styles-body-text--docs): the text style around the code.`,components:{},events:[]}}},S={name:`Command`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">
+  Run <code class="cf-inline-code">cloud config get-value project</code> to
+  check which project is active.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C={name:`File name in a sentence`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">
+  Store state in the bucket named in
+  <code class="cf-inline-code">backend.tf</code>.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},w={name:`Long value wraps`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">
+  <code class="cf-inline-code">
+    projects/records-storefront-prod/locations/central-1/services/storefront-batch-processor
+  </code>
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nn=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "Command",
   "args": {
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">Run <code class=\\"cf-inline-code\\">cloud config get-value project</code> to check which project is active.</p>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  Run <code class=\\"cf-inline-code\\">cloud config get-value project</code> to\\n  check which project is active.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -423,7 +537,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
   "name": "File name in a sentence",
   "args": {
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">Store state in the bucket named in <code class=\\"cf-inline-code\\">backend.tf</code>.</p>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  Store state in the bucket named in\\n  <code class=\\"cf-inline-code\\">backend.tf</code>.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -436,7 +550,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
   "name": "Long value wraps",
   "args": {
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\"><code class=\\"cf-inline-code\\">projects/records-storefront-prod/locations/central-1/services/storefront-batch-processor</code></p>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  <code class=\\"cf-inline-code\\">\\n    projects/records-storefront-prod/locations/central-1/services/storefront-batch-processor\\n  </code>\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -478,10 +592,24 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`callout\`](?path=/docs/components-callouts-callout--docs): a message with an icon and a title.
 - [\`block-quote\`](?path=/docs/components-content-block-quote--docs): quoted text with a source.
-- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): the paragraphs inside.`,components:{},events:[]}}},T={name:`Default`,args:{innerHTML:`<div class="cf-inset-text"><p>Payments are due within 30 days of the invoice date.</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},E={name:`Brand border`,args:{innerHTML:`<div class="cf-inset-text cf-inset-text--brand"><p>Payments are due within 30 days of the invoice date.</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},D={name:`Two paragraphs`,args:{innerHTML:`<div class="cf-inset-text"><p>Payments are due within 30 days of the invoice date. The date is in the top right corner of the invoice. A payment counts on the day it reaches the account, not on the day it is sent.</p><p>Payments received after that date are charged interest from the first day. To agree on a later date, write to the billing team before the 30 days end.</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},sn=[`Sample1`,`Sample2`,`Sample3`],T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
+- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): the paragraphs inside.`,components:{},events:[]}}},T={name:`Default`,args:{innerHTML:`<div class="cf-inset-text">
+  <p>Payments are due within 30 days of the invoice date.</p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},E={name:`Brand border`,args:{innerHTML:`<div class="cf-inset-text cf-inset-text--brand">
+  <p>Payments are due within 30 days of the invoice date.</p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},D={name:`Two paragraphs`,args:{innerHTML:`<div class="cf-inset-text">
+  <p>
+    Payments are due within 30 days of the invoice date. The date is in the top
+    right corner of the invoice. A payment counts on the day it reaches the
+    account, not on the day it is sent.
+  </p>
+  <p>
+    Payments received after that date are charged interest from the first day.
+    To agree on a later date, write to the billing team before the 30 days end.
+  </p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},sn=[`Sample1`,`Sample2`,`Sample3`],T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
   "name": "Default",
   "args": {
-    "innerHTML": "<div class=\\"cf-inset-text\\"><p>Payments are due within 30 days of the invoice date.</p></div>"
+    "innerHTML": "<div class=\\"cf-inset-text\\">\\n  <p>Payments are due within 30 days of the invoice date.</p>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -494,7 +622,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...T.parameters?.docs?.source}}},E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
   "name": "Brand border",
   "args": {
-    "innerHTML": "<div class=\\"cf-inset-text cf-inset-text--brand\\"><p>Payments are due within 30 days of the invoice date.</p></div>"
+    "innerHTML": "<div class=\\"cf-inset-text cf-inset-text--brand\\">\\n  <p>Payments are due within 30 days of the invoice date.</p>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -507,7 +635,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "Two paragraphs",
   "args": {
-    "innerHTML": "<div class=\\"cf-inset-text\\"><p>Payments are due within 30 days of the invoice date. The date is in the top right corner of the invoice. A payment counts on the day it reaches the account, not on the day it is sent.</p><p>Payments received after that date are charged interest from the first day. To agree on a later date, write to the billing team before the 30 days end.</p></div>"
+    "innerHTML": "<div class=\\"cf-inset-text\\">\\n  <p>\\n    Payments are due within 30 days of the invoice date. The date is in the top\\n    right corner of the invoice. A payment counts on the day it reaches the\\n    account, not on the day it is sent.\\n  </p>\\n  <p>\\n    Payments received after that date are charged interest from the first day.\\n    To agree on a later date, write to the billing team before the 30 days end.\\n  </p>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -553,14 +681,19 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): one important number with its label.
 - [\`table\`](?path=/docs/components-data-display-table--docs): many subjects across the same fields.
-- [\`card\`](?path=/docs/components-cards-card--docs): holds a key-value list in its body.`,components:{"cf-key-value-list":{attributes:{skeletonActive:`skeleton-active`,skeletonRows:`skeleton-rows`,variant:`variant`},defaults:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`}},"cf-key-value-list-row":{attributes:{label:`label`},defaults:{label:``}}},events:[]}}},O={name:`Default rows`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row><cf-key-value-list-row label="Environment">Production</cf-key-value-list-row><cf-key-value-list-row label="Renewal date">March 1, 2027</cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},dn={name:`Bordered, rows as a setting`,args:{rows:[{label:`Region`,value:`central-1`},{label:`Instances`,value:`2`}],skeletonActive:!1,skeletonRows:5,variant:`bordered`,innerHTML:``},parameters:{confection:{tag:`cf-key-value-list`}}},k={name:`Inline, with a link`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`inline`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row><cf-key-value-list-row label="Plan"><a href="#plan">Migration plan</a></cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},er=[`Sample1`,`Sample2`,`Sample3`],O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
+- [\`card\`](?path=/docs/components-cards-card--docs): holds a key-value list in its body.`,components:{"cf-key-value-list":{attributes:{skeletonActive:`skeleton-active`,skeletonRows:`skeleton-rows`,variant:`variant`},defaults:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`}},"cf-key-value-list-row":{attributes:{label:`label`},defaults:{label:``}}},events:[]}}},O={name:`Default rows`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`default`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row>
+<cf-key-value-list-row label="Environment">Production</cf-key-value-list-row>
+<cf-key-value-list-row label="Renewal date">March 1, 2027</cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},dn={name:`Bordered, rows as a setting`,args:{rows:[{label:`Region`,value:`central-1`},{label:`Instances`,value:`2`}],skeletonActive:!1,skeletonRows:5,variant:`bordered`,innerHTML:``},parameters:{confection:{tag:`cf-key-value-list`}}},k={name:`Inline, with a link`,args:{rows:[],skeletonActive:!1,skeletonRows:5,variant:`inline`,innerHTML:`<cf-key-value-list-row label="Owner">Records team</cf-key-value-list-row>
+<cf-key-value-list-row label="Plan">
+  <a href="#plan">Migration plan</a>
+</cf-key-value-list-row>`},parameters:{confection:{tag:`cf-key-value-list`}}},er=[`Sample1`,`Sample2`,`Sample3`],O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
   "name": "Default rows",
   "args": {
     "rows": [],
     "skeletonActive": false,
     "skeletonRows": 5,
     "variant": "default",
-    "innerHTML": "<cf-key-value-list-row label=\\"Owner\\">Records team</cf-key-value-list-row><cf-key-value-list-row label=\\"Environment\\">Production</cf-key-value-list-row><cf-key-value-list-row label=\\"Renewal date\\">March 1, 2027</cf-key-value-list-row>"
+    "innerHTML": "<cf-key-value-list-row label=\\"Owner\\">Records team</cf-key-value-list-row>\\n<cf-key-value-list-row label=\\"Environment\\">Production</cf-key-value-list-row>\\n<cf-key-value-list-row label=\\"Renewal date\\">March 1, 2027</cf-key-value-list-row>"
   },
   "parameters": {
     "confection": {
@@ -597,7 +730,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "skeletonActive": false,
     "skeletonRows": 5,
     "variant": "inline",
-    "innerHTML": "<cf-key-value-list-row label=\\"Owner\\">Records team</cf-key-value-list-row><cf-key-value-list-row label=\\"Plan\\"><a href=\\"#plan\\">Migration plan</a></cf-key-value-list-row>"
+    "innerHTML": "<cf-key-value-list-row label=\\"Owner\\">Records team</cf-key-value-list-row>\\n<cf-key-value-list-row label=\\"Plan\\">\\n  <a href=\\"#plan\\">Migration plan</a>\\n</cf-key-value-list-row>"
   },
   "parameters": {
     "confection": {
@@ -635,10 +768,23 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`inline-code\`](?path=/docs/components-content-inline-code--docs): a command, a file name, or a value.
-- [\`command-palette\`](?path=/docs/components-navigation-command-palette--docs): an action that often has a shortcut.`,components:{},events:[]}}},A={name:`One key in a sentence`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">Press <kbd class="cf-keyboard-key">Esc</kbd> to close the dialog.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},j={name:`Keys pressed together`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">Press <kbd class="cf-keyboard-key">Ctrl</kbd> + <kbd class="cf-keyboard-key">K</kbd> to search every command, from any page. On a Mac, press <kbd class="cf-keyboard-key">Command</kbd> + <kbd class="cf-keyboard-key">K</kbd>.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},M={name:`Arrow keys, with their names for a screen reader`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">Move through the list with <kbd class="cf-keyboard-key"><span aria-hidden="true">&uarr;</span><span class="cf-visually-hidden-text">Up arrow</span></kbd> and <kbd class="cf-keyboard-key"><span aria-hidden="true">&darr;</span><span class="cf-visually-hidden-text">Down arrow</span></kbd>.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ir=[`Sample1`,`Sample2`,`Sample3`],A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
+- [\`command-palette\`](?path=/docs/components-navigation-command-palette--docs): an action that often has a shortcut.`,components:{},events:[]}}},A={name:`One key in a sentence`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">
+  Press <kbd class="cf-keyboard-key">Esc</kbd> to close the dialog.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},j={name:`Keys pressed together`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">
+  Press <kbd class="cf-keyboard-key">Ctrl</kbd> +
+  <kbd class="cf-keyboard-key">K</kbd> to search every command, from any page.
+  On a Mac, press <kbd class="cf-keyboard-key">Command</kbd> +
+  <kbd class="cf-keyboard-key">K</kbd>.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},M={name:`Arrow keys, with their names for a screen reader`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">
+  Move through the list with
+  <kbd class="cf-keyboard-key"><span aria-hidden="true">&uarr;</span><span class="cf-visually-hidden-text">Up
+  arrow</span></kbd> and
+  <kbd class="cf-keyboard-key"><span aria-hidden="true">&darr;</span><span class="cf-visually-hidden-text">Down
+  arrow</span></kbd>.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ir=[`Sample1`,`Sample2`,`Sample3`],A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
   "name": "One key in a sentence",
   "args": {
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">Press <kbd class=\\"cf-keyboard-key\\">Esc</kbd> to close the dialog.</p>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  Press <kbd class=\\"cf-keyboard-key\\">Esc</kbd> to close the dialog.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -651,7 +797,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...A.parameters?.docs?.source}}},j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
   "name": "Keys pressed together",
   "args": {
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">Press <kbd class=\\"cf-keyboard-key\\">Ctrl</kbd> + <kbd class=\\"cf-keyboard-key\\">K</kbd> to search every command, from any page. On a Mac, press <kbd class=\\"cf-keyboard-key\\">Command</kbd> + <kbd class=\\"cf-keyboard-key\\">K</kbd>.</p>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  Press <kbd class=\\"cf-keyboard-key\\">Ctrl</kbd> +\\n  <kbd class=\\"cf-keyboard-key\\">K</kbd> to search every command, from any page.\\n  On a Mac, press <kbd class=\\"cf-keyboard-key\\">Command</kbd> +\\n  <kbd class=\\"cf-keyboard-key\\">K</kbd>.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -664,7 +810,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...j.parameters?.docs?.source}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
   "name": "Arrow keys, with their names for a screen reader",
   "args": {
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">Move through the list with <kbd class=\\"cf-keyboard-key\\"><span aria-hidden=\\"true\\">&uarr;</span><span class=\\"cf-visually-hidden-text\\">Up arrow</span></kbd> and <kbd class=\\"cf-keyboard-key\\"><span aria-hidden=\\"true\\">&darr;</span><span class=\\"cf-visually-hidden-text\\">Down arrow</span></kbd>.</p>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  Move through the list with\\n  <kbd class=\\"cf-keyboard-key\\"><span aria-hidden=\\"true\\">&uarr;</span><span class=\\"cf-visually-hidden-text\\">Up\\n  arrow</span></kbd> and\\n  <kbd class=\\"cf-keyboard-key\\"><span aria-hidden=\\"true\\">&darr;</span><span class=\\"cf-visually-hidden-text\\">Down\\n  arrow</span></kbd>.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -679,14 +825,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   readonly href: string;
   readonly description?: string;
   readonly external?: boolean;
-}`},defaultValue:{summary:`[]`}}},"cf-link-list slot ":{name:`default`,description:"The links: `cf-link-list-item` elements.",control:!1,table:{category:`Slots`}},"cf-link-list-item description":{control:!1,name:`description`,description:`One sentence under the link that says what the page offers.`,table:{category:`Settings of cf-link-list-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-link-list-item external":{control:!1,name:`external`,description:`The address is on another site: the link opens a new tab.`,table:{category:`Settings of cf-link-list-item`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-link-list-item href":{control:!1,name:`href`,description:`The address the link opens.`,table:{category:`Settings of cf-link-list-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-link-list-item slot ":{name:`default`,description:`The link text.`,control:!1,table:{category:`Slots of cf-link-list-item`}}},parameters:{docs:{description:{component:"A link list shows several links to related pages under a heading. Each link is a `cf-link-list-item` between the tags, with the address as `href`, the link text as its content, and an optional `description`. A list of links with plain text can also be set with the `links` property. The list is a `nav` element named by its heading. A link with `external` opens a new tab, shows the external-site icon in place of the arrow, and names that in hidden text, as the link does.\n\n`<cf-link-list>` `<cf-link-list-item>`"}},confection:{guidance:'## When to use\n\n- Point to 2 to 6 pages that relate to the current page, at the end of a section or in a side column.\n- List guides, reports, or contacts that belong together.\n\n## When not to use\n\n- The links are the main navigation of the site: use [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs) or [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs).\n- Each link needs an image or a status: use [`link-card`](?path=/docs/components-cards-link-card--docs).\n- The link is inside a sentence: use [`link`](?path=/docs/components-actions-link--docs).\n\n## Content rules\n\n1. The link text names the destination in 2 to 6 words: "Request a service project".\n2. Do not use "click here" or "read more".\n3. A description is 1 sentence of 15 words or fewer, with a final period.\n4. A link to another domain opens in a new tab, and a link within the company opens in the same tab, as [`link`](?path=/docs/components-actions-link--docs) says.\n5. List 2 to 6 links. Use [`link-card`](?path=/docs/components-cards-link-card--docs) or a page section for more.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: the list is a `ul` in a `nav` labelled by its title. The title is a real heading. The `heading-level` setting (1 to 6, default 2) gives it the level that fits the page outline.\n- 2.4.4 Link purpose (in context): each link text names its destination.\n- 1.4.1 Use of color: links are underlined.\n- 2.5.8 Target size (minimum): each link is at least 24 px tall.\n- ARIA pattern: landmark `navigation` with `aria-labelledby`. Use `aside` or `div` when the list is not a navigation aid.\n\n## Related items\n\n- [`link`](?path=/docs/components-actions-link--docs): a link inside a sentence.\n- [`link-card`](?path=/docs/components-cards-link-card--docs): a link with a card surface.\n- [`unordered-list`](?path=/docs/components-content-unordered-list--docs): a list with no links.\n- [`icon`](?path=/docs/components-media-icon--docs): the arrow icon and the external icon.\n- [`visually-hidden-text`](?path=/docs/components-content-visually-hidden-text--docs): the hidden "(opens in a new tab)" text.',components:{"cf-link-list":{attributes:{compact:`compact`,heading:`heading`,headingLevel:`heading-level`},defaults:{compact:!1,heading:``,headingLevel:2,links:[]}},"cf-link-list-item":{attributes:{description:`description`,external:`external`,href:`href`},defaults:{description:``,external:!1,href:``}}},events:[]}}},N={name:`With descriptions`,args:{compact:!1,heading:`Related pages`,headingLevel:2,links:[],innerHTML:`<cf-link-list-item href="#plan" description="Every step and its owner">Migration plan</cf-link-list-item><cf-link-list-item href="#budget" description="How alerts are sent">Budget alerts</cf-link-list-item>`},parameters:{confection:{tag:`cf-link-list`}}},P={name:`Compact, as a setting`,args:{compact:!0,heading:`Quick links`,headingLevel:3,links:[{text:`Status`,href:`#status`},{text:`Billing`,href:`#billing`}],innerHTML:``},parameters:{confection:{tag:`cf-link-list`}}},F={name:`With an external link`,args:{compact:!1,heading:`Further reading`,headingLevel:2,links:[],innerHTML:`<cf-link-list-item href="#agenda">Review agenda</cf-link-list-item><cf-link-list-item href="#provider" external description="Opens another site">Provider documentation</cf-link-list-item>`},parameters:{confection:{tag:`cf-link-list`}}},cr=[`Sample1`,`Sample2`,`Sample3`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+}`},defaultValue:{summary:`[]`}}},"cf-link-list slot ":{name:`default`,description:"The links: `cf-link-list-item` elements.",control:!1,table:{category:`Slots`}},"cf-link-list-item description":{control:!1,name:`description`,description:`One sentence under the link that says what the page offers.`,table:{category:`Settings of cf-link-list-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-link-list-item external":{control:!1,name:`external`,description:`The address is on another site: the link opens a new tab.`,table:{category:`Settings of cf-link-list-item`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-link-list-item href":{control:!1,name:`href`,description:`The address the link opens.`,table:{category:`Settings of cf-link-list-item`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-link-list-item slot ":{name:`default`,description:`The link text.`,control:!1,table:{category:`Slots of cf-link-list-item`}}},parameters:{docs:{description:{component:"A link list shows several links to related pages under a heading. Each link is a `cf-link-list-item` between the tags, with the address as `href`, the link text as its content, and an optional `description`. A list of links with plain text can also be set with the `links` property. The list is a `nav` element named by its heading. A link with `external` opens a new tab, shows the external-site icon in place of the arrow, and names that in hidden text, as the link does.\n\n`<cf-link-list>` `<cf-link-list-item>`"}},confection:{guidance:'## When to use\n\n- Point to 2 to 6 pages that relate to the current page, at the end of a section or in a side column.\n- List guides, reports, or contacts that belong together.\n\n## When not to use\n\n- The links are the main navigation of the site: use [`primary-navigation`](?path=/docs/components-navigation-primary-navigation--docs) or [`side-navigation`](?path=/docs/components-navigation-side-navigation--docs).\n- Each link needs an image or a status: use [`link-card`](?path=/docs/components-cards-link-card--docs).\n- The link is inside a sentence: use [`link`](?path=/docs/components-actions-link--docs).\n\n## Content rules\n\n1. The link text names the destination in 2 to 6 words: "Request a service project".\n2. Do not use "click here" or "read more".\n3. A description is 1 sentence of 15 words or fewer, with a final period.\n4. A link to another domain opens in a new tab, and a link within the company opens in the same tab, as [`link`](?path=/docs/components-actions-link--docs) says.\n5. List 2 to 6 links. Use [`link-card`](?path=/docs/components-cards-link-card--docs) or a page section for more.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: the list is a `ul` in a `nav` labelled by its title. The title is a real heading. The `heading-level` setting (1 to 6, default 2) gives it the level that fits the page outline.\n- 2.4.4 Link purpose (in context): each link text names its destination.\n- 1.4.1 Use of color: links are underlined.\n- 2.5.8 Target size (minimum): each link is at least 24 px tall.\n- ARIA pattern: landmark `navigation` with `aria-labelledby`. Use `aside` or `div` when the list is not a navigation aid.\n\n## Related items\n\n- [`link`](?path=/docs/components-actions-link--docs): a link inside a sentence.\n- [`link-card`](?path=/docs/components-cards-link-card--docs): a link with a card surface.\n- [`unordered-list`](?path=/docs/components-content-unordered-list--docs): a list with no links.\n- [`icon`](?path=/docs/components-media-icon--docs): the arrow icon and the external icon.\n- [`visually-hidden-text`](?path=/docs/components-content-visually-hidden-text--docs): the hidden "(opens in a new tab)" text.',components:{"cf-link-list":{attributes:{compact:`compact`,heading:`heading`,headingLevel:`heading-level`},defaults:{compact:!1,heading:``,headingLevel:2,links:[]}},"cf-link-list-item":{attributes:{description:`description`,external:`external`,href:`href`},defaults:{description:``,external:!1,href:``}}},events:[]}}},N={name:`With descriptions`,args:{compact:!1,heading:`Related pages`,headingLevel:2,links:[],innerHTML:`<cf-link-list-item href="#plan" description="Every step and its owner">Migration plan</cf-link-list-item>
+<cf-link-list-item href="#budget" description="How alerts are sent">Budget alerts</cf-link-list-item>`},parameters:{confection:{tag:`cf-link-list`}}},P={name:`Compact, as a setting`,args:{compact:!0,heading:`Quick links`,headingLevel:3,links:[{text:`Status`,href:`#status`},{text:`Billing`,href:`#billing`}],innerHTML:``},parameters:{confection:{tag:`cf-link-list`}}},F={name:`With an external link`,args:{compact:!1,heading:`Further reading`,headingLevel:2,links:[],innerHTML:`<cf-link-list-item href="#agenda">Review agenda</cf-link-list-item>
+<cf-link-list-item href="#provider" external description="Opens another site">Provider documentation</cf-link-list-item>`},parameters:{confection:{tag:`cf-link-list`}}},cr=[`Sample1`,`Sample2`,`Sample3`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
   "name": "With descriptions",
   "args": {
     "compact": false,
     "heading": "Related pages",
     "headingLevel": 2,
     "links": [],
-    "innerHTML": "<cf-link-list-item href=\\"#plan\\" description=\\"Every step and its owner\\">Migration plan</cf-link-list-item><cf-link-list-item href=\\"#budget\\" description=\\"How alerts are sent\\">Budget alerts</cf-link-list-item>"
+    "innerHTML": "<cf-link-list-item href=\\"#plan\\" description=\\"Every step and its owner\\">Migration plan</cf-link-list-item>\\n<cf-link-list-item href=\\"#budget\\" description=\\"How alerts are sent\\">Budget alerts</cf-link-list-item>"
   },
   "parameters": {
     "confection": {
@@ -723,7 +871,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "heading": "Further reading",
     "headingLevel": 2,
     "links": [],
-    "innerHTML": "<cf-link-list-item href=\\"#agenda\\">Review agenda</cf-link-list-item><cf-link-list-item href=\\"#provider\\" external description=\\"Opens another site\\">Provider documentation</cf-link-list-item>"
+    "innerHTML": "<cf-link-list-item href=\\"#agenda\\">Review agenda</cf-link-list-item>\\n<cf-link-list-item href=\\"#provider\\" external description=\\"Opens another site\\">Provider documentation</cf-link-list-item>"
   },
   "parameters": {
     "confection": {
@@ -762,13 +910,52 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`body-text\`](?path=/docs/components-text-styles-body-text--docs): the text style of the list.
 - [\`unordered-list\`](?path=/docs/components-content-unordered-list--docs): the list for items with no sequence.
-- [\`process-list\`](?path=/docs/components-content-process-list--docs): numbered steps with a title and detail.`,components:{"cf-ordered-list":{attributes:{markers:`markers`,nested:`nested`,variant:`variant`},defaults:{markers:``,nested:!1,variant:`default`}}},events:[]}}},I={name:`Three levels of numbers`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>Prepare the project.<ol class="cf-ordered-list cf-ordered-list--nested"><li>Choose a name.</li><li>Set the budget.<ol class="cf-ordered-list cf-ordered-list--nested"><li>Ask for last year's costs.</li><li>Add 10 percent.</li></ol></li></ol></li><li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},L={name:`Three levels with their own markers`,args:{markers:`I A 1`,nested:!1,variant:`default`,innerHTML:`<li>Prepare the project.<ol class="cf-ordered-list cf-ordered-list--nested"><li>Choose a name.</li><li>Set the budget.<ol class="cf-ordered-list cf-ordered-list--nested"><li>Ask for last year's costs.</li><li>Add 10 percent.</li></ol></li></ol></li><li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},R={name:`Three levels, with bullets in numbers`,args:{markers:`1 arrow-right a`,nested:!1,variant:`default`,innerHTML:`<li>Prepare the project.<ul class="cf-unordered-list cf-unordered-list--nested"><li>Name</li><li>Budget<ol class="cf-ordered-list cf-ordered-list--nested"><li>Ask for last year's costs.</li><li>Add 10 percent.</li></ol></li></ul></li><li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},ei=[`Sample1`,`Sample2`,`Sample3`],I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
+- [\`process-list\`](?path=/docs/components-content-process-list--docs): numbered steps with a title and detail.`,components:{"cf-ordered-list":{attributes:{markers:`markers`,nested:`nested`,variant:`variant`},defaults:{markers:``,nested:!1,variant:`default`}}},events:[]}}},I={name:`Three levels of numbers`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>
+  Prepare the project.
+  <ol class="cf-ordered-list cf-ordered-list--nested">
+    <li>Choose a name.</li>
+    <li>
+      Set the budget.
+      <ol class="cf-ordered-list cf-ordered-list--nested">
+        <li>Ask for last year's costs.</li>
+        <li>Add 10 percent.</li>
+      </ol>
+    </li>
+  </ol>
+</li>
+<li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},L={name:`Three levels with their own markers`,args:{markers:`I A 1`,nested:!1,variant:`default`,innerHTML:`<li>
+  Prepare the project.
+  <ol class="cf-ordered-list cf-ordered-list--nested">
+    <li>Choose a name.</li>
+    <li>
+      Set the budget.
+      <ol class="cf-ordered-list cf-ordered-list--nested">
+        <li>Ask for last year's costs.</li>
+        <li>Add 10 percent.</li>
+      </ol>
+    </li>
+  </ol>
+</li>
+<li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},R={name:`Three levels, with bullets in numbers`,args:{markers:`1 arrow-right a`,nested:!1,variant:`default`,innerHTML:`<li>
+  Prepare the project.
+  <ul class="cf-unordered-list cf-unordered-list--nested">
+    <li>Name</li>
+    <li>
+      Budget
+      <ol class="cf-ordered-list cf-ordered-list--nested">
+        <li>Ask for last year's costs.</li>
+        <li>Add 10 percent.</li>
+      </ol>
+    </li>
+  </ul>
+</li>
+<li>Invite the owner.</li>`},parameters:{confection:{tag:`cf-ordered-list`}}},ei=[`Sample1`,`Sample2`,`Sample3`],I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
   "name": "Three levels of numbers",
   "args": {
     "markers": "",
     "nested": false,
     "variant": "default",
-    "innerHTML": "<li>Prepare the project.<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Choose a name.</li><li>Set the budget.<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Ask for last year's costs.</li><li>Add 10 percent.</li></ol></li></ol></li><li>Invite the owner.</li>"
+    "innerHTML": "<li>\\n  Prepare the project.\\n  <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n    <li>Choose a name.</li>\\n    <li>\\n      Set the budget.\\n      <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n        <li>Ask for last year's costs.</li>\\n        <li>Add 10 percent.</li>\\n      </ol>\\n    </li>\\n  </ol>\\n</li>\\n<li>Invite the owner.</li>"
   },
   "parameters": {
     "confection": {
@@ -781,7 +968,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "markers": "I A 1",
     "nested": false,
     "variant": "default",
-    "innerHTML": "<li>Prepare the project.<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Choose a name.</li><li>Set the budget.<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Ask for last year's costs.</li><li>Add 10 percent.</li></ol></li></ol></li><li>Invite the owner.</li>"
+    "innerHTML": "<li>\\n  Prepare the project.\\n  <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n    <li>Choose a name.</li>\\n    <li>\\n      Set the budget.\\n      <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n        <li>Ask for last year's costs.</li>\\n        <li>Add 10 percent.</li>\\n      </ol>\\n    </li>\\n  </ol>\\n</li>\\n<li>Invite the owner.</li>"
   },
   "parameters": {
     "confection": {
@@ -794,7 +981,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "markers": "1 arrow-right a",
     "nested": false,
     "variant": "default",
-    "innerHTML": "<li>Prepare the project.<ul class=\\"cf-unordered-list cf-unordered-list--nested\\"><li>Name</li><li>Budget<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Ask for last year's costs.</li><li>Add 10 percent.</li></ol></li></ul></li><li>Invite the owner.</li>"
+    "innerHTML": "<li>\\n  Prepare the project.\\n  <ul class=\\"cf-unordered-list cf-unordered-list--nested\\">\\n    <li>Name</li>\\n    <li>\\n      Budget\\n      <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n        <li>Ask for last year's costs.</li>\\n        <li>Add 10 percent.</li>\\n      </ol>\\n    </li>\\n  </ul>\\n</li>\\n<li>Invite the owner.</li>"
   },
   "parameters": {
     "confection": {
@@ -803,10 +990,38 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   }
 }`,...R.parameters?.docs?.source}}}})))()}var ni=t({Sample1:()=>z,Sample2:()=>B,Sample3:()=>V,__namedExportsOrder:()=>ii,default:()=>ri}),ri,z,B,V,ii;function ai(){return(ai=e((()=>{n(),ri={render:r,title:`Components/Content/Paragraph`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A paragraph is a block of running text with spacing between paragraphs and styles for links, code, and strong text inside it.
 
-\`.cf-paragraph\``}},confection:{guidance:'## When to use\n\n- Write running text on a page, in a report, or in a guide.\n- Include links, inline code, or strong text inside a sentence.\n\n## When not to use\n\n- A list of items: use [`unordered-list`](?path=/docs/components-content-unordered-list--docs) or [`ordered-list`](?path=/docs/components-content-ordered-list--docs).\n- A quotation: use [`block-quote`](?path=/docs/components-content-block-quote--docs).\n- A standalone code sample: use [`code-block`](?path=/docs/components-content-code-block--docs).\n- A one-line label or value: use [`label-text`](?path=/docs/components-text-styles-label-text--docs) or [`key-value-list`](?path=/docs/components-content-key-value-list--docs).\n\n## Content rules\n\n1. A paragraph covers 1 topic in 2 to 5 sentences. Each sentence states 1 idea.\n2. Link text names the destination: "Cloud Billing export documentation". It never reads "click here" or "link".\n3. Inline code holds literal commands, file names, flags, and values: `gcloud billing projects list`.\n4. Strong text marks a phrase the reader must not miss, and appears at most once in a paragraph.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: a paragraph is a `p` element. Strong text is a `strong` element and inline code is a `code` element.\n- 1.4.1 Use of color: links are underlined, so color is not the only cue.\n- 1.4.3 Contrast (minimum): link, visited, and hover colors meet 4.5:1 on [`color.background.canvas`](?path=/story/tokens-colors--all) and [`color.background.surface`](?path=/story/tokens-colors--all) in both modes.\n- 2.4.4 Link purpose (in context): link text states the destination.\n- 2.4.7 Focus visible: links show the focus ring.\n- ARIA pattern: none.\n\n## Related items\n\n- [`body-text`](?path=/docs/components-text-styles-body-text--docs), [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs): the text styles a paragraph uses.\n- [`unordered-list`](?path=/docs/components-content-unordered-list--docs), [`ordered-list`](?path=/docs/components-content-ordered-list--docs): lists that sit between paragraphs.\n- [`inline-code`](?path=/docs/components-content-inline-code--docs): the standalone code item that inline code in a paragraph matches.\n- [`stack`](?path=/docs/components-layout-primitives-stack--docs): spaces a paragraph from other blocks. Consecutive paragraphs keep their own spacing and need no stack.',components:{},events:[]}}},z={name:`Plain paragraph`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">Each team runs its workloads in a project of its own. The project holds the resources, the service accounts, and the budget of the team, so the cost of one team never hides in the bill of another. The platform team reviews the list of projects every quarter. It closes a project when nobody has used it for 90 days and its owner agrees.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`With a link, code and strong text`,args:{innerHTML:`<p class="cf-paragraph cf-body-text"><strong>Batch processing now finishes 40 percent faster</strong> than on the old cluster. The gain comes from smaller machines that start only when work is waiting. To see which jobs ran last night, use <code>gcloud batch jobs list</code>. The <a href="#plan">migration plan</a> lists every step, names who does it, and says how to go back when a step fails.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},V={name:`Several paragraphs in a row`,args:{innerHTML:`<div><p class="cf-paragraph cf-body-text">The move to the new organization starts in January. Teams move one at a time, and each team chooses its own weekend. During the move, the old project keeps running, so customers do not notice it.</p><p class="cf-paragraph cf-body-text">Before the move, each team checks three things: who owns the project, which systems call it, and which data it holds. The platform team helps with the first two. Only the team itself can answer the third.</p><p class="cf-paragraph cf-body-text">After the move, the old project stays for 30 days. Nothing writes to it in that time. When the team confirms that nothing is missing, the platform team deletes it and sends the final cost report.</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ii=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
+\`.cf-paragraph\``}},confection:{guidance:'## When to use\n\n- Write running text on a page, in a report, or in a guide.\n- Include links, inline code, or strong text inside a sentence.\n\n## When not to use\n\n- A list of items: use [`unordered-list`](?path=/docs/components-content-unordered-list--docs) or [`ordered-list`](?path=/docs/components-content-ordered-list--docs).\n- A quotation: use [`block-quote`](?path=/docs/components-content-block-quote--docs).\n- A standalone code sample: use [`code-block`](?path=/docs/components-content-code-block--docs).\n- A one-line label or value: use [`label-text`](?path=/docs/components-text-styles-label-text--docs) or [`key-value-list`](?path=/docs/components-content-key-value-list--docs).\n\n## Content rules\n\n1. A paragraph covers 1 topic in 2 to 5 sentences. Each sentence states 1 idea.\n2. Link text names the destination: "Cloud Billing export documentation". It never reads "click here" or "link".\n3. Inline code holds literal commands, file names, flags, and values: `gcloud billing projects list`.\n4. Strong text marks a phrase the reader must not miss, and appears at most once in a paragraph.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: a paragraph is a `p` element. Strong text is a `strong` element and inline code is a `code` element.\n- 1.4.1 Use of color: links are underlined, so color is not the only cue.\n- 1.4.3 Contrast (minimum): link, visited, and hover colors meet 4.5:1 on [`color.background.canvas`](?path=/story/tokens-colors--all) and [`color.background.surface`](?path=/story/tokens-colors--all) in both modes.\n- 2.4.4 Link purpose (in context): link text states the destination.\n- 2.4.7 Focus visible: links show the focus ring.\n- ARIA pattern: none.\n\n## Related items\n\n- [`body-text`](?path=/docs/components-text-styles-body-text--docs), [`lead-paragraph`](?path=/docs/components-text-styles-lead-paragraph--docs): the text styles a paragraph uses.\n- [`unordered-list`](?path=/docs/components-content-unordered-list--docs), [`ordered-list`](?path=/docs/components-content-ordered-list--docs): lists that sit between paragraphs.\n- [`inline-code`](?path=/docs/components-content-inline-code--docs): the standalone code item that inline code in a paragraph matches.\n- [`stack`](?path=/docs/components-layout-primitives-stack--docs): spaces a paragraph from other blocks. Consecutive paragraphs keep their own spacing and need no stack.',components:{},events:[]}}},z={name:`Plain paragraph`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">
+  Each team runs its workloads in a project of its own. The project holds the
+  resources, the service accounts, and the budget of the team, so the cost of
+  one team never hides in the bill of another. The platform team reviews the
+  list of projects every quarter. It closes a project when nobody has used it
+  for 90 days and its owner agrees.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`With a link, code and strong text`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">
+  <strong>Batch processing now finishes 40 percent faster</strong> than on the
+  old cluster. The gain comes from smaller machines that start only when work is
+  waiting. To see which jobs ran last night, use <code>gcloud batch jobs
+  list</code>. The <a href="#plan">migration plan</a> lists every step, names
+  who does it, and says how to go back when a step fails.
+</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},V={name:`Several paragraphs in a row`,args:{innerHTML:`<div>
+  <p class="cf-paragraph cf-body-text">
+    The move to the new organization starts in January. Teams move one at a
+    time, and each team chooses its own weekend. During the move, the old
+    project keeps running, so customers do not notice it.
+  </p>
+  <p class="cf-paragraph cf-body-text">
+    Before the move, each team checks three things: who owns the project, which
+    systems call it, and which data it holds. The platform team helps with the
+    first two. Only the team itself can answer the third.
+  </p>
+  <p class="cf-paragraph cf-body-text">
+    After the move, the old project stays for 30 days. Nothing writes to it in
+    that time. When the team confirms that nothing is missing, the platform team
+    deletes it and sends the final cost report.
+  </p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ii=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
   "name": "Plain paragraph",
   "args": {
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">Each team runs its workloads in a project of its own. The project holds the resources, the service accounts, and the budget of the team, so the cost of one team never hides in the bill of another. The platform team reviews the list of projects every quarter. It closes a project when nobody has used it for 90 days and its owner agrees.</p>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  Each team runs its workloads in a project of its own. The project holds the\\n  resources, the service accounts, and the budget of the team, so the cost of\\n  one team never hides in the bill of another. The platform team reviews the\\n  list of projects every quarter. It closes a project when nobody has used it\\n  for 90 days and its owner agrees.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -819,7 +1034,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...z.parameters?.docs?.source}}},B.parameters={...B.parameters,docs:{...B.parameters?.docs,source:{originalSource:`{
   "name": "With a link, code and strong text",
   "args": {
-    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\"><strong>Batch processing now finishes 40 percent faster</strong> than on the old cluster. The gain comes from smaller machines that start only when work is waiting. To see which jobs ran last night, use <code>gcloud batch jobs list</code>. The <a href=\\"#plan\\">migration plan</a> lists every step, names who does it, and says how to go back when a step fails.</p>"
+    "innerHTML": "<p class=\\"cf-paragraph cf-body-text\\">\\n  <strong>Batch processing now finishes 40 percent faster</strong> than on the\\n  old cluster. The gain comes from smaller machines that start only when work is\\n  waiting. To see which jobs ran last night, use <code>gcloud batch jobs\\n  list</code>. The <a href=\\"#plan\\">migration plan</a> lists every step, names\\n  who does it, and says how to go back when a step fails.\\n</p>"
   },
   "parameters": {
     "controls": {
@@ -832,7 +1047,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...B.parameters?.docs?.source}}},V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
   "name": "Several paragraphs in a row",
   "args": {
-    "innerHTML": "<div><p class=\\"cf-paragraph cf-body-text\\">The move to the new organization starts in January. Teams move one at a time, and each team chooses its own weekend. During the move, the old project keeps running, so customers do not notice it.</p><p class=\\"cf-paragraph cf-body-text\\">Before the move, each team checks three things: who owns the project, which systems call it, and which data it holds. The platform team helps with the first two. Only the team itself can answer the third.</p><p class=\\"cf-paragraph cf-body-text\\">After the move, the old project stays for 30 days. Nothing writes to it in that time. When the team confirms that nothing is missing, the platform team deletes it and sends the final cost report.</p></div>"
+    "innerHTML": "<div>\\n  <p class=\\"cf-paragraph cf-body-text\\">\\n    The move to the new organization starts in January. Teams move one at a\\n    time, and each team chooses its own weekend. During the move, the old\\n    project keeps running, so customers do not notice it.\\n  </p>\\n  <p class=\\"cf-paragraph cf-body-text\\">\\n    Before the move, each team checks three things: who owns the project, which\\n    systems call it, and which data it holds. The platform team helps with the\\n    first two. Only the team itself can answer the third.\\n  </p>\\n  <p class=\\"cf-paragraph cf-body-text\\">\\n    After the move, the old project stays for 30 days. Nothing writes to it in\\n    that time. When the team confirms that nothing is missing, the platform team\\n    deletes it and sends the final cost report.\\n  </p>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -876,14 +1091,18 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs): plain numbered text.
 - [\`heading\`](?path=/docs/components-content-heading--docs): the text style of the title.
-- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): the text in \`detail\`.`,components:{"cf-process-list":{attributes:{compact:`compact`,current:`current`,headingLevel:`heading-level`},defaults:{compact:!1,current:0,headingLevel:3,steps:[]}},"cf-process-list-step":{attributes:{heading:`heading`},defaults:{heading:``}}},events:[]}}},H={name:`Steps with detail`,args:{compact:!1,current:0,headingLevel:3,steps:[],innerHTML:`<cf-process-list-step heading="Request access">Send the form to the Records team.</cf-process-list-step><cf-process-list-step heading="Review">The team replies within two days.</cf-process-list-step><cf-process-list-step heading="Start work">You receive a project and a budget.</cf-process-list-step>`},parameters:{confection:{tag:`cf-process-list`}}},U={name:`Current step`,args:{compact:!1,current:2,headingLevel:3,steps:[],innerHTML:`<cf-process-list-step heading="Request access">Send the form to the Records team.</cf-process-list-step><cf-process-list-step heading="Review">The team replies within two days.</cf-process-list-step><cf-process-list-step heading="Start work">You receive a project and a budget.</cf-process-list-step>`},parameters:{confection:{tag:`cf-process-list`}}},W={name:`Compact, steps as a setting`,args:{compact:!0,current:0,headingLevel:3,steps:[{heading:`Plan`,detail:`Agree the scope.`},{heading:`Apply`},{heading:`Verify`,detail:`Check the results.`}],innerHTML:``},parameters:{confection:{tag:`cf-process-list`}}},ci=[`Sample1`,`Sample2`,`Sample3`],H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): the text in \`detail\`.`,components:{"cf-process-list":{attributes:{compact:`compact`,current:`current`,headingLevel:`heading-level`},defaults:{compact:!1,current:0,headingLevel:3,steps:[]}},"cf-process-list-step":{attributes:{heading:`heading`},defaults:{heading:``}}},events:[]}}},H={name:`Steps with detail`,args:{compact:!1,current:0,headingLevel:3,steps:[],innerHTML:`<cf-process-list-step heading="Request access">Send the form to the Records team.</cf-process-list-step>
+<cf-process-list-step heading="Review">The team replies within two days.</cf-process-list-step>
+<cf-process-list-step heading="Start work">You receive a project and a budget.</cf-process-list-step>`},parameters:{confection:{tag:`cf-process-list`}}},U={name:`Current step`,args:{compact:!1,current:2,headingLevel:3,steps:[],innerHTML:`<cf-process-list-step heading="Request access">Send the form to the Records team.</cf-process-list-step>
+<cf-process-list-step heading="Review">The team replies within two days.</cf-process-list-step>
+<cf-process-list-step heading="Start work">You receive a project and a budget.</cf-process-list-step>`},parameters:{confection:{tag:`cf-process-list`}}},W={name:`Compact, steps as a setting`,args:{compact:!0,current:0,headingLevel:3,steps:[{heading:`Plan`,detail:`Agree the scope.`},{heading:`Apply`},{heading:`Verify`,detail:`Check the results.`}],innerHTML:``},parameters:{confection:{tag:`cf-process-list`}}},ci=[`Sample1`,`Sample2`,`Sample3`],H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
   "name": "Steps with detail",
   "args": {
     "compact": false,
     "current": 0,
     "headingLevel": 3,
     "steps": [],
-    "innerHTML": "<cf-process-list-step heading=\\"Request access\\">Send the form to the Records team.</cf-process-list-step><cf-process-list-step heading=\\"Review\\">The team replies within two days.</cf-process-list-step><cf-process-list-step heading=\\"Start work\\">You receive a project and a budget.</cf-process-list-step>"
+    "innerHTML": "<cf-process-list-step heading=\\"Request access\\">Send the form to the Records team.</cf-process-list-step>\\n<cf-process-list-step heading=\\"Review\\">The team replies within two days.</cf-process-list-step>\\n<cf-process-list-step heading=\\"Start work\\">You receive a project and a budget.</cf-process-list-step>"
   },
   "parameters": {
     "confection": {
@@ -897,7 +1116,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "current": 2,
     "headingLevel": 3,
     "steps": [],
-    "innerHTML": "<cf-process-list-step heading=\\"Request access\\">Send the form to the Records team.</cf-process-list-step><cf-process-list-step heading=\\"Review\\">The team replies within two days.</cf-process-list-step><cf-process-list-step heading=\\"Start work\\">You receive a project and a budget.</cf-process-list-step>"
+    "innerHTML": "<cf-process-list-step heading=\\"Request access\\">Send the form to the Records team.</cf-process-list-step>\\n<cf-process-list-step heading=\\"Review\\">The team replies within two days.</cf-process-list-step>\\n<cf-process-list-step heading=\\"Start work\\">You receive a project and a budget.</cf-process-list-step>"
   },
   "parameters": {
     "confection": {
@@ -1001,13 +1220,53 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-pull-quote"
     }
   }
-}`,...q.parameters?.docs?.source}}}})))()}var na=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>ia,default:()=>ra}),ra,J,Y,X,ia;function aa(){return(aa=e((()=>{n(),ra={render:r,title:`Components/Content/Unordered list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},markers:{control:`text`,name:`markers`,description:"The marker of each level, split by spaces, for this list and the lists inside it, down to the third level: the name of an icon or a character for a bulleted list, as in `check - +`, and `1`, `a`, `i`, `A` or `I` for an ordered list.",table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},nested:{control:`boolean`,name:`nested`,description:`Marks a list that sits inside another list.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`default`,`plain`,`spaced`],name:`variant`,description:`The look of the list: default, plain, or spaced.`,table:{category:`Settings`,type:{summary:`'default' | 'plain' | 'spaced'`},defaultValue:{summary:`"default"`}}},"cf-unordered-list slot ":{name:`default`,description:"The list items: `li` elements. An item may hold a nested `cf-unordered-list`.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is another list with `nested`, bulleted or ordered, placed inside an item. In HTML that a browser reads, write the nested list as `<ul class="cf-unordered-list cf-unordered-list--nested">`: the browser ends an item at the first `li` inside any element that is not a list.\n\n`<cf-unordered-list>`'}},confection:{guidance:'## When to use\n\n- List 3 or more parallel items, such as the accounts in a program or the requirements for a service.\n- List short facts that a reader scans, such as the checks a pipeline runs.\n\n## When not to use\n\n- Items that happen in order: use [`ordered-list`](?path=/docs/components-content-ordered-list--docs).\n- Steps with a title and detail for each: use [`process-list`](?path=/docs/components-content-process-list--docs).\n- Links to related pages: use [`link-list`](?path=/docs/components-content-link-list--docs).\n- Pairs of labels and values: use [`key-value-list`](?path=/docs/components-content-key-value-list--docs).\n- Two items or fewer: write a sentence in a [`paragraph`](?path=/docs/components-content-paragraph--docs).\n\n## Content rules\n\n1. A list has 3 or more items. Items are in descending order of importance, with the most important first.\n2. Items are parallel: all noun phrases or all sentences.\n3. An item that is a full sentence ends with a period. An item that is a phrase has no final period.\n4. A list is no more than 3 levels deep. A nested list may be of the other kind: steps inside a bullet, or bullets inside a step.\n5. An introductory sentence ending in a colon sits before the list, in a [`paragraph`](?path=/docs/components-content-paragraph--docs).\n6. Without `markers`, the levels have a square, a circle and a dot. Set `markers` when the marker says something, such as `check` for a list of finished work.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: the list is a real `ul` element, and the `li` elements between the tags are its items, so assistive technology announces the item count.\n- The plain variant removes the markers. Some screen readers stop announcing a list with no markers, so the plain variant sets `role="list"` on the `ul` element.\n- 1.4.3 Contrast (minimum) and 1.4.11 Non-text contrast: markers use [`color.text.brand`](?path=/story/tokens-colors--all), which meets 4.5:1 in both modes.\n- An icon as the marker is decoration and is not read aloud. The items stay a list, with their count.\n- ARIA pattern: none.\n\n## Related items\n\n- [`body-text`](?path=/docs/components-text-styles-body-text--docs): the text style of the list.\n- [`ordered-list`](?path=/docs/components-content-ordered-list--docs): the list for items in sequence.\n- [`process-list`](?path=/docs/components-content-process-list--docs): numbered steps with a title and detail.\n- [`link-list`](?path=/docs/components-content-link-list--docs): a list of links to related pages.',components:{"cf-unordered-list":{attributes:{markers:`markers`,nested:`nested`,variant:`variant`},defaults:{markers:``,nested:!1,variant:`default`}}},events:[]}}},J={name:`Default`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>Production</li><li>Staging</li><li>Test</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},Y={name:`Three levels, with numbers in bullets`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>Before the release<ol class="cf-ordered-list cf-ordered-list--nested"><li>Freeze the code.</li><li>Run the full test.<ul class="cf-unordered-list cf-unordered-list--nested"><li>On the staging system</li><li>With a copy of real data</li></ul></li></ol></li><li>After the release<ol class="cf-ordered-list cf-ordered-list--nested"><li>Watch the error rate for one hour.</li><li>Tell the support team.</li></ol></li>`},parameters:{confection:{tag:`cf-unordered-list`}}},X={name:`Three levels with their own markers`,args:{markers:`check A +`,nested:!1,variant:`default`,innerHTML:`<li>Before the release<ol class="cf-ordered-list cf-ordered-list--nested"><li>Freeze the code.</li><li>Run the full test.<ul class="cf-unordered-list cf-unordered-list--nested"><li>On the staging system</li><li>With a copy of real data</li></ul></li></ol></li><li>After the release<ol class="cf-ordered-list cf-ordered-list--nested"><li>Watch the error rate for one hour.</li><li>Tell the support team.</li></ol></li>`},parameters:{confection:{tag:`cf-unordered-list`}}},ia=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+}`,...q.parameters?.docs?.source}}}})))()}var na=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>ia,default:()=>ra}),ra,J,Y,X,ia;function aa(){return(aa=e((()=>{n(),ra={render:r,title:`Components/Content/Unordered list`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},markers:{control:`text`,name:`markers`,description:"The marker of each level, split by spaces, for this list and the lists inside it, down to the third level: the name of an icon or a character for a bulleted list, as in `check - +`, and `1`, `a`, `i`, `A` or `I` for an ordered list.",table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},nested:{control:`boolean`,name:`nested`,description:`Marks a list that sits inside another list.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`default`,`plain`,`spaced`],name:`variant`,description:`The look of the list: default, plain, or spaced.`,table:{category:`Settings`,type:{summary:`'default' | 'plain' | 'spaced'`},defaultValue:{summary:`"default"`}}},"cf-unordered-list slot ":{name:`default`,description:"The list items: `li` elements. An item may hold a nested `cf-unordered-list`.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:'An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is another list with `nested`, bulleted or ordered, placed inside an item. In HTML that a browser reads, write the nested list as `<ul class="cf-unordered-list cf-unordered-list--nested">`: the browser ends an item at the first `li` inside any element that is not a list.\n\n`<cf-unordered-list>`'}},confection:{guidance:'## When to use\n\n- List 3 or more parallel items, such as the accounts in a program or the requirements for a service.\n- List short facts that a reader scans, such as the checks a pipeline runs.\n\n## When not to use\n\n- Items that happen in order: use [`ordered-list`](?path=/docs/components-content-ordered-list--docs).\n- Steps with a title and detail for each: use [`process-list`](?path=/docs/components-content-process-list--docs).\n- Links to related pages: use [`link-list`](?path=/docs/components-content-link-list--docs).\n- Pairs of labels and values: use [`key-value-list`](?path=/docs/components-content-key-value-list--docs).\n- Two items or fewer: write a sentence in a [`paragraph`](?path=/docs/components-content-paragraph--docs).\n\n## Content rules\n\n1. A list has 3 or more items. Items are in descending order of importance, with the most important first.\n2. Items are parallel: all noun phrases or all sentences.\n3. An item that is a full sentence ends with a period. An item that is a phrase has no final period.\n4. A list is no more than 3 levels deep. A nested list may be of the other kind: steps inside a bullet, or bullets inside a step.\n5. An introductory sentence ending in a colon sits before the list, in a [`paragraph`](?path=/docs/components-content-paragraph--docs).\n6. Without `markers`, the levels have a square, a circle and a dot. Set `markers` when the marker says something, such as `check` for a list of finished work.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: the list is a real `ul` element, and the `li` elements between the tags are its items, so assistive technology announces the item count.\n- The plain variant removes the markers. Some screen readers stop announcing a list with no markers, so the plain variant sets `role="list"` on the `ul` element.\n- 1.4.3 Contrast (minimum) and 1.4.11 Non-text contrast: markers use [`color.text.brand`](?path=/story/tokens-colors--all), which meets 4.5:1 in both modes.\n- An icon as the marker is decoration and is not read aloud. The items stay a list, with their count.\n- ARIA pattern: none.\n\n## Related items\n\n- [`body-text`](?path=/docs/components-text-styles-body-text--docs): the text style of the list.\n- [`ordered-list`](?path=/docs/components-content-ordered-list--docs): the list for items in sequence.\n- [`process-list`](?path=/docs/components-content-process-list--docs): numbered steps with a title and detail.\n- [`link-list`](?path=/docs/components-content-link-list--docs): a list of links to related pages.',components:{"cf-unordered-list":{attributes:{markers:`markers`,nested:`nested`,variant:`variant`},defaults:{markers:``,nested:!1,variant:`default`}}},events:[]}}},J={name:`Default`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>Production</li>
+<li>Staging</li>
+<li>Test</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},Y={name:`Three levels, with numbers in bullets`,args:{markers:``,nested:!1,variant:`default`,innerHTML:`<li>
+  Before the release
+  <ol class="cf-ordered-list cf-ordered-list--nested">
+    <li>Freeze the code.</li>
+    <li>
+      Run the full test.
+      <ul class="cf-unordered-list cf-unordered-list--nested">
+        <li>On the staging system</li>
+        <li>With a copy of real data</li>
+      </ul>
+    </li>
+  </ol>
+</li>
+<li>
+  After the release
+  <ol class="cf-ordered-list cf-ordered-list--nested">
+    <li>Watch the error rate for one hour.</li>
+    <li>Tell the support team.</li>
+  </ol>
+</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},X={name:`Three levels with their own markers`,args:{markers:`check A +`,nested:!1,variant:`default`,innerHTML:`<li>
+  Before the release
+  <ol class="cf-ordered-list cf-ordered-list--nested">
+    <li>Freeze the code.</li>
+    <li>
+      Run the full test.
+      <ul class="cf-unordered-list cf-unordered-list--nested">
+        <li>On the staging system</li>
+        <li>With a copy of real data</li>
+      </ul>
+    </li>
+  </ol>
+</li>
+<li>
+  After the release
+  <ol class="cf-ordered-list cf-ordered-list--nested">
+    <li>Watch the error rate for one hour.</li>
+    <li>Tell the support team.</li>
+  </ol>
+</li>`},parameters:{confection:{tag:`cf-unordered-list`}}},ia=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
   "name": "Default",
   "args": {
     "markers": "",
     "nested": false,
     "variant": "default",
-    "innerHTML": "<li>Production</li><li>Staging</li><li>Test</li>"
+    "innerHTML": "<li>Production</li>\\n<li>Staging</li>\\n<li>Test</li>"
   },
   "parameters": {
     "confection": {
@@ -1020,7 +1279,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "markers": "",
     "nested": false,
     "variant": "default",
-    "innerHTML": "<li>Before the release<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Freeze the code.</li><li>Run the full test.<ul class=\\"cf-unordered-list cf-unordered-list--nested\\"><li>On the staging system</li><li>With a copy of real data</li></ul></li></ol></li><li>After the release<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Watch the error rate for one hour.</li><li>Tell the support team.</li></ol></li>"
+    "innerHTML": "<li>\\n  Before the release\\n  <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n    <li>Freeze the code.</li>\\n    <li>\\n      Run the full test.\\n      <ul class=\\"cf-unordered-list cf-unordered-list--nested\\">\\n        <li>On the staging system</li>\\n        <li>With a copy of real data</li>\\n      </ul>\\n    </li>\\n  </ol>\\n</li>\\n<li>\\n  After the release\\n  <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n    <li>Watch the error rate for one hour.</li>\\n    <li>Tell the support team.</li>\\n  </ol>\\n</li>"
   },
   "parameters": {
     "confection": {
@@ -1033,7 +1292,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "markers": "check A +",
     "nested": false,
     "variant": "default",
-    "innerHTML": "<li>Before the release<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Freeze the code.</li><li>Run the full test.<ul class=\\"cf-unordered-list cf-unordered-list--nested\\"><li>On the staging system</li><li>With a copy of real data</li></ul></li></ol></li><li>After the release<ol class=\\"cf-ordered-list cf-ordered-list--nested\\"><li>Watch the error rate for one hour.</li><li>Tell the support team.</li></ol></li>"
+    "innerHTML": "<li>\\n  Before the release\\n  <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n    <li>Freeze the code.</li>\\n    <li>\\n      Run the full test.\\n      <ul class=\\"cf-unordered-list cf-unordered-list--nested\\">\\n        <li>On the staging system</li>\\n        <li>With a copy of real data</li>\\n      </ul>\\n    </li>\\n  </ol>\\n</li>\\n<li>\\n  After the release\\n  <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n    <li>Watch the error rate for one hour.</li>\\n    <li>Tell the support team.</li>\\n  </ol>\\n</li>"
   },
   "parameters": {
     "confection": {
@@ -1065,10 +1324,34 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`delta-indicator\`](?path=/docs/components-data-display-delta-indicator--docs).`,components:{},events:[]}}},Z={name:`Link that names its project`,args:{innerHTML:`<div class="cf-stack cf-stack--tight"><p class="cf-paragraph cf-body-text">storefront-prod: <a href="#storefront">View costs<span class="cf-visually-hidden-text"> of storefront-prod</span></a></p><p class="cf-caption-text">A screen reader says: "View costs of storefront-prod, link"</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Q={name:`Meaning of an arrow`,args:{innerHTML:`<div class="cf-stack cf-stack--tight"><p class="cf-paragraph cf-body-text">Costs this month: <span aria-hidden="true">&uarr;</span><span class="cf-visually-hidden-text">up</span> 12 percent</p><p class="cf-caption-text">A screen reader says: "Costs this month: up 12 percent"</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},$={name:`Button that names what it deletes`,args:{innerHTML:`<div class="cf-stack cf-stack--tight"><div><cf-button variant="secondary">Delete<span class="cf-visually-hidden-text"> storefront-prod</span></cf-button></div><p class="cf-caption-text">A screen reader says: "Delete storefront-prod, button"</p></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ca=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
+- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs), [\`delta-indicator\`](?path=/docs/components-data-display-delta-indicator--docs).`,components:{},events:[]}}},Z={name:`Link that names its project`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
+  <p class="cf-paragraph cf-body-text">
+    storefront-prod: <a href="#storefront">View
+    costs<span class="cf-visually-hidden-text"> of storefront-prod</span></a>
+  </p>
+  <p class="cf-caption-text">
+    A screen reader says: "View costs of storefront-prod, link"
+  </p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Q={name:`Meaning of an arrow`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
+  <p class="cf-paragraph cf-body-text">
+    Costs this month:
+    <span aria-hidden="true">&uarr;</span><span class="cf-visually-hidden-text">up</span>
+    12 percent
+  </p>
+  <p class="cf-caption-text">
+    A screen reader says: "Costs this month: up 12 percent"
+  </p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},$={name:`Button that names what it deletes`,args:{innerHTML:`<div class="cf-stack cf-stack--tight">
+  <div>
+    <cf-button variant="secondary">Delete<span class="cf-visually-hidden-text"> storefront-prod</span></cf-button>
+  </div>
+  <p class="cf-caption-text">
+    A screen reader says: "Delete storefront-prod, button"
+  </p>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ca=[`Sample1`,`Sample2`,`Sample3`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
   "name": "Link that names its project",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\"><p class=\\"cf-paragraph cf-body-text\\">storefront-prod: <a href=\\"#storefront\\">View costs<span class=\\"cf-visually-hidden-text\\"> of storefront-prod</span></a></p><p class=\\"cf-caption-text\\">A screen reader says: \\"View costs of storefront-prod, link\\"</p></div>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\">\\n  <p class=\\"cf-paragraph cf-body-text\\">\\n    storefront-prod: <a href=\\"#storefront\\">View\\n    costs<span class=\\"cf-visually-hidden-text\\"> of storefront-prod</span></a>\\n  </p>\\n  <p class=\\"cf-caption-text\\">\\n    A screen reader says: \\"View costs of storefront-prod, link\\"\\n  </p>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -1081,7 +1364,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...Z.parameters?.docs?.source}}},Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
   "name": "Meaning of an arrow",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\"><p class=\\"cf-paragraph cf-body-text\\">Costs this month: <span aria-hidden=\\"true\\">&uarr;</span><span class=\\"cf-visually-hidden-text\\">up</span> 12 percent</p><p class=\\"cf-caption-text\\">A screen reader says: \\"Costs this month: up 12 percent\\"</p></div>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\">\\n  <p class=\\"cf-paragraph cf-body-text\\">\\n    Costs this month:\\n    <span aria-hidden=\\"true\\">&uarr;</span><span class=\\"cf-visually-hidden-text\\">up</span>\\n    12 percent\\n  </p>\\n  <p class=\\"cf-caption-text\\">\\n    A screen reader says: \\"Costs this month: up 12 percent\\"\\n  </p>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -1094,7 +1377,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...Q.parameters?.docs?.source}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
   "name": "Button that names what it deletes",
   "args": {
-    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\"><div><cf-button variant=\\"secondary\\">Delete<span class=\\"cf-visually-hidden-text\\"> storefront-prod</span></cf-button></div><p class=\\"cf-caption-text\\">A screen reader says: \\"Delete storefront-prod, button\\"</p></div>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\">\\n  <div>\\n    <cf-button variant=\\"secondary\\">Delete<span class=\\"cf-visually-hidden-text\\"> storefront-prod</span></cf-button>\\n  </div>\\n  <p class=\\"cf-caption-text\\">\\n    A screen reader says: \\"Delete storefront-prod, button\\"\\n  </p>\\n</div>"
   },
   "parameters": {
     "controls": {

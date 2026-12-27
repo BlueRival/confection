@@ -72,6 +72,10 @@ const LIBRARY: LibraryDescription = {
   items: [TABLE, SKIP_LINK],
 };
 
+// The stories of a table whose samples have this HTML in an element with this tag.
+const htmlOf = (tag: string): string | undefined =>
+  storyFiles({ ...LIBRARY, items: [{ ...TABLE, samples: samples('<p>One</p><p>Two</p>', tag) }] }).at(-1)?.text;
+
 const files = storyFiles(LIBRARY);
 const textOf = (path: string): string => files.find((file) => file.path === path)?.text ?? '';
 const table = textOf('components/data-display/data-table.stories.js');
@@ -110,6 +114,11 @@ describe('the page of a component', () => {
     ]) {
       expect(table).toContain(row);
     }
+  });
+
+  it('has the HTML of a sample with a line for each element, and leaves that of a code block as it is', () => {
+    expect(htmlOf('x-table')).toContain(String.raw`"innerHTML": "<p>One</p>\n<p>Two</p>"`);
+    expect(htmlOf('x-code-block')).toContain('"innerHTML": "<p>One</p><p>Two</p>"');
   });
 
   it('gives only the HTML to change for an item that is only classes', () => {

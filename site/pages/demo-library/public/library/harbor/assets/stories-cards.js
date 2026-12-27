@@ -1,4 +1,4 @@
-import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_LQOWSNCX as n,showSample as r}from"./library.js";var i=t({Sample1:()=>o,Sample2:()=>s,Sample3:()=>c,__namedExportsOrder:()=>l,default:()=>a}),a,o,s,c,l;function u(){return(u=e((()=>{n(),a={render:r,title:`Components/Cards/Card`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},eyebrow:{control:`text`,name:`eyebrow`,description:`The category line above the heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},heading:{control:`text`,name:`heading`,description:`The heading of the card.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`3`}}},horizontal:{control:`boolean`,name:`horizontal`,description:`Puts the media at the start of the card instead of the top.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},meta:{control:`text`,name:`meta`,description:`The line of supporting facts under the heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`outlined`,`elevated`,`subtle`,`accent`],name:`variant`,description:`The look of the surface.`,table:{category:`Settings`,type:{summary:`CardVariant`,detail:`export type CardVariant = 'outlined' | 'elevated' | 'subtle' | 'accent';`},defaultValue:{summary:`"outlined"`}}},"cf-card slot ":{name:`default`,description:`The body: paragraphs, lists, stat blocks, or a table.`,control:!1,table:{category:`Slots`}},"cf-card slot footer":{name:`footer`,description:`Badges, a source line, or links, set apart from the body by a rule.`,control:!1,table:{category:`Slots`}},"cf-card slot media":{name:`media`,description:"An image or chart at the top, or at the start with `horizontal`.",control:!1,table:{category:`Slots`}},"cf-card method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}}},parameters:{docs:{description:{component:'A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are attributes. The body is the content between the tags. With `skeleton`, the heading, eyebrow, and meta line are drawn as shapes and what is placed inside the card is left as it is. With `skeleton="cascade"`, every component inside the card that takes the flag is a skeleton too.\n\n`<cf-card>`'}},confection:{guidance:`## When to use
+import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_chunk_FRFFSHHU as n,showSample as r}from"./library.js";var i=t({Sample1:()=>o,Sample2:()=>s,Sample3:()=>c,__namedExportsOrder:()=>l,default:()=>a}),a,o,s,c,l;function u(){return(u=e((()=>{n(),a={render:r,title:`Components/Cards/Card`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},eyebrow:{control:`text`,name:`eyebrow`,description:`The category line above the heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},heading:{control:`text`,name:`heading`,description:`The heading of the card.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`3`}}},horizontal:{control:`boolean`,name:`horizontal`,description:`Puts the media at the start of the card instead of the top.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},meta:{control:`text`,name:`meta`,description:`The line of supporting facts under the heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},skeletonActive:{control:`boolean`,name:`skeletonActive`,description:`True while this component shows its skeleton, by its own flag or by one above it. The component sets it.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},variant:{control:`select`,options:[`outlined`,`elevated`,`subtle`,`accent`],name:`variant`,description:`The look of the surface.`,table:{category:`Settings`,type:{summary:`CardVariant`,detail:`export type CardVariant = 'outlined' | 'elevated' | 'subtle' | 'accent';`},defaultValue:{summary:`"outlined"`}}},"cf-card slot ":{name:`default`,description:`The body: paragraphs, lists, stat blocks, or a table.`,control:!1,table:{category:`Slots`}},"cf-card slot footer":{name:`footer`,description:`Badges, a source line, or links, set apart from the body by a rule.`,control:!1,table:{category:`Slots`}},"cf-card slot media":{name:`media`,description:"An image or chart at the top, or at the start with `horizontal`.",control:!1,table:{category:`Slots`}},"cf-card method skeleton":{name:`skeleton`,description:"Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.",control:!1,table:{category:`Methods`,type:{summary:`skeleton(on: boolean, options?: { cascade?: boolean; }) => Promise<void>`}}}},parameters:{docs:{description:{component:'A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are attributes. The body is the content between the tags. With `skeleton`, the heading, eyebrow, and meta line are drawn as shapes and what is placed inside the card is left as it is. With `skeleton="cascade"`, every component inside the card that takes the flag is a skeleton too.\n\n`<cf-card>`'}},confection:{guidance:`## When to use
 
 - Show a summary of one project, service, or account next to others of the same kind.
 - Group a heading, a short description, and supporting details that belong together on a dashboard or report page.
@@ -32,7 +32,65 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`link-card\`](?path=/docs/components-cards-link-card--docs): a card whose whole surface is one link.
 - [\`metric-card\`](?path=/docs/components-cards-metric-card--docs): a card that holds one stat block and an optional chart.
 - [\`summary-card\`](?path=/docs/components-cards-summary-card--docs), [\`status-card\`](?path=/docs/components-cards-status-card--docs), [\`contact-card\`](?path=/docs/components-cards-contact-card--docs): cards with a fixed content structure.
-- [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): lays out several cards in columns.`,components:{"cf-card":{attributes:{eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,horizontal:`horizontal`,meta:`meta`,skeletonActive:`skeleton-active`,variant:`variant`},defaults:{eyebrow:``,heading:``,headingLevel:3,horizontal:!1,meta:``,skeletonActive:!1,variant:`outlined`}}},events:[]}}},o={name:`Outlined, with a heading and text`,args:{eyebrow:`Guide`,heading:`Request a new project`,headingLevel:3,horizontal:!1,meta:`Updated October 28, 2026`,skeletonActive:!1,variant:`outlined`,innerHTML:`<p>Fill in the request form. The platform team reviews each request within two working days.</p>`},parameters:{confection:{tag:`cf-card`}}},s={name:`Accent, with a footer`,args:{eyebrow:`Featured`,heading:`The landing zone reaches 19 teams`,headingLevel:2,horizontal:!1,meta:``,skeletonActive:!1,variant:`accent`,innerHTML:`<p>Nineteen teams now run their workloads in the shared landing zone.</p><span slot="footer">Published October 2026</span>`},parameters:{confection:{tag:`cf-card`}}},c={name:`Elevated, horizontal, with media`,args:{eyebrow:``,heading:`Cost report for October`,headingLevel:3,horizontal:!0,meta:``,skeletonActive:!1,variant:`elevated`,innerHTML:`<svg slot="media" width="160" height="120" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bar chart of spending for 5 weeks" style="background: var(--cf-color-background-surface-subtle)"><rect x="20" y="70" width="16" height="30" fill="var(--cf-color-background-brand)"></rect><rect x="46" y="52" width="16" height="48" fill="var(--cf-color-background-brand)"></rect><rect x="72" y="60" width="16" height="40" fill="var(--cf-color-background-brand)"></rect><rect x="98" y="38" width="16" height="62" fill="var(--cf-color-background-brand)"></rect><rect x="124" y="46" width="16" height="54" fill="var(--cf-color-background-brand)"></rect><line x1="12" y1="100" x2="148" y2="100" stroke="var(--cf-color-border-strong)" stroke-width="2"></line></svg><p>Spending stayed under the monthly budget.</p>`},parameters:{confection:{tag:`cf-card`}}},l=[`Sample1`,`Sample2`,`Sample3`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+- [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): lays out several cards in columns.`,components:{"cf-card":{attributes:{eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,horizontal:`horizontal`,meta:`meta`,skeletonActive:`skeleton-active`,variant:`variant`},defaults:{eyebrow:``,heading:``,headingLevel:3,horizontal:!1,meta:``,skeletonActive:!1,variant:`outlined`}}},events:[]}}},o={name:`Outlined, with a heading and text`,args:{eyebrow:`Guide`,heading:`Request a new project`,headingLevel:3,horizontal:!1,meta:`Updated October 28, 2026`,skeletonActive:!1,variant:`outlined`,innerHTML:`<p>
+  Fill in the request form. The platform team reviews each request within two
+  working days.
+</p>`},parameters:{confection:{tag:`cf-card`}}},s={name:`Accent, with a footer`,args:{eyebrow:`Featured`,heading:`The landing zone reaches 19 teams`,headingLevel:2,horizontal:!1,meta:``,skeletonActive:!1,variant:`accent`,innerHTML:`<p>Nineteen teams now run their workloads in the shared landing zone.</p>
+<span slot="footer">Published October 2026</span>`},parameters:{confection:{tag:`cf-card`}}},c={name:`Elevated, horizontal, with media`,args:{eyebrow:``,heading:`Cost report for October`,headingLevel:3,horizontal:!0,meta:``,skeletonActive:!1,variant:`elevated`,innerHTML:`<svg
+  slot="media"
+  width="160"
+  height="120"
+  viewBox="0 0 160 120"
+  preserveAspectRatio="xMidYMid slice"
+  role="img"
+  aria-label="Bar chart of spending for 5 weeks"
+  style="background: var(--cf-color-background-surface-subtle)"
+>
+  <rect
+    x="20"
+    y="70"
+    width="16"
+    height="30"
+    fill="var(--cf-color-background-brand)"
+  ></rect>
+  <rect
+    x="46"
+    y="52"
+    width="16"
+    height="48"
+    fill="var(--cf-color-background-brand)"
+  ></rect>
+  <rect
+    x="72"
+    y="60"
+    width="16"
+    height="40"
+    fill="var(--cf-color-background-brand)"
+  ></rect>
+  <rect
+    x="98"
+    y="38"
+    width="16"
+    height="62"
+    fill="var(--cf-color-background-brand)"
+  ></rect>
+  <rect
+    x="124"
+    y="46"
+    width="16"
+    height="54"
+    fill="var(--cf-color-background-brand)"
+  ></rect>
+  <line
+    x1="12"
+    y1="100"
+    x2="148"
+    y2="100"
+    stroke="var(--cf-color-border-strong)"
+    stroke-width="2"
+  ></line>
+</svg>
+<p>Spending stayed under the monthly budget.</p>`},parameters:{confection:{tag:`cf-card`}}},l=[`Sample1`,`Sample2`,`Sample3`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
   "name": "Outlined, with a heading and text",
   "args": {
     "eyebrow": "Guide",
@@ -42,7 +100,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "meta": "Updated October 28, 2026",
     "skeletonActive": false,
     "variant": "outlined",
-    "innerHTML": "<p>Fill in the request form. The platform team reviews each request within two working days.</p>"
+    "innerHTML": "<p>\\n  Fill in the request form. The platform team reviews each request within two\\n  working days.\\n</p>"
   },
   "parameters": {
     "confection": {
@@ -59,7 +117,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "meta": "",
     "skeletonActive": false,
     "variant": "accent",
-    "innerHTML": "<p>Nineteen teams now run their workloads in the shared landing zone.</p><span slot=\\"footer\\">Published October 2026</span>"
+    "innerHTML": "<p>Nineteen teams now run their workloads in the shared landing zone.</p>\\n<span slot=\\"footer\\">Published October 2026</span>"
   },
   "parameters": {
     "confection": {
@@ -76,7 +134,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "meta": "",
     "skeletonActive": false,
     "variant": "elevated",
-    "innerHTML": "<svg slot=\\"media\\" width=\\"160\\" height=\\"120\\" viewBox=\\"0 0 160 120\\" preserveAspectRatio=\\"xMidYMid slice\\" role=\\"img\\" aria-label=\\"Bar chart of spending for 5 weeks\\" style=\\"background: var(--cf-color-background-surface-subtle)\\"><rect x=\\"20\\" y=\\"70\\" width=\\"16\\" height=\\"30\\" fill=\\"var(--cf-color-background-brand)\\"></rect><rect x=\\"46\\" y=\\"52\\" width=\\"16\\" height=\\"48\\" fill=\\"var(--cf-color-background-brand)\\"></rect><rect x=\\"72\\" y=\\"60\\" width=\\"16\\" height=\\"40\\" fill=\\"var(--cf-color-background-brand)\\"></rect><rect x=\\"98\\" y=\\"38\\" width=\\"16\\" height=\\"62\\" fill=\\"var(--cf-color-background-brand)\\"></rect><rect x=\\"124\\" y=\\"46\\" width=\\"16\\" height=\\"54\\" fill=\\"var(--cf-color-background-brand)\\"></rect><line x1=\\"12\\" y1=\\"100\\" x2=\\"148\\" y2=\\"100\\" stroke=\\"var(--cf-color-border-strong)\\" stroke-width=\\"2\\"></line></svg><p>Spending stayed under the monthly budget.</p>"
+    "innerHTML": "<svg\\n  slot=\\"media\\"\\n  width=\\"160\\"\\n  height=\\"120\\"\\n  viewBox=\\"0 0 160 120\\"\\n  preserveAspectRatio=\\"xMidYMid slice\\"\\n  role=\\"img\\"\\n  aria-label=\\"Bar chart of spending for 5 weeks\\"\\n  style=\\"background: var(--cf-color-background-surface-subtle)\\"\\n>\\n  <rect\\n    x=\\"20\\"\\n    y=\\"70\\"\\n    width=\\"16\\"\\n    height=\\"30\\"\\n    fill=\\"var(--cf-color-background-brand)\\"\\n  ></rect>\\n  <rect\\n    x=\\"46\\"\\n    y=\\"52\\"\\n    width=\\"16\\"\\n    height=\\"48\\"\\n    fill=\\"var(--cf-color-background-brand)\\"\\n  ></rect>\\n  <rect\\n    x=\\"72\\"\\n    y=\\"60\\"\\n    width=\\"16\\"\\n    height=\\"40\\"\\n    fill=\\"var(--cf-color-background-brand)\\"\\n  ></rect>\\n  <rect\\n    x=\\"98\\"\\n    y=\\"38\\"\\n    width=\\"16\\"\\n    height=\\"62\\"\\n    fill=\\"var(--cf-color-background-brand)\\"\\n  ></rect>\\n  <rect\\n    x=\\"124\\"\\n    y=\\"46\\"\\n    width=\\"16\\"\\n    height=\\"54\\"\\n    fill=\\"var(--cf-color-background-brand)\\"\\n  ></rect>\\n  <line\\n    x1=\\"12\\"\\n    y1=\\"100\\"\\n    x2=\\"148\\"\\n    y2=\\"100\\"\\n    stroke=\\"var(--cf-color-border-strong)\\"\\n    stroke-width=\\"2\\"\\n  ></line>\\n</svg>\\n<p>Spending stayed under the monthly budget.</p>"
   },
   "parameters": {
     "confection": {
@@ -291,7 +349,17 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): the figure.
 - [\`sparkline\`](?path=/docs/components-data-visualization-sparkline--docs): the chart on its own.
 - [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs): a row of stat blocks without cards.
-- [\`summary-card\`](?path=/docs/components-cards-summary-card--docs): a card with several labeled facts.`,components:{"cf-metric-card":{attributes:{context:`context`,delta:`delta`,direction:`direction`,href:`href`,label:`label`,linkText:`link-text`,sentiment:`sentiment`,value:`value`,variant:`variant`},defaults:{context:``,delta:``,direction:`none`,href:``,label:``,linkText:``,sentiment:`neutral`,value:``,variant:`outlined`}}},events:[]}}},D={name:`A rise that is bad, with a chart and a link`,args:{context:`compared with September`,delta:`8.2%`,direction:`increase`,href:`#cost-report`,label:`Spend this month`,linkText:`View the cost report`,sentiment:`negative`,value:`$68,400`,variant:`outlined`,innerHTML:`<svg slot="chart" viewBox="0 0 160 32" role="img" aria-label="Spend rose through October"><path d="M0 26 L27 22 L53 24 L80 15 L107 17 L133 8 L160 6" style="fill: none; stroke: var(--cf-color-dataviz-categorical-1); stroke-width: 2; vector-effect: non-scaling-stroke"></path></svg>`},parameters:{confection:{tag:`cf-metric-card`}}},O={name:`A fall that is good, accent`,args:{context:`since last week`,delta:`11`,direction:`decrease`,href:``,label:`Open findings`,linkText:``,sentiment:`positive`,value:`42`,variant:`accent`,innerHTML:``},parameters:{confection:{tag:`cf-metric-card`}}},k={name:`No change, subtle`,args:{context:`as of October 31, 2026`,delta:``,direction:`none`,href:``,label:`Active projects`,linkText:``,sentiment:`neutral`,value:`214`,variant:`subtle`,innerHTML:``},parameters:{confection:{tag:`cf-metric-card`}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+- [\`summary-card\`](?path=/docs/components-cards-summary-card--docs): a card with several labeled facts.`,components:{"cf-metric-card":{attributes:{context:`context`,delta:`delta`,direction:`direction`,href:`href`,label:`label`,linkText:`link-text`,sentiment:`sentiment`,value:`value`,variant:`variant`},defaults:{context:``,delta:``,direction:`none`,href:``,label:``,linkText:``,sentiment:`neutral`,value:``,variant:`outlined`}}},events:[]}}},D={name:`A rise that is bad, with a chart and a link`,args:{context:`compared with September`,delta:`8.2%`,direction:`increase`,href:`#cost-report`,label:`Spend this month`,linkText:`View the cost report`,sentiment:`negative`,value:`$68,400`,variant:`outlined`,innerHTML:`<svg
+  slot="chart"
+  viewBox="0 0 160 32"
+  role="img"
+  aria-label="Spend rose through October"
+>
+  <path
+    d="M0 26 L27 22 L53 24 L80 15 L107 17 L133 8 L160 6"
+    style="fill: none; stroke: var(--cf-color-dataviz-categorical-1); stroke-width: 2; vector-effect: non-scaling-stroke"
+  ></path>
+</svg>`},parameters:{confection:{tag:`cf-metric-card`}}},O={name:`A fall that is good, accent`,args:{context:`since last week`,delta:`11`,direction:`decrease`,href:``,label:`Open findings`,linkText:``,sentiment:`positive`,value:`42`,variant:`accent`,innerHTML:``},parameters:{confection:{tag:`cf-metric-card`}}},k={name:`No change, subtle`,args:{context:`as of October 31, 2026`,delta:``,direction:`none`,href:``,label:`Active projects`,linkText:``,sentiment:`neutral`,value:`214`,variant:`subtle`,innerHTML:``},parameters:{confection:{tag:`cf-metric-card`}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "A rise that is bad, with a chart and a link",
   "args": {
     "context": "compared with September",
@@ -303,7 +371,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "sentiment": "negative",
     "value": "$68,400",
     "variant": "outlined",
-    "innerHTML": "<svg slot=\\"chart\\" viewBox=\\"0 0 160 32\\" role=\\"img\\" aria-label=\\"Spend rose through October\\"><path d=\\"M0 26 L27 22 L53 24 L80 15 L107 17 L133 8 L160 6\\" style=\\"fill: none; stroke: var(--cf-color-dataviz-categorical-1); stroke-width: 2; vector-effect: non-scaling-stroke\\"></path></svg>"
+    "innerHTML": "<svg\\n  slot=\\"chart\\"\\n  viewBox=\\"0 0 160 32\\"\\n  role=\\"img\\"\\n  aria-label=\\"Spend rose through October\\"\\n>\\n  <path\\n    d=\\"M0 26 L27 22 L53 24 L80 15 L107 17 L133 8 L160 6\\"\\n    style=\\"fill: none; stroke: var(--cf-color-dataviz-categorical-1); stroke-width: 2; vector-effect: non-scaling-stroke\\"\\n  ></path>\\n</svg>"
   },
   "parameters": {
     "confection": {
@@ -478,7 +546,12 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`card\`](?path=/docs/components-cards-card--docs): the shell. The summary card draws the same shell.
 - [\`metric-card\`](?path=/docs/components-cards-metric-card--docs): a card around one number.
 - [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs): label and value rows outside a card.
-- [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): lays out several summary cards.`,components:{"cf-summary-card":{attributes:{eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,href:`href`,linkText:`link-text`,skeletonActive:`skeleton-active`,skeletonRows:`skeleton-rows`,variant:`variant`},defaults:{eyebrow:``,heading:``,headingLevel:3,href:``,linkText:``,rows:[],skeletonActive:!1,skeletonRows:5,variant:`outlined`}}},events:[]}}},V={name:`Rows and a link`,args:{eyebrow:`Project`,heading:`records-storefront-prod`,headingLevel:3,href:`#project`,linkText:`View the project`,rows:[{label:`Owner`,value:`Records team`},{label:`Environment`,value:`Production`},{label:`Monthly spend`,value:`$12,480`},{label:`Renewal date`,value:`March 1, 2027`}],skeletonActive:!1,skeletonRows:5,variant:`outlined`,innerHTML:``},parameters:{confection:{tag:`cf-summary-card`}}},H={name:`Subtle, two rows`,args:{eyebrow:``,heading:`Billing account`,headingLevel:2,href:``,linkText:``,rows:[{label:`Account`,value:`01F867-99257B-001217`},{label:`Status`,value:`Open`}],skeletonActive:!1,skeletonRows:5,variant:`subtle`,innerHTML:``},parameters:{confection:{tag:`cf-summary-card`}}},U={name:`While the rows load`,args:{innerHTML:`<cf-summary-card skeleton variant="elevated" heading="Project summary" skeleton-rows="3"></cf-summary-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+- [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): lays out several summary cards.`,components:{"cf-summary-card":{attributes:{eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,href:`href`,linkText:`link-text`,skeletonActive:`skeleton-active`,skeletonRows:`skeleton-rows`,variant:`variant`},defaults:{eyebrow:``,heading:``,headingLevel:3,href:``,linkText:``,rows:[],skeletonActive:!1,skeletonRows:5,variant:`outlined`}}},events:[]}}},V={name:`Rows and a link`,args:{eyebrow:`Project`,heading:`records-storefront-prod`,headingLevel:3,href:`#project`,linkText:`View the project`,rows:[{label:`Owner`,value:`Records team`},{label:`Environment`,value:`Production`},{label:`Monthly spend`,value:`$12,480`},{label:`Renewal date`,value:`March 1, 2027`}],skeletonActive:!1,skeletonRows:5,variant:`outlined`,innerHTML:``},parameters:{confection:{tag:`cf-summary-card`}}},H={name:`Subtle, two rows`,args:{eyebrow:``,heading:`Billing account`,headingLevel:2,href:``,linkText:``,rows:[{label:`Account`,value:`01F867-99257B-001217`},{label:`Status`,value:`Open`}],skeletonActive:!1,skeletonRows:5,variant:`subtle`,innerHTML:``},parameters:{confection:{tag:`cf-summary-card`}}},U={name:`While the rows load`,args:{innerHTML:`<cf-summary-card
+  skeleton
+  variant="elevated"
+  heading="Project summary"
+  skeleton-rows="3"
+></cf-summary-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
   "name": "Rows and a link",
   "args": {
     "eyebrow": "Project",
@@ -545,7 +618,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
   "name": "While the rows load",
   "args": {
-    "innerHTML": "<cf-summary-card skeleton variant=\\"elevated\\" heading=\\"Project summary\\" skeleton-rows=\\"3\\"></cf-summary-card>"
+    "innerHTML": "<cf-summary-card\\n  skeleton\\n  variant=\\"elevated\\"\\n  heading=\\"Project summary\\"\\n  skeleton-rows=\\"3\\"\\n></cf-summary-card>"
   },
   "parameters": {
     "controls": {
