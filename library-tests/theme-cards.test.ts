@@ -1,4 +1,4 @@
-// The sample brands on the project page: what each card says and shows is what the brand file of the brand sets, in the built library too.
+// The themes on the project page: what each card says and shows is what the brand file of the brand sets, in the built library too.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -26,13 +26,13 @@ function between(text: string, start: string, end: string): string {
   return after.slice(0, after.indexOf(end));
 }
 
-const cardOf = (id: string): string => between(page, `<li class="confection-company confection-look-${id}">`, '\n</li>');
+const cardOf = (id: string): string => between(page, `<li class="confection-card confection-look-${id}">`, '\n</li>');
 /** The brands that follow a platform. Their fonts are those of the device, so the library has no files of them. */
 const PLATFORMS = ['android', 'ios'];
-const COMPANIES = ['harbor', 'orchard', 'voltage'];
+const OWN_THEMES = ['harbor', 'orchard', 'voltage'];
 const DEVICE_FONTS: Readonly<Record<string, string>> = { 'System UI': 'system-ui, sans-serif', 'System Mono': 'ui-monospace, monospace' };
 
-describe.each([...COMPANIES, ...PLATFORMS])('the card of %s', (id) => {
+describe.each([...OWN_THEMES, ...PLATFORMS])('the card of %s', (id) => {
   const brand = brandSchema.parse(JSON.parse(read(PUBLIC, 'brands', `${id}.json`)));
   const styles = read(PUBLIC, 'demo', id, 'styles.css');
   const card = cardOf(id);
@@ -40,7 +40,7 @@ describe.each([...COMPANIES, ...PLATFORMS])('the card of %s', (id) => {
   const [primary, secondary] = brand.color.seeds.keys;
   const width = (name: string): string => /^\d+px/u.exec(between(styles, `--cf-border-width-${name}:`, ';').trim())?.[0] ?? 'none';
 
-  it('names the brand and offers its file', () => {
+  it('names the theme and offers its file', () => {
     expect(card).toContain(`<h4>${brand.name}</h4>`);
     expect(card).toContain(`<a href="/oss/confection/overview/_assets/brands/${id}.json" download="${id}.json">Download the brand file</a>`);
   });
@@ -79,15 +79,23 @@ describe.each([...COMPANIES, ...PLATFORMS])('the card of %s', (id) => {
 
 describe.each(PLATFORMS)('the card of the platform %s', (id) => {
   it('names the design system and the component library that it follows', () => {
-    const follows = between(cardOf(id), '<div class="confection-company-platform">', '</div>');
+    const follows = between(cardOf(id), '<div class="confection-card-platform">', '</div>');
     expect(follows).toMatch(/<li>[^<]+, the design system<\/li>\n<li>[^<]+, the component library<\/li>/u);
   });
 });
 
-describe.each(COMPANIES)('the card of the company %s', (id) => {
+describe.each(OWN_THEMES)('the card of the theme %s', (id) => {
   it('lists real companies of a similar style, each with a drawing of its logo', () => {
-    const companies = between(cardOf(id), '<ul class="confection-company-like">', '</ul>').match(/<li>.*<\/li>/gu) ?? [];
+    const companies = between(cardOf(id), '<ul class="confection-card-like">', '</ul>').match(/<li>.*<\/li>/gu) ?? [];
     expect(companies.length).toBeGreaterThan(2);
     expect(companies.filter((company) => !/^<li><svg [^>]*aria-hidden="true"[^>]*>.+<\/svg><span>[^<]+<\/span><\/li>$/u.test(company))).toEqual([]);
+  });
+});
+
+describe('the words of the pages', () => {
+  const pages = fs.globSync('pages/**/*.{md,yaml}', { cwd: SITE }).filter((file) => path.basename(file) !== 'history.md');
+
+  it.each(pages)('call a theme a theme, and never a company or a sample brand: %s', (file) => {
+    expect(read(SITE, file)).not.toMatch(/sample (?:brand|compan)|made-up (?:brand|compan)|(?:three|five|seven) (?:brands|companies)/iu);
   });
 });

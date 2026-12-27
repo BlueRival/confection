@@ -1,4 +1,4 @@
-// A visitor of the page of the demo libraries, in each engine: finds a component in the menu, switches the theme and chooses another brand. The engines do not wait for
+// A visitor of the page of the demo libraries, in each engine: finds a component in the menu, switches the theme and chooses another of the library's themes. The engines do not wait for
 // each other, so the test has an `expect` of its own.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,10 +22,10 @@ const TYPES: Readonly<Record<string, string>> = {
   '.svg': 'image/svg+xml',
 };
 // The page of the website, cut down to the HTML of our own, with its scripts.
-const AROUND = `<!doctype html><style>iframe{width:1200px;height:800px}${fs.readFileSync(path.join(ROOT, 'site', 'public', 'theme.css'), 'utf8')}</style>${fs.readFileSync(path.join(PAGE, 'page.md'), 'utf8').replaceAll(/^```.*$/gmu, '')}<script src="/theme.js"></script><script src="/brand.js"></script>`;
+const AROUND = `<!doctype html><style>iframe{width:1200px;height:800px}${fs.readFileSync(path.join(ROOT, 'site', 'public', 'theme.css'), 'utf8')}</style>${fs.readFileSync(path.join(PAGE, 'page.md'), 'utf8').replaceAll(/^```.*$/gmu, '')}<script src="/theme.js"></script><script src="/demo-choice.js"></script>`;
 // The file of an address. The website serves a page without .html at its end.
 const fileOf = (pathname: string): string => {
-  const file = ['/theme.js', '/brand.js'].includes(pathname)
+  const file = ['/theme.js', '/demo-choice.js'].includes(pathname)
     ? path.join(ROOT, 'site', 'public', pathname)
     : path.join(PAGE, 'public', pathname.replace(ASSETS, ''));
   return path.extname(file) === '' ? `${file}.html` : file;
@@ -77,7 +77,7 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
       looksAt = libraries;
       const page = await context.newPage();
       page.on('pageerror', ({ message }) => faults.push(message));
-      await page.goto(`${ORIGIN}/?brand=${brand}`);
+      await page.goto(`${ORIGIN}/?theme=${brand}`);
       // The menu answers no click while the browser of the library starts, which takes over 15 seconds on a busy machine.
       const shown = page.frameLocator('iframe:visible').frameLocator('#storybook-preview-iframe');
       await shown.getByRole('heading', { name: 'Component library' }).waitFor();
@@ -119,7 +119,7 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
         const shown = demo.frameLocator('#storybook-preview-iframe');
         const isOf = async (name: string): Promise<void> => {
           await expect.poll(() => page.getByRole('radio', { name }).isChecked()).toBe(true);
-          expect(await page.locator('.confection-brand:visible').getAttribute('data-brand')).toBe(name);
+          expect(await page.locator('.confection-chosen:visible').getAttribute('data-brand')).toBe(name);
           await page.waitForFunction(
             (part) =>
               [...document.querySelectorAll('iframe')]
@@ -149,7 +149,7 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
         await isOf(next);
         await shown.locator('#storybook-docs h1', { hasText: 'Button' }).waitFor();
         expect(await markedFrames(page)).toBe(brands.length);
-        expect(new URL(page.url()).search).toBe(`?brand=${next}`);
+        expect(new URL(page.url()).search).toBe(`?theme=${next}`);
         expect(faults).toEqual([]);
       },
     );

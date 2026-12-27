@@ -1,7 +1,7 @@
-// The choice of the sample brand above a demo: the demo library, the parcel app and the support desk app. Each brand has a frame of its own. The chosen one
-// loads first and the others after it, so a later choice only shows a frame that is ready and hides the one before. The address can name the brand, such as
-// ?brand=orchard. The demos keep the open component or screen, and dark or light, the same in every frame (see their own scripts). Without this script the
-// page shows the first brand, and the choice stays hidden.
+// The choice of the theme above a demo: the demo library, the parcel app and the support desk app. Each theme has a frame of its own. The chosen one
+// loads first and the others after it, so a later choice only shows a frame that is ready and hides the one before. The address can name the theme, such as
+// ?theme=orchard. The demos keep the open component or screen, and dark or light, the same in every frame (see their own scripts). Without this script the
+// page shows the first theme, and the choice stays hidden.
 
 /** Resolves when the demo in a frame has loaded. */
 function demoLoaded(frame) {
@@ -32,7 +32,7 @@ function fitDemo(frame) {
 
   const start = async () => {
     const radios = [...choice.querySelectorAll('input')];
-    const named = new URLSearchParams(location.search).get('brand');
+    const named = new URLSearchParams(location.search).get('theme');
     const chosen = radios.find(({ value }) => value === named) ?? radios[0];
     const frames = new Map([[chosen.value, first]]);
 
@@ -54,7 +54,7 @@ function fitDemo(frame) {
       for (const frame of frames.values()) {
         frame.classList.toggle('confection-waiting', frame !== shown);
       }
-      for (const part of document.querySelectorAll('.confection-brand')) {
+      for (const part of document.querySelectorAll('.confection-chosen')) {
         part.hidden = part.dataset.brand !== radio.value;
       }
     };
@@ -62,7 +62,7 @@ function fitDemo(frame) {
     for (const radio of radios) {
       radio.addEventListener('change', () => {
         show(radio);
-        history.replaceState(null, '', `?brand=${radio.value}`);
+        history.replaceState(null, '', `?theme=${radio.value}`);
       });
     }
     let opened = demoLoaded(first);

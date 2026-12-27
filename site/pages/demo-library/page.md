@@ -2,9 +2,9 @@
 
 confection reads a brand file that sets a company's colors, fonts and corners. It builds a component library, a set of ready-made components for web apps and pages. Teams keep one look across their apps and do not build the same buttons and tables again.
 
-This page shows that library in five styles. Harbor, Orchard and Voltage are made-up companies, and Android and iOS have the colors and font of each platform.
+This page shows that library in five themes: Harbor, Orchard, Voltage, Android and iOS. A theme is the look that one brand file gives to every component, from the colors and fonts to the corners and lines.
 
-All five have the same components and layouts, over 300 of them. Each library is built from its own brand file. Every confection library comes with its own catalog.
+All five have the same components and layouts, over 300 of them. Each theme has its own brand file. Every confection library comes with its own catalog.
 
 Developers can browse by group or search by name. Find a data table, read when to use it and try it with your own data. You can change a sample's settings, data or HTML, see the result as you edit and read the sample code.
 
@@ -18,11 +18,11 @@ Designers can see how each component looks in light and dark mode, and look up 5
 
 ## Browse the library {#library}
 
-Choose a sample brand. The brand file and the library below change with it. To build a library of your own, download a brand file, change it to match your brand and use it with confection.
+Choose a theme. The brand file and the library below change with it. To build a library of your own, download a brand file, change it to match your brand and use it with confection.
 
-<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Sample brand</legend><label><input type="radio" name="confection-brand" value="harbor" data-page="/oss/confection/demo-library/_assets/library/harbor/index" checked><span>Harbor</span></label><label><input type="radio" name="confection-brand" value="orchard" data-page="/oss/confection/demo-library/_assets/library/orchard/index"><span>Orchard</span></label><label><input type="radio" name="confection-brand" value="voltage" data-page="/oss/confection/demo-library/_assets/library/voltage/index"><span>Voltage</span></label><label><input type="radio" name="confection-brand" value="android" data-page="/oss/confection/demo-library/_assets/library/android/index"><span>Android</span></label><label><input type="radio" name="confection-brand" value="ios" data-page="/oss/confection/demo-library/_assets/library/ios/index"><span>iOS</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
+<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-page="/oss/confection/demo-library/_assets/library/harbor/index" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-page="/oss/confection/demo-library/_assets/library/orchard/index"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-page="/oss/confection/demo-library/_assets/library/voltage/index"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="android" data-page="/oss/confection/demo-library/_assets/library/android/index"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-page="/oss/confection/demo-library/_assets/library/ios/index"><span>iOS</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
 
-<div class="confection-brand" data-brand="harbor">
+<div class="confection-chosen" data-brand="harbor">
 
 <details class="confection-fold">
 <summary>View the brand file, harbor.json</summary>
@@ -49,7 +49,7 @@ Choose a sample brand. The brand file and the library below change with it. To b
 
 </div>
 
-<div class="confection-brand" data-brand="orchard" hidden>
+<div class="confection-chosen" data-brand="orchard" hidden>
 
 <details class="confection-fold">
 <summary>View the brand file, orchard.json</summary>
@@ -76,7 +76,7 @@ Choose a sample brand. The brand file and the library below change with it. To b
 
 </div>
 
-<div class="confection-brand" data-brand="voltage" hidden>
+<div class="confection-chosen" data-brand="voltage" hidden>
 
 <details class="confection-fold">
 <summary>View the brand file, voltage.json</summary>
@@ -103,7 +103,7 @@ Choose a sample brand. The brand file and the library below change with it. To b
 
 </div>
 
-<div class="confection-brand" data-brand="android" hidden>
+<div class="confection-chosen" data-brand="android" hidden>
 
 <details class="confection-fold">
 <summary>View the brand file, android.json</summary>
@@ -133,7 +133,7 @@ Choose a sample brand. The brand file and the library below change with it. To b
 
 </div>
 
-<div class="confection-brand" data-brand="ios" hidden>
+<div class="confection-chosen" data-brand="ios" hidden>
 
 <details class="confection-fold">
 <summary>View the brand file, ios.json</summary>

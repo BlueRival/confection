@@ -17,11 +17,11 @@ const brands = fs.readdirSync(path.join(SHOWN, 'brands')).map((file) => path.bas
 const markdownOf = (app: string): string => fs.readFileSync(path.join(PAGES, `${app}-demo-app`, 'page.md'), 'utf8');
 // The page of the website, cut down to the HTML of our own, with the script of the choice.
 const bodyOf = (app: string): string =>
-  `<!doctype html><style>iframe { box-sizing: border-box; width: 1200px; height: 300px }${fs.readFileSync(path.join(SITE, 'public', 'theme.css'), 'utf8')}</style>${markdownOf(app)}<script src="/brand.js"></script>`;
+  `<!doctype html><style>iframe { box-sizing: border-box; width: 1200px; height: 300px }${fs.readFileSync(path.join(SITE, 'public', 'theme.css'), 'utf8')}</style>${markdownOf(app)}<script src="/demo-choice.js"></script>`;
 
 /** The file of the folder site for an address, as the website finds it: a page has no ending in its address. */
 const fileOf = (pathname: string): string => {
-  const file = pathname === '/brand.js' ? path.join(SITE, 'public', 'brand.js') : path.join(SHOWN, pathname.slice(ASSETS.length));
+  const file = pathname === '/demo-choice.js' ? path.join(SITE, 'public', 'demo-choice.js') : path.join(SHOWN, pathname.slice(ASSETS.length));
   return path.extname(file) === '' ? `${file}.html` : file;
 };
 
@@ -80,7 +80,7 @@ describe.concurrent.each(ENGINE_NAMES)('the pages of the sample apps in %s', (en
   };
 
   it('changes the brand of the support desk in place, and is as high as the app', async ({ expect }) => {
-    const page = await open('support-desk', '?brand=orchard', ['orchard', 'voltage']);
+    const page = await open('support-desk', '?theme=orchard', ['orchard', 'voltage']);
     await expect.poll(() => shownBy(page)).toEqual(brandOf('demo', 'orchard', 'Orchard'));
     await page.getByRole('radio', { name: 'Voltage' }).check();
     await expect.poll(() => shownBy(page)).toEqual(brandOf('demo', 'voltage', 'Voltage'));
@@ -106,7 +106,7 @@ describe.concurrent.each(ENGINE_NAMES)('the pages of the sample apps in %s', (en
   });
 
   it('has every brand loaded: a choice loads nothing again, and shows the brand on the screen that is open', async ({ expect }) => {
-    const page = await open('parcel', '?brand=voltage', ['voltage', 'harbor', 'orchard']);
+    const page = await open('parcel', '?theme=voltage', ['voltage', 'harbor', 'orchard']);
     await page.frameLocator('iframe:visible').getByRole('link', { name: 'Finance' }).click();
     await everyAppIsAt(page, 'Finance');
     await markFrames(page);
@@ -119,7 +119,7 @@ describe.concurrent.each(ENGINE_NAMES)('the pages of the sample apps in %s', (en
   });
 
   it('shows the first brand for a name that is not a brand', async ({ expect }) => {
-    const page = await open('support-desk', '?brand=nobody', ['harbor']);
+    const page = await open('support-desk', '?theme=nobody', ['harbor']);
     await expect.poll(() => shownBy(page)).toEqual(brandOf('demo', 'harbor', 'Harbor'));
   });
 });
@@ -127,8 +127,8 @@ describe.concurrent.each(ENGINE_NAMES)('the pages of the sample apps in %s', (en
 describe.each(['parcel', 'support-desk'])('the links to the %s app', (app) => {
   it('are on the project page, one for each brand, and its page offers the choice and the file of each', ({ expect }) => {
     const section = fs.readFileSync(path.join(PAGES, 'overview', 'examples', '1-try.md'), 'utf8');
-    expect(linked(section, new RegExp(`href="/oss/confection/${app}-demo-app\\?brand=([a-z]+)"`, 'gu'))).toEqual(brands.toSorted());
-    expect(linked(markdownOf(app), /type="radio" name="confection-brand" value="([a-z]+)"/gu)).toEqual(brands.toSorted());
+    expect(linked(section, new RegExp(`href="/oss/confection/${app}-demo-app\\?theme=([a-z]+)"`, 'gu'))).toEqual(brands.toSorted());
+    expect(linked(markdownOf(app), /type="radio" name="confection-choice" value="([a-z]+)"/gu)).toEqual(brands.toSorted());
     expect(linked(markdownOf(app), /brands\/[a-z]+\.json" download="([a-z]+)\.json"/gu)).toEqual(brands.toSorted());
   });
 });

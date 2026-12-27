@@ -36,7 +36,7 @@ describe.each(brands)('the demo library of %s', (brand) => {
     const [, shown] = new RegExp(`\`\`\`javascript ${brand}\\.json\\n(.*?)\`\`\``, 's').exec(page) ?? [];
     expect(shown?.trim()).toBe(read(BRANDS, `${brand}.json`).trim());
     expect(page).toContain(`href="/oss/confection/overview/_assets/brands/${brand}.json" download=`);
-    expect(page).toContain(`type="radio" name="confection-brand" value="${brand}"`);
-    expect(read(PAGES, 'overview', 'examples', '1-try.md')).toContain(`href="/oss/confection/demo-library?brand=${brand}"`);
+    expect(page).toContain(`type="radio" name="confection-choice" value="${brand}"`);
+    expect(read(PAGES, 'overview', 'examples', '1-try.md')).toContain(`href="/oss/confection/demo-library?theme=${brand}"`);
   });
 });
