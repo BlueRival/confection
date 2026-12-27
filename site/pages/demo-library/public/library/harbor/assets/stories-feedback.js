@@ -439,7 +439,7 @@ entering them a second time.`},parameters:{confection:{tag:`cf-error-state`}}},c
 
 ## Related items
 
-- [\`button\`](?path=/docs/components-actions-button--docs), when it copies, [\`export-button\`](?path=/docs/components-actions-export-button--docs), [\`toast\`](?path=/docs/components-feedback-toast--docs): announce through this component.
+- [\`button\`](?path=/docs/components-actions-button--docs), when it copies, [\`combo-button\`](?path=/docs/components-actions-combo-button--docs), when it is busy, [\`toast\`](?path=/docs/components-feedback-toast--docs): announce through this component.
 - [\`toast\`](?path=/docs/components-feedback-toast--docs): a visible message that also reaches screen readers.
 - [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): a message that stays on the page.
 - [\`inline-validation-message\`](?path=/docs/components-feedback-inline-validation-message--docs): a message about one field.`,components:{"cf-live-region-announcer":{attributes:{},defaults:{}}},events:[`cf-announce`]}}},E={name:`Announcer on the page`,args:{innerHTML:`<p>

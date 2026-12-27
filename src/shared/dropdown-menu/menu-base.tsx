@@ -95,13 +95,19 @@ export abstract class CfMenuBase {
     this.focusOnOpen = null;
   }
 
-  private trigger(): HTMLElement | null {
+  /** The button that opens the menu, which takes the focus back. */
+  protected trigger(): HTMLElement | null {
     return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-button') ?? null;
+  }
+
+  /** What the menu opens beside. */
+  protected anchor(): HTMLElement | null {
+    return this.trigger();
   }
 
   // Runs when the menu opens or closes, and when an element with an open menu joins the page again.
   private watchPlacement(): void {
-    const parts = [this.trigger(), this.host.shadowRoot?.querySelector('.cf-dropdown-menu__menu')];
+    const parts = [this.anchor(), this.host.shadowRoot?.querySelector('.cf-dropdown-menu__menu')];
     if (this.open) {
       this.placement.start(parts.filter((part) => part instanceof Element));
     } else {
@@ -113,7 +119,7 @@ export abstract class CfMenuBase {
   // edge when the menu would run past the right side of the window. Says whether the menu has to move, which takes another render.
   private place(): boolean {
     const menu = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-dropdown-menu__menu');
-    const anchor = this.trigger();
+    const anchor = this.anchor();
     const placed = menu && anchor ? placeMenu(menu, anchor, this.edge()) : null;
     if (placed === null || (placed.above === this._above && placed.end === this._end)) {
       return false;

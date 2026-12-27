@@ -397,7 +397,6 @@ export const hindi: Record<TextKey, Text> = {
   pm: 'pm',
   points: '{amount} अंक',
   positionOf: '{count} में से {first}',
-  preparingExport: 'निर्यात तैयार हो रहा है',
   previous: 'पिछला',
   previousAndNext: 'पिछले और अगले पेज',
   previousMonth: 'पिछला महीना',

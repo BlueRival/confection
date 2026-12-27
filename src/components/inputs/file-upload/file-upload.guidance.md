@@ -8,7 +8,7 @@
 
 - The user imports data into a table or a chart. Use the import pattern of that screen.
 - The file is large, such as a video or a data set of many gigabytes. Use a transfer service and link to it.
-- The user downloads a file: use `export-button` or `link`.
+- The user downloads a file: use `combo-button` or `link`.
 
 ## Content rules
 

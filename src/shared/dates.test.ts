@@ -7,6 +7,9 @@ import {
   daysBetween,
   endOfWeek,
   formatFull,
+  formatLong,
+  formatMonth,
+  formatNumeric,
   isValidISO,
   parseTyped,
   periodWords,
@@ -108,6 +111,12 @@ describe('a typed date', () => {
 
   it('states its problem in the format of the language', () => {
     expect(checkText('soon', { language: 'es' }).problem).toContain('DD/MM/YYYY');
+  });
+
+  it('is written in figures, in words, and as its month, and as nothing when it is no date', () => {
+    const write = [formatNumeric, formatLong, formatMonth];
+    expect(write.map((format) => format('2026-10-30', 'en'))).toEqual(['10/30/2026', 'October 30, 2026', 'October 2026']);
+    expect(write.flatMap((format) => [format('soon', 'en'), format(null, 'en')])).toEqual(['', '', '', '', '', '']);
   });
 
   it('is written in words with its weekday, and as nothing when it is no date', () => {

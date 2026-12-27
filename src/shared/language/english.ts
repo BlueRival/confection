@@ -397,7 +397,6 @@ export const english = {
   pm: 'p.m.',
   points: '{amount} points',
   positionOf: '{first} of {count}',
-  preparingExport: 'Preparing export',
   previous: 'Previous',
   previousAndNext: 'Previous and next pages',
   previousMonth: 'Previous month',

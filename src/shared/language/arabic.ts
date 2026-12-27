@@ -426,7 +426,6 @@ export const arabic: Record<TextKey, Text> = {
   pm: 'م',
   points: '{amount} نقطة',
   positionOf: '{first} من {count}',
-  preparingExport: 'جارٍ تجهيز التصدير',
   previous: 'السابق',
   previousAndNext: 'الصفحتان السابقة والتالية',
   previousMonth: 'الشهر السابق',

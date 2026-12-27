@@ -1,2 +1,2 @@
-import{C as s,d as o}from"./p-XHOsPAI_.js";const t=s;const p=o;export{t as CfCheckbox,p as defineCustomElement};
+import{C as o,d as s}from"./p-DM8qnl7p.js";const p=o;const t=s;export{p as CfCheckbox,t as defineCustomElement};
 //# sourceMappingURL=cf-checkbox.js.map

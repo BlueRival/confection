@@ -39,7 +39,8 @@
 ## Related items
 
 - `button`: the trigger is a button.
-- `button-group`, `split-button`: related actions that stay visible.
+- `button-group`: related actions that stay visible.
+- `combo-button`: one action with other ways to do it in a menu.
 - `select`: the user chooses a value for a field.
 - `confirmation-dialog`: confirms a destructive item.
 - `table`: row actions sit in the last column of a table.

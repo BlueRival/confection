@@ -14,7 +14,7 @@
 - The action opens a list of actions: use `dropdown-menu`.
 - The action is one of several related actions in a toolbar: use `button-group`.
 - The icon is not a symbol that users know, or there is room for a label: show the label.
-- The value to copy is a secret that does not belong on a clipboard, or a whole table: use `export-button` for the table.
+- The value to copy is a secret that does not belong on a clipboard, or a whole table: use `combo-button` with a list of file formats for the table.
 
 ## Content rules
 
@@ -46,7 +46,7 @@
 
 - `link`: goes to another page.
 - `tooltip`: shows the label of a button with only an icon.
-- `button-group`, `split-button`: related actions together.
+- `button-group`, `combo-button`: related actions together.
 - `dropdown-menu`: a button that opens a list of actions.
 - `code-block`: shows code with a button that copies it.
 - `confirmation-dialog`: confirms a warning action.
