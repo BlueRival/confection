@@ -29,8 +29,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`page-header-block\`, \`document-title-block\`, \`slide-title\`: each places a band at its top edge.
-- \`site-identifier\`: names the account and does not use the band.`,components:{},events:[]}}},o={name:`Thin band`,args:{innerHTML:`<div class="cf-brand-band cf-brand-band--thin" aria-hidden="true"></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s={name:`Thick band`,args:{innerHTML:`<div class="cf-brand-band cf-brand-band--thick" aria-hidden="true"></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},c={name:`Thin and thick bands on cards`,args:{innerHTML:`<div class="cf-stack cf-stack--loose"><cf-card heading="Web page header and email: thin"><div slot="media" class="cf-brand-band cf-brand-band--thin" aria-hidden="true"></div><p>The thin band is 4 pixels tall. It sits at the top edge of the header and spans its full width.</p></cf-card><cf-card heading="Document cover and slide: thick"><div slot="media" class="cf-brand-band cf-brand-band--thick" aria-hidden="true"></div><p>The thick band is 8 pixels tall. It sits at the top edge of the cover page or the slide.</p></cf-card></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},l=[`Sample1`,`Sample2`,`Sample3`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+- [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs), [\`document-title-block\`](?path=/docs/components-document-document-title-block--docs), [\`slide-title\`](?path=/docs/components-slides-slide-title--docs): each places a band at its top edge.
+- [\`site-identifier\`](?path=/docs/components-brand-identity-site-identifier--docs): names the account and does not use the band.`,components:{},events:[]}}},o={name:`Thin band`,args:{innerHTML:`<div class="cf-brand-band cf-brand-band--thin" aria-hidden="true"></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s={name:`Thick band`,args:{innerHTML:`<div class="cf-brand-band cf-brand-band--thick" aria-hidden="true"></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},c={name:`Thin and thick bands on cards`,args:{innerHTML:`<div class="cf-stack cf-stack--loose"><cf-card heading="Web page header and email: thin"><div slot="media" class="cf-brand-band cf-brand-band--thin" aria-hidden="true"></div><p>The thin band is 4 pixels tall. It sits at the top edge of the header and spans its full width.</p></cf-card><cf-card heading="Document cover and slide: thick"><div slot="media" class="cf-brand-band cf-brand-band--thick" aria-hidden="true"></div><p>The thick band is 8 pixels tall. It sits at the top edge of the cover page or the slide.</p></cf-card></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},l=[`Sample1`,`Sample2`,`Sample3`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
   "name": "Thin band",
   "args": {
     "innerHTML": "<div class=\\"cf-brand-band cf-brand-band--thin\\" aria-hidden=\\"true\\"></div>"
@@ -77,9 +77,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - Content with no classification above the level the account publishes: show no label.
-- The legal limits and the handling rules of PCI, PII, or HIPAA data: use \`restricted-access-notice\`, which can contain this label.
-- A page the user may not open: use \`restricted-access-notice\`.
-- A warning about an outage or a deadline: use \`alert-banner\`.
+- The legal limits and the handling rules of PCI, PII, or HIPAA data: use [\`restricted-access-notice\`](?path=/docs/components-callouts-restricted-access-notice--docs), which can contain this label.
+- A page the user may not open: use [\`restricted-access-notice\`](?path=/docs/components-callouts-restricted-access-notice--docs).
+- A warning about an outage or a deadline: use [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs).
 
 ## Content rules
 
@@ -98,10 +98,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`restricted-access-notice\`: the component that states the legal limits and the handling rules.
-- \`running-header-and-footer\`: carries the classification on every page of a document.
-- \`tag\`: a category label.
-- \`alert-banner\`: a warning about an event.`,components:{"cf-confidential-label":{attributes:{block:`block`,level:`level`,note:`note`},defaults:{block:!1,level:`confidential`,note:``}}},events:[]}}},p={name:`Confidential with a note`,args:{block:!1,level:`confidential`,note:`Share only with Records team staff.`,innerHTML:``},parameters:{confection:{tag:`cf-confidential-label`}}},m={name:`Restricted with a note`,args:{block:!1,level:`restricted`,note:`Do not copy or forward. Open only on a managed device.`,innerHTML:``},parameters:{confection:{tag:`cf-confidential-label`}}},h={name:`Confidential across the page`,args:{block:!0,level:`confidential`,note:``,innerHTML:``},parameters:{confection:{tag:`cf-confidential-label`}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+- [\`restricted-access-notice\`](?path=/docs/components-callouts-restricted-access-notice--docs): the component that states the legal limits and the handling rules.
+- [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs): carries the classification on every page of a document.
+- [\`tag\`](?path=/docs/components-status-tag--docs): a category label.
+- [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): a warning about an event.`,components:{"cf-confidential-label":{attributes:{block:`block`,level:`level`,note:`note`},defaults:{block:!1,level:`confidential`,note:``}}},events:[]}}},p={name:`Confidential with a note`,args:{block:!1,level:`confidential`,note:`Share only with Records team staff.`,innerHTML:``},parameters:{confection:{tag:`cf-confidential-label`}}},m={name:`Restricted with a note`,args:{block:!1,level:`restricted`,note:`Do not copy or forward. Open only on a managed device.`,innerHTML:``},parameters:{confection:{tag:`cf-confidential-label`}}},h={name:`Confidential across the page`,args:{block:!0,level:`confidential`,note:``,innerHTML:``},parameters:{confection:{tag:`cf-confidential-label`}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Confidential with a note",
   "args": {
     "block": false,
@@ -180,10 +180,10 @@ The service owner decides. When there is doubt, include it. The component is req
 
 ## Related items
 
-- \`skip-link\`: the first link for keyboard users.
-- \`print-this-page\`: another control for content pages.
-- \`alert-banner\`: a message for a whole page.
-- \`link\`: a plain link.`,components:{"cf-exit-this-page":{attributes:{hint:`hint`,href:`href`,label:`label`},defaults:{href:`https://www.google.com`}}},events:[`cf-exit`]}}},b={name:`Default bar`,args:{href:`#safe-page`,innerHTML:``},parameters:{confection:{tag:`cf-exit-this-page`}}},x={name:`Custom label and hint`,args:{href:`#safe-page`,label:`Leave now`,hint:`Press Shift 3 times to leave`,innerHTML:``},parameters:{confection:{tag:`cf-exit-this-page`}}},S={name:`Bar above page content`,args:{innerHTML:`<cf-exit-this-page href="#safe-page"></cf-exit-this-page><div class="cf-container cf-stack"><p class="cf-eyebrow-label">Support team</p><h1 class="cf-page-title">Get help in private</h1></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+- [\`skip-link\`](?path=/docs/components-actions-skip-link--docs): the first link for keyboard users.
+- [\`print-this-page\`](?path=/docs/components-brand-identity-print-this-page--docs): another control for content pages.
+- [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): a message for a whole page.
+- [\`link\`](?path=/docs/components-actions-link--docs): a plain link.`,components:{"cf-exit-this-page":{attributes:{hint:`hint`,href:`href`,label:`label`},defaults:{href:`https://www.google.com`}}},events:[`cf-exit`]}}},b={name:`Default bar`,args:{href:`#safe-page`,innerHTML:``},parameters:{confection:{tag:`cf-exit-this-page`}}},x={name:`Custom label and hint`,args:{href:`#safe-page`,label:`Leave now`,hint:`Press Shift 3 times to leave`,innerHTML:``},parameters:{confection:{tag:`cf-exit-this-page`}}},S={name:`Bar above page content`,args:{innerHTML:`<cf-exit-this-page href="#safe-page"></cf-exit-this-page><div class="cf-container cf-stack"><p class="cf-eyebrow-label">Support team</p><h1 class="cf-page-title">Get help in private</h1></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
   "name": "Default bar",
   "args": {
     "href": "#safe-page",
@@ -230,10 +230,10 @@ The service owner decides. When there is doubt, include it. The component is req
 ## When not to use
 
 - A live service: show no tag. A finished service needs no label.
-- The health of a running system: use \`status-pill\`.
-- A category such as an account or a service: use \`tag\`.
-- A count or a short state: use \`badge\`.
-- A notice about a planned change or an outage: use \`alert-banner\`.
+- The health of a running system: use [\`status-pill\`](?path=/docs/components-status-status-pill--docs).
+- A category such as an account or a service: use [\`tag\`](?path=/docs/components-status-tag--docs).
+- A count or a short state: use [\`badge\`](?path=/docs/components-status-badge--docs).
+- A notice about a planned change or an outage: use [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs).
 
 ## Content rules
 
@@ -251,10 +251,10 @@ The service owner decides. When there is doubt, include it. The component is req
 
 ## Related items
 
-- \`tag\`: a category label.
-- \`status-pill\`: the health of a running system.
-- \`badge\`: a count or a short state.
-- \`cluster\`: lays out a phase banner.`,components:{},events:[]}}},D={name:`Alpha`,args:{innerHTML:`<div class="cf-cluster"><span class="cf-phase-tag cf-phase-tag--alpha">Alpha</span></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Beta`,args:{innerHTML:`<div class="cf-cluster"><span class="cf-phase-tag cf-phase-tag--beta">Beta</span></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k={name:`Pilot in a banner`,args:{innerHTML:`<cf-card variant="subtle"><p class="cf-body-text"><span class="cf-phase-tag cf-phase-tag--pilot">Pilot</span> This is a new service. Your feedback will help us improve it. <cf-link href="#feedback">Send feedback about the request form</cf-link></p></cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+- [\`tag\`](?path=/docs/components-status-tag--docs): a category label.
+- [\`status-pill\`](?path=/docs/components-status-status-pill--docs): the health of a running system.
+- [\`badge\`](?path=/docs/components-status-badge--docs): a count or a short state.
+- [\`cluster\`](?path=/docs/components-layout-primitives-cluster--docs): lays out a phase banner.`,components:{},events:[]}}},D={name:`Alpha`,args:{innerHTML:`<div class="cf-cluster"><span class="cf-phase-tag cf-phase-tag--alpha">Alpha</span></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Beta`,args:{innerHTML:`<div class="cf-cluster"><span class="cf-phase-tag cf-phase-tag--beta">Beta</span></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k={name:`Pilot in a banner`,args:{innerHTML:`<cf-card variant="subtle"><p class="cf-body-text"><span class="cf-phase-tag cf-phase-tag--pilot">Pilot</span> This is a new service. Your feedback will help us improve it. <cf-link href="#feedback">Send feedback about the request form</cf-link></p></cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "Alpha",
   "args": {
     "innerHTML": "<div class=\\"cf-cluster\\"><span class=\\"cf-phase-tag cf-phase-tag--alpha\\">Alpha</span></div>"
@@ -319,15 +319,15 @@ The service owner decides. When there is doubt, include it. The component is req
 
 - 2.1.1 Keyboard: the button works with Tab, Enter, and Space.
 - 4.1.2 Name, role, value: it is a native button with the visible label as its name.
-- 2.5.8 Target size (minimum): the button is at least \`size.control.md\` tall.
+- 2.5.8 Target size (minimum): the button is at least [\`size.control.md\`](?path=/story/tokens-sizes--all) tall.
 - 1.4.3 Contrast (minimum): the label meets 4.5:1 in both modes.
 - 1.1.1 Non-text content: the icon is decoration and is hidden from assistive technology.
 
 ## Related items
 
-- \`button\`: the base button. Print this page follows its secondary look.
-- \`exit-this-page\`: another page-level control for content pages.
-- \`link\`: a plain link.`,components:{"cf-print-this-page":{attributes:{label:`label`},defaults:{}}},events:[`cf-print`]}}},P={name:`Default label`,args:{innerHTML:``},parameters:{confection:{tag:`cf-print-this-page`}}},F={name:`Custom label`,args:{label:`Print your confirmation`,innerHTML:``},parameters:{confection:{tag:`cf-print-this-page`}}},I={name:`Inside a confirmation card`,args:{innerHTML:`<cf-card><div class="cf-stack"><p class="cf-eyebrow-label">Records team</p><h2 class="cf-section-heading">Your renewal is confirmed</h2><cf-key-value-list><cf-key-value-list-row label="Reference number">REC-2026-048213</cf-key-value-list-row><cf-key-value-list-row label="Renewed on">October 31, 2026</cf-key-value-list-row><cf-key-value-list-row label="Valid through">October 31, 2027</cf-key-value-list-row></cf-key-value-list><p class="cf-paragraph cf-body-text">Print this page and keep it with your records.</p><div class="cf-cluster"><cf-print-this-page></cf-print-this-page></div></div></cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+- [\`button\`](?path=/docs/components-actions-button--docs): the base button. Print this page follows its secondary look.
+- [\`exit-this-page\`](?path=/docs/components-brand-identity-exit-this-page--docs): another page-level control for content pages.
+- [\`link\`](?path=/docs/components-actions-link--docs): a plain link.`,components:{"cf-print-this-page":{attributes:{label:`label`},defaults:{}}},events:[`cf-print`]}}},P={name:`Default label`,args:{innerHTML:``},parameters:{confection:{tag:`cf-print-this-page`}}},F={name:`Custom label`,args:{label:`Print your confirmation`,innerHTML:``},parameters:{confection:{tag:`cf-print-this-page`}}},I={name:`Inside a confirmation card`,args:{innerHTML:`<cf-card><div class="cf-stack"><p class="cf-eyebrow-label">Records team</p><h2 class="cf-section-heading">Your renewal is confirmed</h2><cf-key-value-list><cf-key-value-list-row label="Reference number">REC-2026-048213</cf-key-value-list-row><cf-key-value-list-row label="Renewed on">October 31, 2026</cf-key-value-list-row><cf-key-value-list-row label="Valid through">October 31, 2027</cf-key-value-list-row></cf-key-value-list><p class="cf-paragraph cf-body-text">Print this page and keep it with your records.</p><div class="cf-cluster"><cf-print-this-page></cf-print-this-page></div></div></cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
   "name": "Default label",
   "args": {
     "innerHTML": ""
@@ -367,12 +367,12 @@ The service owner decides. When there is doubt, include it. The component is req
 }`},defaultValue:{summary:`[]`}}},product:{control:`text`,name:`product`,description:`The name of the parent or product.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},statement:{control:`text`,name:`statement`,description:`The statement that the site is official.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-site-identifier slot logo":{name:`logo`,description:"An `img` with the logo, supplied by the consumer and used as supplied.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"The site identifier closes a public page with the name of the account, the standard links, and the statement that the site is official. The account name, the product name, and the statement are attributes. The links are the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo` slot and uses as supplied.\n\n`<cf-site-identifier>`"}},confection:{guidance:`## When to use
 
 - Close every public Example Company web page with the owner name, the product name when there is one, the standard links, and the official-site statement.
-- Place it above the legal line in a \`page-footer-block\`.
+- Place it above the legal line in a [\`page-footer-block\`](?path=/docs/components-page-page-footer-block--docs).
 
 ## When not to use
 
-- Links to site sections and help topics: use the link columns of \`page-footer-block\`.
-- The top of a page: use \`page-header-block\`.
+- Links to site sections and help topics: use the link columns of [\`page-footer-block\`](?path=/docs/components-page-page-footer-block--docs).
+- The top of a page: use [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs).
 - Showing a logo alone: the logo is a part the consumer supplies. This item does not draw a logo.
 
 ## Content rules
@@ -384,7 +384,7 @@ The service owner decides. When there is doubt, include it. The component is req
 ## Accessibility
 
 - 1.3.1 Info and relationships: the block is a \`section\` with an accessible name, and the links are a list.
-- 1.4.3 Contrast (minimum): \`color.text.on-brand\` meets 4.5:1 on \`color.background.brand\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.on-brand\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.brand\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.1 Use of color: links are underlined.
 - 2.4.7 Focus visible: the focus ring is the base focus ring.
 - 2.5.8 Target size (minimum): each link is at least 24 CSS pixels tall, and 44 at narrow.
@@ -392,9 +392,9 @@ The service owner decides. When there is doubt, include it. The component is req
 
 ## Related items
 
-- \`page-footer-block\`: contains this item above its legal line.
-- \`brand-band\`: marks the top of a page. The identifier does not use it.
-- \`page-header-block\`: the top of the page.`,components:{"cf-site-identifier":{attributes:{account:`account`,product:`product`,statement:`statement`},defaults:{account:``,links:[],product:``,statement:``}}},events:[]}}},V={name:`Account, product, and logo`,args:{account:`Example service`,links:[{label:`Privacy`,href:`#privacy`},{label:`Refund policy`,href:`#refunds`},{label:`Terms and conditions`,href:`#terms`},{label:`Contact us`,href:`#contact`},{label:`Accessibility statement`,href:`#accessibility`}],product:`Example hosting`,statement:``,innerHTML:`<svg slot="logo" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Example service logo"><circle cx="32" cy="32" r="28" style="fill: var(--cf-color-text-on-brand)"/><circle cx="32" cy="32" r="13" style="fill: none; stroke: var(--cf-color-background-brand); stroke-width: 6"/><circle cx="32" cy="32" r="4" style="fill: var(--cf-color-background-brand)"/></svg>`},parameters:{confection:{tag:`cf-site-identifier`}}},H={name:`No product`,args:{account:`Example service`,links:[{label:`Privacy`,href:`#privacy`},{label:`Refund policy`,href:`#refunds`},{label:`Terms and conditions`,href:`#terms`}],product:``,statement:``,innerHTML:`<svg slot="logo" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Example service logo"><rect x="8" y="8" width="48" height="48" rx="6" style="fill: var(--cf-color-text-on-brand)"/><circle cx="32" cy="32" r="13" style="fill: none; stroke: var(--cf-color-background-brand); stroke-width: 6"/><circle cx="32" cy="32" r="4" style="fill: var(--cf-color-background-brand)"/></svg>`},parameters:{confection:{tag:`cf-site-identifier`}}},U={name:`With a statement and no logo`,args:{account:`Example service`,links:[{label:`Privacy`,href:`#privacy`},{label:`Refund policy`,href:`#refunds`},{label:`Terms and conditions`,href:`#terms`},{label:`Contact us`,href:`#contact`},{label:`Accessibility statement`,href:`#accessibility`}],product:`Example hosting`,statement:`An official example website`,innerHTML:``},parameters:{confection:{tag:`cf-site-identifier`}}},W=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+- [\`page-footer-block\`](?path=/docs/components-page-page-footer-block--docs): contains this item above its legal line.
+- [\`brand-band\`](?path=/docs/components-brand-identity-brand-band--docs): marks the top of a page. The identifier does not use it.
+- [\`page-header-block\`](?path=/docs/components-page-page-header-block--docs): the top of the page.`,components:{"cf-site-identifier":{attributes:{account:`account`,product:`product`,statement:`statement`},defaults:{account:``,links:[],product:``,statement:``}}},events:[]}}},V={name:`Account, product, and logo`,args:{account:`Example service`,links:[{label:`Privacy`,href:`#privacy`},{label:`Refund policy`,href:`#refunds`},{label:`Terms and conditions`,href:`#terms`},{label:`Contact us`,href:`#contact`},{label:`Accessibility statement`,href:`#accessibility`}],product:`Example hosting`,statement:``,innerHTML:`<svg slot="logo" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Example service logo"><circle cx="32" cy="32" r="28" style="fill: var(--cf-color-text-on-brand)"/><circle cx="32" cy="32" r="13" style="fill: none; stroke: var(--cf-color-background-brand); stroke-width: 6"/><circle cx="32" cy="32" r="4" style="fill: var(--cf-color-background-brand)"/></svg>`},parameters:{confection:{tag:`cf-site-identifier`}}},H={name:`No product`,args:{account:`Example service`,links:[{label:`Privacy`,href:`#privacy`},{label:`Refund policy`,href:`#refunds`},{label:`Terms and conditions`,href:`#terms`}],product:``,statement:``,innerHTML:`<svg slot="logo" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Example service logo"><rect x="8" y="8" width="48" height="48" rx="6" style="fill: var(--cf-color-text-on-brand)"/><circle cx="32" cy="32" r="13" style="fill: none; stroke: var(--cf-color-background-brand); stroke-width: 6"/><circle cx="32" cy="32" r="4" style="fill: var(--cf-color-background-brand)"/></svg>`},parameters:{confection:{tag:`cf-site-identifier`}}},U={name:`With a statement and no logo`,args:{account:`Example service`,links:[{label:`Privacy`,href:`#privacy`},{label:`Refund policy`,href:`#refunds`},{label:`Terms and conditions`,href:`#terms`},{label:`Contact us`,href:`#contact`},{label:`Accessibility statement`,href:`#accessibility`}],product:`Example hosting`,statement:`An official example website`,innerHTML:``},parameters:{confection:{tag:`cf-site-identifier`}}},W=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
   "name": "Account, product, and logo",
   "args": {
     "account": "Example service",

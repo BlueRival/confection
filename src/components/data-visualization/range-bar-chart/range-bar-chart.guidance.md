@@ -19,7 +19,7 @@
 3. Say in `lowLabel` and `highLabel` what the 2 ends are, such as "Coldest night" and "Warmest day".
 4. Give both ends of every range. A row without both reads "No data".
 5. Put the rows in an order that the reader can follow: by the low value, by the high value, or by time.
-6. Use 15 rows or fewer. Put more in a `table`.
+6. Use 15 rows or fewer. For more rows, use a `table`.
 7. Use sentence case and no final period on titles. The summary ends in a period.
 
 ## Accessibility

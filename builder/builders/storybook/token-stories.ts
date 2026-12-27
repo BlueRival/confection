@@ -2,8 +2,8 @@
 // them: a token of a group with no page here stops the build. Decided here, without a file.
 import type { LibraryDescription } from '../../boundaries/library-description.ts';
 import { BuilderError } from '../../pipeline/builder-error.ts';
-import { literal } from './component-stories.ts';
-import type { StoryFile } from './component-stories.ts';
+import { literal } from './story-file.ts';
+import type { StoryFile } from './story-file.ts';
 
 type Token = LibraryDescription['tokens'][number];
 
@@ -46,6 +46,10 @@ const PAGES: readonly PageOfTokens[] = [
 ];
 
 const groupOf = ({ name }: Token): string => name.replace(/\..*/, '');
+
+/** The title of the page that shows a token, or nothing when no page does. */
+export const titleOfTokenPage = (token: Token): string | undefined => PAGES.find(({ groups }) => groups.includes(groupOf(token)))?.title;
+
 const rowOf = ({ name, property, description, light, dark }: Token): TokenRow => ({
   name,
   property,
@@ -76,8 +80,7 @@ const storyFile = (title: string, draw: string, data: object): StoryFile => ({
 
 /** The files of the pages of the tokens and of the icons. */
 export function tokenStories({ prefix, tokens, icons }: LibraryDescription): readonly StoryFile[] {
-  const groups = new Set(PAGES.flatMap((page) => page.groups));
-  const lost = tokens.filter((token) => !groups.has(groupOf(token)));
+  const lost = tokens.filter((token) => titleOfTokenPage(token) === undefined);
   if (lost.length > 0) {
     throw new BuilderError(`No page of the browser shows the tokens ${lost.map(({ name }) => name).join(', ')}`);
   }

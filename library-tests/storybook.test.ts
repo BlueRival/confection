@@ -34,8 +34,8 @@ afterAll(async () => {
   removeWhole(folder);
 });
 
-// A page with one story, and what goes wrong in it.
-async function open(id: string, more = '', view: 'story' | 'docs' = 'story'): Promise<{ readonly page: Page; readonly faults: string[] }> {
+// An empty page that gets its files from the built browser, and what goes wrong in it.
+async function newPage(id: string): Promise<{ readonly page: Page; readonly faults: string[] }> {
   const page = await browser.newPage();
   const faults: string[] = [];
   page.on('pageerror', ({ message }) => faults.push(`${id}: ${message}`));
@@ -49,6 +49,12 @@ async function open(id: string, more = '', view: 'story' | 'docs' = 'story'): Pr
     }
     return route.fulfill({ contentType: TYPES[path.extname(file)] ?? 'text/plain', body: fs.readFileSync(file) });
   });
+  return { page, faults };
+}
+
+// A page with one story, and what goes wrong in it.
+async function open(id: string, more = '', view: 'story' | 'docs' = 'story'): Promise<{ readonly page: Page; readonly faults: string[] }> {
+  const { page, faults } = await newPage(id);
   await page.goto(`${ORIGIN}/iframe.html?id=${id}&viewMode=${view}${more}`);
   await page
     .locator(`body.sb-show-main #storybook-${view === 'docs' ? 'docs' : 'root'} > *`)
@@ -150,5 +156,31 @@ describe('the browser of the library', () => {
     const [light, dark] = await Promise.all([pageColorsIn('light'), pageColorsIn('dark')]);
     expect(light[0]).toBe('rgb(255, 255, 255)');
     expect(dark.filter((color, index) => color === light[index])).toEqual([]);
+  });
+});
+
+describe('the links to other items', () => {
+  it('each lead to a page that exists', () => {
+    const stories = path.join(ROOT, 'dist', 'storybook', 'stories');
+    const files = fs.readdirSync(stories, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.stories.js'));
+    const links = files.flatMap((file) => fs.readFileSync(path.join(stories, file), 'utf8').match(/(?<=\]\(\?path=\/(?:docs|story)\/)[^)]+/g) ?? []);
+    const ids = new Set(entries.map(({ id }) => id));
+    expect(links.length).toBeGreaterThan(3000);
+    expect(links.filter((id) => !ids.has(id))).toEqual([]);
+  });
+
+  // The guidance and the table of the settings are drawn by two parts of Storybook, and only the first one follows a link by itself.
+  it.each([
+    ['the guidance', 'li', 'components-status-incident-communication--docs', 'components-feedback-error-state--docs', 'Error state'],
+    ['the settings', '.docblock-argstable', 'components-data-display-kpi-strip--docs', 'components-data-display-stat-block--docs', 'Stat block'],
+  ])('open in the browser with its menu, from %s', async (_, part, from, to, heading) => {
+    const { page, faults } = await newPage(from);
+    await page.goto(`${ORIGIN}/index.html?path=/docs/${from}`);
+    const shown = page.frameLocator('#storybook-preview-iframe');
+    await shown.locator(`${part} a[href="?path=/docs/${to}"]`).first().click();
+    await shown.locator('#storybook-docs h1', { hasText: heading }).waitFor();
+    expect(new URL(page.url()).searchParams.get('path')).toBe(`/docs/${to}`);
+    expect(faults).toEqual([]);
+    await page.close();
   });
 });

@@ -4,19 +4,14 @@ import type { Component, Guidance, Item, LibraryDescription, Property } from '..
 import type { Sample } from '../../../spec-support/sample.ts';
 import { controlOf } from './controls.ts';
 import type { Known } from './controls.ts';
-
-/** A file of the browser: its path in the folder of the stories, and its text. */
-export interface StoryFile {
-  readonly path: string;
-  readonly text: string;
-}
+import { titleOf } from './item-links.ts';
+import type { Linker, Manner } from './item-links.ts';
+import { literal } from './story-file.ts';
+import type { StoryFile } from './story-file.ts';
 
 /** The control that holds the HTML of a sample, and the one that holds the data of the components in that HTML. No setting has these names. */
 export const HTML = 'innerHTML';
 export const INNER = 'innerSettings';
-
-/** The name of a category as the menu shows it: `data-display` is `Data display`. */
-export const labelOf = (category: string): string => (category.charAt(0).toUpperCase() + category.slice(1)).replaceAll('-', ' ');
 
 // A description as Markdown. Outside of code, a square bracket is only a bracket: Storybook takes `[key]: number` in the shape of some data for a link.
 const asMarkdown = (text: string): string =>
@@ -25,23 +20,34 @@ const asMarkdown = (text: string): string =>
     .map((part) => (part.startsWith('`') ? part : part.replaceAll('[', String.raw`\[`)))
     .join('');
 
-const GUIDANCE: readonly (readonly [keyof Guidance, string])[] = [
-  ['whenToUse', 'When to use'],
-  ['whenNotToUse', 'When not to use'],
-  ['contentRules', 'Content rules'],
-  ['accessibility', 'Accessibility'],
-  ['relatedItems', 'Related items'],
+const GUIDANCE: readonly (readonly [keyof Guidance, string, Manner])[] = [
+  ['whenToUse', 'When to use', 'use'],
+  ['whenNotToUse', 'When not to use', 'use'],
+  ['contentRules', 'Content rules', 'rules'],
+  ['accessibility', 'Accessibility', 'rules'],
+  ['relatedItems', 'Related items', 'use'],
 ];
 
+/** What the page of an item takes from the rest of the library: the names of the icons, and the links to the other pages. */
+export interface Surroundings {
+  readonly icons: LibraryDescription['icons'];
+  readonly link: Linker;
+}
+
+// Turns a description on the page of an item into Markdown with its links.
+type Describe = (text: string) => string;
+
 // What the page says above the first sample: what the item is, and its tags or its classes.
-function introduction({ description, components, classes }: Item): string {
+function introduction({ description, components, classes }: Item, describe: Describe): string {
   const names = components.length > 0 ? components.map(({ tag }) => `\`<${tag}>\``) : classes.blocks.map((name) => `\`.${name}\``);
-  return [asMarkdown(description), ...(names.length > 0 ? [names.join(' ')] : [])].join('\n\n');
+  return [describe(description), ...(names.length > 0 ? [names.join(' ')] : [])].join('\n\n');
 }
 
 // What it says under the first sample and its controls: the guidance of the authors.
-const guidanceText = ({ guidance }: Item): string =>
-  guidance === undefined ? '' : GUIDANCE.map(([key, heading]) => `## ${heading}\n\n${guidance[key]}`).join('\n\n');
+const guidanceText = (item: Item, link: Linker): string => {
+  const { guidance } = item;
+  return guidance === undefined ? '' : GUIDANCE.map(([key, heading, manner]) => `## ${heading}\n\n${link(guidance[key], item, manner)}`).join('\n\n');
+};
 
 // The type of a setting, with the declarations of the types it names.
 function typeOf(type: string, types: Component['types']) {
@@ -52,7 +58,7 @@ function typeOf(type: string, types: Component['types']) {
 const settingRow = (property: Property, category: string, known: Known) => ({
   ...controlOf(property, known),
   name: property.name,
-  description: asMarkdown(property.description),
+  description: property.description,
   table: {
     category,
     type: typeOf(property.type, known.types),
@@ -62,25 +68,26 @@ const settingRow = (property: Property, category: string, known: Known) => ({
 
 const note = (name: string, description: string, category: string, type?: string) => ({
   name,
-  description: asMarkdown(description),
+  description,
   control: false as const,
   table: { category, ...(type !== undefined && { type: { summary: type } }) },
 });
 
 // The rows of one component. The settings of the first one are changed with its controls. Those of the others are set in the HTML, so they are only told.
-function rowsOf(component: Component, first: boolean, icons: readonly string[]) {
+function rowsOf(component: Component, first: boolean, { icons, describe }: { readonly icons: readonly string[]; readonly describe: Describe }) {
   const { tag, properties, slots, events, methods, types } = component;
   const of = (what: string): string => (first ? what : `${what} of ${tag}`);
   const settings = properties.map((property) => {
     const row = settingRow(property, of('Settings'), { icons, types });
     return first ? ([property.name, row] as const) : ([`${tag} ${property.name}`, { ...row, control: false }] as const);
   });
-  return [
+  const rows = [
     ...settings,
     ...slots.map(({ name, description }) => [`${tag} slot ${name}`, note(name === '' ? 'default' : name, description, of('Slots'))] as const),
     ...events.map(({ name, detail, description }) => [`${tag} event ${name}`, note(name, description, of('Events'), detail)] as const),
     ...methods.map(({ name, signature, description }) => [`${tag} method ${name}`, note(name, description, of('Methods'), signature)] as const),
   ];
+  return rows.map(([name, row]) => [name, { ...row, description: describe(row.description) }] as const);
 }
 
 const CONTENT = {
@@ -127,17 +134,21 @@ function storyOf(sample: Sample, item: Item) {
 /** The categories whose samples fill a window or lie over the page. On a page of its own each of them gets a frame, so that none covers the text. */
 const FRAMED: Readonly<Record<string, string>> = { overlays: '480px', page: '640px', screen: '640px', slides: '560px', feedback: '320px' };
 
-function metaOf(item: Item, icons: readonly string[]) {
+function metaOf(item: Item, { icons, link }: Surroundings) {
+  const describe: Describe = (text) => link(asMarkdown(text), item, 'code');
   const height = FRAMED[item.category];
   return {
-    title: `Components/${labelOf(item.category)}/${item.title}`,
+    title: titleOf(item),
     tags: ['autodocs'],
-    argTypes: { ...CONTENT, ...Object.fromEntries(item.components.flatMap((component, index) => rowsOf(component, index === 0, icons))) },
+    argTypes: {
+      ...CONTENT,
+      ...Object.fromEntries(item.components.flatMap((component, index) => rowsOf(component, index === 0, { icons, describe }))),
+    },
     parameters: {
       ...(height !== undefined && { layout: 'fullscreen' }),
-      docs: { description: { component: introduction(item) }, ...(height !== undefined && { story: { inline: false, height } }) },
+      docs: { description: { component: introduction(item, describe) }, ...(height !== undefined && { story: { inline: false, height } }) },
       confection: {
-        guidance: guidanceText(item),
+        guidance: guidanceText(item, link),
         components: Object.fromEntries(
           item.components.map((component) => [component.tag, { attributes: attributesOf(component), defaults: defaultsOf(component) }]),
         ),
@@ -147,16 +158,13 @@ function metaOf(item: Item, icons: readonly string[]) {
   };
 }
 
-/** Data as the text of a module. */
-export const literal = (data: object): string => JSON.stringify(data, null, 2);
-
 /** The file of stories of an item. */
-export const componentStories = (item: Item, icons: LibraryDescription['icons']): StoryFile => ({
+export const componentStories = (item: Item, surroundings: Surroundings): StoryFile => ({
   path: `components/${item.category}/${item.id}.stories.js`,
   text: [
     "import { showSample } from '../../../show-sample.js';",
     '',
-    `export default {\n  "render": showSample,${literal(metaOf(item, icons)).slice(1)};`,
+    `export default {\n  "render": showSample,${literal(metaOf(item, surroundings)).slice(1)};`,
     '',
     ...item.samples.map((sample, index) => `export const Sample${index + 1} = ${literal(storyOf(sample, item))};\n`),
   ].join('\n'),

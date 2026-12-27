@@ -6,10 +6,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The user can undo the action: do the action and show a \`toast\` with an Undo action.
-- The dialog needs fields other than a confirmation text: use \`modal-dialog\`.
+- The user can undo the action: do the action and show a [\`toast\`](?path=/docs/components-feedback-toast--docs) with an Undo action.
+- The dialog needs fields other than a confirmation text: use [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs).
 - The action is routine and low risk, such as saving: do the action with no confirmation.
-- The message only informs the user: use \`alert-banner\` or \`toast\`.
+- The message only informs the user: use [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs) or [\`toast\`](?path=/docs/components-feedback-toast--docs).
 
 ## Content rules
 
@@ -33,10 +33,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`modal-dialog\`: the window this item is built on.
-- \`button\`: the cancel and confirm buttons. The warning button starts most confirmations.
-- \`text-input\`: the field for \`require-text\`.
-- \`toast\`: offers Undo for actions that do not need a confirmation.`,components:{"cf-confirmation-dialog":{attributes:{cancelLabel:`cancel-label`,confirmLabel:`confirm-label`,heading:`heading`,message:`message`,open:`open`,requireText:`require-text`,variant:`variant`},defaults:{heading:``,message:``,open:!1,requireText:``,variant:`default`}}},events:[`cf-cancel`,`cf-confirm`]}}},a={name:`Open, default`,args:{heading:`Submit the access request?`,message:`The owner of storefront-prod gets an email and replies within 2 business days.`,open:!0,requireText:``,variant:`default`,confirmLabel:`Submit request`,cancelLabel:`Cancel`,innerHTML:``},parameters:{confection:{tag:`cf-confirmation-dialog`}}},o={name:`Open, warning`,args:{heading:`Remove access for Jordan Reyes?`,message:`Jordan loses access to storefront-prod right away. You can grant access again later.`,open:!0,requireText:``,variant:`warning`,confirmLabel:`Remove access`,innerHTML:``},parameters:{confection:{tag:`cf-confirmation-dialog`}}},s={name:`Open, warning with typed text`,args:{heading:`Delete project storefront-prod?`,message:`The project and its 14 services and 3 databases are deleted. The project is kept for 30 days, then removed for good.`,open:!0,requireText:`storefront-prod`,variant:`warning`,confirmLabel:`Delete project`,innerHTML:``},parameters:{confection:{tag:`cf-confirmation-dialog`}}},c=[`Sample1`,`Sample2`,`Sample3`],a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{
+- [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs): the window this item is built on.
+- [\`button\`](?path=/docs/components-actions-button--docs): the cancel and confirm buttons. The warning button starts most confirmations.
+- [\`text-input\`](?path=/docs/components-inputs-text-input--docs): the field for \`require-text\`.
+- [\`toast\`](?path=/docs/components-feedback-toast--docs): offers Undo for actions that do not need a confirmation.`,components:{"cf-confirmation-dialog":{attributes:{cancelLabel:`cancel-label`,confirmLabel:`confirm-label`,heading:`heading`,message:`message`,open:`open`,requireText:`require-text`,variant:`variant`},defaults:{heading:``,message:``,open:!1,requireText:``,variant:`default`}}},events:[`cf-cancel`,`cf-confirm`]}}},a={name:`Open, default`,args:{heading:`Submit the access request?`,message:`The owner of storefront-prod gets an email and replies within 2 business days.`,open:!0,requireText:``,variant:`default`,confirmLabel:`Submit request`,cancelLabel:`Cancel`,innerHTML:``},parameters:{confection:{tag:`cf-confirmation-dialog`}}},o={name:`Open, warning`,args:{heading:`Remove access for Jordan Reyes?`,message:`Jordan loses access to storefront-prod right away. You can grant access again later.`,open:!0,requireText:``,variant:`warning`,confirmLabel:`Remove access`,innerHTML:``},parameters:{confection:{tag:`cf-confirmation-dialog`}}},s={name:`Open, warning with typed text`,args:{heading:`Delete project storefront-prod?`,message:`The project and its 14 services and 3 databases are deleted. The project is kept for 30 days, then removed for good.`,open:!0,requireText:`storefront-prod`,variant:`warning`,confirmLabel:`Delete project`,innerHTML:``},parameters:{confection:{tag:`cf-confirmation-dialog`}}},c=[`Sample1`,`Sample2`,`Sample3`],a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{
   "name": "Open, default",
   "args": {
     "heading": "Submit the access request?",
@@ -94,8 +94,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - Routine saves and edits: do the action with no safeguard.
-- A form with unsaved changes: use \`modal-dialog\` with the choices "Save", "Discard changes", and "Keep editing".
-- The user needs to enter data to finish the action: use \`modal-dialog\`.
+- A form with unsaved changes: use [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs) with the choices "Save", "Discard changes", and "Keep editing".
+- The user needs to enter data to finish the action: use [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs).
 
 ## Content rules
 
@@ -115,15 +115,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - 2.4.3 Focus order: focus moves into the dialog, then returns to the trigger on cancel. After a removal, focus moves to the next item, so it is never lost.
 - 3.3.4 Error prevention (legal, financial, data): the confirmation step gives the user the chance to reverse or confirm the action.
 - 4.1.3 Status messages: the toast is a polite status. A failure is announced as an alert.
-- ARIA pattern: Alert dialog (WAI-ARIA Authoring Practices) for the dialog, which \`confirmation-dialog\` provides.
+- ARIA pattern: Alert dialog (WAI-ARIA Authoring Practices) for the dialog, which [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs) provides.
 
 ## Related items
 
-- \`confirmation-dialog\`: the dialog for levels 2 and 3.
-- \`toast\`: the message and Undo action for level 1.
-- \`modal-dialog\`: a dialog that needs fields.
-- \`alert-banner\`: the failure message.
-- \`button\`: the trigger, as a secondary button. The warning variant is the confirm button of the dialog.`,components:{},events:[]}}},d={name:`Saved views that can be removed`,args:{innerHTML:`<ul class="cf-destructive-confirmation__list" role="list"><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Open findings</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">High severity this month</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Records team projects</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li></ul>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`People with access`,args:{innerHTML:`<ul class="cf-destructive-confirmation__list" role="list"><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Jordan Reyes</span><cf-button variant="tertiary" size="sm">Remove access</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Maria Santos</span><cf-button variant="tertiary" size="sm">Remove access</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Priya Natarajan</span><cf-button variant="tertiary" size="sm">Remove access</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Daniel Ortiz</span><cf-button variant="tertiary" size="sm">Remove access</cf-button></li></ul>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p={name:`One long name in the list`,args:{innerHTML:`<ul class="cf-destructive-confirmation__list" role="list"><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">storefront-prod-exports-archive-2026-with-a-very-long-name-that-wraps-onto-more-than-one-line</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">storefront-dev</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li></ul>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m=[`Sample1`,`Sample2`,`Sample3`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+- [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): the dialog for levels 2 and 3.
+- [\`toast\`](?path=/docs/components-feedback-toast--docs): the message and Undo action for level 1.
+- [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs): a dialog that needs fields.
+- [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): the failure message.
+- [\`button\`](?path=/docs/components-actions-button--docs): the trigger, as a secondary button. The warning variant is the confirm button of the dialog.`,components:{},events:[]}}},d={name:`Saved views that can be removed`,args:{innerHTML:`<ul class="cf-destructive-confirmation__list" role="list"><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Open findings</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">High severity this month</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Records team projects</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li></ul>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`People with access`,args:{innerHTML:`<ul class="cf-destructive-confirmation__list" role="list"><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Jordan Reyes</span><cf-button variant="tertiary" size="sm">Remove access</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Maria Santos</span><cf-button variant="tertiary" size="sm">Remove access</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Priya Natarajan</span><cf-button variant="tertiary" size="sm">Remove access</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">Daniel Ortiz</span><cf-button variant="tertiary" size="sm">Remove access</cf-button></li></ul>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p={name:`One long name in the list`,args:{innerHTML:`<ul class="cf-destructive-confirmation__list" role="list"><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">storefront-prod-exports-archive-2026-with-a-very-long-name-that-wraps-onto-more-than-one-line</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li><li class="cf-destructive-confirmation__row"><span class="cf-body-text cf-destructive-confirmation__name">storefront-dev</span><cf-button variant="tertiary" size="sm">Remove</cf-button></li></ul>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m=[`Sample1`,`Sample2`,`Sample3`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
   "name": "Saved views that can be removed",
   "args": {
     "innerHTML": "<ul class=\\"cf-destructive-confirmation__list\\" role=\\"list\\"><li class=\\"cf-destructive-confirmation__row\\"><span class=\\"cf-body-text cf-destructive-confirmation__name\\">Open findings</span><cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button></li><li class=\\"cf-destructive-confirmation__row\\"><span class=\\"cf-body-text cf-destructive-confirmation__name\\">High severity this month</span><cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button></li><li class=\\"cf-destructive-confirmation__row\\"><span class=\\"cf-body-text cf-destructive-confirmation__name\\">Records team projects</span><cf-button variant=\\"tertiary\\" size=\\"sm\\">Remove</cf-button></li></ul>"
@@ -166,14 +166,14 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - Show the details of a table row without leaving the table, such as one finding for "storefront-prod".
 - Hold a set of filters for a list, with Apply and Clear actions in the footer.
-- Show content that is too long for a \`popover\` and does not need a separate page.
+- Show content that is too long for a [\`popover\`](?path=/docs/components-overlays-popover--docs) and does not need a separate page.
 
 ## When not to use
 
-- The task is short and needs the user's full attention: use \`modal-dialog\`.
-- The user must confirm one action: use \`confirmation-dialog\`.
-- The content is a few controls next to one control: use \`popover\`.
-- The content is the main navigation of the site: use \`side-navigation\`.
+- The task is short and needs the user's full attention: use [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs).
+- The user must confirm one action: use [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs).
+- The content is a few controls next to one control: use [\`popover\`](?path=/docs/components-overlays-popover--docs).
+- The content is the main navigation of the site: use [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs).
 - The content is a task of several steps: use a page.
 
 ## Content rules
@@ -198,11 +198,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`modal-dialog\`: a centered window for a short task.
-- \`popover\`: a small panel next to one control.
-- \`confirmation-dialog\`: asks the user to confirm one action.
-- \`button\`: opens the drawer and holds its actions.
-- \`data-table\`: rows whose details open in a drawer.`,components:{"cf-drawer":{attributes:{heading:`heading`,open:`open`,persistent:`persistent`,placement:`placement`,size:`size`},defaults:{heading:``,open:!1,persistent:!1,placement:`end`,size:`md`}}},events:[`cf-close`,`cf-open`]}}},v={name:`Open, with actions`,args:{heading:`Finding 2026-0412`,open:!0,persistent:!1,placement:`end`,size:`md`,innerHTML:`<p class="cf-paragraph cf-body-text">Storage bucket storefront-exports allows public access. Remove public access or record an exception with the Records team security officer.</p><cf-button slot="footer" variant="tertiary">Cancel</cf-button><cf-button slot="footer" icon-start="document">Record exception</cf-button>`},parameters:{confection:{tag:`cf-drawer`}}},y={name:`Open at the start, small`,args:{heading:`Filter findings`,open:!0,persistent:!1,placement:`start`,size:`sm`,innerHTML:`<div class="cf-stack"><p class="cf-paragraph cf-body-text">Choose the severity of the findings to show.</p></div><cf-button slot="footer" variant="tertiary">Cancel</cf-button><cf-button slot="footer">Apply filters</cf-button>`},parameters:{confection:{tag:`cf-drawer`}}},b={name:`Open, large, persistent, no actions`,args:{heading:`About this project`,open:!0,persistent:!0,placement:`end`,size:`lg`,innerHTML:`<p class="cf-paragraph cf-body-text">storefront-prod belongs to the Records team. The platform team manages its network and policies. A click outside this drawer does not close it.</p>`},parameters:{confection:{tag:`cf-drawer`}}},x=[`Sample1`,`Sample2`,`Sample3`],v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+- [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs): a centered window for a short task.
+- [\`popover\`](?path=/docs/components-overlays-popover--docs): a small panel next to one control.
+- [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): asks the user to confirm one action.
+- [\`button\`](?path=/docs/components-actions-button--docs): opens the drawer and holds its actions.
+- [\`data-table\`](?path=/docs/components-data-display-data-table--docs): rows whose details open in a drawer.`,components:{"cf-drawer":{attributes:{heading:`heading`,open:`open`,persistent:`persistent`,placement:`placement`,size:`size`},defaults:{heading:``,open:!1,persistent:!1,placement:`end`,size:`md`}}},events:[`cf-close`,`cf-open`]}}},v={name:`Open, with actions`,args:{heading:`Finding 2026-0412`,open:!0,persistent:!1,placement:`end`,size:`md`,innerHTML:`<p class="cf-paragraph cf-body-text">Storage bucket storefront-exports allows public access. Remove public access or record an exception with the Records team security officer.</p><cf-button slot="footer" variant="tertiary">Cancel</cf-button><cf-button slot="footer" icon-start="document">Record exception</cf-button>`},parameters:{confection:{tag:`cf-drawer`}}},y={name:`Open at the start, small`,args:{heading:`Filter findings`,open:!0,persistent:!1,placement:`start`,size:`sm`,innerHTML:`<div class="cf-stack"><p class="cf-paragraph cf-body-text">Choose the severity of the findings to show.</p></div><cf-button slot="footer" variant="tertiary">Cancel</cf-button><cf-button slot="footer">Apply filters</cf-button>`},parameters:{confection:{tag:`cf-drawer`}}},b={name:`Open, large, persistent, no actions`,args:{heading:`About this project`,open:!0,persistent:!0,placement:`end`,size:`lg`,innerHTML:`<p class="cf-paragraph cf-body-text">storefront-prod belongs to the Records team. The platform team manages its network and policies. A click outside this drawer does not close it.</p>`},parameters:{confection:{tag:`cf-drawer`}}},x=[`Sample1`,`Sample2`,`Sample3`],v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
   "name": "Open, with actions",
   "args": {
     "heading": "Finding 2026-0412",
@@ -257,8 +257,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - The reader needs the content to do the task. Show it on the page.
-- The content opens with a click: use \`popover\`.
-- The text is a short name or hint for a control: use \`tooltip\`.
+- The content opens with a click: use [\`popover\`](?path=/docs/components-overlays-popover--docs).
+- The text is a short name or hint for a control: use [\`tooltip\`](?path=/docs/components-overlays-tooltip--docs).
 - The trigger is not a link. A person on a touch screen never sees the card, and only a link takes them to the content.
 
 ## Content rules
@@ -268,7 +268,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 3. Use at most 2 links or buttons, and no fields.
 4. Set \`label\` to say what the card is about: "About Dana Ortiz".
 5. Keep the delay. A card that opens at once gets in the way of a pointer that only passes over. A delay of 0 fits a page with a single card.
-6. When the preview is loaded on \`cf-open\`, show a \`skeleton-loader\` of the final size until it arrives.
+6. When the preview is loaded on \`cf-open\`, show a [\`skeleton-loader\`](?path=/docs/components-feedback-skeleton-loader--docs) of the final size until it arrives.
 
 ## Accessibility
 
@@ -281,10 +281,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`popover\`: content that opens with a click.
-- \`tooltip\`: a short name or hint.
-- \`link\`: the trigger.
-- \`contact-card\`: the details of a person, on the page.`,components:{"cf-hover-card":{attributes:{delay:`delay`,label:`label`,open:`open`},defaults:{delay:500,label:``,open:!1}}},events:[`cf-close`,`cf-open`]}}},w={name:`Person, open`,args:{delay:500,label:`About Dana Ortiz`,open:!0,innerHTML:`<cf-link slot="trigger" href="#dana">Dana Ortiz</cf-link>
+- [\`popover\`](?path=/docs/components-overlays-popover--docs): content that opens with a click.
+- [\`tooltip\`](?path=/docs/components-overlays-tooltip--docs): a short name or hint.
+- [\`link\`](?path=/docs/components-actions-link--docs): the trigger.
+- [\`contact-card\`](?path=/docs/components-cards-contact-card--docs): the details of a person, on the page.`,components:{"cf-hover-card":{attributes:{delay:`delay`,label:`label`,open:`open`},defaults:{delay:500,label:``,open:!1}}},events:[`cf-close`,`cf-open`]}}},w={name:`Person, open`,args:{delay:500,label:`About Dana Ortiz`,open:!0,innerHTML:`<cf-link slot="trigger" href="#dana">Dana Ortiz</cf-link>
 <div class="cf-stack cf-stack--tight"><div class="cf-cluster cf-cluster--nowrap"><cf-avatar name="Dana Ortiz" decorative></cf-avatar><div><strong>Dana Ortiz</strong><br>Records manager, Denver</div></div><p>Usually replies within 1 business day.</p><cf-link href="mailto:dana@example.com">Send an email</cf-link></div>`},parameters:{confection:{tag:`cf-hover-card`}}},T={name:`Project in a sentence, closed`,args:{innerHTML:`<p class="cf-paragraph cf-body-text">The report covers <cf-hover-card label="About Storefront"><cf-link slot="trigger" href="#storefront">Storefront</cf-link><strong>Storefront</strong><br>In production since March 2024. Owned by the Records team.</cf-hover-card> and two smaller projects.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},E={name:`Definition of a term, opens at once`,args:{delay:0,label:`What uptime means`,open:!1,innerHTML:`<cf-link slot="trigger" href="#uptime">Uptime</cf-link>The share of the month in which the service answered every check.`},parameters:{confection:{tag:`cf-hover-card`}}},D=[`Sample1`,`Sample2`,`Sample3`],w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
   "name": "Person, open",
   "args": {
@@ -332,11 +332,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The user must confirm one action: use \`confirmation-dialog\`.
+- The user must confirm one action: use [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs).
 - The content is a task of several steps or more than about 6 fields: use a page.
-- The message is for information only and needs no decision: use \`alert-banner\` or \`toast\`.
-- The content explains one control: use \`tooltip\` or \`popover\`.
-- The content is a list of actions for one item: use \`dropdown-menu\`.
+- The message is for information only and needs no decision: use [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs) or [\`toast\`](?path=/docs/components-feedback-toast--docs).
+- The content explains one control: use [\`tooltip\`](?path=/docs/components-overlays-tooltip--docs) or [\`popover\`](?path=/docs/components-overlays-popover--docs).
+- The content is a list of actions for one item: use [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs).
 
 ## Content rules
 
@@ -359,10 +359,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`confirmation-dialog\`: a dialog that asks the user to confirm one action.
-- \`button\`: opens the dialog and holds its actions.
-- \`form-field\`, \`text-input\`: the fields inside a dialog form.
-- \`toast\`: reports the result after the dialog closes.`,components:{"cf-modal-dialog":{attributes:{alert:`alert`,heading:`heading`,open:`open`,persistent:`persistent`,size:`size`},defaults:{alert:!1,heading:``,open:!1,persistent:!1,size:`md`}}},events:[`cf-close`,`cf-open`]}}},j={name:`Open, with actions`,args:{alert:!1,heading:`Edit budget alert`,open:!0,persistent:!1,size:`md`,innerHTML:`<p class="cf-paragraph cf-body-text">The alert emails the project owners when spending reaches the amount you choose. Changes apply to the next billing day.</p><cf-button slot="footer" variant="tertiary">Cancel</cf-button><cf-button slot="footer">Save alert</cf-button>`},parameters:{confection:{tag:`cf-modal-dialog`}}},M={name:`Open, small, persistent`,args:{alert:!1,heading:`Unsaved changes`,open:!0,persistent:!0,size:`sm`,innerHTML:`<p class="cf-paragraph cf-body-text">A click outside this dialog does not close it. Press Escape or choose Cancel to leave.</p><cf-button slot="footer" variant="tertiary">Cancel</cf-button><cf-button slot="footer">Save changes</cf-button>`},parameters:{confection:{tag:`cf-modal-dialog`}}},N={name:`Open, large alert, no actions`,args:{alert:!0,heading:`Review firewall rules`,open:!0,persistent:!1,size:`lg`,innerHTML:`<p class="cf-paragraph cf-body-text">This dialog is wide enough for a table of rules. Use the large size for content that needs 2 columns.</p>`},parameters:{confection:{tag:`cf-modal-dialog`}}},P=[`Sample1`,`Sample2`,`Sample3`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
+- [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs): a dialog that asks the user to confirm one action.
+- [\`button\`](?path=/docs/components-actions-button--docs): opens the dialog and holds its actions.
+- [\`form-field\`](?path=/docs/components-inputs-form-field--docs), [\`text-input\`](?path=/docs/components-inputs-text-input--docs): the fields inside a dialog form.
+- [\`toast\`](?path=/docs/components-feedback-toast--docs): reports the result after the dialog closes.`,components:{"cf-modal-dialog":{attributes:{alert:`alert`,heading:`heading`,open:`open`,persistent:`persistent`,size:`size`},defaults:{alert:!1,heading:``,open:!1,persistent:!1,size:`md`}}},events:[`cf-close`,`cf-open`]}}},j={name:`Open, with actions`,args:{alert:!1,heading:`Edit budget alert`,open:!0,persistent:!1,size:`md`,innerHTML:`<p class="cf-paragraph cf-body-text">The alert emails the project owners when spending reaches the amount you choose. Changes apply to the next billing day.</p><cf-button slot="footer" variant="tertiary">Cancel</cf-button><cf-button slot="footer">Save alert</cf-button>`},parameters:{confection:{tag:`cf-modal-dialog`}}},M={name:`Open, small, persistent`,args:{alert:!1,heading:`Unsaved changes`,open:!0,persistent:!0,size:`sm`,innerHTML:`<p class="cf-paragraph cf-body-text">A click outside this dialog does not close it. Press Escape or choose Cancel to leave.</p><cf-button slot="footer" variant="tertiary">Cancel</cf-button><cf-button slot="footer">Save changes</cf-button>`},parameters:{confection:{tag:`cf-modal-dialog`}}},N={name:`Open, large alert, no actions`,args:{alert:!0,heading:`Review firewall rules`,open:!0,persistent:!1,size:`lg`,innerHTML:`<p class="cf-paragraph cf-body-text">This dialog is wide enough for a table of rules. Use the large size for content that needs 2 columns.</p>`},parameters:{confection:{tag:`cf-modal-dialog`}}},P=[`Sample1`,`Sample2`,`Sample3`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
   "name": "Open, with actions",
   "args": {
     "alert": false,
@@ -432,10 +432,10 @@ Rules for starting a tour:
 ## When not to use
 
 - The user is doing a required task, such as renewing a plan or placing an order: never interrupt it with a tour.
-- The tour would explain a form: use hint text, \`form-field\`, and plain labels.
-- The content is one tip for one control: use \`popover\` or \`tooltip\`.
+- The tour would explain a form: use hint text, [\`form-field\`](?path=/docs/components-inputs-form-field--docs), and plain labels.
+- The content is one tip for one control: use [\`popover\`](?path=/docs/components-overlays-popover--docs) or [\`tooltip\`](?path=/docs/components-overlays-tooltip--docs).
 - The content is help the user may need at any time: use a help page and a link to it.
-- The content is a notice about the service: use \`alert-banner\`.
+- The content is a notice about the service: use [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs).
 - The screen can be understood from its labels. Fix the labels instead.
 
 ## Content rules
@@ -463,10 +463,10 @@ Rules for starting a tour:
 
 ## Related items
 
-- \`popover\`: one anchored panel with interactive content.
-- \`tooltip\`: one short label for one control.
-- \`button\`: the "Take a tour" control and the panel buttons.
-- \`modal-dialog\`: a window that blocks the page, which a tour does not.`,components:{"cf-onboarding-tour":{attributes:{index:`index`,open:`open`},defaults:{index:0,open:!1,steps:[]}}},events:[`cf-complete`,`cf-skip`,`cf-step-change`]}}},L={name:`First step, beside the search field`,args:{innerHTML:`<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem"><div id="tour-first-search"><cf-search-input label="Search projects"></cf-search-input></div><div id="tour-first-budget"><cf-number-input label="Budget alert, in dollars" prefix-text="$" width="10" value="50,000"></cf-number-input></div><div id="tour-first-findings"><cf-stat-block label="Open findings" value="24"></cf-stat-block></div><div id="tour-first-export"><cf-button variant="secondary">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>`,innerSettings:{tour:{open:!0,steps:[{target:`#tour-first-search`,placement:`end`,heading:`Search projects`,body:`Type a project name or ID to find a project in your team. Results update as you type.`},{target:`#tour-first-budget`,placement:`end`,heading:`Budget alerts`,body:`Set the amount that emails the project owners. Alerts apply from the next billing day.`},{target:`#tour-first-findings`,placement:`end`,heading:`Open findings`,body:`This figure counts the security findings that need action.`},{target:`#tour-first-export`,placement:`end`,heading:`Export a report`,body:`Download the October findings as a CSV file for your records.`}],index:0}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},R={name:`Second step, beside the budget field`,args:{innerHTML:`<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem"><div id="tour-second-search"><cf-search-input label="Search projects"></cf-search-input></div><div id="tour-second-budget"><cf-number-input label="Budget alert, in dollars" prefix-text="$" width="10" value="50,000"></cf-number-input></div><div id="tour-second-findings"><cf-stat-block label="Open findings" value="24"></cf-stat-block></div><div id="tour-second-export"><cf-button variant="secondary">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>`,innerSettings:{tour:{open:!0,steps:[{target:`#tour-second-search`,placement:`end`,heading:`Search projects`,body:`Type a project name or ID to find a project in your team. Results update as you type.`},{target:`#tour-second-budget`,placement:`end`,heading:`Budget alerts`,body:`Set the amount that emails the project owners. Alerts apply from the next billing day.`},{target:`#tour-second-findings`,placement:`end`,heading:`Open findings`,body:`This figure counts the security findings that need action.`},{target:`#tour-second-export`,placement:`end`,heading:`Export a report`,body:`Download the October findings as a CSV file for your records.`}],index:1}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},z={name:`Last step, beside the export button`,args:{innerHTML:`<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem"><div id="tour-last-search"><cf-search-input label="Search projects"></cf-search-input></div><div id="tour-last-budget"><cf-number-input label="Budget alert, in dollars" prefix-text="$" width="10" value="50,000"></cf-number-input></div><div id="tour-last-findings"><cf-stat-block label="Open findings" value="24"></cf-stat-block></div><div id="tour-last-export"><cf-button variant="secondary">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>`,innerSettings:{tour:{open:!0,steps:[{target:`#tour-last-search`,placement:`end`,heading:`Search projects`,body:`Type a project name or ID to find a project in your team. Results update as you type.`},{target:`#tour-last-budget`,placement:`end`,heading:`Budget alerts`,body:`Set the amount that emails the project owners. Alerts apply from the next billing day.`},{target:`#tour-last-findings`,placement:`end`,heading:`Open findings`,body:`This figure counts the security findings that need action.`},{target:`#tour-last-export`,placement:`end`,heading:`Export a report`,body:`Download the October findings as a CSV file for your records.`}],index:3}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B=[`Sample1`,`Sample2`,`Sample3`],L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
+- [\`popover\`](?path=/docs/components-overlays-popover--docs): one anchored panel with interactive content.
+- [\`tooltip\`](?path=/docs/components-overlays-tooltip--docs): one short label for one control.
+- [\`button\`](?path=/docs/components-actions-button--docs): the "Take a tour" control and the panel buttons.
+- [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs): a window that blocks the page, which a tour does not.`,components:{"cf-onboarding-tour":{attributes:{index:`index`,open:`open`},defaults:{index:0,open:!1,steps:[]}}},events:[`cf-complete`,`cf-skip`,`cf-step-change`]}}},L={name:`First step, beside the search field`,args:{innerHTML:`<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem"><div id="tour-first-search"><cf-search-input label="Search projects"></cf-search-input></div><div id="tour-first-budget"><cf-number-input label="Budget alert, in dollars" prefix-text="$" width="10" value="50,000"></cf-number-input></div><div id="tour-first-findings"><cf-stat-block label="Open findings" value="24"></cf-stat-block></div><div id="tour-first-export"><cf-button variant="secondary">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>`,innerSettings:{tour:{open:!0,steps:[{target:`#tour-first-search`,placement:`end`,heading:`Search projects`,body:`Type a project name or ID to find a project in your team. Results update as you type.`},{target:`#tour-first-budget`,placement:`end`,heading:`Budget alerts`,body:`Set the amount that emails the project owners. Alerts apply from the next billing day.`},{target:`#tour-first-findings`,placement:`end`,heading:`Open findings`,body:`This figure counts the security findings that need action.`},{target:`#tour-first-export`,placement:`end`,heading:`Export a report`,body:`Download the October findings as a CSV file for your records.`}],index:0}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},R={name:`Second step, beside the budget field`,args:{innerHTML:`<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem"><div id="tour-second-search"><cf-search-input label="Search projects"></cf-search-input></div><div id="tour-second-budget"><cf-number-input label="Budget alert, in dollars" prefix-text="$" width="10" value="50,000"></cf-number-input></div><div id="tour-second-findings"><cf-stat-block label="Open findings" value="24"></cf-stat-block></div><div id="tour-second-export"><cf-button variant="secondary">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>`,innerSettings:{tour:{open:!0,steps:[{target:`#tour-second-search`,placement:`end`,heading:`Search projects`,body:`Type a project name or ID to find a project in your team. Results update as you type.`},{target:`#tour-second-budget`,placement:`end`,heading:`Budget alerts`,body:`Set the amount that emails the project owners. Alerts apply from the next billing day.`},{target:`#tour-second-findings`,placement:`end`,heading:`Open findings`,body:`This figure counts the security findings that need action.`},{target:`#tour-second-export`,placement:`end`,heading:`Export a report`,body:`Download the October findings as a CSV file for your records.`}],index:1}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},z={name:`Last step, beside the export button`,args:{innerHTML:`<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem"><div id="tour-last-search"><cf-search-input label="Search projects"></cf-search-input></div><div id="tour-last-budget"><cf-number-input label="Budget alert, in dollars" prefix-text="$" width="10" value="50,000"></cf-number-input></div><div id="tour-last-findings"><cf-stat-block label="Open findings" value="24"></cf-stat-block></div><div id="tour-last-export"><cf-button variant="secondary">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>`,innerSettings:{tour:{open:!0,steps:[{target:`#tour-last-search`,placement:`end`,heading:`Search projects`,body:`Type a project name or ID to find a project in your team. Results update as you type.`},{target:`#tour-last-budget`,placement:`end`,heading:`Budget alerts`,body:`Set the amount that emails the project owners. Alerts apply from the next billing day.`},{target:`#tour-last-findings`,placement:`end`,heading:`Open findings`,body:`This figure counts the security findings that need action.`},{target:`#tour-last-export`,placement:`end`,heading:`Export a report`,body:`Download the October findings as a CSV file for your records.`}],index:3}}},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B=[`Sample1`,`Sample2`,`Sample3`],L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
   "name": "First step, beside the search field",
   "args": {
     "innerHTML": "<div style=\\"display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem\\"><div id=\\"tour-first-search\\"><cf-search-input label=\\"Search projects\\"></cf-search-input></div><div id=\\"tour-first-budget\\"><cf-number-input label=\\"Budget alert, in dollars\\" prefix-text=\\"$\\" width=\\"10\\" value=\\"50,000\\"></cf-number-input></div><div id=\\"tour-first-findings\\"><cf-stat-block label=\\"Open findings\\" value=\\"24\\"></cf-stat-block></div><div id=\\"tour-first-export\\"><cf-button variant=\\"secondary\\">Export the findings</cf-button></div></div><cf-onboarding-tour data-inner=\\"tour\\"></cf-onboarding-tour>",
@@ -611,16 +611,16 @@ Rules for starting a tour:
 
 ## When not to use
 
-- The content is a list of actions: use \`dropdown-menu\`.
-- The content is a single short label with no controls: use \`tooltip\`.
-- The user must respond before continuing: use \`modal-dialog\` or \`confirmation-dialog\`.
-- The content is long or has more than about 5 controls: use \`drawer\` or a page.
-- The message reports a result: use \`toast\` or \`alert-banner\`.
+- The content is a list of actions: use [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs).
+- The content is a single short label with no controls: use [\`tooltip\`](?path=/docs/components-overlays-tooltip--docs).
+- The user must respond before continuing: use [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs) or [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs).
+- The content is long or has more than about 5 controls: use [\`drawer\`](?path=/docs/components-overlays-drawer--docs) or a page.
+- The message reports a result: use [\`toast\`](?path=/docs/components-feedback-toast--docs) or [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs).
 
 ## Content rules
 
 1. Write the heading as the subject: "Filter by account", "Project owner". Do not write "Popover" or "Details".
-2. Keep the content to what fits without scrolling at 390 px wide. A popover that scrolls should be a \`drawer\`.
+2. Keep the content to what fits without scrolling at 390 px wide. A popover that scrolls should be a [\`drawer\`](?path=/docs/components-overlays-drawer--docs).
 3. Start action labels with a verb: "Apply filter", "Copy project ID".
 4. Use sentence case and no final period in the heading and the buttons.
 5. Do not put the only way to complete a task inside a popover that closes on its own.
@@ -640,11 +640,11 @@ Rules for starting a tour:
 
 ## Related items
 
-- \`dropdown-menu\`: a floating list of actions.
-- \`onboarding-tour\`: a sequence of popover-like tips.
-- \`drawer\`: a side panel for longer content.
-- \`modal-dialog\`: a window that blocks the page.
-- \`button\`: the usual trigger and the footer actions.`,components:{"cf-popover":{attributes:{closable:`closable`,heading:`heading`,label:`label`,open:`open`,placement:`placement`,triggerLabel:`trigger-label`},defaults:{closable:!1,heading:``,label:``,open:!1,placement:`start`}}},events:[`cf-close`,`cf-open`]}}},U={name:`Open, with close button and actions`,args:{closable:!0,heading:`Project owner`,label:``,open:!0,placement:`start`,triggerLabel:`Project details`,innerHTML:`<p class="cf-paragraph cf-body-text">The Records team owns storefront-prod. Ask the project owner for access to its budget and findings.</p><cf-button slot="footer" variant="tertiary" size="sm">Copy project ID</cf-button><cf-button slot="footer" size="sm">Email owner</cf-button>`},parameters:{confection:{tag:`cf-popover`}}},W={name:`Open at the end, named by a label`,args:{closable:!1,heading:``,label:`Project details`,open:!0,placement:`end`,triggerLabel:`Details`,innerHTML:`<p class="cf-paragraph cf-body-text">The Records team owns storefront-prod. Ask the project owner for access to its budget and findings.</p>`},parameters:{confection:{tag:`cf-popover`}}},G={name:`Closed, with its own trigger`,args:{closable:!1,heading:`Project owner`,label:``,open:!1,placement:`center`,triggerLabel:`Who owns this?`,innerHTML:`<cf-button slot="trigger" variant="tertiary" icon-start="info">Who owns this?</cf-button><p class="cf-paragraph cf-body-text">The Records team owns storefront-prod. Ask the project owner for access to its budget and findings.</p>`},parameters:{confection:{tag:`cf-popover`}}},K=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+- [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): a floating list of actions.
+- [\`onboarding-tour\`](?path=/docs/components-overlays-onboarding-tour--docs): a sequence of popover-like tips.
+- [\`drawer\`](?path=/docs/components-overlays-drawer--docs): a side panel for longer content.
+- [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs): a window that blocks the page.
+- [\`button\`](?path=/docs/components-actions-button--docs): the usual trigger and the footer actions.`,components:{"cf-popover":{attributes:{closable:`closable`,heading:`heading`,label:`label`,open:`open`,placement:`placement`,triggerLabel:`trigger-label`},defaults:{closable:!1,heading:``,label:``,open:!1,placement:`start`}}},events:[`cf-close`,`cf-open`]}}},U={name:`Open, with close button and actions`,args:{closable:!0,heading:`Project owner`,label:``,open:!0,placement:`start`,triggerLabel:`Project details`,innerHTML:`<p class="cf-paragraph cf-body-text">The Records team owns storefront-prod. Ask the project owner for access to its budget and findings.</p><cf-button slot="footer" variant="tertiary" size="sm">Copy project ID</cf-button><cf-button slot="footer" size="sm">Email owner</cf-button>`},parameters:{confection:{tag:`cf-popover`}}},W={name:`Open at the end, named by a label`,args:{closable:!1,heading:``,label:`Project details`,open:!0,placement:`end`,triggerLabel:`Details`,innerHTML:`<p class="cf-paragraph cf-body-text">The Records team owns storefront-prod. Ask the project owner for access to its budget and findings.</p>`},parameters:{confection:{tag:`cf-popover`}}},G={name:`Closed, with its own trigger`,args:{closable:!1,heading:`Project owner`,label:``,open:!1,placement:`center`,triggerLabel:`Who owns this?`,innerHTML:`<cf-button slot="trigger" variant="tertiary" icon-start="info">Who owns this?</cf-button><p class="cf-paragraph cf-body-text">The Records team owns storefront-prod. Ask the project owner for access to its budget and findings.</p>`},parameters:{confection:{tag:`cf-popover`}}},K=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
   "name": "Open, with close button and actions",
   "args": {
     "closable": true,
@@ -700,12 +700,12 @@ Rules for starting a tour:
 
 ## When not to use
 
-- The text is needed to complete the task, such as a format rule or a requirement: use the \`hint\` of \`form-field\`.
-- The text holds a link, a button, or any other interactive content: use \`popover\` or \`modal-dialog\`.
+- The text is needed to complete the task, such as a format rule or a requirement: use the \`hint\` of [\`form-field\`](?path=/docs/components-inputs-form-field--docs).
+- The text holds a link, a button, or any other interactive content: use [\`popover\`](?path=/docs/components-overlays-popover--docs) or [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs).
 - The text is longer than 1 or 2 short sentences: show it on the page.
-- The text is an error or a status: use \`inline-validation-message\`, \`alert-banner\`, or \`toast\`.
+- The text is an error or a status: use [\`inline-validation-message\`](?path=/docs/components-feedback-inline-validation-message--docs), [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs), or [\`toast\`](?path=/docs/components-feedback-toast--docs).
 - The trigger is not focusable and has no keyboard action. Make the trigger a button or a link first.
-- The user opens the text by activating a control: use \`dropdown-menu\` for actions or \`popover\` for content.
+- The user opens the text by activating a control: use [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs) for actions or [\`popover\`](?path=/docs/components-overlays-popover--docs) for content.
 
 ## Content rules
 
@@ -718,7 +718,7 @@ Rules for starting a tour:
 ## Accessibility
 
 - 1.4.13 Content on hover or focus: the tooltip is dismissible with Escape, hoverable because it stays shown while the pointer is on it, and persistent until the user dismisses it or moves away.
-- 1.4.3 Contrast (minimum): the text meets 4.5:1 on \`color.background.inverse\` in both modes.
+- 1.4.3 Contrast (minimum): the text meets 4.5:1 on [\`color.background.inverse\`](?path=/story/tokens-colors--all) in both modes.
 - 2.1.1 Keyboard: the tooltip shows on keyboard focus.
 - 2.4.7 Focus visible: the tooltip does not cover or replace the trigger's focus ring.
 - 3.2.1 On focus: showing the tooltip does not change focus or context.
@@ -727,10 +727,10 @@ Rules for starting a tour:
 
 ## Related items
 
-- \`icon-button\`: shows its label in a tooltip.
-- \`button\`: a common trigger.
-- \`form-field\`: its hint is for text that is needed to complete the task.
-- \`dropdown-menu\`: a floating surface that opens on activation and holds actions.`,components:{"cf-tooltip":{attributes:{decorative:`decorative`,delay:`delay`,disabled:`disabled`,open:`open`,placement:`placement`,text:`text`},defaults:{decorative:!1,delay:500,disabled:!1,open:!1,placement:`bottom`,text:``}}},events:[]}}},Y={name:`Open below the button`,args:{decorative:!1,delay:500,disabled:!1,open:!0,placement:`bottom`,text:`Exports the 214 findings that match the current filters`,innerHTML:`<cf-button variant="secondary" icon-start="download">Export CSV</cf-button>`},parameters:{confection:{tag:`cf-tooltip`}}},X={name:`Open above, on an icon button`,args:{decorative:!1,delay:500,disabled:!1,open:!0,placement:`top`,text:`Watch this project`,innerHTML:`<cf-icon-button icon="bell" label="Watch the project"></cf-icon-button>`},parameters:{confection:{tag:`cf-tooltip`}}},Z={name:`Closed, shown on hover`,args:{decorative:!1,delay:200,disabled:!1,open:!1,placement:`bottom`,text:`Opens the billing report`,innerHTML:`<cf-button variant="tertiary">Billing</cf-button>`},parameters:{confection:{tag:`cf-tooltip`}}},Q=[`Sample1`,`Sample2`,`Sample3`],Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
+- [\`icon-button\`](?path=/docs/components-actions-icon-button--docs): shows its label in a tooltip.
+- [\`button\`](?path=/docs/components-actions-button--docs): a common trigger.
+- [\`form-field\`](?path=/docs/components-inputs-form-field--docs): its hint is for text that is needed to complete the task.
+- [\`dropdown-menu\`](?path=/docs/components-navigation-dropdown-menu--docs): a floating surface that opens on activation and holds actions.`,components:{"cf-tooltip":{attributes:{decorative:`decorative`,delay:`delay`,disabled:`disabled`,open:`open`,placement:`placement`,text:`text`},defaults:{decorative:!1,delay:500,disabled:!1,open:!1,placement:`bottom`,text:``}}},events:[]}}},Y={name:`Open below the button`,args:{decorative:!1,delay:500,disabled:!1,open:!0,placement:`bottom`,text:`Exports the 214 findings that match the current filters`,innerHTML:`<cf-button variant="secondary" icon-start="download">Export CSV</cf-button>`},parameters:{confection:{tag:`cf-tooltip`}}},X={name:`Open above, on an icon button`,args:{decorative:!1,delay:500,disabled:!1,open:!0,placement:`top`,text:`Watch this project`,innerHTML:`<cf-icon-button icon="bell" label="Watch the project"></cf-icon-button>`},parameters:{confection:{tag:`cf-tooltip`}}},Z={name:`Closed, shown on hover`,args:{decorative:!1,delay:200,disabled:!1,open:!1,placement:`bottom`,text:`Opens the billing report`,innerHTML:`<cf-button variant="tertiary">Billing</cf-button>`},parameters:{confection:{tag:`cf-tooltip`}}},Q=[`Sample1`,`Sample2`,`Sample3`],Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
   "name": "Open below the button",
   "args": {
     "decorative": false,

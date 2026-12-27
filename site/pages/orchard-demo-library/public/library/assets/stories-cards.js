@@ -6,10 +6,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The whole surface is one link: use \`link-card\`.
-- The card shows only one number: use \`metric-card\`.
-- The content is a message to the reader: use \`callout\`.
-- The content is long-form text: use a page section with \`section-heading\`, because cards break reading flow.
+- The whole surface is one link: use [\`link-card\`](?path=/docs/components-cards-link-card--docs).
+- The card shows only one number: use [\`metric-card\`](?path=/docs/components-cards-metric-card--docs).
+- The content is a message to the reader: use [\`callout\`](?path=/docs/components-callouts-callout--docs).
+- The content is long-form text: use a page section with [\`section-heading\`](?path=/docs/components-text-styles-section-heading--docs), because cards break reading flow.
 
 ## Content rules
 
@@ -29,10 +29,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`link-card\`: a card whose whole surface is one link.
-- \`metric-card\`: a card that holds one stat block and an optional chart.
-- \`summary-card\`, \`status-card\`, \`contact-card\`: cards with a fixed content structure.
-- \`grid\`: lays out several cards in columns.`,components:{"cf-card":{attributes:{eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,horizontal:`horizontal`,meta:`meta`,skeletonActive:`skeleton-active`,variant:`variant`},defaults:{eyebrow:``,heading:``,headingLevel:3,horizontal:!1,meta:``,skeletonActive:!1,variant:`outlined`}}},events:[]}}},o={name:`Outlined, with a heading and text`,args:{eyebrow:`Guide`,heading:`Request a new project`,headingLevel:3,horizontal:!1,meta:`Updated October 28, 2026`,skeletonActive:!1,variant:`outlined`,innerHTML:`<p>Fill in the request form. The platform team reviews each request within two working days.</p>`},parameters:{confection:{tag:`cf-card`}}},s={name:`Accent, with a footer`,args:{eyebrow:`Featured`,heading:`The landing zone reaches 19 teams`,headingLevel:2,horizontal:!1,meta:``,skeletonActive:!1,variant:`accent`,innerHTML:`<p>Nineteen teams now run their workloads in the shared landing zone.</p><span slot="footer">Published October 2026</span>`},parameters:{confection:{tag:`cf-card`}}},c={name:`Elevated, horizontal, with media`,args:{eyebrow:``,heading:`Cost report for October`,headingLevel:3,horizontal:!0,meta:``,skeletonActive:!1,variant:`elevated`,innerHTML:`<svg slot="media" width="160" height="120" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bar chart of spending for 5 weeks" style="background: var(--cf-color-background-surface-subtle)"><rect x="20" y="70" width="16" height="30" fill="var(--cf-color-background-brand)"></rect><rect x="46" y="52" width="16" height="48" fill="var(--cf-color-background-brand)"></rect><rect x="72" y="60" width="16" height="40" fill="var(--cf-color-background-brand)"></rect><rect x="98" y="38" width="16" height="62" fill="var(--cf-color-background-brand)"></rect><rect x="124" y="46" width="16" height="54" fill="var(--cf-color-background-brand)"></rect><line x1="12" y1="100" x2="148" y2="100" stroke="var(--cf-color-border-strong)" stroke-width="2"></line></svg><p>Spending stayed under the monthly budget.</p>`},parameters:{confection:{tag:`cf-card`}}},l=[`Sample1`,`Sample2`,`Sample3`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+- [\`link-card\`](?path=/docs/components-cards-link-card--docs): a card whose whole surface is one link.
+- [\`metric-card\`](?path=/docs/components-cards-metric-card--docs): a card that holds one stat block and an optional chart.
+- [\`summary-card\`](?path=/docs/components-cards-summary-card--docs), [\`status-card\`](?path=/docs/components-cards-status-card--docs), [\`contact-card\`](?path=/docs/components-cards-contact-card--docs): cards with a fixed content structure.
+- [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): lays out several cards in columns.`,components:{"cf-card":{attributes:{eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,horizontal:`horizontal`,meta:`meta`,skeletonActive:`skeleton-active`,variant:`variant`},defaults:{eyebrow:``,heading:``,headingLevel:3,horizontal:!1,meta:``,skeletonActive:!1,variant:`outlined`}}},events:[]}}},o={name:`Outlined, with a heading and text`,args:{eyebrow:`Guide`,heading:`Request a new project`,headingLevel:3,horizontal:!1,meta:`Updated October 28, 2026`,skeletonActive:!1,variant:`outlined`,innerHTML:`<p>Fill in the request form. The platform team reviews each request within two working days.</p>`},parameters:{confection:{tag:`cf-card`}}},s={name:`Accent, with a footer`,args:{eyebrow:`Featured`,heading:`The landing zone reaches 19 teams`,headingLevel:2,horizontal:!1,meta:``,skeletonActive:!1,variant:`accent`,innerHTML:`<p>Nineteen teams now run their workloads in the shared landing zone.</p><span slot="footer">Published October 2026</span>`},parameters:{confection:{tag:`cf-card`}}},c={name:`Elevated, horizontal, with media`,args:{eyebrow:``,heading:`Cost report for October`,headingLevel:3,horizontal:!0,meta:``,skeletonActive:!1,variant:`elevated`,innerHTML:`<svg slot="media" width="160" height="120" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bar chart of spending for 5 weeks" style="background: var(--cf-color-background-surface-subtle)"><rect x="20" y="70" width="16" height="30" fill="var(--cf-color-background-brand)"></rect><rect x="46" y="52" width="16" height="48" fill="var(--cf-color-background-brand)"></rect><rect x="72" y="60" width="16" height="40" fill="var(--cf-color-background-brand)"></rect><rect x="98" y="38" width="16" height="62" fill="var(--cf-color-background-brand)"></rect><rect x="124" y="46" width="16" height="54" fill="var(--cf-color-background-brand)"></rect><line x1="12" y1="100" x2="148" y2="100" stroke="var(--cf-color-border-strong)" stroke-width="2"></line></svg><p>Spending stayed under the monthly budget.</p>`},parameters:{confection:{tag:`cf-card`}}},l=[`Sample1`,`Sample2`,`Sample3`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
   "name": "Outlined, with a heading and text",
   "args": {
     "eyebrow": "Guide",
@@ -92,7 +92,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The page needs one email link in a sentence: use \`link\`.
+- The page needs one email link in a sentence: use [\`link\`](?path=/docs/components-actions-link--docs).
 - The contact is a form: use a form layout.
 - The person needs a photo and a biography: this item has no photo part.
 
@@ -115,9 +115,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`card\`: the shell and parts.
-- \`link-card\`, \`summary-card\`, \`status-card\`: cards with a fixed content structure.
-- \`icon\`: the mail, phone, and person icons.`,components:{"cf-contact-card":{attributes:{avatar:`avatar`,email:`email`,eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,hours:`hours`,phone:`phone`,variant:`variant`},defaults:{avatar:!1,email:``,eyebrow:``,heading:``,headingLevel:3,hours:``,phone:``,variant:`outlined`}}},events:[]}}},p={name:`Every way to reach the team`,args:{avatar:!0,email:`help-desk@example.test`,eyebrow:`Support`,heading:`Platform help desk`,headingLevel:3,hours:`Monday to Friday, 8:00 a.m. to 5:00 p.m.`,phone:`555-0100`,variant:`outlined`,innerHTML:``},parameters:{confection:{tag:`cf-contact-card`}}},m={name:`Email only, subtle`,args:{avatar:!1,email:`billing@example.test`,eyebrow:``,heading:`Billing questions`,headingLevel:3,hours:``,phone:``,variant:`subtle`,innerHTML:``},parameters:{confection:{tag:`cf-contact-card`}}},h={name:`Accent, with a larger heading`,args:{avatar:!1,email:``,eyebrow:`On call`,heading:`Security response team`,headingLevel:2,hours:`Every day, at any hour`,phone:`555-0142`,variant:`accent`,innerHTML:``},parameters:{confection:{tag:`cf-contact-card`}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+- [\`card\`](?path=/docs/components-cards-card--docs): the shell and parts.
+- [\`link-card\`](?path=/docs/components-cards-link-card--docs), [\`summary-card\`](?path=/docs/components-cards-summary-card--docs), [\`status-card\`](?path=/docs/components-cards-status-card--docs): cards with a fixed content structure.
+- [\`icon\`](?path=/docs/components-media-icon--docs): the mail, phone, and person icons.`,components:{"cf-contact-card":{attributes:{avatar:`avatar`,email:`email`,eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,hours:`hours`,phone:`phone`,variant:`variant`},defaults:{avatar:!1,email:``,eyebrow:``,heading:``,headingLevel:3,hours:``,phone:``,variant:`outlined`}}},events:[]}}},p={name:`Every way to reach the team`,args:{avatar:!0,email:`help-desk@example.test`,eyebrow:`Support`,heading:`Platform help desk`,headingLevel:3,hours:`Monday to Friday, 8:00 a.m. to 5:00 p.m.`,phone:`555-0100`,variant:`outlined`,innerHTML:``},parameters:{confection:{tag:`cf-contact-card`}}},m={name:`Email only, subtle`,args:{avatar:!1,email:`billing@example.test`,eyebrow:``,heading:`Billing questions`,headingLevel:3,hours:``,phone:``,variant:`subtle`,innerHTML:``},parameters:{confection:{tag:`cf-contact-card`}}},h={name:`Accent, with a larger heading`,args:{avatar:!1,email:``,eyebrow:`On call`,heading:`Security response team`,headingLevel:2,hours:`Every day, at any hour`,phone:`555-0142`,variant:`accent`,innerHTML:``},parameters:{confection:{tag:`cf-contact-card`}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Every way to reach the team",
   "args": {
     "avatar": true,
@@ -178,16 +178,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The card holds more than one link or a button: use \`card\`.
-- The links are plain text rows: use \`link-list\`.
-- The link is inside a sentence: use \`link\`.
+- The card holds more than one link or a button: use [\`card\`](?path=/docs/components-cards-card--docs).
+- The links are plain text rows: use [\`link-list\`](?path=/docs/components-content-link-list--docs).
+- The link is inside a sentence: use [\`link\`](?path=/docs/components-actions-link--docs).
 
 ## Content rules
 
 1. The title names the destination in 1 to 8 words: "Request a service project".
 2. The description is 1 or 2 sentences and does not repeat the title.
 3. The cue says what the reader gets: "Read the guide". Do not use "Click here".
-4. A card that links to another domain always opens in a new tab: give it the \`external\` attribute, which adds the hidden text and the external icon. A card that links within the company opens in the same tab, as \`link\` says.
+4. A card that links to another domain always opens in a new tab: give it the \`external\` attribute, which adds the hidden text and the external icon. A card that links within the company opens in the same tab, as [\`link\`](?path=/docs/components-actions-link--docs) says.
 5. Do not put a button, a second link, or a form control inside the card.
 
 ## Accessibility
@@ -201,10 +201,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`card\`: the shell and parts.
-- \`link-list\`: links as rows.
-- \`summary-card\`, \`status-card\`, \`contact-card\`: other cards with a fixed content structure.
-- \`icon\`: the arrow and external icons.`,components:{"cf-link-card":{attributes:{cue:`cue`,external:`external`,eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,href:`href`,variant:`variant`},defaults:{cue:``,external:!1,eyebrow:``,heading:``,headingLevel:3,href:``,variant:`outlined`}}},events:[]}}},b={name:`Link to a page of the site`,args:{cue:`Read the guide`,external:!1,eyebrow:`Guide`,heading:`Request a new project`,headingLevel:3,href:`#request`,variant:`outlined`,innerHTML:`What to prepare, who approves, and how long a request takes.`},parameters:{confection:{tag:`cf-link-card`}}},x={name:`Accent`,args:{cue:``,external:!1,eyebrow:`Start here`,heading:`Landing zone quick start`,headingLevel:2,href:`#quick-start`,variant:`accent`,innerHTML:`Set up a first project in the landing zone in about ten minutes.`},parameters:{confection:{tag:`cf-link-card`}}},S={name:`Link to another site, elevated`,args:{cue:`Open documentation`,external:!0,eyebrow:`Hosting provider`,heading:`Hosting service documentation`,headingLevel:3,href:`#documentation`,variant:`elevated`,innerHTML:`The reference of the hosting provider for every service.`},parameters:{confection:{tag:`cf-link-card`}}},C=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+- [\`card\`](?path=/docs/components-cards-card--docs): the shell and parts.
+- [\`link-list\`](?path=/docs/components-content-link-list--docs): links as rows.
+- [\`summary-card\`](?path=/docs/components-cards-summary-card--docs), [\`status-card\`](?path=/docs/components-cards-status-card--docs), [\`contact-card\`](?path=/docs/components-cards-contact-card--docs): other cards with a fixed content structure.
+- [\`icon\`](?path=/docs/components-media-icon--docs): the arrow and external icons.`,components:{"cf-link-card":{attributes:{cue:`cue`,external:`external`,eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,href:`href`,variant:`variant`},defaults:{cue:``,external:!1,eyebrow:``,heading:``,headingLevel:3,href:``,variant:`outlined`}}},events:[]}}},b={name:`Link to a page of the site`,args:{cue:`Read the guide`,external:!1,eyebrow:`Guide`,heading:`Request a new project`,headingLevel:3,href:`#request`,variant:`outlined`,innerHTML:`What to prepare, who approves, and how long a request takes.`},parameters:{confection:{tag:`cf-link-card`}}},x={name:`Accent`,args:{cue:``,external:!1,eyebrow:`Start here`,heading:`Landing zone quick start`,headingLevel:2,href:`#quick-start`,variant:`accent`,innerHTML:`Set up a first project in the landing zone in about ten minutes.`},parameters:{confection:{tag:`cf-link-card`}}},S={name:`Link to another site, elevated`,args:{cue:`Open documentation`,external:!0,eyebrow:`Hosting provider`,heading:`Hosting service documentation`,headingLevel:3,href:`#documentation`,variant:`elevated`,innerHTML:`The reference of the hosting provider for every service.`},parameters:{confection:{tag:`cf-link-card`}}},C=[`Sample1`,`Sample2`,`Sample3`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
   "name": "Link to a page of the site",
   "args": {
     "cue": "Read the guide",
@@ -262,14 +262,14 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- Several figures that share a period and need no chart or link: use \`kpi-strip\`.
-- A number with no border and no chart: use \`stat-block\`.
-- A chart that needs axes, a legend, or a data table: use \`chart-card\`.
-- Several facts about one subject: use \`summary-card\`.
+- Several figures that share a period and need no chart or link: use [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs).
+- A number with no border and no chart: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
+- A chart that needs axes, a legend, or a data table: use [\`chart-card\`](?path=/docs/components-data-visualization-chart-card--docs).
+- Several facts about one subject: use [\`summary-card\`](?path=/docs/components-cards-summary-card--docs).
 
 ## Content rules
 
-1. The label, value, delta, and context follow the content rules of \`stat-block\`.
+1. The label, value, delta, and context follow the content rules of [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
 2. The chart shows at most 24 points and one line. It has no axis, no legend, and no tooltip.
 3. The chart label states the span and the direction in one sentence: "Monthly cloud spend, November 2025 to October 2026, fell from $498K to $412K".
 4. The link text names the report: "View cost report".
@@ -287,11 +287,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`card\`: the shell.
-- \`stat-block\`: the figure.
-- \`sparkline\`: the chart on its own.
-- \`kpi-strip\`: a row of stat blocks without cards.
-- \`summary-card\`: a card with several labeled facts.`,components:{"cf-metric-card":{attributes:{context:`context`,delta:`delta`,direction:`direction`,href:`href`,label:`label`,linkText:`link-text`,sentiment:`sentiment`,value:`value`,variant:`variant`},defaults:{context:``,delta:``,direction:`none`,href:``,label:``,linkText:``,sentiment:`neutral`,value:``,variant:`outlined`}}},events:[]}}},D={name:`A rise that is bad, with a chart and a link`,args:{context:`compared with September`,delta:`8.2%`,direction:`increase`,href:`#cost-report`,label:`Spend this month`,linkText:`View the cost report`,sentiment:`negative`,value:`$68,400`,variant:`outlined`,innerHTML:`<svg slot="chart" viewBox="0 0 160 32" role="img" aria-label="Spend rose through October"><path d="M0 26 L27 22 L53 24 L80 15 L107 17 L133 8 L160 6" style="fill: none; stroke: var(--cf-color-dataviz-categorical-1); stroke-width: 2; vector-effect: non-scaling-stroke"></path></svg>`},parameters:{confection:{tag:`cf-metric-card`}}},O={name:`A fall that is good, accent`,args:{context:`since last week`,delta:`11`,direction:`decrease`,href:``,label:`Open findings`,linkText:``,sentiment:`positive`,value:`42`,variant:`accent`,innerHTML:``},parameters:{confection:{tag:`cf-metric-card`}}},k={name:`No change, subtle`,args:{context:`as of October 31, 2026`,delta:``,direction:`none`,href:``,label:`Active projects`,linkText:``,sentiment:`neutral`,value:`214`,variant:`subtle`,innerHTML:``},parameters:{confection:{tag:`cf-metric-card`}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+- [\`card\`](?path=/docs/components-cards-card--docs): the shell.
+- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): the figure.
+- [\`sparkline\`](?path=/docs/components-data-visualization-sparkline--docs): the chart on its own.
+- [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs): a row of stat blocks without cards.
+- [\`summary-card\`](?path=/docs/components-cards-summary-card--docs): a card with several labeled facts.`,components:{"cf-metric-card":{attributes:{context:`context`,delta:`delta`,direction:`direction`,href:`href`,label:`label`,linkText:`link-text`,sentiment:`sentiment`,value:`value`,variant:`variant`},defaults:{context:``,delta:``,direction:`none`,href:``,label:``,linkText:``,sentiment:`neutral`,value:``,variant:`outlined`}}},events:[]}}},D={name:`A rise that is bad, with a chart and a link`,args:{context:`compared with September`,delta:`8.2%`,direction:`increase`,href:`#cost-report`,label:`Spend this month`,linkText:`View the cost report`,sentiment:`negative`,value:`$68,400`,variant:`outlined`,innerHTML:`<svg slot="chart" viewBox="0 0 160 32" role="img" aria-label="Spend rose through October"><path d="M0 26 L27 22 L53 24 L80 15 L107 17 L133 8 L160 6" style="fill: none; stroke: var(--cf-color-dataviz-categorical-1); stroke-width: 2; vector-effect: non-scaling-stroke"></path></svg>`},parameters:{confection:{tag:`cf-metric-card`}}},O={name:`A fall that is good, accent`,args:{context:`since last week`,delta:`11`,direction:`decrease`,href:``,label:`Open findings`,linkText:``,sentiment:`positive`,value:`42`,variant:`accent`,innerHTML:``},parameters:{confection:{tag:`cf-metric-card`}}},k={name:`No change, subtle`,args:{context:`as of October 31, 2026`,delta:``,direction:`none`,href:``,label:`Active projects`,linkText:``,sentiment:`neutral`,value:`214`,variant:`subtle`,innerHTML:``},parameters:{confection:{tag:`cf-metric-card`}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "A rise that is bad, with a chart and a link",
   "args": {
     "context": "compared with September",
@@ -357,9 +357,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The state is a single word inside a table row: use \`status-pill\`.
-- The card reports an incident with updates: use \`incident-communication\`.
-- The card shows one number: use \`metric-card\`.
+- The state is a single word inside a table row: use [\`status-pill\`](?path=/docs/components-status-status-pill--docs).
+- The card reports an incident with updates: use [\`incident-communication\`](?path=/docs/components-status-incident-communication--docs).
+- The card shows one number: use [\`metric-card\`](?path=/docs/components-cards-metric-card--docs).
 
 ## Content rules
 
@@ -379,10 +379,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`card\`: the shell and parts.
-- \`status-pill\`: the state indicator.
-- \`freshness-banner\`: the freshness of a whole page.
-- \`icon\`: the clock and warning icons.`,components:{"cf-status-card":{attributes:{datetime:`datetime`,detail:`detail`,eyebrow:`eyebrow`,freshness:`freshness`,heading:`heading`,headingLevel:`heading-level`,stale:`stale`,state:`state`,variant:`variant`},defaults:{datetime:``,detail:``,eyebrow:``,freshness:``,heading:``,headingLevel:3,stale:!1,state:`Unknown`,variant:`outlined`}}},events:[]}}},P={name:`Operational`,args:{datetime:`2026-10-31T09:40:00Z`,detail:`All checks pass`,eyebrow:`Records team`,freshness:`2 minutes ago`,heading:`Online filing`,headingLevel:3,stale:!1,state:`Operational`,variant:`outlined`,innerHTML:`Filings and payments work as usual.`},parameters:{confection:{tag:`cf-status-card`}}},F={name:`Degraded, elevated`,args:{datetime:``,detail:`Slow payment confirmations`,eyebrow:`Payments team`,freshness:``,heading:`Payment confirmations`,headingLevel:2,stale:!1,state:`Degraded`,variant:`elevated`,innerHTML:`Payment confirmations take up to 90 seconds. Filings are not affected.`},parameters:{confection:{tag:`cf-status-card`}}},I={name:`Outage, with a reading that is old`,args:{datetime:`2026-10-31T06:42:00Z`,detail:`Service unavailable`,eyebrow:`Contact center`,freshness:`3 hours ago`,heading:`Appointment phone line`,headingLevel:3,stale:!0,state:`Outage`,variant:`outlined`,innerHTML:`Callers cannot reach the booking line. The on-call team started a failover.`},parameters:{confection:{tag:`cf-status-card`}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+- [\`card\`](?path=/docs/components-cards-card--docs): the shell and parts.
+- [\`status-pill\`](?path=/docs/components-status-status-pill--docs): the state indicator.
+- [\`freshness-banner\`](?path=/docs/components-status-freshness-banner--docs): the freshness of a whole page.
+- [\`icon\`](?path=/docs/components-media-icon--docs): the clock and warning icons.`,components:{"cf-status-card":{attributes:{datetime:`datetime`,detail:`detail`,eyebrow:`eyebrow`,freshness:`freshness`,heading:`heading`,headingLevel:`heading-level`,stale:`stale`,state:`state`,variant:`variant`},defaults:{datetime:``,detail:``,eyebrow:``,freshness:``,heading:``,headingLevel:3,stale:!1,state:`Unknown`,variant:`outlined`}}},events:[]}}},P={name:`Operational`,args:{datetime:`2026-10-31T09:40:00Z`,detail:`All checks pass`,eyebrow:`Records team`,freshness:`2 minutes ago`,heading:`Online filing`,headingLevel:3,stale:!1,state:`Operational`,variant:`outlined`,innerHTML:`Filings and payments work as usual.`},parameters:{confection:{tag:`cf-status-card`}}},F={name:`Degraded, elevated`,args:{datetime:``,detail:`Slow payment confirmations`,eyebrow:`Payments team`,freshness:``,heading:`Payment confirmations`,headingLevel:2,stale:!1,state:`Degraded`,variant:`elevated`,innerHTML:`Payment confirmations take up to 90 seconds. Filings are not affected.`},parameters:{confection:{tag:`cf-status-card`}}},I={name:`Outage, with a reading that is old`,args:{datetime:`2026-10-31T06:42:00Z`,detail:`Service unavailable`,eyebrow:`Contact center`,freshness:`3 hours ago`,heading:`Appointment phone line`,headingLevel:3,stale:!0,state:`Outage`,variant:`outlined`,innerHTML:`Callers cannot reach the booking line. The on-call team started a failover.`},parameters:{confection:{tag:`cf-status-card`}}},L=[`Sample1`,`Sample2`,`Sample3`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
   "name": "Operational",
   "args": {
     "datetime": "2026-10-31T09:40:00Z",
@@ -450,10 +450,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The card shows one number with a trend: use \`metric-card\`.
-- The facts do not fit in 6 label and value rows: use \`table\` or a page section.
-- The whole surface is one link: use \`link-card\`.
-- The content is a message to the reader: use \`callout\`.
+- The card shows one number with a trend: use [\`metric-card\`](?path=/docs/components-cards-metric-card--docs).
+- The facts do not fit in 6 label and value rows: use [\`table\`](?path=/docs/components-data-display-table--docs) or a page section.
+- The whole surface is one link: use [\`link-card\`](?path=/docs/components-cards-link-card--docs).
+- The content is a message to the reader: use [\`callout\`](?path=/docs/components-callouts-callout--docs).
 
 ## Content rules
 
@@ -475,10 +475,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`card\`: the shell. The summary card draws the same shell.
-- \`metric-card\`: a card around one number.
-- \`key-value-list\`: label and value rows outside a card.
-- \`grid\`: lays out several summary cards.`,components:{"cf-summary-card":{attributes:{eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,href:`href`,linkText:`link-text`,skeletonActive:`skeleton-active`,skeletonRows:`skeleton-rows`,variant:`variant`},defaults:{eyebrow:``,heading:``,headingLevel:3,href:``,linkText:``,rows:[],skeletonActive:!1,skeletonRows:5,variant:`outlined`}}},events:[]}}},V={name:`Rows and a link`,args:{eyebrow:`Project`,heading:`records-storefront-prod`,headingLevel:3,href:`#project`,linkText:`View the project`,rows:[{label:`Owner`,value:`Records team`},{label:`Environment`,value:`Production`},{label:`Monthly spend`,value:`$12,480`},{label:`Renewal date`,value:`March 1, 2027`}],skeletonActive:!1,skeletonRows:5,variant:`outlined`,innerHTML:``},parameters:{confection:{tag:`cf-summary-card`}}},H={name:`Subtle, two rows`,args:{eyebrow:``,heading:`Billing account`,headingLevel:2,href:``,linkText:``,rows:[{label:`Account`,value:`01F867-99257B-001217`},{label:`Status`,value:`Open`}],skeletonActive:!1,skeletonRows:5,variant:`subtle`,innerHTML:``},parameters:{confection:{tag:`cf-summary-card`}}},U={name:`While the rows load`,args:{innerHTML:`<cf-summary-card skeleton variant="elevated" heading="Project summary" skeleton-rows="3"></cf-summary-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+- [\`card\`](?path=/docs/components-cards-card--docs): the shell. The summary card draws the same shell.
+- [\`metric-card\`](?path=/docs/components-cards-metric-card--docs): a card around one number.
+- [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs): label and value rows outside a card.
+- [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): lays out several summary cards.`,components:{"cf-summary-card":{attributes:{eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,href:`href`,linkText:`link-text`,skeletonActive:`skeleton-active`,skeletonRows:`skeleton-rows`,variant:`variant`},defaults:{eyebrow:``,heading:``,headingLevel:3,href:``,linkText:``,rows:[],skeletonActive:!1,skeletonRows:5,variant:`outlined`}}},events:[]}}},V={name:`Rows and a link`,args:{eyebrow:`Project`,heading:`records-storefront-prod`,headingLevel:3,href:`#project`,linkText:`View the project`,rows:[{label:`Owner`,value:`Records team`},{label:`Environment`,value:`Production`},{label:`Monthly spend`,value:`$12,480`},{label:`Renewal date`,value:`March 1, 2027`}],skeletonActive:!1,skeletonRows:5,variant:`outlined`,innerHTML:``},parameters:{confection:{tag:`cf-summary-card`}}},H={name:`Subtle, two rows`,args:{eyebrow:``,heading:`Billing account`,headingLevel:2,href:``,linkText:``,rows:[{label:`Account`,value:`01F867-99257B-001217`},{label:`Status`,value:`Open`}],skeletonActive:!1,skeletonRows:5,variant:`subtle`,innerHTML:``},parameters:{confection:{tag:`cf-summary-card`}}},U={name:`While the rows load`,args:{innerHTML:`<cf-summary-card skeleton variant="elevated" heading="Project summary" skeleton-rows="3"></cf-summary-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
   "name": "Rows and a link",
   "args": {
     "eyebrow": "Project",

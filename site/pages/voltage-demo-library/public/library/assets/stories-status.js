@@ -9,8 +9,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The health of a system, which needs a leading shape: use \`status-pill\`.
-- A category of an item, such as a service or an account: use \`tag\`.
+- The health of a system, which needs a leading shape: use [\`status-pill\`](?path=/docs/components-status-status-pill--docs).
+- A category of an item, such as a service or an account: use [\`tag\`](?path=/docs/components-status-tag--docs).
 - A message that needs a sentence: use a callout.
 - A removable or selectable filter: use a chip component.
 
@@ -31,9 +31,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`status-pill\`: the health of a system, with a leading shape.
-- \`tag\`: a category label.
-- \`status-dot\`: a status mark with no text.`,components:{},events:[]}}},i={name:`Neutral, subtle and solid`,args:{innerHTML:`<span class="cf-badge">Archived</span> <span class="cf-badge cf-badge--solid">12</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a={name:`Success and warning`,args:{innerHTML:`<span class="cf-badge cf-badge--success">Approved</span> <span class="cf-badge cf-badge--warning cf-badge--solid">7</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o={name:`Error, info, and brand`,args:{innerHTML:`<span class="cf-badge cf-badge--error">Blocked</span> <span class="cf-badge cf-badge--info">Read only</span> <span class="cf-badge cf-badge--brand cf-badge--solid">Beta</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+- [\`status-pill\`](?path=/docs/components-status-status-pill--docs): the health of a system, with a leading shape.
+- [\`tag\`](?path=/docs/components-status-tag--docs): a category label.
+- [\`status-dot\`](?path=/docs/components-status-status-dot--docs): a status mark with no text.`,components:{},events:[]}}},i={name:`Neutral, subtle and solid`,args:{innerHTML:`<span class="cf-badge">Archived</span> <span class="cf-badge cf-badge--solid">12</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a={name:`Success and warning`,args:{innerHTML:`<span class="cf-badge cf-badge--success">Approved</span> <span class="cf-badge cf-badge--warning cf-badge--solid">7</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o={name:`Error, info, and brand`,args:{innerHTML:`<span class="cf-badge cf-badge--error">Blocked</span> <span class="cf-badge cf-badge--info">Read only</span> <span class="cf-badge cf-badge--brand cf-badge--solid">Beta</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
   "name": "Neutral, subtle and solid",
   "args": {
     "innerHTML": "<span class=\\"cf-badge\\">Archived</span> <span class=\\"cf-badge cf-badge--solid\\">12</span>"
@@ -79,9 +79,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A health state: use \`status-dot\`.
-- A severity level: use \`severity-swatch\`.
-- A progress value: use \`meter-bar\`.
+- A health state: use [\`status-dot\`](?path=/docs/components-status-status-dot--docs).
+- A severity level: use [\`severity-swatch\`](?path=/docs/components-status-severity-swatch--docs).
+- A progress value: use [\`meter-bar\`](?path=/docs/components-data-display-meter-bar--docs).
 
 ## Content rules
 
@@ -93,15 +93,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - 1.4.1 Use of color: the label states the level in words and the segments give the same level by count.
 - 1.4.11 Non-text contrast: the segment outline meets 3:1 on the surface.
-- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on \`color.background.surface\` and \`color.background.canvas\` in both modes.
+- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) and [\`color.background.canvas\`](?path=/story/tokens-colors--all) in both modes.
 - In forced colors mode the segments keep their colors.
 - ARIA pattern: none. The segments are decoration.
 
 ## Related items
 
-- \`meter-bar\`: a value against a limit.
-- \`status-dot\`: a state with a dot.
-- \`severity-swatch\`: a severity level with a shape.`,components:{"cf-confidence-indicator":{attributes:{detail:`detail`,level:`level`},defaults:{detail:``,level:`medium`}}},events:[]}}},u={name:`High`,args:{detail:`24 months of billing data`,level:`high`,innerHTML:``},parameters:{confection:{tag:`cf-confidence-indicator`}}},d={name:`Medium`,args:{detail:`9 months of billing data`,level:`medium`,innerHTML:``},parameters:{confection:{tag:`cf-confidence-indicator`}}},f={name:`Low, with no detail`,args:{detail:``,level:`low`,innerHTML:``},parameters:{confection:{tag:`cf-confidence-indicator`}}},re=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+- [\`meter-bar\`](?path=/docs/components-data-display-meter-bar--docs): a value against a limit.
+- [\`status-dot\`](?path=/docs/components-status-status-dot--docs): a state with a dot.
+- [\`severity-swatch\`](?path=/docs/components-status-severity-swatch--docs): a severity level with a shape.`,components:{"cf-confidence-indicator":{attributes:{detail:`detail`,level:`level`},defaults:{detail:``,level:`medium`}}},events:[]}}},u={name:`High`,args:{detail:`24 months of billing data`,level:`high`,innerHTML:``},parameters:{confection:{tag:`cf-confidence-indicator`}}},d={name:`Medium`,args:{detail:`9 months of billing data`,level:`medium`,innerHTML:``},parameters:{confection:{tag:`cf-confidence-indicator`}}},f={name:`Low, with no detail`,args:{detail:``,level:`low`,innerHTML:``},parameters:{confection:{tag:`cf-confidence-indicator`}}},re=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
   "name": "High",
   "args": {
     "detail": "24 months of billing data",
@@ -144,9 +144,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A state word: use \`badge\` or \`status-pill\`.
-- A count that is the main figure: use \`stat-block\`.
-- A category: use \`tag\`.
+- A state word: use [\`badge\`](?path=/docs/components-status-badge--docs) or [\`status-pill\`](?path=/docs/components-status-status-pill--docs).
+- A count that is the main figure: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
+- A category: use [\`tag\`](?path=/docs/components-status-tag--docs).
 
 ## Content rules
 
@@ -157,15 +157,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.4.1 Use of color: the number is text. The variant color is an extra cue.
-- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on \`color.background.surface\` and \`color.background.canvas\` in both modes.
+- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) and [\`color.background.canvas\`](?path=/story/tokens-colors--all) in both modes.
 - In forced colors mode the pill has an outline.
 - ARIA pattern: none. The hidden text gives the count its meaning.
 
 ## Related items
 
-- \`badge\`: a count or a short state with square corners.
-- \`tabs\`: the usual place for a count pill.
-- \`stat-block\`: a count as the main figure.`,components:{"cf-count-pill":{attributes:{count:`count`,counts:`counts`,tone:`tone`},defaults:{count:``,counts:``,tone:`neutral`}}},events:[]}}},p={name:`Neutral`,args:{count:`47`,counts:`open findings`,tone:`neutral`,innerHTML:``},parameters:{confection:{tag:`cf-count-pill`}}},m={name:`Brand, more than the pill shows`,args:{count:`99+`,counts:`open findings`,tone:`brand`,innerHTML:``},parameters:{confection:{tag:`cf-count-pill`}}},h={name:`Error`,args:{count:`3`,counts:`failed jobs`,tone:`error`,innerHTML:``},parameters:{confection:{tag:`cf-count-pill`}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+- [\`badge\`](?path=/docs/components-status-badge--docs): a count or a short state with square corners.
+- [\`tabs\`](?path=/docs/components-navigation-tabs--docs): the usual place for a count pill.
+- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): a count as the main figure.`,components:{"cf-count-pill":{attributes:{count:`count`,counts:`counts`,tone:`tone`},defaults:{count:``,counts:``,tone:`neutral`}}},events:[]}}},p={name:`Neutral`,args:{count:`47`,counts:`open findings`,tone:`neutral`,innerHTML:``},parameters:{confection:{tag:`cf-count-pill`}}},m={name:`Brand, more than the pill shows`,args:{count:`99+`,counts:`open findings`,tone:`brand`,innerHTML:``},parameters:{confection:{tag:`cf-count-pill`}}},h={name:`Error`,args:{count:`3`,counts:`failed jobs`,tone:`error`,innerHTML:``},parameters:{confection:{tag:`cf-count-pill`}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Neutral",
   "args": {
     "count": "47",
@@ -211,7 +211,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A state of a record in a list, such as "In review": use \`badge\`.
+- A state of a record in a list, such as "In review": use [\`badge\`](?path=/docs/components-status-badge--docs).
 - A notice that a service is not final: use a callout.
 - A page that is final: add nothing.
 
@@ -224,15 +224,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.4.1 Use of color: the marker is a word. The dashed outline and the color are extra cues.
-- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on \`color.background.surface\` and \`color.background.canvas\` in both modes.
+- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) and [\`color.background.canvas\`](?path=/story/tokens-colors--all) in both modes.
 - The marker prints with its background kept.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`badge\`: a short state in a list.
-- \`freshness-banner\`: a page-level notice.
-- \`running-header-and-footer\`: the place for a marker on every page.`,components:{"cf-draft-marker":{attributes:{detail:`detail`,label:`label`,variant:`variant`},defaults:{detail:``,label:``,variant:`label`}}},events:[]}}},y={name:`Label`,args:{detail:`Version 0.3, October 30, 2026`,label:`Draft`,variant:`label`,innerHTML:``},parameters:{confection:{tag:`cf-draft-marker`}}},b={name:`Banner`,args:{detail:`Not approved. Do not share outside the team.`,label:`Draft`,variant:`banner`,innerHTML:``},parameters:{confection:{tag:`cf-draft-marker`}}},x={name:`Large`,args:{detail:`Version 0.3`,label:`Draft`,variant:`lg`,innerHTML:``},parameters:{confection:{tag:`cf-draft-marker`}}},ce=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+- [\`badge\`](?path=/docs/components-status-badge--docs): a short state in a list.
+- [\`freshness-banner\`](?path=/docs/components-status-freshness-banner--docs): a page-level notice.
+- [\`running-header-and-footer\`](?path=/docs/components-document-running-header-and-footer--docs): the place for a marker on every page.`,components:{"cf-draft-marker":{attributes:{detail:`detail`,label:`label`,variant:`variant`},defaults:{detail:``,label:``,variant:`label`}}},events:[]}}},y={name:`Label`,args:{detail:`Version 0.3, October 30, 2026`,label:`Draft`,variant:`label`,innerHTML:``},parameters:{confection:{tag:`cf-draft-marker`}}},b={name:`Banner`,args:{detail:`Not approved. Do not share outside the team.`,label:`Draft`,variant:`banner`,innerHTML:``},parameters:{confection:{tag:`cf-draft-marker`}}},x={name:`Large`,args:{detail:`Version 0.3`,label:`Draft`,variant:`lg`,innerHTML:``},parameters:{confection:{tag:`cf-draft-marker`}}},ce=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
   "name": "Label",
   "args": {
     "detail": "Version 0.3, October 30, 2026",
@@ -281,7 +281,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - The data is live and updates on every view: do not show a banner.
 - The page is a report with a fixed date range: state the period in the page title.
-- The whole service is down: use \`incident-communication\`.
+- The whole service is down: use [\`incident-communication\`](?path=/docs/components-status-incident-communication--docs).
 
 ## Content rules
 
@@ -304,9 +304,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`alert-banner\`: for page-wide messages that are not about data age.
-- \`incident-communication\`: the status entry when a refresh job is down.
-- \`kpi-strip\`, \`data-table\`, \`metric-card\`: the data the banner describes.`,components:{"cf-freshness-banner":{attributes:{datetime:`datetime`,detail:`detail`,interval:`interval`,label:`label`,late:`late`,stale:`stale`},defaults:{datetime:``,detail:``,interval:``,label:``,stale:!1}}},events:[]}}},S={name:`Fresh`,args:{datetime:`2026-10-30T06:00:00Z`,detail:``,interval:`Updates every hour.`,label:`October 30, 2026, 6:00 a.m. UTC`,stale:!1,innerHTML:``},parameters:{confection:{tag:`cf-freshness-banner`}}},C={name:`Stale, with a detail and an action`,args:{datetime:`2026-10-30T06:00:00Z`,detail:`The figures below may not include the last three hours of spend.`,interval:`Updates every hour.`,label:`October 30, 2026, 6:00 a.m. UTC`,stale:!0,late:`The hourly update is late.`,innerHTML:`<cf-button slot="action" variant="secondary" size="sm">Refresh now</cf-button>`},parameters:{confection:{tag:`cf-freshness-banner`}}},w={name:`Stale, with the words alone`,args:{datetime:`2026-10-28T08:15:00Z`,detail:``,interval:`Updates every day.`,label:`October 28, 2026, 8:15 a.m. UTC`,stale:!0,late:`The daily update is late.`,innerHTML:``},parameters:{confection:{tag:`cf-freshness-banner`}}},et=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+- [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): for page-wide messages that are not about data age.
+- [\`incident-communication\`](?path=/docs/components-status-incident-communication--docs): the status entry when a refresh job is down.
+- [\`kpi-strip\`](?path=/docs/components-data-display-kpi-strip--docs), [\`data-table\`](?path=/docs/components-data-display-data-table--docs), [\`metric-card\`](?path=/docs/components-cards-metric-card--docs): the data the banner describes.`,components:{"cf-freshness-banner":{attributes:{datetime:`datetime`,detail:`detail`,interval:`interval`,label:`label`,late:`late`,stale:`stale`},defaults:{datetime:``,detail:``,interval:``,label:``,stale:!1}}},events:[]}}},S={name:`Fresh`,args:{datetime:`2026-10-30T06:00:00Z`,detail:``,interval:`Updates every hour.`,label:`October 30, 2026, 6:00 a.m. UTC`,stale:!1,innerHTML:``},parameters:{confection:{tag:`cf-freshness-banner`}}},C={name:`Stale, with a detail and an action`,args:{datetime:`2026-10-30T06:00:00Z`,detail:`The figures below may not include the last three hours of spend.`,interval:`Updates every hour.`,label:`October 30, 2026, 6:00 a.m. UTC`,stale:!0,late:`The hourly update is late.`,innerHTML:`<cf-button slot="action" variant="secondary" size="sm">Refresh now</cf-button>`},parameters:{confection:{tag:`cf-freshness-banner`}}},w={name:`Stale, with the words alone`,args:{datetime:`2026-10-28T08:15:00Z`,detail:``,interval:`Updates every day.`,label:`October 28, 2026, 8:15 a.m. UTC`,stale:!0,late:`The daily update is late.`,innerHTML:``},parameters:{confection:{tag:`cf-freshness-banner`}}},et=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "Fresh",
   "args": {
     "datetime": "2026-10-30T06:00:00Z",
@@ -360,7 +360,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A message above a whole page about outdated data: use \`freshness-banner\`.
+- A message above a whole page about outdated data: use [\`freshness-banner\`](?path=/docs/components-status-freshness-banner--docs).
 - A date inside prose: use plain text.
 - An event time in a log: use plain text with ISO 8601.
 
@@ -373,15 +373,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.4.1 Use of color: stale and failed have a shape and a note in words.
-- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on \`color.background.surface\` and \`color.background.canvas\` in both modes.
+- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) and [\`color.background.canvas\`](?path=/story/tokens-colors--all) in both modes.
 - 1.3.1 Info and relationships: the \`time\` element holds a machine-readable \`datetime\`.
 - ARIA pattern: none. Do not use \`role="status"\` or a live region unless the page updates the time without a reload.
 
 ## Related items
 
-- \`freshness-banner\`: a message for a whole page.
-- \`status-dot\`: a state with a dot.
-- \`caption-text\`: small text under a figure.`,components:{"cf-freshness-timestamp":{attributes:{datetime:`datetime`,label:`label`,note:`note`,state:`state`,time:`time`},defaults:{datetime:``,label:``,note:``,state:`fresh`,time:``}}},events:[]}}},D={name:`Fresh`,args:{datetime:`2026-10-30T09:00:00Z`,label:`Data as of`,note:``,state:`fresh`,time:`9:00 a.m. UTC, October 30, 2026`,innerHTML:``},parameters:{confection:{tag:`cf-freshness-timestamp`}}},O={name:`Stale`,args:{datetime:`2026-10-28T08:15:00Z`,label:`Data as of`,note:`Older than 24 hours`,state:`stale`,time:`8:15 a.m. UTC, October 28, 2026`,innerHTML:``},parameters:{confection:{tag:`cf-freshness-timestamp`}}},k={name:`Failed`,args:{datetime:`2026-10-30T03:00:00Z`,label:`Last refreshed`,note:`Last refresh failed`,state:`failed`,time:`3:00 a.m. UTC, October 30, 2026`,innerHTML:``},parameters:{confection:{tag:`cf-freshness-timestamp`}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+- [\`freshness-banner\`](?path=/docs/components-status-freshness-banner--docs): a message for a whole page.
+- [\`status-dot\`](?path=/docs/components-status-status-dot--docs): a state with a dot.
+- [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs): small text under a figure.`,components:{"cf-freshness-timestamp":{attributes:{datetime:`datetime`,label:`label`,note:`note`,state:`state`,time:`time`},defaults:{datetime:``,label:``,note:``,state:`fresh`,time:``}}},events:[]}}},D={name:`Fresh`,args:{datetime:`2026-10-30T09:00:00Z`,label:`Data as of`,note:``,state:`fresh`,time:`9:00 a.m. UTC, October 30, 2026`,innerHTML:``},parameters:{confection:{tag:`cf-freshness-timestamp`}}},O={name:`Stale`,args:{datetime:`2026-10-28T08:15:00Z`,label:`Data as of`,note:`Older than 24 hours`,state:`stale`,time:`8:15 a.m. UTC, October 28, 2026`,innerHTML:``},parameters:{confection:{tag:`cf-freshness-timestamp`}}},k={name:`Failed`,args:{datetime:`2026-10-30T03:00:00Z`,label:`Last refreshed`,note:`Last refresh failed`,state:`failed`,time:`3:00 a.m. UTC, October 30, 2026`,innerHTML:``},parameters:{confection:{tag:`cf-freshness-timestamp`}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "Fresh",
   "args": {
     "datetime": "2026-10-30T09:00:00Z",
@@ -438,7 +438,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   readonly datetime?: string;
   /** What the update says. */
   readonly text: string;
-}`},defaultValue:{summary:`[]`}}},"cf-incident-communication slot ":{name:`default`,description:`Links in the side column, such as "View service status".`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"Incident communication tells users about an incident from first notice to resolution: what is affected, what they should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.\n\n`<cf-incident-communication>`"}},confection:{guidance:`## When to use
+}`},defaultValue:{summary:`[]`}}},"cf-incident-communication slot ":{name:`default`,description:`Links in the side column, such as "View service status".`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"Incident communication tells users about an incident from first notice to resolution: what is affected, what they should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the link to the service status, go between the tags. The banner that every affected page shows is a separate [`alert-banner`](?path=/docs/components-feedback-alert-banner--docs).\n\n`<cf-incident-communication>`"}},confection:{guidance:`## When to use
 
 - A service is degraded or down and users are affected.
 - A fix is in progress and users need to know the impact and the next update time.
@@ -446,9 +446,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- One region of a page failed to load for one user: use \`error-state\`.
-- The data on a page is late: use \`freshness-banner\`.
-- A company emergency: use the emergency variant of \`alert-banner\`, and still publish a status entry.
+- One region of a page failed to load for one user: use [\`error-state\`](?path=/docs/components-feedback-error-state--docs).
+- The data on a page is late: use [\`freshness-banner\`](?path=/docs/components-status-freshness-banner--docs).
+- A company emergency: use the emergency variant of [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs), and still publish a status entry.
 - A security incident under investigation: follow the Example Company security incident process. Publish only what the process approves. Never publish details of an open security incident through this component.
 
 ## Content rules
@@ -474,11 +474,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`alert-banner\`: the banner on affected services.
-- \`status-pill\`: the stage and service status words.
-- \`status-page\`: where the entry lives.
-- \`error-page\`: a 503 page can link to the entry.
-- \`freshness-banner\`: data is late because of the incident.`,components:{"cf-incident-communication":{attributes:{action:`action`,eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,nextUpdate:`next-update`,nextUpdateDatetime:`next-update-datetime`,stage:`stage`},defaults:{action:``,affected:[],eyebrow:``,heading:``,headingLevel:2,nextUpdate:``,nextUpdateDatetime:``,stage:``,updates:[]}}},events:[]}}},N={name:`Identified, with updates and services`,args:{action:`You can still file. Wait for the confirmation before you pay again.`,affected:[{name:`Payment confirmations`,status:`Degraded`},{name:`Online filing`,status:`Operational`}],eyebrow:`Incident on October 30, 2026`,heading:`Payment confirmations are slow`,headingLevel:2,nextUpdate:`11:00 a.m. UTC`,nextUpdateDatetime:`2026-10-30T11:00:00Z`,stage:`Identified`,updates:[{stage:`Identified`,at:`10:20 a.m. UTC`,datetime:`2026-10-30T10:20:00Z`,text:`A full disk on the payment queue is the cause. Engineers are adding capacity.`},{stage:`Investigating`,at:`9:45 a.m. UTC`,datetime:`2026-10-30T09:45:00Z`,text:`Payment confirmations are slow. Engineers are looking for the cause.`}],innerHTML:`Payment confirmations take up to 90 seconds. Filings are not affected.`},parameters:{confection:{tag:`cf-incident-communication`}}},P={name:`Investigating, the first notice`,args:{action:``,affected:[{name:`Booking phone line`,status:`Outage`}],eyebrow:``,heading:`The booking phone line is down`,headingLevel:3,nextUpdate:``,nextUpdateDatetime:``,stage:`Investigating`,updates:[],innerHTML:`Callers cannot reach the booking line. The on-call team is looking for the cause.`},parameters:{confection:{tag:`cf-incident-communication`}}},F={name:`Resolved`,args:{action:``,affected:[],eyebrow:`Incident on October 30, 2026`,heading:`Payment confirmations are back to normal`,headingLevel:2,nextUpdate:``,nextUpdateDatetime:``,stage:`Resolved`,updates:[{stage:`Resolved`,at:`11:40 a.m. UTC`,datetime:`2026-10-30T11:40:00Z`,text:`Capacity was added and confirmations take under 2 seconds again.`}],innerHTML:`The incident lasted 1 hour and 55 minutes.`},parameters:{confection:{tag:`cf-incident-communication`}}},I=[`Sample1`,`Sample2`,`Sample3`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+- [\`alert-banner\`](?path=/docs/components-feedback-alert-banner--docs): the banner on affected services.
+- [\`status-pill\`](?path=/docs/components-status-status-pill--docs): the stage and service status words.
+- [\`status-page\`](?path=/docs/components-page-status-page--docs): where the entry lives.
+- [\`error-page\`](?path=/docs/components-page-error-page--docs): a 503 page can link to the entry.
+- [\`freshness-banner\`](?path=/docs/components-status-freshness-banner--docs): data is late because of the incident.`,components:{"cf-incident-communication":{attributes:{action:`action`,eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,nextUpdate:`next-update`,nextUpdateDatetime:`next-update-datetime`,stage:`stage`},defaults:{action:``,affected:[],eyebrow:``,heading:``,headingLevel:2,nextUpdate:``,nextUpdateDatetime:``,stage:``,updates:[]}}},events:[]}}},N={name:`Identified, with updates and services`,args:{action:`You can still file. Wait for the confirmation before you pay again.`,affected:[{name:`Payment confirmations`,status:`Degraded`},{name:`Online filing`,status:`Operational`}],eyebrow:`Incident on October 30, 2026`,heading:`Payment confirmations are slow`,headingLevel:2,nextUpdate:`11:00 a.m. UTC`,nextUpdateDatetime:`2026-10-30T11:00:00Z`,stage:`Identified`,updates:[{stage:`Identified`,at:`10:20 a.m. UTC`,datetime:`2026-10-30T10:20:00Z`,text:`A full disk on the payment queue is the cause. Engineers are adding capacity.`},{stage:`Investigating`,at:`9:45 a.m. UTC`,datetime:`2026-10-30T09:45:00Z`,text:`Payment confirmations are slow. Engineers are looking for the cause.`}],innerHTML:`Payment confirmations take up to 90 seconds. Filings are not affected.`},parameters:{confection:{tag:`cf-incident-communication`}}},P={name:`Investigating, the first notice`,args:{action:``,affected:[{name:`Booking phone line`,status:`Outage`}],eyebrow:``,heading:`The booking phone line is down`,headingLevel:3,nextUpdate:``,nextUpdateDatetime:``,stage:`Investigating`,updates:[],innerHTML:`Callers cannot reach the booking line. The on-call team is looking for the cause.`},parameters:{confection:{tag:`cf-incident-communication`}}},F={name:`Resolved`,args:{action:``,affected:[],eyebrow:`Incident on October 30, 2026`,heading:`Payment confirmations are back to normal`,headingLevel:2,nextUpdate:``,nextUpdateDatetime:``,stage:`Resolved`,updates:[{stage:`Resolved`,at:`11:40 a.m. UTC`,datetime:`2026-10-30T11:40:00Z`,text:`Capacity was added and confirmations take under 2 seconds again.`}],innerHTML:`The incident lasted 1 hour and 55 minutes.`},parameters:{confection:{tag:`cf-incident-communication`}}},I=[`Sample1`,`Sample2`,`Sample3`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
   "name": "Identified, with updates and services",
   "args": {
     "action": "You can still file. Wait for the confirmation before you pay again.",
@@ -578,9 +578,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A health state: use \`status-dot\` or \`status-pill\`.
-- A count: use \`count-pill\` or \`badge\`.
-- A swatch for a chart series: use \`legend\`.
+- A health state: use [\`status-dot\`](?path=/docs/components-status-status-dot--docs) or [\`status-pill\`](?path=/docs/components-status-status-pill--docs).
+- A count: use [\`count-pill\`](?path=/docs/components-status-count-pill--docs) or [\`badge\`](?path=/docs/components-status-badge--docs).
+- A swatch for a chart series: use [\`legend\`](?path=/docs/components-data-display-legend--docs).
 
 ## Content rules
 
@@ -592,15 +592,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - 1.4.1 Use of color: each level has its own shape and its own word.
 - 1.4.11 Non-text contrast: the shape meets 3:1 on its background in both modes.
-- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on \`color.background.surface\` and \`color.background.canvas\` in both modes.
+- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) and [\`color.background.canvas\`](?path=/story/tokens-colors--all) in both modes.
 - In forced colors mode the shape keeps its color.
 - ARIA pattern: none. The shape is decoration.
 
 ## Related items
 
-- \`status-dot\`: a state with a circle.
-- \`status-pill\`: a health state with a shape.
-- \`count-pill\`: a number beside a heading.`,components:{},events:[]}}},z={name:`Critical`,args:{innerHTML:`<span class="cf-severity-swatch cf-severity-swatch--critical">Critical</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`High and medium`,args:{innerHTML:`<span class="cf-severity-swatch cf-severity-swatch--high">High</span> <span class="cf-severity-swatch cf-severity-swatch--medium">Medium</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},V={name:`Low`,args:{innerHTML:`<span class="cf-severity-swatch cf-severity-swatch--low">Low</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},it=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
+- [\`status-dot\`](?path=/docs/components-status-status-dot--docs): a state with a circle.
+- [\`status-pill\`](?path=/docs/components-status-status-pill--docs): a health state with a shape.
+- [\`count-pill\`](?path=/docs/components-status-count-pill--docs): a number beside a heading.`,components:{},events:[]}}},z={name:`Critical`,args:{innerHTML:`<span class="cf-severity-swatch cf-severity-swatch--critical">Critical</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`High and medium`,args:{innerHTML:`<span class="cf-severity-swatch cf-severity-swatch--high">High</span> <span class="cf-severity-swatch cf-severity-swatch--medium">Medium</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},V={name:`Low`,args:{innerHTML:`<span class="cf-severity-swatch cf-severity-swatch--low">Low</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},it=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
   "name": "Critical",
   "args": {
     "innerHTML": "<span class=\\"cf-severity-swatch cf-severity-swatch--critical\\">Critical</span>"
@@ -642,14 +642,14 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...V.parameters?.docs?.source}}}})))()}var at=t({Sample1:()=>U,Sample2:()=>W,Sample3:()=>G,__namedExportsOrder:()=>st,default:()=>ot}),ot,U,W,G,st;function ct(){return(ct=e((()=>{n(),ot={render:r,title:`Components/Status/Status dot`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},detail:{control:`text`,name:`detail`,description:`The cause or the time.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},label:{control:`text`,name:`label`,description:`The state word.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},tone:{control:`select`,options:[`neutral`,`success`,`warning`,`error`,`info`],name:`tone`,description:`The color of the dot: neutral, success, warning, error, or info.`,table:{category:`Settings`,type:{summary:`'neutral' | 'success' | 'warning' | 'error' | 'info'`},defaultValue:{summary:`"neutral"`}}}},parameters:{docs:{description:{component:"A status dot places a small colored circle before a word that states a state. The state word and the detail are attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.\n\n`<cf-status-dot>`"}},confection:{guidance:`## When to use
 
 - Show the state of an item beside its name in a list, such as "Healthy" beside a workload.
-- Show a state inside running text or a key-value list where \`status-pill\` is too heavy.
+- Show a state inside running text or a key-value list where [\`status-pill\`](?path=/docs/components-status-status-pill--docs) is too heavy.
 
 ## When not to use
 
-- A state a reader scans down a table column: use \`status-pill\`, which also has a shape per state.
-- A count or a short label: use \`badge\`.
+- A state a reader scans down a table column: use [\`status-pill\`](?path=/docs/components-status-status-pill--docs), which also has a shape per state.
+- A count or a short label: use [\`badge\`](?path=/docs/components-status-badge--docs).
 - A state without a word. The word is required.
-- Severity: use \`severity-swatch\`.
+- Severity: use [\`severity-swatch\`](?path=/docs/components-status-severity-swatch--docs).
 
 ## Content rules
 
@@ -661,15 +661,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - 1.4.1 Use of color: the label names the state in text. The dot color is an extra cue.
 - 1.4.11 Non-text contrast: the dot meets 3:1 on its background.
-- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on \`color.background.surface\` and \`color.background.canvas\` in both modes.
+- 1.4.3 Contrast (minimum): every text color meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) and [\`color.background.canvas\`](?path=/story/tokens-colors--all) in both modes.
 - 1.3.1 Info and relationships: the dot is decoration with no text alternative.
 - ARIA pattern: none. Do not use \`role="status"\`.
 
 ## Related items
 
-- \`status-pill\`: a bordered pill with a shape per state.
-- \`severity-swatch\`: shape and word for severity.
-- \`badge\`: a count or short label.`,components:{"cf-status-dot":{attributes:{detail:`detail`,label:`label`,tone:`tone`},defaults:{detail:``,label:``,tone:`neutral`}}},events:[]}}},U={name:`Healthy`,args:{detail:`No incidents in 30 days`,label:`Healthy`,tone:`success`,innerHTML:``},parameters:{confection:{tag:`cf-status-dot`}}},W={name:`Degraded`,args:{detail:`Elevated latency since 9:40 a.m. UTC`,label:`Degraded`,tone:`warning`,innerHTML:``},parameters:{confection:{tag:`cf-status-dot`}}},G={name:`Outage, with no detail`,args:{detail:``,label:`Outage`,tone:`error`,innerHTML:``},parameters:{confection:{tag:`cf-status-dot`}}},st=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+- [\`status-pill\`](?path=/docs/components-status-status-pill--docs): a bordered pill with a shape per state.
+- [\`severity-swatch\`](?path=/docs/components-status-severity-swatch--docs): shape and word for severity.
+- [\`badge\`](?path=/docs/components-status-badge--docs): a count or short label.`,components:{"cf-status-dot":{attributes:{detail:`detail`,label:`label`,tone:`tone`},defaults:{detail:``,label:``,tone:`neutral`}}},events:[]}}},U={name:`Healthy`,args:{detail:`No incidents in 30 days`,label:`Healthy`,tone:`success`,innerHTML:``},parameters:{confection:{tag:`cf-status-dot`}}},W={name:`Degraded`,args:{detail:`Elevated latency since 9:40 a.m. UTC`,label:`Degraded`,tone:`warning`,innerHTML:``},parameters:{confection:{tag:`cf-status-dot`}}},G={name:`Outage, with no detail`,args:{detail:``,label:`Outage`,tone:`error`,innerHTML:``},parameters:{confection:{tag:`cf-status-dot`}}},st=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
   "name": "Healthy",
   "args": {
     "detail": "No incidents in 30 days",
@@ -717,9 +717,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A count or a state with no health meaning, such as "New": use \`badge\`.
-- A category: use \`tag\`.
-- A compact status in a dense list or table cell: use \`status-dot\`, a dot with a short word.
+- A count or a state with no health meaning, such as "New": use [\`badge\`](?path=/docs/components-status-badge--docs).
+- A category: use [\`tag\`](?path=/docs/components-status-tag--docs).
+- A compact status in a dense list or table cell: use [\`status-dot\`](?path=/docs/components-status-status-dot--docs), a dot with a short word.
 - A message about an event: use a callout.
 
 ## Content rules
@@ -739,9 +739,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`badge\`: a count or a short state with no leading shape.
-- \`status-dot\`: a dot with a short word, for dense lists. Severity levels use \`severity-swatch\`, with the same shapes.
-- \`table\`: the usual place for a column of pills.`,components:{},events:[]}}},K={name:`Neutral and success`,args:{innerHTML:`<span class="cf-status-pill">Unknown</span> <span class="cf-status-pill cf-status-pill--success">Healthy</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},q={name:`Warning and error`,args:{innerHTML:`<span class="cf-status-pill cf-status-pill--warning">Degraded</span> <span class="cf-status-pill cf-status-pill--error">Outage</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},J={name:`Info`,args:{innerHTML:`<span class="cf-status-pill cf-status-pill--info">Maintenance</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Y=[`Sample1`,`Sample2`,`Sample3`],K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
+- [\`badge\`](?path=/docs/components-status-badge--docs): a count or a short state with no leading shape.
+- [\`status-dot\`](?path=/docs/components-status-status-dot--docs): a dot with a short word, for dense lists. Severity levels use [\`severity-swatch\`](?path=/docs/components-status-severity-swatch--docs), with the same shapes.
+- [\`table\`](?path=/docs/components-data-display-table--docs): the usual place for a column of pills.`,components:{},events:[]}}},K={name:`Neutral and success`,args:{innerHTML:`<span class="cf-status-pill">Unknown</span> <span class="cf-status-pill cf-status-pill--success">Healthy</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},q={name:`Warning and error`,args:{innerHTML:`<span class="cf-status-pill cf-status-pill--warning">Degraded</span> <span class="cf-status-pill cf-status-pill--error">Outage</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},J={name:`Info`,args:{innerHTML:`<span class="cf-status-pill cf-status-pill--info">Maintenance</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Y=[`Sample1`,`Sample2`,`Sample3`],K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
   "name": "Neutral and success",
   "args": {
     "innerHTML": "<span class=\\"cf-status-pill\\">Unknown</span> <span class=\\"cf-status-pill cf-status-pill--success\\">Healthy</span>"
@@ -790,11 +790,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A count or a state: use \`badge\`.
-- The health of a system: use \`status-pill\`.
-- The filters of a list: use \`filter-bar\`.
-- A field that takes several values: use \`multiselect\`.
-- A choice that stays on or off: use \`segmented-control\` or a checkbox.
+- A count or a state: use [\`badge\`](?path=/docs/components-status-badge--docs).
+- The health of a system: use [\`status-pill\`](?path=/docs/components-status-status-pill--docs).
+- The filters of a list: use [\`filter-bar\`](?path=/docs/components-inputs-filter-bar--docs).
+- A field that takes several values: use [\`multiselect\`](?path=/docs/components-inputs-multiselect--docs).
+- A choice that stays on or off: use [\`segmented-control\`](?path=/docs/components-actions-segmented-control--docs) or a checkbox.
 
 ## Content rules
 
@@ -816,9 +816,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- \`badge\`: a count or a short state.
-- \`status-pill\`: system health.
-- \`cluster\`: the layout for a group of tags.`,components:{"cf-tag":{attributes:{clickable:`clickable`,color:`color`,href:`href`,iconName:`icon-name`,label:`label`,removable:`removable`,variant:`variant`},defaults:{clickable:!1,color:``,iconName:``,label:``,removable:!1,variant:`neutral`}}},events:[`cf-remove`]}}},X={name:`Neutral`,args:{clickable:!1,color:``,iconName:``,label:`Data pipeline`,removable:!1,variant:`neutral`,innerHTML:``},parameters:{confection:{tag:`cf-tag`}}},Z={name:`Brand, with an icon and a remove button`,args:{clickable:!1,color:``,iconName:`shield`,label:`Records team`,removable:!0,variant:`brand`,innerHTML:``},parameters:{confection:{tag:`cf-tag`}}},Q={name:`Neutral, with an icon and a click`,args:{clickable:!0,color:``,iconName:`calendar`,label:`Due in March`,removable:!1,variant:`neutral`,innerHTML:``},parameters:{confection:{tag:`cf-tag`}}},nn=[`Sample1`,`Sample2`,`Sample3`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+- [\`badge\`](?path=/docs/components-status-badge--docs): a count or a short state.
+- [\`status-pill\`](?path=/docs/components-status-status-pill--docs): system health.
+- [\`cluster\`](?path=/docs/components-layout-primitives-cluster--docs): the layout for a group of tags.`,components:{"cf-tag":{attributes:{clickable:`clickable`,color:`color`,href:`href`,iconName:`icon-name`,label:`label`,removable:`removable`,variant:`variant`},defaults:{clickable:!1,color:``,iconName:``,label:``,removable:!1,variant:`neutral`}}},events:[`cf-remove`]}}},X={name:`Neutral`,args:{clickable:!1,color:``,iconName:``,label:`Data pipeline`,removable:!1,variant:`neutral`,innerHTML:``},parameters:{confection:{tag:`cf-tag`}}},Z={name:`Brand, with an icon and a remove button`,args:{clickable:!1,color:``,iconName:`shield`,label:`Records team`,removable:!0,variant:`brand`,innerHTML:``},parameters:{confection:{tag:`cf-tag`}}},Q={name:`Neutral, with an icon and a click`,args:{clickable:!0,color:``,iconName:`calendar`,label:`Due in March`,removable:!1,variant:`neutral`,innerHTML:``},parameters:{confection:{tag:`cf-tag`}}},nn=[`Sample1`,`Sample2`,`Sample3`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
   "name": "Neutral",
   "args": {
     "clickable": false,

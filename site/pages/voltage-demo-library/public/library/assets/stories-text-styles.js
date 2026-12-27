@@ -7,10 +7,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The first paragraph under a title: use \`lead-paragraph\`.
-- Small text for figures, footnotes, and helper text: use \`caption-text\`.
-- Code: use \`inline-code\` or \`code-block\`.
-- Spacing between paragraphs and styles for links inside them: use \`paragraph\`, which uses body text.
+- The first paragraph under a title: use [\`lead-paragraph\`](?path=/docs/components-text-styles-lead-paragraph--docs).
+- Small text for figures, footnotes, and helper text: use [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs).
+- Code: use [\`inline-code\`](?path=/docs/components-content-inline-code--docs) or [\`code-block\`](?path=/docs/components-content-code-block--docs).
+- Spacing between paragraphs and styles for links inside them: use [\`paragraph\`](?path=/docs/components-content-paragraph--docs), which uses body text.
 
 ## Content rules
 
@@ -21,17 +21,17 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.1 Info and relationships: body text is a paragraph, list item, or table cell, so assistive technology reads it in the correct structure.
-- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.primary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.canvas\`](?path=/story/tokens-colors--all) and [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.4 Resize text and 1.4.12 Text spacing: the text reflows at 200 percent and with the WCAG text spacing overrides.
 - 1.4.8 Visual presentation (AAA): lines are limited to 80 characters or fewer, and the line height is 1.5.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`lead-paragraph\`: the larger style for the first paragraph.
-- \`caption-text\`: the smaller style for figures.
-- \`paragraph\`: adds spacing, link styles, and inline styles to body text.
-- \`unordered-list\`, \`ordered-list\`: lists whose items use body text.`,components:{},events:[]}}},i={name:`Paragraph about project structure`,args:{innerHTML:`<p class="cf-body-text">Each team workload runs in its own project inside the team folder. The project holds the workload resources, its service accounts, and its budget. The platform team manages the folder structure, and the workload team manages everything inside the project. Access is granted to groups, and each group maps to a role in the identity provider.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a={name:`Short paragraph`,args:{innerHTML:`<p class="cf-body-text">Access is granted to groups. Each group maps to a role in the identity provider, and the mapping is reviewed every quarter.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o={name:`Paragraph about ownership`,args:{innerHTML:`<p class="cf-body-text">The platform team owns the landing zone and the organization policies. The workload team owns the workload, including the code and the data.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+- [\`lead-paragraph\`](?path=/docs/components-text-styles-lead-paragraph--docs): the larger style for the first paragraph.
+- [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs): the smaller style for figures.
+- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): adds spacing, link styles, and inline styles to body text.
+- [\`unordered-list\`](?path=/docs/components-content-unordered-list--docs), [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs): lists whose items use body text.`,components:{},events:[]}}},i={name:`Paragraph about project structure`,args:{innerHTML:`<p class="cf-body-text">Each team workload runs in its own project inside the team folder. The project holds the workload resources, its service accounts, and its budget. The platform team manages the folder structure, and the workload team manages everything inside the project. Access is granted to groups, and each group maps to a role in the identity provider.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},a={name:`Short paragraph`,args:{innerHTML:`<p class="cf-body-text">Access is granted to groups. Each group maps to a role in the identity provider, and the mapping is reviewed every quarter.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},o={name:`Paragraph about ownership`,args:{innerHTML:`<p class="cf-body-text">The platform team owns the landing zone and the organization policies. The workload team owns the workload, including the code and the data.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},s=[`Sample1`,`Sample2`,`Sample3`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
   "name": "Paragraph about project structure",
   "args": {
     "innerHTML": "<p class=\\"cf-body-text\\">Each team workload runs in its own project inside the team folder. The project holds the workload resources, its service accounts, and its budget. The platform team manages the folder structure, and the workload team manages everything inside the project. Access is granted to groups, and each group maps to a role in the identity provider.</p>"
@@ -80,28 +80,28 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- Text that a reader needs in order to complete a task: use \`body-text\`, because captions are small.
-- Help for a form field: use \`helper-text\`.
-- A short uppercase line above a title: use \`eyebrow-label\`.
+- Text that a reader needs in order to complete a task: use [\`body-text\`](?path=/docs/components-text-styles-body-text--docs), because captions are small.
+- Help for a form field: use [\`helper-text\`](?path=/docs/components-text-styles-helper-text--docs).
+- A short uppercase line above a title: use [\`eyebrow-label\`](?path=/docs/components-text-styles-eyebrow-label--docs).
 
 ## Content rules
 
 1. The caption states what the figure shows, in 1 or 2 sentences.
 2. A source follows the description: "Source: Cloud Billing export, October 2026."
-3. Information that a chart needs in order to be understood belongs in the chart or in \`body-text\`.
+3. Information that a chart needs in order to be understood belongs in the chart or in [\`body-text\`](?path=/docs/components-text-styles-body-text--docs).
 
 ## Accessibility
 
 - 1.3.1 Info and relationships: a caption inside a figure is a \`figcaption\` element, which ties it to its figure.
-- 1.4.3 Contrast (minimum): \`color.text.secondary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.secondary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.canvas\`](?path=/story/tokens-colors--all) and [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.4 Resize text: the text is 13px at 100 percent and reflows at 200 percent.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`figure-and-caption\`: a figure whose caption uses this style.
-- \`body-text\`: the style for text that readers need.
-- \`helper-text\`: help text for form fields.`,components:{},events:[]}}},u={name:`Caption for a figure`,args:{innerHTML:`<p class="cf-caption-text">Figure 1. Open findings fell from 68 in July to 47 in September 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d={name:`Source line`,args:{innerHTML:`<p class="cf-caption-text">Source: Billing export, October 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`Caption for a chart`,args:{innerHTML:`<p class="cf-caption-text">Monthly cloud spend by team, July to October 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},re=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+- [\`figure-and-caption\`](?path=/docs/components-content-figure-and-caption--docs): a figure whose caption uses this style.
+- [\`body-text\`](?path=/docs/components-text-styles-body-text--docs): the style for text that readers need.
+- [\`helper-text\`](?path=/docs/components-text-styles-helper-text--docs): help text for form fields.`,components:{},events:[]}}},u={name:`Caption for a figure`,args:{innerHTML:`<p class="cf-caption-text">Figure 1. Open findings fell from 68 in July to 47 in September 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d={name:`Source line`,args:{innerHTML:`<p class="cf-caption-text">Source: Billing export, October 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f={name:`Caption for a chart`,args:{innerHTML:`<p class="cf-caption-text">Monthly cloud spend by team, July to October 2026.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},re=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
   "name": "Caption for a figure",
   "args": {
     "innerHTML": "<p class=\\"cf-caption-text\\">Figure 1. Open findings fell from 68 in July to 47 in September 2026.</p>"
@@ -150,10 +150,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A label that describes a form field: use \`label-text\`.
-- A status or count shown as a small tag: use \`tag\`.
-- A sentence or phrase longer than 4 words: use \`lead-paragraph\` or \`body-text\`.
-- Emphasis inside running text: use \`strong\` inside \`paragraph\`.
+- A label that describes a form field: use [\`label-text\`](?path=/docs/components-text-styles-label-text--docs).
+- A status or count shown as a small tag: use [\`tag\`](?path=/docs/components-status-tag--docs).
+- A sentence or phrase longer than 4 words: use [\`lead-paragraph\`](?path=/docs/components-text-styles-lead-paragraph--docs) or [\`body-text\`](?path=/docs/components-text-styles-body-text--docs).
+- Emphasis inside running text: use \`strong\` inside [\`paragraph\`](?path=/docs/components-content-paragraph--docs).
 
 ## Content rules
 
@@ -164,14 +164,14 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.1 Info and relationships: the eyebrow label is a paragraph or a span. It is not a heading.
-- 1.4.3 Contrast (minimum): \`color.text.brand\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.brand\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.canvas\`](?path=/story/tokens-colors--all) and [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.4 Resize text: the label wraps and does not clip at 200 percent text.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`page-title\`, \`section-heading\`, \`subheading\`: the headings an eyebrow label sits above.
-- \`card\`: its eyebrow part uses this style.`,components:{},events:[]}}},p={name:`Team name`,args:{innerHTML:`<p class="cf-eyebrow-label">Records team</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m={name:`Category`,args:{innerHTML:`<p class="cf-eyebrow-label">Security</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},h={name:`Owner`,args:{innerHTML:`<p class="cf-eyebrow-label">Storefront team</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+- [\`page-title\`](?path=/docs/components-text-styles-page-title--docs), [\`section-heading\`](?path=/docs/components-text-styles-section-heading--docs), [\`subheading\`](?path=/docs/components-text-styles-subheading--docs): the headings an eyebrow label sits above.
+- [\`card\`](?path=/docs/components-cards-card--docs): its eyebrow part uses this style.`,components:{},events:[]}}},p={name:`Team name`,args:{innerHTML:`<p class="cf-eyebrow-label">Records team</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m={name:`Category`,args:{innerHTML:`<p class="cf-eyebrow-label">Security</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},h={name:`Owner`,args:{innerHTML:`<p class="cf-eyebrow-label">Storefront team</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},g=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Team name",
   "args": {
     "innerHTML": "<p class=\\"cf-eyebrow-label\\">Records team</p>"
@@ -220,10 +220,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- Text that a reader needs in order to finish the task: use \`body-text\`, because helper text is small and muted.
-- A description or source for a figure, a table, or a chart: use \`caption-text\`.
-- An error message for a field: use \`inline-validation-message\`.
-- The name of a field or a control: use \`label-text\`.
+- Text that a reader needs in order to finish the task: use [\`body-text\`](?path=/docs/components-text-styles-body-text--docs), because helper text is small and muted.
+- A description or source for a figure, a table, or a chart: use [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs).
+- An error message for a field: use [\`inline-validation-message\`](?path=/docs/components-feedback-inline-validation-message--docs).
+- The name of a field or a control: use [\`label-text\`](?path=/docs/components-text-styles-label-text--docs).
 
 ## Content rules
 
@@ -234,16 +234,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Accessibility
 
-- 1.4.3 Contrast (minimum): \`color.text.secondary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.secondary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.canvas\`](?path=/story/tokens-colors--all) and [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.3.1 Info and relationships: helper text for a field has an id, and the field points to it with \`aria-describedby\`.
 - 1.4.4 Resize text: the text is 14px at 100 percent and reflows at 200 percent.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`caption-text\`: small text for figures, tables, and charts.
-- \`label-text\`: the name of the field that the helper text explains.
-- \`body-text\`: the style for text that readers need.`,components:{},events:[]}}},y={name:`Hint under a field`,args:{innerHTML:`<p class="cf-helper-text">Use the 12-digit project number from the console. For example, 483517844487.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},b={name:`Note under a heading`,args:{innerHTML:`<p class="cf-helper-text">The platform team reviews each request within 2 business days.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Hint for a naming rule`,args:{innerHTML:`<p class="cf-helper-text">Use lowercase letters, digits, and hyphens. The ID cannot change later.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ce=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+- [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs): small text for figures, tables, and charts.
+- [\`label-text\`](?path=/docs/components-text-styles-label-text--docs): the name of the field that the helper text explains.
+- [\`body-text\`](?path=/docs/components-text-styles-body-text--docs): the style for text that readers need.`,components:{},events:[]}}},y={name:`Hint under a field`,args:{innerHTML:`<p class="cf-helper-text">Use the 12-digit project number from the console. For example, 483517844487.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},b={name:`Note under a heading`,args:{innerHTML:`<p class="cf-helper-text">The platform team reviews each request within 2 business days.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},x={name:`Hint for a naming rule`,args:{innerHTML:`<p class="cf-helper-text">Use lowercase letters, digits, and hyphens. The ID cannot change later.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ce=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
   "name": "Hint under a field",
   "args": {
     "innerHTML": "<p class=\\"cf-helper-text\\">Use the 12-digit project number from the console. For example, 483517844487.</p>"
@@ -284,7 +284,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   }
 }`,...x.parameters?.docs?.source}}}})))()}var ue=t({Sample1:()=>S,Sample2:()=>C,Sample3:()=>w,__namedExportsOrder:()=>et,default:()=>de}),de,S,C,w,et;function T(){return(T=e((()=>{n(),de={render:r,title:`Components/Text styles/Label text`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`Label text is short bold text that names a control, a value, or a tag.
 
-\`.cf-label-text\``}},confection:{guidance:'## When to use\n\n- Name a form field, a switch, or a group of options.\n- Name a value in a pair, such as "Billing account" above its value.\n- Style the text inside a tag or a badge.\n\n## When not to use\n\n- A short uppercase line above a title: use `eyebrow-label`.\n- Explanation of a field: use `helper-text`.\n- A title of a section: use `section-heading` or `subheading`.\n- A sentence of 5 or more words: use `body-text`.\n\n## Content rules\n\n1. Write the label in sentence case with no final period or colon: "Project ID".\n2. Name the thing in 1 to 5 words. Move any explanation to `helper-text`.\n3. A label for a field is a `label` element tied to its field with `for`.\n4. Do not mark a required field with color alone. Write "(required)" or "(optional)" after the label.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: a field label is a `label` element with `for`. A label for a group is the `legend` of a `fieldset`.\n- 3.3.2 Labels or instructions: every control has a visible label.\n- 1.4.3 Contrast (minimum): `color.text.primary` meets 4.5:1 on `color.background.canvas` and `color.background.surface` in both modes.\n- ARIA pattern: none.\n\n## Related items\n\n- `helper-text`: explains the field that the label names.\n- `eyebrow-label`: uppercase line above a title.\n- `tag`, `badge`: items whose text uses this style.\n- `key-value-list`: pairs a label with its value.',components:{},events:[]}}},S={name:`Small label`,args:{innerHTML:`<span class="cf-label-text cf-label-text--sm">Virtual machines</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C={name:`Medium label`,args:{innerHTML:`<span class="cf-label-text">Billing account</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},w={name:`Large label`,args:{innerHTML:`<span class="cf-label-text cf-label-text--lg">Environment</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},et=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+\`.cf-label-text\``}},confection:{guidance:'## When to use\n\n- Name a form field, a switch, or a group of options.\n- Name a value in a pair, such as "Billing account" above its value.\n- Style the text inside a tag or a badge.\n\n## When not to use\n\n- A short uppercase line above a title: use [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs).\n- Explanation of a field: use [`helper-text`](?path=/docs/components-text-styles-helper-text--docs).\n- A title of a section: use [`section-heading`](?path=/docs/components-text-styles-section-heading--docs) or [`subheading`](?path=/docs/components-text-styles-subheading--docs).\n- A sentence of 5 or more words: use [`body-text`](?path=/docs/components-text-styles-body-text--docs).\n\n## Content rules\n\n1. Write the label in sentence case with no final period or colon: "Project ID".\n2. Name the thing in 1 to 5 words. Move any explanation to [`helper-text`](?path=/docs/components-text-styles-helper-text--docs).\n3. A label for a field is a `label` element tied to its field with `for`.\n4. Do not mark a required field with color alone. Write "(required)" or "(optional)" after the label.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: a field label is a `label` element with `for`. A label for a group is the `legend` of a `fieldset`.\n- 3.3.2 Labels or instructions: every control has a visible label.\n- 1.4.3 Contrast (minimum): [`color.text.primary`](?path=/story/tokens-colors--all) meets 4.5:1 on [`color.background.canvas`](?path=/story/tokens-colors--all) and [`color.background.surface`](?path=/story/tokens-colors--all) in both modes.\n- ARIA pattern: none.\n\n## Related items\n\n- [`helper-text`](?path=/docs/components-text-styles-helper-text--docs): explains the field that the label names.\n- [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs): uppercase line above a title.\n- [`tag`](?path=/docs/components-status-tag--docs), [`badge`](?path=/docs/components-status-badge--docs): items whose text uses this style.\n- [`key-value-list`](?path=/docs/components-content-key-value-list--docs): pairs a label with its value.',components:{},events:[]}}},S={name:`Small label`,args:{innerHTML:`<span class="cf-label-text cf-label-text--sm">Virtual machines</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C={name:`Medium label`,args:{innerHTML:`<span class="cf-label-text">Billing account</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},w={name:`Large label`,args:{innerHTML:`<span class="cf-label-text cf-label-text--lg">Environment</span>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},et=[`Sample1`,`Sample2`,`Sample3`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "Small label",
   "args": {
     "innerHTML": "<span class=\\"cf-label-text cf-label-text--sm\\">Virtual machines</span>"
@@ -332,9 +332,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- Any paragraph after the first one: use \`body-text\`.
-- Small supporting text under a figure or table: use \`caption-text\`.
-- A short phrase above a title: use \`eyebrow-label\`.
+- Any paragraph after the first one: use [\`body-text\`](?path=/docs/components-text-styles-body-text--docs).
+- Small supporting text under a figure or table: use [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs).
+- A short phrase above a title: use [\`eyebrow-label\`](?path=/docs/components-text-styles-eyebrow-label--docs).
 
 ## Content rules
 
@@ -346,16 +346,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.1 Info and relationships: the lead paragraph is a paragraph element.
-- 1.4.3 Contrast (minimum): \`color.text.secondary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.secondary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.canvas\`](?path=/story/tokens-colors--all) and [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.8 Visual presentation (AAA): lines are limited to 80 characters or fewer.
 - 1.4.4 Resize text: the paragraph reflows at 200 percent text.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`page-title\`: the title above the lead paragraph.
-- \`body-text\`: the style of every paragraph that follows.
-- \`paragraph\`: the content element that adds spacing and inline styles to a lead paragraph.`,components:{},events:[]}}},D={name:`Summary of a platform`,args:{innerHTML:`<p class="cf-lead-paragraph">The storefront platform runs in the new organization. Batch processing finishes 40 percent faster than on the old cluster.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Summary of a report`,args:{innerHTML:`<p class="cf-lead-paragraph">19 teams run workloads in the new organization. Monthly cloud spend fell to 412 thousand dollars, and open security findings fell by 31 percent.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k={name:`Short summary`,args:{innerHTML:`<p class="cf-lead-paragraph">Ingestion pipelines are in test. Production cutover is planned for January 2027.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+- [\`page-title\`](?path=/docs/components-text-styles-page-title--docs): the title above the lead paragraph.
+- [\`body-text\`](?path=/docs/components-text-styles-body-text--docs): the style of every paragraph that follows.
+- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): the content element that adds spacing and inline styles to a lead paragraph.`,components:{},events:[]}}},D={name:`Summary of a platform`,args:{innerHTML:`<p class="cf-lead-paragraph">The storefront platform runs in the new organization. Batch processing finishes 40 percent faster than on the old cluster.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`Summary of a report`,args:{innerHTML:`<p class="cf-lead-paragraph">19 teams run workloads in the new organization. Monthly cloud spend fell to 412 thousand dollars, and open security findings fell by 31 percent.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k={name:`Short summary`,args:{innerHTML:`<p class="cf-lead-paragraph">Ingestion pipelines are in test. Production cutover is planned for January 2027.</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},A=[`Sample1`,`Sample2`,`Sample3`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "Summary of a platform",
   "args": {
     "innerHTML": "<p class=\\"cf-lead-paragraph\\">The storefront platform runs in the new organization. Batch processing finishes 40 percent faster than on the old cluster.</p>"
@@ -404,10 +404,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A multi-line code sample: use \`code-block\`.
-- Code inside a sentence of running text: use inline code in \`paragraph\`.
-- A number in a table column: use \`numeric-cell\`.
-- A name that has no exact spelling, such as an account name: use \`body-text\`.
+- A multi-line code sample: use [\`code-block\`](?path=/docs/components-content-code-block--docs).
+- Code inside a sentence of running text: use inline code in [\`paragraph\`](?path=/docs/components-content-paragraph--docs).
+- A number in a table column: use [\`numeric-cell\`](?path=/docs/components-data-display-numeric-cell--docs).
+- A name that has no exact spelling, such as an account name: use [\`body-text\`](?path=/docs/components-text-styles-body-text--docs).
 
 ## Content rules
 
@@ -418,16 +418,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Accessibility
 
-- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.primary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.canvas\`](?path=/story/tokens-colors--all) and [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.4 Resize text: the text is 14px at 100 percent and reflows at 200 percent. Long values break so that nothing scrolls sideways at 320 CSS pixels (1.4.10).
 - 1.3.1 Info and relationships: use a \`code\` element for a literal value, or a \`span\` when the value is a name.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`paragraph\`: inline code inside running text.
-- \`code-block\`: multi-line code.
-- \`numeric-text\`: aligned digits for numbers.`,components:{},events:[]}}},N={name:`Project identifier`,args:{innerHTML:`<p class="cf-monospace-text">records-storefront-prod</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},P={name:`Long resource path`,args:{innerHTML:`<p class="cf-monospace-text">projects/483517844487/locations/region-one/services/records-storefront-api/revisions/records-storefront-api-00042-xaz</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},F={name:`Command`,args:{innerHTML:`<p class="cf-monospace-text">list-projects --filter="labels.team=records" --format="value(projectId)"</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},I=[`Sample1`,`Sample2`,`Sample3`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+- [\`paragraph\`](?path=/docs/components-content-paragraph--docs): inline code inside running text.
+- [\`code-block\`](?path=/docs/components-content-code-block--docs): multi-line code.
+- [\`numeric-text\`](?path=/docs/components-text-styles-numeric-text--docs): aligned digits for numbers.`,components:{},events:[]}}},N={name:`Project identifier`,args:{innerHTML:`<p class="cf-monospace-text">records-storefront-prod</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},P={name:`Long resource path`,args:{innerHTML:`<p class="cf-monospace-text">projects/483517844487/locations/region-one/services/records-storefront-api/revisions/records-storefront-api-00042-xaz</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},F={name:`Command`,args:{innerHTML:`<p class="cf-monospace-text">list-projects --filter="labels.team=records" --format="value(projectId)"</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},I=[`Sample1`,`Sample2`,`Sample3`],N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
   "name": "Project identifier",
   "args": {
     "innerHTML": "<p class=\\"cf-monospace-text\\">records-storefront-prod</p>"
@@ -475,10 +475,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A number in a table column: use \`numeric-cell\`.
-- A large figure with a label: use \`stat-block\`.
-- An identifier, a ZIP code, or a phone number: use \`body-text\`, because the reader does not compare it with others.
-- A project number or a resource ID that the reader copies: use \`monospace-text\`.
+- A number in a table column: use [\`numeric-cell\`](?path=/docs/components-data-display-numeric-cell--docs).
+- A large figure with a label: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
+- An identifier, a ZIP code, or a phone number: use [\`body-text\`](?path=/docs/components-text-styles-body-text--docs), because the reader does not compare it with others.
+- A project number or a resource ID that the reader copies: use [\`monospace-text\`](?path=/docs/components-text-styles-monospace-text--docs).
 
 ## Content rules
 
@@ -489,16 +489,16 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Accessibility
 
-- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.primary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.canvas\`](?path=/story/tokens-colors--all) and [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.3.1 Info and relationships: a number that belongs to a label sits in the same row, list item, or description list entry as the label.
 - 1.4.4 Resize text: the text reflows at 200 percent. A number never wraps.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`numeric-cell\`: the same alignment for a table cell.
-- \`stat-block\`: a large figure with a label and a change.
-- \`monospace-text\`: identifiers that are not compared as numbers.`,components:{},events:[]}}},z={name:`Amount in dollars`,args:{innerHTML:`<p class="cf-numeric-text">$48,200.00</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`Percentage`,args:{innerHTML:`<p class="cf-numeric-text">62.5%</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},V={name:`Count`,args:{innerHTML:`<p class="cf-numeric-text">1,284,903</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},it=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
+- [\`numeric-cell\`](?path=/docs/components-data-display-numeric-cell--docs): the same alignment for a table cell.
+- [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): a large figure with a label and a change.
+- [\`monospace-text\`](?path=/docs/components-text-styles-monospace-text--docs): identifiers that are not compared as numbers.`,components:{},events:[]}}},z={name:`Amount in dollars`,args:{innerHTML:`<p class="cf-numeric-text">$48,200.00</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`Percentage`,args:{innerHTML:`<p class="cf-numeric-text">62.5%</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},V={name:`Count`,args:{innerHTML:`<p class="cf-numeric-text">1,284,903</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},it=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
   "name": "Amount in dollars",
   "args": {
     "innerHTML": "<p class=\\"cf-numeric-text\\">$48,200.00</p>"
@@ -546,31 +546,31 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A heading that opens a section of a page: use \`section-heading\`.
-- A heading for a card or a subsection: use \`subheading\`.
-- A larger title for a cover or a hero area: use \`heading\` with the display sizes.
-- A heading that needs a level other than 1 with this size: use \`heading\`, which sets level and size separately.
+- A heading that opens a section of a page: use [\`section-heading\`](?path=/docs/components-text-styles-section-heading--docs).
+- A heading for a card or a subsection: use [\`subheading\`](?path=/docs/components-text-styles-subheading--docs).
+- A larger title for a cover or a hero area: use [\`heading\`](?path=/docs/components-content-heading--docs) with the display sizes.
+- A heading that needs a level other than 1 with this size: use [\`heading\`](?path=/docs/components-content-heading--docs), which sets level and size separately.
 
 ## Content rules
 
 1. The title names the subject of the page in sentence case, with no final period: "Greenfield landing zone status".
 2. A page has exactly 1 page title.
-3. The title is 2 to 10 words. A longer title belongs in \`lead-paragraph\`.
-4. An \`eyebrow-label\` may sit above the title to name the account or program.
+3. The title is 2 to 10 words. A longer title belongs in [\`lead-paragraph\`](?path=/docs/components-text-styles-lead-paragraph--docs).
+4. An [\`eyebrow-label\`](?path=/docs/components-text-styles-eyebrow-label--docs) may sit above the title to name the account or program.
 
 ## Accessibility
 
 - 1.3.1 Info and relationships and 2.4.6 Headings and labels: the page title is a level 1 heading element.
-- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.primary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.canvas\`](?path=/story/tokens-colors--all) and [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.4 Resize text and 1.4.10 Reflow: the title wraps and does not clip at 320 CSS pixels and 200 percent text.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`eyebrow-label\`: the line above a page title.
-- \`lead-paragraph\`: the paragraph under a page title.
-- \`heading\`: sets heading level and size separately.
-- \`section-heading\`, \`subheading\`: the next levels of the outline.`,components:{},events:[]}}},U={name:`Status page title`,args:{innerHTML:`<h1 class="cf-page-title">Landing zone status</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W={name:`Project status title`,args:{innerHTML:`<h1 class="cf-page-title">Records data lake project status</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},G={name:`Long title`,args:{innerHTML:`<h1 class="cf-page-title">Quarterly cloud platform results, onboarding progress, and open security findings for the third quarter of 2026</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},st=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+- [\`eyebrow-label\`](?path=/docs/components-text-styles-eyebrow-label--docs): the line above a page title.
+- [\`lead-paragraph\`](?path=/docs/components-text-styles-lead-paragraph--docs): the paragraph under a page title.
+- [\`heading\`](?path=/docs/components-content-heading--docs): sets heading level and size separately.
+- [\`section-heading\`](?path=/docs/components-text-styles-section-heading--docs), [\`subheading\`](?path=/docs/components-text-styles-subheading--docs): the next levels of the outline.`,components:{},events:[]}}},U={name:`Status page title`,args:{innerHTML:`<h1 class="cf-page-title">Landing zone status</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W={name:`Project status title`,args:{innerHTML:`<h1 class="cf-page-title">Records data lake project status</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},G={name:`Long title`,args:{innerHTML:`<h1 class="cf-page-title">Quarterly cloud platform results, onboarding progress, and open security findings for the third quarter of 2026</h1>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},st=[`Sample1`,`Sample2`,`Sample3`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
   "name": "Status page title",
   "args": {
     "innerHTML": "<h1 class=\\"cf-page-title\\">Landing zone status</h1>"
@@ -618,9 +618,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- The title of the whole page: use \`page-title\`.
-- The heading of a subsection, a card, or a panel: use \`subheading\`.
-- A heading whose size and level differ from this pairing: use \`heading\`.
+- The title of the whole page: use [\`page-title\`](?path=/docs/components-text-styles-page-title--docs).
+- The heading of a subsection, a card, or a panel: use [\`subheading\`](?path=/docs/components-text-styles-subheading--docs).
+- A heading whose size and level differ from this pairing: use [\`heading\`](?path=/docs/components-content-heading--docs).
 
 ## Content rules
 
@@ -631,15 +631,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.1 Info and relationships and 2.4.6 Headings and labels: the section heading is a heading element at level 2. Levels are not skipped.
-- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.primary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.canvas\`](?path=/story/tokens-colors--all) and [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.4 Resize text and 1.4.10 Reflow: the heading wraps and does not clip at 320 CSS pixels and 200 percent text.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`page-title\`: the level 1 title above the sections.
-- \`subheading\`: the level 3 and level 4 headings inside a section.
-- \`heading\`: sets heading level and size separately.`,components:{},events:[]}}},K={name:`Findings heading`,args:{innerHTML:`<h2 class="cf-section-heading">Open security findings</h2>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},q={name:`Requirements heading`,args:{innerHTML:`<h2 class="cf-section-heading">Requirements</h2>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},J={name:`Responsibilities heading`,args:{innerHTML:`<h2 class="cf-section-heading">Responsibilities</h2>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Y=[`Sample1`,`Sample2`,`Sample3`],K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
+- [\`page-title\`](?path=/docs/components-text-styles-page-title--docs): the level 1 title above the sections.
+- [\`subheading\`](?path=/docs/components-text-styles-subheading--docs): the level 3 and level 4 headings inside a section.
+- [\`heading\`](?path=/docs/components-content-heading--docs): sets heading level and size separately.`,components:{},events:[]}}},K={name:`Findings heading`,args:{innerHTML:`<h2 class="cf-section-heading">Open security findings</h2>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},q={name:`Requirements heading`,args:{innerHTML:`<h2 class="cf-section-heading">Requirements</h2>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},J={name:`Responsibilities heading`,args:{innerHTML:`<h2 class="cf-section-heading">Responsibilities</h2>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Y=[`Sample1`,`Sample2`,`Sample3`],K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
   "name": "Findings heading",
   "args": {
     "innerHTML": "<h2 class=\\"cf-section-heading\\">Open security findings</h2>"
@@ -688,9 +688,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A heading that opens a major section: use \`section-heading\`.
-- A label for a single form field: use \`label-text\`.
-- A heading that needs a size from another type role: use \`heading\`.
+- A heading that opens a major section: use [\`section-heading\`](?path=/docs/components-text-styles-section-heading--docs).
+- A label for a single form field: use [\`label-text\`](?path=/docs/components-text-styles-label-text--docs).
+- A heading that needs a size from another type role: use [\`heading\`](?path=/docs/components-content-heading--docs).
 
 ## Content rules
 
@@ -701,15 +701,15 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Accessibility
 
 - 1.3.1 Info and relationships and 2.4.6 Headings and labels: the subheading is a heading element at the level that fits the outline. Levels are not skipped.
-- 1.4.3 Contrast (minimum): \`color.text.primary\` meets 4.5:1 on \`color.background.canvas\` and \`color.background.surface\` in both modes.
+- 1.4.3 Contrast (minimum): [\`color.text.primary\`](?path=/story/tokens-colors--all) meets 4.5:1 on [\`color.background.canvas\`](?path=/story/tokens-colors--all) and [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes.
 - 1.4.4 Resize text and 1.4.10 Reflow: the heading wraps and does not clip at 320 CSS pixels and 200 percent text.
 - ARIA pattern: none.
 
 ## Related items
 
-- \`section-heading\`: the heading level above.
-- \`heading\`: sets heading level and size separately.
-- \`card\`: its title part uses a heading at the level that fits the page.`,components:{},events:[]}}},X={name:`Network subheading`,args:{innerHTML:`<h3 class="cf-subheading">Network connectivity</h3>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Z={name:`Access subheading`,args:{innerHTML:`<h3 class="cf-subheading">Identity and access</h3>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Q={name:`Cost subheading`,args:{innerHTML:`<h3 class="cf-subheading">Cost controls</h3>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nn=[`Sample1`,`Sample2`,`Sample3`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+- [\`section-heading\`](?path=/docs/components-text-styles-section-heading--docs): the heading level above.
+- [\`heading\`](?path=/docs/components-content-heading--docs): sets heading level and size separately.
+- [\`card\`](?path=/docs/components-cards-card--docs): its title part uses a heading at the level that fits the page.`,components:{},events:[]}}},X={name:`Network subheading`,args:{innerHTML:`<h3 class="cf-subheading">Network connectivity</h3>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Z={name:`Access subheading`,args:{innerHTML:`<h3 class="cf-subheading">Identity and access</h3>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Q={name:`Cost subheading`,args:{innerHTML:`<h3 class="cf-subheading">Cost controls</h3>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nn=[`Sample1`,`Sample2`,`Sample3`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
   "name": "Network subheading",
   "args": {
     "innerHTML": "<h3 class=\\"cf-subheading\\">Network connectivity</h3>"
