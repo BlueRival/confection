@@ -35,9 +35,3 @@ npm install ./packages/design-system
 <p><a class="br-button br-button--primary" href="/oss/confection/how-to-use">Read the confection guide</a></p>
 
 <p class="confection-intro">Every version of confection before <code>1.0.0</code> is a beta. A minor update such as <code>0.2.0</code> to <code>0.3.0</code> may require changes to your app. The change log lists them.</p>
-
-<div class="confection-request">
-<h3>A component for your app</h3>
-<p>If your app needs another component, tell BlueRival where you'd use it. Describe what the component should do there.</p>
-<p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20confection%20page%2C%20after%20the%20instructions">Request a custom component</a></p>
-</div>

@@ -231,3 +231,9 @@
   font-size: 26px;
   line-height: 1.3;
 }
+
+/* The section of the project page that asks for a component: a strip with a ground of its own. */
+.site-chapter[aria-labelledby="custom-title"] {
+  border-block: 1px solid var(--br-color-brand-cyan);
+  background: var(--br-color-brand-ink);
+}

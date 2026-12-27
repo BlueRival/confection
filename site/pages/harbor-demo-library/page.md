@@ -11,8 +11,8 @@ Developers can browse 22 groups or search by name. Find a data table, check when
 Designers can browse the elements and see how each looks in light and dark. Harbor uses navy and gold, fine lines and a 4-pixel corner radius. Headings use Source Serif 4, body text uses Inter and code uses Fira Code.
 
 <div class="confection-request">
-<h3>Find the behavior you need</h3>
-<p>As you browse, try a component's settings to see what it can do. You can request a component if the behavior you need is missing from the library.</p>
+<h3>On next sprint's list again</h3>
+<p>The scheduler has been on the list since spring, and people still keep the bookings in a spreadsheet. A scheduler in your library could handle the bookings in this app and in the next one.</p>
 <p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20Harbor%20library%20page%2C%20under%20the%20introduction">Request a custom component</a></p>
 </div>
 
@@ -52,7 +52,7 @@ Copy or download the complete Harbor brand file. Change the settings to match yo
 [Full-size Harbor component library](/oss/confection/harbor-demo-library/_assets/library/index)
 
 <div class="confection-request">
-<h3>A component you couldn't find</h3>
-<p>You can email BlueRival if you didn't find what you needed. If a component came close, mention what else you need it to do.</p>
+<h3>The sketch showed more</h3>
+<p>The design had a seat map. The release had a dropdown of seat numbers, because the library had no seat map. A component made from the original sketch could show which seats are side by side.</p>
 <p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20Harbor%20library%20page%2C%20under%20the%20browser">Request a custom component</a></p>
 </div>
