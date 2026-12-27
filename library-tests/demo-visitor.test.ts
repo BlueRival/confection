@@ -1,4 +1,4 @@
-// A visitor of the demo libraries of the website, in each engine: finds a component in the menu and switches the theme. The engines do not wait for
+// A visitor of the page of the demo libraries, in each engine: finds a component in the menu, switches the theme and chooses another company. The engines do not wait for
 // each other, so the test has an `expect` of its own.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,8 @@ import { ENGINE_NAMES, launch } from './engines.ts';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PAGES = path.join(ROOT, 'site', 'pages');
 const brands = fs.readdirSync(path.join(PAGES, 'overview', 'public', 'brands')).map((file) => path.basename(file, '.json'));
-const publicOf = (brand: string): string => path.join(PAGES, `${brand}-demo-library`, 'public');
+const PAGE = path.join(PAGES, 'demo-library');
+const ASSETS = '/oss/confection/demo-library/_assets/';
 
 const ORIGIN = 'https://demo.test';
 const TYPES: Readonly<Record<string, string>> = {
@@ -19,8 +20,13 @@ const TYPES: Readonly<Record<string, string>> = {
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
 };
-// The page around the demo, cut down to the button of the website and the frame.
-const AROUND = `<!doctype html><button class="confection-theme" hidden>Dark mode</button><iframe title="demo" src="/library/index.html" width="1200" height="800"></iframe><script src="/theme.js"></script>`;
+// The page of the website, cut down to the HTML of our own, with its scripts.
+const AROUND = `<!doctype html><style>iframe{width:1200px;height:800px}</style>${fs.readFileSync(path.join(PAGE, 'page.md'), 'utf8').replaceAll(/^```.*$/gmu, '')}<script src="/theme.js"></script><script src="${ASSETS}demo-library.js"></script>`;
+// The file of an address. The website serves a page without .html at its end.
+const fileOf = (pathname: string): string => {
+  const file = pathname === '/theme.js' ? path.join(ROOT, 'site', 'public', 'theme.js') : path.join(PAGE, 'public', pathname.replace(ASSETS, ''));
+  return path.extname(file) === '' ? `${file}.html` : file;
+};
 
 // Each engine opens another brand, at the same time.
 describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[index % brands.length] ?? ''] as const))(
@@ -39,7 +45,7 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
         if (pathname === '/') {
           return route.fulfill({ contentType: 'text/html', body: AROUND });
         }
-        const file = path.join(pathname === '/theme.js' ? path.join(ROOT, 'site', 'public') : publicOf(brand), pathname);
+        const file = fileOf(pathname);
         if (origin !== ORIGIN || !fs.existsSync(file)) {
           faults.push(`asked for ${route.request().url()}`);
           return route.abort();
@@ -52,13 +58,13 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
     const openPage = async (): Promise<Page> => {
       const page = await context.newPage();
       page.on('pageerror', ({ message }) => faults.push(message));
-      await page.goto(`${ORIGIN}/`);
+      await page.goto(`${ORIGIN}/?brand=${brand}`);
       return page;
     };
 
     it('opens a component from the menu, and has one theme for the page and the demo', async ({ expect }) => {
       const page = await openPage();
-      const demo = page.frameLocator('iframe[title="demo"]');
+      const demo = page.frameLocator('iframe[name="demo-library"]');
       const shown = demo.frameLocator('#storybook-preview-iframe');
       await shown.getByRole('heading', { name: 'Component library' }).waitFor();
       await demo.locator('[data-item-id="components-actions"]').click();
@@ -68,16 +74,42 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
       const theme = shown.locator('html');
       const paper = (): Promise<string> => shown.locator('.sbdocs-wrapper').evaluate((one) => getComputedStyle(one).backgroundColor);
       const button = page.locator('.confection-theme');
-      await expect.poll(() => theme.getAttribute('data-theme')).toBe('light');
-      const white = await paper();
-      await button.click();
       await expect.poll(() => theme.getAttribute('data-theme')).toBe('dark');
-      await expect.poll(paper).not.toBe(white);
-      await demo.getByRole('button', { name: /dark/i }).first().click();
-      await demo.getByRole('option', { name: 'Light' }).click();
+      expect(await button.getAttribute('aria-pressed')).toBe('true');
+      const dark = await paper();
+      await button.click();
       await expect.poll(() => theme.getAttribute('data-theme')).toBe('light');
-      await expect.poll(() => button.getAttribute('aria-pressed')).toBe('false');
-      await expect.poll(paper).toBe(white);
+      await expect.poll(paper).not.toBe(dark);
+      await demo.getByRole('button', { name: /light/i }).first().click();
+      await demo.getByRole('option', { name: 'Dark' }).click();
+      await expect.poll(() => theme.getAttribute('data-theme')).toBe('dark');
+      await expect.poll(() => button.getAttribute('aria-pressed')).toBe('true');
+      await expect.poll(paper).toBe(dark);
+      expect(faults).toEqual([]);
+    });
+
+    it('changes the brand file and the library with the company, by keyboard too, and keeps the component that is open', async ({ expect }) => {
+      const page = await openPage();
+      const demo = page.frameLocator('iframe[name="demo-library"]');
+      const shown = demo.frameLocator('#storybook-preview-iframe');
+      const isOf = async (name: string): Promise<void> => {
+        await expect.poll(() => page.getByRole('radio', { name }).isChecked()).toBe(true);
+        expect(await page.locator('.confection-brand:visible').getAttribute('data-brand')).toBe(name);
+        await page.waitForFunction((part) => document.querySelector('iframe')?.contentWindow?.location.pathname.includes(part), `/${name}/`);
+      };
+      await isOf(brand);
+      await demo.locator('[data-item-id="components-actions"]').click();
+      await demo.locator('[data-item-id="components-actions-button"]').click();
+      await demo.locator('[data-item-id="components-actions-button--docs"]').click();
+      await shown.locator('#storybook-docs h1', { hasText: 'Button' }).waitFor();
+      // The company beside this one. WebKit does not go from the last radio button on to the first.
+      const back = brand === brands.at(-1);
+      const next = brands[brands.indexOf(brand) + (back ? -1 : 1)] ?? '';
+      await page.getByRole('radio', { name: brand }).focus();
+      await page.keyboard.press(back ? 'ArrowLeft' : 'ArrowRight');
+      await isOf(next);
+      await shown.locator('#storybook-docs h1', { hasText: 'Button' }).waitFor();
+      expect(new URL(page.url()).search).toBe(`?brand=${next}`);
       expect(faults).toEqual([]);
     });
   },

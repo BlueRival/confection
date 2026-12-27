@@ -1,0 +1,9 @@
+schema: 2
+type: content
+label: 'Demo library'
+title: 'Demo component library built with confection - BlueRival'
+description: 'Browse 350 components and layouts in the style of three sample brands. Test samples with your own data and download a brand file to build your library.'
+scripts: [demo-library.js]
+hero:
+  title: 'Browse one component library in three styles'
+  lead: "confection is a free, open source tool for making web app components that match a company's brand. In this sample library, switch between three made-up brands, try a button in dark mode or test a table with your own data."

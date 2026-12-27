@@ -1,4 +1,4 @@
-// The demo library of each brand: the application that its Storybook is built from, and what the page of the brand gets.
+// The demo library of each brand: the application that its Storybook is built from, and what the page gets.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -36,38 +36,38 @@ const run = (): Promise<string[]> => writeDemoLibraries(folders, build, browse);
 
 beforeEach(() => {
   root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'demo-libraries-')));
-  folders = { root: path.resolve(import.meta.dirname, '..', '..'), brands: at('brands'), pages: at('pages'), work: at('work') };
+  folders = { root: path.resolve(import.meta.dirname, '..', '..'), brands: at('brands'), libraries: at('libraries'), work: at('work') };
   write('brands/harbor.json', '{"name":"Harbor"}');
   write('brands/orchard.json', '{"name":"Orchard"}');
-  write('pages/harbor-demo-library/page.md', 'text');
 });
 afterEach(() => removeWhole(root));
 
 describe('the demo library of each brand', () => {
   it('is the Storybook of the library of that brand, set up as the README says', async () => {
     expect((await run()).toSorted()).toEqual(['Wrote the demo library of harbor.', 'Wrote the demo library of orchard.']);
-    expect(read('pages/harbor-demo-library/public/library/index.html')).toBe('harbor.json');
-    expect(read('pages/orchard-demo-library/public/library/index.html')).toBe('orchard.json');
-    expect(read('pages/orchard-demo-library/public/library/main.js')).toContain("'design-system/storybook'");
+    expect(read('libraries/harbor/index.html')).toBe('harbor.json');
+    expect(read('libraries/orchard/index.html')).toBe('orchard.json');
+    expect(read('libraries/orchard/main.js')).toContain("'design-system/storybook'");
   });
 
   it('has the licenses of the library and its fonts', async () => {
     await run();
-    expect(read('pages/harbor-demo-library/public/library/LICENSE')).toBe('MIT');
-    expect(read('pages/harbor-demo-library/public/library/THIRD-PARTY-LICENSES.txt')).toBe('the fonts');
+    expect(read('libraries/harbor/LICENSE')).toBe('MIT');
+    expect(read('libraries/harbor/THIRD-PARTY-LICENSES.txt')).toBe('the fonts');
   });
 
   it('says what it was made from', async () => {
     await run();
-    expect(JSON.parse(read('pages/harbor-demo-library/public/library', MADE_FROM))).toEqual({ source: expect.stringMatching(/^[0-9a-f]{64}$/u) });
+    expect(JSON.parse(read('libraries/harbor', MADE_FROM))).toEqual({ source: expect.stringMatching(/^[0-9a-f]{64}$/u) });
   });
 
-  it('replaces what an earlier run wrote, and leaves the text of the page', async () => {
+  it('replaces what an earlier run wrote, and leaves the other files of the page', async () => {
     await run();
-    write('pages/harbor-demo-library/public/library/old.js', '');
+    write('libraries/harbor/old.js', '');
+    write('libraries/other.txt', 'text');
     await run();
-    expect(fs.existsSync(at('pages/harbor-demo-library/public/library/old.js'))).toBe(false);
-    expect(read('pages/harbor-demo-library/page.md')).toBe('text');
+    expect(fs.existsSync(at('libraries/harbor/old.js'))).toBe(false);
+    expect(read('libraries/other.txt')).toBe('text');
   });
 });
 

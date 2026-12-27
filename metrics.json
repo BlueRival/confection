@@ -18,14 +18,14 @@
     "test:specs": 1891,
     "test:minify": 4,
     "test:match-font": 4,
-    "test:packaging": 96,
+    "test:packaging": 98,
     "test:frameworks": 81
   },
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.4.21",
-    "minutes": 139.2
+    "version": "0.4.27",
+    "minutes": 126.7
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",

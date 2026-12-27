@@ -23,8 +23,8 @@ const store = (theme) => {
   }
 };
 
-const computer = () => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-const first = /[?&]globals=[^&]*theme:(?<theme>light|dark)/u.exec(decodeURIComponent(location.search))?.groups?.theme ?? stored() ?? computer();
+// Dark is on until the visitor turns it off, as on the page around the demo.
+const first = /[?&]globals=[^&]*theme:(?<theme>light|dark)/u.exec(decodeURIComponent(location.search))?.groups?.theme ?? stored() ?? 'dark';
 
 // The menu starts in the theme of the page around it.
 addons.setConfig({ theme: themeOf(LOOKS, first) });

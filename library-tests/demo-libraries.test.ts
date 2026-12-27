@@ -1,4 +1,4 @@
-// The demo libraries of the website, site/pages/<brand>-demo-library: each shows the library as it is now, and its page shows the brand file it was
+// The demo libraries of the website, site/pages/demo-library: each shows the library as it is now, and the page shows the brand file it was
 // built from. demo-visitor.test.ts uses them in the browsers.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,8 +13,8 @@ const PAGES = path.join(ROOT, 'site', 'pages');
 const BRANDS = path.join(PAGES, 'overview', 'public', 'brands');
 const brands = fs.readdirSync(BRANDS).map((file) => path.basename(file, '.json'));
 const read = (...parts: string[]): string => fs.readFileSync(path.join(...parts), 'utf8');
-const pageOf = (brand: string): string => path.join(PAGES, `${brand}-demo-library`);
-const libraryOf = (brand: string): string => path.join(pageOf(brand), 'public', 'library');
+const PAGE = path.join(PAGES, 'demo-library');
+const libraryOf = (brand: string): string => path.join(PAGE, 'public', 'library', brand);
 
 describe.each(brands)('the demo library of %s', (brand) => {
   it('was built from the library as it is now. If not, run npm run -s build:all and then npm run -s build:site-demo', () => {
@@ -31,11 +31,12 @@ describe.each(brands)('the demo library of %s', (brand) => {
     expect(stories).toHaveLength(items.flatMap(({ samples }) => samples).length);
   });
 
-  it('has a page that shows the whole brand file, offers it as a file, and is linked from the project page', () => {
-    const page = read(pageOf(brand), 'page.md');
+  it('is on the page, which shows the whole brand file, offers it as a file, offers the brand as a choice, and is linked from the project page', () => {
+    const page = read(PAGE, 'page.md');
     const [, shown] = new RegExp(`\`\`\`javascript ${brand}\\.json\\n(.*?)\`\`\``, 's').exec(page) ?? [];
     expect(shown?.trim()).toBe(read(BRANDS, `${brand}.json`).trim());
     expect(page).toContain(`href="/oss/confection/overview/_assets/brands/${brand}.json" download=`);
-    expect(read(PAGES, 'overview', 'examples', '1-try.md')).toContain(`href="/oss/confection/${brand}-demo-library"`);
+    expect(page).toContain(`type="radio" name="confection-brand" value="${brand}"`);
+    expect(read(PAGES, 'overview', 'examples', '1-try.md')).toContain(`href="/oss/confection/demo-library?brand=${brand}"`);
   });
 });

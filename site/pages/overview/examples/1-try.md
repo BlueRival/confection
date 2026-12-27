@@ -56,9 +56,9 @@ confection is a free, open source tool that builds a component library from one 
 The component browser is a catalog with a page for each of the library's 350 components and layouts. Change a component's settings, read its code, look up design tokens (the named colors, sizes and fonts), and copy or download the brand file.
 
 <div class="confection-browsers">
-<a class="confection-browser confection-look-harbor" href="/oss/confection/harbor-demo-library"><strong>Harbor component browser</strong><em>Open component browser</em></a>
-<a class="confection-browser confection-look-orchard" href="/oss/confection/orchard-demo-library"><strong>Orchard component browser</strong><em>Open component browser</em></a>
-<a class="confection-browser confection-look-voltage" href="/oss/confection/voltage-demo-library"><strong>Voltage component browser</strong><em>Open component browser</em></a>
+<a class="confection-browser confection-look-harbor" href="/oss/confection/demo-library?brand=harbor"><strong>Harbor component browser</strong><em>Open component browser</em></a>
+<a class="confection-browser confection-look-orchard" href="/oss/confection/demo-library?brand=orchard"><strong>Orchard component browser</strong><em>Open component browser</em></a>
+<a class="confection-browser confection-look-voltage" href="/oss/confection/demo-library?brand=voltage"><strong>Voltage component browser</strong><em>Open component browser</em></a>
 </div>
 
 ### Explore the parcel app

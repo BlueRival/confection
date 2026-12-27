@@ -47,6 +47,6 @@ describe('the demos of the website', () => {
     expect(await writeSite(root)).toEqual(['Wrote the demo of harbor: 1 scripts.', 'Wrote the demo library of harbor.']);
     const pages = path.join(root, 'site', 'pages');
     expect(fs.existsSync(path.join(pages, 'overview', 'public', 'demo', 'harbor', 'html', 'cf-button.js'))).toBe(true);
-    expect(fs.readFileSync(path.join(pages, 'harbor-demo-library', 'public', 'library', 'index.html'), 'utf8')).toBe('styles.css');
+    expect(fs.readFileSync(path.join(pages, 'demo-library', 'public', 'library', 'harbor', 'index.html'), 'utf8')).toBe('styles.css');
   });
 });
