@@ -91,16 +91,11 @@ each spec file.
 | actions/floating-action-button               | [elements/components/actions/floating-action-button.md](elements/components/actions/floating-action-button.md)                             |
 | actions/icon-button                          | [elements/components/actions/icon-button.md](elements/components/actions/icon-button.md)                                                   |
 | actions/link                                 | [elements/components/actions/link.md](elements/components/actions/link.md)                                                                 |
+| actions/print-this-page                      | [elements/components/actions/print-this-page.md](elements/components/actions/print-this-page.md)                                           |
 | actions/segmented-control                    | [elements/components/actions/segmented-control.md](elements/components/actions/segmented-control.md)                                       |
 | actions/skip-link                            | [elements/components/actions/skip-link.md](elements/components/actions/skip-link.md)                                                       |
 | actions/speed-dial                           | [elements/components/actions/speed-dial.md](elements/components/actions/speed-dial.md)                                                     |
 | actions/split-button                         | [elements/components/actions/split-button.md](elements/components/actions/split-button.md)                                                 |
-| brand-identity/brand-band                    | [elements/components/brand-identity/brand-band.md](elements/components/brand-identity/brand-band.md)                                       |
-| brand-identity/confidential-label            | [elements/components/brand-identity/confidential-label.md](elements/components/brand-identity/confidential-label.md)                       |
-| brand-identity/exit-this-page                | [elements/components/brand-identity/exit-this-page.md](elements/components/brand-identity/exit-this-page.md)                               |
-| brand-identity/phase-tag                     | [elements/components/brand-identity/phase-tag.md](elements/components/brand-identity/phase-tag.md)                                         |
-| brand-identity/print-this-page               | [elements/components/brand-identity/print-this-page.md](elements/components/brand-identity/print-this-page.md)                             |
-| brand-identity/site-identifier               | [elements/components/brand-identity/site-identifier.md](elements/components/brand-identity/site-identifier.md)                             |
 | callouts/callout                             | [elements/components/callouts/callout.md](elements/components/callouts/callout.md)                                                         |
 | callouts/error-callout                       | [elements/components/callouts/error-callout.md](elements/components/callouts/error-callout.md)                                             |
 | callouts/key-insight-box                     | [elements/components/callouts/key-insight-box.md](elements/components/callouts/key-insight-box.md)                                         |
@@ -115,6 +110,7 @@ each spec file.
 | cards/status-card                            | [elements/components/cards/status-card.md](elements/components/cards/status-card.md)                                                       |
 | cards/summary-card                           | [elements/components/cards/summary-card.md](elements/components/cards/summary-card.md)                                                     |
 | content/block-quote                          | [elements/components/content/block-quote.md](elements/components/content/block-quote.md)                                                   |
+| content/brand-band                           | [elements/components/content/brand-band.md](elements/components/content/brand-band.md)                                                     |
 | content/code-block                           | [elements/components/content/code-block.md](elements/components/content/code-block.md)                                                     |
 | content/divider                              | [elements/components/content/divider.md](elements/components/content/divider.md)                                                           |
 | content/figure-and-caption                   | [elements/components/content/figure-and-caption.md](elements/components/content/figure-and-caption.md)                                     |
@@ -338,6 +334,7 @@ each spec file.
 | navigation/command-palette                   | [elements/components/navigation/command-palette.md](elements/components/navigation/command-palette.md)                                     |
 | navigation/context-menu                      | [elements/components/navigation/context-menu.md](elements/components/navigation/context-menu.md)                                           |
 | navigation/dropdown-menu                     | [elements/components/navigation/dropdown-menu.md](elements/components/navigation/dropdown-menu.md)                                         |
+| navigation/exit-this-page                    | [elements/components/navigation/exit-this-page.md](elements/components/navigation/exit-this-page.md)                                       |
 | navigation/global-search                     | [elements/components/navigation/global-search.md](elements/components/navigation/global-search.md)                                         |
 | navigation/in-page-navigation                | [elements/components/navigation/in-page-navigation.md](elements/components/navigation/in-page-navigation.md)                               |
 | navigation/language-selector                 | [elements/components/navigation/language-selector.md](elements/components/navigation/language-selector.md)                                 |
@@ -347,6 +344,7 @@ each spec file.
 | navigation/previous-and-next-pager           | [elements/components/navigation/previous-and-next-pager.md](elements/components/navigation/previous-and-next-pager.md)                     |
 | navigation/primary-navigation                | [elements/components/navigation/primary-navigation.md](elements/components/navigation/primary-navigation.md)                               |
 | navigation/side-navigation                   | [elements/components/navigation/side-navigation.md](elements/components/navigation/side-navigation.md)                                     |
+| navigation/site-identifier                   | [elements/components/navigation/site-identifier.md](elements/components/navigation/site-identifier.md)                                     |
 | navigation/stepper                           | [elements/components/navigation/stepper.md](elements/components/navigation/stepper.md)                                                     |
 | navigation/tabs                              | [elements/components/navigation/tabs.md](elements/components/navigation/tabs.md)                                                           |
 | navigation/theme-toggle                      | [elements/components/navigation/theme-toggle.md](elements/components/navigation/theme-toggle.md)                                           |
@@ -414,11 +412,13 @@ each spec file.
 | slides/two-column-slide                      | [elements/components/slides/two-column-slide.md](elements/components/slides/two-column-slide.md)                                           |
 | status/badge                                 | [elements/components/status/badge.md](elements/components/status/badge.md)                                                                 |
 | status/confidence-indicator                  | [elements/components/status/confidence-indicator.md](elements/components/status/confidence-indicator.md)                                   |
+| status/confidential-label                    | [elements/components/status/confidential-label.md](elements/components/status/confidential-label.md)                                       |
 | status/count-pill                            | [elements/components/status/count-pill.md](elements/components/status/count-pill.md)                                                       |
 | status/draft-marker                          | [elements/components/status/draft-marker.md](elements/components/status/draft-marker.md)                                                   |
 | status/freshness-banner                      | [elements/components/status/freshness-banner.md](elements/components/status/freshness-banner.md)                                           |
 | status/freshness-timestamp                   | [elements/components/status/freshness-timestamp.md](elements/components/status/freshness-timestamp.md)                                     |
 | status/incident-communication                | [elements/components/status/incident-communication.md](elements/components/status/incident-communication.md)                               |
+| status/phase-tag                             | [elements/components/status/phase-tag.md](elements/components/status/phase-tag.md)                                                         |
 | status/severity-swatch                       | [elements/components/status/severity-swatch.md](elements/components/status/severity-swatch.md)                                             |
 | status/status-dot                            | [elements/components/status/status-dot.md](elements/components/status/status-dot.md)                                                       |
 | status/status-pill                           | [elements/components/status/status-pill.md](elements/components/status/status-pill.md)                                                     |

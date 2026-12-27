@@ -62,7 +62,7 @@ const DEFAULTS = { tasks: [] as HomeTask[], news: [] as HomeNewsItem[] };
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     'home-page.css',
-    '../../brand-identity/brand-band/brand-band.css',
+    '../../content/brand-band/brand-band.css',
     '../../cards/card/card.css',
     '../../layout-primitives/cluster/cluster.css',
     '../../layout-primitives/grid/grid.css',

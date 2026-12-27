@@ -180,7 +180,7 @@ describe('a config with another prefix and other color families', () => {
 
 describe('a config with words of its own', () => {
   it('names the identifier and the account in its words, in the copy and in the stylesheet of the classes', () => {
-    const identifier = text('public', '.build', 'src', 'components', 'brand-identity', 'county-identifier', 'county-identifier.tsx');
+    const identifier = text('public', '.build', 'src', 'components', 'navigation', 'county-identifier', 'county-identifier.tsx');
     expect(identifier).toContain("tag: 'ec-county-identifier'");
     expect(identifier).toContain("@Prop() department = '';");
     const sheet = text('public', 'src', 'generated', 'elements.css');

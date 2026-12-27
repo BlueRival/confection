@@ -32,7 +32,7 @@ const DEFAULTS = { links: [] as HeaderLink[] };
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
-    '../../brand-identity/brand-band/brand-band.css',
+    '../../content/brand-band/brand-band.css',
     '../../layout-primitives/container/container.css',
     'page-header-block.css',
     'page-header-block.host.css',

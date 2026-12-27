@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.18 - 2026-12-27
+
+- Changed: the component browser has no group "Brand identity". Its six items are in Navigation, Actions, Status and Content. Their names and addresses in the package stay; a saved link to one of their pages in a component browser changes.
+
 ## 0.4.17 - 2026-12-27
 
 - Internal: the support desk app of the website opens on a page of its own.
