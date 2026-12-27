@@ -6,6 +6,16 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.13.0 - 2026-12-27
+
+- Added: `color.blend` in the brand file, with `none`, `gradient` or `stripes`. The brand line and the main button follow it.
+- Added: `metaLinks` on the page footer block and `label` on the site identifier.
+- Added: the tokens `radius.action` for buttons and `radius.overlay` for dialogs.
+- Changed: the brand file has no settings for single parts. To upgrade: replace `signature` and `color.roles.primaryAction: gradient` with `color.blend`. Remove `shape.containers`, `shape.badges` and `shape.shadowColor`. Remove `brandSurface`, `darkCanvas`, `primaryAction`, `accentAction` and `gradientEnd` from `color.roles`. The look follows from `shape.corners`, `color.ink` and the brand colors.
+- Changed: a brand file without `color.blend` has no line of several colors in its headers and footers. To upgrade: set `color.blend: gradient` to have one.
+- Changed: `brand.footerLink`, `terms.identifier` and `place` left the brand file. To upgrade: set `metaLinks` on the page footer block, `label` on the site identifier, and `values` on the address entry. The tag of the site identifier always ends in `-site-identifier`.
+- Changed: settings that had no effect are refused. To upgrade: remove `color.officialCell`, `color.chart`, `title`, `role` and `summary` of `color.brand[]`, `type.site`, `type.host`, `brand.site` and `compat`.
+
 ## 0.12.3 - 2026-12-27
 
 - Internal: the website calls its sample looks themes.
