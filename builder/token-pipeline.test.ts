@@ -162,20 +162,21 @@ describe('the family names of a config', () => {
 });
 
 type Values = Readonly<Record<string, string>>;
-// What is different in `values`: every value that `base` does not have, and null for every name that only `base` has.
-const changesFrom = (base: Values, values: Values): Readonly<Record<string, string | null>> => ({
-  ...Object.fromEntries(Object.entries(values).filter(([name, value]) => base[name] !== value)),
-  ...Object.fromEntries(Object.keys(base).flatMap((name) => (name in values ? [] : [[name, null]]))),
+// What is different in `values`: every value that `first` does not have, and null for every name that only `first` has.
+const changesFrom = (first: Values, values: Values): Readonly<Record<string, string | null>> => ({
+  ...Object.fromEntries(Object.entries(values).filter(([name, value]) => first[name] !== value)),
+  ...Object.fromEntries(Object.keys(first).flatMap((name) => (name in values ? [] : [[name, null]]))),
 });
 
 // Each value is recorded once: those of the dark theme where they differ from the light theme, and those of the second config where they differ from the
 // first one. Together the files hold every token of both configs.
 describe('the token values of the reference configs', () => {
-  const lean = () => runOf('one color and system fonts').outputs;
-
   it.each(CASES.filter((one) => one.fixture !== undefined))('are the same as the last proven build for $name', async ({ name, fixture }) => {
     const { light, dark } = runOf(name).outputs;
-    const recorded = { light: changesFrom(fixture === 'lean' ? {} : lean().light, light), dark: changesFrom(light, dark) };
+    const recorded = {
+      light: changesFrom(fixture === 'lean' ? {} : runOf('one color and system fonts').outputs.light, light),
+      dark: changesFrom(light, dark),
+    };
     await expect(`${JSON.stringify(recorded, null, 2)}\n`).toMatchFileSnapshot(`./fixtures/proven/${fixture}.tokens.json`);
   });
 
