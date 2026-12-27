@@ -1,6 +1,7 @@
 // How every chart is read with the keyboard, checked the same way for each one: the arrow keys go through its values in order, the tooltip and the
 // text for a screen reader say the same value, and Escape hides it. A
 // reading of a value that is no longer in the data goes away.
+import { brokenIn } from './broken-values.ts';
 import { expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { rendered } from './mount.ts';
@@ -139,9 +140,6 @@ const UNUSUAL: Readonly<Record<string, (data: readonly SampleValue[]) => SampleV
   'there is one row': (data) => data.slice(0, 1),
 };
 
-// What a value that could not be computed looks like in the drawing.
-const BROKEN = /.{0,40}(?:\bNaN\b|\bundefined\b|\bInfinity\b).{0,10}/;
-
 /** The unusual data that the chart of the sample does not draw, or draws with a place or a text that could not be computed, also while its first value is read. */
 export async function brokenBy(sample: Sample, plot: string): Promise<string[]> {
   const data = sample.settings?.['data'];
@@ -158,7 +156,7 @@ export async function brokenBy(sample: Sample, plot: string): Promise<string[]> 
       await press(area, 'ArrowRight');
     }
     const [error] = errors.mock.calls;
-    const found = error === undefined ? BROKEN.exec(host.shadowRoot?.innerHTML ?? '')?.[0] : String(error);
+    const found = error === undefined ? brokenIn(host.shadowRoot?.innerHTML ?? '')[0] : String(error);
     if (found !== undefined) {
       broken.push(`${name}: ${found}`);
     }

@@ -1,3 +1,7 @@
+## 0.5.6 - 2026-12-27
+
+- Internal: a component test no longer runs out of time on a busy machine.
+
 ## 0.5.5 - 2026-12-27
 
 - Fixed: In the component browser, "Open canvas in new tab" has the same space beside it as the first icon of the toolbar, and no longer lies under the handle for the width.
