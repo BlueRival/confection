@@ -11,6 +11,7 @@ import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { CfBarChartBase } from '../../../shared/bar-chart/bar-chart-base';
 import { barFrame } from '../../../shared/bar-chart/bar-chart.helpers';
 import type { BarFrame } from '../../../shared/bar-chart/bar-chart.helpers';
+import type { Box } from '../../../shared/label-boxes';
 import type { BarFocus } from '../../../shared/bar-chart/bar-chart.types';
 import type { BarPart, BarSeries, GroupPoint } from './grouped-bar-chart.types';
 import { textOf } from '../../../shared/language/language';
@@ -19,6 +20,8 @@ import type { TextKey } from '../../../shared/language/english';
 const FONT = 12;
 const GAP = 2;
 const MAX_MARK = 24;
+
+type Bounds = readonly [number, number, number, number];
 
 // A frame with every value of every series.
 interface GroupFrame extends BarFrame {
@@ -33,6 +36,7 @@ interface GroupFrame extends BarFrame {
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The list of series.
  * @part plot - The focusable plot area.
+ * @part reference-line - A reference line.
  * @part annotation - A note at a mark.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
@@ -142,7 +146,14 @@ export class CfGroupedBarChart extends CfBarChartBase {
   private groupFrame(w: number): GroupFrame {
     const all = this.points.flatMap((p) => this.parts.map((s) => p.values[s.key])).filter((v): v is number => typeof v === 'number');
     return {
-      ...barFrame({ labels: this.points.map((p) => p.label), values: all, w, height: this.height, fmt: this.fmt, padding: 0.3 }),
+      ...barFrame({
+        labels: this.points.map((p) => p.label),
+        values: [...all, ...(this.references ?? []).map((r) => r.value)],
+        w,
+        height: this.height,
+        fmt: this.fmt,
+        padding: 0.3,
+      }),
       values: all,
     };
   }
@@ -181,22 +192,26 @@ export class CfGroupedBarChart extends CfBarChartBase {
     });
   }
 
-  // A note at a group takes hold of the bar of its series, or else of the highest bar. The notes keep clear of the bars and of the values that show.
-  private renderNotes(f: GroupFrame, w: number, base: number, y: (v: number) => number): VNode {
-    const taken = this.points.flatMap((_, i) =>
+  // The boxes of the bars and of the values that show, which the reference lines and the notes keep clear of.
+  private marksOf(f: GroupFrame, w: number, y: (v: number) => number): Box[] {
+    return this.points.flatMap((_, i) =>
       this.drawnBars(f, i).flatMap(({ v, center, mark }) => {
         const bar = barBox({ center, mark, zero: y(0), end: y(v) });
         const value = { x: Math.min(w - 12, center), y: v >= 0 ? y(v) - 6 : y(v) + 14, text: formatValue(v, { ...this.fmt, compact: true }) };
         return this.showsValue(v, Math.max(...f.values), mark, f.x.band) ? [bar, ...labelBoxes({ values: [value] })] : [bar];
       }),
     );
+  }
+
+  // A note at a group takes hold of the bar of its series, or else of the highest bar. The notes keep clear of `taken`.
+  private renderNotes(f: GroupFrame, bounds: Bounds, taken: readonly Box[], y: (v: number) => number): VNode {
     const drawn = (this.annotations ?? []).map((a) => {
       const bars = this.drawnBars(
         f,
         this.points.findIndex((p) => p.label === a.label),
       );
       const bar = bars.find(({ key }) => key === a.series) ?? bars.toSorted((one, other) => other.v - one.v)[0];
-      return bar ? chartAnnotation({ x: bar.center, y: holdOfBar(y(0), y(bar.v)), text: a.text, bounds: [f.left, 0, w, base], taken }) : null;
+      return bar ? chartAnnotation({ x: bar.center, y: holdOfBar(y(0), y(bar.v)), text: a.text, bounds, taken }) : null;
     });
     return <g pointer-events="none">{drawn}</g>;
   }
@@ -272,6 +287,8 @@ export class CfGroupedBarChart extends CfBarChartBase {
     const { values, ticks, fmtTick, left, bottom } = f;
     const y = linearScale([nth(ticks, 0), nth(ticks, -1)], [plotH - bottom, 24]);
     const max = Math.max(...values);
+    const marks = this.marksOf(f, w, y);
+    const references = this.drawReferences(y, [left, w], marks);
     return (
       <Fragment>
         {ticks.map((t) => (
@@ -288,8 +305,9 @@ export class CfGroupedBarChart extends CfBarChartBase {
             </text>
           </Fragment>
         ))}
+        {references.lines}
         {pts.map((p, i) => this.renderGroup(p, i, f, w, plotH, y, max))}
-        {this.renderNotes(f, w, plotH - bottom, y)}
+        {this.renderNotes(f, [left, 0, w, plotH - bottom], [...marks, ...references.boxes], y)}
       </Fragment>
     );
   }

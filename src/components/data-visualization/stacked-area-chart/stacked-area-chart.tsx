@@ -53,6 +53,7 @@ interface Stack {
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The list of series.
  * @part plot - The focusable plot area.
+ * @part reference-line - A reference line.
  * @part annotation - A note at a mark.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
@@ -172,7 +173,11 @@ export class CfStackedAreaChart extends CfLineChartBase {
         tops[i]?.push(cum);
       });
     });
-    const ticks = niceTicks(0, Math.max(...dates.map((row) => this.total(row))), Math.max(2, Math.round(plotH / 64)));
+    const ticks = niceTicks(
+      0,
+      Math.max(...dates.map((row) => this.total(row)), ...this.allReferences.map((r) => r.value)),
+      Math.max(2, Math.round(plotH / 64)),
+    );
     const fmtTick = tickFormat(ticks, this.fmt);
     const left = tickColumn(ticks, fmtTick);
     const last = dates.length - 1;
@@ -303,6 +308,10 @@ export class CfStackedAreaChart extends CfLineChartBase {
         {this.series.map((s, i) => (
           <path class={`cf-line-chart__line cf-line-chart__line--s${this.slotOf(s, i)}`} d={`M${this.edge(p, i).join('L')}`}></path>
         ))}
+        {this.renderReferences(
+          p,
+          p.tops.map((tops) => tops.map((v, n) => [nth(p.xs, n), p.y(v)] as const)),
+        )}
         {this.renderNames(p)}
         {activeRow ? this.renderStackActive(p) : null}
         <g pointer-events="none">{(this.annotations ?? []).map((a) => this.renderStackNote(a, p))}</g>
