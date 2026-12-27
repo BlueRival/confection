@@ -1,3 +1,8 @@
+## 0.16.0 - 2026-12-27
+
+- Changed: a card with `href` is a link as a whole, and `cf-link-card` is removed. To upgrade: write `cf-card` for `cf-link-card`. The settings `href`, `external`, `cue`, `heading`, `heading-level`, `eyebrow` and `variant` are the same. The classes that start with `cf-link-card` are now `cf-card--link`, `cf-card__link`, `cf-card__cue`, `cf-card__cue-icon` and `cf-card__new-tab-icon`.
+- Added: a button or link with a click of its own works inside a card that is a link.
+
 ## 0.15.0 - 2026-12-27
 
 - Changed: the skip link is `<cf-link variant="skip">`, and the classes `cf-skip-link` and `cf-skip-link--visible` are removed. To upgrade: write `<cf-link variant="skip"></cf-link>` for `<a class="cf-skip-link" href="#main">Skip to main content</a>`. Keep `href` and the text only if the link goes to something other than the `main` element. Remove the link where the page uses `cf-app-shell`, which brings its own.
