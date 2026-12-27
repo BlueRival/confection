@@ -1,3 +1,7 @@
+## 0.4.15 - 2026-12-27
+
+- Added: in the component browser, the names of other components and of tokens are links to their pages.
+
 ## 0.4.14 - 2026-12-27
 
 - Internal: the website shows the three sample companies with samples of their colors, fonts, corners and lines.
