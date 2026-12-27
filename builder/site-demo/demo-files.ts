@@ -5,7 +5,7 @@ const IMPORT = /(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/gu;
 
 /** What the first group of a pattern finds in a text, each once, in order of name. */
 function namesFound(text: string, pattern: RegExp): string[] {
-  return [...new Set(Array.from(text.matchAll(pattern), (match) => match[1] ?? ''))].toSorted();
+  return [...new Set(Array.from(text.matchAll(pattern), (match) => match[1] ?? ''))].toSorted((a, b) => (a < b ? -1 : 1));
 }
 
 /** The elements with the prefix that a page names, the ones in templates included, each once, in order of name. */
