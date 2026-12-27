@@ -20,6 +20,7 @@
 4. Name the action with a verb: "Read the maintenance notice", "Renew certificate".
 5. Use sentence case and plain language. Do not use exclamation marks.
 6. Use the emergency variant only for a company emergency. Use error for every other blocking problem.
+7. Set `edge-to-edge` for a banner that runs from one edge of the window to the other, such as one above the header. Everywhere else the banner is a box with the corners of the brand.
 
 ## Accessibility
 

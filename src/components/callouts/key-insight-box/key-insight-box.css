@@ -10,8 +10,7 @@
     background: var(--cf-color-background-brand-subtle);
     border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
-    border-start-end-radius: var(--cf-radius-container);
-    border-end-end-radius: var(--cf-radius-container);
+    border-radius: var(--cf-radius-container);
     color: var(--cf-color-text-primary);
   }
 

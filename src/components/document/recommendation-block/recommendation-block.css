@@ -14,8 +14,7 @@
   /* Single: one recommendation at the end of a section, on a tinted surface. */
   .cf-recommendation-block--single {
     background: var(--cf-color-background-brand-subtle);
-    border-start-end-radius: var(--cf-radius-container);
-    border-end-end-radius: var(--cf-radius-container);
+    border-radius: var(--cf-radius-container);
   }
 
   /* List: 2 or more in a row, with no surface. */

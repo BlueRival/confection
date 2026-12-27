@@ -19,8 +19,7 @@
     border-style: solid;
     border-width: var(--cf-border-width-thin);
     border-inline-start-width: var(--cf-border-width-heavy);
-    border-start-end-radius: var(--cf-radius-container);
-    border-end-end-radius: var(--cf-radius-container);
+    border-radius: var(--cf-radius-container);
   }
 
   .cf-callout--success {

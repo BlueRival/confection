@@ -20,8 +20,15 @@
     min-inline-size: 0;
     padding: var(--cf-space-150) var(--cf-space-200);
     border-style: solid;
-    border-width: var(--cf-border-width-thin) 0;
+    border-width: var(--cf-border-width-thin);
     border-inline-start-width: var(--cf-border-width-heavy);
+    border-radius: var(--cf-radius-container);
+  }
+
+  /* A banner from one edge of the window to the other has no corners and no ends to draw. */
+  .cf-alert-banner--edge-to-edge {
+    border-inline-end-width: 0;
+    border-radius: 0;
   }
 
   .cf-alert-banner--success {
