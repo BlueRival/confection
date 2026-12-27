@@ -163,7 +163,7 @@ Choose a sample brand. The brand file and the library below change with it. To b
 
 </div>
 
-<iframe class="confection-library" name="demo" title="Component library" src="/oss/confection/demo-library/_assets/library/harbor/index"></iframe>
+<div class="confection-frames"><iframe class="confection-library" name="demo" title="Component library" src="/oss/confection/demo-library/_assets/library/harbor/index"></iframe></div>
 
 <div class="confection-request">
 <h3>A component your app still needs</h3>

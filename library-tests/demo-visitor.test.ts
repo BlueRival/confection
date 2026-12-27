@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Browser, BrowserContext, Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, describe, it } from 'vitest';
+import { MOCK_DEMO, markFrames, markedFrames } from './demo-frames.ts';
 import { ENGINE_NAMES, launch } from './engines.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -21,7 +22,7 @@ const TYPES: Readonly<Record<string, string>> = {
   '.svg': 'image/svg+xml',
 };
 // The page of the website, cut down to the HTML of our own, with its scripts.
-const AROUND = `<!doctype html><style>iframe{width:1200px;height:800px}</style>${fs.readFileSync(path.join(PAGE, 'page.md'), 'utf8').replaceAll(/^```.*$/gmu, '')}<script src="/theme.js"></script><script src="/brand.js"></script>`;
+const AROUND = `<!doctype html><style>iframe{width:1200px;height:800px}${fs.readFileSync(path.join(ROOT, 'site', 'public', 'theme.css'), 'utf8')}</style>${fs.readFileSync(path.join(PAGE, 'page.md'), 'utf8').replaceAll(/^```.*$/gmu, '')}<script src="/theme.js"></script><script src="/brand.js"></script>`;
 // The file of an address. The website serves a page without .html at its end.
 const fileOf = (pathname: string): string => {
   const file = ['/theme.js', '/brand.js'].includes(pathname)
@@ -29,6 +30,9 @@ const fileOf = (pathname: string): string => {
     : path.join(PAGE, 'public', pathname.replace(ASSETS, ''));
   return path.extname(file) === '' ? `${file}.html` : file;
 };
+
+// The radio buttons of the page, in their order.
+const order = Array.from(AROUND.matchAll(/type="radio"[^>]*value="([a-z]+)"/gu), ([, value = '']) => value);
 
 // The engines share the machine already, so an engine has one page open at a time.
 const ONE_AT_A_TIME = { concurrent: false };
@@ -40,6 +44,10 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
     let browser: Browser;
     let context: BrowserContext;
     const faults: string[] = [];
+    let looksAt: readonly string[] = [];
+    // The brand beside this one. WebKit does not go from the last radio button on to the first.
+    const back = brand === order.at(-1);
+    const next = order[order.indexOf(brand) + (back ? -1 : 1)] ?? '';
 
     beforeAll(async () => {
       browser = await launch(engine);
@@ -49,6 +57,10 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
         const { origin, pathname } = new URL(route.request().url());
         if (pathname === '/') {
           return route.fulfill({ contentType: 'text/html', body: AROUND });
+        }
+        const library = /\/library\/([a-z]+)\/index$/u.exec(pathname)?.[1];
+        if (library !== undefined && !looksAt.includes(library)) {
+          return route.fulfill({ contentType: 'text/html', body: MOCK_DEMO });
         }
         const file = fileOf(pathname);
         if (origin !== ORIGIN || !fs.existsSync(file)) {
@@ -61,19 +73,21 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
     afterEach(() => Promise.all(context.pages().map((page) => page.close())));
     afterAll(() => browser.close());
 
-    const openPage = async (): Promise<Page> => {
+    const openPage = async (libraries: readonly string[]): Promise<Page> => {
+      looksAt = libraries;
       const page = await context.newPage();
       page.on('pageerror', ({ message }) => faults.push(message));
       await page.goto(`${ORIGIN}/?brand=${brand}`);
       // The menu answers no click while the browser of the library starts, which takes over 15 seconds on a busy machine.
-      const shown = page.frameLocator('iframe[name="demo"]').frameLocator('#storybook-preview-iframe');
+      const shown = page.frameLocator('iframe:visible').frameLocator('#storybook-preview-iframe');
       await shown.getByRole('heading', { name: 'Component library' }).waitFor();
+      await page.locator('.confection-frames').evaluate((frames) => frames.scrollIntoView());
       return page;
     };
 
     it('opens a component from the menu, and has one theme for the page and the demo', ONE_AT_A_TIME, async ({ expect }) => {
-      const page = await openPage();
-      const demo = page.frameLocator('iframe[name="demo"]');
+      const page = await openPage([brand]);
+      const demo = page.frameLocator('iframe:visible');
       const shown = demo.frameLocator('#storybook-preview-iframe');
       await demo.locator('[data-item-id="components-actions"]').click();
       await demo.locator('[data-item-id="components-actions-button"]').click();
@@ -100,27 +114,41 @@ describe.concurrent.each(ENGINE_NAMES.map((engine, index) => [engine, brands[ind
       'changes the brand file and the library with the brand, by keyboard too, and keeps the component that is open',
       ONE_AT_A_TIME,
       async ({ expect }) => {
-        const page = await openPage();
-        const demo = page.frameLocator('iframe[name="demo"]');
+        const page = await openPage([brand, next]);
+        const demo = page.frameLocator('iframe:visible');
         const shown = demo.frameLocator('#storybook-preview-iframe');
         const isOf = async (name: string): Promise<void> => {
           await expect.poll(() => page.getByRole('radio', { name }).isChecked()).toBe(true);
           expect(await page.locator('.confection-brand:visible').getAttribute('data-brand')).toBe(name);
-          await page.waitForFunction((part) => document.querySelector('iframe')?.contentWindow?.location.pathname.includes(part), `/${name}/`);
+          await page.waitForFunction(
+            (part) =>
+              [...document.querySelectorAll('iframe')]
+                .find((one) => one.checkVisibility({ visibilityProperty: true }))
+                ?.contentWindow?.location.pathname.includes(part),
+            `/${name}/`,
+          );
         };
         await isOf(brand);
         await demo.locator('[data-item-id="components-actions"]').click();
         await demo.locator('[data-item-id="components-actions-button"]').click();
         await demo.locator('[data-item-id="components-actions-button--docs"]').click();
         await shown.locator('#storybook-docs h1', { hasText: 'Button' }).waitFor();
-        // The brand beside this one. WebKit does not go from the last radio button on to the first.
-        const order = await page.getByRole('radio').evaluateAll((radios) => radios.map((radio) => radio.getAttribute('value') ?? ''));
-        const back = brand === order.at(-1);
-        const next = order[order.indexOf(brand) + (back ? -1 : 1)] ?? '';
+        // Every library is loaded, and the one beside this has followed to the component, so the choice below loads nothing again.
+        await page.waitForFunction(
+          (count) =>
+            [...document.querySelectorAll('iframe')].filter(({ contentDocument }) => {
+              const preview = contentDocument?.querySelector<HTMLIFrameElement>('#storybook-preview-iframe');
+              const isThere = preview?.contentDocument?.querySelector('#storybook-docs h1')?.textContent === 'Button';
+              return isThere || Boolean(contentDocument?.querySelector('#mock-demo'));
+            }).length === count,
+          brands.length,
+        );
+        await markFrames(page);
         await page.getByRole('radio', { name: brand }).focus();
         await page.keyboard.press(back ? 'ArrowLeft' : 'ArrowRight');
         await isOf(next);
         await shown.locator('#storybook-docs h1', { hasText: 'Button' }).waitFor();
+        expect(await markedFrames(page)).toBe(brands.length);
         expect(new URL(page.url()).search).toBe(`?brand=${next}`);
         expect(faults).toEqual([]);
       },
