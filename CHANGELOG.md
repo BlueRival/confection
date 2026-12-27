@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.12 - 2026-12-27
+
+- Added: a guide that walks through building a library and using it in an app, on its own page of the website.
+
 ## 0.4.11 - 2026-12-27
 
 - Internal: the pages of the website have buttons to request a custom component.
