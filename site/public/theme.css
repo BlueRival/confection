@@ -66,7 +66,7 @@
   visibility: hidden;
 }
 
-/* The three sample brands: the fonts of their libraries, and what each brand file sets. */
+/* The themes: the fonts of their libraries, and what each brand file sets. */
 @font-face {
   font-family: "Sample Source Serif 4";
   font-weight: 400 800;
@@ -177,7 +177,7 @@
   --outline: 1px;
   --accent-line: 2px;
 }
-.confection-companies {
+.confection-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 20px;
@@ -185,7 +185,7 @@
   padding: 0;
   list-style: none;
 }
-.confection-company {
+.confection-card {
   display: grid;
   grid-row: span 11;
   grid-template-rows: subgrid;
@@ -199,31 +199,31 @@
   font-size: 17px;
   line-height: 1.5;
 }
-.confection-company h4 {
+.confection-card h4 {
   margin: 24px 0 0;
   color: var(--br-color-text-primary);
   font-size: 28px;
   line-height: 1.25;
 }
-.confection-company h5 {
+.confection-card h5 {
   margin: 24px 0 12px;
   color: var(--br-color-text-primary);
   font-size: 17px;
   line-height: 1.3;
 }
-.confection-company .confection-company-file {
+.confection-card .confection-card-file {
   margin: 6px 0 0;
 }
 
 /* The two colors, large, each with its role, its name and its value. */
-.confection-company-colors {
+.confection-card-colors {
   display: grid;
   grid-template-columns: 3fr 2fr;
   margin: 0 -24px;
   padding: 0;
   list-style: none;
 }
-.confection-company-colors li {
+.confection-card-colors li {
   display: grid;
   align-content: end;
   min-height: 132px;
@@ -232,12 +232,12 @@
   color: #ffffff;
   line-height: 1.35;
 }
-.confection-company-colors li + li {
+.confection-card-colors li + li {
   padding-inline: 16px;
   background: var(--second);
   color: var(--on-second);
 }
-.confection-company-colors span + span {
+.confection-card-colors span + span {
   font-size: 15px;
 }
 .confection-whole {
@@ -245,39 +245,39 @@
 }
 
 /* The samples: a font name in its own font, a box with the corner and the outline, and the accent line. */
-.confection-company-fonts {
+.confection-card-fonts {
   display: grid;
   gap: 10px;
   margin: 0;
 }
-.confection-company-fonts div {
+.confection-card-fonts div {
   display: grid;
   grid-template-columns: 84px minmax(0, 1fr);
   gap: 12px;
   align-items: baseline;
 }
-.confection-company-fonts dt {
+.confection-card-fonts dt {
   font-size: 15px;
 }
-.confection-company-fonts dd {
+.confection-card-fonts dd {
   margin: 0;
   color: #d4d4d8;
   font-size: 18px;
   line-height: 1.3;
 }
-.confection-company-fonts .confection-font-heading {
+.confection-card-fonts .confection-font-heading {
   font-family: var(--heading-font);
   font-size: 26px;
   font-weight: 600;
 }
-.confection-company-fonts .confection-font-text {
+.confection-card-fonts .confection-font-text {
   font-family: var(--text-font);
 }
-.confection-company-fonts .confection-font-code {
+.confection-card-fonts .confection-font-code {
   font-family: var(--code-font);
   font-size: 16px;
 }
-.confection-company-shape {
+.confection-card-shape {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
@@ -290,7 +290,7 @@
   color: #d4d4d8;
   font-size: 16px;
 }
-.confection-company-line {
+.confection-card-line {
   margin-block-start: 22px;
   padding-block-start: 8px;
   border-block-start: var(--accent-line) solid #d4d4d8;
@@ -298,7 +298,7 @@
   font-size: 16px;
 }
 /* Real companies with a similar style, each with a simplified drawing of its logo in one color. */
-.confection-company-like {
+.confection-card-like {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 12px;
@@ -306,44 +306,44 @@
   padding: 0;
   list-style: none;
 }
-.confection-company-like li {
+.confection-card-like li {
   display: grid;
   gap: 6px;
   margin: 0;
   font-size: 15px;
 }
-.confection-company-like svg {
+.confection-card-like svg {
   width: 80px;
   height: 50px;
   fill: currentColor;
   color: #d4d4d8;
 }
 /* The design system and the component library that a platform sample follows. */
-.confection-company-platform {
+.confection-card-platform {
   display: grid;
   grid-template-columns: 60px minmax(0, 1fr);
   gap: 14px;
   align-items: start;
 }
-.confection-company-platform svg {
+.confection-card-platform svg {
   width: 60px;
   height: 50px;
   fill: currentColor;
   color: #d4d4d8;
 }
-.confection-company-platform ul {
+.confection-card-platform ul {
   display: grid;
   gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.confection-company-platform li,
-.confection-company .confection-company-system {
+.confection-card-platform li,
+.confection-card .confection-card-system {
   margin: 0;
   font-size: 15px;
 }
-.confection-company .confection-company-system {
+.confection-card .confection-card-system {
   margin-block-start: 16px;
 }
 .confection-note {
@@ -402,7 +402,7 @@
   outline-offset: 3px;
 }
 
-/* The text that says who the three companies are, and the note on versions. */
+/* The text that says what the themes are, and the note on versions. */
 .confection-intro {
   margin-block: 12px 28px;
   color: var(--br-color-text-secondary);

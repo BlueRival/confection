@@ -18,7 +18,7 @@
     "test:specs": 1884,
     "test:minify": 4,
     "test:match-font": 4,
-    "test:packaging": 115,
+    "test:packaging": 116,
     "test:frameworks": 81
   },
   "vulnerabilities": 0,
