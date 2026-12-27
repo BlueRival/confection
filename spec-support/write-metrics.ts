@@ -13,7 +13,7 @@ import type { Coverage, Measured, MeasuredRelease } from './metrics.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const FILE = path.join(ROOT, 'metrics.json');
-const SUMMARIES = { builder: 'coverage/coverage-summary.json', elements: 'coverage/elements/coverage-summary.json' } as const;
+const SUMMARIES = { builder: 'coverage/builder/coverage-summary.json', elements: 'coverage/elements/coverage-summary.json' } as const;
 
 const pct = z.object({ pct: z.number() });
 const summarySchema = z.object({ total: z.object({ lines: pct, functions: pct, statements: pct, branches: pct }) });

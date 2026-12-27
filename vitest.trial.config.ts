@@ -1,4 +1,14 @@
-// The trial applications (npm run test:trial). The limit on the step that makes them only ends a step that hangs.
+// The trial applications (npm run test:trial), in two halves that a pull request runs on a machine each. The limit on the step that makes them only ends
+// a step that hangs.
 import { defineConfig } from 'vitest/config';
 
-export default defineConfig({ test: { include: ['trial-apps/*.test.ts'], hookTimeout: 300_000 } });
+const TESTS = 'trial-apps/trial-apps.test.ts';
+const half = (name: string, applications: readonly string[], include: readonly string[]) => ({
+  test: { name, include: [...include], hookTimeout: 300_000, provide: { applications: [...applications] } },
+});
+
+export default defineConfig({
+  test: {
+    projects: [half('angular-html', ['angular', 'html'], [TESTS]), half('react-vue', ['react', 'vue'], [TESTS, 'trial-apps/use-app.test.ts'])],
+  },
+});

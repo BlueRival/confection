@@ -52,7 +52,7 @@ The library achieves compatibility with as many valid, polished corporate brands
   `site/pages/overview/history.md` by hand: the release queue writes them (`RELEASING.md`).
 - Run `npm run -s sizes:write` and `npm run -s build:site-demo` before committing a change to the library, so the recorded download sizes and the
   demo libraries of the website match it. After a change to code or
-  tests, run both coverage commands and `npm run -s metrics:write` (`CONTRIBUTING.md`), so `metrics.json` holds the new numbers.
+  tests, run `npm test` and then `npm run -s metrics:write` (`CONTRIBUTING.md`), so `metrics.json` holds the new numbers.
 
 ## Procedures
 

@@ -6,7 +6,7 @@
     "sh test/real/audit-lock-files.sh"
   ],
   "test": {
-    "run": "node test/real/retry.mts 4 3 -- node_modules/.bin/playwright install --with-deps chromium firefox webkit && npm test && npm run test:coverage && npm run test:elements:coverage && npm run -s metrics:check",
+    "run": "npm run test:source && npm run -s metrics:check",
     "on": [{ "node": "26" }]
   },
   "coverage": "coverage/**/lcov.info",
@@ -18,8 +18,33 @@
       "on": [{ "node": "22.18.0" }, { "node": "22" }, { "node": "24.0.0" }, { "node": "24" }, { "node": "26.0.0" }, { "node": "26" }]
     },
     {
-      "name": "Trial applications",
-      "run": "sh test/real/trial-applications.sh",
+      "name": "Library tests",
+      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium firefox webkit\" test:library",
+      "on": [{ "node": "26" }]
+    },
+    {
+      "name": "Framework tests, Chromium",
+      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium\" test:frameworks -- --project chromium",
+      "on": [{ "node": "26" }]
+    },
+    {
+      "name": "Framework tests, Firefox",
+      "run": "sh test/real/built-tests.sh confection-*.tgz \"firefox\" test:frameworks -- --project firefox",
+      "on": [{ "node": "26" }]
+    },
+    {
+      "name": "Framework tests, WebKit",
+      "run": "sh test/real/built-tests.sh confection-*.tgz \"webkit\" test:frameworks -- --project webkit",
+      "on": [{ "node": "26" }]
+    },
+    {
+      "name": "Trial applications, Angular and HTML",
+      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium firefox webkit\" test:trial -- --project angular-html",
+      "on": [{ "node": "26" }]
+    },
+    {
+      "name": "Trial applications, React and Vue",
+      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium firefox webkit\" test:trial -- --project react-vue",
       "on": [{ "node": "26" }]
     }
   ],
@@ -32,7 +57,7 @@
     }
   ],
   "outside": ["socket"],
-  "testTimeMinutes": 15,
+  "testTimeMinutes": 8,
   "releaseTimeMinutes": 20,
   "tell": ["website"]
 }

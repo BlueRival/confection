@@ -1,5 +1,33 @@
 // Gives each rule and each style of CSS a line of its own. Decided here, without a page.
-const PIECE = /(?:"[^"]*"|'[^']*'|\([^)]*\)|\/\*(?:[^*]|\*(?!\/))*\*\/|[^;{}"'(/]|\/(?!\*))+[;{]?|[;}]/gu;
+// A string, a bracket or a comment without an end runs to the end of the text, so no part of the text is read twice.
+const TOKEN = /"[^"]*"?|'[^']*'?|\([^)]*\)?|\/\*.*?(?:\*\/|$)|[;{}]|[^;{}"'(/]+|\//gsu;
+const ENDS = [
+  ['"', '"'],
+  ["'", "'"],
+  ['(', ')'],
+  ['/*', '*/'],
+] as const;
+
+const hasNoEnd = (token: string): boolean =>
+  ENDS.some(([start, end]) => token.startsWith(start) && !(token.endsWith(end) && token.length >= start.length + end.length));
+
+/** The pieces of CSS: the start of a rule, a style, or the end of a rule. */
+function piecesOf(tokens: readonly string[]): readonly string[] {
+  const pieces: string[] = [];
+  let piece = '';
+  for (const token of tokens) {
+    if (token === '}') {
+      pieces.push(piece);
+      piece = '';
+    }
+    piece += token;
+    if (/^[;{}]$/u.test(token)) {
+      pieces.push(piece);
+      piece = '';
+    }
+  }
+  return [...pieces, piece].map((text) => text.trim()).filter((text) => text !== '');
+}
 
 const spaced = (piece: string): string => {
   const text = piece.replaceAll(/\s+/gu, ' ');
@@ -11,13 +39,13 @@ const spaced = (piece: string): string => {
 
 /** The lines of CSS, each with its indent. CSS that is not complete, as while a person types it, stays as it is. */
 export function cssLines(css: string): readonly string[] {
-  const pieces = Array.from(css.matchAll(PIECE), ([text]) => text);
-  if (pieces.join('') !== css) {
+  const tokens = Array.from(css.matchAll(TOKEN), ([text]) => text);
+  if (tokens.slice(-1).some(hasNoEnd)) {
     return css.split('\n');
   }
   const lines: string[] = [];
   let depth = 0;
-  for (const piece of pieces.map((text) => text.trim()).filter((text) => text !== '')) {
+  for (const piece of piecesOf(tokens)) {
     if (piece === '}') {
       depth = Math.max(0, depth - 1);
     }
