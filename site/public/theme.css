@@ -180,6 +180,17 @@
   --corner: 24px;
   --outline: 0;
 }
+.confection-look-material {
+  --first: #1976d2;
+  --second: #9c27b0;
+  --on-second: #ffffff;
+  --heading-font: "Sample Roboto";
+  --text-font: "Sample Roboto";
+  --code-font: ui-monospace, monospace;
+  --corner: 4px;
+  --outline: 1px;
+  --accent-line: 2px;
+}
 .confection-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));

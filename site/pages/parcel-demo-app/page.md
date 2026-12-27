@@ -4,15 +4,15 @@ confection reads a company's colors, fonts and corners from one brand file. It b
 
 This sample is a back office app, the software a company's own staff use to run the business. Track shipments, plan deliveries or review finances to see how one library supplies the parts for every screen.
 
-All the data is made up, and nothing is saved. You can compare five themes: Harbor, Orchard, Voltage, Android and iOS. The app runs the same code in every theme. Only the brand file changes, the file with the colors, fonts, corners and line thickness.
+All the data is made up, and nothing is saved. You can compare six themes: Harbor, Orchard, Voltage, Android, iOS and Material. The app runs the same code in every theme. Only the brand file changes, the file with the colors, fonts, corners and line thickness.
 
 ## Parcel app {#app}
 
-<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-page="/oss/confection/overview/_assets/app/harbor" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-page="/oss/confection/overview/_assets/app/orchard"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-page="/oss/confection/overview/_assets/app/voltage"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="android" data-page="/oss/confection/overview/_assets/app/android"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-page="/oss/confection/overview/_assets/app/ios"><span>iOS</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
+<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-page="/oss/confection/overview/_assets/app/harbor" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-page="/oss/confection/overview/_assets/app/orchard"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-page="/oss/confection/overview/_assets/app/voltage"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="android" data-page="/oss/confection/overview/_assets/app/android"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-page="/oss/confection/overview/_assets/app/ios"><span>iOS</span></label><label><input type="radio" name="confection-choice" value="material" data-page="/oss/confection/overview/_assets/app/material"><span>Material</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
 
 <div class="confection-frames"><iframe class="confection-library confection-app" name="demo" title="Parcel app" src="/oss/confection/overview/_assets/app/harbor"></iframe></div>
 
-<p class="confection-note">Android and iOS are brands of their owners, who have no connection with confection or BlueRival. The two themes imitate the look of these systems.</p>
+<p class="confection-note">Android, iOS and Material are brands of their owners, who have no connection with confection or BlueRival. The three themes imitate the look of these systems.</p>
 
 <div class="confection-chosen" data-brand="harbor">
 <p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the Harbor Brand File</a> <a href="/oss/confection/overview/_assets/app/harbor">Open the app in Harbor style on its own page</a></p>
@@ -28,6 +28,10 @@ All the data is made up, and nothing is saved. You can compare five themes: Harb
 </div>
 <div class="confection-chosen" data-brand="ios" hidden>
 <p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/ios.json" download="ios.json">Download the iOS Brand File</a> <a href="/oss/confection/overview/_assets/app/ios">Open the app in iOS style on its own page</a></p>
+</div>
+
+<div class="confection-chosen" data-brand="material" hidden>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/material.json" download="material.json">Download the Material Brand File</a> <a href="/oss/confection/overview/_assets/app/material">Open the app in Material style on its own page</a></p>
 </div>
 
 ## Things to try {#try}

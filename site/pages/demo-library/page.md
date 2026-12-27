@@ -2,9 +2,9 @@
 
 confection reads a brand file that sets a company's colors, fonts and corners. It builds a component library, a set of ready-made components for web apps and pages. Teams keep one look across their apps and do not build the same buttons and tables again.
 
-This page shows that library in five themes: Harbor, Orchard, Voltage, Android and iOS. A theme is the look that one brand file gives to every component, from the colors and fonts to the corners and lines.
+This page shows that library in six themes: Harbor, Orchard, Voltage, Android, iOS and Material. A theme is the look that one brand file gives to every component, from the colors and fonts to the corners and lines.
 
-All five have the same components and layouts, over 300 of them. Each theme has its own brand file. Every confection library comes with its own catalog.
+All six have the same components and layouts, over 300 of them. Each theme has its own brand file. Every confection library comes with its own catalog.
 
 Developers can browse by group or search by name. Find a data table, read when to use it and try it with your own data. You can change a sample's settings, data or HTML, see the result as you edit and read the sample code.
 
@@ -20,7 +20,7 @@ Designers can see how each component looks in light and dark mode, and look up 5
 
 Choose a theme. The brand file and the library below change with it. To build a library of your own, download a brand file, change it to match your brand and use it with confection.
 
-<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-page="/oss/confection/demo-library/_assets/library/harbor/index" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-page="/oss/confection/demo-library/_assets/library/orchard/index"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-page="/oss/confection/demo-library/_assets/library/voltage/index"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="android" data-page="/oss/confection/demo-library/_assets/library/android/index"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-page="/oss/confection/demo-library/_assets/library/ios/index"><span>iOS</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
+<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-page="/oss/confection/demo-library/_assets/library/harbor/index" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-page="/oss/confection/demo-library/_assets/library/orchard/index"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-page="/oss/confection/demo-library/_assets/library/voltage/index"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="android" data-page="/oss/confection/demo-library/_assets/library/android/index"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-page="/oss/confection/demo-library/_assets/library/ios/index"><span>iOS</span></label><label><input type="radio" name="confection-choice" value="material" data-page="/oss/confection/demo-library/_assets/library/material/index"><span>Material</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
 
 <div class="confection-chosen" data-brand="harbor">
 
@@ -221,9 +221,73 @@ Choose a theme. The brand file and the library below change with it. To build a 
 
 </div>
 
+<div class="confection-chosen" data-brand="material" hidden>
+
+<details class="confection-fold">
+<summary>View the brand file, material.json</summary>
+
+```javascript material.json
+{
+  "schema": 1,
+  "name": "Material",
+  "color": {
+    "palette": {
+      "light": {
+        "page": "#FFFFFF",
+        "surface": "#FFFFFF",
+        "raised": "#FFFFFF",
+        "quiet": "#F5F5F5",
+        "brand": "#1976D2",
+        "text": "#212121",
+        "mutedText": "#666666",
+        "line": "#E0E0E0",
+        "primary": "#1976D2",
+        "onPrimary": "#FFFFFF",
+        "selected": "#EDF4FB",
+        "accent": "#9C27B0",
+        "success": "#2E7D32",
+        "warning": "#ED6C02",
+        "error": "#D32F2F",
+        "info": "#0288D1"
+      },
+      "dark": {
+        "page": "#121212",
+        "surface": "#121212",
+        "raised": "#383838",
+        "quiet": "#252525",
+        "brand": "#272727",
+        "text": "#FFFFFF",
+        "mutedText": "#B8B8B8",
+        "line": "#2E2E2E",
+        "primary": "#90CAF9",
+        "onPrimary": "#131A20",
+        "selected": "#263038",
+        "accent": "#CE93D8",
+        "success": "#66BB6A",
+        "warning": "#FFA726",
+        "error": "#F44336",
+        "info": "#29B6F6"
+      }
+    }
+  },
+  "type": {
+    "headings": { "family": "Roboto" },
+    "body": { "family": "Roboto" },
+    "plain": { "family": "System Mono" }
+  },
+  "shape": { "corners": 4, "lines": "fine", "elevation": "soft" }
+}
+```
+
+</details>
+
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/material.json" download="material.json">Download the Material Brand File</a> <a href="/oss/confection/demo-library/_assets/library/material/index">Open the library in Material style on its own page</a></p>
+
+</div>
+
 <div class="confection-frames"><iframe class="confection-library" name="demo" title="Component library" src="/oss/confection/demo-library/_assets/library/harbor/index"></iframe></div>
 
-<p class="confection-note">Android and iOS are brands of their owners, who have no connection with confection or BlueRival. The two themes imitate the look of these systems.</p>
+<p class="confection-note">Android, iOS and Material are brands of their owners, who have no connection with confection or BlueRival. The three themes imitate the look of these systems.</p>
 
 <div class="confection-request">
 <h3>A component your app still needs</h3>
