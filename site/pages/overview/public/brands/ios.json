@@ -4,7 +4,36 @@
   "color": {
     "seeds": { "from": "keys", "keys": [{ "hex": "#0088FF" }, { "hex": "#34C759" }, { "hex": "#FF383C" }] },
     "roles": { "error": "seed:3", "success": "seed:2" },
-    "neutral": { "hue": "cool", "tint": "low" }
+    "palette": {
+      "light": {
+        "page": "#F2F2F7",
+        "surface": "#FFFFFF",
+        "raised": "#FFFFFF",
+        "quiet": "#F9F9FB",
+        "brand": "#F2F2F7",
+        "text": "#000000",
+        "mutedText": "#6C6C70",
+        "line": "#D1D1D6",
+        "outline": "#8E8E93",
+        "primary": "#0088FF",
+        "onPrimary": "#FFFFFF",
+        "selected": "#E5E5EA"
+      },
+      "dark": {
+        "page": "#000000",
+        "surface": "#1C1C1E",
+        "raised": "#2C2C2E",
+        "quiet": "#2C2C2E",
+        "brand": "#000000",
+        "text": "#FFFFFF",
+        "mutedText": "#AEAEB2",
+        "line": "#3A3A3C",
+        "outline": "#8E8E93",
+        "primary": "#0091FF",
+        "onPrimary": "#FFFFFF",
+        "selected": "#3A3A3C"
+      }
+    }
   },
   "type": {
     "headings": { "family": "System UI" },

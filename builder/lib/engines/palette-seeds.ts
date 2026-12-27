@@ -3,6 +3,7 @@
 import { converter } from 'culori';
 import type { Config } from '../../config/schema.ts';
 import { ROLE_BY_POSITION } from './config.ts';
+import { MIN_ACHROMATIC } from './derive.ts';
 
 type ColorSection = Config['color'];
 type Stated = Partial<Record<string, string>>;
@@ -37,6 +38,9 @@ function neutralFrom(stated: Stated): ColorSection['neutral'] {
 
 type Seeded = { readonly keys: readonly Key[]; readonly roles: NonNullable<ColorSection['roles']>; readonly brandKeys: number };
 
+// A color that is nearly gray gives no hue to make shades from. It is still used exactly where it is stated.
+const withHue = (hex: string | undefined): string | undefined => (hex === undefined || chromaOf(hex) < MIN_ACHROMATIC ? undefined : hex);
+
 // Adds the color of a meaning to the key colors, or points at the key color that it is already.
 function withMeaning(seeded: Seeded, name: (typeof MEANINGS)[number], hex: string): Seeded {
   const there = seeded.keys.findIndex((key) => key.hex.toUpperCase() === hex.toUpperCase());
@@ -57,7 +61,7 @@ function keysFrom(color: ColorSection, stated: Stated): Seeded {
   const roles = color.roles ?? {};
   return MEANINGS.reduce<Seeded>(
     (seeded, name) => {
-      const hex = stated[name];
+      const hex = withHue(stated[name]);
       return hex === undefined || roles[name] !== undefined ? seeded : withMeaning(seeded, name, hex);
     },
     { keys, roles, brandKeys: keys.length },
@@ -67,7 +71,7 @@ function keysFrom(color: ColorSection, stated: Stated): Seeded {
 const anchored = (families: NonNullable<ColorSection['families']>, stated: Stated): ColorSection['families'] =>
   families.map((family, i) => {
     const role = MEANINGS.find((name) => name === ROLE_BY_POSITION[i]);
-    const hex = role === undefined ? undefined : stated[role];
+    const hex = role === undefined ? undefined : withHue(stated[role]);
     return hex === undefined ? family : { ...family, anchor: hex };
   });
 

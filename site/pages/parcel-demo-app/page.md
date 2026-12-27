@@ -12,6 +12,8 @@ All the data is made up, and nothing is saved. You can compare five themes: Harb
 
 <div class="confection-frames"><iframe class="confection-library confection-app" name="demo" title="Parcel app" src="/oss/confection/overview/_assets/app/harbor"></iframe></div>
 
+<p class="confection-note">Android and iOS are brands of their owners, who have no connection with confection or BlueRival. The two themes imitate the look of these systems.</p>
+
 <div class="confection-chosen" data-brand="harbor">
 <p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the Harbor Brand File</a> <a href="/oss/confection/overview/_assets/app/harbor">Open the app in Harbor style on its own page</a></p>
 </div>

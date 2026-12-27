@@ -8,11 +8,17 @@ const SITE = path.resolve(import.meta.dirname, '..', 'site');
 const PUBLIC = path.join(SITE, 'pages', 'overview', 'public');
 const read = (...parts: string[]): string => fs.readFileSync(path.join(...parts), 'utf8');
 const font = z.object({ family: z.string() });
+const key = z.object({ hex: z.string() });
+const seeded = z
+  .object({ seeds: z.object({ keys: z.tuple([key, key]).rest(key) }) })
+  .transform(({ seeds: { keys } }) => [keys[0].hex, keys[1].hex] as const);
+const exact = z
+  .object({ palette: z.object({ light: z.object({ primary: z.string(), accent: z.string() }) }) })
+  .transform(({ palette: { light } }) => [light.primary, light.accent] as const);
 const brandSchema = z.object({
   name: z.string(),
-  color: z.object({
-    seeds: z.object({ keys: z.tuple([z.object({ hex: z.string() }), z.object({ hex: z.string() })]).rest(z.object({ hex: z.string() })) }),
-  }),
+  // The two colors of the brand: its first key colors, or the main and the second color of its exact palette.
+  color: z.union([seeded, exact]),
   type: z.object({ headings: font, body: font, plain: font }),
   shape: z.object({ corners: z.number(), lines: z.string() }),
 });
@@ -37,8 +43,9 @@ describe.each([...OWN_THEMES, ...PLATFORMS])('the card of %s', (id) => {
   const styles = read(PUBLIC, 'demo', id, 'styles.css');
   const card = cardOf(id);
   const look = between(theme, `.confection-look-${id} {`, '}');
-  const [primary, secondary] = brand.color.seeds.keys;
-  const width = (name: string): string => /^\d+px/u.exec(between(styles, `--cf-border-width-${name}:`, ';').trim())?.[0] ?? 'none';
+  const [primary, secondary] = brand.color;
+  const token = (name: string): string => between(styles, `--cf-${name}:`, ';').trim();
+  const width = (name: string): string => /^\d+px/u.exec(token(`border-width-${name}`))?.[0] ?? 'none';
 
   it('names the theme and offers its file', () => {
     expect(card).toContain(`<h4>${brand.name}</h4>`);
@@ -51,9 +58,9 @@ describe.each([...OWN_THEMES, ...PLATFORMS])('the card of %s', (id) => {
   });
 
   it('shows the two colors of the brand file with their values', () => {
-    expect(card).toMatch(new RegExp(`Primary.*${primary.hex}.*Secondary.*${secondary.hex}`, 'u'));
-    expect(look).toContain(`--first: ${primary.hex.toLowerCase()};`);
-    expect(look).toContain(`--second: ${secondary.hex.toLowerCase()};`);
+    expect(card).toMatch(new RegExp(`Primary.*${primary}.*Secondary.*${secondary}`, 'u'));
+    expect(look).toContain(`--first: ${primary.toLowerCase()};`);
+    expect(look).toContain(`--second: ${secondary.toLowerCase()};`);
   });
 
   it('writes the name of each font in that font, from the files of the library', () => {
@@ -66,14 +73,22 @@ describe.each([...OWN_THEMES, ...PLATFORMS])('the card of %s', (id) => {
     }
   });
 
-  it('shows the corner and the lines of the library, each with its size', () => {
+  it('shows the corner of the library with its size', () => {
     const { corners } = brand.shape;
     expect(card).toContain(corners === 0 ? 'Square corners' : `<span>${corners}px corners</span>`);
     expect(look).toContain(corners === 0 ? '--corner: 0;' : `--corner: ${corners}px;`);
-    expect(card).toContain(`<span>${width('thin')} outline</span>`);
-    expect(look).toContain(`--outline: ${width('thin')};`);
-    expect(card).toContain(`<span>${width('heavy')} accent line</span>`);
-    expect(look).toContain(`--accent-line: ${width('heavy')};`);
+  });
+
+  it('shows the outline that a card of the library has, or says that it has none', () => {
+    const isPlain = token('color-border-container') === 'var(--cf-color-background-surface)';
+    expect(card).toContain(isPlain ? '<span>No outline</span>' : `<span>${width('thin')} outline</span>`);
+    expect(look).toContain(isPlain ? '--outline: 0;' : `--outline: ${width('thin')};`);
+  });
+
+  it('shows the accent line of the library where it has one', () => {
+    const hasEdge = !token('border-width-edge').startsWith('0');
+    expect(card.includes('accent line')).toBe(hasEdge);
+    expect(card.includes(`<span>${width('edge')} accent line</span>`) && look.includes(`--accent-line: ${width('edge')};`)).toBe(hasEdge);
   });
 });
 

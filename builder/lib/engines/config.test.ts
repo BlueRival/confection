@@ -372,7 +372,7 @@ describe('normalizeConfig type', () => {
     [
       'a family that is not in the registry',
       withType({ body: { family: 'Nowhere' } }),
-      'config.type.body.family: "Nowhere" is not in the font registry. Families: Cardo, Inter, Fira Code, Aleo, Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono, Manrope, Work Sans, Source Serif 4, JetBrains Mono, Montserrat, Poppins, DM Sans, Jost, Bodoni Moda, Archivo Narrow, Courier Prime, System UI, System Mono',
+      'config.type.body.family: "Nowhere" is not in the font registry. Families: Cardo, Inter, Fira Code, Aleo, Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono, Manrope, Work Sans, Source Serif 4, JetBrains Mono, Montserrat, Poppins, DM Sans, Jost, Bodoni Moda, Archivo Narrow, Courier Prime, Roboto, System UI, System Mono',
     ],
     [
       'a category that is not the one of the family',

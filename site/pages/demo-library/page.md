@@ -113,16 +113,47 @@ Choose a theme. The brand file and the library below change with it. To build a 
   "schema": 1,
   "name": "Android",
   "color": {
-    "seeds": { "from": "keys", "keys": [{ "hex": "#6750A4" }, { "hex": "#625B71" }, { "hex": "#B3261E" }] },
-    "roles": { "error": "seed:3" },
-    "neutral": { "hue": "primary", "tint": "medium" }
+    "palette": {
+      "light": {
+        "page": "#FEF7FF",
+        "surface": "#FEF7FF",
+        "raised": "#F3EDF7",
+        "quiet": "#F3EDF7",
+        "brand": "#F3EDF7",
+        "text": "#1D1B20",
+        "mutedText": "#49454F",
+        "line": "#CAC4D0",
+        "outline": "#79747E",
+        "primary": "#6750A4",
+        "onPrimary": "#FFFFFF",
+        "selected": "#E8DEF8",
+        "accent": "#625B71",
+        "error": "#B3261E"
+      },
+      "dark": {
+        "page": "#141218",
+        "surface": "#141218",
+        "raised": "#211F26",
+        "quiet": "#211F26",
+        "brand": "#211F26",
+        "text": "#E6E0E9",
+        "mutedText": "#CAC4D0",
+        "line": "#49454F",
+        "outline": "#938F99",
+        "primary": "#D0BCFF",
+        "onPrimary": "#381E72",
+        "selected": "#4A4458",
+        "accent": "#CCC2DC",
+        "error": "#F2B8B5"
+      }
+    }
   },
   "type": {
-    "headings": { "family": "System UI" },
-    "body": { "family": "System UI" },
+    "headings": { "family": "Roboto" },
+    "body": { "family": "Roboto" },
     "plain": { "family": "System Mono" }
   },
-  "shape": { "corners": 24, "lines": "fine" }
+  "shape": { "corners": 12, "lines": "regular" }
 }
 ```
 
@@ -144,7 +175,36 @@ Choose a theme. The brand file and the library below change with it. To build a 
   "color": {
     "seeds": { "from": "keys", "keys": [{ "hex": "#0088FF" }, { "hex": "#34C759" }, { "hex": "#FF383C" }] },
     "roles": { "error": "seed:3", "success": "seed:2" },
-    "neutral": { "hue": "cool", "tint": "low" }
+    "palette": {
+      "light": {
+        "page": "#F2F2F7",
+        "surface": "#FFFFFF",
+        "raised": "#FFFFFF",
+        "quiet": "#F9F9FB",
+        "brand": "#F2F2F7",
+        "text": "#000000",
+        "mutedText": "#6C6C70",
+        "line": "#D1D1D6",
+        "outline": "#8E8E93",
+        "primary": "#0088FF",
+        "onPrimary": "#FFFFFF",
+        "selected": "#E5E5EA"
+      },
+      "dark": {
+        "page": "#000000",
+        "surface": "#1C1C1E",
+        "raised": "#2C2C2E",
+        "quiet": "#2C2C2E",
+        "brand": "#000000",
+        "text": "#FFFFFF",
+        "mutedText": "#AEAEB2",
+        "line": "#3A3A3C",
+        "outline": "#8E8E93",
+        "primary": "#0091FF",
+        "onPrimary": "#FFFFFF",
+        "selected": "#3A3A3C"
+      }
+    }
   },
   "type": {
     "headings": { "family": "System UI" },
@@ -162,6 +222,8 @@ Choose a theme. The brand file and the library below change with it. To build a 
 </div>
 
 <div class="confection-frames"><iframe class="confection-library" name="demo" title="Component library" src="/oss/confection/demo-library/_assets/library/harbor/index"></iframe></div>
+
+<p class="confection-note">Android and iOS are brands of their owners, who have no connection with confection or BlueRival. The two themes imitate the look of these systems.</p>
 
 <div class="confection-request">
 <h3>A component your app still needs</h3>
