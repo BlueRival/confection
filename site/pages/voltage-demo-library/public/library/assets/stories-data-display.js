@@ -2731,10 +2731,11 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
 }`,...lo.parameters?.docs?.source}}}})))()}var ts=t({Sample1:()=>rs,Sample2:()=>is,Sample3:()=>as,__namedExportsOrder:()=>os,default:()=>ns}),ns,rs,is,as,os;function ss(){return(ss=e((()=>{n(),ns={render:r,title:`Components/Data display/Tree view`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},expanded:{control:`object`,name:`expanded`,description:`The ids of the branches that are open.`,table:{category:`Settings`,type:{summary:`string[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the tree. Without it, the text `hierarchy` of the language of the page: "Hierarchy" in English.',table:{category:`Settings`,type:{summary:`string`}}},nodes:{control:`object`,name:`nodes`,description:`The tree, as nodes with an id, a label, and children.`,table:{category:`Settings`,type:{summary:`TreeNode[]`,detail:`export interface TreeNode {
   readonly id: string;
   readonly label: string;
+  /** Optional text beside the label, in your own words: a count, a size, a date or a state. */
   readonly detail?: string;
   readonly icon?: IconName;
   readonly children?: readonly TreeNode[];
-}`}}},selected:{control:`text`,name:`selected`,description:`The id of the selected node.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-tree-view event cf-select":{name:`cf-select`,description:"The user selected a node. `detail.id` is its id and `detail.node` is the node.",control:!1,table:{category:`Events`,type:{summary:`{ id: string; node: TreeNode; }`}}},"cf-tree-view event cf-toggle":{name:`cf-toggle`,description:"The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.",control:!1,table:{category:`Events`,type:{summary:`{ id: string; expanded: boolean; }`}}}},parameters:{docs:{description:{component:"A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection. `nodes` is an array of `{ id, label, detail, icon, children }`. `expanded` is the array of expanded node ids.\n\n`<cf-tree-view>`"}},confection:{guidance:`## When to use
+}`}}},selected:{control:`text`,name:`selected`,description:`The id of the selected node.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-tree-view event cf-select":{name:`cf-select`,description:"The user selected a node. `detail.id` is its id and `detail.node` is the node.",control:!1,table:{category:`Events`,type:{summary:`{ id: string; node: TreeNode; }`}}},"cf-tree-view event cf-toggle":{name:`cf-toggle`,description:"The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.",control:!1,table:{category:`Events`,type:{summary:`{ id: string; expanded: boolean; }`}}}},parameters:{docs:{description:{component:'A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection. `nodes` is an array of `{ id, label, detail, icon, children }`. `detail` is optional text beside the label, such as "12 files" or "4.2 GB". `expanded` is the array of expanded node ids.\n\n`<cf-tree-view>`'}},confection:{guidance:`## When to use
 
 - The data is a hierarchy of 2 or more levels that people browse by position, such as the service organization, an account folder, and a project.
 - A person needs to see where an item sits among its parents and siblings.
@@ -2750,7 +2751,7 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
 ## Content rules
 
 1. A label is the name of the node: "Harbor Supply Company", "storefront-prod".
-2. A detail adds the kind or the count: "Folder, 4 projects", "Production".
+2. The detail beside a label is optional, and it holds any text: a count ("12 files"), a size ("4.2 GB"), a state ("Archived"). Leave it out when the label says enough.
 3. Use an icon only when it separates kinds of nodes. Every node of a kind has the same icon.
 4. Name the tree by what it holds: "Service resource hierarchy".
 
@@ -2770,72 +2771,7 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
 - [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs): nested site navigation.
 - [\`data-table\`](?path=/docs/components-data-display-data-table--docs): flat lists of records.
 - [\`accordion\`](?path=/docs/components-data-display-accordion--docs), [\`disclosure\`](?path=/docs/components-data-display-disclosure--docs): single show and hide.
-- [\`org-chart-canvas\`](?path=/docs/components-diagram-org-chart-canvas--docs): a hierarchy as a diagram.`,components:{"cf-tree-view":{attributes:{label:`label`,selected:`selected`},defaults:{selected:``}}},events:[`cf-select`,`cf-toggle`]}}},rs={name:`Collapsed`,args:{selected:``,nodes:[{id:`org`,label:`Example organization`,icon:`folder-open`,children:[{id:`records`,label:`Records team`,detail:`3 projects`,icon:`folder-open`,children:[{id:`storefront-prod`,label:`storefront-prod`,icon:`document`},{id:`storefront-test`,label:`storefront-test`,icon:`document`}]},{id:`data`,label:`Data team`,detail:`2 projects`,icon:`folder-open`,children:[{id:`analytics-prod`,label:`analytics-prod`,icon:`document`}]},{id:`finance`,label:`Finance team`,detail:`1 project`,icon:`folder-open`,children:[{id:`billing-export`,label:`billing-export`,icon:`document`}]}]}],label:`Organization`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},is={name:`Branches open, one selected`,args:{selected:`storefront-prod`,nodes:[{id:`org`,label:`Example organization`,icon:`folder-open`,children:[{id:`records`,label:`Records team`,detail:`3 projects`,icon:`folder-open`,children:[{id:`storefront-prod`,label:`storefront-prod`,icon:`document`},{id:`storefront-test`,label:`storefront-test`,icon:`document`}]},{id:`data`,label:`Data team`,detail:`2 projects`,icon:`folder-open`,children:[{id:`analytics-prod`,label:`analytics-prod`,icon:`document`}]},{id:`finance`,label:`Finance team`,detail:`1 project`,icon:`folder-open`,children:[{id:`billing-export`,label:`billing-export`,icon:`document`}]}]}],expanded:[`org`,`records`,`data`],label:`Organization`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},as={name:`All open`,args:{selected:`finance`,nodes:[{id:`org`,label:`Example organization`,icon:`folder-open`,children:[{id:`records`,label:`Records team`,detail:`3 projects`,icon:`folder-open`,children:[{id:`storefront-prod`,label:`storefront-prod`,icon:`document`},{id:`storefront-test`,label:`storefront-test`,icon:`document`}]},{id:`data`,label:`Data team`,detail:`2 projects`,icon:`folder-open`,children:[{id:`analytics-prod`,label:`analytics-prod`,icon:`document`}]},{id:`finance`,label:`Finance team`,detail:`1 project`,icon:`folder-open`,children:[{id:`billing-export`,label:`billing-export`,icon:`document`}]}]}],expanded:[`org`,`records`,`data`,`finance`],label:`Projects by team`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},os=[`Sample1`,`Sample2`,`Sample3`],rs.parameters={...rs.parameters,docs:{...rs.parameters?.docs,source:{originalSource:`{
-  "name": "Collapsed",
-  "args": {
-    "selected": "",
-    "nodes": [
-      {
-        "id": "org",
-        "label": "Example organization",
-        "icon": "folder-open",
-        "children": [
-          {
-            "id": "records",
-            "label": "Records team",
-            "detail": "3 projects",
-            "icon": "folder-open",
-            "children": [
-              {
-                "id": "storefront-prod",
-                "label": "storefront-prod",
-                "icon": "document"
-              },
-              {
-                "id": "storefront-test",
-                "label": "storefront-test",
-                "icon": "document"
-              }
-            ]
-          },
-          {
-            "id": "data",
-            "label": "Data team",
-            "detail": "2 projects",
-            "icon": "folder-open",
-            "children": [
-              {
-                "id": "analytics-prod",
-                "label": "analytics-prod",
-                "icon": "document"
-              }
-            ]
-          },
-          {
-            "id": "finance",
-            "label": "Finance team",
-            "detail": "1 project",
-            "icon": "folder-open",
-            "children": [
-              {
-                "id": "billing-export",
-                "label": "billing-export",
-                "icon": "document"
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    "label": "Organization",
-    "innerHTML": ""
-  },
-  "parameters": {
-    "confection": {
-      "tag": "cf-tree-view"
-    }
-  }
-}`,...rs.parameters?.docs?.source}}},is.parameters={...is.parameters,docs:{...is.parameters?.docs,source:{originalSource:`{
+- [\`org-chart-canvas\`](?path=/docs/components-diagram-org-chart-canvas--docs): a hierarchy as a diagram.`,components:{"cf-tree-view":{attributes:{label:`label`,selected:`selected`},defaults:{selected:``}}},events:[`cf-select`,`cf-toggle`]}}},rs={name:`Branches open, one selected`,args:{selected:`storefront-prod`,nodes:[{id:`org`,label:`Example organization`,icon:`folder-open`,children:[{id:`records`,label:`Records team`,detail:`2 projects`,icon:`folder-open`,children:[{id:`storefront-prod`,label:`storefront-prod`,icon:`document`},{id:`storefront-test`,label:`storefront-test`,icon:`document`}]},{id:`data`,label:`Data team`,detail:`1 project`,icon:`folder-open`,children:[{id:`analytics-prod`,label:`analytics-prod`,icon:`document`}]},{id:`finance`,label:`Finance team`,detail:`1 project`,icon:`folder-open`,children:[{id:`billing-export`,label:`billing-export`,icon:`document`}]}]}],expanded:[`org`,`records`,`data`],label:`Organization`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},is={name:`Files with a size or a count`,args:{selected:``,nodes:[{id:`shared`,label:`Shared drive`,detail:`4.2 GB`,icon:`folder-open`,children:[{id:`contracts`,label:`Contracts`,detail:`12 files`,icon:`folder-open`,children:[{id:`lease`,label:`Office lease.pdf`,detail:`1.8 MB`,icon:`document`}]},{id:`photos`,label:`Photos`,detail:`640 files, archived`,icon:`folder-open`},{id:`notes`,label:`Notes.txt`,icon:`document`}]}],expanded:[`shared`,`contracts`],label:`Shared drive`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},as={name:`Labels alone`,args:{selected:`travel`,nodes:[{id:`guide`,label:`Handbook`,children:[{id:`start`,label:`First week`,children:[{id:`accounts`,label:`Accounts and access`}]},{id:`travel`,label:`Travel`},{id:`expenses`,label:`Expenses`}]}],expanded:[`guide`,`start`],label:`Handbook`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},os=[`Sample1`,`Sample2`,`Sample3`],rs.parameters={...rs.parameters,docs:{...rs.parameters?.docs,source:{originalSource:`{
   "name": "Branches open, one selected",
   "args": {
     "selected": "storefront-prod",
@@ -2848,7 +2784,7 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
           {
             "id": "records",
             "label": "Records team",
-            "detail": "3 projects",
+            "detail": "2 projects",
             "icon": "folder-open",
             "children": [
               {
@@ -2866,7 +2802,7 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
           {
             "id": "data",
             "label": "Data team",
-            "detail": "2 projects",
+            "detail": "1 project",
             "icon": "folder-open",
             "children": [
               {
@@ -2905,70 +2841,92 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
       "tag": "cf-tree-view"
     }
   }
-}`,...is.parameters?.docs?.source}}},as.parameters={...as.parameters,docs:{...as.parameters?.docs,source:{originalSource:`{
-  "name": "All open",
+}`,...rs.parameters?.docs?.source}}},is.parameters={...is.parameters,docs:{...is.parameters?.docs,source:{originalSource:`{
+  "name": "Files with a size or a count",
   "args": {
-    "selected": "finance",
+    "selected": "",
     "nodes": [
       {
-        "id": "org",
-        "label": "Example organization",
+        "id": "shared",
+        "label": "Shared drive",
+        "detail": "4.2 GB",
         "icon": "folder-open",
         "children": [
           {
-            "id": "records",
-            "label": "Records team",
-            "detail": "3 projects",
+            "id": "contracts",
+            "label": "Contracts",
+            "detail": "12 files",
             "icon": "folder-open",
             "children": [
               {
-                "id": "storefront-prod",
-                "label": "storefront-prod",
-                "icon": "document"
-              },
-              {
-                "id": "storefront-test",
-                "label": "storefront-test",
+                "id": "lease",
+                "label": "Office lease.pdf",
+                "detail": "1.8 MB",
                 "icon": "document"
               }
             ]
           },
           {
-            "id": "data",
-            "label": "Data team",
-            "detail": "2 projects",
-            "icon": "folder-open",
-            "children": [
-              {
-                "id": "analytics-prod",
-                "label": "analytics-prod",
-                "icon": "document"
-              }
-            ]
+            "id": "photos",
+            "label": "Photos",
+            "detail": "640 files, archived",
+            "icon": "folder-open"
           },
           {
-            "id": "finance",
-            "label": "Finance team",
-            "detail": "1 project",
-            "icon": "folder-open",
-            "children": [
-              {
-                "id": "billing-export",
-                "label": "billing-export",
-                "icon": "document"
-              }
-            ]
+            "id": "notes",
+            "label": "Notes.txt",
+            "icon": "document"
           }
         ]
       }
     ],
     "expanded": [
-      "org",
-      "records",
-      "data",
-      "finance"
+      "shared",
+      "contracts"
     ],
-    "label": "Projects by team",
+    "label": "Shared drive",
+    "innerHTML": ""
+  },
+  "parameters": {
+    "confection": {
+      "tag": "cf-tree-view"
+    }
+  }
+}`,...is.parameters?.docs?.source}}},as.parameters={...as.parameters,docs:{...as.parameters?.docs,source:{originalSource:`{
+  "name": "Labels alone",
+  "args": {
+    "selected": "travel",
+    "nodes": [
+      {
+        "id": "guide",
+        "label": "Handbook",
+        "children": [
+          {
+            "id": "start",
+            "label": "First week",
+            "children": [
+              {
+                "id": "accounts",
+                "label": "Accounts and access"
+              }
+            ]
+          },
+          {
+            "id": "travel",
+            "label": "Travel"
+          },
+          {
+            "id": "expenses",
+            "label": "Expenses"
+          }
+        ]
+      }
+    ],
+    "expanded": [
+      "guide",
+      "start"
+    ],
+    "label": "Handbook",
     "innerHTML": ""
   },
   "parameters": {

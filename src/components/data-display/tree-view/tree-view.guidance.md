@@ -14,7 +14,7 @@
 ## Content rules
 
 1. A label is the name of the node: "Harbor Supply Company", "storefront-prod".
-2. A detail adds the kind or the count: "Folder, 4 projects", "Production".
+2. The detail beside a label is optional, and it holds any text: a count ("12 files"), a size ("4.2 GB"), a state ("Archived"). Leave it out when the label says enough.
 3. Use an icon only when it separates kinds of nodes. Every node of a kind has the same icon.
 4. Name the tree by what it holds: "Service resource hierarchy".
 

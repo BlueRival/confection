@@ -4,6 +4,7 @@ import type { IconName } from '../../../shared/icon/icon-paths';
 export interface TreeNode {
   readonly id: string;
   readonly label: string;
+  /** Optional text beside the label, in your own words: a count, a size, a date or a state. */
   readonly detail?: string;
   readonly icon?: IconName;
   readonly children?: readonly TreeNode[];
