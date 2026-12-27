@@ -1,5 +1,7 @@
 // The folder site, which bluerival.com reads for the page of this project: what the page says is true of the built library, its examples use only what
 // the library offers, and its demo works in each engine as a visitor uses it.
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Browser, BrowserContext } from 'playwright';
@@ -104,6 +106,14 @@ describe('the examples of the page', () => {
     for (const file of ['cdn.html', 'single.html']) {
       expect(guide).toContain(`\`\`\`markup index.html\n${read(PUBLIC, 'html', file)}\`\`\``);
     }
+  });
+
+  it('print the checksum of the styles with a command that a browser accepts', () => {
+    const [, script = ''] = /\nnode -p "(.*crypto.*)"\n/.exec(read(GUIDE)) ?? [];
+    const printed = execFileSync(process.execPath, ['-p', script.replace('packages/design-system', 'dist')], { cwd: ROOT, encoding: 'utf8' });
+    const digest = createHash('sha384').update(fs.readFileSync(path.join(ROOT, 'dist', 'styles.css')));
+    expect(printed.trim()).toBe(`sha384-${digest.digest('base64')}`);
+    expect(read(PUBLIC, 'html', 'cdn.html')).toContain('integrity="PASTE_THE_PRINTED_VALUE"');
   });
 
   it('start in three commands on the project page, the same ones as in the guide', () => {

@@ -375,17 +375,23 @@ npm install ../../packages/design-system
 
 Yes, for plain HTML and for any page that uses the components as HTML tags. Upload the whole `support-desk/packages/design-system/` folder so its contents sit under a versioned address such as `https://cdn.example.com/design-system/1.0.0/`.
 
-Use that address in the `support-desk` page that needs the components.
+The command prints the `sha384-` checksum of `packages/design-system/styles.css`. Copy it. With this value in your page, the browser refuses to load `styles.css` if someone changes it on the CDN.
+
+```shell Print the checksum, in support-desk
+node -p "'sha384-' + crypto.createHash('sha384').update(fs.readFileSync('packages/design-system/styles.css')).digest('base64')"
+```
+
+Replace `PASTE_THE_PRINTED_VALUE` in `integrity` with the printed value. Use your own CDN address in the page. If a new build changes `styles.css`, generate a new checksum and update `integrity`.
 
 ```markup index.html
-<link rel="stylesheet" href="https://cdn.example.com/design-system/1.0.0/styles.css" />
+<link rel="stylesheet" href="https://cdn.example.com/design-system/1.0.0/styles.css" integrity="PASTE_THE_PRINTED_VALUE" crossorigin="anonymous" />
 <script type="module">
   import { loadConfection } from 'https://cdn.example.com/design-system/1.0.0/html/confection.js';
   loadConfection();
 </script>
 ```
 
-The CDN must send the `Access-Control-Allow-Origin` header with your app's address, such as `https://support-desk.example.com`, or `*`. Without the header, browsers block the scripts and fonts.
+The CDN must send the `Access-Control-Allow-Origin` header with your app's address, such as `https://support-desk.example.com`, or `*`. Without the header, browsers block the styles, scripts and fonts.
 
 Upload each new library version to a new path. `support-desk` moves to that version when you change the address in the page.
 
