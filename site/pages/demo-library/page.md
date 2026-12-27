@@ -2,9 +2,9 @@
 
 confection reads a brand file that sets a company's colors, fonts and corners. It builds a component library, a set of ready-made components for web apps and pages. Teams keep one look across their apps and do not build the same buttons and tables again.
 
-This page shows that library in six themes: Harbor, Orchard, Voltage, Android, iOS and Material. A theme is the look that one brand file gives to every component, from the colors and fonts to the corners and lines.
+This page shows that library in seven themes: Harbor, Orchard, Voltage, Android, iOS, Material and Nebular. A theme is the look that one brand file gives to every component, from the colors and fonts to the corners and lines.
 
-All six have the same components and layouts, over 300 of them. Each theme has its own brand file. Every confection library comes with its own catalog.
+All seven have the same components and layouts, over 300 of them. Each theme has its own brand file. Every confection library comes with its own catalog.
 
 Developers can browse by group or search by name. Find a data table, read when to use it and try it with your own data. You can change a sample's settings, data or HTML, see the result as you edit and read the sample code.
 
@@ -20,7 +20,7 @@ Designers can see how each component looks in light and dark mode, and look up 5
 
 Choose a theme. The brand file and the library below change with it. To build a library of your own, download a brand file, change it to match your brand and use it with confection.
 
-<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-page="/oss/confection/demo-library/_assets/library/harbor/index" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-page="/oss/confection/demo-library/_assets/library/orchard/index"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-page="/oss/confection/demo-library/_assets/library/voltage/index"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="android" data-page="/oss/confection/demo-library/_assets/library/android/index"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-page="/oss/confection/demo-library/_assets/library/ios/index"><span>iOS</span></label><label><input type="radio" name="confection-choice" value="material" data-page="/oss/confection/demo-library/_assets/library/material/index"><span>Material</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
+<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-page="/oss/confection/demo-library/_assets/library/harbor/index" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-page="/oss/confection/demo-library/_assets/library/orchard/index"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-page="/oss/confection/demo-library/_assets/library/voltage/index"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="android" data-page="/oss/confection/demo-library/_assets/library/android/index"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-page="/oss/confection/demo-library/_assets/library/ios/index"><span>iOS</span></label><label><input type="radio" name="confection-choice" value="material" data-page="/oss/confection/demo-library/_assets/library/material/index"><span>Material</span></label><label><input type="radio" name="confection-choice" value="nebular" data-page="/oss/confection/demo-library/_assets/library/nebular/index"><span>Nebular</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
 
 <div class="confection-chosen" data-brand="harbor">
 
@@ -285,9 +285,70 @@ Choose a theme. The brand file and the library below change with it. To build a 
 
 </div>
 
+<div class="confection-chosen" data-brand="nebular" hidden>
+
+<details class="confection-fold">
+<summary>View the brand file, nebular.json</summary>
+
+```javascript nebular.json
+{
+  "schema": 1,
+  "name": "Nebular",
+  "color": {
+    "palette": {
+      "light": {
+        "page": "#EDF1F7",
+        "surface": "#FFFFFF",
+        "raised": "#FFFFFF",
+        "quiet": "#F7F9FC",
+        "brand": "#FFFFFF",
+        "text": "#222B45",
+        "line": "#E4E9F2",
+        "primary": "#3366FF",
+        "onPrimary": "#FFFFFF",
+        "selected": "#D9E4FF",
+        "accent": "#0095FF",
+        "success": "#00D68F",
+        "warning": "#FFAA00",
+        "error": "#FF3D71",
+        "info": "#0095FF"
+      },
+      "dark": {
+        "page": "#151A30",
+        "surface": "#222B45",
+        "raised": "#222B45",
+        "quiet": "#192038",
+        "brand": "#222B45",
+        "text": "#FFFFFF",
+        "line": "#101426",
+        "primary": "#3366FF",
+        "onPrimary": "#FFFFFF",
+        "accent": "#0095FF",
+        "success": "#00D68F",
+        "warning": "#FFAA00",
+        "error": "#FF3D71",
+        "info": "#0095FF"
+      }
+    }
+  },
+  "type": {
+    "headings": { "family": "Open Sans" },
+    "body": { "family": "Open Sans" },
+    "plain": { "family": "System Mono" }
+  },
+  "shape": { "corners": 4, "lines": "fine", "elevation": "soft" }
+}
+```
+
+</details>
+
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/nebular.json" download="nebular.json">Download the Nebular Brand File</a> <a href="/oss/confection/demo-library/_assets/library/nebular/index">Open the library in Nebular style on its own page</a></p>
+
+</div>
+
 <div class="confection-frames"><iframe class="confection-library" name="demo" title="Component library" src="/oss/confection/demo-library/_assets/library/harbor/index"></iframe></div>
 
-<p class="confection-note">Android, iOS and Material are brands of their owners, who have no connection with confection or BlueRival. The three themes imitate the look of these systems.</p>
+<p class="confection-note">Android, iOS, Material and Nebular are brands of their owners, who have no connection with confection or BlueRival. The four themes imitate the look of these systems.</p>
 
 <div class="confection-request">
 <h3>A component your app still needs</h3>

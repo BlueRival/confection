@@ -2,7 +2,7 @@
 
 confection is a free, open source tool that builds a component library from one brand file. The file sets the colors, fonts, corner radius and line thickness for over 300 ready-made web app parts, including buttons, forms, tables, charts and maps.
 
-<p class="confection-intro">The six themes show how different brand files change the look of the same components. Harbor, Orchard and Voltage look very different from each other. Android, iOS and Material are made to look like the systems they are named after.</p>
+<p class="confection-intro">The seven themes show how different brand files change the look of the same components. Harbor, Orchard and Voltage look very different from each other. Android, iOS, Material and Nebular are made to look like the systems they are named after.</p>
 
 <p class="confection-intro">Each has its own brand file, and everything below is built from the same code. Pick a theme in any section to see what the brand file changes.</p>
 
@@ -134,9 +134,31 @@ confection is a free, open source tool that builds a component library from one 
 </ul>
 </div>
 </li>
+<li class="confection-card confection-look-nebular">
+<ul class="confection-card-colors"><li><strong>Primary</strong><span>Blue</span><span>#3366FF</span></li><li><strong>Secondary</strong><span>Light blue</span><span>#0095FF</span></li></ul>
+<h4>Nebular</h4>
+<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/nebular.json" download="nebular.json">Download the brand file</a></p>
+<h5>Fonts</h5>
+<dl class="confection-card-fonts">
+<div><dt>Headings</dt><dd class="confection-font-heading">Open Sans</dd></div>
+<div><dt>Body</dt><dd class="confection-font-text">Open Sans</dd></div>
+<div><dt>Plain</dt><dd class="confection-font-code">System Mono</dd></div>
+</dl>
+<h5>Corners and lines</h5>
+<div class="confection-card-shape"><span>4px corners</span><span>No outline</span></div>
+<div class="confection-card-line"><span>2px accent line</span></div>
+<h5>Colors and font from</h5>
+<div class="confection-card-platform">
+<svg viewBox="0 0 48 40" aria-hidden="true" focusable="false"><path d="M24 2L40 11V29L24 38L8 29V11Z"/><path fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M18 27V14L30 26V13"/></svg>
+<ul>
+<li>Eva Design System, the design system</li>
+<li>Nebular for Angular, the component library</li>
+</ul>
+</div>
+</li>
 </ul>
 
-<p class="confection-note">The logos are simplified drawings of trademarks that belong to their owners. Android, iOS and Material are brands of their owners too. None of the owners has any connection with confection or BlueRival.</p>
+<p class="confection-note">The logos are simplified drawings of trademarks that belong to their owners. Android, iOS, Material and Nebular are brands of their owners too. None of the owners has any connection with confection or BlueRival.</p>
 
 ### Explore the component library
 
@@ -149,6 +171,7 @@ The component browser is a catalog with a page for each of the library's compone
 <a class="confection-browser confection-look-android" href="/oss/confection/demo-library?theme=android"><strong>Component browser in Android style</strong><em>Open component browser</em></a>
 <a class="confection-browser confection-look-ios" href="/oss/confection/demo-library?theme=ios"><strong>Component browser in iOS style</strong><em>Open component browser</em></a>
 <a class="confection-browser confection-look-material" href="/oss/confection/demo-library?theme=material"><strong>Component browser in Material style</strong><em>Open component browser</em></a>
+<a class="confection-browser confection-look-nebular" href="/oss/confection/demo-library?theme=nebular"><strong>Component browser in Nebular style</strong><em>Open component browser</em></a>
 </div>
 
 ### Explore the parcel app
@@ -162,11 +185,12 @@ The parcel app has the seven screens that most back office apps need, such as a 
 <a class="confection-browser confection-look-android" href="/oss/confection/parcel-demo-app?theme=android"><strong>Parcel app in Android style</strong><em>Open parcel app</em></a>
 <a class="confection-browser confection-look-ios" href="/oss/confection/parcel-demo-app?theme=ios"><strong>Parcel app in iOS style</strong><em>Open parcel app</em></a>
 <a class="confection-browser confection-look-material" href="/oss/confection/parcel-demo-app?theme=material"><strong>Parcel app in Material style</strong><em>Open parcel app</em></a>
+<a class="confection-browser confection-look-nebular" href="/oss/confection/parcel-demo-app?theme=nebular"><strong>Parcel app in Nebular style</strong><em>Open parcel app</em></a>
 </div>
 
 ### Explore the support desk app
 
-The support desk app has one screen for a customer support team: how many tickets are open, how long customers wait, and a form that sets an alert. Switch between the six themes to compare the same screen.
+The support desk app has one screen for a customer support team: how many tickets are open, how long customers wait, and a form that sets an alert. Switch between the seven themes to compare the same screen.
 
 <div class="confection-browsers">
 <a class="confection-browser confection-look-harbor" href="/oss/confection/support-desk-demo-app?theme=harbor"><strong>Support desk app in Harbor style</strong><em>Open support desk app</em></a>
@@ -175,4 +199,5 @@ The support desk app has one screen for a customer support team: how many ticket
 <a class="confection-browser confection-look-android" href="/oss/confection/support-desk-demo-app?theme=android"><strong>Support desk app in Android style</strong><em>Open support desk app</em></a>
 <a class="confection-browser confection-look-ios" href="/oss/confection/support-desk-demo-app?theme=ios"><strong>Support desk app in iOS style</strong><em>Open support desk app</em></a>
 <a class="confection-browser confection-look-material" href="/oss/confection/support-desk-demo-app?theme=material"><strong>Support desk app in Material style</strong><em>Open support desk app</em></a>
+<a class="confection-browser confection-look-nebular" href="/oss/confection/support-desk-demo-app?theme=nebular"><strong>Support desk app in Nebular style</strong><em>Open support desk app</em></a>
 </div>
