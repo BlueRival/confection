@@ -3,6 +3,7 @@
 import { ComponentPage } from './docs-page.ts';
 import type { BrandLooks } from './brand-look.ts';
 import { pageWith } from './docs-theme.ts';
+import { themeSample } from './page-theme.ts';
 import { codeOf } from './show-sample.ts';
 
 const THEMES = [
@@ -16,9 +17,8 @@ export const globalTypes = {
 };
 export const initialGlobals = { theme: 'light' };
 
-// The theme of the library is an attribute of the page.
 function withTheme<Story>(story: () => Story, { globals }: { readonly globals: { readonly theme?: string } }): Story {
-  document.documentElement.dataset['theme'] = globals.theme === 'dark' ? 'dark' : 'light';
+  themeSample(globals.theme);
   return story();
 }
 export const decorators = [withTheme];
