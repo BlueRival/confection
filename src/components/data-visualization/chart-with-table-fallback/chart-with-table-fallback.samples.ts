@@ -38,7 +38,21 @@ const lines = (label: string, series: readonly { name: string; values: readonly 
 
 export const samples: readonly Sample[] = [
   {
-    name: 'Table closed',
+    name: 'A chart of the library has the sentence and the table built in',
+    html: '<cf-bar-chart data-inner="findings" label="Open findings by severity" size="sm" category-label="Severity" value-label="Open findings" summary="Most open findings are low severity."></cf-bar-chart>',
+    inner: {
+      findings: {
+        data: [
+          { label: 'Critical', value: 3 },
+          { label: 'High', value: 14 },
+          { label: 'Medium', value: 41 },
+          { label: 'Low', value: 67 },
+        ],
+      },
+    },
+  },
+  {
+    name: 'A chart from elsewhere, with the table closed',
     html: fallback(
       lines('Line chart of daily spend', [
         { name: 'Billing', values: [2230, 2310, 2480] },
@@ -55,7 +69,7 @@ export const samples: readonly Sample[] = [
     ),
   },
   {
-    name: 'Table open',
+    name: 'A chart from elsewhere, with the table open',
     html: fallback(
       bars('Bar chart of spend by team', ['Records team', 'Storefront', 'Billing', 'Support'], [58280, 43490, 73910, 29890]),
       'Billing spent the most in October 2026, $73,910.',
@@ -65,21 +79,6 @@ export const samples: readonly Sample[] = [
         ['Storefront', '$43,490'],
         ['Billing', '$73,910'],
         ['Support', '$29,890'],
-      ],
-      true,
-    ),
-  },
-  {
-    name: 'Counts table open',
-    html: fallback(
-      bars('Bar chart of open findings', ['Critical', 'High', 'Medium', 'Low'], [3, 14, 41, 67]),
-      'Most open findings are low severity.',
-      ['Severity', 'Open findings'],
-      [
-        ['Critical', '3'],
-        ['High', '14'],
-        ['Medium', '41'],
-        ['Low', '67'],
       ],
       true,
     ),

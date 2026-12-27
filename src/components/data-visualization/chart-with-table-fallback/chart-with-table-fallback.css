@@ -1,5 +1,9 @@
 /* Implements components/chart-with-table-fallback/spec.md, spec version 0.1.0. */
-/** A chart with table fallback gives a chart a text summary, a data table one action away, values that the keyboard can reach, and a way to tell each series apart without color. */
+/**
+ * A chart with table fallback puts a sentence and a data table under a chart, so that a reader who cannot see the chart gets the same facts. The charts
+ * of the library have both built in, so with them there is nothing to add. Use these classes for a chart from elsewhere: a picture, or a drawing of
+ * another chart library.
+ */
 @layer cf.elements {
   .cf-chart-with-table-fallback {
     display: flex;

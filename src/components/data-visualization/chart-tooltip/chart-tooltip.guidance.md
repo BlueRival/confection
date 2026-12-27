@@ -1,7 +1,26 @@
 ## When to use
 
-- Show the exact value of a bar, column, point, or segment while the pointer is over it or the arrow keys have reached it.
-- Show every part of a stacked bar in one panel.
+- A chart that you draw yourself, to show the exact value of a mark while the pointer is over it or the arrow keys have reached it.
+
+### With a chart of the library
+
+There is nothing to do. The chart makes the tooltip, places it beside the mark and keeps it inside the chart.
+
+- With a pointer: move over the chart.
+- With a keyboard: press Tab to reach the chart, then the arrow keys. Home and End go to the first and the last mark. Escape hides the tooltip.
+- `format` sets how the value is written: `number`, `currency` or `percent`. `unit` adds a word after it, such as "ms". The axis, the tooltip and the table use the same format. A scatter plot has `xFormat` and `xUnit` for its horizontal axis.
+- The charts without a tooltip are `mini-bars`, `percent-sparkline`, `ring-progress` and `sparkline`. They stand beside the number that they show.
+- `echart` takes the tooltip settings of ECharts in its `option`.
+
+### With a chart from elsewhere
+
+1. Put the chart in an element with `position: relative`.
+2. When the pointer or the arrow keys reach a mark, add a `cf-chart-tooltip` to that element, and set its `inset-inline-start` and `inset-block-start` to a place beside the mark.
+3. Put the value in `cf-chart-tooltip__value` and the name in `cf-chart-tooltip__label`.
+4. Write the same words to a hidden element with `aria-live="polite"`, and give the tooltip `aria-hidden="true"`.
+5. Take the tooltip away when the pointer or the focus leaves, and on Escape.
+
+Add the table with `chart-with-table-fallback`.
 
 ## When not to use
 
@@ -27,5 +46,6 @@
 ## Related items
 
 - `tooltip`: the hint for a control.
-- `bar-chart`, `horizontal-bar-chart`, `column-chart`, `stacked-bar-chart`, `donut-chart`, `line-chart`: show it.
+- `line-chart`, `bar-chart`, `scatter-plot`: three of the charts that make it themselves.
+- `chart-with-table-fallback`: the sentence and the table for a chart from elsewhere.
 - `chart-data-table`: the same values without a pointer.
