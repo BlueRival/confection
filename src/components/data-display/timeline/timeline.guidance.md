@@ -19,14 +19,16 @@
 5. Keep the detail to 1 or 2 sentences, and link to the rest.
 6. Show about 10 events. Link to a page with all of them when there are more.
 7. Use the success, warning, and error marks for the events that matter. A list where every event has one says nothing.
+8. Use `orientation="horizontal"` for a few events with short text, such as the milestones of a year. Use the vertical line for a history that grows.
+9. Use `alternate` on a wide page where the timeline stands alone. A reader scans a long list faster when all the text is on one side.
 
 ## Accessibility
 
 - 1.3.1 Info and relationships: the markup is an `ol`, and `role="list"` keeps the list semantics when the list style is removed. Each title is a real heading. The `heading-level` setting (1 to 6, default 3) gives it the level that fits the page outline. Each time is a `time` element.
-- 1.3.2 Meaningful sequence: the time comes before the heading at every width.
+- 1.3.2 Meaningful sequence: the time comes before the heading, and the events keep their order, in every direction and at every width. With `alternate`, only the place on the screen changes.
 - 1.4.1 Use of color: each kind of event has its own shape, and the heading names the event. The marks are hidden from screen readers.
 - 1.4.3 Contrast (minimum): the time, title, and detail meet 4.5:1 in both modes.
-- 1.4.10 Reflow: the time moves above the heading where the list is narrower than 600 px.
+- 1.4.10 Reflow: where the list is narrower than 600 px, every timeline is vertical, with the time above the heading. A horizontal line goes on in a new row when its events do not fit in one.
 - ARIA pattern: none.
 
 ## Related items

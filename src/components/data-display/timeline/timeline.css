@@ -131,24 +131,114 @@
   }
 
   @container (min-width: 600px) {
-    .cf-timeline__list--timed .cf-timeline__event {
+    .cf-timeline__list--vertical.cf-timeline__list--timed .cf-timeline__event {
       grid-template-columns: 9rem var(--cf-size-target-min) minmax(0, 1fr);
       grid-template-rows: auto;
     }
 
-    .cf-timeline__list--timed .cf-timeline__time {
+    .cf-timeline__list--vertical.cf-timeline__list--timed .cf-timeline__time {
       grid-column: 1;
       text-align: end;
     }
 
-    .cf-timeline__list--timed .cf-timeline__rail {
+    .cf-timeline__list--vertical.cf-timeline__list--timed .cf-timeline__rail {
       grid-column: 2;
       grid-row: 1;
     }
 
-    .cf-timeline__list--timed .cf-timeline__content {
+    .cf-timeline__list--vertical.cf-timeline__list--timed .cf-timeline__content {
       grid-column: 3;
       grid-row: 1;
+    }
+  }
+
+  /* The events change sides: the text of every second event is before the line, and its time after it. */
+  @container (min-width: 600px) {
+    .cf-timeline__list--vertical.cf-timeline__list--alternate .cf-timeline__event {
+      grid-template-columns: minmax(0, 1fr) var(--cf-size-target-min) minmax(0, 1fr);
+      grid-template-rows: auto;
+    }
+
+    .cf-timeline__list--vertical.cf-timeline__list--alternate .cf-timeline__rail {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .cf-timeline__list--vertical.cf-timeline__list--alternate .cf-timeline__content {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .cf-timeline__list--vertical.cf-timeline__list--alternate .cf-timeline__event:nth-child(even) .cf-timeline__time {
+      grid-column: 3;
+      text-align: start;
+    }
+
+    .cf-timeline__list--vertical.cf-timeline__list--alternate .cf-timeline__event:nth-child(even) .cf-timeline__content {
+      grid-column: 1;
+      text-align: end;
+    }
+
+    .cf-timeline__list--vertical.cf-timeline__list--alternate .cf-timeline__event:nth-child(even) .cf-timeline__detail {
+      margin-inline-start: auto;
+    }
+  }
+
+  /* Each event takes three rows of the list: above the line, the line, and below it. The events of one row share their heights, so the line is
+     straight. Events that do not fit go on in the next row. */
+  @container (min-width: 600px) {
+    .cf-timeline__list--horizontal {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      margin-block-end: calc(var(--cf-space-300) * -1);
+    }
+
+    .cf-timeline__list--horizontal .cf-timeline__event {
+      grid-row: span 3;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      padding-block-end: var(--cf-space-300);
+    }
+
+    .cf-timeline__list--horizontal .cf-timeline__rail {
+      grid-column: 1;
+      grid-row: 2;
+      flex-direction: row;
+      gap: var(--cf-space-050);
+    }
+
+    .cf-timeline__list--horizontal .cf-timeline__marker {
+      inline-size: auto;
+    }
+
+    .cf-timeline__list--horizontal .cf-timeline__event:not(:last-child) .cf-timeline__rail::after {
+      block-size: var(--cf-border-width-thick);
+      margin-inline-end: var(--cf-space-050);
+    }
+
+    .cf-timeline__list--horizontal .cf-timeline__time {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+      padding-inline-end: var(--cf-space-200);
+      text-align: start;
+    }
+
+    .cf-timeline__list--horizontal .cf-timeline__content {
+      grid-column: 1;
+      grid-row: 3;
+      padding-block-end: 0;
+      padding-inline-end: var(--cf-space-200);
+    }
+
+    .cf-timeline__list--horizontal.cf-timeline__list--alternate .cf-timeline__event:nth-child(even) .cf-timeline__time {
+      grid-row: 3;
+      align-self: start;
+    }
+
+    .cf-timeline__list--horizontal.cf-timeline__list--alternate .cf-timeline__event:nth-child(even) .cf-timeline__content {
+      grid-row: 1;
+      align-self: end;
     }
   }
 

@@ -2613,7 +2613,7 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
       "tag": "cf-task-list"
     }
   }
-}`,...no.parameters?.docs?.source}}}})))()}var ao=t({Sample1:()=>so,Sample2:()=>co,Sample3:()=>lo,__namedExportsOrder:()=>uo,default:()=>oo}),oo,so,co,lo,uo;function es(){return(es=e((()=>{n(),oo={render:r,title:`Components/Data display/Timeline`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},events:{control:`object`,name:`events`,description:`The events to show, as a list. Events with plain text detail, drawn before the events between the tags.`,table:{category:`Settings`,type:{summary:`TimelineEvent[]`,detail:`export interface TimelineEvent {
+}`,...no.parameters?.docs?.source}}}})))()}var ao=t({Sample1:()=>so,Sample2:()=>co,Sample3:()=>lo,__namedExportsOrder:()=>uo,default:()=>oo}),oo,so,co,lo,uo;function es(){return(es=e((()=>{n(),oo={render:r,title:`Components/Data display/Timeline`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},alternate:{control:`boolean`,name:`alternate`,description:`The events change sides, one after the other: before and after a vertical line, above and below a horizontal one.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},events:{control:`object`,name:`events`,description:`The events to show, as a list. Events with plain text detail, drawn before the events between the tags.`,table:{category:`Settings`,type:{summary:`TimelineEvent[]`,detail:`export interface TimelineEvent {
   readonly heading: string;
   /** When it happened, as the text to show. */
   readonly time?: string;
@@ -2621,7 +2621,7 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
   readonly datetime?: string;
   readonly status?: TimelineStatus;
   readonly detail?: string;
-}`},defaultValue:{summary:`[]`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`3`}}},"cf-timeline slot ":{name:`default`,description:"The events: `cf-timeline-event` elements.",control:!1,table:{category:`Slots`}},"cf-timeline-event datetime":{control:!1,name:`datetime`,description:`The same moment for a machine to read, such as "2026-10-30" or "2026-10-30T09:42".`,table:{category:`Settings of cf-timeline-event`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-timeline-event heading":{control:!1,name:`heading`,description:`The text of the heading. It says what happened.`,table:{category:`Settings of cf-timeline-event`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-timeline-event status":{control:!1,options:[`neutral`,`info`,`success`,`warning`,`error`,`upcoming`],name:`status`,description:`The kind of event, which sets its mark: neutral, info, success, warning, error, or upcoming.`,table:{category:`Settings of cf-timeline-event`,type:{summary:`TimelineStatus`,detail:`export type TimelineStatus = 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'upcoming';`},defaultValue:{summary:`"neutral"`}}},"cf-timeline-event time":{control:!1,name:`time`,description:`When it happened, as the text to show.`,table:{category:`Settings of cf-timeline-event`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-timeline-event slot ":{name:`default`,description:`The detail of the event: what changed, who did it, or a link to more.`,control:!1,table:{category:`Slots of cf-timeline-event`}}},parameters:{docs:{description:{component:"A timeline shows events in the order they happened, joined by a line. Each event is a `cf-timeline-event` between the tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the content. A list of events with plain text detail can also be set with the `events` property. The time is above the heading, and beside the line where there is room.\n\n`<cf-timeline>` `<cf-timeline-event>`"}},confection:{guidance:`## When to use
+}`},defaultValue:{summary:`[]`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`3`}}},orientation:{control:`select`,options:[`vertical`,`horizontal`],name:`orientation`,description:`The direction of the line: from top to bottom, or along the row. A horizontal line goes on in a new row when the events do not fit in one.`,table:{category:`Settings`,type:{summary:`'vertical' | 'horizontal'`},defaultValue:{summary:`"vertical"`}}},"cf-timeline slot ":{name:`default`,description:"The events: `cf-timeline-event` elements.",control:!1,table:{category:`Slots`}},"cf-timeline-event datetime":{control:!1,name:`datetime`,description:`The same moment for a machine to read, such as "2026-10-30" or "2026-10-30T09:42".`,table:{category:`Settings of cf-timeline-event`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-timeline-event heading":{control:!1,name:`heading`,description:`The text of the heading. It says what happened.`,table:{category:`Settings of cf-timeline-event`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-timeline-event status":{control:!1,options:[`neutral`,`info`,`success`,`warning`,`error`,`upcoming`],name:`status`,description:`The kind of event, which sets its mark: neutral, info, success, warning, error, or upcoming.`,table:{category:`Settings of cf-timeline-event`,type:{summary:`TimelineStatus`,detail:`export type TimelineStatus = 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'upcoming';`},defaultValue:{summary:`"neutral"`}}},"cf-timeline-event time":{control:!1,name:`time`,description:`When it happened, as the text to show.`,table:{category:`Settings of cf-timeline-event`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-timeline-event slot ":{name:`default`,description:`The detail of the event: what changed, who did it, or a link to more.`,control:!1,table:{category:`Slots of cf-timeline-event`}}},parameters:{docs:{description:{component:"A timeline shows events in the order they happened, joined by a line. Each event is a `cf-timeline-event` between the tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the content. A list of events with plain text detail can also be set with the `events` property. Where there is room, the time is on the other side of the line from the text of its event. In a narrow place every timeline is vertical, with the time above the heading.\n\n`<cf-timeline>` `<cf-timeline-event>`"}},confection:{guidance:`## When to use
 
 - Show what happened to one thing, and when: a request, an order, a case, or an outage.
 - Show events that have happened together with the next ones that are planned.
@@ -2642,14 +2642,16 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
 5. Keep the detail to 1 or 2 sentences, and link to the rest.
 6. Show about 10 events. Link to a page with all of them when there are more.
 7. Use the success, warning, and error marks for the events that matter. A list where every event has one says nothing.
+8. Use \`orientation="horizontal"\` for a few events with short text, such as the milestones of a year. Use the vertical line for a history that grows.
+9. Use \`alternate\` on a wide page where the timeline stands alone. A reader scans a long list faster when all the text is on one side.
 
 ## Accessibility
 
 - 1.3.1 Info and relationships: the markup is an \`ol\`, and \`role="list"\` keeps the list semantics when the list style is removed. Each title is a real heading. The \`heading-level\` setting (1 to 6, default 3) gives it the level that fits the page outline. Each time is a \`time\` element.
-- 1.3.2 Meaningful sequence: the time comes before the heading at every width.
+- 1.3.2 Meaningful sequence: the time comes before the heading, and the events keep their order, in every direction and at every width. With \`alternate\`, only the place on the screen changes.
 - 1.4.1 Use of color: each kind of event has its own shape, and the heading names the event. The marks are hidden from screen readers.
 - 1.4.3 Contrast (minimum): the time, title, and detail meet 4.5:1 in both modes.
-- 1.4.10 Reflow: the time moves above the heading where the list is narrower than 600 px.
+- 1.4.10 Reflow: where the list is narrower than 600 px, every timeline is vertical, with the time above the heading. A horizontal line goes on in a new row when its events do not fit in one.
 - ARIA pattern: none.
 
 ## Related items
@@ -2657,14 +2659,22 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
 - [\`process-list\`](?path=/docs/components-content-process-list--docs): the steps of a task, in order.
 - [\`stepper\`](?path=/docs/components-navigation-stepper--docs): where the reader is in a task.
 - [\`incident-communication\`](?path=/docs/components-status-incident-communication--docs): the updates about one outage.
-- [\`detail-panel\`](?path=/docs/components-page-detail-panel--docs): a panel that lists the history of one item.`,components:{"cf-timeline":{attributes:{headingLevel:`heading-level`},defaults:{events:[],headingLevel:3}},"cf-timeline-event":{attributes:{datetime:`datetime`,heading:`heading`,status:`status`,time:`time`},defaults:{datetime:``,heading:``,status:`neutral`,time:``}}},events:[]}}},so={name:`History of a request, newest first`,args:{events:[],headingLevel:3,innerHTML:`<cf-timeline-event heading="Account opens" time="November 6, 2026" datetime="2026-11-06" status="upcoming"></cf-timeline-event>
+- [\`detail-panel\`](?path=/docs/components-page-detail-panel--docs): a panel that lists the history of one item.`,components:{"cf-timeline":{attributes:{alternate:`alternate`,headingLevel:`heading-level`,orientation:`orientation`},defaults:{alternate:!1,events:[],headingLevel:3,orientation:`vertical`}},"cf-timeline-event":{attributes:{datetime:`datetime`,heading:`heading`,status:`status`,time:`time`},defaults:{datetime:``,heading:``,status:`neutral`,time:``}}},events:[]}}},so={name:`History of a request, newest first`,args:{alternate:!1,events:[],headingLevel:3,orientation:`vertical`,innerHTML:`<cf-timeline-event heading="Account opens" time="November 6, 2026" datetime="2026-11-06" status="upcoming"></cf-timeline-event>
 <cf-timeline-event heading="Request approved" time="November 3, 2026" datetime="2026-11-03" status="success">Dana Ortiz approved the request. <a href="#decision">Read the decision</a></cf-timeline-event>
 <cf-timeline-event heading="More information asked for" time="October 31, 2026" datetime="2026-10-31" status="warning">The team asked for the name of the billing contact.</cf-timeline-event>
-<cf-timeline-event heading="Request sent" time="October 30, 2026" datetime="2026-10-30"></cf-timeline-event>`},parameters:{confection:{tag:`cf-timeline`}}},co={name:`One day of an outage, from a list of events`,args:{events:[{time:`9:12 a.m.`,datetime:`2026-10-30T09:12`,heading:`Sign-in stopped working`,status:`error`,detail:`People who were already signed in were not affected.`},{time:`9:20 a.m.`,datetime:`2026-10-30T09:20`,heading:`Cause found`,status:`info`,detail:`A certificate had expired.`},{time:`9:41 a.m.`,datetime:`2026-10-30T09:41`,heading:`Sign-in works again`,status:`success`}],headingLevel:4,innerHTML:``},parameters:{confection:{tag:`cf-timeline`}}},lo={name:`Events with no time`,args:{events:[{heading:`Draft`},{heading:`Review`},{heading:`Published`,status:`upcoming`}],headingLevel:3,innerHTML:``},parameters:{confection:{tag:`cf-timeline`}}},uo=[`Sample1`,`Sample2`,`Sample3`],so.parameters={...so.parameters,docs:{...so.parameters?.docs,source:{originalSource:`{
+<cf-timeline-event heading="Request sent" time="October 30, 2026" datetime="2026-10-30"></cf-timeline-event>`},parameters:{confection:{tag:`cf-timeline`}}},co={name:`One day of an outage, on changing sides, from a list of events`,args:{alternate:!0,events:[{time:`9:12 a.m.`,datetime:`2026-10-30T09:12`,heading:`Sign-in stopped working`,status:`error`,detail:`People who were already signed in were not affected.`},{time:`9:20 a.m.`,datetime:`2026-10-30T09:20`,heading:`Cause found`,status:`info`,detail:`A certificate had expired.`},{time:`9:41 a.m.`,datetime:`2026-10-30T09:41`,heading:`Sign-in works again`,status:`success`}],headingLevel:4,orientation:`vertical`,innerHTML:``},parameters:{confection:{tag:`cf-timeline`}}},lo={name:`Horizontal: the text on one side, then on changing sides`,args:{innerHTML:`<div class="cf-stack cf-stack--loose"><cf-timeline orientation="horizontal"><cf-timeline-event heading="Plan approved" time="January" datetime="2026-01" status="success">The board agreed to the budget.</cf-timeline-event>
+<cf-timeline-event heading="Building starts" time="March" datetime="2026-03">Two crews work on the site.</cf-timeline-event>
+<cf-timeline-event heading="Roof finished" time="August" datetime="2026-08">The work inside no longer waits for dry weather.</cf-timeline-event>
+<cf-timeline-event heading="Doors open" time="November" datetime="2026-11" status="upcoming"></cf-timeline-event></cf-timeline><cf-timeline orientation="horizontal" alternate><cf-timeline-event heading="Plan approved" time="January" datetime="2026-01" status="success">The board agreed to the budget.</cf-timeline-event>
+<cf-timeline-event heading="Building starts" time="March" datetime="2026-03">Two crews work on the site.</cf-timeline-event>
+<cf-timeline-event heading="Roof finished" time="August" datetime="2026-08">The work inside no longer waits for dry weather.</cf-timeline-event>
+<cf-timeline-event heading="Doors open" time="November" datetime="2026-11" status="upcoming"></cf-timeline-event></cf-timeline></div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},uo=[`Sample1`,`Sample2`,`Sample3`],so.parameters={...so.parameters,docs:{...so.parameters?.docs,source:{originalSource:`{
   "name": "History of a request, newest first",
   "args": {
+    "alternate": false,
     "events": [],
     "headingLevel": 3,
+    "orientation": "vertical",
     "innerHTML": "<cf-timeline-event heading=\\"Account opens\\" time=\\"November 6, 2026\\" datetime=\\"2026-11-06\\" status=\\"upcoming\\"></cf-timeline-event>\\n<cf-timeline-event heading=\\"Request approved\\" time=\\"November 3, 2026\\" datetime=\\"2026-11-03\\" status=\\"success\\">Dana Ortiz approved the request. <a href=\\"#decision\\">Read the decision</a></cf-timeline-event>\\n<cf-timeline-event heading=\\"More information asked for\\" time=\\"October 31, 2026\\" datetime=\\"2026-10-31\\" status=\\"warning\\">The team asked for the name of the billing contact.</cf-timeline-event>\\n<cf-timeline-event heading=\\"Request sent\\" time=\\"October 30, 2026\\" datetime=\\"2026-10-30\\"></cf-timeline-event>"
   },
   "parameters": {
@@ -2673,8 +2683,9 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
     }
   }
 }`,...so.parameters?.docs?.source}}},co.parameters={...co.parameters,docs:{...co.parameters?.docs,source:{originalSource:`{
-  "name": "One day of an outage, from a list of events",
+  "name": "One day of an outage, on changing sides, from a list of events",
   "args": {
+    "alternate": true,
     "events": [
       {
         "time": "9:12 a.m.",
@@ -2698,6 +2709,7 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
       }
     ],
     "headingLevel": 4,
+    "orientation": "vertical",
     "innerHTML": ""
   },
   "parameters": {
@@ -2706,26 +2718,16 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
     }
   }
 }`,...co.parameters?.docs?.source}}},lo.parameters={...lo.parameters,docs:{...lo.parameters?.docs,source:{originalSource:`{
-  "name": "Events with no time",
+  "name": "Horizontal: the text on one side, then on changing sides",
   "args": {
-    "events": [
-      {
-        "heading": "Draft"
-      },
-      {
-        "heading": "Review"
-      },
-      {
-        "heading": "Published",
-        "status": "upcoming"
-      }
-    ],
-    "headingLevel": 3,
-    "innerHTML": ""
+    "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\"><cf-timeline orientation=\\"horizontal\\"><cf-timeline-event heading=\\"Plan approved\\" time=\\"January\\" datetime=\\"2026-01\\" status=\\"success\\">The board agreed to the budget.</cf-timeline-event>\\n<cf-timeline-event heading=\\"Building starts\\" time=\\"March\\" datetime=\\"2026-03\\">Two crews work on the site.</cf-timeline-event>\\n<cf-timeline-event heading=\\"Roof finished\\" time=\\"August\\" datetime=\\"2026-08\\">The work inside no longer waits for dry weather.</cf-timeline-event>\\n<cf-timeline-event heading=\\"Doors open\\" time=\\"November\\" datetime=\\"2026-11\\" status=\\"upcoming\\"></cf-timeline-event></cf-timeline><cf-timeline orientation=\\"horizontal\\" alternate><cf-timeline-event heading=\\"Plan approved\\" time=\\"January\\" datetime=\\"2026-01\\" status=\\"success\\">The board agreed to the budget.</cf-timeline-event>\\n<cf-timeline-event heading=\\"Building starts\\" time=\\"March\\" datetime=\\"2026-03\\">Two crews work on the site.</cf-timeline-event>\\n<cf-timeline-event heading=\\"Roof finished\\" time=\\"August\\" datetime=\\"2026-08\\">The work inside no longer waits for dry weather.</cf-timeline-event>\\n<cf-timeline-event heading=\\"Doors open\\" time=\\"November\\" datetime=\\"2026-11\\" status=\\"upcoming\\"></cf-timeline-event></cf-timeline></div>"
   },
   "parameters": {
-    "confection": {
-      "tag": "cf-timeline"
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
     }
   }
 }`,...lo.parameters?.docs?.source}}}})))()}var ts=t({Sample1:()=>rs,Sample2:()=>is,Sample3:()=>as,__namedExportsOrder:()=>os,default:()=>ns}),ns,rs,is,as,os;function ss(){return(ss=e((()=>{n(),ns={render:r,title:`Components/Data display/Tree view`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},expanded:{control:`object`,name:`expanded`,description:`The ids of the branches that are open.`,table:{category:`Settings`,type:{summary:`string[]`}}},label:{control:`text`,name:`label`,description:'The accessible name of the tree. Without it, the text `hierarchy` of the language of the page: "Hierarchy" in English.',table:{category:`Settings`,type:{summary:`string`}}},nodes:{control:`object`,name:`nodes`,description:`The tree, as nodes with an id, a label, and children.`,table:{category:`Settings`,type:{summary:`TreeNode[]`,detail:`export interface TreeNode {
