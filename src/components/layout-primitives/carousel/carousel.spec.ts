@@ -8,7 +8,7 @@ import { mockResizes } from '../../../../spec-support/observers.ts';
 import { allInside, click, heard, inside } from '../../../../spec-support/user.ts';
 import { moveFrom, rangeAt } from './carousel.helpers.ts';
 import './carousel.tsx';
-import '../../cards/link-card/link-card.tsx';
+import '../../cards/card/card.tsx';
 import '../../media/image/image.tsx';
 import { samples } from './carousel.samples.ts';
 

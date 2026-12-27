@@ -29,5 +29,5 @@
 ## Related items
 
 - `card`: the shell and parts.
-- `link-card`, `summary-card`, `status-card`: cards with a fixed content structure.
+- `card`, `summary-card`, `status-card`: cards with a fixed content structure.
 - `icon`: the mail, phone, and person icons.

@@ -6,7 +6,7 @@
 ## When not to use
 
 - The links are the main navigation of the site: use `primary-navigation` or `side-navigation`.
-- Each link needs an image or a status: use `link-card`.
+- Each link needs an image or a status: use `card` with `href`.
 - The link is inside a sentence: use `link`.
 
 ## Content rules
@@ -15,7 +15,7 @@
 2. Do not use "click here" or "read more".
 3. A description is 1 sentence of 15 words or fewer, with a final period.
 4. A link to another domain opens in a new tab, and a link within the company opens in the same tab, as `link` says.
-5. List 2 to 6 links. Use `link-card` or a page section for more.
+5. List 2 to 6 links. Use `card` with `href` or a page section for more.
 
 ## Accessibility
 
@@ -28,7 +28,7 @@
 ## Related items
 
 - `link`: a link inside a sentence.
-- `link-card`: a link with a card surface.
+- `card` with `href`: a link with a card surface.
 - `unordered-list`: a list with no links.
 - `icon`: the arrow icon and the external icon.
 - `visually-hidden-text`: the hidden "(opens in a new tab)" text.

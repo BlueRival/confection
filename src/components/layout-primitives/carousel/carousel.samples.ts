@@ -1,6 +1,6 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
-const guide = (href: string, heading: string, text: string): string => `<cf-link-card heading="${heading}" href="#${href}">${text}</cf-link-card>`;
+const guide = (href: string, heading: string, text: string): string => `<cf-card heading="${heading}" href="#${href}">${text}</cf-card>`;
 
 const scene = (label: string, sky: string, ground: string, art: string): string =>
   `<cf-image ratio="21x9" caption="${label}."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}"><rect width="840" height="360" fill="${sky}"/>${art}<path d="M0 290 Q320 240 840 300 V360 H0Z" fill="${ground}"/></svg></cf-image>`;

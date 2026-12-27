@@ -8,7 +8,7 @@
 
 - The card shows one number with a trend: use `metric-card`.
 - The facts do not fit in 6 label and value rows: use `table` or a page section.
-- The whole surface is one link: use `link-card`.
+- The whole surface is one link: use `card` with `href`.
 - The content is a message to the reader: use `callout`.
 
 ## Content rules
