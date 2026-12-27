@@ -11,7 +11,7 @@ const font = z.object({ family: z.string() });
 const brandSchema = z.object({
   name: z.string(),
   color: z.object({ seeds: z.object({ keys: z.tuple([z.object({ hex: z.string() }), z.object({ hex: z.string() })]) }) }),
-  type: z.object({ display: font, text: font, mono: font }),
+  type: z.object({ headings: font, body: font, plain: font }),
   shape: z.object({ corners: z.number(), lines: z.string() }),
 });
 
@@ -52,7 +52,7 @@ describe.each(['harbor', 'orchard', 'voltage'])('the card of %s', (id) => {
   });
 
   it('writes the name of each font in that font, from the files of the library', () => {
-    for (const [use, { family }] of Object.entries({ heading: brand.type.display, text: brand.type.text, code: brand.type.mono })) {
+    for (const [use, { family }] of Object.entries({ heading: brand.type.headings, text: brand.type.body, code: brand.type.plain })) {
       expect(card).toContain(`<dd class="confection-font-${use}">${family}</dd>`);
       expect(look).toContain(`--${use}-font: "Sample ${family}";`);
       const file = between(between(theme, `font-family: "Sample ${family}";`, '}'), '/overview/_assets/', '"');

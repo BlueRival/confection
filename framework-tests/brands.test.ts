@@ -68,8 +68,8 @@ describe.each(BRAND_NAMES)('the library in the look of the brand %s', (brand) =>
   });
 
   if (READS_COLORS) {
-    it('draws its code in the code font of the brand, on the page of every sample', () => {
-      expect(reportOf(brand).colors[0]?.fonts).toContain(familiesOf(brand).mono);
+    it('draws its code in the plain font of the brand, on the page of every sample', () => {
+      expect(reportOf(brand).colors[0]?.fonts).toContain(familiesOf(brand).plain);
     });
 
     it.each(SCHEMES)('draws every text that is meant to be read with enough contrast in the %s theme', (scheme) => {
@@ -80,8 +80,8 @@ describe.each(BRAND_NAMES)('the library in the look of the brand %s', (brand) =>
   }
 
   it('draws its headings and its text in the font families of the brand', () => {
-    const { display, text } = familiesOf(brand);
-    expect(reportOf(brand).widths.fonts).toEqual(expect.arrayContaining([display, text]));
+    const { headings, body } = familiesOf(brand);
+    expect(reportOf(brand).widths.fonts).toEqual(expect.arrayContaining([headings, body]));
   });
 
   it.each(WIDTHS)('runs nothing off the window and lets no two boxes touch at %i pixels', (width) => {

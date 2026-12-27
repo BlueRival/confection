@@ -7,7 +7,7 @@ the library with the default look.
 {
   "prefix": "acme",
   "color": { "seeds": { "from": "keys", "keys": [{ "hex": "#0B2545" }, { "hex": "#B8860B" }] } },
-  "type": { "display": { "family": "Source Serif 4" }, "text": { "family": "Work Sans" }, "mono": { "family": "JetBrains Mono" } },
+  "type": { "headings": { "family": "Source Serif 4" }, "body": { "family": "Work Sans" }, "plain": { "family": "JetBrains Mono" } },
   "shape": { "corners": 4, "lines": "fine" }
 }
 ```
@@ -90,17 +90,17 @@ Colors are given in one of two ways. With `color.seeds` you give the brand color
 
 ## Type
 
-| Setting                 | Values                                                                                              | Default               | What it does                                                                     |
-| ----------------------- | --------------------------------------------------------------------------------------------------- | --------------------- | -------------------------------------------------------------------------------- |
-| `type.display.category` | serif-oldstyle, serif-transitional, serif-slab, sans-grotesque, sans-humanist, sans-geometric, mono | sans-humanist         | The kind of font of the headings. The builder takes the stock font of that kind. |
-| `type.display.family`   | name of a font of the stock                                                                         | by the category       | The font of the headings.                                                        |
-| `type.text.category`    | serif-oldstyle, serif-transitional, serif-slab, sans-grotesque, sans-humanist, sans-geometric, mono | sans-humanist         | The kind of font of the text.                                                    |
-| `type.text.family`      | name of a font of the stock                                                                         | by the category       | The font of the text.                                                            |
-| `type.mono.category`    | serif-oldstyle, serif-transitional, serif-slab, sans-grotesque, sans-humanist, sans-geometric, mono | mono                  | The kind of font of code. Only `mono` fits.                                      |
-| `type.mono.family`      | name of a font of the stock                                                                         | by the category       | The font of code.                                                                |
-| `type.iconStyle`        | name of an icon set of the stock                                                                    | follows the text font | How the icons are drawn.                                                         |
-| `type.site`             | text or a map                                                                                       | none                  | No effect.                                                                       |
-| `type.host`             | google, self                                                                                        | none                  | No effect. A library holds its own font files.                                   |
+| Setting                  | Values                                                                                              | Default               | What it does                                                                     |
+| ------------------------ | --------------------------------------------------------------------------------------------------- | --------------------- | -------------------------------------------------------------------------------- |
+| `type.headings.category` | serif-oldstyle, serif-transitional, serif-slab, sans-grotesque, sans-humanist, sans-geometric, mono | sans-humanist         | The kind of font of the headings. The builder takes the stock font of that kind. |
+| `type.headings.family`   | name of a font of the stock                                                                         | by the category       | The font of the headings.                                                        |
+| `type.body.category`     | serif-oldstyle, serif-transitional, serif-slab, sans-grotesque, sans-humanist, sans-geometric, mono | sans-humanist         | The kind of font of the body text.                                               |
+| `type.body.family`       | name of a font of the stock                                                                         | by the category       | The font of the body text.                                                       |
+| `type.plain.category`    | serif-oldstyle, serif-transitional, serif-slab, sans-grotesque, sans-humanist, sans-geometric, mono | mono                  | The kind of font of plain text: aligned blocks, code or not. Only `mono` fits.   |
+| `type.plain.family`      | name of a font of the stock                                                                         | by the category       | The font of plain text: aligned blocks, code or not.                             |
+| `type.iconStyle`         | name of an icon set of the stock                                                                    | follows the body font | How the icons are drawn.                                                         |
+| `type.site`              | text or a map                                                                                       | none                  | No effect.                                                                       |
+| `type.host`              | google, self                                                                                        | none                  | No effect. A library holds its own font files.                                   |
 
 ## Shape
 

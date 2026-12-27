@@ -14,8 +14,8 @@ import { parseConfig } from '../builder/config/parse-config.ts';
 import { STOCK_FOLDER } from '../builder/pipeline/stock-folder.ts';
 
 const keys = (...colors: readonly string[]): object => ({ seeds: { from: 'keys', keys: colors.map((hex) => ({ hex })) } });
-const fonts = (display: string, text: string, mono: string) =>
-  ({ display: { family: display }, text: { family: text }, mono: { family: mono } }) as const;
+const fonts = (headings: string, body: string, plain: string) =>
+  ({ headings: { family: headings }, body: { family: body }, plain: { family: plain } }) as const;
 
 /**
  * The brands. The first two hold the ends of every control at once: no corners, the finest lines, no shadow, a black brand, and a narrow old-style
@@ -40,9 +40,9 @@ export const BRANDS = {
 } as const;
 export type Brand = keyof typeof BRANDS;
 /** The font families of a brand: for headings, for text and for code. */
-export const familiesOf = (name: Brand): { readonly display: string; readonly text: string; readonly mono: string } => {
-  const { display, text, mono } = BRANDS[name].type;
-  return { display: display.family, text: text.family, mono: mono.family };
+export const familiesOf = (name: Brand): { readonly headings: string; readonly body: string; readonly plain: string } => {
+  const { headings, body, plain } = BRANDS[name].type;
+  return { headings: headings.family, body: body.family, plain: plain.family };
 };
 export const BRAND_NAMES: readonly Brand[] = z.array(z.enum(['sharp', 'round', 'bank', 'clinic', 'shop', 'software'])).parse(Object.keys(BRANDS));
 

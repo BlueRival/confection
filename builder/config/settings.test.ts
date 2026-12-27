@@ -14,7 +14,7 @@ import { parseConfig } from './parse-config.ts';
 
 const codeBlockSheet = path.join(import.meta.dirname, '..', '..', 'src', 'components', 'content', 'code-block', 'code-block.css');
 const seeds = { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }] };
-const type = { display: { category: 'sans-humanist' }, text: { category: 'sans-humanist' }, mono: { category: 'mono' } };
+const type = { headings: { category: 'sans-humanist' }, body: { category: 'sans-humanist' }, plain: { category: 'mono' } };
 const NAMES = ['blue', 'red', 'purple', 'green', 'yellow', 'pink', 'cyan', 'slate'];
 const ANCHORS = ['#2557D6', '#B9473E', '#984FA6', '#05893E', '#E6C13B', '#D2557F', '#007E9A'];
 const families = NAMES.map((name, i) => (ANCHORS[i] === undefined ? { name } : { name, anchor: ANCHORS[i] }));
@@ -97,11 +97,11 @@ const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   ['color.roles.primaryAction', seeded({ roles: { primaryAction: 'gradient' } })],
   ['color.roles.accentAction', seeded({ roles: { accentAction: 'solid' } })],
   ['color.officialCell', spelled({ officialCell: 'hex' })],
-  ['type.display.category', typed({ display: { category: 'serif-slab' } })],
-  ['type.display.family', typed({ display: { family: 'Aleo' } })],
-  ['type.text.category', typed({ text: { category: 'serif-slab' } })],
-  ['type.text.family', typed({ text: { family: 'Inter' } })],
-  ['type.mono.family', typed({ mono: { family: 'JetBrains Mono' } })],
+  ['type.headings.category', typed({ headings: { category: 'serif-slab' } })],
+  ['type.headings.family', typed({ headings: { family: 'Aleo' } })],
+  ['type.body.category', typed({ body: { category: 'serif-slab' } })],
+  ['type.body.family', typed({ body: { family: 'Inter' } })],
+  ['type.plain.family', typed({ plain: { family: 'JetBrains Mono' } })],
   ['type.site', typed({ site: 'Inter' })],
   ['type.host', typed({ host: 'google' })],
   ['type.iconStyle', typed({ iconStyle: 'sharp' })],
@@ -131,7 +131,7 @@ const SETTINGS: ReadonlyMap<string, Pair> = new Map<string, Pair>([
   ['compat.fontSizeOrder', top('compat', { fontSizeOrder: 'trailing' })],
 ]);
 // What a theme does not show: build-library.test.ts builds a library with each of these. The last three allow one value.
-const ELSEWHERE = ['terms.tenant', 'terms.identifier', 'sourceMaps', 'minify', 'obfuscate', 'schema', 'color.chart', 'type.mono.category'];
+const ELSEWHERE = ['terms.tenant', 'terms.identifier', 'sourceMaps', 'minify', 'obfuscate', 'schema', 'color.chart', 'type.plain.category'];
 // These have an effect in one form of the color section alone, and the pair here is of that form.
 const IN_ONE_FORM = ['color.neutral.hue'];
 

@@ -41,7 +41,7 @@ Write the brand in `brand.json`:
   "schema": 1,
   "prefix": "acme",
   "color": { "seeds": { "from": "keys", "keys": [{ "hex": "#0B2545" }, { "hex": "#B8860B" }] } },
-  "type": { "display": { "family": "Source Serif 4" }, "text": { "family": "Work Sans" }, "mono": { "family": "JetBrains Mono" } },
+  "type": { "headings": { "family": "Source Serif 4" }, "body": { "family": "Work Sans" }, "plain": { "family": "JetBrains Mono" } },
   "shape": { "corners": 4, "lines": "fine" }
 }
 ```

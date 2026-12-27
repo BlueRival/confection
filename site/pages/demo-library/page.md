@@ -33,9 +33,9 @@ Choose a sample brand. The brand file and the library below change with it. To b
     "seeds": { "from": "keys", "keys": [{ "hex": "#0B2545" }, { "hex": "#B8860B" }] }
   },
   "type": {
-    "display": { "family": "Source Serif 4" },
-    "text": { "family": "Inter" },
-    "mono": { "family": "Fira Code" }
+    "headings": { "family": "Source Serif 4" },
+    "body": { "family": "Inter" },
+    "plain": { "family": "Fira Code" }
   },
   "shape": { "corners": 4, "lines": "fine" }
 }
@@ -60,9 +60,9 @@ Choose a sample brand. The brand file and the library below change with it. To b
     "seeds": { "from": "keys", "keys": [{ "hex": "#2E7D32" }, { "hex": "#EF6C00" }] }
   },
   "type": {
-    "display": { "family": "Poppins" },
-    "text": { "family": "DM Sans" },
-    "mono": { "family": "Atkinson Hyperlegible Mono" }
+    "headings": { "family": "Poppins" },
+    "body": { "family": "DM Sans" },
+    "plain": { "family": "Atkinson Hyperlegible Mono" }
   },
   "shape": { "corners": 24, "lines": "regular" }
 }
@@ -87,9 +87,9 @@ Choose a sample brand. The brand file and the library below change with it. To b
     "seeds": { "from": "keys", "keys": [{ "hex": "#7A1FA2" }, { "hex": "#D81B60" }] }
   },
   "type": {
-    "display": { "family": "Montserrat" },
-    "text": { "family": "Work Sans" },
-    "mono": { "family": "JetBrains Mono" }
+    "headings": { "family": "Montserrat" },
+    "body": { "family": "Work Sans" },
+    "plain": { "family": "JetBrains Mono" }
   },
   "shape": { "corners": 0, "lines": "strong" }
 }

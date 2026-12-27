@@ -14,7 +14,7 @@ export const IGNORED_SETTINGS: readonly Ignored[] = [
     isSet: ({ color }: Config) => color.brand?.some((one) => one[key] !== undefined) === true,
     why: 'only description is in a library',
   })),
-  { setting: 'type.site', isSet: ({ type }) => type.site !== undefined, why: 'the fonts are those of display, text and mono' },
+  { setting: 'type.site', isSet: ({ type }) => type.site !== undefined, why: 'the fonts are those of headings, body and plain' },
   { setting: 'type.host', isSet: ({ type }) => type.host !== undefined, why: 'the library always holds its own font files' },
   { setting: 'brand.site', isSet: ({ brand }) => brand.site !== undefined, why: 'no component shows it' },
   {

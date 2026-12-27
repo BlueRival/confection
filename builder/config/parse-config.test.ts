@@ -58,7 +58,8 @@ describe('a wrong config', () => {
       { fiscal: { startMonth: 'Janury' } },
       'fiscal.startMonth: "Janury" is not valid: use a full English month name, such as July',
     ],
-    ['a font role with neither a category nor a family', { type: { text: {} } }, 'type.text: needs a category, a family, or both'],
+    ['the old name of a font role', { type: { display: { family: 'Inter' } } }, 'the key "display" is not supported; its name is type.headings now'],
+    ['a font role with neither a category nor a family', { type: { body: {} } }, 'type.body: needs a category, a family, or both'],
     [
       'a color that is not a hex color',
       { color: { seeds: { from: 'keys', keys: [{ hex: 'red' }] } } },
