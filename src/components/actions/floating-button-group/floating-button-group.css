@@ -1,0 +1,32 @@
+/* The buttons are those of the button; this file puts them in a row or a column and raises them above the page. */
+@layer cf.elements {
+  .cf-floating-button-group {
+    position: relative;
+    inline-size: fit-content;
+  }
+
+  .cf-floating-button-group__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cf-space-100);
+  }
+
+  .cf-floating-button-group__buttons[hidden] {
+    display: none;
+  }
+
+  /* A button has the page behind it, so it needs a surface and a shadow of its own. A large one has the size that a thumb finds without looking. */
+  .cf-floating-button-group__toggle,
+  .cf-floating-button-group__buttons ::slotted(*) {
+    --cf-radius-control: var(--cf-radius-container);
+    --cf-size-control-lg: 3.5rem;
+
+    border-radius: var(--cf-radius-container);
+    box-shadow: var(--cf-elevation-3);
+  }
+
+  .cf-floating-button-group__buttons ::slotted(*) {
+    background: var(--cf-color-background-surface-raised);
+  }
+}

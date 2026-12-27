@@ -51,9 +51,7 @@ export abstract class CfMenuBase {
   protected abstract edge(): MenuAlign;
 
   /** Whether the menu cannot open now. */
-  protected blocked(): boolean {
-    return false;
-  }
+  protected abstract blocked(): boolean;
 
   connectedCallback(): void {
     document.addEventListener('pointerdown', this.outsidePointer, true);

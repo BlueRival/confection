@@ -1,0 +1,84 @@
+/* The group is in a corner. A sticky group in a bottom corner takes its own room at the end of the page, so it needs no empty space below the content. */
+:host {
+  position: sticky;
+  inset-block-end: calc(var(--cf-space-200) + env(safe-area-inset-bottom));
+  z-index: var(--cf-z-sticky);
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 2 * var(--cf-space-200));
+  container-type: normal !important;
+  margin-block-start: auto;
+  margin-inline: auto var(--cf-space-200);
+}
+
+:host([placement$="start"]) {
+  margin-inline: var(--cf-space-200) auto;
+}
+
+/* At the top there is no room to take: the group lies over the first lines. */
+:host([placement^="top"]) {
+  inset-block: calc(var(--cf-space-200) + env(safe-area-inset-top)) auto;
+  block-size: 0;
+  margin-block-start: 0;
+}
+
+:host([anchor="parent"]) {
+  position: absolute;
+  inset-block: auto var(--cf-space-200);
+  inset-inline: auto var(--cf-space-200);
+  block-size: auto;
+  margin: 0;
+}
+
+:host([anchor="parent"][placement^="top"]) {
+  inset-block: var(--cf-space-200) auto;
+}
+
+:host([anchor="parent"][placement$="start"]) {
+  inset-inline: var(--cf-space-200) auto;
+}
+
+:host([orientation="vertical"]) .cf-floating-button-group__buttons {
+  flex-flow: column nowrap;
+  align-items: flex-end;
+}
+
+:host([orientation="vertical"][placement$="start"]) .cf-floating-button-group__buttons {
+  align-items: flex-start;
+}
+
+/* The buttons that are shown by a press lie over the page, from the corner toward the middle. */
+:host([open]) {
+  z-index: var(--cf-z-dropdown);
+}
+
+:host([collapsible]) .cf-floating-button-group__buttons {
+  position: absolute;
+  inset-block-start: calc(100% + var(--cf-space-150));
+  inset-inline-end: 0;
+  inline-size: max-content;
+}
+
+:host([collapsible]) .cf-floating-button-group--above .cf-floating-button-group__buttons {
+  inset-block: auto calc(100% + var(--cf-space-150));
+}
+
+:host([collapsible][placement$="start"]) .cf-floating-button-group__buttons {
+  inset-inline: 0 auto;
+}
+
+:host([collapsible][orientation="horizontal"]) .cf-floating-button-group .cf-floating-button-group__buttons {
+  flex-wrap: nowrap;
+  inset-block: 0;
+  inset-inline: auto calc(100% + var(--cf-space-150));
+}
+
+:host([collapsible][orientation="horizontal"][placement$="start"]) .cf-floating-button-group .cf-floating-button-group__buttons {
+  inset-inline: calc(100% + var(--cf-space-150)) auto;
+}
+
+@media print {
+  :host {
+    display: none;
+  }
+}

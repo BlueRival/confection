@@ -4455,31 +4455,48 @@ export namespace Components {
         "searchPlaceholder": string;
     }
     /**
-     * A raised button for the one main action of a page. It stays in the bottom corner of the window while the page scrolls, and it takes its own room at the
-     * end of the page, so it never hides the last lines. Place it last in the page. It needs a `label`: the accessible name, and the text of the tooltip.
-     * With `href` it is a link that looks the same.
-     * @fires click - Native click.
+     * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
+     * The group stays in a corner of the window while the page scrolls. Place it last in the page for a bottom corner, where it takes its own room at the end, so it
+     * never hides the last lines. Place it first for a top corner. In a part of the page that scrolls on its own, it stays in a corner of that part. With
+     * `anchor="parent"` it is in a corner of the element that it is in, such as a map or a picture.
+     * With `collapsible` one button shows the others and hides them again, so several actions take the room of one.
      */
-    interface CfFloatingActionButton {
+    interface CfFloatingButtonGroup {
         /**
-          * Shows the label next to the icon.
+          * What the corner belongs to: the window, or the parent of the group.
+          * @default 'window'
+         */
+        "anchor": 'window' | 'parent';
+        /**
+          * Shows the buttons only after a press on a button that the group adds.
           * @default false
          */
-        "extended": boolean;
+        "collapsible": boolean;
         /**
-          * Makes the button a link to this address.
-         */
-        "href"?: string;
-        /**
-          * The name of the icon to show.
+          * The icon of the button that shows the others.
           * @default 'plus'
          */
         "icon": IconName;
         /**
-          * The accessible name of the button. It is also the text of the tooltip, or the text next to the icon when `extended` is set.
+          * What the buttons are for: the accessible name of the group. With `collapsible` it is the name and the tooltip of the button that shows the others.
           * @default ''
          */
         "label": string;
+        /**
+          * Whether the buttons of a collapsible group are shown.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * The direction of the buttons: horizontal or vertical.
+          * @default 'vertical'
+         */
+        "orientation": 'horizontal' | 'vertical';
+        /**
+          * The corner that the group is in.
+          * @default 'bottom-end'
+         */
+        "placement": 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end';
     }
     /**
      * Footnotes list the notes that the reference marks in the running text point to. Each note is a `cf-footnote-item`
@@ -9915,35 +9932,6 @@ export namespace Components {
         "unit": string;
     }
     /**
-     * A floating button that opens 2 to 5 related actions above it, each with an icon and a name. It stays in the bottom corner of the window like
-     * `cf-floating-action-button`, and follows the Menu Button pattern of the WAI-ARIA Authoring Practices. Place it last in the page. It needs a `label`:
-     * the accessible name, and the text of the tooltip.
-     * Each entry of `items` is `{ label, value, icon, href, disabled }`.
-     * @fires cf-select - When the user chooses an action. `detail.value` is the action's `value`, or its `label` when it has no value.
-     */
-    interface CfSpeedDial {
-        /**
-          * The icon of the button while the actions are hidden.
-          * @default 'plus'
-         */
-        "icon": IconName;
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items": DropdownMenuItem[];
-        /**
-          * The accessible name of the button. It is also the text of the tooltip.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open": boolean;
-    }
-    /**
      * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
      */
     interface CfSpinner {
@@ -12346,10 +12334,6 @@ export interface CfSignInPageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSignInPageElement;
 }
-export interface CfSpeedDialCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfSpeedDialElement;
-}
 export interface CfSplitPanelScreenCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSplitPanelScreenElement;
@@ -14069,16 +14053,17 @@ declare global {
         new (): HTMLCfFilteringAndSearchElement;
     };
     /**
-     * A raised button for the one main action of a page. It stays in the bottom corner of the window while the page scrolls, and it takes its own room at the
-     * end of the page, so it never hides the last lines. Place it last in the page. It needs a `label`: the accessible name, and the text of the tooltip.
-     * With `href` it is a link that looks the same.
-     * @fires click - Native click.
+     * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
+     * The group stays in a corner of the window while the page scrolls. Place it last in the page for a bottom corner, where it takes its own room at the end, so it
+     * never hides the last lines. Place it first for a top corner. In a part of the page that scrolls on its own, it stays in a corner of that part. With
+     * `anchor="parent"` it is in a corner of the element that it is in, such as a map or a picture.
+     * With `collapsible` one button shows the others and hides them again, so several actions take the room of one.
      */
-    interface HTMLCfFloatingActionButtonElement extends Components.CfFloatingActionButton, HTMLStencilElement {
+    interface HTMLCfFloatingButtonGroupElement extends Components.CfFloatingButtonGroup, HTMLStencilElement {
     }
-    var HTMLCfFloatingActionButtonElement: {
-        prototype: HTMLCfFloatingActionButtonElement;
-        new (): HTMLCfFloatingActionButtonElement;
+    var HTMLCfFloatingButtonGroupElement: {
+        prototype: HTMLCfFloatingButtonGroupElement;
+        new (): HTMLCfFloatingButtonGroupElement;
     };
     /**
      * Footnotes list the notes that the reference marks in the running text point to. Each note is a `cf-footnote-item`
@@ -16103,30 +16088,6 @@ declare global {
         prototype: HTMLCfSparklineElement;
         new (): HTMLCfSparklineElement;
     };
-    interface HTMLCfSpeedDialElementEventMap {
-        "cf-select": MenuChoice;
-    }
-    /**
-     * A floating button that opens 2 to 5 related actions above it, each with an icon and a name. It stays in the bottom corner of the window like
-     * `cf-floating-action-button`, and follows the Menu Button pattern of the WAI-ARIA Authoring Practices. Place it last in the page. It needs a `label`:
-     * the accessible name, and the text of the tooltip.
-     * Each entry of `items` is `{ label, value, icon, href, disabled }`.
-     * @fires cf-select - When the user chooses an action. `detail.value` is the action's `value`, or its `label` when it has no value.
-     */
-    interface HTMLCfSpeedDialElement extends Components.CfSpeedDial, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSpeedDialElementEventMap>(type: K, listener: (this: HTMLCfSpeedDialElement, ev: CfSpeedDialCustomEvent<HTMLCfSpeedDialElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSpeedDialElementEventMap>(type: K, listener: (this: HTMLCfSpeedDialElement, ev: CfSpeedDialCustomEvent<HTMLCfSpeedDialElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfSpeedDialElement: {
-        prototype: HTMLCfSpeedDialElement;
-        new (): HTMLCfSpeedDialElement;
-    };
     /**
      * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
      */
@@ -16937,7 +16898,7 @@ declare global {
         "cf-file-upload": HTMLCfFileUploadElement;
         "cf-filter-bar": HTMLCfFilterBarElement;
         "cf-filtering-and-search": HTMLCfFilteringAndSearchElement;
-        "cf-floating-action-button": HTMLCfFloatingActionButtonElement;
+        "cf-floating-button-group": HTMLCfFloatingButtonGroupElement;
         "cf-footnote": HTMLCfFootnoteElement;
         "cf-footnote-item": HTMLCfFootnoteItemElement;
         "cf-footnote-ref": HTMLCfFootnoteRefElement;
@@ -17053,7 +17014,6 @@ declare global {
         "cf-slider": HTMLCfSliderElement;
         "cf-source-reference-line": HTMLCfSourceReferenceLineElement;
         "cf-sparkline": HTMLCfSparklineElement;
-        "cf-speed-dial": HTMLCfSpeedDialElement;
         "cf-spinner": HTMLCfSpinnerElement;
         "cf-split-panel-screen": HTMLCfSplitPanelScreenElement;
         "cf-split-panel-trigger": HTMLCfSplitPanelTriggerElement;
@@ -21530,31 +21490,48 @@ declare namespace LocalJSX {
         "searchPlaceholder"?: string;
     }
     /**
-     * A raised button for the one main action of a page. It stays in the bottom corner of the window while the page scrolls, and it takes its own room at the
-     * end of the page, so it never hides the last lines. Place it last in the page. It needs a `label`: the accessible name, and the text of the tooltip.
-     * With `href` it is a link that looks the same.
-     * @fires click - Native click.
+     * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
+     * The group stays in a corner of the window while the page scrolls. Place it last in the page for a bottom corner, where it takes its own room at the end, so it
+     * never hides the last lines. Place it first for a top corner. In a part of the page that scrolls on its own, it stays in a corner of that part. With
+     * `anchor="parent"` it is in a corner of the element that it is in, such as a map or a picture.
+     * With `collapsible` one button shows the others and hides them again, so several actions take the room of one.
      */
-    interface CfFloatingActionButton {
+    interface CfFloatingButtonGroup {
         /**
-          * Shows the label next to the icon.
+          * What the corner belongs to: the window, or the parent of the group.
+          * @default 'window'
+         */
+        "anchor"?: 'window' | 'parent';
+        /**
+          * Shows the buttons only after a press on a button that the group adds.
           * @default false
          */
-        "extended"?: boolean;
+        "collapsible"?: boolean;
         /**
-          * Makes the button a link to this address.
-         */
-        "href"?: string;
-        /**
-          * The name of the icon to show.
+          * The icon of the button that shows the others.
           * @default 'plus'
          */
         "icon"?: IconName;
         /**
-          * The accessible name of the button. It is also the text of the tooltip, or the text next to the icon when `extended` is set.
+          * What the buttons are for: the accessible name of the group. With `collapsible` it is the name and the tooltip of the button that shows the others.
           * @default ''
          */
         "label"?: string;
+        /**
+          * Whether the buttons of a collapsible group are shown.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * The direction of the buttons: horizontal or vertical.
+          * @default 'vertical'
+         */
+        "orientation"?: 'horizontal' | 'vertical';
+        /**
+          * The corner that the group is in.
+          * @default 'bottom-end'
+         */
+        "placement"?: 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end';
     }
     /**
      * Footnotes list the notes that the reference marks in the running text point to. Each note is a `cf-footnote-item`
@@ -27200,39 +27177,6 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
-     * A floating button that opens 2 to 5 related actions above it, each with an icon and a name. It stays in the bottom corner of the window like
-     * `cf-floating-action-button`, and follows the Menu Button pattern of the WAI-ARIA Authoring Practices. Place it last in the page. It needs a `label`:
-     * the accessible name, and the text of the tooltip.
-     * Each entry of `items` is `{ label, value, icon, href, disabled }`.
-     * @fires cf-select - When the user chooses an action. `detail.value` is the action's `value`, or its `label` when it has no value.
-     */
-    interface CfSpeedDial {
-        /**
-          * The icon of the button while the actions are hidden.
-          * @default 'plus'
-         */
-        "icon"?: IconName;
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items"?: DropdownMenuItem[];
-        /**
-          * The accessible name of the button. It is also the text of the tooltip.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
-         */
-        "onCf-select"?: (event: CfSpeedDialCustomEvent<MenuChoice>) => void;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open"?: boolean;
-    }
-    /**
      * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
      */
     interface CfSpinner {
@@ -30175,11 +30119,14 @@ declare namespace LocalJSX {
         "doneLabel": string;
         "open": boolean;
     }
-    interface CfFloatingActionButtonAttributes {
-        "icon": IconName;
+    interface CfFloatingButtonGroupAttributes {
         "label": string;
-        "extended": boolean;
-        "href": string;
+        "orientation": 'horizontal' | 'vertical';
+        "placement": 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end';
+        "anchor": 'window' | 'parent';
+        "collapsible": boolean;
+        "open": boolean;
+        "icon": IconName;
     }
     interface CfFootnoteAttributes {
         "heading": string;
@@ -31200,11 +31147,6 @@ declare namespace LocalJSX {
         "area": boolean;
         "decorative": boolean;
     }
-    interface CfSpeedDialAttributes {
-        "open": boolean;
-        "label": string;
-        "icon": IconName;
-    }
     interface CfSpinnerAttributes {
         "label": string;
         "size": Size;
@@ -31697,7 +31639,7 @@ declare namespace LocalJSX {
         "cf-file-upload": Omit<CfFileUpload, keyof CfFileUploadAttributes> & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes]?: CfFileUpload[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `attr:${K}`]?: CfFileUploadAttributes[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `prop:${K}`]?: CfFileUpload[K] };
         "cf-filter-bar": Omit<CfFilterBar, keyof CfFilterBarAttributes> & { [K in keyof CfFilterBar & keyof CfFilterBarAttributes]?: CfFilterBar[K] } & { [K in keyof CfFilterBar & keyof CfFilterBarAttributes as `attr:${K}`]?: CfFilterBarAttributes[K] } & { [K in keyof CfFilterBar & keyof CfFilterBarAttributes as `prop:${K}`]?: CfFilterBar[K] };
         "cf-filtering-and-search": Omit<CfFilteringAndSearch, keyof CfFilteringAndSearchAttributes> & { [K in keyof CfFilteringAndSearch & keyof CfFilteringAndSearchAttributes]?: CfFilteringAndSearch[K] } & { [K in keyof CfFilteringAndSearch & keyof CfFilteringAndSearchAttributes as `attr:${K}`]?: CfFilteringAndSearchAttributes[K] } & { [K in keyof CfFilteringAndSearch & keyof CfFilteringAndSearchAttributes as `prop:${K}`]?: CfFilteringAndSearch[K] };
-        "cf-floating-action-button": Omit<CfFloatingActionButton, keyof CfFloatingActionButtonAttributes> & { [K in keyof CfFloatingActionButton & keyof CfFloatingActionButtonAttributes]?: CfFloatingActionButton[K] } & { [K in keyof CfFloatingActionButton & keyof CfFloatingActionButtonAttributes as `attr:${K}`]?: CfFloatingActionButtonAttributes[K] } & { [K in keyof CfFloatingActionButton & keyof CfFloatingActionButtonAttributes as `prop:${K}`]?: CfFloatingActionButton[K] };
+        "cf-floating-button-group": Omit<CfFloatingButtonGroup, keyof CfFloatingButtonGroupAttributes> & { [K in keyof CfFloatingButtonGroup & keyof CfFloatingButtonGroupAttributes]?: CfFloatingButtonGroup[K] } & { [K in keyof CfFloatingButtonGroup & keyof CfFloatingButtonGroupAttributes as `attr:${K}`]?: CfFloatingButtonGroupAttributes[K] } & { [K in keyof CfFloatingButtonGroup & keyof CfFloatingButtonGroupAttributes as `prop:${K}`]?: CfFloatingButtonGroup[K] };
         "cf-footnote": Omit<CfFootnote, keyof CfFootnoteAttributes> & { [K in keyof CfFootnote & keyof CfFootnoteAttributes]?: CfFootnote[K] } & { [K in keyof CfFootnote & keyof CfFootnoteAttributes as `attr:${K}`]?: CfFootnoteAttributes[K] } & { [K in keyof CfFootnote & keyof CfFootnoteAttributes as `prop:${K}`]?: CfFootnote[K] };
         "cf-footnote-item": Omit<CfFootnoteItem, keyof CfFootnoteItemAttributes> & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes]?: CfFootnoteItem[K] } & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes as `attr:${K}`]?: CfFootnoteItemAttributes[K] } & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes as `prop:${K}`]?: CfFootnoteItem[K] };
         "cf-footnote-ref": Omit<CfFootnoteRef, keyof CfFootnoteRefAttributes> & { [K in keyof CfFootnoteRef & keyof CfFootnoteRefAttributes]?: CfFootnoteRef[K] } & { [K in keyof CfFootnoteRef & keyof CfFootnoteRefAttributes as `attr:${K}`]?: CfFootnoteRefAttributes[K] } & { [K in keyof CfFootnoteRef & keyof CfFootnoteRefAttributes as `prop:${K}`]?: CfFootnoteRef[K] };
@@ -31813,7 +31755,6 @@ declare namespace LocalJSX {
         "cf-slider": Omit<CfSlider, keyof CfSliderAttributes> & { [K in keyof CfSlider & keyof CfSliderAttributes]?: CfSlider[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `attr:${K}`]?: CfSliderAttributes[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `prop:${K}`]?: CfSlider[K] };
         "cf-source-reference-line": Omit<CfSourceReferenceLine, keyof CfSourceReferenceLineAttributes> & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes]?: CfSourceReferenceLine[K] } & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes as `attr:${K}`]?: CfSourceReferenceLineAttributes[K] } & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes as `prop:${K}`]?: CfSourceReferenceLine[K] };
         "cf-sparkline": Omit<CfSparkline, keyof CfSparklineAttributes> & { [K in keyof CfSparkline & keyof CfSparklineAttributes]?: CfSparkline[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `attr:${K}`]?: CfSparklineAttributes[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `prop:${K}`]?: CfSparkline[K] };
-        "cf-speed-dial": Omit<CfSpeedDial, keyof CfSpeedDialAttributes> & { [K in keyof CfSpeedDial & keyof CfSpeedDialAttributes]?: CfSpeedDial[K] } & { [K in keyof CfSpeedDial & keyof CfSpeedDialAttributes as `attr:${K}`]?: CfSpeedDialAttributes[K] } & { [K in keyof CfSpeedDial & keyof CfSpeedDialAttributes as `prop:${K}`]?: CfSpeedDial[K] };
         "cf-spinner": Omit<CfSpinner, keyof CfSpinnerAttributes> & { [K in keyof CfSpinner & keyof CfSpinnerAttributes]?: CfSpinner[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `attr:${K}`]?: CfSpinnerAttributes[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `prop:${K}`]?: CfSpinner[K] };
         "cf-split-panel-screen": Omit<CfSplitPanelScreen, keyof CfSplitPanelScreenAttributes> & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes]?: CfSplitPanelScreen[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `attr:${K}`]?: CfSplitPanelScreenAttributes[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `prop:${K}`]?: CfSplitPanelScreen[K] };
         "cf-split-panel-trigger": Omit<CfSplitPanelTrigger, keyof CfSplitPanelTriggerAttributes> & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes]?: CfSplitPanelTrigger[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `attr:${K}`]?: CfSplitPanelTriggerAttributes[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `prop:${K}`]?: CfSplitPanelTrigger[K] };
@@ -32535,12 +32476,13 @@ declare module "@stencil/core" {
              */
             "cf-filtering-and-search": LocalJSX.IntrinsicElements["cf-filtering-and-search"] & JSXBase.HTMLAttributes<HTMLCfFilteringAndSearchElement>;
             /**
-             * A raised button for the one main action of a page. It stays in the bottom corner of the window while the page scrolls, and it takes its own room at the
-             * end of the page, so it never hides the last lines. Place it last in the page. It needs a `label`: the accessible name, and the text of the tooltip.
-             * With `href` it is a link that looks the same.
-             * @fires click - Native click.
+             * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
+             * The group stays in a corner of the window while the page scrolls. Place it last in the page for a bottom corner, where it takes its own room at the end, so it
+             * never hides the last lines. Place it first for a top corner. In a part of the page that scrolls on its own, it stays in a corner of that part. With
+             * `anchor="parent"` it is in a corner of the element that it is in, such as a map or a picture.
+             * With `collapsible` one button shows the others and hides them again, so several actions take the room of one.
              */
-            "cf-floating-action-button": LocalJSX.IntrinsicElements["cf-floating-action-button"] & JSXBase.HTMLAttributes<HTMLCfFloatingActionButtonElement>;
+            "cf-floating-button-group": LocalJSX.IntrinsicElements["cf-floating-button-group"] & JSXBase.HTMLAttributes<HTMLCfFloatingButtonGroupElement>;
             /**
              * Footnotes list the notes that the reference marks in the running text point to. Each note is a `cf-footnote-item`
              * between the tags, with an `id` that the reference mark points to and a `reference` that is the `id` of its
@@ -33364,14 +33306,6 @@ declare module "@stencil/core" {
              * 1.5em of the text around it, and the width is 6em unless the container sets it.
              */
             "cf-sparkline": LocalJSX.IntrinsicElements["cf-sparkline"] & JSXBase.HTMLAttributes<HTMLCfSparklineElement>;
-            /**
-             * A floating button that opens 2 to 5 related actions above it, each with an icon and a name. It stays in the bottom corner of the window like
-             * `cf-floating-action-button`, and follows the Menu Button pattern of the WAI-ARIA Authoring Practices. Place it last in the page. It needs a `label`:
-             * the accessible name, and the text of the tooltip.
-             * Each entry of `items` is `{ label, value, icon, href, disabled }`.
-             * @fires cf-select - When the user chooses an action. `detail.value` is the action's `value`, or its `label` when it has no value.
-             */
-            "cf-speed-dial": LocalJSX.IntrinsicElements["cf-speed-dial"] & JSXBase.HTMLAttributes<HTMLCfSpeedDialElement>;
             /**
              * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
              */
