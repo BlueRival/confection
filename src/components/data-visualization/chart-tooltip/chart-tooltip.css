@@ -1,5 +1,9 @@
 /* Implements components/chart-tooltip/spec.md, spec version 0.1.0. */
-/** A chart tooltip is a small panel next to the active mark that shows its value and name. */
+/**
+ * A chart tooltip is a small panel next to a mark of a chart, with its value and its name. The charts of the library make it themselves, for the mark
+ * under the pointer or the mark that the arrow keys have reached, so with them there is nothing to add. Use these classes only for a chart that you
+ * draw yourself.
+ */
 @layer cf.elements {
   .cf-chart-tooltip {
     position: absolute;

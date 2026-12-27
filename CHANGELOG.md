@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.30 - 2026-12-27
+
+- Changed: The pages of `chart-tooltip` and `chart-with-table-fallback` say that the charts of the library have both built in, show live charts, and give the steps for a chart from elsewhere.
+
 ## 0.4.29 - 2026-12-27
 
 - Added: `orientation` on `timeline` draws the line along the row, and `alternate` puts the events on changing sides of it.
