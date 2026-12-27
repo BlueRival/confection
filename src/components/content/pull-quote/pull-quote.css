@@ -11,20 +11,6 @@
     border-block: var(--cf-border-width-thin) solid var(--cf-color-border-default);
   }
 
-  /* The opening mark, set in the display face in the brand color. It is decoration, so it has an empty text
-     alternative. */
-  .cf-pull-quote::before {
-    content: "\201C";
-    content: "\201C" / "";
-    color: var(--cf-color-text-brand);
-    font-family: var(--cf-type-display-lg-font-family);
-    font-weight: var(--cf-type-display-lg-font-weight);
-    font-size: var(--cf-type-display-lg-font-size);
-    line-height: 0.6;
-    block-size: 0.5em;
-    margin-block-end: calc(var(--cf-space-100) * -1);
-  }
-
   .cf-pull-quote__text {
     margin: 0;
     color: var(--cf-color-text-primary);
@@ -34,6 +20,23 @@
     line-height: var(--cf-type-headline-md-line-height);
     letter-spacing: var(--cf-type-headline-md-letter-spacing);
     text-wrap: balance;
+  }
+
+  /* The quotation marks of the language of the page, in the brand color. They are part of the line, so that the marks
+     of every language stand where that language puts them. They are decoration and have an empty text alternative. */
+  .cf-pull-quote__text::before,
+  .cf-pull-quote__text::after {
+    color: var(--cf-color-text-brand);
+  }
+
+  .cf-pull-quote__text::before {
+    content: open-quote;
+    content: open-quote / "";
+  }
+
+  .cf-pull-quote__text::after {
+    content: close-quote;
+    content: close-quote / "";
   }
 
   .cf-pull-quote__source {
