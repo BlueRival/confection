@@ -4,10 +4,12 @@ import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
-import { formatValue, niceTicks, tickFormat } from '../../../shared/chart.helpers';
+import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
-import { BY_NAME, COLS, MAX_BINS, MAX_CELL, READING, ROWS, STEPS } from './choropleth-map.helpers';
-import type { StatePoint, StateTile, ValueClasses } from './choropleth-map.types';
+import { BY_NAME, COLS, MAX_CELL, READING, ROWS } from './choropleth-map.helpers';
+import type { StatePoint, StateTile } from './choropleth-map.types';
+import { classLegend, classesOf, stepOf } from '../../../shared/value-classes';
+import type { ValueClasses } from '../../../shared/value-classes';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
 
@@ -74,33 +76,8 @@ export class CfChoroplethMap extends CfChart {
     return found;
   }
 
-  // The class edges, from clean ticks, and the ramp step of each class.
   private get classes(): ValueClasses {
-    const vals = [...this.valueByState.values()];
-    if (!vals.length) {
-      return { edges: [], steps: [] };
-    }
-    let edges: number[] = [];
-    for (const count of [6, 5, 4, 3, 2]) {
-      edges = niceTicks(Math.min(0, ...vals), Math.max(...vals), count);
-      if (edges.length - 1 <= MAX_BINS) {
-        break;
-      }
-    }
-    const m = Math.max(1, edges.length - 1);
-    return { edges, steps: [...(STEPS[m] ?? STEPS[MAX_BINS] ?? [])] };
-  }
-
-  private stepOf(value: number | null): number | null {
-    const { edges, steps } = this.classes;
-    if (typeof value !== 'number' || !edges.length) {
-      return null;
-    }
-    let k = 0;
-    while (k < steps.length - 1 && value >= (edges[k + 1] ?? Infinity)) {
-      k += 1;
-    }
-    return steps[k] ?? null;
+    return classesOf([...this.valueByState.values()]);
   }
 
   protected override get points(): StatePoint[] {
@@ -161,30 +138,8 @@ export class CfChoroplethMap extends CfChart {
   }
 
   protected override renderLegend(): VNode | null {
-    const { edges, steps } = this.classes;
-    if (!edges.length) {
-      return null;
-    }
-    const missing = this.points.some((p) => p.value === null);
-    const edgeText = tickFormat(edges, this.fmt);
-    const range = (k: number): string =>
-      textOf(this.host, 'fromTo', { from: edgeText(edges[k] ?? Number.NaN), to: edgeText(edges[k + 1] ?? Number.NaN) });
-    return (
-      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'valueClasses')}>
-        {steps.map((step, k) => (
-          <li class="cf-legend__item">
-            <span class={`cf-legend__swatch cf-choropleth-map__key--b${step}`} aria-hidden="true"></span>
-            <span class="cf-legend__label">{range(k)}</span>
-          </li>
-        ))}
-        {missing ? (
-          <li class="cf-legend__item">
-            <span class="cf-legend__swatch cf-choropleth-map__key--empty" aria-hidden="true"></span>
-            <span class="cf-legend__label">{textOf(this.host, 'noData')}</span>
-          </li>
-        ) : null}
-      </ul>
-    );
+    const hasGaps = this.points.some((p) => p.value === null);
+    return classLegend(this.host, this.classes, this.fmt, hasGaps);
   }
 
   protected override renderPlot(w: number): VNode | null {
@@ -210,7 +165,7 @@ export class CfChoroplethMap extends CfChart {
   }
 
   private renderTile(p: StatePoint, i: number, { x, y, s }: { x: number; y: number; s: number }, roomForValue: boolean): VNode {
-    const step = this.stepOf(p.value);
+    const step = stepOf(p.value, this.classes);
     const label = step ? `cf-choropleth-map__label--b${step}` : '';
     const amountText = (v: number): string => formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
     return (

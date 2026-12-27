@@ -7,10 +7,9 @@
 ## When not to use
 
 - Comparing exact values or ranking states: use `bar-chart` or `horizontal-bar-chart`. The map shows 2 to 6 classes.
-- A map of the true shape or size of states. The tile map approximates position and does not show state size or shape.
-- Places other than the 50 states, such as cities, countries, the District of Columbia, US territories, or accounts.
+- A map with the true shape of states: use `region-map`. The tile map approximates position and does not show state size or shape.
+- Places other than the 50 states, such as countries, cities, provinces, or the District of Columbia: use `region-map`.
 - Change over time: use `line-chart`, or show 1 map for each period.
-- A geographic outline (boundary) version. It needs authoritative state boundary data from a map data provider and is not part of this release.
 - A value that has no meaning for a place, such as account spend.
 
 ## Content rules
@@ -37,6 +36,7 @@
 
 ## Related items
 
+- `region-map`: a map with true outlines, of any country and of the world.
 - `bar-chart`: comparing exact values.
 - `horizontal-bar-chart`: ranking states.
 - `heatmap`: a value for each pair of categories.

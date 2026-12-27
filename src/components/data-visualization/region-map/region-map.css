@@ -1,0 +1,72 @@
+@layer cf.elements {
+  .cf-region-map__way {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--cf-space-200);
+    margin-block-end: var(--cf-space-100);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+  }
+
+  .cf-region-map__back {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .cf-region-map__name,
+  .cf-region-map__hint {
+    margin: 0;
+  }
+
+  .cf-region-map__name {
+    color: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-semibold);
+  }
+
+  /* A map has many borders close together, so they are half as thick as other lines. They set the palest color apart from the page. */
+  .cf-region-map__region,
+  .cf-region-map__region.cf-choropleth-map__tile--empty {
+    stroke: var(--cf-color-border-strong);
+    stroke-width: calc(var(--cf-border-width-thin) / 2);
+    stroke-linejoin: round;
+    stroke-dasharray: none;
+  }
+
+  .cf-region-map__region--opens {
+    cursor: pointer;
+  }
+
+  .cf-region-map__city {
+    fill: var(--cf-color-text-primary);
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-thin);
+  }
+
+  /* The name lies over regions of any color, so it has a rim in the color of the page. */
+  .cf-region-map__city-name {
+    fill: var(--cf-color-text-primary);
+    stroke: var(--cf-color-background-surface);
+    stroke-width: 3px;
+    paint-order: stroke;
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-sm-font-size);
+  }
+
+  @media (forced-colors: active) {
+    .cf-region-map__region {
+      stroke: CanvasText;
+    }
+
+    .cf-region-map__city,
+    .cf-region-map__city-name {
+      fill: CanvasText;
+      stroke: Canvas;
+    }
+  }
+}

@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.4.34 - 2026-12-27
+
+- Added: `region-map`, a map of the world, or of a country by region, with cities and one level down on a click.
+
 ## 0.4.33 - 2026-12-27
 
 - Fixed: in the component browser, the dark theme reaches the pages of components whose samples are in frames, and the samples in them.

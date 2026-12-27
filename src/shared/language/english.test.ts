@@ -32,8 +32,24 @@ const PHRASE = /'([A-Z][a-z]+(?: [A-Za-z]+)*\.?)'|`([A-Z][a-z]+ [^`$]*)/g;
 const BETWEEN = /\} ([a-z]{2,}(?: [a-z]+)*)[ .,:]*(?:\$\{|`)|`([a-z]{2,}(?: [a-z]+)*) \$\{/g;
 // An error a function throws is read by the developer who called it wrongly, in English, the language of the code.
 const THROWN = /new \w*Error\((?:[^()]|\([^()]*\))*\)/g;
-// Quoted capitalized words that are not text: names of keys of the keyboard and of a kind of dragged data, which no person reads.
-const NOT_TEXT = new Set(['Escape', 'Enter', 'Home', 'End', 'Tab', 'Shift', 'Backspace', 'Delete', 'Space', 'PageUp', 'PageDown', 'Files']);
+// Quoted capitalized words that are not text: names of keys of the keyboard, of a kind of dragged data, and of the parts of a map file (GeoJSON).
+const NOT_TEXT = new Set([
+  'Escape',
+  'Enter',
+  'Home',
+  'End',
+  'Tab',
+  'Shift',
+  'Backspace',
+  'Delete',
+  'Space',
+  'PageUp',
+  'PageDown',
+  'Files',
+  'Feature',
+  'Point',
+  'Polygon',
+]);
 // The tables of texts, English and the languages the library comes with, are the words themselves, not code that writes words.
 const TABLE = /language[\\/](english|spanish|chinese|hindi|arabic)\.ts$/;
 // Names written in their own language in every language: the states of the United States, as an address or a map names them, and each language as a language selector names it.
