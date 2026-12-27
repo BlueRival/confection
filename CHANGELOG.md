@@ -6,6 +6,12 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.13.4 - 2026-12-27
+
+- Added: the font Open Sans.
+- Fixed: a brand file that stated the same color twice in `color.palette`, such as `primary` and `error`, stopped the build.
+- Internal: the website shows a seventh theme, Nebular.
+
 ## 0.13.3 - 2026-12-27
 
 - Internal: the website shows a sixth theme, Material.
