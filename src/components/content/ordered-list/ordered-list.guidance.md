@@ -15,7 +15,8 @@
 1. A list has 3 or more items. The order is the sequence. Do not reorder items for emphasis.
 2. A step starts with a verb in the imperative: "Run `terraform init`."
 3. Each step states 1 action and names the exact command, file, or button.
-4. A list is no more than 2 levels deep.
+4. A list is no more than 3 levels deep. A nested list may be of the other kind: steps inside a bullet, or bullets inside a step.
+5. Without `markers`, ordered lists inside each other have the numbers 1, a and i. Set `markers` when other text refers to an item in another style, such as "section II, item B".
 
 ## Accessibility
 
