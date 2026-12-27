@@ -4,7 +4,7 @@ confection takes your company's colors, fonts, corners and line thickness and bu
 
 Start with an app that doesn't use the library. Follow the steps for plain HTML, React, Vue or Angular to show Save and Cancel buttons in your company's colors and font. The guide ends with answers to questions about the library's files.
 
-The examples use a made-up app so you can see every command and file in full. The app is called `support-desk`. If you have your own app, follow the same steps in its folder.
+Run every command in your app's folder, the one with its `package.json`, unless a step names another folder.
 
 ## How the library fits into your app {#what}
 
@@ -12,10 +12,10 @@ Put `brand.json` in your app's folder. This brand file sets the colors and fonts
 
 Connect your app to the library folder once. Your app's own build then takes the parts you use from that folder and puts them in the files you publish.
 
-The drawing shows where to find the brand file, the library folder and the example app's own code after you build the library.
+The drawing shows where to find the brand file, the library folder and your app's own code after you build the library.
 
-```shell The files of support-desk
-support-desk/
+```shell The files in your app's folder
+my-app/
 |-- brand.json               # You write this file.
 |-- packages/design-system/  # confection writes this folder. Never edit it.
 |-- src/                     # Your app's code.
@@ -24,58 +24,58 @@ support-desk/
 
 ## Before you start {#before}
 
-You'll need an app and Node.js 22.18.0 or newer. If you already have an app, use the folder with its `package.json` wherever this guide says `support-desk`.
+You'll need an app and Node.js 22.18.0 or newer. If you have an app, open its folder in a terminal, check Node.js and go on to step 1.
 
-```shell Check Node.js in support-desk or in its parent folder before creating the app
+```shell Check the version of Node.js
 node --version
 ```
 
-If you need a new app, choose one of the next three commands. Run it in the folder where you want to create `support-desk`.
+If you need a new app, choose one of the next three commands. Each creates a folder for the app where you run it. Replace `my-app` with your app's name.
 
 **React**
 
-```shell Create a React app from the parent folder of support-desk
-npm create vite@latest support-desk -- --template react
+```shell Create a React app
+npm create vite@latest my-app -- --template react
 ```
 
 **Vue**
 
-```shell Create a Vue app from the parent folder of support-desk
-npm create vite@latest support-desk -- --template vue
+```shell Create a Vue app
+npm create vite@latest my-app -- --template vue
 ```
 
 **Angular**
 
-```shell Create an Angular app from the parent folder of support-desk
-npx @angular/cli@latest new support-desk
+```shell Create an Angular app
+npx @angular/cli@latest new my-app
 ```
 
 Once the command creates your app, enter its folder and install its dependencies.
 
-```shell Enter support-desk from its parent folder and install dependencies
-cd support-desk
+```shell Enter the new app's folder and install its dependencies
+cd my-app
 npm install
 ```
 
-For plain HTML, start with a folder named `support-desk` containing an `index.html` file. If the folder has no `package.json`, create one.
+For plain HTML, start with a folder that holds an `index.html` file. If the folder has no `package.json`, create one.
 
-```shell Create package.json in support-desk
+```shell Create package.json in your app's folder
 npm init -y
 ```
 
-## Build and use the support-desk library {#steps}
+## Build your library and use it {#steps}
 
 <h3 class="confection-step">Step 1. Install confection</h3>
 
-Install confection as a development tool. You use it to generate the library. The deployed `support-desk` app runs without the tool.
+Install confection as a development tool. You use it to generate the library. The app you publish runs without the tool.
 
-```shell Install confection in support-desk
+```shell Install confection in your app
 npm install --save-dev confection
 ```
 
 <h3 class="confection-step">Step 2. Create brand.json</h3>
 
-Create `brand.json` next to `package.json` in `support-desk`. Paste the following into the new file.
+Create `brand.json` next to `package.json`. Paste the following into the new file.
 
 ```javascript brand.json
 {
@@ -101,11 +101,11 @@ Create `brand.json` next to `package.json` in `support-desk`. Paste the followin
 
 The build takes half a minute. The `--out` option names the output folder, and confection creates it for you.
 
-```shell Build the library in support-desk
+```shell Build the library
 npx confection build brand.json --out packages/design-system
 ```
 
-Inside `support-desk/packages/design-system/` you'll find these files and folders.
+Inside `packages/design-system/` you'll find these files and folders.
 
 - `styles.css` defines the library's colors, fonts and spacing.
 - `fonts/` holds the font files.
@@ -116,20 +116,20 @@ Inside `support-desk/packages/design-system/` you'll find these files and folder
 
 <h3 class="confection-step">Step 4. Connect the library to your app</h3>
 
-Run this once in `support-desk`. The leading `./` tells npm to use the folder on your disk and skip the online registry for this package.
+Run this once. The leading `./` tells npm to use the folder on your disk and skip the online registry for this package.
 
-```shell Connect the local library in support-desk
+```shell Connect the library to your app
 npm install ./packages/design-system
 ```
 
 - In the app's `package.json`, npm adds `"design-system": "file:packages/design-system"` to `dependencies`.
 - In `node_modules/`, npm creates a link named `design-system` that points to `packages/design-system/`. Nothing is copied.
 
-An import such as `import ... from 'design-system/react'` now follows that link into the library's `react/` folder. After you rebuild the library, the same link gives `support-desk` the new version.
+An import such as `import ... from 'design-system/react'` now follows that link into the library's `react/` folder. After you rebuild the library, the same link gives your app the new version.
 
 <h3 class="confection-step">Step 5. Use a component</h3>
 
-Open the section for your framework or plain HTML. Replace the contents of the named files in `support-desk`, then start the app and open it in your browser.
+Open the section for your framework or plain HTML. Replace the contents of the named files, then start the app and open it in your browser.
 
 <details class="confection-fold">
 <summary>VanillaJS</summary>
@@ -143,7 +143,7 @@ Create `index.html` next to `package.json`. It loads `styles.css` and one script
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Support desk</title>
+    <title>My app</title>
     <link rel="stylesheet" href="packages/design-system/styles.css" />
     <script type="module">
       import { loadConfection } from './packages/design-system/html/confection.js';
@@ -159,18 +159,18 @@ Create `index.html` next to `package.json`. It loads `styles.css` and one script
 </html>
 ```
 
-```shell Start a local web server in support-desk
+```shell Start a local web server
 npx vite
 ```
 
-In `support-desk`, run `npx vite` to start a small local web server. Open `http://localhost:5173` to see Save and Cancel in your brand's colors and font. Opening `index.html` from disk fails because browsers block module scripts at `file://` addresses.
+Run `npx vite` to start a small local web server. Open `http://localhost:5173` to see Save and Cancel in your brand's colors and font. Opening `index.html` from disk fails because browsers block module scripts at `file://` addresses.
 
 </details>
 
 <details class="confection-fold">
 <summary>Angular</summary>
 
-Build the library inside your Angular app because confection writes the Angular files only when Angular is installed there. If `packages/design-system/angular` is missing, rerun the build from step 3 in `support-desk`.
+Build the library inside your Angular app because confection writes the Angular files only when Angular is installed there. If `packages/design-system/angular` is missing, rerun the build from step 3 in your app's folder.
 
 In `angular.json`, find `build`, then `options`, then the `styles` list. Add the first style entry shown below at the start of that list.
 
@@ -214,11 +214,11 @@ class App {
 bootstrapApplication(App, { providers: [provideZonelessChangeDetection()] }).catch(console.error);
 ```
 
-```shell Start the Angular app in support-desk
+```shell Start the Angular app
 npm start
 ```
 
-In `support-desk`, run `npm start`, then open `http://localhost:4200` in your browser. The Save and Cancel buttons use your brand's colors and font. Click Save to log `Saved` or Cancel to log `Cancelled` in the browser console.
+Run `npm start`, then open `http://localhost:4200` in your browser. The Save and Cancel buttons use your brand's colors and font. Click Save to log `Saved` or Cancel to log `Cancelled` in the browser console.
 
 </details>
 
@@ -249,11 +249,11 @@ const App = () => (
 createRoot(document.getElementById('root')).render(<App />);
 ```
 
-```shell Start the React app in support-desk
+```shell Start the React app
 npm run dev
 ```
 
-In `support-desk`, run `npm run dev`, then open `http://localhost:5173` in your browser. The Save and Cancel buttons use your brand's colors and font. Click Save to log `Saved` or Cancel to log `Cancelled` in the browser console.
+Run `npm run dev`, then open `http://localhost:5173` in your browser. The Save and Cancel buttons use your brand's colors and font. Click Save to log `Saved` or Cancel to log `Cancelled` in the browser console.
 
 </details>
 
@@ -292,11 +292,11 @@ const cancel = () => console.log('Cancelled');
 </script>
 ```
 
-```shell Start the Vue app in support-desk
+```shell Start the Vue app
 npm run dev
 ```
 
-In `support-desk`, run `npm run dev`, then open `http://localhost:5173` in your browser. The Save and Cancel buttons use your brand's colors and font. Click Save to log `Saved` or Cancel to log `Cancelled` in the browser console.
+Run `npm run dev`, then open `http://localhost:5173` in your browser. The Save and Cancel buttons use your brand's colors and font. Click Save to log `Saved` or Cancel to log `Cancelled` in the browser console.
 
 </details>
 
@@ -304,9 +304,9 @@ If you already have an app, keep your files. Copy only the line that loads the s
 
 <h3 class="confection-step">Step 6. Change the brand</h3>
 
-Change a color in `support-desk/brand.json`, save the file and build the library again.
+Change a color in `brand.json`, save the file and build the library again.
 
-```shell Rebuild the library in support-desk
+```shell Rebuild the library
 npx confection build brand.json --out packages/design-system
 ```
 
@@ -316,13 +316,13 @@ Reload the page to see the new color. The existing link gives your app the updat
 
 <h3 class="confection-step">Do I copy the output into my app?</h3>
 
-No. `support-desk` reads the generated folder through the link in `node_modules/`. The app's build includes the parts you use in the files you deploy.
+No. Your app reads the generated folder through the link in `node_modules/`. The app's build includes the parts you use in the files you deploy.
 
 <h3 class="confection-step">Does the folder have to be there?</h3>
 
-Yes while you develop and build `support-desk`. The server that runs the built app only needs the build output.
+Yes while you develop and build your app. The server that runs the built app only needs the build output.
 
-```shell Build the app in support-desk
+```shell Build your app
 npm run build
 ```
 
@@ -332,7 +332,7 @@ Deploy `dist/`, or the output folder your framework writes. It holds everything 
 
 Either way works. A simple setup is to commit only `brand.json` for the library and add `packages/design-system/` to `.gitignore`. Keep the app's `package.json` and `package-lock.json` in Git as usual.
 
-To generate the library on every app build, add the following to `scripts` in `support-desk/package.json` alongside your existing `build` script.
+To generate the library on every app build, add the following to `scripts` in your app's `package.json` alongside your existing `build` script.
 
 ```javascript package.json
 "design-system": "confection build brand.json --out packages/design-system",
@@ -341,43 +341,43 @@ To generate the library on every app build, add the following to `scripts` in `s
 
 npm runs `prebuild` automatically before `build`. These two commands are enough on the build server, even when `packages/design-system/` is missing at the start of the install.
 
-```shell Install dependencies and build on the server in support-desk
+```shell Install dependencies and build on the server
 npm ci
 npm run build
 ```
 
 After you clone the app, run `npm run design-system` once before you start it.
 
-You can also commit `packages/design-system/` and skip the `prebuild` entry. The folder takes 48 MB on disk. Other machines can then build `support-desk` without rebuilding the library.
+You can also commit `packages/design-system/` and skip the `prebuild` entry. The folder takes 48 MB on disk. Other machines can then build your app without rebuilding the library.
 
 <h3 class="confection-step">Can several apps use one library?</h3>
 
-Yes. To share the library you built for `support-desk`, enter the generated folder and pack it into an npm archive.
+Yes. To share the library you built, enter the generated folder and pack it into an npm archive.
 
-```shell Pack the library starting in support-desk
+```shell Pack the library, starting in your app's folder
 cd packages/design-system
 npm pack
 ```
 
-This writes `design-system-0.0.0.tgz` (9 MB) in `support-desk/packages/design-system/`. Copy the archive next to `package.json` in the other app, then install it there.
+This writes `design-system-0.0.0.tgz` (9 MB) in `packages/design-system/`. Copy the archive next to `package.json` in the other app, then install it there.
 
-```shell Install the support-desk archive in the other app's folder
+```shell Install the archive in the other app's folder
 npm install ./design-system-0.0.0.tgz
 ```
 
-In one repository, each app can install the shared folder using its own relative path. For example, if the library is at `packages/design-system/` and the app is at `apps/support-desk/`, install it from the app folder.
+In one repository, each app can install the shared folder using its own relative path. For example, if the library is at `packages/design-system/` and the app is at `apps/my-app/`, install it from the app folder.
 
-```shell Install the shared library in apps/support-desk
+```shell Install the shared library in apps/my-app
 npm install ../../packages/design-system
 ```
 
 <h3 class="confection-step">Can I serve the library from a CDN, apart from my app?</h3>
 
-Yes, for plain HTML and for any page that uses the components as HTML tags. Upload the whole `support-desk/packages/design-system/` folder so its contents sit under a versioned address such as `https://cdn.example.com/design-system/1.0.0/`.
+Yes, for plain HTML and for any page that uses the components as HTML tags. Upload the whole `packages/design-system/` folder so its contents sit under a versioned address such as `https://cdn.example.com/design-system/1.0.0/`.
 
 Before you change the page, run the next command. It prints a checksum of `packages/design-system/styles.css` that starts with `sha384-`. Copy it. With this value in your page, the browser refuses to load `styles.css` if someone changes it on the CDN.
 
-```shell Print the checksum, in support-desk
+```shell Print the checksum, in your app's folder
 node -p "'sha384-' + crypto.createHash('sha384').update(fs.readFileSync('packages/design-system/styles.css')).digest('base64')"
 ```
 
@@ -391,15 +391,15 @@ Replace `PASTE_THE_PRINTED_VALUE` in `integrity` with the printed value. Use you
 </script>
 ```
 
-The CDN must send the `Access-Control-Allow-Origin` header with your app's address, such as `https://support-desk.example.com`, or `*`. Without the header, browsers block the styles, scripts and fonts.
+The CDN must send the `Access-Control-Allow-Origin` header with your app's address, such as `https://my-app.example.com`, or `*`. Without the header, browsers block the styles, scripts and fonts.
 
-Upload each new library version to a new path. `support-desk` moves to that version when you change the address in the page.
+Upload each new library version to a new path. Your app moves to that version when you change the address in the page.
 
-The React, Vue and Angular wrappers need no separate CDN. The app's build puts them in its own files, which you can serve from a CDN with the rest of `support-desk`.
+The React, Vue and Angular wrappers need no separate CDN. The app's build puts them in its own files, which you can serve from a CDN with the rest of your app.
 
 <h3 class="confection-step">How do I load only the components a page uses?</h3>
 
-With React, Vue and Angular, the app's build includes the components you use. In plain HTML, `loadConfection()` registers every component and makes more than 300 requests. Import one file for each component your `support-desk` page uses.
+With React, Vue and Angular, the app's build includes the components you use. In plain HTML, `loadConfection()` registers every component and makes more than 300 requests. Import one file for each component your page uses.
 
 ```markup index.html
 <script type="module">
@@ -410,9 +410,9 @@ With React, Vue and Angular, the app's build includes the components you use. In
 
 <h3 class="confection-step">How do I remove it?</h3>
 
-Uninstall the library and the build tool from `support-desk`.
+Uninstall the library and the build tool from your app.
 
-```shell Uninstall both packages in support-desk
+```shell Uninstall both packages
 npm uninstall design-system confection
 ```
 

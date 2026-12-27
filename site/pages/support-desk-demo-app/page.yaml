@@ -1,6 +1,6 @@
 schema: 2
 type: content
-label: 'Support desk'
+label: 'Small demo app'
 title: 'Support desk app, confection - BlueRival'
 description: 'Try a sample support desk app built with confection. Compare seven themes on one screen, check first reply times and set a wait-time alert.'
 hero:
