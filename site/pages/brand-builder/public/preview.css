@@ -80,11 +80,20 @@ body {
 .brand__name {
   font-weight: 600;
 }
-.brand__shades > summary {
+.brand__more > summary {
+  inline-size: fit-content;
   cursor: pointer;
+  font-weight: 600;
 }
-.brand__shades > .brand__use {
-  margin-block: 12px;
+.brand__more[open] .brand__closed,
+.brand__more:not([open]) .brand__open {
+  display: none;
+}
+.brand__more > .brand__colors {
+  margin-block: 16px 24px;
+}
+.brand__more > .brand__use {
+  margin-block: 4px 12px;
 }
 .brand__colors--small {
   gap: 8px;

@@ -62,11 +62,13 @@ describe('a preview', () => {
 
   it.each(themes)('of %s lists each color once, and the primary brand color first', (_name, brand) => {
     const { colors } = shown(previewOf(brand));
-    for (const { used, others } of [colors.light, colors.dark]) {
-      const codes = [...used, ...others].map(({ hex }) => hex);
+    for (const { main, used, others } of [colors.light, colors.dark]) {
+      const codes = [...main, ...used, ...others].map(({ hex }) => hex);
       expect(new Set(codes).size).toBe(codes.length);
-      expect(used[0]?.uses[0]).toBe('Primary brand color');
-      expect(used.every(({ uses }) => uses.length > 0)).toBe(true);
+      expect(main[0]?.uses[0]).toBe('Primary brand color');
+      expect(main.length).toBeGreaterThanOrEqual(4);
+      expect(main.length).toBeLessThanOrEqual(6);
+      expect([...main, ...used].every(({ uses }) => uses.length > 0)).toBe(true);
     }
   });
 

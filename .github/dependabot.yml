@@ -9,7 +9,9 @@ updates:
       - /
       - /trial-apps/angular
       - /trial-apps/astro
+      - /trial-apps/ember
       - /trial-apps/react
+      - /trial-apps/solid
       - /trial-apps/vue
       - /wrappers/angular
     schedule:

@@ -4,8 +4,8 @@ type: npm-package
 released: true
 categories: [design-systems]
 mascot: peacock
-tag_line: confection generates enterprise-grade component libraries from a brand and style specification, and packages them for vanilla JavaScript, Vue, React, Angular and Astro.
-summary: confection generates an enterprise-grade component library from your brand and style specification, and packages it for vanilla JavaScript, Vue, React, Angular and Astro. Your teams stop building the same buttons and tables again in every app.
+tag_line: confection generates enterprise-grade component libraries from a brand and style specification, and packages them for vanilla JavaScript, Vue, React, Angular, Astro, Ember and SolidJS.
+summary: confection generates an enterprise-grade component library from your brand and style specification, and packages it for vanilla JavaScript, Vue, React, Angular, Astro, Ember and SolidJS. Your teams stop building the same buttons and tables again in every app.
 repository: https://github.com/BlueRival/confection
 requirements:
   Node.js: 22.18.0 or newer

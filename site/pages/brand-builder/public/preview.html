@@ -20,8 +20,13 @@
         <h2 class="brand__heading">Brand colors</h2>
         <p class="brand__use">Each color with what the library uses it for.</p>
         <ul id="brand-colors" class="brand__colors"></ul>
-        <details class="brand__shades">
-          <summary class="brand__heading">Other available shades (<span id="brand-shade-count"></span>)</summary>
+        <details class="brand__more">
+          <summary>
+            <span class="brand__closed">Show <span id="brand-more-count"></span> more colors</span>
+            <span class="brand__open">Show only the main colors</span>
+          </summary>
+          <ul id="brand-more" class="brand__colors"></ul>
+          <h3 class="brand__heading">Other available shades</h3>
           <p class="brand__use">Made from your colors, for your own pages. A low number is a light shade, a high number a dark one.</p>
           <ul id="brand-shades" class="brand__colors brand__colors--small"></ul>
         </details>

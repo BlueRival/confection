@@ -1,0 +1,5 @@
+{
+  "color": { "seeds": { "from": "keys", "keys": [{ "hex": "#B3361E" }, { "hex": "#1F6F8B" }] } },
+  "type": { "headings": { "family": "Montserrat" }, "body": { "family": "Work Sans" }, "plain": { "family": "JetBrains Mono" } },
+  "shape": { "corners": 4 }
+}

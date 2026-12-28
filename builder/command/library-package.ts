@@ -9,6 +9,8 @@ const confectionSchema = z.object({
   type: z.literal('module'),
   exports: z.record(z.string(), z.union([z.string(), z.record(z.string(), z.string())])),
   sideEffects: z.array(z.string()),
+  // Marks the package as an addon for Ember. `main` is the file that Ember's own tool reads.
+  'ember-addon': z.object({ version: z.literal(2), type: z.literal('addon'), main: z.string() }),
   peerDependencies: z.record(z.string(), z.string()),
   peerDependenciesMeta: z.record(z.string(), z.object({ optional: z.literal(true) })),
 });
@@ -65,28 +67,41 @@ export function libraryPackage({ name, confection, previous, angular }: PackageR
     name,
     ...kept,
     description: 'A component library built with Confection.',
+    // Ember finds an addon by this keyword.
+    keywords: ['ember-addon'],
     type: from.type,
     exports: only(from.exports),
     sideEffects: from.sideEffects,
+    'ember-addon': from['ember-addon'],
     peerDependencies: only(from.peerDependencies),
     peerDependenciesMeta: only(from.peerDependenciesMeta),
     [MARK]: { builtWith: from.version },
   };
 }
 
-const deliveredSchema = z.looseObject({ exports: confectionSchema.shape.exports, [MARK]: z.object({ builtWith: z.string() }) });
+const deliveredSchema = z.looseObject({
+  exports: confectionSchema.shape.exports,
+  'ember-addon': confectionSchema.shape['ember-addon'],
+  [MARK]: z.object({ builtWith: z.string() }),
+});
 const fromRoot = (file: string): string => file.replace(/^\.\/dist\//, './');
 
 /** The package.json of a library as the user gets it: what was in the folder dist is in the folder of the library itself. `files` names each of them. */
 export function deliveredPackage(packageJson: JsonValue, files: readonly string[]): Readonly<Record<string, JsonValue>> {
-  const { exports, [MARK]: mark, ...rest } = deliveredSchema.parse(packageJson);
+  const { exports, 'ember-addon': ember, [MARK]: mark, ...rest } = deliveredSchema.parse(packageJson);
   const offered = Object.entries(exports).map(([name, target]) => [
     name,
     typeof target === 'string'
       ? fromRoot(target)
       : Object.fromEntries(Object.entries(target).map(([condition, file]) => [condition, fromRoot(file)])),
   ]);
-  return z.record(z.string(), z.json()).parse({ ...rest, exports: Object.fromEntries(offered), files, [MARK]: { ...mark, files } });
+  return z.record(z.string(), z.json()).parse({
+    ...rest,
+    'ember-addon': { ...ember, main: fromRoot(ember.main) },
+    exports: Object.fromEntries(offered),
+    files,
+    [MARK]: { ...mark, files },
+  });
 }
 
 /** The names of what the last build wrote into the folder of a library, or none when there was no build. */

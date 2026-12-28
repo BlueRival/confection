@@ -308,6 +308,7 @@ describe('the step after the Stencil build', () => {
       JSON.stringify({ ...rest, items: items.filter((item) => ['button', 'heading'].includes(item.id)) }),
     );
     fs.writeFileSync(at('public', 'dist', 'docs.json'), JSON.stringify(DOCS));
+    fs.writeFileSync(at('public', 'package.json'), JSON.stringify({ name: 'acme-ui' }));
     await finishLibrary(at('public'));
   });
 
@@ -318,6 +319,15 @@ describe('the step after the Stencil build', () => {
       ['button', 'Starts an action.', ['ec-button']],
       ['heading', expect.stringMatching(/^A heading is /), []],
     ]);
+  });
+
+  it('writes the entries for Astro, Ember and SolidJS, with what they run', () => {
+    expect(fs.readdirSync(at('public', 'dist', 'astro'))).toEqual(expect.arrayContaining(['components', 'index.d.ts', 'runtime.js']));
+    expect(text('public', 'dist', 'ember', 'index.js')).toContain("export { EcButton } from './components/ec-button.js';");
+    expect(text('public', 'dist', 'ember', 'addon-main.cjs')).toContain('acme-ui');
+    expect(text('public', 'dist', 'ember', 'runtime.js')).toContain('applySettings');
+    expect(text('public', 'dist', 'solid', 'index.js')).toContain("component('ec-button', defineEcButton)");
+    expect(text('public', 'dist', 'solid', 'runtime.js')).toContain('inSolid');
   });
 
   it('writes the module that registers every component, and gives the entry the types of the tags', () => {

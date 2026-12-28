@@ -1,0 +1,5 @@
+{
+  "color": { "seeds": { "from": "keys", "keys": [{ "hex": "#1B5E4B" }, { "hex": "#D9822B" }] } },
+  "type": { "headings": { "family": "Poppins" }, "body": { "family": "Open Sans" }, "plain": { "family": "Fira Code" } },
+  "shape": { "corners": 16 }
+}

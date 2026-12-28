@@ -29,6 +29,8 @@ const EXAMPLE_FILES = [
   'vue/App.vue',
   'astro/astro.config.mjs',
   'astro/index.astro',
+  'ember/main.gjs',
+  'solid/main.jsx',
 ];
 const EXAMPLES = [...EXAMPLE_FILES, 'html/cdn.html', 'html/single.html'].map((file) => read(PUBLIC, file));
 const DEMO_PAGES = fs.readdirSync(path.join(PUBLIC, 'demo')).filter((file) => file.endsWith('.html'));

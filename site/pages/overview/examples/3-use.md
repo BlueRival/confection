@@ -24,7 +24,7 @@ Save a file from the [brand builder](/oss/confection/brand-builder) as `brand.js
 
 ### 2. Build the library and connect it
 
-From `brand.json`, confection builds one npm package with the same components for plain JavaScript, Angular, React, Vue and Astro. The package includes your fonts, colors, icons and one style file, `styles.css`.
+From `brand.json`, confection builds one npm package with the same components for plain JavaScript, Angular, React, Vue, Astro, Ember and SolidJS. The package includes your fonts, colors, icons and one style file, `styles.css`.
 
 ```shell Build the library and connect it to your app
 npm install --save-dev confection

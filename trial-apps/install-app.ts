@@ -4,6 +4,7 @@
 // starts empty sets npm_config_offline to false.
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { z } from 'zod';
@@ -18,7 +19,7 @@ const OUTPUT = 64 * 1024 * 1024;
 // Ends a command that hangs before the limit of the hook around it (vitest.trial.config.ts), so the error names the command.
 const LIMIT = 240_000;
 
-export const APPLICATIONS = ['react', 'vue', 'angular', 'astro', 'html'] as const;
+export const APPLICATIONS = ['react', 'vue', 'angular', 'astro', 'ember', 'solid', 'html'] as const;
 export type Application = (typeof APPLICATIONS)[number];
 
 const packedEntrySchema = z.object({ filename: z.string().min(1), files: z.array(z.object({ path: z.string() })) });
@@ -84,13 +85,20 @@ export function missingExports(exports: JsonValue, paths: readonly string[]): st
   return missing.toSorted();
 }
 
+// The build of Ember's application reads no types, so it gets the data without them.
+function placeData(name: Application, sources: string): void {
+  if (name === 'ember') {
+    fs.writeFileSync(path.join(sources, 'data.js'), stripTypeScriptTypes(fs.readFileSync(DATA, 'utf8')));
+  } else if (name !== 'html') {
+    fs.copyFileSync(DATA, path.join(sources, 'data.ts'));
+  }
+}
+
 /** Makes one application in a folder and returns the folder to serve. */
 export async function installApp(name: Application, packed: string, into: string): Promise<string> {
   const folder = path.join(into, name);
   fs.cpSync(path.join(import.meta.dirname, name), folder, { recursive: true });
-  if (name !== 'html') {
-    fs.copyFileSync(DATA, path.join(folder, 'src', path.basename(DATA)));
-  }
+  placeData(name, path.join(folder, 'src'));
   placeExample(name, folder);
   await npm(folder, ['install', '--no-audit', '--no-fund', '--save-dev', packed]);
   await npm(folder, ['run', 'library']);

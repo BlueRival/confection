@@ -20,8 +20,10 @@ describe('the package.json of a library', () => {
     expect(Object.keys(Object(peerDependencies)).toSorted((a, b) => a.localeCompare(b, 'en'))).toEqual([
       '@angular/core',
       'astro',
+      'ember-source',
       'react',
       'rxjs',
+      'solid-js',
       'vue',
     ]);
     expect(peerDependenciesMeta).toEqual(Object.fromEntries(Object.keys(Object(peerDependencies)).map((name) => [name, { optional: true }])));
@@ -31,7 +33,13 @@ describe('the package.json of a library', () => {
     const { exports, peerDependencies } = library({ angular: false });
     expect(Object.keys(Object(exports))).not.toContain('./angular');
     expect(Object.keys(Object(exports))).toContain('./react');
-    expect(Object.keys(Object(peerDependencies)).toSorted((a, b) => a.localeCompare(b, 'en'))).toEqual(['astro', 'react', 'vue']);
+    expect(Object.keys(Object(peerDependencies)).toSorted((a, b) => a.localeCompare(b, 'en'))).toEqual([
+      'astro',
+      'ember-source',
+      'react',
+      'solid-js',
+      'vue',
+    ]);
   });
 
   it('keeps the version and the private setting that the user gave the last build', () => {
@@ -51,6 +59,7 @@ describe('the package.json of a library, as the user gets it', () => {
   it('offers each file from the folder of the library itself', () => {
     expect(delivered).toHaveProperty(['exports', './styles.css'], './styles.css');
     expect(delivered).toHaveProperty(['exports', './confection'], { types: './html/confection.d.ts', import: './html/confection.js' });
+    expect(delivered).toMatchObject({ keywords: ['ember-addon'], 'ember-addon': { version: 2, type: 'addon', main: './ember/addon-main.cjs' } });
     expect(JSON.stringify(delivered)).not.toContain('dist/');
   });
 

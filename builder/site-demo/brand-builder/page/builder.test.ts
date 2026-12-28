@@ -22,10 +22,11 @@ const PREVIEW: Preview = {
   families: [{ name: 'blue', hex: '#2557D6' }],
   colors: {
     light: {
-      used: [{ name: 'Blue', hex: '#2557D6', uses: ['Primary brand color', 'Main button'] }],
+      main: [{ name: 'Blue', hex: '#2557D6', uses: ['Primary brand color', 'Main button'] }],
+      used: [{ name: 'Blue 30', hex: '#7DA6FF', uses: ['Links'] }],
       others: [{ name: 'Blue 20', hex: '#A9C6FF', uses: [] }],
     },
-    dark: { used: [{ name: 'Blue 20', hex: '#A9C6FF', uses: ['Main button'] }], others: [] },
+    dark: { main: [{ name: 'Blue 20', hex: '#A9C6FF', uses: ['Main button'] }], used: [], others: [] },
   },
   fonts: { headings: 'Aleo', body: 'Inter', plain: 'Fira Code' },
   palette: { light: { primary: '#2557D6' }, dark: { primary: '#8FB0FF', accent: '' } },
@@ -92,10 +93,13 @@ describe('the brand builder', () => {
     const colors = (): string => find('#brand-colors', page).textContent;
     expect(colors()).toBe('Blue#2557D6Primary brand color, Main button');
     expect(find('#brand-shades', page).textContent).toBe('Blue 20#A9C6FF');
-    expect(find('#brand-shade-count', page).textContent).toBe('1');
+    expect(find('#brand-more', page).textContent).toBe('Blue 30#7DA6FFLinks');
+    expect(find('#brand-more-count', page).textContent).toBe('2');
     expect(['headings', 'body', 'plain'].map((use) => find(`#brand-font-${use}`, page).textContent)).toEqual(['Aleo', 'Inter', 'Fira Code']);
+    find('.brand__more', page).setAttribute('open', '');
     Object.assign(find('#mode'), { value: 'dark' }).dispatchEvent(new Event('change'));
     expect(colors()).toBe('Blue 20#A9C6FFMain button');
+    expect(find('.brand__more', page).hasAttribute('open')).toBe(true);
   });
 
   it('starts with the theme of the address', async () => {

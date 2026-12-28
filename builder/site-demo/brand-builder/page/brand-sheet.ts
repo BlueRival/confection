@@ -19,9 +19,10 @@ function swatchOf({ name, hex, uses }: ListedColor): HTMLElement {
 
 /** Shows the brand on the page of the preview, with the colors of one mode. */
 export function showBrand(page: Document, { colors, fonts }: Preview, mode: string): void {
-  const { used, others } = colors[mode === 'dark' ? 'dark' : 'light'];
-  find('#brand-colors', page).replaceChildren(...used.map(swatchOf));
-  find('#brand-shade-count', page).textContent = String(others.length);
+  const { main, used, others } = colors[mode === 'dark' ? 'dark' : 'light'];
+  find('#brand-colors', page).replaceChildren(...main.map(swatchOf));
+  find('#brand-more-count', page).textContent = String(used.length + others.length);
+  find('#brand-more', page).replaceChildren(...used.map(swatchOf));
   find('#brand-shades', page).replaceChildren(...others.map(swatchOf));
   for (const use of FONT_USES) {
     find(`#brand-font-${use}`, page).textContent = fonts[use];

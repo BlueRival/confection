@@ -1,0 +1,24 @@
+{
+  "name": "trial-ember",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "library": "confection build brand.json && npm install --no-audit --no-fund ./design-system",
+    "build": "vite build",
+    "start": "vite"
+  },
+  "dependencies": {
+    "ember-source": "7.5.0"
+  },
+  "devDependencies": {
+    "@embroider/core": "4.6.11",
+    "@embroider/vite": "1.8.6",
+    "vite": "8.4.5"
+  },
+  "overrides": {
+    "jsdom": {
+      "parse5": "8.1.1"
+    }
+  }
+}

@@ -1,3 +1,10 @@
+## 0.35.2 - 2026-12-28
+
+- Added: The library works in Ember 7, from `design-system/ember`.
+- Added: The library works in SolidJS 1.9, from `design-system/solid`.
+- Changed: The brand builder opens with the main brand colors, and shows the full set on a click.
+- Internal: The trial applications use versions of their packages without known vulnerabilities.
+
 ## 0.35.1 - 2026-12-28
 
 - Added: The library works in Astro. Add the integration from `design-system/astro`, and take the components from `design-system/astro/components`. They are drawn on the server, so pages show them without waiting for a script.

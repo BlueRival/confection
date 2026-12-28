@@ -1,7 +1,7 @@
 {
   "name": "confection",
-  "version": "0.35.1",
-  "description": "Web components for React, Vue, Angular, Astro and plain HTML, built to match any brand from one config.",
+  "version": "0.35.2",
+  "description": "Web components for React, Vue, Angular, Astro, Ember, SolidJS and plain HTML, built to match any brand from one config.",
   "keywords": [
     "web-components",
     "custom-elements",
@@ -13,6 +13,8 @@
     "react",
     "vue",
     "angular",
+    "ember-addon",
+    "solidjs",
     "stencil"
   ],
   "homepage": "https://bluerival.com/oss/confection",
@@ -94,6 +96,14 @@
       "types": "./dist/astro/components/index.d.ts",
       "import": "./dist/astro/components/index.js"
     },
+    "./ember": {
+      "types": "./dist/ember/index.d.ts",
+      "import": "./dist/ember/index.js"
+    },
+    "./solid": {
+      "types": "./dist/solid/index.d.ts",
+      "import": "./dist/solid/index.js"
+    },
     "./email": {
       "types": "./dist/email/index.d.ts",
       "import": "./dist/email/index.js"
@@ -113,6 +123,11 @@
     "**/storybook/preview.js",
     "**/storybook/manager.js"
   ],
+  "ember-addon": {
+    "version": 2,
+    "type": "addon",
+    "main": "./dist/ember/addon-main.cjs"
+  },
   "dependencies": {
     "@stencil/core": "4.45.7",
     "culori": "4.0.2",
@@ -124,8 +139,10 @@
   "peerDependencies": {
     "@angular/core": "^22.0.0",
     "astro": ">=7.0.0",
+    "ember-source": ">=7.0.0",
     "react": "^18.0.0 || ^19.0.0",
     "rxjs": "^7.0.0",
+    "solid-js": "^1.9.0",
     "vue": "^3.4.38"
   },
   "peerDependenciesMeta": {
@@ -135,10 +152,16 @@
     "astro": {
       "optional": true
     },
+    "ember-source": {
+      "optional": true
+    },
     "react": {
       "optional": true
     },
     "rxjs": {
+      "optional": true
+    },
+    "solid-js": {
       "optional": true
     },
     "vue": {
