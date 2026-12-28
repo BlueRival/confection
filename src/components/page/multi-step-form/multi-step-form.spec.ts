@@ -136,6 +136,22 @@ describe('multi-step form behavior', () => {
     expect(continues).toEqual([{ step: 0 }]);
   });
 
+  it('never lets the browser send a form inside a step: it means Continue in the step that shows, and nothing in another one', async () => {
+    const one = '<cf-form-step heading="One"><form id="one"><input name="a"></form></cf-form-step>';
+    const two = '<cf-form-step heading="Two"><form id="two"><input name="b"></form></cf-form-step>';
+    const review = '<div slot="review"><form id="final"></form></div>';
+    const host = await mountElement<FormHost>('cf-multi-step-form', { heading: 'Request' }, one + two + review);
+    const sendForm = (id: string): Promise<Event> =>
+      send(present(host.querySelector(`#${id}`)), new Event('submit', { bubbles: true, cancelable: true }));
+    const requestSubmit = vi.spyOn(inside<HTMLFormElement>(host, 'form'), 'requestSubmit');
+    expect((await sendForm('two')).defaultPrevented).toBe(true);
+    expect(requestSubmit).not.toHaveBeenCalled();
+    expect((await sendForm('one')).defaultPrevented).toBe(true);
+    expect(requestSubmit).toHaveBeenCalledOnce();
+    host.view = 'review';
+    expect((await sendForm('final')).defaultPrevented).toBe(false);
+  });
+
   it('saves for later with the save button, goes to the saved page, and returns to the form with the resume button', async () => {
     const { host } = await steps({ saveLabel: 'Save for later', resumeLabel: 'Resume' });
     const [saves, changes] = [heard(host, 'cf-save'), heard(host, 'cf-step-change')];

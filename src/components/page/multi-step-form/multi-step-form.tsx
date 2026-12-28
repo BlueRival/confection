@@ -93,10 +93,12 @@ export class CfMultiStepForm {
 
   connectedCallback(): void {
     this.steps.connect();
+    this.host.addEventListener('submit', this.handleInnerSubmit);
   }
 
   disconnectedCallback(): void {
     this.steps.disconnect();
+    this.host.removeEventListener('submit', this.handleInnerSubmit);
   }
 
   @Watch('view')
@@ -163,6 +165,19 @@ export class CfMultiStepForm {
     // A step may hold a form of its own, which the browser would send too.
     event.preventDefault();
     this.host.shadowRoot?.querySelector('form')?.requestSubmit();
+  };
+
+  // A form inside a step never goes to the server by itself: the browser would load the page again, and the answers would be lost. A second Enter can reach
+  // a field of the step before, right after the step has changed. A form on the review page belongs to the page.
+  private readonly handleInnerSubmit = (event: Event): void => {
+    const place = this.steps.elements.findIndex((step) => event.composedPath().includes(step));
+    if (place < 0 || event.defaultPrevented) {
+      return;
+    }
+    event.preventDefault();
+    if (this.view === 'step' && place === this.step) {
+      this.host.shadowRoot?.querySelector('form')?.requestSubmit();
+    }
   };
 
   private readonly pick = ({ href }: SummaryError): void => {
