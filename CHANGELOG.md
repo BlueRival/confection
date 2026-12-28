@@ -6,6 +6,12 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.35.1 - 2026-12-28
+
+- Added: The library works in Astro. Add the integration from `design-system/astro`, and take the components from `design-system/astro/components`. They are drawn on the server, so pages show them without waiting for a script.
+- Changed: On the project page, each supported framework links to its home page.
+- Changed: The brand builder shows each color once, with its name, its code and what the library uses it for. The other shades are in a fold below.
+
 ## 0.35.0 - 2026-12-28
 
 - Added: a table or a list that is longer than a sheet goes on on the next sheet of `document-canvas`, and the table shows its header row again there.
