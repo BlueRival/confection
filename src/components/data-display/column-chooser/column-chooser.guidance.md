@@ -7,7 +7,7 @@
 
 - A table with 5 or fewer columns: show every column.
 - The user reorders or resizes columns: this version only shows and hides.
-- The choice filters rows, not columns: use the filters of `filtering-and-search`.
+- The choice filters rows, not columns: use the filters of `filter-bar`.
 - The columns are the same for every reader: remove the ones nobody needs.
 
 ## Content rules
@@ -34,4 +34,4 @@
 - `data-table`: the table whose columns it shows and hides.
 - `selectable-table`: a data table with row selection. The chooser works with it.
 - `checkbox`: the options.
-- `filtering-and-search`: filters rows.
+- `filter-bar`: filters rows.

@@ -6,7 +6,7 @@
 ## When not to use
 
 - A measured value for each day: use `column-chart` or `line-chart`.
-- The status of the service right now: use `status-pill` or `status-indicator`.
+- The status of the service right now: use `status`.
 - Parts of a whole: use `proportion-bar`.
 - Several services in one chart: use one status strip for each service, each with its own heading.
 
@@ -31,7 +31,7 @@
 
 ## Related items
 
-- `status-pill`, `status-indicator`: the status right now.
+- `status`: the status right now.
 - `proportion-bar`: parts of a whole in one bar.
 - `chart-empty-state`: the display when there is no history.
 - `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.

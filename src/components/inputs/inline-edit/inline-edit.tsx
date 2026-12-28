@@ -1,6 +1,7 @@
 // Inline edit shows one value and lets a user change it where it is shown. It renders the inline edit inside its shadow root.
 import { Component, Element, Method, Prop, State, Watch, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
+import { whenDrawn } from '../../../shared/drawn';
 import { headingTag } from '../../../shared/heading';
 import { textOf } from '../../../shared/language/language';
 
@@ -16,14 +17,6 @@ const guard = (event: BeforeUnloadEvent): void => {
   if (active?.dirty) {
     event.preventDefault();
     event.returnValue = '';
-  }
-};
-
-// Waits until a Stencil element has drawn itself.
-const ready = async (element: Element): Promise<void> => {
-  const whenReady = Reflect.get(element, 'componentOnReady');
-  if (typeof whenReady === 'function') {
-    await whenReady.call(element);
   }
 };
 
@@ -221,7 +214,7 @@ export class CfInlineEdit {
     if (!action) {
       return;
     }
-    await ready(action);
+    await whenDrawn(action);
     action.focus();
   }
 
@@ -231,7 +224,7 @@ export class CfInlineEdit {
     if (!(editor instanceof HTMLElement)) {
       return;
     }
-    await ready(editor);
+    await whenDrawn(editor);
     const control = editor.shadowRoot?.querySelector<HTMLElement>('#control') ?? editor;
     control.focus();
     if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement) {

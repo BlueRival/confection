@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-BVHTbJLr.js";const r=o;const t=s;export{r as CfSideNavigation,t as defineCustomElement};
+import{C as o,d as s}from"./p-DD-FnYPS.js";const t=o;const n=s;export{t as CfSideNavigation,n as defineCustomElement};
 //# sourceMappingURL=cf-side-navigation.js.map

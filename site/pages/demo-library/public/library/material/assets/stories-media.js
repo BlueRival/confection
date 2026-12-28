@@ -33,7 +33,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`avatar\`](?path=/docs/components-media-avatar--docs): one person.
-- [\`count-pill\`](?path=/docs/components-status-count-pill--docs): a number beside a heading or a tab.`,components:{"cf-avatar-group":{attributes:{label:`label`,max:`max`,size:`size`},defaults:{label:``,max:4,people:[],size:`md`}}},events:[]}}},o={name:`More people than fit`,args:{label:`Members of the project`,max:4,people:[{name:`Maria Santos`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23cfe3ea%22%2F%3E%3Cpath%20d%3D%22M10%2096%20Q12%2064%2048%2064%20T86%2096Z%22%20fill%3D%22%232f5d7c%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2219%22%20fill%3D%22%23d9a47c%22%2F%3E%3Cpath%20d%3D%22M28%2038%20Q28%2016%2048%2016%20T68%2038%20Q60%2028%2048%2028%20T28%2038Z%22%20fill%3D%22%233b2a22%22%2F%3E%3C%2Fsvg%3E`},{name:`James Whitaker`,color:`azure-10`},{name:`Aiko Tanaka`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23f6dcc0%22%2F%3E%3Cpath%20d%3D%22M10%2096%20Q12%2064%2048%2064%20T86%2096Z%22%20fill%3D%22%237a5a86%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2219%22%20fill%3D%22%23d9a47c%22%2F%3E%3Cpath%20d%3D%22M28%2038%20Q28%2016%2048%2016%20T68%2038%20Q60%2028%2048%2028%20T28%2038Z%22%20fill%3D%22%233b2a22%22%2F%3E%3C%2Fsvg%3E`},{name:`Omar Haddad`},{name:`Priya Nair`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23dfe9d4%22%2F%3E%3Cpath%20d%3D%22M10%2096%20Q12%2064%2048%2064%20T86%2096Z%22%20fill%3D%22%235f7f52%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2219%22%20fill%3D%22%23d9a47c%22%2F%3E%3Cpath%20d%3D%22M28%2038%20Q28%2016%2048%2016%20T68%2038%20Q60%2028%2048%2028%20T28%2038Z%22%20fill%3D%22%233b2a22%22%2F%3E%3C%2Fsvg%3E`},{name:`Lena Fischer`}],size:`md`,innerHTML:``},parameters:{confection:{tag:`cf-avatar-group`}}},s={name:`Everyone shown, small`,args:{label:`Reviewers`,max:4,people:[{name:`Omar Haddad`},{name:`Priya Nair`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23dfe9d4%22%2F%3E%3Cpath%20d%3D%22M10%2096%20Q12%2064%2048%2064%20T86%2096Z%22%20fill%3D%22%235f7f52%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2219%22%20fill%3D%22%23d9a47c%22%2F%3E%3Cpath%20d%3D%22M28%2038%20Q28%2016%2048%2016%20T68%2038%20Q60%2028%2048%2028%20T28%2038Z%22%20fill%3D%22%233b2a22%22%2F%3E%3C%2Fsvg%3E`},{name:`James Whitaker`,color:`azure-10`}],size:`sm`,innerHTML:``},parameters:{confection:{tag:`cf-avatar-group`}}},c={name:`Large, two shown`,args:{label:`Owners of the account`,max:2,people:[{name:`Aiko Tanaka`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23f6dcc0%22%2F%3E%3Cpath%20d%3D%22M10%2096%20Q12%2064%2048%2064%20T86%2096Z%22%20fill%3D%22%237a5a86%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2219%22%20fill%3D%22%23d9a47c%22%2F%3E%3Cpath%20d%3D%22M28%2038%20Q28%2016%2048%2016%20T68%2038%20Q60%2028%2048%2028%20T28%2038Z%22%20fill%3D%22%233b2a22%22%2F%3E%3C%2Fsvg%3E`},{name:`Lena Fischer`},{name:`Maria Santos`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23cfe3ea%22%2F%3E%3Cpath%20d%3D%22M10%2096%20Q12%2064%2048%2064%20T86%2096Z%22%20fill%3D%22%232f5d7c%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2219%22%20fill%3D%22%23d9a47c%22%2F%3E%3Cpath%20d%3D%22M28%2038%20Q28%2016%2048%2016%20T68%2038%20Q60%2028%2048%2028%20T28%2038Z%22%20fill%3D%22%233b2a22%22%2F%3E%3C%2Fsvg%3E`},{name:`Omar Haddad`}],size:`lg`,innerHTML:``},parameters:{confection:{tag:`cf-avatar-group`}}},l=[`Sample1`,`Sample2`,`Sample3`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+- [\`badge\`](?path=/docs/components-status-badge--docs): a number beside a heading or a tab.`,components:{"cf-avatar-group":{attributes:{label:`label`,max:`max`,size:`size`},defaults:{label:``,max:4,people:[],size:`md`}}},events:[]}}},o={name:`More people than fit`,args:{label:`Members of the project`,max:4,people:[{name:`Maria Santos`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23cfe3ea%22%2F%3E%3Cpath%20d%3D%22M10%2096%20Q12%2064%2048%2064%20T86%2096Z%22%20fill%3D%22%232f5d7c%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2219%22%20fill%3D%22%23d9a47c%22%2F%3E%3Cpath%20d%3D%22M28%2038%20Q28%2016%2048%2016%20T68%2038%20Q60%2028%2048%2028%20T28%2038Z%22%20fill%3D%22%233b2a22%22%2F%3E%3C%2Fsvg%3E`},{name:`James Whitaker`,color:`azure-10`},{name:`Aiko Tanaka`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23f6dcc0%22%2F%3E%3Cpath%20d%3D%22M10%2096%20Q12%2064%2048%2064%20T86%2096Z%22%20fill%3D%22%237a5a86%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2219%22%20fill%3D%22%23d9a47c%22%2F%3E%3Cpath%20d%3D%22M28%2038%20Q28%2016%2048%2016%20T68%2038%20Q60%2028%2048%2028%20T28%2038Z%22%20fill%3D%22%233b2a22%22%2F%3E%3C%2Fsvg%3E`},{name:`Omar Haddad`},{name:`Priya Nair`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23dfe9d4%22%2F%3E%3Cpath%20d%3D%22M10%2096%20Q12%2064%2048%2064%20T86%2096Z%22%20fill%3D%22%235f7f52%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2219%22%20fill%3D%22%23d9a47c%22%2F%3E%3Cpath%20d%3D%22M28%2038%20Q28%2016%2048%2016%20T68%2038%20Q60%2028%2048%2028%20T28%2038Z%22%20fill%3D%22%233b2a22%22%2F%3E%3C%2Fsvg%3E`},{name:`Lena Fischer`}],size:`md`,innerHTML:``},parameters:{confection:{tag:`cf-avatar-group`}}},s={name:`Everyone shown, small`,args:{label:`Reviewers`,max:4,people:[{name:`Omar Haddad`},{name:`Priya Nair`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23dfe9d4%22%2F%3E%3Cpath%20d%3D%22M10%2096%20Q12%2064%2048%2064%20T86%2096Z%22%20fill%3D%22%235f7f52%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2219%22%20fill%3D%22%23d9a47c%22%2F%3E%3Cpath%20d%3D%22M28%2038%20Q28%2016%2048%2016%20T68%2038%20Q60%2028%2048%2028%20T28%2038Z%22%20fill%3D%22%233b2a22%22%2F%3E%3C%2Fsvg%3E`},{name:`James Whitaker`,color:`azure-10`}],size:`sm`,innerHTML:``},parameters:{confection:{tag:`cf-avatar-group`}}},c={name:`Large, two shown`,args:{label:`Owners of the account`,max:2,people:[{name:`Aiko Tanaka`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23f6dcc0%22%2F%3E%3Cpath%20d%3D%22M10%2096%20Q12%2064%2048%2064%20T86%2096Z%22%20fill%3D%22%237a5a86%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2219%22%20fill%3D%22%23d9a47c%22%2F%3E%3Cpath%20d%3D%22M28%2038%20Q28%2016%2048%2016%20T68%2038%20Q60%2028%2048%2028%20T28%2038Z%22%20fill%3D%22%233b2a22%22%2F%3E%3C%2Fsvg%3E`},{name:`Lena Fischer`},{name:`Maria Santos`,src:`data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20fill%3D%22%23cfe3ea%22%2F%3E%3Cpath%20d%3D%22M10%2096%20Q12%2064%2048%2064%20T86%2096Z%22%20fill%3D%22%232f5d7c%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2219%22%20fill%3D%22%23d9a47c%22%2F%3E%3Cpath%20d%3D%22M28%2038%20Q28%2016%2048%2016%20T68%2038%20Q60%2028%2048%2028%20T28%2038Z%22%20fill%3D%22%233b2a22%22%2F%3E%3C%2Fsvg%3E`},{name:`Omar Haddad`}],size:`lg`,innerHTML:``},parameters:{confection:{tag:`cf-avatar-group`}}},l=[`Sample1`,`Sample2`,`Sample3`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
   "name": "More people than fit",
   "args": {
     "label": "Members of the project",
@@ -723,97 +723,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-image"
     }
   }
-}`,...I.parameters?.docs?.source}}}})))()}var z=t({Sample1:()=>V,Sample2:()=>H,Sample3:()=>U,__namedExportsOrder:()=>W,default:()=>B}),B,V,H,U,W;function G(){return(G=e((()=>{n(),B={render:r,title:`Components/Media/Skeleton shape`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A skeleton shape is a gray block that holds the place of content that is loading, in the size of that content.
-
-\`.cf-skeleton-shape\``}},confection:{guidance:`## When to use
-
-- Build the placeholder for a card, a row, a chart, or a detail panel that waits for data.
-- Match the size of the content that replaces the shape, so the page does not move when the content arrives.
-
-## When not to use
-
-- The whole behavior of loading, with timing, status messages, and failure: use [\`loading-state\`](?path=/docs/components-feedback-loading-state--docs), which uses this item.
-- A job with a known length: use [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs).
-- A button that waits for a result: use the loading state of [\`button\`](?path=/docs/components-actions-button--docs).
-- A request that failed or returned nothing: use [\`error-state\`](?path=/docs/components-feedback-error-state--docs) or [\`empty-state\`](?path=/docs/components-feedback-empty-state--docs).
-
-## Content rules
-
-1. A shape holds no text. The loading region carries a hidden status message that names what loads: "Loading projects".
-2. Build placeholders with the same number of lines, columns, and rows as the content, so nothing moves when the content arrives.
-3. Use the fewest shapes that show the layout. A table placeholder is 5 rows, not 50.
-
-## Accessibility
-
-- 1.1.1 Non-text content: every shape has \`aria-hidden="true"\`. It is decoration.
-- 4.1.3 Status messages: the region that loads sets \`aria-busy="true"\` and holds one polite status message.
-- 2.2.2 Pause, stop, hide: the band stops under \`prefers-reduced-motion: reduce\`.
-- 2.3.1 Three flashes: the band is a slow gradient and does not flash.
-- 1.4.11 Non-text contrast: a skeleton shape is decoration and is exempt.
-- ARIA pattern: none.
-
-## Related items
-
-- [\`loading-state\`](?path=/docs/components-feedback-loading-state--docs): the component that owns timing, status messages, and failure. It draws every placeholder with \`skeleton-shape\`.
-- [\`skeleton-loader\`](?path=/docs/components-feedback-skeleton-loader--docs): the component that swaps placeholders for content. It draws every placeholder with \`skeleton-shape\`.
-- [\`card\`](?path=/docs/components-cards-card--docs): the shell of a placeholder card.
-- [\`avatar\`](?path=/docs/components-media-avatar--docs), [\`image\`](?path=/docs/components-media-image--docs): the content that a circle or a block stands for.
-- [\`progress-bar\`](?path=/docs/components-feedback-progress-bar--docs): the indicator for a job with a known length.`,components:{},events:[]}}},V={name:`Lines of text, three widths`,args:{innerHTML:`<div class="cf-stack cf-stack--tight" aria-busy="true">
-  <span aria-hidden="true" class="cf-skeleton-shape"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--medium"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--short"></span>
-  <p class="cf-visually-hidden-text" role="status">
-    Loading the project summary
-  </p>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},H={name:`A loading card`,args:{innerHTML:`<div class="cf-stack" aria-busy="true">
-  <span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--circle"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--title"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--block"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--value"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--bar"></span>
-  <p class="cf-visually-hidden-text" role="status">
-    Loading the project summary
-  </p>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},U={name:`A loading panel`,args:{innerHTML:`<div class="cf-stack" aria-busy="true">
-  <span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--panel"></span>
-  <div class="cf-stack cf-stack--tight">
-    <span aria-hidden="true" class="cf-skeleton-shape"></span><span aria-hidden="true" class="cf-skeleton-shape cf-skeleton-shape--medium"></span>
-  </div>
-  <p class="cf-visually-hidden-text" role="status">Loading the findings</p>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
-  "name": "Lines of text, three widths",
-  "args": {
-    "innerHTML": "<div class=\\"cf-stack cf-stack--tight\\" aria-busy=\\"true\\">\\n  <span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--medium\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--short\\"></span>\\n  <p class=\\"cf-visually-hidden-text\\" role=\\"status\\">\\n    Loading the project summary\\n  </p>\\n</div>"
-  },
-  "parameters": {
-    "controls": {
-      "include": [
-        "HTML",
-        "Data in the HTML"
-      ]
-    }
-  }
-}`,...V.parameters?.docs?.source}}},H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
-  "name": "A loading card",
-  "args": {
-    "innerHTML": "<div class=\\"cf-stack\\" aria-busy=\\"true\\">\\n  <span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--circle\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--title\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--block\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--value\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--bar\\"></span>\\n  <p class=\\"cf-visually-hidden-text\\" role=\\"status\\">\\n    Loading the project summary\\n  </p>\\n</div>"
-  },
-  "parameters": {
-    "controls": {
-      "include": [
-        "HTML",
-        "Data in the HTML"
-      ]
-    }
-  }
-}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
-  "name": "A loading panel",
-  "args": {
-    "innerHTML": "<div class=\\"cf-stack\\" aria-busy=\\"true\\">\\n  <span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--panel\\"></span>\\n  <div class=\\"cf-stack cf-stack--tight\\">\\n    <span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape\\"></span><span aria-hidden=\\"true\\" class=\\"cf-skeleton-shape cf-skeleton-shape--medium\\"></span>\\n  </div>\\n  <p class=\\"cf-visually-hidden-text\\" role=\\"status\\">Loading the findings</p>\\n</div>"
-  },
-  "parameters": {
-    "controls": {
-      "include": [
-        "HTML",
-        "Data in the HTML"
-      ]
-    }
-  }
-}`,...U.parameters?.docs?.source}}}})))()}var K=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>Z,default:()=>q}),q,J,Y,X,Z;function Q(){return(Q=e((()=>{n(),q={render:r,title:`Components/Media/Video embed`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},description:{control:`text`,name:`description`,description:`A short description of the video.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},duration:{control:`text`,name:`duration`,description:`The length of the video, as the text to show on the poster.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},heading:{control:`text`,name:`heading`,description:`The title of the video.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`3`}}},transcript:{control:`text`,name:`transcript`,description:`The text of the link to the transcript. The link is drawn only when this is set.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},transcriptHref:{control:`text`,name:`transcriptHref`,description:`The address of the link to the transcript.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`"#"`}}},"cf-video-embed slot ":{name:`default`,description:"The player: an `iframe` or a `video` element. It covers the poster.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration. Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own `title`, because it is a frame.\n\n`<cf-video-embed>`"}},confection:{guidance:`## When to use
+}`,...I.parameters?.docs?.source}}}})))()}var z=t({Sample1:()=>V,Sample2:()=>H,Sample3:()=>U,__namedExportsOrder:()=>W,default:()=>B}),B,V,H,U,W;function G(){return(G=e((()=>{n(),B={render:r,title:`Components/Media/Video embed`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},description:{control:`text`,name:`description`,description:`A short description of the video.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},duration:{control:`text`,name:`duration`,description:`The length of the video, as the text to show on the poster.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},heading:{control:`text`,name:`heading`,description:`The title of the video.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`3`}}},transcript:{control:`text`,name:`transcript`,description:`The text of the link to the transcript. The link is drawn only when this is set.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},transcriptHref:{control:`text`,name:`transcriptHref`,description:`The address of the link to the transcript.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`"#"`}}},"cf-video-embed slot ":{name:`default`,description:"The player: an `iframe` or a `video` element. It covers the poster.",control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration. Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own `title`, because it is a frame.\n\n`<cf-video-embed>`"}},confection:{guidance:`## When to use
 
 - Show a training video, a demonstration of a service, or a recorded briefing.
 - Publish a video that has captions and a transcript, as the law requires.
@@ -849,7 +759,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`image\`](?path=/docs/components-media-image--docs): a still picture.
 - [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs): the style of the \`description\` part.
 - [\`heading\`](?path=/docs/components-content-heading--docs): the element of the \`title\` part.
-- [\`link\`](?path=/docs/components-actions-link--docs): the transcript link.`,components:{"cf-video-embed":{attributes:{description:`description`,duration:`duration`,heading:`heading`,headingLevel:`heading-level`,transcript:`transcript`,transcriptHref:`transcript-href`},defaults:{description:``,duration:``,heading:``,headingLevel:3,transcript:``,transcriptHref:`#`}}},events:[]}}},J={name:`With duration and transcript`,args:{description:`A walkthrough of the request form, the review steps, and what to expect in the first week.`,duration:`4:12`,heading:`How to request a project`,headingLevel:3,transcript:`Read the transcript of How to request a project`,transcriptHref:`#transcript`,innerHTML:``},parameters:{confection:{tag:`cf-video-embed`}}},Y={name:`Without duration`,args:{description:`Shown to new project owners. Updated October 2026.`,duration:``,heading:`Set up billing alerts`,headingLevel:3,transcript:`Read the transcript of Set up billing alerts`,transcriptHref:`#billing-transcript`,innerHTML:``},parameters:{confection:{tag:`cf-video-embed`}}},X={name:`Section heading level 2`,args:{description:`How to find the cost report and read each line of it.`,duration:`5:18`,heading:`Read your monthly cost report`,headingLevel:2,transcript:`Read the transcript of Read your monthly cost report`,transcriptHref:`#cost-transcript`,innerHTML:``},parameters:{confection:{tag:`cf-video-embed`}}},Z=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+- [\`link\`](?path=/docs/components-actions-link--docs): the transcript link.`,components:{"cf-video-embed":{attributes:{description:`description`,duration:`duration`,heading:`heading`,headingLevel:`heading-level`,transcript:`transcript`,transcriptHref:`transcript-href`},defaults:{description:``,duration:``,heading:``,headingLevel:3,transcript:``,transcriptHref:`#`}}},events:[]}}},V={name:`With duration and transcript`,args:{description:`A walkthrough of the request form, the review steps, and what to expect in the first week.`,duration:`4:12`,heading:`How to request a project`,headingLevel:3,transcript:`Read the transcript of How to request a project`,transcriptHref:`#transcript`,innerHTML:``},parameters:{confection:{tag:`cf-video-embed`}}},H={name:`Without duration`,args:{description:`Shown to new project owners. Updated October 2026.`,duration:``,heading:`Set up billing alerts`,headingLevel:3,transcript:`Read the transcript of Set up billing alerts`,transcriptHref:`#billing-transcript`,innerHTML:``},parameters:{confection:{tag:`cf-video-embed`}}},U={name:`Section heading level 2`,args:{description:`How to find the cost report and read each line of it.`,duration:`5:18`,heading:`Read your monthly cost report`,headingLevel:2,transcript:`Read the transcript of Read your monthly cost report`,transcriptHref:`#cost-transcript`,innerHTML:``},parameters:{confection:{tag:`cf-video-embed`}}},W=[`Sample1`,`Sample2`,`Sample3`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
   "name": "With duration and transcript",
   "args": {
     "description": "A walkthrough of the request form, the review steps, and what to expect in the first week.",
@@ -865,7 +775,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-video-embed"
     }
   }
-}`,...J.parameters?.docs?.source}}},Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
+}`,...V.parameters?.docs?.source}}},H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
   "name": "Without duration",
   "args": {
     "description": "Shown to new project owners. Updated October 2026.",
@@ -881,7 +791,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-video-embed"
     }
   }
-}`,...Y.parameters?.docs?.source}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
   "name": "Section heading level 2",
   "args": {
     "description": "How to find the cost report and read each line of it.",
@@ -897,4 +807,4 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-video-embed"
     }
   }
-}`,...X.parameters?.docs?.source}}}})))()}export{i as avatar_group_stories_exports,d as avatar_stories_exports,v as icon_stories_exports,T as image_gallery_stories_exports,M as image_stories_exports,u as init_avatar_group_stories,_ as init_avatar_stories,w as init_icon_stories,j as init_image_gallery_stories,R as init_image_stories,G as init_skeleton_shape_stories,Q as init_video_embed_stories,z as skeleton_shape_stories_exports,K as video_embed_stories_exports};
+}`,...U.parameters?.docs?.source}}}})))()}export{i as avatar_group_stories_exports,d as avatar_stories_exports,v as icon_stories_exports,T as image_gallery_stories_exports,M as image_stories_exports,u as init_avatar_group_stories,_ as init_avatar_stories,w as init_icon_stories,j as init_image_gallery_stories,R as init_image_stories,G as init_video_embed_stories,z as video_embed_stories_exports};

@@ -16,7 +16,7 @@
 1. The `label` states the plan and the period: "Platform roadmap, Q3 2026 to Q4 2027".
 2. Initiative names name the outcome: "Container image compliance", "Single sign-on for every account". Keep them under 40 characters.
 3. Lane names are themes or teams: "Security", "Account onboarding".
-4. Status words are Planned, In progress, and Done. Do not add "On track" or "At risk" to this chart; use `status-pill` elsewhere for health.
+4. Status words are Planned, In progress, and Done. Do not add "On track" or "At risk" to this chart; use `status` elsewhere for health.
 5. The `summary` is one sentence with counts: "2 initiatives are done, 6 are in progress, and 5 are planned for 2027."
 
 ## Accessibility
@@ -37,6 +37,6 @@
 - `gantt-chart`: tasks with dates, progress, and dependencies.
 - `reference-line`: the today line.
 - `chart-empty-state`: the display when there are no initiatives.
-- `status-pill`, `legend`: the status words and the key.
+- `status`, `legend`: the status words and the key.
 - `chart-axis`, `chart-tooltip`, `chart-data-table`: the parts it reuses.
 - `phased-plan-sequence`: the layout that places a plan next to its phases.

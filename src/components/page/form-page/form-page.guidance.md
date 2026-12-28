@@ -26,13 +26,13 @@
 - 1.4.10 Reflow: the column works at 320 CSS pixels with no horizontal scroll.
 - 1.4.4 Resize text: the 62ch measure grows with the text size.
 - 2.4.2 Page titled: the title states the page and the error state.
-- 3.3.1, 3.3.3: each error shows in the `error-summary` and in an `inline-validation-message` by its field.
+- 3.3.1, 3.3.3: with a `form` around the fields, each error shows at its field and in a list at the top.
 - ARIA pattern: None.
 
 ## Related items
 
 - `form-layout`: fields in columns, for short fields that belong together.
 - `multi-step-form`, `check-your-answers`, `address-entry`: the layouts and components this layout holds.
-- `breadcrumb`, `button`, `error-summary`, `form-field`, `app-header`, `app-footer`: the parts.
+- `breadcrumb`, `button`, `form`, `form-field`, `app-header`, `app-footer`: the parts.
 - `confirmation-page`: the page after submit.
 - `sign-in-page`: the layout for sign-in.

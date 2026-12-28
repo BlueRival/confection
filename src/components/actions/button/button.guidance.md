@@ -21,7 +21,7 @@
 1. Start the label with a verb and name the result: "Submit request", "Export CSV", "Delete project".
 2. Use sentence case and no final period. Keep the label to 1 to 4 words, or to 6 when only the icon shows.
 3. Do not use "Click here", "OK", or "Yes". Name the action. Do not use "Icon", "Button", or the name of the icon.
-4. A warning button names what it deletes: "Delete project", not only "Delete".
+4. A destructive button names what it deletes: "Delete project", not only "Delete". Use a warning button for other actions with effects to think about, such as a charge.
 5. A button that shows only an icon has a `label` that names the action and the object: "Edit budget", "Copy link to the finding".
 6. The label of a toggle does not change when the state changes.
 7. A count on the button is the number of items that wait, such as unread messages. Show 99+ for larger counts, and no count for 0. Use the dot when the number does not matter.
@@ -49,5 +49,5 @@
 - `button-group`, `combo-button`: related actions together.
 - `dropdown-menu`: a button that opens a list of actions.
 - `code-block`: shows code with a button that copies it.
-- `confirmation-dialog`: confirms a warning action.
+- `confirmation-dialog`: confirms an action that deletes, or has other effects to think about.
 - `form-field`: the fields a submit button sends.

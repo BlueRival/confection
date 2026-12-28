@@ -2,13 +2,11 @@
 // so a daylight saving change never moves a date. "Today" is the current date in the time zone that an element is given (its `time-zone`
 // setting), or in the reader's own time zone.
 
-import { values } from '../generated/values';
-import { dateOrder, dateText, monthNamed } from './language/formats';
-import { plainDigits } from './language/numbers';
-import type { DatePart } from './language/formats';
+import { dateOrder, dateText } from './language/formats';
 import { textOf } from './language/language';
 import { asReader } from './language/reader';
 import type { Audience } from './language/reader';
+import { readTypedDate } from './typed-date';
 
 export type DateParts = [year: number, month: number, day: number];
 
@@ -22,6 +20,8 @@ export interface CheckTextOptions extends DateLimits {
   // The language the text is typed in, and its messages written in.
   reader: Audience;
   example?: string;
+  // The day that is today, for the word itself and for a year of two digits. The current day when none is given.
+  today?: string;
 }
 
 const pad = (n: number, width = 2): string => String(n).padStart(width, '0');
@@ -159,35 +159,9 @@ export const typedFormat = (reader: Audience): string => {
   return order.map((part) => textOf(reader, LETTERS[part])).join(separator);
 };
 
-// Reads a date typed in the order of the reader: MM/DD/YYYY in English, DD/MM/YYYY in Spanish. Also reads one-digit months and days, the digits of the
-// language, any marks between the parts, the name of a month, and an ISO date. Returns the ISO date, or '' when the text is not a real date.
-export const parseTyped = (text: string | null | undefined, reader: Audience): string => {
-  const value = plainDigits(String(text ?? '').trim());
-  if (isValidISO(value)) {
-    return value;
-  }
-  const { order } = dateOrder(reader);
-  const figures = /^(\d{1,4})\D+(\d{1,4})\D+(\d{1,4})$/.exec(value);
-  if (figures) {
-    return typedDate(new Map(order.map((part, i) => [part, figures[i + 1] ?? ''])));
-  }
-  // With the month as a word, the two figures are the day and the year, in the order of the reader.
-  const typed = value.match(/\d+|[\p{L}\p{M}]+/gu) ?? [];
-  const month = typed.findIndex((one) => /\D/.test(one));
-  if (typed.length !== 3 || month < 0) {
-    return '';
-  }
-  const others = order
-    .filter((part) => part !== 'month')
-    .map((part, i): [DatePart, string] => [part, typed.filter((_, at) => at !== month)[i] ?? '']);
-  return typedDate(new Map([...others, ['month', String(monthNamed(reader, typed[month] ?? ''))]]));
-};
-
-// The ISO date of the figures typed for its parts, or '' when they are no real date.
-const typedDate = (typed: ReadonlyMap<DatePart, string>): string => {
-  const [year, month, day] = [typed.get('year') ?? '', Number(typed.get('month')), Number(typed.get('day'))];
-  return year.length === 4 && isReal(Number(year), month, day) ? toISO(Number(year), month, day) : '';
-};
+/** The ISO date that a typed text means to a reader, or '' when it is no real date. The limits settle what a year of two digits means. */
+export const parseTyped = (text: string | null | undefined, reader: Audience, { today, ...limits }: DateLimits & { today?: string } = {}): string =>
+  readTypedDate(String(text ?? ''), reader, { today: today || todayIn(), fits: (iso) => !blocked(iso, limits) });
 
 // The date the messages show as an example of the format.
 const EXAMPLE_DATE = '2026-07-01';
@@ -201,12 +175,12 @@ export interface CheckTextResult {
 // message that states the problem and the fix when it is not. Empty text is neither: value '' and no problem.
 export const checkText = (
   text: string | null | undefined,
-  { min = '', max = '', isDateDisabled = null, reader, example }: CheckTextOptions,
+  { min = '', max = '', isDateDisabled = null, reader, example, today }: CheckTextOptions,
 ): CheckTextResult => {
   if (!String(text ?? '').trim()) {
     return { value: '', problem: '' };
   }
-  const value = parseTyped(text, reader);
+  const value = parseTyped(text, reader, { min, max, isDateDisabled, today });
   const problem = (key: 'dateNotReal' | 'dateTooEarly' | 'dateTooLate' | 'dateNotAvailable', date: string): CheckTextResult => ({
     value: '',
     problem: textOf(reader, key, { format: typedFormat(reader), example: example ?? formatNumeric(EXAMPLE_DATE, reader), date }),
@@ -241,13 +215,6 @@ export const fiscalYearOf = (iso: string, reader: Audience): number => {
 };
 export const fiscalYearStart = (fiscalYear: number, reader: Audience): string => toISO(fiscalYear - fiscalOffset(reader), fiscalMonth(reader), 1);
 export const fiscalYearEnd = (fiscalYear: number, reader: Audience): string => addDays(fiscalYearStart(fiscalYear + 1, reader), -1);
-
-/** The sentence that says on which day the fiscal year starts, with the brand when the config names one. */
-export const fiscalStartHint = (reader: Audience): string => {
-  const date = dateText(reader, toISO(2026, fiscalMonth(reader), 1), 'monthDay');
-  const brand = values.brand.adjective;
-  return brand ? textOf(reader, 'brandFiscalYearStarts', { brand, date }) : textOf(reader, 'fiscalYearStarts', { date });
-};
 
 let nextId = 0;
 export const uid = (prefix: string): string => `${prefix}-${++nextId}`;

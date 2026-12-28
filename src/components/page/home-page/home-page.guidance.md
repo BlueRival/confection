@@ -27,7 +27,7 @@
 - 1.3.1 Info and relationships: the hero is a `section` named by the `h1`. Each other section is named by its `h2`. Task cards, updates, and help items use `h3` for their titles.
 - 1.3.1 Info and relationships: the heading of the page is `heading-level` (1 to 6, default 1). The sections are 1 level below it, and the task cards and the updates are 2 levels below it.
 - 2.4.4 Link purpose: each card link names its task, and the whole card is the target.
-- 1.4.1 Use of color: the status is shown in words in the `status-pill`.
+- 1.4.1 Use of color: the status is shown in words in the `status`.
 - 4.1.3 Status messages: an alert that appears after load has `role="alert"` for error and `role="status"` for the others, as `alert-banner` provides.
 - 1.4.10 Reflow: 1 column at 320 CSS pixels.
 - 2.5.8 Target size: card links and buttons are at least 44 px on narrow and default screens.
@@ -36,6 +36,6 @@
 ## Related items
 
 - `app-shell`: the frame, with no side navigation.
-- `alert-banner`, `button`, `card`, `status-pill`, `key-value-list`: the parts.
+- `alert-banner`, `button`, `card`, `status`, `key-value-list`: the parts.
 - `section-landing-page`: the home of 1 section.
 - `search-results-page`: where the header search leads.

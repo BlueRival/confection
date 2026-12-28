@@ -1,13 +1,13 @@
 ## When to use
 
-- Show each key figure of a `metric-slide`.
+- Show each key figure of a slide, as in the example "Metrics slide".
 - Show the one figure that is the message of a slide.
 
 ## When not to use
 
 - A figure in an application: use `stat-block` or `metric-card`.
 - A trend over time: use `line-chart` or `sparkline`.
-- More than 6 figures on a slide: use `table-slide`.
+- More than 6 figures on a slide: use the example "Table slide".
 
 ## Content rules
 
@@ -26,6 +26,6 @@
 
 ## Related items
 
-- `metric-slide`: the layout that places 3 to 6 blocks.
+- The example "Metrics slide": the layout that places 3 to 6 blocks.
 - `stat-block`: the equivalent for a web page.
 - `slide-source-line`: the source of the figure.

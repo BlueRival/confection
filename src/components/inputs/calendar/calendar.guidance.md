@@ -3,7 +3,7 @@
 - Choose a date near today, or a date where the day of the week matters: a maintenance window, a review date, a reporting period.
 - Choose a range of dates, such as a reporting period, with the range highlighted.
 - Show the available and unavailable dates of a booking or scheduling task.
-- Sit inside `date-picker`, `date-range-picker`, and `period-picker`, which add a text field around it.
+- Sit inside `date-picker` and `date-range-picker`, which add a text field around it.
 
 ## When not to use
 
@@ -33,5 +33,3 @@
 
 - `date-picker`: a text field with a calendar button.
 - `date-range-picker`: 2 date fields and a 2-month calendar.
-- `period-picker`: reporting periods with presets.
-- `date-input`: 3 fields for a date the user knows.

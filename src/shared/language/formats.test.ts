@@ -1,7 +1,7 @@
 // Dates and times written and read in the language of the page and in the formats of the brand and the page.
 import { describe, expect, it } from 'vitest';
 import { defineLanguage } from './define-language.ts';
-import { dateFormat, dateOrder, dateText, firstDayOfWeek, monthNamed, timeText, usesHalfDays } from './formats.ts';
+import { dateOrder, dateText, firstDayOfWeek, timeText, usesHalfDays } from './formats.ts';
 import { numberFormat } from './numbers.ts';
 import { readerFor } from './reader.ts';
 
@@ -132,18 +132,5 @@ describe('a single format', () => {
     defineLanguage('ar', { am: '\u0635' });
     expect(at('ar', 'AM/PM')).toContain('\u0635');
     expect([usesHalfDays(readerFor('en', 'time: 24h')), usesHalfDays(readerFor('es', 'time: AM/PM'))]).toEqual([false, true]);
-  });
-});
-
-describe('the name of a month', () => {
-  it('is read long or short, with or without its point, and is none when it is no month', () => {
-    expect([
-      monthNamed('en', 'Oct'),
-      monthNamed('en', 'october'),
-      monthNamed('es', 'OCT.'),
-      monthNamed('es', 'octubre'),
-      monthNamed('en', 'soon'),
-    ]).toEqual([10, 10, 10, 10, 0]);
-    expect(dateFormat('en', 'monthShort').format(0)).toBe('Jan');
   });
 });

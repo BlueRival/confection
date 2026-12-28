@@ -2,9 +2,15 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: 'Closed, with a range',
+    name: 'Open, with ready ranges',
     tag: 'cf-date-range-picker',
-    settings: { label: 'Reporting period', start: '2026-10-24', end: '2026-11-06', today: '2026-10-30' },
+    settings: {
+      label: 'Reporting period',
+      presets: 'last-7-days last-30-days this-month last-month this-fiscal-year last-fiscal-year',
+      preset: 'this-month',
+      open: true,
+      today: '2026-10-30',
+    },
     html: '',
   },
   {
@@ -22,7 +28,7 @@ export const samples: readonly Sample[] = [
     html: '',
   },
   {
-    name: 'Custom labels, open',
+    name: 'Custom labels, closed',
     tag: 'cf-date-range-picker',
     settings: {
       label: 'Access window',
@@ -32,7 +38,6 @@ export const samples: readonly Sample[] = [
       endName: 'closes',
       start: '2026-11-02',
       end: '2026-11-20',
-      open: true,
       today: '2026-10-30',
     },
     html: '',

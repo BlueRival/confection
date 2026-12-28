@@ -5,8 +5,8 @@
 
 ## When not to use
 
-- A health state: use `status-dot` or `status-pill`.
-- A count: use `count-pill` or `badge`.
+- A health state: use `status`.
+- A count: use `badge`.
 - A swatch for a chart series: use `legend`.
 
 ## Content rules
@@ -25,6 +25,5 @@
 
 ## Related items
 
-- `status-dot`: a state with a circle.
-- `status-pill`: a health state with a shape.
-- `count-pill`: a number beside a heading.
+- `status`: the state of a service or a request.
+- `badge`: a number beside a heading.

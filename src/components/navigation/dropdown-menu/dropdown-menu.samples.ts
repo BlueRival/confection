@@ -25,15 +25,15 @@ const view: SampleValue[] = [
 export const samples: readonly Sample[] = [
   { name: 'Secondary menu, open', tag: 'cf-dropdown-menu', settings: { label: 'Actions', items, open: true }, html: '' },
   {
-    name: 'Primary large menu of choices aligned to the end, open',
+    name: 'Primary large menu of choices with an icon, aligned to the end, open',
     tag: 'cf-dropdown-menu',
-    settings: { label: 'View', variant: 'primary', size: 'lg', align: 'end', open: true, items: view },
+    settings: { label: 'View', iconStart: 'eye', variant: 'primary', size: 'lg', align: 'end', open: true, items: view },
     html: '',
   },
   {
     name: 'Small icon only menu that is not available',
     tag: 'cf-dropdown-menu',
-    settings: { label: 'More options', iconOnly: true, size: 'sm', disabled: true, items },
+    settings: { label: 'More options', show: 'icon', size: 'sm', disabled: true, items },
     html: '',
   },
 ];

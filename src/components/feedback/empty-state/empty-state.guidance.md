@@ -1,32 +1,40 @@
 ## When to use
 
-- First use: the user has not created anything yet, such as a new account with no projects.
-- Cleared: the user has finished all the work, such as an approval queue with nothing waiting.
-- Nothing shared yet: the content exists but the user cannot see any of it yet.
+- `kind="empty"`: nothing exists yet, such as a new account with no projects. The work is done, such as an approval queue with nothing waiting. Or nothing is shared with the person yet.
+- `kind="no-results"`: a search, a filter or a date range matched nothing in a table, a list or a grid of cards.
+- `kind="error"`: the content of a region or a page failed to load because of the network, the server or a time limit, while the rest of the page works.
 
 ## When not to use
 
-- A search or filter matched nothing: use `no-results-state`, which offers to change the search.
-- The content failed to load: use `error-state`.
-- The content is still loading: use `loading-state`.
-- The user lacks permission for the whole page: use `restricted-access-notice`.
+- The content is still loading: use `skeleton`.
+- The person lacks permission: use `restricted-access-notice`.
+- An address does not exist, or the whole service is down: use `error-page`.
+- The answers of a form are wrong: use `form`, which shows a message at each field.
+- An action failed and the content of the page stays: use `toast` or `alert-banner`.
 
 ## Content rules
 
-1. The title is the `heading` attribute. It states the fact: "You have no service projects yet", "No approvals waiting". Never "Nothing here!" or "Oops".
-2. The text is the content between the tags. It says why and what happens next, with real figures: "Most requests are approved within 2 business days."
+1. The title states the fact in the words of the person: "You have no projects yet", "No approvals waiting", "We could not load the budget summary". Never "Nothing here!", "Oops", "Error" or "Something went wrong".
+2. The text says why and what happens next, with real figures: "Most requests are approved within 2 business days."
 3. The primary action names the thing to create: "Request a project".
-4. Do not blame the user, and do not use humor or exclamation marks.
+4. No results: the title repeats the search text exactly as it was typed, and the text names each filter: "Environment is Production". Suggest only what can change the result, the most likely first.
+5. Error: say that data is safe only when that is true. When it is unknown, say what to check: "We could not confirm that your changes were saved. Check the project list before you submit again."
+6. Error: give the time with its time zone. Do not show stack traces, status codes alone, or names of servers.
+7. Do not blame the person, do not say "Sorry", and use no humor and no exclamation marks.
 
 ## Accessibility
 
-- 1.3.1 Info and relationships: the empty state is a `section` labelled by its title, and the title is a real heading at the right level for the page. The `heading-level` attribute (1 to 6, default 2) sets the level.
-- 1.1.1 Non-text content: the art is decoration (`aria-hidden="true"`); the title carries the meaning.
-- 4.1.3 Status messages: when a user action empties a list (for example, approving the last request), announce the title once through the page's polite status region.
-- ARIA pattern: None.
+- 1.1.1 Non-text content: the icon is decoration (`aria-hidden="true"`). The title carries the meaning.
+- 1.3.1 Info and relationships: it is a `section` with its title as the name. The title is a real heading, and `heading-level` sets its level. The suggestions are a real list.
+- 1.4.1 Use of color: the icon and the title say that something failed, not only the color.
+- 2.4.3 Focus order: after "Clear filters", move the focus to the search field. After a retry that worked, move it to the heading of the region.
+- 3.3.3 Error suggestion: the suggestions say how to change the search.
+- 4.1.3 Status messages: an error in a region has `role="alert"`. When an action empties a list, or a search finds nothing, the page says it once in its status region.
 
 ## Related items
 
-- `no-results-state`, `error-state`, `loading-state`: other reasons for no content.
+- `skeleton`: the content is still loading.
+- `error-page`: the whole page for an address that does not exist or a service that is down.
+- `filter-bar`: the search and the filters that stay above it.
 - `data-table`: shows its own empty message, which follows these content rules.
 - `button`: the actions.

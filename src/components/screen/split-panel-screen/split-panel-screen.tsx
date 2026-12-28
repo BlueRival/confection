@@ -253,7 +253,7 @@ export class CfSplitPanelScreen {
         </div>
         <div part="panel-body" class="cf-split-panel-screen__panel-body">
           {this.loading ? (
-            <cf-skeleton-loader loading preset="text" label={this.loadingLabel ?? textOf(this.host, 'loadingPanel')}></cf-skeleton-loader>
+            <cf-skeleton shape="text" count={5} label={this.loadingLabel ?? textOf(this.host, 'loadingPanel')}></cf-skeleton>
           ) : (
             <slot name="panel"></slot>
           )}

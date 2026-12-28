@@ -6,6 +6,8 @@ import { DEFAULT_STATE, EXAMPLE_ZIP, FIELDS, FIELD_COLUMNS, STATES, lineStarts }
 import type { AddressColumns, AddressErrors, AddressField, AddressValues } from './address-entry.types';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
+import { ErrorSummary, focusSummary, goToField } from '../../../shared/error-summary/error-summary';
+import type { SummaryError } from '../../../shared/error-summary/error-summary';
 import { textOf } from '../../../shared/language/language';
 import { fieldText } from '../../../shared/event-target';
 
@@ -15,7 +17,7 @@ import { fieldText } from '../../../shared/event-target';
  * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
  * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
  * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
- * and a hyphen in front when `name` is set.
+ * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
  *
  * @fires input - Native input event, on each change to the text of a field.
  * @fires change - When the user commits a change to a field.
@@ -23,6 +25,7 @@ import { fieldText } from '../../../shared/event-target';
  *   `{ errors }`, the messages by field name.
  * @part base - The outer container.
  * @part error-summary - The summary of the problems.
+ * @part icon - Each icon it shows.
  * @part group - The fieldset that groups the fields.
  * @part legend - The legend of the group.
  * @part street - The street address field.
@@ -38,6 +41,7 @@ import { fieldText } from '../../../shared/event-target';
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
     '../../layout-primitives/form-layout/form-layout.css',
+    '../../../shared/error-summary/error-summary.css',
     'address-entry.css',
     'address-entry.host.css',
   ],
@@ -67,13 +71,14 @@ export class CfAddressEntry {
   @Prop() fieldColumns: AddressColumns = {};
 
   @State() shownErrors: AddressErrors = {};
-  @State() summary: Array<{ href: string; message: string }> = [];
+  @State() summary: SummaryError[] = [];
   /** When the form is submitted and the address has problems. The submit is stopped. Detail: `{ errors }`, the messages by field name. */
   @Event({ eventName: 'cf-address-invalid', bubbles: true, composed: true, cancelable: false }) cfAddressInvalid!: EventEmitter<{
     errors: AddressErrors;
   }>;
 
   private scope: Node | null = null;
+  private focusWanted = false;
 
   // The values with the default state filled in, so a page may set only the fields it knows.
   private current(): AddressValues {
@@ -111,6 +116,10 @@ export class CfAddressEntry {
 
   componentDidRender(): void {
     this.internals.setFormValue(this.formData());
+    if (this.focusWanted && this.summary.length > 0) {
+      this.focusWanted = false;
+      focusSummary(this.host);
+    }
   }
 
   formResetCallback(): void {
@@ -129,10 +138,24 @@ export class CfAddressEntry {
     this.disabled = disabled;
   }
 
+  // A `form` of the library around the address checks it and lists its problems with those of the other fields.
+  private get isInForm(): boolean {
+    return this.host.closest('cf-form') !== null;
+  }
+
+  private readonly pick = ({ href }: SummaryError): void => {
+    const field = this.host.shadowRoot?.querySelector<HTMLElement>(href);
+    if (field) {
+      goToField(field);
+    }
+  };
+
   // Shows these messages at the fields and lists them in the summary. A new list takes focus.
   private show(errors: AddressErrors): void {
     this.shownErrors = errors;
-    this.summary = FIELDS.filter((field) => errors[field.name]).map((field) => ({ href: `#f-${field.name}`, message: errors[field.name] ?? '' }));
+    const listed = FIELDS.filter((field) => errors[field.name]).map((field) => ({ href: `#f-${field.name}`, message: errors[field.name] ?? '' }));
+    this.summary = this.isInForm ? [] : listed;
+    this.focusWanted = this.summary.length > 0;
   }
 
   // Checks the five fields. With `optional-address`, an address that the user has not started has no errors. Returns
@@ -165,9 +188,16 @@ export class CfAddressEntry {
     return this.check();
   }
 
+  /** Checks the five fields, shows the problems at the fields, and gives them as texts. It moves no focus. A `form` asks this before it is sent. */
+  @Method()
+  async showProblems(): Promise<string[]> {
+    this.check();
+    return FIELDS.map(({ name }) => this.shownErrors[name] ?? '').filter(Boolean);
+  }
+
   private readonly handleSubmit = (event: Event): void => {
     const form = this.internals.form;
-    if (!form || event.target !== form || this.check()) {
+    if (!form || event.target !== form || this.isInForm || this.check()) {
       return;
     }
     event.preventDefault();
@@ -239,7 +269,7 @@ export class CfAddressEntry {
   render() {
     return (
       <div part="base" class="cf-address-entry">
-        <cf-error-summary part="error-summary" errors={this.summary}></cf-error-summary>
+        <ErrorSummary heading={textOf(this.host, 'problem')} errors={this.summary} onPick={this.pick} />
         <fieldset part="group" class="cf-form-field" disabled={this.disabled} onInput={this.handleField} onChange={this.handleChange}>
           <legend part="legend" class="cf-form-field__label cf-address-entry__legend">
             {this.legend ?? textOf(this.host, 'mailingAddress')}

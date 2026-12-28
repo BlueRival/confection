@@ -54,7 +54,7 @@ const RESULTS: Record<string, ResultLook> = {
     '../../layout-primitives/stack/stack.css',
     '../../layout-primitives/cluster/cluster.css',
     '../../text-styles/section-heading/section-heading.css',
-    '../../status/status-pill/status-pill.css',
+    '../../../shared/status-pill.css',
     '../../actions/link/link.css',
     '../../media/icon/icon.css',
     'review-decision.css',

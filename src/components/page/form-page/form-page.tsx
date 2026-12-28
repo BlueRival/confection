@@ -10,7 +10,7 @@ import { textOf } from '../../../shared/language/language';
 const NARROW = 480;
 
 /**
- * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+ * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
  * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
  * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
  * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
@@ -19,7 +19,7 @@ const NARROW = 480;
  *
  * @slot - The fields: `cf-text-input`, `cf-select`, `cf-radio-group`, and the like.
  * @slot nav - The line above the page: a `cf-breadcrumb`, or a Back button on a step of a longer form.
- * @slot errors - The `cf-error-summary`. It is drawn above the heading.
+ * @slot errors - A message above the heading, such as a `cf-alert-banner` about a form that could not be saved.
  * @slot progress - A `cf-progress-bar` between the eyebrow and the heading, for a step of a longer form.
  * @slot status - A message about the last submit, such as a `cf-callout` that says the form was saved.
  * @slot actions - The buttons of the form. The first is the submit button, with `type="submit"`.

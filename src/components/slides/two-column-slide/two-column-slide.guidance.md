@@ -7,7 +7,7 @@
 
 - Options that are judged on the same criteria: use `comparison-slide`.
 - Three parallel items: use `three-column-slide`.
-- Two groups where one is far longer than the other: use `content-slide`.
+- Two groups where one is far longer than the other: use the example "Content slide".
 
 ## Content rules
 
@@ -31,4 +31,4 @@
 ## Related items
 
 - `three-column-slide`, `comparison-slide`: other multi-column layouts.
-- `chart-slide`, `image-slide`: a figure that fills the slide.
+- `image-slide`, and the example "Chart slide": a figure that fills the slide.

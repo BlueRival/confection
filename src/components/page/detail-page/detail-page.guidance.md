@@ -36,6 +36,6 @@
 ## Related items
 
 - `app-shell`: the frame.
-- `breadcrumb`, `tabs`, `dropdown-menu`, `status-pill`, `key-value-list`, `data-table`, `alert-banner`: the parts.
+- `breadcrumb`, `tabs`, `dropdown-menu`, `status`, `key-value-list`, `data-table`, `alert-banner`: the parts.
 - `confirmation-dialog`: destructive actions.
 - `list-page`: the page that links here.

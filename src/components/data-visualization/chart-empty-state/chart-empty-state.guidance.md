@@ -9,7 +9,7 @@
 - A whole page or list with nothing in it: use `empty-state`.
 - A search that found nothing: use `no-results-state`.
 - Data that failed to load: use `error-state`.
-- Data that is still loading: use `loading-state`.
+- Data that is still loading: use `skeleton`.
 - A chart with data where every value is zero: draw the chart. Zero is data.
 
 ## Content rules
@@ -31,7 +31,7 @@
 ## Related items
 
 - `empty-state`: the empty state of a page or list. This component uses the markup of the empty-state component (the `cf-empty-state` classes) and adds only chart sizes.
-- `no-results-state`, `error-state`, `loading-state`: the other reasons for no content.
+- `no-results-state`, `error-state`, `skeleton`: the other reasons for no content.
 - `chart-card`: the card that holds a chart and this message.
 - `scatter-plot`, `bubble-chart`, `heatmap`, `matrix-grid`, `status-strip`, `gantt-chart`, `roadmap-chart`: charts that show it.
 - `button`: the action.

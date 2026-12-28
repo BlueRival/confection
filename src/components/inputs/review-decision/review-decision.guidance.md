@@ -6,7 +6,7 @@
 
 ## When not to use
 
-- The user confirms an action they started themselves: use `destructive-confirmation`.
+- The user confirms an action they started themselves: use `confirmation-dialog`.
 - The page shows the status of a request to the requester: use `approval-flow`.
 - The choice has no consequence for anyone else, such as a preference: use `radio-group` in a normal form.
 
@@ -35,6 +35,6 @@
 ## Related items
 
 - `approval-flow`: shows the requester the result of this decision.
-- `radio-group`, `textarea`, `text-input`, `error-summary`, `form-field`: the controls.
+- `radio-group`, `textarea`, `text-input`, `form`, `form-field`: the controls.
 - `confirmation-dialog`, `toast`: the Reject confirmation and the confirmation message.
-- `key-value-list`, `status-pill`: the summary and the evidence results.
+- `key-value-list`, `status`: the summary and the evidence results.

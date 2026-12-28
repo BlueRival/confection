@@ -35,4 +35,4 @@
 - `password-strength`: the rules of a new password, each marked when it is met.
 - `form-field`: the label, hint, and error structure.
 - `button`: the toggle.
-- `error-summary`: lists every error at the top of the form.
+- `form`: checks the answers and lists every problem at the top.

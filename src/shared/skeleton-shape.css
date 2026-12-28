@@ -1,0 +1,93 @@
+/* The gray shapes that hold the place of content that is loading, in the size of that content. The skeleton draws them, and so does every component
+   with a skeleton of its own (skeleton.tsx). */
+@layer cf.elements {
+  /* A placeholder for content that is loading. The default shape is one line of body text. The shimmer is a slow
+     gradient band that moves across the shape. */
+  .cf-skeleton-shape {
+    display: block;
+    inline-size: 100%;
+    /* The height equals one line of body text, so the content replaces the shape with no shift. */
+    font-size: var(--cf-type-body-md-font-size);
+    block-size: calc(1em * var(--cf-type-body-md-line-height));
+    border-radius: var(--cf-radius-detail);
+    background-color: color-mix(in srgb, var(--cf-color-text-primary) 8%, transparent);
+    background-image: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--cf-color-text-primary) 10%, transparent) 50%, transparent 100%);
+    background-repeat: no-repeat;
+    background-size: 50% 100%;
+    background-position: -100% 0;
+    animation: cf-skeleton-shape-shimmer calc(var(--cf-motion-duration-deliberate) * 3) linear infinite;
+  }
+
+  .cf-skeleton-shape--short {
+    inline-size: 40%;
+  }
+
+  .cf-skeleton-shape--medium {
+    inline-size: 70%;
+  }
+
+  /* Shapes that stand for a heading or a large value take the height of that text style. */
+  .cf-skeleton-shape--title {
+    inline-size: 50%;
+    font-size: var(--cf-type-title-lg-font-size);
+    block-size: calc(1em * var(--cf-type-title-lg-line-height));
+  }
+
+  .cf-skeleton-shape--value {
+    inline-size: 35%;
+    font-size: var(--cf-type-metric-md-font-size);
+    block-size: calc(1em * var(--cf-type-metric-md-line-height));
+  }
+
+  .cf-skeleton-shape--bar {
+    block-size: var(--cf-space-100);
+    border-radius: var(--cf-radius-pill);
+  }
+
+  .cf-skeleton-shape--circle {
+    inline-size: var(--cf-size-control-md);
+    block-size: var(--cf-size-control-md);
+    border-radius: var(--cf-radius-pill);
+    flex: none;
+  }
+
+  /* A chart or a detail panel with a fixed height. */
+  .cf-skeleton-shape--panel {
+    block-size: var(--cf-space-1000);
+    border-radius: var(--cf-radius-container);
+  }
+
+  /* A picture, a chart, or a map. */
+  .cf-skeleton-shape--block {
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--cf-radius-container);
+  }
+
+  @keyframes cf-skeleton-shape-shimmer {
+    to {
+      background-position: 200% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-skeleton-shape {
+      animation: none;
+      background-image: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cf-skeleton-shape {
+      background-color: GrayText;
+    }
+  }
+
+  /* Shapes below each other. */
+  .cf-skeleton-shape__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-150);
+    min-inline-size: 0;
+  }
+}

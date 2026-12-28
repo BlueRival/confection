@@ -82,6 +82,15 @@
     --_button-text: var(--cf-color-action-warning-text);
   }
 
+  /* An action that deletes or removes: the color of errors, as people know it. */
+  .cf-button--destructive {
+    --_button-background: var(--cf-color-action-destructive-background);
+    --_button-background-end: var(--_button-background);
+    --_button-background-hover: var(--cf-color-action-destructive-background-hover);
+    --_button-background-pressed: var(--cf-color-action-destructive-background-pressed);
+    --_button-text: var(--cf-color-action-destructive-text);
+  }
+
   /* A system with no accent action has no accent tokens. Each value then falls back to the primary action, so the button looks like the primary button. */
   .cf-button--accent {
     --_button-background: var(--cf-color-action-accent-background, var(--cf-color-action-primary-background));

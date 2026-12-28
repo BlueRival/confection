@@ -45,7 +45,7 @@ export class CfConfirmationDialog {
   @Prop() confirmLabel?: string;
   /** The text of the cancel button. Without it, the text `cancel` of the language of the page: "Cancel" in English. */
   @Prop() cancelLabel?: string;
-  /** The look of the dialog: default, or warning, which adds a warning icon and a warning confirm button. */
+  /** The look of the dialog: default, warning for an action with effects to think about, or destructive for one that deletes or removes. The last two add an icon and color the confirm button. */
   @Prop({ reflect: true }) variant: ConfirmationVariant = 'default';
   /** Text the user must type before the confirm button turns on. Empty for no typing. */
   @Prop() requireText = '';
@@ -142,7 +142,7 @@ export class CfConfirmationDialog {
   }
 
   render() {
-    const warning = this.variant === 'warning';
+    const marked = this.variant === 'warning' || this.variant === 'destructive' ? this.variant : null;
     return (
       <cf-modal-dialog
         part="dialog"
@@ -156,7 +156,7 @@ export class CfConfirmationDialog {
       >
         <div class="cf-confirmation-dialog__content">
           <div class="cf-confirmation-dialog__summary">
-            {warning ? <Icon name="warning" class="cf-confirmation-dialog__icon" /> : null}
+            {marked ? <Icon name="warning" class={`cf-confirmation-dialog__icon cf-confirmation-dialog__icon--${marked}`} /> : null}
             <p part="message" class="cf-confirmation-dialog__message">
               {this.message}
             </p>
@@ -166,13 +166,7 @@ export class CfConfirmationDialog {
         <cf-button slot="footer" part="cancel-button" variant="secondary" onClick={this.handleCancel}>
           {this.cancelLabel ?? textOf(this.host, 'cancel')}
         </cf-button>
-        <cf-button
-          slot="footer"
-          part="confirm-button"
-          variant={warning ? 'warning' : 'primary'}
-          disabled={!this.canConfirm()}
-          onClick={this.handleConfirm}
-        >
+        <cf-button slot="footer" part="confirm-button" variant={marked ?? 'primary'} disabled={!this.canConfirm()} onClick={this.handleConfirm}>
           {this.confirmLabel ?? textOf(this.host, 'confirm')}
         </cf-button>
       </cf-modal-dialog>

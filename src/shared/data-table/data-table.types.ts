@@ -10,7 +10,7 @@ export interface DataRow {
 }
 
 /**
- * What a column draws in place of the plain value of a cell: text, or markup for status pills, links, and badges. The markup is an element the
+ * What a column draws in place of the plain value of a cell: text, or markup such as a `cf-status`, a link, or a `cf-badge`. The markup is an element the
  * page made itself (`document.createElement`, or the root of a view of any framework), or what the `h` function of the library returns.
  */
 export type CellRender = (value: DataValue, row: DataRow) => VNode | VNode[] | Node | string;
@@ -24,6 +24,16 @@ export interface DataColumn {
   readonly numeric?: boolean;
   readonly width?: string;
   readonly render?: CellRender;
+}
+
+/**
+ * What a row must hold to be shown: one of the `values` in the field `key`. With `search`, the words of the values, in the field `key` or, without a
+ * key, in any column.
+ */
+export interface RowFilter {
+  readonly key?: string;
+  readonly search?: boolean;
+  readonly values: readonly string[];
 }
 
 /** The ids of the selected rows. */

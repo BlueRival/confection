@@ -8,7 +8,7 @@
 - Several figures that share a period and need no chart or link: use `metric-strip`.
 - A number with no border and no chart: use `stat-block`.
 - A chart that needs axes, a legend, or a data table: use `chart-card`.
-- Several facts about one subject: use `summary-card`.
+- Several facts about one subject: use `card` with a `key-value-list` in it.
 
 ## Content rules
 
@@ -34,4 +34,4 @@
 - `stat-block`: the figure.
 - `sparkline`: the chart on its own.
 - `metric-strip`: a row of stat blocks without cards.
-- `summary-card`: a card with several labeled facts.
+- `key-value-list`: several labeled facts, in a `card`.

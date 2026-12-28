@@ -34,6 +34,6 @@
 
 - `form-field`: the label, hint, and error structure.
 - `inline-validation-message`: the error message.
-- `error-summary`: lists every error at the top of the form.
+- `form`: checks the answers and lists every problem at the top.
 - `radio-group`: fewer than 7 options.
 - `combobox`, `multiselect`, `dropdown-menu`: other ways to choose.

@@ -34,7 +34,7 @@
 
 ## Related items
 
-- `modal-dialog`, `form-field`, `text-input`, `select`, `error-summary`: the form.
+- `modal-dialog`, `form-field`, `text-input`, `select`, `form`: the form.
 - `data-table`: the list.
 - `toast`: the success message.
 - `badge`: the "New" mark.

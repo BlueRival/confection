@@ -7,7 +7,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import { placePopup } from '../../../shared/popup';
 import type { ChooserColumn } from './column-chooser.types';
-import type { MenuAlign } from '../../../shared/setting-types';
+import type { ButtonShow, MenuAlign } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
 import { fieldChecked } from '../../../shared/event-target';
 
@@ -59,8 +59,8 @@ export class CfColumnChooser {
   @Prop() label?: string;
   /** Which edge of the button the panel lines up with: start or end. It takes the other edge when the panel would run past the side of the window. */
   @Prop({ reflect: true }) align: MenuAlign = 'start';
-  /** Shows only the icon on the button. */
-  @Prop({ reflect: true }) iconOnly = false;
+  /** What the button shows: both, icon, or label. The label stays the accessible name. */
+  @Prop({ reflect: true }) show: ButtonShow = 'both';
   /** Whether the panel is open. */
   @Prop({ mutable: true, reflect: true }) open = false;
 
@@ -168,7 +168,7 @@ export class CfColumnChooser {
   }
 
   private renderTrigger(): VNode {
-    const classes = { 'cf-button': true, 'cf-button--secondary': true, 'cf-button--sm': true, 'cf-button--icon-only': this.iconOnly };
+    const classes = { 'cf-button': true, 'cf-button--secondary': true, 'cf-button--sm': true, 'cf-button--icon-only': this.show === 'icon' };
     return (
       <button
         part="trigger"
@@ -176,16 +176,12 @@ export class CfColumnChooser {
         class={classes}
         aria-expanded={this.open ? 'true' : 'false'}
         aria-controls={`${this.uid}-panel`}
-        aria-label={this.iconOnly ? (this.label ?? textOf(this.host, 'columns')) : undefined}
+        aria-label={this.show === 'icon' ? (this.label ?? textOf(this.host, 'columns')) : undefined}
         onClick={this.handleTrigger}
       >
-        <Icon name="eye" class="cf-button__icon" />
-        {this.iconOnly
-          ? null
-          : [
-              <span>{this.label ?? textOf(this.host, 'columns')}</span>,
-              <Icon name="chevron-down" class="cf-button__icon cf-column-chooser__chevron" />,
-            ]}
+        {this.show === 'label' ? null : <Icon name="eye" class="cf-button__icon" />}
+        {this.show === 'icon' ? null : <span>{this.label ?? textOf(this.host, 'columns')}</span>}
+        {this.show === 'both' ? <Icon name="chevron-down" class="cf-button__icon cf-column-chooser__chevron" /> : null}
       </button>
     );
   }

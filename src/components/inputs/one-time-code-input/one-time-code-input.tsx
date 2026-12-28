@@ -71,6 +71,13 @@ export class CfOneTimeCodeInput extends CfFormControl {
     this.host.dispatchEvent(new CustomEvent('cf-complete', { detail: { value: code }, bubbles: true, composed: true }));
   }
 
+  override get problem(): string {
+    const isShort = this.value !== '' && this.value.length < this.boxes;
+    return isShort
+      ? textOf(this.host, this.characters === 'letters-and-digits' ? 'enterAllCharacters' : 'enterAllDigits', { count: this.boxes })
+      : '';
+  }
+
   protected override copyValidity(control: NativeControl): void {
     const letters = this.characters === 'letters-and-digits';
     if (this.error) {
@@ -81,12 +88,8 @@ export class CfOneTimeCodeInput extends CfFormControl {
         textOf(this.host, letters ? 'enterCharacterCode' : 'enterDigitCode', { count: this.boxes }),
         control,
       );
-    } else if (this.value && this.value.length < this.boxes) {
-      this.internals.setValidity(
-        { tooShort: true },
-        textOf(this.host, letters ? 'enterAllCharacters' : 'enterAllDigits', { count: this.boxes }),
-        control,
-      );
+    } else if (this.problem) {
+      this.internals.setValidity({ tooShort: true }, this.problem, control);
     } else {
       this.internals.setValidity({});
     }

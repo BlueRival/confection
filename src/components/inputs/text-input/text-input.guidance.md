@@ -7,7 +7,7 @@
 
 - The answer can be more than one line: use `textarea`.
 - The answer is one of a known set of fewer than 7 options: use `radio-group`. 7 or more: use `select` or `combobox`.
-- The answer is a date: use `date-input`.
+- The answer is a date: use `date-picker`.
 - The field searches content: use `search-input`.
 - The field is a password: use `password-input`.
 
@@ -43,5 +43,5 @@
 
 - `form-field`: the label, hint, and error structure.
 - `inline-validation-message`: the error message.
-- `error-summary`: lists every error at the top of the form.
-- `textarea`, `select`, `search-input`, `password-input`, `date-input`: other kinds of answer.
+- `form`: checks the answers and lists every problem at the top.
+- `textarea`, `select`, `search-input`, `password-input`, `date-picker`: other kinds of answer.

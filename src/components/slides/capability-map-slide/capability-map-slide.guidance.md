@@ -6,8 +6,8 @@
 ## When not to use
 
 - Capabilities with dates: use `timeline-slide`.
-- More than 16 capabilities: show the domains and place the full map in an `appendix-slide`.
-- Scores or numbers per capability: use `table-slide`.
+- More than 16 capabilities: show the domains and place the full map after the talk, as in the example "Appendix slide".
+- Scores or numbers per capability: use the example "Table slide".
 
 ## Content rules
 
@@ -29,4 +29,4 @@
 ## Related items
 
 - `timeline-slide`: the schedule behind the statuses.
-- `table-slide`: scores.
+- The example "Table slide": scores.

@@ -1,13 +1,60 @@
 ## When to use
 
 - A list or `data-table` holds more than 20 records, such as service projects, budgets, security findings, or approvals.
+- Users share a filtered view: the page writes the filters of `cf-filters-change` into its address.
 - Users narrow the list by name and by properties such as an account, an environment, or a status.
-- The page shows `no-results-state` when no record matches the search or the filters.
+- The page shows `empty-state` with `kind="no-results"` when no record matches the search or the filters.
+
+### What you put in, and what the bar adds
+
+You put in the fields:
+
+- The search field, in the slot `search`.
+- A field for each property, such as a `select` or a `multiselect`. Its `name` is the key of the column.
+
+The bar adds the rest:
+
+- A tag for each filter in use. Its button takes the filter away.
+- The "Clear all" button and the number of results, such as "12 of 36 projects".
+- With little room, a "Filters" button that opens the fields in a drawer.
+- One event, `cf-filters-change`, for every change of any field.
+
+### Connect it to a table
+
+Give the bar the `id` of the table. It is the same in HTML, React, Vue and Angular, and needs no script:
+
+```html
+<cf-filter-bar noun="projects" table="#projects">
+  <cf-text-input slot="search" name="q" type="search" label="Search projects"></cf-text-input>
+  <cf-select name="environment" label="Environment"></cf-select>
+</cf-filter-bar>
+<cf-data-table id="projects"></cf-data-table>
+```
+
+### Connect it to a server
+
+When a server holds the records, leave `table` out, and load the results when the filters change. In plain JavaScript:
+
+```js
+bar.addEventListener('cf-filters-change', async ({ detail }) => {
+  const query = new URLSearchParams(detail.filters.map(({ name, value }) => [name, value]));
+  const found = await (await fetch(`/projects?${query}`)).json();
+  table.rows = found.rows;
+  bar.count = found.rows.length;
+  bar.total = found.total;
+});
+```
+
+In the other frameworks only the way to listen differs:
+
+- React: `<CfFilterBar onCfFiltersChange={load}>`
+- Vue: `<CfFilterBar @cf-filters-change="load">`
+- Angular: `<cf-filter-bar (cf-filters-change)="load($event)">`
 
 ## When not to use
 
 - The list has 20 records or fewer: show all of them and let the user sort.
-- The filter is a time period: use `period-picker`.
+- The filter is a time period: use `date-range-picker` with `presets`.
 - The user finds a page or a service anywhere in the site: use `global-search`.
 - The user chooses an answer in a form: use the form controls.
 
@@ -22,7 +69,7 @@
 
 ## Accessibility
 
-- 1.3.1 Info and relationships: each control keeps its own label. The applied filters are a list named "Applied filters".
+- 1.3.1 Info and relationships: the search and the filters are a `search` landmark. Each control keeps its own label. The applied filters are a list named "Applied filters".
 - 1.4.1 Use of color: a tag is text with a close icon. It never relies on color alone.
 - 2.1.1 Keyboard: every action works with Tab, Enter, Space, and Escape.
 - 2.4.3 Focus order: removing a tag moves focus to the next tag, then to the search field.
@@ -32,8 +79,7 @@
 
 ## Related items
 
-- `filtering-and-search`: the component that defines the rules this component follows.
-- `period-picker`: the time period, which sits beside the bar.
+- `date-range-picker`: the time period, which sits beside the bar.
 - `multiselect`, `combobox`, `select`, `text-input`: the controls that go in the bar.
 - `drawer`: holds the filters on a narrow container.
-- `data-table`, `no-results-state`: the list and its empty message.
+- `data-table`, `empty-state`: the list and its empty message.

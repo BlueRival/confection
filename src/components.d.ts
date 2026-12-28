@@ -8,7 +8,7 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-import { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
+import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -33,13 +33,14 @@ import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 import { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 import { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 import { NamedSide } from "./components/diagram/connector/connector.helpers";
-import { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
+import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
+import { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
-import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+import { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 import { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
 import { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
@@ -70,8 +71,6 @@ import { FooterGroup, FooterMetaLink } from "./components/page/page-footer-block
 import { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 import { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 import { SparkValue } from "./shared/sparkline/sparkline.types";
-import { PeriodPickerPreset } from "./components/inputs/period-picker/period-picker.helpers";
-import { PeriodPreset } from "./components/inputs/period-selection/period-selection.types";
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
 import { PyramidPointFocus } from "./components/data-visualization/pyramid-chart/pyramid-chart.types";
@@ -92,7 +91,6 @@ import { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.type
 import { IdentifierLink } from "./components/navigation/site-identifier/site-identifier.types";
 import { StackSeries } from "./shared/stacked-bar-chart/stacked-bar-chart.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
-import { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TaskSection } from "./components/data-display/task-list/task-list.types";
 import { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
@@ -102,7 +100,7 @@ import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-export { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
+export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -127,13 +125,14 @@ export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 export { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 export { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 export { NamedSide } from "./components/diagram/connector/connector.helpers";
-export { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
+export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
+export { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
-export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+export { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 export { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
 export { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
@@ -164,8 +163,6 @@ export { FooterGroup, FooterMetaLink } from "./components/page/page-footer-block
 export { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 export { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 export { SparkValue } from "./shared/sparkline/sparkline.types";
-export { PeriodPickerPreset } from "./components/inputs/period-picker/period-picker.helpers";
-export { PeriodPreset } from "./components/inputs/period-selection/period-selection.types";
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
 export { PyramidPointFocus } from "./components/data-visualization/pyramid-chart/pyramid-chart.types";
@@ -186,7 +183,6 @@ export { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.type
 export { IdentifierLink } from "./components/navigation/site-identifier/site-identifier.types";
 export { StackSeries } from "./shared/stacked-bar-chart/stacked-bar-chart.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
-export { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TaskSection } from "./components/data-display/task-list/task-list.types";
 export { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
@@ -309,7 +305,7 @@ export namespace Components {
      * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
      * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
      * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-     * and a hyphen in front when `name` is set.
+     * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
      * @fires input - Native input event, on each change to the text of a field.
      * @fires change - When the user commits a change to a field.
      * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
@@ -350,6 +346,10 @@ export namespace Components {
           * @default false
          */
         "optionalAddress": boolean;
+        /**
+          * Checks the five fields, shows the problems at the fields, and gives them as texts. It moves no focus. A `form` asks this before it is sent.
+         */
+        "showProblems": () => Promise<string[]>;
         /**
           * Checks the five fields and shows the problems. Resolves to true when the address is fine.
          */
@@ -724,6 +724,42 @@ export namespace Components {
           * @default ''
          */
         "parent": string;
+    }
+    /**
+     * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
+     * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
+     * counts when `counts` says it.
+     */
+    interface CfBadge {
+        /**
+          * The number to show. It takes the place of the word.
+         */
+        "count"?: number;
+        /**
+          * What the number counts, such as "open findings". A screen reader says it, and it is not shown.
+          * @default ''
+         */
+        "counts": string;
+        /**
+          * The word, when it shows no count.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest number it shows. A higher count is shown as this number and a plus sign.
+          * @default 99
+         */
+        "max": number;
+        /**
+          * Fills the badge with the strong color of its tone, for the one that matters most.
+          * @default false
+         */
+        "solid": boolean;
+        /**
+          * The color: neutral, brand, success, warning, error, or info.
+          * @default 'neutral'
+         */
+        "tone": BadgeTone;
     }
     /**
      * A chart that compares one value across categories as vertical bars. `references` is [{ value, label, variant }] and
@@ -2010,6 +2046,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -2067,6 +2107,10 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -2360,11 +2404,6 @@ export namespace Components {
          */
         "hidden": string[];
         /**
-          * Shows only the icon on the button.
-          * @default false
-         */
-        "iconOnly": boolean;
-        /**
           * The text of the button that opens the list. The accessible name when only the icon shows. Without it, the text `columns` of the language of the page: "Columns" in English.
          */
         "label"?: string;
@@ -2373,6 +2412,11 @@ export namespace Components {
           * @default false
          */
         "open": boolean;
+        /**
+          * What the button shows: both, icon, or label. The label stays the accessible name.
+          * @default 'both'
+         */
+        "show": ButtonShow;
     }
     /**
      * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
@@ -2567,6 +2611,10 @@ export namespace Components {
          */
         "floatingLabel": boolean;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -2758,7 +2806,7 @@ export namespace Components {
          */
         "show": () => Promise<void>;
         /**
-          * The look of the dialog: default, or warning, which adds a warning icon and a warning confirm button.
+          * The look of the dialog: default, warning for an action with effects to think about, or destructive for one that deletes or removes. The last two add an icon and color the confirm button.
           * @default 'default'
          */
         "variant": ConfirmationVariant;
@@ -2864,52 +2912,6 @@ export namespace Components {
         "toSide": NamedSide;
     }
     /**
-     * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
-     * answers. All content is set with attributes.
-     */
-    interface CfContactCard {
-        /**
-          * Shows a circle with the person icon before the name.
-          * @default false
-         */
-        "avatar": boolean;
-        /**
-          * The email address of the contact.
-          * @default ''
-         */
-        "email": string;
-        /**
-          * The line above the heading, usually the organization.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The team or role name.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel": number;
-        /**
-          * When the contact answers.
-          * @default ''
-         */
-        "hours": string;
-        /**
-          * The phone number of the contact.
-          * @default ''
-         */
-        "phone": string;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant": CardVariant;
-    }
-    /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a
      * visible control.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
@@ -2934,27 +2936,6 @@ export namespace Components {
           * @default false
          */
         "open": boolean;
-    }
-    /**
-     * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
-     * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
-     */
-    interface CfCountPill {
-        /**
-          * The number to show, as text.
-          * @default ''
-         */
-        "count": string;
-        /**
-          * The words for what the number counts, read by a screen reader and not shown.
-          * @default ''
-         */
-        "counts": string;
-        /**
-          * The color of the pill: neutral, brand, or error.
-          * @default 'neutral'
-         */
-        "tone": 'neutral' | 'brand' | 'error';
     }
     /**
      * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
@@ -3154,6 +3135,11 @@ export namespace Components {
          */
         "expandable": boolean;
         /**
+          * Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored.
+          * @default []
+         */
+        "filters": RowFilter[];
+        /**
           * Hides the caption visually. It stays available to screen readers.
           * @default false
          */
@@ -3234,83 +3220,20 @@ export namespace Components {
         "striped": boolean;
     }
     /**
-     * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
-     * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
-     * while the date is incomplete.
-     * @fires input - Native input event, on each change to a field.
-     * @fires change - When the user finishes a field and the date has changed.
-     */
-    interface CfDateInput {
-        /**
-          * What the browser may fill in. The value bday fills the three fields from the birth date.
-          * @default ''
-         */
-        "autocomplete": string;
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error": string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel": boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint": string;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The latest date accepted, as an ISO date such as 1984-04-27.
-          * @default ''
-         */
-        "max": string;
-        /**
-          * The earliest date accepted, as an ISO date such as 1984-04-27.
-          * @default ''
-         */
-        "min": string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional": boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required": boolean;
-        /**
-          * The current value, sent with the form under the name.
-          * @default ''
-         */
-        "value": string;
-    }
-    /**
-     * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
-     * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+     * A text field for a date, with a button that opens a calendar. It reads a date in any common form: `10/30/2026`,
+     * `30 October 2026`, `Oct 30 2026`, `2026-10-30`, `103026`, `today`. When the user leaves the field, it writes the date in the
+     * format of the page and shows it in words. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
      * WAI-ARIA Authoring Practices.
      * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
      * @fires input - When the user types, or chooses a date in the calendar.
      * @fires change - When the user commits a date, by leaving the field or by choosing a date in the calendar.
      */
     interface CfDatePicker {
+        /**
+          * What the browser may fill in, as an autocomplete token. `bday` is for a date of birth: the browser fills it, and a phone shows the keys for figures.
+          * @default ''
+         */
+        "autocomplete": string;
         /**
           * Closes the calendar. With `restoreFocus`, focus returns to the button that opened it.
          */
@@ -3340,7 +3263,7 @@ export namespace Components {
          */
         "fullWidth": boolean;
         /**
-          * What is wrong with the typed date, in words that state the fix. It is empty when nothing is wrong. It shows nothing and moves no focus.
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
          */
         "getProblem": () => Promise<string>;
         /**
@@ -3416,7 +3339,8 @@ export namespace Components {
     /**
      * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
      * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
-     * `start-name` and `end-name` when those are set. The end is never before the start.
+     * `start-name` and `end-name` when those are set. The end is never before the start. With `presets`, the popup also
+     * offers ready ranges, such as the last 30 days or the last fiscal year, and works out their dates.
      * @fires input - When the user types, or chooses a date in the calendar.
      * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
      */
@@ -3453,6 +3377,10 @@ export namespace Components {
           * An example of a valid date, shown as a hint. The default is July 1, 2026 in the format of the page's language: 07/01/2026 in English.
          */
         "example"?: string;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * The problem of the start field and of the end field as text, each empty when the field has none. It shows nothing and moves no focus.
          */
@@ -3513,6 +3441,16 @@ export namespace Components {
          */
         "optional": boolean;
         /**
+          * The ready range that sets the dates. The picker sets it when the user chooses one, and clears it when the user chooses other dates.
+          * @default ''
+         */
+        "preset": DateRangePreset | '';
+        /**
+          * The ready ranges to offer, by name with spaces between them, in the order to show them: `last-7-days`, `last-30-days`, `this-month`, `last-month`, `this-fiscal-year`, `last-fiscal-year`. The month the fiscal year starts in is the format `fiscalYearStart`.
+          * @default ''
+         */
+        "presets": string;
+        /**
           * Marks the field as one that must be answered.
           * @default false
          */
@@ -3521,6 +3459,10 @@ export namespace Components {
           * Opens the calendar from the Start or the End field and moves focus into it.
          */
         "show": (which?: RangeEnd) => Promise<void>;
+        /**
+          * Shows what is wrong with the two dates, and gives it as texts. It moves no focus. A `form` asks this before it is sent.
+         */
+        "showProblems": () => Promise<string[]>;
         /**
           * The first date of the range, as an ISO date such as 2026-10-30.
           * @default ''
@@ -3578,6 +3520,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -3622,6 +3568,10 @@ export namespace Components {
           * @default false
          */
         "required": boolean;
+        /**
+          * Shows what is wrong with the two answers, and gives it as texts. It moves no focus. A `form` asks this before it is sent.
+         */
+        "showProblems": () => Promise<string[]>;
         /**
           * The minutes between the times in the list: 15, 30, or 60.
           * @default 30
@@ -4084,28 +4034,6 @@ export namespace Components {
         "valueLabel"?: string;
     }
     /**
-     * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
-     * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
-     * (larger type for a cover).
-     */
-    interface CfDraftMarker {
-        /**
-          * The version or the date.
-          * @default ''
-         */
-        "detail": string;
-        /**
-          * The word that states the draft, such as "Draft".
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The look of the marker: label (inline), banner (the full width of its container), or lg (larger type for a cover).
-          * @default 'label'
-         */
-        "variant": 'label' | 'banner' | 'lg';
-    }
-    /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
      * dialog element and `showModal()`.
      * @fires cf-open - When the drawer has opened and focus has moved inside.
@@ -4212,6 +4140,8 @@ export namespace Components {
     }
     /**
      * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+     * The button shows its label and a chevron. `icon-start` puts an icon before the label, and `show="icon"` shows only the icon: 3 dots when there is no other.
+     * With `icon-start="menu"`, for the navigation of a narrow header, the button is named "Menu" and its icon becomes a cross while the menu is open.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
      * submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
@@ -4231,10 +4161,9 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
-          * Shows an icon in place of the label. The label stays as the accessible name.
-          * @default false
+          * The icon before the label. With `show="icon"` it is the icon of the button.
          */
-        "iconOnly": boolean;
+        "iconStart"?: IconName;
         /**
           * The entries to show, as a list.
           * @default []
@@ -4249,6 +4178,11 @@ export namespace Components {
           * @default false
          */
         "open": boolean;
+        /**
+          * What the button shows: both, icon, or label. The label stays the accessible name.
+          * @default 'both'
+         */
+        "show": ButtonShow;
         /**
           * The size of the button that opens the menu: sm, md, or lg.
           * @default 'md'
@@ -4306,30 +4240,86 @@ export namespace Components {
         "table": EchartTable | null;
     }
     /**
-     * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
-     * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
+     * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
+     * buttons go in the `actions` slot.
+     * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
+     * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
+     * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
+     * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
      */
     interface CfEmptyState {
         /**
-          * Draws a border around the empty state.
+          * Draws a border around it.
           * @default false
          */
         "bordered": boolean;
         /**
-          * The title of the empty state.
+          * No results: the filters that are set, as a list of names.
+          * @default []
+         */
+        "filters": string[];
+        /**
+          * The title. With `kind="no-results"` it writes one itself when this is not set.
           * @default ''
          */
         "heading": string;
         /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
+          * The level of the heading, from 1 to 6, that fits the outline of the page. Without it, it is 2, or 1 with `page`.
          */
-        "headingLevel": number;
+        "headingLevel"?: number;
         /**
-          * The name of the icon in the circle.
-          * @default 'folder'
+          * The name of the icon in the circle. Each kind has its own when this is not set.
          */
-        "iconName": IconName;
+        "iconName"?: IconName;
+        /**
+          * Why there is nothing: empty (nothing yet), no-results (a search or a filter matched nothing), or error (it failed to load).
+          * @default 'empty'
+         */
+        "kind": EmptyKind;
+        /**
+          * No results: the name of the things that were not found, such as orders. Without it, the text `results` of the language of the page: "results" in English.
+         */
+        "noun"?: string;
+        /**
+          * It stands for the whole page and not for a region of it: there is more room around it, the heading is of level 1, and an error is no alert.
+          * @default false
+         */
+        "page": boolean;
+        /**
+          * No results: the text that was searched for.
+          * @default ''
+         */
+        "query": string;
+        /**
+          * Error: the reference code that a person can give to support.
+          * @default ''
+         */
+        "reference": string;
+        /**
+          * Error: shows that the retry is running, and blocks the Try again button.
+          * @default false
+         */
+        "retrying": boolean;
+        /**
+          * No results: what was searched, shown when no filters are set.
+          * @default ''
+         */
+        "searched": string;
+        /**
+          * Error: the address of the status of the service. Without it there is no link.
+          * @default ''
+         */
+        "statusHref": string;
+        /**
+          * What a person can try, as a list. With `kind="no-results"` it suggests something itself when this is not set.
+          * @default []
+         */
+        "suggestions": string[];
+        /**
+          * Error: the time of the error, shown after the reference code.
+          * @default ''
+         */
+        "time": string;
     }
     /**
      * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
@@ -4406,71 +4396,6 @@ export namespace Components {
           * @default ''
          */
         "iconName": string;
-    }
-    /**
-     * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
-     * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
-     * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
-     * error is not, and its heading is a level 1 heading unless `heading-level` says otherwise.
-     * @fires retry - The user selected Try again. The page repeats the request and sets `retrying` while it runs.
-     */
-    interface CfErrorState {
-        /**
-          * The title of the error state.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default null
-         */
-        "headingLevel": number | null;
-        /**
-          * The reference code that the user can give to support.
-          * @default ''
-         */
-        "reference": string;
-        /**
-          * Shows that the retry is running, and blocks the Try again button.
-          * @default false
-         */
-        "retrying": boolean;
-        /**
-          * The address of the link to the status of the service.
-          * @default '#status'
-         */
-        "statusHref": string;
-        /**
-          * The time of the error.
-          * @default ''
-         */
-        "time": string;
-        /**
-          * The kind of error: `region` for one area of a page, or `page` for the whole page.
-          * @default 'region'
-         */
-        "variant": 'region' | 'page';
-    }
-    /**
-     * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
-     * appear, so a screen reader reads the problem first.
-     * @fires cf-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
-     * handle the move to the field yourself.
-     */
-    interface CfErrorSummary {
-        /**
-          * The errors to list. Each has the href of its field and the message. Set as a property, not an attribute.
-          * @default []
-         */
-        "errors": Array<{ href: string; message: string }>;
-        /**
-          * Moves focus to the summary box. The page calls this after a failed submit that leaves the same summary in place.
-         */
-        "focusSummary": () => Promise<void>;
-        /**
-          * The text of the heading. Without it, the text `problem` of the language of the page: "There is a problem" in English.
-         */
-        "heading"?: string;
     }
     /**
      * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
@@ -4620,6 +4545,10 @@ export namespace Components {
          */
         "files": File[];
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -4666,13 +4595,14 @@ export namespace Components {
         "value": string;
     }
     /**
-     * The row of filter controls above a data list. The controls go in the default slot and the search field in the
-     * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
-     * narrow container the filters move into a drawer behind a "Filters" button.
+     * A filter bar lets a person narrow down a long list. You put a search field and other fields in it, and the bar does the rest: it shows what is
+     * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
+     * little room.
+     * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
+     * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
      * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
      * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
-     * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
-     * and `total`.
+     * `input` and `change` events of the controls.
      * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
      * lists the active filters as `{ name, label, value, text, search }`.
      */
@@ -4691,59 +4621,13 @@ export namespace Components {
          */
         "noun"?: string;
         /**
+          * The table that the bar filters, as a CSS selector such as `#projects`. The bar then counts the results too.
+         */
+        "table"?: string;
+        /**
           * The number of results there are without a filter.
          */
         "total"?: number;
-    }
-    /**
-     * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
-     * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
-     * `count-text`, and puts the results (a table or a list) between the tags.
-     * The controls of the filters, usually `cf-select`, go in the `filters` slot. On a narrow container they sit in a
-     * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
-     * search. The Filters button counts every tag, the search tag too.
-     * @fires cf-search-change - On each change of the search text. `detail.value` is the text.
-     * @fires cf-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
-     * @fires cf-clear-all - When the user chooses Clear all.
-     */
-    interface CfFilteringAndSearch {
-        /**
-          * The filters in use, each with a key and a label.
-          * @default []
-         */
-        "applied": AppliedFilter[];
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText": string;
-        /**
-          * The text of the button that closes the filters on a narrow page. Without it, the text `closeFilters` of the language of the page: "Close filters" in English.
-         */
-        "doneLabel"?: string;
-        /**
-          * Moves focus to the search field.
-         */
-        "focusSearch": () => Promise<void>;
-        /**
-          * Whether the filters panel is open.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * The search text.
-          * @default ''
-         */
-        "q": string;
-        /**
-          * The label of the search field. Without it, the text `search` of the language of the page: "Search" in English.
-         */
-        "searchLabel"?: string;
-        /**
-          * Text shown in the empty search field.
-          * @default ''
-         */
-        "searchPlaceholder": string;
     }
     /**
      * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
@@ -4834,6 +4718,41 @@ export namespace Components {
         "note": string;
     }
     /**
+     * A form that checks its answers, shows or hides fields by what was entered, and says what to fix. Put it around a `form` or inside one, around the
+     * fields. It works with the fields of this library and with native ones, by their `name`. The page gets the `submit` event of its form only when every answer is fine.
+     * `rules` holds the rules by field name. `required`, `minLength`, `maxLength`, `min`, `max`, `after`, `before`, `format`, `pattern` and `same` check an
+     * answer, `check` is a function of the page that may ask a server, and `message` takes the place of a standard message. `show`, `required` and
+     * `disabled` take a condition on other answers, such as `{ "contact": "phone" }`. An element with `data-field="name"` is a group that `show` and
+     * `disabled` work for.
+     * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
+     * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
+     * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+     */
+    interface CfForm {
+        /**
+          * Problems that the page found, such as those of its server, as messages by field name. A message goes away when the person changes the answer.
+          * @default {}
+         */
+        "errors": Readonly<Record<string, string>>;
+        /**
+          * The answers that the form would send now, by name. A name that is sent more than once has a list.
+         */
+        "getAnswers": () => Promise<Answers>;
+        /**
+          * The rules by field name, as an object or as its JSON text.
+          * @default ''
+         */
+        "rules": FormRules | string;
+        /**
+          * The heading of the list of problems. Without it, the text `problem` of the language of the page: "There is a problem" in English.
+         */
+        "summaryHeading"?: string;
+        /**
+          * Checks every field, shows the problems, and moves the focus to them. Resolves to true when every answer is fine.
+         */
+        "validate": () => Promise<boolean>;
+    }
+    /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
      * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
      * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
@@ -4886,7 +4805,7 @@ export namespace Components {
         "wrapBelow": string;
     }
     /**
-     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
      * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
      * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
      * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
@@ -6463,27 +6382,6 @@ export namespace Components {
         "announce": (message: string, politeness?: string) => Promise<void>;
     }
     /**
-     * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
-     * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
-     * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
-     */
-    interface CfLoadingState {
-        /**
-          * What is loading, as a message for screen readers. Without it, the text `loadingContent` of the language of the page: "Loading content" in English.
-         */
-        "label"?: string;
-        /**
-          * Shows the placeholder shapes in place of the content. Set it while the request runs.
-          * @default false
-         */
-        "loading": boolean;
-        /**
-          * The layout of the placeholder shapes: cards, table, or detail.
-          * @default 'cards'
-         */
-        "shape": 'cards' | 'table' | 'detail';
-    }
-    /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
      * follows the width of the element.
@@ -6580,61 +6478,6 @@ export namespace Components {
           * @default ''
          */
         "unit": string;
-    }
-    /**
-     * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring Practices and works like `cf-dropdown-menu`.
-     * Use it for the menu of a narrow header. Use `cf-dropdown-menu` for a group of actions on a page.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
-     * submenu.
-     * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
-     * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
-     */
-    interface CfMenuButton {
-        /**
-          * The edge of the trigger that the menu lines up with: start or end.
-          * @default 'start'
-         */
-        "align": MenuAlign;
-        /**
-          * Turns the menu off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * Shows an icon in place of the label. The label stays as the accessible name.
-          * @default false
-         */
-        "iconOnly": boolean;
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items": DropdownMenuItem[];
-        /**
-          * The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.
-         */
-        "label"?: string;
-        /**
-          * The icon before the label.
-          * @default 'menu'
-         */
-        "leadingIcon": IconName;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * The size of the button that opens the menu: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * The look of the button that opens the menu: primary, secondary, or tertiary.
-          * @default 'secondary'
-         */
-        "variant": MenuButtonVariant;
     }
     /**
      * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
@@ -7009,7 +6852,7 @@ export namespace Components {
          */
         "continueLabel"?: string;
         /**
-          * The problems to show, as a list: `[{ href, message }]`, for the error summary. The page sets them.
+          * The problems to show, as a list: `[{ href, message }]`, for the list of problems above the heading. The page sets them. A step with a `cf-form` in it needs none: that form checks the step.
           * @default []
          */
         "errors": StepError[];
@@ -7100,6 +6943,10 @@ export namespace Components {
          */
         "floatingLabel": boolean;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -7179,43 +7026,6 @@ export namespace Components {
         "values": string[];
     }
     /**
-     * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
-     * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
-     * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
-     * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
-     */
-    interface CfNoResultsState {
-        /**
-          * The filters that are set, as a list of names.
-          * @default []
-         */
-        "filters": string[];
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The name of the things that were not found, such as results or orders. Without it, the text `results` of the language of the page: "results" in English.
-         */
-        "noun"?: string;
-        /**
-          * The text that was searched for.
-          * @default ''
-         */
-        "query": string;
-        /**
-          * What was searched, shown when no filters are set.
-          * @default ''
-         */
-        "searched": string;
-        /**
-          * Suggestions to show, as a list.
-          * @default []
-         */
-        "suggestions": string[];
-    }
-    /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
      * and checks the number when the user leaves the field.
      * @fires input - Native input event, on each change to the text.
@@ -7241,6 +7051,10 @@ export namespace Components {
           * @default false
          */
         "floatingLabel": boolean;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -7395,6 +7209,10 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -7626,6 +7444,10 @@ export namespace Components {
          */
         "floatingLabel": boolean;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -7752,145 +7574,6 @@ export namespace Components {
           * @default ''
          */
         "unit": string;
-    }
-    /**
-     * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
-     * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
-     * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
-     * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
-     * the reader's time zone when `time-zone` is not set.
-     * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
-     * @fires cf-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
-     * `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
-     * @fires cf-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
-     * lists `{ field, message }`.
-     */
-    interface CfPeriodPicker {
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The end date of the period, as year-month-day.
-          * @default ''
-         */
-        "end": string;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error": string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel": boolean;
-        /**
-          * Leaves out the period in words under the controls.
-          * @default false
-         */
-        "hideStatement": boolean;
-        /**
-          * Help text under the label. Empty means the day the fiscal year starts, in the language of the page.
-          * @default ''
-         */
-        "hint": string;
-        /**
-          * The text of the label. Empty means "Period" in the language of the page.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional": boolean;
-        /**
-          * The chosen preset: last-7-days, last-30-days, this-month, last-month, this-fiscal-year, last-fiscal-year, or custom.
-          * @default 'last-30-days'
-         */
-        "preset": PeriodPickerPreset;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required": boolean;
-        /**
-          * The start date of the period, as year-month-day.
-          * @default ''
-         */
-        "start": string;
-        /**
-          * The time zone that decides which day is today, as an IANA name.
-          * @default ''
-         */
-        "timeZone": string;
-        /**
-          * The date treated as today, as year-month-day. The default is the current date.
-          * @default ''
-         */
-        "today": string;
-        /**
-          * The current value, sent with the form under the name.
-          * @default ''
-         */
-        "value": string;
-    }
-    /**
-     * Period selection lets a user choose the time period a page reports on, and states that period in words above the
-     * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
-     * element does not know the data: it fires `cf-period-change` with the new range, and the page puts the matching
-     * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
-     * reader's time zone when `time-zone` is not set, unless `today` is set.
-     * @fires cf-period-change - When the shown period changes, and once when the element first shows a period. Detail:
-     * `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
-     * the preset or `custom`.
-     */
-    interface CfPeriodSelection {
-        /**
-          * The start of a custom range, as typed text such as 07/01/2026.
-          * @default ''
-         */
-        "from": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The accessible name of the period controls. Without it, the text `reportingPeriod` of the language of the page: "Reporting period" in English.
-         */
-        "label"?: string;
-        /**
-          * The chosen period: a preset value or custom.
-          * @default 'last30'
-         */
-        "period": string;
-        /**
-          * The choices of the period field, each with a value and a label.
-         */
-        "presets"?: PeriodPreset[];
-        /**
-          * The time zone that decides which day is today, as an IANA name.
-          * @default ''
-         */
-        "timeZone": string;
-        /**
-          * The end of a custom range, as typed text such as 10/30/2026.
-          * @default ''
-         */
-        "to": string;
-        /**
-          * The date treated as today, as year-month-day. The default is the current date.
-          * @default ''
-         */
-        "today": string;
     }
     /**
      * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
@@ -8563,6 +8246,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -8677,107 +8364,6 @@ export namespace Components {
         "unit": string;
     }
     /**
-     * A control that picks a lowest and a highest number on one track, such as a price range. A thumb never passes the
-     * other one. A press on the track moves the thumb that is closer. The control submits two values.
-     * @fires input - While the user moves a thumb.
-     * @fires change - When the user commits a value.
-     */
-    interface CfRangeSlider {
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The highest value that is chosen. With no value it is the end of the track.
-          * @default ''
-         */
-        "end": string;
-        /**
-          * What a screen reader says for the second thumb, after the label. Without it, the text `highest` of the language of the page: "highest" in English.
-         */
-        "endLabel"?: string;
-        /**
-          * The name the highest value is sent under with a form. The default is the name followed by "-end".
-          * @default ''
-         */
-        "endName": string;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error": string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel": boolean;
-        /**
-          * Hides the lowest and highest values under the track.
-          * @default false
-         */
-        "hideScale": boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint": string;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The highest value on the track.
-          * @default 100
-         */
-        "max": number;
-        /**
-          * The lowest value on the track.
-          * @default 0
-         */
-        "min": number;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional": boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required": boolean;
-        /**
-          * The lowest value that is chosen. With no value it is the start of the track.
-          * @default ''
-         */
-        "start": string;
-        /**
-          * What a screen reader says for the first thumb, after the label. Without it, the text `lowest` of the language of the page: "lowest" in English.
-         */
-        "startLabel"?: string;
-        /**
-          * The name the lowest value is sent under with a form. The default is the name followed by "-start".
-          * @default ''
-         */
-        "startName": string;
-        /**
-          * The distance between two values a thumb can rest on.
-          * @default 1
-         */
-        "step": number;
-        /**
-          * Text shown after the values, such as a unit.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
      * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
      * value is the figure with its unit, and the percent is the bar width from 0 to 100, where the largest item is 100.
@@ -8821,6 +8407,10 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -9317,6 +8907,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -9618,6 +9212,10 @@ export namespace Components {
          */
         "floatingLabel": boolean;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -9709,6 +9307,11 @@ export namespace Components {
           * @default false
          */
         "expandable": boolean;
+        /**
+          * Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored.
+          * @default []
+         */
+        "filters": RowFilter[];
         /**
           * Hides the caption visually. It stays available to screen readers.
           * @default false
@@ -10071,33 +9674,49 @@ export namespace Components {
         "statement": string;
     }
     /**
-     * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
-     * `skeleton` slot, or pick a built-in layout with `preset`.
+     * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
+     * `loaded` is set, and then the content.
+     * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
+     * page can place several in an arrangement of its own.
      */
-    interface CfSkeletonLoader {
+    interface CfSkeleton {
         /**
-          * The message announced when loading starts. Without it, the text `loading` of the language of the page: "Loading" in English.
+          * How many: lines of text, cards, items of a list, or rows. Without it there are 3 lines, 4 items, 5 rows, and 1 of the others.
+         */
+        "count"?: number;
+        /**
+          * The height of a title, a circle, a box, or a chart, as a length of CSS. A circle is as high as it is wide without it.
+         */
+        "height"?: string;
+        /**
+          * What loads, for a screen reader, such as "Loading projects". Without it, the text `loading` of the language of the page: "Loading" in English.
          */
         "label"?: string;
         /**
-          * The message announced when loading ends. Without it, the text `loaded` of the language of the page: "Loaded" in English.
+          * Shows the content in place of the shapes.
+          * @default false
+         */
+        "loaded": boolean;
+        /**
+          * The message for a screen reader when the content is there. Without it, the text `loaded` of the language of the page: "Loaded" in English.
          */
         "loadedLabel"?: string;
         /**
-          * Shows the placeholder shapes in place of the content.
-          * @default false
-         */
-        "loading": boolean;
-        /**
-          * The built-in layout: text, card, list, or table-rows.
+          * What it draws. One shape: text, title, circle, or box. A ready layout: card, list, row (the rows of a table), or chart.
           * @default 'text'
          */
-        "preset": 'text' | 'card' | 'list' | 'table-rows';
+        "shape": SkeletonShape;
+        /**
+          * The width of a text, a title, a circle, or a box, as a length of CSS, such as 12rem or 40%.
+         */
+        "width"?: string;
     }
     /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
-     * @fires input - Native input event, while the user moves the thumb.
+     * With `range` it has two handles, for a lowest and a highest number, such as a price range. A handle never passes the other one. A press on the
+     * track moves the handle that is closer. It then submits two values.
+     * @fires input - Native input event, while the user moves a handle.
      * @fires change - When the user commits a value.
      */
     interface CfSlider {
@@ -10107,10 +9726,28 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * The highest number that is chosen, with `range`. With no value it is the end of the track.
+          * @default ''
+         */
+        "end": string;
+        /**
+          * What a screen reader says for the second handle, after the label. Without it, the text `highest` of the language of the page: "highest" in English.
+         */
+        "endLabel"?: string;
+        /**
+          * The name the highest number is sent under with a form. The default is the name followed by "-end".
+          * @default ''
+         */
+        "endName": string;
+        /**
           * States the problem and the fix. Makes the field invalid.
           * @default ''
          */
         "error": string;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -10152,15 +9789,34 @@ export namespace Components {
          */
         "optional": boolean;
         /**
+          * Gives the track two handles, for a lowest and a highest number. They are in `start` and `end`, and `value` is not used.
+          * @default false
+         */
+        "range": boolean;
+        /**
           * Marks the field as one that must be answered.
           * @default false
          */
         "required": boolean;
         /**
-          * Shows a number field beside the track for an exact entry.
+          * Shows a number field beside the track for an exact entry. It works with one handle.
           * @default false
          */
         "showInput": boolean;
+        /**
+          * The lowest number that is chosen, with `range`. With no value it is the start of the track.
+          * @default ''
+         */
+        "start": string;
+        /**
+          * What a screen reader says for the first handle, after the label. Without it, the text `lowest` of the language of the page: "lowest" in English.
+         */
+        "startLabel"?: string;
+        /**
+          * The name the lowest number is sent under with a form. The default is the name followed by "-start".
+          * @default ''
+         */
+        "startName": string;
         /**
           * The distance between two values the thumb can rest on.
           * @default 1
@@ -10640,102 +10296,41 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
-     * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
+     * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
+     * as a dot for a dense list, or as a pill that stands out in a table.
+     * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
+     * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
      */
-    interface CfStatusCard {
-        /**
-          * The time of the last check, as a machine readable date and time.
-          * @default ''
-         */
-        "datetime": string;
-        /**
-          * A short phrase about the state.
-          * @default ''
-         */
-        "detail": string;
-        /**
-          * The category line above the heading.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The time of the last check, as text. Without it no freshness line is shown.
-          * @default ''
-         */
-        "freshness": string;
-        /**
-          * The name of the service.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel": number;
-        /**
-          * Says the status is out of date, so the freshness line warns the reader.
-          * @default false
-         */
-        "stale": boolean;
-        /**
-          * The state of the service: Operational, Degraded, Outage, Maintenance, or Unknown.
-          * @default 'Unknown'
-         */
-        "state": 'Operational' | 'Degraded' | 'Outage' | 'Maintenance' | 'Unknown';
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant": CardVariant;
-    }
-    /**
-     * A status dot places a small colored circle before a word that states a state. The state word and the detail are
-     * attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.
-     */
-    interface CfStatusDot {
+    interface CfStatus {
         /**
           * The cause or the time.
           * @default ''
          */
         "detail": string;
         /**
-          * The state word.
+          * How it looks: text (with an icon), dot (with a small dot), or pill (a filled shape around the word).
+          * @default 'text'
+         */
+        "form": StatusForm;
+        /**
+          * The word for the state, in place of the word that `state` brings.
           * @default ''
          */
         "label": string;
         /**
-          * The color of the dot: neutral, success, warning, error, or info.
-          * @default 'neutral'
-         */
-        "tone": 'neutral' | 'success' | 'warning' | 'error' | 'info';
-    }
-    /**
-     * The current state of one service or item as a glyph and a word. A change after the first render is announced
-     * politely and pulses the glyph once.
-     */
-    interface CfStatusIndicator {
-        /**
-          * A line of detail under the word.
-          * @default ''
-         */
-        "detail": string;
-        /**
-          * Replaces the word of the status.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The name of the service or item.
+          * The name of the thing that has the state. It stands before the word.
           * @default ''
          */
         "name": string;
         /**
-          * The state: operational, degraded, outage, maintenance, or unknown.
+          * A health state, which brings its word, color and icon: operational, degraded, outage, maintenance, or unknown.
           * @default 'unknown'
          */
-        "status": 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown';
+        "state": HealthState;
+        /**
+          * The meaning of the state, which sets the color and the icon: neutral, success, warning, error, or info. Without it, `state` sets them.
+         */
+        "tone"?: StatusTone;
     }
     /**
      * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
@@ -10945,61 +10540,6 @@ export namespace Components {
         "heading": string;
     }
     /**
-     * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
-     * the full record. The heading, eyebrow, and link text are attributes. The rows are the `rows` property.
-     */
-    interface CfSummaryCard {
-        /**
-          * The category line above the heading.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The heading of the card.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel": number;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * The text of the link to the full record. Without it no link is shown.
-          * @default ''
-         */
-        "linkText": string;
-        /**
-          * The rows to show, as a list.
-          * @default []
-         */
-        "rows": SummaryRow[];
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * The number of rows that the skeleton draws while it is a skeleton. The default is 5.
-          * @default 5
-         */
-        "skeletonRows": number;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant": CardVariant;
-    }
-    /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
      * "On" or "Off" word. It submits its value while it is on.
      * @fires input - Native input event, when the state changes.
@@ -11021,6 +10561,10 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -11348,6 +10892,10 @@ export namespace Components {
          */
         "floatingLabel": boolean;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -11473,6 +11021,10 @@ export namespace Components {
           * @default false
          */
         "floatingLabel": boolean;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -11678,7 +11230,7 @@ export namespace Components {
          */
         "floatingLabel": boolean;
         /**
-          * What is wrong with the typed time, in words that state the fix. It is empty when nothing is wrong. It shows nothing and moves no focus.
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
          */
         "getProblem": () => Promise<string>;
         /**
@@ -11803,6 +11355,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -11842,6 +11398,10 @@ export namespace Components {
           * @default false
          */
         "required": boolean;
+        /**
+          * Shows what is wrong with the two answers, and gives it as texts. It moves no focus. A `form` asks this before it is sent.
+         */
+        "showProblems": () => Promise<string[]>;
         /**
           * The start time, as hh:mm in 24 hours, such as 09:30.
           * @default ''
@@ -12035,6 +11595,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -12212,11 +11776,6 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
-        /**
-          * Shows an icon in place of the label. The label stays as the accessible name.
-          * @default false
-         */
-        "iconOnly": boolean;
         /**
           * The entries to show, as a list.
           * @default [   { label: 'settings', value: 'settings' },   { label: 'signOut', value: 'sign-out', divider: true }, ]
@@ -12493,13 +12052,9 @@ export interface CfDropdownMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfDropdownMenuElement;
 }
-export interface CfErrorStateCustomEvent<T> extends CustomEvent<T> {
+export interface CfEmptyStateCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfErrorStateElement;
-}
-export interface CfErrorSummaryCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfErrorSummaryElement;
+    target: HTMLCfEmptyStateElement;
 }
 export interface CfExitThisPageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -12513,9 +12068,9 @@ export interface CfFilterBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfFilterBarElement;
 }
-export interface CfFilteringAndSearchCustomEvent<T> extends CustomEvent<T> {
+export interface CfFormCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfFilteringAndSearchElement;
+    target: HTMLCfFormElement;
 }
 export interface CfFunnelChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -12589,10 +12144,6 @@ export interface CfMatrixGridCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfMatrixGridElement;
 }
-export interface CfMenuButtonCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfMenuButtonElement;
-}
 export interface CfMenubarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfMenubarElement;
@@ -12613,10 +12164,6 @@ export interface CfMultiselectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfMultiselectElement;
 }
-export interface CfNoResultsStateCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfNoResultsStateElement;
-}
 export interface CfOnboardingTourCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfOnboardingTourElement;
@@ -12624,14 +12171,6 @@ export interface CfOnboardingTourCustomEvent<T> extends CustomEvent<T> {
 export interface CfPaginationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfPaginationElement;
-}
-export interface CfPeriodPickerCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfPeriodPickerElement;
-}
-export interface CfPeriodSelectionCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfPeriodSelectionElement;
 }
 export interface CfPieChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -12847,7 +12386,7 @@ declare global {
      * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
      * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
      * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-     * and a hyphen in front when `name` is set.
+     * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
      * @fires input - Native input event, on each change to the text of a field.
      * @fires change - When the user commits a change to a field.
      * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
@@ -13034,6 +12573,17 @@ declare global {
     var HTMLCfBackLinkElement: {
         prototype: HTMLCfBackLinkElement;
         new (): HTMLCfBackLinkElement;
+    };
+    /**
+     * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
+     * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
+     * counts when `counts` says it.
+     */
+    interface HTMLCfBadgeElement extends Components.CfBadge, HTMLStencilElement {
+    }
+    var HTMLCfBadgeElement: {
+        prototype: HTMLCfBadgeElement;
+        new (): HTMLCfBadgeElement;
     };
     interface HTMLCfBarChartElementEventMap {
         "cf-point-focus": BarFocus;
@@ -13798,16 +13348,6 @@ declare global {
         prototype: HTMLCfConnectorElement;
         new (): HTMLCfConnectorElement;
     };
-    /**
-     * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
-     * answers. All content is set with attributes.
-     */
-    interface HTMLCfContactCardElement extends Components.CfContactCard, HTMLStencilElement {
-    }
-    var HTMLCfContactCardElement: {
-        prototype: HTMLCfContactCardElement;
-        new (): HTMLCfContactCardElement;
-    };
     interface HTMLCfContextMenuElementEventMap {
         "cf-context-open": { context: string };
         "cf-select": MenuChoice & { context: string };
@@ -13835,16 +13375,6 @@ declare global {
     var HTMLCfContextMenuElement: {
         prototype: HTMLCfContextMenuElement;
         new (): HTMLCfContextMenuElement;
-    };
-    /**
-     * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
-     * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
-     */
-    interface HTMLCfCountPillElement extends Components.CfCountPill, HTMLStencilElement {
-    }
-    var HTMLCfCountPillElement: {
-        prototype: HTMLCfCountPillElement;
-        new (): HTMLCfCountPillElement;
     };
     interface HTMLCfCreateResourceFlowElementEventMap {
         "cf-open": void;
@@ -13939,21 +13469,9 @@ declare global {
         new (): HTMLCfDataTableElement;
     };
     /**
-     * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
-     * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
-     * while the date is incomplete.
-     * @fires input - Native input event, on each change to a field.
-     * @fires change - When the user finishes a field and the date has changed.
-     */
-    interface HTMLCfDateInputElement extends Components.CfDateInput, HTMLStencilElement {
-    }
-    var HTMLCfDateInputElement: {
-        prototype: HTMLCfDateInputElement;
-        new (): HTMLCfDateInputElement;
-    };
-    /**
-     * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
-     * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+     * A text field for a date, with a button that opens a calendar. It reads a date in any common form: `10/30/2026`,
+     * `30 October 2026`, `Oct 30 2026`, `2026-10-30`, `103026`, `today`. When the user leaves the field, it writes the date in the
+     * format of the page and shows it in words. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
      * WAI-ARIA Authoring Practices.
      * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
      * @fires input - When the user types, or chooses a date in the calendar.
@@ -13968,7 +13486,8 @@ declare global {
     /**
      * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
      * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
-     * `start-name` and `end-name` when those are set. The end is never before the start.
+     * `start-name` and `end-name` when those are set. The end is never before the start. With `presets`, the popup also
+     * offers ready ranges, such as the last 30 days or the last fiscal year, and works out their dates.
      * @fires input - When the user types, or chooses a date in the calendar.
      * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
      */
@@ -14143,17 +13662,6 @@ declare global {
         prototype: HTMLCfDonutChartElement;
         new (): HTMLCfDonutChartElement;
     };
-    /**
-     * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
-     * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
-     * (larger type for a cover).
-     */
-    interface HTMLCfDraftMarkerElement extends Components.CfDraftMarker, HTMLStencilElement {
-    }
-    var HTMLCfDraftMarkerElement: {
-        prototype: HTMLCfDraftMarkerElement;
-        new (): HTMLCfDraftMarkerElement;
-    };
     interface HTMLCfDrawerElementEventMap {
         "cf-open": void;
         "cf-close": { reason: string };
@@ -14215,6 +13723,8 @@ declare global {
     }
     /**
      * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+     * The button shows its label and a chevron. `icon-start` puts an icon before the label, and `show="icon"` shows only the icon: 3 dots when there is no other.
+     * With `icon-start="menu"`, for the navigation of a narrow header, the button is named "Menu" and its icon becomes a cross while the menu is open.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
      * submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
@@ -14250,11 +13760,27 @@ declare global {
         prototype: HTMLCfEchartElement;
         new (): HTMLCfEchartElement;
     };
+    interface HTMLCfEmptyStateElementEventMap {
+        "clear": void;
+        "retry": void;
+    }
     /**
-     * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
-     * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
+     * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
+     * buttons go in the `actions` slot.
+     * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
+     * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
+     * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
+     * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
      */
     interface HTMLCfEmptyStateElement extends Components.CfEmptyState, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfEmptyStateElementEventMap>(type: K, listener: (this: HTMLCfEmptyStateElement, ev: CfEmptyStateCustomEvent<HTMLCfEmptyStateElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfEmptyStateElementEventMap>(type: K, listener: (this: HTMLCfEmptyStateElement, ev: CfEmptyStateCustomEvent<HTMLCfEmptyStateElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfEmptyStateElement: {
         prototype: HTMLCfEmptyStateElement;
@@ -14293,56 +13819,6 @@ declare global {
     var HTMLCfErrorPageHelpItemElement: {
         prototype: HTMLCfErrorPageHelpItemElement;
         new (): HTMLCfErrorPageHelpItemElement;
-    };
-    interface HTMLCfErrorStateElementEventMap {
-        "retry": void;
-    }
-    /**
-     * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
-     * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
-     * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
-     * error is not, and its heading is a level 1 heading unless `heading-level` says otherwise.
-     * @fires retry - The user selected Try again. The page repeats the request and sets `retrying` while it runs.
-     */
-    interface HTMLCfErrorStateElement extends Components.CfErrorState, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfErrorStateElementEventMap>(type: K, listener: (this: HTMLCfErrorStateElement, ev: CfErrorStateCustomEvent<HTMLCfErrorStateElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfErrorStateElementEventMap>(type: K, listener: (this: HTMLCfErrorStateElement, ev: CfErrorStateCustomEvent<HTMLCfErrorStateElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfErrorStateElement: {
-        prototype: HTMLCfErrorStateElement;
-        new (): HTMLCfErrorStateElement;
-    };
-    interface HTMLCfErrorSummaryElementEventMap {
-        "cf-select-error": {
-    href: string;
-    message: string;
-  };
-    }
-    /**
-     * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
-     * appear, so a screen reader reads the problem first.
-     * @fires cf-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
-     * handle the move to the field yourself.
-     */
-    interface HTMLCfErrorSummaryElement extends Components.CfErrorSummary, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfErrorSummaryElementEventMap>(type: K, listener: (this: HTMLCfErrorSummaryElement, ev: CfErrorSummaryCustomEvent<HTMLCfErrorSummaryElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfErrorSummaryElementEventMap>(type: K, listener: (this: HTMLCfErrorSummaryElement, ev: CfErrorSummaryCustomEvent<HTMLCfErrorSummaryElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfErrorSummaryElement: {
-        prototype: HTMLCfErrorSummaryElement;
-        new (): HTMLCfErrorSummaryElement;
     };
     interface HTMLCfExitThisPageElementEventMap {
         "cf-exit": { reason: string };
@@ -14434,13 +13910,14 @@ declare global {
   };
     }
     /**
-     * The row of filter controls above a data list. The controls go in the default slot and the search field in the
-     * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
-     * narrow container the filters move into a drawer behind a "Filters" button.
+     * A filter bar lets a person narrow down a long list. You put a search field and other fields in it, and the bar does the rest: it shows what is
+     * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
+     * little room.
+     * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
+     * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
      * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
      * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
-     * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
-     * and `total`.
+     * `input` and `change` events of the controls.
      * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
      * lists the active filters as `{ name, label, value, text, search }`.
      */
@@ -14457,36 +13934,6 @@ declare global {
     var HTMLCfFilterBarElement: {
         prototype: HTMLCfFilterBarElement;
         new (): HTMLCfFilterBarElement;
-    };
-    interface HTMLCfFilteringAndSearchElementEventMap {
-        "cf-search-change": { value: string };
-        "cf-filter-remove": { key: string };
-        "cf-clear-all": Record<string, never>;
-    }
-    /**
-     * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
-     * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
-     * `count-text`, and puts the results (a table or a list) between the tags.
-     * The controls of the filters, usually `cf-select`, go in the `filters` slot. On a narrow container they sit in a
-     * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
-     * search. The Filters button counts every tag, the search tag too.
-     * @fires cf-search-change - On each change of the search text. `detail.value` is the text.
-     * @fires cf-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
-     * @fires cf-clear-all - When the user chooses Clear all.
-     */
-    interface HTMLCfFilteringAndSearchElement extends Components.CfFilteringAndSearch, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfFilteringAndSearchElementEventMap>(type: K, listener: (this: HTMLCfFilteringAndSearchElement, ev: CfFilteringAndSearchCustomEvent<HTMLCfFilteringAndSearchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfFilteringAndSearchElementEventMap>(type: K, listener: (this: HTMLCfFilteringAndSearchElement, ev: CfFilteringAndSearchCustomEvent<HTMLCfFilteringAndSearchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfFilteringAndSearchElement: {
-        prototype: HTMLCfFilteringAndSearchElement;
-        new (): HTMLCfFilteringAndSearchElement;
     };
     /**
      * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
@@ -14532,6 +13979,36 @@ declare global {
         prototype: HTMLCfFootnoteRefElement;
         new (): HTMLCfFootnoteRefElement;
     };
+    interface HTMLCfFormElementEventMap {
+        "cf-form-invalid": {
+    errors: Readonly<Record<string, string>>;
+  };
+    }
+    /**
+     * A form that checks its answers, shows or hides fields by what was entered, and says what to fix. Put it around a `form` or inside one, around the
+     * fields. It works with the fields of this library and with native ones, by their `name`. The page gets the `submit` event of its form only when every answer is fine.
+     * `rules` holds the rules by field name. `required`, `minLength`, `maxLength`, `min`, `max`, `after`, `before`, `format`, `pattern` and `same` check an
+     * answer, `check` is a function of the page that may ask a server, and `message` takes the place of a standard message. `show`, `required` and
+     * `disabled` take a condition on other answers, such as `{ "contact": "phone" }`. An element with `data-field="name"` is a group that `show` and
+     * `disabled` work for.
+     * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
+     * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
+     * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+     */
+    interface HTMLCfFormElement extends Components.CfForm, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfFormElementEventMap>(type: K, listener: (this: HTMLCfFormElement, ev: CfFormCustomEvent<HTMLCfFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfFormElementEventMap>(type: K, listener: (this: HTMLCfFormElement, ev: CfFormCustomEvent<HTMLCfFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfFormElement: {
+        prototype: HTMLCfFormElement;
+        new (): HTMLCfFormElement;
+    };
     /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
      * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
@@ -14558,7 +14035,7 @@ declare global {
         new (): HTMLCfFormLayoutElement;
     };
     /**
-     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
      * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
      * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
      * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
@@ -15206,17 +14683,6 @@ declare global {
         new (): HTMLCfLiveRegionAnnouncerElement;
     };
     /**
-     * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
-     * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
-     * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
-     */
-    interface HTMLCfLoadingStateElement extends Components.CfLoadingState, HTMLStencilElement {
-    }
-    var HTMLCfLoadingStateElement: {
-        prototype: HTMLCfLoadingStateElement;
-        new (): HTMLCfLoadingStateElement;
-    };
-    /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
      * follows the width of the element.
@@ -15256,32 +14722,6 @@ declare global {
     var HTMLCfMatrixGridElement: {
         prototype: HTMLCfMatrixGridElement;
         new (): HTMLCfMatrixGridElement;
-    };
-    interface HTMLCfMenuButtonElementEventMap {
-        "cf-select": MenuChoice;
-    }
-    /**
-     * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring Practices and works like `cf-dropdown-menu`.
-     * Use it for the menu of a narrow header. Use `cf-dropdown-menu` for a group of actions on a page.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
-     * submenu.
-     * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
-     * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
-     */
-    interface HTMLCfMenuButtonElement extends Components.CfMenuButton, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfMenuButtonElementEventMap>(type: K, listener: (this: HTMLCfMenuButtonElement, ev: CfMenuButtonCustomEvent<HTMLCfMenuButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfMenuButtonElementEventMap>(type: K, listener: (this: HTMLCfMenuButtonElement, ev: CfMenuButtonCustomEvent<HTMLCfMenuButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfMenuButtonElement: {
-        prototype: HTMLCfMenuButtonElement;
-        new (): HTMLCfMenuButtonElement;
     };
     interface HTMLCfMenubarElementEventMap {
         "cf-select": MenuChoice;
@@ -15479,29 +14919,6 @@ declare global {
         prototype: HTMLCfMultiselectElement;
         new (): HTMLCfMultiselectElement;
     };
-    interface HTMLCfNoResultsStateElementEventMap {
-        "clear": void;
-    }
-    /**
-     * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
-     * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
-     * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
-     * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
-     */
-    interface HTMLCfNoResultsStateElement extends Components.CfNoResultsState, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfNoResultsStateElementEventMap>(type: K, listener: (this: HTMLCfNoResultsStateElement, ev: CfNoResultsStateCustomEvent<HTMLCfNoResultsStateElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfNoResultsStateElementEventMap>(type: K, listener: (this: HTMLCfNoResultsStateElement, ev: CfNoResultsStateCustomEvent<HTMLCfNoResultsStateElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfNoResultsStateElement: {
-        prototype: HTMLCfNoResultsStateElement;
-        new (): HTMLCfNoResultsStateElement;
-    };
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
      * and checks the number when the user leaves the field.
@@ -15669,75 +15086,6 @@ declare global {
     var HTMLCfPercentSparklineElement: {
         prototype: HTMLCfPercentSparklineElement;
         new (): HTMLCfPercentSparklineElement;
-    };
-    interface HTMLCfPeriodPickerElementEventMap {
-        "cf-period-change": {
-    start: string;
-    end: string;
-    label: string;
-    preset: PeriodPickerPreset;
-  };
-        "cf-period-invalid": {
-    errors: Array<{ field: string; message: string }>;
-  };
-    }
-    /**
-     * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
-     * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
-     * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
-     * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
-     * the reader's time zone when `time-zone` is not set.
-     * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
-     * @fires cf-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
-     * `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
-     * @fires cf-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
-     * lists `{ field, message }`.
-     */
-    interface HTMLCfPeriodPickerElement extends Components.CfPeriodPicker, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfPeriodPickerElementEventMap>(type: K, listener: (this: HTMLCfPeriodPickerElement, ev: CfPeriodPickerCustomEvent<HTMLCfPeriodPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfPeriodPickerElementEventMap>(type: K, listener: (this: HTMLCfPeriodPickerElement, ev: CfPeriodPickerCustomEvent<HTMLCfPeriodPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfPeriodPickerElement: {
-        prototype: HTMLCfPeriodPickerElement;
-        new (): HTMLCfPeriodPickerElement;
-    };
-    interface HTMLCfPeriodSelectionElementEventMap {
-        "cf-period-change": {
-    start: string;
-    end: string;
-    label: string;
-    period: string;
-  };
-    }
-    /**
-     * Period selection lets a user choose the time period a page reports on, and states that period in words above the
-     * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
-     * element does not know the data: it fires `cf-period-change` with the new range, and the page puts the matching
-     * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
-     * reader's time zone when `time-zone` is not set, unless `today` is set.
-     * @fires cf-period-change - When the shown period changes, and once when the element first shows a period. Detail:
-     * `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
-     * the preset or `custom`.
-     */
-    interface HTMLCfPeriodSelectionElement extends Components.CfPeriodSelection, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfPeriodSelectionElementEventMap>(type: K, listener: (this: HTMLCfPeriodSelectionElement, ev: CfPeriodSelectionCustomEvent<HTMLCfPeriodSelectionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfPeriodSelectionElementEventMap>(type: K, listener: (this: HTMLCfPeriodSelectionElement, ev: CfPeriodSelectionCustomEvent<HTMLCfPeriodSelectionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfPeriodSelectionElement: {
-        prototype: HTMLCfPeriodSelectionElement;
-        new (): HTMLCfPeriodSelectionElement;
     };
     interface HTMLCfPieChartElementEventMap {
         "cf-point-focus": {
@@ -16044,18 +15392,6 @@ declare global {
     var HTMLCfRangeBarChartElement: {
         prototype: HTMLCfRangeBarChartElement;
         new (): HTMLCfRangeBarChartElement;
-    };
-    /**
-     * A control that picks a lowest and a highest number on one track, such as a price range. A thumb never passes the
-     * other one. A press on the track moves the thumb that is closer. The control submits two values.
-     * @fires input - While the user moves a thumb.
-     * @fires change - When the user commits a value.
-     */
-    interface HTMLCfRangeSliderElement extends Components.CfRangeSlider, HTMLStencilElement {
-    }
-    var HTMLCfRangeSliderElement: {
-        prototype: HTMLCfRangeSliderElement;
-        new (): HTMLCfRangeSliderElement;
     };
     /**
      * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
@@ -16519,19 +15855,23 @@ declare global {
         new (): HTMLCfSiteIdentifierElement;
     };
     /**
-     * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
-     * `skeleton` slot, or pick a built-in layout with `preset`.
+     * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
+     * `loaded` is set, and then the content.
+     * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
+     * page can place several in an arrangement of its own.
      */
-    interface HTMLCfSkeletonLoaderElement extends Components.CfSkeletonLoader, HTMLStencilElement {
+    interface HTMLCfSkeletonElement extends Components.CfSkeleton, HTMLStencilElement {
     }
-    var HTMLCfSkeletonLoaderElement: {
-        prototype: HTMLCfSkeletonLoaderElement;
-        new (): HTMLCfSkeletonLoaderElement;
+    var HTMLCfSkeletonElement: {
+        prototype: HTMLCfSkeletonElement;
+        new (): HTMLCfSkeletonElement;
     };
     /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
-     * @fires input - Native input event, while the user moves the thumb.
+     * With `range` it has two handles, for a lowest and a highest number, such as a price range. A handle never passes the other one. A press on the
+     * track moves the handle that is closer. It then submits two values.
+     * @fires input - Native input event, while the user moves a handle.
      * @fires change - When the user commits a value.
      */
     interface HTMLCfSliderElement extends Components.CfSlider, HTMLStencilElement {
@@ -16702,34 +16042,16 @@ declare global {
         new (): HTMLCfStatBlockElement;
     };
     /**
-     * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
-     * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
+     * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
+     * as a dot for a dense list, or as a pill that stands out in a table.
+     * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
+     * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
      */
-    interface HTMLCfStatusCardElement extends Components.CfStatusCard, HTMLStencilElement {
+    interface HTMLCfStatusElement extends Components.CfStatus, HTMLStencilElement {
     }
-    var HTMLCfStatusCardElement: {
-        prototype: HTMLCfStatusCardElement;
-        new (): HTMLCfStatusCardElement;
-    };
-    /**
-     * A status dot places a small colored circle before a word that states a state. The state word and the detail are
-     * attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.
-     */
-    interface HTMLCfStatusDotElement extends Components.CfStatusDot, HTMLStencilElement {
-    }
-    var HTMLCfStatusDotElement: {
-        prototype: HTMLCfStatusDotElement;
-        new (): HTMLCfStatusDotElement;
-    };
-    /**
-     * The current state of one service or item as a glyph and a word. A change after the first render is announced
-     * politely and pulses the glyph once.
-     */
-    interface HTMLCfStatusIndicatorElement extends Components.CfStatusIndicator, HTMLStencilElement {
-    }
-    var HTMLCfStatusIndicatorElement: {
-        prototype: HTMLCfStatusIndicatorElement;
-        new (): HTMLCfStatusIndicatorElement;
+    var HTMLCfStatusElement: {
+        prototype: HTMLCfStatusElement;
+        new (): HTMLCfStatusElement;
     };
     /**
      * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
@@ -16819,16 +16141,6 @@ declare global {
     var HTMLCfSuccessCalloutElement: {
         prototype: HTMLCfSuccessCalloutElement;
         new (): HTMLCfSuccessCalloutElement;
-    };
-    /**
-     * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
-     * the full record. The heading, eyebrow, and link text are attributes. The rows are the `rows` property.
-     */
-    interface HTMLCfSummaryCardElement extends Components.CfSummaryCard, HTMLStencilElement {
-    }
-    var HTMLCfSummaryCardElement: {
-        prototype: HTMLCfSummaryCardElement;
-        new (): HTMLCfSummaryCardElement;
     };
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -17304,6 +16616,7 @@ declare global {
         "cf-avatar": HTMLCfAvatarElement;
         "cf-avatar-group": HTMLCfAvatarGroupElement;
         "cf-back-link": HTMLCfBackLinkElement;
+        "cf-badge": HTMLCfBadgeElement;
         "cf-bar-chart": HTMLCfBarChartElement;
         "cf-block-quote": HTMLCfBlockQuoteElement;
         "cf-bottom-navigation": HTMLCfBottomNavigationElement;
@@ -17345,14 +16658,11 @@ declare global {
         "cf-confirmation-dialog": HTMLCfConfirmationDialogElement;
         "cf-confirmation-page": HTMLCfConfirmationPageElement;
         "cf-connector": HTMLCfConnectorElement;
-        "cf-contact-card": HTMLCfContactCardElement;
         "cf-context-menu": HTMLCfContextMenuElement;
-        "cf-count-pill": HTMLCfCountPillElement;
         "cf-create-resource-flow": HTMLCfCreateResourceFlowElement;
         "cf-dashboard": HTMLCfDashboardElement;
         "cf-dashboard-card": HTMLCfDashboardCardElement;
         "cf-data-table": HTMLCfDataTableElement;
-        "cf-date-input": HTMLCfDateInputElement;
         "cf-date-picker": HTMLCfDatePickerElement;
         "cf-date-range-picker": HTMLCfDateRangePickerElement;
         "cf-date-time-picker": HTMLCfDateTimePickerElement;
@@ -17367,7 +16677,6 @@ declare global {
         "cf-disclosure": HTMLCfDisclosureElement;
         "cf-diverging-bar-chart": HTMLCfDivergingBarChartElement;
         "cf-donut-chart": HTMLCfDonutChartElement;
-        "cf-draft-marker": HTMLCfDraftMarkerElement;
         "cf-drawer": HTMLCfDrawerElement;
         "cf-drill-down": HTMLCfDrillDownElement;
         "cf-dropdown-menu": HTMLCfDropdownMenuElement;
@@ -17376,19 +16685,17 @@ declare global {
         "cf-error-callout": HTMLCfErrorCalloutElement;
         "cf-error-page": HTMLCfErrorPageElement;
         "cf-error-page-help-item": HTMLCfErrorPageHelpItemElement;
-        "cf-error-state": HTMLCfErrorStateElement;
-        "cf-error-summary": HTMLCfErrorSummaryElement;
         "cf-exit-this-page": HTMLCfExitThisPageElement;
         "cf-feedback-widget": HTMLCfFeedbackWidgetElement;
         "cf-fieldset": HTMLCfFieldsetElement;
         "cf-figure-and-caption": HTMLCfFigureAndCaptionElement;
         "cf-file-upload": HTMLCfFileUploadElement;
         "cf-filter-bar": HTMLCfFilterBarElement;
-        "cf-filtering-and-search": HTMLCfFilteringAndSearchElement;
         "cf-floating-button-group": HTMLCfFloatingButtonGroupElement;
         "cf-footnote": HTMLCfFootnoteElement;
         "cf-footnote-item": HTMLCfFootnoteItemElement;
         "cf-footnote-ref": HTMLCfFootnoteRefElement;
+        "cf-form": HTMLCfFormElement;
         "cf-form-field": HTMLCfFormFieldElement;
         "cf-form-layout": HTMLCfFormLayoutElement;
         "cf-form-page": HTMLCfFormPageElement;
@@ -17426,10 +16733,8 @@ declare global {
         "cf-list-and-detail-item": HTMLCfListAndDetailItemElement;
         "cf-list-page": HTMLCfListPageElement;
         "cf-live-region-announcer": HTMLCfLiveRegionAnnouncerElement;
-        "cf-loading-state": HTMLCfLoadingStateElement;
         "cf-masonry": HTMLCfMasonryElement;
         "cf-matrix-grid": HTMLCfMatrixGridElement;
-        "cf-menu-button": HTMLCfMenuButtonElement;
         "cf-menubar": HTMLCfMenubarElement;
         "cf-meter-and-progress-chart": HTMLCfMeterAndProgressChartElement;
         "cf-meter-bar": HTMLCfMeterBarElement;
@@ -17440,7 +16745,6 @@ declare global {
         "cf-multi-series-line-chart": HTMLCfMultiSeriesLineChartElement;
         "cf-multi-step-form": HTMLCfMultiStepFormElement;
         "cf-multiselect": HTMLCfMultiselectElement;
-        "cf-no-results-state": HTMLCfNoResultsStateElement;
         "cf-number-input": HTMLCfNumberInputElement;
         "cf-onboarding-tour": HTMLCfOnboardingTourElement;
         "cf-one-time-code-input": HTMLCfOneTimeCodeInputElement;
@@ -17452,8 +16756,6 @@ declare global {
         "cf-password-input": HTMLCfPasswordInputElement;
         "cf-password-strength": HTMLCfPasswordStrengthElement;
         "cf-percent-sparkline": HTMLCfPercentSparklineElement;
-        "cf-period-picker": HTMLCfPeriodPickerElement;
-        "cf-period-selection": HTMLCfPeriodSelectionElement;
         "cf-pie-chart": HTMLCfPieChartElement;
         "cf-plain-text": HTMLCfPlainTextElement;
         "cf-popover": HTMLCfPopoverElement;
@@ -17471,7 +16773,6 @@ declare global {
         "cf-radial-line-chart": HTMLCfRadialLineChartElement;
         "cf-radio-group": HTMLCfRadioGroupElement;
         "cf-range-bar-chart": HTMLCfRangeBarChartElement;
-        "cf-range-slider": HTMLCfRangeSliderElement;
         "cf-ranked-bar-list": HTMLCfRankedBarListElement;
         "cf-rating-input": HTMLCfRatingInputElement;
         "cf-region-map": HTMLCfRegionMapElement;
@@ -17500,7 +16801,7 @@ declare global {
         "cf-signature-block": HTMLCfSignatureBlockElement;
         "cf-signature-block-signer": HTMLCfSignatureBlockSignerElement;
         "cf-site-identifier": HTMLCfSiteIdentifierElement;
-        "cf-skeleton-loader": HTMLCfSkeletonLoaderElement;
+        "cf-skeleton": HTMLCfSkeletonElement;
         "cf-slider": HTMLCfSliderElement;
         "cf-source-reference-line": HTMLCfSourceReferenceLineElement;
         "cf-sparkline": HTMLCfSparklineElement;
@@ -17511,9 +16812,7 @@ declare global {
         "cf-stacked-bar-chart": HTMLCfStackedBarChartElement;
         "cf-stacked-column-chart": HTMLCfStackedColumnChartElement;
         "cf-stat-block": HTMLCfStatBlockElement;
-        "cf-status-card": HTMLCfStatusCardElement;
-        "cf-status-dot": HTMLCfStatusDotElement;
-        "cf-status-indicator": HTMLCfStatusIndicatorElement;
+        "cf-status": HTMLCfStatusElement;
         "cf-status-notice": HTMLCfStatusNoticeElement;
         "cf-status-page": HTMLCfStatusPageElement;
         "cf-status-service": HTMLCfStatusServiceElement;
@@ -17521,7 +16820,6 @@ declare global {
         "cf-stepper": HTMLCfStepperElement;
         "cf-stepper-step": HTMLCfStepperStepElement;
         "cf-success-callout": HTMLCfSuccessCalloutElement;
-        "cf-summary-card": HTMLCfSummaryCardElement;
         "cf-switch": HTMLCfSwitchElement;
         "cf-table": HTMLCfTableElement;
         "cf-table-of-contents": HTMLCfTableOfContentsElement;
@@ -17666,7 +16964,7 @@ declare namespace LocalJSX {
      * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
      * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
      * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-     * and a hyphen in front when `name` is set.
+     * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
      * @fires input - Native input event, on each change to the text of a field.
      * @fires change - When the user commits a change to a field.
      * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
@@ -18111,6 +17409,42 @@ declare namespace LocalJSX {
           * @default ''
          */
         "parent"?: string;
+    }
+    /**
+     * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
+     * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
+     * counts when `counts` says it.
+     */
+    interface CfBadge {
+        /**
+          * The number to show. It takes the place of the word.
+         */
+        "count"?: number;
+        /**
+          * What the number counts, such as "open findings". A screen reader says it, and it is not shown.
+          * @default ''
+         */
+        "counts"?: string;
+        /**
+          * The word, when it shows no count.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest number it shows. A higher count is shown as this number and a plus sign.
+          * @default 99
+         */
+        "max"?: number;
+        /**
+          * Fills the badge with the strong color of its tone, for the one that matters most.
+          * @default false
+         */
+        "solid"?: boolean;
+        /**
+          * The color: neutral, brand, success, warning, error, or info.
+          * @default 'neutral'
+         */
+        "tone"?: BadgeTone;
     }
     /**
      * A chart that compares one value across categories as vertical bars. `references` is [{ value, label, variant }] and
@@ -19802,11 +19136,6 @@ declare namespace LocalJSX {
          */
         "hidden"?: string[];
         /**
-          * Shows only the icon on the button.
-          * @default false
-         */
-        "iconOnly"?: boolean;
-        /**
           * The text of the button that opens the list. The accessible name when only the icon shows. Without it, the text `columns` of the language of the page: "Columns" in English.
          */
         "label"?: string;
@@ -19822,6 +19151,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
+        /**
+          * What the button shows: both, icon, or label. The label stays the accessible name.
+          * @default 'both'
+         */
+        "show"?: ButtonShow;
     }
     /**
      * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
@@ -20226,7 +19560,7 @@ declare namespace LocalJSX {
          */
         "requireText"?: string;
         /**
-          * The look of the dialog: default, or warning, which adds a warning icon and a warning confirm button.
+          * The look of the dialog: default, warning for an action with effects to think about, or destructive for one that deletes or removes. The last two add an icon and color the confirm button.
           * @default 'default'
          */
         "variant"?: ConfirmationVariant;
@@ -20332,52 +19666,6 @@ declare namespace LocalJSX {
         "toSide"?: NamedSide;
     }
     /**
-     * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
-     * answers. All content is set with attributes.
-     */
-    interface CfContactCard {
-        /**
-          * Shows a circle with the person icon before the name.
-          * @default false
-         */
-        "avatar"?: boolean;
-        /**
-          * The email address of the contact.
-          * @default ''
-         */
-        "email"?: string;
-        /**
-          * The line above the heading, usually the organization.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The team or role name.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel"?: number;
-        /**
-          * When the contact answers.
-          * @default ''
-         */
-        "hours"?: string;
-        /**
-          * The phone number of the contact.
-          * @default ''
-         */
-        "phone"?: string;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant"?: CardVariant;
-    }
-    /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a
      * visible control.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
@@ -20410,27 +19698,6 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
-    }
-    /**
-     * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
-     * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
-     */
-    interface CfCountPill {
-        /**
-          * The number to show, as text.
-          * @default ''
-         */
-        "count"?: string;
-        /**
-          * The words for what the number counts, read by a screen reader and not shown.
-          * @default ''
-         */
-        "counts"?: string;
-        /**
-          * The color of the pill: neutral, brand, or error.
-          * @default 'neutral'
-         */
-        "tone"?: 'neutral' | 'brand' | 'error';
     }
     /**
      * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
@@ -20634,6 +19901,11 @@ declare namespace LocalJSX {
          */
         "expandable"?: boolean;
         /**
+          * Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored.
+          * @default []
+         */
+        "filters"?: RowFilter[];
+        /**
           * Hides the caption visually. It stays available to screen readers.
           * @default false
          */
@@ -20727,87 +19999,20 @@ declare namespace LocalJSX {
         "striped"?: boolean;
     }
     /**
-     * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
-     * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
-     * while the date is incomplete.
-     * @fires input - Native input event, on each change to a field.
-     * @fires change - When the user finishes a field and the date has changed.
-     */
-    interface CfDateInput {
-        /**
-          * What the browser may fill in. The value bday fills the three fields from the birth date.
-          * @default ''
-         */
-        "autocomplete"?: string;
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error"?: string;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel"?: boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint"?: string;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The latest date accepted, as an ISO date such as 1984-04-27.
-          * @default ''
-         */
-        "max"?: string;
-        /**
-          * The earliest date accepted, as an ISO date such as 1984-04-27.
-          * @default ''
-         */
-        "min"?: string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional"?: boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required"?: boolean;
-        /**
-          * The current value, sent with the form under the name.
-          * @default ''
-         */
-        "value"?: string;
-    }
-    /**
-     * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
-     * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+     * A text field for a date, with a button that opens a calendar. It reads a date in any common form: `10/30/2026`,
+     * `30 October 2026`, `Oct 30 2026`, `2026-10-30`, `103026`, `today`. When the user leaves the field, it writes the date in the
+     * format of the page and shows it in words. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
      * WAI-ARIA Authoring Practices.
      * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
      * @fires input - When the user types, or chooses a date in the calendar.
      * @fires change - When the user commits a date, by leaving the field or by choosing a date in the calendar.
      */
     interface CfDatePicker {
+        /**
+          * What the browser may fill in, as an autocomplete token. `bday` is for a date of birth: the browser fills it, and a phone shows the keys for figures.
+          * @default ''
+         */
+        "autocomplete"?: string;
         /**
           * Blocks the field.
           * @default false
@@ -20905,7 +20110,8 @@ declare namespace LocalJSX {
     /**
      * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
      * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
-     * `start-name` and `end-name` when those are set. The end is never before the start.
+     * `start-name` and `end-name` when those are set. The end is never before the start. With `presets`, the popup also
+     * offers ready ranges, such as the last 30 days or the last fiscal year, and works out their dates.
      * @fires input - When the user types, or chooses a date in the calendar.
      * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
      */
@@ -20997,6 +20203,16 @@ declare namespace LocalJSX {
           * @default false
          */
         "optional"?: boolean;
+        /**
+          * The ready range that sets the dates. The picker sets it when the user chooses one, and clears it when the user chooses other dates.
+          * @default ''
+         */
+        "preset"?: DateRangePreset | '';
+        /**
+          * The ready ranges to offer, by name with spaces between them, in the order to show them: `last-7-days`, `last-30-days`, `this-month`, `last-month`, `this-fiscal-year`, `last-fiscal-year`. The month the fiscal year starts in is the format `fiscalYearStart`.
+          * @default ''
+         */
+        "presets"?: string;
         /**
           * Marks the field as one that must be answered.
           * @default false
@@ -21574,28 +20790,6 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
-     * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
-     * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
-     * (larger type for a cover).
-     */
-    interface CfDraftMarker {
-        /**
-          * The version or the date.
-          * @default ''
-         */
-        "detail"?: string;
-        /**
-          * The word that states the draft, such as "Draft".
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The look of the marker: label (inline), banner (the full width of its container), or lg (larger type for a cover).
-          * @default 'label'
-         */
-        "variant"?: 'label' | 'banner' | 'lg';
-    }
-    /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
      * dialog element and `showModal()`.
      * @fires cf-open - When the drawer has opened and focus has moved inside.
@@ -21714,6 +20908,8 @@ declare namespace LocalJSX {
     }
     /**
      * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+     * The button shows its label and a chevron. `icon-start` puts an icon before the label, and `show="icon"` shows only the icon: 3 dots when there is no other.
+     * With `icon-start="menu"`, for the navigation of a narrow header, the button is named "Menu" and its icon becomes a cross while the menu is open.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
      * submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
@@ -21733,10 +20929,9 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
-          * Shows an icon in place of the label. The label stays as the accessible name.
-          * @default false
+          * The icon before the label. With `show="icon"` it is the icon of the button.
          */
-        "iconOnly"?: boolean;
+        "iconStart"?: IconName;
         /**
           * The entries to show, as a list.
           * @default []
@@ -21755,6 +20950,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
+        /**
+          * What the button shows: both, icon, or label. The label stays the accessible name.
+          * @default 'both'
+         */
+        "show"?: ButtonShow;
         /**
           * The size of the button that opens the menu: sm, md, or lg.
           * @default 'md'
@@ -21812,30 +21012,94 @@ declare namespace LocalJSX {
         "table"?: EchartTable | null;
     }
     /**
-     * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
-     * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
+     * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
+     * buttons go in the `actions` slot.
+     * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
+     * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
+     * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
+     * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
      */
     interface CfEmptyState {
         /**
-          * Draws a border around the empty state.
+          * Draws a border around it.
           * @default false
          */
         "bordered"?: boolean;
         /**
-          * The title of the empty state.
+          * No results: the filters that are set, as a list of names.
+          * @default []
+         */
+        "filters"?: string[];
+        /**
+          * The title. With `kind="no-results"` it writes one itself when this is not set.
           * @default ''
          */
         "heading"?: string;
         /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
+          * The level of the heading, from 1 to 6, that fits the outline of the page. Without it, it is 2, or 1 with `page`.
          */
         "headingLevel"?: number;
         /**
-          * The name of the icon in the circle.
-          * @default 'folder'
+          * The name of the icon in the circle. Each kind has its own when this is not set.
          */
         "iconName"?: IconName;
+        /**
+          * Why there is nothing: empty (nothing yet), no-results (a search or a filter matched nothing), or error (it failed to load).
+          * @default 'empty'
+         */
+        "kind"?: EmptyKind;
+        /**
+          * No results: the name of the things that were not found, such as orders. Without it, the text `results` of the language of the page: "results" in English.
+         */
+        "noun"?: string;
+        /**
+          * The user pressed Clear search or Clear filters. The page resets the search and the filters.
+         */
+        "onClear"?: (event: CfEmptyStateCustomEvent<void>) => void;
+        /**
+          * The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
+         */
+        "onRetry"?: (event: CfEmptyStateCustomEvent<void>) => void;
+        /**
+          * It stands for the whole page and not for a region of it: there is more room around it, the heading is of level 1, and an error is no alert.
+          * @default false
+         */
+        "page"?: boolean;
+        /**
+          * No results: the text that was searched for.
+          * @default ''
+         */
+        "query"?: string;
+        /**
+          * Error: the reference code that a person can give to support.
+          * @default ''
+         */
+        "reference"?: string;
+        /**
+          * Error: shows that the retry is running, and blocks the Try again button.
+          * @default false
+         */
+        "retrying"?: boolean;
+        /**
+          * No results: what was searched, shown when no filters are set.
+          * @default ''
+         */
+        "searched"?: string;
+        /**
+          * Error: the address of the status of the service. Without it there is no link.
+          * @default ''
+         */
+        "statusHref"?: string;
+        /**
+          * What a person can try, as a list. With `kind="no-results"` it suggests something itself when this is not set.
+          * @default []
+         */
+        "suggestions"?: string[];
+        /**
+          * Error: the time of the error, shown after the reference code.
+          * @default ''
+         */
+        "time"?: string;
     }
     /**
      * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
@@ -21912,78 +21176,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "iconName"?: string;
-    }
-    /**
-     * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
-     * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
-     * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
-     * error is not, and its heading is a level 1 heading unless `heading-level` says otherwise.
-     * @fires retry - The user selected Try again. The page repeats the request and sets `retrying` while it runs.
-     */
-    interface CfErrorState {
-        /**
-          * The title of the error state.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default null
-         */
-        "headingLevel"?: number | null;
-        /**
-          * The user selected Try again. The page repeats the request and sets `retrying` while it runs.
-         */
-        "onRetry"?: (event: CfErrorStateCustomEvent<void>) => void;
-        /**
-          * The reference code that the user can give to support.
-          * @default ''
-         */
-        "reference"?: string;
-        /**
-          * Shows that the retry is running, and blocks the Try again button.
-          * @default false
-         */
-        "retrying"?: boolean;
-        /**
-          * The address of the link to the status of the service.
-          * @default '#status'
-         */
-        "statusHref"?: string;
-        /**
-          * The time of the error.
-          * @default ''
-         */
-        "time"?: string;
-        /**
-          * The kind of error: `region` for one area of a page, or `page` for the whole page.
-          * @default 'region'
-         */
-        "variant"?: 'region' | 'page';
-    }
-    /**
-     * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
-     * appear, so a screen reader reads the problem first.
-     * @fires cf-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
-     * handle the move to the field yourself.
-     */
-    interface CfErrorSummary {
-        /**
-          * The errors to list. Each has the href of its field and the message. Set as a property, not an attribute.
-          * @default []
-         */
-        "errors"?: Array<{ href: string; message: string }>;
-        /**
-          * The text of the heading. Without it, the text `problem` of the language of the page: "There is a problem" in English.
-         */
-        "heading"?: string;
-        /**
-          * When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to handle the move to the field yourself.
-         */
-        "onCf-select-error"?: (event: CfErrorSummaryCustomEvent<{
-    href: string;
-    message: string;
-  }>) => void;
     }
     /**
      * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
@@ -22182,13 +21374,14 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * The row of filter controls above a data list. The controls go in the default slot and the search field in the
-     * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
-     * narrow container the filters move into a drawer behind a "Filters" button.
+     * A filter bar lets a person narrow down a long list. You put a search field and other fields in it, and the bar does the rest: it shows what is
+     * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
+     * little room.
+     * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
+     * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
      * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
      * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
-     * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
-     * and `total`.
+     * `input` and `change` events of the controls.
      * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
      * lists the active filters as `{ name, label, value, text, search }`.
      */
@@ -22213,67 +21406,13 @@ declare namespace LocalJSX {
     filters: FilterDetail[];
   }>) => void;
         /**
+          * The table that the bar filters, as a CSS selector such as `#projects`. The bar then counts the results too.
+         */
+        "table"?: string;
+        /**
           * The number of results there are without a filter.
          */
         "total"?: number;
-    }
-    /**
-     * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
-     * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
-     * `count-text`, and puts the results (a table or a list) between the tags.
-     * The controls of the filters, usually `cf-select`, go in the `filters` slot. On a narrow container they sit in a
-     * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
-     * search. The Filters button counts every tag, the search tag too.
-     * @fires cf-search-change - On each change of the search text. `detail.value` is the text.
-     * @fires cf-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
-     * @fires cf-clear-all - When the user chooses Clear all.
-     */
-    interface CfFilteringAndSearch {
-        /**
-          * The filters in use, each with a key and a label.
-          * @default []
-         */
-        "applied"?: AppliedFilter[];
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText"?: string;
-        /**
-          * The text of the button that closes the filters on a narrow page. Without it, the text `closeFilters` of the language of the page: "Close filters" in English.
-         */
-        "doneLabel"?: string;
-        /**
-          * When the user chooses Clear all.
-         */
-        "onCf-clear-all"?: (event: CfFilteringAndSearchCustomEvent<Record<string, never>>) => void;
-        /**
-          * When the user removes an applied tag. `detail.key` is the key of the tag.
-         */
-        "onCf-filter-remove"?: (event: CfFilteringAndSearchCustomEvent<{ key: string }>) => void;
-        /**
-          * On each change of the search text. `detail.value` is the text.
-         */
-        "onCf-search-change"?: (event: CfFilteringAndSearchCustomEvent<{ value: string }>) => void;
-        /**
-          * Whether the filters panel is open.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * The search text.
-          * @default ''
-         */
-        "q"?: string;
-        /**
-          * The label of the search field. Without it, the text `search` of the language of the page: "Search" in English.
-         */
-        "searchLabel"?: string;
-        /**
-          * Text shown in the empty search field.
-          * @default ''
-         */
-        "searchPlaceholder"?: string;
     }
     /**
      * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
@@ -22364,6 +21503,39 @@ declare namespace LocalJSX {
         "note"?: string;
     }
     /**
+     * A form that checks its answers, shows or hides fields by what was entered, and says what to fix. Put it around a `form` or inside one, around the
+     * fields. It works with the fields of this library and with native ones, by their `name`. The page gets the `submit` event of its form only when every answer is fine.
+     * `rules` holds the rules by field name. `required`, `minLength`, `maxLength`, `min`, `max`, `after`, `before`, `format`, `pattern` and `same` check an
+     * answer, `check` is a function of the page that may ask a server, and `message` takes the place of a standard message. `show`, `required` and
+     * `disabled` take a condition on other answers, such as `{ "contact": "phone" }`. An element with `data-field="name"` is a group that `show` and
+     * `disabled` work for.
+     * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
+     * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
+     * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+     */
+    interface CfForm {
+        /**
+          * Problems that the page found, such as those of its server, as messages by field name. A message goes away when the person changes the answer.
+          * @default {}
+         */
+        "errors"?: Readonly<Record<string, string>>;
+        /**
+          * When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+         */
+        "onCf-form-invalid"?: (event: CfFormCustomEvent<{
+    errors: Readonly<Record<string, string>>;
+  }>) => void;
+        /**
+          * The rules by field name, as an object or as its JSON text.
+          * @default ''
+         */
+        "rules"?: FormRules | string;
+        /**
+          * The heading of the list of problems. Without it, the text `problem` of the language of the page: "There is a problem" in English.
+         */
+        "summaryHeading"?: string;
+    }
+    /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
      * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
      * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
@@ -22416,7 +21588,7 @@ declare namespace LocalJSX {
         "wrapBelow"?: string;
     }
     /**
-     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
      * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
      * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
      * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
@@ -24045,27 +23217,6 @@ declare namespace LocalJSX {
   }>) => void;
     }
     /**
-     * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
-     * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
-     * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
-     */
-    interface CfLoadingState {
-        /**
-          * What is loading, as a message for screen readers. Without it, the text `loadingContent` of the language of the page: "Loading content" in English.
-         */
-        "label"?: string;
-        /**
-          * Shows the placeholder shapes in place of the content. Set it while the request runs.
-          * @default false
-         */
-        "loading"?: boolean;
-        /**
-          * The layout of the placeholder shapes: cards, table, or detail.
-          * @default 'cards'
-         */
-        "shape"?: 'cards' | 'table' | 'detail';
-    }
-    /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
      * follows the width of the element.
@@ -24168,65 +23319,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "unit"?: string;
-    }
-    /**
-     * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring Practices and works like `cf-dropdown-menu`.
-     * Use it for the menu of a narrow header. Use `cf-dropdown-menu` for a group of actions on a page.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
-     * submenu.
-     * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
-     * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
-     */
-    interface CfMenuButton {
-        /**
-          * The edge of the trigger that the menu lines up with: start or end.
-          * @default 'start'
-         */
-        "align"?: MenuAlign;
-        /**
-          * Turns the menu off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * Shows an icon in place of the label. The label stays as the accessible name.
-          * @default false
-         */
-        "iconOnly"?: boolean;
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items"?: DropdownMenuItem[];
-        /**
-          * The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.
-         */
-        "label"?: string;
-        /**
-          * The icon before the label.
-          * @default 'menu'
-         */
-        "leadingIcon"?: IconName;
-        /**
-          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
-         */
-        "onCf-select"?: (event: CfMenuButtonCustomEvent<MenuChoice>) => void;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * The size of the button that opens the menu: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * The look of the button that opens the menu: primary, secondary, or tertiary.
-          * @default 'secondary'
-         */
-        "variant"?: MenuButtonVariant;
     }
     /**
      * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
@@ -24602,7 +23694,7 @@ declare namespace LocalJSX {
          */
         "continueLabel"?: string;
         /**
-          * The problems to show, as a list: `[{ href, message }]`, for the error summary. The page sets them.
+          * The problems to show, as a list: `[{ href, message }]`, for the list of problems above the heading. The page sets them. A step with a `cf-form` in it needs none: that form checks the step.
           * @default []
          */
         "errors"?: StepError[];
@@ -24797,47 +23889,6 @@ declare namespace LocalJSX {
           * @default []
          */
         "values"?: string[];
-    }
-    /**
-     * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
-     * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
-     * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
-     * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
-     */
-    interface CfNoResultsState {
-        /**
-          * The filters that are set, as a list of names.
-          * @default []
-         */
-        "filters"?: string[];
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The name of the things that were not found, such as results or orders. Without it, the text `results` of the language of the page: "results" in English.
-         */
-        "noun"?: string;
-        /**
-          * The user selected Clear search or Clear filters. The page resets the search and the filters.
-         */
-        "onClear"?: (event: CfNoResultsStateCustomEvent<void>) => void;
-        /**
-          * The text that was searched for.
-          * @default ''
-         */
-        "query"?: string;
-        /**
-          * What was searched, shown when no filters are set.
-          * @default ''
-         */
-        "searched"?: string;
-        /**
-          * Suggestions to show, as a list.
-          * @default []
-         */
-        "suggestions"?: string[];
     }
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -25384,173 +24435,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "unit"?: string;
-    }
-    /**
-     * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
-     * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
-     * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
-     * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
-     * the reader's time zone when `time-zone` is not set.
-     * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
-     * @fires cf-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
-     * `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
-     * @fires cf-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
-     * lists `{ field, message }`.
-     */
-    interface CfPeriodPicker {
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The end date of the period, as year-month-day.
-          * @default ''
-         */
-        "end"?: string;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error"?: string;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel"?: boolean;
-        /**
-          * Leaves out the period in words under the controls.
-          * @default false
-         */
-        "hideStatement"?: boolean;
-        /**
-          * Help text under the label. Empty means the day the fiscal year starts, in the language of the page.
-          * @default ''
-         */
-        "hint"?: string;
-        /**
-          * The text of the label. Empty means "Period" in the language of the page.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
-         */
-        "onCf-period-change"?: (event: CfPeriodPickerCustomEvent<{
-    start: string;
-    end: string;
-    label: string;
-    preset: PeriodPickerPreset;
-  }>) => void;
-        /**
-          * When the user chooses "Apply period" and the custom range has a problem. `detail.errors` lists `{ field, message }`.
-         */
-        "onCf-period-invalid"?: (event: CfPeriodPickerCustomEvent<{
-    errors: Array<{ field: string; message: string }>;
-  }>) => void;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional"?: boolean;
-        /**
-          * The chosen preset: last-7-days, last-30-days, this-month, last-month, this-fiscal-year, last-fiscal-year, or custom.
-          * @default 'last-30-days'
-         */
-        "preset"?: PeriodPickerPreset;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required"?: boolean;
-        /**
-          * The start date of the period, as year-month-day.
-          * @default ''
-         */
-        "start"?: string;
-        /**
-          * The time zone that decides which day is today, as an IANA name.
-          * @default ''
-         */
-        "timeZone"?: string;
-        /**
-          * The date treated as today, as year-month-day. The default is the current date.
-          * @default ''
-         */
-        "today"?: string;
-        /**
-          * The current value, sent with the form under the name.
-          * @default ''
-         */
-        "value"?: string;
-    }
-    /**
-     * Period selection lets a user choose the time period a page reports on, and states that period in words above the
-     * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
-     * element does not know the data: it fires `cf-period-change` with the new range, and the page puts the matching
-     * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
-     * reader's time zone when `time-zone` is not set, unless `today` is set.
-     * @fires cf-period-change - When the shown period changes, and once when the element first shows a period. Detail:
-     * `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
-     * the preset or `custom`.
-     */
-    interface CfPeriodSelection {
-        /**
-          * The start of a custom range, as typed text such as 07/01/2026.
-          * @default ''
-         */
-        "from"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The accessible name of the period controls. Without it, the text `reportingPeriod` of the language of the page: "Reporting period" in English.
-         */
-        "label"?: string;
-        /**
-          * When the shown period changes, and once when the element first shows a period. Detail: `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is the preset or `custom`.
-         */
-        "onCf-period-change"?: (event: CfPeriodSelectionCustomEvent<{
-    start: string;
-    end: string;
-    label: string;
-    period: string;
-  }>) => void;
-        /**
-          * The chosen period: a preset value or custom.
-          * @default 'last30'
-         */
-        "period"?: string;
-        /**
-          * The choices of the period field, each with a value and a label.
-         */
-        "presets"?: PeriodPreset[];
-        /**
-          * The time zone that decides which day is today, as an IANA name.
-          * @default ''
-         */
-        "timeZone"?: string;
-        /**
-          * The end of a custom range, as typed text such as 10/30/2026.
-          * @default ''
-         */
-        "to"?: string;
-        /**
-          * The date treated as today, as year-month-day. The default is the current date.
-          * @default ''
-         */
-        "today"?: string;
     }
     /**
      * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
@@ -26354,111 +25238,6 @@ declare namespace LocalJSX {
         "summary"?: string;
         /**
           * The unit written after a value.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
-     * A control that picks a lowest and a highest number on one track, such as a price range. A thumb never passes the
-     * other one. A press on the track moves the thumb that is closer. The control submits two values.
-     * @fires input - While the user moves a thumb.
-     * @fires change - When the user commits a value.
-     */
-    interface CfRangeSlider {
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The highest value that is chosen. With no value it is the end of the track.
-          * @default ''
-         */
-        "end"?: string;
-        /**
-          * What a screen reader says for the second thumb, after the label. Without it, the text `highest` of the language of the page: "highest" in English.
-         */
-        "endLabel"?: string;
-        /**
-          * The name the highest value is sent under with a form. The default is the name followed by "-end".
-          * @default ''
-         */
-        "endName"?: string;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error"?: string;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel"?: boolean;
-        /**
-          * Hides the lowest and highest values under the track.
-          * @default false
-         */
-        "hideScale"?: boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint"?: string;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The highest value on the track.
-          * @default 100
-         */
-        "max"?: number;
-        /**
-          * The lowest value on the track.
-          * @default 0
-         */
-        "min"?: number;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional"?: boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required"?: boolean;
-        /**
-          * The lowest value that is chosen. With no value it is the start of the track.
-          * @default ''
-         */
-        "start"?: string;
-        /**
-          * What a screen reader says for the first thumb, after the label. Without it, the text `lowest` of the language of the page: "lowest" in English.
-         */
-        "startLabel"?: string;
-        /**
-          * The name the lowest value is sent under with a form. The default is the name followed by "-start".
-          * @default ''
-         */
-        "startName"?: string;
-        /**
-          * The distance between two values a thumb can rest on.
-          * @default 1
-         */
-        "step"?: number;
-        /**
-          * Text shown after the values, such as a unit.
           * @default ''
          */
         "unit"?: string;
@@ -27429,6 +26208,11 @@ declare namespace LocalJSX {
          */
         "expandable"?: boolean;
         /**
+          * Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored.
+          * @default []
+         */
+        "filters"?: RowFilter[];
+        /**
           * Hides the caption visually. It stays available to screen readers.
           * @default false
          */
@@ -27807,33 +26591,49 @@ declare namespace LocalJSX {
         "statement"?: string;
     }
     /**
-     * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
-     * `skeleton` slot, or pick a built-in layout with `preset`.
+     * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
+     * `loaded` is set, and then the content.
+     * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
+     * page can place several in an arrangement of its own.
      */
-    interface CfSkeletonLoader {
+    interface CfSkeleton {
         /**
-          * The message announced when loading starts. Without it, the text `loading` of the language of the page: "Loading" in English.
+          * How many: lines of text, cards, items of a list, or rows. Without it there are 3 lines, 4 items, 5 rows, and 1 of the others.
+         */
+        "count"?: number;
+        /**
+          * The height of a title, a circle, a box, or a chart, as a length of CSS. A circle is as high as it is wide without it.
+         */
+        "height"?: string;
+        /**
+          * What loads, for a screen reader, such as "Loading projects". Without it, the text `loading` of the language of the page: "Loading" in English.
          */
         "label"?: string;
         /**
-          * The message announced when loading ends. Without it, the text `loaded` of the language of the page: "Loaded" in English.
+          * Shows the content in place of the shapes.
+          * @default false
+         */
+        "loaded"?: boolean;
+        /**
+          * The message for a screen reader when the content is there. Without it, the text `loaded` of the language of the page: "Loaded" in English.
          */
         "loadedLabel"?: string;
         /**
-          * Shows the placeholder shapes in place of the content.
-          * @default false
-         */
-        "loading"?: boolean;
-        /**
-          * The built-in layout: text, card, list, or table-rows.
+          * What it draws. One shape: text, title, circle, or box. A ready layout: card, list, row (the rows of a table), or chart.
           * @default 'text'
          */
-        "preset"?: 'text' | 'card' | 'list' | 'table-rows';
+        "shape"?: SkeletonShape;
+        /**
+          * The width of a text, a title, a circle, or a box, as a length of CSS, such as 12rem or 40%.
+         */
+        "width"?: string;
     }
     /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
-     * @fires input - Native input event, while the user moves the thumb.
+     * With `range` it has two handles, for a lowest and a highest number, such as a price range. A handle never passes the other one. A press on the
+     * track moves the handle that is closer. It then submits two values.
+     * @fires input - Native input event, while the user moves a handle.
      * @fires change - When the user commits a value.
      */
     interface CfSlider {
@@ -27842,6 +26642,20 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * The highest number that is chosen, with `range`. With no value it is the end of the track.
+          * @default ''
+         */
+        "end"?: string;
+        /**
+          * What a screen reader says for the second handle, after the label. Without it, the text `highest` of the language of the page: "highest" in English.
+         */
+        "endLabel"?: string;
+        /**
+          * The name the highest number is sent under with a form. The default is the name followed by "-end".
+          * @default ''
+         */
+        "endName"?: string;
         /**
           * States the problem and the fix. Makes the field invalid.
           * @default ''
@@ -27892,15 +26706,34 @@ declare namespace LocalJSX {
          */
         "optional"?: boolean;
         /**
+          * Gives the track two handles, for a lowest and a highest number. They are in `start` and `end`, and `value` is not used.
+          * @default false
+         */
+        "range"?: boolean;
+        /**
           * Marks the field as one that must be answered.
           * @default false
          */
         "required"?: boolean;
         /**
-          * Shows a number field beside the track for an exact entry.
+          * Shows a number field beside the track for an exact entry. It works with one handle.
           * @default false
          */
         "showInput"?: boolean;
+        /**
+          * The lowest number that is chosen, with `range`. With no value it is the start of the track.
+          * @default ''
+         */
+        "start"?: string;
+        /**
+          * What a screen reader says for the first handle, after the label. Without it, the text `lowest` of the language of the page: "lowest" in English.
+         */
+        "startLabel"?: string;
+        /**
+          * The name the lowest number is sent under with a form. The default is the name followed by "-start".
+          * @default ''
+         */
+        "startName"?: string;
         /**
           * The distance between two values the thumb can rest on.
           * @default 1
@@ -28398,102 +27231,41 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
-     * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
+     * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
+     * as a dot for a dense list, or as a pill that stands out in a table.
+     * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
+     * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
      */
-    interface CfStatusCard {
-        /**
-          * The time of the last check, as a machine readable date and time.
-          * @default ''
-         */
-        "datetime"?: string;
-        /**
-          * A short phrase about the state.
-          * @default ''
-         */
-        "detail"?: string;
-        /**
-          * The category line above the heading.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The time of the last check, as text. Without it no freshness line is shown.
-          * @default ''
-         */
-        "freshness"?: string;
-        /**
-          * The name of the service.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel"?: number;
-        /**
-          * Says the status is out of date, so the freshness line warns the reader.
-          * @default false
-         */
-        "stale"?: boolean;
-        /**
-          * The state of the service: Operational, Degraded, Outage, Maintenance, or Unknown.
-          * @default 'Unknown'
-         */
-        "state"?: 'Operational' | 'Degraded' | 'Outage' | 'Maintenance' | 'Unknown';
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant"?: CardVariant;
-    }
-    /**
-     * A status dot places a small colored circle before a word that states a state. The state word and the detail are
-     * attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.
-     */
-    interface CfStatusDot {
+    interface CfStatus {
         /**
           * The cause or the time.
           * @default ''
          */
         "detail"?: string;
         /**
-          * The state word.
+          * How it looks: text (with an icon), dot (with a small dot), or pill (a filled shape around the word).
+          * @default 'text'
+         */
+        "form"?: StatusForm;
+        /**
+          * The word for the state, in place of the word that `state` brings.
           * @default ''
          */
         "label"?: string;
         /**
-          * The color of the dot: neutral, success, warning, error, or info.
-          * @default 'neutral'
-         */
-        "tone"?: 'neutral' | 'success' | 'warning' | 'error' | 'info';
-    }
-    /**
-     * The current state of one service or item as a glyph and a word. A change after the first render is announced
-     * politely and pulses the glyph once.
-     */
-    interface CfStatusIndicator {
-        /**
-          * A line of detail under the word.
-          * @default ''
-         */
-        "detail"?: string;
-        /**
-          * Replaces the word of the status.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The name of the service or item.
+          * The name of the thing that has the state. It stands before the word.
           * @default ''
          */
         "name"?: string;
         /**
-          * The state: operational, degraded, outage, maintenance, or unknown.
+          * A health state, which brings its word, color and icon: operational, degraded, outage, maintenance, or unknown.
           * @default 'unknown'
          */
-        "status"?: 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown';
+        "state"?: HealthState;
+        /**
+          * The meaning of the state, which sets the color and the icon: neutral, success, warning, error, or info. Without it, `state` sets them.
+         */
+        "tone"?: StatusTone;
     }
     /**
      * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
@@ -28701,57 +27473,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "heading"?: string;
-    }
-    /**
-     * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
-     * the full record. The heading, eyebrow, and link text are attributes. The rows are the `rows` property.
-     */
-    interface CfSummaryCard {
-        /**
-          * The category line above the heading.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The heading of the card.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel"?: number;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * The text of the link to the full record. Without it no link is shown.
-          * @default ''
-         */
-        "linkText"?: string;
-        /**
-          * The rows to show, as a list.
-          * @default []
-         */
-        "rows"?: SummaryRow[];
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * The number of rows that the skeleton draws while it is a skeleton. The default is 5.
-          * @default 5
-         */
-        "skeletonRows"?: number;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant"?: CardVariant;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -30023,11 +28744,6 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
-          * Shows an icon in place of the label. The label stays as the accessible name.
-          * @default false
-         */
-        "iconOnly"?: boolean;
-        /**
           * The entries to show, as a list.
           * @default [   { label: 'settings', value: 'settings' },   { label: 'signOut', value: 'sign-out', divider: true }, ]
          */
@@ -30276,6 +28992,14 @@ declare namespace LocalJSX {
     interface CfBackLinkAttributes {
         "parent": string;
         "href": string;
+    }
+    interface CfBadgeAttributes {
+        "label": string;
+        "count": number;
+        "max": number;
+        "counts": string;
+        "tone": BadgeTone;
+        "solid": boolean;
     }
     interface CfBarChartAttributes {
         "skeletonActive": boolean;
@@ -30588,7 +29312,7 @@ declare namespace LocalJSX {
     interface CfColumnChooserAttributes {
         "label": string;
         "align": MenuAlign;
-        "iconOnly": boolean;
+        "show": ButtonShow;
         "open": boolean;
     }
     interface CfComboButtonAttributes {
@@ -30681,24 +29405,9 @@ declare namespace LocalJSX {
         "fromSide": NamedSide;
         "toSide": NamedSide;
     }
-    interface CfContactCardAttributes {
-        "variant": CardVariant;
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "avatar": boolean;
-        "email": string;
-        "phone": string;
-        "hours": string;
-    }
     interface CfContextMenuAttributes {
         "label": string;
         "open": boolean;
-    }
-    interface CfCountPillAttributes {
-        "count": string;
-        "tone": 'neutral' | 'brand' | 'error';
-        "counts": string;
     }
     interface CfCreateResourceFlowAttributes {
         "form": 'modal' | 'page';
@@ -30746,20 +29455,6 @@ declare namespace LocalJSX {
         "sortKey": string;
         "sortDirection": SortDirection;
     }
-    interface CfDateInputAttributes {
-        "label": string;
-        "hint": string;
-        "error": string;
-        "name": string;
-        "required": boolean;
-        "disabled": boolean;
-        "optional": boolean;
-        "hideLabel": boolean;
-        "value": string;
-        "min": string;
-        "max": string;
-        "autocomplete": string;
-    }
     interface CfDatePickerAttributes {
         "label": string;
         "hint": string;
@@ -30776,6 +29471,7 @@ declare namespace LocalJSX {
         "today": string;
         "timeZone": string;
         "example": string;
+        "autocomplete": string;
         "fullWidth": boolean;
         "open": boolean;
     }
@@ -30791,6 +29487,8 @@ declare namespace LocalJSX {
         "value": string;
         "start": string;
         "end": string;
+        "presets": string;
+        "preset": DateRangePreset | '';
         "startLabel": string;
         "endLabel": string;
         "startName": string;
@@ -30914,11 +29612,6 @@ declare namespace LocalJSX {
         "categoryLabel": string;
         "valueLabel": string;
     }
-    interface CfDraftMarkerAttributes {
-        "label": string;
-        "detail": string;
-        "variant": 'label' | 'banner' | 'lg';
-    }
     interface CfDrawerAttributes {
         "open": boolean;
         "heading": string;
@@ -30942,8 +29635,9 @@ declare namespace LocalJSX {
         "variant": MenuButtonVariant;
         "size": Size;
         "align": MenuAlign;
-        "iconOnly": boolean;
         "disabled": boolean;
+        "show": ButtonShow;
+        "iconStart": IconName;
     }
     interface CfEchartAttributes {
         "heading": string;
@@ -30953,10 +29647,19 @@ declare namespace LocalJSX {
         "hideHeading": boolean;
     }
     interface CfEmptyStateAttributes {
+        "kind": EmptyKind;
         "heading": string;
         "headingLevel": number;
         "iconName": IconName;
         "bordered": boolean;
+        "page": boolean;
+        "noun": string;
+        "query": string;
+        "searched": string;
+        "reference": string;
+        "time": string;
+        "statusHref": string;
+        "retrying": boolean;
     }
     interface CfErrorCalloutAttributes {
         "heading": string;
@@ -30973,18 +29676,6 @@ declare namespace LocalJSX {
     }
     interface CfErrorPageHelpItemAttributes {
         "iconName": string;
-    }
-    interface CfErrorStateAttributes {
-        "variant": 'region' | 'page';
-        "heading": string;
-        "headingLevel": number | null;
-        "reference": string;
-        "time": string;
-        "statusHref": string;
-        "retrying": boolean;
-    }
-    interface CfErrorSummaryAttributes {
-        "heading": string;
     }
     interface CfExitThisPageAttributes {
         "href": string;
@@ -31025,18 +29716,11 @@ declare namespace LocalJSX {
         "maxSize": number;
     }
     interface CfFilterBarAttributes {
+        "table": string;
         "count": number;
         "total": number;
         "noun": string;
         "debounce": number;
-    }
-    interface CfFilteringAndSearchAttributes {
-        "q": string;
-        "searchLabel": string;
-        "searchPlaceholder": string;
-        "countText": string;
-        "doneLabel": string;
-        "open": boolean;
     }
     interface CfFloatingButtonGroupAttributes {
         "label": string;
@@ -31057,6 +29741,10 @@ declare namespace LocalJSX {
     }
     interface CfFootnoteRefAttributes {
         "note": string;
+    }
+    interface CfFormAttributes {
+        "rules": FormRules | string;
+        "summaryHeading": string;
     }
     interface CfFormFieldAttributes {
         "label": string;
@@ -31356,11 +30044,6 @@ declare namespace LocalJSX {
         "countText": string;
         "filtersLabel": string;
     }
-    interface CfLoadingStateAttributes {
-        "shape": 'cards' | 'table' | 'detail';
-        "loading": boolean;
-        "label": string;
-    }
     interface CfMasonryAttributes {
         "columnWidth": 'sm' | 'md' | 'lg';
         "gap": 'tight' | 'default' | 'loose';
@@ -31376,16 +30059,6 @@ declare namespace LocalJSX {
         "rowLabel": string;
         "emptyHeading": string;
         "emptyText": string;
-    }
-    interface CfMenuButtonAttributes {
-        "label": string;
-        "open": boolean;
-        "variant": MenuButtonVariant;
-        "size": Size;
-        "align": MenuAlign;
-        "iconOnly": boolean;
-        "disabled": boolean;
-        "leadingIcon": IconName;
     }
     interface CfMenubarAttributes {
         "label": string;
@@ -31486,12 +30159,6 @@ declare namespace LocalJSX {
         "open": boolean;
         "noun": string;
         "nounOne": string;
-    }
-    interface CfNoResultsStateAttributes {
-        "noun": string;
-        "query": string;
-        "searched": string;
-        "headingLevel": number;
     }
     interface CfNumberInputAttributes {
         "label": string;
@@ -31595,32 +30262,6 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "target": number;
         "size": 'md' | 'lg';
-    }
-    interface CfPeriodPickerAttributes {
-        "error": string;
-        "name": string;
-        "required": boolean;
-        "disabled": boolean;
-        "optional": boolean;
-        "hideLabel": boolean;
-        "value": string;
-        "label": string;
-        "hint": string;
-        "preset": PeriodPickerPreset;
-        "start": string;
-        "end": string;
-        "today": string;
-        "timeZone": string;
-        "hideStatement": boolean;
-    }
-    interface CfPeriodSelectionAttributes {
-        "period": string;
-        "today": string;
-        "timeZone": string;
-        "from": string;
-        "to": string;
-        "label": string;
-        "headingLevel": number;
     }
     interface CfPieChartAttributes {
         "skeletonActive": boolean;
@@ -31772,27 +30413,6 @@ declare namespace LocalJSX {
         "categoryLabel": string;
         "lowLabel": string;
         "highLabel": string;
-    }
-    interface CfRangeSliderAttributes {
-        "label": string;
-        "hint": string;
-        "error": string;
-        "name": string;
-        "required": boolean;
-        "disabled": boolean;
-        "optional": boolean;
-        "hideLabel": boolean;
-        "start": string;
-        "end": string;
-        "startLabel": string;
-        "endLabel": string;
-        "startName": string;
-        "endName": string;
-        "min": number;
-        "max": number;
-        "step": number;
-        "unit": string;
-        "hideScale": boolean;
     }
     interface CfRankedBarListAttributes {
         "label": string;
@@ -32037,9 +30657,12 @@ declare namespace LocalJSX {
         "statement": string;
         "label": string;
     }
-    interface CfSkeletonLoaderAttributes {
-        "loading": boolean;
-        "preset": 'text' | 'card' | 'list' | 'table-rows';
+    interface CfSkeletonAttributes {
+        "shape": SkeletonShape;
+        "count": number;
+        "width": string;
+        "height": string;
+        "loaded": boolean;
         "label": string;
         "loadedLabel": string;
     }
@@ -32057,6 +30680,13 @@ declare namespace LocalJSX {
         "max": number;
         "step": number;
         "unit": string;
+        "range": boolean;
+        "start": string;
+        "end": string;
+        "startLabel": string;
+        "endLabel": string;
+        "startName": string;
+        "endName": string;
         "showInput": boolean;
         "hideScale": boolean;
     }
@@ -32146,26 +30776,12 @@ declare namespace LocalJSX {
         "context": string;
         "href": string;
     }
-    interface CfStatusCardAttributes {
-        "variant": CardVariant;
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "state": 'Operational' | 'Degraded' | 'Outage' | 'Maintenance' | 'Unknown';
-        "detail": string;
-        "freshness": string;
-        "datetime": string;
-        "stale": boolean;
-    }
-    interface CfStatusDotAttributes {
+    interface CfStatusAttributes {
+        "form": StatusForm;
+        "state": HealthState;
         "label": string;
-        "detail": string;
-        "tone": 'neutral' | 'success' | 'warning' | 'error' | 'info';
-    }
-    interface CfStatusIndicatorAttributes {
-        "status": 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown';
+        "tone": StatusTone;
         "name": string;
-        "label": string;
         "detail": string;
     }
     interface CfStatusNoticeAttributes {
@@ -32210,16 +30826,6 @@ declare namespace LocalJSX {
     }
     interface CfSuccessCalloutAttributes {
         "heading": string;
-    }
-    interface CfSummaryCardAttributes {
-        "skeletonActive": boolean;
-        "variant": CardVariant;
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "linkText": string;
-        "href": string;
-        "skeletonRows": number;
     }
     interface CfSwitchAttributes {
         "label": string;
@@ -32455,7 +31061,6 @@ declare namespace LocalJSX {
         "label": string;
         "open": boolean;
         "size": Size;
-        "iconOnly": boolean;
         "disabled": boolean;
         "align": MenuAlign;
         "variant": MenuButtonVariant;
@@ -32502,6 +31107,7 @@ declare namespace LocalJSX {
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
         "cf-avatar-group": Omit<CfAvatarGroup, keyof CfAvatarGroupAttributes> & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes]?: CfAvatarGroup[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `attr:${K}`]?: CfAvatarGroupAttributes[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `prop:${K}`]?: CfAvatarGroup[K] };
         "cf-back-link": Omit<CfBackLink, keyof CfBackLinkAttributes> & { [K in keyof CfBackLink & keyof CfBackLinkAttributes]?: CfBackLink[K] } & { [K in keyof CfBackLink & keyof CfBackLinkAttributes as `attr:${K}`]?: CfBackLinkAttributes[K] } & { [K in keyof CfBackLink & keyof CfBackLinkAttributes as `prop:${K}`]?: CfBackLink[K] };
+        "cf-badge": Omit<CfBadge, keyof CfBadgeAttributes> & { [K in keyof CfBadge & keyof CfBadgeAttributes]?: CfBadge[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `attr:${K}`]?: CfBadgeAttributes[K] } & { [K in keyof CfBadge & keyof CfBadgeAttributes as `prop:${K}`]?: CfBadge[K] };
         "cf-bar-chart": Omit<CfBarChart, keyof CfBarChartAttributes> & { [K in keyof CfBarChart & keyof CfBarChartAttributes]?: CfBarChart[K] } & { [K in keyof CfBarChart & keyof CfBarChartAttributes as `attr:${K}`]?: CfBarChartAttributes[K] } & { [K in keyof CfBarChart & keyof CfBarChartAttributes as `prop:${K}`]?: CfBarChart[K] };
         "cf-block-quote": Omit<CfBlockQuote, keyof CfBlockQuoteAttributes> & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes]?: CfBlockQuote[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `attr:${K}`]?: CfBlockQuoteAttributes[K] } & { [K in keyof CfBlockQuote & keyof CfBlockQuoteAttributes as `prop:${K}`]?: CfBlockQuote[K] };
         "cf-bottom-navigation": Omit<CfBottomNavigation, keyof CfBottomNavigationAttributes> & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes]?: CfBottomNavigation[K] } & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes as `attr:${K}`]?: CfBottomNavigationAttributes[K] } & { [K in keyof CfBottomNavigation & keyof CfBottomNavigationAttributes as `prop:${K}`]?: CfBottomNavigation[K] };
@@ -32543,14 +31149,11 @@ declare namespace LocalJSX {
         "cf-confirmation-dialog": Omit<CfConfirmationDialog, keyof CfConfirmationDialogAttributes> & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes]?: CfConfirmationDialog[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `attr:${K}`]?: CfConfirmationDialogAttributes[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `prop:${K}`]?: CfConfirmationDialog[K] };
         "cf-confirmation-page": Omit<CfConfirmationPage, keyof CfConfirmationPageAttributes> & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes]?: CfConfirmationPage[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `attr:${K}`]?: CfConfirmationPageAttributes[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `prop:${K}`]?: CfConfirmationPage[K] };
         "cf-connector": Omit<CfConnector, keyof CfConnectorAttributes> & { [K in keyof CfConnector & keyof CfConnectorAttributes]?: CfConnector[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `attr:${K}`]?: CfConnectorAttributes[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `prop:${K}`]?: CfConnector[K] };
-        "cf-contact-card": Omit<CfContactCard, keyof CfContactCardAttributes> & { [K in keyof CfContactCard & keyof CfContactCardAttributes]?: CfContactCard[K] } & { [K in keyof CfContactCard & keyof CfContactCardAttributes as `attr:${K}`]?: CfContactCardAttributes[K] } & { [K in keyof CfContactCard & keyof CfContactCardAttributes as `prop:${K}`]?: CfContactCard[K] };
         "cf-context-menu": Omit<CfContextMenu, keyof CfContextMenuAttributes> & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes]?: CfContextMenu[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `attr:${K}`]?: CfContextMenuAttributes[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `prop:${K}`]?: CfContextMenu[K] };
-        "cf-count-pill": Omit<CfCountPill, keyof CfCountPillAttributes> & { [K in keyof CfCountPill & keyof CfCountPillAttributes]?: CfCountPill[K] } & { [K in keyof CfCountPill & keyof CfCountPillAttributes as `attr:${K}`]?: CfCountPillAttributes[K] } & { [K in keyof CfCountPill & keyof CfCountPillAttributes as `prop:${K}`]?: CfCountPill[K] };
         "cf-create-resource-flow": Omit<CfCreateResourceFlow, keyof CfCreateResourceFlowAttributes> & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes]?: CfCreateResourceFlow[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `attr:${K}`]?: CfCreateResourceFlowAttributes[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `prop:${K}`]?: CfCreateResourceFlow[K] };
         "cf-dashboard": Omit<CfDashboard, keyof CfDashboardAttributes> & { [K in keyof CfDashboard & keyof CfDashboardAttributes]?: CfDashboard[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `attr:${K}`]?: CfDashboardAttributes[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `prop:${K}`]?: CfDashboard[K] };
         "cf-dashboard-card": Omit<CfDashboardCard, keyof CfDashboardCardAttributes> & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes]?: CfDashboardCard[K] } & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes as `attr:${K}`]?: CfDashboardCardAttributes[K] } & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes as `prop:${K}`]?: CfDashboardCard[K] };
         "cf-data-table": Omit<CfDataTable, keyof CfDataTableAttributes> & { [K in keyof CfDataTable & keyof CfDataTableAttributes]?: CfDataTable[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `attr:${K}`]?: CfDataTableAttributes[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `prop:${K}`]?: CfDataTable[K] };
-        "cf-date-input": Omit<CfDateInput, keyof CfDateInputAttributes> & { [K in keyof CfDateInput & keyof CfDateInputAttributes]?: CfDateInput[K] } & { [K in keyof CfDateInput & keyof CfDateInputAttributes as `attr:${K}`]?: CfDateInputAttributes[K] } & { [K in keyof CfDateInput & keyof CfDateInputAttributes as `prop:${K}`]?: CfDateInput[K] };
         "cf-date-picker": Omit<CfDatePicker, keyof CfDatePickerAttributes> & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes]?: CfDatePicker[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `attr:${K}`]?: CfDatePickerAttributes[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `prop:${K}`]?: CfDatePicker[K] };
         "cf-date-range-picker": Omit<CfDateRangePicker, keyof CfDateRangePickerAttributes> & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes]?: CfDateRangePicker[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `attr:${K}`]?: CfDateRangePickerAttributes[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `prop:${K}`]?: CfDateRangePicker[K] };
         "cf-date-time-picker": Omit<CfDateTimePicker, keyof CfDateTimePickerAttributes> & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes]?: CfDateTimePicker[K] } & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes as `attr:${K}`]?: CfDateTimePickerAttributes[K] } & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes as `prop:${K}`]?: CfDateTimePicker[K] };
@@ -32565,7 +31168,6 @@ declare namespace LocalJSX {
         "cf-disclosure": Omit<CfDisclosure, keyof CfDisclosureAttributes> & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes]?: CfDisclosure[K] } & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes as `attr:${K}`]?: CfDisclosureAttributes[K] } & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes as `prop:${K}`]?: CfDisclosure[K] };
         "cf-diverging-bar-chart": Omit<CfDivergingBarChart, keyof CfDivergingBarChartAttributes> & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes]?: CfDivergingBarChart[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `attr:${K}`]?: CfDivergingBarChartAttributes[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `prop:${K}`]?: CfDivergingBarChart[K] };
         "cf-donut-chart": Omit<CfDonutChart, keyof CfDonutChartAttributes> & { [K in keyof CfDonutChart & keyof CfDonutChartAttributes]?: CfDonutChart[K] } & { [K in keyof CfDonutChart & keyof CfDonutChartAttributes as `attr:${K}`]?: CfDonutChartAttributes[K] } & { [K in keyof CfDonutChart & keyof CfDonutChartAttributes as `prop:${K}`]?: CfDonutChart[K] };
-        "cf-draft-marker": Omit<CfDraftMarker, keyof CfDraftMarkerAttributes> & { [K in keyof CfDraftMarker & keyof CfDraftMarkerAttributes]?: CfDraftMarker[K] } & { [K in keyof CfDraftMarker & keyof CfDraftMarkerAttributes as `attr:${K}`]?: CfDraftMarkerAttributes[K] } & { [K in keyof CfDraftMarker & keyof CfDraftMarkerAttributes as `prop:${K}`]?: CfDraftMarker[K] };
         "cf-drawer": Omit<CfDrawer, keyof CfDrawerAttributes> & { [K in keyof CfDrawer & keyof CfDrawerAttributes]?: CfDrawer[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `attr:${K}`]?: CfDrawerAttributes[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `prop:${K}`]?: CfDrawer[K] };
         "cf-drill-down": Omit<CfDrillDown, keyof CfDrillDownAttributes> & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes]?: CfDrillDown[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `attr:${K}`]?: CfDrillDownAttributes[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `prop:${K}`]?: CfDrillDown[K] };
         "cf-dropdown-menu": Omit<CfDropdownMenu, keyof CfDropdownMenuAttributes> & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes]?: CfDropdownMenu[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `attr:${K}`]?: CfDropdownMenuAttributes[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `prop:${K}`]?: CfDropdownMenu[K] };
@@ -32574,19 +31176,17 @@ declare namespace LocalJSX {
         "cf-error-callout": Omit<CfErrorCallout, keyof CfErrorCalloutAttributes> & { [K in keyof CfErrorCallout & keyof CfErrorCalloutAttributes]?: CfErrorCallout[K] } & { [K in keyof CfErrorCallout & keyof CfErrorCalloutAttributes as `attr:${K}`]?: CfErrorCalloutAttributes[K] } & { [K in keyof CfErrorCallout & keyof CfErrorCalloutAttributes as `prop:${K}`]?: CfErrorCallout[K] };
         "cf-error-page": Omit<CfErrorPage, keyof CfErrorPageAttributes> & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes]?: CfErrorPage[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `attr:${K}`]?: CfErrorPageAttributes[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `prop:${K}`]?: CfErrorPage[K] };
         "cf-error-page-help-item": Omit<CfErrorPageHelpItem, keyof CfErrorPageHelpItemAttributes> & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes]?: CfErrorPageHelpItem[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `attr:${K}`]?: CfErrorPageHelpItemAttributes[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `prop:${K}`]?: CfErrorPageHelpItem[K] };
-        "cf-error-state": Omit<CfErrorState, keyof CfErrorStateAttributes> & { [K in keyof CfErrorState & keyof CfErrorStateAttributes]?: CfErrorState[K] } & { [K in keyof CfErrorState & keyof CfErrorStateAttributes as `attr:${K}`]?: CfErrorStateAttributes[K] } & { [K in keyof CfErrorState & keyof CfErrorStateAttributes as `prop:${K}`]?: CfErrorState[K] };
-        "cf-error-summary": Omit<CfErrorSummary, keyof CfErrorSummaryAttributes> & { [K in keyof CfErrorSummary & keyof CfErrorSummaryAttributes]?: CfErrorSummary[K] } & { [K in keyof CfErrorSummary & keyof CfErrorSummaryAttributes as `attr:${K}`]?: CfErrorSummaryAttributes[K] } & { [K in keyof CfErrorSummary & keyof CfErrorSummaryAttributes as `prop:${K}`]?: CfErrorSummary[K] };
         "cf-exit-this-page": Omit<CfExitThisPage, keyof CfExitThisPageAttributes> & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes]?: CfExitThisPage[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `attr:${K}`]?: CfExitThisPageAttributes[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `prop:${K}`]?: CfExitThisPage[K] };
         "cf-feedback-widget": Omit<CfFeedbackWidget, keyof CfFeedbackWidgetAttributes> & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes]?: CfFeedbackWidget[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `attr:${K}`]?: CfFeedbackWidgetAttributes[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `prop:${K}`]?: CfFeedbackWidget[K] };
         "cf-fieldset": Omit<CfFieldset, keyof CfFieldsetAttributes> & { [K in keyof CfFieldset & keyof CfFieldsetAttributes]?: CfFieldset[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `attr:${K}`]?: CfFieldsetAttributes[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `prop:${K}`]?: CfFieldset[K] };
         "cf-figure-and-caption": Omit<CfFigureAndCaption, keyof CfFigureAndCaptionAttributes> & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes]?: CfFigureAndCaption[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `attr:${K}`]?: CfFigureAndCaptionAttributes[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `prop:${K}`]?: CfFigureAndCaption[K] };
         "cf-file-upload": Omit<CfFileUpload, keyof CfFileUploadAttributes> & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes]?: CfFileUpload[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `attr:${K}`]?: CfFileUploadAttributes[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `prop:${K}`]?: CfFileUpload[K] };
         "cf-filter-bar": Omit<CfFilterBar, keyof CfFilterBarAttributes> & { [K in keyof CfFilterBar & keyof CfFilterBarAttributes]?: CfFilterBar[K] } & { [K in keyof CfFilterBar & keyof CfFilterBarAttributes as `attr:${K}`]?: CfFilterBarAttributes[K] } & { [K in keyof CfFilterBar & keyof CfFilterBarAttributes as `prop:${K}`]?: CfFilterBar[K] };
-        "cf-filtering-and-search": Omit<CfFilteringAndSearch, keyof CfFilteringAndSearchAttributes> & { [K in keyof CfFilteringAndSearch & keyof CfFilteringAndSearchAttributes]?: CfFilteringAndSearch[K] } & { [K in keyof CfFilteringAndSearch & keyof CfFilteringAndSearchAttributes as `attr:${K}`]?: CfFilteringAndSearchAttributes[K] } & { [K in keyof CfFilteringAndSearch & keyof CfFilteringAndSearchAttributes as `prop:${K}`]?: CfFilteringAndSearch[K] };
         "cf-floating-button-group": Omit<CfFloatingButtonGroup, keyof CfFloatingButtonGroupAttributes> & { [K in keyof CfFloatingButtonGroup & keyof CfFloatingButtonGroupAttributes]?: CfFloatingButtonGroup[K] } & { [K in keyof CfFloatingButtonGroup & keyof CfFloatingButtonGroupAttributes as `attr:${K}`]?: CfFloatingButtonGroupAttributes[K] } & { [K in keyof CfFloatingButtonGroup & keyof CfFloatingButtonGroupAttributes as `prop:${K}`]?: CfFloatingButtonGroup[K] };
         "cf-footnote": Omit<CfFootnote, keyof CfFootnoteAttributes> & { [K in keyof CfFootnote & keyof CfFootnoteAttributes]?: CfFootnote[K] } & { [K in keyof CfFootnote & keyof CfFootnoteAttributes as `attr:${K}`]?: CfFootnoteAttributes[K] } & { [K in keyof CfFootnote & keyof CfFootnoteAttributes as `prop:${K}`]?: CfFootnote[K] };
         "cf-footnote-item": Omit<CfFootnoteItem, keyof CfFootnoteItemAttributes> & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes]?: CfFootnoteItem[K] } & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes as `attr:${K}`]?: CfFootnoteItemAttributes[K] } & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes as `prop:${K}`]?: CfFootnoteItem[K] };
         "cf-footnote-ref": Omit<CfFootnoteRef, keyof CfFootnoteRefAttributes> & { [K in keyof CfFootnoteRef & keyof CfFootnoteRefAttributes]?: CfFootnoteRef[K] } & { [K in keyof CfFootnoteRef & keyof CfFootnoteRefAttributes as `attr:${K}`]?: CfFootnoteRefAttributes[K] } & { [K in keyof CfFootnoteRef & keyof CfFootnoteRefAttributes as `prop:${K}`]?: CfFootnoteRef[K] };
+        "cf-form": Omit<CfForm, keyof CfFormAttributes> & { [K in keyof CfForm & keyof CfFormAttributes]?: CfForm[K] } & { [K in keyof CfForm & keyof CfFormAttributes as `attr:${K}`]?: CfFormAttributes[K] } & { [K in keyof CfForm & keyof CfFormAttributes as `prop:${K}`]?: CfForm[K] };
         "cf-form-field": Omit<CfFormField, keyof CfFormFieldAttributes> & { [K in keyof CfFormField & keyof CfFormFieldAttributes]?: CfFormField[K] } & { [K in keyof CfFormField & keyof CfFormFieldAttributes as `attr:${K}`]?: CfFormFieldAttributes[K] } & { [K in keyof CfFormField & keyof CfFormFieldAttributes as `prop:${K}`]?: CfFormField[K] };
         "cf-form-layout": Omit<CfFormLayout, keyof CfFormLayoutAttributes> & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes]?: CfFormLayout[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `attr:${K}`]?: CfFormLayoutAttributes[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `prop:${K}`]?: CfFormLayout[K] };
         "cf-form-page": Omit<CfFormPage, keyof CfFormPageAttributes> & { [K in keyof CfFormPage & keyof CfFormPageAttributes]?: CfFormPage[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `attr:${K}`]?: CfFormPageAttributes[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `prop:${K}`]?: CfFormPage[K] };
@@ -32624,10 +31224,8 @@ declare namespace LocalJSX {
         "cf-list-and-detail-item": Omit<CfListAndDetailItem, keyof CfListAndDetailItemAttributes> & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes]?: CfListAndDetailItem[K] } & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes as `attr:${K}`]?: CfListAndDetailItemAttributes[K] } & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes as `prop:${K}`]?: CfListAndDetailItem[K] };
         "cf-list-page": Omit<CfListPage, keyof CfListPageAttributes> & { [K in keyof CfListPage & keyof CfListPageAttributes]?: CfListPage[K] } & { [K in keyof CfListPage & keyof CfListPageAttributes as `attr:${K}`]?: CfListPageAttributes[K] } & { [K in keyof CfListPage & keyof CfListPageAttributes as `prop:${K}`]?: CfListPage[K] };
         "cf-live-region-announcer": CfLiveRegionAnnouncer;
-        "cf-loading-state": Omit<CfLoadingState, keyof CfLoadingStateAttributes> & { [K in keyof CfLoadingState & keyof CfLoadingStateAttributes]?: CfLoadingState[K] } & { [K in keyof CfLoadingState & keyof CfLoadingStateAttributes as `attr:${K}`]?: CfLoadingStateAttributes[K] } & { [K in keyof CfLoadingState & keyof CfLoadingStateAttributes as `prop:${K}`]?: CfLoadingState[K] };
         "cf-masonry": Omit<CfMasonry, keyof CfMasonryAttributes> & { [K in keyof CfMasonry & keyof CfMasonryAttributes]?: CfMasonry[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `attr:${K}`]?: CfMasonryAttributes[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `prop:${K}`]?: CfMasonry[K] };
         "cf-matrix-grid": Omit<CfMatrixGrid, keyof CfMatrixGridAttributes> & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes]?: CfMatrixGrid[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `attr:${K}`]?: CfMatrixGridAttributes[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `prop:${K}`]?: CfMatrixGrid[K] };
-        "cf-menu-button": Omit<CfMenuButton, keyof CfMenuButtonAttributes> & { [K in keyof CfMenuButton & keyof CfMenuButtonAttributes]?: CfMenuButton[K] } & { [K in keyof CfMenuButton & keyof CfMenuButtonAttributes as `attr:${K}`]?: CfMenuButtonAttributes[K] } & { [K in keyof CfMenuButton & keyof CfMenuButtonAttributes as `prop:${K}`]?: CfMenuButton[K] };
         "cf-menubar": Omit<CfMenubar, keyof CfMenubarAttributes> & { [K in keyof CfMenubar & keyof CfMenubarAttributes]?: CfMenubar[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `attr:${K}`]?: CfMenubarAttributes[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `prop:${K}`]?: CfMenubar[K] };
         "cf-meter-and-progress-chart": Omit<CfMeterAndProgressChart, keyof CfMeterAndProgressChartAttributes> & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes]?: CfMeterAndProgressChart[K] } & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes as `attr:${K}`]?: CfMeterAndProgressChartAttributes[K] } & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes as `prop:${K}`]?: CfMeterAndProgressChart[K] };
         "cf-meter-bar": Omit<CfMeterBar, keyof CfMeterBarAttributes> & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes]?: CfMeterBar[K] } & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes as `attr:${K}`]?: CfMeterBarAttributes[K] } & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes as `prop:${K}`]?: CfMeterBar[K] };
@@ -32638,7 +31236,6 @@ declare namespace LocalJSX {
         "cf-multi-series-line-chart": Omit<CfMultiSeriesLineChart, keyof CfMultiSeriesLineChartAttributes> & { [K in keyof CfMultiSeriesLineChart & keyof CfMultiSeriesLineChartAttributes]?: CfMultiSeriesLineChart[K] } & { [K in keyof CfMultiSeriesLineChart & keyof CfMultiSeriesLineChartAttributes as `attr:${K}`]?: CfMultiSeriesLineChartAttributes[K] } & { [K in keyof CfMultiSeriesLineChart & keyof CfMultiSeriesLineChartAttributes as `prop:${K}`]?: CfMultiSeriesLineChart[K] };
         "cf-multi-step-form": Omit<CfMultiStepForm, keyof CfMultiStepFormAttributes> & { [K in keyof CfMultiStepForm & keyof CfMultiStepFormAttributes]?: CfMultiStepForm[K] } & { [K in keyof CfMultiStepForm & keyof CfMultiStepFormAttributes as `attr:${K}`]?: CfMultiStepFormAttributes[K] } & { [K in keyof CfMultiStepForm & keyof CfMultiStepFormAttributes as `prop:${K}`]?: CfMultiStepForm[K] };
         "cf-multiselect": Omit<CfMultiselect, keyof CfMultiselectAttributes> & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes]?: CfMultiselect[K] } & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes as `attr:${K}`]?: CfMultiselectAttributes[K] } & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes as `prop:${K}`]?: CfMultiselect[K] };
-        "cf-no-results-state": Omit<CfNoResultsState, keyof CfNoResultsStateAttributes> & { [K in keyof CfNoResultsState & keyof CfNoResultsStateAttributes]?: CfNoResultsState[K] } & { [K in keyof CfNoResultsState & keyof CfNoResultsStateAttributes as `attr:${K}`]?: CfNoResultsStateAttributes[K] } & { [K in keyof CfNoResultsState & keyof CfNoResultsStateAttributes as `prop:${K}`]?: CfNoResultsState[K] };
         "cf-number-input": Omit<CfNumberInput, keyof CfNumberInputAttributes> & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes]?: CfNumberInput[K] } & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes as `attr:${K}`]?: CfNumberInputAttributes[K] } & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes as `prop:${K}`]?: CfNumberInput[K] };
         "cf-onboarding-tour": Omit<CfOnboardingTour, keyof CfOnboardingTourAttributes> & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes]?: CfOnboardingTour[K] } & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes as `attr:${K}`]?: CfOnboardingTourAttributes[K] } & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes as `prop:${K}`]?: CfOnboardingTour[K] };
         "cf-one-time-code-input": Omit<CfOneTimeCodeInput, keyof CfOneTimeCodeInputAttributes> & { [K in keyof CfOneTimeCodeInput & keyof CfOneTimeCodeInputAttributes]?: CfOneTimeCodeInput[K] } & { [K in keyof CfOneTimeCodeInput & keyof CfOneTimeCodeInputAttributes as `attr:${K}`]?: CfOneTimeCodeInputAttributes[K] } & { [K in keyof CfOneTimeCodeInput & keyof CfOneTimeCodeInputAttributes as `prop:${K}`]?: CfOneTimeCodeInput[K] };
@@ -32650,8 +31247,6 @@ declare namespace LocalJSX {
         "cf-password-input": Omit<CfPasswordInput, keyof CfPasswordInputAttributes> & { [K in keyof CfPasswordInput & keyof CfPasswordInputAttributes]?: CfPasswordInput[K] } & { [K in keyof CfPasswordInput & keyof CfPasswordInputAttributes as `attr:${K}`]?: CfPasswordInputAttributes[K] } & { [K in keyof CfPasswordInput & keyof CfPasswordInputAttributes as `prop:${K}`]?: CfPasswordInput[K] };
         "cf-password-strength": Omit<CfPasswordStrength, keyof CfPasswordStrengthAttributes> & { [K in keyof CfPasswordStrength & keyof CfPasswordStrengthAttributes]?: CfPasswordStrength[K] } & { [K in keyof CfPasswordStrength & keyof CfPasswordStrengthAttributes as `attr:${K}`]?: CfPasswordStrengthAttributes[K] } & { [K in keyof CfPasswordStrength & keyof CfPasswordStrengthAttributes as `prop:${K}`]?: CfPasswordStrength[K] };
         "cf-percent-sparkline": Omit<CfPercentSparkline, keyof CfPercentSparklineAttributes> & { [K in keyof CfPercentSparkline & keyof CfPercentSparklineAttributes]?: CfPercentSparkline[K] } & { [K in keyof CfPercentSparkline & keyof CfPercentSparklineAttributes as `attr:${K}`]?: CfPercentSparklineAttributes[K] } & { [K in keyof CfPercentSparkline & keyof CfPercentSparklineAttributes as `prop:${K}`]?: CfPercentSparkline[K] };
-        "cf-period-picker": Omit<CfPeriodPicker, keyof CfPeriodPickerAttributes> & { [K in keyof CfPeriodPicker & keyof CfPeriodPickerAttributes]?: CfPeriodPicker[K] } & { [K in keyof CfPeriodPicker & keyof CfPeriodPickerAttributes as `attr:${K}`]?: CfPeriodPickerAttributes[K] } & { [K in keyof CfPeriodPicker & keyof CfPeriodPickerAttributes as `prop:${K}`]?: CfPeriodPicker[K] };
-        "cf-period-selection": Omit<CfPeriodSelection, keyof CfPeriodSelectionAttributes> & { [K in keyof CfPeriodSelection & keyof CfPeriodSelectionAttributes]?: CfPeriodSelection[K] } & { [K in keyof CfPeriodSelection & keyof CfPeriodSelectionAttributes as `attr:${K}`]?: CfPeriodSelectionAttributes[K] } & { [K in keyof CfPeriodSelection & keyof CfPeriodSelectionAttributes as `prop:${K}`]?: CfPeriodSelection[K] };
         "cf-pie-chart": Omit<CfPieChart, keyof CfPieChartAttributes> & { [K in keyof CfPieChart & keyof CfPieChartAttributes]?: CfPieChart[K] } & { [K in keyof CfPieChart & keyof CfPieChartAttributes as `attr:${K}`]?: CfPieChartAttributes[K] } & { [K in keyof CfPieChart & keyof CfPieChartAttributes as `prop:${K}`]?: CfPieChart[K] };
         "cf-plain-text": Omit<CfPlainText, keyof CfPlainTextAttributes> & { [K in keyof CfPlainText & keyof CfPlainTextAttributes]?: CfPlainText[K] } & { [K in keyof CfPlainText & keyof CfPlainTextAttributes as `attr:${K}`]?: CfPlainTextAttributes[K] } & { [K in keyof CfPlainText & keyof CfPlainTextAttributes as `prop:${K}`]?: CfPlainText[K] };
         "cf-popover": Omit<CfPopover, keyof CfPopoverAttributes> & { [K in keyof CfPopover & keyof CfPopoverAttributes]?: CfPopover[K] } & { [K in keyof CfPopover & keyof CfPopoverAttributes as `attr:${K}`]?: CfPopoverAttributes[K] } & { [K in keyof CfPopover & keyof CfPopoverAttributes as `prop:${K}`]?: CfPopover[K] };
@@ -32669,7 +31264,6 @@ declare namespace LocalJSX {
         "cf-radial-line-chart": Omit<CfRadialLineChart, keyof CfRadialLineChartAttributes> & { [K in keyof CfRadialLineChart & keyof CfRadialLineChartAttributes]?: CfRadialLineChart[K] } & { [K in keyof CfRadialLineChart & keyof CfRadialLineChartAttributes as `attr:${K}`]?: CfRadialLineChartAttributes[K] } & { [K in keyof CfRadialLineChart & keyof CfRadialLineChartAttributes as `prop:${K}`]?: CfRadialLineChart[K] };
         "cf-radio-group": Omit<CfRadioGroup, keyof CfRadioGroupAttributes> & { [K in keyof CfRadioGroup & keyof CfRadioGroupAttributes]?: CfRadioGroup[K] } & { [K in keyof CfRadioGroup & keyof CfRadioGroupAttributes as `attr:${K}`]?: CfRadioGroupAttributes[K] } & { [K in keyof CfRadioGroup & keyof CfRadioGroupAttributes as `prop:${K}`]?: CfRadioGroup[K] };
         "cf-range-bar-chart": Omit<CfRangeBarChart, keyof CfRangeBarChartAttributes> & { [K in keyof CfRangeBarChart & keyof CfRangeBarChartAttributes]?: CfRangeBarChart[K] } & { [K in keyof CfRangeBarChart & keyof CfRangeBarChartAttributes as `attr:${K}`]?: CfRangeBarChartAttributes[K] } & { [K in keyof CfRangeBarChart & keyof CfRangeBarChartAttributes as `prop:${K}`]?: CfRangeBarChart[K] };
-        "cf-range-slider": Omit<CfRangeSlider, keyof CfRangeSliderAttributes> & { [K in keyof CfRangeSlider & keyof CfRangeSliderAttributes]?: CfRangeSlider[K] } & { [K in keyof CfRangeSlider & keyof CfRangeSliderAttributes as `attr:${K}`]?: CfRangeSliderAttributes[K] } & { [K in keyof CfRangeSlider & keyof CfRangeSliderAttributes as `prop:${K}`]?: CfRangeSlider[K] };
         "cf-ranked-bar-list": Omit<CfRankedBarList, keyof CfRankedBarListAttributes> & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes]?: CfRankedBarList[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `attr:${K}`]?: CfRankedBarListAttributes[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `prop:${K}`]?: CfRankedBarList[K] };
         "cf-rating-input": Omit<CfRatingInput, keyof CfRatingInputAttributes> & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes]?: CfRatingInput[K] } & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes as `attr:${K}`]?: CfRatingInputAttributes[K] } & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes as `prop:${K}`]?: CfRatingInput[K] };
         "cf-region-map": Omit<CfRegionMap, keyof CfRegionMapAttributes> & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes]?: CfRegionMap[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `attr:${K}`]?: CfRegionMapAttributes[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `prop:${K}`]?: CfRegionMap[K] };
@@ -32698,7 +31292,7 @@ declare namespace LocalJSX {
         "cf-signature-block": Omit<CfSignatureBlock, keyof CfSignatureBlockAttributes> & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes]?: CfSignatureBlock[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `attr:${K}`]?: CfSignatureBlockAttributes[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `prop:${K}`]?: CfSignatureBlock[K] };
         "cf-signature-block-signer": Omit<CfSignatureBlockSigner, keyof CfSignatureBlockSignerAttributes> & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes]?: CfSignatureBlockSigner[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `attr:${K}`]?: CfSignatureBlockSignerAttributes[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `prop:${K}`]?: CfSignatureBlockSigner[K] };
         "cf-site-identifier": Omit<CfSiteIdentifier, keyof CfSiteIdentifierAttributes> & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes]?: CfSiteIdentifier[K] } & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes as `attr:${K}`]?: CfSiteIdentifierAttributes[K] } & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes as `prop:${K}`]?: CfSiteIdentifier[K] };
-        "cf-skeleton-loader": Omit<CfSkeletonLoader, keyof CfSkeletonLoaderAttributes> & { [K in keyof CfSkeletonLoader & keyof CfSkeletonLoaderAttributes]?: CfSkeletonLoader[K] } & { [K in keyof CfSkeletonLoader & keyof CfSkeletonLoaderAttributes as `attr:${K}`]?: CfSkeletonLoaderAttributes[K] } & { [K in keyof CfSkeletonLoader & keyof CfSkeletonLoaderAttributes as `prop:${K}`]?: CfSkeletonLoader[K] };
+        "cf-skeleton": Omit<CfSkeleton, keyof CfSkeletonAttributes> & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes]?: CfSkeleton[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `attr:${K}`]?: CfSkeletonAttributes[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `prop:${K}`]?: CfSkeleton[K] };
         "cf-slider": Omit<CfSlider, keyof CfSliderAttributes> & { [K in keyof CfSlider & keyof CfSliderAttributes]?: CfSlider[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `attr:${K}`]?: CfSliderAttributes[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `prop:${K}`]?: CfSlider[K] };
         "cf-source-reference-line": Omit<CfSourceReferenceLine, keyof CfSourceReferenceLineAttributes> & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes]?: CfSourceReferenceLine[K] } & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes as `attr:${K}`]?: CfSourceReferenceLineAttributes[K] } & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes as `prop:${K}`]?: CfSourceReferenceLine[K] };
         "cf-sparkline": Omit<CfSparkline, keyof CfSparklineAttributes> & { [K in keyof CfSparkline & keyof CfSparklineAttributes]?: CfSparkline[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `attr:${K}`]?: CfSparklineAttributes[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `prop:${K}`]?: CfSparkline[K] };
@@ -32709,9 +31303,7 @@ declare namespace LocalJSX {
         "cf-stacked-bar-chart": Omit<CfStackedBarChart, keyof CfStackedBarChartAttributes> & { [K in keyof CfStackedBarChart & keyof CfStackedBarChartAttributes]?: CfStackedBarChart[K] } & { [K in keyof CfStackedBarChart & keyof CfStackedBarChartAttributes as `attr:${K}`]?: CfStackedBarChartAttributes[K] } & { [K in keyof CfStackedBarChart & keyof CfStackedBarChartAttributes as `prop:${K}`]?: CfStackedBarChart[K] };
         "cf-stacked-column-chart": Omit<CfStackedColumnChart, keyof CfStackedColumnChartAttributes> & { [K in keyof CfStackedColumnChart & keyof CfStackedColumnChartAttributes]?: CfStackedColumnChart[K] } & { [K in keyof CfStackedColumnChart & keyof CfStackedColumnChartAttributes as `attr:${K}`]?: CfStackedColumnChartAttributes[K] } & { [K in keyof CfStackedColumnChart & keyof CfStackedColumnChartAttributes as `prop:${K}`]?: CfStackedColumnChart[K] };
         "cf-stat-block": Omit<CfStatBlock, keyof CfStatBlockAttributes> & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes]?: CfStatBlock[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `attr:${K}`]?: CfStatBlockAttributes[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `prop:${K}`]?: CfStatBlock[K] };
-        "cf-status-card": Omit<CfStatusCard, keyof CfStatusCardAttributes> & { [K in keyof CfStatusCard & keyof CfStatusCardAttributes]?: CfStatusCard[K] } & { [K in keyof CfStatusCard & keyof CfStatusCardAttributes as `attr:${K}`]?: CfStatusCardAttributes[K] } & { [K in keyof CfStatusCard & keyof CfStatusCardAttributes as `prop:${K}`]?: CfStatusCard[K] };
-        "cf-status-dot": Omit<CfStatusDot, keyof CfStatusDotAttributes> & { [K in keyof CfStatusDot & keyof CfStatusDotAttributes]?: CfStatusDot[K] } & { [K in keyof CfStatusDot & keyof CfStatusDotAttributes as `attr:${K}`]?: CfStatusDotAttributes[K] } & { [K in keyof CfStatusDot & keyof CfStatusDotAttributes as `prop:${K}`]?: CfStatusDot[K] };
-        "cf-status-indicator": Omit<CfStatusIndicator, keyof CfStatusIndicatorAttributes> & { [K in keyof CfStatusIndicator & keyof CfStatusIndicatorAttributes]?: CfStatusIndicator[K] } & { [K in keyof CfStatusIndicator & keyof CfStatusIndicatorAttributes as `attr:${K}`]?: CfStatusIndicatorAttributes[K] } & { [K in keyof CfStatusIndicator & keyof CfStatusIndicatorAttributes as `prop:${K}`]?: CfStatusIndicator[K] };
+        "cf-status": Omit<CfStatus, keyof CfStatusAttributes> & { [K in keyof CfStatus & keyof CfStatusAttributes]?: CfStatus[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `attr:${K}`]?: CfStatusAttributes[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `prop:${K}`]?: CfStatus[K] };
         "cf-status-notice": Omit<CfStatusNotice, keyof CfStatusNoticeAttributes> & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes]?: CfStatusNotice[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `attr:${K}`]?: CfStatusNoticeAttributes[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `prop:${K}`]?: CfStatusNotice[K] };
         "cf-status-page": Omit<CfStatusPage, keyof CfStatusPageAttributes> & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes]?: CfStatusPage[K] } & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes as `attr:${K}`]?: CfStatusPageAttributes[K] } & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes as `prop:${K}`]?: CfStatusPage[K] };
         "cf-status-service": Omit<CfStatusService, keyof CfStatusServiceAttributes> & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes]?: CfStatusService[K] } & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes as `attr:${K}`]?: CfStatusServiceAttributes[K] } & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes as `prop:${K}`]?: CfStatusService[K] };
@@ -32719,7 +31311,6 @@ declare namespace LocalJSX {
         "cf-stepper": Omit<CfStepper, keyof CfStepperAttributes> & { [K in keyof CfStepper & keyof CfStepperAttributes]?: CfStepper[K] } & { [K in keyof CfStepper & keyof CfStepperAttributes as `attr:${K}`]?: CfStepperAttributes[K] } & { [K in keyof CfStepper & keyof CfStepperAttributes as `prop:${K}`]?: CfStepper[K] };
         "cf-stepper-step": Omit<CfStepperStep, keyof CfStepperStepAttributes> & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes]?: CfStepperStep[K] } & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes as `attr:${K}`]?: CfStepperStepAttributes[K] } & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes as `prop:${K}`]?: CfStepperStep[K] };
         "cf-success-callout": Omit<CfSuccessCallout, keyof CfSuccessCalloutAttributes> & { [K in keyof CfSuccessCallout & keyof CfSuccessCalloutAttributes]?: CfSuccessCallout[K] } & { [K in keyof CfSuccessCallout & keyof CfSuccessCalloutAttributes as `attr:${K}`]?: CfSuccessCalloutAttributes[K] } & { [K in keyof CfSuccessCallout & keyof CfSuccessCalloutAttributes as `prop:${K}`]?: CfSuccessCallout[K] };
-        "cf-summary-card": Omit<CfSummaryCard, keyof CfSummaryCardAttributes> & { [K in keyof CfSummaryCard & keyof CfSummaryCardAttributes]?: CfSummaryCard[K] } & { [K in keyof CfSummaryCard & keyof CfSummaryCardAttributes as `attr:${K}`]?: CfSummaryCardAttributes[K] } & { [K in keyof CfSummaryCard & keyof CfSummaryCardAttributes as `prop:${K}`]?: CfSummaryCard[K] };
         "cf-switch": Omit<CfSwitch, keyof CfSwitchAttributes> & { [K in keyof CfSwitch & keyof CfSwitchAttributes]?: CfSwitch[K] } & { [K in keyof CfSwitch & keyof CfSwitchAttributes as `attr:${K}`]?: CfSwitchAttributes[K] } & { [K in keyof CfSwitch & keyof CfSwitchAttributes as `prop:${K}`]?: CfSwitch[K] };
         "cf-table": Omit<CfTable, keyof CfTableAttributes> & { [K in keyof CfTable & keyof CfTableAttributes]?: CfTable[K] } & { [K in keyof CfTable & keyof CfTableAttributes as `attr:${K}`]?: CfTableAttributes[K] } & { [K in keyof CfTable & keyof CfTableAttributes as `prop:${K}`]?: CfTable[K] };
         "cf-table-of-contents": Omit<CfTableOfContents, keyof CfTableOfContentsAttributes> & { [K in keyof CfTableOfContents & keyof CfTableOfContentsAttributes]?: CfTableOfContents[K] } & { [K in keyof CfTableOfContents & keyof CfTableOfContentsAttributes as `attr:${K}`]?: CfTableOfContentsAttributes[K] } & { [K in keyof CfTableOfContents & keyof CfTableOfContentsAttributes as `prop:${K}`]?: CfTableOfContents[K] };
@@ -32788,7 +31379,7 @@ declare module "@stencil/core" {
              * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
              * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
              * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-             * and a hyphen in front when `name` is set.
+             * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
              * @fires input - Native input event, on each change to the text of a field.
              * @fires change - When the user commits a change to a field.
              * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
@@ -32860,6 +31451,12 @@ declare module "@stencil/core" {
              * it goes.
              */
             "cf-back-link": LocalJSX.IntrinsicElements["cf-back-link"] & JSXBase.HTMLAttributes<HTMLCfBackLinkElement>;
+            /**
+             * Shows a count or a short word beside another element, such as 47 beside "Findings" or "Beta" beside the name of a feature.
+             * A `count` is written with the number marks of the page, and one above `max` is cut to "99+". A screen reader hears the whole count, and what it
+             * counts when `counts` says it.
+             */
+            "cf-badge": LocalJSX.IntrinsicElements["cf-badge"] & JSXBase.HTMLAttributes<HTMLCfBadgeElement>;
             /**
              * A chart that compares one value across categories as vertical bars. `references` is [{ value, label, variant }] and
              * draws a reference line for each. `annotations` is [{ label, text }] and labels the bar of the category with that label.
@@ -33161,11 +31758,6 @@ declare module "@stencil/core" {
              */
             "cf-connector": LocalJSX.IntrinsicElements["cf-connector"] & JSXBase.HTMLAttributes<HTMLCfConnectorElement>;
             /**
-             * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
-             * answers. All content is set with attributes.
-             */
-            "cf-contact-card": LocalJSX.IntrinsicElements["cf-contact-card"] & JSXBase.HTMLAttributes<HTMLCfContactCardElement>;
-            /**
              * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a
              * visible control.
              * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
@@ -33176,11 +31768,6 @@ declare module "@stencil/core" {
              * @fires cf-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
              */
             "cf-context-menu": LocalJSX.IntrinsicElements["cf-context-menu"] & JSXBase.HTMLAttributes<HTMLCfContextMenuElement>;
-            /**
-             * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
-             * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
-             */
-            "cf-count-pill": LocalJSX.IntrinsicElements["cf-count-pill"] & JSXBase.HTMLAttributes<HTMLCfCountPillElement>;
             /**
              * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
              * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
@@ -33222,16 +31809,9 @@ declare module "@stencil/core" {
              */
             "cf-data-table": LocalJSX.IntrinsicElements["cf-data-table"] & JSXBase.HTMLAttributes<HTMLCfDataTableElement>;
             /**
-             * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
-             * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
-             * while the date is incomplete.
-             * @fires input - Native input event, on each change to a field.
-             * @fires change - When the user finishes a field and the date has changed.
-             */
-            "cf-date-input": LocalJSX.IntrinsicElements["cf-date-input"] & JSXBase.HTMLAttributes<HTMLCfDateInputElement>;
-            /**
-             * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
-             * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+             * A text field for a date, with a button that opens a calendar. It reads a date in any common form: `10/30/2026`,
+             * `30 October 2026`, `Oct 30 2026`, `2026-10-30`, `103026`, `today`. When the user leaves the field, it writes the date in the
+             * format of the page and shows it in words. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
              * WAI-ARIA Authoring Practices.
              * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
              * @fires input - When the user types, or chooses a date in the calendar.
@@ -33241,7 +31821,8 @@ declare module "@stencil/core" {
             /**
              * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
              * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
-             * `start-name` and `end-name` when those are set. The end is never before the start.
+             * `start-name` and `end-name` when those are set. The end is never before the start. With `presets`, the popup also
+             * offers ready ranges, such as the last 30 days or the last fiscal year, and works out their dates.
              * @fires input - When the user types, or chooses a date in the calendar.
              * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
              */
@@ -33321,12 +31902,6 @@ declare module "@stencil/core" {
              */
             "cf-donut-chart": LocalJSX.IntrinsicElements["cf-donut-chart"] & JSXBase.HTMLAttributes<HTMLCfDonutChartElement>;
             /**
-             * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
-             * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
-             * (larger type for a cover).
-             */
-            "cf-draft-marker": LocalJSX.IntrinsicElements["cf-draft-marker"] & JSXBase.HTMLAttributes<HTMLCfDraftMarkerElement>;
-            /**
              * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
              * dialog element and `showModal()`.
              * @fires cf-open - When the drawer has opened and focus has moved inside.
@@ -33349,6 +31924,8 @@ declare module "@stencil/core" {
             "cf-drill-down": LocalJSX.IntrinsicElements["cf-drill-down"] & JSXBase.HTMLAttributes<HTMLCfDrillDownElement>;
             /**
              * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+             * The button shows its label and a chevron. `icon-start` puts an icon before the label, and `show="icon"` shows only the icon: 3 dots when there is no other.
+             * With `icon-start="menu"`, for the navigation of a narrow header, the button is named "Menu" and its icon becomes a cross while the menu is open.
              * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
              * submenu. `divider: true` draws a line above the item.
              * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
@@ -33367,8 +31944,12 @@ declare module "@stencil/core" {
              */
             "cf-echart": LocalJSX.IntrinsicElements["cf-echart"] & JSXBase.HTMLAttributes<HTMLCfEchartElement>;
             /**
-             * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
-             * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
+             * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
+             * buttons go in the `actions` slot.
+             * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
+             * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
+             * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
+             * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
              */
             "cf-empty-state": LocalJSX.IntrinsicElements["cf-empty-state"] & JSXBase.HTMLAttributes<HTMLCfEmptyStateElement>;
             /**
@@ -33390,21 +31971,6 @@ declare module "@stencil/core" {
              * and its content. The content is text or a link.
              */
             "cf-error-page-help-item": LocalJSX.IntrinsicElements["cf-error-page-help-item"] & JSXBase.HTMLAttributes<HTMLCfErrorPageHelpItemElement>;
-            /**
-             * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
-             * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
-             * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
-             * error is not, and its heading is a level 1 heading unless `heading-level` says otherwise.
-             * @fires retry - The user selected Try again. The page repeats the request and sets `retrying` while it runs.
-             */
-            "cf-error-state": LocalJSX.IntrinsicElements["cf-error-state"] & JSXBase.HTMLAttributes<HTMLCfErrorStateElement>;
-            /**
-             * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
-             * appear, so a screen reader reads the problem first.
-             * @fires cf-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
-             * handle the move to the field yourself.
-             */
-            "cf-error-summary": LocalJSX.IntrinsicElements["cf-error-summary"] & JSXBase.HTMLAttributes<HTMLCfErrorSummaryElement>;
             /**
              * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
              * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
@@ -33440,29 +32006,18 @@ declare module "@stencil/core" {
              */
             "cf-file-upload": LocalJSX.IntrinsicElements["cf-file-upload"] & JSXBase.HTMLAttributes<HTMLCfFileUploadElement>;
             /**
-             * The row of filter controls above a data list. The controls go in the default slot and the search field in the
-             * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
-             * narrow container the filters move into a drawer behind a "Filters" button.
+             * A filter bar lets a person narrow down a long list. You put a search field and other fields in it, and the bar does the rest: it shows what is
+             * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
+             * little room.
+             * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
+             * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
              * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
              * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
-             * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
-             * and `total`.
+             * `input` and `change` events of the controls.
              * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
              * lists the active filters as `{ name, label, value, text, search }`.
              */
             "cf-filter-bar": LocalJSX.IntrinsicElements["cf-filter-bar"] & JSXBase.HTMLAttributes<HTMLCfFilterBarElement>;
-            /**
-             * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
-             * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
-             * `count-text`, and puts the results (a table or a list) between the tags.
-             * The controls of the filters, usually `cf-select`, go in the `filters` slot. On a narrow container they sit in a
-             * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
-             * search. The Filters button counts every tag, the search tag too.
-             * @fires cf-search-change - On each change of the search text. `detail.value` is the text.
-             * @fires cf-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
-             * @fires cf-clear-all - When the user chooses Clear all.
-             */
-            "cf-filtering-and-search": LocalJSX.IntrinsicElements["cf-filtering-and-search"] & JSXBase.HTMLAttributes<HTMLCfFilteringAndSearchElement>;
             /**
              * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
              * The group stays in a corner of the window while the page scrolls. Place it last in the page for a bottom corner, where it takes its own room at the end, so it
@@ -33488,6 +32043,18 @@ declare module "@stencil/core" {
              */
             "cf-footnote-ref": LocalJSX.IntrinsicElements["cf-footnote-ref"] & JSXBase.HTMLAttributes<HTMLCfFootnoteRefElement>;
             /**
+             * A form that checks its answers, shows or hides fields by what was entered, and says what to fix. Put it around a `form` or inside one, around the
+             * fields. It works with the fields of this library and with native ones, by their `name`. The page gets the `submit` event of its form only when every answer is fine.
+             * `rules` holds the rules by field name. `required`, `minLength`, `maxLength`, `min`, `max`, `after`, `before`, `format`, `pattern` and `same` check an
+             * answer, `check` is a function of the page that may ask a server, and `message` takes the place of a standard message. `show`, `required` and
+             * `disabled` take a condition on other answers, such as `{ "contact": "phone" }`. An element with `data-field="name"` is a group that `show` and
+             * `disabled` work for.
+             * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
+             * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
+             * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+             */
+            "cf-form": LocalJSX.IntrinsicElements["cf-form"] & JSXBase.HTMLAttributes<HTMLCfFormElement>;
+            /**
              * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
              * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
              * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
@@ -33503,7 +32070,7 @@ declare module "@stencil/core" {
              */
             "cf-form-layout": LocalJSX.IntrinsicElements["cf-form-layout"] & JSXBase.HTMLAttributes<HTMLCfFormLayoutElement>;
             /**
-             * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+             * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
              * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
              * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
              * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
@@ -33756,12 +32323,6 @@ declare module "@stencil/core" {
              */
             "cf-live-region-announcer": LocalJSX.IntrinsicElements["cf-live-region-announcer"] & JSXBase.HTMLAttributes<HTMLCfLiveRegionAnnouncerElement>;
             /**
-             * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
-             * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
-             * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
-             */
-            "cf-loading-state": LocalJSX.IntrinsicElements["cf-loading-state"] & JSXBase.HTMLAttributes<HTMLCfLoadingStateElement>;
-            /**
              * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
              * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
              * follows the width of the element.
@@ -33775,16 +32336,6 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
              */
             "cf-matrix-grid": LocalJSX.IntrinsicElements["cf-matrix-grid"] & JSXBase.HTMLAttributes<HTMLCfMatrixGridElement>;
-            /**
-             * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring Practices and works like `cf-dropdown-menu`.
-             * Use it for the menu of a narrow header. Use `cf-dropdown-menu` for a group of actions on a page.
-             * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
-             * submenu.
-             * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
-             * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-             * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
-             */
-            "cf-menu-button": LocalJSX.IntrinsicElements["cf-menu-button"] & JSXBase.HTMLAttributes<HTMLCfMenuButtonElement>;
             /**
              * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
              * Authoring Practices.
@@ -33861,13 +32412,6 @@ declare module "@stencil/core" {
              * @fires change - When the user adds or removes an option.
              */
             "cf-multiselect": LocalJSX.IntrinsicElements["cf-multiselect"] & JSXBase.HTMLAttributes<HTMLCfMultiselectElement>;
-            /**
-             * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
-             * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
-             * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
-             * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
-             */
-            "cf-no-results-state": LocalJSX.IntrinsicElements["cf-no-results-state"] & JSXBase.HTMLAttributes<HTMLCfNoResultsStateElement>;
             /**
              * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
              * and checks the number when the user leaves the field.
@@ -33948,30 +32492,6 @@ declare module "@stencil/core" {
              * `cf-sparkline`: the height is 1.5em and the width is 6em unless the container sets it. The large size is 3em by 12em.
              */
             "cf-percent-sparkline": LocalJSX.IntrinsicElements["cf-percent-sparkline"] & JSXBase.HTMLAttributes<HTMLCfPercentSparklineElement>;
-            /**
-             * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
-             * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
-             * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
-             * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
-             * the reader's time zone when `time-zone` is not set.
-             * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
-             * @fires cf-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
-             * `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
-             * @fires cf-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
-             * lists `{ field, message }`.
-             */
-            "cf-period-picker": LocalJSX.IntrinsicElements["cf-period-picker"] & JSXBase.HTMLAttributes<HTMLCfPeriodPickerElement>;
-            /**
-             * Period selection lets a user choose the time period a page reports on, and states that period in words above the
-             * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
-             * element does not know the data: it fires `cf-period-change` with the new range, and the page puts the matching
-             * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
-             * reader's time zone when `time-zone` is not set, unless `today` is set.
-             * @fires cf-period-change - When the shown period changes, and once when the element first shows a period. Detail:
-             * `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
-             * the preset or `custom`.
-             */
-            "cf-period-selection": LocalJSX.IntrinsicElements["cf-period-selection"] & JSXBase.HTMLAttributes<HTMLCfPeriodSelectionElement>;
             /**
              * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
              * legend that lists each part's name, value, and share. It holds at most 5 parts: the smallest fold into "Other".
@@ -34079,13 +32599,6 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
              */
             "cf-range-bar-chart": LocalJSX.IntrinsicElements["cf-range-bar-chart"] & JSXBase.HTMLAttributes<HTMLCfRangeBarChartElement>;
-            /**
-             * A control that picks a lowest and a highest number on one track, such as a price range. A thumb never passes the
-             * other one. A press on the track moves the thumb that is closer. The control submits two values.
-             * @fires input - While the user moves a thumb.
-             * @fires change - When the user commits a value.
-             */
-            "cf-range-slider": LocalJSX.IntrinsicElements["cf-range-slider"] & JSXBase.HTMLAttributes<HTMLCfRangeSliderElement>;
             /**
              * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
              * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
@@ -34294,14 +32807,18 @@ declare module "@stencil/core" {
              */
             "cf-site-identifier": LocalJSX.IntrinsicElements["cf-site-identifier"] & JSXBase.HTMLAttributes<HTMLCfSiteIdentifierElement>;
             /**
-             * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
-             * `skeleton` slot, or pick a built-in layout with `preset`.
+             * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
+             * `loaded` is set, and then the content.
+             * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
+             * page can place several in an arrangement of its own.
              */
-            "cf-skeleton-loader": LocalJSX.IntrinsicElements["cf-skeleton-loader"] & JSXBase.HTMLAttributes<HTMLCfSkeletonLoaderElement>;
+            "cf-skeleton": LocalJSX.IntrinsicElements["cf-skeleton"] & JSXBase.HTMLAttributes<HTMLCfSkeletonElement>;
             /**
              * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
              * show a number field beside the track for an exact entry.
-             * @fires input - Native input event, while the user moves the thumb.
+             * With `range` it has two handles, for a lowest and a highest number, such as a price range. A handle never passes the other one. A press on the
+             * track moves the handle that is closer. It then submits two values.
+             * @fires input - Native input event, while the user moves a handle.
              * @fires change - When the user commits a value.
              */
             "cf-slider": LocalJSX.IntrinsicElements["cf-slider"] & JSXBase.HTMLAttributes<HTMLCfSliderElement>;
@@ -34363,20 +32880,12 @@ declare module "@stencil/core" {
              */
             "cf-stat-block": LocalJSX.IntrinsicElements["cf-stat-block"] & JSXBase.HTMLAttributes<HTMLCfStatBlockElement>;
             /**
-             * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
-             * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
+             * Names the state of one thing, such as a service or a request, in a word with a mark in the color of the state. `form` draws it as text with an icon,
+             * as a dot for a dense list, or as a pill that stands out in a table.
+             * `state` takes a health state and brings its word in the language of the page, its color and its icon. For any other state, write the word in `label`
+             * and choose the `tone`. When the word changes while the page is open, a screen reader says the new one.
              */
-            "cf-status-card": LocalJSX.IntrinsicElements["cf-status-card"] & JSXBase.HTMLAttributes<HTMLCfStatusCardElement>;
-            /**
-             * A status dot places a small colored circle before a word that states a state. The state word and the detail are
-             * attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.
-             */
-            "cf-status-dot": LocalJSX.IntrinsicElements["cf-status-dot"] & JSXBase.HTMLAttributes<HTMLCfStatusDotElement>;
-            /**
-             * The current state of one service or item as a glyph and a word. A change after the first render is announced
-             * politely and pulses the glyph once.
-             */
-            "cf-status-indicator": LocalJSX.IntrinsicElements["cf-status-indicator"] & JSXBase.HTMLAttributes<HTMLCfStatusIndicatorElement>;
+            "cf-status": LocalJSX.IntrinsicElements["cf-status"] & JSXBase.HTMLAttributes<HTMLCfStatusElement>;
             /**
              * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
              * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
@@ -34420,11 +32929,6 @@ declare module "@stencil/core" {
              * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
              */
             "cf-success-callout": LocalJSX.IntrinsicElements["cf-success-callout"] & JSXBase.HTMLAttributes<HTMLCfSuccessCalloutElement>;
-            /**
-             * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
-             * the full record. The heading, eyebrow, and link text are attributes. The rows are the `rows` property.
-             */
-            "cf-summary-card": LocalJSX.IntrinsicElements["cf-summary-card"] & JSXBase.HTMLAttributes<HTMLCfSummaryCardElement>;
             /**
              * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
              * "On" or "Off" word. It submits its value while it is on.

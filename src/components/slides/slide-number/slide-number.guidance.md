@@ -26,4 +26,4 @@
 
 - `slide-footer`: holds the number.
 - `page-number`: the equivalent for a printed page.
-- `content-slide`, `metric-slide`: layouts that place it.
+- The examples "Content slide" and "Metrics slide": slides that hold it.

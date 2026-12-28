@@ -31,5 +31,4 @@
 
 - `form-field`: the label, hint, and error structure of one field. A form field can itself be a fieldset.
 - `radio-group`, `checkbox-group`: groups of choices that render a fieldset.
-- `error-summary`: lists errors from every group at the top of the form.
-- `date-input`: a group of day, month, and year fields.
+- `form`: checks the answers and lists every problem at the top.

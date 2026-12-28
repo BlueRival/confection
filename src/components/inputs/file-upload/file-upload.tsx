@@ -100,7 +100,7 @@ export class CfFileUpload extends CfFormControl {
     });
   }
 
-  private problem(file: File): string {
+  private problemOf(file: File): string {
     if (!this.accepts(file)) {
       const names = this.typeNames;
       return textOf(this.host, 'typeNotAccepted', { article: articleFor(names[0] ?? ''), types: list(names, readerOf(this.host)) });
@@ -133,7 +133,7 @@ export class CfFileUpload extends CfFormControl {
       if (entries.some((e) => sameFile(e.file, file))) {
         continue;
       }
-      const error = this.problem(file);
+      const error = this.problemOf(file);
       entries.push({ id: this.nextId++, file, error });
       notes.push(error ? textOf(this.host, 'fileAddedWithError', { name: file.name, error }) : textOf(this.host, 'fileAdded', { name: file.name }));
     }
@@ -179,7 +179,7 @@ export class CfFileUpload extends CfFormControl {
       return;
     }
     const files = [...state.values()].filter((entry): entry is File => entry instanceof File);
-    this.entries = files.map((file) => ({ id: this.nextId++, file, error: this.problem(file) }));
+    this.entries = files.map((file) => ({ id: this.nextId++, file, error: this.problemOf(file) }));
   }
 
   protected override copyValidity(control: NativeControl): void {

@@ -130,7 +130,7 @@ describe('split panel behavior', () => {
 
   it('shows a loading placeholder in place of the panel body, and says the status and label to a screen reader', async () => {
     const { host } = await panel({ loading: true, status: 'Showing the details', label: 'Projects', loadingLabel: 'Fetching' });
-    expect(Reflect.get(inside(host, '[part="panel-body"] cf-skeleton-loader'), 'label')).toBe('Fetching');
+    expect(Reflect.get(inside(host, '[part="panel-body"] cf-skeleton'), 'label')).toBe('Fetching');
     expect(host.shadowRoot?.querySelector('slot[name="panel"]')).toBeNull();
     expect([inside(host, '[role="status"]').textContent, inside(host, 'section').getAttribute('aria-label')]).toEqual([
       'Showing the details',

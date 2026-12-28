@@ -6,7 +6,7 @@
 ## When not to use
 
 - A live service: show no tag. A finished service needs no label.
-- The health of a running system: use `status-pill`.
+- The health of a running system: use `status`.
 - A category such as an account or a service: use `tag`.
 - A count or a short state: use `badge`.
 - A notice about a planned change or an outage: use `alert-banner`.
@@ -28,6 +28,6 @@
 ## Related items
 
 - `tag`: a category label.
-- `status-pill`: the health of a running system.
+- `status`: the health of a running system.
 - `badge`: a count or a short state.
 - `cluster`: lays out a phase banner.

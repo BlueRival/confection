@@ -6,7 +6,6 @@ import {
   checkText,
   daysBetween,
   endOfWeek,
-  fiscalStartHint,
   fiscalYearEnd,
   fiscalYearOf,
   fiscalYearStart,
@@ -90,16 +89,16 @@ describe('a typed date', () => {
       '2026-07-04',
       '2026-10-30',
     ]);
-    expect(['02/30/2026', '13/01/2026', 'tomorrow', '10/30/26', '', null].map(read('en'))).toEqual(['', '', '', '', '', '']);
+    expect(['02/30/2026', '13/45/2026', 'soon', '10/30', '', null].map(read('en'))).toEqual(['', '', '', '', '', '']);
   });
 
   it('is read in the order of the language, and in its own digits', () => {
     expect([
       read('es')('30/10/2026'),
-      read('es')('10/30/2026'),
+      read('es')('03/04/2026'),
       read('ja')('2026/10/30'),
       read('ar')('\u0663\u0660/\u0661\u0660/\u0662\u0660\u0662\u0666'),
-    ]).toEqual(['2026-10-30', '', '2026-10-30', '2026-10-30']);
+    ]).toEqual(['2026-10-30', '2026-04-03', '2026-10-30', '2026-10-30']);
   });
 
   it('gets the message for its own problem, accepts both limits themselves, and has no problem when it is empty', () => {
@@ -145,13 +144,8 @@ const typed = (language: string, date: string, texts: readonly string[]): string
 
 describe('a date in the format of the brand or the page', () => {
   it('is read in the order of the format, whatever the language', () => {
-    expect(typed('en', 'DD/MM/YYYY', ['05/10/2026', '5.10.2026', '2026-10-05', '10/30/2026'])).toEqual([
-      '2026-10-05',
-      '2026-10-05',
-      '2026-10-05',
-      '',
-    ]);
-    expect(typed('en', 'YYYY-MM-DD', ['2026/10/5', '05/10/2026'])).toEqual(['2026-10-05', '']);
+    expect(typed('en', 'DD/MM/YYYY', ['05/10/2026', '5.10.2026', '2026-10-05', 'soon'])).toEqual(['2026-10-05', '2026-10-05', '2026-10-05', '']);
+    expect(typed('en', 'YYYY-MM-DD', ['2026/10/5', '2026.10.05'])).toEqual(['2026-10-05', '2026-10-05']);
   });
 
   it('is read with the name of a month, wherever it stands', () => {
@@ -182,6 +176,5 @@ describe('the fiscal year', () => {
     const july = readerFor('en', 'fiscalYearStart: July');
     expect([fiscalYearOf('2026-06-30', 'en'), fiscalYearOf('2026-06-30', july), fiscalYearOf('2026-07-01', july)]).toEqual([2026, 2026, 2027]);
     expect([fiscalYearStart(2027, july), fiscalYearEnd(2027, july), fiscalYearEnd(2026, 'en')]).toEqual(['2026-07-01', '2027-06-30', '2026-12-31']);
-    expect(fiscalStartHint(readerFor('en', 'uk; fiscalYearStart: April'))).toContain('1 April');
   });
 });

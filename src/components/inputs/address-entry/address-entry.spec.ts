@@ -29,7 +29,9 @@ const errorsShown = (host: HTMLElement): Record<string, string> =>
       .map((name) => [name, String(Reflect.get(field(host, name), 'error'))])
       .filter(([, message]) => message !== ''),
   );
-const summary = (host: HTMLElement): SettingValue => Reflect.get(inside(host, '[part="error-summary"]'), 'errors');
+// The problems that the summary lists, as the page would give them.
+const summary = (host: HTMLElement): SettingValue =>
+  allInside(host, '.cf-error-summary__link').map((link) => ({ href: link.getAttribute('href') ?? '', message: link.textContent }));
 
 // A person types in a field of the address, as the field inside it reports it.
 const typeIn = (host: HTMLElement, name: string, text: string): Promise<Event> => {
@@ -146,7 +148,7 @@ describe('address-entry', () => {
     await send(host, new Event('x'));
     await typeIn(host, 'street', '1 Main Street');
     expect(errorsShown(host)).toEqual({ city: 'Enter a city', zip: 'Enter a ZIP code' });
-    expect(Reflect.get(inside(host, '[part="error-summary"]'), 'errors')).toHaveLength(3);
+    expect(summary(host)).toHaveLength(3);
     await typeIn(host, 'zip', '801');
     expect(errorsShown(host)['zip']).toBe(ZIP_HELP);
     await typeIn(host, 'city', 'Denver');

@@ -8,17 +8,20 @@ import { Icon } from '../icon/icon';
 import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../skeleton';
 import { marked } from '../text-kinds';
 import { cellClasses, dataTableCheckbox, sortRows, drawnCell } from './data-table.helpers';
-import type { DataColumn, DataRow, SelectedIds, SkeletonColumn, SortDirection } from './data-table.types';
+import type { DataColumn, DataRow, RowFilter, SelectedIds, SkeletonColumn, SortDirection } from './data-table.types';
+import { filterRows } from './filter-rows';
 import { detailRow, toggleCell, toggleHead } from './row-detail';
 import { resizeObserver } from '../observers';
 import { textOf } from '../language/language';
 import { fieldChecked, targetOf } from '../event-target';
+import { ROWS_DRAWN } from '../drawn';
 
 const SKELETON_WIDTHS = ['', 'medium', 'short'];
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
   columns: [] as DataColumn[],
   rows: [] as DataRow[],
+  filters: [] as RowFilter[],
   selectedIds: [] as SelectedIds,
   openIds: [] as SelectedIds,
 };
@@ -28,6 +31,8 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   @Prop({ mutable: true }) columns: DataColumn[] = [];
   /** The rows to show, as a list. */
   @Prop({ mutable: true }) rows: DataRow[] = [];
+  /** Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored. */
+  @Prop({ mutable: true }) filters: RowFilter[] = [];
   /** The caption that names the table. */
   @Prop() caption = '';
   /** Hides the caption visually. It stays available to screen readers. */
@@ -85,6 +90,8 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
 
   private readonly captionId = `caption-${Math.random().toString(36).slice(2, 8)}`;
   private selectionChanged = false;
+  // The rows that pass the filters, in the order the page gave.
+  private passing: DataRow[] = [];
   private resizer?: ResizeObserver;
   private watched: Element | null = null;
 
@@ -141,10 +148,13 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   componentWillRender(): void {
     applyDefaults<CfDataTableBase>(this, DEFAULTS);
     const sorted = !this.serverSide && this.sortKey && this.sortDirection !== 'none';
-    this.sortedRows = sorted ? sortRows(this.rows, this.sortKey, this.sortDirection) : this.rows;
+    const keys = this.columns.map(({ key }) => key);
+    this.passing = this.serverSide || !this.filters.length ? this.rows : filterRows(this.rows, keys, this.filters);
+    this.sortedRows = sorted ? sortRows(this.passing, this.sortKey, this.sortDirection) : this.passing;
   }
 
   componentDidRender(): void {
+    this.host.dispatchEvent(new globalThis.Event(ROWS_DRAWN, { bubbles: true, composed: true }));
     this.watchSize();
     // Column widths come from data, so they are set on the col elements here.
     this.host.shadowRoot?.querySelectorAll<HTMLTableColElement>('col[data-key]').forEach((col) => {
@@ -189,9 +199,12 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
     this.setSelection(next, textOf(this.host, 'numberSelected', { count: next.length }));
   }
 
+  // The box for all rows is for those that show. A selected row that a filter hides keeps its place in the selection.
   private toggleAll(checked: boolean): void {
-    const ids = checked ? this.rows.map((row) => row.id) : [];
-    this.setSelection(ids, textOf(this.host, checked ? 'allRowsSelected' : 'selectionCleared', { count: ids.length }));
+    const shown = this.passing.map((row) => row.id);
+    const others = this.selectedIds.filter((id) => !shown.includes(id));
+    const text = checked ? 'allRowsSelected' : others.length > 0 ? 'numberSelected' : 'selectionCleared';
+    this.setSelection(checked ? [...others, ...shown] : others, textOf(this.host, text, { count: checked ? shown.length : others.length }));
   }
 
   /** Clears the selection, fires `cf-selection-change`, and moves focus to the select all checkbox. */
@@ -249,7 +262,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
     if (!this.selectable) {
       return null;
     }
-    const all = this.rows.length > 0 && this.selectedIds.length === this.rows.length;
+    const all = this.passing.length > 0 && this.passing.every((row) => this.selectedIds.includes(row.id));
     const some = this.selectedIds.length > 0 && !all;
     return (
       <th scope="col" class="cf-table__header-cell cf-data-table__select-head">
@@ -258,7 +271,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
             label: textOf(this.host, 'selectAllRows'),
             checked: all,
             indeterminate: some,
-            disabled: this.loading || this.rows.length === 0,
+            disabled: this.loading || this.passing.length === 0,
             onChange: (e) => this.toggleAll(fieldChecked(e)),
           })}
         </label>

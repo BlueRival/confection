@@ -99,15 +99,15 @@ describe('confirmation-dialog', () => {
     expect(Reflect.get(part(host, 'confirm-text'), 'value')).toBe('');
   });
 
-  it('shows the message, the labels it is given, and a warning icon and a warning button for the warning variant', async () => {
-    const { host } = await asking({ variant: 'warning', confirmLabel: 'Delete it', cancelLabel: 'Keep it' });
+  it('shows the message, the labels it is given, and an icon and a button in the color of the variant', async () => {
+    const { host } = await asking({ variant: 'destructive', confirmLabel: 'Delete it', cancelLabel: 'Keep it' });
     expect([textsOf(host, '[part="message"]'), textsOf(host, '[part="confirm-button"]'), textsOf(host, '[part="cancel-button"]')]).toEqual([
       ['This cannot be undone.'],
       ['Delete it'],
       ['Keep it'],
     ]);
     expect([Reflect.get(part(host, 'confirm-button'), 'variant'), host.shadowRoot?.querySelector('.cf-confirmation-dialog__icon') === null]).toEqual([
-      'warning',
+      'destructive',
       false,
     ]);
     const plain = await asking();

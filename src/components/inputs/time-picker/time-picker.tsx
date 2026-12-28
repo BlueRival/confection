@@ -1,5 +1,5 @@
 // A text field for a time of day, with a list of times. It renders the form field, the text input, the combobox, and the time picker inside its shadow root.
-import { AttachInternals, Component, Element, Method, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { CfComboboxBase } from '../../../shared/combobox/combobox-base';
@@ -162,7 +162,7 @@ export class CfTimePicker extends CfComboboxBase {
   }
 
   protected override copyValidity(control: NativeControl): void {
-    const problem = this.error || this._problem || this.currentProblem;
+    const problem = this.error || this._problem || this.problem;
     if (problem) {
       this.internals.setValidity({ customError: true }, problem, control);
     } else if (this.required && !this.value) {
@@ -173,7 +173,7 @@ export class CfTimePicker extends CfComboboxBase {
   }
 
   // What is wrong with the text now, even before the user has left the field.
-  private get currentProblem(): string {
+  override get problem(): string {
     const { value, problem } = parseTime(this._text, this.reader);
     if (problem) {
       return problem;
@@ -182,12 +182,6 @@ export class CfTimePicker extends CfComboboxBase {
       return textOf(this.reader, 'timeBetween', { from: formatTime(this.min, this.reader), to: formatTime(this.max, this.reader) });
     }
     return '';
-  }
-
-  /** What is wrong with the typed time, in words that state the fix. It is empty when nothing is wrong. It shows nothing and moves no focus. */
-  @Method()
-  async getProblem(): Promise<string> {
-    return this.currentProblem;
   }
 
   override componentWillRender(): void {
@@ -255,7 +249,7 @@ export class CfTimePicker extends CfComboboxBase {
     }
     this.editing = false;
     this._query = '';
-    this._problem = this.currentProblem;
+    this._problem = this.problem;
     if (this.value && !this._problem) {
       this._text = formatTime(this.value, this.reader);
     }

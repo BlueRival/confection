@@ -7,7 +7,7 @@
 
 - A label inside the slide body: use a text style.
 - A document eyebrow: use `eyebrow-label`.
-- A tag with a status: use `status-pill`.
+- A tag with a status: use `status`.
 
 ## Content rules
 

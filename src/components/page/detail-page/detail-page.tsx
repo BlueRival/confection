@@ -40,7 +40,7 @@ const STATUS_VARIANTS = ['success', 'warning', 'error', 'info'];
     '../../screen/app-shell/app-shell.css',
     '../../text-styles/eyebrow-label/eyebrow-label.css',
     '../../text-styles/page-title/page-title.css',
-    '../../status/status-pill/status-pill.css',
+    '../../../shared/status-pill.css',
     'detail-page.host.css',
   ],
   shadow: true,

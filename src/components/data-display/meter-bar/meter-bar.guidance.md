@@ -32,4 +32,4 @@
 - `progress-bar`: a bar for a task that is running.
 - `ranked-bar-list`: bars that compare items.
 - `stat-block`: the figure without a bar.
-- `status-dot`: a state mark beside text.
+- `status`: a state mark beside text.

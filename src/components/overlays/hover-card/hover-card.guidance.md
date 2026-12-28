@@ -17,7 +17,7 @@
 3. Use at most 2 links or buttons, and no fields.
 4. Set `label` to say what the card is about: "About Dana Ortiz".
 5. Keep the delay. A card that opens at once gets in the way of a pointer that only passes over. A delay of 0 fits a page with a single card.
-6. When the preview is loaded on `cf-open`, show a `skeleton-loader` of the final size until it arrives.
+6. When the preview is loaded on `cf-open`, show a `skeleton` of the final size until it arrives.
 
 ## Accessibility
 
@@ -33,4 +33,4 @@
 - `popover`: content that opens with a click.
 - `tooltip`: a short name or hint.
 - `link`: the trigger.
-- `contact-card`: the details of a person, on the page.
+- `card`: the same details on the page. The example "Contact card" shows the ways to reach a team.

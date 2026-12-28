@@ -2,6 +2,7 @@
 // identity block above the list of account actions.
 import type { TextKey } from '../../../shared/language/english';
 import { Component, Element, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
 import { CfDropdownMenuBase } from '../../../shared/dropdown-menu/dropdown-menu-base';
 import { Icon } from '../../../shared/icon/icon';
 import type { DropdownMenuItem } from '../../../shared/dropdown-menu/dropdown-menu.types';
@@ -74,55 +75,27 @@ export class CfUserMenu extends CfDropdownMenuBase {
     return (first.charAt(0) + (words.length > 1 ? last.charAt(0) : '')).toUpperCase();
   }
 
-  private triggerButton() {
-    const buttonClasses = {
-      'cf-button': true,
-      [`cf-button--${this.variant}`]: true,
-      'cf-button--sm': this.size === 'sm',
-      'cf-button--lg': this.size === 'lg',
-    };
-    return (
-      <button
-        part="trigger"
-        id="trigger"
-        type="button"
-        class={buttonClasses}
-        disabled={this.disabled}
-        aria-haspopup="menu"
-        aria-expanded={this.open ? 'true' : 'false'}
-        aria-controls={`${this.uid}-menu`}
-        onClick={this.handleTriggerClick}
-        onKeyDown={this.handleTriggerKeydown}
-      >
-        <span part="avatar" class="cf-user-menu__avatar" aria-hidden="true">
-          {this.initials()}
-        </span>
-        {/* The accessible name starts with the visible name, so speech input users can say what they see. */}
-        <span class={this.avatarOnly ? 'cf-visually-hidden-text' : 'cf-user-menu__name'}>{this.name}</span>
-        <span class="cf-visually-hidden-text">{textOf(this.host, 'thenAccountMenu')}</span>
-        <Icon name="chevron-down" class="cf-button__icon cf-dropdown-menu__chevron" />
-      </button>
-    );
+  protected override renderTriggerContent(): VNode[] {
+    return [
+      <span part="avatar" class="cf-user-menu__avatar" aria-hidden="true">
+        {this.initials()}
+      </span>,
+      // The accessible name starts with the visible name, so speech input users can say what they see.
+      <span class={this.avatarOnly ? 'cf-visually-hidden-text' : 'cf-user-menu__name'}>{this.name}</span>,
+      <span class="cf-visually-hidden-text">{textOf(this.host, 'thenAccountMenu')}</span>,
+      <Icon name="chevron-down" class="cf-button__icon cf-dropdown-menu__chevron" />,
+    ];
   }
 
-  override render() {
-    const wrapperClasses = {
-      'cf-dropdown-menu': true,
-      'cf-dropdown-menu--open': this.open,
-      'cf-dropdown-menu--above': this._above,
-      'cf-dropdown-menu--end': this._end,
-    };
+  protected override renderPanel(): VNode {
     return (
-      <div class={wrapperClasses} onFocusout={this.handleFocusout}>
-        {this.triggerButton()}
-        <div id={`${this.uid}-menu-panel`} class="cf-dropdown-menu__menu cf-user-menu__panel">
-          <div part="identity" class="cf-user-menu__identity">
-            <span class="cf-user-menu__identity-name">{this.name}</span>
-            {this.account ? <span class="cf-user-menu__identity-account">{this.account}</span> : null}
-          </div>
-          <div part="menu" id={`${this.uid}-menu`} role="menu" aria-labelledby="trigger" onKeyDown={this.list.handleKeydown}>
-            {this.list.render()}
-          </div>
+      <div class="cf-dropdown-menu__menu cf-user-menu__panel">
+        <div part="identity" class="cf-user-menu__identity">
+          <span class="cf-user-menu__identity-name">{this.name}</span>
+          {this.account ? <span class="cf-user-menu__identity-account">{this.account}</span> : null}
+        </div>
+        <div part="menu" id={`${this.uid}-menu`} role="menu" aria-labelledby="trigger" onKeyDown={this.list.handleKeydown}>
+          {this.list.render()}
         </div>
       </div>
     );

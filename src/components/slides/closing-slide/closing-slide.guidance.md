@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- Supporting detail after the end of the talk: use `appendix-slide`.
+- Supporting detail after the end of the talk: use the example "Appendix slide".
 - A "Thank you" slide with no content: leave it out. The last slide always carries takeaways or next steps.
 - The first slide of a deck: use `title-slide`.
 
@@ -31,5 +31,5 @@
 
 ## Related items
 
-- `appendix-slide`: follows this slide.
-- `table-slide`: the layout of a larger table.
+- The example "Appendix slide": follows this slide.
+- The example "Table slide": the layout of a larger table.

@@ -21,8 +21,8 @@
 //   - It takes no click: a click on it, or on anything it draws, reaches no listener.
 //   - It takes no focus: the skeleton is drawn in place of the content, and has nothing in it that takes focus.
 //
-// A component with skeleton mode extends CfSkeletonElement, at the end of this file, and lists the two stylesheets of the
-// skeleton last in its styleUrls: media/skeleton-shape/skeleton-shape.css and feedback/skeleton-loader/skeleton-loader.css.
+// A component with skeleton mode extends CfSkeletonElement, at the end of this file, and lists the stylesheet of the
+// skeleton last in its styleUrls: shared/skeleton-shape.css.
 import { Method, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { mutationObserver } from './observers';
@@ -121,7 +121,7 @@ const DRAWINGS: Record<SkeletonKind, (height: number | undefined) => VNode | VNo
 // The skeleton of a component: `kind` is area, lines, or line, and `height` is the height that the component states, if it
 // states one. It is hidden from assistive technology, because the component itself says that it is busy.
 export const skeletonOf = (kind: SkeletonKind, height?: number): VNode => (
-  <div part="skeleton" class="cf-skeleton-loader__layout" aria-hidden="true">
+  <div part="skeleton" class="cf-skeleton-shape__stack" aria-hidden="true">
     {DRAWINGS[kind](height)}
   </div>
 );

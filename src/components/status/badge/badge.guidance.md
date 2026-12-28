@@ -1,34 +1,35 @@
 ## When to use
 
-- Show a count next to a heading or a navigation item, such as 47 open findings.
-- Show a short state of a record in a list, such as "Read only" or "Approved".
-- Show a lifecycle stage such as "In review" with the neutral variant.
-- Mark a feature as "Beta" or "New".
+- A count beside a heading, a tab or a navigation item, such as 47 open findings.
+- A short word on a feature or a record, such as "Beta", "New" or "Read only".
 
 ## When not to use
 
-- The health of a system, which needs a leading shape: use `status-pill`.
+- The state of a service or a request, such as "Outage" or "Approved": use `status`.
 - A category of an item, such as a service or an account: use `tag`.
-- A message that needs a sentence: use a callout.
-- A removable or selectable filter: use a chip component.
+- A count that is the main figure: use `stat-block`.
+- A message that needs a sentence: use `callout`.
+- A filter that a person can remove: use `tag` with `removable`.
 
 ## Content rules
 
-1. A badge holds a number or 1 to 2 words in sentence case, with no final period.
-2. A count above 99 reads "99+". The accessible name states the full count where it matters.
-3. The word names the state: "Approved", "Blocked", "Expiring". Do not use "OK" or "Bad".
-4. Show only the number when the element that the badge sits on already names what is counted.
-5. Use the same variant for the same state everywhere.
+1. Give a count as a number in `count`. The badge writes the number marks of the page and cuts a count above `max`.
+2. Say what is counted in `counts`, in the plural: "open findings". Leave it out only when the element beside the badge already says it to a screen reader.
+3. Leave the badge out when the count is 0, unless 0 is the answer that the reader needs.
+4. A word badge holds 1 or 2 words in sentence case, with no final period.
+5. Use `solid` for one badge in a view at most, the one that matters most.
 
 ## Accessibility
 
-- 1.4.1 Use of color: the badge always contains text, so the state never depends on color alone. A count badge next to a heading is read as part of the heading.
-- 1.4.3 Contrast (minimum): every text and background pair meets 4.5:1 in both modes, as the status tokens require.
-- 1.4.4 Resize text: the badge grows with its text.
-- ARIA pattern: none. Add visually hidden text when a bare number needs a unit, such as "47 open findings".
+- 1.4.1 Use of color: the badge always holds text. The color is an extra cue.
+- 1.4.3 Contrast (minimum): every text and background pair meets 4.5:1 in both modes.
+- 1.3.1 Info and relationships: a screen reader hears the whole count and what it counts, also when the badge shows "99+".
+- In forced colors mode the badge has an outline.
+- ARIA pattern: none. A change of the count is not announced.
 
 ## Related items
 
-- `status-pill`: the health of a system, with a leading shape.
-- `tag`: a category label.
-- `status-dot`: a status mark with no text.
+- `status`: the state of a service or a request.
+- `tag`: a category, or a filter that can be removed.
+- `tabs`: a usual place for a count.
+- `stat-block`: a count as the main figure.

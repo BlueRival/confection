@@ -1,5 +1,3 @@
-/* Implements components/badge/spec.md, spec version 0.1.0. */
-/** A badge shows a count or one short status word on or beside another element. */
 @layer cf.elements {
   .cf-badge {
     display: inline-flex;
@@ -73,5 +71,17 @@
   .cf-badge--solid.cf-badge--brand {
     background: var(--cf-color-background-brand);
     color: var(--cf-color-text-on-brand);
+  }
+
+  /* A count has round ends, and digits of one width, so it keeps its size while it counts. */
+  .cf-badge--count {
+    border-radius: var(--cf-radius-pill);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (forced-colors: active) {
+    .cf-badge {
+      border-color: CanvasText;
+    }
   }
 }

@@ -33,6 +33,16 @@
     max-inline-size: calc(12ch + var(--cf-size-control-md) + var(--cf-space-400));
   }
 
+  /* The row takes the width of the calendar below it and never widens the popup. */
+  .cf-date-range-picker__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cf-space-100);
+    inline-size: 0;
+    min-inline-size: 100%;
+    padding-block-end: var(--cf-space-200);
+  }
+
   .cf-date-range-picker__status {
     align-self: center;
     max-inline-size: 28ch;

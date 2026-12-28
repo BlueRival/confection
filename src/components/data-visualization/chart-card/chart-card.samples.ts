@@ -30,7 +30,7 @@ const ACTIONS: SampleValue = [
   { label: 'View full screen', value: 'fullscreen', icon: 'external' },
 ];
 const menu = (title: string): string =>
-  `<cf-dropdown-menu slot="actions" data-inner="menu" icon-only variant="tertiary" size="sm" align="end" label="Actions for ${title}"></cf-dropdown-menu>`;
+  `<cf-dropdown-menu slot="actions" data-inner="menu" show="icon" variant="tertiary" size="sm" align="end" label="Actions for ${title}"></cf-dropdown-menu>`;
 
 export const samples: readonly Sample[] = [
   {

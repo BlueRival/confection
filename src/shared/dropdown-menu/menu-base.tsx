@@ -127,7 +127,7 @@ export abstract class CfMenuBase {
     return true;
   }
 
-  private show(focus: 'first' | 'last'): void {
+  private openAt(focus: 'first' | 'last'): void {
     if (this.blocked()) {
       return;
     }
@@ -150,17 +150,17 @@ export abstract class CfMenuBase {
     if (this.open) {
       this.close();
     } else {
-      this.show('first');
+      this.openAt('first');
     }
   };
 
   protected readonly handleTriggerKeydown = (event: KeyboardEvent): void => {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      this.show('first');
+      this.openAt('first');
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
-      this.show('last');
+      this.openAt('last');
     } else if (event.key === 'Escape' && this.open) {
       this.close();
     }

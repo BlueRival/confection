@@ -8,15 +8,22 @@ export const samples: readonly Sample[] = [
     html: 'A project holds the resources for one workload in one environment. Request your first project and the records team sets it up within 2 business days.<cf-button slot="actions">Request a project</cf-button><a slot="actions" href="#guide">Read the guide</a>',
   },
   {
-    name: 'Cleared list with a border',
+    name: 'A search that found nothing',
     tag: 'cf-empty-state',
-    settings: { heading: 'No approvals waiting', iconName: 'success', bordered: true },
-    html: 'You have approved or returned every request assigned to you. New requests appear here and arrive by email.<a slot="actions" href="#history">View approval history</a>',
+    settings: { kind: 'no-results', bordered: true, noun: 'projects', query: 'payroll', filters: ['Environment is Production'], headingLevel: 3 },
+    html: '<a slot="actions" href="#help">Ask for help</a>',
   },
   {
-    name: 'Nothing shared yet',
+    name: 'A region that failed to load',
     tag: 'cf-empty-state',
-    settings: { heading: 'No budgets are shared with you', iconName: 'lock', bordered: true, headingLevel: 3 },
-    html: 'Budgets appear here when a project owner adds you as a viewer. Ask the owner of the project.',
+    settings: {
+      kind: 'error',
+      bordered: true,
+      heading: 'We could not load the budget summary',
+      reference: '7F3K-92QD',
+      time: '14:32 UTC',
+      statusHref: '#status',
+    },
+    html: 'Your data is safe and nothing was changed. Try again in a few minutes. If the problem continues, contact the records team.',
   },
 ];

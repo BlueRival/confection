@@ -55,6 +55,31 @@ describe('date-picker', () => {
     expect([host.value, field.value]).toEqual(['2027-01-02', '1/2/2027']);
   });
 
+  it('writes the date in the format of the page once the field is left, and in words in the hint, so a wrong reading is seen', async () => {
+    const { host, field } = await picker({ hint: 'Pick a weekday.' });
+    const hint = (): string => (textsOf(host, '#hint')[0] ?? '').replace(/\s+/g, ' ');
+    expect(hint()).toBe('Pick a weekday. Use the format MM/DD/YYYY, for example 07/01/2026.');
+    await enter(field, '3 april 26');
+    expect([field.value, host.value, hint()]).toEqual([
+      '3 april 26',
+      '2026-04-03',
+      'Pick a weekday. Use the format MM/DD/YYYY, for example 07/01/2026.',
+    ]);
+    await send(field, new Event('change'));
+    expect([field.value, host.value, hint()]).toEqual(['04/03/2026', '2026-04-03', 'Pick a weekday. Friday, April 3, 2026']);
+    await enter(field, 'tomorrow');
+    await send(field, new Event('change'));
+    expect([field.value, host.value]).toEqual(['10/15/2026', '2026-10-15']);
+  });
+
+  it('takes a date of birth without the calendar: figures alone are enough, and the year is in the past', async () => {
+    const { host, field } = await picker({ autocomplete: 'bday', max: '2026-10-14' });
+    expect([field.inputMode, field.getAttribute('autocomplete')]).toEqual(['numeric', 'bday']);
+    await enter(field, '042730');
+    await send(field, new Event('change'));
+    expect([field.value, host.value]).toEqual(['04/27/1930', '1930-04-27']);
+  });
+
   it('shows a set value as text, and a changed value replaces the text', async () => {
     const { host, field } = await picker({ value: '2026-11-16' });
     expect(field.value).toBe('11/16/2026');
@@ -188,6 +213,7 @@ it('closes with the Close button, which puts the focus back on the calendar butt
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['min', 'timeZone', 'today'],
+  // The example shows in the hint of an empty field, and the first sample has a date.
+  settings: ['example', 'min', 'timeZone', 'today'],
   classes: ['cf-date-picker--above', 'cf-date-picker--end'],
 });

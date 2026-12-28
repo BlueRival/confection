@@ -11,7 +11,7 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './button-group.samples.ts';
-import { focusable, keysOf, whenReady } from './button-group.helpers.ts';
+import { focusable, keysOf } from './button-group.helpers.ts';
 
 const THREE = '<button id="a">One</button><button id="b" disabled>Two</button><button id="c">Three</button><button id="d">Four</button>';
 
@@ -369,20 +369,6 @@ describe('the helpers of a button group', () => {
     delegating(inner, button);
     expect(focusable(outer)).toBe(button);
     expect(focusable(button)).toBe(button);
-  });
-
-  it('wait for a component to say it has drawn, and for nothing else', async () => {
-    const plain = document.createElement('div');
-    const component = document.createElement('div');
-    const order: string[] = [];
-    Reflect.set(component, 'componentOnReady', async () => {
-      await Promise.resolve();
-      order.push('drawn');
-    });
-    await whenReady(plain);
-    await whenReady(component);
-    order.push('after');
-    expect(order).toEqual(['drawn', 'after']);
   });
 });
 

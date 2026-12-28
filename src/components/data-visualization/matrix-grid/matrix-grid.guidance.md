@@ -7,9 +7,9 @@
 ## When not to use
 
 - A number in each cell, where the size of the value matters: use `heatmap`.
-- One status for each item with no second dimension: use `data-table` with `status-pill`.
+- One status for each item with no second dimension: use `data-table` with `status`.
 - More than 15 rows or 10 columns: use `data-table`.
-- A single status of a single item: use `status-pill`.
+- A single status of a single item: use `status`.
 
 ## Content rules
 
@@ -34,7 +34,7 @@
 ## Related items
 
 - `heatmap`: a grid with a number in each cell.
-- `status-pill`: one status with text and a shape.
+- `status`: one status with text and a shape.
 - `chart-empty-state`: the display when there is no data.
 - `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
 - `chart-with-table-fallback`: the rules for the summary and the data table.

@@ -18,8 +18,13 @@
       "on": [{ "node": "22.18.0" }, { "node": "22" }, { "node": "24.0.0" }, { "node": "24" }, { "node": "26.0.0" }, { "node": "26" }]
     },
     {
-      "name": "Library tests",
-      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium firefox webkit\" test:packaging",
+      "name": "Library tests, part 1 of 2",
+      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium firefox webkit\" test:packaging -- --shard=1/2",
+      "on": [{ "node": "26" }]
+    },
+    {
+      "name": "Library tests, part 2 of 2",
+      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium firefox webkit\" test:packaging -- --shard=2/2",
       "on": [{ "node": "26" }]
     },
     {

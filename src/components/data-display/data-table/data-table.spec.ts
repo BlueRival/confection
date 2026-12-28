@@ -116,6 +116,18 @@ describe('data-table', () => {
     ]);
   });
 
+  it('selects only the rows that its filters show with the checkbox for all, and keeps a selected row that they hide', async () => {
+    const { host, names, live } = await table({ selectable: true, selectedIds: ['r1'], filters: [{ search: true, values: ['a', 'l'] }] });
+    const all = inside(host, 'thead input');
+    expect(names()).toEqual(['Alpha', 'delta']);
+    await click(all);
+    expect([host.selectedIds, live()]).toEqual([['r1', 'r2', 'r4'], 'All 2 rows selected']);
+    await click(all);
+    expect(host.selectedIds).toEqual(['r1']);
+    const served = await table({ serverSide: true, filters: [{ search: true, values: ['none'] }] });
+    expect(served.names()).toHaveLength(4);
+  });
+
   it('shows the bar of actions while rows are selected, and clears the selection from its button and from the method, with the focus on the all checkbox', async () => {
     const { host } = await table({ selectable: true, selectedIds: ['r1', 'r2'] });
     const changes = heard(host, 'cf-selection-change');

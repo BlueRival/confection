@@ -6,7 +6,7 @@
 ## When not to use
 
 - Decoration: leave it out. Every image shows something the title refers to.
-- A chart or a diagram: use `chart-slide` or `architecture-diagram-slide`.
+- A chart or a diagram: use the examples "Chart slide" and "Architecture slide".
 - Several images: use one slide for each.
 
 ## Content rules
@@ -30,4 +30,4 @@
 ## Related items
 
 - `figure-and-caption`: the web equivalent.
-- `architecture-diagram-slide`: an image that is a diagram.
+- The example "Architecture slide": an image that is a diagram.

@@ -47,7 +47,7 @@ describe('check your answers behavior', () => {
     const submits = heard(host, 'cf-submit');
     expect((await submit()).defaultPrevented).toBe(true);
     expect([submits.length, host.showError, Reflect.get(box(), 'error')]).toEqual([0, true, 'Select the box to confirm your request']);
-    expect(Reflect.get(inside(host, 'cf-error-summary'), 'errors')).toEqual([
+    expect(allInside(host, '.cf-error-summary__link').map((link) => ({ href: link.getAttribute('href'), message: link.textContent }))).toEqual([
       { href: '#f-declaration', message: 'Select the box to confirm your request' },
     ]);
     Reflect.set(box(), 'checked', true);
@@ -131,16 +131,15 @@ describe('the focus of check your answers', () => {
   it('waits until the page inside has drawn before it moves to the heading', async () => {
     const { host } = await answers();
     const page = inside(host, 'cf-form-page');
-    const { promise: gate, resolve: drawn } = Promise.withResolvers<void>();
     const order: string[] = [];
-    Reflect.set(page, 'componentOnReady', () => gate);
+    page.classList.remove('hydrated');
     Reflect.set(page, 'focusHeading', () => {
       order.push('focus');
     });
     const moving = Reflect.get(host, 'focusHeading').call(host);
     await rendered();
     expect(order).toEqual([]);
-    drawn();
+    page.classList.add('hydrated');
     await moving;
     expect(order).toEqual(['focus']);
   });

@@ -38,5 +38,5 @@
 
 - `link-list`: links as rows of text.
 - `metric-card`: a card that holds one stat block and an optional chart.
-- `summary-card`, `status-card`, `contact-card`: cards with a fixed content structure.
+- `key-value-list`, `status`, `freshness-timestamp`: the content of a card about a record, a contact or a service. The examples "Summary card", "Contact card" and "Status card" show them.
 - `grid`: lays out several cards in columns.

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, enter, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
@@ -9,6 +9,7 @@ import { samples } from './filter-bar.samples.ts';
 import './filter-bar.tsx';
 import '../multiselect/multiselect.tsx';
 import '../time-picker/time-picker.tsx';
+import '../../data-display/data-table/data-table.tsx';
 
 const doNothing = (): void => undefined;
 
@@ -58,6 +59,8 @@ const choose = (select: HTMLSelectElement, value: string): Promise<void> => {
 const type = (field: HTMLElement, text: string): Promise<void> => settle(enter(field, text));
 const press = (target: HTMLElement): Promise<void> => settle(click(target));
 
+const row = (id: number, project: string, environmentOf: string, teamOf: string) => ({ id, project, environment: environmentOf, team: teamOf });
+
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
@@ -71,6 +74,7 @@ describe('filter-bar', () => {
 
   it('shows a tag for each active filter and tells the page the filters with their exact detail', async () => {
     const { host, search, environment } = await bar({ noun: 'projects' });
+    expect(allInside(host, '[role="search"] slot')).toHaveLength(2);
     const changes = heard(host, 'cf-filters-change');
     await type(search, 'storefront');
     await choose(environment, 'prod');
@@ -259,10 +263,43 @@ describe('filter-bar', () => {
     const host = await mountElement('cf-filter-bar', {}, '<cf-time-picker name="start" label="Start" value="09:00"></cf-time-picker>');
     expect(tags(host).join()).toContain('9:00 a.m.');
   });
+
+  it('filters the table it names, counts its rows, and follows rows and a table that come later', async () => {
+    const { host, search, environment, team } = await bar({ table: '#projects', noun: 'projects' });
+    team.setAttribute('aria-label', 'Team');
+    expect(textsOf(host, '[part="count"]')).toEqual([]);
+    const table = document.createElement('cf-data-table');
+    Object.assign(table, {
+      id: 'projects',
+      columns: ['project', 'environment', 'team'].map((key) => ({ key, label: key })),
+      rows: [row(1, 'store', 'Production', 'Records team'), row(2, 'store', 'Test', 'Billing team'), row(3, 'orders', 'Production', 'Other')],
+    });
+    host.after(table);
+    const projects = (): string[] => allInside(table, '[part="row"] th').map((cell) => cell.textContent);
+    // The table draws first and then the bar.
+    const counted = async (text: string): Promise<void> => {
+      await rendered();
+      await rendered();
+      expect(textsOf(host, '[part="count"]')).toEqual([text]);
+    };
+    await counted('3 projects');
+    await type(search, 'STORE');
+    await counted('2 of 3 projects');
+    await choose(environment, 'prod');
+    await counted('1 of 3 projects');
+    expect(projects()).toEqual(['store']);
+    await press(present(allInside(host, '[part="clear-all"]')[0]));
+    Reflect.set(team, 'values', ['records', 'billing']);
+    await settle(send(team, new Event('change', { bubbles: true })));
+    await counted('2 of 3 projects');
+    Reflect.set(table, 'rows', [row(4, 'late', 'Test', 'Records team')]);
+    await counted('1 projects');
+    expect(projects()).toEqual(['late']);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['drawer', 'filters-button'],
-  settings: ['debounce'],
+  settings: ['debounce', 'table'],
   classes: ['cf-filter-bar__filters--stacked'],
 });

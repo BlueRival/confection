@@ -32,7 +32,7 @@
 ## Related items
 
 - `breadcrumb`: shows the path taken.
-- `period-selection`: the period that every level carries.
-- `filtering-and-search`: the filters that every level carries.
+- `date-range-picker`: the period that every level carries.
+- `filter-bar`: the filters that every level carries.
 - `stat-block`, `metric-strip`, `data-table`: the sources.
 - `link`: the link style.

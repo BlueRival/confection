@@ -9,7 +9,7 @@
 ## When not to use
 
 - A count or a state: use `badge`.
-- The health of a system: use `status-pill`.
+- The health of a system: use `status`.
 - The filters of a list: use `filter-bar`.
 - A field that takes several values: use `multiselect`.
 - A choice that stays on or off: use `button-group` with `selection`, or a checkbox.
@@ -35,5 +35,5 @@
 ## Related items
 
 - `badge`: a count or a short state.
-- `status-pill`: system health.
+- `status`: system health.
 - `cluster`: the layout for a group of tags.

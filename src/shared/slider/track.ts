@@ -1,4 +1,4 @@
-// The numbers of a track: where a thumb can rest, and how a number is written with its unit. The slider and the range slider share it.
+// The numbers of a track: where a thumb can rest, and how a number is written with its unit.
 import { numberText } from '../number-text';
 import type { Audience } from '../language/reader';
 

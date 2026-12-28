@@ -20,10 +20,20 @@
     inline-size: var(--cf-size-control-md);
     block-size: var(--cf-size-control-md);
     padding: var(--cf-space-100);
-    border: var(--cf-border-width-thin) solid var(--cf-color-status-warning-border);
+    border: var(--cf-border-width-thin) solid;
     border-radius: var(--cf-radius-pill);
+  }
+
+  .cf-confirmation-dialog__icon--warning {
+    border-color: var(--cf-color-status-warning-border);
     background: var(--cf-color-status-warning-background);
     color: var(--cf-color-status-warning-icon);
+  }
+
+  .cf-confirmation-dialog__icon--destructive {
+    border-color: var(--cf-color-status-error-border);
+    background: var(--cf-color-status-error-background);
+    color: var(--cf-color-status-error-icon);
   }
 
   .cf-confirmation-dialog__message {

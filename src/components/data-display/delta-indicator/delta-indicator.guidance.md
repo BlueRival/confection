@@ -7,7 +7,7 @@
 
 - A headline figure with its change: use `stat-block`, which has the same delta in its footer.
 - A trend over many periods: use `sparkline` or a line chart.
-- A status that is not a change: use `status-pill` or `status-dot`.
+- A status that is not a change: use `status`.
 
 ## Content rules
 

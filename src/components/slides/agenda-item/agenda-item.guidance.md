@@ -1,6 +1,6 @@
 ## When to use
 
-- List the 3 to 6 parts of a presentation on an `agenda-slide`.
+- List the 3 to 6 parts of a presentation as rows of a slide, as in the example "Agenda slide".
 - Repeat the agenda before a section, with the current row marked.
 
 ## When not to use
@@ -26,6 +26,6 @@
 
 ## Related items
 
-- `agenda-slide`: the layout that places 3 to 6 rows.
+- The example "Agenda slide": the layout that places 3 to 6 rows.
 - `slide-eyebrow`: repeats the section name.
 - `ordered-list`: the list the rows sit in.

@@ -7,7 +7,7 @@
 
 - The site is public and has no sign-in: show a "Sign in" link.
 - The menu holds actions on page content: use `dropdown-menu`.
-- The menu holds site navigation: use `menu-button`.
+- The menu holds site navigation: use `dropdown-menu` with the menu icon.
 - The page needs a profile page with many details: link to a profile page from an item.
 
 ## Content rules
@@ -30,5 +30,5 @@
 
 ## Related items
 
-- `dropdown-menu`, `menu-button`: the menus it builds on.
+- `dropdown-menu`: the menu it builds on.
 - `app-header`: the header that holds it, at the end edge.

@@ -34,5 +34,5 @@
 
 - `form-field`: the structure of a label, hint, and error. A checkbox draws its own label to the right.
 - `inline-validation-message`: the error message.
-- `error-summary`: lists every error at the top of the form.
+- `form`: checks the answers and lists every problem at the top.
 - `radio-group`: exactly one choice. `switch`: a setting that applies at once.

@@ -1,9 +1,10 @@
 // The row of filter controls above a data list. It renders the button and the filter bar inside its shadow root, and the drawer on narrow containers.
-import { Component, Element, State, Prop, forceUpdate, Event, h } from '@stencil/core';
+import { Component, Element, State, Prop, Watch, forceUpdate, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { ActiveFilter, FilterDetail } from './filter-bar.types';
-import { FIELD_DRAWN } from '../../../shared/drawn';
+import { FIELD_DRAWN, ROWS_DRAWN } from '../../../shared/drawn';
+import { countsOf, FilteredTable } from './filter-bar.table';
 import { resizeObserver } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
 import type { Printable } from '../../../shared/printable';
@@ -66,14 +67,16 @@ const attributeOf = (control: Element, name: string): string => {
 const named = (el: Element): Element[] => (el.matches('[name]') ? [el] : Array.from(el.querySelectorAll('[name]')));
 
 /**
- * The row of filter controls above a data list. The controls go in the default slot and the search field in the
- * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
- * narrow container the filters move into a drawer behind a "Filters" button.
+ * A filter bar lets a person narrow down a long list. You put a search field and other fields in it, and the bar does the rest: it shows what is
+ * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
+ * little room.
+ *
+ * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
+ * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
  *
  * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
  * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
- * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
- * and `total`.
+ * `input` and `change` events of the controls.
  *
  * @slot search - The search field.
  * @slot - The filter controls.
@@ -104,6 +107,8 @@ const named = (el: Element): Element[] => (el.matches('[name]') ? [el] : Array.f
 export class CfFilterBar {
   @Element() host!: HTMLElement;
 
+  /** The table that the bar filters, as a CSS selector such as `#projects`. The bar then counts the results too. */
+  @Prop() table?: string;
   /** The number of results the page shows now. */
   @Prop() count?: number;
   /** The number of results there are without a filter. */
@@ -116,12 +121,15 @@ export class CfFilterBar {
   @State() _wide = true;
   @State() _open = false;
   @State() _filters: ActiveFilter[] = [];
+  // What the filtered table counts, or nothing without one.
+  @State() _counts: { count?: number; total?: number } = {};
   /** When a control changes, or the user removes a tag or chooses Clear all. `detail.filters` lists the active filters as `{ name, label, value, text, search }`. */
   @Event({ eventName: 'cf-filters-change', bubbles: true, composed: true, cancelable: false }) cfFiltersChange!: EventEmitter<{
     filters: FilterDetail[];
   }>;
 
   private timer = 0;
+  private readonly filtered = new FilteredTable();
   private resizeObserver?: ResizeObserver;
   // Where focus goes after the next render: the index of a removed tag, or the search field.
   private focusAfter: number | 'search' | null = null;
@@ -142,6 +150,8 @@ export class CfFilterBar {
       }
     });
     this.resizeObserver.observe(this.host);
+    // The table may come into the page after the bar, so the bar hears it from the document.
+    document.addEventListener(ROWS_DRAWN, this.filterTable);
   }
 
   disconnectedCallback(): void {
@@ -149,6 +159,7 @@ export class CfFilterBar {
     this.host.removeEventListener('change', this.handleControl);
     this.host.removeEventListener(FIELD_DRAWN, this.refresh);
     this.resizeObserver?.disconnect();
+    document.removeEventListener(ROWS_DRAWN, this.filterTable);
     clearTimeout(this.timer);
   }
 
@@ -166,10 +177,10 @@ export class CfFilterBar {
     ];
   }
 
-  private entryFor(control: Element, search: boolean, value: ActiveFilter['value'], text: string, key: string): ActiveFilter {
+  private entryFor(control: Element, search: boolean, value: ActiveFilter['value'], words: string, key: string): ActiveFilter {
     const name = attributeOf(control, 'name') || (control.getAttribute('name') ?? '');
     const label = search ? textOf(this.host, 'search') : attributeOf(control, 'label') || control.getAttribute('aria-label') || name;
-    return { name, label, value, text: `${label}: ${text}`, search, control, key };
+    return { name, label, value, words, text: `${label}: ${words}`, search, control, key };
   }
 
   // Reads every control and rebuilds the list of active filters: after a person changes a control, and after the page sets one by code.
@@ -188,6 +199,20 @@ export class CfFilterBar {
       }
     }
     this._filters = filters;
+    this.filterTable();
+  };
+
+  @Watch('table')
+  tableChanged(): void {
+    this.filterTable();
+  }
+
+  // Gives the table the filters, and reads how many rows are left.
+  private readonly filterTable = (): void => {
+    const counts = countsOf(this.filtered.filter(this.host, this.table, this._filters));
+    if (counts.count !== this._counts.count || counts.total !== this._counts.total) {
+      this._counts = counts;
+    }
   };
 
   private fire(): void {
@@ -253,9 +278,13 @@ export class CfFilterBar {
     }
   }
 
+  private get counts(): { count?: number; total?: number } {
+    return { count: this._counts.count ?? this.count, total: this._counts.total ?? this.total };
+  }
+
   // "12 of 36 projects", "36 projects", or "No projects match".
   get countText(): string {
-    const { count, total } = this;
+    const { count, total } = this.counts;
     const noun = this.noun ?? textOf(this.host, 'results');
     if (total === undefined && count === undefined) {
       return '';
@@ -331,7 +360,7 @@ export class CfFilterBar {
     if (this._wide) {
       return null;
     }
-    const count = this.count;
+    const { count } = this.counts;
     const results = count === undefined ? textOf(this.host, 'showResults') : textOf(this.host, 'showCountResults', { count });
     return (
       <cf-drawer
@@ -361,7 +390,7 @@ export class CfFilterBar {
     const countText = this.countText;
     return (
       <div part="bar" class={{ 'cf-filter-bar': true, 'cf-filter-bar--wide': this._wide }}>
-        <div class="cf-filter-bar__row">
+        <div class="cf-filter-bar__row" role="search">
           <slot name="search" {...SEARCH_SLOT} onSlotchange={this.refresh}></slot>
           {this.renderFilters()}
         </div>

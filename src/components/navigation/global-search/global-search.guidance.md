@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- The user filters the rows of one table or list: use the search field of `filtering-and-search`.
+- The user filters the rows of one table or list: use the search field of `filter-bar`.
 - The user chooses 1 value for a form field from a long list: use a combobox in `form-field`.
 - A small site with a few pages: use navigation.
 - The search form is the main content of a page, such as a search page: use `text-input` with a `button` on a `search-results-page`.
@@ -36,6 +36,6 @@
 
 - `app-header`: the header that holds it.
 - `search-results-page`: the page that the query opens.
-- `filtering-and-search`: the search field of a table or list.
+- `filter-bar`: the search field of a table or list.
 - `text-input`, `button`: the field and the submit button follow the same tokens.
-- `no-results-state`: the page for a query with no results.
+- `empty-state`: with `kind="no-results"`, the page for a query with no results.

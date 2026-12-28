@@ -1,6 +1,7 @@
 // A set of related buttons shown as one unit. Renders the button group inside its shadow root and slots the buttons.
 import { AttachInternals, Component, Element, Prop, State, Watch, h } from '@stencil/core';
-import { flipped, focusable, formValueOf, isEnabled, keysOf, tellChoice, valueOf, whenReady } from './button-group.helpers';
+import { flipped, focusable, formValueOf, isEnabled, keysOf, tellChoice, valueOf } from './button-group.helpers';
+import { whenDrawn } from '../../../shared/drawn';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
@@ -208,7 +209,7 @@ export class CfButtonGroup {
   // Roving focus: the active button has tabindex 0 and the others -1, so the group is 1 Tab stop. In a choice the chosen button is the active one.
   private async syncRoving(): Promise<void> {
     const items = this.items();
-    await Promise.all(items.map(whenReady));
+    await Promise.all(items.map(whenDrawn));
     if (!this.roving) {
       for (const el of items) {
         if (this.rovingSet.has(el)) {

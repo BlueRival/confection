@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- A flow between components: use `architecture-diagram-slide`.
+- A flow between components: use the example "Architecture slide".
 - Three equal items with no order: use `three-column-slide`.
 - A hierarchy of people: use `diagram-canvas` with `direction="down"`.
 
@@ -29,5 +29,5 @@
 ## Related items
 
 - `three-column-slide`: parallel items.
-- `architecture-diagram-slide`: flows.
+- The example "Architecture slide": flows.
 - `phased-plan-sequence`: layers added across phases.
