@@ -17,7 +17,7 @@ describe('a problem of a brand file', () => {
 
   it('names its place in the words of the form', () => {
     expect(placeOf('color.seeds.keys.1.name')).toBe('Brand colors, Brand color 2, Name');
-    expect(placeOf('shape.corners')).toBe('Corners, lines and shadows, Corners, in pixels');
+    expect(placeOf('shape.corners')).toBe('Corners, lines and shadows, Card corner radius (px)');
     expect(placeOf('color.unknown')).toBe('color.unknown');
   });
 });

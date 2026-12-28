@@ -84,7 +84,7 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     await expect.poll(look).toBe('rgb(122, 31, 92) Inter');
     await builder.getByRole('radio', { name: 'Dark' }).click();
     await expect.poll(look).not.toBe('rgb(122, 31, 92) Inter');
-    const [file] = await Promise.all([page.waitForEvent('download'), builder.getByRole('button', { name: 'Download the brand file' }).click()]);
+    const [file] = await Promise.all([page.waitForEvent('download'), builder.getByRole('button', { name: 'Download brand file' }).click()]);
     expect(file.suggestedFilename()).toBe('harbor.json');
     expect(JSON.parse(fs.readFileSync(await file.path(), 'utf8'))).toMatchObject({
       color: { seeds: { keys: [{ hex: '#7A1F5C' }, { hex: '#B8860B' }] } },
@@ -98,10 +98,10 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
       await builder.locator('#file').setInputFiles({ name: 'lake.json', mimeType: 'application/json', buffer: Buffer.from(text) });
     };
     await open('{"name":"Lake","shape":{"corners":5}}');
-    await builder.getByRole('button', { name: 'Replace', exact: true }).click();
+    await builder.getByRole('button', { name: 'Replace brand' }).click();
     const problem = builder.locator('#problems');
     await problem.waitFor({ state: 'visible' });
-    expect(await problem.innerText()).toContain('Corners, in pixels');
+    expect(await problem.innerText()).toContain('Card corner radius (px)');
     await open('{"name":"Lake","shape":{"corners":8}}');
     await problem.waitFor({ state: 'hidden' });
     await builder.getByRole('tab', { name: 'Brand file' }).click();

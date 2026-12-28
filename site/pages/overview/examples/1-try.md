@@ -6,7 +6,7 @@ confection is a free, open source tool that builds a component library from one 
 
 <p class="confection-intro">Each has its own brand file, and everything below is built from the same code. Pick a theme in any section to see what the brand file changes.</p>
 
-<p class="confection-intro">To see your own colors and fonts on the components, open the <a href="/oss/confection/brand-builder">brand builder</a>. It shows each change at once and gives you the brand file to download.</p>
+<p class="confection-intro">A color that works in a header can be hard to read on a button. Try your own colors on both in the <a href="/oss/confection/brand-builder">brand builder</a>.</p>
 
 <ul class="confection-cards">
 <li class="confection-card confection-look-harbor">

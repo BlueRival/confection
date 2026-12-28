@@ -35,19 +35,19 @@ beforeEach(() => {
 describe('the form of the brand builder', () => {
   it('shows the settings of the brand file, and what holds for the others', () => {
     expect(field('Color')).toMatchObject({ value: '#2557D6' });
-    expect(field('Lines')).toMatchObject({ value: 'regular' });
-    expect(field('Hue of the grays')).toMatchObject({ value: 'unset' });
-    expect(field('Page')).toMatchObject({ value: '', hint: 'The page behind everything. Now #FFFFFF.' });
+    expect(field('Line thickness')).toMatchObject({ value: 'regular' });
+    expect(field('Gray hue')).toMatchObject({ value: 'unset' });
+    expect(field('Page')).toMatchObject({ value: '', hint: 'Background behind the page content. Now #FFFFFF.' });
   });
 
   it.each([
     ['a color while it is mixed', 'Color', 'input', { value: '#0b2545' }, 'color.seeds.keys.0.hex', '#0B2545'],
     ['a color that is taken away', 'Page', 'change', { value: '' }, 'color.palette.light.page', undefined],
-    ['a text', 'Name of the brand', 'input', { value: 'Harbor' }, 'name', 'Harbor'],
-    ['an option', 'Icons', 'change', { value: 'bold' }, 'type.iconStyle', 'bold'],
-    ['an option for a setting that is left out', 'Icons', 'change', { value: 'unset' }, 'type.iconStyle', undefined],
-    ['a step that is a number', 'Corners, in pixels', 'change', { value: '16' }, 'shape.corners', 16],
-    ['a step that is a word', 'Lines', 'change', { value: 'fine' }, 'shape.lines', 'fine'],
+    ['a text', 'Brand name', 'input', { value: 'Harbor' }, 'name', 'Harbor'],
+    ['an option', 'Icon style', 'change', { value: 'bold' }, 'type.iconStyle', 'bold'],
+    ['an option for a setting that is left out', 'Icon style', 'change', { value: 'unset' }, 'type.iconStyle', undefined],
+    ['a step that is a number', 'Card corner radius (px)', 'change', { value: '16' }, 'shape.corners', 16],
+    ['a step that is a word', 'Line thickness', 'change', { value: 'fine' }, 'shape.lines', 'fine'],
   ])('changes %s', (_, label, event, values, path, value) => {
     enter(label, event, values);
     expect(handlers.change).toHaveBeenCalledExactlyOnceWith(path, value);

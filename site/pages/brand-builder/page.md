@@ -1,27 +1,27 @@
-## Your brand, before you install anything {#about}
+## Choose a starting point {#about}
 
-A component library can look good in its own examples and wrong next to your logo. Finding out often takes an afternoon of installing it and overriding its styles.
+Start a new brand, choose one of nine themes or open an existing brand file. If your colors are already in a logo, use the SVG or PNG file as your color source.
 
-Here you see your own brand on buttons, forms, tables and charts first. Start with one brand color, one of nine themes, or a brand file you already have. Every color you leave out is made to match.
+Each visual setting you change updates a sample page with a header, buttons, a form, a table, a chart and messages. Switch between light and dark mode to check both.
 
 ## Brand builder {#builder}
 
-<div class="confection-frames"><iframe class="confection-library confection-app" title="Brand builder" src="/oss/confection/brand-builder/_assets/builder"></iframe></div>
+<div class="confection-frames"><iframe class="confection-library confection-app" title="Interactive brand builder" src="/oss/confection/brand-builder/_assets/builder"></iframe></div>
 
-<p class="confection-brand-links"><a href="/oss/confection/brand-builder/_assets/builder" target="_blank">Open the brand builder on its own page</a></p>
+<p class="confection-brand-links"><a href="/oss/confection/brand-builder/_assets/builder" target="_blank">Open full-page builder</a></p>
 
-Your work stays in your browser. Neither the brand file nor a logo you choose is sent anywhere.
+Your brand file and logo stay in your browser. Closing the tab clears unsaved changes.
 
-## Build the library from your file {#use}
+## Build the library on your machine {#use}
 
-1. Choose "Download the brand file" in the builder and save the file in your project.
-2. Run the command shown under "Brand file" in the builder. It needs Node.js 22.18.0 or newer.
-3. Follow the [setup guide](/oss/confection/how-to-use) to use the components in plain HTML, React, Vue or Angular.
+1. Download the brand file into your project folder.
+2. From that folder, run `npx confection build <file>` with Node.js 22.18.0 or newer. Replace `<file>` with the name of your downloaded file.
+3. [Set up the components in your project](/oss/confection/how-to-use).
 
-To change the brand later, open the file here again, adjust it and rebuild the library.
+When your brand changes, reopen the saved file in the builder. Download the edited file and rebuild the library.
 
 <div class="confection-request">
-<h3>A brand that needs more than settings</h3>
-<p>Some brand guides ask for a component that no library has. You can ask BlueRival to build it in your brand.</p>
+<h3>When your design needs a component the library lacks</h3>
+<p>Tell BlueRival how the component should work and which brand guidelines it should follow.</p>
 <p><a class="br-button br-button--primary" href="mailto:support@bluerival.com?subject=Custom%20component%3A%20Brand%20builder%20page%2C%20after%20the%20builder">Request a custom component</a></p>
 </div>

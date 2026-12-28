@@ -29,9 +29,9 @@ You'll need Node.js 22.18.0 or newer. This command prints the version you have.
 node --version
 ```
 
-The [brand builder](/oss/confection/brand-builder) makes this file for you: set your colors and fonts, see them on sample components, and download the result as `brand.json`.
+Try your colors and fonts on sample components in the [brand builder](/oss/confection/brand-builder), then save the file as `brand.json`.
 
-You can also write it by hand. This is a complete brand file, and it works as it is. For your own brand, replace `Acme` with your company's name, the `hex` values with its colors, and each `family` with a font from [confection's collection](https://github.com/BlueRival/confection/tree/main/builder/stock/fonts).
+You can also write the file by hand. This is a complete brand file, and it works as it is. For your own brand, replace `Acme` with your company's name, the `hex` values with its colors, and each `family` with a font from [confection's collection](https://github.com/BlueRival/confection/tree/main/builder/stock/fonts).
 
 ```javascript brand.json
 {
