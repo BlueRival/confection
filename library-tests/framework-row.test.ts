@@ -67,6 +67,34 @@ describe.each(ENGINE_NAMES)('the row of frameworks in %s', (engine) => {
     await page.close();
   });
 
+  it('has a link to the home page of each framework', async () => {
+    const page = await open('no-preference');
+    const links = await page.locator('.confection-frameworks-row a').evaluateAll((all) => all.map((link) => link.getAttribute('href') ?? ''));
+    expect(links).toHaveLength(28);
+    expect(links.every((href) => href.startsWith('https://'))).toBe(true);
+    expect(new Set(links).size).toBe(7);
+    expect(await page.getByRole('link').count()).toBe(7);
+    await page.close();
+  });
+
+  it('shows the link that the keyboard is on, and leaves the links of the copies out', async () => {
+    const page = await open('no-preference', 600);
+    await page.locator('.confection-frameworks-track').evaluate((track) => {
+      for (const animation of track.getAnimations()) {
+        animation.currentTime = 20_000;
+      }
+    });
+    await page.getByRole('button', { name: 'Pause' }).press('Shift');
+    for (const link of await page.getByRole('link').all()) {
+      await link.focus();
+      const { left, right } = await link.evaluate((one) => one.getBoundingClientRect());
+      expect(left).toBeGreaterThanOrEqual(0);
+      expect(right).toBeLessThanOrEqual(600);
+    }
+    expect(await page.locator('[aria-hidden] a:not([tabindex="-1"])').count()).toBe(0);
+    await page.close();
+  });
+
   it('stands still for a visitor who asked for less motion, and fits a phone', async () => {
     const page = await open('reduce', 360);
     expect(await page.getByRole('button').count()).toBe(0);

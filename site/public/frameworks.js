@@ -19,10 +19,25 @@
     for (let count = 1; count < COPIES; count += 1) {
       const copy = row.cloneNode(true);
       copy.setAttribute('aria-hidden', 'true');
+      for (const link of copy.querySelectorAll('a')) {
+        link.tabIndex = -1;
+      }
       track.append(copy);
     }
     button.addEventListener('click', () => {
       button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+    });
+    // The row stands still at its start while the keyboard is on one of its links, so that the link is in view. A click with the mouse moves nothing.
+    view.addEventListener('focusin', ({ target }) => {
+      if (target.matches(':focus-visible')) {
+        for (const animation of track.getAnimations()) {
+          animation.currentTime = 0;
+        }
+        target.scrollIntoView({ block: 'nearest', inline: 'center' });
+      }
+    });
+    view.addEventListener('focusout', () => {
+      view.scrollLeft = 0;
     });
     button.hidden = false;
   }
