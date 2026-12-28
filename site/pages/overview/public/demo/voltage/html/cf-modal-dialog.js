@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-CnpwM0N5.js";const p=o;const t=s;export{p as CfModalDialog,t as defineCustomElement};
+import{C as s,d as o}from"./p-Dwi0s_dk.js";const t=s;const p=o;export{t as CfModalDialog,p as defineCustomElement};
 //# sourceMappingURL=cf-modal-dialog.js.map
