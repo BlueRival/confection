@@ -55,21 +55,51 @@ body {
 }
 .brand__colors {
   display: grid;
-  gap: 12px;
-  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .brand__colors li {
   display: flex;
-  flex-direction: column;
+  gap: 12px;
 }
 .brand__color {
-  block-size: 40px;
-  margin-block-end: 4px;
+  flex: none;
+  block-size: 56px;
+  inline-size: 56px;
   border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
   border-radius: var(--cf-radius-control);
+}
+.brand__words {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.brand__name {
+  font-weight: 600;
+}
+.brand__shades > summary {
+  cursor: pointer;
+}
+.brand__shades > .brand__use {
+  margin-block: 12px;
+}
+.brand__colors--small {
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+}
+.brand__colors--small li {
+  gap: 8px;
+  align-items: center;
+}
+.brand__colors--small .brand__color {
+  block-size: 32px;
+  inline-size: 32px;
+}
+.brand__colors--small .brand__name {
+  font-weight: inherit;
 }
 .brand__hex,
 .brand__use {

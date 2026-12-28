@@ -12,11 +12,13 @@ import { placeExample } from './example.ts';
 
 const run = promisify(execFile);
 const ROOT = path.resolve(import.meta.dirname, '..');
+// The rows and names that every application shows. Each gets a copy in its folder src.
+const DATA = path.join(import.meta.dirname, 'shared/data.ts');
 const OUTPUT = 64 * 1024 * 1024;
 // Ends a command that hangs before the limit of the hook around it (vitest.trial.config.ts), so the error names the command.
 const LIMIT = 240_000;
 
-export const APPLICATIONS = ['react', 'vue', 'angular', 'html'] as const;
+export const APPLICATIONS = ['react', 'vue', 'angular', 'astro', 'html'] as const;
 export type Application = (typeof APPLICATIONS)[number];
 
 const packedEntrySchema = z.object({ filename: z.string().min(1), files: z.array(z.object({ path: z.string() })) });
@@ -86,6 +88,9 @@ export function missingExports(exports: JsonValue, paths: readonly string[]): st
 export async function installApp(name: Application, packed: string, into: string): Promise<string> {
   const folder = path.join(into, name);
   fs.cpSync(path.join(import.meta.dirname, name), folder, { recursive: true });
+  if (name !== 'html') {
+    fs.copyFileSync(DATA, path.join(folder, 'src', path.basename(DATA)));
+  }
   placeExample(name, folder);
   await npm(folder, ['install', '--no-audit', '--no-fund', '--save-dev', packed]);
   await npm(folder, ['run', 'library']);

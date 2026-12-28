@@ -1,6 +1,6 @@
 ## How to use confection {#use}
 
-Three commands build a component library from `brand.json` and connect it to your app. Follow every step in one sample app with complete files for plain HTML, React, Vue and Angular. The guide also covers Git, build servers, several apps and a CDN.
+Three commands build a component library from `brand.json` and connect it to your app. Follow every step in one sample app with complete files for plain HTML, React, Vue, Angular and Astro. The guide also covers Git, build servers, several apps and a CDN.
 
 ### 1. Describe your brand
 
@@ -24,7 +24,7 @@ Save a file from the [brand builder](/oss/confection/brand-builder) as `brand.js
 
 ### 2. Build the library and connect it
 
-From `brand.json`, confection builds one npm package with the same components for plain JavaScript, Angular, React and Vue. The package includes your fonts, colors, icons and one style file, `styles.css`.
+From `brand.json`, confection builds one npm package with the same components for plain JavaScript, Angular, React, Vue and Astro. The package includes your fonts, colors, icons and one style file, `styles.css`.
 
 ```shell Build the library and connect it to your app
 npm install --save-dev confection

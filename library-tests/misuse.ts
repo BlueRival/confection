@@ -1,6 +1,7 @@
 // Wrong uses of the types of the library. The compiler must refuse each line that ends with "does not compile: <why>", and no other line.
 // library-tests/types.test.ts compiles this file as an application would, and builder/tsconfig.json leaves it out of the type check of the project.
 import 'confection';
+import { CfButton as CfButtonOfAstro, CfDataTable as CfDataTableOfAstro } from 'confection/astro/components';
 
 const button = document.createElement('cf-button');
 button.variant = 'loud'; // does not compile: a variant is one of the listed values
@@ -40,3 +41,8 @@ combobox.addEventListener('cf-filter-error', (event) => event.detail.error.statu
 
 const filters = document.createElement('cf-filter-bar');
 filters.addEventListener('cf-filters-change', (event) => event.detail.filters.map(({ value }) => value.trim())); // does not compile: a value may be no text
+
+CfButtonOfAstro({ variant: 'secondary', id: 'save', 'data-from': 'page', 'class:list': ['wide'] });
+CfButtonOfAstro({ variant: 'secnodary' }); // does not compile: the variant is not one of the button
+CfDataTableOfAstro({ rows: 'Denver' }); // does not compile: the rows are a list
+CfButtonOfAstro({ onClick: () => true }); // does not compile: Astro has no handlers

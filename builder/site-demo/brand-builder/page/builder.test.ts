@@ -20,6 +20,13 @@ const PREVIEW: Preview = {
   mode: 'light',
   notes: ['A note.'],
   families: [{ name: 'blue', hex: '#2557D6' }],
+  colors: {
+    light: {
+      used: [{ name: 'Blue', hex: '#2557D6', uses: ['Primary brand color', 'Main button'] }],
+      others: [{ name: 'Blue 20', hex: '#A9C6FF', uses: [] }],
+    },
+    dark: { used: [{ name: 'Blue 20', hex: '#A9C6FF', uses: ['Main button'] }], others: [] },
+  },
   fonts: { headings: 'Aleo', body: 'Inter', plain: 'Fira Code' },
   palette: { light: { primary: '#2557D6' }, dark: { primary: '#8FB0FF', accent: '' } },
 };
@@ -83,11 +90,12 @@ describe('the brand builder', () => {
 
   it('shows the brand above the sample page: its colors in the mode on show, and the names of its fonts', () => {
     const colors = (): string => find('#brand-colors', page).textContent;
-    expect(find('#brand-families', page).textContent).toBe('Blue#2557D6');
-    expect(colors()).toBe('Primary#2557D6');
+    expect(colors()).toBe('Blue#2557D6Primary brand color, Main button');
+    expect(find('#brand-shades', page).textContent).toBe('Blue 20#A9C6FF');
+    expect(find('#brand-shade-count', page).textContent).toBe('1');
     expect(['headings', 'body', 'plain'].map((use) => find(`#brand-font-${use}`, page).textContent)).toEqual(['Aleo', 'Inter', 'Fira Code']);
     Object.assign(find('#mode'), { value: 'dark' }).dispatchEvent(new Event('change'));
-    expect(colors()).toBe('Primary#8FB0FF');
+    expect(colors()).toBe('Blue 20#A9C6FFMain button');
   });
 
   it('starts with the theme of the address', async () => {
