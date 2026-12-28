@@ -18,6 +18,7 @@ export const SOURCE: readonly string[] = [
   'wrappers.tsconfig.json',
   'wrappers/angular/tsconfig.json',
   'LICENSE',
+  'NOTICE',
 ];
 const COMPILED = ['stencil.config.js', 'angular-component-lib'];
 /** The packages that the source and the Stencil build import, which are installed with Confection. */

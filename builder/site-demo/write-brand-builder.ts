@@ -7,6 +7,7 @@ import { build as bundle } from 'esbuild';
 import { z } from 'zod';
 import { writeFonts } from '../builders/fonts/font-files.ts';
 import { slugOf } from '../lib/font-faces.ts';
+import { LICENSE_FILES } from '../pipeline/compiled-folder.ts';
 import { removeInside, removeWhole } from '../pipeline/remove-tree.ts';
 import { stockTextOf } from './brand-builder/stock-text.ts';
 import { elementsOf, filesNeeded } from './demo-files.ts';
@@ -21,7 +22,7 @@ export interface BrandBuilderFolders {
   readonly codeBlockSheet: string;
 }
 
-const BESIDE = ['styles.css', 'THIRD-PARTY-LICENSES.txt', 'LICENSE'];
+const BESIDE = ['styles.css', ...LICENSE_FILES];
 const PREFIX = 'cf';
 const MADE = /\bmake\(\s*'(cf-[a-z-]+)'/gu;
 

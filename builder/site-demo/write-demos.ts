@@ -8,10 +8,11 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { parseConfig } from '../config/parse-config.ts';
 import { removeInside, removeWhole } from '../pipeline/remove-tree.ts';
+import { LICENSE_FILES } from '../pipeline/compiled-folder.ts';
 import { elementsMadeBy, elementsOf, filesNeeded } from './demo-files.ts';
 
 /** What a demo has of the library besides its scripts. */
-const BESIDE = ['styles.css', 'fonts', 'THIRD-PARTY-LICENSES.txt', 'LICENSE'];
+const BESIDE = ['styles.css', 'fonts', ...LICENSE_FILES];
 
 /** Builds the library of a brand file into the folder `out`, as the command `confection build <brand file> --out <out>` does. */
 export type BuildLibrary = (brandFile: string, out: string) => Promise<void>;

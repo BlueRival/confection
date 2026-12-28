@@ -9,6 +9,8 @@ import type { JsonValue } from '../pipeline/schemas.ts';
 
 const PACKAGE = 'package.json';
 const LICENSE = 'LICENSE';
+// npm adds a file named LICENSE to every package by itself. This one it packs only when the files of the package name it.
+const NOTICE = 'NOTICE';
 
 function readJson(file: string): JsonValue | undefined {
   try {
@@ -49,7 +51,7 @@ function refuseFilesOfUser(out: string, files: readonly string[], before: readon
  * package.json comes first and names the old files and the new ones, so after a copy that was cut off the next build may still replace what is there. */
 export function replaceLibrary(from: string, out: string): void {
   const built = path.join(from, 'dist');
-  const files = fs.readdirSync(built).toSorted();
+  const files = [...fs.readdirSync(built), NOTICE].toSorted();
   const before = filesOfLibrary(readJson(path.join(out, PACKAGE)));
   refuseFilesOfUser(out, files, before);
   const packageJson: JsonValue = JSON.parse(fs.readFileSync(path.join(from, PACKAGE), 'utf8'));
@@ -59,6 +61,6 @@ export function replaceLibrary(from: string, out: string): void {
   mark([...new Set([...before, ...files])]);
   before.forEach((name) => removeInside(out, path.join(out, name)));
   fs.copyFileSync(path.join(from, LICENSE), path.join(out, LICENSE));
-  files.forEach((name) => fs.cpSync(path.join(built, name), path.join(out, name), { recursive: true }));
+  files.forEach((name) => fs.cpSync(path.join(name === NOTICE ? from : built, name), path.join(out, name), { recursive: true }));
   mark(files);
 }

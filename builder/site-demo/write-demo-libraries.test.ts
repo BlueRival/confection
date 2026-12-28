@@ -22,7 +22,8 @@ const build: BuildLibrary = async (brandFile, out) => {
   await Promise.resolve();
   fs.mkdirSync(out);
   fs.writeFileSync(path.join(out, 'library.json'), path.basename(brandFile));
-  fs.writeFileSync(path.join(out, 'LICENSE'), 'MIT');
+  fs.writeFileSync(path.join(out, 'LICENSE'), 'the license');
+  fs.writeFileSync(path.join(out, 'NOTICE'), 'the copyright');
   fs.writeFileSync(path.join(out, 'THIRD-PARTY-LICENSES.txt'), 'the fonts');
 };
 // A mock of Storybook: it writes what it finds of the library and of its set-up.
@@ -52,7 +53,8 @@ describe('the demo library of each brand', () => {
 
   it('has the licenses of the library and its fonts', async () => {
     await run();
-    expect(read('libraries/harbor/LICENSE')).toBe('MIT');
+    expect(read('libraries/harbor/LICENSE')).toBe('the license');
+    expect(read('libraries/harbor/NOTICE')).toBe('the copyright');
     expect(read('libraries/harbor/THIRD-PARTY-LICENSES.txt')).toBe('the fonts');
   });
 
