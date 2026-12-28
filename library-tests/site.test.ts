@@ -72,16 +72,20 @@ describe('what the page says', () => {
     expect(paragraphs.filter((text) => text.length > 260)).toEqual([]);
   });
 
-  it('gives the number of components and layouts of the library wherever it names one', () => {
-    const texts = fs
+  it('gives a true number of components and layouts wherever it names one, and the README the same', () => {
+    const pages = fs
       .readdirSync(path.join(ROOT, 'site', 'pages'), { recursive: true, encoding: 'utf8' })
       .filter((file) => /\.(?:md|yaml)$/u.test(file) && !file.includes('public'))
       .map((file) => read(ROOT, 'site', 'pages', file));
-    const named = texts.flatMap((text) =>
-      Array.from(text.matchAll(/(?<count>\d+) (?:ready-made|components and layouts|parts and layouts)/gu), ({ groups }) => groups?.['count']),
+    const named = [read(ROOT, 'README.md'), ...pages].flatMap((text) =>
+      Array.from(text.matchAll(/\bover (?<count>\d{3})\b/giu), ({ groups }) => Number(groups?.['count'])),
     );
     expect(named.length).toBeGreaterThan(1);
-    expect(new Set(named)).toEqual(new Set([String(Math.floor((libraryJson.items.length - 1) / 100) * 100)]));
+    expect(new Set(named).size).toBe(1);
+    // "Over 250" is true from 251 on. With 60 more than that, the number is too low to say.
+    const beyond = libraryJson.items.length - (named[0] ?? 0);
+    expect(beyond).toBeGreaterThan(0);
+    expect(beyond).toBeLessThanOrEqual(60);
   });
 
   it('shows a brand.json in the guide that the command takes', () => {

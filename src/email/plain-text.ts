@@ -1,6 +1,7 @@
 // Makes the text/plain part of an email from its HTML. Markers in the HTML steer it:
 //   <!--text:skip-->...<!--/text:skip-->   left out of the plain-text version
 //   <!--text:only ... -->                  written into the plain-text version only
+import { removeAll } from './remove-all';
 
 const ENTITIES: Readonly<Record<string, string>> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 const WIDTH = 72;
@@ -67,17 +68,6 @@ const headings = (html: string): string =>
     const lines = wrapLine(squash(inner));
     return `\n\n${encode(lines.join('\n'))}\n${'-'.repeat(Math.max(...lines.map((line) => line.length)))}\n\n`;
   });
-
-// Removes every match of `pattern` until none is left, so a comment or a tag that removing another one puts together goes too.
-const removeAll = (text: string, pattern: RegExp): string => {
-  let before: string;
-  let after = text;
-  do {
-    before = after;
-    after = before.replace(pattern, '');
-  } while (after !== before);
-  return after;
-};
 
 // A table row with a row header and one value becomes "Label: value". Then the blocks become line breaks, and the tags go.
 const blocks = (html: string): string =>

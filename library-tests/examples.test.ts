@@ -16,10 +16,12 @@ const named = (html: string, names: RegExp): string[] =>
 describe.each(examples.map((example) => [example.title, example] as const))('the example %s', (title, { samples }) => {
   const html = samples.map((sample) => `<${sample.tag ?? 'div'}>${sample.html}`).join('\n');
 
-  it('uses only classes and tags of the library', () => {
+  // An email has no class and no tag of the library: mail programs know neither. It has the colors and sizes.
+  it('uses only classes, tags and tokens of the library', () => {
     const used = named(html, /\sclass="(?<name>[^"]*)"/gu);
     const usedTags = named(html, new RegExp(`<(?<name>${prefix}-[a-z0-9-]+)`, 'gu'));
-    expect([...used, ...usedTags]).not.toEqual([]);
+    const usedTokens = named(html, new RegExp(`var\\((?<name>--${prefix}-[a-z0-9-]+)`, 'gu'));
+    expect([...used, ...usedTags, ...usedTokens]).not.toEqual([]);
     expect(used.filter((name) => !classes.has(name))).toEqual([]);
     expect(usedTags.filter((name) => !tags.has(name))).toEqual([]);
   });

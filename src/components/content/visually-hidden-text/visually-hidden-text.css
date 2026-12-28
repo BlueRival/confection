@@ -12,4 +12,16 @@
     white-space: nowrap;
     border: 0;
   }
+
+  /* The line that an inbox shows beside the subject of an email. The open email does not show it. Mail programs know few properties, so each of these
+     hides the text in some of them. */
+  .cf-visually-hidden-text--inbox {
+    display: none;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    font-size: 0;
+    line-height: 0;
+    mso-hide: all;
+  }
 }

@@ -1,6 +1,6 @@
 ## Try confection {#try}
 
-confection is a free, open source tool that builds a component library from one brand file. The file sets the colors, fonts, corner radius and line thickness for over 300 ready-made web app parts, including buttons, forms, tables, charts and maps.
+confection is a free, open source tool that builds a component library from one brand file. The file sets the colors, fonts, corner radius and line thickness for over 250 ready-made web app parts, including buttons, forms, tables, charts and maps.
 
 <p class="confection-intro">The seven themes show how different brand files change the look of the same components. Harbor, Orchard and Voltage look very different from each other. Android, iOS, Material and Nebular are made to look like the systems they are named after.</p>
 
@@ -162,7 +162,7 @@ confection is a free, open source tool that builds a component library from one 
 
 ### Explore the component library
 
-The component browser is a catalog with a page for each of the library's components and layouts, over 300 of them. Change a component's settings, read its code, look up design tokens (the named colors, sizes and fonts), and copy or download the brand file.
+The component browser is a catalog with a page for each of the library's components and layouts, over 250 of them. Change a component's settings, read its code, look up design tokens (the named colors, sizes and fonts), and copy or download the brand file.
 
 <div class="confection-browsers">
 <a class="confection-browser confection-look-harbor" href="/oss/confection/demo-library?theme=harbor"><strong>Component browser in Harbor style</strong><em>Open component browser</em></a>

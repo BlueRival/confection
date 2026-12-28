@@ -12,4 +12,5 @@ describe('visually-hidden-text', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples);
+// The line for the inbox is of use in an email only, and a page has nothing to show of it.
+checkContract(import.meta.dirname, samples, { classes: ['cf-visually-hidden-text--inbox'] });

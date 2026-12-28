@@ -214,10 +214,6 @@ each spec file.
 | document/page-number                         | [elements/components/document/page-number.md](elements/components/document/page-number.md)                                                 |
 | document/running-header-and-footer           | [elements/components/document/running-header-and-footer.md](elements/components/document/running-header-and-footer.md)                     |
 | document/signature-block                     | [elements/components/document/signature-block.md](elements/components/document/signature-block.md)                                         |
-| email/email-footer-with-legal-text           | [elements/components/email/email-footer-with-legal-text.md](elements/components/email/email-footer-with-legal-text.md)                     |
-| email/email-header-band                      | [elements/components/email/email-header-band.md](elements/components/email/email-header-band.md)                                           |
-| email/email-preheader                        | [elements/components/email/email-preheader.md](elements/components/email/email-preheader.md)                                               |
-| email/unsubscribe-line                       | [elements/components/email/unsubscribe-line.md](elements/components/email/unsubscribe-line.md)                                             |
 | feedback/alert-banner                        | [elements/components/feedback/alert-banner.md](elements/components/feedback/alert-banner.md)                                               |
 | feedback/empty-state                         | [elements/components/feedback/empty-state.md](elements/components/feedback/empty-state.md)                                                 |
 | feedback/error-state                         | [elements/components/feedback/error-state.md](elements/components/feedback/error-state.md)                                                 |

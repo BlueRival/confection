@@ -10,7 +10,7 @@ One package contains the same components for plain JavaScript, Angular, React an
 
 ### What's in the library
 
-There are over 300 components and layouts. They include forms, tables, charts, diagrams, documents, slides and email components.
+There are over 250 components and layouts. They include forms, tables, charts, diagrams, documents, slides and emails.
 
 ### Light and dark themes
 
