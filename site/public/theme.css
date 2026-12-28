@@ -134,6 +134,37 @@
   font-display: swap;
   src: url("/oss/confection/overview/_assets/demo/nebular/fonts/open-sans/open-sans-normal-400-800-latin.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Sample Aleo";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/oss/confection/overview/_assets/demo/gazette/fonts/aleo/aleo-normal-400-800-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sample Jost";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/oss/confection/overview/_assets/demo/gazette/fonts/jost/jost-normal-400-800-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sample Courier Prime";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/oss/confection/overview/_assets/demo/gazette/fonts/courier-prime/courier-prime-normal-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sample Manrope";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/oss/confection/overview/_assets/demo/lagoon/fonts/manrope/manrope-normal-400-800-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sample Atkinson Hyperlegible Next";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/oss/confection/overview/_assets/demo/lagoon/fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-normal-400-800-latin.woff2")
+    format("woff2");
+}
 .confection-look-harbor {
   --first: #0b2545;
   --second: #b8860b;
@@ -165,6 +196,27 @@
   --corner: 0;
   --outline: 2px;
   --accent-line: 6px;
+}
+.confection-look-gazette {
+  --first: #111111;
+  --second: #c8102e;
+  --on-second: #ffffff;
+  --heading-font: "Sample Aleo";
+  --text-font: "Sample Jost";
+  --code-font: "Sample Courier Prime";
+  --corner: 0;
+  --outline: 1px;
+  --accent-line: 2px;
+}
+.confection-look-lagoon {
+  --first: #00757f;
+  --second: #ff7a66;
+  --on-second: #0a0a0b;
+  --heading-font: "Sample Manrope";
+  --text-font: "Sample Atkinson Hyperlegible Next";
+  --code-font: "Sample Fira Code";
+  --corner: 16px;
+  --outline: 1px;
 }
 .confection-look-android {
   --first: #6750a4;
@@ -220,7 +272,7 @@
 }
 .confection-card {
   display: grid;
-  grid-row: span 11;
+  grid-row: span 10;
   grid-template-rows: subgrid;
   gap: 0;
   padding: 0 24px 28px;
@@ -280,7 +332,9 @@
 /* The samples: a font name in its own font, a box with the corner and the outline, and the accent line. */
 .confection-card-fonts {
   display: grid;
-  gap: 10px;
+  grid-auto-rows: minmax(34px, auto);
+  align-content: start;
+  gap: 8px;
   margin: 0;
 }
 .confection-card-fonts div {
@@ -301,6 +355,7 @@
 .confection-card-fonts .confection-font-heading {
   font-family: var(--heading-font);
   font-size: 26px;
+  line-height: 1.2;
   font-weight: 600;
 }
 .confection-card-fonts .confection-font-text {
@@ -308,7 +363,7 @@
 }
 .confection-card-fonts .confection-font-code {
   font-family: var(--code-font);
-  font-size: 16px;
+  font-size: 15px;
 }
 .confection-card-shape {
   display: flex;
@@ -324,18 +379,27 @@
   color: #d4d4d8;
   font-size: 16px;
 }
+/* The line stands at the bottom of a strip of one height, so the words below it are in line in every card, also where a theme has no line. */
+.confection-card-line::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  height: 26px;
+  margin-block-end: 8px;
+  border-block-end: var(--accent-line, 0) solid #d4d4d8;
+}
 .confection-card-line {
-  margin-block-start: 22px;
-  padding-block-start: 8px;
-  border-block-start: var(--accent-line) solid #d4d4d8;
   color: #d4d4d8;
   font-size: 16px;
 }
-/* Real companies with a similar style, each with a simplified drawing of its logo in one color. */
-.confection-card-like {
+/* Real companies with a similar style, each with a simplified drawing of its logo in one color. A theme that follows a platform has its picture in
+   the first place, and the names of the design system and the component library beside it. */
+.confection-card-like,
+.confection-card-platform {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 12px;
+  align-items: start;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -344,41 +408,29 @@
   display: grid;
   gap: 6px;
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.3;
 }
-.confection-card-like svg {
-  width: 80px;
-  height: 50px;
-  fill: currentColor;
-  color: #d4d4d8;
-}
-/* The design system and the component library that a platform sample follows. */
-.confection-card-platform {
-  display: grid;
-  grid-template-columns: 60px minmax(0, 1fr);
-  gap: 14px;
-  align-items: start;
-}
+.confection-card-like svg,
 .confection-card-platform svg {
-  width: 60px;
-  height: 50px;
+  width: 100%;
+  max-width: 64px;
+  height: 40px;
   fill: currentColor;
   color: #d4d4d8;
 }
 .confection-card-platform ul {
   display: grid;
-  gap: 8px;
+  grid-column: 2 / -1;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.confection-card-platform li,
-.confection-card .confection-card-system {
+.confection-card-platform li {
   margin: 0;
-  font-size: 15px;
-}
-.confection-card .confection-card-system {
-  margin-block-start: 16px;
+  font-size: 14px;
+  line-height: 1.4;
 }
 .confection-note {
   margin: 14px 0 0;

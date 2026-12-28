@@ -18,6 +18,8 @@ const VISITS = [
   ['webkit', 'ios'],
   ['firefox', 'material'],
   ['chromium', 'nebular'],
+  ['webkit', 'gazette'],
+  ['firefox', 'lagoon'],
 ] as const;
 
 /** The heading of each screen. */

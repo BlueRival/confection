@@ -2,9 +2,9 @@
 
 confection reads a brand file that sets a company's colors, fonts and corners. It builds a component library, a set of ready-made components for web apps and pages. Teams keep one look across their apps and do not build the same buttons and tables again.
 
-This page shows that library in seven themes: Harbor, Orchard, Voltage, Android, iOS, Material and Nebular. A theme is the look that one brand file gives to every component, from the colors and fonts to the corners and lines.
+This page shows that library in nine themes: Harbor, Orchard, Voltage, Gazette, Lagoon, Android, iOS, Material and Nebular. A theme is the look that one brand file gives to every component, from the colors and fonts to the corners and lines.
 
-All seven have the same components and layouts, over 250 of them. Each theme has its own brand file. Every confection library comes with its own catalog.
+All nine have the same components and layouts, over 250 of them. Each theme has its own brand file. Every confection library comes with its own catalog.
 
 Developers can browse by group or search by name. Find a data table, read when to use it and try it with your own data. You can change a sample's settings, data or HTML, see the result as you edit and read the sample code.
 
@@ -20,7 +20,7 @@ Designers can see how each component looks in light and dark mode, and look up 5
 
 Choose a theme. The brand file and the library below change with it. To build a library of your own, download a brand file, change it to match your brand and use it with confection.
 
-<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/harbor/index" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/orchard/index"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-mode="dark" data-page="/oss/confection/demo-library/_assets/library/voltage/index"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="android" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/android/index"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/ios/index"><span>iOS</span></label><label><input type="radio" name="confection-choice" value="material" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/material/index"><span>Material</span></label><label><input type="radio" name="confection-choice" value="nebular" data-mode="dark" data-page="/oss/confection/demo-library/_assets/library/nebular/index"><span>Nebular</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
+<div class="confection-app-bar"><fieldset class="confection-segments" hidden><legend>Theme</legend><label><input type="radio" name="confection-choice" value="harbor" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/harbor/index" checked><span>Harbor</span></label><label><input type="radio" name="confection-choice" value="orchard" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/orchard/index"><span>Orchard</span></label><label><input type="radio" name="confection-choice" value="voltage" data-mode="dark" data-page="/oss/confection/demo-library/_assets/library/voltage/index"><span>Voltage</span></label><label><input type="radio" name="confection-choice" value="gazette" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/gazette/index"><span>Gazette</span></label><label><input type="radio" name="confection-choice" value="lagoon" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/lagoon/index"><span>Lagoon</span></label><label><input type="radio" name="confection-choice" value="android" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/android/index"><span>Android</span></label><label><input type="radio" name="confection-choice" value="ios" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/ios/index"><span>iOS</span></label><label><input type="radio" name="confection-choice" value="material" data-mode="light" data-page="/oss/confection/demo-library/_assets/library/material/index"><span>Material</span></label><label><input type="radio" name="confection-choice" value="nebular" data-mode="dark" data-page="/oss/confection/demo-library/_assets/library/nebular/index"><span>Nebular</span></label></fieldset><button type="button" class="confection-theme" aria-pressed="true" hidden>Dark mode</button></div>
 
 <div class="confection-chosen" data-brand="harbor">
 
@@ -101,6 +101,63 @@ Choose a theme. The brand file and the library below change with it. To build a 
 </details>
 
 <p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/voltage.json" download="voltage.json">Download the Voltage Brand File</a> <a href="/oss/confection/demo-library/_assets/library/voltage/index">Open the library in Voltage style on its own page</a></p>
+
+</div>
+
+<div class="confection-chosen" data-brand="gazette" hidden>
+
+<details class="confection-fold">
+<summary>View the brand file, gazette.json</summary>
+
+```javascript gazette.json
+{
+  "schema": 1,
+  "name": "Gazette",
+  "color": {
+    "palette": {
+      "light": { "page": "#FFFFFF", "brand": "#111111", "text": "#111111", "primary": "#111111", "onPrimary": "#FFFFFF", "accent": "#C8102E" },
+      "dark": { "page": "#111111", "brand": "#1C1C1C", "text": "#FFFFFF", "primary": "#FFFFFF", "onPrimary": "#111111", "accent": "#FF6B7A" }
+    }
+  },
+  "type": {
+    "headings": { "family": "Aleo" },
+    "body": { "family": "Jost" },
+    "plain": { "family": "Courier Prime" }
+  },
+  "shape": { "corners": 0, "lines": "fine" }
+}
+```
+
+</details>
+
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/gazette.json" download="gazette.json">Download the Gazette Brand File</a> <a href="/oss/confection/demo-library/_assets/library/gazette/index">Open the library in Gazette style on its own page</a></p>
+
+</div>
+
+<div class="confection-chosen" data-brand="lagoon" hidden>
+
+<details class="confection-fold">
+<summary>View the brand file, lagoon.json</summary>
+
+```javascript lagoon.json
+{
+  "schema": 1,
+  "name": "Lagoon",
+  "color": {
+    "seeds": { "from": "keys", "keys": [{ "hex": "#00757F" }, { "hex": "#FF7A66" }] }
+  },
+  "type": {
+    "headings": { "family": "Manrope" },
+    "body": { "family": "Atkinson Hyperlegible Next" },
+    "plain": { "family": "Fira Code" }
+  },
+  "shape": { "corners": 16, "lines": "fine", "elevation": "soft" }
+}
+```
+
+</details>
+
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/lagoon.json" download="lagoon.json">Download the Lagoon Brand File</a> <a href="/oss/confection/demo-library/_assets/library/lagoon/index">Open the library in Lagoon style on its own page</a></p>
 
 </div>
 

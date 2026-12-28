@@ -35,10 +35,11 @@ function between(text: string, start: string, end: string): string {
 const cardOf = (id: string): string => between(page, `<li class="confection-card confection-look-${id}">`, '\n</li>');
 /** The themes that follow a known design system. */
 const PLATFORMS = ['android', 'ios', 'material', 'nebular'];
-const OWN_THEMES = ['harbor', 'orchard', 'voltage'];
+const OWN_THEMES = ['harbor', 'orchard', 'voltage', 'gazette', 'lagoon'];
+const THEMES = [...OWN_THEMES, ...PLATFORMS];
 const DEVICE_FONTS: Readonly<Record<string, string>> = { 'System UI': 'system-ui, sans-serif', 'System Mono': 'ui-monospace, monospace' };
 
-describe.each([...OWN_THEMES, ...PLATFORMS])('the card of %s', (id) => {
+describe.each(THEMES)('the card of %s', (id) => {
   const brand = brandSchema.parse(JSON.parse(read(PUBLIC, 'brands', `${id}.json`)));
   const styles = read(PUBLIC, 'demo', id, 'styles.css');
   const card = cardOf(id);
@@ -85,10 +86,32 @@ describe.each([...OWN_THEMES, ...PLATFORMS])('the card of %s', (id) => {
     expect(look).toContain(isPlain ? '--outline: 0;' : `--outline: ${width('thin')};`);
   });
 
-  it('shows the accent line of the library where it has one', () => {
+  it('shows the accent line of the library, or says that it has none', () => {
     const hasEdge = !token('border-width-edge').startsWith('0');
-    expect(card.includes('accent line')).toBe(hasEdge);
-    expect(card.includes(`<span>${width('edge')} accent line</span>`) && look.includes(`--accent-line: ${width('edge')};`)).toBe(hasEdge);
+    expect(card).toContain(`<span>${hasEdge ? width('edge') : 'No'} accent line</span>`);
+    expect(between(look, '--accent-line:', ';').trim()).toBe(hasEdge ? width('edge') : '');
+  });
+});
+
+/** The parts of a card, each as its opening tag. */
+const partsOf = (id: string): string[] => Array.from(cardOf(id).matchAll(/^<(?:h4|h5|p|dl|div class|ul class)\b[^>]*>/gmu), ([part]) => part);
+
+describe('the cards together', () => {
+  it('have the same parts in the same order, one for each row of the grid, so that they are in line', () => {
+    const rows = Number(/grid-row: span (\d+);/u.exec(between(theme, '.confection-card {', '}'))?.[1]);
+    const alike = THEMES.map((id) =>
+      partsOf(id).map((part) => part.replace(/^<\w+ class="confection-card-(?:like|platform)">$/u, 'similar in style')),
+    );
+    expect(alike).toEqual(THEMES.map(() => alike[0]));
+    expect(alike[0]).toHaveLength(rows);
+  });
+
+  it('fill whole rows of three, as the links to the library and to each app do', () => {
+    expect(THEMES.length % 3).toBe(0);
+    for (const place of ['demo-library', 'parcel-demo-app', 'support-desk-demo-app']) {
+      const linked = Array.from(page.matchAll(new RegExp(`href="/oss/confection/${place}\\?theme=(\\w+)"`, 'gu')), ([, id]) => id);
+      expect(linked).toEqual(THEMES);
+    }
   });
 });
 
