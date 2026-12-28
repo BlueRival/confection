@@ -259,6 +259,11 @@ export class CfPopover {
   }
 
   private readonly handleTriggerClick = (): void => {
+    const trigger = this.trigger();
+    if (trigger instanceof HTMLElement) {
+      // Safari does not focus a button that is clicked, and the key Escape would not come here.
+      trigger.focus({ preventScroll: true });
+    }
     if (this.open) {
       this.restoreFocus = false;
       this.closeFor('trigger');

@@ -79,7 +79,7 @@ describe('using a popover', () => {
     const { host, trigger, closes } = await closed({ closable: true });
     await click(trigger);
     await click(trigger);
-    expect(host.shadowRoot?.activeElement).not.toBe(trigger);
+    expect(host.shadowRoot?.activeElement).toBe(trigger);
     await click(trigger);
     await click(inside(host, '[part="close-button"]'));
     await click(trigger);
