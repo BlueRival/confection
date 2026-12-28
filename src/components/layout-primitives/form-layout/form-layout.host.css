@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+/* How many columns a field takes. A field in a field starts from one again. */
+.cf-form-layout ::slotted(*) {
+  --_span: 1;
+}
+
+.cf-form-layout ::slotted([data-columns="2"]) {
+  --_span: 2;
+}
+
+.cf-form-layout ::slotted([data-columns="3"]) {
+  --_span: 3;
+}
+
+.cf-form-layout ::slotted([data-columns="4"]) {
+  --_span: 4;
+}
+
+.cf-form-layout ::slotted([data-columns="5"]) {
+  --_span: 5;
+}
+
+.cf-form-layout ::slotted([data-columns="6"]) {
+  --_span: 6;
+}
+
+.cf-form-layout ::slotted([data-columns="7"]) {
+  --_span: 7;
+}
+
+.cf-form-layout ::slotted([data-columns="8"]) {
+  --_span: 8;
+}
+
+.cf-form-layout ::slotted([data-columns="9"]) {
+  --_span: 9;
+}
+
+.cf-form-layout ::slotted([data-columns="10"]) {
+  --_span: 10;
+}
+
+.cf-form-layout ::slotted([data-columns="11"]) {
+  --_span: 11;
+}
+
+.cf-form-layout ::slotted([data-columns="12"]) {
+  --_span: 12;
+}

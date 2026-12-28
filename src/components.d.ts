@@ -5,7 +5,7 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
+import { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
 import { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
@@ -99,7 +99,7 @@ import { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
 import { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
-export { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
+export { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
 export { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
@@ -317,6 +317,11 @@ export namespace Components {
      */
     interface CfAddressEntry {
         /**
+          * The number of columns, from 1 to 12, as a form layout has them. With 1 every field has its own line.
+          * @default 12
+         */
+        "columns": number;
+        /**
           * Turns the item off: it cannot be used and the keyboard skips it.
           * @default false
          */
@@ -326,6 +331,11 @@ export namespace Components {
           * @default {}
          */
         "errors": AddressErrors;
+        /**
+          * How many of the columns each field takes, by field name. A field that is left out keeps its usual number: 12 for `street` and `unit`, 5 for `city`, 4 for `state`, 3 for `zip`.
+          * @default {}
+         */
+        "fieldColumns": AddressColumns;
         /**
           * The text of the legend of the group. Without it, the text `mailingAddress` of the language of the page: "Mailing address" in English.
          */
@@ -4870,6 +4880,24 @@ export namespace Components {
           * @default false
          */
         "optional": boolean;
+    }
+    /**
+     * A form layout places the fields of a form in columns. `columns` says how many the form has, and `data-columns` on a field says how many of them the
+     * field takes: 1 when it says nothing. With less room, a field that no longer fits starts the next line, and the fields of a line share its width.
+     * The order never changes. A field that does not fit in the rest of a line leaves the rest empty, and no later field moves up into it, so the eye and
+     * the Tab key go the same way.
+     */
+    interface CfFormLayout {
+        /**
+          * The number of columns, from 1 to 12.
+          * @default 2
+         */
+        "columns": number;
+        /**
+          * The width of the form, as a CSS length, under which fields start to move down.
+          * @default '35rem'
+         */
+        "wrapBelow": string;
     }
     /**
      * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
@@ -14527,6 +14555,18 @@ declare global {
         new (): HTMLCfFormFieldElement;
     };
     /**
+     * A form layout places the fields of a form in columns. `columns` says how many the form has, and `data-columns` on a field says how many of them the
+     * field takes: 1 when it says nothing. With less room, a field that no longer fits starts the next line, and the fields of a line share its width.
+     * The order never changes. A field that does not fit in the rest of a line leaves the rest empty, and no later field moves up into it, so the eye and
+     * the Tab key go the same way.
+     */
+    interface HTMLCfFormLayoutElement extends Components.CfFormLayout, HTMLStencilElement {
+    }
+    var HTMLCfFormLayoutElement: {
+        prototype: HTMLCfFormLayoutElement;
+        new (): HTMLCfFormLayoutElement;
+    };
+    /**
      * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
      * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
      * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
@@ -17360,6 +17400,7 @@ declare global {
         "cf-footnote-item": HTMLCfFootnoteItemElement;
         "cf-footnote-ref": HTMLCfFootnoteRefElement;
         "cf-form-field": HTMLCfFormFieldElement;
+        "cf-form-layout": HTMLCfFormLayoutElement;
         "cf-form-page": HTMLCfFormPageElement;
         "cf-form-step": HTMLCfFormStepElement;
         "cf-freshness-banner": HTMLCfFreshnessBannerElement;
@@ -17643,6 +17684,11 @@ declare namespace LocalJSX {
      */
     interface CfAddressEntry {
         /**
+          * The number of columns, from 1 to 12, as a form layout has them. With 1 every field has its own line.
+          * @default 12
+         */
+        "columns"?: number;
+        /**
           * Turns the item off: it cannot be used and the keyboard skips it.
           * @default false
          */
@@ -17652,6 +17698,11 @@ declare namespace LocalJSX {
           * @default {}
          */
         "errors"?: AddressErrors;
+        /**
+          * How many of the columns each field takes, by field name. A field that is left out keeps its usual number: 12 for `street` and `unit`, 5 for `city`, 4 for `state`, 3 for `zip`.
+          * @default {}
+         */
+        "fieldColumns"?: AddressColumns;
         /**
           * The `id` of a `<form>` element to associate this element with.
          */
@@ -22369,6 +22420,24 @@ declare namespace LocalJSX {
           * @default false
          */
         "optional"?: boolean;
+    }
+    /**
+     * A form layout places the fields of a form in columns. `columns` says how many the form has, and `data-columns` on a field says how many of them the
+     * field takes: 1 when it says nothing. With less room, a field that no longer fits starts the next line, and the fields of a line share its width.
+     * The order never changes. A field that does not fit in the rest of a line leaves the rest empty, and no later field moves up into it, so the eye and
+     * the Tab key go the same way.
+     */
+    interface CfFormLayout {
+        /**
+          * The number of columns, from 1 to 12.
+          * @default 2
+         */
+        "columns"?: number;
+        /**
+          * The width of the form, as a CSS length, under which fields start to move down.
+          * @default '35rem'
+         */
+        "wrapBelow"?: string;
     }
     /**
      * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
@@ -30145,6 +30214,7 @@ declare namespace LocalJSX {
         "optionalAddress": boolean;
         "name": string;
         "disabled": boolean;
+        "columns": number;
     }
     interface CfAlertBannerAttributes {
         "variant": 'info' | 'success' | 'warning' | 'error' | 'emergency';
@@ -31007,6 +31077,10 @@ declare namespace LocalJSX {
         "error": string;
         "optional": boolean;
         "group": boolean;
+    }
+    interface CfFormLayoutAttributes {
+        "columns": number;
+        "wrapBelow": string;
     }
     interface CfFormPageAttributes {
         "eyebrow": string;
@@ -32525,6 +32599,7 @@ declare namespace LocalJSX {
         "cf-footnote-item": Omit<CfFootnoteItem, keyof CfFootnoteItemAttributes> & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes]?: CfFootnoteItem[K] } & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes as `attr:${K}`]?: CfFootnoteItemAttributes[K] } & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes as `prop:${K}`]?: CfFootnoteItem[K] };
         "cf-footnote-ref": Omit<CfFootnoteRef, keyof CfFootnoteRefAttributes> & { [K in keyof CfFootnoteRef & keyof CfFootnoteRefAttributes]?: CfFootnoteRef[K] } & { [K in keyof CfFootnoteRef & keyof CfFootnoteRefAttributes as `attr:${K}`]?: CfFootnoteRefAttributes[K] } & { [K in keyof CfFootnoteRef & keyof CfFootnoteRefAttributes as `prop:${K}`]?: CfFootnoteRef[K] };
         "cf-form-field": Omit<CfFormField, keyof CfFormFieldAttributes> & { [K in keyof CfFormField & keyof CfFormFieldAttributes]?: CfFormField[K] } & { [K in keyof CfFormField & keyof CfFormFieldAttributes as `attr:${K}`]?: CfFormFieldAttributes[K] } & { [K in keyof CfFormField & keyof CfFormFieldAttributes as `prop:${K}`]?: CfFormField[K] };
+        "cf-form-layout": Omit<CfFormLayout, keyof CfFormLayoutAttributes> & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes]?: CfFormLayout[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `attr:${K}`]?: CfFormLayoutAttributes[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `prop:${K}`]?: CfFormLayout[K] };
         "cf-form-page": Omit<CfFormPage, keyof CfFormPageAttributes> & { [K in keyof CfFormPage & keyof CfFormPageAttributes]?: CfFormPage[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `attr:${K}`]?: CfFormPageAttributes[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `prop:${K}`]?: CfFormPage[K] };
         "cf-form-step": Omit<CfFormStep, keyof CfFormStepAttributes> & { [K in keyof CfFormStep & keyof CfFormStepAttributes]?: CfFormStep[K] } & { [K in keyof CfFormStep & keyof CfFormStepAttributes as `attr:${K}`]?: CfFormStepAttributes[K] } & { [K in keyof CfFormStep & keyof CfFormStepAttributes as `prop:${K}`]?: CfFormStep[K] };
         "cf-freshness-banner": Omit<CfFreshnessBanner, keyof CfFreshnessBannerAttributes> & { [K in keyof CfFreshnessBanner & keyof CfFreshnessBannerAttributes]?: CfFreshnessBanner[K] } & { [K in keyof CfFreshnessBanner & keyof CfFreshnessBannerAttributes as `attr:${K}`]?: CfFreshnessBannerAttributes[K] } & { [K in keyof CfFreshnessBanner & keyof CfFreshnessBannerAttributes as `prop:${K}`]?: CfFreshnessBanner[K] };
@@ -33436,6 +33511,13 @@ declare module "@stencil/core" {
              * holds several controls, such as checkboxes, under one question: it becomes a group named by the label.
              */
             "cf-form-field": LocalJSX.IntrinsicElements["cf-form-field"] & JSXBase.HTMLAttributes<HTMLCfFormFieldElement>;
+            /**
+             * A form layout places the fields of a form in columns. `columns` says how many the form has, and `data-columns` on a field says how many of them the
+             * field takes: 1 when it says nothing. With less room, a field that no longer fits starts the next line, and the fields of a line share its width.
+             * The order never changes. A field that does not fit in the rest of a line leaves the rest empty, and no later field moves up into it, so the eye and
+             * the Tab key go the same way.
+             */
+            "cf-form-layout": LocalJSX.IntrinsicElements["cf-form-layout"] & JSXBase.HTMLAttributes<HTMLCfFormLayoutElement>;
             /**
              * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
              * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,

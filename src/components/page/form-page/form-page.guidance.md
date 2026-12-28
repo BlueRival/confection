@@ -31,6 +31,7 @@
 
 ## Related items
 
+- `form-layout`: fields in columns, for short fields that belong together.
 - `multi-step-form`, `check-your-answers`, `address-entry`: the layouts and components this layout holds.
 - `breadcrumb`, `button`, `error-summary`, `form-field`, `app-header`, `app-footer`: the parts.
 - `confirmation-page`: the page after submit.

@@ -2,8 +2,8 @@
 // shadow root.
 import { AttachInternals, Component, Element, Method, Prop, State, Watch, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { DEFAULT_STATE, EXAMPLE_ZIP, FIELDS, STATES } from './address-entry.helpers';
-import type { AddressErrors, AddressField, AddressValues } from './address-entry.types';
+import { DEFAULT_STATE, EXAMPLE_ZIP, FIELDS, FIELD_COLUMNS, STATES, lineStarts } from './address-entry.helpers';
+import type { AddressColumns, AddressErrors, AddressField, AddressValues } from './address-entry.types';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
 import { textOf } from '../../../shared/language/language';
@@ -37,6 +37,7 @@ import { fieldText } from '../../../shared/event-target';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../form-field/form-field.css',
+    '../../layout-primitives/form-layout/form-layout.css',
     'address-entry.css',
     'address-entry.host.css',
   ],
@@ -59,6 +60,11 @@ export class CfAddressEntry {
   @Prop({ mutable: true }) values: AddressValues = {};
   /** The problems to show, as messages by field name. */
   @Prop() errors: AddressErrors = {};
+
+  /** The number of columns, from 1 to 12, as a form layout has them. With 1 every field has its own line. */
+  @Prop({ reflect: true }) columns = 12;
+  /** How many of the columns each field takes, by field name. A field that is left out keeps its usual number: 12 for `street` and `unit`, 5 for `city`, 4 for `state`, 3 for `zip`. */
+  @Prop() fieldColumns: AddressColumns = {};
 
   @State() shownErrors: AddressErrors = {};
   @State() summary: Array<{ href: string; message: string }> = [];
@@ -195,10 +201,12 @@ export class CfAddressEntry {
   private renderField(field: AddressField) {
     const value = this.current()[field.name] ?? '';
     const error = this.shownErrors[field.name] ?? '';
-    const classes = error ? 'cf-address-entry__field--error' : '';
+    const classes = error && lineStarts(this.columns, this.fieldColumns).has(field.name) ? 'cf-address-entry__field--error' : '';
+    const style = { '--_span': String(this.fieldColumns[field.name] ?? FIELD_COLUMNS[field.name]) };
     return field.control === 'select' ? (
       <cf-select
         part={field.name}
+        style={style}
         class={classes}
         id={`f-${field.name}`}
         name={field.name}
@@ -212,6 +220,7 @@ export class CfAddressEntry {
     ) : (
       <cf-text-input
         part={field.name}
+        style={style}
         class={classes}
         id={`f-${field.name}`}
         name={field.name}
@@ -236,7 +245,9 @@ export class CfAddressEntry {
             {this.legend ?? textOf(this.host, 'mailingAddress')}
             {this.optionalAddress ? [' ', <span class="cf-form-field__optional">{textOf(this.host, 'optionalMark')}</span>] : null}
           </legend>
-          <div class="cf-address-entry__fields">{FIELDS.map((field) => this.renderField(field))}</div>
+          <div class="cf-form-layout" style={{ '--_columns': String(this.columns) }}>
+            {FIELDS.map((field) => this.renderField(field))}
+          </div>
         </fieldset>
       </div>
     );
