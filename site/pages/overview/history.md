@@ -1,3 +1,10 @@
+## 0.22.0 - 2026-12-28
+
+- Added: text columns, a layout for text that runs from one column to the next.
+- Added: an example of a newsletter.
+- Changed: `two-column-document` is gone. To upgrade: use `cf-text-columns` for the columns, `cf-text-columns--ruled` for the line between them, `cf-text-columns__across` for a block over all columns, and `cf-heading` and `cf-divider` for the masthead. The example "Newsletter" shows a whole page.
+- Changed: the address block, the citation reference, the table of contents and the recommendation block are in other groups of the documentation. Nothing to upgrade.
+
 ## 0.21.0 - 2026-12-28
 
 - Added: a section that numbers itself, at any depth, with digits, letters or roman numerals.
