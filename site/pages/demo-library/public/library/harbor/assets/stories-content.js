@@ -1989,7 +1989,7 @@ cannot turn in the yard. - 4 pallets - 1 crate, fragile Thank you`},parameters:{
 
 - Text that everyone needs: show it.
 - An accessible name for a control that has a visible label: use the label.
-- Text that opens and closes: use [\`disclosure\`](?path=/docs/components-data-display-disclosure--docs). Nothing makes hidden text visible.
+- Text that opens and closes: use [\`details\`](?path=/docs/components-data-display-details--docs). Nothing makes hidden text visible.
 
 ## Content rules
 

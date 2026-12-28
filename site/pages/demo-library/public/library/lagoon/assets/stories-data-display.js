@@ -7,7 +7,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - Every reader needs the content: show it on the page.
-- A single section hides one extra detail: use [\`disclosure\`](?path=/docs/components-data-display-disclosure--docs).
+- A single section hides one extra detail: use [\`details\`](?path=/docs/components-data-display-details--docs).
 - The content is a set of steps: use [\`stepper\`](?path=/docs/components-navigation-stepper--docs) or an [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs).
 - The sections are peers that people switch between: use [\`tabs\`](?path=/docs/components-navigation-tabs--docs).
 - A form step hides required fields: show the fields. Hidden required fields cause errors that people cannot see.
@@ -33,7 +33,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- [\`disclosure\`](?path=/docs/components-data-display-disclosure--docs): one section that opens.
+- [\`details\`](?path=/docs/components-data-display-details--docs): one section that opens.
 - [\`tabs\`](?path=/docs/components-navigation-tabs--docs): peer sections that replace each other.
 - [\`heading\`](?path=/docs/components-content-heading--docs): the level of the headings above and inside the accordion.
 - [\`paragraph\`](?path=/docs/components-content-paragraph--docs), [\`unordered-list\`](?path=/docs/components-content-unordered-list--docs), [\`table\`](?path=/docs/components-data-display-table--docs): content inside a section.`,components:{"cf-accordion":{attributes:{headingLevel:`heading-level`,showAll:`show-all`,single:`single`},defaults:{headingLevel:3,showAll:!1,single:!1}},"cf-accordion-item":{attributes:{heading:`heading`,open:`open`},defaults:{heading:``,open:!1}}},events:[`cf-toggle`]}}},i={name:`Questions with the first open`,args:{headingLevel:3,showAll:!1,single:!1,innerHTML:`<cf-accordion-item heading="Who can request a project?" open>
@@ -904,7 +904,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-delta-indicator"
     }
   }
-}`,...v.parameters?.docs?.source}}}})))()}var ct=t({Sample1:()=>y,Sample2:()=>b,Sample3:()=>x,__namedExportsOrder:()=>ut,default:()=>lt}),lt,y,b,x,ut;function dt(){return(dt=e((()=>{n(),lt={render:r,title:`Components/Data display/Disclosure`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},boxed:{control:`boolean`,name:`boxed`,description:`Draws the disclosure inside a box.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},name:{control:`text`,name:`name`,description:`A name shared by disclosures of which only one is open at a time.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},open:{control:`boolean`,name:`open`,description:"Whether the content is shown. The disclosure fires `toggle` when it opens or closes.",table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},summary:{control:`text`,name:`summary`,description:`The text of the heading that opens and closes the content.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-disclosure slot ":{name:`default`,description:`The content that shows when the disclosure is open.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A single heading that shows and hides one block of content. It wraps the native `details` element and adds the animation.\n\n`<cf-disclosure>`"}},confection:{guidance:`## When to use
+}`,...v.parameters?.docs?.source}}}})))()}var ct=t({Sample1:()=>y,Sample2:()=>b,Sample3:()=>x,__namedExportsOrder:()=>ut,default:()=>lt}),lt,y,b,x,ut;function dt(){return(dt=e((()=>{n(),lt={render:r,title:`Components/Data display/Details`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},boxed:{control:`boolean`,name:`boxed`,description:`Draws it inside a box.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},name:{control:`text`,name:`name`,description:`A name that several share, of which only one is open at a time.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},open:{control:`boolean`,name:`open`,description:"Whether the content is shown. It fires `toggle` when it opens or closes.",table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},summary:{control:`text`,name:`summary`,description:`The text of the heading that opens and closes the content.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-details slot ":{name:`default`,description:`The content that shows when it is open.`,control:!1,table:{category:`Slots`}}},parameters:{docs:{description:{component:"A single heading that shows and hides one block of content. It wraps the native `details` element and adds the animation.\n\n`<cf-details>`"}},confection:{guidance:`## When to use
 
 - One block of supporting detail is not needed by most readers, such as "How the budget alert thresholds work".
 - A page needs an optional explanation next to a form field or a figure.
@@ -921,7 +921,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 1. The summary names what is inside, not the action: "How budget alerts work", not "Click to read more".
 2. Use sentence case, no final period, and at most 8 words.
-3. Do not put the only copy of a required instruction in a disclosure.
+3. Do not put the only copy of a required instruction in content that is closed.
 4. Content is a few paragraphs or a list. It is not a form step.
 
 ## Accessibility
@@ -937,11 +937,11 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- [\`accordion\`](?path=/docs/components-data-display-accordion--docs): a list of disclosures with expand all.
+- [\`accordion\`](?path=/docs/components-data-display-accordion--docs): a list of sections with expand all.
 - [\`callout\`](?path=/docs/components-callouts-callout--docs): content that every reader should see.
-- [\`form-field\`](?path=/docs/components-inputs-form-field--docs): the hint for a short explanation.`,components:{"cf-disclosure":{attributes:{boxed:`boxed`,name:`name`,open:`open`,summary:`summary`},defaults:{boxed:!1,name:``,open:!1,summary:``}}},events:[]}}},y={name:`Closed`,args:{boxed:!1,name:``,open:!1,summary:`What does a project include?`,innerHTML:`Each project comes with a billing link, a service account for automation, the
-default network, and read-only access for your team.`},parameters:{confection:{tag:`cf-disclosure`}}},b={name:`Open and boxed`,args:{boxed:!0,name:``,open:!0,summary:`How long does a request take?`,innerHTML:`Most requests finish in 3 business days after the approver signs off.`},parameters:{confection:{tag:`cf-disclosure`}}},x={name:`Open, in a group of one at a time`,args:{boxed:!1,name:`billing-questions`,open:!0,summary:`Who pays for the project?`,innerHTML:`The tenant pays through its existing cost center. Enter the cost center on the
-request form.`},parameters:{confection:{tag:`cf-disclosure`}}},ut=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+- [\`form-field\`](?path=/docs/components-inputs-form-field--docs): the hint for a short explanation.`,components:{"cf-details":{attributes:{boxed:`boxed`,name:`name`,open:`open`,summary:`summary`},defaults:{boxed:!1,name:``,open:!1,summary:``}}},events:[]}}},y={name:`Closed`,args:{boxed:!1,name:``,open:!1,summary:`What does a project include?`,innerHTML:`Each project comes with a billing link, a service account for automation, the
+default network, and read-only access for your team.`},parameters:{confection:{tag:`cf-details`}}},b={name:`Open and boxed`,args:{boxed:!0,name:``,open:!0,summary:`How long does a request take?`,innerHTML:`Most requests finish in 3 business days after the approver signs off.`},parameters:{confection:{tag:`cf-details`}}},x={name:`Open, in a group of one at a time`,args:{boxed:!1,name:`billing-questions`,open:!0,summary:`Who pays for the project?`,innerHTML:`The tenant pays through its existing cost center. Enter the cost center on the
+request form.`},parameters:{confection:{tag:`cf-details`}}},ut=[`Sample1`,`Sample2`,`Sample3`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
   "name": "Closed",
   "args": {
     "boxed": false,
@@ -952,7 +952,7 @@ request form.`},parameters:{confection:{tag:`cf-disclosure`}}},ut=[`Sample1`,`Sa
   },
   "parameters": {
     "confection": {
-      "tag": "cf-disclosure"
+      "tag": "cf-details"
     }
   }
 }`,...y.parameters?.docs?.source}}},b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
@@ -966,7 +966,7 @@ request form.`},parameters:{confection:{tag:`cf-disclosure`}}},ut=[`Sample1`,`Sa
   },
   "parameters": {
     "confection": {
-      "tag": "cf-disclosure"
+      "tag": "cf-details"
     }
   }
 }`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
@@ -980,7 +980,7 @@ request form.`},parameters:{confection:{tag:`cf-disclosure`}}},ut=[`Sample1`,`Sa
   },
   "parameters": {
     "confection": {
-      "tag": "cf-disclosure"
+      "tag": "cf-details"
     }
   }
 }`,...x.parameters?.docs?.source}}}})))()}var en=t({Sample1:()=>S,Sample2:()=>C,Sample3:()=>w,__namedExportsOrder:()=>nn,default:()=>tn}),tn,S,C,w,nn;function rn(){return(rn=e((()=>{n(),tn={render:r,title:`Components/Data display/Drill-down`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},eyebrow:{control:`text`,name:`eyebrow`,description:`A short line above the heading that names the category.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},filter:{control:`text`,name:`filter`,description:`The value of the chosen filter.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},filterLabel:{control:`text`,name:`filterLabel`,description:'The label of the filter. Without it, the text `filter` of the language of the page: "Filter" in English.',table:{category:`Settings`,type:{summary:`string`}}},filters:{control:`object`,name:`filters`,description:`The choices of the filter, each with a value and a label.`,table:{category:`Settings`,type:{summary:`DrillFilter[]`,detail:`export interface DrillFilter {
@@ -3321,7 +3321,7 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
 
 - [\`side-navigation\`](?path=/docs/components-navigation-side-navigation--docs): nested site navigation.
 - [\`data-table\`](?path=/docs/components-data-display-data-table--docs): flat lists of records.
-- [\`accordion\`](?path=/docs/components-data-display-accordion--docs), [\`disclosure\`](?path=/docs/components-data-display-disclosure--docs): single show and hide.
+- [\`accordion\`](?path=/docs/components-data-display-accordion--docs), [\`details\`](?path=/docs/components-data-display-details--docs): single show and hide.
 - [\`diagram-canvas\`](?path=/docs/components-diagram-diagram-canvas--docs): a hierarchy as a diagram.`,components:{"cf-tree-view":{attributes:{label:`label`,selected:`selected`},defaults:{selected:``}}},events:[`cf-select`,`cf-toggle`]}}},us={name:`Branches open, one selected`,args:{selected:`storefront-prod`,nodes:[{id:`org`,label:`Example organization`,icon:`folder-open`,children:[{id:`records`,label:`Records team`,detail:`2 projects`,icon:`folder-open`,children:[{id:`storefront-prod`,label:`storefront-prod`,icon:`document`},{id:`storefront-test`,label:`storefront-test`,icon:`document`}]},{id:`data`,label:`Data team`,detail:`1 project`,icon:`folder-open`,children:[{id:`analytics-prod`,label:`analytics-prod`,icon:`document`}]},{id:`finance`,label:`Finance team`,detail:`1 project`,icon:`folder-open`,children:[{id:`billing-export`,label:`billing-export`,icon:`document`}]}]}],expanded:[`org`,`records`,`data`],label:`Organization`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},ds={name:`Files with a size or a count`,args:{selected:``,nodes:[{id:`shared`,label:`Shared drive`,detail:`4.2 GB`,icon:`folder-open`,children:[{id:`contracts`,label:`Contracts`,detail:`12 files`,icon:`folder-open`,children:[{id:`lease`,label:`Office lease.pdf`,detail:`1.8 MB`,icon:`document`}]},{id:`photos`,label:`Photos`,detail:`640 files, archived`,icon:`folder-open`},{id:`notes`,label:`Notes.txt`,icon:`document`}]}],expanded:[`shared`,`contracts`],label:`Shared drive`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},ec={name:`Labels alone`,args:{selected:`travel`,nodes:[{id:`guide`,label:`Handbook`,children:[{id:`start`,label:`First week`,children:[{id:`accounts`,label:`Accounts and access`}]},{id:`travel`,label:`Travel`},{id:`expenses`,label:`Expenses`}]}],expanded:[`guide`,`start`],label:`Handbook`,innerHTML:``},parameters:{confection:{tag:`cf-tree-view`}}},tc=[`Sample1`,`Sample2`,`Sample3`],us.parameters={...us.parameters,docs:{...us.parameters?.docs,source:{originalSource:`{
   "name": "Branches open, one selected",
   "args": {
@@ -3485,4 +3485,4 @@ The requirements of [\`data-table\`](?path=/docs/components-data-display-data-ta
       "tag": "cf-tree-view"
     }
   }
-}`,...ec.parameters?.docs?.source}}}})))()}export{ee as accordion_stories_exports,ie as card_collection_stories_exports,ce as column_chooser_stories_exports,et as data_table_stories_exports,it as delta_indicator_stories_exports,ct as disclosure_stories_exports,en as drill_down_stories_exports,re as init_accordion_stories,se as init_card_collection_stories,de as init_column_chooser_stories,rt as init_data_table_stories,st as init_delta_indicator_stories,dt as init_disclosure_stories,rn as init_drill_down_stories,cn as init_legend_stories,er as init_marker_stories,ar as init_meter_bar_stories,lr as init_metric_strip_stories,ti as init_numeric_cell_stories,ai as init_ranked_bar_list_stories,li as init_selectable_table_stories,ta as init_stat_block_stories,aa as init_table_caption_stories,io as init_table_stories,la as init_table_totals_row_stories,es as init_task_list_stories,ss as init_timeline_stories,nc as init_tree_view_stories,an as legend_stories_exports,ln as marker_stories_exports,tr as meter_bar_stories_exports,or as metric_strip_stories_exports,ur as numeric_cell_stories_exports,ni as ranked_bar_list_stories_exports,oi as selectable_table_stories_exports,ui as stat_block_stories_exports,na as table_caption_stories_exports,ua as table_stories_exports,oa as table_totals_row_stories_exports,ao as task_list_stories_exports,ts as timeline_stories_exports,cs as tree_view_stories_exports};
+}`,...ec.parameters?.docs?.source}}}})))()}export{ee as accordion_stories_exports,ie as card_collection_stories_exports,ce as column_chooser_stories_exports,et as data_table_stories_exports,it as delta_indicator_stories_exports,ct as details_stories_exports,en as drill_down_stories_exports,re as init_accordion_stories,se as init_card_collection_stories,de as init_column_chooser_stories,rt as init_data_table_stories,st as init_delta_indicator_stories,dt as init_details_stories,rn as init_drill_down_stories,cn as init_legend_stories,er as init_marker_stories,ar as init_meter_bar_stories,lr as init_metric_strip_stories,ti as init_numeric_cell_stories,ai as init_ranked_bar_list_stories,li as init_selectable_table_stories,ta as init_stat_block_stories,aa as init_table_caption_stories,io as init_table_stories,la as init_table_totals_row_stories,es as init_task_list_stories,ss as init_timeline_stories,nc as init_tree_view_stories,an as legend_stories_exports,ln as marker_stories_exports,tr as meter_bar_stories_exports,or as metric_strip_stories_exports,ur as numeric_cell_stories_exports,ni as ranked_bar_list_stories_exports,oi as selectable_table_stories_exports,ui as stat_block_stories_exports,na as table_caption_stories_exports,ua as table_stories_exports,oa as table_totals_row_stories_exports,ao as task_list_stories_exports,ts as timeline_stories_exports,cs as tree_view_stories_exports};
