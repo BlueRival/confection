@@ -6,6 +6,12 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.19.1 - 2026-12-28
+
+- Added: examples of a system with partners, a supply chain and an ownership chart.
+- Fixed: the labels of connectors that meet no longer cover each other.
+- Fixed: a node that several others lead to lies between them.
+
 ## 0.19.0 - 2026-12-28
 
 - Added: `cf-diagram-canvas` places the nodes of a diagram by itself, from the connectors between them, with the settings `label`, `direction`, `align` and `lanes`.
