@@ -6,6 +6,11 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.18.0 - 2026-12-28
+
+- Added: `cf-diagram-node` is one thing in a diagram, with the settings `label`, `detail`, `shape`, `icon`, `color`, `emphasis`, `status`, `status-text`, `badge` and `retired`, and a slot for a logo.
+- Changed: the service, process, actor, document, queue, data store, decision, start and end, and external system nodes, the corner badge and the retired marker are removed. To upgrade: write `<cf-diagram-node label="...">`. A start or end has `shape="pill"`, a decision `shape="diamond"`, a data store `shape="cylinder"`, a queue `shape="tube"`, a document `shape="document"`, a person `icon="person"`, a group of people `shape="stack"`, and an external system `emphasis="quiet"` with `icon="external"`. The text of a corner badge is `badge`, and a retired thing has `retired`.
+
 ## 0.17.0 - 2026-12-28
 
 - Added: `cf-connector` joins two elements by their ids and finds its path around the others, with the settings `line`, `arrows`, `state`, `color`, `label`, `step`, `from-side` and `to-side`.
