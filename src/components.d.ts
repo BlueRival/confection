@@ -33,7 +33,7 @@ import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 import { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 import { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 import { NamedSide } from "./components/diagram/connector/connector.helpers";
-import { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
+import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
@@ -127,7 +127,7 @@ export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 export { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 export { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 export { NamedSide } from "./components/diagram/connector/connector.helpers";
-export { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
+export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
@@ -3170,6 +3170,11 @@ export namespace Components {
          */
         "expandable": boolean;
         /**
+          * Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored.
+          * @default []
+         */
+        "filters": RowFilter[];
+        /**
           * Hides the caption visually. It stays available to screen readers.
           * @default false
          */
@@ -4629,13 +4634,14 @@ export namespace Components {
         "value": string;
     }
     /**
-     * The row of filter controls above a data list. The controls go in the default slot and the search field in the
-     * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
-     * narrow container the filters move into a drawer behind a "Filters" button.
+     * A filter bar lets a person narrow down a long list. You put a search field and other fields in it, and the bar does the rest: it shows what is
+     * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
+     * little room.
+     * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
+     * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
      * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
      * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
-     * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
-     * and `total`.
+     * `input` and `change` events of the controls.
      * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
      * lists the active filters as `{ name, label, value, text, search }`.
      */
@@ -4653,6 +4659,10 @@ export namespace Components {
           * What the results are, in the plural, such as projects. Without it, the text `results` of the language of the page: "results" in English.
          */
         "noun"?: string;
+        /**
+          * The table that the bar filters, as a CSS selector such as `#projects`. The bar then counts the results too.
+         */
+        "table"?: string;
         /**
           * The number of results there are without a filter.
          */
@@ -9605,6 +9615,11 @@ export namespace Components {
          */
         "expandable": boolean;
         /**
+          * Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored.
+          * @default []
+         */
+        "filters": RowFilter[];
+        /**
           * Hides the caption visually. It stays available to screen readers.
           * @default false
          */
@@ -14312,13 +14327,14 @@ declare global {
   };
     }
     /**
-     * The row of filter controls above a data list. The controls go in the default slot and the search field in the
-     * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
-     * narrow container the filters move into a drawer behind a "Filters" button.
+     * A filter bar lets a person narrow down a long list. You put a search field and other fields in it, and the bar does the rest: it shows what is
+     * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
+     * little room.
+     * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
+     * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
      * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
      * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
-     * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
-     * and `total`.
+     * `input` and `change` events of the controls.
      * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
      * lists the active filters as `{ name, label, value, text, search }`.
      */
@@ -20470,6 +20486,11 @@ declare namespace LocalJSX {
          */
         "expandable"?: boolean;
         /**
+          * Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored.
+          * @default []
+         */
+        "filters"?: RowFilter[];
+        /**
           * Hides the caption visually. It stays available to screen readers.
           * @default false
          */
@@ -21938,13 +21959,14 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * The row of filter controls above a data list. The controls go in the default slot and the search field in the
-     * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
-     * narrow container the filters move into a drawer behind a "Filters" button.
+     * A filter bar lets a person narrow down a long list. You put a search field and other fields in it, and the bar does the rest: it shows what is
+     * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
+     * little room.
+     * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
+     * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
      * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
      * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
-     * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
-     * and `total`.
+     * `input` and `change` events of the controls.
      * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
      * lists the active filters as `{ name, label, value, text, search }`.
      */
@@ -21968,6 +21990,10 @@ declare namespace LocalJSX {
         "onCf-filters-change"?: (event: CfFilterBarCustomEvent<{
     filters: FilterDetail[];
   }>) => void;
+        /**
+          * The table that the bar filters, as a CSS selector such as `#projects`. The bar then counts the results too.
+         */
+        "table"?: string;
         /**
           * The number of results there are without a filter.
          */
@@ -27051,6 +27077,11 @@ declare namespace LocalJSX {
          */
         "expandable"?: boolean;
         /**
+          * Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored.
+          * @default []
+         */
+        "filters"?: RowFilter[];
+        /**
           * Hides the caption visually. It stays available to screen readers.
           * @default false
          */
@@ -30633,6 +30664,7 @@ declare namespace LocalJSX {
         "maxSize": number;
     }
     interface CfFilterBarAttributes {
+        "table": string;
         "count": number;
         "total": number;
         "noun": string;
@@ -33010,13 +33042,14 @@ declare module "@stencil/core" {
              */
             "cf-file-upload": LocalJSX.IntrinsicElements["cf-file-upload"] & JSXBase.HTMLAttributes<HTMLCfFileUploadElement>;
             /**
-             * The row of filter controls above a data list. The controls go in the default slot and the search field in the
-             * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
-             * narrow container the filters move into a drawer behind a "Filters" button.
+             * A filter bar lets a person narrow down a long list. You put a search field and other fields in it, and the bar does the rest: it shows what is
+             * filtered now as tags that can be removed, with a "Clear all" button and the number of results, and it moves the fields into a drawer when there is
+             * little room.
+             * With `table`, the bar also filters a `cf-data-table` by itself and counts its rows: the `name` of each field is the key of a column, and the search
+             * looks in all columns. Without `table`, the page decides which records match: it listens to `cf-filters-change` and sets `count` and `total`.
              * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
              * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
-             * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
-             * and `total`.
+             * `input` and `change` events of the controls.
              * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
              * lists the active filters as `{ name, label, value, text, search }`.
              */

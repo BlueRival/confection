@@ -26,6 +26,16 @@ export interface DataColumn {
   readonly render?: CellRender;
 }
 
+/**
+ * What a row must hold to be shown: one of the `values` in the field `key`. With `search`, the words of the values, in the field `key` or, without a
+ * key, in any column.
+ */
+export interface RowFilter {
+  readonly key?: string;
+  readonly search?: boolean;
+  readonly values: readonly string[];
+}
+
 /** The ids of the selected rows. */
 export type SelectedIds = Array<string | number>;
 
