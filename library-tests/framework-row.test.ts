@@ -54,7 +54,7 @@ describe.each(ENGINE_NAMES)('the row of frameworks in %s', (engine) => {
 
   it('is read once, and stops with its button', async () => {
     const page = await open('no-preference');
-    expect(await page.getByRole('listitem').count()).toBe(6);
+    expect(await page.getByRole('listitem').count()).toBe(7);
     const button = page.getByRole('button', { name: 'Pause' });
     await button.click();
     expect(await button.getAttribute('aria-pressed')).toBe('true');

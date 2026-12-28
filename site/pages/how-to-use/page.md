@@ -5,7 +5,7 @@ confection takes your company's colors, fonts, corners and line thickness and bu
 - [Start a new project](/oss/confection/how-to-use#new) creates an app that uses the library from its first page.
 - [Add confection to an existing project](/oss/confection/how-to-use#existing) keeps the app you have and adds the library to it.
 
-Both begin with the same brand file and end with buttons in your company's colors and font on the screen. Each covers plain HTML, React, Vue and Angular.
+Both begin with the same brand file and end with buttons in your company's colors and font on the screen. Each covers plain HTML, React, Vue, Angular and Astro.
 
 ## How the library fits into your app {#what}
 
@@ -80,6 +80,13 @@ npm install
 
 ```shell Create an Angular app
 npx @angular/cli@latest new my-app
+cd my-app
+```
+
+**Astro**
+
+```shell Create an Astro app
+npm create astro@latest my-app -- --template minimal --install --no-git
 cd my-app
 ```
 
@@ -280,11 +287,62 @@ Run `npm run dev`, then open `http://localhost:5173` in your browser. The Save a
 
 </details>
 
+<details class="confection-fold">
+<summary>Astro</summary>
+
+Replace everything in `astro.config.mjs` with the code below. It makes Astro write the finished components into each page, so visitors see them before any script runs.
+
+**astro.config.mjs**
+
+```javascript astro.config.mjs
+import { defineConfig } from 'astro/config';
+import confection from 'design-system/astro';
+
+export default defineConfig({ integrations: [confection()] });
+```
+
+Replace everything in `src/pages/index.astro` with the code below. It loads your brand's styles and takes the button component from `design-system/astro/components`.
+
+**src/pages/index.astro**
+
+```markup src/pages/index.astro
+---
+import 'design-system/styles.css';
+import { CfButton } from 'design-system/astro/components';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>My app</title>
+  </head>
+  <body>
+    <div class="cf-cluster">
+      <CfButton id="save">Save</CfButton>
+      <CfButton id="cancel" variant="secondary">Cancel</CfButton>
+    </div>
+    <script>
+      document.querySelector('#save')?.addEventListener('click', () => console.log('Saved'));
+      document.querySelector('#cancel')?.addEventListener('click', () => console.log('Cancelled'));
+    </script>
+  </body>
+</html>
+```
+
+```shell Start the Astro app
+npm run dev
+```
+
+Run `npm run dev`, then open `http://localhost:4321` in your browser. The Save and Cancel buttons use your brand's colors and font. Click Save to log `Saved` or Cancel to log `Cancelled` in the browser console.
+
+</details>
+
 ## Add confection to an existing project {#existing}
 
 <h3 class="confection-step">Step 1. Open your app's folder</h3>
 
-The library works with React 18 or newer, Vue 3.4.38 or newer and Angular 22. Open a terminal in the folder that holds your app's `package.json`.
+The library works with React 18 or newer, Vue 3.4.38 or newer, Angular 22 and Astro 7. Open a terminal in the folder that holds your app's `package.json`.
 
 If a site of plain HTML has no `package.json`, create one.
 
@@ -404,6 +462,36 @@ Put the button in the `<template>`. `save` is a function of your component that 
 
 </details>
 
+<details class="confection-fold">
+<summary>Existing Astro site</summary>
+
+Add this import at the top of `astro.config.mjs`.
+
+```javascript At the top of astro.config.mjs
+import confection from 'design-system/astro';
+```
+
+Add the integration to your config. This is a config with nothing else in it. If yours already has a list of `integrations`, add `confection()` to that list.
+
+```javascript Your config in astro.config.mjs
+export default defineConfig({ integrations: [confection()] });
+```
+
+Add these lines between the two `---` lines at the top of your page. If the page has none, write both lines too. If you have a layout that every page uses, put the line with the styles there.
+
+```javascript At the top of your page
+import 'design-system/styles.css';
+import { CfButton } from 'design-system/astro/components';
+```
+
+Put the button where you want it in the page. To act on a click, find the button by its `id` in a `<script>` of the page and add a `click` listener.
+
+```markup In your page
+<CfButton id="save">Save</CfButton>
+```
+
+</details>
+
 <h3 class="confection-step">Step 5. Start your app</h3>
 
 Start your app as you always do and open the page you changed. It shows a Save button in your brand's colors and font.
@@ -430,6 +518,7 @@ Inside `packages/design-system/` you'll find these files and folders.
 - `fonts/` holds the font files.
 - `html/` holds components you can use as HTML tags.
 - `react/` and `vue/` hold the components you can import in React and Vue.
+- `astro/` holds the components and the integration for Astro.
 - `angular/` holds the Angular components. It appears only when you run the library build inside an Angular app.
 - `package.json` makes the folder an npm package. Its name, `design-system`, comes from the folder name.
 
@@ -535,11 +624,11 @@ The CDN must send the `Access-Control-Allow-Origin` header with your app's addre
 
 Upload each new library version to a new path. Your app moves to that version when you change the address in the page.
 
-The React, Vue and Angular wrappers need no separate CDN. The app's build puts them in its own files, which you can serve from a CDN with the rest of your app.
+The React, Vue, Angular and Astro components need no separate CDN. The app's build puts them in its own files, which you can serve from a CDN with the rest of your app.
 
 <h3 class="confection-step">How do I load only the components a page uses?</h3>
 
-With React, Vue and Angular, the app's build includes the components you use. In plain HTML, `loadConfection()` registers every component and makes more than 300 requests. To load less, replace that script with one import for each component your page uses.
+With React, Vue, Angular and Astro, a page loads only the components your app uses. In plain HTML, `loadConfection()` registers every component and makes more than 300 requests. To load less, replace that script with one import for each component your page uses.
 
 ```markup index.html
 <script type="module">

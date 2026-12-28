@@ -1,0 +1,22 @@
+---
+import 'design-system/styles.css';
+import { CfButton } from 'design-system/astro/components';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>My app</title>
+  </head>
+  <body>
+    <div class="cf-cluster">
+      <CfButton id="save">Save</CfButton>
+      <CfButton id="cancel" variant="secondary">Cancel</CfButton>
+    </div>
+    <script>
+      document.querySelector('#save')?.addEventListener('click', () => console.log('Saved'));
+      document.querySelector('#cancel')?.addEventListener('click', () => console.log('Cancelled'));
+    </script>
+  </body>
+</html>

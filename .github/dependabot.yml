@@ -8,6 +8,7 @@ updates:
     directories:
       - /
       - /trial-apps/angular
+      - /trial-apps/astro
       - /trial-apps/react
       - /trial-apps/vue
       - /wrappers/angular

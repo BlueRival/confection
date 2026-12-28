@@ -20,7 +20,16 @@ const libraryJson = z
   .parse(JSON.parse(read(ROOT, 'dist', 'library.json')));
 const tags = new Set(libraryJson.items.flatMap((item) => item.components.map((component) => component.tag)));
 const exportsOf = z.object({ exports: z.record(z.string(), z.unknown()) }).parse(JSON.parse(read(ROOT, 'package.json'))).exports;
-const EXAMPLE_FILES = ['html/index.html', 'angular/angular.json', 'angular/main.ts', 'react/main.jsx', 'vue/main.js', 'vue/App.vue'];
+const EXAMPLE_FILES = [
+  'html/index.html',
+  'angular/angular.json',
+  'angular/main.ts',
+  'react/main.jsx',
+  'vue/main.js',
+  'vue/App.vue',
+  'astro/astro.config.mjs',
+  'astro/index.astro',
+];
 const EXAMPLES = [...EXAMPLE_FILES, 'html/cdn.html', 'html/single.html'].map((file) => read(PUBLIC, file));
 const DEMO_PAGES = fs.readdirSync(path.join(PUBLIC, 'demo')).filter((file) => file.endsWith('.html'));
 
@@ -108,6 +117,7 @@ describe('the examples of the page', () => {
       { name: 'Angular', code: codeOf('angular/') },
       { name: 'React', code: codeOf('react/') },
       { name: 'Vue', code: codeOf('vue/') },
+      { name: 'Astro', code: codeOf('astro/') },
     ]);
     // An app that exists gets single lines of the same files.
     const lines = Array.from(

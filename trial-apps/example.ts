@@ -6,7 +6,7 @@ import { z } from 'zod';
 import type { Application } from './install-app.ts';
 
 const PAGE = path.resolve(import.meta.dirname, '..', 'site/pages/overview/public');
-const FILES: Readonly<Record<Exclude<Application, 'html'>, readonly string[]>> = {
+const FILES: Readonly<Record<Exclude<Application, 'html' | 'astro'>, readonly string[]>> = {
   react: ['react/main.jsx'],
   vue: ['vue/main.js', 'vue/App.vue'],
   angular: ['angular/main.ts'],
@@ -38,6 +38,10 @@ const read = (file: string): string => fs.readFileSync(path.join(PAGE, file), 'u
 export function placeExample(name: Application, folder: string): void {
   if (name === 'html') {
     fs.copyFileSync(path.join(PAGE, 'html/index.html'), path.join(folder, 'example.html'));
+    return;
+  }
+  if (name === 'astro') {
+    fs.copyFileSync(path.join(PAGE, 'astro/index.astro'), path.join(folder, 'src/pages/example.astro'));
     return;
   }
   fs.mkdirSync(path.join(folder, 'example'), { recursive: true });

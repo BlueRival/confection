@@ -123,6 +123,20 @@ export async function useApp(browser: Browser, folder: string, pictures: string)
   }
 }
 
+/** Which of these texts a person does not see in an application with JavaScript off. */
+export async function missingWithoutScripts(browser: Browser, folder: string, texts: readonly string[]): Promise<string[]> {
+  const context = await browser.newContext({ viewport: VIEW, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await serve(page, folder);
+    await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+    const seen = await Promise.all(texts.map((text) => page.getByText(text).first().isVisible()));
+    return texts.filter((_, index) => seen[index] !== true);
+  } finally {
+    await context.close();
+  }
+}
+
 /** What the example of the project page showed: the names of its buttons, what it logged when each was pressed, and every error of any kind. */
 export interface ExampleVisit {
   readonly errors: readonly string[];

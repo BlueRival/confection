@@ -27,7 +27,7 @@ The library is written to `dist/`, in the default brand.
 
 `npm run test:trial` packs Confection, installs the package into each application of `trial-apps/`, and uses each one in all three. Each application also builds
 and runs the example of the project page (`site/pages/overview/public`) as the page shows it.
-npm stays offline in that test, so the packages of the four applications must be in the npm cache. To fill it the first time, run
+npm stays offline in that test, so the packages of the applications must be in the npm cache. To fill it the first time, run
 `npm_config_offline=false npm run test:trial`.
 
 GitHub runs all of this on every pull request, spread over several machines, together with the type check and the coverage. The framework tests of each
