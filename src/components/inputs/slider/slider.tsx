@@ -1,9 +1,13 @@
-// A control that picks a number on a track between a lowest and a highest value. It renders the form field, slider, and text input
+// A control that picks a number, or a lowest and a highest number, on a track. It renders the form field, slider, and text input
 // inside its shadow root.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import { CfFormControl } from '../../../shared/form-control';
 import { liveValue } from '../../../shared/live';
+import { savedEntries } from '../../../shared/form-state';
+import type { FormValue } from '../../../shared/form-state';
+import { numberText } from '../../../shared/number-text';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
+import { SliderPair } from './slider.pair';
 import { readerOf, textOf } from '../../../shared/language/language';
 import { numberFormat, readNumber } from '../../../shared/language/numbers';
 import { fieldText, targetOf } from '../../../shared/event-target';
@@ -12,12 +16,17 @@ import { fieldText, targetOf } from '../../../shared/event-target';
  * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
  * show a number field beside the track for an exact entry.
  *
- * @fires input - Native input event, while the user moves the thumb.
+ * With `range` it has two handles, for a lowest and a highest number, such as a price range. A handle never passes the other one. A press on the
+ * track moves the handle that is closer. It then submits two values.
+ *
+ * @fires input - Native input event, while the user moves a handle.
  * @fires change - When the user commits a value.
  * @part field - The group around the label, value, hint, error, and control.
- * @part value - The chosen value, shown beside the label.
- * @part track - The box that holds the rail and the native range input.
- * @part input - The native range input.
+ * @part value - The chosen value, or both, shown beside the label.
+ * @part track - The box that holds the rail and the native range inputs.
+ * @part input - The native range input, with one handle.
+ * @part start - The native range input of the lowest number, with `range`.
+ * @part end - The native range input of the highest number, with `range`.
  * @part number - The number field, when `show-input` is set.
  * @part scale - The lowest and highest values under the track.
  * @part icon - Each icon it shows.
@@ -48,7 +57,21 @@ export class CfSlider extends CfFormControl {
   @Prop() step = 1;
   /** Text shown after the value, such as a unit. */
   @Prop() unit = '';
-  /** Shows a number field beside the track for an exact entry. */
+  /** Gives the track two handles, for a lowest and a highest number. They are in `start` and `end`, and `value` is not used. */
+  @Prop({ reflect: true }) range = false;
+  /** The lowest number that is chosen, with `range`. With no value it is the start of the track. */
+  @Prop({ mutable: true }) start = '';
+  /** The highest number that is chosen, with `range`. With no value it is the end of the track. */
+  @Prop({ mutable: true }) end = '';
+  /** What a screen reader says for the first handle, after the label. Without it, the text `lowest` of the language of the page: "lowest" in English. */
+  @Prop() startLabel?: string;
+  /** What a screen reader says for the second handle, after the label. Without it, the text `highest` of the language of the page: "highest" in English. */
+  @Prop() endLabel?: string;
+  /** The name the lowest number is sent under with a form. The default is the name followed by "-start". */
+  @Prop() startName = '';
+  /** The name the highest number is sent under with a form. The default is the name followed by "-end". */
+  @Prop() endName = '';
+  /** Shows a number field beside the track for an exact entry. It works with one handle. */
   @Prop({ reflect: true }) showInput = false;
   /** Hides the lowest and highest values under the track. */
   @Prop() hideScale = false;
@@ -56,11 +79,13 @@ export class CfSlider extends CfFormControl {
   // The text in the number field while the user is typing in it.
   @State() draft: string | null = null;
 
-  private initialValue = '';
+  private initial = { value: '', start: '', end: '' };
+  private readonly pair = new SliderPair(this);
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.initialValue = this.host.getAttribute('value') ?? '';
+    const [value = '', start = '', end = ''] = ['value', 'start', 'end'].map((name) => this.host.getAttribute(name) ?? '');
+    this.initial = { value, start, end };
   }
 
   // The number the thumb sits on: the value, kept inside the range and on a step. With no value it is the midpoint.
@@ -68,8 +93,12 @@ export class CfSlider extends CfFormControl {
     return onTrack(numberOf(this.value, (this.min + this.max) / 2), this);
   }
 
-  override get formValue(): string | null {
-    return String(this.number);
+  override get formValue(): FormData | string | null {
+    return this.range ? this.pair.entries(this.names) : String(this.number);
+  }
+
+  private get names(): readonly [string, string] {
+    return [this.startName || (this.name && `${this.name}-start`), this.endName || (this.name && `${this.name}-end`)];
   }
 
   // The number as a person types it in the language of the page: its decimal mark, and no groups of thousands.
@@ -82,8 +111,17 @@ export class CfSlider extends CfFormControl {
   }
 
   override formResetCallback(): void {
-    this.value = this.initialValue;
+    Object.assign(this, this.initial);
     this.draft = null;
+  }
+
+  override formStateRestoreCallback(state: FormValue): void {
+    const [start, end] = savedEntries(state) ?? [];
+    if (start !== undefined && end !== undefined) {
+      Object.assign(this, { start, end });
+    } else if (typeof state === 'string') {
+      this.value = state;
+    }
   }
 
   // The thumb moved: the base handler takes the value, and the number field goes back to showing the slider's number.
@@ -117,7 +155,7 @@ export class CfSlider extends CfFormControl {
   };
 
   private renderNumber() {
-    if (!this.showInput) {
+    if (!this.showInput || this.range) {
       return null;
     }
     const input = (
@@ -180,27 +218,49 @@ export class CfSlider extends CfFormControl {
     );
   }
 
+  // The chosen value beside the label: one number, or both.
+  private get shownValue(): string {
+    if (!this.range) {
+      return this.text(this.number);
+    }
+    const { start, end } = this.pair.numbers;
+    return textOf(this.host, 'fromTo', { from: numberText(start, readerOf(this.host)), to: this.text(end) });
+  }
+
+  // What a screen reader says for each of the two handles.
+  private get handleNames(): { start: string; end: string } {
+    return {
+      start: `${this.label}, ${this.startLabel ?? textOf(this.host, 'lowest')}`,
+      end: `${this.label}, ${this.endLabel ?? textOf(this.host, 'highest')}`,
+    };
+  }
+
+  private renderScale() {
+    return this.hideScale ? null : (
+      <div part="scale" class="cf-slider__scale" aria-hidden="true">
+        <span>{this.text(this.min)}</span>
+        <span>{this.text(this.max)}</span>
+      </div>
+    );
+  }
+
   render() {
-    const n = this.number;
+    // Two handles are a group with the label as its name. One handle has the label itself.
+    const group = this.range ? { role: 'group', 'aria-labelledby': 'label', 'aria-describedby': this.describedBy } : {};
     return (
-      <div part="field" class={{ 'cf-slider': true, 'cf-slider--error': Boolean(this.error) }}>
+      <div part="field" {...group} class={{ 'cf-slider': true, 'cf-slider--error': Boolean(this.error) }}>
         <div class="cf-slider__header">
           {this.renderLabel()}
-          <output part="value" class="cf-slider__value" htmlFor="control">
-            {this.text(n)}
+          <output part="value" class="cf-slider__value" htmlFor={this.range ? 'control end' : 'control'}>
+            {this.shownValue}
           </output>
         </div>
         {this.renderHint()}
         {this.renderError()}
         <div class="cf-slider__row">
           <div class="cf-slider__control">
-            {this.renderTrack(n)}
-            {this.hideScale ? null : (
-              <div part="scale" class="cf-slider__scale" aria-hidden="true">
-                <span>{this.text(this.min)}</span>
-                <span>{this.text(this.max)}</span>
-              </div>
-            )}
+            {this.range ? this.pair.render(this.handleNames, (n) => this.text(n)) : this.renderTrack(this.number)}
+            {this.renderScale()}
           </div>
           {this.renderNumber()}
         </div>

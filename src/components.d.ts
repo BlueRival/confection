@@ -8514,111 +8514,6 @@ export namespace Components {
         "unit": string;
     }
     /**
-     * A control that picks a lowest and a highest number on one track, such as a price range. A thumb never passes the
-     * other one. A press on the track moves the thumb that is closer. The control submits two values.
-     * @fires input - While the user moves a thumb.
-     * @fires change - When the user commits a value.
-     */
-    interface CfRangeSlider {
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The highest value that is chosen. With no value it is the end of the track.
-          * @default ''
-         */
-        "end": string;
-        /**
-          * What a screen reader says for the second thumb, after the label. Without it, the text `highest` of the language of the page: "highest" in English.
-         */
-        "endLabel"?: string;
-        /**
-          * The name the highest value is sent under with a form. The default is the name followed by "-end".
-          * @default ''
-         */
-        "endName": string;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error": string;
-        /**
-          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
-         */
-        "getProblem": () => Promise<string>;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel": boolean;
-        /**
-          * Hides the lowest and highest values under the track.
-          * @default false
-         */
-        "hideScale": boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint": string;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The highest value on the track.
-          * @default 100
-         */
-        "max": number;
-        /**
-          * The lowest value on the track.
-          * @default 0
-         */
-        "min": number;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional": boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required": boolean;
-        /**
-          * The lowest value that is chosen. With no value it is the start of the track.
-          * @default ''
-         */
-        "start": string;
-        /**
-          * What a screen reader says for the first thumb, after the label. Without it, the text `lowest` of the language of the page: "lowest" in English.
-         */
-        "startLabel"?: string;
-        /**
-          * The name the lowest value is sent under with a form. The default is the name followed by "-start".
-          * @default ''
-         */
-        "startName": string;
-        /**
-          * The distance between two values a thumb can rest on.
-          * @default 1
-         */
-        "step": number;
-        /**
-          * Text shown after the values, such as a unit.
-          * @default ''
-         */
-        "unit": string;
-    }
-    /**
      * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
      * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
      * value is the figure with its unit, and the percent is the bar width from 0 to 100, where the largest item is 100.
@@ -9955,7 +9850,9 @@ export namespace Components {
     /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
-     * @fires input - Native input event, while the user moves the thumb.
+     * With `range` it has two handles, for a lowest and a highest number, such as a price range. A handle never passes the other one. A press on the
+     * track moves the handle that is closer. It then submits two values.
+     * @fires input - Native input event, while the user moves a handle.
      * @fires change - When the user commits a value.
      */
     interface CfSlider {
@@ -9964,6 +9861,20 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        /**
+          * The highest number that is chosen, with `range`. With no value it is the end of the track.
+          * @default ''
+         */
+        "end": string;
+        /**
+          * What a screen reader says for the second handle, after the label. Without it, the text `highest` of the language of the page: "highest" in English.
+         */
+        "endLabel"?: string;
+        /**
+          * The name the highest number is sent under with a form. The default is the name followed by "-end".
+          * @default ''
+         */
+        "endName": string;
         /**
           * States the problem and the fix. Makes the field invalid.
           * @default ''
@@ -10014,15 +9925,34 @@ export namespace Components {
          */
         "optional": boolean;
         /**
+          * Gives the track two handles, for a lowest and a highest number. They are in `start` and `end`, and `value` is not used.
+          * @default false
+         */
+        "range": boolean;
+        /**
           * Marks the field as one that must be answered.
           * @default false
          */
         "required": boolean;
         /**
-          * Shows a number field beside the track for an exact entry.
+          * Shows a number field beside the track for an exact entry. It works with one handle.
           * @default false
          */
         "showInput": boolean;
+        /**
+          * The lowest number that is chosen, with `range`. With no value it is the start of the track.
+          * @default ''
+         */
+        "start": string;
+        /**
+          * What a screen reader says for the first handle, after the label. Without it, the text `lowest` of the language of the page: "lowest" in English.
+         */
+        "startLabel"?: string;
+        /**
+          * The name the lowest number is sent under with a form. The default is the name followed by "-start".
+          * @default ''
+         */
+        "startName": string;
         /**
           * The distance between two values the thumb can rest on.
           * @default 1
@@ -15815,18 +15745,6 @@ declare global {
         new (): HTMLCfRangeBarChartElement;
     };
     /**
-     * A control that picks a lowest and a highest number on one track, such as a price range. A thumb never passes the
-     * other one. A press on the track moves the thumb that is closer. The control submits two values.
-     * @fires input - While the user moves a thumb.
-     * @fires change - When the user commits a value.
-     */
-    interface HTMLCfRangeSliderElement extends Components.CfRangeSlider, HTMLStencilElement {
-    }
-    var HTMLCfRangeSliderElement: {
-        prototype: HTMLCfRangeSliderElement;
-        new (): HTMLCfRangeSliderElement;
-    };
-    /**
      * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
      * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
      * value is the figure with its unit, and the percent is the bar width from 0 to 100, where the largest item is 100.
@@ -16300,7 +16218,9 @@ declare global {
     /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
-     * @fires input - Native input event, while the user moves the thumb.
+     * With `range` it has two handles, for a lowest and a highest number, such as a price range. A handle never passes the other one. A press on the
+     * track moves the handle that is closer. It then submits two values.
+     * @fires input - Native input event, while the user moves a handle.
      * @fires change - When the user commits a value.
      */
     interface HTMLCfSliderElement extends Components.CfSlider, HTMLStencilElement {
@@ -17236,7 +17156,6 @@ declare global {
         "cf-radial-line-chart": HTMLCfRadialLineChartElement;
         "cf-radio-group": HTMLCfRadioGroupElement;
         "cf-range-bar-chart": HTMLCfRangeBarChartElement;
-        "cf-range-slider": HTMLCfRangeSliderElement;
         "cf-ranked-bar-list": HTMLCfRankedBarListElement;
         "cf-rating-input": HTMLCfRatingInputElement;
         "cf-region-map": HTMLCfRegionMapElement;
@@ -25862,111 +25781,6 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
-     * A control that picks a lowest and a highest number on one track, such as a price range. A thumb never passes the
-     * other one. A press on the track moves the thumb that is closer. The control submits two values.
-     * @fires input - While the user moves a thumb.
-     * @fires change - When the user commits a value.
-     */
-    interface CfRangeSlider {
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The highest value that is chosen. With no value it is the end of the track.
-          * @default ''
-         */
-        "end"?: string;
-        /**
-          * What a screen reader says for the second thumb, after the label. Without it, the text `highest` of the language of the page: "highest" in English.
-         */
-        "endLabel"?: string;
-        /**
-          * The name the highest value is sent under with a form. The default is the name followed by "-end".
-          * @default ''
-         */
-        "endName"?: string;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error"?: string;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel"?: boolean;
-        /**
-          * Hides the lowest and highest values under the track.
-          * @default false
-         */
-        "hideScale"?: boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint"?: string;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The highest value on the track.
-          * @default 100
-         */
-        "max"?: number;
-        /**
-          * The lowest value on the track.
-          * @default 0
-         */
-        "min"?: number;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional"?: boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required"?: boolean;
-        /**
-          * The lowest value that is chosen. With no value it is the start of the track.
-          * @default ''
-         */
-        "start"?: string;
-        /**
-          * What a screen reader says for the first thumb, after the label. Without it, the text `lowest` of the language of the page: "lowest" in English.
-         */
-        "startLabel"?: string;
-        /**
-          * The name the lowest value is sent under with a form. The default is the name followed by "-start".
-          * @default ''
-         */
-        "startName"?: string;
-        /**
-          * The distance between two values a thumb can rest on.
-          * @default 1
-         */
-        "step"?: number;
-        /**
-          * Text shown after the values, such as a unit.
-          * @default ''
-         */
-        "unit"?: string;
-    }
-    /**
      * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
      * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
      * value is the figure with its unit, and the percent is the bar width from 0 to 100, where the largest item is 100.
@@ -27341,7 +27155,9 @@ declare namespace LocalJSX {
     /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
-     * @fires input - Native input event, while the user moves the thumb.
+     * With `range` it has two handles, for a lowest and a highest number, such as a price range. A handle never passes the other one. A press on the
+     * track moves the handle that is closer. It then submits two values.
+     * @fires input - Native input event, while the user moves a handle.
      * @fires change - When the user commits a value.
      */
     interface CfSlider {
@@ -27350,6 +27166,20 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * The highest number that is chosen, with `range`. With no value it is the end of the track.
+          * @default ''
+         */
+        "end"?: string;
+        /**
+          * What a screen reader says for the second handle, after the label. Without it, the text `highest` of the language of the page: "highest" in English.
+         */
+        "endLabel"?: string;
+        /**
+          * The name the highest number is sent under with a form. The default is the name followed by "-end".
+          * @default ''
+         */
+        "endName"?: string;
         /**
           * States the problem and the fix. Makes the field invalid.
           * @default ''
@@ -27400,15 +27230,34 @@ declare namespace LocalJSX {
          */
         "optional"?: boolean;
         /**
+          * Gives the track two handles, for a lowest and a highest number. They are in `start` and `end`, and `value` is not used.
+          * @default false
+         */
+        "range"?: boolean;
+        /**
           * Marks the field as one that must be answered.
           * @default false
          */
         "required"?: boolean;
         /**
-          * Shows a number field beside the track for an exact entry.
+          * Shows a number field beside the track for an exact entry. It works with one handle.
           * @default false
          */
         "showInput"?: boolean;
+        /**
+          * The lowest number that is chosen, with `range`. With no value it is the start of the track.
+          * @default ''
+         */
+        "start"?: string;
+        /**
+          * What a screen reader says for the first handle, after the label. Without it, the text `lowest` of the language of the page: "lowest" in English.
+         */
+        "startLabel"?: string;
+        /**
+          * The name the lowest number is sent under with a form. The default is the name followed by "-start".
+          * @default ''
+         */
+        "startName"?: string;
         /**
           * The distance between two values the thumb can rest on.
           * @default 1
@@ -31238,27 +31087,6 @@ declare namespace LocalJSX {
         "lowLabel": string;
         "highLabel": string;
     }
-    interface CfRangeSliderAttributes {
-        "label": string;
-        "hint": string;
-        "error": string;
-        "name": string;
-        "required": boolean;
-        "disabled": boolean;
-        "optional": boolean;
-        "hideLabel": boolean;
-        "start": string;
-        "end": string;
-        "startLabel": string;
-        "endLabel": string;
-        "startName": string;
-        "endName": string;
-        "min": number;
-        "max": number;
-        "step": number;
-        "unit": string;
-        "hideScale": boolean;
-    }
     interface CfRankedBarListAttributes {
         "label": string;
         "numbered": boolean;
@@ -31522,6 +31350,13 @@ declare namespace LocalJSX {
         "max": number;
         "step": number;
         "unit": string;
+        "range": boolean;
+        "start": string;
+        "end": string;
+        "startLabel": string;
+        "endLabel": string;
+        "startName": string;
+        "endName": string;
         "showInput": boolean;
         "hideScale": boolean;
     }
@@ -32130,7 +31965,6 @@ declare namespace LocalJSX {
         "cf-radial-line-chart": Omit<CfRadialLineChart, keyof CfRadialLineChartAttributes> & { [K in keyof CfRadialLineChart & keyof CfRadialLineChartAttributes]?: CfRadialLineChart[K] } & { [K in keyof CfRadialLineChart & keyof CfRadialLineChartAttributes as `attr:${K}`]?: CfRadialLineChartAttributes[K] } & { [K in keyof CfRadialLineChart & keyof CfRadialLineChartAttributes as `prop:${K}`]?: CfRadialLineChart[K] };
         "cf-radio-group": Omit<CfRadioGroup, keyof CfRadioGroupAttributes> & { [K in keyof CfRadioGroup & keyof CfRadioGroupAttributes]?: CfRadioGroup[K] } & { [K in keyof CfRadioGroup & keyof CfRadioGroupAttributes as `attr:${K}`]?: CfRadioGroupAttributes[K] } & { [K in keyof CfRadioGroup & keyof CfRadioGroupAttributes as `prop:${K}`]?: CfRadioGroup[K] };
         "cf-range-bar-chart": Omit<CfRangeBarChart, keyof CfRangeBarChartAttributes> & { [K in keyof CfRangeBarChart & keyof CfRangeBarChartAttributes]?: CfRangeBarChart[K] } & { [K in keyof CfRangeBarChart & keyof CfRangeBarChartAttributes as `attr:${K}`]?: CfRangeBarChartAttributes[K] } & { [K in keyof CfRangeBarChart & keyof CfRangeBarChartAttributes as `prop:${K}`]?: CfRangeBarChart[K] };
-        "cf-range-slider": Omit<CfRangeSlider, keyof CfRangeSliderAttributes> & { [K in keyof CfRangeSlider & keyof CfRangeSliderAttributes]?: CfRangeSlider[K] } & { [K in keyof CfRangeSlider & keyof CfRangeSliderAttributes as `attr:${K}`]?: CfRangeSliderAttributes[K] } & { [K in keyof CfRangeSlider & keyof CfRangeSliderAttributes as `prop:${K}`]?: CfRangeSlider[K] };
         "cf-ranked-bar-list": Omit<CfRankedBarList, keyof CfRankedBarListAttributes> & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes]?: CfRankedBarList[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `attr:${K}`]?: CfRankedBarListAttributes[K] } & { [K in keyof CfRankedBarList & keyof CfRankedBarListAttributes as `prop:${K}`]?: CfRankedBarList[K] };
         "cf-rating-input": Omit<CfRatingInput, keyof CfRatingInputAttributes> & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes]?: CfRatingInput[K] } & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes as `attr:${K}`]?: CfRatingInputAttributes[K] } & { [K in keyof CfRatingInput & keyof CfRatingInputAttributes as `prop:${K}`]?: CfRatingInput[K] };
         "cf-region-map": Omit<CfRegionMap, keyof CfRegionMapAttributes> & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes]?: CfRegionMap[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `attr:${K}`]?: CfRegionMapAttributes[K] } & { [K in keyof CfRegionMap & keyof CfRegionMapAttributes as `prop:${K}`]?: CfRegionMap[K] };
@@ -33505,13 +33339,6 @@ declare module "@stencil/core" {
              */
             "cf-range-bar-chart": LocalJSX.IntrinsicElements["cf-range-bar-chart"] & JSXBase.HTMLAttributes<HTMLCfRangeBarChartElement>;
             /**
-             * A control that picks a lowest and a highest number on one track, such as a price range. A thumb never passes the
-             * other one. A press on the track moves the thumb that is closer. The control submits two values.
-             * @fires input - While the user moves a thumb.
-             * @fires change - When the user commits a value.
-             */
-            "cf-range-slider": LocalJSX.IntrinsicElements["cf-range-slider"] & JSXBase.HTMLAttributes<HTMLCfRangeSliderElement>;
-            /**
              * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
              * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
              * value is the figure with its unit, and the percent is the bar width from 0 to 100, where the largest item is 100.
@@ -33726,7 +33553,9 @@ declare module "@stencil/core" {
             /**
              * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
              * show a number field beside the track for an exact entry.
-             * @fires input - Native input event, while the user moves the thumb.
+             * With `range` it has two handles, for a lowest and a highest number, such as a price range. A handle never passes the other one. A press on the
+             * track moves the handle that is closer. It then submits two values.
+             * @fires input - Native input event, while the user moves a handle.
              * @fires change - When the user commits a value.
              */
             "cf-slider": LocalJSX.IntrinsicElements["cf-slider"] & JSXBase.HTMLAttributes<HTMLCfSliderElement>;

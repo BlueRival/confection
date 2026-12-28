@@ -113,6 +113,7 @@
     inline-size: calc(100% - var(--_slider-thumb));
     appearance: none;
     border: 0;
+    border-radius: 0;
     background: transparent;
     overflow: hidden;
   }
@@ -238,6 +239,61 @@
 
   .cf-slider__rail--disabled {
     box-shadow: inset 0 0 0 var(--cf-border-width-thin) var(--cf-color-control-border-disabled);
+  }
+
+  /* Two handles: two inputs lie on each other. */
+  /* A sideways drag moves a thumb, and an up or down drag still scrolls the page. */
+  .cf-slider__track--range {
+    touch-action: pan-y;
+    cursor: pointer;
+  }
+
+  .cf-slider__rail--range::before {
+    content: none;
+  }
+
+  /* As long as the center of a thumb can travel: half a thumb shorter than the track at each end. */
+  .cf-slider__way {
+    position: absolute;
+    inset-inline: calc(var(--_slider-thumb) / 2);
+    block-size: var(--_slider-track);
+    pointer-events: none;
+  }
+
+  /* The fill runs from the center of the first thumb to the center of the second one. */
+  .cf-slider__span {
+    position: absolute;
+    block-size: 100%;
+    background: var(--cf-color-control-selected);
+  }
+
+  .cf-slider__span--disabled {
+    background: var(--cf-color-control-border-disabled);
+  }
+
+  /* Both inputs fill the track. Only their thumbs take the pointer, so neither one covers the other. */
+  .cf-slider__input--range {
+    grid-area: 1 / 1;
+    pointer-events: none;
+  }
+
+  .cf-slider__input--front,
+  .cf-slider__input--range:focus-visible {
+    z-index: 1;
+  }
+
+  .cf-slider__input--range::-webkit-slider-thumb {
+    pointer-events: auto;
+  }
+
+  .cf-slider__input--range::-moz-range-thumb {
+    pointer-events: auto;
+  }
+
+  @media (forced-colors: active) {
+    .cf-slider__span {
+      background: Highlight;
+    }
   }
 
   /* The lowest and highest value, under the ends of the track. */

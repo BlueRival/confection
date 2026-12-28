@@ -250,7 +250,6 @@ each spec file.
 | inputs/password-input                        | [elements/components/inputs/password-input.md](elements/components/inputs/password-input.md)                                               |
 | inputs/password-strength                     | [elements/components/inputs/password-strength.md](elements/components/inputs/password-strength.md)                                         |
 | inputs/radio-group                           | [elements/components/inputs/radio-group.md](elements/components/inputs/radio-group.md)                                                     |
-| inputs/range-slider                          | [elements/components/inputs/range-slider.md](elements/components/inputs/range-slider.md)                                                   |
 | inputs/rating-input                          | [elements/components/inputs/rating-input.md](elements/components/inputs/rating-input.md)                                                   |
 | inputs/review-decision                       | [elements/components/inputs/review-decision.md](elements/components/inputs/review-decision.md)                                             |
 | inputs/search-input                          | [elements/components/inputs/search-input.md](elements/components/inputs/search-input.md)                                                   |
