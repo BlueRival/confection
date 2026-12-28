@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { chromium } from 'playwright';
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { libraryDescriptionSchema } from '../builder/boundaries/library-description.ts';
 import { removeWhole } from '../builder/pipeline/remove-tree.ts';
+import { launch } from './engines.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const ORIGIN = 'https://storybook.test';
@@ -25,7 +25,7 @@ beforeAll(async () => {
   folder = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'storybook-')));
   const command = path.join(ROOT, 'node_modules', '.bin', 'storybook');
   const built = promisify(execFile)(command, ['build', '--config-dir', 'library-tests/storybook', '--output-dir', folder, '--quiet'], { cwd: ROOT });
-  [browser] = await Promise.all([chromium.launch(), built]);
+  [browser] = await Promise.all([launch('chromium'), built]);
   entries = Object.values(indexSchema.parse(JSON.parse(fs.readFileSync(path.join(folder, 'index.json'), 'utf8'))).entries);
 });
 
