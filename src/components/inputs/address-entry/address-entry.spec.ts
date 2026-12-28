@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './address-entry.tsx';
+import { lineStarts } from './address-entry.helpers.ts';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
@@ -55,6 +56,19 @@ function inForm(host: HTMLElement): { form: HTMLFormElement; submits: SettingVal
 }
 
 describe('address-entry', () => {
+  it('knows which fields start a line', () => {
+    expect([...lineStarts(12, {})]).toEqual(['street', 'unit', 'city']);
+    expect([...lineStarts(12, { street: 8, unit: 4 })]).toEqual(['street', 'city']);
+    expect([...lineStarts(1, {})]).toEqual(['street', 'unit', 'city', 'state', 'zip']);
+  });
+
+  it('gives each field its columns, as the page says or as usual', async () => {
+    const host = await address({ columns: 6, fieldColumns: { city: 2 } });
+    const spans = ['street', 'city', 'zip'].map((name) => field(host, name).style.getPropertyValue('--_span'));
+    expect(spans).toEqual(['12', '2', '3']);
+    expect(inside(host, '.cf-form-layout').style.getPropertyValue('--_columns')).toBe('6');
+  });
+
   it('renders cf-address-entry with its defaults', async () => {
     const host = await mount('<cf-address-entry></cf-address-entry>');
     expect(host.classList.contains('hydrated')).toBe(true);
@@ -187,5 +201,5 @@ describe('address-entry', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['errors', 'name', 'values'],
+  settings: ['errors', 'fieldColumns', 'name', 'values'],
 });

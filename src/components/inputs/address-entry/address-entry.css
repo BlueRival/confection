@@ -14,16 +14,10 @@
     margin-block-end: var(--cf-space-200);
   }
 
-  /* A field with a problem has a bar and padding at its start (form-field). The bar hangs out to the start by that width, so the label and the control of every field start at the same place. */
+  /* A field with a problem has a bar and padding at its start (form-field). The bar hangs out to the start by that width, so the label and the control of every field that starts a line
+     start at the same place. Beside another field there is no room for that, and the bar stays in the field. */
   .cf-address-entry__field--error {
-    margin-inline-start: calc(-1 * (var(--cf-border-width-heavy) + var(--cf-space-200)));
-  }
-
-  /* The five fields, one under the other. */
-  .cf-address-entry__fields {
-    display: flex;
-    flex-direction: column;
-    gap: var(--cf-space-300);
-    min-inline-size: 0;
+    --_outside: calc(var(--cf-border-width-heavy) + var(--cf-space-200));
+    margin-inline-start: calc(-1 * var(--_outside));
   }
 }

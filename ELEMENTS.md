@@ -271,6 +271,7 @@ each spec file.
 | layout-primitives/carousel                   | [elements/components/layout-primitives/carousel.md](elements/components/layout-primitives/carousel.md)                                     |
 | layout-primitives/cluster                    | [elements/components/layout-primitives/cluster.md](elements/components/layout-primitives/cluster.md)                                       |
 | layout-primitives/container                  | [elements/components/layout-primitives/container.md](elements/components/layout-primitives/container.md)                                   |
+| layout-primitives/form-layout                | [elements/components/layout-primitives/form-layout.md](elements/components/layout-primitives/form-layout.md)                               |
 | layout-primitives/grid                       | [elements/components/layout-primitives/grid.md](elements/components/layout-primitives/grid.md)                                             |
 | layout-primitives/masonry                    | [elements/components/layout-primitives/masonry.md](elements/components/layout-primitives/masonry.md)                                       |
 | layout-primitives/scroll-wrapper             | [elements/components/layout-primitives/scroll-wrapper.md](elements/components/layout-primitives/scroll-wrapper.md)                         |

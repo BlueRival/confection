@@ -13,6 +13,9 @@ export type AddressValues = Partial<Record<'street' | 'unit' | 'city' | 'state' 
 /** The problems to show, as messages by field name. */
 export type AddressErrors = Partial<Record<'street' | 'unit' | 'city' | 'state' | 'zip', string>>;
 
+/** How many columns each field takes. */
+export type AddressColumns = Partial<Record<'street' | 'unit' | 'city' | 'state' | 'zip', number>>;
+
 /** One field of the address. `label` is a key of the language table. `check` returns the key of the error message for a value, or an empty string. */
 export interface AddressField {
   name: 'street' | 'unit' | 'city' | 'state' | 'zip';

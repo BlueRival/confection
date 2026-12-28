@@ -18,6 +18,8 @@
 4. Hints are not used on the fields. The legend names the kind of address.
 5. A read-only address shows the street and unit on the first line and the city, state, and ZIP code on the second line, as the Postal Service prints them: "100 Example Street, Suite 400" then "New York, NY 10001".
 
+6. City, state, and ZIP code share a line where there is room. `columns` and `field-columns` change that, as in `form-layout`; with `columns="1"` every field has its own line.
+
 ## Accessibility
 
 - 1.3.1 Info and relationships: the fields are in a `fieldset` with a `legend`. The element draws no heading, so the page picks the heading above it.
@@ -30,5 +32,6 @@
 ## Related items
 
 - `text-input`, `select`, `form-field`: the fields.
+- `form-layout`: columns for the fields of any other form.
 - `check-your-answers`: shows the address as one value.
 - `key-value-list`: the read-only form.

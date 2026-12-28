@@ -1,5 +1,5 @@
 {
-  "total": 1163,
+  "total": 1165,
   "components": {
     "cf-access-explainer-page": 27,
     "cf-access-explainer-section": 13,
@@ -104,6 +104,7 @@
     "cf-footnote-ref": 22,
     "cf-footnote": 15,
     "cf-form-field": 28,
+    "cf-form-layout": 13,
     "cf-form-page": 24,
     "cf-form-step": 13,
     "cf-freshness-banner": 29,

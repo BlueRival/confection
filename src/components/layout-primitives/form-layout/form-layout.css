@@ -1,0 +1,24 @@
+@layer cf.elements {
+  /* Lines of fields. A line that is full goes on in the next one, always in order. */
+  .cf-form-layout {
+    --_gap: var(--cf-space-200);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--cf-space-300) var(--_gap);
+    min-inline-size: 0;
+  }
+
+  /* --_part is the part of the form that a field takes, and --_share its width in a form as wide as this one. --_least is its width in a form of the width where fields
+     start to move down, and it gets no smaller unless the form itself is. In a narrower form than that a field may grow past its share, so that no line has a hole at its end. */
+  .cf-form-layout > *,
+  .cf-form-layout ::slotted(*) {
+    --_part: calc(min(var(--_span, 1), var(--_columns, 1)) / var(--_columns, 1));
+    --_share: calc((100% + var(--_gap)) * var(--_part) - var(--_gap) + var(--_outside, 0px));
+    --_least: calc((var(--_wrap-below, 35rem) + var(--_gap)) * var(--_part) - var(--_gap) + var(--_outside, 0px));
+    box-sizing: border-box;
+    flex: var(--_span, 1) 1 calc(max(var(--_share), var(--_least)) - 0.1px);
+    min-inline-size: 0;
+    max-inline-size: max(var(--_share), (var(--_wrap-below, 35rem) - 100%) * 9999);
+  }
+}
