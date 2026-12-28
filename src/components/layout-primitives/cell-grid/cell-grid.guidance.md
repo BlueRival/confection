@@ -1,6 +1,6 @@
 ## When to use
 
-- Build a component of your own that shows places in rows and columns, such as a slot map, a floor plan, or a tile picker. This item is a framework: it gives the structure, the states, and the token use, and the application adds the content, the meaning of a cell, and its own motion.
+- Build a component of your own that shows places in rows and columns, such as a slot map, a floor plan, or a tile picker. The grid gives equal cells, their states and their colors. The application adds the content, the meaning of a cell, and its own motion.
 - Show a small position inside text or a table, with the `mini` variant.
 
 ## When not to use

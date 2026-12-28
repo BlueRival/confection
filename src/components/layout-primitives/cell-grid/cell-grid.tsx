@@ -42,7 +42,7 @@ interface CellInfo {
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
-    '../marker/marker.css',
+    '../../data-display/marker/marker.css',
     'cell-grid.css',
     'cell-grid.host.css',
   ],

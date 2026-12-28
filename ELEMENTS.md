@@ -135,6 +135,7 @@ each spec file.
 | data-display/disclosure                      | [elements/components/data-display/disclosure.md](elements/components/data-display/disclosure.md)                                           |
 | data-display/drill-down                      | [elements/components/data-display/drill-down.md](elements/components/data-display/drill-down.md)                                           |
 | data-display/legend                          | [elements/components/data-display/legend.md](elements/components/data-display/legend.md)                                                   |
+| data-display/marker                          | [elements/components/data-display/marker.md](elements/components/data-display/marker.md)                                                   |
 | data-display/meter-bar                       | [elements/components/data-display/meter-bar.md](elements/components/data-display/meter-bar.md)                                             |
 | data-display/metric-strip                    | [elements/components/data-display/metric-strip.md](elements/components/data-display/metric-strip.md)                                       |
 | data-display/numeric-cell                    | [elements/components/data-display/numeric-cell.md](elements/components/data-display/numeric-cell.md)                                       |
@@ -228,8 +229,6 @@ each spec file.
 | feedback/spinner                             | [elements/components/feedback/spinner.md](elements/components/feedback/spinner.md)                                                         |
 | feedback/status-indicator                    | [elements/components/feedback/status-indicator.md](elements/components/feedback/status-indicator.md)                                       |
 | feedback/toast                               | [elements/components/feedback/toast.md](elements/components/feedback/toast.md)                                                             |
-| frameworks/cell-grid                         | [elements/components/frameworks/cell-grid.md](elements/components/frameworks/cell-grid.md)                                                 |
-| frameworks/marker                            | [elements/components/frameworks/marker.md](elements/components/frameworks/marker.md)                                                       |
 | inputs/address-entry                         | [elements/components/inputs/address-entry.md](elements/components/inputs/address-entry.md)                                                 |
 | inputs/calendar                              | [elements/components/inputs/calendar.md](elements/components/inputs/calendar.md)                                                           |
 | inputs/checkbox                              | [elements/components/inputs/checkbox.md](elements/components/inputs/checkbox.md)                                                           |
@@ -268,6 +267,7 @@ each spec file.
 | inputs/time-range-picker                     | [elements/components/inputs/time-range-picker.md](elements/components/inputs/time-range-picker.md)                                         |
 | inputs/transfer-list                         | [elements/components/inputs/transfer-list.md](elements/components/inputs/transfer-list.md)                                                 |
 | layout-primitives/carousel                   | [elements/components/layout-primitives/carousel.md](elements/components/layout-primitives/carousel.md)                                     |
+| layout-primitives/cell-grid                  | [elements/components/layout-primitives/cell-grid.md](elements/components/layout-primitives/cell-grid.md)                                   |
 | layout-primitives/cluster                    | [elements/components/layout-primitives/cluster.md](elements/components/layout-primitives/cluster.md)                                       |
 | layout-primitives/container                  | [elements/components/layout-primitives/container.md](elements/components/layout-primitives/container.md)                                   |
 | layout-primitives/form-layout                | [elements/components/layout-primitives/form-layout.md](elements/components/layout-primitives/form-layout.md)                               |

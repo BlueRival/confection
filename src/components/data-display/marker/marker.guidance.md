@@ -1,6 +1,6 @@
 ## When to use
 
-- Build a component of your own that shows who holds a place, such as the owner of a slot or a place on a floor plan. This item is a framework: it gives the shapes, the states, and the token use, and the application adds its own colors, motion, and behavior.
+- Build a component of your own that shows who holds a place, such as the owner of a slot or a place on a floor plan. The marker gives the shapes, the states and the colors. The application adds its own motion and behavior.
 - Name a participant inline in a legend or a sentence, with the `inline` variant.
 - Mark a place in a `cell-grid`.
 
