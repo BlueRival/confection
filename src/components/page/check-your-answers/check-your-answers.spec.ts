@@ -131,16 +131,15 @@ describe('the focus of check your answers', () => {
   it('waits until the page inside has drawn before it moves to the heading', async () => {
     const { host } = await answers();
     const page = inside(host, 'cf-form-page');
-    const { promise: gate, resolve: drawn } = Promise.withResolvers<void>();
     const order: string[] = [];
-    Reflect.set(page, 'componentOnReady', () => gate);
+    page.classList.remove('hydrated');
     Reflect.set(page, 'focusHeading', () => {
       order.push('focus');
     });
     const moving = Reflect.get(host, 'focusHeading').call(host);
     await rendered();
     expect(order).toEqual([]);
-    drawn();
+    page.classList.add('hydrated');
     await moving;
     expect(order).toEqual(['focus']);
   });

@@ -95,6 +95,11 @@ export class CfModalDialog {
     return this.host.shadowRoot?.querySelector<T>(selector) ?? null;
   }
 
+  // Known before the first draw, so a button in the footer can take the focus as soon as the dialog opens.
+  componentWillLoad(): void {
+    this.hasFooter = [...this.host.children].some((child) => child.slot === 'footer');
+  }
+
   connectedCallback(): void {
     // A dialog that was connected with `open` set while it was off the page did not open then.
     if (this.seenOpen !== null) {

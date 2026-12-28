@@ -17,15 +17,6 @@ export const focusable = (element: Element): Element => {
   }
 };
 
-/** Waits until a custom element has drawn, when it can say so. Any other element is ready at once. */
-export const whenReady = async (element: Element): Promise<void> => {
-  const ready = Reflect.get(element, 'componentOnReady');
-  if (typeof ready !== 'function') {
-    return;
-  }
-  await ready.call(element);
-};
-
 /** Whether a button takes part in the arrow key order. A button that only has aria-disabled stays in it. */
 export const isEnabled = (element: HTMLElement): boolean => !element.hidden && !Reflect.get(element, 'disabled') && !element.hasAttribute('disabled');
 

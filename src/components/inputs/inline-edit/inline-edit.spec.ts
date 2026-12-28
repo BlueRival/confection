@@ -190,13 +190,11 @@ describe('inline-edit', () => {
 describe('the focus of inline-edit', () => {
   it('goes to the editor only once the editor says it has drawn', async () => {
     const { host, editor } = await budget();
-    const { promise: gate, resolve: drawn } = Promise.withResolvers<void>();
-    Reflect.set(editor, 'componentOnReady', () => gate);
+    editor.classList.remove('hydrated');
     await host.open();
     await rendered();
     expect(document.activeElement).not.toBe(editor);
-    drawn();
-    await gate;
+    editor.classList.add('hydrated');
     await rendered();
     expect(document.activeElement).toBe(editor);
   });

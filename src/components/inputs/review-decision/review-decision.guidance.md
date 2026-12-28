@@ -6,7 +6,7 @@
 
 ## When not to use
 
-- The user confirms an action they started themselves: use `destructive-confirmation`.
+- The user confirms an action they started themselves: use `confirmation-dialog`.
 - The page shows the status of a request to the requester: use `approval-flow`.
 - The choice has no consequence for anyone else, such as a preference: use `radio-group` in a normal form.
 

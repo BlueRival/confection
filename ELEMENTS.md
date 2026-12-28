@@ -303,7 +303,6 @@ each spec file.
 | navigation/theme-toggle                      | [elements/components/navigation/theme-toggle.md](elements/components/navigation/theme-toggle.md)                                           |
 | navigation/user-menu                         | [elements/components/navigation/user-menu.md](elements/components/navigation/user-menu.md)                                                 |
 | overlays/confirmation-dialog                 | [elements/components/overlays/confirmation-dialog.md](elements/components/overlays/confirmation-dialog.md)                                 |
-| overlays/destructive-confirmation            | [elements/components/overlays/destructive-confirmation.md](elements/components/overlays/destructive-confirmation.md)                       |
 | overlays/drawer                              | [elements/components/overlays/drawer.md](elements/components/overlays/drawer.md)                                                           |
 | overlays/hover-card                          | [elements/components/overlays/hover-card.md](elements/components/overlays/hover-card.md)                                                   |
 | overlays/modal-dialog                        | [elements/components/overlays/modal-dialog.md](elements/components/overlays/modal-dialog.md)                                               |

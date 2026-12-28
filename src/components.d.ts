@@ -2772,7 +2772,7 @@ export namespace Components {
          */
         "show": () => Promise<void>;
         /**
-          * The look of the dialog: default, or warning, which adds a warning icon and a warning confirm button.
+          * The look of the dialog: default, warning for an action with effects to think about, or destructive for one that deletes or removes. The last two add an icon and color the confirm button.
           * @default 'default'
          */
         "variant": ConfirmationVariant;
@@ -19991,7 +19991,7 @@ declare namespace LocalJSX {
          */
         "requireText"?: string;
         /**
-          * The look of the dialog: default, or warning, which adds a warning icon and a warning confirm button.
+          * The look of the dialog: default, warning for an action with effects to think about, or destructive for one that deletes or removes. The last two add an icon and color the confirm button.
           * @default 'default'
          */
         "variant"?: ConfirmationVariant;

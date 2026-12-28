@@ -40,7 +40,7 @@ export type StatusTone = 'neutral' | 'success' | 'warning' | 'error' | 'info';
 export type ChartTone = 'good' | 'caution' | 'bad' | 'neutral';
 
 /** How safe the action of a confirmation dialog is. */
-export type ConfirmationVariant = 'default' | 'warning';
+export type ConfirmationVariant = 'default' | 'warning' | 'destructive';
 
 /** The state of a service. */
 export type ServiceState = 'Operational' | 'Degraded' | 'Outage' | 'Maintenance';
@@ -52,7 +52,7 @@ export type SortOrder = 'ascending' | 'descending';
 export type ToastVariant = 'info' | 'success' | 'warning' | 'error';
 
 /** The look of a button. */
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | 'accent';
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | 'destructive' | 'accent';
 
 /** What a button shows: its icons and its label, only the icon, or only the label. */
 export type ButtonShow = 'both' | 'icon' | 'label';
