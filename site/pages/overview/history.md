@@ -1,3 +1,8 @@
+## 0.34.1 - 2026-12-28
+
+- Added: `color-picker`, a field for a color, with an area, sliders, and colors to choose from.
+- Added: A brand builder on the website: change every setting of a brand file, see sample components change, and download the file.
+
 ## 0.34.0 - 2026-12-28
 
 - Added: `document-canvas` shows content as sheets of paper, with a header, a footer and page numbers on each, and splits it into pages by itself.
