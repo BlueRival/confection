@@ -6,6 +6,11 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.23.0 - 2026-12-28
+
+- Added: a signature block for signatures by hand, with a typed name, and online.
+- Changed: the classes `cf-signature-block__signer`, `__office` and `--approval` are gone. To upgrade: write `<cf-signature-block closing="Sincerely,">` with a `<cf-signature-block-signer name="..." job-title="..." organization="...">` for each person. The approval look is the setting `lines`.
+
 ## 0.22.0 - 2026-12-28
 
 - Added: text columns, a layout for text that runs from one column to the next.

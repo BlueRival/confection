@@ -1,19 +1,28 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
+const signer = (settings: string, content = ''): string => `<cf-signature-block-signer ${settings}>${content}</cf-signature-block-signer>`;
+
+const TORRES = 'name="Maria Torres" job-title="Chief Technology Officer" organization="Records office"';
+const WHITFIELD = 'name="James Whitfield" job-title="Chief Information Security Officer" organization="Records office"';
+const RAMAN = 'name="Priya Raman" job-title="Director" organization="Parks department"';
+const PICTURE =
+  '<svg width="150" height="48" viewBox="0 0 150 48" role="img" aria-label="Signature of Maria Torres"><path d="M4 38C14 6 22 4 24 34C32 8 40 6 40 32C46 20 54 20 54 30C60 34 64 20 70 24C74 34 84 30 88 20M84 8C92 4 118 4 128 8M106 6C100 22 98 32 104 40C116 26 132 20 146 28" style="fill: none; stroke: var(--cf-color-text-primary); stroke-width: 2; stroke-linecap: round"></path></svg>';
+
 export const samples: readonly Sample[] = [
   {
-    name: 'Letter signature',
-    html: `<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Letter"><div class="cf-document-page__body">
-  <header class="cf-cluster cf-cluster--between"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="10" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><circle cx="24" cy="24" r="11" style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"></circle><circle cx="24" cy="24" r="3" style="fill: var(--cf-color-text-on-brand)"></circle></svg><address class="cf-address-block cf-address-block--compact"><p class="cf-address-block__name">Records office</p><p class="cf-address-block__line">100 Example Avenue</p><p class="cf-address-block__line">Exampleville, CO 80000</p><p class="cf-address-block__line">records.example</p></address></header>
-  <p class="cf-paragraph">Dear Ms. Raman:</p><p class="cf-paragraph">The Records office approved your request for the project parks-portal-prod on November 2, 2026.</p><div class="cf-signature-block"><p class="cf-signature-block__closing">Sincerely,</p><div class="cf-signature-block__signers"><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Maria Torres</p><p class="cf-signature-block__title">Chief Technology Officer</p><p class="cf-signature-block__office">Records office</p></div></div></div></div>
-</section></div>`,
+    name: 'Signed online: two people approved, and one has not yet',
+    tag: 'cf-signature-block',
+    settings: { signing: 'online', closing: 'Approved by', lines: true },
+    html: signer(`${TORRES} date="2026-10-30T14:05"`) + signer(`${WHITFIELD} date="2026-11-02T09:30"`) + signer(RAMAN),
   },
   {
-    name: 'Approval with four signers',
-    html: `<div class="cf-signature-block cf-signature-block--approval"><div class="cf-signature-block__signers"><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Maria Torres</p><p class="cf-signature-block__title">Chief Technology Officer</p><p class="cf-signature-block__office">Records office</p><p class="cf-signature-block__date">Date</p></div><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">James Whitfield</p><p class="cf-signature-block__title">Chief Information Security Officer</p><p class="cf-signature-block__office">Records office</p><p class="cf-signature-block__date">Date</p></div><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Priya Raman</p><p class="cf-signature-block__title">Director</p><p class="cf-signature-block__office">Parks department</p><p class="cf-signature-block__date">Date</p></div><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Daniel Ortiz</p><p class="cf-signature-block__title">Executive Director</p><p class="cf-signature-block__office">Library district</p><p class="cf-signature-block__date">Date</p></div></div></div>`,
+    name: 'Signed by hand: a letter with a picture of the signature, and lines on paper to sign and date',
+    html: `<div class="cf-stack cf-stack--loose"><cf-signature-block closing="Sincerely,">${signer(TORRES, PICTURE)}</cf-signature-block>
+<hr class="cf-divider">
+<cf-signature-block lines>${signer(WHITFIELD)}${signer(RAMAN)}</cf-signature-block></div>`,
   },
   {
-    name: 'Approval with two signers',
-    html: `<div class="cf-signature-block cf-signature-block--approval"><div class="cf-signature-block__signers"><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">Maria Torres</p><p class="cf-signature-block__title">Chief Technology Officer</p><p class="cf-signature-block__office">Records office</p><p class="cf-signature-block__date">Date</p></div><div class="cf-signature-block__signer"><div class="cf-signature-block__space" aria-hidden="true"></div><p class="cf-signature-block__name">James Whitfield</p><p class="cf-signature-block__title">Chief Information Security Officer</p><p class="cf-signature-block__office">Records office</p><p class="cf-signature-block__date">Date</p></div></div></div>`,
+    name: 'Signed with a typed name',
+    html: `<cf-signature-block signing="typed" lines closing="Agreed by">${signer(`${TORRES} date="2026-10-30"`)}${signer(RAMAN)}</cf-signature-block>`,
   },
 ];

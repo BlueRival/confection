@@ -9978,6 +9978,53 @@ export namespace Components {
         "skipLabel"?: string;
     }
     /**
+     * A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper,
+     * with their typed name, or by an approval online. The block keeps the closing, the signatures and the names together on one printed page.
+     * With `signing="typed"` or `signing="online"`, a signer with a `date` has signed, and one without a date has not yet. The block says so in the language of the page.
+     */
+    interface CfSignatureBlock {
+        /**
+          * The closing words of a letter, such as "Sincerely,".
+          * @default ''
+         */
+        "closing": string;
+        /**
+          * Draws a line to sign on, and for a signature by hand a second one for the date.
+          * @default false
+         */
+        "lines": boolean;
+        /**
+          * How the people sign: by hand on paper, with their typed name, or by an approval online.
+          * @default 'hand'
+         */
+        "signing": 'hand' | 'typed' | 'online';
+    }
+    /**
+     * One signer of a `cf-signature-block`. It draws nothing itself: the block draws it.
+     */
+    interface CfSignatureBlockSigner {
+        /**
+          * The day of the signature, as in "2026-10-30", or the day and the time, as in "2026-10-30T14:05". Without it, a typed or online signature is still open.
+          * @default ''
+         */
+        "date": string;
+        /**
+          * The job of the person, such as "Chief Technology Officer".
+          * @default ''
+         */
+        "jobTitle": string;
+        /**
+          * The name of the person.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * The company, the department or the team.
+          * @default ''
+         */
+        "organization": string;
+    }
+    /**
      * The site identifier closes a public page with the name of the account, the standard links, and the
      * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
      * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
@@ -16409,6 +16456,26 @@ declare global {
         new (): HTMLCfSignInPageElement;
     };
     /**
+     * A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper,
+     * with their typed name, or by an approval online. The block keeps the closing, the signatures and the names together on one printed page.
+     * With `signing="typed"` or `signing="online"`, a signer with a `date` has signed, and one without a date has not yet. The block says so in the language of the page.
+     */
+    interface HTMLCfSignatureBlockElement extends Components.CfSignatureBlock, HTMLStencilElement {
+    }
+    var HTMLCfSignatureBlockElement: {
+        prototype: HTMLCfSignatureBlockElement;
+        new (): HTMLCfSignatureBlockElement;
+    };
+    /**
+     * One signer of a `cf-signature-block`. It draws nothing itself: the block draws it.
+     */
+    interface HTMLCfSignatureBlockSignerElement extends Components.CfSignatureBlockSigner, HTMLStencilElement {
+    }
+    var HTMLCfSignatureBlockSignerElement: {
+        prototype: HTMLCfSignatureBlockSignerElement;
+        new (): HTMLCfSignatureBlockSignerElement;
+    };
+    /**
      * The site identifier closes a public page with the name of the account, the standard links, and the
      * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
      * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
@@ -17399,6 +17466,8 @@ declare global {
         "cf-settings-section": HTMLCfSettingsSectionElement;
         "cf-side-navigation": HTMLCfSideNavigationElement;
         "cf-sign-in-page": HTMLCfSignInPageElement;
+        "cf-signature-block": HTMLCfSignatureBlockElement;
+        "cf-signature-block-signer": HTMLCfSignatureBlockSignerElement;
         "cf-site-identifier": HTMLCfSiteIdentifierElement;
         "cf-skeleton-loader": HTMLCfSkeletonLoaderElement;
         "cf-slider": HTMLCfSliderElement;
@@ -27614,6 +27683,53 @@ declare namespace LocalJSX {
         "skipLabel"?: string;
     }
     /**
+     * A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper,
+     * with their typed name, or by an approval online. The block keeps the closing, the signatures and the names together on one printed page.
+     * With `signing="typed"` or `signing="online"`, a signer with a `date` has signed, and one without a date has not yet. The block says so in the language of the page.
+     */
+    interface CfSignatureBlock {
+        /**
+          * The closing words of a letter, such as "Sincerely,".
+          * @default ''
+         */
+        "closing"?: string;
+        /**
+          * Draws a line to sign on, and for a signature by hand a second one for the date.
+          * @default false
+         */
+        "lines"?: boolean;
+        /**
+          * How the people sign: by hand on paper, with their typed name, or by an approval online.
+          * @default 'hand'
+         */
+        "signing"?: 'hand' | 'typed' | 'online';
+    }
+    /**
+     * One signer of a `cf-signature-block`. It draws nothing itself: the block draws it.
+     */
+    interface CfSignatureBlockSigner {
+        /**
+          * The day of the signature, as in "2026-10-30", or the day and the time, as in "2026-10-30T14:05". Without it, a typed or online signature is still open.
+          * @default ''
+         */
+        "date"?: string;
+        /**
+          * The job of the person, such as "Chief Technology Officer".
+          * @default ''
+         */
+        "jobTitle"?: string;
+        /**
+          * The name of the person.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * The company, the department or the team.
+          * @default ''
+         */
+        "organization"?: string;
+    }
+    /**
      * The site identifier closes a public page with the name of the account, the standard links, and the
      * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
      * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
@@ -31843,6 +31959,17 @@ declare namespace LocalJSX {
         "redirectingText": string;
         "skipLabel": string;
     }
+    interface CfSignatureBlockAttributes {
+        "signing": 'hand' | 'typed' | 'online';
+        "closing": string;
+        "lines": boolean;
+    }
+    interface CfSignatureBlockSignerAttributes {
+        "name": string;
+        "jobTitle": string;
+        "organization": string;
+        "date": string;
+    }
     interface CfSiteIdentifierAttributes {
         "account": string;
         "product": string;
@@ -32504,6 +32631,8 @@ declare namespace LocalJSX {
         "cf-settings-section": Omit<CfSettingsSection, keyof CfSettingsSectionAttributes> & { [K in keyof CfSettingsSection & keyof CfSettingsSectionAttributes]?: CfSettingsSection[K] } & { [K in keyof CfSettingsSection & keyof CfSettingsSectionAttributes as `attr:${K}`]?: CfSettingsSectionAttributes[K] } & { [K in keyof CfSettingsSection & keyof CfSettingsSectionAttributes as `prop:${K}`]?: CfSettingsSection[K] };
         "cf-side-navigation": Omit<CfSideNavigation, keyof CfSideNavigationAttributes> & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes]?: CfSideNavigation[K] } & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes as `attr:${K}`]?: CfSideNavigationAttributes[K] } & { [K in keyof CfSideNavigation & keyof CfSideNavigationAttributes as `prop:${K}`]?: CfSideNavigation[K] };
         "cf-sign-in-page": Omit<CfSignInPage, keyof CfSignInPageAttributes> & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes]?: CfSignInPage[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `attr:${K}`]?: CfSignInPageAttributes[K] } & { [K in keyof CfSignInPage & keyof CfSignInPageAttributes as `prop:${K}`]?: CfSignInPage[K] };
+        "cf-signature-block": Omit<CfSignatureBlock, keyof CfSignatureBlockAttributes> & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes]?: CfSignatureBlock[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `attr:${K}`]?: CfSignatureBlockAttributes[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `prop:${K}`]?: CfSignatureBlock[K] };
+        "cf-signature-block-signer": Omit<CfSignatureBlockSigner, keyof CfSignatureBlockSignerAttributes> & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes]?: CfSignatureBlockSigner[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `attr:${K}`]?: CfSignatureBlockSignerAttributes[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `prop:${K}`]?: CfSignatureBlockSigner[K] };
         "cf-site-identifier": Omit<CfSiteIdentifier, keyof CfSiteIdentifierAttributes> & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes]?: CfSiteIdentifier[K] } & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes as `attr:${K}`]?: CfSiteIdentifierAttributes[K] } & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes as `prop:${K}`]?: CfSiteIdentifier[K] };
         "cf-skeleton-loader": Omit<CfSkeletonLoader, keyof CfSkeletonLoaderAttributes> & { [K in keyof CfSkeletonLoader & keyof CfSkeletonLoaderAttributes]?: CfSkeletonLoader[K] } & { [K in keyof CfSkeletonLoader & keyof CfSkeletonLoaderAttributes as `attr:${K}`]?: CfSkeletonLoaderAttributes[K] } & { [K in keyof CfSkeletonLoader & keyof CfSkeletonLoaderAttributes as `prop:${K}`]?: CfSkeletonLoader[K] };
         "cf-slider": Omit<CfSlider, keyof CfSliderAttributes> & { [K in keyof CfSlider & keyof CfSliderAttributes]?: CfSlider[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `attr:${K}`]?: CfSliderAttributes[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `prop:${K}`]?: CfSlider[K] };
@@ -34081,6 +34210,16 @@ declare module "@stencil/core" {
              * browser goes to the identity provider.
              */
             "cf-sign-in-page": LocalJSX.IntrinsicElements["cf-sign-in-page"] & JSXBase.HTMLAttributes<HTMLCfSignInPageElement>;
+            /**
+             * A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper,
+             * with their typed name, or by an approval online. The block keeps the closing, the signatures and the names together on one printed page.
+             * With `signing="typed"` or `signing="online"`, a signer with a `date` has signed, and one without a date has not yet. The block says so in the language of the page.
+             */
+            "cf-signature-block": LocalJSX.IntrinsicElements["cf-signature-block"] & JSXBase.HTMLAttributes<HTMLCfSignatureBlockElement>;
+            /**
+             * One signer of a `cf-signature-block`. It draws nothing itself: the block draws it.
+             */
+            "cf-signature-block-signer": LocalJSX.IntrinsicElements["cf-signature-block-signer"] & JSXBase.HTMLAttributes<HTMLCfSignatureBlockSignerElement>;
             /**
              * The site identifier closes a public page with the name of the account, the standard links, and the
              * statement that the site is official. The account name, the product name, and the statement are attributes. The links are

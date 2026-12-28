@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  break-inside: avoid;
+}
+
+/* A picture of a signature is never larger than the room for it. */
+.cf-signature-block__space ::slotted(img),
+.cf-signature-block__space ::slotted(svg) {
+  max-inline-size: 100%;
+  max-block-size: 4.5em;
+}
