@@ -1315,7 +1315,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - 1.3.1 Info and relationships: the panel is a \`complementary\` landmark labelled by its title.
 - 2.1.1 Keyboard: on the divider, the arrow keys move it by 1 step of [\`space.200\`](?path=/story/tokens-spacing--all), Home and End set the panel to its minimum or maximum width, and Enter toggles between the last width and the minimum width. A drag is not the only way to resize.
-- 2.5.7 Dragging movements: every drag has a keyboard alternative, and the panel width presets (minimum, default, maximum) are reachable with Home, End, and Enter.
+- 2.5.7 Dragging movements: a double click on the divider switches between the smallest size and the one before, so both are reached without a drag.
 - 2.4.3 Focus order: the panel follows \`main\` in the DOM and on the screen, and focus returns to the opener on close.
 - 4.1.3 Status messages: a change in the panel content is announced in the polite status region.
 - 1.3.1 Info and relationships: the panel title is a heading at the level of \`heading-level\` (1 to 6, default 2).
@@ -1327,6 +1327,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - [\`app-shell\`](?path=/docs/components-screen-app-shell--docs): the frame, and the supporting pane that does not resize.
 - [\`list-and-detail\`](?path=/docs/components-screen-list-and-detail--docs): the list and detail layout that becomes 2 views on narrow screens.
 - [\`data-table\`](?path=/docs/components-data-display-data-table--docs): the usual \`main\` content.
+- [\`splitter\`](?path=/docs/components-layout-primitives-splitter--docs): two panes that the user resizes, without a title or a close button.
 - [\`modal-dialog\`](?path=/docs/components-overlays-modal-dialog--docs): for a task that must finish before the user continues.`,components:{"cf-split-panel-screen":{attributes:{backLabel:`back-label`,closeLabel:`close-label`,headingLevel:`heading-level`,label:`label`,loading:`loading`,loadingLabel:`loading-label`,open:`open`,panelHeading:`panel-heading`,size:`size`,status:`status`,variant:`variant`},defaults:{headingLevel:2,label:``,loading:!1,open:!1,panelHeading:``,size:33,status:``,variant:`side`}},"cf-split-panel-trigger":{attributes:{action:`action`,expanded:`expanded`},defaults:{expanded:!1}}},events:[`cf-close`,`cf-resize`]}}},V={name:`Panel open beside the table`,args:{headingLevel:2,label:`Projects and details`,loading:!1,open:!0,panelHeading:`storefront-prod`,size:33,status:``,variant:`side`,backLabel:`Back to projects`,innerHTML:`<cf-table
   stacked
   label="Projects, with the spend this month. Select a project name to show its details."
