@@ -92,16 +92,6 @@ const monthName = (reader: Reader, time: number, width: 'short' | 'long'): strin
     .formatToParts(time)
     .find((p) => p.type === 'month')?.value ?? '';
 
-/** The month, 1 to 12, whose name a reader typed, long or short and with or without a point, or 0 when it is none. */
-export function monthNamed(audience: Audience, name: string): number {
-  const reader = asReader(audience);
-  const plain = (text: string): string => text.toLocaleLowerCase(standardOf(reader)).replaceAll('.', '');
-  const months = Array.from({ length: 12 }, (_, i) => Date.UTC(2026, i, 1));
-  return (
-    months.findIndex((time) => [monthName(reader, time, 'short'), monthName(reader, time, 'long')].some((one) => plain(one) === plain(name))) + 1
-  );
-}
-
 const standardOf = (reader: Reader): string => localesOf(reader)[0] ?? 'en';
 
 /** A date in a style, or the text itself when it is not an ISO date: "2026-10-30" is "October 30, 2026" in English. */

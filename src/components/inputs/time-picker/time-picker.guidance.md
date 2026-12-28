@@ -6,7 +6,7 @@
 
 ## When not to use
 
-- The answer is a date: use `date-picker` or `date-input`.
+- The answer is a date: use `date-picker`.
 - The answer is a length of time, such as 2 hours: use `select` or `text-input` with a unit.
 - The user needs a time to the minute, such as 9:17 a.m.: this control accepts typed times, so keep it and state the format in the hint.
 - The page shows a time and asks for nothing: write the time as text.

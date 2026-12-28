@@ -3,7 +3,7 @@ import { AttachInternals, Component, Element, Method, Prop, State, Watch, forceU
 import type { VNode } from '@stencil/core';
 import { CfField } from '../../../shared/field';
 import type { NativeControl } from '../../../shared/field';
-import { checkText, compare, daysBetween, formatLong, formatNumeric, isValidISO, typedFormat } from '../../../shared/dates';
+import { checkText, compare, daysBetween, formatLong, formatNumeric, isValidISO, periodWords, todayOf, typedFormat } from '../../../shared/dates';
 import type { CheckTextOptions } from '../../../shared/dates';
 import { Icon } from '../../../shared/icon/icon';
 import { liveValue } from '../../../shared/live';
@@ -96,6 +96,8 @@ export class CfDateRangePicker extends CfField {
   @State() _startText = '';
   @State() _endText = '';
   @State() _touched = false;
+  // Whether a text changed since its field was last left.
+  @State() isTyping = false;
   @State() _above = false;
   @State() _end = false;
 
@@ -125,7 +127,14 @@ export class CfDateRangePicker extends CfField {
   }
 
   get limits(): CheckTextOptions {
-    return { min: this.min, max: this.max, isDateDisabled: this.isDateDisabled, reader: this.reader, example: this.example };
+    return {
+      min: this.min,
+      max: this.max,
+      isDateDisabled: this.isDateDisabled,
+      reader: this.reader,
+      example: this.example,
+      today: todayOf(this.today, this.timeZone),
+    };
   }
 
   private get reader(): Reader {
@@ -272,12 +281,16 @@ export class CfDateRangePicker extends CfField {
     return [this.describedBy, this.shown[which] ? `${which}-error` : ''].filter(Boolean).join(' ');
   }
 
+  // The format, until the fields hold both dates. Then the dates in words, so a person sees at once how 03/04/2026 was read.
   override renderHint(): VNode {
-    const format = textOf(this.reader, 'dateFormatHint', this.formatValues);
     return (
       <p class="cf-form-field__hint" id="hint">
         {this.hint ? `${this.hint} ` : ''}
-        {format}
+        <span aria-live="polite">
+          {this.isTyping || !isValidISO(this.start) || !isValidISO(this.end)
+            ? textOf(this.reader, 'dateFormatHint', this.formatValues)
+            : periodWords(this.start, this.end, this.reader)}
+        </span>
       </p>
     );
   }
@@ -324,6 +337,7 @@ export class CfDateRangePicker extends CfField {
   }
 
   private showDates(start: string, end: string): void {
+    this.isTyping = false;
     this.start = start;
     this.end = end;
     for (const which of ['start', 'end'] as const) {
@@ -386,6 +400,7 @@ export class CfDateRangePicker extends CfField {
   }
 
   private setDates(start: string, end: string): void {
+    this.isTyping = false;
     this.start = start;
     this.end = end;
     this._startText = start ? formatNumeric(start, this.reader) : '';
@@ -396,6 +411,7 @@ export class CfDateRangePicker extends CfField {
 
   private typeIn(event: Event, which: RangeEnd): void {
     const text = fieldText(event);
+    this.isTyping = true;
     this.setText(which, text);
     const { value } = checkText(text, this.limits);
     this.setDate(which, value);
@@ -403,7 +419,18 @@ export class CfDateRangePicker extends CfField {
     this.internals.setFormValue(this.formValue);
   }
 
+  // The dates are written in the format of the page once the person is done with a field.
+  private settle(): void {
+    this.isTyping = false;
+    for (const which of ['start', 'end'] as const) {
+      if (isValidISO(this.date(which))) {
+        this.setText(which, formatNumeric(this.date(which), this.reader));
+      }
+    }
+  }
+
   private readonly handleFieldChange = (): void => {
+    this.settle();
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
   };
 
@@ -414,6 +441,7 @@ export class CfDateRangePicker extends CfField {
     } else if (event.key === 'Enter' && !event.isComposing && this.form) {
       event.preventDefault();
       this._touched = true;
+      this.settle();
       this.internals.setFormValue(this.formValue);
       this.form.requestSubmit();
     }
@@ -471,7 +499,6 @@ export class CfDateRangePicker extends CfField {
             id={which}
             class="cf-text-input cf-date-picker__input"
             type="text"
-            inputMode="numeric"
             autocomplete="off"
             value={this.text(which)}
             ref={liveValue(this.text(which))}

@@ -34,4 +34,3 @@
 - `date-picker`: a text field with a calendar button.
 - `date-range-picker`: 2 date fields and a 2-month calendar.
 - `period-picker`: reporting periods with presets.
-- `date-input`: 3 fields for a date the user knows.

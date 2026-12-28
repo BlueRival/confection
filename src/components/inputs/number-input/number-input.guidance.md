@@ -8,7 +8,7 @@
 
 - The number is an identifier, such as a ZIP code, a phone number, or a cost center code. Use `text-input` with `inputmode="numeric"`, because identifiers keep leading zeros and are not quantities.
 - The user picks an approximate value on a range: use `slider`, with this item beside it for an exact value.
-- The number is a date or a time: use `date-input` or `time-picker`.
+- The number is a date or a time: use `date-picker` or `time-picker`.
 - The user steps through a small count with plus and minus buttons. This system does not provide step buttons. Use this item and let the user type.
 
 ## Content rules

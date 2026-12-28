@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- The user enters 1 date in a form: use `date-picker` or `date-input`.
+- The user enters 1 date in a form: use `date-picker`.
 - The user enters a start and an end date in a form with no presets: use `date-range-picker`.
 - The page reports one fixed period: print the period as a statement and show no control.
 - The list is filtered by something other than time: use `filter-bar`.

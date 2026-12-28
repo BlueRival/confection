@@ -54,4 +54,18 @@ describe.each(ENGINE_NAMES)('the formats of a page in %s', (engine) => {
     await page.locator('#amount input').first().blur();
     await expect.poll(sent).toMatchObject({ date: '2026-10-06', own: '2026-10-07', amount: '1250.75' });
   });
+
+  it('write a date the way the page does once the person leaves the field, however it was typed', async () => {
+    await use('us');
+    const box = page.locator('#date input').first();
+    for (const typed of ['3 april 2026', '20260403', '3/4/26', 'Friday, April 3rd 2026']) {
+      await box.click();
+      await box.fill('');
+      await page.keyboard.type(typed);
+      await page.keyboard.press(engine === 'webkit' ? 'Alt+Tab' : 'Tab');
+      await expect.poll(() => box.inputValue(), { message: typed }).toBe(typed === '3/4/26' ? '03/04/2026' : '04/03/2026');
+    }
+    expect(await page.locator('#date #hint').innerText()).toBe('Friday, April 3, 2026');
+    expect((await sent())['date']).toBe('2026-04-03');
+  });
 });

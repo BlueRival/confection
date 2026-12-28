@@ -9,12 +9,12 @@ import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts'
 
 const prefix = readPrefix();
 const pagination = `${prefix}-pagination`;
-const dateInput = `${prefix}-date-input`;
+const datePicker = `${prefix}-date-picker`;
 const LANGUAGES = ['es', 'ja', 'ar'] as const;
 type Language = (typeof LANGUAGES)[number];
 
 // Japanese as an application would pass it in: a few texts only.
-const JAPANESE = { previous: '前へ', next: '次へ', pageOfPages: '{page} / {pages} ページ', day: '日', month: '月', year: '年' };
+const JAPANESE = { previous: '前へ', next: '次へ', pageOfPages: '{page} / {pages} ページ' };
 
 const shownSchema = z.object({
   status: z.string(),
@@ -24,14 +24,14 @@ const shownSchema = z.object({
   nextLeftOfPrevious: z.boolean(),
   previousIcon: z.string(),
   overflows: z.boolean(),
-  dateFields: z.array(z.string()),
+  dateField: z.string(),
 });
 type Shown = z.infer<typeof shownSchema>;
 
 // Each language has its own block of the page. Arabic sits in a narrow block, where a row that does not fit would show.
 const block = (lang: string): string => {
   const dir = lang === 'ar' ? ' dir="rtl" style="inline-size: 360px"' : '';
-  return `<div lang="${lang}"${dir}><${pagination} total-pages="5" page="2"></${pagination}><${dateInput} label="Date"></${dateInput}></div>`;
+  return `<div lang="${lang}"${dir}><${pagination} total-pages="5" page="2"></${pagination}><${datePicker} label="Date" value="2026-10-05"></${datePicker}></div>`;
 };
 
 async function read(page: Page): Promise<Record<Language, Shown>> {
@@ -44,7 +44,7 @@ async function read(page: Page): Promise<Record<Language, Shown>> {
           const box = (selector: string): DOMRect => shadow?.querySelector(selector)?.getBoundingClientRect() ?? new DOMRect();
           const host = root?.querySelector(tags.pagination);
           const status = shadow?.querySelector('[part="status"]');
-          const fields = [...(root?.querySelector(tags.dateInput)?.shadowRoot?.querySelectorAll('label') ?? [])];
+          const field = root?.querySelector(tags.datePicker)?.shadowRoot?.querySelector('input');
           return [
             lang,
             {
@@ -55,12 +55,12 @@ async function read(page: Page): Promise<Record<Language, Shown>> {
               nextLeftOfPrevious: box('[part="next"]').left < box('[part="previous"]').left,
               previousIcon: getComputedStyle(shadow?.querySelector('[part="previous"] .cf-pagination__icon') ?? document.body).scale,
               overflows: host ? host.scrollWidth > host.clientWidth : true,
-              dateFields: fields.map((label) => label.textContent.trim()),
+              dateField: field?.value ?? '',
             },
           ];
         }),
       ),
-    { tags: { pagination, dateInput }, langs: [...LANGUAGES] },
+    { tags: { pagination, datePicker }, langs: [...LANGUAGES] },
   );
   return z.record(z.enum(LANGUAGES), shownSchema).parse(found);
 }
@@ -82,7 +82,7 @@ describe.concurrent.each(ENGINE_NAMES)('the library in other languages in %s', (
       content: `import { arabic, defineLanguage, spanish } from '${new URL(page.url()).origin}/html/index.js'; ${define}`,
     });
     await page.locator('body[data-languages="defined"]').waitFor({ state: 'attached' });
-    await registerLibrary(page, [pagination, dateInput]);
+    await registerLibrary(page, [pagination, datePicker]);
     shown = await read(page);
     arabicNumbers = z.array(z.string()).parse(await page.evaluate(() => [2, 5].map((n) => new Intl.NumberFormat('ar').format(n))));
   });
@@ -90,7 +90,7 @@ describe.concurrent.each(ENGINE_NAMES)('the library in other languages in %s', (
   afterAll(() => browser.close());
 
   it('writes the texts of a table that ships with the library, and puts the day first in a Spanish date', () => {
-    expect([shown.es.status, shown.es.previous, shown.es.dateFields]).toEqual(['Página 2 de 5', 'Anterior', ['Día', 'Mes', 'Año']]);
+    expect([shown.es.status, shown.es.previous, shown.es.dateField]).toEqual(['Página 2 de 5', 'Anterior', '05/10/2026']);
   });
 
   it('writes the texts of a language that the application passed in, and draws its characters', () => {

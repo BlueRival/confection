@@ -7,7 +7,7 @@
 ## When not to use
 
 - The user picks a reporting period for a page: use `period-picker`, which adds presets.
-- The user needs 1 date: use `date-picker`, or `date-input` for a date the user knows.
+- The user needs 1 date: use `date-picker`.
 - The period is always a whole month or the Example Company fiscal year: use a `select`.
 - The page only shows days and no field submits them: use `calendar`.
 
@@ -35,5 +35,4 @@
 - `period-picker`: reporting period presets with a custom range.
 - `calendar`: the month grid in the popup.
 - `date-picker`: 1 date with a calendar.
-- `date-input`: 3 fields for a date the user knows.
 - `period-selection`: the component for reporting periods.

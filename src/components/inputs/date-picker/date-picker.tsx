@@ -4,7 +4,7 @@ import type { Reader } from '../../../shared/language/reader';
 import { AttachInternals, Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfTextControl } from '../../../shared/text-control';
-import { blocked, checkText, formatLong, formatNumeric, isValidISO, todayOf, typedFormat } from '../../../shared/dates';
+import { blocked, checkText, formatFull, formatLong, formatNumeric, isValidISO, todayOf, typedFormat } from '../../../shared/dates';
 import type { CheckTextOptions } from '../../../shared/dates';
 import { Icon } from '../../../shared/icon/icon';
 import { liveValue } from '../../../shared/live';
@@ -14,8 +14,9 @@ import type { NativeControl } from '../../../shared/field';
 import { fieldText } from '../../../shared/event-target';
 
 /**
- * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
- * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+ * A text field for a date, with a button that opens a calendar. It reads a date in any common form: `10/30/2026`,
+ * `30 October 2026`, `Oct 30 2026`, `2026-10-30`, `103026`, `today`. When the user leaves the field, it writes the date in the
+ * format of the page and shows it in words. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
  * WAI-ARIA Authoring Practices.
  *
  * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
@@ -59,6 +60,8 @@ export class CfDatePicker extends CfTextControl {
   @Prop() timeZone = '';
   /** An example of a valid date, shown as a hint. The default is July 1, 2026 in the format of the page's language: 07/01/2026 in English. */
   @Prop() example?: string;
+  /** What the browser may fill in, as an autocomplete token. `bday` is for a date of birth: the browser fills it, and a phone shows the keys for figures. */
+  @Prop() autocomplete = '';
   /** Makes the field fill the width of its container. */
   @Prop({ reflect: true }) fullWidth = false;
   /** A function that says whether a date cannot be chosen. */
@@ -68,6 +71,8 @@ export class CfDatePicker extends CfTextControl {
 
   @State() _text = '';
   @State() _touched = false;
+  // Whether the text changed since the field was last left.
+  @State() isTyping = false;
   @State() _above = false;
   @State() _end = false;
 
@@ -93,7 +98,14 @@ export class CfDatePicker extends CfTextControl {
   }
 
   get limits(): CheckTextOptions {
-    return { min: this.min, max: this.max, isDateDisabled: this.isDateDisabled, reader: readerOf(this.host), example: this.example };
+    return {
+      min: this.min,
+      max: this.max,
+      isDateDisabled: this.isDateDisabled,
+      reader: readerOf(this.host),
+      example: this.example,
+      today: this.todayDate,
+    };
   }
 
   get todayDate(): string {
@@ -133,16 +145,16 @@ export class CfDatePicker extends CfTextControl {
     return ['hint', this.shownError ? 'error' : ''].filter(Boolean).join(' ');
   }
 
+  // The format, until the field holds a date. Then the date in words, so a person sees at once how 03/04/2026 was read.
   override renderHint(): VNode {
     const reader = readerOf(this.host);
-    const format = textOf(reader, 'dateFormatHint', {
-      format: typedFormat(reader),
-      example: this.example ?? formatNumeric('2026-07-01', reader),
-    });
+    const format = { format: typedFormat(reader), example: this.example ?? formatNumeric('2026-07-01', reader) };
     return (
       <p class="cf-form-field__hint" id="hint">
         {this.hint ? `${this.hint} ` : ''}
-        {format}
+        <span aria-live="polite">
+          {this.isTyping || !isValidISO(this.value) ? textOf(reader, 'dateFormatHint', format) : formatFull(this.value, reader)}
+        </span>
       </p>
     );
   }
@@ -197,6 +209,7 @@ export class CfDatePicker extends CfTextControl {
     super.formResetCallback();
     this.textOf = undefined;
     this._text = '';
+    this.isTyping = false;
     this._touched = false;
   }
 
@@ -239,16 +252,26 @@ export class CfDatePicker extends CfTextControl {
 
   private readonly handleFieldInput = (event: Event): void => {
     this._text = fieldText(event);
+    this.isTyping = true;
     const { value } = checkText(this._text, this.limits);
     this.value = value;
     this.textOf = value;
     this.internals.setFormValue(this.formValue);
   };
 
+  // The date is written in the format of the page once the person is done with it.
   private readonly handleFieldChange = (): void => {
     this._touched = true;
+    this.settle();
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
   };
+
+  private settle(): void {
+    this.isTyping = false;
+    if (isValidISO(this.value)) {
+      this._text = formatNumeric(this.value, readerOf(this.host));
+    }
+  }
 
   // Enter submits the form, as it does in a native single-line input. Alt+Arrow Down opens the calendar.
   private readonly handleInputKeydown = (event: KeyboardEvent): void => {
@@ -258,6 +281,7 @@ export class CfDatePicker extends CfTextControl {
     } else if (event.key === 'Enter' && !event.isComposing && this.form) {
       event.preventDefault();
       this._touched = true;
+      this.settle();
       this.internals.setFormValue(this.formValue);
       this.form.requestSubmit();
     }
@@ -303,6 +327,7 @@ export class CfDatePicker extends CfTextControl {
     this._text = formatNumeric(date, readerOf(this.host));
     this.value = date;
     this.textOf = date;
+    this.isTyping = false;
     this._touched = true;
     this.internals.setFormValue(this.formValue);
     this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
@@ -322,8 +347,8 @@ export class CfDatePicker extends CfTextControl {
           id="control"
           class="cf-text-input cf-date-picker__input"
           type="text"
-          inputMode="numeric"
-          autocomplete="off"
+          inputMode={this.autocomplete === 'bday' ? 'numeric' : undefined}
+          autocomplete={this.autocomplete || 'off'}
           name={this.name || undefined}
           value={this._text}
           ref={liveValue(this._text)}

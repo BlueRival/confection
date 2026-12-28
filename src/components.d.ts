@@ -3234,83 +3234,20 @@ export namespace Components {
         "striped": boolean;
     }
     /**
-     * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
-     * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
-     * while the date is incomplete.
-     * @fires input - Native input event, on each change to a field.
-     * @fires change - When the user finishes a field and the date has changed.
-     */
-    interface CfDateInput {
-        /**
-          * What the browser may fill in. The value bday fills the three fields from the birth date.
-          * @default ''
-         */
-        "autocomplete": string;
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error": string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel": boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint": string;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The latest date accepted, as an ISO date such as 1984-04-27.
-          * @default ''
-         */
-        "max": string;
-        /**
-          * The earliest date accepted, as an ISO date such as 1984-04-27.
-          * @default ''
-         */
-        "min": string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional": boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required": boolean;
-        /**
-          * The current value, sent with the form under the name.
-          * @default ''
-         */
-        "value": string;
-    }
-    /**
-     * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
-     * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+     * A text field for a date, with a button that opens a calendar. It reads a date in any common form: `10/30/2026`,
+     * `30 October 2026`, `Oct 30 2026`, `2026-10-30`, `103026`, `today`. When the user leaves the field, it writes the date in the
+     * format of the page and shows it in words. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
      * WAI-ARIA Authoring Practices.
      * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
      * @fires input - When the user types, or chooses a date in the calendar.
      * @fires change - When the user commits a date, by leaving the field or by choosing a date in the calendar.
      */
     interface CfDatePicker {
+        /**
+          * What the browser may fill in, as an autocomplete token. `bday` is for a date of birth: the browser fills it, and a phone shows the keys for figures.
+          * @default ''
+         */
+        "autocomplete": string;
         /**
           * Closes the calendar. With `restoreFocus`, focus returns to the button that opened it.
          */
@@ -13939,21 +13876,9 @@ declare global {
         new (): HTMLCfDataTableElement;
     };
     /**
-     * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
-     * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
-     * while the date is incomplete.
-     * @fires input - Native input event, on each change to a field.
-     * @fires change - When the user finishes a field and the date has changed.
-     */
-    interface HTMLCfDateInputElement extends Components.CfDateInput, HTMLStencilElement {
-    }
-    var HTMLCfDateInputElement: {
-        prototype: HTMLCfDateInputElement;
-        new (): HTMLCfDateInputElement;
-    };
-    /**
-     * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
-     * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+     * A text field for a date, with a button that opens a calendar. It reads a date in any common form: `10/30/2026`,
+     * `30 October 2026`, `Oct 30 2026`, `2026-10-30`, `103026`, `today`. When the user leaves the field, it writes the date in the
+     * format of the page and shows it in words. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
      * WAI-ARIA Authoring Practices.
      * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
      * @fires input - When the user types, or chooses a date in the calendar.
@@ -17352,7 +17277,6 @@ declare global {
         "cf-dashboard": HTMLCfDashboardElement;
         "cf-dashboard-card": HTMLCfDashboardCardElement;
         "cf-data-table": HTMLCfDataTableElement;
-        "cf-date-input": HTMLCfDateInputElement;
         "cf-date-picker": HTMLCfDatePickerElement;
         "cf-date-range-picker": HTMLCfDateRangePickerElement;
         "cf-date-time-picker": HTMLCfDateTimePickerElement;
@@ -20727,87 +20651,20 @@ declare namespace LocalJSX {
         "striped"?: boolean;
     }
     /**
-     * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
-     * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
-     * while the date is incomplete.
-     * @fires input - Native input event, on each change to a field.
-     * @fires change - When the user finishes a field and the date has changed.
-     */
-    interface CfDateInput {
-        /**
-          * What the browser may fill in. The value bday fills the three fields from the birth date.
-          * @default ''
-         */
-        "autocomplete"?: string;
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error"?: string;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel"?: boolean;
-        /**
-          * Help text under the label.
-          * @default ''
-         */
-        "hint"?: string;
-        /**
-          * The text of the label.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The latest date accepted, as an ISO date such as 1984-04-27.
-          * @default ''
-         */
-        "max"?: string;
-        /**
-          * The earliest date accepted, as an ISO date such as 1984-04-27.
-          * @default ''
-         */
-        "min"?: string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional"?: boolean;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required"?: boolean;
-        /**
-          * The current value, sent with the form under the name.
-          * @default ''
-         */
-        "value"?: string;
-    }
-    /**
-     * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
-     * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+     * A text field for a date, with a button that opens a calendar. It reads a date in any common form: `10/30/2026`,
+     * `30 October 2026`, `Oct 30 2026`, `2026-10-30`, `103026`, `today`. When the user leaves the field, it writes the date in the
+     * format of the page and shows it in words. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
      * WAI-ARIA Authoring Practices.
      * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
      * @fires input - When the user types, or chooses a date in the calendar.
      * @fires change - When the user commits a date, by leaving the field or by choosing a date in the calendar.
      */
     interface CfDatePicker {
+        /**
+          * What the browser may fill in, as an autocomplete token. `bday` is for a date of birth: the browser fills it, and a phone shows the keys for figures.
+          * @default ''
+         */
+        "autocomplete"?: string;
         /**
           * Blocks the field.
           * @default false
@@ -30746,20 +30603,6 @@ declare namespace LocalJSX {
         "sortKey": string;
         "sortDirection": SortDirection;
     }
-    interface CfDateInputAttributes {
-        "label": string;
-        "hint": string;
-        "error": string;
-        "name": string;
-        "required": boolean;
-        "disabled": boolean;
-        "optional": boolean;
-        "hideLabel": boolean;
-        "value": string;
-        "min": string;
-        "max": string;
-        "autocomplete": string;
-    }
     interface CfDatePickerAttributes {
         "label": string;
         "hint": string;
@@ -30776,6 +30619,7 @@ declare namespace LocalJSX {
         "today": string;
         "timeZone": string;
         "example": string;
+        "autocomplete": string;
         "fullWidth": boolean;
         "open": boolean;
     }
@@ -32550,7 +32394,6 @@ declare namespace LocalJSX {
         "cf-dashboard": Omit<CfDashboard, keyof CfDashboardAttributes> & { [K in keyof CfDashboard & keyof CfDashboardAttributes]?: CfDashboard[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `attr:${K}`]?: CfDashboardAttributes[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `prop:${K}`]?: CfDashboard[K] };
         "cf-dashboard-card": Omit<CfDashboardCard, keyof CfDashboardCardAttributes> & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes]?: CfDashboardCard[K] } & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes as `attr:${K}`]?: CfDashboardCardAttributes[K] } & { [K in keyof CfDashboardCard & keyof CfDashboardCardAttributes as `prop:${K}`]?: CfDashboardCard[K] };
         "cf-data-table": Omit<CfDataTable, keyof CfDataTableAttributes> & { [K in keyof CfDataTable & keyof CfDataTableAttributes]?: CfDataTable[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `attr:${K}`]?: CfDataTableAttributes[K] } & { [K in keyof CfDataTable & keyof CfDataTableAttributes as `prop:${K}`]?: CfDataTable[K] };
-        "cf-date-input": Omit<CfDateInput, keyof CfDateInputAttributes> & { [K in keyof CfDateInput & keyof CfDateInputAttributes]?: CfDateInput[K] } & { [K in keyof CfDateInput & keyof CfDateInputAttributes as `attr:${K}`]?: CfDateInputAttributes[K] } & { [K in keyof CfDateInput & keyof CfDateInputAttributes as `prop:${K}`]?: CfDateInput[K] };
         "cf-date-picker": Omit<CfDatePicker, keyof CfDatePickerAttributes> & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes]?: CfDatePicker[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `attr:${K}`]?: CfDatePickerAttributes[K] } & { [K in keyof CfDatePicker & keyof CfDatePickerAttributes as `prop:${K}`]?: CfDatePicker[K] };
         "cf-date-range-picker": Omit<CfDateRangePicker, keyof CfDateRangePickerAttributes> & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes]?: CfDateRangePicker[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `attr:${K}`]?: CfDateRangePickerAttributes[K] } & { [K in keyof CfDateRangePicker & keyof CfDateRangePickerAttributes as `prop:${K}`]?: CfDateRangePicker[K] };
         "cf-date-time-picker": Omit<CfDateTimePicker, keyof CfDateTimePickerAttributes> & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes]?: CfDateTimePicker[K] } & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes as `attr:${K}`]?: CfDateTimePickerAttributes[K] } & { [K in keyof CfDateTimePicker & keyof CfDateTimePickerAttributes as `prop:${K}`]?: CfDateTimePicker[K] };
@@ -33222,16 +33065,9 @@ declare module "@stencil/core" {
              */
             "cf-data-table": LocalJSX.IntrinsicElements["cf-data-table"] & JSXBase.HTMLAttributes<HTMLCfDataTableElement>;
             /**
-             * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
-             * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
-             * while the date is incomplete.
-             * @fires input - Native input event, on each change to a field.
-             * @fires change - When the user finishes a field and the date has changed.
-             */
-            "cf-date-input": LocalJSX.IntrinsicElements["cf-date-input"] & JSXBase.HTMLAttributes<HTMLCfDateInputElement>;
-            /**
-             * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
-             * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+             * A text field for a date, with a button that opens a calendar. It reads a date in any common form: `10/30/2026`,
+             * `30 October 2026`, `Oct 30 2026`, `2026-10-30`, `103026`, `today`. When the user leaves the field, it writes the date in the
+             * format of the page and shows it in words. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
              * WAI-ARIA Authoring Practices.
              * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
              * @fires input - When the user types, or chooses a date in the calendar.

@@ -251,5 +251,5 @@ describe('date-range-picker', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['legend'],
-  settings: ['endName', 'max', 'maxDays', 'maxMessage', 'min', 'name', 'startName', 'timeZone', 'today', 'value'],
+  settings: ['endName', 'example', 'max', 'maxDays', 'maxMessage', 'min', 'name', 'startName', 'timeZone', 'today', 'value'],
 });
