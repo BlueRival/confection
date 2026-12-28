@@ -6,6 +6,12 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.24.0 - 2026-12-28
+
+- Added: the example "Emails", with four whole emails as plain HTML.
+- Added: `cf-visually-hidden-text--inbox`, the line that an inbox shows beside the subject of an email.
+- Changed: the items `email-header-band`, `email-footer-with-legal-text`, `unsubscribe-line` and `email-preheader` are gone. To upgrade: make the email with `renderEmail` of `confection/email`, which writes the header, the footer, the line to unsubscribe and the line for the inbox, or copy the HTML of the example "Emails". For `cf-email-preheader` use `cf-visually-hidden-text--inbox`.
+
 ## 0.23.0 - 2026-12-28
 
 - Added: a signature block for signatures by hand, with a typed name, and online.
