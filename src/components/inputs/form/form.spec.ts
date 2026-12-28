@@ -80,6 +80,14 @@ describe('form', () => {
     expect([(sent[0] as SubmitEvent).submitter?.textContent, listed(host)]).toEqual(['Send', []]);
   });
 
+  it('leaves the focus with a person who types before the list of problems is drawn', async () => {
+    const { host } = await form();
+    await host.validate();
+    field(host, 'user').focus();
+    await answer(host, 'user', 'S', 'input');
+    expect([listed(host).length, document.activeElement?.id]).toEqual([1, 'user']);
+  });
+
   it('checks a field when it is left, on every key once it shows a problem, and takes the message away when it is fixed', async () => {
     const { host } = await form();
     await answer(host, 'user', 'a', 'input');
