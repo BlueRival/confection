@@ -1,23 +1,23 @@
 {
   "coverage": {
     "builder": {
-      "lines": 99.07,
-      "functions": 99.26,
-      "statements": 99.11,
+      "lines": 99.08,
+      "functions": 99.28,
+      "statements": 99.12,
       "branches": 95.24
     },
     "elements": {
       "lines": 98.96,
       "functions": 98.23,
       "statements": 99,
-      "branches": 92.33
+      "branches": 92.32
     }
   },
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.34.1",
-    "minutes": 15
+    "version": "0.35.0",
+    "minutes": 12
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
