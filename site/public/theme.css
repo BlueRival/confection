@@ -624,15 +624,28 @@
   list-style: none;
 }
 .confection-frameworks-row li {
-  display: flex;
   flex: none;
+  margin: 0;
+}
+.confection-frameworks-row a {
+  display: flex;
   gap: 16px;
   align-items: center;
-  margin: 0;
+  padding: 6px;
+  border-radius: 8px;
+  text-decoration: none;
   color: var(--br-color-text-primary);
   font-size: 22px;
   font-weight: var(--br-font-weight-semibold);
   white-space: nowrap;
+}
+.confection-frameworks-row a:hover > span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.confection-frameworks-row a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }
 .confection-frameworks-row svg {
   flex: none;
@@ -659,6 +672,7 @@
   padding-inline-end: 56px;
 }
 .confection-frameworks-window:hover > .confection-frameworks-track,
+.confection-frameworks-window:focus-within > .confection-frameworks-track,
 .confection-frameworks-pause[aria-pressed="true"] ~ .confection-frameworks-window > .confection-frameworks-track {
   animation-play-state: paused;
 }
