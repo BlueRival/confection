@@ -27,7 +27,7 @@ const DEFAULT_LIST: MatrixStatus[] = [...DEFAULT_STATUSES];
  * @part legend - The key of the statuses.
  * @part plot - The focusable grid.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-matrix-grid',
@@ -38,7 +38,7 @@ const DEFAULT_LIST: MatrixStatus[] = [...DEFAULT_STATUSES];
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'matrix-grid.css',
     '../../../shared/skeleton-shape.css',
     'matrix-grid.host.css',

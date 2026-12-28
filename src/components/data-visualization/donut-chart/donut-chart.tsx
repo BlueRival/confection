@@ -12,7 +12,7 @@ import { CfDonutChartBase } from '../../../shared/donut-chart/donut-chart-base';
  * @part plot - The focusable ring.
  * @part legend - The list of parts with values and shares.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-donut-chart',
@@ -23,7 +23,7 @@ import { CfDonutChartBase } from '../../../shared/donut-chart/donut-chart-base';
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'donut-chart.css',
     '../../../shared/skeleton-shape.css',
     'donut-chart.host.css',

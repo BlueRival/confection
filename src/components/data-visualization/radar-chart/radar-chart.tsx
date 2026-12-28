@@ -32,7 +32,7 @@ const RING_VALUE_START = 10;
  * @part legend - The series.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-radar-chart',
@@ -43,7 +43,7 @@ const RING_VALUE_START = 10;
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'radar-chart.css',
     '../../../shared/skeleton-shape.css',
     'radar-chart.host.css',

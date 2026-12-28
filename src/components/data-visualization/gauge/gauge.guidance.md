@@ -47,6 +47,6 @@ Examples: the share of the budget used, against On track, Watch, and Over; patch
 - `stat-block`: a single headline number.
 - `delta-indicator`: the change shown beside a headline number.
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `bar-chart`: several values.
 - `line-chart`: a value over time.

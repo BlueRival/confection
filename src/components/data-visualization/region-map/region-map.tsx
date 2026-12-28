@@ -28,7 +28,7 @@ const NOTHING: DrawnMap = { height: 0, frames: [], regions: [], cities: [] };
  * @part region - The outline of a region.
  * @part city - The mark of a city.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-region-map',
@@ -40,7 +40,7 @@ const NOTHING: DrawnMap = { height: 0, frames: [], regions: [], cities: [] };
     '../../navigation/back-link/back-link.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     '../choropleth-map/choropleth-map.css',
     'region-map.css',
     '../../../shared/skeleton-shape.css',

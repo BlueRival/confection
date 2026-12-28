@@ -25,7 +25,7 @@
 - 1.4.11 Non-text contrast: each status color has at least 3:1 contrast with the surface in both modes.
 - 2.1.1 Keyboard: every day can be read with the arrow keys.
 - 2.4.7 Focus visible: the strip shows the focus ring.
-- 2.5.8 Target size (minimum): the table disclosure is at least 24 px tall. The blocks are not activation targets.
+- 2.5.8 Target size (minimum): the line that opens the data table is at least 24 px tall. The blocks are not activation targets.
 - 4.1.3 Status messages: the live region announces each reading, such as "September 8, 2026: Outage. Regional network fault, 02:10 to 04:25 UTC."
 - ARIA pattern: None. The strip is a `group` with a name, and the live region announces readings.
 
@@ -34,4 +34,4 @@
 - `status`: the status right now.
 - `proportion-bar`: parts of a whole in one bar.
 - `chart-empty-state`: the display when there is no history.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

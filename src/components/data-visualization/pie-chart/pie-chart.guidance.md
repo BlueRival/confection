@@ -43,4 +43,4 @@
 - `horizontal-bar-chart`: ranks the parts, and holds more than 5 parts or similar shares.
 - `proportion-bar`: the same split as one bar.
 - `legend`: names the parts.
-- `chart-tooltip, chart-data-table`: the parts every chart shares.
+- `chart-tooltip`: the part every chart shares.

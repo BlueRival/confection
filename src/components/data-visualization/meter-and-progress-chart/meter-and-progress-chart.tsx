@@ -21,7 +21,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part figure - The figure that holds the rows, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-meter-and-progress-chart',
@@ -31,7 +31,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'meter-and-progress-chart.css',
     '../../../shared/skeleton-shape.css',
     'meter-and-progress-chart.host.css',

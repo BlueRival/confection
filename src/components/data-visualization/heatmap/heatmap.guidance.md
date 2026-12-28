@@ -28,7 +28,7 @@
 - 1.4.11 Non-text contrast: the lightest steps do not carry the data alone; the value and the scale do.
 - 2.1.1 Keyboard: every cell can be read with the arrow keys.
 - 2.4.7 Focus visible: the grid shows the focus ring.
-- 2.5.8 Target size (minimum): the table disclosure is at least 24 px tall. Cells are read by hover and focus only.
+- 2.5.8 Target size (minimum): the line that opens the data table is at least 24 px tall. Cells are read by hover and focus only.
 - 4.1.3 Status messages: the live region announces each reading, such as "Harbor Supply Company, Jul 2026: $62,480".
 - ARIA pattern: None. The grid is a `group` with a name, and the live region announces readings.
 
@@ -36,5 +36,5 @@
 
 - `matrix-grid`: a grid with a named status in each cell.
 - `chart-empty-state`: the display when there is no data.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `chart-with-table-fallback`: the rules for the summary and the data table.

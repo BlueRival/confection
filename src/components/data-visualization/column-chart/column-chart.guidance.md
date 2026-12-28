@@ -41,4 +41,4 @@
 - `bar-chart`: values by named category.
 - `line-chart`: the trend over time.
 - `sparkline`: a trend with no axis, in a small space.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`: the parts every chart shares.
+- `chart-axis`, `chart-tooltip`: the parts every chart shares.

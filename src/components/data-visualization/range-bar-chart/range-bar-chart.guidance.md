@@ -42,7 +42,7 @@
 ## Related items
 
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `horizontal-bar-chart`: one value for each category.
 - `histogram`: how many values fall in each part of a range.
 - `grouped-bar-chart`: 2 or more named values for each category.

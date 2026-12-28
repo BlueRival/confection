@@ -21,7 +21,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part legend - The legend of the groups and the size key.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  * @part reference-line - A reference line.
  * @part size-key - The key that shows what the bubble sizes mean.
  */
@@ -34,7 +34,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     '../reference-line/reference-line.css',
     '../chart-annotation/chart-annotation.css',
     '../scatter-plot/scatter-plot.css',

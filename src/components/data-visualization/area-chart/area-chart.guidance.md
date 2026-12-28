@@ -41,4 +41,4 @@
 - `multi-series-line-chart`: several series on one scale.
 - `stacked-area-chart`: several series stacked into a total.
 - `sparkline`: the same trend with no axes.
-- `chart-axis, chart-tooltip, chart-data-table`: the parts every chart shares.
+- `chart-axis`, `chart-tooltip`: the parts every chart shares.

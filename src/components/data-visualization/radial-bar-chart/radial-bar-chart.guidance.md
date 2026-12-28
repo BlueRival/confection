@@ -42,7 +42,7 @@
 ## Related items
 
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `column-chart`: the same values on one straight line, for close comparison.
 - `radial-line-chart`: one cycle compared with another.
 - `heatmap`: two cycles at once, such as hours by day of the week.

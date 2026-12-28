@@ -42,4 +42,4 @@
 - `stacked-column-chart`: the same parts as columns, for measures counted per period.
 - `multi-series-line-chart`: the paths of the parts on one scale.
 - `legend`: names the parts.
-- `chart-axis, chart-tooltip, chart-data-table`: the parts every chart shares.
+- `chart-axis`, `chart-tooltip`: the parts every chart shares.

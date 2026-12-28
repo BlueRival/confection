@@ -20,7 +20,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part legend - The list of part names.
  * @part plot - The focusable bar.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-proportion-bar',
@@ -31,7 +31,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'proportion-bar.css',
     '../../../shared/skeleton-shape.css',
     'proportion-bar.host.css',

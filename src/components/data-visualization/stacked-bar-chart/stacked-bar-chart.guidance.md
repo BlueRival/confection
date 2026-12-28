@@ -44,4 +44,4 @@
 - `stacked-column-chart`: parts stacked over dates.
 - `legend`: names the parts.
 - `donut-chart`: the split of one whole.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`: the parts every chart shares.
+- `chart-axis`, `chart-tooltip`: the parts every chart shares.

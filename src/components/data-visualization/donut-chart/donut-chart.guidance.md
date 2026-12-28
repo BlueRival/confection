@@ -43,4 +43,4 @@
 - `stacked-bar-chart`: the split across several wholes.
 - `legend`: lists the parts.
 - `meter-and-progress-chart`: one share of a limit.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`: the tooltip and the data table are shared. The ring has no axis.
+- `chart-axis`, `chart-tooltip`: the tooltip is shared. The ring has no axis.

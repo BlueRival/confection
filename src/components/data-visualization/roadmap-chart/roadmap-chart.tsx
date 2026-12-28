@@ -26,7 +26,7 @@ const REACH = 24;
  * @part legend - The key of the 3 statuses.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  * @part reference-line - The line that marks today.
  */
 @Component({
@@ -38,7 +38,7 @@ const REACH = 24;
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     '../reference-line/reference-line.css',
     'roadmap-chart.css',
     '../../../shared/skeleton-shape.css',

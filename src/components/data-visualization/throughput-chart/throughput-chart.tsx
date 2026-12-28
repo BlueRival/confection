@@ -21,7 +21,7 @@ import type { Printable } from '../../../shared/printable';
  * @part plot - The focusable plot area.
  * @part annotation - A note at a mark.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-throughput-chart',
@@ -32,7 +32,7 @@ import type { Printable } from '../../../shared/printable';
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     '../chart-annotation/chart-annotation.css',
     'throughput-chart.css',
     '../../../shared/skeleton-shape.css',

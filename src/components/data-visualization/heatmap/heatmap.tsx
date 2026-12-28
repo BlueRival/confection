@@ -27,7 +27,7 @@ const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
  * @part legend - The color scale with its lowest and highest value.
  * @part plot - The focusable grid.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-heatmap',
@@ -37,7 +37,7 @@ const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
     '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'heatmap.css',
     '../../../generated/heatmap-info-scale.css',
     '../../../shared/skeleton-shape.css',

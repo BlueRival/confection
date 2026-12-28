@@ -27,7 +27,7 @@ const DEFAULTS = { bands: [] as GaugeBand[] };
  * @part legend - The bands, each with its range.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-gauge',
@@ -38,7 +38,7 @@ const DEFAULTS = { bands: [] as GaugeBand[] };
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'gauge.css',
     '../../../shared/skeleton-shape.css',
     'gauge.host.css',

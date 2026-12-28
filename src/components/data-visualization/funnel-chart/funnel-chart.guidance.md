@@ -42,7 +42,7 @@
 ## Related items
 
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `horizontal-bar-chart`: one value for each category, in any order.
 - `waterfall-chart`: how gains and losses lead from one total to another.
 - `stepper`: the steps of a process that the reader is in.

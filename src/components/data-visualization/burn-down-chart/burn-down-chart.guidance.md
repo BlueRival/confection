@@ -28,7 +28,7 @@
 - 1.4.11 Non-text contrast: the remaining line and the ideal line have at least 3:1 contrast with the surface in both modes.
 - 2.1.1 Keyboard: every date and both values can be read with the arrow keys.
 - 2.4.7 Focus visible: the plot shows the focus ring.
-- 2.5.8 Target size (minimum): the table disclosure is at least 24 px tall.
+- 2.5.8 Target size (minimum): the line that opens the data table is at least 24 px tall.
 - 4.1.3 Status messages: the live region announces each date reading.
 - ARIA pattern: None. The plot is a `group` with a name, and the live region announces readings.
 
@@ -38,4 +38,4 @@
 - `burn-up-chart`: the same period with a scope line that can grow.
 - `line-chart`: any other value over dates.
 - `throughput-chart`: items completed in each week.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

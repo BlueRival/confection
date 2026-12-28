@@ -41,4 +41,4 @@
 - `stacked-area-chart`: the series stacked into a total.
 - `sparkline`: a trend with no axes beside a number.
 - `legend`: names the series.
-- `chart-axis, chart-tooltip, chart-data-table`: the parts every chart shares.
+- `chart-axis`, `chart-tooltip`: the parts every chart shares.

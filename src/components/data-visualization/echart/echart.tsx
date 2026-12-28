@@ -63,7 +63,7 @@ const WARNING =
  * @part title - The heading.
  * @part description - The description.
  * @part chart - The drawing area.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-echart',
@@ -71,7 +71,7 @@ const WARNING =
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'echart.css',
     'echart.host.css',
   ],

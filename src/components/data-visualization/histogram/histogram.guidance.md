@@ -40,4 +40,4 @@
 - `bar-chart`: a count for each named category.
 - `column-chart`: a value for each date.
 - `grouped-bar-chart`: the counts of 2 groups in the same bins.
-- `chart-axis, chart-tooltip, chart-data-table`: the parts every chart shares.
+- `chart-axis`, `chart-tooltip`: the parts every chart shares.

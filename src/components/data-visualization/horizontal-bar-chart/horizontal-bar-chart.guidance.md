@@ -42,4 +42,4 @@
 - `bar-chart`: few categories with short names, or values below zero.
 - `stacked-bar-chart`: the same layout with bars that split into parts.
 - `donut-chart`: a few parts of one whole.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`: the parts every chart shares.
+- `chart-axis`, `chart-tooltip`: the parts every chart shares.

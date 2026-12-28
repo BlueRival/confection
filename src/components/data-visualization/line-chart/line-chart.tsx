@@ -17,7 +17,7 @@ import { CfLineChartBase } from '../../../shared/line-chart/line-chart-base';
  * @part reference-line - A reference line.
  * @part annotation - An annotation.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-line-chart',
@@ -28,7 +28,7 @@ import { CfLineChartBase } from '../../../shared/line-chart/line-chart-base';
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     '../reference-line/reference-line.css',
     '../chart-annotation/chart-annotation.css',
     'line-chart.css',

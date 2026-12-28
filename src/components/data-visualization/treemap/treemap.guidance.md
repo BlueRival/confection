@@ -31,7 +31,7 @@
 - 1.4.11 Non-text contrast: each fill has at least 3:1 contrast with the surface in both modes.
 - 2.1.1 Keyboard: every tile can be read with the arrow keys.
 - 2.4.7 Focus visible: the plot shows the focus ring.
-- 2.5.8 Target size (minimum): the table disclosure is at least 24 px tall.
+- 2.5.8 Target size (minimum): the line that opens the data table is at least 24 px tall.
 - 4.1.3 Status messages: the live region announces each tile reading.
 - ARIA pattern: None. The plot is a `group` with a name, and the live region announces readings.
 
@@ -44,4 +44,4 @@
 - `proportion-bar`: 2 to 4 parts in one bar.
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
 - `chart-with-table-fallback`: the rules for the summary and the data table.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

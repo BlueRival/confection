@@ -60,4 +60,4 @@ from.
 - `treemap`: parts of a whole.
 - `stacked-bar-chart`: parts of a few wholes.
 - `echart`: a Sankey chart with options of its own.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`: the parts it reuses.

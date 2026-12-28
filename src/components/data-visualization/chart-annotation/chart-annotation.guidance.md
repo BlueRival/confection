@@ -52,4 +52,3 @@ For these, write the note in the `summary` of the chart.
 - `bar-chart`, `line-chart`, `scatter-plot`: a chart of each kind that takes notes.
 - `reference-line`: a line at a value or a date.
 - `chart-tooltip`: the hover reading that also shows the note.
-- `chart-data-table`: the table that lists the note.

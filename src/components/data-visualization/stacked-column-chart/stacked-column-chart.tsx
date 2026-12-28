@@ -24,7 +24,7 @@ const FONT = 12;
  * @part legend - The list of series.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-stacked-column-chart',
@@ -35,7 +35,7 @@ const FONT = 12;
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     '../stacked-bar-chart/stacked-bar-chart.css',
     'stacked-column-chart.css',
     '../../../shared/skeleton-shape.css',

@@ -26,7 +26,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part reference-line - A reference line.
  * @part annotation - An annotation.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-column-chart',
@@ -36,7 +36,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     '../reference-line/reference-line.css',
     '../chart-annotation/chart-annotation.css',
     'column-chart.css',

@@ -43,5 +43,5 @@
 - `horizontal-bar-chart`: long names or many categories.
 - `column-chart`: values by date or period.
 - `stacked-bar-chart`: bars that split into parts.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`: the parts every chart shares.
+- `chart-axis`, `chart-tooltip`: the parts every chart shares.
 - `legend`: names the series of any chart with 2 or more series.

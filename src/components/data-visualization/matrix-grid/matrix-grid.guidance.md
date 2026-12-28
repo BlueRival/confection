@@ -27,7 +27,7 @@
 - 1.4.11 Non-text contrast: each symbol color has at least 3:1 contrast with the cell in both modes.
 - 2.1.1 Keyboard: every cell can be read with the arrow keys.
 - 2.4.7 Focus visible: the grid shows the focus ring.
-- 2.5.8 Target size (minimum): the table disclosure is at least 24 px tall. Cells are read by hover and focus only.
+- 2.5.8 Target size (minimum): the line that opens the data table is at least 24 px tall. Cells are read by hover and focus only.
 - 4.1.3 Status messages: the live region announces each reading, such as "Online ordering, Audit logging enabled: Partly implemented. Data access logs are off for 2 storage buckets."
 - ARIA pattern: None. The grid is a `group` with a name, and the live region announces readings.
 
@@ -36,5 +36,5 @@
 - `heatmap`: a grid with a number in each cell.
 - `status`: one status with text and a shape.
 - `chart-empty-state`: the display when there is no data.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `chart-with-table-fallback`: the rules for the summary and the data table.

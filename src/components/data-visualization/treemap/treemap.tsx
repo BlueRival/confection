@@ -24,7 +24,7 @@ const roomFor = (n: number): number => n * LINE + 2 * PAD - 4;
  * @part legend - The groups, each with its total.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-treemap',
@@ -35,7 +35,7 @@ const roomFor = (n: number): number => n * LINE + 2 * PAD - 4;
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'treemap.css',
     '../../../shared/skeleton-shape.css',
     'treemap.host.css',

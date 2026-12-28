@@ -23,7 +23,7 @@ import type { TextKey } from '../../../shared/language/english';
  * @part legend - The key of the statuses.
  * @part plot - The focusable strip.
  * @part tooltip - The tooltip.
- * @part table - The data table disclosure.
+ * @part table - The data table below, which opens and closes.
  */
 @Component({
   tag: 'cf-status-strip',
@@ -34,7 +34,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'status-strip.css',
     '../../../shared/skeleton-shape.css',
     'status-strip.host.css',

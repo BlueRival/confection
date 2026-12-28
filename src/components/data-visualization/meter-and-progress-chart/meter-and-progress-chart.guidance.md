@@ -42,4 +42,4 @@
 - `meter-bar`: a limit on 1 value, in a small element.
 - `ring-progress`: one value as a share of a whole.
 - `horizontal-bar-chart`: values compared with no target.
-- `chart-tooltip, chart-data-table`: the parts every chart shares.
+- `chart-tooltip`: the part every chart shares.

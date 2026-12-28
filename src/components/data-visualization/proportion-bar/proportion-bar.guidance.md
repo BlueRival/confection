@@ -44,4 +44,4 @@
 - `meter-and-progress-chart`: one value against a limit.
 - `stacked-bar-chart`: several wholes on one axis.
 - `legend`: names the parts.
-- `chart-tooltip, chart-data-table`: the parts every chart shares.
+- `chart-tooltip`: the part every chart shares.
