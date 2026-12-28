@@ -1,0 +1,16 @@
+/* The count of characters under a field with a limit, and how much of a text was cut. */
+@layer cf.elements {
+  .cf-character-count {
+    margin: 0;
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+  }
+
+  .cf-character-count--over {
+    color: var(--cf-color-text-error);
+    font-weight: var(--cf-font-weight-semibold);
+  }
+}

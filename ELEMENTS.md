@@ -232,7 +232,6 @@ each spec file.
 | frameworks/marker                            | [elements/components/frameworks/marker.md](elements/components/frameworks/marker.md)                                                       |
 | inputs/address-entry                         | [elements/components/inputs/address-entry.md](elements/components/inputs/address-entry.md)                                                 |
 | inputs/calendar                              | [elements/components/inputs/calendar.md](elements/components/inputs/calendar.md)                                                           |
-| inputs/character-count                       | [elements/components/inputs/character-count.md](elements/components/inputs/character-count.md)                                             |
 | inputs/checkbox                              | [elements/components/inputs/checkbox.md](elements/components/inputs/checkbox.md)                                                           |
 | inputs/checkbox-group                        | [elements/components/inputs/checkbox-group.md](elements/components/inputs/checkbox-group.md)                                               |
 | inputs/clock-face                            | [elements/components/inputs/clock-face.md](elements/components/inputs/clock-face.md)                                                       |

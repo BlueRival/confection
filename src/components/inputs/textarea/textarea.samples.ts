@@ -13,7 +13,7 @@ export const samples: readonly Sample[] = [
     settings: {
       label: 'Business justification',
       maxlength: 500,
-      characterCount: true,
+      characterCount: 'always',
       value: 'The Records team needs read access to the billing export for the October 2026 reconciliation.',
       rows: 4,
     },

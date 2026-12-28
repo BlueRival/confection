@@ -24,12 +24,15 @@
 9. An icon at the start of the box repeats what the label says and never replaces it: an envelope in "Email address". Give an icon to every field of a form or to none.
 10. Use `clearable` for an answer that people often replace as a whole, such as a project id. Do not use it on every field of a long form: each button is one more stop for the keyboard.
 
+11. For an answer with a real limit set `maxlength`. `character-count` shows how much is left: `always`, or `over` for only when the text is too long. The usual `over-limit="warn"` keeps a long text and shows an error; `stop` cuts it off and says how many characters are gone.
+
 ## Accessibility
 
 - 1.3.1 Info and relationships: the label is a `label` for the input. The hint and error are joined by `aria-describedby`.
 - 1.3.5 Identify input purpose: set `autocomplete` for personal data, such as `email`, `tel`, and `postal-code`.
 - 3.3.1 Error identification and 3.3.3 Error suggestion: the error states the problem and the fix, starts with "Error:" for screen readers, and sets `aria-invalid="true"`.
 - 3.3.2 Labels or instructions: every input has a visible label, except where the context names it.
+- 4.1.3 Status messages: near the limit the remaining count is announced after a pause in typing. What was cut off is announced at once.
 - 1.4.11 Non-text contrast: the border meets 3:1 against the control and the surface in both modes.
 - A floating label stays visible: it moves to the top of the box when the field has the focus or an answer, and it is the same `label` in both places.
 - 2.4.7 Focus visible: the focus ring meets 3:1.

@@ -10,13 +10,13 @@
       "lines": 99.83,
       "functions": 99.27,
       "statements": 99.83,
-      "branches": 93.29
+      "branches": 93.32
     }
   },
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.24.1",
+    "version": "0.24.2",
     "minutes": 11.3
   },
   "elsewhere": {

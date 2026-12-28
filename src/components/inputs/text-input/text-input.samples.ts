@@ -2,9 +2,16 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: 'Project name with a hint',
+    name: 'Project name with a hint, and a count that shows when it is too long',
     tag: 'cf-text-input',
-    settings: { label: 'Project name', hint: 'Use lowercase letters, numbers, and hyphens. For example, storefront-prod.', required: true },
+    settings: {
+      label: 'Project name',
+      hint: 'Use lowercase letters, numbers, and hyphens. For example, storefront-prod.',
+      required: true,
+      maxlength: 24,
+      characterCount: 'over',
+      value: 'storefront-production-europe',
+    },
     html: '',
   },
   {

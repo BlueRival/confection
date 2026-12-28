@@ -1,3 +1,9 @@
+## 0.25.0 - 2026-12-28
+
+- Added: `character-count` and `over-limit` of `cf-text-input` and `cf-textarea`.
+- Changed: `cf-character-count` is gone, and `character-count` of `cf-textarea` takes a word. To upgrade: put `maxlength` and `character-count="always"` on the field itself, and in code `characterCount: 'always'` in place of `true`.
+- Changed: a text over `maxlength` stays in the field and shows an error. To upgrade: set `over-limit="stop"` where the text must be cut off, as the browser did.
+
 ## 0.24.3 - 2026-12-28
 
 - Added: the title of a month in `cf-calendar`, and in every picker with a calendar, opens a choice of months and years.

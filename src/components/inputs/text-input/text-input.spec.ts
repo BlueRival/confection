@@ -3,6 +3,7 @@ import { mount, rendered } from '../../../../spec-support/mount.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
 import './text-input.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { checkTextLimit } from '../../../../spec-support/text-limit.ts';
 import { samples } from './text-input.samples.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -167,7 +168,10 @@ describe('a floating label', () => {
   });
 });
 
+checkTextLimit('cf-text-input');
+
 checkContract(import.meta.dirname, samples, {
-  settings: ['optional', 'value'],
+  settings: ['characterCount', 'optional', 'overLimit'],
+  parts: ['cut'],
   classes: ['cf-text-input--width-20', 'cf-text-input--width-5'],
 });
