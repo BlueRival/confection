@@ -8,7 +8,7 @@
 - One figure: use `stat-block`.
 - Figures that each need a chart or a link: use `metric-card` in a `grid`.
 - Figures from different periods: use separate stat blocks, each with its own context.
-- More than 4 figures: use a `table` with `numeric-cell`.
+- More than 4 figures: use a `table`.
 
 ## Content rules
 

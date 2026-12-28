@@ -40,7 +40,7 @@
 
 ## Related items
 
-- `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
+- `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `funnel-chart`: how many remain at each step of a process.
 - `donut-chart`: parts of a whole that have no order.

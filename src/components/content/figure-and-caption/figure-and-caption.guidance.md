@@ -8,7 +8,7 @@
 
 - A chart that sits in a card with its own title: use `card` with a title and a source in its footer.
 - A decorative image: use `image` with empty alt text and no caption.
-- A table that has its own caption: use `table` with `table-caption`.
+- A table that has its own caption: use `table` with its `caption`.
 - A short quotation with an attribution: use `block-quote` or `pull-quote`.
 
 ## Content rules
@@ -32,5 +32,5 @@
 
 - `caption-text`: the text style of the caption.
 - `image`: the image on its own.
-- `table-caption`: the caption of a table that is not a figure.
+- `table`: it has a caption of its own.
 - `chart-with-table-fallback`: a chart with a data table for readers who cannot see the chart.

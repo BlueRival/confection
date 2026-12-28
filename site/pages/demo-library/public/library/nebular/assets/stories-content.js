@@ -602,7 +602,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},nt
 
 - A chart that sits in a card with its own title: use [\`card\`](?path=/docs/components-cards-card--docs) with a title and a source in its footer.
 - A decorative image: use [\`image\`](?path=/docs/components-media-image--docs) with empty alt text and no caption.
-- A table that has its own caption: use [\`table\`](?path=/docs/components-data-display-table--docs) with [\`table-caption\`](?path=/docs/components-data-display-table-caption--docs).
+- A table that has its own caption: use [\`table\`](?path=/docs/components-data-display-table--docs) with its \`caption\`.
 - A short quotation with an attribution: use [\`block-quote\`](?path=/docs/components-content-block-quote--docs) or [\`pull-quote\`](?path=/docs/components-content-pull-quote--docs).
 
 ## Content rules
@@ -626,7 +626,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},nt
 
 - [\`caption-text\`](?path=/docs/components-text-styles-caption-text--docs): the text style of the caption.
 - [\`image\`](?path=/docs/components-media-image--docs): the image on its own.
-- [\`table-caption\`](?path=/docs/components-data-display-table-caption--docs): the caption of a table that is not a figure.
+- [\`table\`](?path=/docs/components-data-display-table--docs): it has a caption of its own.
 - [\`chart-with-table-fallback\`](?path=/docs/components-data-visualization-chart-with-table-fallback--docs): a chart with a data table for readers who cannot see the chart.`,components:{"cf-figure-and-caption":{attributes:{label:`label`,source:`source`},defaults:{label:``,source:``}}},events:[]}}},y={name:`Label and source`,args:{label:`Figure 1.`,source:`Source: billing export, October 2026.`,innerHTML:`<svg
   viewBox="0 0 120 60"
   width="240"

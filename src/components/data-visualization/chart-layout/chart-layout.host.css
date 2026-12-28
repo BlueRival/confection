@@ -1,0 +1,13 @@
+:host {
+  /* In a column that is taller, such as a card in a row, the layout takes the height and its last line stays at the bottom. */
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-inline-size: 0;
+}
+
+:host(:fullscreen) {
+  overflow: auto;
+  padding: var(--cf-space-300);
+  background: var(--cf-color-background-surface);
+}

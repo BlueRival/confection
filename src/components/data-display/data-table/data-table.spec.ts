@@ -7,6 +7,8 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
+import { defineLanguage } from '../../../shared/language/define-language.ts';
+import { spanish } from '../../../shared/language/spanish.ts';
 import { samples } from './data-table.samples.ts';
 
 const COLUMNS = [
@@ -261,6 +263,25 @@ describe('data-table', () => {
     await rendered();
     await rendered();
     expect(allInside(host, '[part="skeleton"] thead th .cf-skeleton-shape')).toHaveLength(3);
+  });
+});
+
+const summary = async (settings: Record<string, SettingValue>): Promise<string[]> => textsOf((await table(settings)).host, '[part="summary"]');
+
+describe('the line that counts the selected rows', () => {
+  it('shows with a word for the rows, and only in a table that selects', async () => {
+    expect([
+      await summary({ selectable: true, itemName: 'files', selectedIds: ['r1', 'r3'] }),
+      await summary({ selectable: true }),
+      await summary({ itemName: 'files' }),
+    ]).toEqual([['2 of 4 files selected'], [], []]);
+  });
+
+  it('follows the selection, in the language of the page', async () => {
+    defineLanguage('es', spanish);
+    const { host } = await table({ selectable: true, itemName: 'archivos', lang: 'es' });
+    await click(inside(host, 'tbody input[type="checkbox"]'));
+    expect(textsOf(host, '[part="summary"]')).toEqual(['Selección: 1 de 4 archivos']);
   });
 });
 

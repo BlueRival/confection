@@ -35,7 +35,7 @@
 
 ## Related items
 
-- `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
+- `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `line-chart`: lines only.
 - `column-chart`: bars only.
 - `stacked-column-chart`: parts of a whole.

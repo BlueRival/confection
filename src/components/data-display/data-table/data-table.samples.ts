@@ -27,8 +27,17 @@ export const samples: readonly Sample[] = [
   {
     name: 'Compact, striped, with selected rows',
     tag: 'cf-data-table',
-    settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', selectable: true, selectedIds: ['p1', 'p3'], striped: true, density: 'compact' },
-    html: '<span slot="toolbar">Showing 5 projects</span><span slot="footer">Page 1 of 1</span>',
+    settings: {
+      columns: COLUMNS,
+      rows: ROWS,
+      caption: 'Projects',
+      selectable: true,
+      selectedIds: ['p1', 'p3'],
+      itemName: 'projects',
+      striped: true,
+      density: 'compact',
+    },
+    html: '<cf-button slot="bulk-actions" variant="secondary" size="sm">Archive</cf-button><span slot="toolbar">Showing 5 projects</span><span slot="footer">Page 1 of 1</span>',
   },
   {
     name: 'No rows',

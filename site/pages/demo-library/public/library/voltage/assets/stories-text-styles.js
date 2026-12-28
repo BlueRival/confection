@@ -439,7 +439,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - A multi-line code sample: use [\`code-block\`](?path=/docs/components-content-code-block--docs).
 - Code inside a sentence of running text: use inline code in [\`paragraph\`](?path=/docs/components-content-paragraph--docs).
-- A number in a table column: use [\`numeric-cell\`](?path=/docs/components-data-display-numeric-cell--docs).
+- A number in a table column: use [\`table\`](?path=/docs/components-data-display-table--docs) with a \`numeric\` column.
 - A name that has no exact spelling, such as an account name: use [\`body-text\`](?path=/docs/components-text-styles-body-text--docs).
 
 ## Content rules
@@ -512,7 +512,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## When not to use
 
-- A number in a table column: use [\`numeric-cell\`](?path=/docs/components-data-display-numeric-cell--docs).
+- A number in a table column: use [\`table\`](?path=/docs/components-data-display-table--docs) with a \`numeric\` column.
 - A large figure with a label: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
 - An identifier, a ZIP code, or a phone number: use [\`body-text\`](?path=/docs/components-text-styles-body-text--docs), because the reader does not compare it with others.
 - A project number or a resource ID that the reader copies: use [\`monospace-text\`](?path=/docs/components-text-styles-monospace-text--docs).
@@ -533,7 +533,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Related items
 
-- [\`numeric-cell\`](?path=/docs/components-data-display-numeric-cell--docs): the same alignment for a table cell.
+- [\`table\`](?path=/docs/components-data-display-table--docs): a \`numeric\` column has the same digits.
 - [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs): a large figure with a label and a change.
 - [\`monospace-text\`](?path=/docs/components-text-styles-monospace-text--docs): identifiers that are not compared as numbers.`,components:{},events:[]}}},z={name:`Amount in dollars`,args:{innerHTML:`<p class="cf-numeric-text">$48,200.00</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},B={name:`Percentage`,args:{innerHTML:`<p class="cf-numeric-text">62.5%</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},V={name:`Count`,args:{innerHTML:`<p class="cf-numeric-text">1,284,903</p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},it=[`Sample1`,`Sample2`,`Sample3`],z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
   "name": "Amount in dollars",

@@ -20,5 +20,7 @@ describe('table', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['skeleton'],
-  settings: ['skeletonRows', 'subtotal'],
+  settings: ['skeletonRows'],
+  // For a table that is written in HTML.
+  classes: ['cf-numeric-cell--total'],
 });

@@ -1946,7 +1946,7 @@ In the other frameworks only the way to listen differs:
 - The answer is any number of options from fewer than 7: use [\`checkbox\`](?path=/docs/components-inputs-checkbox--docs) options in a group.
 - The answer is one option: use [\`combobox\`](?path=/docs/components-inputs-combobox--docs), [\`select\`](?path=/docs/components-inputs-select--docs), or [\`radio-group\`](?path=/docs/components-inputs-radio-group--docs).
 - The control filters a list of records on a page: use [\`filter-bar\`](?path=/docs/components-inputs-filter-bar--docs), which holds controls such as this one.
-- The user chooses rows in a table: use [\`selectable-table\`](?path=/docs/components-data-display-selectable-table--docs).
+- The user chooses rows in a table: use [\`data-table\`](?path=/docs/components-data-display-data-table--docs) with \`selectable\`.
 
 ## Content rules
 

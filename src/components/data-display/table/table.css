@@ -33,7 +33,7 @@
     caption-side: top;
   }
 
-  /* Alignment has zero specificity so that numeric-cell can end-align a header or body cell. */
+  /* Alignment has zero specificity so that a cell with a number can end-align a header or body cell. */
   :where(.cf-table__header-cell, .cf-table__cell) {
     text-align: start;
   }
@@ -353,5 +353,99 @@
     .cf-table .cf-table-totals-row:has(> :nth-child(2):last-child) :where([data-label])::before {
       display: none;
     }
+  }
+}
+
+/* The parts of a table: a cell with a number, the caption, and the row with the total. */
+@layer cf.elements {
+  .cf-numeric-cell {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .cf-numeric-cell--total {
+    color: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-bold);
+  }
+
+  .cf-table-caption {
+    padding: var(--cf-space-200) var(--cf-space-200) var(--cf-space-150);
+    text-align: start;
+    caption-side: top;
+  }
+
+  .cf-table-caption__title {
+    display: block;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-sm-font-family);
+    font-weight: var(--cf-type-title-sm-font-weight);
+    font-size: var(--cf-type-title-sm-font-size);
+    line-height: var(--cf-type-title-sm-line-height);
+    letter-spacing: var(--cf-type-title-sm-letter-spacing);
+  }
+
+  .cf-table-caption__note {
+    display: block;
+    margin-block-start: var(--cf-space-050);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+    letter-spacing: var(--cf-type-body-sm-letter-spacing);
+  }
+
+  /* The caption below the table, for a source note. */
+  .cf-table-caption--end {
+    padding-block: var(--cf-space-150) var(--cf-space-200);
+    caption-side: bottom;
+  }
+
+  .cf-table-caption--end .cf-table-caption__note {
+    margin-block-start: 0;
+  }
+
+  /* The caption stands above the text of the first column. */
+  .cf-table--compact > caption {
+    padding-inline: var(--cf-space-150);
+  }
+
+  /* The row sets its borders on itself, which the collapsed borders of the table draw. */
+  .cf-table-totals-row {
+    background: var(--cf-color-background-surface-subtle);
+    border-block-start: var(--cf-border-width-thick) solid var(--cf-color-border-strong);
+    color: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-bold);
+  }
+
+  .cf-table-totals-row--subtotal {
+    background: transparent;
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    font-weight: var(--cf-font-weight-semibold);
+  }
+
+  .cf-table-totals-row__label,
+  .cf-table-totals-row__cell,
+  .cf-table-totals-row__value {
+    padding: var(--cf-space-150) var(--cf-space-200);
+    vertical-align: middle;
+  }
+
+  .cf-table-totals-row__label,
+  .cf-table-totals-row__cell {
+    text-align: start;
+  }
+
+  .cf-table-totals-row__value {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .cf-table-totals-row--compact .cf-table-totals-row__label,
+  .cf-table-totals-row--compact .cf-table-totals-row__cell,
+  .cf-table-totals-row--compact .cf-table-totals-row__value {
+    padding: var(--cf-space-100) var(--cf-space-150);
   }
 }

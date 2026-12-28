@@ -91,6 +91,7 @@
 
   .cf-card__body {
     display: flex;
+    flex-grow: 1;
     flex-direction: column;
     gap: var(--cf-space-150);
     font-family: var(--cf-type-body-md-font-family);

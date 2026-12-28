@@ -1,4 +1,6 @@
 :host {
-  display: block;
+  /* The card is as tall as the tallest card of its row. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
 }

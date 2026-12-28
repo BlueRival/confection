@@ -363,7 +363,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       "tag": "cf-approval-flow"
     }
   }
-}`,...f.parameters?.docs?.source}}}})))()}var et=t({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>nt,default:()=>tt}),tt,p,m,h,nt;function rt(){return(rt=e((()=>{n(),tt={render:r,title:`Components/Page/Chart page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},eyebrow:{control:`text`,name:`eyebrow`,description:`A short line above the heading that names the category.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},filterLabel:{control:`text`,name:`filterLabel`,description:'The label of the filter. Without it, the text `filters` of the language of the page: "Filters" in English.',table:{category:`Settings`,type:{summary:`string`}}},heading:{control:`text`,name:`heading`,description:`The text of the heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},lead:{control:`text`,name:`lead`,description:`The opening sentence under the title.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},statement:{control:`text`,name:`statement`,description:`The heading under the title that states the period and the scope of the charts.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-chart-page slot ":{name:`default`,description:"The charts, as `cf-chart-page-item` tags.",control:!1,table:{category:`Slots`}},"cf-chart-page slot filters":{name:`filters`,description:`The filter controls. They apply to every chart on the page.`,control:!1,table:{category:`Slots`}},"cf-chart-page-item wide":{control:!1,name:`wide`,description:`Lets the chart span every column of the page from the wide range up.`,table:{category:`Settings of cf-chart-page-item`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-chart-page-item slot ":{name:`default`,description:`The chart card.`,control:!1,table:{category:`Slots of cf-chart-page-item`}}},parameters:{layout:`fullscreen`,docs:{description:{component:"A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text are attributes. The filters are the content of the `filters` slot, normally two or three [`cf-select`](?path=/docs/components-inputs-select--docs) tags. The `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are `cf-chart-page-item` tags between the tags, each holding one [`cf-chart-card`](?path=/docs/components-data-visualization-chart-card--docs).\n\n`<cf-chart-page>` `<cf-chart-page-item>`"},story:{inline:!1,height:`640px`}},confection:{guidance:'## When to use\n\n- A page where the reader compares 3 to 8 charts of the same subject, such as service spend and findings for the accounts the reader can see.\n- A page where one set of filters, a period and an account, applies to every chart.\n\n## When not to use\n\n- A page that leads with key figures and a few tables: use [`dashboard`](?path=/docs/components-screen-dashboard--docs).\n- A page for one chart that the reader explores in depth: use a single [`chart-card`](?path=/docs/components-data-visualization-chart-card--docs) on a detail page.\n- A page with a different filter for each chart. If a chart needs its own range, put it on its own page.\n- A long list that the reader scans and filters: use [`list-page`](?path=/docs/components-page-list-page--docs).\n\n## Content rules\n\n1. The `h1` names the subject: "Service spend and findings". The period is in the statement, not the `h1`.\n2. The statement uses full month names and 4-digit years, and names the scope: "October 1 to October 30, 2026, all accounts".\n3. Each card has 1 takeaway that states a conclusion with a figure. It does not repeat the title.\n4. Every card has a freshness line with the date, the time, the time zone, and the source.\n5. A page has at most 8 cards. The first row holds the most important cards.\n6. Use the same series color for the same account in every chart on the page.\n7. Dates are in the form "October 30, 2026". Currency shows whole dollars.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: the filters are in a [`form`](?path=/docs/components-inputs-form--docs) labelled "Filters". Each card is an `article` that is labelled by its heading. The heading order is `h1`, then `h2` for the statement, then `h3` for each card.\n- 1.3.1 Info and relationships: the title is `heading-level` of `cf-chart-page` and the statement is one level below it. The default is `h1` and `h2`.\n- 1.4.1 Use of color: every chart names its series in a legend, a label, or the table.\n- 1.4.10 Reflow: cards stack in 1 column at 320 CSS pixels. Tables scroll inside their own region.\n- 2.1.1 Keyboard: every filter, menu, and chart value works with the keyboard alone.\n- 2.4.6 Headings and labels: the statement and each title name what follows.\n- 4.1.3 Status messages: a filter change is announced in the polite status region and not on first load.\n- ARIA pattern: None for the page. Menu Button for each actions menu.\n\n## Related items\n\n- [`chart-card`](?path=/docs/components-data-visualization-chart-card--docs): the card in the grid.\n- [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`horizontal-bar-chart`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs), [`stacked-bar-chart`](?path=/docs/components-data-visualization-stacked-bar-chart--docs), [`donut-chart`](?path=/docs/components-data-visualization-donut-chart--docs), [`column-chart`](?path=/docs/components-data-visualization-column-chart--docs): the charts.\n- [`date-range-picker`](?path=/docs/components-inputs-date-range-picker--docs): the period filter.\n- [`filter-bar`](?path=/docs/components-inputs-filter-bar--docs): the rules for other filters.\n- [`chart-with-table-fallback`](?path=/docs/components-data-visualization-chart-with-table-fallback--docs): the rules for every chart.\n- [`dashboard`](?path=/docs/components-screen-dashboard--docs): a page that leads with key figures.\n- [`app-shell`](?path=/docs/components-screen-app-shell--docs): the frame around the page.',components:{"cf-chart-page":{attributes:{eyebrow:`eyebrow`,filterLabel:`filter-label`,heading:`heading`,headingLevel:`heading-level`,lead:`lead`,statement:`statement`},defaults:{eyebrow:``,heading:``,headingLevel:1,lead:``,statement:``}},"cf-chart-page-item":{attributes:{wide:`wide`},defaults:{wide:!1}}},events:[]}}},p={name:`Filters and five charts`,args:{eyebrow:`Budgets and security`,heading:`Platform spend and findings`,headingLevel:1,lead:`Spend and open security findings for the teams on the platform. The filters apply to every chart on this page.`,statement:`October 1, 2026 to October 30, 2026, all teams`,innerHTML:`<cf-select
+}`,...f.parameters?.docs?.source}}}})))()}var et=t({Sample1:()=>p,Sample2:()=>m,Sample3:()=>h,__namedExportsOrder:()=>nt,default:()=>tt}),tt,p,m,h,nt;function rt(){return(rt=e((()=>{n(),tt={render:r,title:`Components/Page/Chart page`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},eyebrow:{control:`text`,name:`eyebrow`,description:`A short line above the heading that names the category.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},filterLabel:{control:`text`,name:`filterLabel`,description:'The label of the filter. Without it, the text `filters` of the language of the page: "Filters" in English.',table:{category:`Settings`,type:{summary:`string`}}},heading:{control:`text`,name:`heading`,description:`The text of the heading.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},headingLevel:{control:`number`,name:`headingLevel`,description:`The level of the heading, from 1 to 6, that fits the outline of the page.`,table:{category:`Settings`,type:{summary:`number`},defaultValue:{summary:`1`}}},lead:{control:`text`,name:`lead`,description:`The opening sentence under the title.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},statement:{control:`text`,name:`statement`,description:`The heading under the title that states the period and the scope of the charts.`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-chart-page slot ":{name:`default`,description:"The charts, as `cf-chart-page-item` tags.",control:!1,table:{category:`Slots`}},"cf-chart-page slot filters":{name:`filters`,description:`The filter controls. They apply to every chart on the page.`,control:!1,table:{category:`Slots`}},"cf-chart-page-item wide":{control:!1,name:`wide`,description:`Lets the chart span every column of the page from the wide range up.`,table:{category:`Settings of cf-chart-page-item`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},"cf-chart-page-item slot ":{name:`default`,description:`The card with the chart.`,control:!1,table:{category:`Slots of cf-chart-page-item`}}},parameters:{layout:`fullscreen`,docs:{description:{component:"A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text are attributes. The filters are the content of the `filters` slot, normally two or three [`cf-select`](?path=/docs/components-inputs-select--docs) tags. The `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are `cf-chart-page-item` tags between the tags, each holding a [`cf-card`](?path=/docs/components-cards-card--docs) with one [`cf-chart-layout`](?path=/docs/components-data-visualization-chart-layout--docs).\n\n`<cf-chart-page>` `<cf-chart-page-item>`"},story:{inline:!1,height:`640px`}},confection:{guidance:'## When to use\n\n- A page where the reader compares 3 to 8 charts of the same subject, such as service spend and findings for the accounts the reader can see.\n- A page where one set of filters, a period and an account, applies to every chart.\n\n## When not to use\n\n- A page that leads with key figures and a few tables: use [`dashboard`](?path=/docs/components-screen-dashboard--docs).\n- A page for one chart that the reader explores in depth: use a single [`chart-layout`](?path=/docs/components-data-visualization-chart-layout--docs) in a [`card`](?path=/docs/components-cards-card--docs) on a detail page.\n- A page with a different filter for each chart. If a chart needs its own range, put it on its own page.\n- A long list that the reader scans and filters: use [`list-page`](?path=/docs/components-page-list-page--docs).\n\n## Content rules\n\n1. The `h1` names the subject: "Service spend and findings". The period is in the statement, not the `h1`.\n2. The statement uses full month names and 4-digit years, and names the scope: "October 1 to October 30, 2026, all accounts".\n3. Each card has 1 takeaway that states a conclusion with a figure. It does not repeat the title.\n4. Every card has a freshness line with the date, the time, the time zone, and the source.\n5. A page has at most 8 cards. The first row holds the most important cards.\n6. Use the same series color for the same account in every chart on the page.\n7. Dates are in the form "October 30, 2026". Currency shows whole dollars.\n\n## Accessibility\n\n- 1.3.1 Info and relationships: the filters are in a [`form`](?path=/docs/components-inputs-form--docs) labelled "Filters". Each chart is a group that is labelled by its heading. The heading order is `h1`, then `h2` for the statement, then `h3` for each card.\n- 1.3.1 Info and relationships: the title is `heading-level` of `cf-chart-page` and the statement is one level below it. The default is `h1` and `h2`.\n- 1.4.1 Use of color: every chart names its series in a legend, a label, or the table.\n- 1.4.10 Reflow: cards stack in 1 column at 320 CSS pixels. Tables scroll inside their own region.\n- 2.1.1 Keyboard: every filter, menu, and chart value works with the keyboard alone.\n- 2.4.6 Headings and labels: the statement and each title name what follows.\n- 4.1.3 Status messages: a filter change is announced in the polite status region and not on first load.\n- ARIA pattern: None for the page. Menu Button for each actions menu.\n\n## Related items\n\n- [`card`](?path=/docs/components-cards-card--docs): the frame of each chart in the grid.\n- [`chart-layout`](?path=/docs/components-data-visualization-chart-layout--docs): the title, takeaway, and freshness line of each chart.\n- [`line-chart`](?path=/docs/components-data-visualization-line-chart--docs), [`bar-chart`](?path=/docs/components-data-visualization-bar-chart--docs), [`horizontal-bar-chart`](?path=/docs/components-data-visualization-horizontal-bar-chart--docs), [`stacked-bar-chart`](?path=/docs/components-data-visualization-stacked-bar-chart--docs), [`donut-chart`](?path=/docs/components-data-visualization-donut-chart--docs), [`column-chart`](?path=/docs/components-data-visualization-column-chart--docs): the charts.\n- [`date-range-picker`](?path=/docs/components-inputs-date-range-picker--docs): the period filter.\n- [`filter-bar`](?path=/docs/components-inputs-filter-bar--docs): the rules for other filters.\n- [`chart-with-table-fallback`](?path=/docs/components-data-visualization-chart-with-table-fallback--docs): the rules for every chart.\n- [`dashboard`](?path=/docs/components-screen-dashboard--docs): a page that leads with key figures.\n- [`app-shell`](?path=/docs/components-screen-app-shell--docs): the frame around the page.',components:{"cf-chart-page":{attributes:{eyebrow:`eyebrow`,filterLabel:`filter-label`,heading:`heading`,headingLevel:`heading-level`,lead:`lead`,statement:`statement`},defaults:{eyebrow:``,heading:``,headingLevel:1,lead:``,statement:``}},"cf-chart-page-item":{attributes:{wide:`wide`},defaults:{wide:!1}}},events:[]}}},p={name:`Filters and five charts`,args:{eyebrow:`Budgets and security`,heading:`Platform spend and findings`,headingLevel:1,lead:`Spend and open security findings for the teams on the platform. The filters apply to every chart on this page.`,statement:`October 1, 2026 to October 30, 2026, all teams`,innerHTML:`<cf-select
   slot="filters"
   data-inner="period"
   label="Period"
@@ -371,223 +371,239 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ></cf-select>
 <cf-select slot="filters" data-inner="team" label="Team"></cf-select>
 <cf-chart-page-item wide>
-  <cf-chart-card
-    eyebrow="Last 30 days"
-    heading="Daily spend compared with the budget"
-    level="3"
-    takeaway="Daily spend stayed under the daily budget."
-    as-of="October 30, 2026, 6:00 a.m. UTC"
-    source="Billing export"
-  >
-    <cf-dropdown-menu
-      slot="actions"
-      data-inner="a-menu"
-      show="icon"
-      variant="tertiary"
-      size="sm"
-      align="end"
-      label="Actions for Daily spend compared with the budget"
-    ></cf-dropdown-menu>
-    <cf-line-chart
-      data-inner="daily"
-      label="Daily spend, October 2026"
-      format="currency"
-      summary="Spend rose slowly through October and stayed under the daily budget."
-    ></cf-line-chart>
-  </cf-chart-card>
+  <cf-card>
+    <cf-chart-layout
+      eyebrow="Last 30 days"
+      heading="Daily spend compared with the budget"
+      level="3"
+      takeaway="Daily spend stayed under the daily budget."
+      as-of="October 30, 2026, 6:00 a.m. UTC"
+      source="Billing export"
+    >
+      <cf-dropdown-menu
+        slot="actions"
+        data-inner="a-menu"
+        show="icon"
+        variant="tertiary"
+        size="sm"
+        align="end"
+        label="Actions for Daily spend compared with the budget"
+      ></cf-dropdown-menu>
+      <cf-line-chart
+        data-inner="daily"
+        label="Daily spend, October 2026"
+        format="currency"
+        summary="Spend rose slowly through October and stayed under the daily budget."
+      ></cf-line-chart>
+    </cf-chart-layout>
+  </cf-card>
 </cf-chart-page-item>
 <cf-chart-page-item>
-  <cf-chart-card
-    eyebrow="Last 30 days"
-    heading="Spend by service"
-    level="3"
-    takeaway="Compute is the largest service."
-    as-of="October 30, 2026, 6:00 a.m. UTC"
-    source="Billing export"
-  >
-    <cf-dropdown-menu
-      slot="actions"
-      data-inner="b-menu"
-      show="icon"
-      variant="tertiary"
-      size="sm"
-      align="end"
-      label="Actions for Spend by service"
-    ></cf-dropdown-menu>
-    <cf-horizontal-bar-chart
-      data-inner="service"
-      label="Spend by service"
-      format="currency"
-      category-label="Service"
-      value-label="Spend, last 30 days"
-      summary="Compute is the largest service."
-    ></cf-horizontal-bar-chart>
-  </cf-chart-card>
+  <cf-card>
+    <cf-chart-layout
+      eyebrow="Last 30 days"
+      heading="Spend by service"
+      level="3"
+      takeaway="Compute is the largest service."
+      as-of="October 30, 2026, 6:00 a.m. UTC"
+      source="Billing export"
+    >
+      <cf-dropdown-menu
+        slot="actions"
+        data-inner="b-menu"
+        show="icon"
+        variant="tertiary"
+        size="sm"
+        align="end"
+        label="Actions for Spend by service"
+      ></cf-dropdown-menu>
+      <cf-horizontal-bar-chart
+        data-inner="service"
+        label="Spend by service"
+        format="currency"
+        category-label="Service"
+        value-label="Spend, last 30 days"
+        summary="Compute is the largest service."
+      ></cf-horizontal-bar-chart>
+    </cf-chart-layout>
+  </cf-card>
 </cf-chart-page-item>
 <cf-chart-page-item>
-  <cf-chart-card
-    eyebrow="Last 30 days"
-    heading="Spend by environment"
-    level="3"
-    takeaway="Production is 61 percent of spend."
-    as-of="October 30, 2026, 6:00 a.m. UTC"
-    source="Billing export"
-  >
-    <cf-dropdown-menu
-      slot="actions"
-      data-inner="c-menu"
-      show="icon"
-      variant="tertiary"
-      size="sm"
-      align="end"
-      label="Actions for Spend by environment"
-    ></cf-dropdown-menu>
-    <cf-donut-chart
-      data-inner="environment"
-      label="Spend by environment"
-      center-label="Spend"
-      format="currency"
-      category-label="Environment"
-      value-label="Spend"
-      summary="Production is the largest environment of 3."
-    ></cf-donut-chart>
-  </cf-chart-card>
+  <cf-card>
+    <cf-chart-layout
+      eyebrow="Last 30 days"
+      heading="Spend by environment"
+      level="3"
+      takeaway="Production is 61 percent of spend."
+      as-of="October 30, 2026, 6:00 a.m. UTC"
+      source="Billing export"
+    >
+      <cf-dropdown-menu
+        slot="actions"
+        data-inner="c-menu"
+        show="icon"
+        variant="tertiary"
+        size="sm"
+        align="end"
+        label="Actions for Spend by environment"
+      ></cf-dropdown-menu>
+      <cf-donut-chart
+        data-inner="environment"
+        label="Spend by environment"
+        center-label="Spend"
+        format="currency"
+        category-label="Environment"
+        value-label="Spend"
+        summary="Production is the largest environment of 3."
+      ></cf-donut-chart>
+    </cf-chart-layout>
+  </cf-card>
 </cf-chart-page-item>
 <cf-chart-page-item>
-  <cf-chart-card
-    eyebrow="As of October 30, 2026"
-    heading="Open findings by severity"
-    level="3"
-    takeaway="3 critical findings need a fix by November 6, 2026."
-    as-of="October 30, 2026, 6:00 a.m. UTC"
-    source="Billing export"
-  >
-    <cf-dropdown-menu
-      slot="actions"
-      data-inner="d-menu"
-      show="icon"
-      variant="tertiary"
-      size="sm"
-      align="end"
-      label="Actions for Open findings by severity"
-    ></cf-dropdown-menu>
-    <cf-bar-chart
-      data-inner="findings"
-      label="Open findings by severity"
-      category-label="Severity"
-      value-label="Open findings"
-      summary="Low severity findings are the most common."
-    ></cf-bar-chart>
-  </cf-chart-card>
+  <cf-card>
+    <cf-chart-layout
+      eyebrow="As of October 30, 2026"
+      heading="Open findings by severity"
+      level="3"
+      takeaway="3 critical findings need a fix by November 6, 2026."
+      as-of="October 30, 2026, 6:00 a.m. UTC"
+      source="Billing export"
+    >
+      <cf-dropdown-menu
+        slot="actions"
+        data-inner="d-menu"
+        show="icon"
+        variant="tertiary"
+        size="sm"
+        align="end"
+        label="Actions for Open findings by severity"
+      ></cf-dropdown-menu>
+      <cf-bar-chart
+        data-inner="findings"
+        label="Open findings by severity"
+        category-label="Severity"
+        value-label="Open findings"
+        summary="Low severity findings are the most common."
+      ></cf-bar-chart>
+    </cf-chart-layout>
+  </cf-card>
 </cf-chart-page-item>
 <cf-chart-page-item>
-  <cf-chart-card
-    eyebrow="Last 30 days"
-    heading="Spend by team and service"
-    level="3"
-    takeaway="Records team spent the most, mostly on compute."
-    as-of="October 30, 2026, 6:00 a.m. UTC"
-    source="Billing export"
-  >
-    <cf-dropdown-menu
-      slot="actions"
-      data-inner="e-menu"
-      show="icon"
-      variant="tertiary"
-      size="sm"
-      align="end"
-      label="Actions for Spend by team and service"
-    ></cf-dropdown-menu>
-    <cf-stacked-bar-chart
-      data-inner="team-service"
-      label="Spend by team and service"
-      format="currency"
-      category-label="Team"
-      summary="Compute and analytics are the two largest services for every team."
-    ></cf-stacked-bar-chart>
-  </cf-chart-card>
+  <cf-card>
+    <cf-chart-layout
+      eyebrow="Last 30 days"
+      heading="Spend by team and service"
+      level="3"
+      takeaway="Records team spent the most, mostly on compute."
+      as-of="October 30, 2026, 6:00 a.m. UTC"
+      source="Billing export"
+    >
+      <cf-dropdown-menu
+        slot="actions"
+        data-inner="e-menu"
+        show="icon"
+        variant="tertiary"
+        size="sm"
+        align="end"
+        label="Actions for Spend by team and service"
+      ></cf-dropdown-menu>
+      <cf-stacked-bar-chart
+        data-inner="team-service"
+        label="Spend by team and service"
+        format="currency"
+        category-label="Team"
+        summary="Compute and analytics are the two largest services for every team."
+      ></cf-stacked-bar-chart>
+    </cf-chart-layout>
+  </cf-card>
 </cf-chart-page-item>`,innerSettings:{period:{options:[{value:`7`,label:`Last 7 days`},{value:`30`,label:`Last 30 days`},{value:`60`,label:`Last 60 days`}],value:`30`},team:{options:[{value:`all`,label:`All teams`},{value:`storefront`,label:`Storefront`},{value:`booking`,label:`Booking`},{value:`records`,label:`Records team`}],value:`all`},daily:{series:[{key:`storefront`,label:`Storefront`},{key:`booking`,label:`Booking`},{key:`records`,label:`Records team`}],data:[{date:`2026-10-01`,values:{storefront:2230,booking:1736,records:1558}},{date:`2026-10-02`,values:{storefront:2312,booking:1892,records:1663}},{date:`2026-10-03`,values:{storefront:2198,booking:1822,records:1726}},{date:`2026-10-04`,values:{storefront:2370,booking:1946,records:1609}},{date:`2026-10-05`,values:{storefront:2282,booking:1784,records:1668}},{date:`2026-10-06`,values:{storefront:2166,booking:1884,records:1665}},{date:`2026-10-07`,values:{storefront:2324,booking:1942,records:1750}},{date:`2026-10-08`,values:{storefront:2256,booking:1820,records:1639}},{date:`2026-10-09`,values:{storefront:2382,booking:1874,records:1814}},{date:`2026-10-10`,values:{storefront:2222,booking:1866,records:1729}},{date:`2026-10-11`,values:{storefront:2324,booking:1946,records:1616}},{date:`2026-10-12`,values:{storefront:2384,booking:1830,records:1777}},{date:`2026-10-13`,values:{storefront:2264,booking:2e3,records:1712}},{date:`2026-10-14`,values:{storefront:2320,booking:1910,records:1841}},{date:`2026-10-15`,values:{storefront:2314,booking:1792,records:1684}},{date:`2026-10-16`,values:{storefront:2396,booking:1948,records:1789}},{date:`2026-10-17`,values:{storefront:2282,booking:1878,records:1852}},{date:`2026-10-18`,values:{storefront:2454,booking:2002,records:1735}},{date:`2026-10-19`,values:{storefront:2366,booking:1840,records:1794}},{date:`2026-10-20`,values:{storefront:2250,booking:1940,records:1791}},{date:`2026-10-21`,values:{storefront:2408,booking:1998,records:1876}},{date:`2026-10-22`,values:{storefront:2340,booking:1876,records:1765}},{date:`2026-10-23`,values:{storefront:2466,booking:1930,records:1940}},{date:`2026-10-24`,values:{storefront:2306,booking:1922,records:1855}},{date:`2026-10-25`,values:{storefront:2408,booking:2002,records:1742}},{date:`2026-10-26`,values:{storefront:2468,booking:1886,records:1903}},{date:`2026-10-27`,values:{storefront:2348,booking:2056,records:1838}},{date:`2026-10-28`,values:{storefront:2404,booking:1966,records:1967}},{date:`2026-10-29`,values:{storefront:2398,booking:1848,records:1810}},{date:`2026-10-30`,values:{storefront:2480,booking:2004,records:1915}}],reference:{value:2600,label:`Daily budget`}},service:{data:[{label:`Compute`,value:142300},{label:`Analytics`,value:96800},{label:`Storage`,value:41200},{label:`Networking`,value:18700},{label:`Other`,value:12400}]},environment:{data:[{label:`Production`,value:189e3},{label:`Test`,value:64e3},{label:`Development`,value:58e3}]},findings:{data:[{label:`Critical`,value:3},{label:`High`,value:14},{label:`Medium`,value:41},{label:`Low`,value:67}]},"team-service":{series:[{key:`compute`,label:`Compute`},{key:`storage`,label:`Storage`},{key:`networking`,label:`Networking`},{key:`analytics`,label:`Analytics`},{key:`other`,label:`Other`}],data:[{label:`Storefront`,values:{compute:22400,storage:8100,networking:3900,analytics:19800,other:4080}},{label:`Booking`,values:{compute:17300,storage:6400,networking:2800,analytics:14100,other:2890}},{label:`Records team`,values:{compute:31200,storage:9800,networking:4100,analytics:24600,other:4210}}]},"a-menu":{items:[{label:`Download CSV`,value:`csv`,icon:`download`},{label:`View full screen`,value:`fullscreen`,icon:`external`}]},"b-menu":{items:[{label:`Download CSV`,value:`csv`,icon:`download`},{label:`View full screen`,value:`fullscreen`,icon:`external`}]},"c-menu":{items:[{label:`Download CSV`,value:`csv`,icon:`download`},{label:`View full screen`,value:`fullscreen`,icon:`external`}]},"d-menu":{items:[{label:`Download CSV`,value:`csv`,icon:`download`},{label:`View full screen`,value:`fullscreen`,icon:`external`}]},"e-menu":{items:[{label:`Download CSV`,value:`csv`,icon:`download`},{label:`View full screen`,value:`fullscreen`,icon:`external`}]}}},parameters:{confection:{tag:`cf-chart-page`}}},m={name:`No filters, two charts`,args:{eyebrow:``,heading:`Spend by environment`,headingLevel:2,lead:``,statement:`September 2026, production and test`,innerHTML:`<cf-chart-page-item>
-  <cf-chart-card
-    eyebrow="October 2026"
-    heading="Storefront spend"
-    level="3"
-    takeaway="Storefront spend grew 6 percent."
-    as-of="October 30, 2026, 6:00 a.m. UTC"
-    source="Billing export"
-  >
-    <cf-dropdown-menu
-      slot="actions"
-      data-inner="f-menu"
-      show="icon"
-      variant="tertiary"
-      size="sm"
-      align="end"
-      label="Actions for Storefront spend"
-    ></cf-dropdown-menu>
-    <cf-line-chart
-      data-inner="single"
-      label="Daily spend, October 2026"
-      format="currency"
-      area
-      summary="Spend rose slowly through October and stayed under the daily budget."
-    ></cf-line-chart>
-  </cf-chart-card>
+  <cf-card>
+    <cf-chart-layout
+      eyebrow="October 2026"
+      heading="Storefront spend"
+      level="3"
+      takeaway="Storefront spend grew 6 percent."
+      as-of="October 30, 2026, 6:00 a.m. UTC"
+      source="Billing export"
+    >
+      <cf-dropdown-menu
+        slot="actions"
+        data-inner="f-menu"
+        show="icon"
+        variant="tertiary"
+        size="sm"
+        align="end"
+        label="Actions for Storefront spend"
+      ></cf-dropdown-menu>
+      <cf-line-chart
+        data-inner="single"
+        label="Daily spend, October 2026"
+        format="currency"
+        area
+        summary="Spend rose slowly through October and stayed under the daily budget."
+      ></cf-line-chart>
+    </cf-chart-layout>
+  </cf-card>
 </cf-chart-page-item>
 <cf-chart-page-item>
-  <cf-chart-card
-    eyebrow="September 2026"
-    heading="Spend by environment"
-    level="3"
-    takeaway="Test is a fifth of spend."
-    as-of="October 30, 2026, 6:00 a.m. UTC"
-    source="Billing export"
-  >
-    <cf-dropdown-menu
-      slot="actions"
-      data-inner="g-menu"
-      show="icon"
-      variant="tertiary"
-      size="sm"
-      align="end"
-      label="Actions for Spend by environment"
-    ></cf-dropdown-menu>
-    <cf-donut-chart
-      data-inner="split"
-      label="Spend by environment"
-      center-label="Spend"
-      format="currency"
-      category-label="Environment"
-      value-label="Spend"
-      summary="Production is the largest environment of 3."
-    ></cf-donut-chart>
-  </cf-chart-card>
+  <cf-card>
+    <cf-chart-layout
+      eyebrow="September 2026"
+      heading="Spend by environment"
+      level="3"
+      takeaway="Test is a fifth of spend."
+      as-of="October 30, 2026, 6:00 a.m. UTC"
+      source="Billing export"
+    >
+      <cf-dropdown-menu
+        slot="actions"
+        data-inner="g-menu"
+        show="icon"
+        variant="tertiary"
+        size="sm"
+        align="end"
+        label="Actions for Spend by environment"
+      ></cf-dropdown-menu>
+      <cf-donut-chart
+        data-inner="split"
+        label="Spend by environment"
+        center-label="Spend"
+        format="currency"
+        category-label="Environment"
+        value-label="Spend"
+        summary="Production is the largest environment of 3."
+      ></cf-donut-chart>
+    </cf-chart-layout>
+  </cf-card>
 </cf-chart-page-item>`,innerSettings:{single:{series:[{key:`storefront`,label:`Storefront`}],data:[{date:`2026-10-01`,values:{storefront:2230}},{date:`2026-10-02`,values:{storefront:2312}},{date:`2026-10-03`,values:{storefront:2198}},{date:`2026-10-04`,values:{storefront:2370}},{date:`2026-10-05`,values:{storefront:2282}},{date:`2026-10-06`,values:{storefront:2166}},{date:`2026-10-07`,values:{storefront:2324}},{date:`2026-10-08`,values:{storefront:2256}},{date:`2026-10-09`,values:{storefront:2382}},{date:`2026-10-10`,values:{storefront:2222}},{date:`2026-10-11`,values:{storefront:2324}},{date:`2026-10-12`,values:{storefront:2384}},{date:`2026-10-13`,values:{storefront:2264}},{date:`2026-10-14`,values:{storefront:2320}},{date:`2026-10-15`,values:{storefront:2314}},{date:`2026-10-16`,values:{storefront:2396}},{date:`2026-10-17`,values:{storefront:2282}},{date:`2026-10-18`,values:{storefront:2454}},{date:`2026-10-19`,values:{storefront:2366}},{date:`2026-10-20`,values:{storefront:2250}},{date:`2026-10-21`,values:{storefront:2408}},{date:`2026-10-22`,values:{storefront:2340}},{date:`2026-10-23`,values:{storefront:2466}},{date:`2026-10-24`,values:{storefront:2306}},{date:`2026-10-25`,values:{storefront:2408}},{date:`2026-10-26`,values:{storefront:2468}},{date:`2026-10-27`,values:{storefront:2348}},{date:`2026-10-28`,values:{storefront:2404}},{date:`2026-10-29`,values:{storefront:2398}},{date:`2026-10-30`,values:{storefront:2480}}]},split:{data:[{label:`Production`,value:189e3},{label:`Test`,value:64e3},{label:`Development`,value:58e3}]},"f-menu":{items:[{label:`Download CSV`,value:`csv`,icon:`download`},{label:`View full screen`,value:`fullscreen`,icon:`external`}]},"g-menu":{items:[{label:`Download CSV`,value:`csv`,icon:`download`},{label:`View full screen`,value:`fullscreen`,icon:`external`}]}}},parameters:{confection:{tag:`cf-chart-page`}}},h={name:`Custom filters label`,args:{eyebrow:`Security`,heading:`Open findings`,headingLevel:1,lead:`Findings that are open in the storefront projects.`,statement:`As of October 30, 2026`,filterLabel:`Choose what to show`,innerHTML:`<cf-select slot="filters" data-inner="severity" label="Severity"></cf-select>
 <cf-chart-page-item wide>
-  <cf-chart-card
-    eyebrow="As of October 30, 2026"
-    heading="Findings by severity"
-    level="3"
-    takeaway="125 findings are open."
-    as-of="October 30, 2026, 6:00 a.m. UTC"
-    source="Billing export"
-  >
-    <cf-dropdown-menu
-      slot="actions"
-      data-inner="h-menu"
-      show="icon"
-      variant="tertiary"
-      size="sm"
-      align="end"
-      label="Actions for Findings by severity"
-    ></cf-dropdown-menu>
-    <cf-bar-chart
-      data-inner="open"
-      label="Open findings by severity"
-      category-label="Severity"
-      value-label="Open findings"
-      summary="Low severity findings are the most common."
-    ></cf-bar-chart>
-  </cf-chart-card>
+  <cf-card>
+    <cf-chart-layout
+      eyebrow="As of October 30, 2026"
+      heading="Findings by severity"
+      level="3"
+      takeaway="125 findings are open."
+      as-of="October 30, 2026, 6:00 a.m. UTC"
+      source="Billing export"
+    >
+      <cf-dropdown-menu
+        slot="actions"
+        data-inner="h-menu"
+        show="icon"
+        variant="tertiary"
+        size="sm"
+        align="end"
+        label="Actions for Findings by severity"
+      ></cf-dropdown-menu>
+      <cf-bar-chart
+        data-inner="open"
+        label="Open findings by severity"
+        category-label="Severity"
+        value-label="Open findings"
+        summary="Low severity findings are the most common."
+      ></cf-bar-chart>
+    </cf-chart-layout>
+  </cf-card>
 </cf-chart-page-item>`,innerSettings:{severity:{options:[{value:`all`,label:`All severities`},{value:`critical`,label:`Critical`},{value:`high`,label:`High`}],value:`all`},open:{data:[{label:`Critical`,value:3},{label:`High`,value:14},{label:`Medium`,value:41},{label:`Low`,value:67}]},"h-menu":{items:[{label:`Download CSV`,value:`csv`,icon:`download`},{label:`View full screen`,value:`fullscreen`,icon:`external`}]}}},parameters:{confection:{tag:`cf-chart-page`}}},nt=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Filters and five charts",
   "args": {
@@ -596,7 +612,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "headingLevel": 1,
     "lead": "Spend and open security findings for the teams on the platform. The filters apply to every chart on this page.",
     "statement": "October 1, 2026 to October 30, 2026, all teams",
-    "innerHTML": "<cf-select\\n  slot=\\"filters\\"\\n  data-inner=\\"period\\"\\n  label=\\"Period\\"\\n  hint=\\"The last day is October 30, 2026.\\"\\n></cf-select>\\n<cf-select slot=\\"filters\\" data-inner=\\"team\\" label=\\"Team\\"></cf-select>\\n<cf-chart-page-item wide>\\n  <cf-chart-card\\n    eyebrow=\\"Last 30 days\\"\\n    heading=\\"Daily spend compared with the budget\\"\\n    level=\\"3\\"\\n    takeaway=\\"Daily spend stayed under the daily budget.\\"\\n    as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n    source=\\"Billing export\\"\\n  >\\n    <cf-dropdown-menu\\n      slot=\\"actions\\"\\n      data-inner=\\"a-menu\\"\\n      show=\\"icon\\"\\n      variant=\\"tertiary\\"\\n      size=\\"sm\\"\\n      align=\\"end\\"\\n      label=\\"Actions for Daily spend compared with the budget\\"\\n    ></cf-dropdown-menu>\\n    <cf-line-chart\\n      data-inner=\\"daily\\"\\n      label=\\"Daily spend, October 2026\\"\\n      format=\\"currency\\"\\n      summary=\\"Spend rose slowly through October and stayed under the daily budget.\\"\\n    ></cf-line-chart>\\n  </cf-chart-card>\\n</cf-chart-page-item>\\n<cf-chart-page-item>\\n  <cf-chart-card\\n    eyebrow=\\"Last 30 days\\"\\n    heading=\\"Spend by service\\"\\n    level=\\"3\\"\\n    takeaway=\\"Compute is the largest service.\\"\\n    as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n    source=\\"Billing export\\"\\n  >\\n    <cf-dropdown-menu\\n      slot=\\"actions\\"\\n      data-inner=\\"b-menu\\"\\n      show=\\"icon\\"\\n      variant=\\"tertiary\\"\\n      size=\\"sm\\"\\n      align=\\"end\\"\\n      label=\\"Actions for Spend by service\\"\\n    ></cf-dropdown-menu>\\n    <cf-horizontal-bar-chart\\n      data-inner=\\"service\\"\\n      label=\\"Spend by service\\"\\n      format=\\"currency\\"\\n      category-label=\\"Service\\"\\n      value-label=\\"Spend, last 30 days\\"\\n      summary=\\"Compute is the largest service.\\"\\n    ></cf-horizontal-bar-chart>\\n  </cf-chart-card>\\n</cf-chart-page-item>\\n<cf-chart-page-item>\\n  <cf-chart-card\\n    eyebrow=\\"Last 30 days\\"\\n    heading=\\"Spend by environment\\"\\n    level=\\"3\\"\\n    takeaway=\\"Production is 61 percent of spend.\\"\\n    as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n    source=\\"Billing export\\"\\n  >\\n    <cf-dropdown-menu\\n      slot=\\"actions\\"\\n      data-inner=\\"c-menu\\"\\n      show=\\"icon\\"\\n      variant=\\"tertiary\\"\\n      size=\\"sm\\"\\n      align=\\"end\\"\\n      label=\\"Actions for Spend by environment\\"\\n    ></cf-dropdown-menu>\\n    <cf-donut-chart\\n      data-inner=\\"environment\\"\\n      label=\\"Spend by environment\\"\\n      center-label=\\"Spend\\"\\n      format=\\"currency\\"\\n      category-label=\\"Environment\\"\\n      value-label=\\"Spend\\"\\n      summary=\\"Production is the largest environment of 3.\\"\\n    ></cf-donut-chart>\\n  </cf-chart-card>\\n</cf-chart-page-item>\\n<cf-chart-page-item>\\n  <cf-chart-card\\n    eyebrow=\\"As of October 30, 2026\\"\\n    heading=\\"Open findings by severity\\"\\n    level=\\"3\\"\\n    takeaway=\\"3 critical findings need a fix by November 6, 2026.\\"\\n    as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n    source=\\"Billing export\\"\\n  >\\n    <cf-dropdown-menu\\n      slot=\\"actions\\"\\n      data-inner=\\"d-menu\\"\\n      show=\\"icon\\"\\n      variant=\\"tertiary\\"\\n      size=\\"sm\\"\\n      align=\\"end\\"\\n      label=\\"Actions for Open findings by severity\\"\\n    ></cf-dropdown-menu>\\n    <cf-bar-chart\\n      data-inner=\\"findings\\"\\n      label=\\"Open findings by severity\\"\\n      category-label=\\"Severity\\"\\n      value-label=\\"Open findings\\"\\n      summary=\\"Low severity findings are the most common.\\"\\n    ></cf-bar-chart>\\n  </cf-chart-card>\\n</cf-chart-page-item>\\n<cf-chart-page-item>\\n  <cf-chart-card\\n    eyebrow=\\"Last 30 days\\"\\n    heading=\\"Spend by team and service\\"\\n    level=\\"3\\"\\n    takeaway=\\"Records team spent the most, mostly on compute.\\"\\n    as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n    source=\\"Billing export\\"\\n  >\\n    <cf-dropdown-menu\\n      slot=\\"actions\\"\\n      data-inner=\\"e-menu\\"\\n      show=\\"icon\\"\\n      variant=\\"tertiary\\"\\n      size=\\"sm\\"\\n      align=\\"end\\"\\n      label=\\"Actions for Spend by team and service\\"\\n    ></cf-dropdown-menu>\\n    <cf-stacked-bar-chart\\n      data-inner=\\"team-service\\"\\n      label=\\"Spend by team and service\\"\\n      format=\\"currency\\"\\n      category-label=\\"Team\\"\\n      summary=\\"Compute and analytics are the two largest services for every team.\\"\\n    ></cf-stacked-bar-chart>\\n  </cf-chart-card>\\n</cf-chart-page-item>",
+    "innerHTML": "<cf-select\\n  slot=\\"filters\\"\\n  data-inner=\\"period\\"\\n  label=\\"Period\\"\\n  hint=\\"The last day is October 30, 2026.\\"\\n></cf-select>\\n<cf-select slot=\\"filters\\" data-inner=\\"team\\" label=\\"Team\\"></cf-select>\\n<cf-chart-page-item wide>\\n  <cf-card>\\n    <cf-chart-layout\\n      eyebrow=\\"Last 30 days\\"\\n      heading=\\"Daily spend compared with the budget\\"\\n      level=\\"3\\"\\n      takeaway=\\"Daily spend stayed under the daily budget.\\"\\n      as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n      source=\\"Billing export\\"\\n    >\\n      <cf-dropdown-menu\\n        slot=\\"actions\\"\\n        data-inner=\\"a-menu\\"\\n        show=\\"icon\\"\\n        variant=\\"tertiary\\"\\n        size=\\"sm\\"\\n        align=\\"end\\"\\n        label=\\"Actions for Daily spend compared with the budget\\"\\n      ></cf-dropdown-menu>\\n      <cf-line-chart\\n        data-inner=\\"daily\\"\\n        label=\\"Daily spend, October 2026\\"\\n        format=\\"currency\\"\\n        summary=\\"Spend rose slowly through October and stayed under the daily budget.\\"\\n      ></cf-line-chart>\\n    </cf-chart-layout>\\n  </cf-card>\\n</cf-chart-page-item>\\n<cf-chart-page-item>\\n  <cf-card>\\n    <cf-chart-layout\\n      eyebrow=\\"Last 30 days\\"\\n      heading=\\"Spend by service\\"\\n      level=\\"3\\"\\n      takeaway=\\"Compute is the largest service.\\"\\n      as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n      source=\\"Billing export\\"\\n    >\\n      <cf-dropdown-menu\\n        slot=\\"actions\\"\\n        data-inner=\\"b-menu\\"\\n        show=\\"icon\\"\\n        variant=\\"tertiary\\"\\n        size=\\"sm\\"\\n        align=\\"end\\"\\n        label=\\"Actions for Spend by service\\"\\n      ></cf-dropdown-menu>\\n      <cf-horizontal-bar-chart\\n        data-inner=\\"service\\"\\n        label=\\"Spend by service\\"\\n        format=\\"currency\\"\\n        category-label=\\"Service\\"\\n        value-label=\\"Spend, last 30 days\\"\\n        summary=\\"Compute is the largest service.\\"\\n      ></cf-horizontal-bar-chart>\\n    </cf-chart-layout>\\n  </cf-card>\\n</cf-chart-page-item>\\n<cf-chart-page-item>\\n  <cf-card>\\n    <cf-chart-layout\\n      eyebrow=\\"Last 30 days\\"\\n      heading=\\"Spend by environment\\"\\n      level=\\"3\\"\\n      takeaway=\\"Production is 61 percent of spend.\\"\\n      as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n      source=\\"Billing export\\"\\n    >\\n      <cf-dropdown-menu\\n        slot=\\"actions\\"\\n        data-inner=\\"c-menu\\"\\n        show=\\"icon\\"\\n        variant=\\"tertiary\\"\\n        size=\\"sm\\"\\n        align=\\"end\\"\\n        label=\\"Actions for Spend by environment\\"\\n      ></cf-dropdown-menu>\\n      <cf-donut-chart\\n        data-inner=\\"environment\\"\\n        label=\\"Spend by environment\\"\\n        center-label=\\"Spend\\"\\n        format=\\"currency\\"\\n        category-label=\\"Environment\\"\\n        value-label=\\"Spend\\"\\n        summary=\\"Production is the largest environment of 3.\\"\\n      ></cf-donut-chart>\\n    </cf-chart-layout>\\n  </cf-card>\\n</cf-chart-page-item>\\n<cf-chart-page-item>\\n  <cf-card>\\n    <cf-chart-layout\\n      eyebrow=\\"As of October 30, 2026\\"\\n      heading=\\"Open findings by severity\\"\\n      level=\\"3\\"\\n      takeaway=\\"3 critical findings need a fix by November 6, 2026.\\"\\n      as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n      source=\\"Billing export\\"\\n    >\\n      <cf-dropdown-menu\\n        slot=\\"actions\\"\\n        data-inner=\\"d-menu\\"\\n        show=\\"icon\\"\\n        variant=\\"tertiary\\"\\n        size=\\"sm\\"\\n        align=\\"end\\"\\n        label=\\"Actions for Open findings by severity\\"\\n      ></cf-dropdown-menu>\\n      <cf-bar-chart\\n        data-inner=\\"findings\\"\\n        label=\\"Open findings by severity\\"\\n        category-label=\\"Severity\\"\\n        value-label=\\"Open findings\\"\\n        summary=\\"Low severity findings are the most common.\\"\\n      ></cf-bar-chart>\\n    </cf-chart-layout>\\n  </cf-card>\\n</cf-chart-page-item>\\n<cf-chart-page-item>\\n  <cf-card>\\n    <cf-chart-layout\\n      eyebrow=\\"Last 30 days\\"\\n      heading=\\"Spend by team and service\\"\\n      level=\\"3\\"\\n      takeaway=\\"Records team spent the most, mostly on compute.\\"\\n      as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n      source=\\"Billing export\\"\\n    >\\n      <cf-dropdown-menu\\n        slot=\\"actions\\"\\n        data-inner=\\"e-menu\\"\\n        show=\\"icon\\"\\n        variant=\\"tertiary\\"\\n        size=\\"sm\\"\\n        align=\\"end\\"\\n        label=\\"Actions for Spend by team and service\\"\\n      ></cf-dropdown-menu>\\n      <cf-stacked-bar-chart\\n        data-inner=\\"team-service\\"\\n        label=\\"Spend by team and service\\"\\n        format=\\"currency\\"\\n        category-label=\\"Team\\"\\n        summary=\\"Compute and analytics are the two largest services for every team.\\"\\n      ></cf-stacked-bar-chart>\\n    </cf-chart-layout>\\n  </cf-card>\\n</cf-chart-page-item>",
     "innerSettings": {
       "period": {
         "options": [
@@ -1099,7 +1115,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "headingLevel": 2,
     "lead": "",
     "statement": "September 2026, production and test",
-    "innerHTML": "<cf-chart-page-item>\\n  <cf-chart-card\\n    eyebrow=\\"October 2026\\"\\n    heading=\\"Storefront spend\\"\\n    level=\\"3\\"\\n    takeaway=\\"Storefront spend grew 6 percent.\\"\\n    as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n    source=\\"Billing export\\"\\n  >\\n    <cf-dropdown-menu\\n      slot=\\"actions\\"\\n      data-inner=\\"f-menu\\"\\n      show=\\"icon\\"\\n      variant=\\"tertiary\\"\\n      size=\\"sm\\"\\n      align=\\"end\\"\\n      label=\\"Actions for Storefront spend\\"\\n    ></cf-dropdown-menu>\\n    <cf-line-chart\\n      data-inner=\\"single\\"\\n      label=\\"Daily spend, October 2026\\"\\n      format=\\"currency\\"\\n      area\\n      summary=\\"Spend rose slowly through October and stayed under the daily budget.\\"\\n    ></cf-line-chart>\\n  </cf-chart-card>\\n</cf-chart-page-item>\\n<cf-chart-page-item>\\n  <cf-chart-card\\n    eyebrow=\\"September 2026\\"\\n    heading=\\"Spend by environment\\"\\n    level=\\"3\\"\\n    takeaway=\\"Test is a fifth of spend.\\"\\n    as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n    source=\\"Billing export\\"\\n  >\\n    <cf-dropdown-menu\\n      slot=\\"actions\\"\\n      data-inner=\\"g-menu\\"\\n      show=\\"icon\\"\\n      variant=\\"tertiary\\"\\n      size=\\"sm\\"\\n      align=\\"end\\"\\n      label=\\"Actions for Spend by environment\\"\\n    ></cf-dropdown-menu>\\n    <cf-donut-chart\\n      data-inner=\\"split\\"\\n      label=\\"Spend by environment\\"\\n      center-label=\\"Spend\\"\\n      format=\\"currency\\"\\n      category-label=\\"Environment\\"\\n      value-label=\\"Spend\\"\\n      summary=\\"Production is the largest environment of 3.\\"\\n    ></cf-donut-chart>\\n  </cf-chart-card>\\n</cf-chart-page-item>",
+    "innerHTML": "<cf-chart-page-item>\\n  <cf-card>\\n    <cf-chart-layout\\n      eyebrow=\\"October 2026\\"\\n      heading=\\"Storefront spend\\"\\n      level=\\"3\\"\\n      takeaway=\\"Storefront spend grew 6 percent.\\"\\n      as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n      source=\\"Billing export\\"\\n    >\\n      <cf-dropdown-menu\\n        slot=\\"actions\\"\\n        data-inner=\\"f-menu\\"\\n        show=\\"icon\\"\\n        variant=\\"tertiary\\"\\n        size=\\"sm\\"\\n        align=\\"end\\"\\n        label=\\"Actions for Storefront spend\\"\\n      ></cf-dropdown-menu>\\n      <cf-line-chart\\n        data-inner=\\"single\\"\\n        label=\\"Daily spend, October 2026\\"\\n        format=\\"currency\\"\\n        area\\n        summary=\\"Spend rose slowly through October and stayed under the daily budget.\\"\\n      ></cf-line-chart>\\n    </cf-chart-layout>\\n  </cf-card>\\n</cf-chart-page-item>\\n<cf-chart-page-item>\\n  <cf-card>\\n    <cf-chart-layout\\n      eyebrow=\\"September 2026\\"\\n      heading=\\"Spend by environment\\"\\n      level=\\"3\\"\\n      takeaway=\\"Test is a fifth of spend.\\"\\n      as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n      source=\\"Billing export\\"\\n    >\\n      <cf-dropdown-menu\\n        slot=\\"actions\\"\\n        data-inner=\\"g-menu\\"\\n        show=\\"icon\\"\\n        variant=\\"tertiary\\"\\n        size=\\"sm\\"\\n        align=\\"end\\"\\n        label=\\"Actions for Spend by environment\\"\\n      ></cf-dropdown-menu>\\n      <cf-donut-chart\\n        data-inner=\\"split\\"\\n        label=\\"Spend by environment\\"\\n        center-label=\\"Spend\\"\\n        format=\\"currency\\"\\n        category-label=\\"Environment\\"\\n        value-label=\\"Spend\\"\\n        summary=\\"Production is the largest environment of 3.\\"\\n      ></cf-donut-chart>\\n    </cf-chart-layout>\\n  </cf-card>\\n</cf-chart-page-item>",
     "innerSettings": {
       "single": {
         "series": [
@@ -1351,7 +1367,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "lead": "Findings that are open in the storefront projects.",
     "statement": "As of October 30, 2026",
     "filterLabel": "Choose what to show",
-    "innerHTML": "<cf-select slot=\\"filters\\" data-inner=\\"severity\\" label=\\"Severity\\"></cf-select>\\n<cf-chart-page-item wide>\\n  <cf-chart-card\\n    eyebrow=\\"As of October 30, 2026\\"\\n    heading=\\"Findings by severity\\"\\n    level=\\"3\\"\\n    takeaway=\\"125 findings are open.\\"\\n    as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n    source=\\"Billing export\\"\\n  >\\n    <cf-dropdown-menu\\n      slot=\\"actions\\"\\n      data-inner=\\"h-menu\\"\\n      show=\\"icon\\"\\n      variant=\\"tertiary\\"\\n      size=\\"sm\\"\\n      align=\\"end\\"\\n      label=\\"Actions for Findings by severity\\"\\n    ></cf-dropdown-menu>\\n    <cf-bar-chart\\n      data-inner=\\"open\\"\\n      label=\\"Open findings by severity\\"\\n      category-label=\\"Severity\\"\\n      value-label=\\"Open findings\\"\\n      summary=\\"Low severity findings are the most common.\\"\\n    ></cf-bar-chart>\\n  </cf-chart-card>\\n</cf-chart-page-item>",
+    "innerHTML": "<cf-select slot=\\"filters\\" data-inner=\\"severity\\" label=\\"Severity\\"></cf-select>\\n<cf-chart-page-item wide>\\n  <cf-card>\\n    <cf-chart-layout\\n      eyebrow=\\"As of October 30, 2026\\"\\n      heading=\\"Findings by severity\\"\\n      level=\\"3\\"\\n      takeaway=\\"125 findings are open.\\"\\n      as-of=\\"October 30, 2026, 6:00 a.m. UTC\\"\\n      source=\\"Billing export\\"\\n    >\\n      <cf-dropdown-menu\\n        slot=\\"actions\\"\\n        data-inner=\\"h-menu\\"\\n        show=\\"icon\\"\\n        variant=\\"tertiary\\"\\n        size=\\"sm\\"\\n        align=\\"end\\"\\n        label=\\"Actions for Findings by severity\\"\\n      ></cf-dropdown-menu>\\n      <cf-bar-chart\\n        data-inner=\\"open\\"\\n        label=\\"Open findings by severity\\"\\n        category-label=\\"Severity\\"\\n        value-label=\\"Open findings\\"\\n        summary=\\"Low severity findings are the most common.\\"\\n      ></cf-bar-chart>\\n    </cf-chart-layout>\\n  </cf-card>\\n</cf-chart-page-item>",
     "innerSettings": {
       "severity": {
         "options": [
@@ -4056,7 +4072,7 @@ shared computer, close the browser window to end your session.</span>
 ## Related items
 
 - [\`incident-communication\`](?path=/docs/components-status-incident-communication--docs): the entries that active incidents link to.
-- [\`status\`](?path=/docs/components-status-status--docs), [\`table\`](?path=/docs/components-data-display-table--docs), [\`numeric-cell\`](?path=/docs/components-data-display-numeric-cell--docs), [\`callout\`](?path=/docs/components-callouts-callout--docs): the elements.
+- [\`status\`](?path=/docs/components-status-status--docs), [\`table\`](?path=/docs/components-data-display-table--docs), [\`callout\`](?path=/docs/components-callouts-callout--docs): the elements.
 - [\`app-header\`](?path=/docs/components-navigation-app-header--docs), [\`app-footer\`](?path=/docs/components-navigation-app-footer--docs): the portal frame.`,components:{"cf-status-page":{attributes:{eyebrow:`eyebrow`,heading:`heading`,headingLevel:`heading-level`,summary:`summary`},defaults:{eyebrow:``,heading:``,headingLevel:1,summary:``}},"cf-status-notice":{attributes:{datetime:`datetime`,heading:`heading`,href:`href`,kind:`kind`,stage:`stage`,when:`when`},defaults:{datetime:``,heading:``,href:``,kind:``,stage:``,when:``}},"cf-status-service":{attributes:{description:`description`,name:`name`,state:`state`},defaults:{description:``,name:``,state:``}}},events:[]}}},rs={name:`All operational, maintenance planned`,args:{eyebrow:`Cloud platform`,heading:`Service status`,headingLevel:1,summary:`No incidents are open. Planned maintenance is listed below.`,innerHTML:`<span slot="lead">
   Checked at <time datetime="2026-10-30T14:30:00Z">14:30 UTC</time>. Checks run
   every 5 minutes.

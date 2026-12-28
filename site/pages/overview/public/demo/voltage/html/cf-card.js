@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-CDn5pe1J.js";const p=o;const t=s;export{p as CfCard,t as defineCustomElement};
+import{C as o,d as s}from"./p-jZqf-zlc.js";const t=o;const c=s;export{t as CfCard,c as defineCustomElement};
 //# sourceMappingURL=cf-card.js.map

@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-BpgABSUR.js";const p=o;const t=s;export{p as CfPageHeader,t as defineCustomElement};
+import{C as s,d as o}from"./p-D3cJsHVn.js";const t=s;const c=o;export{t as CfPageHeader,c as defineCustomElement};
 //# sourceMappingURL=cf-page-header.js.map

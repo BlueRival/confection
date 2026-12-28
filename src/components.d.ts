@@ -1863,9 +1863,40 @@ export namespace Components {
         "row"?: number;
     }
     /**
-     * A card that holds one chart, with its title, a one-sentence takeaway, a legend, the date of the data, and actions.
+     * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
+     * may offer one action.
      */
-    interface CfChartCard {
+    interface CfChartEmptyState {
+        /**
+          * The sentence that states the fact, shown as the heading. Without it, the text `noDataForPeriod` of the language of the page: "No data for this period" in English.
+         */
+        "heading"?: string;
+        /**
+          * The name of the icon in the circle.
+          * @default 'chart'
+         */
+        "icon": IconName;
+        /**
+          * The level of the heading, from 2 to 6.
+          * @default 3
+         */
+        "level": number;
+        /**
+          * The size of the message: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * The explanation of why the chart is empty.
+          * @default ''
+         */
+        "text": string;
+    }
+    /**
+     * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
+     * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
+     */
+    interface CfChartLayout {
         /**
           * The date of the data, written after "Data as of".
           * @default ''
@@ -1898,40 +1929,10 @@ export namespace Components {
         "takeaway": string;
     }
     /**
-     * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
-     * may offer one action.
-     */
-    interface CfChartEmptyState {
-        /**
-          * The sentence that states the fact, shown as the heading. Without it, the text `noDataForPeriod` of the language of the page: "No data for this period" in English.
-         */
-        "heading"?: string;
-        /**
-          * The name of the icon in the circle.
-          * @default 'chart'
-         */
-        "icon": IconName;
-        /**
-          * The level of the heading, from 2 to 6.
-          * @default 3
-         */
-        "level": number;
-        /**
-          * The size of the message: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * The explanation of why the chart is empty.
-          * @default ''
-         */
-        "text": string;
-    }
-    /**
      * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
      * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
      * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
-     * `cf-chart-page-item` tags between the tags, each holding one `cf-chart-card`.
+     * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
      */
     interface CfChartPage {
         /**
@@ -1965,7 +1966,7 @@ export namespace Components {
         "statement": string;
     }
     /**
-     * One chart of a chart page. It holds one `cf-chart-card`. With `wide`, the chart spans every column from the wide range up.
+     * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
      */
     interface CfChartPageItem {
         /**
@@ -3227,6 +3228,11 @@ export namespace Components {
           * @default false
          */
         "hideCaption": boolean;
+        /**
+          * The word for the rows, such as "projects". With it, a table with `selectable` says below itself how many are selected: "2 of 12 projects selected".
+          * @default ''
+         */
+        "itemName": string;
         /**
           * Shows that content is loading.
           * @default false
@@ -9514,131 +9520,6 @@ export namespace Components {
         "value": string;
     }
     /**
-     * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `cf-data-table` with row
-     * selection already on, and has all of its properties, slots, events, and parts.
-     * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
-     * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
-     * @fires cf-sort - The user changed the sort. `detail.key` and `detail.direction`.
-     */
-    interface CfSelectableTable {
-        /**
-          * The caption that names the table.
-          * @default ''
-         */
-        "caption": string;
-        /**
-          * Clears the selection, fires `cf-selection-change`, and moves focus to the select all checkbox.
-         */
-        "clearSelection": () => Promise<void>;
-        /**
-          * The columns to show, as a list.
-          * @default []
-         */
-        "columns": DataColumn[];
-        /**
-          * How much space a row takes: comfortable or compact.
-          * @default 'comfortable'
-         */
-        "density": 'comfortable' | 'compact';
-        /**
-          * The text shown when there are no rows. Without it, the text `noItems` of the language of the page: "No items to show." in English.
-         */
-        "emptyMessage"?: string;
-        /**
-          * Adds a button to each row that opens its detail under it. The detail is the content of the slot `detail-<id>` with the id of the row.
-          * @default false
-         */
-        "expandable": boolean;
-        /**
-          * Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored.
-          * @default []
-         */
-        "filters": RowFilter[];
-        /**
-          * Hides the caption visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideCaption": boolean;
-        /**
-          * The word for the rows in the summary, such as "projects". Without it, the text `rows` of the language of the page: "rows" in English.
-         */
-        "itemName"?: string;
-        /**
-          * Shows that content is loading.
-          * @default false
-         */
-        "loading": boolean;
-        /**
-          * The ids of the rows whose detail is open.
-          * @default []
-         */
-        "openIds": SelectedIds;
-        /**
-          * The rows to show, as a list.
-          * @default []
-         */
-        "rows": DataRow[];
-        /**
-          * Adds a checkbox to each row, a checkbox for all rows, and the bar of actions. On by default for this table.
-          * @default true
-         */
-        "selectable": boolean;
-        /**
-          * The ids of the selected rows.
-          * @default []
-         */
-        "selectedIds": SelectedIds;
-        /**
-          * Leaves sorting and filtering to the server and only announces what the reader asked for.
-          * @default false
-         */
-        "serverSide": boolean;
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * The number of rows that the skeleton draws while it is a skeleton. The default is 5.
-          * @default 5
-         */
-        "skeletonRows": number;
-        /**
-          * The direction of the sort: ascending, descending, or none.
-          * @default 'none'
-         */
-        "sortDirection": SortDirection;
-        /**
-          * The key of the column the rows are sorted by.
-          * @default ''
-         */
-        "sortKey": string;
-        /**
-          * The rows in display order. The table keeps it up to date.
-          * @default []
-         */
-        "sortedRows": DataRow[];
-        /**
-          * Keeps the first column in view at every width.
-          * @default false
-         */
-        "stickyFirstColumn": boolean;
-        /**
-          * Keeps the header in view while the rows scroll.
-          * @default false
-         */
-        "stickyHeader": boolean;
-        /**
-          * Shades every second row.
-          * @default false
-         */
-        "striped": boolean;
-    }
-    /**
      * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
      * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
      * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
@@ -12449,10 +12330,6 @@ export interface CfSearchResultsPageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSearchResultsPageElement;
 }
-export interface CfSelectableTableCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfSelectableTableElement;
-}
 export interface CfSettingsScreenCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSettingsScreenElement;
@@ -13184,15 +13061,6 @@ declare global {
         new (): HTMLCfCellGridCellElement;
     };
     /**
-     * A card that holds one chart, with its title, a one-sentence takeaway, a legend, the date of the data, and actions.
-     */
-    interface HTMLCfChartCardElement extends Components.CfChartCard, HTMLStencilElement {
-    }
-    var HTMLCfChartCardElement: {
-        prototype: HTMLCfChartCardElement;
-        new (): HTMLCfChartCardElement;
-    };
-    /**
      * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
      * may offer one action.
      */
@@ -13203,10 +13071,20 @@ declare global {
         new (): HTMLCfChartEmptyStateElement;
     };
     /**
+     * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
+     * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
+     */
+    interface HTMLCfChartLayoutElement extends Components.CfChartLayout, HTMLStencilElement {
+    }
+    var HTMLCfChartLayoutElement: {
+        prototype: HTMLCfChartLayoutElement;
+        new (): HTMLCfChartLayoutElement;
+    };
+    /**
      * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
      * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
      * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
-     * `cf-chart-page-item` tags between the tags, each holding one `cf-chart-card`.
+     * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
      */
     interface HTMLCfChartPageElement extends Components.CfChartPage, HTMLStencilElement {
     }
@@ -13215,7 +13093,7 @@ declare global {
         new (): HTMLCfChartPageElement;
     };
     /**
-     * One chart of a chart page. It holds one `cf-chart-card`. With `wide`, the chart spans every column from the wide range up.
+     * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
      */
     interface HTMLCfChartPageItemElement extends Components.CfChartPageItem, HTMLStencilElement {
     }
@@ -15981,37 +15859,6 @@ declare global {
         prototype: HTMLCfSelectElement;
         new (): HTMLCfSelectElement;
     };
-    interface HTMLCfSelectableTableElementEventMap {
-        "cf-selection-change": {
-    ids: SelectedIds;
-  };
-        "cf-sort": { key: string; direction: SortDirection };
-        "cf-row-toggle": {
-    id: string | number;
-    open: boolean;
-  };
-    }
-    /**
-     * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `cf-data-table` with row
-     * selection already on, and has all of its properties, slots, events, and parts.
-     * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
-     * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
-     * @fires cf-sort - The user changed the sort. `detail.key` and `detail.direction`.
-     */
-    interface HTMLCfSelectableTableElement extends Components.CfSelectableTable, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfSelectableTableElementEventMap>(type: K, listener: (this: HTMLCfSelectableTableElement, ev: CfSelectableTableCustomEvent<HTMLCfSelectableTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfSelectableTableElementEventMap>(type: K, listener: (this: HTMLCfSelectableTableElement, ev: CfSelectableTableCustomEvent<HTMLCfSelectableTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfSelectableTableElement: {
-        prototype: HTMLCfSelectableTableElement;
-        new (): HTMLCfSelectableTableElement;
-    };
     /**
      * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
      * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
@@ -16937,8 +16784,8 @@ declare global {
         "cf-carousel": HTMLCfCarouselElement;
         "cf-cell-grid": HTMLCfCellGridElement;
         "cf-cell-grid-cell": HTMLCfCellGridCellElement;
-        "cf-chart-card": HTMLCfChartCardElement;
         "cf-chart-empty-state": HTMLCfChartEmptyStateElement;
+        "cf-chart-layout": HTMLCfChartLayoutElement;
         "cf-chart-page": HTMLCfChartPageElement;
         "cf-chart-page-item": HTMLCfChartPageItemElement;
         "cf-check-your-answers": HTMLCfCheckYourAnswersElement;
@@ -17094,7 +16941,6 @@ declare global {
         "cf-section-landing-group": HTMLCfSectionLandingGroupElement;
         "cf-section-landing-page": HTMLCfSectionLandingPageElement;
         "cf-select": HTMLCfSelectElement;
-        "cf-selectable-table": HTMLCfSelectableTableElement;
         "cf-sequence-diagram": HTMLCfSequenceDiagramElement;
         "cf-settings-actions": HTMLCfSettingsActionsElement;
         "cf-settings-row": HTMLCfSettingsRowElement;
@@ -18882,9 +18728,40 @@ declare namespace LocalJSX {
         "row"?: number;
     }
     /**
-     * A card that holds one chart, with its title, a one-sentence takeaway, a legend, the date of the data, and actions.
+     * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
+     * may offer one action.
      */
-    interface CfChartCard {
+    interface CfChartEmptyState {
+        /**
+          * The sentence that states the fact, shown as the heading. Without it, the text `noDataForPeriod` of the language of the page: "No data for this period" in English.
+         */
+        "heading"?: string;
+        /**
+          * The name of the icon in the circle.
+          * @default 'chart'
+         */
+        "icon"?: IconName;
+        /**
+          * The level of the heading, from 2 to 6.
+          * @default 3
+         */
+        "level"?: number;
+        /**
+          * The size of the message: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * The explanation of why the chart is empty.
+          * @default ''
+         */
+        "text"?: string;
+    }
+    /**
+     * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
+     * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
+     */
+    interface CfChartLayout {
         /**
           * The date of the data, written after "Data as of".
           * @default ''
@@ -18917,40 +18794,10 @@ declare namespace LocalJSX {
         "takeaway"?: string;
     }
     /**
-     * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
-     * may offer one action.
-     */
-    interface CfChartEmptyState {
-        /**
-          * The sentence that states the fact, shown as the heading. Without it, the text `noDataForPeriod` of the language of the page: "No data for this period" in English.
-         */
-        "heading"?: string;
-        /**
-          * The name of the icon in the circle.
-          * @default 'chart'
-         */
-        "icon"?: IconName;
-        /**
-          * The level of the heading, from 2 to 6.
-          * @default 3
-         */
-        "level"?: number;
-        /**
-          * The size of the message: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * The explanation of why the chart is empty.
-          * @default ''
-         */
-        "text"?: string;
-    }
-    /**
      * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
      * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
      * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
-     * `cf-chart-page-item` tags between the tags, each holding one `cf-chart-card`.
+     * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
      */
     interface CfChartPage {
         /**
@@ -18984,7 +18831,7 @@ declare namespace LocalJSX {
         "statement"?: string;
     }
     /**
-     * One chart of a chart page. It holds one `cf-chart-card`. With `wide`, the chart spans every column from the wide range up.
+     * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
      */
     interface CfChartPageItem {
         /**
@@ -20296,6 +20143,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "hideCaption"?: boolean;
+        /**
+          * The word for the rows, such as "projects". With it, a table with `selectable` says below itself how many are selected: "2 of 12 projects selected".
+          * @default ''
+         */
+        "itemName"?: string;
         /**
           * Shows that content is loading.
           * @default false
@@ -26721,140 +26573,6 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `cf-data-table` with row
-     * selection already on, and has all of its properties, slots, events, and parts.
-     * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
-     * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
-     * @fires cf-sort - The user changed the sort. `detail.key` and `detail.direction`.
-     */
-    interface CfSelectableTable {
-        /**
-          * The caption that names the table.
-          * @default ''
-         */
-        "caption"?: string;
-        /**
-          * The columns to show, as a list.
-          * @default []
-         */
-        "columns"?: DataColumn[];
-        /**
-          * How much space a row takes: comfortable or compact.
-          * @default 'comfortable'
-         */
-        "density"?: 'comfortable' | 'compact';
-        /**
-          * The text shown when there are no rows. Without it, the text `noItems` of the language of the page: "No items to show." in English.
-         */
-        "emptyMessage"?: string;
-        /**
-          * Adds a button to each row that opens its detail under it. The detail is the content of the slot `detail-<id>` with the id of the row.
-          * @default false
-         */
-        "expandable"?: boolean;
-        /**
-          * Shows only the rows that pass every filter: `[{ key, values }]`, or `[{ search: true, values }]` for words in any column. A `cf-filter-bar` with `table` sets it. With `server-side` it is ignored.
-          * @default []
-         */
-        "filters"?: RowFilter[];
-        /**
-          * Hides the caption visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideCaption"?: boolean;
-        /**
-          * The word for the rows in the summary, such as "projects". Without it, the text `rows` of the language of the page: "rows" in English.
-         */
-        "itemName"?: string;
-        /**
-          * Shows that content is loading.
-          * @default false
-         */
-        "loading"?: boolean;
-        /**
-          * The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
-         */
-        "onCf-row-toggle"?: (event: CfSelectableTableCustomEvent<{
-    id: string | number;
-    open: boolean;
-  }>) => void;
-        /**
-          * The selection changed. `detail.ids` lists the selected row ids.
-         */
-        "onCf-selection-change"?: (event: CfSelectableTableCustomEvent<{
-    ids: SelectedIds;
-  }>) => void;
-        /**
-          * The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
-         */
-        "onCf-sort"?: (event: CfSelectableTableCustomEvent<{ key: string; direction: SortDirection }>) => void;
-        /**
-          * The ids of the rows whose detail is open.
-          * @default []
-         */
-        "openIds"?: SelectedIds;
-        /**
-          * The rows to show, as a list.
-          * @default []
-         */
-        "rows"?: DataRow[];
-        /**
-          * Adds a checkbox to each row, a checkbox for all rows, and the bar of actions. On by default for this table.
-          * @default true
-         */
-        "selectable"?: boolean;
-        /**
-          * The ids of the selected rows.
-          * @default []
-         */
-        "selectedIds"?: SelectedIds;
-        /**
-          * Leaves sorting and filtering to the server and only announces what the reader asked for.
-          * @default false
-         */
-        "serverSide"?: boolean;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * The number of rows that the skeleton draws while it is a skeleton. The default is 5.
-          * @default 5
-         */
-        "skeletonRows"?: number;
-        /**
-          * The direction of the sort: ascending, descending, or none.
-          * @default 'none'
-         */
-        "sortDirection"?: SortDirection;
-        /**
-          * The key of the column the rows are sorted by.
-          * @default ''
-         */
-        "sortKey"?: string;
-        /**
-          * The rows in display order. The table keeps it up to date.
-          * @default []
-         */
-        "sortedRows"?: DataRow[];
-        /**
-          * Keeps the first column in view at every width.
-          * @default false
-         */
-        "stickyFirstColumn"?: boolean;
-        /**
-          * Keeps the header in view while the rows scroll.
-          * @default false
-         */
-        "stickyHeader"?: boolean;
-        /**
-          * Shades every second row.
-          * @default false
-         */
-        "striped"?: boolean;
-    }
-    /**
      * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
      * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
      * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
@@ -29717,20 +29435,20 @@ declare namespace LocalJSX {
         "emphasis": boolean;
         "participant": number;
     }
-    interface CfChartCardAttributes {
-        "eyebrow": string;
-        "heading": string;
-        "level": number;
-        "takeaway": string;
-        "asOf": string;
-        "source": string;
-    }
     interface CfChartEmptyStateAttributes {
         "heading": string;
         "text": string;
         "icon": IconName;
         "size": Size;
         "level": number;
+    }
+    interface CfChartLayoutAttributes {
+        "eyebrow": string;
+        "heading": string;
+        "level": number;
+        "takeaway": string;
+        "asOf": string;
+        "source": string;
     }
     interface CfChartPageAttributes {
         "eyebrow": string;
@@ -29980,6 +29698,7 @@ declare namespace LocalJSX {
         "serverSide": boolean;
         "sortKey": string;
         "sortDirection": SortDirection;
+        "itemName": string;
     }
     interface CfDatePickerAttributes {
         "label": string;
@@ -31133,24 +30852,6 @@ declare namespace LocalJSX {
         "autocomplete": string;
         "open": boolean;
     }
-    interface CfSelectableTableAttributes {
-        "skeletonActive": boolean;
-        "caption": string;
-        "hideCaption": boolean;
-        "expandable": boolean;
-        "stickyHeader": boolean;
-        "stickyFirstColumn": boolean;
-        "striped": boolean;
-        "loading": boolean;
-        "skeletonRows": number;
-        "density": 'comfortable' | 'compact';
-        "emptyMessage": string;
-        "serverSide": boolean;
-        "sortKey": string;
-        "sortDirection": SortDirection;
-        "selectable": boolean;
-        "itemName": string;
-    }
     interface CfSequenceDiagramAttributes {
         "label": string;
     }
@@ -31671,8 +31372,8 @@ declare namespace LocalJSX {
         "cf-carousel": Omit<CfCarousel, keyof CfCarouselAttributes> & { [K in keyof CfCarousel & keyof CfCarouselAttributes]?: CfCarousel[K] } & { [K in keyof CfCarousel & keyof CfCarouselAttributes as `attr:${K}`]?: CfCarouselAttributes[K] } & { [K in keyof CfCarousel & keyof CfCarouselAttributes as `prop:${K}`]?: CfCarousel[K] };
         "cf-cell-grid": Omit<CfCellGrid, keyof CfCellGridAttributes> & { [K in keyof CfCellGrid & keyof CfCellGridAttributes]?: CfCellGrid[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `attr:${K}`]?: CfCellGridAttributes[K] } & { [K in keyof CfCellGrid & keyof CfCellGridAttributes as `prop:${K}`]?: CfCellGrid[K] };
         "cf-cell-grid-cell": Omit<CfCellGridCell, keyof CfCellGridCellAttributes> & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes]?: CfCellGridCell[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `attr:${K}`]?: CfCellGridCellAttributes[K] } & { [K in keyof CfCellGridCell & keyof CfCellGridCellAttributes as `prop:${K}`]?: CfCellGridCell[K] };
-        "cf-chart-card": Omit<CfChartCard, keyof CfChartCardAttributes> & { [K in keyof CfChartCard & keyof CfChartCardAttributes]?: CfChartCard[K] } & { [K in keyof CfChartCard & keyof CfChartCardAttributes as `attr:${K}`]?: CfChartCardAttributes[K] } & { [K in keyof CfChartCard & keyof CfChartCardAttributes as `prop:${K}`]?: CfChartCard[K] };
         "cf-chart-empty-state": Omit<CfChartEmptyState, keyof CfChartEmptyStateAttributes> & { [K in keyof CfChartEmptyState & keyof CfChartEmptyStateAttributes]?: CfChartEmptyState[K] } & { [K in keyof CfChartEmptyState & keyof CfChartEmptyStateAttributes as `attr:${K}`]?: CfChartEmptyStateAttributes[K] } & { [K in keyof CfChartEmptyState & keyof CfChartEmptyStateAttributes as `prop:${K}`]?: CfChartEmptyState[K] };
+        "cf-chart-layout": Omit<CfChartLayout, keyof CfChartLayoutAttributes> & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes]?: CfChartLayout[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `attr:${K}`]?: CfChartLayoutAttributes[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `prop:${K}`]?: CfChartLayout[K] };
         "cf-chart-page": Omit<CfChartPage, keyof CfChartPageAttributes> & { [K in keyof CfChartPage & keyof CfChartPageAttributes]?: CfChartPage[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `attr:${K}`]?: CfChartPageAttributes[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `prop:${K}`]?: CfChartPage[K] };
         "cf-chart-page-item": Omit<CfChartPageItem, keyof CfChartPageItemAttributes> & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes]?: CfChartPageItem[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `attr:${K}`]?: CfChartPageItemAttributes[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `prop:${K}`]?: CfChartPageItem[K] };
         "cf-check-your-answers": Omit<CfCheckYourAnswers, keyof CfCheckYourAnswersAttributes> & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes]?: CfCheckYourAnswers[K] } & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes as `attr:${K}`]?: CfCheckYourAnswersAttributes[K] } & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes as `prop:${K}`]?: CfCheckYourAnswers[K] };
@@ -31828,7 +31529,6 @@ declare namespace LocalJSX {
         "cf-section-landing-group": Omit<CfSectionLandingGroup, keyof CfSectionLandingGroupAttributes> & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes]?: CfSectionLandingGroup[K] } & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes as `attr:${K}`]?: CfSectionLandingGroupAttributes[K] } & { [K in keyof CfSectionLandingGroup & keyof CfSectionLandingGroupAttributes as `prop:${K}`]?: CfSectionLandingGroup[K] };
         "cf-section-landing-page": Omit<CfSectionLandingPage, keyof CfSectionLandingPageAttributes> & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes]?: CfSectionLandingPage[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `attr:${K}`]?: CfSectionLandingPageAttributes[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `prop:${K}`]?: CfSectionLandingPage[K] };
         "cf-select": Omit<CfSelect, keyof CfSelectAttributes> & { [K in keyof CfSelect & keyof CfSelectAttributes]?: CfSelect[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `attr:${K}`]?: CfSelectAttributes[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `prop:${K}`]?: CfSelect[K] };
-        "cf-selectable-table": Omit<CfSelectableTable, keyof CfSelectableTableAttributes> & { [K in keyof CfSelectableTable & keyof CfSelectableTableAttributes]?: CfSelectableTable[K] } & { [K in keyof CfSelectableTable & keyof CfSelectableTableAttributes as `attr:${K}`]?: CfSelectableTableAttributes[K] } & { [K in keyof CfSelectableTable & keyof CfSelectableTableAttributes as `prop:${K}`]?: CfSelectableTable[K] };
         "cf-sequence-diagram": Omit<CfSequenceDiagram, keyof CfSequenceDiagramAttributes> & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes]?: CfSequenceDiagram[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `attr:${K}`]?: CfSequenceDiagramAttributes[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `prop:${K}`]?: CfSequenceDiagram[K] };
         "cf-settings-actions": Omit<CfSettingsActions, keyof CfSettingsActionsAttributes> & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes]?: CfSettingsActions[K] } & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes as `attr:${K}`]?: CfSettingsActionsAttributes[K] } & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes as `prop:${K}`]?: CfSettingsActions[K] };
         "cf-settings-row": Omit<CfSettingsRow, keyof CfSettingsRowAttributes> & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes]?: CfSettingsRow[K] } & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes as `attr:${K}`]?: CfSettingsRowAttributes[K] } & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes as `prop:${K}`]?: CfSettingsRow[K] };
@@ -32148,23 +31848,24 @@ declare module "@stencil/core" {
              */
             "cf-cell-grid-cell": LocalJSX.IntrinsicElements["cf-cell-grid-cell"] & JSXBase.HTMLAttributes<HTMLCfCellGridCellElement>;
             /**
-             * A card that holds one chart, with its title, a one-sentence takeaway, a legend, the date of the data, and actions.
-             */
-            "cf-chart-card": LocalJSX.IntrinsicElements["cf-chart-card"] & JSXBase.HTMLAttributes<HTMLCfChartCardElement>;
-            /**
              * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
              * may offer one action.
              */
             "cf-chart-empty-state": LocalJSX.IntrinsicElements["cf-chart-empty-state"] & JSXBase.HTMLAttributes<HTMLCfChartEmptyStateElement>;
             /**
+             * The arrangement around one chart: its title, a one-sentence takeaway, a legend, the date of the data, and actions. It has no frame of its
+             * own. Put it in a `cf-card`, on a slide, in a report, or on the page.
+             */
+            "cf-chart-layout": LocalJSX.IntrinsicElements["cf-chart-layout"] & JSXBase.HTMLAttributes<HTMLCfChartLayoutElement>;
+            /**
              * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
              * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
              * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
-             * `cf-chart-page-item` tags between the tags, each holding one `cf-chart-card`.
+             * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
              */
             "cf-chart-page": LocalJSX.IntrinsicElements["cf-chart-page"] & JSXBase.HTMLAttributes<HTMLCfChartPageElement>;
             /**
-             * One chart of a chart page. It holds one `cf-chart-card`. With `wide`, the chart spans every column from the wide range up.
+             * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
              */
             "cf-chart-page-item": LocalJSX.IntrinsicElements["cf-chart-page-item"] & JSXBase.HTMLAttributes<HTMLCfChartPageItemElement>;
             /**
@@ -33302,14 +33003,6 @@ declare module "@stencil/core" {
              * @fires change - When the user chooses another option, after `input`.
              */
             "cf-select": LocalJSX.IntrinsicElements["cf-select"] & JSXBase.HTMLAttributes<HTMLCfSelectElement>;
-            /**
-             * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `cf-data-table` with row
-             * selection already on, and has all of its properties, slots, events, and parts.
-             * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
-             * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
-             * @fires cf-sort - The user changed the sort. `detail.key` and `detail.direction`.
-             */
-            "cf-selectable-table": LocalJSX.IntrinsicElements["cf-selectable-table"] & JSXBase.HTMLAttributes<HTMLCfSelectableTableElement>;
             /**
              * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
              * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.

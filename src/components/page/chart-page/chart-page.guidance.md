@@ -6,7 +6,7 @@
 ## When not to use
 
 - A page that leads with key figures and a few tables: use `dashboard`.
-- A page for one chart that the reader explores in depth: use a single `chart-card` on a detail page.
+- A page for one chart that the reader explores in depth: use a single `chart-layout` in a `card` on a detail page.
 - A page with a different filter for each chart. If a chart needs its own range, put it on its own page.
 - A long list that the reader scans and filters: use `list-page`.
 
@@ -22,7 +22,7 @@
 
 ## Accessibility
 
-- 1.3.1 Info and relationships: the filters are in a `form` labelled "Filters". Each card is an `article` that is labelled by its heading. The heading order is `h1`, then `h2` for the statement, then `h3` for each card.
+- 1.3.1 Info and relationships: the filters are in a `form` labelled "Filters". Each chart is a group that is labelled by its heading. The heading order is `h1`, then `h2` for the statement, then `h3` for each card.
 - 1.3.1 Info and relationships: the title is `heading-level` of `cf-chart-page` and the statement is one level below it. The default is `h1` and `h2`.
 - 1.4.1 Use of color: every chart names its series in a legend, a label, or the table.
 - 1.4.10 Reflow: cards stack in 1 column at 320 CSS pixels. Tables scroll inside their own region.
@@ -33,7 +33,8 @@
 
 ## Related items
 
-- `chart-card`: the card in the grid.
+- `card`: the frame of each chart in the grid.
+- `chart-layout`: the title, takeaway, and freshness line of each chart.
 - `line-chart`, `bar-chart`, `horizontal-bar-chart`, `stacked-bar-chart`, `donut-chart`, `column-chart`: the charts.
 - `date-range-picker`: the period filter.
 - `filter-bar`: the rules for other filters.

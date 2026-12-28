@@ -1,5 +1,5 @@
 {
-  "total": 1156,
+  "total": 1158,
   "components": {
     "cf-access-explainer-page": 29,
     "cf-access-explainer-section": 13,
@@ -38,8 +38,8 @@
     "cf-carousel": 33,
     "cf-cell-grid-cell": 13,
     "cf-cell-grid": 27,
-    "cf-chart-card": 25,
     "cf-chart-empty-state": 30,
+    "cf-chart-layout": 24,
     "cf-chart-page-item": 13,
     "cf-chart-page": 27,
     "cf-check-your-answers-row": 13,
@@ -111,7 +111,7 @@
     "cf-global-search": 33,
     "cf-grouped-bar-chart": 42,
     "cf-heatmap": 45,
-    "cf-histogram": 34,
+    "cf-histogram": 35,
     "cf-home-page": 35,
     "cf-horizontal-bar-chart": 34,
     "cf-hover-card": 15,
@@ -195,7 +195,6 @@
     "cf-section-landing-page": 33,
     "cf-section": 15,
     "cf-select": 36,
-    "cf-selectable-table": 41,
     "cf-sequence-diagram": 16,
     "cf-settings-actions": 20,
     "cf-settings-row": 14,
@@ -215,7 +214,7 @@
     "cf-split-panel-trigger": 25,
     "cf-stacked-area-chart": 46,
     "cf-stacked-bar-chart": 36,
-    "cf-stacked-column-chart": 38,
+    "cf-stacked-column-chart": 39,
     "cf-stat-block": 14,
     "cf-status-notice": 13,
     "cf-status-page": 37,
@@ -245,10 +244,10 @@
     "cf-tooltip": 16,
     "cf-transfer-list": 35,
     "cf-tree-view": 32,
-    "cf-treemap": 35,
+    "cf-treemap": 36,
     "cf-unordered-list": 20,
     "cf-user-menu": 37,
     "cf-warning-callout": 21,
-    "cf-waterfall-chart": 38
+    "cf-waterfall-chart": 39
   }
 }

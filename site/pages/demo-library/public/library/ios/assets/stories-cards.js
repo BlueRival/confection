@@ -125,7 +125,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - Several figures that share a period and need no chart or link: use [\`metric-strip\`](?path=/docs/components-data-display-metric-strip--docs).
 - A number with no border and no chart: use [\`stat-block\`](?path=/docs/components-data-display-stat-block--docs).
-- A chart that needs axes, a legend, or a data table: use [\`chart-card\`](?path=/docs/components-data-visualization-chart-card--docs).
+- A chart that needs axes, a legend, or a data table: use [\`chart-layout\`](?path=/docs/components-data-visualization-chart-layout--docs).
 - Several facts about one subject: use [\`card\`](?path=/docs/components-cards-card--docs) with a [\`key-value-list\`](?path=/docs/components-content-key-value-list--docs) in it.
 
 ## Content rules

@@ -7,7 +7,7 @@
 
 - Several figures that share a period and need no chart or link: use `metric-strip`.
 - A number with no border and no chart: use `stat-block`.
-- A chart that needs axes, a legend, or a data table: use `chart-card`.
+- A chart that needs axes, a legend, or a data table: use `chart-layout`.
 - Several facts about one subject: use `card` with a `key-value-list` in it.
 
 ## Content rules

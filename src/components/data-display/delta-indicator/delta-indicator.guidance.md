@@ -28,4 +28,4 @@
 - `stat-block`: shows the same delta in its footer, with the same marks and colors.
 - `metric-strip`: a row of stat blocks.
 - `table`: the usual place for a column of indicators. A table cell takes `{ amount, direction, sentiment }` and draws one.
-- `numeric-cell`: end-aligns the cell that holds the indicator.
+- `table`: a cell shows the indicator from `{ amount, direction, sentiment }`.

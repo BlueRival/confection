@@ -8,7 +8,7 @@
 
 - A multi-line code sample: use `code-block`.
 - Code inside a sentence of running text: use inline code in `paragraph`.
-- A number in a table column: use `numeric-cell`.
+- A number in a table column: use `table` with a `numeric` column.
 - A name that has no exact spelling, such as an account name: use `body-text`.
 
 ## Content rules

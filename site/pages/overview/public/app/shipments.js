@@ -153,7 +153,7 @@ const bulkActions = (table) =>
 
 export const shipmentList = () => {
   const state = { words: '', status: '', hub: '', page: 1, key: 'id', direction: 'ascending' };
-  const table = el('cf-selectable-table', {
+  const table = el('cf-data-table', {
     caption: 'Shipments',
     hideCaption: true,
     itemName: 'shipments',

@@ -42,6 +42,6 @@
 - `stacked-bar-chart`: parts of a whole with few parts.
 - `donut-chart`: parts of a whole with few parts and a total in the center.
 - `proportion-bar`: 2 to 4 parts in one bar.
-- `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
+- `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-with-table-fallback`: the rules for the summary and the data table.
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

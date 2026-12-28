@@ -12,7 +12,7 @@ Example: a security posture score for 2 accounts across 5 domains, each scored f
 ## When not to use
 
 - Comparing values across categories: use `grouped-bar-chart`. Bars on a common baseline are easier to compare than points around a circle, and the area of a radar shape changes with the order of the axes.
-- More than 2 series, or a comparison where each series needs its own reading: use small multiples. Draw 1 small `bar-chart` for each series, or 1 `chart-card` for each series in a `cf-grid`.
+- More than 2 series, or a comparison where each series needs its own reading: use small multiples. Draw 1 small `bar-chart` for each series, or 1 `chart-layout` for each series in a `cf-grid`.
 - More than 6 axes, or fewer than 3: use `bar-chart` or `grouped-bar-chart`. The component draws a note instead of the chart.
 - Axes with different units or different scales.
 - Exact values: use `bar-chart`. The radar chart has no value labels on the plot.
@@ -44,7 +44,7 @@ Example: a security posture score for 2 accounts across 5 domains, each scored f
 
 - `grouped-bar-chart`: the form to use first for comparing series across categories.
 - `bar-chart`: 1 small chart for each series, for small multiples, and exact values.
-- `chart-card`: the card that holds the chart, its title, takeaway, and freshness line. One for each series in small multiples.
+- `chart-layout`: the title, takeaway, legend, and freshness line around the chart. One for each series in small multiples.
 - `chart-with-table-fallback`: the rules for the summary and the data table.
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `line-chart`: change over time.

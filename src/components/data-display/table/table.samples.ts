@@ -10,9 +10,17 @@ const ROWS: SampleValue = [
 
 export const samples: readonly Sample[] = [
   {
-    name: 'Status pills and changes',
+    name: 'Status pills, changes and a subtotal',
     tag: 'cf-table',
-    settings: { caption: 'Cost by workload', captionNote: 'Monthly costs in US dollars, November 2026', columns: COLUMNS, rows: ROWS },
+    settings: {
+      caption: 'Cost by workload',
+      captionNote: 'Monthly costs in US dollars, November 2026',
+      columns: COLUMNS,
+      rows: ROWS,
+      totalsLabel: 'Subtotal, 4 workloads',
+      totals: ['', '', '$23,895'],
+      subtotal: true,
+    },
     html: '',
   },
   {
