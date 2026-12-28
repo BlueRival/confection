@@ -95,6 +95,8 @@ each spec file.
 | callouts/callout                             | [elements/components/callouts/callout.md](elements/components/callouts/callout.md)                                                         |
 | callouts/recommendation-block                | [elements/components/callouts/recommendation-block.md](elements/components/callouts/recommendation-block.md)                               |
 | callouts/source-reference-line               | [elements/components/callouts/source-reference-line.md](elements/components/callouts/source-reference-line.md)                             |
+| canvases/diagram-canvas                      | [elements/components/canvases/diagram-canvas.md](elements/components/canvases/diagram-canvas.md)                                           |
+| canvases/document-canvas                     | [elements/components/canvases/document-canvas.md](elements/components/canvases/document-canvas.md)                                         |
 | cards/card                                   | [elements/components/cards/card.md](elements/components/cards/card.md)                                                                     |
 | cards/metric-card                            | [elements/components/cards/metric-card.md](elements/components/cards/metric-card.md)                                                       |
 | content/address-block                        | [elements/components/content/address-block.md](elements/components/content/address-block.md)                                               |
@@ -181,7 +183,6 @@ each spec file.
 | data-visualization/treemap                   | [elements/components/data-visualization/treemap.md](elements/components/data-visualization/treemap.md)                                     |
 | data-visualization/waterfall-chart           | [elements/components/data-visualization/waterfall-chart.md](elements/components/data-visualization/waterfall-chart.md)                     |
 | diagram/connector                            | [elements/components/diagram/connector.md](elements/components/diagram/connector.md)                                                       |
-| diagram/diagram-canvas                       | [elements/components/diagram/diagram-canvas.md](elements/components/diagram/diagram-canvas.md)                                             |
 | diagram/diagram-group                        | [elements/components/diagram/diagram-group.md](elements/components/diagram/diagram-group.md)                                               |
 | diagram/diagram-legend                       | [elements/components/diagram/diagram-legend.md](elements/components/diagram/diagram-legend.md)                                             |
 | diagram/diagram-node                         | [elements/components/diagram/diagram-node.md](elements/components/diagram/diagram-node.md)                                                 |

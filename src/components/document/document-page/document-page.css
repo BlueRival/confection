@@ -229,3 +229,49 @@
   size: ledger landscape;
   margin: 0;
 }
+
+/* The papers of a document canvas. Its own styles choose the page by name, and a page can only be set by the styles of the whole document. */
+@page letter-portrait {
+  size: letter portrait;
+  margin: 0;
+}
+
+@page letter-landscape {
+  size: letter landscape;
+  margin: 0;
+}
+
+@page legal-portrait {
+  size: legal portrait;
+  margin: 0;
+}
+
+@page legal-landscape {
+  size: legal landscape;
+  margin: 0;
+}
+
+@page tabloid-portrait {
+  size: ledger portrait;
+  margin: 0;
+}
+
+@page a4-portrait {
+  size: a4 portrait;
+  margin: 0;
+}
+
+@page a4-landscape {
+  size: a4 landscape;
+  margin: 0;
+}
+
+@page a3-portrait {
+  size: a3 portrait;
+  margin: 0;
+}
+
+@page a3-landscape {
+  size: a3 landscape;
+  margin: 0;
+}

@@ -39,6 +39,7 @@ import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
+import { PaperMargins, PaperOrientation, PaperSize } from "./components/canvases/document-canvas/document-canvas.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
@@ -131,6 +132,7 @@ export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
+export { PaperMargins, PaperOrientation, PaperSize } from "./components/canvases/document-canvas/document-canvas.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
@@ -4012,6 +4014,56 @@ export namespace Components {
           * The name of the value column in the table of the data. Without it, the text `change` of the language of the page: "Change" in English.
          */
         "valueLabel"?: string;
+    }
+    /**
+     * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
+     * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
+     * each sheet is one page.
+     * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+     * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
+     * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
+     */
+    interface CfDocumentCanvas {
+        /**
+          * Leaves out the header and the footer of the first sheet, for a cover. It still counts as page 1.
+          * @default false
+         */
+        "cover": boolean;
+        /**
+          * The text at the start of every footer, such as the classification.
+          * @default ''
+         */
+        "footerStart": string;
+        /**
+          * The text at the end of every header, such as the name of the section.
+          * @default ''
+         */
+        "headerEnd": string;
+        /**
+          * The text at the start of every header, such as the title of the document.
+          * @default ''
+         */
+        "headerStart": string;
+        /**
+          * Leaves out the page number at the end of every footer.
+          * @default false
+         */
+        "hidePageNumbers": boolean;
+        /**
+          * The empty edge of a sheet: normal, 1 inch, or narrow, half an inch.
+          * @default 'normal'
+         */
+        "margins": PaperMargins;
+        /**
+          * How the paper is turned: portrait or landscape.
+          * @default 'portrait'
+         */
+        "orientation": PaperOrientation;
+        /**
+          * The size of the paper: letter, legal, tabloid, a4 or a3.
+          * @default 'letter'
+         */
+        "size": PaperSize;
     }
     /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
@@ -11425,6 +11477,10 @@ export interface CfDivergingBarChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfDivergingBarChartElement;
 }
+export interface CfDocumentCanvasCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfDocumentCanvasElement;
+}
 export interface CfDrawerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfDrawerElement;
@@ -13019,6 +13075,31 @@ declare global {
     var HTMLCfDivergingBarChartElement: {
         prototype: HTMLCfDivergingBarChartElement;
         new (): HTMLCfDivergingBarChartElement;
+    };
+    interface HTMLCfDocumentCanvasElementEventMap {
+        "cf-pages-change": { pages: number };
+    }
+    /**
+     * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
+     * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
+     * each sheet is one page.
+     * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+     * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
+     * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
+     */
+    interface HTMLCfDocumentCanvasElement extends Components.CfDocumentCanvas, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfDocumentCanvasElementEventMap>(type: K, listener: (this: HTMLCfDocumentCanvasElement, ev: CfDocumentCanvasCustomEvent<HTMLCfDocumentCanvasElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfDocumentCanvasElementEventMap>(type: K, listener: (this: HTMLCfDocumentCanvasElement, ev: CfDocumentCanvasCustomEvent<HTMLCfDocumentCanvasElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfDocumentCanvasElement: {
+        prototype: HTMLCfDocumentCanvasElement;
+        new (): HTMLCfDocumentCanvasElement;
     };
     interface HTMLCfDrawerElementEventMap {
         "cf-open": void;
@@ -15849,6 +15930,7 @@ declare global {
         "cf-diagram-legend-item": HTMLCfDiagramLegendItemElement;
         "cf-diagram-node": HTMLCfDiagramNodeElement;
         "cf-diverging-bar-chart": HTMLCfDivergingBarChartElement;
+        "cf-document-canvas": HTMLCfDocumentCanvasElement;
         "cf-drawer": HTMLCfDrawerElement;
         "cf-drill-down": HTMLCfDrillDownElement;
         "cf-dropdown-menu": HTMLCfDropdownMenuElement;
@@ -19925,6 +20007,60 @@ declare namespace LocalJSX {
           * The name of the value column in the table of the data. Without it, the text `change` of the language of the page: "Change" in English.
          */
         "valueLabel"?: string;
+    }
+    /**
+     * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
+     * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
+     * each sheet is one page.
+     * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+     * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
+     * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
+     */
+    interface CfDocumentCanvas {
+        /**
+          * Leaves out the header and the footer of the first sheet, for a cover. It still counts as page 1.
+          * @default false
+         */
+        "cover"?: boolean;
+        /**
+          * The text at the start of every footer, such as the classification.
+          * @default ''
+         */
+        "footerStart"?: string;
+        /**
+          * The text at the end of every header, such as the name of the section.
+          * @default ''
+         */
+        "headerEnd"?: string;
+        /**
+          * The text at the start of every header, such as the title of the document.
+          * @default ''
+         */
+        "headerStart"?: string;
+        /**
+          * Leaves out the page number at the end of every footer.
+          * @default false
+         */
+        "hidePageNumbers"?: boolean;
+        /**
+          * The empty edge of a sheet: normal, 1 inch, or narrow, half an inch.
+          * @default 'normal'
+         */
+        "margins"?: PaperMargins;
+        /**
+          * The document has another number of pages. detail: { pages }.
+         */
+        "onCf-pages-change"?: (event: CfDocumentCanvasCustomEvent<{ pages: number }>) => void;
+        /**
+          * How the paper is turned: portrait or landscape.
+          * @default 'portrait'
+         */
+        "orientation"?: PaperOrientation;
+        /**
+          * The size of the paper: letter, legal, tabloid, a4 or a3.
+          * @default 'letter'
+         */
+        "size"?: PaperSize;
     }
     /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
@@ -28140,6 +28276,16 @@ declare namespace LocalJSX {
         "positiveLabel": string;
         "negativeLabel": string;
     }
+    interface CfDocumentCanvasAttributes {
+        "size": PaperSize;
+        "orientation": PaperOrientation;
+        "margins": PaperMargins;
+        "headerStart": string;
+        "headerEnd": string;
+        "footerStart": string;
+        "hidePageNumbers": boolean;
+        "cover": boolean;
+    }
     interface CfDrawerAttributes {
         "open": boolean;
         "heading": string;
@@ -29590,6 +29736,7 @@ declare namespace LocalJSX {
         "cf-diagram-legend-item": Omit<CfDiagramLegendItem, keyof CfDiagramLegendItemAttributes> & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes]?: CfDiagramLegendItem[K] } & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes as `attr:${K}`]?: CfDiagramLegendItemAttributes[K] } & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes as `prop:${K}`]?: CfDiagramLegendItem[K] };
         "cf-diagram-node": Omit<CfDiagramNode, keyof CfDiagramNodeAttributes> & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes]?: CfDiagramNode[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `attr:${K}`]?: CfDiagramNodeAttributes[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `prop:${K}`]?: CfDiagramNode[K] };
         "cf-diverging-bar-chart": Omit<CfDivergingBarChart, keyof CfDivergingBarChartAttributes> & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes]?: CfDivergingBarChart[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `attr:${K}`]?: CfDivergingBarChartAttributes[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `prop:${K}`]?: CfDivergingBarChart[K] };
+        "cf-document-canvas": Omit<CfDocumentCanvas, keyof CfDocumentCanvasAttributes> & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes]?: CfDocumentCanvas[K] } & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes as `attr:${K}`]?: CfDocumentCanvasAttributes[K] } & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes as `prop:${K}`]?: CfDocumentCanvas[K] };
         "cf-drawer": Omit<CfDrawer, keyof CfDrawerAttributes> & { [K in keyof CfDrawer & keyof CfDrawerAttributes]?: CfDrawer[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `attr:${K}`]?: CfDrawerAttributes[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `prop:${K}`]?: CfDrawer[K] };
         "cf-drill-down": Omit<CfDrillDown, keyof CfDrillDownAttributes> & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes]?: CfDrillDown[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `attr:${K}`]?: CfDrillDownAttributes[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `prop:${K}`]?: CfDrillDown[K] };
         "cf-dropdown-menu": Omit<CfDropdownMenu, keyof CfDropdownMenuAttributes> & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes]?: CfDropdownMenu[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `attr:${K}`]?: CfDropdownMenuAttributes[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `prop:${K}`]?: CfDropdownMenu[K] };
@@ -30314,6 +30461,15 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
              */
             "cf-diverging-bar-chart": LocalJSX.IntrinsicElements["cf-diverging-bar-chart"] & JSXBase.HTMLAttributes<HTMLCfDivergingBarChartElement>;
+            /**
+             * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
+             * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
+             * each sheet is one page.
+             * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+             * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
+             * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
+             */
+            "cf-document-canvas": LocalJSX.IntrinsicElements["cf-document-canvas"] & JSXBase.HTMLAttributes<HTMLCfDocumentCanvasElement>;
             /**
              * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
              * dialog element and `showModal()`.
