@@ -2,7 +2,8 @@
 // library-tests/types.test.ts compiles this file as an application would, and builder/tsconfig.json leaves it out of the type check of the project.
 import 'confection';
 import { CfButton as CfButtonOfAstro, CfDataTable as CfDataTableOfAstro } from 'confection/astro/components';
-import type { CfButton as CfButtonOfEmber } from 'confection/ember';
+import type { CfButton as CfButtonOfEmber, CfModalDialog as CfModalDialogOfEmber } from 'confection/ember';
+import { CfButton as CfButtonOfSolid, CfModalDialog as CfModalDialogOfSolid } from 'confection/solid';
 
 const button = document.createElement('cf-button');
 button.variant = 'loud'; // does not compile: a variant is one of the listed values
@@ -50,3 +51,10 @@ CfButtonOfAstro({ onClick: () => true }); // does not compile: Astro has no hand
 
 const inEmber: Partial<(typeof CfButtonOfEmber)['signature']['Args']> = { variant: 'secondary' };
 inEmber.variant = 'secnodary'; // does not compile: the variant is not one of the button
+
+CfButtonOfSolid({ variant: 'secondary', id: 'save', onClick: (event) => event.currentTarget.variant });
+CfButtonOfSolid({ variant: 'secnodary' }); // does not compile: the variant is not one of the button
+CfModalDialogOfSolid({ heading: 'Delete?', onCfClose: (event) => event.detail.reason });
+CfModalDialogOfSolid({ heading: 'Delete?', onCfClose: (event) => event.detail.by }); // does not compile: the event carries no such detail
+const dialogInEmber: Partial<(typeof CfModalDialogOfEmber)['signature']['Args']> = { onCfClose: (event) => event.detail.reason };
+dialogInEmber.onCfClose = (event) => event.detail.by; // does not compile: the event carries no such detail

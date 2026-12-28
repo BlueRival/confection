@@ -1,7 +1,7 @@
 {
   "name": "confection",
   "version": "0.35.1",
-  "description": "Web components for React, Vue, Angular, Astro and plain HTML, built to match any brand from one config.",
+  "description": "Web components for React, Vue, Angular, Astro, Ember, SolidJS and plain HTML, built to match any brand from one config.",
   "keywords": [
     "web-components",
     "custom-elements",
@@ -14,6 +14,7 @@
     "vue",
     "angular",
     "ember-addon",
+    "solidjs",
     "stencil"
   ],
   "homepage": "https://bluerival.com/oss/confection",
@@ -99,6 +100,10 @@
       "types": "./dist/ember/index.d.ts",
       "import": "./dist/ember/index.js"
     },
+    "./solid": {
+      "types": "./dist/solid/index.d.ts",
+      "import": "./dist/solid/index.js"
+    },
     "./email": {
       "types": "./dist/email/index.d.ts",
       "import": "./dist/email/index.js"
@@ -137,6 +142,7 @@
     "ember-source": ">=7.0.0",
     "react": "^18.0.0 || ^19.0.0",
     "rxjs": "^7.0.0",
+    "solid-js": "^1.9.0",
     "vue": "^3.4.38"
   },
   "peerDependenciesMeta": {
@@ -153,6 +159,9 @@
       "optional": true
     },
     "rxjs": {
+      "optional": true
+    },
+    "solid-js": {
       "optional": true
     },
     "vue": {

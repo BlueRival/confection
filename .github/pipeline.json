@@ -53,8 +53,8 @@
       "on": [{ "node": "26" }]
     },
     {
-      "name": "Trial applications, React, Vue and Astro",
-      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium firefox webkit\" test:trial -- --project react-vue-astro",
+      "name": "Trial applications, React, Vue, Astro and SolidJS",
+      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium firefox webkit\" test:trial -- --project react-vue-astro-solid",
       "on": [{ "node": "26" }]
     }
   ],

@@ -23,6 +23,7 @@ describe('the package.json of a library', () => {
       'ember-source',
       'react',
       'rxjs',
+      'solid-js',
       'vue',
     ]);
     expect(peerDependenciesMeta).toEqual(Object.fromEntries(Object.keys(Object(peerDependencies)).map((name) => [name, { optional: true }])));
@@ -32,7 +33,13 @@ describe('the package.json of a library', () => {
     const { exports, peerDependencies } = library({ angular: false });
     expect(Object.keys(Object(exports))).not.toContain('./angular');
     expect(Object.keys(Object(exports))).toContain('./react');
-    expect(Object.keys(Object(peerDependencies)).toSorted((a, b) => a.localeCompare(b, 'en'))).toEqual(['astro', 'ember-source', 'react', 'vue']);
+    expect(Object.keys(Object(peerDependencies)).toSorted((a, b) => a.localeCompare(b, 'en'))).toEqual([
+      'astro',
+      'ember-source',
+      'react',
+      'solid-js',
+      'vue',
+    ]);
   });
 
   it('keeps the version and the private setting that the user gave the last build', () => {

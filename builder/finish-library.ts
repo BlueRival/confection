@@ -5,6 +5,7 @@ import { build } from 'esbuild';
 import path from 'node:path';
 import { z } from 'zod';
 import { DESCRIPTION_FILE, SOURCE_ITEMS_FILE, sourceItemsSchema } from './boundaries/library-description.ts';
+import { SOLID_FOLDER, SOLID_RUNTIME, solidFiles } from './builders/solid/components.ts';
 import { stencilDocsSchema } from './boundaries/stencil-docs.ts';
 import { ASTRO_FOLDER, ASTRO_RUNTIME, astroFiles } from './builders/astro/components.ts';
 import { EMBER_FOLDER, EMBER_RUNTIME, emberFiles } from './builders/ember/components.ts';
@@ -124,14 +125,17 @@ function writeEntry(folder: string, files: ReadonlyMap<string, string>): void {
   }
 }
 
-// The entries for Astro and Ember, whose components the build of the application compiles: a component for each tag, and what they run.
-async function writeCompiledEntries(root: string): Promise<void> {
-  const [astro, ember] = [path.join(root, 'dist', ASTRO_FOLDER), path.join(root, 'dist', EMBER_FOLDER)];
+// The entries that this builder writes itself, for Astro, Ember and SolidJS: a component for each tag, and what they run.
+async function writeOwnEntries(root: string): Promise<void> {
   const { components } = stencilDocsSchema.parse(JSON.parse(read(root, 'dist', 'docs.json')));
   const { name } = packageSchema.parse(JSON.parse(read(root, 'package.json')));
-  await Promise.all([bundle(root, 'astro', path.join(astro, ASTRO_RUNTIME)), bundle(root, 'ember', path.join(ember, EMBER_RUNTIME))]);
-  writeEntry(astro, astroFiles(components));
-  writeEntry(ember, emberFiles(components, name));
+  const entries = [
+    { folder: ASTRO_FOLDER, runtime: ASTRO_RUNTIME, files: astroFiles(components) },
+    { folder: EMBER_FOLDER, runtime: EMBER_RUNTIME, files: emberFiles(components, name) },
+    { folder: SOLID_FOLDER, runtime: SOLID_RUNTIME, files: solidFiles(components) },
+  ];
+  await Promise.all(entries.map(async ({ folder, runtime }) => await bundle(root, folder, path.join(root, 'dist', folder, runtime))));
+  entries.forEach(({ folder, files }) => writeEntry(path.join(root, 'dist', folder), files));
 }
 
 const TYPES_END = '.d.ts';
@@ -173,7 +177,7 @@ export async function finishLibrary(root: string): Promise<void> {
   writeRuntimes(root);
   fs.copyFileSync(path.join(COMPILED_FOLDER, LICENSES_FILE), path.join(root, 'dist', LICENSES_FILE));
   await writeEmail(root);
-  await writeCompiledEntries(root);
+  await writeOwnEntries(root);
   writeDescription(root);
   writeStyles(root);
   // The token values of both themes as a module of the package, with its types.

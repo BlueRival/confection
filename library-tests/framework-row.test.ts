@@ -54,7 +54,7 @@ describe.each(ENGINE_NAMES)('the row of frameworks in %s', (engine) => {
 
   it('is read once, and stops with its button', async () => {
     const page = await open('no-preference');
-    expect(await page.getByRole('listitem').count()).toBe(8);
+    expect(await page.getByRole('listitem').count()).toBe(9);
     const button = page.getByRole('button', { name: 'Pause' });
     await button.click();
     expect(await button.getAttribute('aria-pressed')).toBe('true');
@@ -70,10 +70,10 @@ describe.each(ENGINE_NAMES)('the row of frameworks in %s', (engine) => {
   it('has a link to the home page of each framework', async () => {
     const page = await open('no-preference');
     const links = await page.locator('.confection-frameworks-row a').evaluateAll((all) => all.map((link) => link.getAttribute('href') ?? ''));
-    expect(links).toHaveLength(32);
+    expect(links).toHaveLength(36);
     expect(links.every((href) => href.startsWith('https://'))).toBe(true);
-    expect(new Set(links).size).toBe(8);
-    expect(await page.getByRole('link').count()).toBe(8);
+    expect(new Set(links).size).toBe(9);
+    expect(await page.getByRole('link').count()).toBe(9);
     await page.close();
   });
 

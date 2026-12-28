@@ -1,7 +1,7 @@
 // The entry of the library for Ember: one component for each tag, in the format of an Ember addon. The build of the application compiles the templates.
 // Decided here, without a file.
 import type { DocsComponent } from '../../boundaries/stencil-docs.ts';
-import { componentName } from '../component-name.ts';
+import { componentName, SETTINGS_TYPE } from '../component-name.ts';
 
 /** The folder of the entry in the library, and the file in it that needs nothing of Ember. */
 export const EMBER_FOLDER = 'ember';
@@ -51,9 +51,9 @@ export const ${name} = setComponentTemplate(
 
 const TYPES = `import type { TemplateOnlyComponent } from '${EMBER}/component/template-only';
 import type { JSX } from '../html/index.js';
-type Component<Own, Tag extends keyof HTMLElementTagNameMap> = TemplateOnlyComponent<{
+${SETTINGS_TYPE}type Component<Own, Tag extends keyof HTMLElementTagNameMap> = TemplateOnlyComponent<{
   Element: HTMLElementTagNameMap[Tag];
-  Args: Own;
+  Args: Settings<Own>;
   Blocks: { default: [] };
 }>;
 `;

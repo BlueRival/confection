@@ -1,0 +1,24 @@
+{
+  "name": "trial-solid",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "library": "confection build brand.json --out packages/design-system && npm install --no-audit --no-fund ./packages/design-system",
+    "build": "tsc && vite build",
+    "start": "vite"
+  },
+  "dependencies": {
+    "solid-js": "1.9.21"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vite-plugin-solid": "2.11.17"
+  },
+  "overrides": {
+    "babel-plugin-jsx-dom-expressions": {
+      "parse5": "8.1.1"
+    }
+  }
+}
