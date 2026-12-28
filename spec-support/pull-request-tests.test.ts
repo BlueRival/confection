@@ -29,6 +29,15 @@ it('are the framework tests of every engine, and every trial application', () =>
   expect(['angular-html', 'react-vue'].flatMap((name) => name.split('-')).toSorted()).toEqual(APPLICATIONS.toSorted());
 });
 
+// A machine takes one part of the files: 1/2 is the first of two.
+it('are every part of the library tests, each once', () => {
+  const parts = commands
+    .filter((command) => command.includes('test:packaging'))
+    .map((command) => /--shard=(\d+)\/(\d+)$/u.exec(command)?.slice(1) ?? []);
+  expect(parts.length).toBeGreaterThan(1);
+  expect(parts).toEqual(parts.map((_, index) => [String(index + 1), String(parts.length)]));
+});
+
 // Both run at the same time, and vitest empties the folder of a run when it starts.
 it('write the coverage of the units and of the components in folders that do not hold each other', () => {
   const folders = ['vitest.config.ts', 'vitest.spec.config.ts'].map((file) => /reportsDirectory: '([^']+)'/u.exec(read(file))?.[1] ?? 'coverage');
