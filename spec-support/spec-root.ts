@@ -11,8 +11,6 @@ export const SPEC_SOURCE = path.join(SPEC_ROOT, 'src');
 export const SPEC_GENERATED = path.join(SPEC_SOURCE, 'generated');
 /** The compiled components: one module for each tag, which defines the tag when it is imported. */
 export const SPEC_COMPILED = path.join(SPEC_ROOT, 'compiled');
-/** The token files of the spec files, as the engines write them. */
-export const SPEC_TOKEN_FILES = path.join(SPEC_ROOT, '.build', 'foundations', 'tokens');
 /** The prefix the source is written with, which is the prefix of the config of the spec files. */
 export const PREFIX = 'cf';
 /** How the name of a spec file ends. */
