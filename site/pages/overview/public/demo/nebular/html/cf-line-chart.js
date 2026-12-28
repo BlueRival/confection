@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-CP19awLe.js";const t=o;const a=s;export{t as CfLineChart,a as defineCustomElement};
+import{C as o,d as s}from"./p-Ali8TgGB.js";const t=o;const p=s;export{t as CfLineChart,p as defineCustomElement};
 //# sourceMappingURL=cf-line-chart.js.map

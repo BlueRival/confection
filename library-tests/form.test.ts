@@ -42,7 +42,16 @@ describe.each(ENGINE_NAMES)('a form in %s', (engine) => {
       });
       Object.assign(form ?? {}, {
         rules: {
-          user: { required: true, check: (name: string) => new Promise((done) => setTimeout(done, 700, name === 'sam' ? 'This name is taken' : '')) },
+          user: {
+            required: true,
+            // The mock server answers at once, or when the event "server-answers" comes while the page is marked as waiting for it.
+            check: async (name: string) => {
+              if (document.body.dataset['server'] === 'waits') {
+                await new Promise((done) => document.addEventListener('server-answers', done, { once: true }));
+              }
+              return name === 'sam' ? 'This name is taken' : '';
+            },
+          },
           phone: { show: { contact: 'phone' }, required: true },
           end: { after: { field: 'start' } },
           seats: { min: 2 },
@@ -69,6 +78,7 @@ describe.each(ENGINE_NAMES)('a form in %s', (engine) => {
   };
 
   it('shows a field by an answer, sends it only while it is shown, and waits for a slow server before the page gets the submit', async () => {
+    await page.evaluate(() => Object.assign(document.body.dataset, { server: 'waits' }));
     await type('user', 'ann');
     await page.locator('#contact input[value="phone"]').check();
     await expect.poll(() => page.locator('#phone').isVisible()).toBe(true);
@@ -79,6 +89,10 @@ describe.each(ENGINE_NAMES)('a form in %s', (engine) => {
     await page.locator('#send').click();
     await expect.poll(() => page.locator('#form [part="status"]').innerText()).toBe('Checking your answers');
     expect(await sent()).toBeUndefined();
+    await page.evaluate(() => {
+      delete document.body.dataset['server'];
+      document.dispatchEvent(new Event('server-answers'));
+    });
     await expect.poll(sent).toBe('[user contact start end seats note]');
     await expect.poll(() => page.locator('#form [part="status"]').innerText()).toBe('');
   });

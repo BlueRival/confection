@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-ClurKz4u.js";const r=o;const t=s;export{r as CfPageHeader,t as defineCustomElement};
+import{C as o,d as s}from"./p-E-JTdHck.js";const t=o;const c=s;export{t as CfPageHeader,c as defineCustomElement};
 //# sourceMappingURL=cf-page-header.js.map

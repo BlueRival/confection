@@ -1,0 +1,2 @@
+const n=n=>n.toLocaleLowerCase().split(/\s+/).filter(Boolean);const e=(n,e)=>e.map((e=>String(n[e]??"").toLocaleLowerCase())).join(" ");const t=(t,r,o)=>{const s=e(t,r);return o.flatMap(n).every((n=>s.includes(n)))};function r(n,{key:e,search:r,values:o},s){if(r){return t(n,e?[e]:s,o)}return e!==undefined&&o.includes(String(n[e]??""))}function o(n,e,t){const o=t.filter((({key:e})=>e===undefined||n.some((n=>e in n))));return n.filter((n=>o.every((t=>r(n,t,e)))))}export{o as f};
+//# sourceMappingURL=p-CU1KMiHc.js.map
