@@ -42,7 +42,7 @@ export class CfSplitter {
 
   private readonly handle = new SplitHandle(
     {
-      host: this.host,
+      host: () => this.host,
       box: () => this.host.shadowRoot?.querySelector<HTMLElement>('[part="base"]') ?? null,
       size: () => ({ now: this.within(this.size), least: this.min, greatest: this.max }),
       resize: (size) => this.resize(size),

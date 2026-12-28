@@ -5,7 +5,8 @@ import { textOf } from '../language/language';
 
 /** Two panes with a handle between them. The size is the percent of the whole that one of them takes. */
 export interface Split {
-  readonly host: HTMLElement;
+  /** The component. A function, because a server gives a component its element only after it is made. */
+  host(): HTMLElement;
   /** The box that the two panes share. */
   box(): HTMLElement | null;
   /** The size now, and the least and the greatest that the handle can give. */
@@ -45,7 +46,7 @@ export class SplitHandle {
   }
 
   private isRtl(): boolean {
-    return getComputedStyle(this.split.host).direction === 'rtl';
+    return getComputedStyle(this.split.host()).direction === 'rtl';
   }
 
   private hold(isDragging: boolean): void {
@@ -93,7 +94,7 @@ export class SplitHandle {
     if (!box || (key !== on && key !== back)) {
       return 0;
     }
-    const step = (tokenPx(this.split.host, '--cf-space-200') / (isStacked ? box.height : box.width)) * 100;
+    const step = (tokenPx(this.split.host(), '--cf-space-200') / (isStacked ? box.height : box.width)) * 100;
     return (key === on) === (this.split.sized === 'start') ? step : -step;
   }
 
@@ -115,7 +116,7 @@ export class SplitHandle {
   };
 
   render({ label, controls }: HandleNames): VNode {
-    const { host } = this.split;
+    const host = this.split.host();
     const { now, least, greatest } = this.split.size();
     const size = Math.round(now);
     return (

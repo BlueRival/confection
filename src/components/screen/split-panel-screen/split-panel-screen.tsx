@@ -78,7 +78,7 @@ export class CfSplitPanelScreen {
 
   private readonly handle = new SplitHandle(
     {
-      host: this.host,
+      host: () => this.host,
       box: () => this.body(),
       size: () => ({ now: this.size, least: MIN, greatest: MAX }),
       resize: (size) => this.setSize(size),
