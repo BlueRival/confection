@@ -427,7 +427,13 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`chat\`](?path=/docs/components-data-display-chat--docs): holds the messages, and stays at the newest one.
 - [\`avatar\`](?path=/docs/components-media-avatar--docs): the picture of the person.
-- [\`code-block\`](?path=/docs/components-content-code-block--docs): code in a message.`,components:{"cf-chat-message":{attributes:{author:`author`,continued:`continued`,datetime:`datetime`,own:`own`,state:`state`,time:`time`},defaults:{author:``,continued:!1,datetime:``,own:!1,state:`sent`,time:``}}},events:[`cf-retry`]}}},u={name:`From another person`,args:{author:`Mara Lind`,continued:!1,datetime:`2026-10-30T09:41`,own:!1,state:`sent`,time:`9:41 AM`,innerHTML:`<cf-avatar slot="avatar" name="Mara Lind" color="pink-20" size="sm" decorative></cf-avatar>
+- [\`code-block\`](?path=/docs/components-content-code-block--docs): code in a message.`,components:{"cf-chat-message":{attributes:{author:`author`,continued:`continued`,datetime:`datetime`,own:`own`,state:`state`,time:`time`},defaults:{author:``,continued:!1,datetime:``,own:!1,state:`sent`,time:``}}},events:[`cf-retry`]}}},u={name:`From another person`,args:{author:`Mara Lind`,continued:!1,datetime:`2026-10-30T09:41`,own:!1,state:`sent`,time:`9:41 AM`,innerHTML:`<cf-avatar
+  slot="avatar"
+  name="Mara Lind"
+  color="charcoal-20"
+  size="sm"
+  decorative
+></cf-avatar>
 <p>Hello, my order came today, but one of the lamps is broken.</p>`},parameters:{confection:{tag:`cf-chat-message`}}},d={name:`From the user, and not sent`,args:{author:``,continued:!1,datetime:`2026-10-30T09:43`,own:!0,state:`failed`,time:`9:43 AM`,innerHTML:`<p>I'm sorry about that. A new lamp goes out today.</p>`},parameters:{confection:{tag:`cf-chat-message`}}},f={name:`Still being written`,args:{author:`Assistant`,continued:!1,datetime:``,own:!1,state:`writing`,time:``,innerHTML:`<cf-avatar slot="avatar" name="Assistant" neutral size="sm" decorative></cf-avatar>`},parameters:{confection:{tag:`cf-chat-message`}}},ue=[`Sample1`,`Sample2`,`Sample3`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
   "name": "From another person",
   "args": {
@@ -437,7 +443,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     "own": false,
     "state": "sent",
     "time": "9:41 AM",
-    "innerHTML": "<cf-avatar slot=\\"avatar\\" name=\\"Mara Lind\\" color=\\"pink-20\\" size=\\"sm\\" decorative></cf-avatar>\\n<p>Hello, my order came today, but one of the lamps is broken.</p>"
+    "innerHTML": "<cf-avatar\\n  slot=\\"avatar\\"\\n  name=\\"Mara Lind\\"\\n  color=\\"charcoal-20\\"\\n  size=\\"sm\\"\\n  decorative\\n></cf-avatar>\\n<p>Hello, my order came today, but one of the lamps is broken.</p>"
   },
   "parameters": {
     "confection": {
@@ -516,7 +522,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   <cf-avatar
     slot="avatar"
     name="Mara Lind"
-    color="pink-20"
+    color="charcoal-20"
     size="sm"
     decorative
   ></cf-avatar>
@@ -526,7 +532,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   <cf-avatar
     slot="avatar"
     name="Mara Lind"
-    color="pink-20"
+    color="charcoal-20"
     size="sm"
     decorative
   ></cf-avatar>
@@ -542,7 +548,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   <cf-avatar
     slot="avatar"
     name="Mara Lind"
-    color="pink-20"
+    color="charcoal-20"
     size="sm"
     decorative
   ></cf-avatar>
@@ -577,7 +583,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   "name": "Two people",
   "args": {
     "label": "Conversation with Mara Lind",
-    "innerHTML": "<cf-chat-message author=\\"Mara Lind\\" time=\\"9:41 AM\\" datetime=\\"2026-10-30T09:41\\">\\n  <cf-avatar\\n    slot=\\"avatar\\"\\n    name=\\"Mara Lind\\"\\n    color=\\"pink-20\\"\\n    size=\\"sm\\"\\n    decorative\\n  ></cf-avatar>\\n  <p>Hello, my order came today, but one of the lamps is broken.</p>\\n</cf-chat-message>\\n<cf-chat-message author=\\"Mara Lind\\" time=\\"9:41 AM\\" datetime=\\"2026-10-30T09:41\\">\\n  <cf-avatar\\n    slot=\\"avatar\\"\\n    name=\\"Mara Lind\\"\\n    color=\\"pink-20\\"\\n    size=\\"sm\\"\\n    decorative\\n  ></cf-avatar>\\n  <p>Can you send a new one?</p>\\n</cf-chat-message>\\n<cf-chat-message own time=\\"9:43 AM\\" datetime=\\"2026-10-30T09:43\\">\\n  <p>\\n    I'm sorry about that. A new lamp goes out today, and you can keep the broken\\n    one.\\n  </p>\\n</cf-chat-message>\\n<cf-chat-message author=\\"Mara Lind\\" state=\\"writing\\">\\n  <cf-avatar\\n    slot=\\"avatar\\"\\n    name=\\"Mara Lind\\"\\n    color=\\"pink-20\\"\\n    size=\\"sm\\"\\n    decorative\\n  ></cf-avatar>\\n</cf-chat-message>"
+    "innerHTML": "<cf-chat-message author=\\"Mara Lind\\" time=\\"9:41 AM\\" datetime=\\"2026-10-30T09:41\\">\\n  <cf-avatar\\n    slot=\\"avatar\\"\\n    name=\\"Mara Lind\\"\\n    color=\\"charcoal-20\\"\\n    size=\\"sm\\"\\n    decorative\\n  ></cf-avatar>\\n  <p>Hello, my order came today, but one of the lamps is broken.</p>\\n</cf-chat-message>\\n<cf-chat-message author=\\"Mara Lind\\" time=\\"9:41 AM\\" datetime=\\"2026-10-30T09:41\\">\\n  <cf-avatar\\n    slot=\\"avatar\\"\\n    name=\\"Mara Lind\\"\\n    color=\\"charcoal-20\\"\\n    size=\\"sm\\"\\n    decorative\\n  ></cf-avatar>\\n  <p>Can you send a new one?</p>\\n</cf-chat-message>\\n<cf-chat-message own time=\\"9:43 AM\\" datetime=\\"2026-10-30T09:43\\">\\n  <p>\\n    I'm sorry about that. A new lamp goes out today, and you can keep the broken\\n    one.\\n  </p>\\n</cf-chat-message>\\n<cf-chat-message author=\\"Mara Lind\\" state=\\"writing\\">\\n  <cf-avatar\\n    slot=\\"avatar\\"\\n    name=\\"Mara Lind\\"\\n    color=\\"charcoal-20\\"\\n    size=\\"sm\\"\\n    decorative\\n  ></cf-avatar>\\n</cf-chat-message>"
   },
   "parameters": {
     "confection": {
