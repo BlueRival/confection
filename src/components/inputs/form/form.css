@@ -1,0 +1,13 @@
+@layer cf.elements {
+  .cf-form__status {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
+  }
+
+  /* The empty line stays in the page, so a screen reader hears what is written into it, and takes no room. */
+  .cf-form__status:empty {
+    position: absolute;
+  }
+}

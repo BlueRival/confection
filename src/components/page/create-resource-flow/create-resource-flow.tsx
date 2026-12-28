@@ -23,7 +23,7 @@ const ERRORS_SLOT = { class: 'cf-create-resource-flow__errors' };
  *
  * @slot - The list of existing items, normally a `cf-data-table`. It shows in the `list` view.
  * @slot fields - The fields of the form: `cf-text-input`, `cf-select`, `cf-textarea`, or `cf-radio-group` tags.
- * @slot errors - The `cf-error-summary` and the failure `cf-alert-banner`, shown above the fields.
+ * @slot errors - The failure `cf-alert-banner`, shown above the fields. A `cf-form` around the fields lists their problems itself.
  * @fires cf-open - The form opened, because the reader pressed the create button or the page called `open()`.
  * @fires cf-close - The form closed, because the reader cancelled or the page called `close()`.
  * @fires cf-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the

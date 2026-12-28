@@ -2,7 +2,7 @@
 // is wrong with its own text. This class adds what is wrong with the two together, joins the pair to the form, and
 // draws the group around them. It is in a file of its own because Stencil reads the settings of a base class only
 // through an import.
-import { State, h } from '@stencil/core';
+import { Method, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfField } from './field';
 
@@ -36,6 +36,14 @@ export abstract class CfFieldPair extends CfField {
 
   override get shownError(): string {
     return this.error || (this._left ? (this.pairProblem?.text ?? '') : '');
+  }
+
+  /** Shows what is wrong with the two answers, and gives it as texts. It moves no focus. A `form` asks this before it is sent. */
+  @Method()
+  async showProblems(): Promise<string[]> {
+    this._left = true;
+    await this.askPickers();
+    return [this.pairProblem?.text ?? '', ...this._own].filter(Boolean);
   }
 
   override componentDidRender(): void {

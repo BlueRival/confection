@@ -4,6 +4,8 @@ import type { EventEmitter, VNode } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
 import { SlotWatcher } from '../../../shared/slots';
 import { targetChecked } from './check-your-answers.helpers';
+import { ErrorSummary, focusSummary, goToField } from '../../../shared/error-summary/error-summary';
+import type { SummaryError } from '../../../shared/error-summary/error-summary';
 import { textOf } from '../../../shared/language/language';
 
 /**
@@ -18,6 +20,8 @@ import { textOf } from '../../../shared/language/language';
  * @fires cf-back - The reader chose Back.
  * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
  * @fires cf-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
+ * @part error-summary - The list of the problems.
+ * @part icon - Each icon it shows.
  * @part page - The form page that holds the heading, the sections, and the actions.
  * @part content - The region of the sections and the declaration.
  * @part declaration - The box that holds the declaration checkbox.
@@ -27,6 +31,7 @@ import { textOf } from '../../../shared/language/language';
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
+    '../../../shared/error-summary/error-summary.css',
     'check-your-answers.css',
     '../multi-step-form/multi-step-form.css',
     'check-your-answers.host.css',
@@ -67,6 +72,8 @@ export class CfCheckYourAnswers {
   @Prop({ reflect: true }) busy = false;
 
   private readonly slots = new SlotWatcher(() => this.host);
+  // True when the list of problems was asked for and is not drawn yet.
+  private focusWanted = false;
 
   connectedCallback(): void {
     this.slots.connect();
@@ -75,6 +82,20 @@ export class CfCheckYourAnswers {
   disconnectedCallback(): void {
     this.slots.disconnect();
   }
+
+  componentDidRender(): void {
+    if (this.focusWanted) {
+      this.focusWanted = false;
+      focusSummary(this.host);
+    }
+  }
+
+  private readonly pick = ({ href }: SummaryError): void => {
+    const box = this.host.shadowRoot?.querySelector<HTMLElement>(href);
+    if (box) {
+      goToField(box);
+    }
+  };
 
   /** Moves focus to the heading, for a page that shows this one after another page. */
   @Method()
@@ -108,7 +129,9 @@ export class CfCheckYourAnswers {
       return;
     }
     if (this.declarationLabel && !this.declared) {
+      this.focusWanted = !this.showError;
       this.showError = true;
+      focusSummary(this.host);
       return;
     }
     this.cfSubmit.emit();
@@ -145,7 +168,11 @@ export class CfCheckYourAnswers {
               {this.backLabel}
             </cf-button>
           ) : null}
-          <cf-error-summary slot="errors" errors={errors}></cf-error-summary>
+          {errors.length > 0 ? (
+            <div slot="errors">
+              <ErrorSummary heading={textOf(this.host, 'problem')} errors={errors} onPick={this.pick} />
+            </div>
+          ) : null}
           {this.progress > 0 ? (
             <cf-progress-bar
               slot="progress"

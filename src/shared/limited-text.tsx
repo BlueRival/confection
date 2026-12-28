@@ -42,6 +42,10 @@ export abstract class CfLimitedText extends CfTextControl {
     return this.error || (this.isOver ? textOf(this.host, 'shortenTo', { count: this.maxlength ?? 0 }) : '');
   }
 
+  override get problem(): string {
+    return this.isOver ? textOf(this.host, 'shortenTo', { count: this.maxlength ?? 0 }) : super.problem;
+  }
+
   protected override copyValidity(control: NativeControl): void {
     super.copyValidity(control);
     if (this.isOver && !this.error && control.validity?.valid) {

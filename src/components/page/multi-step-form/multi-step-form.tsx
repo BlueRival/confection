@@ -4,6 +4,8 @@ import type { EventEmitter, VNode } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
 import { ChildItems, itemText } from '../../../shared/slots';
 import { callMethod, changedName, focusIn, submitsOnEnter } from './multi-step-form.helpers';
+import { ErrorSummary, fieldAt, focusSummary, goToField } from '../../../shared/error-summary/error-summary';
+import type { SummaryError } from '../../../shared/error-summary/error-summary';
 import type { FormView, StepError } from './multi-step-form.types';
 import { textOf } from '../../../shared/language/language';
 
@@ -23,6 +25,8 @@ import { textOf } from '../../../shared/language/language';
  * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
  * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
  * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
+ * @part error-summary - The list of the problems.
+ * @part icon - Each icon it shows.
  * @part page - The form page that holds the current step.
  */
 @Component({
@@ -30,6 +34,7 @@ import { textOf } from '../../../shared/language/language';
   styleUrls: [
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
+    '../../../shared/error-summary/error-summary.css',
     'multi-step-form.css',
     '../form-page/form-page.css',
     'multi-step-form.host.css',
@@ -60,7 +65,7 @@ export class CfMultiStepForm {
   @Prop({ reflect: true, mutable: true }) view: FormView = 'step';
   /** Marks a reader who came to change one answer, so the next step is the review. The reader came from a Change link: Continue and Back return to the review page. */
   @Prop({ reflect: true, mutable: true }) returning = false;
-  /** The problems to show, as a list: `[{ href, message }]`, for the error summary. The page sets them. */
+  /** The problems to show, as a list: `[{ href, message }]`, for the list of problems above the heading. The page sets them. A step with a `cf-form` in it needs none: that form checks the step. */
   @Prop({ mutable: true }) errors: StepError[] = [];
   /** The word before the position of the step, as in "Step 2 of 5". Without it, the text `step` of the language of the page: "Step" in English. */
   @Prop() stepLabel?: string;
@@ -81,6 +86,10 @@ export class CfMultiStepForm {
   private focusName = '';
   // True when the view or the step changed after the first draw: focus moves once the new page is drawn.
   private moved = false;
+  // True when the page gave problems: focus moves to their list once it is drawn.
+  private listed = false;
+  // True while a step checks its answers, so pressing Continue twice does not skip a step.
+  private isChecking = false;
 
   connectedCallback(): void {
     this.steps.connect();
@@ -96,7 +105,16 @@ export class CfMultiStepForm {
     this.moved = true;
   }
 
+  @Watch('errors')
+  errorsChanged(): void {
+    this.listed = (this.errors ?? []).length > 0;
+  }
+
   componentDidRender(): void {
+    if (this.listed) {
+      this.listed = false;
+      focusSummary(this.host);
+    }
     if (!this.moved) {
       return;
     }
@@ -142,11 +160,40 @@ export class CfMultiStepForm {
     if (!submitsOnEnter(event)) {
       return;
     }
+    // A step may hold a form of its own, which the browser would send too.
+    event.preventDefault();
     this.host.shadowRoot?.querySelector('form')?.requestSubmit();
   };
 
-  private readonly handleContinue = (event: Event): void => {
+  private readonly pick = ({ href }: SummaryError): void => {
+    const field = fieldAt(this.host, href);
+    if (field) {
+      goToField(field);
+    }
+  };
+
+  // A step with a `form` of the library goes on only when that form finds nothing wrong.
+  private readonly handleContinue = async (event: Event): Promise<void> => {
     event.preventDefault();
+    if (!this.isChecking && (await this.isStepFine())) {
+      this.goOn();
+    }
+  };
+
+  private async isStepFine(): Promise<boolean> {
+    const form = this.steps.elements[this.step]?.querySelector('cf-form');
+    if (!form) {
+      return true;
+    }
+    this.isChecking = true;
+    try {
+      return await form.validate();
+    } finally {
+      this.isChecking = false;
+    }
+  }
+
+  private readonly goOn = (): void => {
     const proceed = !this.cfContinue.emit({ step: this.step }).defaultPrevented;
     if (!proceed) {
       return;
@@ -197,7 +244,7 @@ export class CfMultiStepForm {
     const current = steps[this.step];
     const percent = this.returning ? 100 : Math.round((this.step / Math.max(1, steps.length)) * 100);
     return (
-      <form noValidate onSubmit={this.handleContinue} onKeyDown={this.handleKeydown}>
+      <form noValidate onSubmit={(event: Event) => void this.handleContinue(event)} onKeyDown={this.handleKeydown}>
         <cf-form-page
           part="page"
           eyebrow={textOf(this.host, 'namedStepOf', { label: this.stepLabel ?? textOf(this.host, 'step'), step: this.step + 1, count: steps.length })}
@@ -209,7 +256,11 @@ export class CfMultiStepForm {
               {this.backLabel ?? textOf(this.host, 'back')}
             </cf-button>
           ) : null}
-          <cf-error-summary slot="errors" errors={this.errors}></cf-error-summary>
+          {(this.errors ?? []).length > 0 ? (
+            <div slot="errors">
+              <ErrorSummary heading={textOf(this.host, 'problem')} errors={this.errors} onPick={this.pick} />
+            </div>
+          ) : null}
           <cf-progress-bar
             slot="progress"
             size="sm"

@@ -6,7 +6,7 @@
 
 ## When not to use
 
-- The user entered invalid data in a form: use `error-summary` and `inline-validation-message`.
+- The user entered invalid data in a form: use `form`, which shows a message at each field.
 - A page address does not exist, the server failed, or the service is down for the whole portal: use `error-page`.
 - The user lacks access: use `restricted-access-notice`.
 - The request worked and returned nothing: use `empty-state` or `no-results-state`.

@@ -9,7 +9,7 @@
 - The message is about one section of a page or one form: use `callout`, `warning-callout`, or `error-callout`.
 - The message is about one field: use `inline-validation-message`.
 - The message reports an action the user just took and then goes away: use `toast`.
-- The page has several form errors: use `error-summary`.
+- The page has several form errors: use `form`, which lists them.
 - The message needs a decision before the user can continue: use `modal-dialog`.
 
 ## Content rules
@@ -37,5 +37,5 @@
 
 - `callout`, `warning-callout`, `error-callout`: the same family, for a section of a page.
 - `toast`: a message about an action that just happened.
-- `error-summary`: the list of errors on a form page.
+- `form`: lists the problems of a form.
 - `button`, `link`: the actions inside the banner.

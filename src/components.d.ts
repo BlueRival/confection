@@ -41,6 +41,7 @@ import { EchartTable, OptionObject } from "./components/data-visualization/echar
 import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+import { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 import { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
 import { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
@@ -134,6 +135,7 @@ export { EchartTable, OptionObject } from "./components/data-visualization/echar
 export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+export { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 export { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
 export { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
@@ -307,7 +309,7 @@ export namespace Components {
      * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
      * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
      * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-     * and a hyphen in front when `name` is set.
+     * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
      * @fires input - Native input event, on each change to the text of a field.
      * @fires change - When the user commits a change to a field.
      * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
@@ -348,6 +350,10 @@ export namespace Components {
           * @default false
          */
         "optionalAddress": boolean;
+        /**
+          * Checks the five fields, shows the problems at the fields, and gives them as texts. It moves no focus. A `form` asks this before it is sent.
+         */
+        "showProblems": () => Promise<string[]>;
         /**
           * Checks the five fields and shows the problems. Resolves to true when the address is fine.
          */
@@ -2008,6 +2014,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -2065,6 +2075,10 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -2564,6 +2578,10 @@ export namespace Components {
           * @default false
          */
         "floatingLabel": boolean;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -3275,7 +3293,7 @@ export namespace Components {
          */
         "fullWidth": boolean;
         /**
-          * What is wrong with the typed date, in words that state the fix. It is empty when nothing is wrong. It shows nothing and moves no focus.
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
          */
         "getProblem": () => Promise<string>;
         /**
@@ -3390,6 +3408,10 @@ export namespace Components {
          */
         "example"?: string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * The problem of the start field and of the end field as text, each empty when the field has none. It shows nothing and moves no focus.
          */
         "getProblems": () => Promise<{ start: string; end: string; }>;
@@ -3468,6 +3490,10 @@ export namespace Components {
          */
         "show": (which?: RangeEnd) => Promise<void>;
         /**
+          * Shows what is wrong with the two dates, and gives it as texts. It moves no focus. A `form` asks this before it is sent.
+         */
+        "showProblems": () => Promise<string[]>;
+        /**
           * The first date of the range, as an ISO date such as 2026-10-30.
           * @default ''
          */
@@ -3524,6 +3550,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -3568,6 +3598,10 @@ export namespace Components {
           * @default false
          */
         "required": boolean;
+        /**
+          * Shows what is wrong with the two answers, and gives it as texts. It moves no focus. A `form` asks this before it is sent.
+         */
+        "showProblems": () => Promise<string[]>;
         /**
           * The minutes between the times in the list: 15, 30, or 60.
           * @default 30
@@ -4398,27 +4432,6 @@ export namespace Components {
         "variant": 'region' | 'page';
     }
     /**
-     * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
-     * appear, so a screen reader reads the problem first.
-     * @fires cf-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
-     * handle the move to the field yourself.
-     */
-    interface CfErrorSummary {
-        /**
-          * The errors to list. Each has the href of its field and the message. Set as a property, not an attribute.
-          * @default []
-         */
-        "errors": Array<{ href: string; message: string }>;
-        /**
-          * Moves focus to the summary box. The page calls this after a failed submit that leaves the same summary in place.
-         */
-        "focusSummary": () => Promise<void>;
-        /**
-          * The text of the heading. Without it, the text `problem` of the language of the page: "There is a problem" in English.
-         */
-        "heading"?: string;
-    }
-    /**
      * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
      * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
      * browser history. See the spec for what else a service must do.
@@ -4565,6 +4578,10 @@ export namespace Components {
           * @default []
          */
         "files": File[];
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -4780,6 +4797,41 @@ export namespace Components {
         "note": string;
     }
     /**
+     * A form that checks its answers, shows or hides fields by what was entered, and says what to fix. Put it around a `form` or inside one, around the
+     * fields. It works with the fields of this library and with native ones, by their `name`. The page gets the `submit` event of its form only when every answer is fine.
+     * `rules` holds the rules by field name. `required`, `minLength`, `maxLength`, `min`, `max`, `after`, `before`, `format`, `pattern` and `same` check an
+     * answer, `check` is a function of the page that may ask a server, and `message` takes the place of a standard message. `show`, `required` and
+     * `disabled` take a condition on other answers, such as `{ "contact": "phone" }`. An element with `data-field="name"` is a group that `show` and
+     * `disabled` work for.
+     * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
+     * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
+     * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+     */
+    interface CfForm {
+        /**
+          * Problems that the page found, such as those of its server, as messages by field name. A message goes away when the person changes the answer.
+          * @default {}
+         */
+        "errors": Readonly<Record<string, string>>;
+        /**
+          * The answers that the form would send now, by name. A name that is sent more than once has a list.
+         */
+        "getAnswers": () => Promise<Answers>;
+        /**
+          * The rules by field name, as an object or as its JSON text.
+          * @default ''
+         */
+        "rules": FormRules | string;
+        /**
+          * The heading of the list of problems. Without it, the text `problem` of the language of the page: "There is a problem" in English.
+         */
+        "summaryHeading"?: string;
+        /**
+          * Checks every field, shows the problems, and moves the focus to them. Resolves to true when every answer is fine.
+         */
+        "validate": () => Promise<boolean>;
+    }
+    /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
      * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
      * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
@@ -4832,7 +4884,7 @@ export namespace Components {
         "wrapBelow": string;
     }
     /**
-     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
      * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
      * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
      * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
@@ -6955,7 +7007,7 @@ export namespace Components {
          */
         "continueLabel"?: string;
         /**
-          * The problems to show, as a list: `[{ href, message }]`, for the error summary. The page sets them.
+          * The problems to show, as a list: `[{ href, message }]`, for the list of problems above the heading. The page sets them. A step with a `cf-form` in it needs none: that form checks the step.
           * @default []
          */
         "errors": StepError[];
@@ -7045,6 +7097,10 @@ export namespace Components {
           * @default false
          */
         "floatingLabel": boolean;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -7187,6 +7243,10 @@ export namespace Components {
           * @default false
          */
         "floatingLabel": boolean;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -7341,6 +7401,10 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -7571,6 +7635,10 @@ export namespace Components {
           * @default false
          */
         "floatingLabel": boolean;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -8370,6 +8438,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -8515,6 +8587,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -8628,6 +8704,10 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -9124,6 +9204,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -9424,6 +9508,10 @@ export namespace Components {
           * @default false
          */
         "floatingLabel": boolean;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -9918,6 +10006,10 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -10829,6 +10921,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -11155,6 +11251,10 @@ export namespace Components {
          */
         "floatingLabel": boolean;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -11280,6 +11380,10 @@ export namespace Components {
           * @default false
          */
         "floatingLabel": boolean;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -11485,7 +11589,7 @@ export namespace Components {
          */
         "floatingLabel": boolean;
         /**
-          * What is wrong with the typed time, in words that state the fix. It is empty when nothing is wrong. It shows nothing and moves no focus.
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
          */
         "getProblem": () => Promise<string>;
         /**
@@ -11610,6 +11714,10 @@ export namespace Components {
          */
         "error": string;
         /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -11649,6 +11757,10 @@ export namespace Components {
           * @default false
          */
         "required": boolean;
+        /**
+          * Shows what is wrong with the two answers, and gives it as texts. It moves no focus. A `form` asks this before it is sent.
+         */
+        "showProblems": () => Promise<string[]>;
         /**
           * The start time, as hh:mm in 24 hours, such as 09:30.
           * @default ''
@@ -11841,6 +11953,10 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -12304,10 +12420,6 @@ export interface CfErrorStateCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfErrorStateElement;
 }
-export interface CfErrorSummaryCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfErrorSummaryElement;
-}
 export interface CfExitThisPageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfExitThisPageElement;
@@ -12323,6 +12435,10 @@ export interface CfFilterBarCustomEvent<T> extends CustomEvent<T> {
 export interface CfFilteringAndSearchCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfFilteringAndSearchElement;
+}
+export interface CfFormCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfFormElement;
 }
 export interface CfFunnelChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -12646,7 +12762,7 @@ declare global {
      * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
      * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
      * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-     * and a hyphen in front when `name` is set.
+     * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
      * @fires input - Native input event, on each change to the text of a field.
      * @fires change - When the user commits a change to a field.
      * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
@@ -14106,32 +14222,6 @@ declare global {
         prototype: HTMLCfErrorStateElement;
         new (): HTMLCfErrorStateElement;
     };
-    interface HTMLCfErrorSummaryElementEventMap {
-        "cf-select-error": {
-    href: string;
-    message: string;
-  };
-    }
-    /**
-     * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
-     * appear, so a screen reader reads the problem first.
-     * @fires cf-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
-     * handle the move to the field yourself.
-     */
-    interface HTMLCfErrorSummaryElement extends Components.CfErrorSummary, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfErrorSummaryElementEventMap>(type: K, listener: (this: HTMLCfErrorSummaryElement, ev: CfErrorSummaryCustomEvent<HTMLCfErrorSummaryElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfErrorSummaryElementEventMap>(type: K, listener: (this: HTMLCfErrorSummaryElement, ev: CfErrorSummaryCustomEvent<HTMLCfErrorSummaryElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfErrorSummaryElement: {
-        prototype: HTMLCfErrorSummaryElement;
-        new (): HTMLCfErrorSummaryElement;
-    };
     interface HTMLCfExitThisPageElementEventMap {
         "cf-exit": { reason: string };
     }
@@ -14320,6 +14410,36 @@ declare global {
         prototype: HTMLCfFootnoteRefElement;
         new (): HTMLCfFootnoteRefElement;
     };
+    interface HTMLCfFormElementEventMap {
+        "cf-form-invalid": {
+    errors: Readonly<Record<string, string>>;
+  };
+    }
+    /**
+     * A form that checks its answers, shows or hides fields by what was entered, and says what to fix. Put it around a `form` or inside one, around the
+     * fields. It works with the fields of this library and with native ones, by their `name`. The page gets the `submit` event of its form only when every answer is fine.
+     * `rules` holds the rules by field name. `required`, `minLength`, `maxLength`, `min`, `max`, `after`, `before`, `format`, `pattern` and `same` check an
+     * answer, `check` is a function of the page that may ask a server, and `message` takes the place of a standard message. `show`, `required` and
+     * `disabled` take a condition on other answers, such as `{ "contact": "phone" }`. An element with `data-field="name"` is a group that `show` and
+     * `disabled` work for.
+     * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
+     * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
+     * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+     */
+    interface HTMLCfFormElement extends Components.CfForm, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfFormElementEventMap>(type: K, listener: (this: HTMLCfFormElement, ev: CfFormCustomEvent<HTMLCfFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfFormElementEventMap>(type: K, listener: (this: HTMLCfFormElement, ev: CfFormCustomEvent<HTMLCfFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfFormElement: {
+        prototype: HTMLCfFormElement;
+        new (): HTMLCfFormElement;
+    };
     /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
      * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
@@ -14346,7 +14466,7 @@ declare global {
         new (): HTMLCfFormLayoutElement;
     };
     /**
-     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
      * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
      * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
      * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
@@ -17095,7 +17215,6 @@ declare global {
         "cf-error-page": HTMLCfErrorPageElement;
         "cf-error-page-help-item": HTMLCfErrorPageHelpItemElement;
         "cf-error-state": HTMLCfErrorStateElement;
-        "cf-error-summary": HTMLCfErrorSummaryElement;
         "cf-exit-this-page": HTMLCfExitThisPageElement;
         "cf-feedback-widget": HTMLCfFeedbackWidgetElement;
         "cf-fieldset": HTMLCfFieldsetElement;
@@ -17107,6 +17226,7 @@ declare global {
         "cf-footnote": HTMLCfFootnoteElement;
         "cf-footnote-item": HTMLCfFootnoteItemElement;
         "cf-footnote-ref": HTMLCfFootnoteRefElement;
+        "cf-form": HTMLCfFormElement;
         "cf-form-field": HTMLCfFormFieldElement;
         "cf-form-layout": HTMLCfFormLayoutElement;
         "cf-form-page": HTMLCfFormPageElement;
@@ -17382,7 +17502,7 @@ declare namespace LocalJSX {
      * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
      * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
      * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-     * and a hyphen in front when `name` is set.
+     * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
      * @fires input - Native input event, on each change to the text of a field.
      * @fires change - When the user commits a change to a field.
      * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
@@ -21622,30 +21742,6 @@ declare namespace LocalJSX {
         "variant"?: 'region' | 'page';
     }
     /**
-     * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
-     * appear, so a screen reader reads the problem first.
-     * @fires cf-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
-     * handle the move to the field yourself.
-     */
-    interface CfErrorSummary {
-        /**
-          * The errors to list. Each has the href of its field and the message. Set as a property, not an attribute.
-          * @default []
-         */
-        "errors"?: Array<{ href: string; message: string }>;
-        /**
-          * The text of the heading. Without it, the text `problem` of the language of the page: "There is a problem" in English.
-         */
-        "heading"?: string;
-        /**
-          * When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to handle the move to the field yourself.
-         */
-        "onCf-select-error"?: (event: CfErrorSummaryCustomEvent<{
-    href: string;
-    message: string;
-  }>) => void;
-    }
-    /**
      * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
      * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
      * browser history. See the spec for what else a service must do.
@@ -22024,6 +22120,39 @@ declare namespace LocalJSX {
         "note"?: string;
     }
     /**
+     * A form that checks its answers, shows or hides fields by what was entered, and says what to fix. Put it around a `form` or inside one, around the
+     * fields. It works with the fields of this library and with native ones, by their `name`. The page gets the `submit` event of its form only when every answer is fine.
+     * `rules` holds the rules by field name. `required`, `minLength`, `maxLength`, `min`, `max`, `after`, `before`, `format`, `pattern` and `same` check an
+     * answer, `check` is a function of the page that may ask a server, and `message` takes the place of a standard message. `show`, `required` and
+     * `disabled` take a condition on other answers, such as `{ "contact": "phone" }`. An element with `data-field="name"` is a group that `show` and
+     * `disabled` work for.
+     * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
+     * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
+     * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+     */
+    interface CfForm {
+        /**
+          * Problems that the page found, such as those of its server, as messages by field name. A message goes away when the person changes the answer.
+          * @default {}
+         */
+        "errors"?: Readonly<Record<string, string>>;
+        /**
+          * When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+         */
+        "onCf-form-invalid"?: (event: CfFormCustomEvent<{
+    errors: Readonly<Record<string, string>>;
+  }>) => void;
+        /**
+          * The rules by field name, as an object or as its JSON text.
+          * @default ''
+         */
+        "rules"?: FormRules | string;
+        /**
+          * The heading of the list of problems. Without it, the text `problem` of the language of the page: "There is a problem" in English.
+         */
+        "summaryHeading"?: string;
+    }
+    /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
      * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
      * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
@@ -22076,7 +22205,7 @@ declare namespace LocalJSX {
         "wrapBelow"?: string;
     }
     /**
-     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
      * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
      * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
      * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
@@ -24262,7 +24391,7 @@ declare namespace LocalJSX {
          */
         "continueLabel"?: string;
         /**
-          * The problems to show, as a list: `[{ href, message }]`, for the error summary. The page sets them.
+          * The problems to show, as a list: `[{ href, message }]`, for the list of problems above the heading. The page sets them. A step with a `cf-form` in it needs none: that form checks the step.
           * @default []
          */
         "errors"?: StepError[];
@@ -30465,9 +30594,6 @@ declare namespace LocalJSX {
         "statusHref": string;
         "retrying": boolean;
     }
-    interface CfErrorSummaryAttributes {
-        "heading": string;
-    }
     interface CfExitThisPageAttributes {
         "href": string;
         "label": string;
@@ -30539,6 +30665,10 @@ declare namespace LocalJSX {
     }
     interface CfFootnoteRefAttributes {
         "note": string;
+    }
+    interface CfFormAttributes {
+        "rules": FormRules | string;
+        "summaryHeading": string;
     }
     interface CfFormFieldAttributes {
         "label": string;
@@ -32030,7 +32160,6 @@ declare namespace LocalJSX {
         "cf-error-page": Omit<CfErrorPage, keyof CfErrorPageAttributes> & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes]?: CfErrorPage[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `attr:${K}`]?: CfErrorPageAttributes[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `prop:${K}`]?: CfErrorPage[K] };
         "cf-error-page-help-item": Omit<CfErrorPageHelpItem, keyof CfErrorPageHelpItemAttributes> & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes]?: CfErrorPageHelpItem[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `attr:${K}`]?: CfErrorPageHelpItemAttributes[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `prop:${K}`]?: CfErrorPageHelpItem[K] };
         "cf-error-state": Omit<CfErrorState, keyof CfErrorStateAttributes> & { [K in keyof CfErrorState & keyof CfErrorStateAttributes]?: CfErrorState[K] } & { [K in keyof CfErrorState & keyof CfErrorStateAttributes as `attr:${K}`]?: CfErrorStateAttributes[K] } & { [K in keyof CfErrorState & keyof CfErrorStateAttributes as `prop:${K}`]?: CfErrorState[K] };
-        "cf-error-summary": Omit<CfErrorSummary, keyof CfErrorSummaryAttributes> & { [K in keyof CfErrorSummary & keyof CfErrorSummaryAttributes]?: CfErrorSummary[K] } & { [K in keyof CfErrorSummary & keyof CfErrorSummaryAttributes as `attr:${K}`]?: CfErrorSummaryAttributes[K] } & { [K in keyof CfErrorSummary & keyof CfErrorSummaryAttributes as `prop:${K}`]?: CfErrorSummary[K] };
         "cf-exit-this-page": Omit<CfExitThisPage, keyof CfExitThisPageAttributes> & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes]?: CfExitThisPage[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `attr:${K}`]?: CfExitThisPageAttributes[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `prop:${K}`]?: CfExitThisPage[K] };
         "cf-feedback-widget": Omit<CfFeedbackWidget, keyof CfFeedbackWidgetAttributes> & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes]?: CfFeedbackWidget[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `attr:${K}`]?: CfFeedbackWidgetAttributes[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `prop:${K}`]?: CfFeedbackWidget[K] };
         "cf-fieldset": Omit<CfFieldset, keyof CfFieldsetAttributes> & { [K in keyof CfFieldset & keyof CfFieldsetAttributes]?: CfFieldset[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `attr:${K}`]?: CfFieldsetAttributes[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `prop:${K}`]?: CfFieldset[K] };
@@ -32042,6 +32171,7 @@ declare namespace LocalJSX {
         "cf-footnote": Omit<CfFootnote, keyof CfFootnoteAttributes> & { [K in keyof CfFootnote & keyof CfFootnoteAttributes]?: CfFootnote[K] } & { [K in keyof CfFootnote & keyof CfFootnoteAttributes as `attr:${K}`]?: CfFootnoteAttributes[K] } & { [K in keyof CfFootnote & keyof CfFootnoteAttributes as `prop:${K}`]?: CfFootnote[K] };
         "cf-footnote-item": Omit<CfFootnoteItem, keyof CfFootnoteItemAttributes> & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes]?: CfFootnoteItem[K] } & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes as `attr:${K}`]?: CfFootnoteItemAttributes[K] } & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes as `prop:${K}`]?: CfFootnoteItem[K] };
         "cf-footnote-ref": Omit<CfFootnoteRef, keyof CfFootnoteRefAttributes> & { [K in keyof CfFootnoteRef & keyof CfFootnoteRefAttributes]?: CfFootnoteRef[K] } & { [K in keyof CfFootnoteRef & keyof CfFootnoteRefAttributes as `attr:${K}`]?: CfFootnoteRefAttributes[K] } & { [K in keyof CfFootnoteRef & keyof CfFootnoteRefAttributes as `prop:${K}`]?: CfFootnoteRef[K] };
+        "cf-form": Omit<CfForm, keyof CfFormAttributes> & { [K in keyof CfForm & keyof CfFormAttributes]?: CfForm[K] } & { [K in keyof CfForm & keyof CfFormAttributes as `attr:${K}`]?: CfFormAttributes[K] } & { [K in keyof CfForm & keyof CfFormAttributes as `prop:${K}`]?: CfForm[K] };
         "cf-form-field": Omit<CfFormField, keyof CfFormFieldAttributes> & { [K in keyof CfFormField & keyof CfFormFieldAttributes]?: CfFormField[K] } & { [K in keyof CfFormField & keyof CfFormFieldAttributes as `attr:${K}`]?: CfFormFieldAttributes[K] } & { [K in keyof CfFormField & keyof CfFormFieldAttributes as `prop:${K}`]?: CfFormField[K] };
         "cf-form-layout": Omit<CfFormLayout, keyof CfFormLayoutAttributes> & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes]?: CfFormLayout[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `attr:${K}`]?: CfFormLayoutAttributes[K] } & { [K in keyof CfFormLayout & keyof CfFormLayoutAttributes as `prop:${K}`]?: CfFormLayout[K] };
         "cf-form-page": Omit<CfFormPage, keyof CfFormPageAttributes> & { [K in keyof CfFormPage & keyof CfFormPageAttributes]?: CfFormPage[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `attr:${K}`]?: CfFormPageAttributes[K] } & { [K in keyof CfFormPage & keyof CfFormPageAttributes as `prop:${K}`]?: CfFormPage[K] };
@@ -32241,7 +32371,7 @@ declare module "@stencil/core" {
              * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
              * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
              * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
-             * and a hyphen in front when `name` is set.
+             * and a hyphen in front when `name` is set. In a `cf-form` the form does the checking and lists the problems with those of its other fields.
              * @fires input - Native input event, on each change to the text of a field.
              * @fires change - When the user commits a change to a field.
              * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
@@ -32846,13 +32976,6 @@ declare module "@stencil/core" {
              */
             "cf-error-state": LocalJSX.IntrinsicElements["cf-error-state"] & JSXBase.HTMLAttributes<HTMLCfErrorStateElement>;
             /**
-             * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
-             * appear, so a screen reader reads the problem first.
-             * @fires cf-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
-             * handle the move to the field yourself.
-             */
-            "cf-error-summary": LocalJSX.IntrinsicElements["cf-error-summary"] & JSXBase.HTMLAttributes<HTMLCfErrorSummaryElement>;
-            /**
              * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
              * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
              * browser history. See the spec for what else a service must do.
@@ -32935,6 +33058,18 @@ declare module "@stencil/core" {
              */
             "cf-footnote-ref": LocalJSX.IntrinsicElements["cf-footnote-ref"] & JSXBase.HTMLAttributes<HTMLCfFootnoteRefElement>;
             /**
+             * A form that checks its answers, shows or hides fields by what was entered, and says what to fix. Put it around a `form` or inside one, around the
+             * fields. It works with the fields of this library and with native ones, by their `name`. The page gets the `submit` event of its form only when every answer is fine.
+             * `rules` holds the rules by field name. `required`, `minLength`, `maxLength`, `min`, `max`, `after`, `before`, `format`, `pattern` and `same` check an
+             * answer, `check` is a function of the page that may ask a server, and `message` takes the place of a standard message. `show`, `required` and
+             * `disabled` take a condition on other answers, such as `{ "contact": "phone" }`. An element with `data-field="name"` is a group that `show` and
+             * `disabled` work for.
+             * A field is checked when the person leaves it after a change, and on every key while it shows an error. Sending the form checks all of them, lists the
+             * problems at the top, and moves the focus there. A field that is hidden or blocked is not checked and not sent.
+             * @fires cf-form-invalid - When the form was sent and has problems. Detail: `{ errors }`, the messages by field name.
+             */
+            "cf-form": LocalJSX.IntrinsicElements["cf-form"] & JSXBase.HTMLAttributes<HTMLCfFormElement>;
+            /**
              * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
              * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
              * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
@@ -32950,7 +33085,7 @@ declare module "@stencil/core" {
              */
             "cf-form-layout": LocalJSX.IntrinsicElements["cf-form-layout"] & JSXBase.HTMLAttributes<HTMLCfFormLayoutElement>;
             /**
-             * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+             * A form page is the layout of a page that holds one form or one step of a form: a navigation line, a message,
              * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
              * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
              * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the

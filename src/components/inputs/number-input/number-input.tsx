@@ -94,11 +94,10 @@ export class CfNumberInput extends CfTextControl {
     return !this.isTyped && PLAIN.test(value) ? Number(value) : readNumber(readerOf(this.host), this.text);
   }
 
-  // The first problem with the text, or an empty string. Empty text is a problem only when the field is required.
-  get problem(): string {
-    const text = (this.value ?? '').trim();
-    if (!text) {
-      return this.required ? textOf(this.host, 'enterNumber') : '';
+  // The first problem with the text, or an empty string.
+  override get problem(): string {
+    if (!(this.value ?? '').trim()) {
+      return '';
     }
     const [n, reader] = [this.valueAsNumber, readerOf(this.host)];
     const examples = { whole: format(1250, reader), decimal: format(12.5, reader) };
@@ -117,8 +116,13 @@ export class CfNumberInput extends CfTextControl {
     return '';
   }
 
+  // The problem that keeps the form from being sent: the one with the text, or that there is none.
+  private get obstacle(): string {
+    return this.required && !(this.value ?? '').trim() ? textOf(this.host, 'enterNumber') : this.problem;
+  }
+
   override get shownError(): string {
-    return this.error || (this.touched ? this.problem : '');
+    return this.error || (this.touched ? this.obstacle : '');
   }
 
   // A valid entry submits as the plain number, with no thousands separators.
@@ -128,7 +132,7 @@ export class CfNumberInput extends CfTextControl {
   }
 
   protected override copyValidity(control: NativeControl): void {
-    const problem = this.error || this.problem;
+    const problem = this.error || this.obstacle;
     if (problem) {
       const flags = this.error ? { customError: true } : (this.value ?? '').trim() ? { customError: true } : { valueMissing: true };
       this.internals.setValidity(flags, problem, control);
@@ -146,12 +150,12 @@ export class CfNumberInput extends CfTextControl {
   // The check happens when the user leaves the field. While an error shows, each key re-checks so the message clears
   // as soon as the entry is right.
   private readonly handleBlur = (): void => {
-    this.touched = Boolean(this.problem);
+    this.touched = Boolean(this.obstacle);
   };
 
   private readonly handleNumberInput = (event: Event): void => {
     this.type(event);
-    if (this.touched && !this.problem) {
+    if (this.touched && !this.obstacle) {
       this.touched = false;
     }
   };
@@ -176,7 +180,7 @@ export class CfNumberInput extends CfTextControl {
       return;
     }
     event.preventDefault();
-    this.touched = Boolean(this.problem);
+    this.touched = Boolean(this.obstacle);
     this.internals.setFormValue(this.formValue);
     this.form.requestSubmit();
   };

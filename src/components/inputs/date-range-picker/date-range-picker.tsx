@@ -283,6 +283,13 @@ export class CfDateRangePicker extends CfField {
     return this.problems;
   }
 
+  /** Shows what is wrong with the two dates, and gives it as texts. It moves no focus. A `form` asks this before it is sent. */
+  @Method()
+  async showProblems(): Promise<string[]> {
+    this._touched = true;
+    return Object.values(this.problems).filter(Boolean);
+  }
+
   /** Shows the problems now, and moves focus to the first field with one. Returns true when the range is acceptable. */
   @Method()
   async validate(options: { focus?: boolean } = {}): Promise<boolean> {

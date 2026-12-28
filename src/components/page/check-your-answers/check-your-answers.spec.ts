@@ -47,7 +47,7 @@ describe('check your answers behavior', () => {
     const submits = heard(host, 'cf-submit');
     expect((await submit()).defaultPrevented).toBe(true);
     expect([submits.length, host.showError, Reflect.get(box(), 'error')]).toEqual([0, true, 'Select the box to confirm your request']);
-    expect(Reflect.get(inside(host, 'cf-error-summary'), 'errors')).toEqual([
+    expect(allInside(host, '.cf-error-summary__link').map((link) => ({ href: link.getAttribute('href'), message: link.textContent }))).toEqual([
       { href: '#f-declaration', message: 'Select the box to confirm your request' },
     ]);
     Reflect.set(box(), 'checked', true);

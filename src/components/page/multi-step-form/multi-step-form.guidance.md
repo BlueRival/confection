@@ -25,7 +25,7 @@
 - 2.4.2 Page titled: each step updates the page title to the step heading and the service name.
 - 2.4.3 Focus order: after Continue or Back, focus moves to the new `h1`, which has `tabindex="-1"`.
 - 1.3.1 Info and relationships: the progress bar has the progressbar role, a label, and a text value ("25 percent complete"). The eyebrow carries the step number as text. The heading is a real heading at the level of `heading-level` (1 to 6, default 1).
-- 3.3.1, 3.3.3: each error shows in an `inline-validation-message` by its field.
+- 3.3.1, 3.3.3: with a `form` in a step, each error shows at its field and in a list at the top. Continue stays on the step until that form finds nothing wrong.
 - 2.5.8 Target size: Back and the action buttons are at least 44 px high.
 - 3.2.2 On input: changing a field never moves to another step.
 - ARIA pattern: None.
@@ -34,5 +34,6 @@
 
 - `check-your-answers`: the page after the last step.
 - `form-page`: the layout of each step.
+- `form`: checks the answers of a step.
 - `progress-bar`, `button`, `eyebrow-label`: the parts.
 - `confirmation-page`: the page after the user submits the review.

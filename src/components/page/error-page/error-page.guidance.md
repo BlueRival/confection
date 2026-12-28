@@ -8,7 +8,7 @@
 
 - A region of a page failed: use `error-state`.
 - The user lacks access: use `restricted-access-notice`.
-- A form field is wrong: use `error-summary` and `inline-validation-message`.
+- A form field is wrong: use `form`, which shows a message at each field.
 - A page loads and shows nothing for a search: use `no-results-state`.
 
 ## Content rules

@@ -133,7 +133,7 @@ export class CfDatePicker extends CfTextControl {
     }
   }
 
-  get problem(): string {
+  override get problem(): string {
     return checkText(this._text, this.limits).problem;
   }
 
@@ -211,12 +211,6 @@ export class CfDatePicker extends CfTextControl {
     this._text = '';
     this.isTyping = false;
     this._touched = false;
-  }
-
-  /** What is wrong with the typed date, in words that state the fix. It is empty when nothing is wrong. It shows nothing and moves no focus. */
-  @Method()
-  async getProblem(): Promise<string> {
-    return this.problem;
   }
 
   /** Opens the calendar and moves focus into it, unless the field is disabled or the calendar is open. */

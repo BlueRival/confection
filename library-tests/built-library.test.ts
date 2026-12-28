@@ -143,6 +143,7 @@ describe('the description of the library', () => {
       'ArrayBufferView',
       'Date',
       'Element',
+      'File',
       'Function',
       'HTMLElement',
       'ICON_PATHS',

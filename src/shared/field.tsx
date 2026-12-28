@@ -5,7 +5,7 @@
 // the id "control" and uses this class for everything that is shared. The subclass is the component: it sets
 // `formAssociated: true` and `shadow: { delegatesFocus: true }`, and declares the host element and the internals
 // (`@Element() host` and `@AttachInternals() internals`), which this class reads.
-import { Prop, h } from '@stencil/core';
+import { Method, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { FIELD_DRAWN } from './drawn';
 import { Icon } from './icon/icon';
@@ -89,6 +89,18 @@ export abstract class CfField {
   // Ids of the hint and error, for aria-describedby on the native control.
   get describedBy(): string | undefined {
     return [this.shownHint ? 'hint' : '', this.shownError ? 'error' : ''].filter(Boolean).join(' ') || undefined;
+  }
+
+  // What the field finds wrong with its answer. An answer that is missing is not part of it. A control that reads its text itself overrides this.
+  get problem(): string {
+    const validity = this.control?.validity;
+    return validity && !validity.valid && !validity.valueMissing ? (this.control?.validationMessage ?? '') : '';
+  }
+
+  /** What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus. */
+  @Method()
+  async getProblem(): Promise<string> {
+    return this.problem;
   }
 
   // The label and the hint as shown. A control whose default label or hint is in the language of the page names it here.

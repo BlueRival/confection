@@ -34,5 +34,5 @@
 - `warning-callout`, `error-callout`: callouts for risks and blocking problems.
 - `alert-banner`: a message for a whole page.
 - `key-insight-box`: a key finding in a report.
-- `error-summary`: the list of errors at the top of a form.
+- `form`: checks the answers and lists the problems at the top of a form.
 - `icon`: sizes the callout icon.

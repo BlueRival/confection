@@ -32,6 +32,6 @@
 
 - `callout`: the base structure.
 - `warning-callout`: a callout for a risk.
-- `error-summary`: the page-level summary of form errors, which this callout can implement.
+- `form`: checks the answers and lists the problems of a form.
 - `form-field`: the field and its message.
 - `icon`: sizes the error icon.

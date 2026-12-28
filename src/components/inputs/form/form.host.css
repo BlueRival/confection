@@ -1,0 +1,12 @@
+/* The fields stand under each other, in the form between the tags or without one. A layout is one child, so it keeps its own. */
+:host,
+::slotted(form) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-300);
+  min-inline-size: 0;
+}
+
+::slotted(:is(button, cf-button)) {
+  align-self: flex-start;
+}

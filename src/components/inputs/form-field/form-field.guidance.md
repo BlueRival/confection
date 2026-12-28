@@ -26,4 +26,4 @@
 
 - `text-input`, `textarea`, `select`, `checkbox`, `radio-group`, `switch`: the controls a form field holds.
 - `inline-validation-message`: the error part.
-- `error-summary`: lists every field error at the top of the form.
+- `form`: checks the answers and lists every problem at the top.
