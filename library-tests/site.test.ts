@@ -47,7 +47,8 @@ describe('what the page says', () => {
   });
 
   it('links to the README as the way on from the overview, and no release publishes a site of its own', () => {
-    expect(read(PAGE, 'overview.md')).toMatch(/\n\n\[[^\]]+\]\(https:\/\/github\.com\/BlueRival\/confection#readme\)\n$/u);
+    const [overview = ''] = read(PAGE, 'overview.md').split(/^(?=## (?!Overview))/mu);
+    expect(overview.trimEnd()).toMatch(/\n\n\[[^\]]+\]\(https:\/\/github\.com\/BlueRival\/confection#readme\)$/u);
     expect(read(ROOT, '.github', 'workflows', 'release.yml')).not.toContain('deploy-pages');
   });
 
