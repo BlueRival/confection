@@ -6,7 +6,7 @@
 
 ## When not to use
 
-- One region of a page failed to load for one user: use `error-state`.
+- One region of a page failed to load for one user: use `empty-state` with `kind="error"`.
 - The data on a page is late: use `freshness-banner`.
 - A company emergency: use the emergency variant of `alert-banner`, and still publish a status entry.
 - A security incident under investigation: follow the Example Company security incident process. Publish only what the process approves. Never publish details of an open security incident through this component.

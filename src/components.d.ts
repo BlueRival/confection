@@ -8,7 +8,7 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-import { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
+import { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -101,7 +101,7 @@ import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-export { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
+export { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -4295,30 +4295,86 @@ export namespace Components {
         "table": EchartTable | null;
     }
     /**
-     * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
-     * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
+     * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
+     * buttons go in the `actions` slot.
+     * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
+     * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
+     * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
+     * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
      */
     interface CfEmptyState {
         /**
-          * Draws a border around the empty state.
+          * Draws a border around it.
           * @default false
          */
         "bordered": boolean;
         /**
-          * The title of the empty state.
+          * No results: the filters that are set, as a list of names.
+          * @default []
+         */
+        "filters": string[];
+        /**
+          * The title. With `kind="no-results"` it writes one itself when this is not set.
           * @default ''
          */
         "heading": string;
         /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
+          * The level of the heading, from 1 to 6, that fits the outline of the page. Without it, it is 2, or 1 with `page`.
          */
-        "headingLevel": number;
+        "headingLevel"?: number;
         /**
-          * The name of the icon in the circle.
-          * @default 'folder'
+          * The name of the icon in the circle. Each kind has its own when this is not set.
          */
-        "iconName": IconName;
+        "iconName"?: IconName;
+        /**
+          * Why there is nothing: empty (nothing yet), no-results (a search or a filter matched nothing), or error (it failed to load).
+          * @default 'empty'
+         */
+        "kind": EmptyKind;
+        /**
+          * No results: the name of the things that were not found, such as orders. Without it, the text `results` of the language of the page: "results" in English.
+         */
+        "noun"?: string;
+        /**
+          * It stands for the whole page and not for a region of it: there is more room around it, the heading is of level 1, and an error is no alert.
+          * @default false
+         */
+        "page": boolean;
+        /**
+          * No results: the text that was searched for.
+          * @default ''
+         */
+        "query": string;
+        /**
+          * Error: the reference code that a person can give to support.
+          * @default ''
+         */
+        "reference": string;
+        /**
+          * Error: shows that the retry is running, and blocks the Try again button.
+          * @default false
+         */
+        "retrying": boolean;
+        /**
+          * No results: what was searched, shown when no filters are set.
+          * @default ''
+         */
+        "searched": string;
+        /**
+          * Error: the address of the status of the service. Without it there is no link.
+          * @default ''
+         */
+        "statusHref": string;
+        /**
+          * What a person can try, as a list. With `kind="no-results"` it suggests something itself when this is not set.
+          * @default []
+         */
+        "suggestions": string[];
+        /**
+          * Error: the time of the error, shown after the reference code.
+          * @default ''
+         */
+        "time": string;
     }
     /**
      * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
@@ -4395,50 +4451,6 @@ export namespace Components {
           * @default ''
          */
         "iconName": string;
-    }
-    /**
-     * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
-     * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
-     * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
-     * error is not, and its heading is a level 1 heading unless `heading-level` says otherwise.
-     * @fires retry - The user selected Try again. The page repeats the request and sets `retrying` while it runs.
-     */
-    interface CfErrorState {
-        /**
-          * The title of the error state.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default null
-         */
-        "headingLevel": number | null;
-        /**
-          * The reference code that the user can give to support.
-          * @default ''
-         */
-        "reference": string;
-        /**
-          * Shows that the retry is running, and blocks the Try again button.
-          * @default false
-         */
-        "retrying": boolean;
-        /**
-          * The address of the link to the status of the service.
-          * @default '#status'
-         */
-        "statusHref": string;
-        /**
-          * The time of the error.
-          * @default ''
-         */
-        "time": string;
-        /**
-          * The kind of error: `region` for one area of a page, or `page` for the whole page.
-          * @default 'region'
-         */
-        "variant": 'region' | 'page';
     }
     /**
      * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
@@ -7067,43 +7079,6 @@ export namespace Components {
           * @default []
          */
         "values": string[];
-    }
-    /**
-     * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
-     * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
-     * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
-     * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
-     */
-    interface CfNoResultsState {
-        /**
-          * The filters that are set, as a list of names.
-          * @default []
-         */
-        "filters": string[];
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The name of the things that were not found, such as results or orders. Without it, the text `results` of the language of the page: "results" in English.
-         */
-        "noun"?: string;
-        /**
-          * The text that was searched for.
-          * @default ''
-         */
-        "query": string;
-        /**
-          * What was searched, shown when no filters are set.
-          * @default ''
-         */
-        "searched": string;
-        /**
-          * Suggestions to show, as a list.
-          * @default []
-         */
-        "suggestions": string[];
     }
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -12248,9 +12223,9 @@ export interface CfDropdownMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfDropdownMenuElement;
 }
-export interface CfErrorStateCustomEvent<T> extends CustomEvent<T> {
+export interface CfEmptyStateCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLCfErrorStateElement;
+    target: HTMLCfEmptyStateElement;
 }
 export interface CfExitThisPageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -12359,10 +12334,6 @@ export interface CfMultiStepFormCustomEvent<T> extends CustomEvent<T> {
 export interface CfMultiselectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfMultiselectElement;
-}
-export interface CfNoResultsStateCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfNoResultsStateElement;
 }
 export interface CfOnboardingTourCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -13980,11 +13951,27 @@ declare global {
         prototype: HTMLCfEchartElement;
         new (): HTMLCfEchartElement;
     };
+    interface HTMLCfEmptyStateElementEventMap {
+        "clear": void;
+        "retry": void;
+    }
     /**
-     * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
-     * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
+     * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
+     * buttons go in the `actions` slot.
+     * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
+     * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
+     * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
+     * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
      */
     interface HTMLCfEmptyStateElement extends Components.CfEmptyState, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfEmptyStateElementEventMap>(type: K, listener: (this: HTMLCfEmptyStateElement, ev: CfEmptyStateCustomEvent<HTMLCfEmptyStateElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfEmptyStateElementEventMap>(type: K, listener: (this: HTMLCfEmptyStateElement, ev: CfEmptyStateCustomEvent<HTMLCfEmptyStateElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLCfEmptyStateElement: {
         prototype: HTMLCfEmptyStateElement;
@@ -14023,30 +14010,6 @@ declare global {
     var HTMLCfErrorPageHelpItemElement: {
         prototype: HTMLCfErrorPageHelpItemElement;
         new (): HTMLCfErrorPageHelpItemElement;
-    };
-    interface HTMLCfErrorStateElementEventMap {
-        "retry": void;
-    }
-    /**
-     * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
-     * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
-     * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
-     * error is not, and its heading is a level 1 heading unless `heading-level` says otherwise.
-     * @fires retry - The user selected Try again. The page repeats the request and sets `retrying` while it runs.
-     */
-    interface HTMLCfErrorStateElement extends Components.CfErrorState, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfErrorStateElementEventMap>(type: K, listener: (this: HTMLCfErrorStateElement, ev: CfErrorStateCustomEvent<HTMLCfErrorStateElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfErrorStateElementEventMap>(type: K, listener: (this: HTMLCfErrorStateElement, ev: CfErrorStateCustomEvent<HTMLCfErrorStateElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfErrorStateElement: {
-        prototype: HTMLCfErrorStateElement;
-        new (): HTMLCfErrorStateElement;
     };
     interface HTMLCfExitThisPageElementEventMap {
         "cf-exit": { reason: string };
@@ -15146,29 +15109,6 @@ declare global {
     var HTMLCfMultiselectElement: {
         prototype: HTMLCfMultiselectElement;
         new (): HTMLCfMultiselectElement;
-    };
-    interface HTMLCfNoResultsStateElementEventMap {
-        "clear": void;
-    }
-    /**
-     * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
-     * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
-     * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
-     * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
-     */
-    interface HTMLCfNoResultsStateElement extends Components.CfNoResultsState, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfNoResultsStateElementEventMap>(type: K, listener: (this: HTMLCfNoResultsStateElement, ev: CfNoResultsStateCustomEvent<HTMLCfNoResultsStateElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfNoResultsStateElementEventMap>(type: K, listener: (this: HTMLCfNoResultsStateElement, ev: CfNoResultsStateCustomEvent<HTMLCfNoResultsStateElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfNoResultsStateElement: {
-        prototype: HTMLCfNoResultsStateElement;
-        new (): HTMLCfNoResultsStateElement;
     };
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -16966,7 +16906,6 @@ declare global {
         "cf-error-callout": HTMLCfErrorCalloutElement;
         "cf-error-page": HTMLCfErrorPageElement;
         "cf-error-page-help-item": HTMLCfErrorPageHelpItemElement;
-        "cf-error-state": HTMLCfErrorStateElement;
         "cf-exit-this-page": HTMLCfExitThisPageElement;
         "cf-feedback-widget": HTMLCfFeedbackWidgetElement;
         "cf-fieldset": HTMLCfFieldsetElement;
@@ -17027,7 +16966,6 @@ declare global {
         "cf-multi-series-line-chart": HTMLCfMultiSeriesLineChartElement;
         "cf-multi-step-form": HTMLCfMultiStepFormElement;
         "cf-multiselect": HTMLCfMultiselectElement;
-        "cf-no-results-state": HTMLCfNoResultsStateElement;
         "cf-number-input": HTMLCfNumberInputElement;
         "cf-onboarding-tour": HTMLCfOnboardingTourElement;
         "cf-one-time-code-input": HTMLCfOneTimeCodeInputElement;
@@ -21351,30 +21289,94 @@ declare namespace LocalJSX {
         "table"?: EchartTable | null;
     }
     /**
-     * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
-     * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
+     * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
+     * buttons go in the `actions` slot.
+     * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
+     * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
+     * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
+     * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
      */
     interface CfEmptyState {
         /**
-          * Draws a border around the empty state.
+          * Draws a border around it.
           * @default false
          */
         "bordered"?: boolean;
         /**
-          * The title of the empty state.
+          * No results: the filters that are set, as a list of names.
+          * @default []
+         */
+        "filters"?: string[];
+        /**
+          * The title. With `kind="no-results"` it writes one itself when this is not set.
           * @default ''
          */
         "heading"?: string;
         /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
+          * The level of the heading, from 1 to 6, that fits the outline of the page. Without it, it is 2, or 1 with `page`.
          */
         "headingLevel"?: number;
         /**
-          * The name of the icon in the circle.
-          * @default 'folder'
+          * The name of the icon in the circle. Each kind has its own when this is not set.
          */
         "iconName"?: IconName;
+        /**
+          * Why there is nothing: empty (nothing yet), no-results (a search or a filter matched nothing), or error (it failed to load).
+          * @default 'empty'
+         */
+        "kind"?: EmptyKind;
+        /**
+          * No results: the name of the things that were not found, such as orders. Without it, the text `results` of the language of the page: "results" in English.
+         */
+        "noun"?: string;
+        /**
+          * The user pressed Clear search or Clear filters. The page resets the search and the filters.
+         */
+        "onClear"?: (event: CfEmptyStateCustomEvent<void>) => void;
+        /**
+          * The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
+         */
+        "onRetry"?: (event: CfEmptyStateCustomEvent<void>) => void;
+        /**
+          * It stands for the whole page and not for a region of it: there is more room around it, the heading is of level 1, and an error is no alert.
+          * @default false
+         */
+        "page"?: boolean;
+        /**
+          * No results: the text that was searched for.
+          * @default ''
+         */
+        "query"?: string;
+        /**
+          * Error: the reference code that a person can give to support.
+          * @default ''
+         */
+        "reference"?: string;
+        /**
+          * Error: shows that the retry is running, and blocks the Try again button.
+          * @default false
+         */
+        "retrying"?: boolean;
+        /**
+          * No results: what was searched, shown when no filters are set.
+          * @default ''
+         */
+        "searched"?: string;
+        /**
+          * Error: the address of the status of the service. Without it there is no link.
+          * @default ''
+         */
+        "statusHref"?: string;
+        /**
+          * What a person can try, as a list. With `kind="no-results"` it suggests something itself when this is not set.
+          * @default []
+         */
+        "suggestions"?: string[];
+        /**
+          * Error: the time of the error, shown after the reference code.
+          * @default ''
+         */
+        "time"?: string;
     }
     /**
      * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
@@ -21451,54 +21453,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "iconName"?: string;
-    }
-    /**
-     * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
-     * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
-     * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
-     * error is not, and its heading is a level 1 heading unless `heading-level` says otherwise.
-     * @fires retry - The user selected Try again. The page repeats the request and sets `retrying` while it runs.
-     */
-    interface CfErrorState {
-        /**
-          * The title of the error state.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default null
-         */
-        "headingLevel"?: number | null;
-        /**
-          * The user selected Try again. The page repeats the request and sets `retrying` while it runs.
-         */
-        "onRetry"?: (event: CfErrorStateCustomEvent<void>) => void;
-        /**
-          * The reference code that the user can give to support.
-          * @default ''
-         */
-        "reference"?: string;
-        /**
-          * Shows that the retry is running, and blocks the Try again button.
-          * @default false
-         */
-        "retrying"?: boolean;
-        /**
-          * The address of the link to the status of the service.
-          * @default '#status'
-         */
-        "statusHref"?: string;
-        /**
-          * The time of the error.
-          * @default ''
-         */
-        "time"?: string;
-        /**
-          * The kind of error: `region` for one area of a page, or `page` for the whole page.
-          * @default 'region'
-         */
-        "variant"?: 'region' | 'page';
     }
     /**
      * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
@@ -24212,47 +24166,6 @@ declare namespace LocalJSX {
           * @default []
          */
         "values"?: string[];
-    }
-    /**
-     * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
-     * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
-     * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
-     * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
-     */
-    interface CfNoResultsState {
-        /**
-          * The filters that are set, as a list of names.
-          * @default []
-         */
-        "filters"?: string[];
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The name of the things that were not found, such as results or orders. Without it, the text `results` of the language of the page: "results" in English.
-         */
-        "noun"?: string;
-        /**
-          * The user selected Clear search or Clear filters. The page resets the search and the filters.
-         */
-        "onClear"?: (event: CfNoResultsStateCustomEvent<void>) => void;
-        /**
-          * The text that was searched for.
-          * @default ''
-         */
-        "query"?: string;
-        /**
-          * What was searched, shown when no filters are set.
-          * @default ''
-         */
-        "searched"?: string;
-        /**
-          * Suggestions to show, as a list.
-          * @default []
-         */
-        "suggestions"?: string[];
     }
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -30135,10 +30048,19 @@ declare namespace LocalJSX {
         "hideHeading": boolean;
     }
     interface CfEmptyStateAttributes {
+        "kind": EmptyKind;
         "heading": string;
         "headingLevel": number;
         "iconName": IconName;
         "bordered": boolean;
+        "page": boolean;
+        "noun": string;
+        "query": string;
+        "searched": string;
+        "reference": string;
+        "time": string;
+        "statusHref": string;
+        "retrying": boolean;
     }
     interface CfErrorCalloutAttributes {
         "heading": string;
@@ -30155,15 +30077,6 @@ declare namespace LocalJSX {
     }
     interface CfErrorPageHelpItemAttributes {
         "iconName": string;
-    }
-    interface CfErrorStateAttributes {
-        "variant": 'region' | 'page';
-        "heading": string;
-        "headingLevel": number | null;
-        "reference": string;
-        "time": string;
-        "statusHref": string;
-        "retrying": boolean;
     }
     interface CfExitThisPageAttributes {
         "href": string;
@@ -30647,12 +30560,6 @@ declare namespace LocalJSX {
         "open": boolean;
         "noun": string;
         "nounOne": string;
-    }
-    interface CfNoResultsStateAttributes {
-        "noun": string;
-        "query": string;
-        "searched": string;
-        "headingLevel": number;
     }
     interface CfNumberInputAttributes {
         "label": string;
@@ -31696,7 +31603,6 @@ declare namespace LocalJSX {
         "cf-error-callout": Omit<CfErrorCallout, keyof CfErrorCalloutAttributes> & { [K in keyof CfErrorCallout & keyof CfErrorCalloutAttributes]?: CfErrorCallout[K] } & { [K in keyof CfErrorCallout & keyof CfErrorCalloutAttributes as `attr:${K}`]?: CfErrorCalloutAttributes[K] } & { [K in keyof CfErrorCallout & keyof CfErrorCalloutAttributes as `prop:${K}`]?: CfErrorCallout[K] };
         "cf-error-page": Omit<CfErrorPage, keyof CfErrorPageAttributes> & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes]?: CfErrorPage[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `attr:${K}`]?: CfErrorPageAttributes[K] } & { [K in keyof CfErrorPage & keyof CfErrorPageAttributes as `prop:${K}`]?: CfErrorPage[K] };
         "cf-error-page-help-item": Omit<CfErrorPageHelpItem, keyof CfErrorPageHelpItemAttributes> & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes]?: CfErrorPageHelpItem[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `attr:${K}`]?: CfErrorPageHelpItemAttributes[K] } & { [K in keyof CfErrorPageHelpItem & keyof CfErrorPageHelpItemAttributes as `prop:${K}`]?: CfErrorPageHelpItem[K] };
-        "cf-error-state": Omit<CfErrorState, keyof CfErrorStateAttributes> & { [K in keyof CfErrorState & keyof CfErrorStateAttributes]?: CfErrorState[K] } & { [K in keyof CfErrorState & keyof CfErrorStateAttributes as `attr:${K}`]?: CfErrorStateAttributes[K] } & { [K in keyof CfErrorState & keyof CfErrorStateAttributes as `prop:${K}`]?: CfErrorState[K] };
         "cf-exit-this-page": Omit<CfExitThisPage, keyof CfExitThisPageAttributes> & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes]?: CfExitThisPage[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `attr:${K}`]?: CfExitThisPageAttributes[K] } & { [K in keyof CfExitThisPage & keyof CfExitThisPageAttributes as `prop:${K}`]?: CfExitThisPage[K] };
         "cf-feedback-widget": Omit<CfFeedbackWidget, keyof CfFeedbackWidgetAttributes> & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes]?: CfFeedbackWidget[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `attr:${K}`]?: CfFeedbackWidgetAttributes[K] } & { [K in keyof CfFeedbackWidget & keyof CfFeedbackWidgetAttributes as `prop:${K}`]?: CfFeedbackWidget[K] };
         "cf-fieldset": Omit<CfFieldset, keyof CfFieldsetAttributes> & { [K in keyof CfFieldset & keyof CfFieldsetAttributes]?: CfFieldset[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `attr:${K}`]?: CfFieldsetAttributes[K] } & { [K in keyof CfFieldset & keyof CfFieldsetAttributes as `prop:${K}`]?: CfFieldset[K] };
@@ -31757,7 +31663,6 @@ declare namespace LocalJSX {
         "cf-multi-series-line-chart": Omit<CfMultiSeriesLineChart, keyof CfMultiSeriesLineChartAttributes> & { [K in keyof CfMultiSeriesLineChart & keyof CfMultiSeriesLineChartAttributes]?: CfMultiSeriesLineChart[K] } & { [K in keyof CfMultiSeriesLineChart & keyof CfMultiSeriesLineChartAttributes as `attr:${K}`]?: CfMultiSeriesLineChartAttributes[K] } & { [K in keyof CfMultiSeriesLineChart & keyof CfMultiSeriesLineChartAttributes as `prop:${K}`]?: CfMultiSeriesLineChart[K] };
         "cf-multi-step-form": Omit<CfMultiStepForm, keyof CfMultiStepFormAttributes> & { [K in keyof CfMultiStepForm & keyof CfMultiStepFormAttributes]?: CfMultiStepForm[K] } & { [K in keyof CfMultiStepForm & keyof CfMultiStepFormAttributes as `attr:${K}`]?: CfMultiStepFormAttributes[K] } & { [K in keyof CfMultiStepForm & keyof CfMultiStepFormAttributes as `prop:${K}`]?: CfMultiStepForm[K] };
         "cf-multiselect": Omit<CfMultiselect, keyof CfMultiselectAttributes> & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes]?: CfMultiselect[K] } & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes as `attr:${K}`]?: CfMultiselectAttributes[K] } & { [K in keyof CfMultiselect & keyof CfMultiselectAttributes as `prop:${K}`]?: CfMultiselect[K] };
-        "cf-no-results-state": Omit<CfNoResultsState, keyof CfNoResultsStateAttributes> & { [K in keyof CfNoResultsState & keyof CfNoResultsStateAttributes]?: CfNoResultsState[K] } & { [K in keyof CfNoResultsState & keyof CfNoResultsStateAttributes as `attr:${K}`]?: CfNoResultsStateAttributes[K] } & { [K in keyof CfNoResultsState & keyof CfNoResultsStateAttributes as `prop:${K}`]?: CfNoResultsState[K] };
         "cf-number-input": Omit<CfNumberInput, keyof CfNumberInputAttributes> & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes]?: CfNumberInput[K] } & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes as `attr:${K}`]?: CfNumberInputAttributes[K] } & { [K in keyof CfNumberInput & keyof CfNumberInputAttributes as `prop:${K}`]?: CfNumberInput[K] };
         "cf-onboarding-tour": Omit<CfOnboardingTour, keyof CfOnboardingTourAttributes> & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes]?: CfOnboardingTour[K] } & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes as `attr:${K}`]?: CfOnboardingTourAttributes[K] } & { [K in keyof CfOnboardingTour & keyof CfOnboardingTourAttributes as `prop:${K}`]?: CfOnboardingTour[K] };
         "cf-one-time-code-input": Omit<CfOneTimeCodeInput, keyof CfOneTimeCodeInputAttributes> & { [K in keyof CfOneTimeCodeInput & keyof CfOneTimeCodeInputAttributes]?: CfOneTimeCodeInput[K] } & { [K in keyof CfOneTimeCodeInput & keyof CfOneTimeCodeInputAttributes as `attr:${K}`]?: CfOneTimeCodeInputAttributes[K] } & { [K in keyof CfOneTimeCodeInput & keyof CfOneTimeCodeInputAttributes as `prop:${K}`]?: CfOneTimeCodeInput[K] };
@@ -32479,8 +32384,12 @@ declare module "@stencil/core" {
              */
             "cf-echart": LocalJSX.IntrinsicElements["cf-echart"] & JSXBase.HTMLAttributes<HTMLCfEchartElement>;
             /**
-             * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
-             * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
+             * Says why a list, a region or a page has nothing to show, and what to do next. The title is `heading`, the text is the content between the tags, and the
+             * buttons go in the `actions` slot.
+             * With `kind="no-results"` it writes the title, the text, up to 3 suggestions and the Clear button itself, from `noun`, `query` and `filters`. With
+             * `kind="error"` it draws the Try again button, a link to the status of the service, and a line with a reference code, and a screen reader hears it at once.
+             * @fires clear - The user pressed Clear search or Clear filters. The page resets the search and the filters.
+             * @fires retry - The user pressed Try again. The page repeats the request and sets `retrying` while it runs.
              */
             "cf-empty-state": LocalJSX.IntrinsicElements["cf-empty-state"] & JSXBase.HTMLAttributes<HTMLCfEmptyStateElement>;
             /**
@@ -32502,14 +32411,6 @@ declare module "@stencil/core" {
              * and its content. The content is text or a link.
              */
             "cf-error-page-help-item": LocalJSX.IntrinsicElements["cf-error-page-help-item"] & JSXBase.HTMLAttributes<HTMLCfErrorPageHelpItemElement>;
-            /**
-             * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
-             * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
-             * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
-             * error is not, and its heading is a level 1 heading unless `heading-level` says otherwise.
-             * @fires retry - The user selected Try again. The page repeats the request and sets `retrying` while it runs.
-             */
-            "cf-error-state": LocalJSX.IntrinsicElements["cf-error-state"] & JSXBase.HTMLAttributes<HTMLCfErrorStateElement>;
             /**
              * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
              * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
@@ -32951,13 +32852,6 @@ declare module "@stencil/core" {
              * @fires change - When the user adds or removes an option.
              */
             "cf-multiselect": LocalJSX.IntrinsicElements["cf-multiselect"] & JSXBase.HTMLAttributes<HTMLCfMultiselectElement>;
-            /**
-             * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
-             * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
-             * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
-             * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
-             */
-            "cf-no-results-state": LocalJSX.IntrinsicElements["cf-no-results-state"] & JSXBase.HTMLAttributes<HTMLCfNoResultsStateElement>;
             /**
              * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
              * and checks the number when the user leaves the field.

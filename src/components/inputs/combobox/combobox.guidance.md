@@ -42,4 +42,4 @@
 - `select`: the native list for a short set.
 - `time-picker`: a combobox for times of day.
 - `form-field`, `text-input`: the label, hint, error, and field.
-- `no-results-state`: the larger message for an empty list of records.
+- `empty-state`: with `kind="no-results"`, the larger message for an empty list of records.

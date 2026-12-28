@@ -3,7 +3,7 @@
 - A list or `data-table` holds more than 20 records, such as service projects, budgets, security findings, or approvals.
 - Users share a filtered view: the page writes the filters of `cf-filters-change` into its address.
 - Users narrow the list by name and by properties such as an account, an environment, or a status.
-- The page shows `no-results-state` when no record matches the search or the filters.
+- The page shows `empty-state` with `kind="no-results"` when no record matches the search or the filters.
 
 ### What you put in, and what the bar adds
 
@@ -82,4 +82,4 @@ In the other frameworks only the way to listen differs:
 - `date-range-picker`: the time period, which sits beside the bar.
 - `multiselect`, `combobox`, `select`, `text-input`: the controls that go in the bar.
 - `drawer`: holds the filters on a narrow container.
-- `data-table`, `no-results-state`: the list and its empty message.
+- `data-table`, `empty-state`: the list and its empty message.

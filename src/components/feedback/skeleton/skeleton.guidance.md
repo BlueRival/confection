@@ -9,7 +9,7 @@
 - A small space or a button waits for a result: use `spinner`, or the `loading` state of `button`.
 - The job has a known length, such as an export: use `progress-bar`.
 - A `data-table`, a `card` or a chart of this library loads: set its own `loading` or `skeleton`, which keeps its frame.
-- The request failed or returned nothing: replace the skeleton with `error-state`, `empty-state` or `no-results-state`.
+- The request failed or returned nothing: replace the skeleton with `empty-state`.
 
 ## Content rules
 
@@ -18,7 +18,7 @@
 3. Use the fewest shapes that show the layout: 5 rows, not 50.
 4. Do not put text, numbers or icons in a skeleton.
 5. Do not show a skeleton over content that a person is already reading. Keep the old content, and show a `spinner`.
-6. After 30 seconds without an answer, replace the skeleton with `error-state`.
+6. After 30 seconds without an answer, replace the skeleton with `empty-state` with `kind="error"`.
 
 ## Accessibility
 
@@ -32,5 +32,5 @@
 
 - `spinner`: a turning ring for a small region.
 - `progress-bar`: a job of known length.
-- `error-state`, `empty-state`, `no-results-state`: what replaces the skeleton when there is no content.
+- `empty-state`: what replaces the skeleton when there is no content.
 - `data-table`, `card`: components that draw a skeleton of their own.

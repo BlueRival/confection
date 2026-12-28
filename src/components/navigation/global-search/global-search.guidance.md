@@ -38,4 +38,4 @@
 - `search-results-page`: the page that the query opens.
 - `filter-bar`: the search field of a table or list.
 - `text-input`, `button`: the field and the submit button follow the same tokens.
-- `no-results-state`: the page for a query with no results.
+- `empty-state`: with `kind="no-results"`, the page for a query with no results.

@@ -57,5 +57,8 @@ export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | '
 /** What a skeleton draws: one shape (text, title, circle, box), or a ready layout (card, list, row, chart). */
 export type SkeletonShape = 'text' | 'title' | 'circle' | 'box' | 'card' | 'list' | 'row' | 'chart';
 
+/** Why a region has nothing to show: nothing yet, a search that found nothing, or content that failed to load. */
+export type EmptyKind = 'empty' | 'no-results' | 'error';
+
 /** What a button shows: its icons and its label, only the icon, or only the label. */
 export type ButtonShow = 'both' | 'icon' | 'label';

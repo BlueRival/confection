@@ -1,4 +1,3 @@
-/* Implements components/empty-state/spec.md, spec version 0.1.0. */
 @layer cf.elements {
   .cf-empty-state {
     display: flex;
@@ -65,5 +64,65 @@
     justify-content: center;
     gap: var(--cf-space-150);
     margin-block-start: var(--cf-space-150);
+  }
+
+  /* A whole page has no frame and more room. */
+  .cf-empty-state--page {
+    padding-block: var(--cf-space-800);
+  }
+
+  .cf-empty-state--error .cf-empty-state__art {
+    background: var(--cf-color-status-error-background);
+    color: var(--cf-color-status-error-icon);
+  }
+
+  /* The search text inside the title. */
+  .cf-empty-state__query {
+    overflow-wrap: anywhere;
+  }
+
+  /* What a person can try, between the text and the actions. */
+  .cf-empty-state__suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-100);
+    max-inline-size: 36ch;
+    margin: 0;
+    padding-inline-start: var(--cf-space-300);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
+    text-align: start;
+  }
+
+  .cf-empty-state__suggestions li::marker {
+    color: var(--cf-color-text-tertiary);
+  }
+
+  .cf-empty-state__reference {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--cf-space-050) var(--cf-space-100);
+    margin-block-start: var(--cf-space-100);
+    padding: var(--cf-space-050) var(--cf-space-150);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-detail);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+  }
+
+  /* The reference code is one identifier: it never breaks at a hyphen. */
+  .cf-empty-state__code {
+    white-space: nowrap;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-code-md-font-family);
+    font-size: var(--cf-type-code-md-font-size);
+    font-weight: var(--cf-font-weight-semibold);
+    user-select: all;
   }
 }
