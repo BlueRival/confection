@@ -1,3 +1,7 @@
+## 0.24.1 - 2026-12-28
+
+- Internal: the guide has a table of contents and two paths, for a new project and for one that exists.
+
 ## 0.24.0 - 2026-12-28
 
 - Added: the example "Emails", with four whole emails as plain HTML.
