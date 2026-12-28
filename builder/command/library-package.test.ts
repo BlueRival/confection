@@ -17,7 +17,7 @@ describe('the package.json of a library', () => {
 
   it('asks for a framework only where the application uses it', () => {
     const { peerDependencies, peerDependenciesMeta } = library();
-    expect(Object.keys(Object(peerDependencies)).toSorted()).toEqual(['@angular/core', 'react', 'rxjs', 'vue']);
+    expect(Object.keys(Object(peerDependencies)).toSorted()).toEqual(['@angular/core', 'astro', 'react', 'rxjs', 'vue']);
     expect(peerDependenciesMeta).toEqual(Object.fromEntries(Object.keys(Object(peerDependencies)).map((name) => [name, { optional: true }])));
   });
 
@@ -25,7 +25,7 @@ describe('the package.json of a library', () => {
     const { exports, peerDependencies } = library({ angular: false });
     expect(Object.keys(Object(exports))).not.toContain('./angular');
     expect(Object.keys(Object(exports))).toContain('./react');
-    expect(Object.keys(Object(peerDependencies)).toSorted()).toEqual(['react', 'vue']);
+    expect(Object.keys(Object(peerDependencies)).toSorted()).toEqual(['astro', 'react', 'vue']);
   });
 
   it('keeps the version and the private setting that the user gave the last build', () => {

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { z } from 'zod';
 import { DESCRIPTION_FILE, SOURCE_ITEMS_FILE, sourceItemsSchema } from './boundaries/library-description.ts';
 import { stencilDocsSchema } from './boundaries/stencil-docs.ts';
+import { ASTRO_FOLDER, ASTRO_RUNTIME, astroFiles } from './builders/astro/components.ts';
 import { namedOutputs } from './builders/angular/outputs.ts';
 import { describeLibrary } from './builders/describe/describe-library.ts';
 import { declarationsIn } from './builders/describe/nested-types.ts';
@@ -36,6 +37,8 @@ const sourceMapsSchema = z.object({ compilerOptions: z.object({ sourceMap: z.boo
 
 /** What tells whether to minify the scripts. */
 const minifySchema = z.object({ minify: z.boolean() });
+
+const read = (...at: readonly string[]): string => fs.readFileSync(path.join(...at), 'utf8');
 
 // A file with its text changed by `change`.
 function rewrite(file: string, change: (text: string) => string): void {
@@ -83,27 +86,43 @@ function writeRuntimes(root: string): void {
   }
 }
 
-// The email module of the package: one file that needs no browser, with its types.
-async function writeEmail(root: string): Promise<void> {
+// Bundles a folder of the source into one module of the library that needs no browser.
+async function bundle(root: string, folder: string, outfile: string): Promise<void> {
   const choice = path.join(root, '.build', 'source.json');
   const source = fs.existsSync(choice) ? sourceChoiceSchema.parse(JSON.parse(fs.readFileSync(choice, 'utf8'))).srcDir : 'src';
-  const email = path.join(root, 'dist', 'email');
   const { sourceMap } = sourceMapsSchema.parse(
     JSON.parse(fs.readFileSync(path.join(root, '.build', 'source-maps.tsconfig.json'), 'utf8')),
   ).compilerOptions;
   const { minify } = minifySchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', 'minify.json'), 'utf8')));
   await build({
-    entryPoints: [path.join(root, source, 'email', 'index.ts')],
+    entryPoints: [path.join(root, source, folder, 'index.ts')],
     bundle: true,
     minify,
     sourcemap: sourceMap,
     format: 'esm',
     platform: 'neutral',
-    outfile: path.join(email, 'index.js'),
+    outfile,
     tsconfigRaw: {},
     logLevel: 'warning',
   });
+}
+
+// The email module of the package, with its types.
+async function writeEmail(root: string): Promise<void> {
+  const email = path.join(root, 'dist', 'email');
+  await bundle(root, 'email', path.join(email, 'index.js'));
   fs.copyFileSync(path.join(root, '.build', 'email', 'index.d.ts'), path.join(email, 'index.d.ts'));
+}
+
+// The entry for Astro: a component for each tag, and the integration that draws them on the server.
+async function writeAstro(root: string): Promise<void> {
+  const astro = path.join(root, 'dist', ASTRO_FOLDER);
+  const { components } = stencilDocsSchema.parse(JSON.parse(read(root, 'dist', 'docs.json')));
+  await bundle(root, 'astro', path.join(astro, ASTRO_RUNTIME));
+  for (const [file, content] of astroFiles(components)) {
+    fs.mkdirSync(path.dirname(path.join(astro, file)), { recursive: true });
+    fs.writeFileSync(path.join(astro, file), content);
+  }
 }
 
 const TYPES_END = '.d.ts';
@@ -117,8 +136,6 @@ function readDeclarations(folder: string): Declarations {
     ]),
   );
 }
-
-const read = (...at: readonly string[]): string => fs.readFileSync(path.join(...at), 'utf8');
 
 // The description of the library: the items that the step before the build wrote, with the components that the Stencil build lists. The browser of the library
 // is made from it.
@@ -147,6 +164,7 @@ export async function finishLibrary(root: string): Promise<void> {
   writeRuntimes(root);
   fs.copyFileSync(path.join(COMPILED_FOLDER, LICENSES_FILE), path.join(root, 'dist', LICENSES_FILE));
   await writeEmail(root);
+  await writeAstro(root);
   writeDescription(root);
   writeStyles(root);
   // The token values of both themes as a module of the package, with its types.

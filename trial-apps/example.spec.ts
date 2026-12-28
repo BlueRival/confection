@@ -39,6 +39,15 @@ describe('the example placed into an application', () => {
     );
   });
 
+  it('adds the Astro example as a page of its own', () => {
+    const app = made({});
+    fs.mkdirSync(path.join(app, 'src', 'pages'), { recursive: true });
+    placeExample('astro', app);
+    expect(fs.readFileSync(path.join(app, 'src/pages/example.astro'), 'utf8')).toBe(
+      fs.readFileSync(path.join(import.meta.dirname, '..', 'site/pages/overview/public/astro/index.astro'), 'utf8'),
+    );
+  });
+
   it('gives the Angular example the styles of the project page', () => {
     const workspace = {
       projects: { trial: { architect: { build: { options: { styles: [] }, configurations: { example: { browser: 'example/main.ts' } } } } } },
