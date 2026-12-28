@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.25.1 - 2026-12-28
+
+- Changed: `cf-clock-face` has a new design with large digits, a pale dial with marks, and a thin hand.
+
 ## 0.25.0 - 2026-12-28
 
 - Added: `character-count` and `over-limit` of `cf-text-input` and `cf-textarea`.
