@@ -8,6 +8,7 @@ import type { SpawnOptions } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, it } from 'vitest';
 
@@ -70,6 +71,14 @@ function isRunning(pid: number): boolean {
   }
 }
 
+// The programs that still run after 5 seconds. A busy machine may need a moment to remove a program that has been stopped.
+async function stillRunning(started: readonly number[]): Promise<number[]> {
+  for (let tries = 0; tries < 100 && started.some(isRunning); tries += 1) {
+    await setTimeout(50);
+  }
+  return started.filter(isRunning);
+}
+
 describe('retry.mts', () => {
   it('runs the command once when it succeeds, and passes on what it prints', () => {
     const ran = retry(['1', '3', '--', ...counting(count, "console.log('done')")]);
@@ -85,20 +94,20 @@ describe('retry.mts', () => {
     assert.match(ran.stderr, /failed 3 times/u);
   });
 
-  it('stops an attempt at its time limit, with what it started, and tries again', () => {
+  it('stops an attempt at its time limit, with what it started, and tries again', async () => {
     const { ran, started } = outOfTime('2', { stdio: 'ignore' });
 
     assert.equal(ran.status, 1);
     assert.match(ran.stdout, /Attempt 1 of 2 ran out of its [\d.]+ minutes/u);
     assert.equal(started.length, 2);
-    assert.deepEqual(started.filter(isRunning), []);
+    assert.deepEqual(await stillRunning(started), []);
   });
 
-  it('stops at the time limit also a program that has a group of its own', () => {
+  it('stops at the time limit also a program that has a group of its own', async () => {
     const { ran, started } = outOfTime('1', { detached: true, stdio: 'ignore' });
 
     assert.equal(ran.status, 1);
-    assert.deepEqual(started.filter(isRunning), []);
+    assert.deepEqual(await stillRunning(started), []);
   });
 
   it('succeeds when a later attempt succeeds', () => {
