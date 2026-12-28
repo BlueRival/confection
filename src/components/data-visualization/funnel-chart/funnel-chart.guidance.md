@@ -6,11 +6,11 @@
 
 ## When not to use
 
-- The categories are not steps of one process: use `horizontal-bar-chart`.
-- The parts add up to a whole: use `pyramid-chart`, `donut-chart`, or `proportion-bar`.
+- The categories are not steps of one process: use `bar-chart` with horizontal bars.
+- The parts add up to a whole: use `pyramid-chart`, `pie-chart`, or `proportion-bar`.
 - The chart shows gains and losses that lead to a total: use `waterfall-chart`.
-- Items can skip a step or go back, so a later step can be larger than an earlier one: use `column-chart`.
-- The chart compares two funnels: use `grouped-bar-chart` with one series for each.
+- Items can skip a step or go back, so a later step can be larger than an earlier one: use `bar-chart`.
+- The chart compares two funnels: use `bar-chart` with one series for each.
 
 ## Content rules
 
@@ -43,6 +43,6 @@
 
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-axis`, `chart-tooltip`: the parts it reuses.
-- `horizontal-bar-chart`: one value for each category, in any order.
+- `bar-chart`: one value for each category, in any order.
 - `waterfall-chart`: how gains and losses lead from one total to another.
 - `stepper`: the steps of a process that the reader is in.

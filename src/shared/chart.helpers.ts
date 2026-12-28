@@ -179,12 +179,15 @@ export interface BarPathOptions {
 }
 
 // The path of a bar with a 4 px rounded data end and a square baseline. Vertical bars grow up from the baseline at
-// y + h, or down from the baseline at y when `down` is set (negative values). Horizontal bars grow right from x.
+// y + h, or down from the baseline at y when `down` is set (negative values). Horizontal bars grow right from x, or left from x + w when `down` is set.
 export function barPath(x: number, y: number, w: number, h: number, { horizontal = false, down = false, radius = 4 }: BarPathOptions = {}): string {
   if (horizontal) {
     const r = Math.min(radius, h / 2, Math.abs(w));
     if (w <= 0) {
       return '';
+    }
+    if (down) {
+      return `M${x + w},${y}H${x + r}Q${x},${y} ${x},${y + r}V${y + h - r}Q${x},${y + h} ${x + r},${y + h}H${x + w}Z`;
     }
     return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
   }

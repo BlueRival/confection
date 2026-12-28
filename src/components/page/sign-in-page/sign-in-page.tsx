@@ -22,7 +22,7 @@ const DEFAULTS = { help: [] as SignInHelpLink[] };
  * page unless `heading-level` says otherwise.
  *
  * @slot - The intro: who can sign in and why.
- * @slot notice - A callout above the title: `cf-callout` for a session that ended, `cf-error-callout` for an error.
+ * @slot notice - A callout above the title: `cf-callout`, of the type `info` for a session that ended and `error` for an error.
  * @slot note - A short note under the intro, such as the advice for a shared computer.
  * @slot banner - A banner along the top edge.
  * @slot header - The app header, a `cf-app-header` with no navigation, search, or actions. The skip link is drawn when

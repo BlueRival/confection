@@ -13,12 +13,13 @@
 
 ## Content rules
 
-1. A row link names the entity: "Harbor Supply Company". It never says "View" or "Details".
-2. A stat block link is the stat block label: "Projects over budget". The figure is read with the label.
-3. The destination title is the name of the entity or the condition: "Harbor Supply Company", "Projects over budget".
-4. The context line states the period in words and each active filter: "October 2026, all environments".
-5. A figure that links to a list says the number of items in the list. The list heading repeats the number: "3 projects over budget".
-6. A back link reads "Back to " and the name of the previous level: "Back to Company-wide spend".
+1. Each level is a block between the tags with its id in `data-level` and its title in `data-title`. A level that is loaded later has no block: the page adds it when it hears `cf-drill-open`.
+2. A row link names the entity: "Harbor Supply Company". It never says "View" or "Details".
+3. A stat block link is the stat block label: "Projects over budget". The figure is read with the label.
+4. The destination title is the name of the entity or the condition: "Harbor Supply Company", "Projects over budget".
+5. The context line states the period in words and each active filter: "October 2026, all environments".
+6. A figure that links to a list says the number of items in the list. The list heading repeats the number: "3 projects over budget".
+7. A back link reads "Back to " and the name of the previous level: "Back to Company-wide spend".
 
 ## Accessibility
 

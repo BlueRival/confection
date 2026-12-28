@@ -36,6 +36,14 @@ async function drill(settings: Record<string, SettingValue> = {}): Promise<{ hos
   return { host, link: (id) => present(host.querySelector<HTMLElement>(`#${id}`)) };
 }
 
+// The drill-down with the blocks of its levels, and the ids of the blocks that it shows.
+const withBlocks = async (html: string, settings: Record<string, SettingValue> = {}): Promise<{ host: DrillHost; shown: () => string[] }> => {
+  const host = await mountElement<DrillHost>('cf-drill-down', settings, html);
+  const shown = (): string[] => [...host.querySelectorAll<HTMLElement>('[data-level]')].filter((one) => !one.hidden).map((one) => one.id);
+  return { host, shown };
+};
+const filtered = (id: string, filter: string): string => `<div id="${id}" data-level="teams" ${filter}></div>`;
+
 afterEach(() => {
   vi.restoreAllMocks();
 });
@@ -137,6 +145,44 @@ describe('drill-down', () => {
     expect(none.host.shadowRoot?.querySelector('[part="context"]')).toBeNull();
   });
 
+  describe('with its levels as blocks', () => {
+    const TWO =
+      '<div id="top" data-level="teams" data-title="Spend by team"><a href="#data">Data</a></div><div id="deep" data-level="data" data-title="Data team">Two</div>';
+
+    it('starts at the first block, with its title', async () => {
+      const { host, shown } = await withBlocks(TWO);
+      expect([host.level, host.heading, shown()]).toEqual(['teams', 'Spend by team', ['top']]);
+    });
+
+    it('shows the block of the level that a link opens, takes its title, and returns', async () => {
+      const { host, shown } = await withBlocks(TWO);
+      await click(present(host.querySelector<HTMLElement>('a')));
+      expect([host.heading, shown()]).toEqual(['Data team', ['deep']]);
+      await send(window, new PopStateEvent('popstate'));
+      expect([host.heading, shown()]).toEqual(['Spend by team', ['top']]);
+    });
+
+    it('shows the block of the chosen filter, and a block without a filter with every choice', async () => {
+      const { host, shown } = await withBlocks(filtered('a', 'data-filter="all"') + filtered('b', 'data-filter="data"') + filtered('c', ''), {
+        filters: FILTERS,
+        filter: 'all',
+      });
+      expect(shown()).toEqual(['a', 'c']);
+      host.filter = 'data';
+      await send(host, new Event('x'));
+      expect(shown()).toEqual(['b', 'c']);
+    });
+
+    it('shows a block that the page adds for a level loaded later', async () => {
+      const { host, shown } = await withBlocks('<div id="top" data-level="teams" data-title="Spend"><a href="#later">Later</a></div>');
+      await click(present(host.querySelector<HTMLElement>('a')));
+      expect([host.heading, shown()]).toEqual(['Later', []]);
+      host.insertAdjacentHTML('beforeend', '<div id="new" data-level="later"></div><div id="other" data-level="else"></div>');
+      await send(inside(host, 'slot'), new Event('slotchange'));
+      expect(shown()).toEqual(['new']);
+    });
+  });
+
   it('draws the heading at the level that is set', async () => {
     const { host } = await drill({ headingLevel: 3 });
     expect(inside(host, '[part="title"]').tagName).toBe('H3');
@@ -160,6 +206,6 @@ describe('drill-down', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['filterLabel', 'level'],
+  settings: ['filter', 'filterLabel', 'fixedFilter'],
   classes: ['cf-drill-down__item', 'cf-drill-down__link'],
 });

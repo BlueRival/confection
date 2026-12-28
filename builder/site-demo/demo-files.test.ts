@@ -4,9 +4,8 @@ import { elementsMadeBy, elementsOf, importsOf, filesNeeded } from './demo-files
 
 describe('the elements a page names', () => {
   it('lists each tag with the prefix once, in order of name, those in a template included', () => {
-    const page =
-      '<cf-tabs label="x"><cf-tabs-panel></cf-tabs-panel></cf-tabs><template><cf-success-callout></cf-success-callout></template><cf-tabs>';
-    expect(elementsOf(page, 'cf')).toEqual(['cf-success-callout', 'cf-tabs', 'cf-tabs-panel']);
+    const page = '<cf-tabs label="x"><cf-tabs-panel></cf-tabs-panel></cf-tabs><template><cf-callout></cf-callout></template><cf-tabs>';
+    expect(elementsOf(page, 'cf')).toEqual(['cf-callout', 'cf-tabs', 'cf-tabs-panel']);
   });
 
   it('takes no tag of another prefix, and no class name that starts with the prefix', () => {

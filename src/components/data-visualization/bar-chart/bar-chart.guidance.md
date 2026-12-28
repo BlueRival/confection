@@ -1,26 +1,28 @@
 ## When to use
 
-- Compare one measure across 3 to 12 categories, such as October 2026 spend for each account.
-- Show a count for each class, such as open findings for each severity.
-- Show change above and below zero, such as the change in budget from September for each account.
-- Show the highest and the lowest value at a glance. The highest bar carries its value.
+- Compare one measure across categories, such as October 2026 spend for each team. Bars stand by default.
+- Rank categories with long names, or more than 12 of them: set `orientation` to `horizontal` and `sort` to `value`.
+- Show a value for each day or month, such as daily spend. A label that is a day, such as 2026-10-01, is written as a date.
+- Compare 2 to 4 measures in each category, such as budget and actual spend: give `series`. The bars of a category stand side by side.
+- Show how each category splits into parts, such as findings by severity for each team: give `series` and set `stacked`.
+- Show change above and below zero, such as the change in budget from September for each team.
 
 ## When not to use
 
-- The category names are long or there are more than 12 categories: use `horizontal-bar-chart`.
-- The categories are days or other periods in order, and there are many of them: use `column-chart`.
-- Each bar splits into parts: use `stacked-bar-chart`.
-- The values are a trend over time: use `line-chart`.
-- The categories are parts of one whole: use `donut-chart` for up to 6 parts, or `horizontal-bar-chart` to rank them.
+- The path of a value over many dates is the message: use `line-chart`.
+- The categories are parts of one whole: use `pie-chart` for up to 6 parts, or this chart with horizontal bars to rank them.
+- The values can be below zero and split into parts: use this chart with `series` and without `stacked`. A stack counts a value below zero as 0.
+- Each bar has a start and an end: use `range-bar-chart`.
 - One number is the story: use `metric-card`.
 
 ## Content rules
 
-1. Name the chart for what it measures and for which period: "Service spend by account, October 2026".
-2. Write the summary as one sentence that states the finding: "Ridgeline Outfitters spent the most in October 2026, $73,910."
+1. Name the chart for what it measures and for which period: "Service spend by team, October 2026".
+2. Write the summary as one sentence that states the finding: "Storefront spent the most in October 2026, $73,910."
 3. Name the unit once, in the title or the value label of the table, and let ticks and labels carry the number.
-4. Write category names as people say them. Use full account names when they fit and the short name when they do not.
-5. Use sentence case and no final period on titles. The summary ends in a period.
+4. Write category names as people say them. When they do not fit under the bars, use horizontal bars before you shorten the names.
+5. Put the largest or the most important part first in a stack. Only the first part of every bar starts at the same line.
+6. Use sentence case and no final period on titles. The summary ends in a period.
 
 ## Accessibility
 
@@ -40,8 +42,9 @@
 
 ## Related items
 
-- `horizontal-bar-chart`: long names or many categories.
-- `column-chart`: values by date or period.
-- `stacked-bar-chart`: bars that split into parts.
-- `chart-axis`, `chart-tooltip`: the parts every chart shares.
-- `legend`: names the series of any chart with 2 or more series.
+- `range-bar-chart`, `diverging-bar-chart`, `waterfall-chart`: bars that do not start at one line.
+- `combo-chart`: bars with a line over them.
+- `mini-bars`: tiny bars beside a number, with no axes.
+- `line-chart`: a trend over dates.
+- `chart-axis`, `chart-tooltip`, `reference-line`, `chart-annotation`: the parts every chart shares.
+- `legend`: names the series.

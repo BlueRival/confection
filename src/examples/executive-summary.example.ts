@@ -228,7 +228,7 @@ export const example: Example = {
             2027 (Section 5).
           </li>
         </ul>
-        <div class="cf-callout cf-warning-callout" role="note">
+        <div class="cf-callout cf-callout--warning" role="note">
           <svg
             class="cf-callout__icon"
             viewBox="0 0 24 24"

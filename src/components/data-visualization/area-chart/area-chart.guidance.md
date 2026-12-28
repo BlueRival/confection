@@ -1,29 +1,32 @@
 ## When to use
 
-- Show a volume that accumulates or that matters in its size, such as stored data, active sessions, or daily spend.
-- Show one series where the distance from zero is part of the message.
-- Show one series with a budget or a limit drawn across it.
+- Show one series whose size matters, such as stored data, active sessions, or daily spend. The area starts at zero.
+- Show how a total splits into parts and how both move, such as daily spend by service: give 2 to 5 series. Each is a band on the one before it.
+- Show a series or a total with a budget or a limit drawn across it.
 
 ## When not to use
 
-- There are 2 or more series: use `multi-series-line-chart`, or `stacked-area-chart` when they add up to a total.
 - The distance from zero is not meaningful, such as a rate that stays between 97% and 99%: use `line-chart`, which can start above zero.
-- The values are counts for separate periods: use `column-chart`.
+- The reader compares the paths of the parts with each other: use `line-chart`, because every band but the first sits on a moving line.
+- The values are counts for separate periods: use `bar-chart`, with `stacked` for parts.
+- There are more than 5 parts: group the smallest as "Other", or use `data-table`.
+- The parts can be below zero: use `bar-chart` with several series.
 - The trend sits beside a number, in a table cell or a tile: use `sparkline`.
 
 ## Content rules
 
-1. Name the chart for what it measures and for which period: "Records data lake size, October 2026".
-2. Name the series for what it measures. A single series has no legend, so the title carries the name.
-3. Name a reference line with a noun and its value: "Daily budget, $2,600".
-4. Write the summary as one sentence that states the finding.
-5. Use sentence case and no final period on titles. The summary ends in a period.
+1. Name the chart for what it measures and for which period: "Daily spend by service, October 2026".
+2. Name each part with a noun: "Compute", "Storage". Keep part names under 16 characters and put "Other" last.
+3. A single series has no legend, so the title carries its name.
+4. Name a reference line with a noun and its value: "Daily budget, $2,600".
+5. Write the summary as one sentence that states the finding.
+6. Use sentence case and no final period on titles. The summary ends in a period.
 
 ## Accessibility
 
 - 1.1.1 Non-text content: the plot has a name, and the summary states the main finding in text. The data table holds the same values.
-- 1.3.1 Info and relationships: the data table uses a caption, column headers, and a row header for each row.
-- 1.4.1 Use of color: the values are written as text (end label, tooltip, reading, and table), and the series is named in the chart title.
+- 1.3.1 Info and relationships: the data table uses a caption, column headers, and a row header for each category.
+- 1.4.1 Use of color: the values are written as text (tooltip, reading, and table), and every part is named in text in the legend. Bands are told apart by their order and by the line along each top edge.
 - 1.4.3 Contrast (minimum): axis text, labels, and the summary meet 4.5:1. They use text tokens, never a series color.
 - 1.4.4 Resize text and 1.4.10 Reflow: the plot redraws to the width of its container, and text keeps its size.
 - 1.4.11 Non-text contrast: marks meet 3:1 against the surface in both modes.
@@ -37,8 +40,8 @@
 
 ## Related items
 
-- `line-chart`: the same chart with a value axis that may start above zero, and with several series.
-- `multi-series-line-chart`: several series on one scale.
-- `stacked-area-chart`: several series stacked into a total.
+- `line-chart`: the same dates with a value axis that may start above zero, and series that are not parts of a total.
+- `bar-chart`: the same parts as stacked bars, for measures counted per period.
 - `sparkline`: the same trend with no axes.
+- `legend`: names the parts.
 - `chart-axis`, `chart-tooltip`: the parts every chart shares.

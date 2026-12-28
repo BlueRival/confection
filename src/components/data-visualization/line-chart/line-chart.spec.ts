@@ -74,16 +74,52 @@ describe('a line chart that loses its width', () => {
   });
 });
 
+const many = (n: number) => Array.from({ length: n }, (_, i) => ({ key: `s${i}`, label: `Series ${i + 1}` }));
+const nested = (root: ParentNode): Element[] => [...root.querySelectorAll('cf-line-chart')];
+const all = (charts: readonly Element[], name: 'label' | 'min' | 'max' | 'series' | 'annotations') => charts.map((chart) => Reflect.get(chart, name));
+
+describe('a line chart of many series', () => {
+  const data = [
+    { date: '2026-10-01', values: { s0: 1, s1: 10, s2: 3, s3: 4, s4: 5 } },
+    { date: '2026-10-02', values: { s0: 2, s1: 20, s2: 3, s3: 4, s4: 5 } },
+  ];
+
+  it('draws up to 4 series in one chart, and more than 4 as one small chart for each, named with the series and the title', async () => {
+    expect(nested(await drawChart('cf-line-chart', { label: 'Patched', series: many(4), data }))).toHaveLength(0);
+    const root = await drawChart('cf-line-chart', { label: 'Patched', summary: 'All rose.', series: many(5), data });
+    expect(all(nested(root), 'label')).toEqual([1, 2, 3, 4, 5].map((n) => `Series ${n}, Patched`));
+    expect([...root.querySelectorAll('h3[part="title"]')].map((title) => title.textContent)).toEqual(many(5).map(({ label }) => label));
+    expect(root.querySelector('figure')?.getAttribute('aria-label')).toBe('Patched');
+    expect(root.querySelector('figcaption')?.textContent).toBe('All rose.');
+  });
+
+  it('follows the layout that is set, whatever the number of series', async () => {
+    expect(nested(await drawChart('cf-line-chart', { layout: 'single', series: many(5), data }))).toHaveLength(0);
+    expect(nested(await drawChart('cf-line-chart', { layout: 'multiples', series: many(2), data }))).toHaveLength(2);
+  });
+
+  it('gives the small charts one value range that holds every value and every reference line, unless min and max are set', async () => {
+    const root = await drawChart('cf-line-chart', { series: many(5), data, reference: { value: 30, label: 'Goal' } });
+    expect([new Set(all(nested(root), 'min')), new Set(all(nested(root), 'max'))]).toEqual([new Set([0]), new Set([30])]);
+    const set = await drawChart('cf-line-chart', { series: many(5), data, min: -5, max: 50 });
+    expect([new Set(all(nested(set), 'min')), new Set(all(nested(set), 'max'))]).toEqual([new Set([-5]), new Set([50])]);
+  });
+
+  it('gives each small chart its own color and its own notes, and a note without a series to the first', async () => {
+    const annotations = [
+      { date: '2026-10-01', text: 'First' },
+      { date: '2026-10-02', series: 's2', text: 'Third' },
+    ];
+    const charts = nested(await drawChart('cf-line-chart', { series: many(5), data, annotations }));
+    expect(all(charts, 'series')).toEqual(many(5).map((one, i) => [{ ...one, slot: i + 1 }]));
+    expect(all(charts, 'annotations')).toEqual([[annotations[0]], [], [annotations[1]], [], []]);
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
+  settings: ['headingLevel', 'layout'],
   classes: [
-    'cf-line-chart__area--s2',
-    'cf-line-chart__area--s3',
-    'cf-line-chart__area--s4',
-    'cf-line-chart__area--s5',
-    'cf-line-chart__area--s6',
-    'cf-line-chart__area--s7',
-    'cf-line-chart__area--s8',
     'cf-line-chart__crosshair',
     'cf-line-chart__dot--s4',
     'cf-line-chart__dot--s5',

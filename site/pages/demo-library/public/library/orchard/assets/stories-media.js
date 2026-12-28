@@ -798,12 +798,12 @@ A link to the large file, as in the first line, still works before the page has 
   src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22600%22%20viewBox%3D%220%200%20900%20600%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22900%22%20height%3D%22900%22%20fill%3D%22%23f8ead2%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2254%22%20fill%3D%22%23f2b84b%22%2F%3E%3Cpath%20d%3D%22M0%20360%20Q250%20200%20500%20350%20T900%20330%20V600%20H0Z%22%20fill%3D%22%23dba860%22%2F%3E%3Cpath%20d%3D%22M0%20450%20Q350%20320%20620%20460%20T900%20450%20V600%20H0Z%22%20fill%3D%22%23c08440%22%2F%3E%3C%2Fsvg%3E"
   alt="Sand dunes under a pale sky"
   data-caption="Dunes in the late afternoon."
->`},parameters:{confection:{tag:`cf-lightbox`}}},H={name:`One chart, open`,args:{current:1,label:`Requests by month`,trigger:``,innerHTML:`<cf-column-chart
+>`},parameters:{confection:{tag:`cf-lightbox`}}},H={name:`One chart, open`,args:{current:1,label:`Requests by month`,trigger:``,innerHTML:`<cf-bar-chart
   label="Requests by month, January to June 2026"
   size="lg"
   data-inner="requests"
   data-caption="Requests rose by a third from January to June."
-></cf-column-chart>`,innerSettings:{requests:{data:[{label:`Jan`,value:420},{label:`Feb`,value:455},{label:`Mar`,value:470},{label:`Apr`,value:510},{label:`May`,value:530},{label:`Jun`,value:560}]}}},parameters:{confection:{tag:`cf-lightbox`}}},U={name:`Opened from the page: a picture and a frame of another page`,args:{innerHTML:`<div class="cf-cluster">
+></cf-bar-chart>`,innerSettings:{requests:{data:[{label:`Jan`,value:420},{label:`Feb`,value:455},{label:`Mar`,value:470},{label:`Apr`,value:510},{label:`May`,value:530},{label:`Jun`,value:560}]}}},parameters:{confection:{tag:`cf-lightbox`}}},U={name:`Opened from the page: a picture and a frame of another page`,args:{innerHTML:`<div class="cf-cluster">
   <cf-button variant="secondary" class="look">See the lake</cf-button>
   <cf-button variant="secondary" class="look">See the opening hours</cf-button>
 </div>
@@ -837,7 +837,7 @@ A link to the large file, as in the first line, still works before the page has 
     "current": 1,
     "label": "Requests by month",
     "trigger": "",
-    "innerHTML": "<cf-column-chart\\n  label=\\"Requests by month, January to June 2026\\"\\n  size=\\"lg\\"\\n  data-inner=\\"requests\\"\\n  data-caption=\\"Requests rose by a third from January to June.\\"\\n></cf-column-chart>",
+    "innerHTML": "<cf-bar-chart\\n  label=\\"Requests by month, January to June 2026\\"\\n  size=\\"lg\\"\\n  data-inner=\\"requests\\"\\n  data-caption=\\"Requests rose by a third from January to June.\\"\\n></cf-bar-chart>",
     "innerSettings": {
       "requests": {
         "data": [

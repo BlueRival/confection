@@ -6,6 +6,7 @@ import {
   CfAppShell,
   CfBarChart,
   CfButton,
+  CfCallout,
   CfCard,
   CfCheckbox,
   CfDataTable,
@@ -13,11 +14,14 @@ import {
   CfModalDialog,
   CfPrimaryNavigation,
   CfSelect,
-  CfSuccessCallout,
   CfTextInput,
 } from 'design-system/react';
+import { defineCallout } from 'design-system';
 import 'design-system/styles.css';
 import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
+
+// A type of callout of this application, by its name in every callout.
+defineCallout('alert-saved', { color: 'success', icon: 'bell', heading: 'Alert saved' });
 
 function App() {
   const [name, setName] = useState('');
@@ -98,7 +102,7 @@ function App() {
             </div>
           </form>
         </CfCard>
-        {saved !== '' && <CfSuccessCallout heading="Alert saved">{saved}</CfSuccessCallout>}
+        {saved !== '' && <CfCallout variant="alert-saved">{saved}</CfCallout>}
       </CfAppShell>
       <CfModalDialog heading="Delete all alerts?" open={asking} onCfClose={() => setAsking(false)}>
         <p className="cf-body-text">This removes the budget alerts of every team.</p>

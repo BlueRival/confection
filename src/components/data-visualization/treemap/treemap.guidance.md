@@ -1,17 +1,17 @@
 ## When to use
 
 - Show how a total divides into many parts and into groups of parts, such as service spend by account and service.
-- Find the largest parts of a whole, where 20 or more parts would crowd a `stacked-bar-chart` or a `donut-chart`.
+- Find the largest parts of a whole, where 20 or more parts would crowd a `bar-chart` with `stacked` or a `pie-chart`.
 - Show parts of a whole with 1 level and no groups, such as spend by project.
 
 ## When not to use
 
-- Comparing exact values: use `bar-chart` or `horizontal-bar-chart`. Area is harder to compare than length.
-- Change over time: use `line-chart` or `stacked-area-chart`.
+- Comparing exact values: use `bar-chart` with horizontal bars. Area is harder to compare than length.
+- Change over time: use `line-chart` or `area-chart` with several series.
 - More than 2 levels of nesting. The treemap supports groups and the items inside them.
 - Values that are not parts of one whole, such as rates or scores.
 - Negative values. Tiles with a value of zero or less are dropped, so they appear in neither the plot nor the table.
-- Fewer than 5 parts: use `proportion-bar` or `donut-chart`.
+- Fewer than 5 parts: use `proportion-bar` or `pie-chart`.
 
 ## Content rules
 
@@ -37,10 +37,8 @@
 
 ## Related items
 
-- `bar-chart`: comparing exact values.
-- `horizontal-bar-chart`: comparing exact values with long names.
-- `stacked-bar-chart`: parts of a whole with few parts.
-- `donut-chart`: parts of a whole with few parts and a total in the center.
+- `bar-chart`: exact values with long names, and with `stacked` a whole with few parts.
+- `pie-chart`: parts of a whole with few parts and a total in the middle, with `donut`.
 - `proportion-bar`: 2 to 4 parts in one bar.
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-with-table-fallback`: the rules for the summary and the data table.

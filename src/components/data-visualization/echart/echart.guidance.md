@@ -8,9 +8,9 @@
 
 ## When not to use
 
-- A trend of up to 5 series over dates with few points: use `line-chart`, `area-chart`, or `stacked-area-chart`.
-- Values for categories: use `bar-chart`, `column-chart`, `horizontal-bar-chart`, or `grouped-bar-chart`.
-- Parts of a whole: use `donut-chart`, `pie-chart`, `stacked-bar-chart`, or `treemap`.
+- A trend of up to 5 series over dates with few points: use `line-chart` or `area-chart`.
+- Values for categories: use `bar-chart`.
+- Parts of a whole: use `pie-chart`, `treemap`, or `bar-chart` with `stacked`.
 - Values by weekday and hour or by two categories: use `heatmap`.
 - A relationship between two measures: use `scatter-plot` or `bubble-chart`.
 - Regions shaded by value: use `region-map`, or `choropleth-map` for the US states as equal tiles.

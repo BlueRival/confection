@@ -45,7 +45,8 @@ const volumeCard = () =>
 const statusCard = () =>
   chartCard(
     { eyebrow: 'Now', heading: 'Where the parcels are', takeaway: 'More than half of the parcels of today are on the road.' },
-    el('cf-donut-chart', {
+    el('cf-pie-chart', {
+      donut: true,
       label: 'Parcels by status',
       centerLabel: 'Parcels',
       categoryLabel: 'Status',

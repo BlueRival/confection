@@ -40,8 +40,39 @@ describe('the drawing of a sparkline', () => {
   });
 });
 
+const levels = (root: ParentNode, name: string): number[] =>
+  [...root.querySelectorAll(`.cf-sparkline__${name}`)].map((line) => Number(line.getAttribute('y1')));
+
+const dotHeight = (root: ParentNode): number => Number(root.querySelector('.cf-sparkline__dot')?.getAttribute('cy'));
+
+const name = async (data: (number | null)[]): Promise<string | null | undefined> =>
+  (await drawn('cf-sparkline', { label: 'Backups', format: 'percent', data, target: 98 })).querySelector('svg')?.getAttribute('aria-label');
+
+describe('a sparkline on a fixed scale', () => {
+  it('draws a line at min and at max, and the target at its place between them', async () => {
+    const root = await drawn('cf-sparkline', { data: [10, 50, 90], min: 0, max: 100, target: 75 }, [120, 40]);
+    const [bottom = 0, top = 0] = levels(root, 'scale');
+    expect(bottom).toBeGreaterThan(top);
+    expect((bottom - (levels(root, 'target')[0] ?? 0)) / (bottom - top)).toBeCloseTo(0.75, 1);
+    expect(levels(await drawn('cf-sparkline', { data: [1, 2] }), 'scale')).toEqual([]);
+  });
+
+  it('draws a value past a fixed end at that end, and makes room for a target when the ends are free', async () => {
+    const past = await drawn('cf-sparkline', { data: [10, 140], min: 0, max: 100 }, [120, 40]);
+    expect(dotHeight(past)).toBe(6);
+    const free = await drawn('cf-sparkline', { data: [1, 2], target: 4 }, [120, 40]);
+    expect(levels(free, 'target')).toEqual([6.5]);
+    expect(dotHeight(free)).toBeGreaterThan(6);
+  });
+
+  it('says the target after the values, and says only "no data" without values', async () => {
+    expect(await name([90, 95, 99])).toBe('Backups: from 90% to 99%, low 90%, high 99%, target 98%');
+    expect(await name([null])).toBe('Backups: no data');
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
-  settings: ['area', 'color'],
+  settings: ['area', 'color', 'max', 'min', 'size'],
   classes: [
     'cf-sparkline',
     'cf-sparkline__area',
@@ -69,5 +100,8 @@ checkContract(import.meta.dirname, samples, {
     'cf-sparkline__line--s7',
     'cf-sparkline__line--s8',
     'cf-sparkline__ring',
+    'cf-sparkline--lg',
+    'cf-sparkline__scale',
+    'cf-sparkline__target',
   ],
 });

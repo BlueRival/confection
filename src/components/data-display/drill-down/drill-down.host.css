@@ -4,3 +4,13 @@
   gap: var(--cf-space-400);
   container-type: inline-size;
 }
+
+::slotted([data-level]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-300);
+}
+
+::slotted([data-level][hidden]) {
+  display: none;
+}

@@ -7,7 +7,7 @@
 ## When not to use
 
 - A region of a page failed: use `empty-state` with `kind="error"`.
-- The user lacks access: use `restricted-access-notice`.
+- The user lacks access: use `callout` with the type `restricted`.
 - A form field is wrong: use `form`, which shows a message at each field.
 - A page loads and shows nothing for a search: use `empty-state` with `kind="no-results"`.
 

@@ -31,7 +31,7 @@ export const samples: readonly Sample[] = [
     tag: 'cf-form-page',
     settings: { eyebrow: 'Step 3 of 4', heading: 'Add a budget alert', headingLevel: 2 },
     html:
-      '<cf-button slot="nav" variant="tertiary" icon-start="arrow-left">Back</cf-button><cf-progress-bar slot="progress" size="sm" label="Request progress" value="50" value-text="2 of 4 steps complete"></cf-progress-bar><div slot="status" role="status"><cf-success-callout heading="Budget alert saved">The project owners receive an email at 90 percent of the monthly budget.</cf-success-callout></div>' +
+      '<cf-button slot="nav" variant="tertiary" icon-start="arrow-left">Back</cf-button><cf-progress-bar slot="progress" size="sm" label="Request progress" value="50" value-text="2 of 4 steps complete"></cf-progress-bar><div slot="status" role="status"><cf-callout variant="success" heading="Budget alert saved">The project owners receive an email at 90 percent of the monthly budget.</cf-callout></div>' +
       fields +
       actions,
   },

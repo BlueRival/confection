@@ -115,6 +115,12 @@ describe('describeLibrary', () => {
     });
   });
 
+  it('gives the fixed values of a setting that also takes other names', () => {
+    const values = [{ type: 'string', value: 'info' }, { type: 'string', value: 'error' }, { type: 'string & Record<never, never>' }];
+    const setting = settingOf({ type: 'string', values, complexType: { original: "'error' | 'info' | Name", references: {} } });
+    expect(setting).toMatchObject({ values: ['error', 'info'] });
+  });
+
   it('gives no values to a setting that takes any text', () => {
     expect(settingOf({ type: 'string', values: [{ type: 'string' }], complexType: { original: 'string', references: {} } })).not.toHaveProperty(
       'values',

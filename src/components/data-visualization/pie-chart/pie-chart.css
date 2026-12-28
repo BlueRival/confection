@@ -1,8 +1,56 @@
-/* Implements components/pie-chart/spec.md, spec version 0.1.0. The wedges, legend, and layout use the donut-chart
-   classes. */
+/* Implements components/pie-chart/spec.md, spec version 0.1.0. */
 @layer cf.elements {
+  /* The chart is its own container, so the drawing and the legend sit side by side only when there is room. */
+  .cf-pie-chart {
+    container-type: inline-size;
+  }
+
+  .cf-pie-chart__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--cf-space-300);
+  }
+
+  .cf-pie-chart__plot {
+    flex: none;
+  }
+
+  .cf-pie-chart__legend {
+    inline-size: 100%;
+  }
+
+  .cf-pie-chart__segment {
+    fill: var(--cf-color-dataviz-categorical-1);
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+  }
+
+  .cf-pie-chart__segment--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-pie-chart__segment--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-pie-chart__segment--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-pie-chart__segment--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-pie-chart__segment--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+
+  .cf-pie-chart__segment--other {
+    fill: var(--cf-color-dataviz-status-neutral);
+  }
+
+  .cf-pie-chart__segment--active {
+    opacity: 0.8;
+  }
+
   /* A 2 px stroke in the surface color separates touching wedges: the strokes of 2 neighbors overlap on the shared edge. */
-  .cf-pie-chart__slice {
+  .cf-pie-chart__segment--slice {
     stroke: var(--cf-color-background-surface);
     stroke-width: var(--cf-border-width-thick);
     stroke-linejoin: round;
@@ -45,7 +93,67 @@
     fill: var(--cf-color-dataviz-ink-on-pale);
   }
 
+  .cf-pie-chart__total {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-metric-md-font-family);
+    font-weight: var(--cf-type-metric-md-font-weight);
+    font-size: var(--cf-type-metric-md-font-size);
+    font-variant-numeric: var(--cf-type-metric-md-font-variant-numeric);
+  }
+
+  .cf-pie-chart__center-label {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
+  }
+
+  .cf-pie-chart__item {
+    padding-block: var(--cf-space-050);
+    border-radius: var(--cf-radius-control);
+  }
+
+  .cf-pie-chart__item--active {
+    background: color-mix(in srgb, var(--cf-color-text-primary) calc(var(--cf-opacity-state-hover) * 100%), transparent);
+  }
+
+  .cf-pie-chart__swatch--other {
+    color: var(--cf-color-dataviz-status-neutral);
+  }
+
+  .cf-pie-chart__share {
+    flex: none;
+    inline-size: 4.5em;
+    color: var(--cf-color-text-secondary);
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @container (min-width: 480px) {
+    .cf-pie-chart__body {
+      flex-direction: row;
+      justify-content: center;
+      gap: var(--cf-space-500);
+    }
+
+    .cf-pie-chart__legend {
+      flex: 1;
+      min-inline-size: 0;
+      max-inline-size: 48ch;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-pie-chart__segment {
+      transition: none;
+    }
+  }
+
   @media (forced-colors: active) {
+    .cf-pie-chart__segment {
+      fill: CanvasText;
+      stroke: Canvas;
+    }
+
     .cf-pie-chart__label {
       fill: Canvas;
     }

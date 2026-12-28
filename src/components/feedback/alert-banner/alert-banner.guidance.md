@@ -6,7 +6,7 @@
 
 ## When not to use
 
-- The message is about one section of a page or one form: use `callout`, `warning-callout`, or `error-callout`.
+- The message is about one section of a page or one form: use `callout`.
 - The message is about one field: use `inline-validation-message`.
 - The message reports an action the user just took and then goes away: use `toast`.
 - The page has several form errors: use `form`, which lists them.
@@ -35,7 +35,7 @@
 
 ## Related items
 
-- `callout`, `warning-callout`, `error-callout`: the same family, for a section of a page.
+- `callout`: the same kinds of message, for a section of a page.
 - `toast`: a message about an action that just happened.
 - `form`: lists the problems of a form.
 - `button`, `link`: the actions inside the banner.

@@ -7,9 +7,9 @@
 ## When not to use
 
 - The categories are names and not ranges of a number: use `bar-chart`.
-- The values are already counts per date: use `column-chart`.
-- There are fewer than about 20 values: use `data-table`, or `horizontal-bar-chart` of the values.
-- The reader compares 2 groups: use `grouped-bar-chart` with the same bins.
+- The values are already counts per date: use `bar-chart`.
+- There are fewer than about 20 values: use `data-table`, or a `bar-chart` of the values with horizontal bars.
+- The reader compares 2 groups: use `bar-chart` with one series for each group and the same bins.
 
 ## Content rules
 
@@ -37,7 +37,5 @@
 
 ## Related items
 
-- `bar-chart`: a count for each named category.
-- `column-chart`: a value for each date.
-- `grouped-bar-chart`: the counts of 2 groups in the same bins.
+- `bar-chart`: a value for each date, or the counts of 2 groups in the same bins.
 - `chart-axis`, `chart-tooltip`: the parts every chart shares.

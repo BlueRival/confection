@@ -7,6 +7,30 @@
     min-inline-size: 0;
   }
 
+  /* Small charts side by side: as many columns as have room, and at most 3. */
+  .cf-line-chart__panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(14rem, (100% - 2 * var(--cf-space-400)) / 3)), 1fr));
+    gap: var(--cf-space-300) var(--cf-space-400);
+    min-inline-size: 0;
+  }
+
+  .cf-line-chart__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-100);
+    min-inline-size: 0;
+  }
+
+  .cf-line-chart__title {
+    margin: 0;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+  }
+
   .cf-line-chart__line {
     fill: none;
     stroke: var(--cf-color-dataviz-categorical-1);
@@ -35,34 +59,6 @@
   }
   .cf-line-chart__line--s8 {
     stroke: var(--cf-color-dataviz-categorical-8);
-  }
-
-  .cf-line-chart__area {
-    fill: var(--cf-color-dataviz-categorical-1);
-    opacity: 0.1;
-    stroke: none;
-  }
-
-  .cf-line-chart__area--s2 {
-    fill: var(--cf-color-dataviz-categorical-2);
-  }
-  .cf-line-chart__area--s3 {
-    fill: var(--cf-color-dataviz-categorical-3);
-  }
-  .cf-line-chart__area--s4 {
-    fill: var(--cf-color-dataviz-categorical-4);
-  }
-  .cf-line-chart__area--s5 {
-    fill: var(--cf-color-dataviz-categorical-5);
-  }
-  .cf-line-chart__area--s6 {
-    fill: var(--cf-color-dataviz-categorical-6);
-  }
-  .cf-line-chart__area--s7 {
-    fill: var(--cf-color-dataviz-categorical-7);
-  }
-  .cf-line-chart__area--s8 {
-    fill: var(--cf-color-dataviz-categorical-8);
   }
 
   .cf-line-chart__ring {

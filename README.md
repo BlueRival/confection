@@ -74,6 +74,7 @@ import { AcmeButton } from 'design-system/react';
 | [`showToast`](#showtoast)                             | Shows a short message that closes by itself.                           |
 | [`confirmDialog`](#confirmdialog)                     | Asks the user to confirm an action, and resolves to the answer.        |
 | [`announce`](#announce)                               | Has a screen reader say a message.                                     |
+| [`defineCallout`](#definecallout)                     | Gives a kind of message of your own a name, a color, an icon, a title. |
 | [`defineLanguage` and the languages](#definelanguage) | Adds a language, or changes texts of one.                              |
 | [`textOf` and `languageOf`](#textof-and-languageof)   | Reads a text in the language of an element, and that language.         |
 | [`formatsOf`](#formatsof)                             | Tells how dates, times and numbers are written at an element.          |
@@ -216,6 +217,31 @@ announce('The connection was lost', { politeness: 'assertive' });
 
 Has a screen reader say a message, without changing what the page shows. `politeness` is `polite` (the default), which waits for the screen
 reader to finish, or `assertive`, which interrupts it. An empty message is ignored.
+
+### defineCallout()
+
+```js
+import { defineCallout } from 'design-system';
+
+defineCallout('tip', { color: 7, icon: 'lightbulb', heading: 'Tip' });
+```
+
+```html
+<cf-callout variant="tip">Press Ctrl and K to search from any page.</cf-callout>
+```
+
+Defines a type of callout once, where the application starts. Every callout with that name as its `variant` then has its color, icon and title.
+Each value is optional:
+
+| Value     | What it is                                                                                                           |
+| --------- | -------------------------------------------------------------------------------------------------------------------- |
+| `color`   | `info`, `success`, `warning`, `error`, `neutral`, `brand`, or a color of the chart palette from 1 to 8.              |
+| `icon`    | The name of an icon of the library.                                                                                  |
+| `heading` | The title, as words, or as the key of a text of [`defineLanguage`](#definelanguage) for a site in several languages. |
+| `strong`  | `true` fills the callout with its color.                                                                             |
+
+The same call changes a type of the library, such as `defineCallout('warning', { icon: 'flag' })`. What it leaves out stays as it was. It throws a
+`TypeError` when the name has other characters than small letters, digits and hyphens, or when the color is not in the table.
 
 ### defineLanguage()
 

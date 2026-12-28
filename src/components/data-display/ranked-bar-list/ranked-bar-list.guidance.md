@@ -6,7 +6,7 @@
 ## When not to use
 
 - Items with several measures: use `table`.
-- Many items or a chart that needs axes: use `horizontal-bar-chart`.
+- Many items or a chart that needs axes: use `bar-chart` with horizontal bars.
 - One value against a limit: use `meter-bar`.
 - Items with no order: use `unordered-list`.
 
@@ -30,7 +30,7 @@
 
 ## Related items
 
-- `horizontal-bar-chart`: a full chart with axes.
+- `bar-chart`: a full chart with axes.
 - `meter-bar`: one value against a limit.
 - `table`: items with several measures.
 - `key-value-list`: pairs with no bars.

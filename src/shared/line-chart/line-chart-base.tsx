@@ -36,7 +36,7 @@ import type { TextKey } from '../language/english';
 const DEFAULTS = { series: [] as LineSeries[] };
 
 // What renderPlot measures once and the parts of the drawing share.
-interface Plot {
+export interface Plot {
   w: number;
   left: number;
   right: number;
@@ -60,8 +60,6 @@ export type AxisPlot = Pick<Plot, 'w' | 'left' | 'right' | 'y' | 'ticks' | 'fmtT
 export abstract class CfLineChartBase extends CfChart {
   /** The series to draw, each with its name and values. */
   @Prop({ mutable: true }) series: LineSeries[] = [];
-  /** Fills the area under the line. */
-  @Prop() area = false;
   /** One reference line, with a value and a label, such as a budget limit. */
   @Prop() reference: ChartReference | null = null;
   /** Reference lines to draw across the chart, each with a value and a label. */
@@ -88,6 +86,11 @@ export abstract class CfLineChartBase extends CfChart {
   override componentWillRender(): void {
     applyDefaults<CfLineChartBase>(this, DEFAULTS);
     super.componentWillRender();
+  }
+
+  // Whether the value axis always starts at zero, as it does for a chart whose filled area stands for the value.
+  protected get fromZero(): boolean {
+    return false;
   }
 
   protected get dates(): ChartRow[] {
@@ -224,7 +227,7 @@ export abstract class CfLineChartBase extends CfChart {
     if (!all.length) {
       return null;
     }
-    const { ticks, axisLo, axisHi, fmtTick } = valueAxis(all, { min: this.min, max: this.max, area: this.area, height: plotH, fmt: this.fmt });
+    const { ticks, axisLo, axisHi, fmtTick } = valueAxis(all, { min: this.min, max: this.max, area: this.fromZero, height: plotH, fmt: this.fmt });
     const left = tickColumn(ticks, fmtTick);
     const labelOf = (v: number): string => this.valueText(v);
     const last = lastValuesOf(dates, this.series);
@@ -310,13 +313,9 @@ export abstract class CfLineChartBase extends CfChart {
     );
   }
 
-  private renderArea(p: Plot): VNode | null {
-    const first = this.series[0];
-    if (!(this.area && this.series.length === 1 && first)) {
-      return null;
-    }
-    const d = `${pathFor(p.paths[0] ?? [])}L${nth(p.xs, -1).toFixed(1)},${p.base}L${nth(p.xs, 0).toFixed(1)},${p.base}Z`;
-    return <path class={`cf-line-chart__area cf-line-chart__area--s${this.slotOf(first, 0)}`} d={d}></path>;
+  // What is drawn behind the lines: nothing in a line chart, the filled area in an area chart.
+  protected renderFill(_p: Plot): VNode | null {
+    return null;
   }
 
   // The end of each line: a ring, a dot, and a label. Lines that end close together get their labels moved apart, each joined to its line's end by a leader.
@@ -374,7 +373,7 @@ export abstract class CfLineChartBase extends CfChart {
         {this.renderTicks(p)}
         {this.renderDateLabels(p, plotH)}
         {this.renderReferences(p, p.paths.flat())}
-        {this.renderArea(p)}
+        {this.renderFill(p)}
         {activeRow ? <line class="cf-line-chart__crosshair" x1={hit} x2={hit} y1={p.top} y2={p.base}></line> : null}
         {this.series.map((s, i) => (
           <path class={`cf-line-chart__line cf-line-chart__line--s${this.slotOf(s, i)}`} d={pathFor(p.paths[i] ?? [])}></path>

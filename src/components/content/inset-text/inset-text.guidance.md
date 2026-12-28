@@ -6,7 +6,7 @@
 
 ## When not to use
 
-- The text warns of a risk or a deadline: use `warning-callout`.
+- The text warns of a risk or a deadline: use `callout` with the type `warning`.
 - The text is a quotation: use `block-quote`.
 - The message has a title, an icon, or actions: use `callout`.
 

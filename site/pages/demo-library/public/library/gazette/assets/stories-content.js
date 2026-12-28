@@ -706,7 +706,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},nt
 
 - The information is needed to understand the sentence: put it in the sentence.
 - The note is a single source for a whole chart or table: use [\`source-reference-line\`](?path=/docs/components-callouts-source-reference-line--docs).
-- The note is a warning: use [\`warning-callout\`](?path=/docs/components-callouts-warning-callout--docs).
+- The note is a warning: use [\`callout\`](?path=/docs/components-callouts-callout--docs) with the type \`warning\`.
 
 ## Content rules
 
@@ -910,7 +910,7 @@ automation apply plan.tfplan`},parameters:{confection:{tag:`cf-code-block`}}},nt
 
 ## When not to use
 
-- The text warns of a risk or a deadline: use [\`warning-callout\`](?path=/docs/components-callouts-warning-callout--docs).
+- The text warns of a risk or a deadline: use [\`callout\`](?path=/docs/components-callouts-callout--docs) with the type \`warning\`.
 - The text is a quotation: use [\`block-quote\`](?path=/docs/components-content-block-quote--docs).
 - The message has a title, an icon, or actions: use [\`callout\`](?path=/docs/components-callouts-callout--docs).
 
@@ -1573,7 +1573,7 @@ cannot turn in the yard. - 4 pallets - 1 crate, fragile Thank you`},parameters:{
 ## When not to use
 
 - The quote appears nowhere else on the page: use [\`block-quote\`](?path=/docs/components-content-block-quote--docs).
-- The statement is the main finding of a report: use [\`key-insight-box\`](?path=/docs/components-callouts-key-insight-box--docs).
+- The statement is the main finding of a report: use [\`callout\`](?path=/docs/components-callouts-callout--docs) with the type \`insight\`.
 - The page is short, or the excerpt is longer than 25 words.
 
 ## Content rules
@@ -1594,7 +1594,7 @@ cannot turn in the yard. - 4 pallets - 1 crate, fragile Thank you`},parameters:{
 ## Related items
 
 - [\`block-quote\`](?path=/docs/components-content-block-quote--docs): a quotation that appears once.
-- [\`key-insight-box\`](?path=/docs/components-callouts-key-insight-box--docs): the main finding of a report.
+- [\`callout\`](?path=/docs/components-callouts-callout--docs): its type \`insight\` holds the main finding of a report.
 - [\`heading\`](?path=/docs/components-content-heading--docs): the text style source of the type.`,components:{"cf-pull-quote":{attributes:{centered:`centered`,detail:`detail`,name:`name`},defaults:{centered:!1,detail:``,name:``}}},events:[]}}},eo={name:`With name and role`,args:{centered:!1,detail:`Operations lead`,name:`Dana Whitfield`,innerHTML:`The move took one weekend and no customer noticed.`},parameters:{confection:{tag:`cf-pull-quote`}}},to={name:`Centered`,args:{centered:!0,detail:``,name:`Records team`,innerHTML:`Every project now has an owner.`},parameters:{confection:{tag:`cf-pull-quote`}}},no={name:`Without attribution`,args:{centered:!1,detail:``,name:``,innerHTML:`Batch processing finishes 40 percent faster.`},parameters:{confection:{tag:`cf-pull-quote`}}},ro=[`Sample1`,`Sample2`,`Sample3`],eo.parameters={...eo.parameters,docs:{...eo.parameters?.docs,source:{originalSource:`{
   "name": "With name and role",
   "args": {

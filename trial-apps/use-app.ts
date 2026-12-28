@@ -68,7 +68,10 @@ async function saveAlert(page: Page): Promise<string> {
   await page.getByRole('option', { name: 'Billing' }).click();
   await page.getByRole('checkbox', { name: 'Email the project owners' }).check();
   await page.getByRole('button', { name: 'Save alert' }).click();
-  return (await page.locator('cf-success-callout').innerText()).trim();
+  // The title comes from the type of callout that the application defines, and the text is the content it gives.
+  const callout = page.locator('cf-callout');
+  await callout.getByText('Alert saved').waitFor();
+  return (await callout.innerText()).trim();
 }
 
 // Opens the window, closes it with Escape, and opens it again, which works only when the application heard that it was closed.
@@ -108,7 +111,7 @@ export async function useApp(browser: Browser, folder: string, pictures: string)
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({ path: `${pictures}.png`, fullPage: true });
     const windowShown = await useWindow(page, `${pictures}-window.png`);
-    const visit = { errors, ...fonts, saved, windowShown, savedAfterDelete: await page.locator('cf-success-callout').count() };
+    const visit = { errors, ...fonts, saved, windowShown, savedAfterDelete: await page.locator('cf-callout').count() };
     await context.tracing.stop();
     return visit;
   } catch (error) {

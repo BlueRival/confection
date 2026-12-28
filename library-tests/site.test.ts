@@ -243,7 +243,7 @@ describe.concurrent.each(ENGINE_NAMES)('a visitor of the demo in %s', (engine) =
       });
     });
     await page.goto(`${ORIGIN}${ASSETS}demo/${file}`);
-    await Promise.race([page.waitForFunction(() => ['cf-select', 'cf-button', 'cf-success-callout'].every((tag) => customElements.get(tag))), fault]);
+    await Promise.race([page.waitForFunction(() => ['cf-select', 'cf-button', 'cf-callout'].every((tag) => customElements.get(tag))), fault]);
     engineExpect(faults).toEqual([]);
     await page.locator('cf-select').evaluate((select) => Object.assign(select, { value: 'chat' }));
     await page.getByRole('button', { name: 'Save' }).click();

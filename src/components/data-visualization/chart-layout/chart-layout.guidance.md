@@ -30,7 +30,7 @@
 ## Related items
 
 - `card`: the frame around it on a page.
-- `line-chart`, `bar-chart`, `column-chart`, `horizontal-bar-chart`, `stacked-bar-chart`, `donut-chart`: the charts it holds.
+- `line-chart`, `bar-chart`, `pie-chart`: the charts it holds.
 - `dropdown-menu`: the actions menu.
 - `legend`: the legend slot.
 - `chart-with-table-fallback`: every chart has a text summary and a data table.

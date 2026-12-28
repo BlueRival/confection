@@ -7,8 +7,8 @@
 ## When not to use
 
 - The values form a long, continuous trend: use `sparkline`.
-- The values are percentages on a fixed scale: use `percent-sparkline`.
-- The reader needs to read exact values or the axis: use `column-chart` or `bar-chart`.
+- The values are percentages on a fixed scale: use `sparkline` with `min` 0 and `max` 100.
+- The reader needs to read exact values or the axis: use `bar-chart`.
 - There are more than 24 values: use `sparkline`, because bars are too thin to read.
 
 ## Content rules
@@ -30,7 +30,6 @@
 
 ## Related items
 
-- `sparkline`: a tiny line for a long trend.
-- `percent-sparkline`: a tiny line for a percentage.
-- `column-chart`: the same columns with axes and labels.
+- `sparkline`: a tiny line, also on a fixed scale for a percentage.
+- `bar-chart`: the same columns with axes and labels.
 - `table`: holds mini bars in a cell.

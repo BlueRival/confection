@@ -8,8 +8,8 @@
 
 - The task is running and the reader waits for it: use `progress-bar`, or `spinner` when the length is not known.
 - The value is measured against a target or a limit that is not the whole: use `meter-and-progress-chart`.
-- There are several values to compare with each other: use `horizontal-bar-chart`, because bars compare better than rings.
-- The value splits into parts: use `proportion-bar` or `donut-chart`.
+- There are several values to compare with each other: use `bar-chart` with horizontal bars, because bars compare better than rings.
+- The value splits into parts: use `proportion-bar` or `pie-chart`.
 - The number alone says everything and needs no picture: use `stat-block`.
 
 ## Content rules

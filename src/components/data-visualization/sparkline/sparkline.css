@@ -8,6 +8,25 @@
     line-height: 0;
   }
 
+  /* The large size gives a fixed scale room to show a change of a few points. */
+  .cf-sparkline--lg {
+    inline-size: 12em;
+    block-size: 3em;
+  }
+
+  /* A line at each fixed end of the scale, so the height of the trend line reads as a real value. */
+  .cf-sparkline__scale {
+    stroke: var(--cf-color-border-subtle);
+    stroke-width: var(--cf-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+
+  .cf-sparkline__target {
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+
   .cf-sparkline__svg {
     display: block;
     overflow: visible;
@@ -108,6 +127,11 @@
 
     .cf-sparkline__dot {
       fill: CanvasText;
+    }
+
+    .cf-sparkline__scale,
+    .cf-sparkline__target {
+      stroke: GrayText;
     }
   }
 }

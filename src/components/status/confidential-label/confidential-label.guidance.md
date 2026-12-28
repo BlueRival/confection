@@ -6,8 +6,8 @@
 ## When not to use
 
 - Content with no classification above the level the account publishes: show no label.
-- The legal limits and the handling rules of PCI, PII, or HIPAA data: use `restricted-access-notice`, which can contain this label.
-- A page the user may not open: use `restricted-access-notice`.
+- The legal limits and the handling rules of PCI, PII, or HIPAA data: use `callout` with the type `restricted`, which can contain this label.
+- A page the user may not open: use `callout` with the type `restricted`.
 - A warning about an outage or a deadline: use `alert-banner`.
 
 ## Content rules
@@ -27,7 +27,7 @@
 
 ## Related items
 
-- `restricted-access-notice`: the component that states the legal limits and the handling rules.
+- `callout`: its type `restricted` states the legal limits and the handling rules.
 - `running-header-and-footer`: carries the classification on every page of a document.
 - `tag`: a category label.
 - `alert-banner`: a warning about an event.

@@ -6,7 +6,7 @@
 
 ## When not to use
 
-- Comparing exact values or ranking states: use `bar-chart` or `horizontal-bar-chart`. The map shows 2 to 6 classes.
+- Comparing exact values or ranking states: use `bar-chart` with horizontal bars. The map shows 2 to 6 classes.
 - A map with the true shape of states: use `region-map`. The tile map approximates position and does not show state size or shape.
 - Places other than the 50 states, such as countries, cities, provinces, or the District of Columbia: use `region-map`.
 - Change over time: use `line-chart`, or show 1 map for each period.
@@ -37,8 +37,7 @@
 ## Related items
 
 - `region-map`: a map with true outlines, of any country and of the world.
-- `bar-chart`: comparing exact values.
-- `horizontal-bar-chart`: ranking states.
+- `bar-chart`: exact values and ranking of states.
 - `heatmap`: a value for each pair of categories.
 - `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-with-table-fallback`: the rules for the summary and the data table.

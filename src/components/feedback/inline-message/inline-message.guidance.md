@@ -6,7 +6,7 @@
 
 ## When not to use
 
-- The message needs a title, several sentences, or a list: use `callout`, `warning-callout`, or `error-callout`.
+- The message needs a title, several sentences, or a list: use `callout`.
 - The message is about one form field: use `inline-validation-message`.
 - The message applies to the whole page or site: use `alert-banner`.
 - The message reports an action that just finished and then goes away: use `toast`.
@@ -31,7 +31,7 @@
 
 ## Related items
 
-- `callout`, `warning-callout`, `error-callout`: larger messages in the flow of a page.
+- `callout`: larger messages in the flow of a page.
 - `inline-validation-message`: a message for one field.
 - `alert-banner`: a message for a whole page.
 - `toast`: a message that goes away.

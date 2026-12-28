@@ -1,46 +1,95 @@
-/* Implements components/callout/spec.md, spec version 0.2.0. */
 @layer cf.elements {
-  /* The tone (surface, borders, icon and title color) sits in :where() so the variants of this item and of
-     warning-callout and error-callout replace it at any source order. */
-  :where(.cf-callout) {
-    background: var(--cf-color-status-info-background);
-    border-color: var(--cf-color-status-info-border);
-    border-inline-start-color: var(--cf-color-status-info-edge);
-    color: var(--cf-color-status-info-text);
-  }
-
+  /* The color of a type gives the surface, the borders, and the color of the icon and the title. */
   .cf-callout {
+    --_surface: var(--cf-color-status-info-background);
+    --_border: var(--cf-color-status-info-border);
+    --_edge: var(--cf-color-status-info-edge);
+    --_tone: var(--cf-color-status-info-text);
+    --_solid: var(--cf-color-status-info-solid);
+    --_on-solid: var(--cf-color-status-info-on-solid);
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
     column-gap: var(--cf-space-150);
     min-width: 0;
     padding: var(--cf-space-200) var(--cf-space-250);
+    background: var(--_surface);
+    border-color: var(--_border);
+    border-inline-start-color: var(--_edge);
     border-style: solid;
     border-width: var(--cf-border-width-thin);
     border-inline-start-width: max(var(--cf-border-width-edge), var(--cf-border-width-thin));
     border-radius: var(--cf-radius-container);
+    color: var(--_tone);
   }
 
   .cf-callout--success {
-    background: var(--cf-color-status-success-background);
-    border-color: var(--cf-color-status-success-border);
-    border-inline-start-color: var(--cf-color-status-success-edge);
-    color: var(--cf-color-status-success-text);
+    --_surface: var(--cf-color-status-success-background);
+    --_border: var(--cf-color-status-success-border);
+    --_edge: var(--cf-color-status-success-edge);
+    --_tone: var(--cf-color-status-success-text);
+    --_solid: var(--cf-color-status-success-solid);
+    --_on-solid: var(--cf-color-status-success-on-solid);
+  }
+
+  .cf-callout--warning {
+    --_surface: var(--cf-color-status-warning-background);
+    --_border: var(--cf-color-status-warning-border);
+    --_edge: var(--cf-color-status-warning-edge);
+    --_tone: var(--cf-color-status-warning-text);
+    --_solid: var(--cf-color-status-warning-solid);
+    --_on-solid: var(--cf-color-status-warning-on-solid);
+  }
+
+  .cf-callout--error {
+    --_surface: var(--cf-color-status-error-background);
+    --_border: var(--cf-color-status-error-border);
+    --_edge: var(--cf-color-status-error-edge);
+    --_tone: var(--cf-color-status-error-text);
+    --_solid: var(--cf-color-status-error-solid);
+    --_on-solid: var(--cf-color-status-error-on-solid);
   }
 
   .cf-callout--neutral {
-    background: var(--cf-color-status-neutral-background);
-    border-color: var(--cf-color-status-neutral-border);
-    border-inline-start-color: var(--cf-color-status-neutral-edge);
-    color: var(--cf-color-status-neutral-text);
+    --_surface: var(--cf-color-status-neutral-background);
+    --_border: var(--cf-color-status-neutral-border);
+    --_edge: var(--cf-color-status-neutral-edge);
+    --_tone: var(--cf-color-status-neutral-text);
+    --_solid: var(--cf-color-status-neutral-solid);
+    --_on-solid: var(--cf-color-status-neutral-on-solid);
   }
 
   .cf-callout--brand {
-    background: var(--cf-color-background-brand-subtle);
-    border-color: var(--cf-color-border-subtle);
-    border-inline-start-color: var(--cf-color-border-brand);
-    color: var(--cf-color-text-brand);
+    --_surface: var(--cf-color-background-brand-subtle);
+    --_border: var(--cf-color-border-subtle);
+    --_edge: var(--cf-color-border-brand);
+    --_tone: var(--cf-color-text-brand);
+    --_solid: var(--cf-color-background-brand);
+    --_on-solid: var(--cf-color-text-on-brand);
+  }
+
+  /* A color of the chart palette. The mixes keep the icon readable on the surface, and white readable on the fill, for every color. */
+  .cf-callout--palette {
+    --_surface: color-mix(in srgb, var(--_color) 10%, var(--cf-color-background-surface));
+    --_border: color-mix(in srgb, var(--_color) 35%, var(--cf-color-background-surface));
+    --_edge: var(--_color);
+    --_tone: color-mix(in oklab, var(--_color) 45%, var(--cf-color-text-primary));
+    --_solid: color-mix(in oklab, var(--_color) 70%, var(--cf-color-black));
+    --_on-solid: var(--cf-color-white);
+  }
+
+  /* Strong: filled with the color, for the one message a page leads with. The content inside takes the text color of the fill. */
+  .cf-callout--strong {
+    --_surface: var(--_solid);
+    --_border: var(--_solid);
+    --_edge: var(--_solid);
+    --_tone: var(--_on-solid);
+    --cf-color-text-primary: var(--_on-solid);
+    --cf-color-text-secondary: var(--_on-solid);
+    --cf-color-text-brand: var(--_on-solid);
+    --cf-color-text-link: var(--_on-solid);
+    --cf-color-text-link-hover: var(--_on-solid);
+    --cf-color-text-link-visited: var(--_on-solid);
   }
 
   .cf-callout__icon {
@@ -82,6 +131,12 @@
   /* Text with a link or a bold word in it stays one sentence. In a column each piece would take a row of its own. */
   .cf-callout__body--text {
     display: block;
+  }
+
+  .cf-callout__body ::slotted(ul),
+  .cf-callout__body ::slotted(ol) {
+    margin: 0;
+    padding-inline-start: var(--cf-space-250);
   }
 
   .cf-callout__actions {

@@ -1,14 +1,14 @@
 // The annotation of the charts: a text label attached to a point, and the place of its box.
 import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { boxesTouch, textWidth, fitLines } from './chart-parts.labels';
-import type { Box } from './chart-parts.labels';
+import { boxesTouch, textWidth, fitLines, pathTouchesBox } from './chart-parts.labels';
+import type { Box, Path } from './chart-parts.labels';
 
 type Mark = readonly [number, number, number];
 type Bounds = readonly [number, number, number, number];
 
 // How many boxes a box of w by h at { cf, by } comes within the label gap of: the square around each mark, that is the ring around the point (x, y) and the marks to
-// avoid ([x, y, radius]), and the boxes taken by other labels. Marks are measured as squares, the way the labels of a reference line measure them. Returns the function of
+// avoid ([x, y, radius]), and the boxes taken by other labels. A box of `labels` that the leader from the point to the box would cross counts too. Marks are measured as squares, the way the labels of a reference line measure them. Returns the function of
 // the place of the box.
 const coverage = ({
   x,
@@ -18,6 +18,7 @@ const coverage = ({
   ring,
   avoid,
   taken,
+  labels,
 }: {
   x: number;
   y: number;
@@ -26,6 +27,7 @@ const coverage = ({
   ring: number;
   avoid: readonly Mark[];
   taken: readonly Box[];
+  labels: readonly Box[];
 }): ((place: { cf: number; by: number }) => number) => {
   const marks = [[x, y, ring] as const, ...avoid].map(([mx, my, radius]): Box => ({
     x0: mx - radius,
@@ -33,7 +35,14 @@ const coverage = ({
     x1: mx + radius,
     y1: my + radius,
   }));
-  return ({ cf, by }) => [...marks, ...taken].filter((box) => boxesTouch({ x0: cf, y0: by, x1: cf + w, y1: by + height }, box)).length;
+  return ({ cf, by }) => {
+    const leader: Path = [
+      [x, y],
+      [Math.max(cf, Math.min(cf + w, x)), Math.max(by, Math.min(by + height, y))],
+    ];
+    const covered = [...marks, ...taken].filter((box) => boxesTouch({ x0: cf, y0: by, x1: cf + w, y1: by + height }, box));
+    return covered.length + labels.filter((box) => pathTouchesBox(leader, box, 0)).length;
+  };
 };
 
 export interface PlaceOptions {
@@ -45,6 +54,7 @@ export interface PlaceOptions {
   ring: number;
   avoid?: readonly Mark[];
   taken?: readonly Box[];
+  labels?: readonly Box[];
 }
 
 export interface AnnotationPlace {
@@ -63,7 +73,7 @@ export interface AnnotationPlace {
  * The answer says whether the side has room (fits), whether the box is inside the bounds, and how many marks and boxes it covers. When no side has room, it is the side
  * inside the bounds that covers the fewest, and the right side when none is inside.
  */
-export function annotationPlace({ x, y, w, h: height, bounds, ring, avoid = [], taken = [] }: PlaceOptions): AnnotationPlace {
+export function annotationPlace({ x, y, w, h: height, bounds, ring, avoid = [], taken = [], labels = [] }: PlaceOptions): AnnotationPlace {
   const [x0, y0, x1, y1] = bounds;
   const gap = 22;
   const withinX = (v: number): number => Math.max(x0, Math.min(x1 - w, v));
@@ -76,7 +86,7 @@ export function annotationPlace({ x, y, w, h: height, bounds, ring, avoid = [], 
     { side: 'below', cf: withinX(x - w / 2), by: y + gap },
   ];
   const inside = ({ cf, by }: { cf: number; by: number }): boolean => cf >= x0 && by >= y0 && cf + w <= x1 && by + height <= y1;
-  const covered = coverage({ x, y, w, h: height, ring, avoid, taken });
+  const covered = coverage({ x, y, w, h: height, ring, avoid, taken, labels });
   const fitting = sides.find((one) => inside(one) && covered(one) === 0);
   const least =
     sides.filter(inside).reduce<typeof right | null>((best, one) => (best === null || covered(one) < covered(best) ? one : best), null) ?? right;
@@ -99,9 +109,9 @@ const along = (lo: number, hi: number): number[] =>
  * `taken`: the bounds are searched every SPOT_STEP px. It is used when no side of the point has room, so a crowded chart still gives the box a clear place, joined to its
  * point by the leader. Returns { side: 'free', cf, by, away, fits, inside, covers } where `away` is the distance from the point to the box, or null when no place is clear.
  */
-export function annotationSpot({ x, y, w, h: height, bounds, ring, avoid = [], taken = [] }: PlaceOptions): AnnotationSpot | null {
+export function annotationSpot({ x, y, w, h: height, bounds, ring, avoid = [], taken = [], labels = [] }: PlaceOptions): AnnotationSpot | null {
   const [x0, y0, x1, y1] = bounds;
-  const covered = coverage({ x, y, w, h: height, ring, avoid, taken });
+  const covered = coverage({ x, y, w, h: height, ring, avoid, taken, labels });
   const away = (cf: number, by: number): number => Math.hypot(x - Math.max(cf, Math.min(cf + w, x)), y - Math.max(by, Math.min(by + height, y)));
   let best: AnnotationSpot | null = null;
   for (const by of along(y0, y1 - height)) {
@@ -132,10 +142,11 @@ export interface AnnotationOptions {
   ring?: number;
   avoid?: readonly Mark[];
   taken?: readonly Box[];
+  labels?: readonly Box[];
 }
 
 // The wrap of the text, the box it makes, and the side that annotationPlace gives it, for each width tried.
-function shapesOf({ x, y, text, bounds, chars = 24, ring = 10, avoid = [], taken = [] }: AnnotationOptions): [Shaped, ...Shaped[]] {
+function shapesOf({ x, y, text, bounds, chars = 24, ring = 10, avoid = [], taken = [], labels = [] }: AnnotationOptions): [Shaped, ...Shaped[]] {
   const longest = Math.max(
     ...String(text)
       .split(/\s+/)
@@ -145,18 +156,21 @@ function shapesOf({ x, y, text, bounds, chars = 24, ring = 10, avoid = [], taken
     const lines = fitLines(text, Math.max(width, longest), Infinity) ?? [];
     const w = Math.max(...lines.map((l) => textWidth(l))) + 16;
     const boxHeight = lines.length * 16 + 10;
-    return { lines, w, h: boxHeight, ...annotationPlace({ x, y, w, h: boxHeight, bounds, ring, avoid, taken }) };
+    return { lines, w, h: boxHeight, ...annotationPlace({ x, y, w, h: boxHeight, bounds, ring, avoid, taken, labels }) };
   };
   return [shaped(chars), ...NARROWER.filter((width) => width < chars).map(shaped)];
 }
 
 // The shape to draw: the first wrap that has a side with room; with none, the clear place nearest to the point (annotationSpot) for the widest wrap that has one;
 // with none, the wrap and side that stay inside the bounds and cover the fewest.
-function chosenShape(shapes: readonly [Shaped, ...Shaped[]], { x, y, bounds, ring = 10, avoid = [], taken = [] }: AnnotationOptions): Shaped {
+function chosenShape(
+  shapes: readonly [Shaped, ...Shaped[]],
+  { x, y, bounds, ring = 10, avoid = [], taken = [], labels = [] }: AnnotationOptions,
+): Shaped {
   const [primary] = shapes;
   const spots = (): (Shaped & AnnotationSpot)[] =>
     shapes.flatMap((one) => {
-      const spot = annotationSpot({ x, y, w: one.w, h: one.h, bounds, ring, avoid, taken });
+      const spot = annotationSpot({ x, y, w: one.w, h: one.h, bounds, ring, avoid, taken, labels });
       return spot ? [{ ...one, ...spot }] : [];
     });
   const inside = shapes.filter((one) => one.inside);
@@ -171,7 +185,8 @@ function chosenShape(shapes: readonly [Shaped, ...Shaped[]], { x, y, bounds, rin
 /**
  * A text label attached to a point. A ring marks the point, a leader line joins it to a box of all the text of the label, wrapped to the width asked for (`chars`)
  * in as many lines as it takes. A wrap that does not hold all of the text is never used: a narrower wrap has more lines, never a cut.
- * bounds: [x0, y0, x1, y1] of the area the box must stay inside. avoid: the other marks of the chart, as [x, y, radius]. taken: the boxes of the other labels of the chart.
+ * bounds: [x0, y0, x1, y1] of the area the box must stay inside. avoid: the other marks of the chart, as [x, y, radius]. taken: the boxes of the other labels of the chart. labels: the
+ * boxes that the leader does not cross.
  * The box keeps the label gap from all of them. It goes where annotationPlace puts it, at the first wrap that has a side with room; with none, at the clear place
  * nearest to the point that annotationSpot finds, for the widest wrap that has one; with none, at the wrap and side that stay inside the bounds and cover the fewest.
  */
