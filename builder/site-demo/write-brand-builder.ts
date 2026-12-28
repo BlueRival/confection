@@ -34,7 +34,9 @@ function elementsOfBuilder({ page, scripts }: BrandBuilderFolders): readonly str
     .filter((name) => name.endsWith('.ts'))
     .map((name) => fs.readFileSync(path.join(scripts, name), 'utf8'));
   const made = Array.from(code.join('\n').matchAll(MADE), ([, name = '']) => name);
-  return [...new Set([...elementsOf(fs.readFileSync(path.join(page, 'builder.html'), 'utf8'), PREFIX), ...made])].toSorted();
+  return [...new Set([...elementsOf(fs.readFileSync(path.join(page, 'builder.html'), 'utf8'), PREFIX), ...made])].toSorted((a, b) =>
+    a.localeCompare(b),
+  );
 }
 
 /** A script that registers the elements of a page. */

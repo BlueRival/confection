@@ -66,7 +66,7 @@ function parseColor(text: string): number[] | null {
 // Every fill, stroke, and stop-color value counts once per occurrence.
 /** The colors that the text of an SVG names. */
 export function svgSamples(text: string): Sample[] {
-  const pattern = /(?:fill|stroke|stop-color)\s*[=:]\s*["']?\s*(#[0-9a-fA-F]{3,6}\b|rgb\(\s*\d+[\s,]+\d+[\s,]+\d+\s*\)|[a-zA-Z]+)/g;
+  const pattern = /(?:fill|stroke|stop-color)\s*[=:][\s"']*(#[0-9a-fA-F]{3,6}\b|rgb\(\s*\d+[\s,]+\d+[\s,]+\d+\s*\)|[a-zA-Z]+)/g;
   const counts = new Map<string, number>();
   for (const m of text.matchAll(pattern)) {
     const rgb = parseColor(m[1] ?? '');

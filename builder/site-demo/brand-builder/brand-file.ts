@@ -18,7 +18,8 @@ const inside = (value: JsonValue | undefined, key: string): JsonValue | undefine
 };
 
 /** The value of a setting, or undefined when the brand file does not have it. The number of an item stands in the path of a list: `color.seeds.keys.0.hex`. */
-export const valueAt = (brand: Brand, path: string): JsonValue | undefined => path.split('.').reduce<JsonValue | undefined>(inside, brand);
+export const valueAt = (brand: Brand, path: string): JsonValue | undefined =>
+  path.split('.').reduce<JsonValue | undefined>((value, key) => inside(value, key), brand);
 
 /** The value of a setting as the text of a field. */
 export function textAt(brand: Brand, path: string): string {

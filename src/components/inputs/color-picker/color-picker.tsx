@@ -1,5 +1,5 @@
 // A field for a color, with a button that opens an area and sliders to set it. It renders the form field, the text input, the popup of the date picker, and the slider inside its shadow root.
-import { AttachInternals, Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Listen, Method, Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { fieldText, targetOf } from '../../../shared/event-target';
@@ -254,20 +254,22 @@ export class CfColorPicker extends CfTextControl {
     }
   };
 
-  private readonly handleKeydown = (event: KeyboardEvent): void => {
+  @Listen('keydown')
+  handleKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape' && this.open) {
       event.stopPropagation();
       this.closePopup({ restoreFocus: true });
     }
-  };
+  }
 
   // The popup closes when the focus moves to another element of the page. Focus that goes to nothing leaves it open.
-  private readonly handleFocusout = (event: FocusEvent): void => {
+  @Listen('focusout')
+  handleFocusout(event: FocusEvent): void {
     const next = event.relatedTarget;
     if (next instanceof Node && !this.host.shadowRoot?.contains(next)) {
       this.closePopup();
     }
-  };
+  }
 
   private readonly handleToggle = (): void => {
     if (this.open) {
@@ -394,6 +396,7 @@ export class CfColorPicker extends CfTextControl {
         aria-valuetext={percent(this.shade[id])}
         onInput={this.handlePart}
         onChange={this.handlePartChange}
+        onKeyDown={this.handleAreaKeydown}
       />
     );
   }
@@ -412,7 +415,6 @@ export class CfColorPicker extends CfTextControl {
         onPointerDown={this.handleAreaDown}
         onPointerMove={this.handleAreaMove}
         onPointerUp={this.handleAreaUp}
-        onKeyDown={this.handleAreaKeydown}
       >
         {this.renderAxis('strength', textOf(this.host, 'colorStrength'))}
         {this.renderAxis('brightness', textOf(this.host, 'colorBrightness'))}
@@ -507,7 +509,7 @@ export class CfColorPicker extends CfTextControl {
     return (
       <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderAbove()}
-        <div class={picker} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
+        <div class={picker}>
           {this.renderBox(this.renderField())}
           {this.renderPopup()}
         </div>

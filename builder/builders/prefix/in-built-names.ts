@@ -15,7 +15,9 @@ export function inBuiltNames(css: string, brand: Renames, built: Renames): strin
   );
 }
 
-const propertiesOf = (css: string): ReadonlySet<string> => new Set([...css.matchAll(/(--[a-z0-9-]+):/g)].map(([, name = '']) => name));
+// The names that a colon follows. The colon is not part of the pattern, so that the search takes no longer than the text is.
+const propertiesOf = (css: string): ReadonlySet<string> =>
+  new Set([...css.matchAll(/--[a-z0-9-]+/g)].filter(({ 0: name, index }) => css[index + name.length] === ':').map(([name]) => name));
 
 /** The custom properties that the stylesheet of a built library sets and that of a brand does not. Each would keep the look of the built library. */
 export function missingProperties(css: string, built: string): readonly string[] {
