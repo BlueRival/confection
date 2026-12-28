@@ -1,0 +1,2 @@
+const n=n=>(/^[ \t]*/.exec(n)?.[0]??"").length;const t=t=>{const s=t.replace(/^\s*\n/,"").trimEnd().split("\n");const o=s.filter((n=>n.trim())).map(n);const c=o.length?Math.min(...o):0;return s.map((n=>n.slice(c))).join("\n")};export{t as d};
+//# sourceMappingURL=p-F17DyJuM.js.map

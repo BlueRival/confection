@@ -1,23 +1,23 @@
 {
   "coverage": {
     "builder": {
-      "lines": 99.56,
-      "functions": 99.84,
-      "statements": 99.57,
-      "branches": 96.52
+      "lines": 99.09,
+      "functions": 99.32,
+      "statements": 99.12,
+      "branches": 95.29
     },
     "elements": {
-      "lines": 99.21,
-      "functions": 98.44,
-      "statements": 99.22,
-      "branches": 92.5
+      "lines": 99.08,
+      "functions": 98.37,
+      "statements": 99.11,
+      "branches": 92.47
     }
   },
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.33.0",
-    "minutes": 12.9
+    "version": "0.34.0",
+    "minutes": 14.1
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
