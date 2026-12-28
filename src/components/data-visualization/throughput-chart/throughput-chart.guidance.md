@@ -35,7 +35,7 @@
 
 ## Related items
 
-- `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
+- `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `combo-chart`: any other mix of columns and lines on one scale.
 - `column-chart`: the weekly counts with no average.
 - `burn-down-chart`, `burn-up-chart`: progress toward a fixed end date.

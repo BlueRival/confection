@@ -74,7 +74,7 @@ const ACTIONS: SampleValue = [
   { label: 'View full screen', value: 'fullscreen', icon: 'external' },
 ];
 const card = (heading: string, takeaway: string, chart: string, id: string, eyebrow = 'Last 30 days'): string =>
-  `<cf-chart-card eyebrow="${eyebrow}" heading="${heading}" level="3" takeaway="${takeaway}" as-of="October 30, 2026, 6:00 a.m. UTC" source="Billing export">${menu(heading, `${id}-menu`)}${chart}</cf-chart-card>`;
+  `<cf-card><cf-chart-layout eyebrow="${eyebrow}" heading="${heading}" level="3" takeaway="${takeaway}" as-of="October 30, 2026, 6:00 a.m. UTC" source="Billing export">${menu(heading, `${id}-menu`)}${chart}</cf-chart-layout></cf-card>`;
 const item = (body: string, wide = false): string => `<cf-chart-page-item${wide ? ' wide' : ''}>${body}</cf-chart-page-item>`;
 const menus = (...ids: string[]): Record<string, SampleValue> => Object.fromEntries(ids.map((id) => [`${id}-menu`, { items: ACTIONS }]));
 

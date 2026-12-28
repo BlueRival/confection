@@ -34,7 +34,7 @@
 
 ## Related items
 
-- `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
+- `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `burn-down-chart`: the work remaining against an ideal line, for a fixed scope.
 - `line-chart`: any other value over dates.
 - `throughput-chart`: items completed in each week.

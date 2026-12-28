@@ -46,4 +46,4 @@ There is nothing to add. Set `summary` to the sentence. The chart makes the tabl
 - `bar-chart`, `line-chart`, `scatter-plot`: three of the charts that have both built in.
 - `chart-tooltip`: the value of one mark, for a chart that you draw yourself.
 - `table`, `data-table`: a table that is the content of a page, and not the text alternative of a chart.
-- `chart-card`: the card around a chart that applies the component.
+- `chart-layout`: the title, takeaway, legend, and freshness line around a chart.

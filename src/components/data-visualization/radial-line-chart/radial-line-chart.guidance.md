@@ -40,7 +40,7 @@
 
 ## Related items
 
-- `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
+- `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `radial-bar-chart`: the values of one cycle.
 - `multi-series-line-chart`: the same lines on a straight axis, for exact changes.

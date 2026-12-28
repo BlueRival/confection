@@ -2,9 +2,9 @@ import { Component, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 
 /**
- * One chart of a chart page. It holds one `cf-chart-card`. With `wide`, the chart spans every column from the wide range up.
+ * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
  *
- * @slot - The chart card.
+ * @slot - The card with the chart.
  */
 @Component({
   tag: 'cf-chart-page-item',

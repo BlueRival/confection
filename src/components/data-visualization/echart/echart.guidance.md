@@ -35,5 +35,5 @@
 
 ## Related items
 
-- `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
+- `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `line-chart`, `bar-chart`, `heatmap`, `treemap`: the charts to use for the cases they cover.

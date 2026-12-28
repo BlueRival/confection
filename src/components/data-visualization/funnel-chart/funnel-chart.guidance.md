@@ -41,7 +41,7 @@
 
 ## Related items
 
-- `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
+- `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `horizontal-bar-chart`: one value for each category, in any order.
 - `waterfall-chart`: how gains and losses lead from one total to another.

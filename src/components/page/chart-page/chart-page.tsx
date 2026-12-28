@@ -9,7 +9,7 @@ import { textOf } from '../../../shared/language/language';
  * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
  * are attributes. The filters are the content of the `filters` slot, normally two or three `cf-select` tags. The
  * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
- * `cf-chart-page-item` tags between the tags, each holding one `cf-chart-card`.
+ * `cf-chart-page-item` tags between the tags, each holding a `cf-card` with one `cf-chart-layout`.
  *
  * @slot - The charts, as `cf-chart-page-item` tags.
  * @slot filters - The filter controls. They apply to every chart on the page.

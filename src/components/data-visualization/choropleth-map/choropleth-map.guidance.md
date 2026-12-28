@@ -40,6 +40,6 @@
 - `bar-chart`: comparing exact values.
 - `horizontal-bar-chart`: ranking states.
 - `heatmap`: a value for each pair of categories.
-- `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
+- `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-with-table-fallback`: the rules for the summary and the data table.
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

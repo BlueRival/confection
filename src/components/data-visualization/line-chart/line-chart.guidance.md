@@ -35,7 +35,7 @@
 
 ## Related items
 
-- `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
+- `chart-layout`: the title, takeaway, legend, and freshness line around the chart.
 - `chart-with-table-fallback`: the rules for the summary and the data table.
 - `sparkline`: a line with no axes.
 - `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

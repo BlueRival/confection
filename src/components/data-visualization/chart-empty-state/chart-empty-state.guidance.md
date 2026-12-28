@@ -32,6 +32,6 @@
 
 - `empty-state`: the empty state of a page or list. This component uses the markup of the empty-state component (the `cf-empty-state` classes) and adds only chart sizes.
 - `no-results-state`, `error-state`, `skeleton`: the other reasons for no content.
-- `chart-card`: the card that holds a chart and this message.
+- `chart-layout`: the title and the takeaway around a chart, or around this message.
 - `scatter-plot`, `bubble-chart`, `heatmap`, `matrix-grid`, `status-strip`, `gantt-chart`, `roadmap-chart`: charts that show it.
 - `button`: the action.

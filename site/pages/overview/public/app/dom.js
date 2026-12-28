@@ -53,7 +53,7 @@ export const stateCard = ({ state, detail, ...settings }, ...children) =>
 export const text = (words) => el('p', { class: 'cf-paragraph cf-body-text' }, words);
 
 /** A chart in its card. */
-export const chartCard = (settings, ...children) => el('cf-chart-card', { level: 2, ...settings }, ...children);
+export const chartCard = (settings, ...children) => el('cf-card', {}, el('cf-chart-layout', { level: 2, ...settings }, ...children));
 
 /** A list of names and values. */
 export const facts = (entries) =>

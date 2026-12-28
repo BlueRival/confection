@@ -35,7 +35,7 @@ const menu = (title: string): string =>
 export const samples: readonly Sample[] = [
   {
     name: 'Line chart with an actions menu',
-    tag: 'cf-chart-card',
+    tag: 'cf-chart-layout',
     settings: {
       eyebrow: 'October 2026',
       heading: 'Daily cloud spend by team',
@@ -50,7 +50,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Bar chart without an eyebrow, level 2',
-    tag: 'cf-chart-card',
+    tag: 'cf-chart-layout',
     settings: {
       heading: 'Open security findings by severity',
       level: 2,
@@ -65,7 +65,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Heading only',
-    tag: 'cf-chart-card',
+    tag: 'cf-chart-layout',
     settings: { eyebrow: 'Last 8 days', heading: 'Signed-in sessions' },
     html: '<cf-bar-chart data-inner="sessions" label="Signed-in sessions" category-label="Day" value-label="Sessions" size="sm" color="2" summary="Sessions drop on weekends."></cf-bar-chart>',
     inner: { sessions: { data: SESSIONS } },
