@@ -28,5 +28,5 @@
 
 ## Related items
 
-- `data-flow-connector`, `event-connector`: the message kinds.
+- `connector`: solid for a call, dashed for an event.
 - `architecture-sheet`: the static view of the same systems.

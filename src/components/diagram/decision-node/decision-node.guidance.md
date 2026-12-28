@@ -22,5 +22,5 @@
 
 ## Related items
 
-- `edge-label`: the answers.
+- `connector`: its `label` gives the answer.
 - `process-node`.

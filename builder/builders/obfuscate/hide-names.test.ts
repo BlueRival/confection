@@ -34,6 +34,12 @@ describe('hideNames', () => {
     expect(hideNames(text)).toBe(text);
   });
 
+  it('leaves a private constructor, and gives a member whose name only starts like it a code', () => {
+    const text = '  private constructor(size: number) {}\n';
+    expect(hideNames(text)).toBe(text);
+    expect(hideNames('  private constructorOf = 1;\n')).toMatch(/^ {2}private _[0-9a-f]{8} = 1;/);
+  });
+
   it('gives a name that starts with an underscore its code everywhere, also where it is watched by its name', () => {
     expect(hideNames("@State() _active = 0;\n@Watch('_active') changed(): void { this._active = 1; }")).toBe(
       `@State() ${code('active')} = 0;\n@Watch('${code('active')}') changed(): void { this.${code('active')} = 1; }`,

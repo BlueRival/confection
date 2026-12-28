@@ -117,7 +117,7 @@ describe('the minified and the obfuscated library', () => {
     expect(JSON.parse(text('hidden', '.build', 'source.json'))).toEqual({ srcDir: path.join('.build', 'src'), tsconfig: 'tsconfig.build.json' });
     const scripts = fs.readdirSync(at('hidden', '.build', 'src'), { recursive: true, encoding: 'utf8' }).filter((file) => /\.tsx?$/.test(file));
     const declared = scripts.flatMap((file) =>
-      [...text('hidden', '.build', 'src', file).matchAll(/^\s*(?:@\w+\([^)]*\) )?private (?!static )(?:\w+ )*(\w+)/gm)].map(
+      [...text('hidden', '.build', 'src', file).matchAll(/^\s*(?:@\w+\([^)]*\) )?private (?!static |constructor\()(?:\w+ )*(\w+)/gm)].map(
         (found) => found[1] ?? '',
       ),
     );

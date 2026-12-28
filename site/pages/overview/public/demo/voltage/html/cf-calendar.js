@@ -1,2 +1,2 @@
-import{C as o,d as s}from"./p-DKzfooZp.js";const p=o;const t=s;export{p as CfCalendar,t as defineCustomElement};
+import{C as o,d as s}from"./p-BfMhmUXm.js";const m=o;const t=s;export{m as CfCalendar,t as defineCustomElement};
 //# sourceMappingURL=cf-calendar.js.map

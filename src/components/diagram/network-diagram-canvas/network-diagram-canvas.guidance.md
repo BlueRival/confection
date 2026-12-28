@@ -28,5 +28,5 @@
 
 ## Related items
 
-- `boundary`, `bidirectional-connector`, `external-system-node`: the parts.
+- `boundary`, `connector`, `external-system-node`: the parts.
 - `architecture-sheet`: application view of the same environment.

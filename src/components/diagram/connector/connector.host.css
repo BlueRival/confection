@@ -1,0 +1,9 @@
+/* The connector lies over the area that its ends are in, and lets every click through. The radius is read for the bends of the line: a brand with round corners has
+   round bends. */
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: min(var(--cf-radius-container), 12px);
+  pointer-events: none;
+}

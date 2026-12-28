@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- A path that does not work: use `unavailable-connector`.
+- A path that does not work: use `connector` with `state`.
 - A node planned for the future: use `corner-badge`.
 
 ## Content rules
@@ -23,4 +23,4 @@
 
 ## Related items
 
-- `unavailable-connector`, `service-node`, `corner-badge`.
+- `connector`, `service-node`, `corner-badge`.
