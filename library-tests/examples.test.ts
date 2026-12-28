@@ -32,3 +32,15 @@ describe.each(examples.map((example) => [example.title, example] as const))('the
     expect(loaded).not.toContain(`${prefix}-${title.toLowerCase().replaceAll(' ', '-')}`);
   });
 });
+
+// The names in the scripts of the sample app: a class that is gone changes the look and breaks nothing, so only this test finds it.
+it('uses only classes and tags of the library in the sample app', () => {
+  const folder = path.resolve(import.meta.dirname, '..', 'site', 'pages', 'overview', 'public', 'app');
+  const scripts = fs.readdirSync(folder).filter((name) => name.endsWith('.js'));
+  const code = scripts.map((name) => fs.readFileSync(path.join(folder, name), 'utf8')).join('\n');
+  const usedTags = named(code, /\bel\(\s*'(?<name>cf-[a-z0-9-]+)'/gu);
+  const usedClasses = named(code, /\bclass: ['`](?<name>[^'`$]*)/gu).filter((name) => name.startsWith('cf-'));
+  expect([usedTags.length > 0, usedClasses.length > 0]).toEqual([true, true]);
+  expect(usedTags.filter((name) => !tags.has(name.replace('cf-', `${prefix}-`)))).toEqual([]);
+  expect(usedClasses.filter((name) => !classes.has(name.replace('cf-', `${prefix}-`)))).toEqual([]);
+});

@@ -117,38 +117,45 @@ const history = () =>
     }),
   );
 
-// The network: the box of each hub, and the lines that trucks drive between them.
-const BOXES = { ewr: [460, 40], chi: [240, 40], den: [20, 40], lax: [20, 240], dal: [240, 240], atl: [460, 240] };
-const LINES = [
-  'M460 72 L408 72',
-  'M240 72 L188 72',
-  'M240 272 L188 272',
-  'M460 272 L408 272',
-  'M100 104 L100 232',
-  'M320 104 L320 232',
-  'M540 104 L540 232',
+// The network: the row and the column of each hub, from the east at the top to the west, and the ways that trucks drive between them.
+const PLACES = { ewr: '1 / 1', atl: '1 / 2', chi: '2 / 1', dal: '2 / 2', den: '3 / 1', lax: '3 / 2' };
+const [WEST, SOUTH] = [
+  { fromSide: 'bottom', toSide: 'top' },
+  { fromSide: 'end', toSide: 'start' },
+];
+const WAYS = [
+  { from: 'hub-ewr', to: 'hub-chi', ...WEST },
+  { from: 'hub-chi', to: 'hub-den', ...WEST },
+  { from: 'hub-atl', to: 'hub-dal', ...WEST },
+  { from: 'hub-dal', to: 'hub-lax', ...WEST },
+  { from: 'hub-ewr', to: 'hub-atl', ...SOUTH },
+  { from: 'hub-chi', to: 'hub-dal', ...SOUTH },
+  { from: 'hub-den', to: 'hub-lax', ...SOUTH },
 ];
 
-const hubBox = ({ id, name, load }) => {
-  const [x, y] = BOXES[id];
-  return `<g class="cf-service-node"><rect class="cf-service-node__shape" x="${x}" y="${y}" width="160" height="64"></rect><text class="cf-service-node__label" x="${x + 80}" y="${y + 24.5}">${name}</text><text class="cf-service-node__detail" x="${x + 80}" y="${y + 42.5}">${load}% full</text></g>`;
-};
+const hubNode = ({ id, name, load, status }) =>
+  el('cf-diagram-node', {
+    id: `hub-${id}`,
+    style: `grid-area: ${PLACES[id]}`,
+    label: name,
+    detail: `${load}% full`,
+    ...(status === 'Operational' ? {} : { status: 'warning', statusText: 'Delayed' }),
+  });
 
-const network = () => {
-  const lines = LINES.map(
-    (path) => `<g class="cf-data-flow-connector"><path class="cf-data-flow-connector__line" d="${path}" marker-end="url(#flow)"></path></g>`,
-  );
-  const place = el('div', { class: 'cf-network-diagram-canvas', role: 'region', tabIndex: 0, 'aria-label': 'Routes between the hubs' });
-  place.innerHTML = `<div class="cf-network-diagram-canvas__drawing"><svg class="cf-network-diagram-canvas__canvas" viewBox="10 30 620 284" role="img" aria-label="Trucks drive from Newark to Chicago and Denver, from Atlanta to Dallas and Los Angeles, and south from each northern hub."><defs><marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="cf-data-flow-connector__arrowhead" d="M0 0L10 5L0 10z"></path></marker></defs>${lines.join('')}${hubs.map(hubBox).join('')}</svg></div>`;
-  return chartCard(
+const network = () =>
+  chartCard(
     {
       eyebrow: 'Routes',
       heading: 'How trucks move between the hubs',
       takeaway: 'With Interstate 70 closed, parcels for the west go through Dallas.',
     },
-    place,
+    el(
+      'cf-diagram-canvas',
+      { label: 'Trucks drive from Newark to Chicago and Denver, from Atlanta to Dallas and Los Angeles, and south from each northern hub.' },
+      el('cf-diagram-group', { label: 'Hubs, from east to west' }, ...hubs.map(hubNode)),
+      ...WAYS.map((way) => el('cf-connector', way)),
+    ),
   );
-};
 
 function live() {
   let offset = 0;
