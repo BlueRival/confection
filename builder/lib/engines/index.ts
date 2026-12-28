@@ -16,6 +16,7 @@ import { seedsFromPalette } from './palette-seeds.ts';
 import { checkContrast, describeFailure } from './contrast.ts';
 import { buildData } from './data.ts';
 import { deriveExplicit, fillFamilies } from './derive.ts';
+import type { ReadLogo } from './derive.ts';
 import { TOKENS_FOLDER } from '../../boundaries/work-project.ts';
 import { tokenTreeSchema } from '../../boundaries/token-tree.ts';
 import type { Config } from '../../config/schema.ts';
@@ -24,7 +25,7 @@ import { tokenRolesSchema } from '../../pipeline/token-roles.ts';
 
 export { checkContrast } from './contrast.ts';
 
-/** The readers of a stock folder, as `registryOf` makes them. */
+/** The readers of a stock, as `registryFrom` makes them. */
 const registrySchema = z
   .object({
     text: functionOf<Registry['text']>(),
@@ -37,7 +38,7 @@ const registrySchema = z
 /** What generateTokens takes besides the config: the prefix of the system and the prefix of the template, what reads the logo that the key colors may come from, the stock to read, and the token roles of the template. */
 const tokenContextSchema = configContextSchema
   .extend({
-    readReference: functionOf<(reference: string) => Buffer>().optional(),
+    colorsOfLogo: functionOf<ReadLogo>().optional(),
     registry: registrySchema,
     tokenRoles: tokenRolesSchema,
   })

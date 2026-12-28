@@ -6,7 +6,7 @@
 import { z } from 'zod';
 import { BuilderError } from '../pipeline/builder-error.ts';
 import { parsed } from '../pipeline/schemas.ts';
-import { stockFileName } from '../pipeline/stock-folder.ts';
+import { stockFileName } from '../pipeline/stock-file-name.ts';
 import { CATEGORIES } from './categories.ts';
 import { whenValid } from './structure.ts';
 

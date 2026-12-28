@@ -4,7 +4,7 @@
 import { known } from '../../pipeline/known.ts';
 import { z } from 'zod';
 import type { Registry } from './registry.ts';
-import { stockFileName } from '../../pipeline/stock-folder.ts';
+import { stockFileName } from '../../pipeline/stock-file-name.ts';
 import { blend, contrast, dtcgColor } from './color.ts';
 import { statesOf } from './color-states.ts';
 import { completePalette } from './complete-palette.ts';

@@ -10,7 +10,7 @@ import type { NormalizedConfig } from './config.ts';
 import { buildData } from './data.ts';
 import { toJson } from './json.ts';
 import { makePalette } from './palette.ts';
-import { registryOf } from './registry.ts';
+import { registryOf } from './stock-registry.ts';
 import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const registry = registryOf(STOCK_FOLDER);

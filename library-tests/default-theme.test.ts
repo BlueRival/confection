@@ -22,7 +22,7 @@ beforeAll(async () => {
   await Promise.all(
     DEFAULTS.map(async (theme) => {
       const config = parseConfig({ theme: { default: theme } });
-      sheets.set(theme, (await makeTheme(config, { work: path.join(base, theme), codeBlockSheet, references: base })).css);
+      sheets.set(theme, (await makeTheme(config, { codeBlockSheet, references: base })).css);
     }),
   );
 });

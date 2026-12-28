@@ -5,7 +5,7 @@ import { parseTokenRoles } from '../../pipeline/token-roles.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { generateTokens } from './index.ts';
 import { decodePng, seedsFromLogo } from './logo-seeds.ts';
-import { registryOf } from './registry.ts';
+import { registryOf } from './stock-registry.ts';
 
 const chunk = (type: string, data: Buffer): Buffer => {
   const length = Buffer.alloc(4);
@@ -115,7 +115,7 @@ describe('seedsFromLogo', () => {
   });
 });
 
-const readReference = (): Buffer => Buffer.from('<svg><path fill="#2D6A4F"/></svg>');
+const colorsOfLogo = () => seedsFromLogo(Buffer.from('<svg><path fill="#2D6A4F"/></svg>'));
 
 describe('a config that takes its key colors from a logo', () => {
   const registry = registryOf(STOCK_FOLDER);
@@ -123,7 +123,7 @@ describe('a config that takes its key colors from a logo', () => {
   const config = parseConfig({ color: { seeds: { from: 'logo', logo: 'logo/mark.svg' } } });
 
   it('gets the token files of the colors of the logo, and a line that says which they are', () => {
-    const tokens = generateTokens(config, { ...context, readReference });
+    const tokens = generateTokens(config, { ...context, colorsOfLogo });
     expect(tokens.report.join('\n')).toContain('Key colors read from the logo logo/mark.svg, strongest first: 1. #2D6A4F (100.0 percent).');
     expect([...tokens.files.keys()].some((file) => file.endsWith('.tokens.json'))).toBe(true);
   });

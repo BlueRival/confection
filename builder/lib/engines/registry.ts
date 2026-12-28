@@ -1,16 +1,14 @@
-// Loads the registry files the engines read. The registry is the stock of a template folder and is plain data. `registryOf(stockFolder)` makes the four
-// readers of one stock folder, each set with caches of its own. Every engine takes the registry from its caller.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+// The registry files the engines read. The registry is the stock and is plain data. `registryFrom(text)` makes the four readers of one stock from what
+// gives the text of its files, each set with caches of its own. Every engine takes the registry from its caller. The reader of a folder is stock-registry.ts.
 import type { z } from 'zod';
 import { parseTokenTree } from '../../boundaries/token-tree.ts';
 import type { TokenTree } from '../../boundaries/token-tree.ts';
 import { jsonValue } from '../../pipeline/schemas.ts';
-import { stockFileName } from '../../pipeline/stock-folder.ts';
+import { stockFileName } from '../../pipeline/stock-file-name.ts';
 
 type Json = z.infer<ReturnType<typeof z.json>>;
 
-/** The four readers of one stock folder, each with caches of its own. `registryOf` makes them. */
+/** The four readers of one stock, each with caches of its own. `registryFrom` makes them. */
 export interface Registry {
   /** The text of a file of the stock folder, by its path from that folder. */
   text(relative: string): string;
@@ -22,9 +20,8 @@ export interface Registry {
   json(relative: string): Json;
 }
 
-/** The readers of the stock folder given. */
-export function registryOf(stockFolder: string): Registry {
-  const text = (relative: string): string => readFileSync(join(stockFolder, relative), 'utf8');
+/** The readers of a stock. `text` gives the text of a file of the stock, by its path from the folder of the stock. */
+export function registryFrom(text: Registry['text']): Registry {
   const trees = new Map<string, TokenTree>();
   const cache = new Map<string, Json>();
 

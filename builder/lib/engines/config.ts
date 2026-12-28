@@ -13,7 +13,7 @@ import { known } from '../../pipeline/known.ts';
 import { hexToRgb } from './color.ts';
 import { rampStyleSchema } from './ramps.ts';
 import type { Registry } from './registry.ts';
-import { stockFileName } from '../../pipeline/stock-folder.ts';
+import { stockFileName } from '../../pipeline/stock-file-name.ts';
 
 /** A brand color, or a color kept as a record, in the normalized config: its name and hex, and the words it gives. */
 export const brandColorSchema = z

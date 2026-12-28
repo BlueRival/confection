@@ -11,7 +11,7 @@ import { buildSemanticColor } from './color.tokens.ts';
 import { normalizeConfig } from './config.ts';
 import { makePalette } from './palette.ts';
 import { flatten } from './tokens.ts';
-import { registryOf } from './registry.ts';
+import { registryOf } from './stock-registry.ts';
 import type { JsonValue } from '../../pipeline/schemas.ts';
 
 const registry = registryOf(STOCK_FOLDER);

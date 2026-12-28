@@ -4,6 +4,3 @@ import path from 'node:path';
 
 /** The absolute path of the stock folder, beside the builder's code. */
 export const STOCK_FOLDER = path.join(import.meta.dirname, '..', 'stock');
-
-/** The name of a file of the stock as a message says it: `stock/<relative>`. */
-export const stockFileName = (relative: string): string => `stock/${relative}`;
