@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/oss/confection/brand-builder/_assets/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Preview of a brand, confection</title>
+    <link rel="stylesheet" href="library/styles.css" />
+    <link rel="stylesheet" href="library/fonts.css" />
+    <style id="theme"></style>
+    <style id="icons"></style>
+    <link rel="stylesheet" href="preview.css" />
+    <script type="module" src="library/preview-elements.js"></script>
+    <script type="module" src="preview.js"></script>
+  </head>
+  <body>
+    <cf-app-header service-name="Sample shop" account-name="Orders" href="#home">
+      <cf-primary-navigation id="navigation" slot="navigation" variant="on-brand"></cf-primary-navigation>
+    </cf-app-header>
+    <main class="cf-stack preview">
+      <div class="preview__top">
+        <h1 class="cf-page-title">Orders</h1>
+        <div class="cf-cluster">
+          <cf-button variant="secondary" icon-start="download">Export</cf-button>
+          <cf-button icon-start="plus">New order</cf-button>
+        </div>
+      </div>
+      <cf-alert-banner variant="info" heading="Deliveries pause on Friday"
+        >Orders placed after 4 p.m. on Thursday leave on Monday. <a slot="actions" href="#plan">See the plan</a></cf-alert-banner
+      >
+      <div class="preview__cards">
+        <cf-metric-card
+          label="Open orders"
+          value="128"
+          delta="12"
+          direction="decrease"
+          sentiment="positive"
+          context="since yesterday"
+        ></cf-metric-card>
+        <cf-metric-card label="Returns" value="9" delta="3" direction="increase" sentiment="negative" context="since yesterday"></cf-metric-card>
+        <cf-metric-card label="On time" value="96%" delta="2%" direction="increase" sentiment="positive" context="since last week"></cf-metric-card>
+      </div>
+      <div class="preview__pair">
+        <cf-bar-chart id="bars" label="Orders by day" summary="Friday had the most orders, 58."></cf-bar-chart>
+        <cf-card heading="New order">
+          <form class="cf-stack">
+            <cf-text-input label="Customer" name="customer" value="Jordan Reyes"></cf-text-input>
+            <cf-text-input label="Email" name="email" value="jordan" error="Enter an email address, such as name@example.com"></cf-text-input>
+            <cf-select id="delivery" label="Delivery" name="delivery" value="home"></cf-select>
+            <cf-checkbox label="Gift wrap" name="gift" checked></cf-checkbox>
+            <cf-switch label="Send updates" name="updates" checked></cf-switch>
+            <div class="cf-cluster">
+              <cf-button>Save</cf-button>
+              <cf-button variant="secondary">Cancel</cf-button>
+              <cf-button variant="tertiary">Help</cf-button>
+              <cf-button variant="accent">Offer</cf-button>
+              <cf-button variant="destructive">Delete</cf-button>
+            </div>
+          </form>
+        </cf-card>
+      </div>
+      <cf-tabs label="Orders">
+        <cf-tabs-panel label="Today"
+          ><cf-data-table
+            id="orders"
+            caption="Orders of today"
+            selectable
+            item-name="orders"
+            sort-key="order"
+            sort-direction="ascending"
+          ></cf-data-table
+        ></cf-tabs-panel>
+        <cf-tabs-panel label="This week"><p>42 orders are planned for this week.</p></cf-tabs-panel>
+      </cf-tabs>
+      <div class="cf-cluster">
+        <cf-status form="pill" label="Delivered" tone="success"></cf-status>
+        <cf-status form="pill" label="Waiting" tone="warning"></cf-status>
+        <cf-status form="pill" label="Failed" tone="error"></cf-status>
+        <cf-tag variant="brand" label="Wholesale"></cf-tag>
+        <cf-tag label="Gift"></cf-tag>
+        <cf-badge count="7" counts="new orders"></cf-badge>
+        <cf-link href="#all">See all orders</cf-link>
+      </div>
+      <cf-progress-bar label="Packed today" value="64"></cf-progress-bar>
+      <cf-code-block file-name="order.json" language="JSON" syntax="json">{ "order": 1042, "paid": true, "note": "Leave at the door" }</cf-code-block>
+    </main>
+  </body>
+</html>

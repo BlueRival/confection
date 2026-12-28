@@ -99,6 +99,28 @@ function mergeClusters(clusters: readonly Cluster[]): Cluster[] {
 
 const byte = (v: number): number => Math.min(255, Math.max(0, Math.round(v * 255)));
 
+/** A picture as its pixels, row by row: 3 channels for each, or 4 with how opaque it is. */
+export type Pixels = { readonly w: number; readonly h: number; readonly bpp: number; readonly data: Uint8Array | Uint8ClampedArray };
+/** A pixel that is less opaque than this has no color of the logo. */
+const MIN_ALPHA = 200;
+/** A large picture is read on a grid of about this many pixels. */
+const TARGET_SAMPLES = 60000;
+
+/** The colors of a picture, each with the same weight. */
+export function pixelSamples({ w, h, bpp, data }: Pixels): Sample[] {
+  const step = Math.max(1, Math.floor(Math.sqrt((w * h) / TARGET_SAMPLES)));
+  const samples: Sample[] = [];
+  for (let y = 0; y < h; y += step) {
+    for (let x = 0; x < w; x += step) {
+      const at = (y * w + x) * bpp;
+      if (bpp === 3 || (data[at + 3] ?? 0) >= MIN_ALPHA) {
+        samples.push({ r: data[at] ?? 0, g: data[at + 1] ?? 0, b: data[at + 2] ?? 0, weight: 1 });
+      }
+    }
+  }
+  return samples;
+}
+
 // Bins the chromatic samples in OKLab, merges bins that are close, and scores each cluster by share times chroma.
 // The share is the cluster's part of all chromatic samples.
 /** The key colors of the samples, strongest first. */

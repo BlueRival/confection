@@ -34,7 +34,7 @@ confection runs on Node.js 22.18.0 and newer, on Linux and macOS.
 
 ## Quick start
 
-Write the brand in `brand.json`:
+Write the brand in `brand.json`, or set it up in the [brand builder](https://bluerival.com/oss/confection/brand-builder) and download it:
 
 ```json
 {

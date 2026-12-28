@@ -45,7 +45,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
 
 </details>
 
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the Harbor Brand File</a> <a href="/oss/confection/demo-library/_assets/library/harbor/index">Open the library in Harbor style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the Harbor Brand File</a> <a href="/oss/confection/brand-builder?theme=harbor" target="_blank">Customize this Theme</a> <a href="/oss/confection/demo-library/_assets/library/harbor/index">Open the library in Harbor style on its own page</a></p>
 
 </div>
 
@@ -72,7 +72,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
 
 </details>
 
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/orchard.json" download="orchard.json">Download the Orchard Brand File</a> <a href="/oss/confection/demo-library/_assets/library/orchard/index">Open the library in Orchard style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/orchard.json" download="orchard.json">Download the Orchard Brand File</a> <a href="/oss/confection/brand-builder?theme=orchard" target="_blank">Customize this Theme</a> <a href="/oss/confection/demo-library/_assets/library/orchard/index">Open the library in Orchard style on its own page</a></p>
 
 </div>
 
@@ -100,7 +100,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
 
 </details>
 
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/voltage.json" download="voltage.json">Download the Voltage Brand File</a> <a href="/oss/confection/demo-library/_assets/library/voltage/index">Open the library in Voltage style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/voltage.json" download="voltage.json">Download the Voltage Brand File</a> <a href="/oss/confection/brand-builder?theme=voltage" target="_blank">Customize this Theme</a> <a href="/oss/confection/demo-library/_assets/library/voltage/index">Open the library in Voltage style on its own page</a></p>
 
 </div>
 
@@ -130,7 +130,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
 
 </details>
 
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/gazette.json" download="gazette.json">Download the Gazette Brand File</a> <a href="/oss/confection/demo-library/_assets/library/gazette/index">Open the library in Gazette style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/gazette.json" download="gazette.json">Download the Gazette Brand File</a> <a href="/oss/confection/brand-builder?theme=gazette" target="_blank">Customize this Theme</a> <a href="/oss/confection/demo-library/_assets/library/gazette/index">Open the library in Gazette style on its own page</a></p>
 
 </div>
 
@@ -157,7 +157,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
 
 </details>
 
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/lagoon.json" download="lagoon.json">Download the Lagoon Brand File</a> <a href="/oss/confection/demo-library/_assets/library/lagoon/index">Open the library in Lagoon style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/lagoon.json" download="lagoon.json">Download the Lagoon Brand File</a> <a href="/oss/confection/brand-builder?theme=lagoon" target="_blank">Customize this Theme</a> <a href="/oss/confection/demo-library/_assets/library/lagoon/index">Open the library in Lagoon style on its own page</a></p>
 
 </div>
 
@@ -217,7 +217,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
 
 </details>
 
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/android.json" download="android.json">Download the Android Brand File</a> <a href="/oss/confection/demo-library/_assets/library/android/index">Open the library in Android style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/android.json" download="android.json">Download the Android Brand File</a> <a href="/oss/confection/brand-builder?theme=android" target="_blank">Customize this Theme</a> <a href="/oss/confection/demo-library/_assets/library/android/index">Open the library in Android style on its own page</a></p>
 
 </div>
 
@@ -275,7 +275,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
 
 </details>
 
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/ios.json" download="ios.json">Download the iOS Brand File</a> <a href="/oss/confection/demo-library/_assets/library/ios/index">Open the library in iOS style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/ios.json" download="ios.json">Download the iOS Brand File</a> <a href="/oss/confection/brand-builder?theme=ios" target="_blank">Customize this Theme</a> <a href="/oss/confection/demo-library/_assets/library/ios/index">Open the library in iOS style on its own page</a></p>
 
 </div>
 
@@ -339,7 +339,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
 
 </details>
 
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/material.json" download="material.json">Download the Material Brand File</a> <a href="/oss/confection/demo-library/_assets/library/material/index">Open the library in Material style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/material.json" download="material.json">Download the Material Brand File</a> <a href="/oss/confection/brand-builder?theme=material" target="_blank">Customize this Theme</a> <a href="/oss/confection/demo-library/_assets/library/material/index">Open the library in Material style on its own page</a></p>
 
 </div>
 
@@ -401,7 +401,7 @@ Choose a theme. The brand file and the library below change with it. To build a 
 
 </details>
 
-<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/nebular.json" download="nebular.json">Download the Nebular Brand File</a> <a href="/oss/confection/demo-library/_assets/library/nebular/index">Open the library in Nebular style on its own page</a></p>
+<p class="confection-brand-links"><a class="br-button br-button--primary" href="/oss/confection/overview/_assets/brands/nebular.json" download="nebular.json">Download the Nebular Brand File</a> <a href="/oss/confection/brand-builder?theme=nebular" target="_blank">Customize this Theme</a> <a href="/oss/confection/demo-library/_assets/library/nebular/index">Open the library in Nebular style on its own page</a></p>
 
 </div>
 

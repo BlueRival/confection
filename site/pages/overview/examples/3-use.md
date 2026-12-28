@@ -4,7 +4,7 @@ Three commands build a component library from `brand.json` and connect it to you
 
 ### 1. Describe your brand
 
-Create `brand.json`. This example sets two brand colors, fonts for headings, text and code, the corner radius and the line thickness.
+Create `brand.json`, or make it in the [brand builder](/oss/confection/brand-builder) and download it. This example sets two brand colors, fonts for headings, text and code, the corner radius and the line thickness.
 
 ```javascript brand.json
 {

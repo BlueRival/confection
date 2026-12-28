@@ -1,0 +1,8 @@
+schema: 2
+type: content
+label: 'Brand builder'
+title: 'Brand builder, confection - BlueRival'
+description: 'Set colors, fonts, corners and lines, see sample components change as you go, then download the brand file for your own component library.'
+hero:
+  title: 'Make a component library look like your brand'
+  lead: 'confection is a free, open source tool that builds web components from one brand file. Set your colors, fonts, corners and lines here, watch the sample components change, and download the file.'

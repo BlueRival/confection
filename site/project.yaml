@@ -10,7 +10,7 @@ repository: https://github.com/BlueRival/confection
 requirements:
   Node.js: 22.18.0 or newer
 license: MIT
-pages: [how-to-use, demo-library, parcel-demo-app, support-desk-demo-app]
+pages: [how-to-use, brand-builder, demo-library, parcel-demo-app, support-desk-demo-app]
 scripts: [theme.js, demo-choice.js]
 styles: [theme.css]
 badges:
