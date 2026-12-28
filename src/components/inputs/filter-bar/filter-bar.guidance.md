@@ -7,7 +7,7 @@
 ## When not to use
 
 - The list has 20 records or fewer: show all of them and let the user sort.
-- The filter is a time period: use `period-picker`.
+- The filter is a time period: use `date-range-picker` with `presets`.
 - The user finds a page or a service anywhere in the site: use `global-search`.
 - The user chooses an answer in a form: use the form controls.
 
@@ -33,7 +33,7 @@
 ## Related items
 
 - `filtering-and-search`: the component that defines the rules this component follows.
-- `period-picker`: the time period, which sits beside the bar.
+- `date-range-picker`: the time period, which sits beside the bar.
 - `multiselect`, `combobox`, `select`, `text-input`: the controls that go in the bar.
 - `drawer`: holds the filters on a narrow container.
 - `data-table`, `no-results-state`: the list and its empty message.

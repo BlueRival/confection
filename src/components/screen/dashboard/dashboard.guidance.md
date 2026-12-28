@@ -35,5 +35,5 @@
 - `app-shell`: the frame around the dashboard.
 - `metric-strip`, `stat-block`, `metric-card`: the key figures.
 - `data-table`, `progress-bar`, `status-pill`, `key-value-list`: the card bodies.
-- `period-selection`: the rules for the period control.
+- `date-range-picker`: the period control.
 - `list-page`: for a long list.

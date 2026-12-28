@@ -14,6 +14,8 @@ interface RangeHost extends HTMLElement {
   start: string;
   end: string;
   open: boolean;
+  preset: string;
+  max: string;
   show(which?: 'start' | 'end'): Promise<void>;
   close(options?: { restoreFocus?: boolean }): Promise<void>;
   formResetCallback(): void;
@@ -31,7 +33,71 @@ const day = (host: HTMLElement, date: string): HTMLElement => inside(inside(host
 // Chooses a date in the calendar with Enter, as the keyboard does.
 const choose = (host: HTMLElement, date: string): Promise<KeyboardEvent> => press(day(host, date), 'Enter');
 const errorsOf = (host: HTMLElement): string[] => textsOf(host, '.cf-inline-validation-message');
+const presetButton = (host: HTMLElement, label: string): HTMLElement =>
+  present(allInside(host, '.cf-date-range-picker__presets button').find((button) => button.textContent === label));
+const hint = (host: HTMLElement): string => (textsOf(host, '#hint')[0] ?? '').replace(/\s+/g, ' ');
 const status = (host: HTMLElement): string => textsOf(host, '[role="status"]')[0] ?? '';
+
+const PRESETS = 'last-7-days this-month last-month last-fiscal-year';
+
+describe('the ready ranges of the date range picker', () => {
+  it('set the dates of the chosen one, tell the page once, close, and say the range in words with its name', async () => {
+    const { host, start, end } = await range({ presets: PRESETS, name: 'stay' });
+    const [inputs, changes] = [heard(host, 'input'), heard(host, 'change')];
+    await host.show();
+    await rendered();
+    expect(textsOf(host, '.cf-date-range-picker__presets button')).toEqual(['Last 7 days', 'This month', 'Last month', 'Last fiscal year']);
+    expect(host.shadowRoot?.activeElement).toBe(presetButton(host, 'Last 7 days'));
+    await click(presetButton(host, 'This month'));
+    expect([host.preset, host.start, host.end, start.value, end.value, host.open]).toEqual([
+      'this-month',
+      '2026-10-01',
+      '2026-10-14',
+      '10/01/2026',
+      '10/14/2026',
+      false,
+    ]);
+    expect([...(internalsOf(host).value as FormData).values()]).toEqual(['2026-10-01', '2026-10-14']);
+    expect([inputs.length, changes.length, hint(host)]).toEqual([1, 1, 'October 1, 2026 to October 14, 2026 (this month)']);
+    expect(host.shadowRoot?.activeElement).toBe(allInside(host, '.cf-date-picker__button')[0]);
+    await host.show();
+    await rendered();
+    expect(host.shadowRoot?.activeElement).toBe(presetButton(host, 'This month'));
+    expect(presetButton(host, 'This month').getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('give way to dates that the user types or chooses, and to dates that the page sets', async () => {
+    const { host, start } = await range({ presets: PRESETS, preset: 'last-month' });
+    expect([host.start, host.end, hint(host)]).toEqual(['2026-09-01', '2026-09-30', 'September 2026 (last month)']);
+    await enter(start, '9/2/2026');
+    expect([host.preset, host.start]).toEqual(['', '2026-09-02']);
+    host.preset = 'this-month';
+    await rendered();
+    expect([host.start, host.end]).toEqual(['2026-10-01', '2026-10-14']);
+    host.start = '2026-10-05';
+    await rendered();
+    expect([host.preset, host.start, host.end]).toEqual(['', '2026-10-05', '2026-10-14']);
+  });
+
+  it('come back when the calendar is closed before an end date is chosen, and with a reset of the form', async () => {
+    const { host, end } = await range({ presets: PRESETS, preset: 'this-month' });
+    await host.show();
+    await choose(host, '2026-10-08');
+    expect([host.preset, host.start, host.end]).toEqual(['', '2026-10-08', '']);
+    await host.close();
+    expect([host.preset, host.start, host.end]).toEqual(['this-month', '2026-10-01', '2026-10-14']);
+    await enter(end, '10/12/2026');
+    host.formResetCallback();
+    await rendered();
+    expect([host.preset, host.start, host.end, end.value]).toEqual(['this-month', '2026-10-01', '2026-10-14', '10/14/2026']);
+  });
+
+  it('are not available when they go over a limit of the picker', async () => {
+    const { host } = await range({ presets: PRESETS, min: '2026-09-01', maxDays: 20 });
+    const states = allInside(host, '.cf-date-range-picker__presets button').map((button) => button.hasAttribute('disabled'));
+    expect(states).toEqual([false, false, true, true]);
+  });
+});
 
 describe('date-range-picker', () => {
   it('renders cf-date-range-picker with its defaults', async () => {
@@ -251,5 +317,5 @@ describe('date-range-picker', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['legend'],
-  settings: ['endName', 'example', 'max', 'maxDays', 'maxMessage', 'min', 'name', 'startName', 'timeZone', 'today', 'value'],
+  settings: ['endName', 'example', 'maxMessage', 'min', 'name', 'presets', 'startName', 'timeZone', 'value'],
 });

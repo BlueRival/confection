@@ -250,8 +250,6 @@ each spec file.
 | inputs/one-time-code-input                   | [elements/components/inputs/one-time-code-input.md](elements/components/inputs/one-time-code-input.md)                                     |
 | inputs/password-input                        | [elements/components/inputs/password-input.md](elements/components/inputs/password-input.md)                                               |
 | inputs/password-strength                     | [elements/components/inputs/password-strength.md](elements/components/inputs/password-strength.md)                                         |
-| inputs/period-picker                         | [elements/components/inputs/period-picker.md](elements/components/inputs/period-picker.md)                                                 |
-| inputs/period-selection                      | [elements/components/inputs/period-selection.md](elements/components/inputs/period-selection.md)                                           |
 | inputs/radio-group                           | [elements/components/inputs/radio-group.md](elements/components/inputs/radio-group.md)                                                     |
 | inputs/range-slider                          | [elements/components/inputs/range-slider.md](elements/components/inputs/range-slider.md)                                                   |
 | inputs/rating-input                          | [elements/components/inputs/rating-input.md](elements/components/inputs/rating-input.md)                                                   |

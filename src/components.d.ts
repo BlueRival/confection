@@ -34,6 +34,7 @@ import { PaletteCommand } from "./components/navigation/command-palette/command-
 import { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
+import { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
@@ -70,8 +71,6 @@ import { FooterGroup, FooterMetaLink } from "./components/page/page-footer-block
 import { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 import { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 import { SparkValue } from "./shared/sparkline/sparkline.types";
-import { PeriodPickerPreset } from "./components/inputs/period-picker/period-picker.helpers";
-import { PeriodPreset } from "./components/inputs/period-selection/period-selection.types";
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
 import { PyramidPointFocus } from "./components/data-visualization/pyramid-chart/pyramid-chart.types";
@@ -128,6 +127,7 @@ export { PaletteCommand } from "./components/navigation/command-palette/command-
 export { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
+export { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
@@ -164,8 +164,6 @@ export { FooterGroup, FooterMetaLink } from "./components/page/page-footer-block
 export { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 export { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 export { SparkValue } from "./shared/sparkline/sparkline.types";
-export { PeriodPickerPreset } from "./components/inputs/period-picker/period-picker.helpers";
-export { PeriodPreset } from "./components/inputs/period-selection/period-selection.types";
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
 export { PyramidPointFocus } from "./components/data-visualization/pyramid-chart/pyramid-chart.types";
@@ -3353,7 +3351,8 @@ export namespace Components {
     /**
      * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
      * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
-     * `start-name` and `end-name` when those are set. The end is never before the start.
+     * `start-name` and `end-name` when those are set. The end is never before the start. With `presets`, the popup also
+     * offers ready ranges, such as the last 30 days or the last fiscal year, and works out their dates.
      * @fires input - When the user types, or chooses a date in the calendar.
      * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
      */
@@ -3449,6 +3448,16 @@ export namespace Components {
           * @default false
          */
         "optional": boolean;
+        /**
+          * The ready range that sets the dates. The picker sets it when the user chooses one, and clears it when the user chooses other dates.
+          * @default ''
+         */
+        "preset": DateRangePreset | '';
+        /**
+          * The ready ranges to offer, by name with spaces between them, in the order to show them: `last-7-days`, `last-30-days`, `this-month`, `last-month`, `this-fiscal-year`, `last-fiscal-year`. The month the fiscal year starts in is the format `fiscalYearStart`.
+          * @default ''
+         */
+        "presets": string;
         /**
           * Marks the field as one that must be answered.
           * @default false
@@ -7689,145 +7698,6 @@ export namespace Components {
           * @default ''
          */
         "unit": string;
-    }
-    /**
-     * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
-     * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
-     * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
-     * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
-     * the reader's time zone when `time-zone` is not set.
-     * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
-     * @fires cf-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
-     * `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
-     * @fires cf-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
-     * lists `{ field, message }`.
-     */
-    interface CfPeriodPicker {
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * The end date of the period, as year-month-day.
-          * @default ''
-         */
-        "end": string;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error": string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel": boolean;
-        /**
-          * Leaves out the period in words under the controls.
-          * @default false
-         */
-        "hideStatement": boolean;
-        /**
-          * Help text under the label. Empty means the day the fiscal year starts, in the language of the page.
-          * @default ''
-         */
-        "hint": string;
-        /**
-          * The text of the label. Empty means "Period" in the language of the page.
-          * @default ''
-         */
-        "label": string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name": string;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional": boolean;
-        /**
-          * The chosen preset: last-7-days, last-30-days, this-month, last-month, this-fiscal-year, last-fiscal-year, or custom.
-          * @default 'last-30-days'
-         */
-        "preset": PeriodPickerPreset;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required": boolean;
-        /**
-          * The start date of the period, as year-month-day.
-          * @default ''
-         */
-        "start": string;
-        /**
-          * The time zone that decides which day is today, as an IANA name.
-          * @default ''
-         */
-        "timeZone": string;
-        /**
-          * The date treated as today, as year-month-day. The default is the current date.
-          * @default ''
-         */
-        "today": string;
-        /**
-          * The current value, sent with the form under the name.
-          * @default ''
-         */
-        "value": string;
-    }
-    /**
-     * Period selection lets a user choose the time period a page reports on, and states that period in words above the
-     * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
-     * element does not know the data: it fires `cf-period-change` with the new range, and the page puts the matching
-     * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
-     * reader's time zone when `time-zone` is not set, unless `today` is set.
-     * @fires cf-period-change - When the shown period changes, and once when the element first shows a period. Detail:
-     * `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
-     * the preset or `custom`.
-     */
-    interface CfPeriodSelection {
-        /**
-          * The start of a custom range, as typed text such as 07/01/2026.
-          * @default ''
-         */
-        "from": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel": number;
-        /**
-          * The accessible name of the period controls. Without it, the text `reportingPeriod` of the language of the page: "Reporting period" in English.
-         */
-        "label"?: string;
-        /**
-          * The chosen period: a preset value or custom.
-          * @default 'last30'
-         */
-        "period": string;
-        /**
-          * The choices of the period field, each with a value and a label.
-         */
-        "presets"?: PeriodPreset[];
-        /**
-          * The time zone that decides which day is today, as an IANA name.
-          * @default ''
-         */
-        "timeZone": string;
-        /**
-          * The end of a custom range, as typed text such as 10/30/2026.
-          * @default ''
-         */
-        "to": string;
-        /**
-          * The date treated as today, as year-month-day. The default is the current date.
-          * @default ''
-         */
-        "today": string;
     }
     /**
      * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
@@ -12562,14 +12432,6 @@ export interface CfPaginationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfPaginationElement;
 }
-export interface CfPeriodPickerCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfPeriodPickerElement;
-}
-export interface CfPeriodSelectionCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfPeriodSelectionElement;
-}
 export interface CfPieChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfPieChartElement;
@@ -13893,7 +13755,8 @@ declare global {
     /**
      * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
      * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
-     * `start-name` and `end-name` when those are set. The end is never before the start.
+     * `start-name` and `end-name` when those are set. The end is never before the start. With `presets`, the popup also
+     * offers ready ranges, such as the last 30 days or the last fiscal year, and works out their dates.
      * @fires input - When the user types, or chooses a date in the calendar.
      * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
      */
@@ -15594,75 +15457,6 @@ declare global {
     var HTMLCfPercentSparklineElement: {
         prototype: HTMLCfPercentSparklineElement;
         new (): HTMLCfPercentSparklineElement;
-    };
-    interface HTMLCfPeriodPickerElementEventMap {
-        "cf-period-change": {
-    start: string;
-    end: string;
-    label: string;
-    preset: PeriodPickerPreset;
-  };
-        "cf-period-invalid": {
-    errors: Array<{ field: string; message: string }>;
-  };
-    }
-    /**
-     * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
-     * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
-     * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
-     * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
-     * the reader's time zone when `time-zone` is not set.
-     * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
-     * @fires cf-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
-     * `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
-     * @fires cf-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
-     * lists `{ field, message }`.
-     */
-    interface HTMLCfPeriodPickerElement extends Components.CfPeriodPicker, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfPeriodPickerElementEventMap>(type: K, listener: (this: HTMLCfPeriodPickerElement, ev: CfPeriodPickerCustomEvent<HTMLCfPeriodPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfPeriodPickerElementEventMap>(type: K, listener: (this: HTMLCfPeriodPickerElement, ev: CfPeriodPickerCustomEvent<HTMLCfPeriodPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfPeriodPickerElement: {
-        prototype: HTMLCfPeriodPickerElement;
-        new (): HTMLCfPeriodPickerElement;
-    };
-    interface HTMLCfPeriodSelectionElementEventMap {
-        "cf-period-change": {
-    start: string;
-    end: string;
-    label: string;
-    period: string;
-  };
-    }
-    /**
-     * Period selection lets a user choose the time period a page reports on, and states that period in words above the
-     * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
-     * element does not know the data: it fires `cf-period-change` with the new range, and the page puts the matching
-     * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
-     * reader's time zone when `time-zone` is not set, unless `today` is set.
-     * @fires cf-period-change - When the shown period changes, and once when the element first shows a period. Detail:
-     * `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
-     * the preset or `custom`.
-     */
-    interface HTMLCfPeriodSelectionElement extends Components.CfPeriodSelection, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfPeriodSelectionElementEventMap>(type: K, listener: (this: HTMLCfPeriodSelectionElement, ev: CfPeriodSelectionCustomEvent<HTMLCfPeriodSelectionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfPeriodSelectionElementEventMap>(type: K, listener: (this: HTMLCfPeriodSelectionElement, ev: CfPeriodSelectionCustomEvent<HTMLCfPeriodSelectionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfPeriodSelectionElement: {
-        prototype: HTMLCfPeriodSelectionElement;
-        new (): HTMLCfPeriodSelectionElement;
     };
     interface HTMLCfPieChartElementEventMap {
         "cf-point-focus": {
@@ -17376,8 +17170,6 @@ declare global {
         "cf-password-input": HTMLCfPasswordInputElement;
         "cf-password-strength": HTMLCfPasswordStrengthElement;
         "cf-percent-sparkline": HTMLCfPercentSparklineElement;
-        "cf-period-picker": HTMLCfPeriodPickerElement;
-        "cf-period-selection": HTMLCfPeriodSelectionElement;
         "cf-pie-chart": HTMLCfPieChartElement;
         "cf-plain-text": HTMLCfPlainTextElement;
         "cf-popover": HTMLCfPopoverElement;
@@ -20762,7 +20554,8 @@ declare namespace LocalJSX {
     /**
      * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
      * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
-     * `start-name` and `end-name` when those are set. The end is never before the start.
+     * `start-name` and `end-name` when those are set. The end is never before the start. With `presets`, the popup also
+     * offers ready ranges, such as the last 30 days or the last fiscal year, and works out their dates.
      * @fires input - When the user types, or chooses a date in the calendar.
      * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
      */
@@ -20854,6 +20647,16 @@ declare namespace LocalJSX {
           * @default false
          */
         "optional"?: boolean;
+        /**
+          * The ready range that sets the dates. The picker sets it when the user chooses one, and clears it when the user chooses other dates.
+          * @default ''
+         */
+        "preset"?: DateRangePreset | '';
+        /**
+          * The ready ranges to offer, by name with spaces between them, in the order to show them: `last-7-days`, `last-30-days`, `this-month`, `last-month`, `this-fiscal-year`, `last-fiscal-year`. The month the fiscal year starts in is the format `fiscalYearStart`.
+          * @default ''
+         */
+        "presets"?: string;
         /**
           * Marks the field as one that must be answered.
           * @default false
@@ -25241,173 +25044,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "unit"?: string;
-    }
-    /**
-     * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
-     * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
-     * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
-     * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
-     * the reader's time zone when `time-zone` is not set.
-     * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
-     * @fires cf-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
-     * `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
-     * @fires cf-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
-     * lists `{ field, message }`.
-     */
-    interface CfPeriodPicker {
-        /**
-          * Blocks the field.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * The end date of the period, as year-month-day.
-          * @default ''
-         */
-        "end"?: string;
-        /**
-          * States the problem and the fix. Makes the field invalid.
-          * @default ''
-         */
-        "error"?: string;
-        /**
-          * The `id` of a `<form>` element to associate this element with.
-         */
-        "form"?: string;
-        /**
-          * Hides the label visually. It stays available to screen readers.
-          * @default false
-         */
-        "hideLabel"?: boolean;
-        /**
-          * Leaves out the period in words under the controls.
-          * @default false
-         */
-        "hideStatement"?: boolean;
-        /**
-          * Help text under the label. Empty means the day the fiscal year starts, in the language of the page.
-          * @default ''
-         */
-        "hint"?: string;
-        /**
-          * The text of the label. Empty means "Period" in the language of the page.
-          * @default ''
-         */
-        "label"?: string;
-        /**
-          * The name the value is sent under with a form.
-          * @default ''
-         */
-        "name"?: string;
-        /**
-          * When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
-         */
-        "onCf-period-change"?: (event: CfPeriodPickerCustomEvent<{
-    start: string;
-    end: string;
-    label: string;
-    preset: PeriodPickerPreset;
-  }>) => void;
-        /**
-          * When the user chooses "Apply period" and the custom range has a problem. `detail.errors` lists `{ field, message }`.
-         */
-        "onCf-period-invalid"?: (event: CfPeriodPickerCustomEvent<{
-    errors: Array<{ field: string; message: string }>;
-  }>) => void;
-        /**
-          * Adds "(optional)" to the label.
-          * @default false
-         */
-        "optional"?: boolean;
-        /**
-          * The chosen preset: last-7-days, last-30-days, this-month, last-month, this-fiscal-year, last-fiscal-year, or custom.
-          * @default 'last-30-days'
-         */
-        "preset"?: PeriodPickerPreset;
-        /**
-          * Marks the field as one that must be answered.
-          * @default false
-         */
-        "required"?: boolean;
-        /**
-          * The start date of the period, as year-month-day.
-          * @default ''
-         */
-        "start"?: string;
-        /**
-          * The time zone that decides which day is today, as an IANA name.
-          * @default ''
-         */
-        "timeZone"?: string;
-        /**
-          * The date treated as today, as year-month-day. The default is the current date.
-          * @default ''
-         */
-        "today"?: string;
-        /**
-          * The current value, sent with the form under the name.
-          * @default ''
-         */
-        "value"?: string;
-    }
-    /**
-     * Period selection lets a user choose the time period a page reports on, and states that period in words above the
-     * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
-     * element does not know the data: it fires `cf-period-change` with the new range, and the page puts the matching
-     * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
-     * reader's time zone when `time-zone` is not set, unless `today` is set.
-     * @fires cf-period-change - When the shown period changes, and once when the element first shows a period. Detail:
-     * `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
-     * the preset or `custom`.
-     */
-    interface CfPeriodSelection {
-        /**
-          * The start of a custom range, as typed text such as 07/01/2026.
-          * @default ''
-         */
-        "from"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 2
-         */
-        "headingLevel"?: number;
-        /**
-          * The accessible name of the period controls. Without it, the text `reportingPeriod` of the language of the page: "Reporting period" in English.
-         */
-        "label"?: string;
-        /**
-          * When the shown period changes, and once when the element first shows a period. Detail: `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is the preset or `custom`.
-         */
-        "onCf-period-change"?: (event: CfPeriodSelectionCustomEvent<{
-    start: string;
-    end: string;
-    label: string;
-    period: string;
-  }>) => void;
-        /**
-          * The chosen period: a preset value or custom.
-          * @default 'last30'
-         */
-        "period"?: string;
-        /**
-          * The choices of the period field, each with a value and a label.
-         */
-        "presets"?: PeriodPreset[];
-        /**
-          * The time zone that decides which day is today, as an IANA name.
-          * @default ''
-         */
-        "timeZone"?: string;
-        /**
-          * The end of a custom range, as typed text such as 10/30/2026.
-          * @default ''
-         */
-        "to"?: string;
-        /**
-          * The date treated as today, as year-month-day. The default is the current date.
-          * @default ''
-         */
-        "today"?: string;
     }
     /**
      * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
@@ -30635,6 +30271,8 @@ declare namespace LocalJSX {
         "value": string;
         "start": string;
         "end": string;
+        "presets": string;
+        "preset": DateRangePreset | '';
         "startLabel": string;
         "endLabel": string;
         "startName": string;
@@ -31439,32 +31077,6 @@ declare namespace LocalJSX {
         "format": NumberFormat;
         "target": number;
         "size": 'md' | 'lg';
-    }
-    interface CfPeriodPickerAttributes {
-        "error": string;
-        "name": string;
-        "required": boolean;
-        "disabled": boolean;
-        "optional": boolean;
-        "hideLabel": boolean;
-        "value": string;
-        "label": string;
-        "hint": string;
-        "preset": PeriodPickerPreset;
-        "start": string;
-        "end": string;
-        "today": string;
-        "timeZone": string;
-        "hideStatement": boolean;
-    }
-    interface CfPeriodSelectionAttributes {
-        "period": string;
-        "today": string;
-        "timeZone": string;
-        "from": string;
-        "to": string;
-        "label": string;
-        "headingLevel": number;
     }
     interface CfPieChartAttributes {
         "skeletonActive": boolean;
@@ -32493,8 +32105,6 @@ declare namespace LocalJSX {
         "cf-password-input": Omit<CfPasswordInput, keyof CfPasswordInputAttributes> & { [K in keyof CfPasswordInput & keyof CfPasswordInputAttributes]?: CfPasswordInput[K] } & { [K in keyof CfPasswordInput & keyof CfPasswordInputAttributes as `attr:${K}`]?: CfPasswordInputAttributes[K] } & { [K in keyof CfPasswordInput & keyof CfPasswordInputAttributes as `prop:${K}`]?: CfPasswordInput[K] };
         "cf-password-strength": Omit<CfPasswordStrength, keyof CfPasswordStrengthAttributes> & { [K in keyof CfPasswordStrength & keyof CfPasswordStrengthAttributes]?: CfPasswordStrength[K] } & { [K in keyof CfPasswordStrength & keyof CfPasswordStrengthAttributes as `attr:${K}`]?: CfPasswordStrengthAttributes[K] } & { [K in keyof CfPasswordStrength & keyof CfPasswordStrengthAttributes as `prop:${K}`]?: CfPasswordStrength[K] };
         "cf-percent-sparkline": Omit<CfPercentSparkline, keyof CfPercentSparklineAttributes> & { [K in keyof CfPercentSparkline & keyof CfPercentSparklineAttributes]?: CfPercentSparkline[K] } & { [K in keyof CfPercentSparkline & keyof CfPercentSparklineAttributes as `attr:${K}`]?: CfPercentSparklineAttributes[K] } & { [K in keyof CfPercentSparkline & keyof CfPercentSparklineAttributes as `prop:${K}`]?: CfPercentSparkline[K] };
-        "cf-period-picker": Omit<CfPeriodPicker, keyof CfPeriodPickerAttributes> & { [K in keyof CfPeriodPicker & keyof CfPeriodPickerAttributes]?: CfPeriodPicker[K] } & { [K in keyof CfPeriodPicker & keyof CfPeriodPickerAttributes as `attr:${K}`]?: CfPeriodPickerAttributes[K] } & { [K in keyof CfPeriodPicker & keyof CfPeriodPickerAttributes as `prop:${K}`]?: CfPeriodPicker[K] };
-        "cf-period-selection": Omit<CfPeriodSelection, keyof CfPeriodSelectionAttributes> & { [K in keyof CfPeriodSelection & keyof CfPeriodSelectionAttributes]?: CfPeriodSelection[K] } & { [K in keyof CfPeriodSelection & keyof CfPeriodSelectionAttributes as `attr:${K}`]?: CfPeriodSelectionAttributes[K] } & { [K in keyof CfPeriodSelection & keyof CfPeriodSelectionAttributes as `prop:${K}`]?: CfPeriodSelection[K] };
         "cf-pie-chart": Omit<CfPieChart, keyof CfPieChartAttributes> & { [K in keyof CfPieChart & keyof CfPieChartAttributes]?: CfPieChart[K] } & { [K in keyof CfPieChart & keyof CfPieChartAttributes as `attr:${K}`]?: CfPieChartAttributes[K] } & { [K in keyof CfPieChart & keyof CfPieChartAttributes as `prop:${K}`]?: CfPieChart[K] };
         "cf-plain-text": Omit<CfPlainText, keyof CfPlainTextAttributes> & { [K in keyof CfPlainText & keyof CfPlainTextAttributes]?: CfPlainText[K] } & { [K in keyof CfPlainText & keyof CfPlainTextAttributes as `attr:${K}`]?: CfPlainTextAttributes[K] } & { [K in keyof CfPlainText & keyof CfPlainTextAttributes as `prop:${K}`]?: CfPlainText[K] };
         "cf-popover": Omit<CfPopover, keyof CfPopoverAttributes> & { [K in keyof CfPopover & keyof CfPopoverAttributes]?: CfPopover[K] } & { [K in keyof CfPopover & keyof CfPopoverAttributes as `attr:${K}`]?: CfPopoverAttributes[K] } & { [K in keyof CfPopover & keyof CfPopoverAttributes as `prop:${K}`]?: CfPopover[K] };
@@ -33077,7 +32687,8 @@ declare module "@stencil/core" {
             /**
              * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
              * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
-             * `start-name` and `end-name` when those are set. The end is never before the start.
+             * `start-name` and `end-name` when those are set. The end is never before the start. With `presets`, the popup also
+             * offers ready ranges, such as the last 30 days or the last fiscal year, and works out their dates.
              * @fires input - When the user types, or chooses a date in the calendar.
              * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
              */
@@ -33784,30 +33395,6 @@ declare module "@stencil/core" {
              * `cf-sparkline`: the height is 1.5em and the width is 6em unless the container sets it. The large size is 3em by 12em.
              */
             "cf-percent-sparkline": LocalJSX.IntrinsicElements["cf-percent-sparkline"] & JSXBase.HTMLAttributes<HTMLCfPercentSparklineElement>;
-            /**
-             * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
-             * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
-             * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
-             * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
-             * the reader's time zone when `time-zone` is not set.
-             * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
-             * @fires cf-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
-             * `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
-             * @fires cf-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
-             * lists `{ field, message }`.
-             */
-            "cf-period-picker": LocalJSX.IntrinsicElements["cf-period-picker"] & JSXBase.HTMLAttributes<HTMLCfPeriodPickerElement>;
-            /**
-             * Period selection lets a user choose the time period a page reports on, and states that period in words above the
-             * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
-             * element does not know the data: it fires `cf-period-change` with the new range, and the page puts the matching
-             * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
-             * reader's time zone when `time-zone` is not set, unless `today` is set.
-             * @fires cf-period-change - When the shown period changes, and once when the element first shows a period. Detail:
-             * `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
-             * the preset or `custom`.
-             */
-            "cf-period-selection": LocalJSX.IntrinsicElements["cf-period-selection"] & JSXBase.HTMLAttributes<HTMLCfPeriodSelectionElement>;
             /**
              * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
              * legend that lists each part's name, value, and share. It holds at most 5 parts: the smallest fold into "Other".

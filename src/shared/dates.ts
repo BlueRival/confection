@@ -2,7 +2,6 @@
 // so a daylight saving change never moves a date. "Today" is the current date in the time zone that an element is given (its `time-zone`
 // setting), or in the reader's own time zone.
 
-import { values } from '../generated/values';
 import { dateOrder, dateText } from './language/formats';
 import { textOf } from './language/language';
 import { asReader } from './language/reader';
@@ -216,13 +215,6 @@ export const fiscalYearOf = (iso: string, reader: Audience): number => {
 };
 export const fiscalYearStart = (fiscalYear: number, reader: Audience): string => toISO(fiscalYear - fiscalOffset(reader), fiscalMonth(reader), 1);
 export const fiscalYearEnd = (fiscalYear: number, reader: Audience): string => addDays(fiscalYearStart(fiscalYear + 1, reader), -1);
-
-/** The sentence that says on which day the fiscal year starts, with the brand when the config names one. */
-export const fiscalStartHint = (reader: Audience): string => {
-  const date = dateText(reader, toISO(2026, fiscalMonth(reader), 1), 'monthDay');
-  const brand = values.brand.adjective;
-  return brand ? textOf(reader, 'brandFiscalYearStarts', { brand, date }) : textOf(reader, 'fiscalYearStarts', { date });
-};
 
 let nextId = 0;
 export const uid = (prefix: string): string => `${prefix}-${++nextId}`;

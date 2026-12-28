@@ -10,6 +10,8 @@ import { liveValue } from '../../../shared/live';
 import { placePopup } from '../../../shared/popup';
 import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../calendar/calendar.types';
 
+import { isAllowed, presetDates, presetNote, presetsIn } from './date-range-picker.presets';
+import type { DateRangePreset } from './date-range-picker.presets';
 import type { RangeEnd } from './date-range-picker.types';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
@@ -25,7 +27,8 @@ interface Problems {
 /**
  * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
  * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
- * `start-name` and `end-name` when those are set. The end is never before the start.
+ * `start-name` and `end-name` when those are set. The end is never before the start. With `presets`, the popup also
+ * offers ready ranges, such as the last 30 days or the last fiscal year, and works out their dates.
  *
  * @fires input - When the user types, or chooses a date in the calendar.
  * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
@@ -37,6 +40,7 @@ interface Problems {
  * @part input - A native text input.
  * @part button - A button that opens the calendar.
  * @part popup - The popup that holds the calendar.
+ * @part presets - The buttons of the ready ranges.
  * @part calendar - The calendar.
  * @part icon - Each icon it shows.
  */
@@ -49,6 +53,7 @@ interface Problems {
     '../../feedback/inline-validation-message/inline-validation-message.css',
     '../text-input/text-input.css',
     '../../actions/button/button.css',
+    '../../actions/button/button.states.css',
     '../date-picker/date-picker.css',
     'date-range-picker.css',
     'date-range-picker.host.css',
@@ -66,6 +71,13 @@ export class CfDateRangePicker extends CfField {
   @Prop({ reflect: true, mutable: true }) start = '';
   /** The last date of the range, as an ISO date such as 2026-10-30. */
   @Prop({ reflect: true, mutable: true }) end = '';
+  /**
+   * The ready ranges to offer, by name with spaces between them, in the order to show them: `last-7-days`, `last-30-days`, `this-month`, `last-month`,
+   * `this-fiscal-year`, `last-fiscal-year`. The month the fiscal year starts in is the format `fiscalYearStart`.
+   */
+  @Prop() presets = '';
+  /** The ready range that sets the dates. The picker sets it when the user chooses one, and clears it when the user chooses other dates. */
+  @Prop({ reflect: true, mutable: true }) preset: DateRangePreset | '' = '';
   /** The label of the start date field. Without it, the text `startDate` of the language of the page: "Start date" in English. */
   @Prop() startLabel?: string;
   /** The label of the end date field. Without it, the text `endDate` of the language of the page: "End date" in English. */
@@ -105,8 +117,10 @@ export class CfDateRangePicker extends CfField {
   private writtenFor: Reader | undefined = undefined;
   private synced: Record<RangeEnd, string | undefined> = { start: undefined, end: undefined };
   private opener: RangeEnd = 'start';
-  private snapshot: { start: string; end: string } | null = null;
-  private defaults = { start: '', end: '' };
+  private snapshot: { start: string; end: string; preset: DateRangePreset | '' } | null = null;
+  private defaults: { start: string; end: string; preset: DateRangePreset | '' } = { start: '', end: '', preset: '' };
+  // The preset, the reader and the day that the dates were last worked out for.
+  private presetFor = '';
   private placeWanted = false;
   private focusWanted = false;
   private fieldFocusWanted = '';
@@ -118,7 +132,7 @@ export class CfDateRangePicker extends CfField {
   };
 
   connectedCallback(): void {
-    this.defaults = { start: this.host.getAttribute('start') ?? '', end: this.host.getAttribute('end') ?? '' };
+    this.defaults = { start: this.host.getAttribute('start') ?? '', end: this.host.getAttribute('end') ?? '', preset: this.preset };
     document.addEventListener('pointerdown', this.outsidePointer, true);
   }
 
@@ -133,8 +147,12 @@ export class CfDateRangePicker extends CfField {
       isDateDisabled: this.isDateDisabled,
       reader: this.reader,
       example: this.example,
-      today: todayOf(this.today, this.timeZone),
+      today: this.todayDate,
     };
+  }
+
+  private get todayDate(): string {
+    return todayOf(this.today, this.timeZone);
   }
 
   private get reader(): Reader {
@@ -179,11 +197,28 @@ export class CfDateRangePicker extends CfField {
     }
   }
 
+  // A preset sets the dates when it changes, and when the page changes its formats or its day. Dates that the page sets later take its place.
+  private followPreset(reader: Reader): void {
+    const presetFor = [this.preset, reader.key, this.today, this.timeZone].join('|');
+    if (presetFor === this.presetFor) {
+      if (this.start !== this.synced.start || this.end !== this.synced.end) {
+        this.preset = '';
+      }
+      return;
+    }
+    this.presetFor = presetFor;
+    const dates = presetDates(this.preset, this.todayDate, reader);
+    if (dates) {
+      this.setDates(dates.start, dates.end);
+    }
+  }
+
   // Dates the consumer sets fill the text. Dates the user typed do not rewrite what was typed, until the page writes its dates another way.
   componentWillRender(): void {
     const { reader } = this;
     const isOtherWriting = this.writtenFor !== undefined && this.writtenFor !== reader;
     this.writtenFor = reader;
+    this.followPreset(reader);
     for (const which of ['start', 'end'] as const) {
       const date = this.date(which);
       if (date !== this.synced[which] || (isOtherWriting && isValidISO(date))) {
@@ -281,6 +316,12 @@ export class CfDateRangePicker extends CfField {
     return [this.describedBy, this.shown[which] ? `${which}-error` : ''].filter(Boolean).join(' ');
   }
 
+  // The range in words, with the name of its preset: "October 1, 2026 to October 30, 2026 (this month)".
+  private get rangeWords(): string {
+    const note = presetNote(this.preset, this.end, this.reader);
+    return `${periodWords(this.start, this.end, this.reader)}${note ? ` (${note})` : ''}`;
+  }
+
   // The format, until the fields hold both dates. Then the dates in words, so a person sees at once how 03/04/2026 was read.
   override renderHint(): VNode {
     return (
@@ -289,7 +330,7 @@ export class CfDateRangePicker extends CfField {
         <span aria-live="polite">
           {this.isTyping || !isValidISO(this.start) || !isValidISO(this.end)
             ? textOf(this.reader, 'dateFormatHint', this.formatValues)
-            : periodWords(this.start, this.end, this.reader)}
+            : this.rangeWords}
         </span>
       </p>
     );
@@ -322,6 +363,8 @@ export class CfDateRangePicker extends CfField {
   }
 
   formResetCallback(): void {
+    this.preset = this.defaults.preset;
+    this.presetFor = '';
     this.showDates(this.defaults.start, this.defaults.end);
     this._touched = false;
   }
@@ -331,6 +374,7 @@ export class CfDateRangePicker extends CfField {
     if (start === undefined || end === undefined) {
       return;
     }
+    this.preset = '';
     this.showDates(start, end);
     // The render that would send the dates waits for the calendar inside, so they are sent now.
     this.internals.setFormValue(this.formValue);
@@ -364,7 +408,7 @@ export class CfDateRangePicker extends CfField {
     }
     if (this.focusWanted) {
       this.focusWanted = false;
-      void this.calendar?.focusDate();
+      this.focusPopup();
     }
     if (this.fieldFocusWanted) {
       const selector = this.fieldFocusWanted;
@@ -373,12 +417,23 @@ export class CfDateRangePicker extends CfField {
     }
   }
 
+  // The presets come first in the popup, so the focus goes to the chosen one or the first one. Without presets it goes to the calendar.
+  private focusPopup(): void {
+    const buttons = [...(this.host.shadowRoot?.querySelectorAll<HTMLButtonElement>('.cf-date-range-picker__presets button:not([disabled])') ?? [])];
+    const button = buttons.find((one) => one.getAttribute('aria-pressed') === 'true') ?? buttons[0];
+    if (button) {
+      button.focus();
+    } else {
+      void this.calendar?.focusDate();
+    }
+  }
+
   private async showPopup(which: RangeEnd): Promise<void> {
     if (this.disabled || this.open) {
       return;
     }
     this.opener = which;
-    this.snapshot = { start: this.start, end: this.end };
+    this.snapshot = { start: this.start, end: this.end, preset: this.preset };
     await this.calendar?.reveal(this.start || this.end || undefined);
     this.open = true;
     this.focusWanted = true;
@@ -391,6 +446,7 @@ export class CfDateRangePicker extends CfField {
     }
     this.open = false;
     if (this.start && !this.end && this.snapshot) {
+      this.preset = this.snapshot.preset;
       this.setDates(this.snapshot.start, this.snapshot.end);
     }
     this.snapshot = null;
@@ -412,6 +468,7 @@ export class CfDateRangePicker extends CfField {
   private typeIn(event: Event, which: RangeEnd): void {
     const text = fieldText(event);
     this.isTyping = true;
+    this.preset = '';
     this.setText(which, text);
     const { value } = checkText(text, this.limits);
     this.setDate(which, value);
@@ -474,6 +531,20 @@ export class CfDateRangePicker extends CfField {
   // The user chose a date in the calendar. The first choice sets the start; the second sets the end.
   private readonly handleSelect = (event: CustomEvent<CalendarSelectDetail>): void => {
     const { start = '', end = '' } = event.detail;
+    this.preset = '';
+    this.choose(start, end);
+  };
+
+  private pickPreset(preset: DateRangePreset): void {
+    const dates = presetDates(preset, this.todayDate, this.reader);
+    if (dates) {
+      this.preset = preset;
+      this.choose(dates.start, dates.end);
+    }
+  }
+
+  // The user chose dates in the popup. It stays open until there is an end.
+  private choose(start: string, end: string): void {
     this.setDates(start, end);
     this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
     if (!end) {
@@ -483,7 +554,7 @@ export class CfDateRangePicker extends CfField {
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
     this.snapshot = null;
     this.closePopup({ restoreFocus: true });
-  };
+  }
 
   private renderField(which: RangeEnd, label: string): VNode {
     const error = this.shown[which];
@@ -552,9 +623,34 @@ export class CfDateRangePicker extends CfField {
     return textOf(reader, 'rangeChooseStart');
   }
 
+  // A range that the limits of the picker do not take is shown as not available.
+  private renderPresets(): VNode | null {
+    const { reader } = this;
+    const presets = presetsIn(this.presets, reader);
+    return presets.length === 0 ? null : (
+      <div part="presets" class="cf-date-range-picker__presets" role="group" aria-label={textOf(reader, 'commonRanges')}>
+        {presets.map(({ id, label }) => {
+          const dates = presetDates(id, this.todayDate, reader);
+          return (
+            <button
+              type="button"
+              class="cf-button cf-button--secondary cf-button--sm"
+              aria-pressed={this.preset === id ? 'true' : 'false'}
+              disabled={!dates || !isAllowed(dates, this.limits, this.maxDays)}
+              onClick={() => this.pickPreset(id)}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+
   private renderPopup(): VNode {
     return (
       <div part="popup" id="popup" class="cf-date-picker__popup" role="dialog" aria-label={textOf(this.host, 'chooseDates')} tabindex="-1">
+        {this.renderPresets()}
         <cf-calendar
           part="calendar"
           plain

@@ -7,7 +7,7 @@
 
 ## When not to use
 
-- The user picks a start and an end date: use `date-range-picker`, or `period-picker` for a reporting period.
+- The user picks a start and an end date: use `date-range-picker`.
 - The page only shows a month and no field submits it: use `calendar`.
 - The user enters a time of day: use `time-picker`.
 

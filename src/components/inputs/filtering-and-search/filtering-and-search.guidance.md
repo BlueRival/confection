@@ -9,7 +9,7 @@
 - The list has 20 records or fewer: show all of them and let the user sort. Add search only when users ask for it.
 - The user needs to find a page or a service anywhere in the site: use the site search in `app-header`.
 - The user needs a result for one question, such as a project by its exact id: use a lookup field in a form.
-- The filters change the meaning of a chart or a report period: use `period-selection` for the period and this component for the rest.
+- The filters change the meaning of a chart or a report period: use `date-range-picker` for the period and this component for the rest.
 
 ## Content rules
 
@@ -39,4 +39,4 @@
 - `data-table`: holds the results and its toolbar slot holds the search and filters.
 - `text-input`, `select`: the controls.
 - `no-results-state`: the message when nothing matches.
-- `period-selection`: the period filter of reports.
+- `date-range-picker`: the period filter of reports.

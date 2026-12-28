@@ -6,7 +6,6 @@ import {
   checkText,
   daysBetween,
   endOfWeek,
-  fiscalStartHint,
   fiscalYearEnd,
   fiscalYearOf,
   fiscalYearStart,
@@ -177,6 +176,5 @@ describe('the fiscal year', () => {
     const july = readerFor('en', 'fiscalYearStart: July');
     expect([fiscalYearOf('2026-06-30', 'en'), fiscalYearOf('2026-06-30', july), fiscalYearOf('2026-07-01', july)]).toEqual([2026, 2026, 2027]);
     expect([fiscalYearStart(2027, july), fiscalYearEnd(2027, july), fiscalYearEnd(2026, 'en')]).toEqual(['2026-07-01', '2027-06-30', '2026-12-31']);
-    expect(fiscalStartHint(readerFor('en', 'uk; fiscalYearStart: April'))).toContain('1 April');
   });
 });
