@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './table.tsx';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { textsOf } from '../../../../spec-support/user.ts';
+import { allInside, textsOf } from '../../../../spec-support/user.ts';
+import { splitterOf } from '../../../shared/sheet-parts.ts';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './table.samples.ts';
 
@@ -16,11 +17,48 @@ describe('table', () => {
     const host = await mountElement('cf-table', { columns: [{ label: 'A' }, { label: 'B' }], rows: [[{ text: 'Plain' }, {}]] });
     expect(textsOf(host, 'tbody tr')).toEqual(['Plain']);
   });
+
+  it('leaves room and shows its header row again before a row that starts a sheet of paper', async () => {
+    const host = await mountElement('cf-table', {
+      columns: [{ label: 'City' }, { label: 'Desks' }],
+      rows: [
+        ['Denver', 1],
+        ['Austin', 2],
+        ['Boston', 3],
+      ],
+    });
+    const splitter = splitterOf(host);
+    expect(splitter?.pieces().list).toHaveLength(3);
+    splitter?.breakBefore([{ piece: 2, rest: 40 }]);
+    await rendered();
+    expect(textsOf(host, 'tbody tr')).toEqual(['Denver1', 'Austin2', '', '', 'CityDesks', 'Boston3']);
+    expect(allInside(host, 'tbody').map((group) => [group.getAttribute('aria-hidden'), group.children.length])).toEqual([
+      [null, 2],
+      ['true', 3],
+      [null, 1],
+    ]);
+    // The stripes go on over the sheets: the second row of the whole table, and not the first of the next sheet.
+    expect(textsOf(host, '.cf-table__row--even')).toEqual(['Austin2']);
+    expect(splitter?.pieces().list).toHaveLength(3);
+    splitter?.breakBefore([]);
+    await rendered();
+    expect(textsOf(host, 'tbody tr')).toEqual(['Denver1', 'Austin2', 'Boston3']);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['skeleton'],
   settings: ['skeletonRows'],
   // For a table that is written in HTML.
-  classes: ['cf-numeric-cell--total'],
+  classes: [
+    'cf-numeric-cell--total',
+    // For a table in a document canvas, which the test above and library-tests/document-canvas.test.ts draw.
+    'cf-table--on-sheets',
+    'cf-table__row--ends-sheet',
+    'cf-table__row--starts-sheet',
+    'cf-table__space',
+    'cf-table__space--between',
+    'cf-table__space--rest',
+    'cf-table__wrapper--on-sheets',
+  ],
 });

@@ -319,5 +319,8 @@ pull request, and [RELEASING.md](https://github.com/BlueRival/confection/blob/ma
 
 ## License
 
-MIT, in [LICENSE](https://github.com/BlueRival/confection/blob/main/LICENSE). The fonts in `builder/stock/fonts` are under the SIL Open Font
-License 1.1, each with its license text beside it.
+Apache License 2.0. If you need a different license, write to oss@bluerival.com and we will discuss the details.
+
+The text is in [LICENSE](https://github.com/BlueRival/confection/blob/main/LICENSE), and the copyright in
+[NOTICE](https://github.com/BlueRival/confection/blob/main/NOTICE). Every version up to 0.34.1 keeps the MIT license it was released under. The
+fonts in `builder/stock/fonts` are under the SIL Open Font License 1.1, each with its license text beside it.

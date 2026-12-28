@@ -4159,7 +4159,9 @@ export namespace Components {
      * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
      * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
      * each sheet is one page.
-     * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+     * A block, which is one element between the tags, stands whole on one sheet. A table (`cf-table`) or a list that is longer than a
+     * sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the
+     * block after it. The CSS
      * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
      * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
      */
@@ -9174,8 +9176,9 @@ export namespace Components {
      * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
      * in the top layer of the page, so no parent clips it. Follows the Select-Only Combobox pattern of the WAI-ARIA Authoring
      * Practices.
-     * `options` is a list of `{ value, label, disabled }` or `{ group, options }`. The element gives its value to the form it
-     * stands in, as the native control does.
+     * `options` is a list of `{ value, label, disabled, font }` or `{ group, options }`.
+     * `font` draws a label in a font of its own, for a list of fonts. The element gives its value to the form it stands in, as
+     * the native control does.
      * @fires input - When the user chooses another option.
      * @fires change - When the user chooses another option, after `input`.
      */
@@ -9234,7 +9237,7 @@ export namespace Components {
          */
         "optional": boolean;
         /**
-          * The choices, each as `{ value, label, disabled }`, or as `{ group, options }` for a group.
+          * The choices, each as `{ value, label, disabled, font }`, or as `{ group, options }` for a group.
           * @default []
          */
         "options": SelectItem[];
@@ -13354,7 +13357,9 @@ declare global {
      * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
      * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
      * each sheet is one page.
-     * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+     * A block, which is one element between the tags, stands whole on one sheet. A table (`cf-table`) or a list that is longer than a
+     * sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the
+     * block after it. The CSS
      * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
      * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
      */
@@ -15332,8 +15337,9 @@ declare global {
      * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
      * in the top layer of the page, so no parent clips it. Follows the Select-Only Combobox pattern of the WAI-ARIA Authoring
      * Practices.
-     * `options` is a list of `{ value, label, disabled }` or `{ group, options }`. The element gives its value to the form it
-     * stands in, as the native control does.
+     * `options` is a list of `{ value, label, disabled, font }` or `{ group, options }`.
+     * `font` draws a label in a font of its own, for a list of fonts. The element gives its value to the form it stands in, as
+     * the native control does.
      * @fires input - When the user chooses another option.
      * @fires change - When the user chooses another option, after `input`.
      */
@@ -20472,7 +20478,9 @@ declare namespace LocalJSX {
      * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
      * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
      * each sheet is one page.
-     * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+     * A block, which is one element between the tags, stands whole on one sheet. A table (`cf-table`) or a list that is longer than a
+     * sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the
+     * block after it. The CSS
      * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
      * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
      */
@@ -25647,8 +25655,9 @@ declare namespace LocalJSX {
      * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
      * in the top layer of the page, so no parent clips it. Follows the Select-Only Combobox pattern of the WAI-ARIA Authoring
      * Practices.
-     * `options` is a list of `{ value, label, disabled }` or `{ group, options }`. The element gives its value to the form it
-     * stands in, as the native control does.
+     * `options` is a list of `{ value, label, disabled, font }` or `{ group, options }`.
+     * `font` draws a label in a font of its own, for a list of fonts. The element gives its value to the form it stands in, as
+     * the native control does.
      * @fires input - When the user chooses another option.
      * @fires change - When the user chooses another option, after `input`.
      */
@@ -25707,7 +25716,7 @@ declare namespace LocalJSX {
          */
         "optional"?: boolean;
         /**
-          * The choices, each as `{ value, label, disabled }`, or as `{ group, options }` for a group.
+          * The choices, each as `{ value, label, disabled, font }`, or as `{ group, options }` for a group.
           * @default []
          */
         "options"?: SelectItem[];
@@ -31075,7 +31084,9 @@ declare module "@stencil/core" {
              * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
              * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
              * each sheet is one page.
-             * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+             * A block, which is one element between the tags, stands whole on one sheet. A table (`cf-table`) or a list that is longer than a
+             * sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the
+             * block after it. The CSS
              * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
              * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
              */
@@ -31881,8 +31892,9 @@ declare module "@stencil/core" {
              * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
              * in the top layer of the page, so no parent clips it. Follows the Select-Only Combobox pattern of the WAI-ARIA Authoring
              * Practices.
-             * `options` is a list of `{ value, label, disabled }` or `{ group, options }`. The element gives its value to the form it
-             * stands in, as the native control does.
+             * `options` is a list of `{ value, label, disabled, font }` or `{ group, options }`.
+             * `font` draws a label in a font of its own, for a list of fonts. The element gives its value to the form it stands in, as
+             * the native control does.
              * @fires input - When the user chooses another option.
              * @fires change - When the user chooses another option, after `input`.
              */

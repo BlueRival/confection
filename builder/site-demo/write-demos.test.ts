@@ -36,6 +36,7 @@ const build: BuildLibrary = async (brandFile, out) => {
     'THIRD-PARTY-LICENSES.txt': '',
     'react/components.js': '',
     LICENSE: '',
+    NOTICE: '',
   };
   await Promise.resolve();
   for (const [file, text] of Object.entries(files)) {
@@ -68,6 +69,7 @@ describe('the demo of each brand', () => {
     await run();
     expect(filesIn('public/demo/harbor')).toEqual([
       'LICENSE',
+      'NOTICE',
       'THIRD-PARTY-LICENSES.txt',
       'fonts/inter/inter.woff2',
       'html/cf-button.js',

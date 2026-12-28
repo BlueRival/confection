@@ -9,6 +9,7 @@ import { colorsOfFile, readerOf } from '../logo-file.ts';
 import type { FontChoice } from '../options.ts';
 import type { Preview, previewsWith } from '../preview-of.ts';
 import { placeOf, problemsByPath } from '../problem-text.ts';
+import { showBrand } from './brand-sheet.ts';
 import type { Control } from './control.ts';
 import { find, heldBy, make, setAll } from './dom.ts';
 import { makeForm } from './form.ts';
@@ -215,16 +216,18 @@ export class BrandBuilder {
     page.documentElement.dataset['formats'] = preview.formats;
     find('#notes').replaceChildren(...preview.notes.map((note) => make('li', {}, note)));
     // The preview follows the mode of the brand file until the visitor chooses one.
-    if (this.preview?.mode !== preview.mode || this.mode === undefined) {
-      this.showMode(preview.mode);
-    }
+    const mode = this.preview?.mode === preview.mode ? (this.mode ?? preview.mode) : preview.mode;
     this.preview = preview;
+    this.showMode(mode);
   }
 
   private showMode(mode: string): void {
     this.mode = mode;
     this.setup.page.documentElement.dataset['theme'] = mode;
     setAll(find('#mode'), { value: mode });
+    if (this.preview !== undefined) {
+      showBrand(this.setup.page, this.preview, mode);
+    }
   }
 
   private showProblems(problems: readonly Problem[], heading = 'The preview waits for a correction'): void {

@@ -19,7 +19,7 @@ const out = process.argv.at(-1);
 fs.mkdirSync(out + '/html', { recursive: true });
 fs.mkdirSync(out + '/fonts');
 fs.writeFileSync(out + '/html/cf-button.js', '');
-for (const name of ['styles.css', 'LICENSE', 'THIRD-PARTY-LICENSES.txt']) fs.writeFileSync(out + '/' + name, name);
+for (const name of ['styles.css', 'LICENSE', 'NOTICE', 'THIRD-PARTY-LICENSES.txt']) fs.writeFileSync(out + '/' + name, name);
 `;
 const STORYBOOK = `
 const fs = require('node:fs');
@@ -66,6 +66,7 @@ describe('the demos of the website', () => {
     const library = path.join(root, 'site', 'pages', 'brand-builder', 'public', 'library');
     const files = [
       'LICENSE',
+      'NOTICE',
       'THIRD-PARTY-LICENSES.txt',
       'builder-elements.js',
       'builder.js',

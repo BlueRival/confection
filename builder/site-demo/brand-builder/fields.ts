@@ -9,6 +9,8 @@ export type ColorSource = (typeof COLOR_SOURCES)[number];
 export interface Choice {
   readonly value: string;
   readonly label: string;
+  /** The font that draws the label, when the choice is a font. */
+  readonly font?: string;
 }
 
 /** What a field asks for. A `role` is one of the colors of the brand, and a `family` is one of its color families: the brand decides what there is. */
@@ -75,6 +77,11 @@ const PALETTE_WORDS: Readonly<Record<(typeof PALETTE_COLORS)[number], readonly [
   error: ['Error', 'Error messages and delete actions.'],
   info: ['Information', 'General notices.'],
 };
+
+/** The label of each setting of color.palette. */
+export const PALETTE_LABELS: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(PALETTE_WORDS).map(([name, [label]]) => [name, label]),
+);
 
 const paletteOf = (theme: 'light' | 'dark'): readonly Field[] =>
   PALETTE_COLORS.map((name) => {

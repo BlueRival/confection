@@ -19,6 +19,9 @@ import type { Brand } from './brand-file.ts';
 export const stockTextSchema = z.object({ files: z.record(z.string(), z.string()), codeBlockCss: z.string() }).readonly();
 export type StockText = z.infer<typeof stockTextSchema>;
 
+/** What the brand uses a font for. */
+export type FontUse = 'headings' | 'body' | 'plain';
+
 export interface NamedColor {
   readonly name: string;
   readonly hex: string;
@@ -34,6 +37,8 @@ export interface Preview {
   readonly notes: readonly string[];
   /** The eight color families, the primary one first and the gray one last, each with the color it is made from. */
   readonly families: readonly NamedColor[];
+  /** The names of the three fonts of the brand. */
+  readonly fonts: Readonly<Record<FontUse, string>>;
   /** The color of each setting of color.palette in the two modes, stated or made. */
   readonly palette: Readonly<Record<'light' | 'dark', Readonly<Record<string, string>>>>;
 }
@@ -61,9 +66,11 @@ const SHOWN_BY: Readonly<Record<string, string>> = {
   info: 'color.status.info.solid',
 };
 
+const family = z.object({ family: z.string() });
 const dataSchema = z.object({
   fam: z.record(z.string(), z.object({ name: z.string() })),
   hex: z.object({ color: z.record(z.string(), z.json()) }),
+  fonts: z.object({ display: family, text: family, mono: family }),
 });
 
 const scaleSchema = z.record(z.string(), z.string());
@@ -76,6 +83,11 @@ function familiesOf(theme: Theme): readonly NamedColor[] {
   const stated = scaleSchema.parse(hex.color['brand']);
   const grays = scaleSchema.parse(hex.color[GRAYS]);
   return Object.values(fam).map(({ name }) => ({ name, hex: stated[name] ?? grays[MIDDLE] ?? '' }));
+}
+
+function fontsOf(theme: Theme): Preview['fonts'] {
+  const { display, text, mono } = dataSchema.parse(theme.data).fonts;
+  return { headings: display.family, body: text.family, plain: mono.family };
 }
 
 const paletteOf = (tokens: Theme['outputs']['light']): Readonly<Record<string, string>> =>
@@ -109,6 +121,7 @@ export function previewsWith(stock: StockText): (brand: Brand, colorsOfLogo?: Re
       mode: config.theme.default,
       notes: theme.report,
       families: familiesOf(theme),
+      fonts: fontsOf(theme),
       palette: { light: paletteOf(theme.outputs.light), dark: paletteOf(theme.outputs.dark) },
     };
   };

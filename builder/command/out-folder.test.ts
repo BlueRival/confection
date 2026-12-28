@@ -17,6 +17,7 @@ const write = (file: string, text: string): void => {
 const writeBuild = (script: string): void => {
   write('work/package.json', JSON.stringify({ name: 'ui', exports: { './styles.css': './dist/styles.css' }, confection: { builtWith: '0.4.0' } }));
   write('work/LICENSE', 'license');
+  write('work/NOTICE', 'notice');
   write(`work/dist/html/${script}`, script);
   write('work/dist/styles.css', 'styles');
   write('work/src/source.ts', 'source');
@@ -58,9 +59,9 @@ describe('the folder of a library', () => {
     write('ui/html/old.js', 'old');
     write('ui/react/old.js', 'old');
     replaceLibrary(at('work'), at('ui'));
-    expect(fs.readdirSync(at('ui')).toSorted()).toEqual(['LICENSE', 'html', 'package.json', 'styles.css']);
+    expect(fs.readdirSync(at('ui')).toSorted()).toEqual(['LICENSE', 'NOTICE', 'html', 'package.json', 'styles.css']);
     expect(fs.readdirSync(at('ui', 'html'))).toEqual(['new.js']);
-    expect(previousLibrary(at('ui'))).toMatchObject({ name: 'ui', files: ['html', 'styles.css'] });
+    expect(previousLibrary(at('ui'))).toMatchObject({ name: 'ui', files: ['html', 'NOTICE', 'styles.css'] });
   });
 
   it('loses the folder dist of a library that version 0.3 wrote', () => {

@@ -1,0 +1,117 @@
+/* A table in a document canvas. It may go on over several sheets of paper, and each part looks like a table of its own: the cells draw the frame, because
+   the wrapper reaches from the first sheet to the last. A border and a corner belong to one cell only where the borders are separate. */
+@layer cf.elements {
+  .cf-table__wrapper--on-sheets {
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .cf-table--on-sheets {
+    border-collapse: separate;
+  }
+
+  /* A browser repeats a head and a foot on every printed page by itself. Here the table draws the header rows, so that they are the same on the screen. */
+  .cf-table--on-sheets :is(.cf-table__head, .cf-table__foot) {
+    display: table-row-group;
+    background: none;
+  }
+
+  .cf-table--on-sheets :is(.cf-table__row, .cf-table-totals-row) > :first-child {
+    border-inline-start: var(--cf-border-width-thin) solid var(--cf-color-border-container);
+  }
+
+  .cf-table--on-sheets :is(.cf-table__row, .cf-table-totals-row) > :last-child {
+    border-inline-end: var(--cf-border-width-thin) solid var(--cf-color-border-container);
+  }
+
+  .cf-table--on-sheets .cf-table__body .cf-table__cell {
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+  }
+
+  .cf-table--on-sheets.cf-table--striped .cf-table__row--even > * {
+    background: var(--cf-color-background-surface-subtle);
+  }
+
+  .cf-table--on-sheets .cf-table-totals-row {
+    background: none;
+  }
+
+  .cf-table--on-sheets .cf-table-totals-row > * {
+    background: var(--cf-color-background-surface-subtle);
+    border-block-start: var(--cf-border-width-thick) solid var(--cf-color-border-strong);
+  }
+
+  .cf-table--on-sheets .cf-table-totals-row--subtotal > * {
+    background: none;
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+  }
+
+  /* The caption closes the frame at its end of the table. */
+  .cf-table--on-sheets .cf-table-caption {
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-container);
+    border-block-end: 0;
+    border-start-start-radius: var(--cf-radius-container);
+    border-start-end-radius: var(--cf-radius-container);
+  }
+
+  .cf-table--on-sheets .cf-table-caption--end {
+    border-block: 0 var(--cf-border-width-thin);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-container);
+    border-radius: 0 0 var(--cf-radius-container) var(--cf-radius-container);
+  }
+
+  /* The first row of a part, where no caption stands above it, and the last row of a part. */
+  .cf-table--on-sheets
+    :is(.cf-table__row--starts-sheet, .cf-table__head:first-child .cf-table__row, .cf-table-caption--end + .cf-table__head .cf-table__row)
+    > * {
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-container);
+
+    &:first-child {
+      border-start-start-radius: var(--cf-radius-container);
+    }
+
+    &:last-child {
+      border-start-end-radius: var(--cf-radius-container);
+    }
+  }
+
+  .cf-table--on-sheets
+    :is(.cf-table__row--ends-sheet, .cf-table__body:last-child .cf-table__row:last-child, .cf-table__foot .cf-table-totals-row)
+    > :is(td, th) {
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-container);
+
+    &:first-child {
+      border-end-start-radius: var(--cf-radius-container);
+    }
+
+    &:last-child {
+      border-end-end-radius: var(--cf-radius-container);
+    }
+  }
+
+  /* With its caption at the end, the last row of the whole table has the caption below it. */
+  .cf-table--on-sheets:has(> .cf-table-caption--end)
+    :is(.cf-table__body:last-child .cf-table__row:last-child, .cf-table__foot .cf-table-totals-row)
+    > :is(td, th) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  /* The way from the end of one part to the start of the next. In print the first space is gone, and the second starts the new page. */
+  .cf-table__space > td {
+    padding: 0;
+    border: 0;
+  }
+
+  .cf-table__space--between {
+    break-before: var(--_sheet-break, auto);
+  }
+
+  @media print {
+    .cf-table__space--rest {
+      display: none;
+    }
+  }
+}

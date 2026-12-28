@@ -1,6 +1,6 @@
 {
   "name": "confection",
-  "version": "0.34.1",
+  "version": "0.35.0",
   "description": "Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.",
   "keywords": [
     "web-components",
@@ -22,7 +22,7 @@
   },
   "bugs": "https://github.com/BlueRival/confection/issues",
   "author": "BlueRival Software",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "engines": {
     "node": ">=22.18.0"
@@ -31,6 +31,7 @@
     "confection": "builder/compiled/confection.js"
   },
   "files": [
+    "NOTICE",
     "dist",
     "!dist/docs.json",
     "!dist/docs.d.ts",

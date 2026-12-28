@@ -46,6 +46,20 @@ describe('select', () => {
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
+  it('draws the name of a font in that font, in the list and once it is chosen', async () => {
+    const fonts = [
+      { value: 'none', label: 'No choice' },
+      { value: 'inter', label: 'Inter', font: 'Inter, sans-serif' },
+    ];
+    const { host } = await fruit({ options: fonts, value: 'inter' });
+    const fontOf = (selector: string): string[] => allInside(host, selector).map((label) => label.style.fontFamily);
+    expect(fontOf('.cf-select__item-label')).toEqual(['', 'Inter, sans-serif']);
+    expect(fontOf('.cf-select__value')).toEqual(['Inter, sans-serif']);
+    Object.assign(host, { value: 'none' });
+    await rendered();
+    expect(fontOf('.cf-select__value')).toEqual(['']);
+  });
+
   it('opens and moves with the keys, skips a disabled option, and says which option is active', async () => {
     const { control, active } = await fruit();
     const steps: Array<string | undefined> = [];

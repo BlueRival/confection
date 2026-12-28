@@ -10,7 +10,7 @@ const viewOf = (brand: Brand, problems: View['problems'] = new Map()): View => (
   brand,
   problems,
   colors: ['#2557D6', '#B8860B'],
-  fonts: [{ family: 'Inter', kind: 'Sans serif', mono: false }],
+  fonts: [{ family: 'Inter', kind: 'Sans serif', mono: false, css: '"Inter", sans-serif' }],
   palette: { light: { page: '#FFFFFF' }, dark: {} },
 });
 let form: Control;

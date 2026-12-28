@@ -27,7 +27,8 @@ describe.each(ENGINE_NAMES)('a sound in %s', (engine) => {
   afterAll(() => browser.close());
 
   it('plays on with its time, and not faster than the clock', async () => {
-    await expect.poll(() => sound((one) => one.ended)).toBe(true);
+    // The property `ended` can be true a moment before the event that records the time.
+    await expect.poll(() => page.evaluate(() => document.body.dataset['took'])).toBeDefined();
     const [length, took] = await page.evaluate(() => [document.querySelector('audio')?.duration ?? 0, Number(document.body.dataset['took']) / 1000]);
     expect(length).toBe(2);
     expect(took).toBeGreaterThan(1.8);

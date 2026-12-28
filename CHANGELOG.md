@@ -6,6 +6,17 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.35.0 - 2026-12-28
+
+- Added: a table or a list that is longer than a sheet goes on on the next sheet of `document-canvas`, and the table shows its header row again there.
+- Added: An option of `cf-select` can name a font, and its label is drawn in that font.
+- Changed: confection is under the Apache License 2.0. Every version up to 0.34.1 keeps the MIT license. A library that you build holds the file `NOTICE` beside `LICENSE`.
+- Changed: A black, gray or white main brand color no longer gets the name of a hue, such as pink. To upgrade: when your brand file starts from such a color and your own styles use its family by name, such as `--cf-color-brand-pink`, use the new name, `--cf-color-brand-charcoal`, or give the color a name in the brand file.
+- Fixed: `document-canvas` breaks its pages at the same place on a narrow screen as on a wide one.
+- Internal: The sound test no longer fails now and then in WebKit.
+- Internal: The project page shows the supported and planned frameworks.
+- Internal: The brand builder shows the palette, the fonts, and sample boxes and lines above the sample application.
+
 ## 0.34.1 - 2026-12-28
 
 - Added: `color-picker`, a field for a color, with an area, sliders, and colors to choose from.

@@ -53,7 +53,7 @@ describe('the file that a user installs', () => {
   });
 
   it('has the licenses of the software and of the fonts in it', () => {
-    expect(['LICENSE', 'dist/THIRD-PARTY-LICENSES.txt'].filter((file) => !has(file))).toEqual([]);
+    expect(['LICENSE', 'NOTICE', 'dist/THIRD-PARTY-LICENSES.txt'].filter((file) => !has(file))).toEqual([]);
     const fonts = [...new Set(packed.filter((file) => /\.(?:woff2|ttf|otf)$/.test(file)).map((file) => path.dirname(file)))];
     expect(fonts.length).toBeGreaterThan(0);
     expect(
