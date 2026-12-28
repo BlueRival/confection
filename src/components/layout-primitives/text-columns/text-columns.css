@@ -1,0 +1,52 @@
+/** Text columns run a text from one column to the next, as a newspaper does, with fewer columns when there is less room. */
+@layer cf.elements {
+  /* At most this many columns, and never one that is too narrow to read: the browser takes a column away when they do not fit. */
+  .cf-text-columns {
+    columns: 2 16em;
+    column-gap: var(--cf-space-400);
+    column-fill: balance;
+    min-width: 0;
+    color: var(--cf-color-text-primary);
+  }
+
+  .cf-text-columns--three {
+    column-count: 3;
+  }
+
+  /* A line between the columns. */
+  .cf-text-columns--ruled {
+    column-rule: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+  }
+
+  /* The space is below a block, so the text of every column starts at the same height. */
+  .cf-text-columns > * {
+    margin-block: 0 var(--cf-space-300);
+  }
+
+  .cf-text-columns > :last-child {
+    margin-block-end: 0;
+  }
+
+  .cf-text-columns > :is(article, section) > * + * {
+    margin-block-start: var(--cf-space-100);
+  }
+
+  /* A heading stays in one column, with the text below it. */
+  .cf-text-columns :is(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  /* A figure, a table or a card never continues in the next column. */
+  .cf-text-columns__whole,
+  .cf-text-columns :is(figure, table) {
+    break-inside: avoid;
+  }
+
+  /* A block over all columns. The text above it ends there, and the text below it starts again in the first column. */
+  .cf-text-columns__across {
+    column-span: all;
+    margin-block-end: var(--cf-space-200);
+    break-inside: avoid;
+  }
+}

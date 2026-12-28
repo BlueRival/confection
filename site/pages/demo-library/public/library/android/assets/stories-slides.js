@@ -8,7 +8,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - The steps of a procedure: use [\`ordered-list\`](?path=/docs/components-content-ordered-list--docs).
-- The sections of a printed document: use [\`table-of-contents\`](?path=/docs/components-document-table-of-contents--docs).
+- The sections of a printed document: use [\`table-of-contents\`](?path=/docs/components-content-table-of-contents--docs).
 - A step in a form: use [\`multi-step-form\`](?path=/docs/components-page-multi-step-form--docs).
 
 ## Content rules
@@ -5981,7 +5981,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - The source of a figure in a document: use [\`figure-and-caption\`](?path=/docs/components-content-figure-and-caption--docs).
-- A list of sources: use [\`citation-reference\`](?path=/docs/components-document-citation-reference--docs).
+- A list of sources: use [\`citation-reference\`](?path=/docs/components-content-citation-reference--docs).
 - The deck name: use [\`slide-footer\`](?path=/docs/components-slides-slide-footer--docs).
 
 ## Content rules
@@ -6001,7 +6001,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - [\`slide-footer\`](?path=/docs/components-slides-slide-footer--docs): the line under the source line.
 - [\`big-number-block\`](?path=/docs/components-slides-big-number-block--docs): a figure that needs a source.
-- [\`citation-reference\`](?path=/docs/components-document-citation-reference--docs): the equivalent in a document.`,components:{},events:[]}}},rs={name:`Source with a date`,args:{innerHTML:`<p class="cf-slide-source-line">
+- [\`citation-reference\`](?path=/docs/components-content-citation-reference--docs): the equivalent in a document.`,components:{},events:[]}}},rs={name:`Source with a date`,args:{innerHTML:`<p class="cf-slide-source-line">
   <span class="cf-slide-source-line__label">Source:</span> Cloud billing export,
   October 31, 2026
 </p>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},is={name:`Two sources`,args:{innerHTML:`<p class="cf-slide-source-line">
