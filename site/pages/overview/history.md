@@ -1,3 +1,7 @@
+## 0.18.1 - 2026-12-28
+
+- Internal: the speed test of the connector runs alone, with the same limit.
+
 ## 0.18.0 - 2026-12-28
 
 - Added: `cf-diagram-node` is one thing in a diagram, with the settings `label`, `detail`, `shape`, `icon`, `color`, `emphasis`, `status`, `status-text`, `badge` and `retired`, and a slot for a logo.

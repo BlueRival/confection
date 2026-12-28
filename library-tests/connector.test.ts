@@ -86,11 +86,13 @@ describe.each(ENGINE_NAMES)('a connector in %s', (engine) => {
   });
 
   it('keeps the step and the label side by side when the font of the label comes late', async () => {
-    /** The width of the label, and the space between it and the step before it. */
-    const labelAndSpace = (): Promise<readonly [width: number, space: number]> =>
+    /** The length of the label, and the space between it and the step before it. Firefox gives a text a box wider than its letters, so no box is asked for. */
+    const labelAndSpace = (): Promise<readonly [length: number, space: number]> =>
       page.locator('#around').evaluate((host) => {
-        const [step, label] = ['[part="step"] circle', '[part="label"]'].map((part) => host.shadowRoot?.querySelector(part)?.getBoundingClientRect());
-        return [label?.width ?? 0, (label?.left ?? 0) - (step?.right ?? 0)];
+        const label = host.shadowRoot?.querySelector<SVGTextElement>('[part="label"]');
+        const step = host.shadowRoot?.querySelector('[part="step"] circle');
+        const length = label?.getComputedTextLength() ?? 0;
+        return [length, Number(label?.getAttribute('x')) - length / 2 - Number(step?.getAttribute('cx')) - Number(step?.getAttribute('r'))];
       });
     const [before] = await labelAndSpace();
     await page.evaluate(
@@ -103,41 +105,6 @@ describe.each(ENGINE_NAMES)('a connector in %s', (engine) => {
       [LATE_FONT],
     );
     await expect.poll(async () => (await labelAndSpace())[0] < before - 2).toBe(true);
-    await expect.poll(async () => Math.abs((await labelAndSpace())[1] - 6) < 1.5).toBe(true);
-  });
-
-  it('draws 60 connectors between 40 elements in less than 200 ms', async () => {
-    const spent = await page.evaluate(
-      async ([tag = '']) => {
-        const area = document.createElement('div');
-        area.style.cssText = 'position: relative; width: 1600px; height: 1000px';
-        const boxes = Array.from({ length: 40 }, (_, n) => {
-          const left = (n % 8) * 200;
-          const top = Math.floor(n / 8) * 200;
-          return `<i id="n${n}" style="position: absolute; left: ${left}px; top: ${top}px; width: 100px; height: 60px"></i>`;
-        });
-        const links = Array.from({ length: 60 }, (_, n) => `<${tag} from="n${n % 40}" to="n${(n * 7 + 3) % 40}"></${tag}>`);
-        document.body.append(area);
-        area.innerHTML = boxes.join('') + links.join('');
-        while ([...area.querySelectorAll(tag)].some((link) => !link.shadowRoot?.querySelector('path'))) {
-          await new Promise(requestAnimationFrame);
-        }
-        await new Promise(requestAnimationFrame);
-        // More drawings of all of them, alone: from the change to the end of the frame that draws. The fastest counts, because another program can hold up any one.
-        const last = area.querySelector(tag);
-        const times: number[] = [];
-        for (const end of ['n39', 'n12', 'n25', 'n31', 'n18']) {
-          const from = performance.now();
-          last?.setAttribute('to', end);
-          await new Promise(requestAnimationFrame);
-          await new Promise(requestAnimationFrame);
-          times.push(performance.now() - from);
-        }
-        area.remove();
-        return Math.min(...times);
-      },
-      [LINK],
-    );
-    expect(spent).toBeLessThan(200);
+    await expect.poll(async () => Math.abs((await labelAndSpace())[1] - 6) < 1).toBe(true);
   });
 });
