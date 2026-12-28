@@ -203,6 +203,72 @@ describe('calendar', () => {
   });
 });
 
+const option = (host: HTMLElement, date: string, kind = 'month'): HTMLElement => inside(host, `[data-kind="${kind}"][data-choose="${date}"]`);
+const openTitle = (host: HTMLElement, index = 0): HTMLElement => inside(host, `[data-title="${index}"]`);
+const focused = (host: HTMLElement): string => {
+  const { choose, date, title: number } = (host.shadowRoot?.activeElement as HTMLElement | null)?.dataset ?? {};
+  return choose ?? date ?? number ?? '';
+};
+
+describe('calendar, the choice of a month and a year', () => {
+  it('reaches a date 30 years back in four clicks', async () => {
+    const host = await october();
+    const chosen = heard(host, 'cf-select');
+    await click(openTitle(host));
+    await click(option(host, '1996-10-01', 'year'));
+    expect(title(host)).toBe('October 1996');
+    await click(option(host, '1996-03-01'));
+    expect([title(host), allInside(host, '[data-choose]').length]).toEqual(['March 1996', 0]);
+    await click(cell(host, '1996-03-17'));
+    expect(chosen).toEqual([{ value: '1996-03-17' }]);
+  });
+
+  it('opens with the focus on the month, moves with the keys, and goes on to the days', async () => {
+    const host = await october();
+    await click(openTitle(host));
+    expect([focused(host), openTitle(host).getAttribute('aria-expanded')]).toEqual(['2026-10-01', 'true']);
+    await press(option(host, '2026-10-01'), 'ArrowUp');
+    expect(focused(host)).toBe('2026-08-01');
+    await press(option(host, '2026-10-01', 'year'), 'PageUp');
+    await press(option(host, '2016-10-01', 'year'), 'Enter');
+    expect([title(host), focused(host)]).toEqual(['October 2016', '2016-10-01']);
+    await press(option(host, '2016-08-01'), ' ');
+    expect([title(host), focused(host), tabStops(host)]).toEqual(['August 2016', '2016-08-01', ['2016-08-01']]);
+  });
+
+  it('closes with Escape or the title and changes nothing, and Escape does not reach the popup around it', async () => {
+    const host = await october();
+    const keys = heard(document.body, 'keydown');
+    await click(openTitle(host));
+    await press(option(host, '2026-10-01'), 'Escape');
+    expect([title(host), focused(host), allInside(host, '[data-choose]').length, keys]).toEqual(['October 2026', '0', 0, []]);
+    await click(openTitle(host));
+    await click(openTitle(host));
+    expect(openTitle(host).getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('offers no month or year outside the limits, and goes to the nearest month when a year leaves none', async () => {
+    const host = await october({ min: '2024-03-15', max: '2026-10-20' });
+    await click(openTitle(host));
+    expect(textsOf(host, '[data-kind="year"]')).toEqual(['2024', '2025', '2026']);
+    expect(option(host, '2026-11-01').getAttribute('aria-disabled')).toBe('true');
+    await click(option(host, '2026-11-01'));
+    await click(option(host, '2026-01-01'));
+    await click(openTitle(host));
+    await click(option(host, '2024-01-01', 'year'));
+    expect(title(host)).toBe('March 2024');
+    await click(option(host, '2024-03-01'));
+    expect(tabStops(host)).toEqual(['2024-03-15']);
+  });
+
+  it('changes the month whose title was opened when several are side by side', async () => {
+    const host = await october({ months: 2 });
+    await click(openTitle(host, 1));
+    await click(option(host, '2026-05-01'));
+    expect(textsOf(host, '.cf-calendar__title')).toEqual(['April 2026', 'May 2026']);
+  });
+});
+
 describe('calendar outside the days', () => {
   it('chooses nothing when a weekday heading is clicked or a key is pressed on it', async () => {
     const host = await october();
@@ -215,5 +281,14 @@ describe('calendar outside the days', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['cf-calendar__cell--preview'],
+  // The choice shows after a click on the title.
+  classes: [
+    'cf-calendar__cell--preview',
+    'cf-calendar__choice',
+    'cf-calendar__month-options',
+    'cf-calendar__option',
+    'cf-calendar__option--now',
+    'cf-calendar__year-options',
+  ],
+  parts: ['choice', 'month-option', 'year-option'],
 });

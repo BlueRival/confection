@@ -68,6 +68,7 @@ export const english = {
   chooseDates: 'Choose dates',
   chooseEndDate: 'Choose end date',
   chooseEndDateOf: 'Choose end date, {date}',
+  chooseMonthAndYear: 'Choose a month and a year',
   chooseOption: 'Choose an option',
   chooseRegion: 'Choose a region to open its map.',
   chooseStartDate: 'Choose start date',
@@ -304,6 +305,7 @@ export const english = {
   monitoring: 'Monitoring',
   month: 'Month',
   monthLetters: 'MM',
+  months: 'Months',
   more: 'More',
   moreActions: 'More actions',
   movedTo: '{count} moved to {list}. {list} now has {total}.',
@@ -636,6 +638,7 @@ export const english = {
   year: 'Year',
   yearLetters: 'YYYY',
   yearNeedsFourDigits: 'Enter a year with 4 digits, for example {year}',
+  years: 'Years',
   yes: 'Yes',
   zipCode: 'ZIP code',
 } as const;

@@ -16,7 +16,18 @@ const localesOf = (language: string): string[] => {
 };
 
 export type DateStyle =
-  'numeric' | 'long' | 'full' | 'month' | 'short' | 'shortFull' | 'monthShort' | 'monthYearShort' | 'weekdayShort' | 'weekdayLong' | 'monthDay';
+  | 'numeric'
+  | 'long'
+  | 'full'
+  | 'month'
+  | 'short'
+  | 'shortFull'
+  | 'monthShort'
+  | 'year'
+  | 'monthYearShort'
+  | 'weekdayShort'
+  | 'weekdayLong'
+  | 'monthDay';
 
 // What each style writes, shown in English.
 const STYLES: Readonly<Record<DateStyle, Intl.DateTimeFormatOptions>> = {
@@ -27,6 +38,7 @@ const STYLES: Readonly<Record<DateStyle, Intl.DateTimeFormatOptions>> = {
   short: { month: 'short', day: 'numeric' }, // Oct 30
   shortFull: { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }, // Fri, Oct 30, 2026
   monthShort: { month: 'short' }, // Oct
+  year: { year: 'numeric' }, // 2026
   monthYearShort: { month: 'short', year: 'numeric' }, // Oct 2026
   weekdayShort: { weekday: 'short' }, // Fri
   weekdayLong: { weekday: 'long' }, // Friday
