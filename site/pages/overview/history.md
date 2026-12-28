@@ -1,3 +1,11 @@
+## 0.32.0 - 2026-12-28
+
+- Changed: `chart-card` is now `chart-layout` and draws no frame, so a chart with its title and conclusion fits in any container. To upgrade: write `<cf-card><cf-chart-layout ...></cf-chart-layout></cf-card>` in place of `<cf-chart-card ...>`, and use the part `base` in place of `card`.
+- Changed: a `card` fills the height of its place, so cards in one row are equally tall.
+- Changed: `selectable-table` is part of `data-table`. To upgrade: write `<cf-data-table selectable item-name="projects">` in place of `<cf-selectable-table item-name="projects">`.
+- Changed: `numeric-cell`, `table-caption` and `table-totals-row` are no items of their own, and are described on the page of `table`. Their classes stay the same.
+- Fixed: the caption of a compact table lines up with the first column.
+
 ## 0.31.0 - 2026-12-28
 
 - Changed: `cf-disclosure` is called `cf-details`. Its settings, slot, events and parts are the same. To upgrade: write `<cf-details>` in place of `<cf-disclosure>`.
