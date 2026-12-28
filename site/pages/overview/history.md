@@ -1,3 +1,12 @@
+## 0.26.0 - 2026-12-28
+
+- Added: The brand file sets how dates, times and numbers are written, with `formats`: a preset such as `uk` or `canada-en`, and single values. A page or a component differs with `data-formats`, and `formatsOf` reads the formats of an element.
+- Changed: `fiscal.startMonth` of the brand file is now `formats.fiscalYearStart`. To upgrade: write `"formats": { "fiscalYearStart": "July" }` in place of `"fiscal": { "startMonth": "July" }`.
+- Changed: The `value` of `cf-number-input` is the plain number, such as `1250.5`, and no longer the text as it was typed. To upgrade: remove code that takes the marks out of the value.
+- Added: Charts write the currency of the brand file or the page.
+- Added: Date fields read the name of a month, such as `30 Oct 2026`.
+- Fixed: Date, time and number fields are written again when the language of the page changes.
+
 ## 0.25.1 - 2026-12-28
 
 - Changed: `cf-clock-face` has a new design with large digits, a pale dial with marks, and a thin hand.
