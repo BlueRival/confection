@@ -275,7 +275,6 @@ export const spanish: Record<TextKey, Text> = {
   lines: 'Líneas',
   loaded: 'Cargado',
   loading: 'Cargando',
-  loadingContent: 'Cargando contenido',
   loadingPanel: 'Cargando el panel',
   loadingResults: 'Cargando resultados',
   low: 'Bajo',

@@ -8,7 +8,7 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-import { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
+import { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -101,7 +101,7 @@ import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-export { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
+export { ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusTone, ToastVariant } from "./shared/setting-types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -6425,27 +6425,6 @@ export namespace Components {
         "announce": (message: string, politeness?: string) => Promise<void>;
     }
     /**
-     * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
-     * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
-     * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
-     */
-    interface CfLoadingState {
-        /**
-          * What is loading, as a message for screen readers. Without it, the text `loadingContent` of the language of the page: "Loading content" in English.
-         */
-        "label"?: string;
-        /**
-          * Shows the placeholder shapes in place of the content. Set it while the request runs.
-          * @default false
-         */
-        "loading": boolean;
-        /**
-          * The layout of the placeholder shapes: cards, table, or detail.
-          * @default 'cards'
-         */
-        "shape": 'cards' | 'table' | 'detail';
-    }
-    /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
      * follows the width of the element.
@@ -9775,28 +9754,42 @@ export namespace Components {
         "statement": string;
     }
     /**
-     * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
-     * `skeleton` slot, or pick a built-in layout with `preset`.
+     * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
+     * `loaded` is set, and then the content.
+     * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
+     * page can place several in an arrangement of its own.
      */
-    interface CfSkeletonLoader {
+    interface CfSkeleton {
         /**
-          * The message announced when loading starts. Without it, the text `loading` of the language of the page: "Loading" in English.
+          * How many: lines of text, cards, items of a list, or rows. Without it there are 3 lines, 4 items, 5 rows, and 1 of the others.
+         */
+        "count"?: number;
+        /**
+          * The height of a title, a circle, a box, or a chart, as a length of CSS. A circle is as high as it is wide without it.
+         */
+        "height"?: string;
+        /**
+          * What loads, for a screen reader, such as "Loading projects". Without it, the text `loading` of the language of the page: "Loading" in English.
          */
         "label"?: string;
         /**
-          * The message announced when loading ends. Without it, the text `loaded` of the language of the page: "Loaded" in English.
+          * Shows the content in place of the shapes.
+          * @default false
+         */
+        "loaded": boolean;
+        /**
+          * The message for a screen reader when the content is there. Without it, the text `loaded` of the language of the page: "Loaded" in English.
          */
         "loadedLabel"?: string;
         /**
-          * Shows the placeholder shapes in place of the content.
-          * @default false
-         */
-        "loading": boolean;
-        /**
-          * The built-in layout: text, card, list, or table-rows.
+          * What it draws. One shape: text, title, circle, or box. A ready layout: card, list, row (the rows of a table), or chart.
           * @default 'text'
          */
-        "preset": 'text' | 'card' | 'list' | 'table-rows';
+        "shape": SkeletonShape;
+        /**
+          * The width of a text, a title, a circle, or a box, as a length of CSS, such as 12rem or 40%.
+         */
+        "width"?: string;
     }
     /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
@@ -14918,17 +14911,6 @@ declare global {
         new (): HTMLCfLiveRegionAnnouncerElement;
     };
     /**
-     * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
-     * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
-     * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
-     */
-    interface HTMLCfLoadingStateElement extends Components.CfLoadingState, HTMLStencilElement {
-    }
-    var HTMLCfLoadingStateElement: {
-        prototype: HTMLCfLoadingStateElement;
-        new (): HTMLCfLoadingStateElement;
-    };
-    /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
      * follows the width of the element.
@@ -16124,14 +16106,16 @@ declare global {
         new (): HTMLCfSiteIdentifierElement;
     };
     /**
-     * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
-     * `skeleton` slot, or pick a built-in layout with `preset`.
+     * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
+     * `loaded` is set, and then the content.
+     * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
+     * page can place several in an arrangement of its own.
      */
-    interface HTMLCfSkeletonLoaderElement extends Components.CfSkeletonLoader, HTMLStencilElement {
+    interface HTMLCfSkeletonElement extends Components.CfSkeleton, HTMLStencilElement {
     }
-    var HTMLCfSkeletonLoaderElement: {
-        prototype: HTMLCfSkeletonLoaderElement;
-        new (): HTMLCfSkeletonLoaderElement;
+    var HTMLCfSkeletonElement: {
+        prototype: HTMLCfSkeletonElement;
+        new (): HTMLCfSkeletonElement;
     };
     /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
@@ -17031,7 +17015,6 @@ declare global {
         "cf-list-and-detail-item": HTMLCfListAndDetailItemElement;
         "cf-list-page": HTMLCfListPageElement;
         "cf-live-region-announcer": HTMLCfLiveRegionAnnouncerElement;
-        "cf-loading-state": HTMLCfLoadingStateElement;
         "cf-masonry": HTMLCfMasonryElement;
         "cf-matrix-grid": HTMLCfMatrixGridElement;
         "cf-menubar": HTMLCfMenubarElement;
@@ -17101,7 +17084,7 @@ declare global {
         "cf-signature-block": HTMLCfSignatureBlockElement;
         "cf-signature-block-signer": HTMLCfSignatureBlockSignerElement;
         "cf-site-identifier": HTMLCfSiteIdentifierElement;
-        "cf-skeleton-loader": HTMLCfSkeletonLoaderElement;
+        "cf-skeleton": HTMLCfSkeletonElement;
         "cf-slider": HTMLCfSliderElement;
         "cf-source-reference-line": HTMLCfSourceReferenceLineElement;
         "cf-sparkline": HTMLCfSparklineElement;
@@ -23557,27 +23540,6 @@ declare namespace LocalJSX {
   }>) => void;
     }
     /**
-     * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
-     * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
-     * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
-     */
-    interface CfLoadingState {
-        /**
-          * What is loading, as a message for screen readers. Without it, the text `loadingContent` of the language of the page: "Loading content" in English.
-         */
-        "label"?: string;
-        /**
-          * Shows the placeholder shapes in place of the content. Set it while the request runs.
-          * @default false
-         */
-        "loading"?: boolean;
-        /**
-          * The layout of the placeholder shapes: cards, table, or detail.
-          * @default 'cards'
-         */
-        "shape"?: 'cards' | 'table' | 'detail';
-    }
-    /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
      * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
      * follows the width of the element.
@@ -26993,28 +26955,42 @@ declare namespace LocalJSX {
         "statement"?: string;
     }
     /**
-     * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
-     * `skeleton` slot, or pick a built-in layout with `preset`.
+     * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
+     * `loaded` is set, and then the content.
+     * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
+     * page can place several in an arrangement of its own.
      */
-    interface CfSkeletonLoader {
+    interface CfSkeleton {
         /**
-          * The message announced when loading starts. Without it, the text `loading` of the language of the page: "Loading" in English.
+          * How many: lines of text, cards, items of a list, or rows. Without it there are 3 lines, 4 items, 5 rows, and 1 of the others.
+         */
+        "count"?: number;
+        /**
+          * The height of a title, a circle, a box, or a chart, as a length of CSS. A circle is as high as it is wide without it.
+         */
+        "height"?: string;
+        /**
+          * What loads, for a screen reader, such as "Loading projects". Without it, the text `loading` of the language of the page: "Loading" in English.
          */
         "label"?: string;
         /**
-          * The message announced when loading ends. Without it, the text `loaded` of the language of the page: "Loaded" in English.
+          * Shows the content in place of the shapes.
+          * @default false
+         */
+        "loaded"?: boolean;
+        /**
+          * The message for a screen reader when the content is there. Without it, the text `loaded` of the language of the page: "Loaded" in English.
          */
         "loadedLabel"?: string;
         /**
-          * Shows the placeholder shapes in place of the content.
-          * @default false
-         */
-        "loading"?: boolean;
-        /**
-          * The built-in layout: text, card, list, or table-rows.
+          * What it draws. One shape: text, title, circle, or box. A ready layout: card, list, row (the rows of a table), or chart.
           * @default 'text'
          */
-        "preset"?: 'text' | 'card' | 'list' | 'table-rows';
+        "shape"?: SkeletonShape;
+        /**
+          * The width of a text, a title, a circle, or a box, as a length of CSS, such as 12rem or 40%.
+         */
+        "width"?: string;
     }
     /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
@@ -30556,11 +30532,6 @@ declare namespace LocalJSX {
         "countText": string;
         "filtersLabel": string;
     }
-    interface CfLoadingStateAttributes {
-        "shape": 'cards' | 'table' | 'detail';
-        "loading": boolean;
-        "label": string;
-    }
     interface CfMasonryAttributes {
         "columnWidth": 'sm' | 'md' | 'lg';
         "gap": 'tight' | 'default' | 'loose';
@@ -31180,9 +31151,12 @@ declare namespace LocalJSX {
         "statement": string;
         "label": string;
     }
-    interface CfSkeletonLoaderAttributes {
-        "loading": boolean;
-        "preset": 'text' | 'card' | 'list' | 'table-rows';
+    interface CfSkeletonAttributes {
+        "shape": SkeletonShape;
+        "count": number;
+        "width": string;
+        "height": string;
+        "loaded": boolean;
         "label": string;
         "loadedLabel": string;
     }
@@ -31771,7 +31745,6 @@ declare namespace LocalJSX {
         "cf-list-and-detail-item": Omit<CfListAndDetailItem, keyof CfListAndDetailItemAttributes> & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes]?: CfListAndDetailItem[K] } & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes as `attr:${K}`]?: CfListAndDetailItemAttributes[K] } & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes as `prop:${K}`]?: CfListAndDetailItem[K] };
         "cf-list-page": Omit<CfListPage, keyof CfListPageAttributes> & { [K in keyof CfListPage & keyof CfListPageAttributes]?: CfListPage[K] } & { [K in keyof CfListPage & keyof CfListPageAttributes as `attr:${K}`]?: CfListPageAttributes[K] } & { [K in keyof CfListPage & keyof CfListPageAttributes as `prop:${K}`]?: CfListPage[K] };
         "cf-live-region-announcer": CfLiveRegionAnnouncer;
-        "cf-loading-state": Omit<CfLoadingState, keyof CfLoadingStateAttributes> & { [K in keyof CfLoadingState & keyof CfLoadingStateAttributes]?: CfLoadingState[K] } & { [K in keyof CfLoadingState & keyof CfLoadingStateAttributes as `attr:${K}`]?: CfLoadingStateAttributes[K] } & { [K in keyof CfLoadingState & keyof CfLoadingStateAttributes as `prop:${K}`]?: CfLoadingState[K] };
         "cf-masonry": Omit<CfMasonry, keyof CfMasonryAttributes> & { [K in keyof CfMasonry & keyof CfMasonryAttributes]?: CfMasonry[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `attr:${K}`]?: CfMasonryAttributes[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `prop:${K}`]?: CfMasonry[K] };
         "cf-matrix-grid": Omit<CfMatrixGrid, keyof CfMatrixGridAttributes> & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes]?: CfMatrixGrid[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `attr:${K}`]?: CfMatrixGridAttributes[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `prop:${K}`]?: CfMatrixGrid[K] };
         "cf-menubar": Omit<CfMenubar, keyof CfMenubarAttributes> & { [K in keyof CfMenubar & keyof CfMenubarAttributes]?: CfMenubar[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `attr:${K}`]?: CfMenubarAttributes[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `prop:${K}`]?: CfMenubar[K] };
@@ -31841,7 +31814,7 @@ declare namespace LocalJSX {
         "cf-signature-block": Omit<CfSignatureBlock, keyof CfSignatureBlockAttributes> & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes]?: CfSignatureBlock[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `attr:${K}`]?: CfSignatureBlockAttributes[K] } & { [K in keyof CfSignatureBlock & keyof CfSignatureBlockAttributes as `prop:${K}`]?: CfSignatureBlock[K] };
         "cf-signature-block-signer": Omit<CfSignatureBlockSigner, keyof CfSignatureBlockSignerAttributes> & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes]?: CfSignatureBlockSigner[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `attr:${K}`]?: CfSignatureBlockSignerAttributes[K] } & { [K in keyof CfSignatureBlockSigner & keyof CfSignatureBlockSignerAttributes as `prop:${K}`]?: CfSignatureBlockSigner[K] };
         "cf-site-identifier": Omit<CfSiteIdentifier, keyof CfSiteIdentifierAttributes> & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes]?: CfSiteIdentifier[K] } & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes as `attr:${K}`]?: CfSiteIdentifierAttributes[K] } & { [K in keyof CfSiteIdentifier & keyof CfSiteIdentifierAttributes as `prop:${K}`]?: CfSiteIdentifier[K] };
-        "cf-skeleton-loader": Omit<CfSkeletonLoader, keyof CfSkeletonLoaderAttributes> & { [K in keyof CfSkeletonLoader & keyof CfSkeletonLoaderAttributes]?: CfSkeletonLoader[K] } & { [K in keyof CfSkeletonLoader & keyof CfSkeletonLoaderAttributes as `attr:${K}`]?: CfSkeletonLoaderAttributes[K] } & { [K in keyof CfSkeletonLoader & keyof CfSkeletonLoaderAttributes as `prop:${K}`]?: CfSkeletonLoader[K] };
+        "cf-skeleton": Omit<CfSkeleton, keyof CfSkeletonAttributes> & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes]?: CfSkeleton[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `attr:${K}`]?: CfSkeletonAttributes[K] } & { [K in keyof CfSkeleton & keyof CfSkeletonAttributes as `prop:${K}`]?: CfSkeleton[K] };
         "cf-slider": Omit<CfSlider, keyof CfSliderAttributes> & { [K in keyof CfSlider & keyof CfSliderAttributes]?: CfSlider[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `attr:${K}`]?: CfSliderAttributes[K] } & { [K in keyof CfSlider & keyof CfSliderAttributes as `prop:${K}`]?: CfSlider[K] };
         "cf-source-reference-line": Omit<CfSourceReferenceLine, keyof CfSourceReferenceLineAttributes> & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes]?: CfSourceReferenceLine[K] } & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes as `attr:${K}`]?: CfSourceReferenceLineAttributes[K] } & { [K in keyof CfSourceReferenceLine & keyof CfSourceReferenceLineAttributes as `prop:${K}`]?: CfSourceReferenceLine[K] };
         "cf-sparkline": Omit<CfSparkline, keyof CfSparklineAttributes> & { [K in keyof CfSparkline & keyof CfSparklineAttributes]?: CfSparkline[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `attr:${K}`]?: CfSparklineAttributes[K] } & { [K in keyof CfSparkline & keyof CfSparklineAttributes as `prop:${K}`]?: CfSparkline[K] };
@@ -32889,12 +32862,6 @@ declare module "@stencil/core" {
              */
             "cf-live-region-announcer": LocalJSX.IntrinsicElements["cf-live-region-announcer"] & JSXBase.HTMLAttributes<HTMLCfLiveRegionAnnouncerElement>;
             /**
-             * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
-             * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
-             * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
-             */
-            "cf-loading-state": LocalJSX.IntrinsicElements["cf-loading-state"] & JSXBase.HTMLAttributes<HTMLCfLoadingStateElement>;
-            /**
              * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
              * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
              * follows the width of the element.
@@ -33386,10 +33353,12 @@ declare module "@stencil/core" {
              */
             "cf-site-identifier": LocalJSX.IntrinsicElements["cf-site-identifier"] & JSXBase.HTMLAttributes<HTMLCfSiteIdentifierElement>;
             /**
-             * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
-             * `skeleton` slot, or pick a built-in layout with `preset`.
+             * Holds the place of content that is still loading with gray shapes. Alone it is one shape or a ready layout. Around content it shows the shapes until
+             * `loaded` is set, and then the content.
+             * With `label`, or with content in it, it tells a screen reader what loads and when it has loaded. Without both it is a decoration that says nothing, so a
+             * page can place several in an arrangement of its own.
              */
-            "cf-skeleton-loader": LocalJSX.IntrinsicElements["cf-skeleton-loader"] & JSXBase.HTMLAttributes<HTMLCfSkeletonLoaderElement>;
+            "cf-skeleton": LocalJSX.IntrinsicElements["cf-skeleton"] & JSXBase.HTMLAttributes<HTMLCfSkeletonElement>;
             /**
              * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
              * show a number field beside the track for an exact entry.

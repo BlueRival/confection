@@ -276,7 +276,6 @@ export const chinese: Record<TextKey, Text> = {
   lines: '线条',
   loaded: '已加载',
   loading: '正在加载',
-  loadingContent: '正在加载内容',
   loadingPanel: '正在加载面板',
   loadingResults: '正在加载结果',
   low: '低',

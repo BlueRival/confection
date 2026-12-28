@@ -275,7 +275,6 @@ export const hindi: Record<TextKey, Text> = {
   lines: 'रेखाएँ',
   loaded: 'लोड हो गया',
   loading: 'लोड हो रहा है',
-  loadingContent: 'सामग्री लोड हो रही है',
   loadingPanel: 'पैनल लोड हो रहा है',
   loadingResults: 'परिणाम लोड हो रहे हैं',
   low: 'निम्न',

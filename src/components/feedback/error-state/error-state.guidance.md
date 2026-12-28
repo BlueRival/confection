@@ -35,6 +35,6 @@
 ## Related items
 
 - `error-page`: the full-page version for 404, 500, and 503.
-- `empty-state`, `no-results-state`, `loading-state`: other reasons for no content.
+- `empty-state`, `no-results-state`, `skeleton`: other reasons for no content.
 - `incident-communication`: the status entry that explains a wider failure.
 - `button`, `link`: the actions.

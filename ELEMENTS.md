@@ -222,10 +222,9 @@ each spec file.
 | feedback/inline-message                      | [elements/components/feedback/inline-message.md](elements/components/feedback/inline-message.md)                                           |
 | feedback/inline-validation-message           | [elements/components/feedback/inline-validation-message.md](elements/components/feedback/inline-validation-message.md)                     |
 | feedback/live-region-announcer               | [elements/components/feedback/live-region-announcer.md](elements/components/feedback/live-region-announcer.md)                             |
-| feedback/loading-state                       | [elements/components/feedback/loading-state.md](elements/components/feedback/loading-state.md)                                             |
 | feedback/no-results-state                    | [elements/components/feedback/no-results-state.md](elements/components/feedback/no-results-state.md)                                       |
 | feedback/progress-bar                        | [elements/components/feedback/progress-bar.md](elements/components/feedback/progress-bar.md)                                               |
-| feedback/skeleton-loader                     | [elements/components/feedback/skeleton-loader.md](elements/components/feedback/skeleton-loader.md)                                         |
+| feedback/skeleton                            | [elements/components/feedback/skeleton.md](elements/components/feedback/skeleton.md)                                                       |
 | feedback/spinner                             | [elements/components/feedback/spinner.md](elements/components/feedback/spinner.md)                                                         |
 | feedback/status-indicator                    | [elements/components/feedback/status-indicator.md](elements/components/feedback/status-indicator.md)                                       |
 | feedback/toast                               | [elements/components/feedback/toast.md](elements/components/feedback/toast.md)                                                             |
@@ -276,7 +275,6 @@ each spec file.
 | media/icon                                   | [elements/components/media/icon.md](elements/components/media/icon.md)                                                                     |
 | media/image                                  | [elements/components/media/image.md](elements/components/media/image.md)                                                                   |
 | media/image-gallery                          | [elements/components/media/image-gallery.md](elements/components/media/image-gallery.md)                                                   |
-| media/skeleton-shape                         | [elements/components/media/skeleton-shape.md](elements/components/media/skeleton-shape.md)                                                 |
 | media/video-embed                            | [elements/components/media/video-embed.md](elements/components/media/video-embed.md)                                                       |
 | navigation/app-footer                        | [elements/components/navigation/app-footer.md](elements/components/navigation/app-footer.md)                                               |
 | navigation/app-header                        | [elements/components/navigation/app-header.md](elements/components/navigation/app-header.md)                                               |

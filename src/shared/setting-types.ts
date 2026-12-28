@@ -54,5 +54,8 @@ export type ToastVariant = 'info' | 'success' | 'warning' | 'error';
 /** The look of a button. */
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | 'destructive' | 'accent';
 
+/** What a skeleton draws: one shape (text, title, circle, box), or a ready layout (card, list, row, chart). */
+export type SkeletonShape = 'text' | 'title' | 'circle' | 'box' | 'card' | 'list' | 'row' | 'chart';
+
 /** What a button shows: its icons and its label, only the icon, or only the label. */
 export type ButtonShow = 'both' | 'icon' | 'label';

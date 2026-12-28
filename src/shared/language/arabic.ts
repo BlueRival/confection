@@ -304,7 +304,6 @@ export const arabic: Record<TextKey, Text> = {
   lines: 'الخطوط',
   loaded: 'تم التحميل',
   loading: 'جارٍ التحميل',
-  loadingContent: 'جارٍ تحميل المحتوى',
   loadingPanel: 'جارٍ تحميل اللوحة',
   loadingResults: 'جارٍ تحميل النتائج',
   low: 'منخفض',

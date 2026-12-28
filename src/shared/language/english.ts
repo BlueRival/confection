@@ -275,7 +275,6 @@ export const english = {
   lines: 'Lines',
   loaded: 'Loaded',
   loading: 'Loading',
-  loadingContent: 'Loading content',
   loadingPanel: 'Loading the panel',
   loadingResults: 'Loading results',
   low: 'Low',

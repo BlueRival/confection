@@ -8,7 +8,7 @@
 
 - The list has no items at all and no search or filter is set: use `empty-state`.
 - The request failed: use `error-state`.
-- The content is still loading: use `loading-state`.
+- The content is still loading: use `skeleton`.
 - The user may not see the items: use `restricted-access-notice`.
 
 ## Content rules
@@ -32,7 +32,7 @@
 ## Related items
 
 - `empty-state`: a list that has nothing in it for any search.
-- `error-state`, `loading-state`: other reasons for no content.
+- `error-state`, `skeleton`: other reasons for no content.
 - `data-table`: shows its own empty message, which follows these content rules.
 - `text-input`, `select`: the search field and filters that stay above the state.
 - `button`: the action.

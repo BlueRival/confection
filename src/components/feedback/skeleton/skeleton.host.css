@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+/* A circle stands beside something, so it is only as wide as it is. */
+:host([shape="circle"]) {
+  flex: none;
+  inline-size: fit-content;
+}

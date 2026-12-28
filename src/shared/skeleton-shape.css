@@ -1,5 +1,5 @@
-/* Implements components/skeleton-shape/spec.md, spec version 0.1.0. */
-/** A skeleton shape is a gray block that holds the place of content that is loading, in the size of that content. */
+/* The gray shapes that hold the place of content that is loading, in the size of that content. The skeleton draws them, and so does every component
+   with a skeleton of its own (skeleton.tsx). */
 @layer cf.elements {
   /* A placeholder for content that is loading. The default shape is one line of body text. The shimmer is a slow
      gradient band that moves across the shape. */
@@ -81,5 +81,13 @@
     .cf-skeleton-shape {
       background-color: GrayText;
     }
+  }
+
+  /* Shapes below each other. */
+  .cf-skeleton-shape__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-150);
+    min-inline-size: 0;
   }
 }

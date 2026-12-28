@@ -8,7 +8,7 @@
 
 - A search or filter matched nothing: use `no-results-state`, which offers to change the search.
 - The content failed to load: use `error-state`.
-- The content is still loading: use `loading-state`.
+- The content is still loading: use `skeleton`.
 - The user lacks permission for the whole page: use `restricted-access-notice`.
 
 ## Content rules
@@ -27,6 +27,6 @@
 
 ## Related items
 
-- `no-results-state`, `error-state`, `loading-state`: other reasons for no content.
+- `no-results-state`, `error-state`, `skeleton`: other reasons for no content.
 - `data-table`: shows its own empty message, which follows these content rules.
 - `button`: the actions.
