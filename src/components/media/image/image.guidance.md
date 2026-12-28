@@ -33,3 +33,4 @@
 - `card`: holds an image in the `media` part.
 - `icon`: small symbols.
 - `grid`: lays out several images.
+- `aspect-ratio`: keeps the shape of any other content.

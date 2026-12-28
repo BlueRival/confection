@@ -255,6 +255,7 @@ each spec file.
 | inputs/time-picker                           | [elements/components/inputs/time-picker.md](elements/components/inputs/time-picker.md)                                                     |
 | inputs/time-range-picker                     | [elements/components/inputs/time-range-picker.md](elements/components/inputs/time-range-picker.md)                                         |
 | inputs/transfer-list                         | [elements/components/inputs/transfer-list.md](elements/components/inputs/transfer-list.md)                                                 |
+| layout-primitives/aspect-ratio               | [elements/components/layout-primitives/aspect-ratio.md](elements/components/layout-primitives/aspect-ratio.md)                             |
 | layout-primitives/carousel                   | [elements/components/layout-primitives/carousel.md](elements/components/layout-primitives/carousel.md)                                     |
 | layout-primitives/cell-grid                  | [elements/components/layout-primitives/cell-grid.md](elements/components/layout-primitives/cell-grid.md)                                   |
 | layout-primitives/cluster                    | [elements/components/layout-primitives/cluster.md](elements/components/layout-primitives/cluster.md)                                       |

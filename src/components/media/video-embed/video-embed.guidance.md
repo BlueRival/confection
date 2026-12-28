@@ -35,3 +35,4 @@
 - `caption-text`: the style of the `description` part.
 - `heading`: the element of the `title` part.
 - `link`: the transcript link.
+- `aspect-ratio`: keeps the shape of any other content.

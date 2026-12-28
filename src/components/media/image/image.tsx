@@ -1,7 +1,7 @@
 // Implements components/image/spec.md, spec version 0.2.0. Renders the css-elements image inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
-
-const RATIOS = ['16x9', '4x3', '3x2', '1x1', '21x9'];
+import { cssRatio } from '../../../shared/ratio';
+import type { Ratio } from '../../../shared/ratio';
 
 /**
  * An image sets a picture in a frame with a fixed aspect ratio, and an optional caption under it. The picture is the
@@ -21,8 +21,8 @@ const RATIOS = ['16x9', '4x3', '3x2', '1x1', '21x9'];
 export class CfImage {
   @Element() host!: HTMLElement;
 
-  /** The shape of the frame, as width x height: 16x9, 4x3, 3x2, 1x1, or 21x9. */
-  @Prop({ reflect: true }) ratio: '16x9' | '4x3' | '3x2' | '1x1' | '21x9' = '16x9';
+  /** The shape of the frame, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2. */
+  @Prop({ reflect: true }) ratio: Ratio = '16x9';
   /** The corners of the frame: rounded or square. */
   @Prop({ reflect: true }) corners: 'rounded' | 'square' = 'rounded';
   /** Draws a border around the frame. */
@@ -31,16 +31,14 @@ export class CfImage {
   @Prop() caption = '';
 
   render() {
-    const ratio = RATIOS.includes(this.ratio) ? this.ratio : '16x9';
     const classes = {
       'cf-image': true,
-      [`cf-image--${ratio}`]: ratio !== '16x9',
       'cf-image--square': this.corners === 'square',
       'cf-image--framed': this.framed,
     };
     return (
       <figure part="base" class={classes}>
-        <div part="frame" class="cf-image__frame">
+        <div part="frame" class="cf-image__frame" style={{ '--_ratio': cssRatio(this.ratio) }}>
           <slot></slot>
         </div>
         {this.caption ? (

@@ -14,6 +14,7 @@ import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
 import { CategoryNote, DateNote } from "./shared/chart-notes";
+import { Ratio } from "./shared/ratio";
 import { GroupPerson } from "./components/media/avatar-group/avatar-group.types";
 import { BarFocus } from "./shared/bar-chart/bar-chart.types";
 import { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
@@ -107,6 +108,7 @@ export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
 export { CategoryNote, DateNote } from "./shared/chart-notes";
+export { Ratio } from "./shared/ratio";
 export { GroupPerson } from "./components/media/avatar-group/avatar-group.types";
 export { BarFocus } from "./shared/bar-chart/bar-chart.types";
 export { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
@@ -707,6 +709,22 @@ export namespace Components {
           * @default ''
          */
         "unit": string;
+    }
+    /**
+     * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
+     * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
+     */
+    interface CfAspectRatio {
+        /**
+          * What a picture or a video of another shape does: cover fills the box and cuts the edges, contain shows all of it and leaves room beside it.
+          * @default 'cover'
+         */
+        "fit": 'cover' | 'contain';
+        /**
+          * The shape of the box, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
+          * @default '16x9'
+         */
+        "ratio": Ratio;
     }
     /**
      * An avatar is a circle that stands for a person or an account. It shows the photo at `src`, the initials taken from
@@ -5728,10 +5746,10 @@ export namespace Components {
          */
         "framed": boolean;
         /**
-          * The shape of the frame, as width x height: 16x9, 4x3, 3x2, 1x1, or 21x9.
+          * The shape of the frame, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
           * @default '16x9'
          */
-        "ratio": '16x9' | '4x3' | '3x2' | '1x1' | '21x9';
+        "ratio": Ratio;
     }
     /**
      * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
@@ -11870,7 +11888,7 @@ export namespace Components {
         "variant": MenuButtonVariant;
     }
     /**
-     * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+     * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
      * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
      * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
      * `title`, because it is a frame.
@@ -11896,6 +11914,11 @@ export namespace Components {
           * @default 3
          */
         "headingLevel": number;
+        /**
+          * The shape of the frame, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
+          * @default '16x9'
+         */
+        "ratio": Ratio;
         /**
           * The text of the link to the transcript. The link is drawn only when this is set.
           * @default ''
@@ -12637,6 +12660,16 @@ declare global {
     var HTMLCfAreaChartElement: {
         prototype: HTMLCfAreaChartElement;
         new (): HTMLCfAreaChartElement;
+    };
+    /**
+     * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
+     * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
+     */
+    interface HTMLCfAspectRatioElement extends Components.CfAspectRatio, HTMLStencilElement {
+    }
+    var HTMLCfAspectRatioElement: {
+        prototype: HTMLCfAspectRatioElement;
+        new (): HTMLCfAspectRatioElement;
     };
     /**
      * An avatar is a circle that stands for a person or an account. It shows the photo at `src`, the initials taken from
@@ -16647,7 +16680,7 @@ declare global {
         new (): HTMLCfUserMenuElement;
     };
     /**
-     * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+     * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
      * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
      * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
      * `title`, because it is a frame.
@@ -16710,6 +16743,7 @@ declare global {
         "cf-approval-flow": HTMLCfApprovalFlowElement;
         "cf-approval-stage": HTMLCfApprovalStageElement;
         "cf-area-chart": HTMLCfAreaChartElement;
+        "cf-aspect-ratio": HTMLCfAspectRatioElement;
         "cf-avatar": HTMLCfAvatarElement;
         "cf-avatar-group": HTMLCfAvatarGroupElement;
         "cf-back-link": HTMLCfBackLinkElement;
@@ -17493,6 +17527,22 @@ declare namespace LocalJSX {
           * @default ''
          */
         "unit"?: string;
+    }
+    /**
+     * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
+     * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
+     */
+    interface CfAspectRatio {
+        /**
+          * What a picture or a video of another shape does: cover fills the box and cuts the edges, contain shows all of it and leaves room beside it.
+          * @default 'cover'
+         */
+        "fit"?: 'cover' | 'contain';
+        /**
+          * The shape of the box, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
+          * @default '16x9'
+         */
+        "ratio"?: Ratio;
     }
     /**
      * An avatar is a circle that stands for a person or an account. It shows the photo at `src`, the initials taken from
@@ -22638,10 +22688,10 @@ declare namespace LocalJSX {
          */
         "framed"?: boolean;
         /**
-          * The shape of the frame, as width x height: 16x9, 4x3, 3x2, 1x1, or 21x9.
+          * The shape of the frame, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
           * @default '16x9'
          */
-        "ratio"?: '16x9' | '4x3' | '3x2' | '1x1' | '21x9';
+        "ratio"?: Ratio;
     }
     /**
      * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
@@ -28942,7 +28992,7 @@ declare namespace LocalJSX {
         "variant"?: MenuButtonVariant;
     }
     /**
-     * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+     * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
      * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
      * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
      * `title`, because it is a frame.
@@ -28968,6 +29018,11 @@ declare namespace LocalJSX {
           * @default 3
          */
         "headingLevel"?: number;
+        /**
+          * The shape of the frame, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
+          * @default '16x9'
+         */
+        "ratio"?: Ratio;
         /**
           * The text of the link to the transcript. The link is drawn only when this is set.
           * @default ''
@@ -29149,6 +29204,10 @@ declare namespace LocalJSX {
         "hideLegend": boolean;
         "dateLabel": string;
         "area": boolean;
+    }
+    interface CfAspectRatioAttributes {
+        "ratio": Ratio;
+        "fit": 'cover' | 'contain';
     }
     interface CfAvatarAttributes {
         "name": string;
@@ -30083,7 +30142,7 @@ declare namespace LocalJSX {
         "open": boolean;
     }
     interface CfImageAttributes {
-        "ratio": '16x9' | '4x3' | '3x2' | '1x1' | '21x9';
+        "ratio": Ratio;
         "corners": 'rounded' | 'square';
         "framed": boolean;
         "caption": string;
@@ -31246,6 +31305,7 @@ declare namespace LocalJSX {
         "heading": string;
         "headingLevel": number;
         "description": string;
+        "ratio": Ratio;
         "duration": string;
         "transcript": string;
         "transcriptHref": string;
@@ -31279,6 +31339,7 @@ declare namespace LocalJSX {
         "cf-approval-flow": Omit<CfApprovalFlow, keyof CfApprovalFlowAttributes> & { [K in keyof CfApprovalFlow & keyof CfApprovalFlowAttributes]?: CfApprovalFlow[K] } & { [K in keyof CfApprovalFlow & keyof CfApprovalFlowAttributes as `attr:${K}`]?: CfApprovalFlowAttributes[K] } & { [K in keyof CfApprovalFlow & keyof CfApprovalFlowAttributes as `prop:${K}`]?: CfApprovalFlow[K] };
         "cf-approval-stage": Omit<CfApprovalStage, keyof CfApprovalStageAttributes> & { [K in keyof CfApprovalStage & keyof CfApprovalStageAttributes]?: CfApprovalStage[K] } & { [K in keyof CfApprovalStage & keyof CfApprovalStageAttributes as `attr:${K}`]?: CfApprovalStageAttributes[K] } & { [K in keyof CfApprovalStage & keyof CfApprovalStageAttributes as `prop:${K}`]?: CfApprovalStage[K] };
         "cf-area-chart": Omit<CfAreaChart, keyof CfAreaChartAttributes> & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes]?: CfAreaChart[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `attr:${K}`]?: CfAreaChartAttributes[K] } & { [K in keyof CfAreaChart & keyof CfAreaChartAttributes as `prop:${K}`]?: CfAreaChart[K] };
+        "cf-aspect-ratio": Omit<CfAspectRatio, keyof CfAspectRatioAttributes> & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes]?: CfAspectRatio[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `attr:${K}`]?: CfAspectRatioAttributes[K] } & { [K in keyof CfAspectRatio & keyof CfAspectRatioAttributes as `prop:${K}`]?: CfAspectRatio[K] };
         "cf-avatar": Omit<CfAvatar, keyof CfAvatarAttributes> & { [K in keyof CfAvatar & keyof CfAvatarAttributes]?: CfAvatar[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `attr:${K}`]?: CfAvatarAttributes[K] } & { [K in keyof CfAvatar & keyof CfAvatarAttributes as `prop:${K}`]?: CfAvatar[K] };
         "cf-avatar-group": Omit<CfAvatarGroup, keyof CfAvatarGroupAttributes> & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes]?: CfAvatarGroup[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `attr:${K}`]?: CfAvatarGroupAttributes[K] } & { [K in keyof CfAvatarGroup & keyof CfAvatarGroupAttributes as `prop:${K}`]?: CfAvatarGroup[K] };
         "cf-back-link": Omit<CfBackLink, keyof CfBackLinkAttributes> & { [K in keyof CfBackLink & keyof CfBackLinkAttributes]?: CfBackLink[K] } & { [K in keyof CfBackLink & keyof CfBackLinkAttributes as `attr:${K}`]?: CfBackLinkAttributes[K] } & { [K in keyof CfBackLink & keyof CfBackLinkAttributes as `prop:${K}`]?: CfBackLink[K] };
@@ -31616,6 +31677,11 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
              */
             "cf-area-chart": LocalJSX.IntrinsicElements["cf-area-chart"] & JSXBase.HTMLAttributes<HTMLCfAreaChartElement>;
+            /**
+             * A box that keeps its shape at every width, whatever is in it: a map, a frame from another site, a video, or a picture. The page does not move when the
+             * content arrives, because the box has its height from the start. The content fills the box, also when it has a width and a height of its own.
+             */
+            "cf-aspect-ratio": LocalJSX.IntrinsicElements["cf-aspect-ratio"] & JSXBase.HTMLAttributes<HTMLCfAspectRatioElement>;
             /**
              * An avatar is a circle that stands for a person or an account. It shows the photo at `src`, the initials taken from
              * `name`, or a person icon with `neutral`. A photo that does not load gives way to the initials or the icon. A named avatar is an image with the name as its label. Set `decorative` when the name is
@@ -33276,7 +33342,7 @@ declare module "@stencil/core" {
              */
             "cf-user-menu": LocalJSX.IntrinsicElements["cf-user-menu"] & JSXBase.HTMLAttributes<HTMLCfUserMenuElement>;
             /**
-             * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+             * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
              * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
              * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
              * `title`, because it is a frame.

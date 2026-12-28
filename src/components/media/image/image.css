@@ -10,25 +10,9 @@
 
   .cf-image__frame {
     overflow: hidden;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: var(--_ratio, 16 / 9);
     background: var(--cf-color-background-surface-sunken);
     border-radius: var(--cf-radius-container);
-  }
-
-  .cf-image--4x3 .cf-image__frame {
-    aspect-ratio: 4 / 3;
-  }
-
-  .cf-image--3x2 .cf-image__frame {
-    aspect-ratio: 3 / 2;
-  }
-
-  .cf-image--1x1 .cf-image__frame {
-    aspect-ratio: 1 / 1;
-  }
-
-  .cf-image--21x9 .cf-image__frame {
-    aspect-ratio: 21 / 9;
   }
 
   .cf-image--square .cf-image__frame {
