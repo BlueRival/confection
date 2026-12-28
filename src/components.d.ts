@@ -2007,6 +2007,55 @@ export namespace Components {
         "wide": boolean;
     }
     /**
+     * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
+     * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
+     * each new message once. Messages of one person that follow each other show the name and the picture once.
+     * It scrolls when it has a height. The field for a new message is not part of it.
+     */
+    interface CfChat {
+        /**
+          * Who or what the conversation is with, for screen readers, such as "Conversation with Mara Lind". Without it, the text `conversation` of the language of the page: "Conversation" in English.
+         */
+        "label"?: string;
+    }
+    /**
+     * One message of a `cf-chat`, with who wrote it, when, and whether it was sent. The user's own messages are at the end of the
+     * line, and those of others at the start.
+     * @fires cf-retry - The user asks to send the message again, after `state` was failed.
+     */
+    interface CfChatMessage {
+        /**
+          * Who wrote the message. For the user's own, the text `you` of the language of the page is read when there is no name: "You" in English.
+          * @default ''
+         */
+        "author": string;
+        /**
+          * The message follows one of the same person, so it shows no name and no picture. The chat sets it.
+          * @default false
+         */
+        "continued": boolean;
+        /**
+          * The same moment for a machine to read, such as "2026-10-30T09:42".
+          * @default ''
+         */
+        "datetime": string;
+        /**
+          * The user wrote the message.
+          * @default false
+         */
+        "own": boolean;
+        /**
+          * What happens with the message: sent, sending, failed, or writing for one that its author is still writing.
+          * @default 'sent'
+         */
+        "state": 'sent' | 'sending' | 'failed' | 'writing';
+        /**
+          * When it was written, as the text to show, such as "9:42 AM".
+          * @default ''
+         */
+        "time": string;
+    }
+    /**
      * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
      * reader submits. The sections are `cf-check-your-answers-section` tags between the tags, and each section holds
      * `cf-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
@@ -11478,6 +11527,10 @@ export interface CfCarouselCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfCarouselElement;
 }
+export interface CfChatMessageCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfChatMessageElement;
+}
 export interface CfCheckYourAnswersCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfCheckYourAnswersElement;
@@ -12491,6 +12544,40 @@ declare global {
     var HTMLCfChartPageItemElement: {
         prototype: HTMLCfChartPageItemElement;
         new (): HTMLCfChartPageItemElement;
+    };
+    /**
+     * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
+     * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
+     * each new message once. Messages of one person that follow each other show the name and the picture once.
+     * It scrolls when it has a height. The field for a new message is not part of it.
+     */
+    interface HTMLCfChatElement extends Components.CfChat, HTMLStencilElement {
+    }
+    var HTMLCfChatElement: {
+        prototype: HTMLCfChatElement;
+        new (): HTMLCfChatElement;
+    };
+    interface HTMLCfChatMessageElementEventMap {
+        "cf-retry": void;
+    }
+    /**
+     * One message of a `cf-chat`, with who wrote it, when, and whether it was sent. The user's own messages are at the end of the
+     * line, and those of others at the start.
+     * @fires cf-retry - The user asks to send the message again, after `state` was failed.
+     */
+    interface HTMLCfChatMessageElement extends Components.CfChatMessage, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfChatMessageElementEventMap>(type: K, listener: (this: HTMLCfChatMessageElement, ev: CfChatMessageCustomEvent<HTMLCfChatMessageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfChatMessageElementEventMap>(type: K, listener: (this: HTMLCfChatMessageElement, ev: CfChatMessageCustomEvent<HTMLCfChatMessageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfChatMessageElement: {
+        prototype: HTMLCfChatMessageElement;
+        new (): HTMLCfChatMessageElement;
     };
     interface HTMLCfCheckYourAnswersElementEventMap {
         "cf-back": void;
@@ -15989,6 +16076,8 @@ declare global {
         "cf-chart-layout": HTMLCfChartLayoutElement;
         "cf-chart-page": HTMLCfChartPageElement;
         "cf-chart-page-item": HTMLCfChartPageItemElement;
+        "cf-chat": HTMLCfChatElement;
+        "cf-chat-message": HTMLCfChatMessageElement;
         "cf-check-your-answers": HTMLCfCheckYourAnswersElement;
         "cf-check-your-answers-row": HTMLCfCheckYourAnswersRowElement;
         "cf-check-your-answers-section": HTMLCfCheckYourAnswersSectionElement;
@@ -18064,6 +18153,59 @@ declare namespace LocalJSX {
           * @default false
          */
         "wide"?: boolean;
+    }
+    /**
+     * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
+     * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
+     * each new message once. Messages of one person that follow each other show the name and the picture once.
+     * It scrolls when it has a height. The field for a new message is not part of it.
+     */
+    interface CfChat {
+        /**
+          * Who or what the conversation is with, for screen readers, such as "Conversation with Mara Lind". Without it, the text `conversation` of the language of the page: "Conversation" in English.
+         */
+        "label"?: string;
+    }
+    /**
+     * One message of a `cf-chat`, with who wrote it, when, and whether it was sent. The user's own messages are at the end of the
+     * line, and those of others at the start.
+     * @fires cf-retry - The user asks to send the message again, after `state` was failed.
+     */
+    interface CfChatMessage {
+        /**
+          * Who wrote the message. For the user's own, the text `you` of the language of the page is read when there is no name: "You" in English.
+          * @default ''
+         */
+        "author"?: string;
+        /**
+          * The message follows one of the same person, so it shows no name and no picture. The chat sets it.
+          * @default false
+         */
+        "continued"?: boolean;
+        /**
+          * The same moment for a machine to read, such as "2026-10-30T09:42".
+          * @default ''
+         */
+        "datetime"?: string;
+        /**
+          * The user asks to send the message again, after `state` was failed.
+         */
+        "onCf-retry"?: (event: CfChatMessageCustomEvent<void>) => void;
+        /**
+          * The user wrote the message.
+          * @default false
+         */
+        "own"?: boolean;
+        /**
+          * What happens with the message: sent, sending, failed, or writing for one that its author is still writing.
+          * @default 'sent'
+         */
+        "state"?: 'sent' | 'sending' | 'failed' | 'writing';
+        /**
+          * When it was written, as the text to show, such as "9:42 AM".
+          * @default ''
+         */
+        "time"?: string;
     }
     /**
      * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
@@ -28062,6 +28204,17 @@ declare namespace LocalJSX {
     interface CfChartPageItemAttributes {
         "wide": boolean;
     }
+    interface CfChatAttributes {
+        "label": string;
+    }
+    interface CfChatMessageAttributes {
+        "author": string;
+        "own": boolean;
+        "time": string;
+        "datetime": string;
+        "state": 'sent' | 'sending' | 'failed' | 'writing';
+        "continued": boolean;
+    }
     interface CfCheckYourAnswersAttributes {
         "eyebrow": string;
         "heading": string;
@@ -29871,6 +30024,8 @@ declare namespace LocalJSX {
         "cf-chart-layout": Omit<CfChartLayout, keyof CfChartLayoutAttributes> & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes]?: CfChartLayout[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `attr:${K}`]?: CfChartLayoutAttributes[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `prop:${K}`]?: CfChartLayout[K] };
         "cf-chart-page": Omit<CfChartPage, keyof CfChartPageAttributes> & { [K in keyof CfChartPage & keyof CfChartPageAttributes]?: CfChartPage[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `attr:${K}`]?: CfChartPageAttributes[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `prop:${K}`]?: CfChartPage[K] };
         "cf-chart-page-item": Omit<CfChartPageItem, keyof CfChartPageItemAttributes> & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes]?: CfChartPageItem[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `attr:${K}`]?: CfChartPageItemAttributes[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `prop:${K}`]?: CfChartPageItem[K] };
+        "cf-chat": Omit<CfChat, keyof CfChatAttributes> & { [K in keyof CfChat & keyof CfChatAttributes]?: CfChat[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `attr:${K}`]?: CfChatAttributes[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `prop:${K}`]?: CfChat[K] };
+        "cf-chat-message": Omit<CfChatMessage, keyof CfChatMessageAttributes> & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes]?: CfChatMessage[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `attr:${K}`]?: CfChatMessageAttributes[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `prop:${K}`]?: CfChatMessage[K] };
         "cf-check-your-answers": Omit<CfCheckYourAnswers, keyof CfCheckYourAnswersAttributes> & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes]?: CfCheckYourAnswers[K] } & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes as `attr:${K}`]?: CfCheckYourAnswersAttributes[K] } & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes as `prop:${K}`]?: CfCheckYourAnswers[K] };
         "cf-check-your-answers-row": Omit<CfCheckYourAnswersRow, keyof CfCheckYourAnswersRowAttributes> & { [K in keyof CfCheckYourAnswersRow & keyof CfCheckYourAnswersRowAttributes]?: CfCheckYourAnswersRow[K] } & { [K in keyof CfCheckYourAnswersRow & keyof CfCheckYourAnswersRowAttributes as `attr:${K}`]?: CfCheckYourAnswersRowAttributes[K] } & { [K in keyof CfCheckYourAnswersRow & keyof CfCheckYourAnswersRowAttributes as `prop:${K}`]?: CfCheckYourAnswersRow[K] };
         "cf-check-your-answers-section": Omit<CfCheckYourAnswersSection, keyof CfCheckYourAnswersSectionAttributes> & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes]?: CfCheckYourAnswersSection[K] } & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes as `attr:${K}`]?: CfCheckYourAnswersSectionAttributes[K] } & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes as `prop:${K}`]?: CfCheckYourAnswersSection[K] };
@@ -30355,6 +30510,19 @@ declare module "@stencil/core" {
              * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
              */
             "cf-chart-page-item": LocalJSX.IntrinsicElements["cf-chart-page-item"] & JSXBase.HTMLAttributes<HTMLCfChartPageItemElement>;
+            /**
+             * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
+             * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
+             * each new message once. Messages of one person that follow each other show the name and the picture once.
+             * It scrolls when it has a height. The field for a new message is not part of it.
+             */
+            "cf-chat": LocalJSX.IntrinsicElements["cf-chat"] & JSXBase.HTMLAttributes<HTMLCfChatElement>;
+            /**
+             * One message of a `cf-chat`, with who wrote it, when, and whether it was sent. The user's own messages are at the end of the
+             * line, and those of others at the start.
+             * @fires cf-retry - The user asks to send the message again, after `state` was failed.
+             */
+            "cf-chat-message": LocalJSX.IntrinsicElements["cf-chat-message"] & JSXBase.HTMLAttributes<HTMLCfChatMessageElement>;
             /**
              * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
              * reader submits. The sections are `cf-check-your-answers-section` tags between the tags, and each section holds

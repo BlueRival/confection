@@ -123,6 +123,8 @@ each spec file.
 | content/visually-hidden-text                 | [elements/components/content/visually-hidden-text.md](elements/components/content/visually-hidden-text.md)                                 |
 | data-display/accordion                       | [elements/components/data-display/accordion.md](elements/components/data-display/accordion.md)                                             |
 | data-display/card-collection                 | [elements/components/data-display/card-collection.md](elements/components/data-display/card-collection.md)                                 |
+| data-display/chat                            | [elements/components/data-display/chat.md](elements/components/data-display/chat.md)                                                       |
+| data-display/chat-message                    | [elements/components/data-display/chat-message.md](elements/components/data-display/chat-message.md)                                       |
 | data-display/column-chooser                  | [elements/components/data-display/column-chooser.md](elements/components/data-display/column-chooser.md)                                   |
 | data-display/data-table                      | [elements/components/data-display/data-table.md](elements/components/data-display/data-table.md)                                           |
 | data-display/delta-indicator                 | [elements/components/data-display/delta-indicator.md](elements/components/data-display/delta-indicator.md)                                 |
