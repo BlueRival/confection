@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- A process owned by one team: use `process-node` without lanes.
+- A process owned by one team: use `diagram-node` without lanes.
 - Zones of trust: use `boundary`.
 
 ## Content rules
@@ -24,5 +24,5 @@
 
 ## Related items
 
-- `process-node`, `decision-node`, `start-and-end-node`: the steps placed in a lane.
+- `diagram-node`: the steps placed in a lane.
 - `swimlane-canvas`: the layout that uses lanes.

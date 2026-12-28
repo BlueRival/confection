@@ -28,6 +28,6 @@
 
 ## Related items
 
-- `actor-node`: the role node.
+- `diagram-node`: one role.
 - `swimlane-canvas`: work across teams.
 - `diagram-legend`: the legend.

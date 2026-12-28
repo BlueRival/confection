@@ -153,6 +153,7 @@ export const hindi: Record<TextKey, Text> = {
   dependsOn: 'इस पर निर्भर',
   details: 'विवरण',
   detailsOf: '{name} का विवरण',
+  diagramNodeRetired: 'बंद किया गया',
   differentWord: 'कोई दूसरा शब्द खोजें',
   dismiss: 'खारिज करें',
   divergingBarChart: 'डायवर्जिंग बार चार्ट',

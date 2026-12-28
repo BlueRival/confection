@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (326)
+## Components and layouts (316)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -195,28 +195,18 @@ each spec file.
 | data-visualization/throughput-chart          | [elements/components/data-visualization/throughput-chart.md](elements/components/data-visualization/throughput-chart.md)                   |
 | data-visualization/treemap                   | [elements/components/data-visualization/treemap.md](elements/components/data-visualization/treemap.md)                                     |
 | data-visualization/waterfall-chart           | [elements/components/data-visualization/waterfall-chart.md](elements/components/data-visualization/waterfall-chart.md)                     |
-| diagram/actor-node                           | [elements/components/diagram/actor-node.md](elements/components/diagram/actor-node.md)                                                     |
 | diagram/annotation-note                      | [elements/components/diagram/annotation-note.md](elements/components/diagram/annotation-note.md)                                           |
 | diagram/architecture-sheet                   | [elements/components/diagram/architecture-sheet.md](elements/components/diagram/architecture-sheet.md)                                     |
 | diagram/boundary                             | [elements/components/diagram/boundary.md](elements/components/diagram/boundary.md)                                                         |
 | diagram/connector                            | [elements/components/diagram/connector.md](elements/components/diagram/connector.md)                                                       |
-| diagram/corner-badge                         | [elements/components/diagram/corner-badge.md](elements/components/diagram/corner-badge.md)                                                 |
-| diagram/data-store-node                      | [elements/components/diagram/data-store-node.md](elements/components/diagram/data-store-node.md)                                           |
-| diagram/decision-node                        | [elements/components/diagram/decision-node.md](elements/components/diagram/decision-node.md)                                               |
 | diagram/diagram-legend                       | [elements/components/diagram/diagram-legend.md](elements/components/diagram/diagram-legend.md)                                             |
-| diagram/document-node                        | [elements/components/diagram/document-node.md](elements/components/diagram/document-node.md)                                               |
+| diagram/diagram-node                         | [elements/components/diagram/diagram-node.md](elements/components/diagram/diagram-node.md)                                                 |
 | diagram/drawing-title-block                  | [elements/components/diagram/drawing-title-block.md](elements/components/diagram/drawing-title-block.md)                                   |
-| diagram/external-system-node                 | [elements/components/diagram/external-system-node.md](elements/components/diagram/external-system-node.md)                                 |
 | diagram/nested-container                     | [elements/components/diagram/nested-container.md](elements/components/diagram/nested-container.md)                                         |
 | diagram/network-diagram-canvas               | [elements/components/diagram/network-diagram-canvas.md](elements/components/diagram/network-diagram-canvas.md)                             |
 | diagram/org-chart-canvas                     | [elements/components/diagram/org-chart-canvas.md](elements/components/diagram/org-chart-canvas.md)                                         |
 | diagram/process-flow-canvas                  | [elements/components/diagram/process-flow-canvas.md](elements/components/diagram/process-flow-canvas.md)                                   |
-| diagram/process-node                         | [elements/components/diagram/process-node.md](elements/components/diagram/process-node.md)                                                 |
-| diagram/queue-node                           | [elements/components/diagram/queue-node.md](elements/components/diagram/queue-node.md)                                                     |
-| diagram/retired-marker                       | [elements/components/diagram/retired-marker.md](elements/components/diagram/retired-marker.md)                                             |
 | diagram/sequence-diagram-canvas              | [elements/components/diagram/sequence-diagram-canvas.md](elements/components/diagram/sequence-diagram-canvas.md)                           |
-| diagram/service-node                         | [elements/components/diagram/service-node.md](elements/components/diagram/service-node.md)                                                 |
-| diagram/start-and-end-node                   | [elements/components/diagram/start-and-end-node.md](elements/components/diagram/start-and-end-node.md)                                     |
 | diagram/swimlane                             | [elements/components/diagram/swimlane.md](elements/components/diagram/swimlane.md)                                                         |
 | diagram/swimlane-canvas                      | [elements/components/diagram/swimlane-canvas.md](elements/components/diagram/swimlane-canvas.md)                                           |
 | document/address-block                       | [elements/components/document/address-block.md](elements/components/document/address-block.md)                                             |

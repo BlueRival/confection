@@ -1,0 +1,14 @@
+:host {
+  display: inline-block;
+  isolation: isolate;
+  min-inline-size: 7rem;
+  max-inline-size: 15rem;
+  vertical-align: middle;
+}
+
+::slotted([slot="icon"]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}

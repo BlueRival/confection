@@ -153,6 +153,7 @@ export const english = {
   dependsOn: 'Depends on',
   details: 'Details',
   detailsOf: 'Details of {name}',
+  diagramNodeRetired: 'Retired',
   differentWord: 'Search for a different word',
   dismiss: 'Dismiss',
   divergingBarChart: 'Diverging bar chart',

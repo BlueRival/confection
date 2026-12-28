@@ -1,0 +1,238 @@
+/** A diagram node is one thing in a drawing: a system, a step, a person or a store of data. */
+@layer cf.elements {
+  .cf-diagram-node {
+    --_line: var(--cf-color-border-strong);
+    --_fill: var(--cf-color-background-surface);
+    --_width: var(--cf-border-width-thin);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cf-space-100);
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 3.5rem;
+    padding: var(--cf-space-100) var(--cf-space-200);
+    border: var(--_width) solid var(--_line);
+    border-radius: min(var(--cf-radius-container), var(--cf-radius-lg));
+    background: var(--_fill);
+    text-align: center;
+  }
+
+  .cf-diagram-node--quiet {
+    --_fill: var(--cf-color-background-surface-sunken);
+  }
+
+  .cf-diagram-node--colored {
+    --_line: var(--_color);
+    --_fill: color-mix(in srgb, var(--_color) 12%, var(--cf-color-background-surface));
+  }
+
+  .cf-diagram-node--strong {
+    --_width: max(var(--cf-border-width-thick), 2px);
+  }
+
+  .cf-diagram-node--pill {
+    border-radius: 999px;
+    padding-inline: var(--cf-space-300);
+  }
+
+  /* The border of a diamond is drawn, because a box has no slanted border. The text keeps to the middle, where the diamond is wide. */
+  .cf-diagram-node--diamond {
+    min-block-size: 6rem;
+    padding: var(--cf-space-400) 3rem;
+    border-color: transparent;
+    background: none;
+  }
+
+  .cf-diagram-node__diamond {
+    position: absolute;
+    inset: calc(-1 * var(--_width));
+    inline-size: calc(100% + 2 * var(--_width));
+    block-size: calc(100% + 2 * var(--_width));
+    overflow: visible;
+    fill: var(--_fill);
+    stroke: var(--_line);
+    stroke-width: var(--_width);
+    stroke-linejoin: round;
+  }
+
+  .cf-diagram-node__diamond path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .cf-diagram-node--cylinder {
+    min-block-size: 5.5rem;
+    padding-block: 1.75rem var(--cf-space-150);
+    border-radius: 50% / 0.625rem;
+  }
+
+  /* The top of the cylinder, and the open end of the tube. */
+  .cf-diagram-node--cylinder::before,
+  .cf-diagram-node--tube::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--_width));
+    border: var(--_width) solid var(--_line);
+    border-radius: 50%;
+  }
+
+  .cf-diagram-node--cylinder::before {
+    inset-block-end: auto;
+    block-size: 1.25rem;
+  }
+
+  .cf-diagram-node--tube {
+    padding-inline: 2.25rem var(--cf-space-300);
+    border-radius: 0.75rem / 50%;
+  }
+
+  .cf-diagram-node--tube::before {
+    inset-inline-end: auto;
+    inline-size: 1.5rem;
+  }
+
+  /* The corner is cut off, and the fold lies over the cut. */
+  .cf-diagram-node--document {
+    --_fold: 1rem;
+
+    padding-inline-end: var(--cf-space-300);
+    border-radius: 0;
+    background: linear-gradient(to bottom left, transparent calc(var(--_fold) * 0.7071), var(--_fill) 0);
+    clip-path: polygon(0 0, calc(100% - var(--_fold)) 0, 100% var(--_fold), 100% 100%, 0 100%);
+  }
+
+  .cf-diagram-node--document::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(-1 * var(--_width));
+    right: calc(-1 * var(--_width));
+    inline-size: var(--_fold);
+    block-size: var(--_fold);
+    border: solid var(--_line);
+    border-width: 0 0 var(--_width) var(--_width);
+    background: linear-gradient(
+      to bottom left,
+      transparent 50%,
+      var(--_line) 50% calc(50% + var(--_width)),
+      var(--cf-color-background-surface-sunken) 0
+    );
+  }
+
+  .cf-diagram-node--stack::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(-0.375rem - var(--_width)) calc(-0.375rem - var(--_width)) calc(0.375rem - var(--_width)) calc(0.375rem - var(--_width));
+    border: var(--_width) solid var(--_line);
+    border-radius: inherit;
+    background: var(--_fill);
+  }
+
+  .cf-diagram-node--retired {
+    --_line: var(--cf-color-text-tertiary);
+    --_fill: repeating-linear-gradient(-45deg, var(--cf-color-border-default) 0 1px, var(--cf-color-background-surface) 1px 8px);
+  }
+
+  .cf-diagram-node__icon {
+    position: relative;
+    display: grid;
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    color: var(--cf-color-text-secondary);
+  }
+
+  .cf-diagram-node__icon .cf-icon {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .cf-diagram-node__text {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    min-inline-size: 0;
+  }
+
+  .cf-diagram-node__label {
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
+    color: var(--cf-color-text-primary);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .cf-diagram-node__detail,
+  .cf-diagram-node__status,
+  .cf-diagram-node__badge {
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
+  }
+
+  .cf-diagram-node__detail {
+    font-weight: var(--cf-type-body-sm-font-weight);
+    color: var(--cf-color-text-secondary);
+  }
+
+  .cf-diagram-node__status {
+    display: flex;
+    align-items: center;
+    gap: var(--cf-space-050);
+    color: var(--cf-color-text-primary);
+  }
+
+  .cf-diagram-node__status-icon {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  .cf-diagram-node__status--success .cf-diagram-node__status-icon {
+    color: var(--cf-color-status-success-icon);
+  }
+
+  .cf-diagram-node__status--warning .cf-diagram-node__status-icon {
+    color: var(--cf-color-status-warning-icon);
+  }
+
+  .cf-diagram-node__status--error .cf-diagram-node__status-icon {
+    color: var(--cf-color-status-error-icon);
+  }
+
+  .cf-diagram-node__status--info .cf-diagram-node__status-icon {
+    color: var(--cf-color-status-info-icon);
+  }
+
+  /* Near a corner, so a connector that arrives in the middle of the top edge stays clear of it. */
+  .cf-diagram-node__badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: var(--cf-space-100);
+    padding: 0 var(--cf-space-100);
+    border: var(--cf-border-width-thin) solid var(--_line);
+    border-radius: min(var(--cf-radius-container), 999px);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-primary);
+    white-space: nowrap;
+    translate: 0 -50%;
+  }
+
+  /* Room for the badge above the text. */
+  .cf-diagram-node--badged {
+    padding-block: var(--cf-space-200);
+  }
+
+  /* The label of something retired reads on a plain ground, not on the hatch. */
+  .cf-diagram-node--retired .cf-diagram-node__text {
+    padding-inline: var(--cf-space-050);
+    background: var(--cf-color-background-surface);
+  }
+}
