@@ -1,3 +1,21 @@
+## 0.33.0 - 2026-12-28
+
+- Added: horizontal and stacked bars take reference lines and values as labels, and an area chart with several series takes an end of its value axis with `max`.
+- Added: `defineCallout` defines a type of callout of your own, with a color, an icon, a title and a fill, for use by name.
+- Added: `callout` has the types `warning`, `error`, `restricted` and `insight`, and the settings `color`, `icon`, `strong` and `live`.
+- Added: a drill-down holds all its levels, each as a block with `data-level` and `data-title`, and shows the right one by itself. `data-filter` ties a block to a filter.
+- Changed: `column-chart`, `horizontal-bar-chart`, `grouped-bar-chart`, `stacked-bar-chart` and `stacked-column-chart` are settings of `bar-chart`. To upgrade: write `<cf-bar-chart>` for a column chart, add `orientation="horizontal" sort="value"` for a horizontal chart, keep `series` for a grouped chart, add `stacked` for stacked columns, and add `stacked orientation="horizontal" sort="value"` for stacked bars. Write `sort="value"` in place of `sort="total"`.
+- Changed: `multi-series-line-chart` is part of `line-chart`. To upgrade: rename the tag. More than 4 series are drawn as small charts; `layout="single"` keeps them in one.
+- Changed: the setting `area` of `line-chart` is gone. To upgrade: use `<cf-area-chart>`.
+- Changed: `stacked-area-chart` is part of `area-chart`, which stacks its series when it has more than one. To upgrade: rename the tag.
+- Changed: `donut-chart` is part of `pie-chart`. To upgrade: write `<cf-pie-chart donut>`.
+- Changed: `percent-sparkline` is part of `sparkline`. To upgrade: write `<cf-sparkline format="percent" min="0" max="100">`.
+- Changed: `error-callout`, `warning-callout`, `success-callout`, `restricted-access-notice` and `key-insight-box` are types of `callout`. To upgrade: write `cf-callout variant="error"`, `"warning"`, `"success"`, `"restricted"` or `"insight"`. Put the entries of `errors` as a list of links in the content; put `live` on a success callout that appears after an action; put the statement, the policy link and the contact of a restricted access notice in the content, and its `label` in `heading`; use `confidential-label` in place of its forms `marker` and `document`; put the figure and the source of a key insight in the content, as `stat-block` and `source-reference-line`.
+- Changed: the texts `toAskForAccess`, `readWhoCanGetAccess`, `questionsTo` and `export` are gone, because no component shows them, and `keyFinding` is new. To upgrade: take the four keys out of your own `defineLanguage` calls, if you have them there.
+- Fixed: the line from a note to its mark no longer crosses the value of a bar.
+- Fixed: a page rendered on a server no longer reports an error from a button group after the page is finished.
+- Fixed: figures and headings in Bodoni Moda are easy to read at small sizes, and the font downloads faster.
+
 ## 0.32.0 - 2026-12-28
 
 - Changed: `chart-card` is now `chart-layout` and draws no frame, so a chart with its title and conclusion fits in any container. To upgrade: write `<cf-card><cf-chart-layout ...></cf-chart-layout></cf-card>` in place of `<cf-chart-card ...>`, and use the part `base` in place of `card`.
