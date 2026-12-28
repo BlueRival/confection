@@ -109,6 +109,7 @@ export const chinese: Record<TextKey, Text> = {
   connectorNoWay: '{from} 与 {to}',
   connectorStep: '第 {step} 步',
   contact: '联系人',
+  contents: '目录',
   continue: '继续',
   copied: '已复制',
   copy: '复制',

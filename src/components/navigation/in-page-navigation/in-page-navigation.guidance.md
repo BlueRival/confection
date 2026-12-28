@@ -34,5 +34,5 @@
 - `side-navigation`: links to other pages.
 - `tabs`: views that replace each other.
 - `accordion`: sections that open and close.
-- `table-of-contents`: the printed form.
+- `table-of-contents`: a list at the start of a document that takes its entries and numbers from the `section` elements by itself.
 - `heading`: the target of each link.

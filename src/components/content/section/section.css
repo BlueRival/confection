@@ -1,0 +1,68 @@
+/** A section is a heading with any content below it. It lies in the outline of the page, and its number stands before the heading. */
+@layer cf.elements {
+  .cf-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-300);
+    min-width: 0;
+  }
+
+  .cf-section__heading {
+    display: flex;
+    gap: 0.5em;
+    margin: 0;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-headline-md-font-family);
+    font-weight: var(--cf-type-headline-md-font-weight);
+    font-size: var(--cf-type-headline-md-size-fluid);
+    line-height: var(--cf-type-headline-md-line-height);
+    letter-spacing: var(--cf-type-headline-md-letter-spacing);
+  }
+
+  .cf-section--depth-2 > .cf-section__heading {
+    font-family: var(--cf-type-headline-sm-font-family);
+    font-weight: var(--cf-type-headline-sm-font-weight);
+    font-size: var(--cf-type-headline-sm-size-fluid);
+    line-height: var(--cf-type-headline-sm-line-height);
+    letter-spacing: var(--cf-type-headline-sm-letter-spacing);
+  }
+
+  .cf-section--depth-3 > .cf-section__heading {
+    font-family: var(--cf-type-title-md-font-family);
+    font-weight: var(--cf-type-title-md-font-weight);
+    font-size: var(--cf-type-title-md-font-size);
+    line-height: var(--cf-type-title-md-line-height);
+    letter-spacing: var(--cf-type-title-md-letter-spacing);
+  }
+
+  .cf-section--ruled > .cf-section__heading {
+    padding-block-end: var(--cf-space-100);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+  }
+
+  .cf-section__number {
+    flex: none;
+    color: var(--cf-color-text-brand);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The heading wraps beside its number, not under it. */
+  .cf-section__title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .cf-section__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-300);
+    min-width: 0;
+  }
+
+  @media print {
+    .cf-section__heading {
+      break-after: avoid;
+    }
+  }
+}

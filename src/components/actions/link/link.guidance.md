@@ -3,6 +3,7 @@
 - Send the user to another page, a section of the current page, a file, or an external site.
 - Refer to a related page inside a sentence or paragraph.
 - Let a keyboard user go past the header and the menu: set `variant="skip"` on the first link of a page that has a header or a menu before its content. `app-shell` and the page layouts with a header bring this link themselves.
+- Cite a `section` of the page by its number: set `section-text="number"`. The number follows when sections move. With `both` and no text of its own, the link says the number and the heading.
 - Offer a low-emphasis way forward at the end of a card or section, such as "View all findings".
 
 ## When not to use
@@ -38,6 +39,7 @@
 ## Related items
 
 - `button`: starts an action.
+- `section`: the numbered part of a page that a link can cite.
 - `breadcrumb`, `tabs`, `pagination`: navigation between pages and views.
 - `icon`: the icons used for the trailing arrow and the external-site mark.
 - `visually-hidden-text`: the hidden "(opens in a new tab)" text.

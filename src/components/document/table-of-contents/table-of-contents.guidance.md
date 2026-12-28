@@ -2,7 +2,7 @@
 
 - Open a report of more than 12 pages or a policy document of more than 6 pages.
 - List the sections, the appendices, and the list of figures of a guide that readers print or file as a PDF.
-- Link to the headings of a long HTML report, where each entry is a link.
+- Give the reader of a long page a list of its sections at the start. Each entry is a link.
 
 ## When not to use
 
@@ -13,13 +13,13 @@
 
 ## Content rules
 
-1. The heading is the word "Contents". It has no number and no final period.
-2. List the executive summary first, without a number. List the numbered sections next, in order. List the appendices last.
-3. A level 1 entry shows its number, a space, and the title: "3 Cost by account". A level 2 entry shows "3.1 Spend by project".
-4. An entry repeats the heading text exactly as it is written in the document.
-5. The list has at most 2 levels and at most 30 entries on one page.
-6. Page numbers are the printed page numbers. The cover is page 1 and carries no number.
-7. Check that each page number matches the page where the heading appears before the document is issued.
+1. The entries come from the `section` elements of the page. To change an entry, change the heading of its section.
+2. The heading is the word "Contents", which it has by itself in the language of the page.
+3. List 2 levels. Use `depth="3"` only for a guide that readers search by its smallest parts.
+4. Put the summary first and the appendices last in the document. The list has the same order.
+5. Set `pages` only for a document on `document-page` sheets. All the sheets must be in the page, because the number is the position of the sheet. The cover is page 1.
+6. Name the element that holds the sections with `for` when the page has more than one document.
+7. A table on paper whose sections are in another file is written by hand with the classes of this item: `cf-table-of-contents__entry`, `__link`, `__title`, `__leader` and `__page`.
 
 ## Accessibility
 
@@ -32,7 +32,7 @@
 
 ## Related items
 
-- `section-number`: the number in each title.
+- `section`: gives the entries, their numbers and their order.
+- `in-page-navigation`: a list beside the text that marks the section in view.
 - `page-number`: the page number as printed in the footer.
-- `running-header-and-footer`: the page furniture on the contents page.
 - `document-page`: the sheet that holds the block on its own page.

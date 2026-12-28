@@ -5744,7 +5744,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 ## Accessibility
 
-- 1.3.1 Info and relationships: the frame is a \`section\` that is labelled by its title. The title is an \`h2\` in a deck page that has its own \`h1\`.
+- 1.3.1 Info and relationships: the frame is a [\`section\`](?path=/docs/components-content-section--docs) that is labelled by its title. The title is an \`h2\` in a deck page that has its own \`h1\`.
 - 1.4.3 Contrast (minimum): every text color meets 4.5:1 on its surface in both modes, including the Brand variant.
 - 1.4.4 Resize text: the body text stays readable at 200 percent because the frame grows taller below 800 px.
 - 1.1.1 Non-text content: the brand band is decoration and carries \`aria-hidden="true"\`.
@@ -5886,7 +5886,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - The page of a printed document: use [\`page-number\`](?path=/docs/components-document-page-number--docs).
-- The number of a section: use [\`section-number\`](?path=/docs/components-document-section-number--docs).
+- The number of a section: use [\`section\`](?path=/docs/components-content-section--docs), which numbers itself.
 - The title slide: it shows no number.
 
 ## Content rules

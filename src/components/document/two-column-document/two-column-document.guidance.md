@@ -6,16 +6,16 @@
 
 ## When not to use
 
-- A report with long sections, tables, or figures: use `report-section` on `document-page` sheets, which have a line length that suits long text.
+- A report with long sections, tables, or figures: use a `section` for each on `document-page` sheets, which have a line length that suits long text.
 - One page of key facts: use `one-pager`.
-- Text that is mostly tables: use `appendix-section`.
+- Text that is mostly tables: use an appendix, which is a `section` with letters.
 - A document that is read mostly in Google Docs pageless mode, where columns do not apply.
 
 ## Content rules
 
 1. The publication name is the same on every issue: "Example Company Service Update". The issue line reads "November 2026 | Issue 11".
 2. An article heading states the news in at most 10 words: "Example Company Services portal opens November 16".
-3. An article is at most 180 words. A longer article becomes a `report-section` and the newsletter links to it.
+3. An article is at most 180 words. A longer article becomes a `section` of a report and the newsletter links to it.
 4. The first sentence of an article states the news and the date.
 5. A newsletter has 3 to 8 articles. The articles are in descending order of importance.
 6. A column line holds about 46 characters, which is the low end of the content measure. The layout accepts this measure and does not reduce the type size to widen it.
@@ -37,7 +37,7 @@
 
 ## Related items
 
-- `report-section`: for long sections.
+- `section`: for long sections.
 - `one-pager`: for one page of facts.
 - `divider`, `running-header-and-footer`, `page-number`: the parts.
 - `callout`, `table`, `figure-and-caption`: spanning blocks.

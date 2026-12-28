@@ -108,6 +108,7 @@ export const spanish: Record<TextKey, Text> = {
   connectorNoWay: '{from} y {to}',
   connectorStep: 'Paso {step}',
   contact: 'Contacto',
+  contents: 'Contenido',
   continue: 'Continuar',
   copied: 'Copiado',
   copy: 'Copiar',

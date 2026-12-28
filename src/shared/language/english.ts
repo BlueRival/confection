@@ -108,6 +108,7 @@ export const english = {
   connectorNoWay: '{from} and {to}',
   connectorStep: 'Step {step}',
   contact: 'Contact',
+  contents: 'Contents',
   continue: 'Continue',
   copied: 'Copied',
   copy: 'Copy',

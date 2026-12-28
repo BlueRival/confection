@@ -130,6 +130,7 @@ export const arabic: Record<TextKey, Text> = {
   connectorNoWay: '{from} و{to}',
   connectorStep: 'الخطوة {step}',
   contact: 'جهة الاتصال',
+  contents: 'المحتويات',
   continue: 'متابعة',
   copied: 'تم النسخ',
   copy: 'نسخ',
