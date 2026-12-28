@@ -6,6 +6,13 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.21.0 - 2026-12-28
+
+- Added: a section that numbers itself, at any depth, with digits, letters or roman numerals.
+- Added: a link that shows the number or the heading of a section of the page.
+- Changed: the table of contents takes its entries from the sections of the page. To upgrade: use `<cf-table-of-contents>` with `<cf-section>` elements. A table written by hand with the classes `cf-table-of-contents__*` still works.
+- Changed: `section-number`, `report-section` and `appendix-section` are gone. To upgrade: use `<cf-section heading="...">`, which writes the number itself. An appendix is `<cf-section numbering="letters" number-label="Appendix" heading="...">`, and a line below the heading is the setting `ruled`. Write a conclusion as `cf-lead-paragraph` and a source as `cf-caption-text`.
+
 ## 0.20.0 - 2026-12-28
 
 - Added: a sequence diagram that draws itself from its participants and messages.
