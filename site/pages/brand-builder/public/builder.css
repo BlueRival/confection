@@ -1,0 +1,121 @@
+html,
+body {
+  block-size: 100%;
+  margin: 0;
+}
+body {
+  background: var(--cf-color-background-canvas);
+  color: var(--cf-color-text-primary);
+  font-family: var(--cf-font-body-family, sans-serif);
+}
+[hidden] {
+  display: none !important;
+}
+.builder {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+.builder__title {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.builder__wait {
+  margin: 0;
+  padding: 24px;
+}
+.builder__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  padding: 12px 16px;
+}
+.builder__bar cf-select {
+  flex: 1 1 12rem;
+  max-inline-size: 20rem;
+}
+.builder__split {
+  flex: 1;
+  min-block-size: 0;
+}
+.builder__result .builder__bar {
+  padding: 0 0 12px;
+}
+.builder__form,
+.builder__result {
+  box-sizing: border-box;
+  block-size: 100%;
+  overflow: auto;
+  padding: 0 16px 16px;
+}
+.builder__result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  container-type: size;
+}
+.builder__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: stretch;
+}
+.builder__fields > cf-button {
+  align-self: start;
+}
+.builder__item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: var(--cf-border-width-thin, 1px) solid var(--cf-color-border-container);
+  border-radius: var(--cf-radius-container, 4px);
+}
+.builder__item-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.builder__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: start;
+}
+.builder__label {
+  font-weight: 600;
+}
+.builder__hint {
+  margin: 0;
+  color: var(--cf-color-text-secondary);
+}
+.builder__list {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+.builder__preview {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: calc(100cqb - 10rem);
+  min-block-size: 20rem;
+  border: 1px solid var(--cf-color-border-container);
+}
+@media (max-width: 52rem) {
+  .builder__bar {
+    gap: 8px;
+  }
+  .builder__bar cf-select {
+    flex-basis: 100%;
+    max-inline-size: none;
+  }
+  .builder__preview {
+    min-block-size: 24rem;
+  }
+}

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { CODE_COLOR_CHOICES_FILE, parseCodeColorChoices } from '../../boundaries/code-color-choices.ts';
-import { registryOf } from '../../lib/engines/registry.ts';
+import { registryOf } from '../../lib/engines/stock-registry.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { describeCodeColors, surfaceTokenOf } from './code-colors.ts';
 

@@ -6,7 +6,7 @@ import { filled } from '../../boundaries/filled.ts';
 import { parsed } from '../../pipeline/schemas.ts';
 import type { BandStyle, NormalizedConfig } from './config.ts';
 import type { Registry } from './registry.ts';
-import { stockFileName } from '../../pipeline/stock-folder.ts';
+import { stockFileName } from '../../pipeline/stock-file-name.ts';
 
 const FILE = 'token-descriptions.json';
 const text = z.string().min(1);

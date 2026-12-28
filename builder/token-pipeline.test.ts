@@ -1,9 +1,6 @@
 // What the token steps give each other for three configs: no config at all, a config with one color and system fonts, and a config with brand colors,
 // web fonts, another prefix, and other family names. Each config runs through the engines and the token files once.
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { tokenValuesSchema } from './boundaries/token-values.ts';
 import { libraryValuesSchema } from './boundaries/library-values.ts';
 import { parseCodeColorChoices, CODE_COLOR_CHOICES_FILE } from './boundaries/code-color-choices.ts';
@@ -16,7 +13,7 @@ import { bandStopsOf, bandStopsRule } from './builders/values/band-stops.ts';
 import { buildValues } from './builders/values/build-values.ts';
 import { fixtureConfig, runTokens } from './fixtures/token-pipeline.ts';
 import type { TokenRun } from './fixtures/token-pipeline.ts';
-import { registryOf } from './lib/engines/registry.ts';
+import { registryOf } from './lib/engines/stock-registry.ts';
 import { STOCK_FOLDER } from './pipeline/stock-folder.ts';
 
 const CASES = [
@@ -32,7 +29,6 @@ const CASES = [
 ] as const;
 
 const registry = registryOf(STOCK_FOLDER);
-let base = '';
 const runs = new Map<string, TokenRun>();
 const runOf = (name: string): TokenRun => {
   const run = runs.get(name);
@@ -43,13 +39,9 @@ const runOf = (name: string): TokenRun => {
 };
 
 beforeAll(() => {
-  base = fs.mkdtempSync(path.join(os.tmpdir(), 'token-pipeline-'));
   for (const one of CASES) {
-    runs.set(one.name, runTokens(fixtureConfig(one.fixture), path.join(base, one.prefix)));
+    runs.set(one.name, runTokens(fixtureConfig(one.fixture)));
   }
-});
-afterAll(() => {
-  fs.rmSync(base, { recursive: true });
 });
 
 // A space is written in rem, and a token that points at one in px. The default text size of a page makes them the same length.

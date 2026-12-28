@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { dtcgColor } from './color.ts';
 import { descriptions } from './descriptions.ts';
 import type { Registry } from './registry.ts';
-import { stockFileName } from '../../pipeline/stock-folder.ts';
+import { stockFileName } from '../../pipeline/stock-file-name.ts';
 import { parsed } from '../../pipeline/schemas.ts';
 import type { TokenTree } from '../../boundaries/token-tree.ts';
 import { elevationNameSchema, type NormalizedConfig } from './config.ts';

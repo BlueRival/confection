@@ -125,8 +125,7 @@ afterAll(() => removeWhole(base));
 // Everything that a library gets from the theme of a config, as text, and what the build says.
 async function made(raw: object): Promise<{ readonly library: string; readonly report: readonly string[] }> {
   const config = parseConfig(raw);
-  const work = fs.mkdtempSync(path.join(base, 'theme-'));
-  const { data, report, ...theme } = await makeTheme(config, { work, codeBlockSheet, references: base });
+  const { data, report, ...theme } = await makeTheme(config, { codeBlockSheet, references: base });
   return { library: JSON.stringify([theme, buildValues(config, data), fontFamiliesOf(data)]), report };
 }
 

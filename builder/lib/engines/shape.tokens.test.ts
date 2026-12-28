@@ -3,7 +3,7 @@ import { tokenTreeSchema } from '../../boundaries/token-tree.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { parseConfig } from '../../config/parse-config.ts';
 import { normalizeConfig } from './config.ts';
-import { registryOf } from './registry.ts';
+import { registryOf } from './stock-registry.ts';
 import { borderFile, shapeFile } from './shape.tokens.ts';
 import { flatten } from './tokens.ts';
 

@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { parseTokenTree } from '../../boundaries/token-tree.ts';
 import { parseConfig } from '../../config/parse-config.ts';
-import { STOCK_FOLDER, stockFileName } from '../../pipeline/stock-folder.ts';
+import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
+import { stockFileName } from '../../pipeline/stock-file-name.ts';
 import { parseTokenRoles } from '../../pipeline/token-roles.ts';
 import { normalizeConfig } from './config.ts';
 import type { NormalizedConfig } from './config.ts';
 import type { Writable } from './json.ts';
 import { cssStack, fontData, fontFile, renamePrefix, typeFile, untestedReport, weightReport } from './fonts.ts';
-import { registryOf } from './registry.ts';
+import { registryOf } from './stock-registry.ts';
 import type { Registry } from './registry.ts';
 import type { JsonValue } from '../../pipeline/schemas.ts';
 

@@ -2,7 +2,7 @@
 
 ### One set of styles for every component
 
-Set your brand colors, fonts, corner radius and line thickness in one file. When you build the library, confection applies those settings to every component.
+Set your brand colors, fonts, corner radius and line thickness in one file, by hand or in the [brand builder](/oss/confection/brand-builder). When you build the library, confection applies those settings to every component.
 
 ### The same components across frameworks
 

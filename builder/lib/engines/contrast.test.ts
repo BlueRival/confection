@@ -7,7 +7,7 @@ import { describeFailure } from './contrast.ts';
 import type { ContrastFailure } from './contrast.ts';
 import { checkContrast, generateTokens } from './index.ts';
 import { HUE_DRIFTS, RAMP_CHROMAS } from '../../config/names.ts';
-import { registryOf } from './registry.ts';
+import { registryOf } from './stock-registry.ts';
 
 const registry = registryOf(STOCK_FOLDER);
 const roles = parseTokenRoles(registry.text('token-roles.json'));

@@ -29,7 +29,8 @@ import { transform } from 'esbuild';
 import { emailModuleTypes, emailTemplatesModule, layoutTemplates } from './builders/email/email-templates.ts';
 import type { TemplateFiles } from './builders/email/email-templates.ts';
 import { readEmailTemplates } from './builders/email/read-email-templates.ts';
-import { makeTheme, SOURCE_PREFIX, writeAll } from './make-theme.ts';
+import { makeTheme, writeAll } from './make-theme.ts';
+import { SOURCE_PREFIX } from './theme.ts';
 
 // How the names of the files end that are beside the source and are not part of what a build compiles: a spec file and a test file test the source, and a file of
 // samples and an example hold elements as a page would use them. The tsconfig.json of the folder is for editors and the linter, and extends a file outside the source.

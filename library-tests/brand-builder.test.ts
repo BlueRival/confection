@@ -1,0 +1,110 @@
+// The brand builder of the website in each engine: a visitor customizes a theme, sees the change in the sample components, and downloads the brand file.
+import fs from 'node:fs';
+import path from 'node:path';
+import { build } from 'esbuild';
+import type { Browser, Page } from 'playwright';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { stockTextOf } from '../builder/site-demo/brand-builder/stock-text.ts';
+import { ENGINE_NAMES, launch } from './engines.ts';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const PAGES = path.join(ROOT, 'site', 'pages');
+const LIBRARY = path.join(PAGES, 'brand-builder', 'public', 'library');
+const ORIGIN = 'https://demo.test';
+const ADDRESS = '/oss/confection/brand-builder/_assets/builder';
+const TYPES: Readonly<Record<string, string>> = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.woff2': 'font/woff2',
+};
+// The page of the website around the builder: its frame, and the address with the theme.
+const AROUND = `<!doctype html><style>iframe{width:1300px;height:850px}</style><iframe src="${ADDRESS}"></iframe>`;
+
+// The website serves a page without .html at its end.
+function fileOf(pathname: string): string {
+  const [, page = '', file = ''] = /^\/oss\/confection\/([a-z-]+)\/_assets\/(.*)$/u.exec(pathname) ?? [];
+  const found = path.join(PAGES, page, 'public', file);
+  return path.extname(found) === '' ? `${found}.html` : found;
+}
+
+describe('the files of the brand builder', () => {
+  it('are those that its source and the stock give', async () => {
+    const stock = stockTextOf(path.join(ROOT, 'builder', 'stock'), path.join(ROOT, 'src', 'components', 'content', 'code-block', 'code-block.css'));
+    expect(fs.readFileSync(path.join(LIBRARY, 'stock.json'), 'utf8')).toBe(`${JSON.stringify(stock)}\n`);
+    const { outputFiles } = await build({
+      entryPoints: [path.join(ROOT, 'builder', 'site-demo', 'brand-builder', 'page', 'start.ts')],
+      bundle: true,
+      format: 'esm',
+      platform: 'browser',
+      target: 'es2022',
+      minify: true,
+      write: false,
+    });
+    expect(fs.readFileSync(path.join(LIBRARY, 'builder.js'), 'utf8') === outputFiles[0]?.text).toBe(true);
+  });
+});
+
+describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => {
+  let browser: Browser;
+  let page: Page;
+  const faults: string[] = [];
+
+  beforeAll(async () => {
+    browser = await launch(engine);
+    page = await browser.newPage({ viewport: { width: 1350, height: 900 } });
+    page.on('pageerror', ({ message }) => faults.push(message));
+    await page.route('**/*', (route) => {
+      const { pathname } = new URL(route.request().url());
+      if (pathname === '/') {
+        return route.fulfill({ contentType: 'text/html', body: AROUND });
+      }
+      const file = fileOf(pathname);
+      if (!fs.existsSync(file)) {
+        faults.push(`asked for ${route.request().url()}`);
+        return route.abort();
+      }
+      return route.fulfill({ contentType: TYPES[path.extname(file)] ?? 'text/plain', body: fs.readFileSync(file) });
+    });
+  });
+  afterAll(() => browser.close());
+
+  it('customizes the theme of the address and downloads its brand file', async () => {
+    await page.goto(`${ORIGIN}/?theme=harbor`);
+    const builder = page.frameLocator('iframe');
+    const button = builder.frameLocator('#preview').getByRole('button', { name: 'New order' });
+    const look = (): Promise<string> =>
+      button.evaluate((one) => {
+        const { backgroundImage, fontFamily } = getComputedStyle(one);
+        return `${/rgb\([^)]*\)/u.exec(backgroundImage)?.[0] ?? ''} ${fontFamily.split(',')[0] ?? ''}`;
+      });
+    await expect.poll(look).toBe('rgb(11, 37, 69) Inter');
+    await builder.getByRole('textbox', { name: 'Color', exact: true }).first().fill('#7A1F5C');
+    await expect.poll(look).toBe('rgb(122, 31, 92) Inter');
+    await builder.getByRole('radio', { name: 'Dark' }).click();
+    await expect.poll(look).not.toBe('rgb(122, 31, 92) Inter');
+    const [file] = await Promise.all([page.waitForEvent('download'), builder.getByRole('button', { name: 'Download brand file' }).click()]);
+    expect(file.suggestedFilename()).toBe('harbor.json');
+    expect(JSON.parse(fs.readFileSync(await file.path(), 'utf8'))).toMatchObject({
+      color: { seeds: { keys: [{ hex: '#7A1F5C' }, { hex: '#B8860B' }] } },
+    });
+    expect(faults).toEqual([]);
+  });
+
+  it('opens a brand file, and hears what is wrong with one', async () => {
+    const builder = page.frameLocator('iframe');
+    const open = async (text: string): Promise<void> => {
+      await builder.locator('#file').setInputFiles({ name: 'lake.json', mimeType: 'application/json', buffer: Buffer.from(text) });
+    };
+    await open('{"name":"Lake","shape":{"corners":5}}');
+    await builder.getByRole('button', { name: 'Replace brand' }).click();
+    const problem = builder.locator('#problems');
+    await problem.waitFor({ state: 'visible' });
+    expect(await problem.innerText()).toContain('Card corner radius (px)');
+    await open('{"name":"Lake","shape":{"corners":8}}');
+    await problem.waitFor({ state: 'hidden' });
+    await builder.getByRole('tab', { name: 'Brand file' }).click();
+    await expect.poll(() => builder.locator('cf-code-block#code').textContent()).toContain('"corners": 8');
+  });
+});

@@ -5,12 +5,12 @@ import { contrast, rgbToHex } from './color.ts';
 import { colorRamp, neutralRamp, GRADES } from './ramps.ts';
 import type { RampStyle } from './ramps.ts';
 import { RESERVED, ROLE_BY_POSITION } from './config.ts';
-import { stockFileName } from '../../pipeline/stock-folder.ts';
+import { stockFileName } from '../../pipeline/stock-file-name.ts';
 import { z } from 'zod';
 import { parsed } from '../../pipeline/schemas.ts';
 import { known } from '../../pipeline/known.ts';
 import { messageOf } from '../../pipeline/builder-error.ts';
-import { seedsFromLogo } from './logo-seeds.ts';
+import type { LogoColor } from './logo-colors.ts';
 import { filled } from '../../boundaries/filled.ts';
 import { descriptions } from './descriptions.ts';
 import type { Descriptions } from './descriptions.ts';
@@ -43,10 +43,12 @@ type Family = {
 type Anchor = { readonly label: string; readonly seed: Seed };
 type Namer = (...candidates: (string | undefined)[]) => string;
 type Tint = 'none' | 'low' | 'medium';
+/** Gives the key colors of the logo that a config names, strongest first. */
+export type ReadLogo = (reference: string) => readonly LogoColor[];
 type NeutralHue = 'primary' | 'warm' | 'cool' | 'none';
 type Fit = 'keep' | 'snap' | 'strict';
 type Harmony = keyof typeof HARMONY_STEP;
-type Context = { readonly readReference?: ((reference: string) => Buffer) | undefined };
+type Context = { readonly colorsOfLogo?: ReadLogo | undefined };
 /** What the config says of the neutral. A hue from a hex or a family comes before one by name. */
 type NeutralChoice = { readonly tint: Tint; readonly hue: NeutralHue; readonly hueHex?: string | undefined; readonly hueFrom?: string | undefined };
 type Neutral = { readonly tint: Tint; readonly hueFrom: string; readonly hueHex: string; readonly hue: number; readonly explicitHue?: true };
@@ -191,9 +193,9 @@ function readSeeds(spec: ColorSection['seeds'], context: Context, report: string
   return spec.keys.map((k, i) => ({ hex: normalizeHexInput(k?.hex, `seeds.keys[${i}].hex`), name: k?.name }));
 }
 
-function colorsOfLogo(reference: string, read: (reference: string) => Buffer): ReturnType<typeof seedsFromLogo> {
+function readLogo(reference: string, read: ReadLogo): readonly LogoColor[] {
   try {
-    return seedsFromLogo(read(reference));
+    return read(reference);
   } catch (error) {
     return fail('seeds.logo', `${reference}: ${messageOf(error)}`);
   }
@@ -204,10 +206,10 @@ function seedsFromLogoFile(spec: NonNullable<ColorSection['seeds']>, context: Co
   if (reference === undefined) {
     return fail('seeds.logo', 'name the file of the logo, an SVG or a PNG');
   }
-  if (typeof context.readReference !== 'function') {
+  if (context.colorsOfLogo === undefined) {
     return fail('seeds.logo', 'the logo cannot be read because no reader was given');
   }
-  const clusters = colorsOfLogo(reference, context.readReference);
+  const clusters = readLogo(reference, context.colorsOfLogo);
   const list = clusters.map((c, i) => `${i + 1}. ${c.hex} (${(c.share * 100).toFixed(1)} percent)`).join(', ');
   report.push(`Key colors read from the logo ${reference}, strongest first: ${list}.`);
   return clusters.map((c) => ({ hex: c.hex }));
@@ -568,8 +570,8 @@ function passThrough(color: ColorSection): Passed {
 }
 
 /**
- * The explicit form of the color section that is made from key colors (seeds), with what was derived in the report and the names of the key colors. A seed logo is
- * read through `readReference`, from the file that the section names.
+ * The explicit form of the color section that is made from key colors (seeds), with what was derived in the report and the names of the key colors. The key colors
+ * of a logo come from `colorsOfLogo`, which gets the reference that the section names.
  */
 export function deriveExplicit(
   colorSection: ColorSection,

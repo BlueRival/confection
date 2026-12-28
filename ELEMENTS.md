@@ -214,6 +214,7 @@ each spec file.
 | inputs/checkbox                              | [elements/components/inputs/checkbox.md](elements/components/inputs/checkbox.md)                                                           |
 | inputs/checkbox-group                        | [elements/components/inputs/checkbox-group.md](elements/components/inputs/checkbox-group.md)                                               |
 | inputs/clock-face                            | [elements/components/inputs/clock-face.md](elements/components/inputs/clock-face.md)                                                       |
+| inputs/color-picker                          | [elements/components/inputs/color-picker.md](elements/components/inputs/color-picker.md)                                                   |
 | inputs/combobox                              | [elements/components/inputs/combobox.md](elements/components/inputs/combobox.md)                                                           |
 | inputs/date-picker                           | [elements/components/inputs/date-picker.md](elements/components/inputs/date-picker.md)                                                     |
 | inputs/date-range-picker                     | [elements/components/inputs/date-range-picker.md](elements/components/inputs/date-range-picker.md)                                         |

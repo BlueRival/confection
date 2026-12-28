@@ -6,11 +6,13 @@ confection is a free, open source tool that builds a component library from one 
 
 <p class="confection-intro">Each has its own brand file, and everything below is built from the same code. Pick a theme in any section to see what the brand file changes.</p>
 
+<p class="confection-intro">A color that works in a header can be hard to read on a button. Try your own colors on both in the <a href="/oss/confection/brand-builder">brand builder</a>.</p>
+
 <ul class="confection-cards">
 <li class="confection-card confection-look-harbor">
 <ul class="confection-card-colors"><li><strong>Primary</strong><span>Navy</span><span>#0B2545</span></li><li><strong>Secondary</strong><span>Gold</span><span>#B8860B</span></li></ul>
 <h4>Harbor</h4>
-<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the brand file</a></p>
+<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/harbor.json" download="harbor.json">Download the brand file</a> <a href="/oss/confection/brand-builder?theme=harbor" target="_blank">Customize this Theme</a></p>
 <h5>Fonts</h5>
 <dl class="confection-card-fonts">
 <div><dt>Headings</dt><dd class="confection-font-heading">Source Serif 4</dd></div>
@@ -31,7 +33,7 @@ confection is a free, open source tool that builds a component library from one 
 <li class="confection-card confection-look-orchard">
 <ul class="confection-card-colors"><li><strong>Primary</strong><span>Green</span><span>#2E7D32</span></li><li><strong>Secondary</strong><span>Orange</span><span>#EF6C00</span></li></ul>
 <h4>Orchard</h4>
-<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/orchard.json" download="orchard.json">Download the brand file</a></p>
+<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/orchard.json" download="orchard.json">Download the brand file</a> <a href="/oss/confection/brand-builder?theme=orchard" target="_blank">Customize this Theme</a></p>
 <h5>Fonts</h5>
 <dl class="confection-card-fonts">
 <div><dt>Headings</dt><dd class="confection-font-heading">Poppins</dd></div>
@@ -52,7 +54,7 @@ confection is a free, open source tool that builds a component library from one 
 <li class="confection-card confection-look-voltage">
 <ul class="confection-card-colors"><li><strong>Primary</strong><span>Purple</span><span>#7A1FA2</span></li><li><strong>Secondary</strong><span>Pink</span><span>#D81B60</span></li></ul>
 <h4>Voltage</h4>
-<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/voltage.json" download="voltage.json">Download the brand file</a></p>
+<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/voltage.json" download="voltage.json">Download the brand file</a> <a href="/oss/confection/brand-builder?theme=voltage" target="_blank">Customize this Theme</a></p>
 <h5>Fonts</h5>
 <dl class="confection-card-fonts">
 <div><dt>Headings</dt><dd class="confection-font-heading">Montserrat</dd></div>
@@ -73,7 +75,7 @@ confection is a free, open source tool that builds a component library from one 
 <li class="confection-card confection-look-gazette">
 <ul class="confection-card-colors"><li><strong>Primary</strong><span>Black</span><span>#111111</span></li><li><strong>Secondary</strong><span>Red</span><span>#C8102E</span></li></ul>
 <h4>Gazette</h4>
-<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/gazette.json" download="gazette.json">Download the brand file</a></p>
+<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/gazette.json" download="gazette.json">Download the brand file</a> <a href="/oss/confection/brand-builder?theme=gazette" target="_blank">Customize this Theme</a></p>
 <h5>Fonts</h5>
 <dl class="confection-card-fonts">
 <div><dt>Headings</dt><dd class="confection-font-heading">Aleo</dd></div>
@@ -94,7 +96,7 @@ confection is a free, open source tool that builds a component library from one 
 <li class="confection-card confection-look-lagoon">
 <ul class="confection-card-colors"><li><strong>Primary</strong><span>Teal</span><span>#00757F</span></li><li><strong>Secondary</strong><span>Coral</span><span>#FF7A66</span></li></ul>
 <h4>Lagoon</h4>
-<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/lagoon.json" download="lagoon.json">Download the brand file</a></p>
+<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/lagoon.json" download="lagoon.json">Download the brand file</a> <a href="/oss/confection/brand-builder?theme=lagoon" target="_blank">Customize this Theme</a></p>
 <h5>Fonts</h5>
 <dl class="confection-card-fonts">
 <div><dt>Headings</dt><dd class="confection-font-heading">Manrope</dd></div>
@@ -115,7 +117,7 @@ confection is a free, open source tool that builds a component library from one 
 <li class="confection-card confection-look-android">
 <ul class="confection-card-colors"><li><strong>Primary</strong><span>Purple</span><span>#6750A4</span></li><li><strong>Secondary</strong><span>Gray purple</span><span>#625B71</span></li></ul>
 <h4>Android</h4>
-<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/android.json" download="android.json">Download the brand file</a></p>
+<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/android.json" download="android.json">Download the brand file</a> <a href="/oss/confection/brand-builder?theme=android" target="_blank">Customize this Theme</a></p>
 <h5>Fonts</h5>
 <dl class="confection-card-fonts">
 <div><dt>Headings</dt><dd class="confection-font-heading">Roboto</dd></div>
@@ -137,7 +139,7 @@ confection is a free, open source tool that builds a component library from one 
 <li class="confection-card confection-look-ios">
 <ul class="confection-card-colors"><li><strong>Primary</strong><span>Blue</span><span>#0088FF</span></li><li><strong>Secondary</strong><span>Green</span><span>#34C759</span></li></ul>
 <h4>iOS</h4>
-<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/ios.json" download="ios.json">Download the brand file</a></p>
+<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/ios.json" download="ios.json">Download the brand file</a> <a href="/oss/confection/brand-builder?theme=ios" target="_blank">Customize this Theme</a></p>
 <h5>Fonts</h5>
 <dl class="confection-card-fonts">
 <div><dt>Headings</dt><dd class="confection-font-heading">System UI</dd></div>
@@ -159,7 +161,7 @@ confection is a free, open source tool that builds a component library from one 
 <li class="confection-card confection-look-material">
 <ul class="confection-card-colors"><li><strong>Primary</strong><span>Blue</span><span>#1976D2</span></li><li><strong>Secondary</strong><span>Purple</span><span>#9C27B0</span></li></ul>
 <h4>Material</h4>
-<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/material.json" download="material.json">Download the brand file</a></p>
+<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/material.json" download="material.json">Download the brand file</a> <a href="/oss/confection/brand-builder?theme=material" target="_blank">Customize this Theme</a></p>
 <h5>Fonts</h5>
 <dl class="confection-card-fonts">
 <div><dt>Headings</dt><dd class="confection-font-heading">Roboto</dd></div>
@@ -181,7 +183,7 @@ confection is a free, open source tool that builds a component library from one 
 <li class="confection-card confection-look-nebular">
 <ul class="confection-card-colors"><li><strong>Primary</strong><span>Blue</span><span>#3366FF</span></li><li><strong>Secondary</strong><span>Light blue</span><span>#0095FF</span></li></ul>
 <h4>Nebular</h4>
-<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/nebular.json" download="nebular.json">Download the brand file</a></p>
+<p class="confection-card-file"><a href="/oss/confection/overview/_assets/brands/nebular.json" download="nebular.json">Download the brand file</a> <a href="/oss/confection/brand-builder?theme=nebular" target="_blank">Customize this Theme</a></p>
 <h5>Fonts</h5>
 <dl class="confection-card-fonts">
 <div><dt>Headings</dt><dd class="confection-font-heading">Open Sans</dd></div>

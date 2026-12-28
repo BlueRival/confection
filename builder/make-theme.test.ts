@@ -9,8 +9,7 @@ import { removeWhole } from './pipeline/remove-tree.ts';
 
 const codeBlockSheet = path.join(import.meta.dirname, '..', 'src', 'components', 'content', 'code-block', 'code-block.css');
 let base = '';
-const themeOf = (logo: string) =>
-  makeTheme(parseConfig({ color: { seeds: { from: 'logo', logo } } }), { work: path.join(base, 'work'), codeBlockSheet, references: base });
+const themeOf = (logo: string) => makeTheme(parseConfig({ color: { seeds: { from: 'logo', logo } } }), { codeBlockSheet, references: base });
 
 beforeAll(() => {
   base = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'make-theme-'));

@@ -29,6 +29,7 @@ import { CandlePointFocus } from "./components/data-visualization/candlestick-ch
 import { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 import { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
+import { ColorChoice } from "./components/inputs/color-picker/color-picker.types";
 import { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 import { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
 import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
@@ -122,6 +123,7 @@ export { CandlePointFocus } from "./components/data-visualization/candlestick-ch
 export { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 export { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
+export { ColorChoice } from "./components/inputs/color-picker/color-picker.types";
 export { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 export { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
 export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
@@ -2462,6 +2464,97 @@ export namespace Components {
           * @default ''
          */
         "syntax": string;
+    }
+    /**
+     * A field for a color. The user types or pastes a code, such as `#3366cc` or `rgb(51 102 204)`, or opens a popup with an area for how strong and
+     * how bright the color is, a slider for its hue, and colors to choose from. With `opacity` a second slider sets how opaque the color is. The control
+     * submits a hex code of 6 digits, or of 8 digits when the color is not fully opaque.
+     * @fires input - While the user types or moves a control.
+     * @fires change - When the user commits a color, by leaving the field, letting go of a control, or choosing one of the colors.
+     */
+    interface CfColorPicker {
+        /**
+          * Closes the popup. With `restoreFocus`, focus returns to the button that opened it.
+         */
+        "close": (options?: { restoreFocus?: boolean; }) => Promise<void>;
+        /**
+          * The colors to choose from, as a list of `{ value, label }`: a color code, and its name in words.
+          * @default []
+         */
+        "colors": readonly ColorChoice[];
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel": boolean;
+        /**
+          * Makes the field fill the width of its container.
+          * @default false
+         */
+        "fullWidth": boolean;
+        /**
+          * What is wrong with the answer, in words that state the fix. It is empty when nothing is wrong, and when there is no answer. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds a slider for how opaque the color is. Without it a code of a transparent color is refused.
+          * @default false
+         */
+        "opacity": boolean;
+        /**
+          * Whether the popup is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Opens the popup and moves focus into it, unless the field is disabled or the popup is open.
+         */
+        "show": () => Promise<void>;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
     }
     /**
      * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
@@ -12743,6 +12836,19 @@ declare global {
         prototype: HTMLCfCodeBlockElement;
         new (): HTMLCfCodeBlockElement;
     };
+    /**
+     * A field for a color. The user types or pastes a code, such as `#3366cc` or `rgb(51 102 204)`, or opens a popup with an area for how strong and
+     * how bright the color is, a slider for its hue, and colors to choose from. With `opacity` a second slider sets how opaque the color is. The control
+     * submits a hex code of 6 digits, or of 8 digits when the color is not fully opaque.
+     * @fires input - While the user types or moves a control.
+     * @fires change - When the user commits a color, by leaving the field, letting go of a control, or choosing one of the colors.
+     */
+    interface HTMLCfColorPickerElement extends Components.CfColorPicker, HTMLStencilElement {
+    }
+    var HTMLCfColorPickerElement: {
+        prototype: HTMLCfColorPickerElement;
+        new (): HTMLCfColorPickerElement;
+    };
     interface HTMLCfColumnChooserElementEventMap {
         "cf-columns-change": {
     hidden: string[];
@@ -16118,6 +16224,7 @@ declare global {
         "cf-choropleth-map": HTMLCfChoroplethMapElement;
         "cf-clock-face": HTMLCfClockFaceElement;
         "cf-code-block": HTMLCfCodeBlockElement;
+        "cf-color-picker": HTMLCfColorPickerElement;
         "cf-column-chooser": HTMLCfColumnChooserElement;
         "cf-combo-button": HTMLCfComboButtonElement;
         "cf-combo-chart": HTMLCfComboChartElement;
@@ -18659,6 +18766,89 @@ declare namespace LocalJSX {
           * @default ''
          */
         "syntax"?: string;
+    }
+    /**
+     * A field for a color. The user types or pastes a code, such as `#3366cc` or `rgb(51 102 204)`, or opens a popup with an area for how strong and
+     * how bright the color is, a slider for its hue, and colors to choose from. With `opacity` a second slider sets how opaque the color is. The control
+     * submits a hex code of 6 digits, or of 8 digits when the color is not fully opaque.
+     * @fires input - While the user types or moves a control.
+     * @fires change - When the user commits a color, by leaving the field, letting go of a control, or choosing one of the colors.
+     */
+    interface CfColorPicker {
+        /**
+          * The colors to choose from, as a list of `{ value, label }`: a color code, and its name in words.
+          * @default []
+         */
+        "colors"?: readonly ColorChoice[];
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Makes the field fill the width of its container.
+          * @default false
+         */
+        "fullWidth"?: boolean;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds a slider for how opaque the color is. Without it a code of a transparent color is refused.
+          * @default false
+         */
+        "opacity"?: boolean;
+        /**
+          * Whether the popup is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
     }
     /**
      * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
@@ -28347,6 +28537,21 @@ declare namespace LocalJSX {
         "noCopy": boolean;
         "maxLines": number;
     }
+    interface CfColorPickerAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "floatingLabel": boolean;
+        "opacity": boolean;
+        "fullWidth": boolean;
+        "open": boolean;
+    }
     interface CfColumnChooserAttributes {
         "label": string;
         "align": MenuAlign;
@@ -30090,6 +30295,7 @@ declare namespace LocalJSX {
         "cf-choropleth-map": Omit<CfChoroplethMap, keyof CfChoroplethMapAttributes> & { [K in keyof CfChoroplethMap & keyof CfChoroplethMapAttributes]?: CfChoroplethMap[K] } & { [K in keyof CfChoroplethMap & keyof CfChoroplethMapAttributes as `attr:${K}`]?: CfChoroplethMapAttributes[K] } & { [K in keyof CfChoroplethMap & keyof CfChoroplethMapAttributes as `prop:${K}`]?: CfChoroplethMap[K] };
         "cf-clock-face": Omit<CfClockFace, keyof CfClockFaceAttributes> & { [K in keyof CfClockFace & keyof CfClockFaceAttributes]?: CfClockFace[K] } & { [K in keyof CfClockFace & keyof CfClockFaceAttributes as `attr:${K}`]?: CfClockFaceAttributes[K] } & { [K in keyof CfClockFace & keyof CfClockFaceAttributes as `prop:${K}`]?: CfClockFace[K] };
         "cf-code-block": Omit<CfCodeBlock, keyof CfCodeBlockAttributes> & { [K in keyof CfCodeBlock & keyof CfCodeBlockAttributes]?: CfCodeBlock[K] } & { [K in keyof CfCodeBlock & keyof CfCodeBlockAttributes as `attr:${K}`]?: CfCodeBlockAttributes[K] } & { [K in keyof CfCodeBlock & keyof CfCodeBlockAttributes as `prop:${K}`]?: CfCodeBlock[K] };
+        "cf-color-picker": Omit<CfColorPicker, keyof CfColorPickerAttributes> & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes]?: CfColorPicker[K] } & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes as `attr:${K}`]?: CfColorPickerAttributes[K] } & { [K in keyof CfColorPicker & keyof CfColorPickerAttributes as `prop:${K}`]?: CfColorPicker[K] };
         "cf-column-chooser": Omit<CfColumnChooser, keyof CfColumnChooserAttributes> & { [K in keyof CfColumnChooser & keyof CfColumnChooserAttributes]?: CfColumnChooser[K] } & { [K in keyof CfColumnChooser & keyof CfColumnChooserAttributes as `attr:${K}`]?: CfColumnChooserAttributes[K] } & { [K in keyof CfColumnChooser & keyof CfColumnChooserAttributes as `prop:${K}`]?: CfColumnChooser[K] };
         "cf-combo-button": Omit<CfComboButton, keyof CfComboButtonAttributes> & { [K in keyof CfComboButton & keyof CfComboButtonAttributes]?: CfComboButton[K] } & { [K in keyof CfComboButton & keyof CfComboButtonAttributes as `attr:${K}`]?: CfComboButtonAttributes[K] } & { [K in keyof CfComboButton & keyof CfComboButtonAttributes as `prop:${K}`]?: CfComboButton[K] };
         "cf-combo-chart": Omit<CfComboChart, keyof CfComboChartAttributes> & { [K in keyof CfComboChart & keyof CfComboChartAttributes]?: CfComboChart[K] } & { [K in keyof CfComboChart & keyof CfComboChartAttributes as `attr:${K}`]?: CfComboChartAttributes[K] } & { [K in keyof CfComboChart & keyof CfComboChartAttributes as `prop:${K}`]?: CfComboChart[K] };
@@ -30636,6 +30842,14 @@ declare module "@stencil/core" {
              * word shown), and the syntax (what colors the code) are attributes. With no syntax the code has no color.
              */
             "cf-code-block": LocalJSX.IntrinsicElements["cf-code-block"] & JSXBase.HTMLAttributes<HTMLCfCodeBlockElement>;
+            /**
+             * A field for a color. The user types or pastes a code, such as `#3366cc` or `rgb(51 102 204)`, or opens a popup with an area for how strong and
+             * how bright the color is, a slider for its hue, and colors to choose from. With `opacity` a second slider sets how opaque the color is. The control
+             * submits a hex code of 6 digits, or of 8 digits when the color is not fully opaque.
+             * @fires input - While the user types or moves a control.
+             * @fires change - When the user commits a color, by leaving the field, letting go of a control, or choosing one of the colors.
+             */
+            "cf-color-picker": LocalJSX.IntrinsicElements["cf-color-picker"] & JSXBase.HTMLAttributes<HTMLCfColorPickerElement>;
             /**
              * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
              * table: the page passes the visible columns to the table's `columns`.

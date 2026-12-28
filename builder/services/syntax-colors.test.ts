@@ -3,7 +3,7 @@ import { CODE_COLOR_CHOICES_FILE, SYNTAX_KINDS, codeColorChoicesSchema, parseCod
 import { parseConfig } from '../config/parse-config.ts';
 import { buildRamps, rampsFile } from '../lib/engines/color-ramps.tokens.ts';
 import { normalizeConfig } from '../lib/engines/config.ts';
-import { registryOf } from '../lib/engines/registry.ts';
+import { registryOf } from '../lib/engines/stock-registry.ts';
 import { flatten } from '../lib/engines/tokens.ts';
 import { BuilderError } from '../pipeline/builder-error.ts';
 import { STOCK_FOLDER } from '../pipeline/stock-folder.ts';

@@ -7,7 +7,7 @@ import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { iconSetOf } from '../../config/icon-styles.ts';
 import { normalizeConfig } from './config.ts';
 import { iconSetsOf } from './icon-sets.ts';
-import { registryOf } from './registry.ts';
+import { registryOf } from './stock-registry.ts';
 
 const registry = registryOf(STOCK_FOLDER);
 const sets = iconSetsOf(registry);

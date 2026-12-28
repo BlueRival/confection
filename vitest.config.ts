@@ -22,6 +22,8 @@ export default defineConfig({
         'builder/**/*.spec.ts',
         'builder/compiled/**',
         'builder/font-match/measure-fonts.ts',
+        // The start of the brand builder's page, which library-tests/brand-builder.test.ts opens in the three browsers.
+        'builder/site-demo/brand-builder/page/start.ts',
         'builder/storybook/!(sample-code|format-html|format-css|html-parts).ts',
       ],
       reporter: ['text-summary', 'json-summary', 'lcovonly'],

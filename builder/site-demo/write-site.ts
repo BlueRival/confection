@@ -1,6 +1,7 @@
 // Everything of the folder site that a build writes: the small app of each brand in pages/overview/public/demo/<brand>/, and the demo library of each
-// brand in pages/demo-library/public/library/<brand>/.
+// brand in pages/demo-library/public/library/<brand>/, and the library of the brand builder in pages/brand-builder/public/library/.
 import path from 'node:path';
+import { writeBrandBuilder } from './write-brand-builder.ts';
 import { commandBrowser, writeDemoLibraries } from './write-demo-libraries.ts';
 import { commandBuild, writeDemos } from './write-demos.ts';
 
@@ -12,5 +13,11 @@ export async function writeSite(root: string): Promise<string[]> {
   const browse = commandBrowser(path.join(root, 'node_modules', 'storybook', 'dist', 'bin', 'dispatcher.js'));
   const libraries = path.join(pages, 'demo-library', 'public', 'library');
   const folders = { root, brands: path.join(shown, 'brands'), libraries, work: path.join(root, '.build', 'demo-libraries') };
-  return [...(await writeDemos(shown, build)), ...(await writeDemoLibraries(folders, build, browse))];
+  const builder = {
+    page: path.join(pages, 'brand-builder', 'public'),
+    scripts: path.join(root, 'builder', 'site-demo', 'brand-builder', 'page'),
+    stock: path.join(root, 'builder', 'stock'),
+    codeBlockSheet: path.join(root, 'src', 'components', 'content', 'code-block', 'code-block.css'),
+  };
+  return [...(await writeDemos(shown, build)), ...(await writeDemoLibraries(folders, build, browse)), await writeBrandBuilder(builder, build)];
 }

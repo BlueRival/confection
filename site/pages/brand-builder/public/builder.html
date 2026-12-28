@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/oss/confection/brand-builder/_assets/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Brand builder, confection</title>
+    <link rel="stylesheet" href="library/styles.css" />
+    <link rel="stylesheet" href="library/fonts.css" />
+    <link rel="stylesheet" href="builder.css" />
+    <script type="module" src="library/builder-elements.js"></script>
+    <script type="module" src="library/builder.js"></script>
+  </head>
+  <body>
+    <p id="wait" class="builder__wait" role="status">The brand builder is loading.</p>
+    <main id="builder" class="builder" hidden>
+      <h1 class="builder__title">Brand builder</h1>
+      <div class="builder__bar">
+        <cf-select id="start" label="Starting point" value="new" placeholder="Your brand file"></cf-select>
+        <cf-button id="open" variant="secondary" icon-start="folder-open">Open brand file</cf-button>
+        <input id="file" type="file" accept=".json,application/json" hidden aria-label="Choose a JSON brand file" />
+        <cf-button id="download" icon-start="download">Download brand file</cf-button>
+      </div>
+      <cf-splitter id="split" class="builder__split" label="Resize settings panel" size="40" min="25" max="70">
+        <section slot="start" id="form" class="builder__form" aria-label="Brand settings"></section>
+        <section slot="end" class="builder__result" aria-label="Preview and brand file">
+          <cf-alert-banner id="problems" variant="error" live hidden><ul id="problem-list" class="builder__list"></ul></cf-alert-banner>
+          <cf-tabs label="Preview, brand file and build notes">
+            <cf-tabs-panel label="Preview">
+              <div class="builder__bar">
+                <cf-button-group id="mode" label="Preview color mode" selection="single" value="light">
+                  <cf-button value="light" icon-start="sun">Light</cf-button>
+                  <cf-button value="dark" icon-start="moon">Dark</cf-button>
+                </cf-button-group>
+              </div>
+              <iframe id="preview" class="builder__preview" src="preview" title="Sample page with your brand settings"></iframe>
+            </cf-tabs-panel>
+            <cf-tabs-panel label="Brand file">
+              <div class="builder__fields">
+                <p>
+                  Download this file into your project, then run this command there. It writes the component library to the folder
+                  <code>design-system</code>.
+                </p>
+                <cf-code-block id="command" language="Shell" syntax="shell"></cf-code-block>
+                <cf-code-block id="code" language="JSON" syntax="json"></cf-code-block>
+              </div>
+            </cf-tabs-panel>
+            <cf-tabs-panel label="Build notes">
+              <p>The build reports adjustments such as color changes made to keep text readable.</p>
+              <ul id="notes" class="builder__list"></ul>
+            </cf-tabs-panel>
+          </cf-tabs>
+        </section>
+      </cf-splitter>
+      <cf-confirmation-dialog
+        id="replace"
+        heading="Replace the current brand?"
+        message="Replacing the brand discards unsaved edits. Download the current brand file first to keep them."
+        confirm-label="Replace brand"
+        cancel-label="Keep editing"
+        variant="warning"
+      ></cf-confirmation-dialog>
+    </main>
+  </body>
+</html>
