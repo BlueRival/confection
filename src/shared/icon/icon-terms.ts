@@ -195,6 +195,10 @@ const TERMS_TEXT: Readonly<Record<string, string>> = {
     'audio, sound, loudspeaker, volume, output, music, listen, speakers, hear, playback, noise, announce, broadcast, stereo, loud, speaker box, loud speaker, sound speaker, audio speaker, volume speaker, speaker cone, sound output, play sound, sound on, speaker with waves, sound waves, hear sound, audio output, turn up sound, voice output',
   volume:
     'sound, audio, loudness, speaker, loud, level, volume up, noise, increase sound, amplify, speaker waves, hear, output, gain, sound level, turn up, volume control, volume level, sound volume, sound control, turn up volume, increase volume, louder, raise volume, loud sound, speaker with sound waves, audio level, volume slider, sound on, adjust volume',
+  captions:
+    'subtitles, closed captions, cc, transcript, words, text on screen, speech, dialogue, spoken text, video text, deaf, hard of hearing, subtitle, sdh, caption, translation, foreign language, lyrics, read along, show words',
+  'picture-in-picture':
+    'pip, small window, floating video, mini player, pop out, overlay video, keep watching, floating window, detach, corner video, miniplayer, float, small player, video in corner, pop out player, watch while browsing, inset',
   mute: 'silent, silence, quiet, sound off, no sound, volume off, muted, speaker off, hush, audio off, no audio, disable sound, unsound, mute sound, mute audio, mute microphone, sound muted, speaker muted, volume muted, turn off sound, turn sound off, silent mode, quiet mode, speaker with x, speaker with slash, no volume, audio muted',
   headphones:
     'headset, earphones, earbuds, listen, audio, music, sound, listening, podcast, support, hear, earpiece, wireless, stereo, headphone, dj, over ear headphones, headset audio, ear phones, ear buds, music listening, listen to music, personal audio, audio headset, support headset, customer support, sound headset, music lover, dj headphones',

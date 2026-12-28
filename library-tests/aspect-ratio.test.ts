@@ -1,11 +1,11 @@
-// The shapes in each engine: the box, the image and the video embed keep them at every width, and the content fills them.
+// The shapes in each engine: the box, the image and the player keep them at every width, and the content fills them.
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ENGINE_NAMES, launch } from './engines.ts';
 import { openLibraryPage, readPrefix, registerLibrary } from './open-library.ts';
 
 const PREFIX = readPrefix();
-const TAGS = ['aspect-ratio', 'image', 'video-embed'].map((name) => `${PREFIX}-${name}`);
+const TAGS = ['aspect-ratio', 'image', 'media-player'].map((name) => `${PREFIX}-${name}`);
 const SHAPES = [
   ['16x9', 16 / 9],
   ['9x16', 9 / 16],

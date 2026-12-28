@@ -109,6 +109,8 @@ export const ICON_PATHS = {
   microphone: `<path d="M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>`,
   speaker: `<rect x="6" y="3" width="12" height="18" style="rx:var(--cf-icon-corner-radius)"/><circle cx="12" cy="14.5" r="3.5"/><path style="stroke-linecap:var(--cf-icon-dot-cap)" d="M12 7h.01"/>`,
   volume: `<path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>`,
+  captions: `<rect x="3" y="5" width="18" height="14" style="rx:var(--cf-icon-corner-radius)"/><path d="M10.5 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/>`,
+  'picture-in-picture': `<path d="M20 10V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><rect x="12.5" y="13" width="8.5" height="6" style="rx:var(--cf-icon-corner-radius)"/>`,
   mute: `<path d="M4 9v6h4l5 4V5L8 9zM17 9.5l4.5 5M21.5 9.5l-4.5 5"/>`,
   headphones: `<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14.5" width="4" height="6" style="rx:var(--cf-icon-corner-radius)"/><rect x="16.5" y="14.5" width="4" height="6" style="rx:var(--cf-icon-corner-radius)"/>`,
   book: `<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>`,

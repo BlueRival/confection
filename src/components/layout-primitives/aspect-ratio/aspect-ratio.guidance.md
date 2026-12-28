@@ -7,7 +7,7 @@
 ## When not to use
 
 - A picture with a caption, corners or a border: use `image`. It has the same shapes.
-- A video with a title and a transcript: use `video-embed`. It has the same shapes.
+- A video with a title and a transcript: use `media-player`. It has the same shapes.
 - Text, a form, or a card. Text that is longer than the box is cut off, above all when a reader makes it larger.
 - A chart of this library: it sets its own height with `size`.
 
@@ -29,5 +29,5 @@
 ## Related items
 
 - `image`: a picture with a caption, corners, and a border.
-- `video-embed`: a video with its title, its description, and its transcript.
+- `media-player`: a video with its controls, its title, and its transcript.
 - `grid`: places several boxes in equal columns.
