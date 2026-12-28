@@ -23,6 +23,15 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
     part('media').evaluate((one) =>
       one instanceof HTMLMediaElement ? { time: one.currentTime, isPaused: one.paused } : { time: -1, isPaused: true },
     );
+  // The time that the player shows. A failure also says what the media element does, because without it nobody can tell why a length does not come.
+  const lengthShown = async (): Promise<string> => {
+    const does = await part('media').evaluate((one) =>
+      one instanceof HTMLMediaElement
+        ? `ready ${one.readyState}, network ${one.networkState}, length ${one.duration}, error ${one.error?.message ?? 'none'}`
+        : 'no media element',
+    );
+    return `${await part('time').innerText()} (${does})`;
+  };
   const focused = (): Promise<string> =>
     page.evaluate(() => {
       let active = document.activeElement;
@@ -68,7 +77,7 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
 
   it('shows the captions of the time, and none after the key C', async () => {
     await set({});
-    await expect.poll(() => part('time').innerText()).toContain('0:06');
+    await expect.poll(lengthShown).toContain('0:06');
     await part('play-button').focus();
     await page.keyboard.press('5');
     await expect.poll(() => part('words').innerText()).toBe('Wind in the trees');
@@ -85,7 +94,7 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
         { src: SOUND, heading: 'Second' },
       ],
     });
-    await expect.poll(() => part('time').innerText()).toContain('0:06');
+    await expect.poll(lengthShown).toContain('0:06');
     await part('item').first().focus();
     await page.keyboard.press('5');
     await part('play-button').focus();
@@ -96,7 +105,7 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
 
   it('goes to the chapter that the reader picks from the menu', async () => {
     await set({});
-    await expect.poll(() => part('time').innerText()).toContain('0:06');
+    await expect.poll(lengthShown).toContain('0:06');
     await part('chapters-menu').getByRole('button').click();
     await part('chapters-menu').getByRole('menuitemradio', { name: 'The top' }).click();
     await expect.poll(async () => (await media()).time).toBeGreaterThanOrEqual(4);
