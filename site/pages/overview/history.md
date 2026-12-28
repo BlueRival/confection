@@ -1,3 +1,7 @@
+## 0.35.3 - 2026-12-28
+
+- Fixed: A screen reader says who wrote each message of a chat.
+
 ## 0.35.2 - 2026-12-28
 
 - Added: The library works in Ember 7, from `design-system/ember`.

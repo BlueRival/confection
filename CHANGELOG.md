@@ -6,6 +6,10 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.35.3 - 2026-12-28
+
+- Fixed: A screen reader says who wrote each message of a chat.
+
 ## 0.35.2 - 2026-12-28
 
 - Added: The library works in Ember 7, from `design-system/ember`.
