@@ -1,0 +1,38 @@
+/** A sequence diagram shows who sends what to whom, in the order of time. */
+@layer cf.elements {
+  .cf-sequence-diagram {
+    overflow-x: auto;
+    padding: var(--cf-space-200);
+  }
+
+  /* The grid is the area of the messages, so it has no padding of its own. */
+  .cf-sequence-diagram__drawing {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto var(--_time);
+    align-items: end;
+    justify-items: center;
+    inline-size: max-content;
+    margin-inline: auto;
+  }
+
+  .cf-sequence-diagram__lifeline {
+    --_line: var(--cf-color-border-strong);
+    --_fill: var(--cf-color-background-surface-sunken);
+
+    position: relative;
+    grid-row: 2;
+    inline-size: 0;
+    block-size: 100%;
+    border-inline-start: max(var(--cf-border-width-thin), 1px) dashed var(--_color, var(--_line));
+  }
+
+  .cf-sequence-diagram__busy {
+    position: absolute;
+    left: 0;
+    inline-size: 10px;
+    border: max(var(--cf-border-width-thin), 1px) solid var(--_color, var(--_line));
+    background: color-mix(in srgb, var(--_color, var(--_line)) 20%, var(--cf-color-background-surface));
+    translate: -50% 0;
+  }
+}

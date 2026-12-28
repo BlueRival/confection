@@ -27,11 +27,13 @@ export const samples: readonly Sample[] = [
   <cf-diagram-node id="system-pay" label="Coinwell" detail="Takes payments" emphasis="quiet" badge="New">${LOGO}</cf-diagram-node>
   <cf-diagram-node id="system-queue" shape="tube" label="Shipments" color="7"></cf-diagram-node>
   <cf-diagram-node id="system-old" label="Old warehouse" retired></cf-diagram-node>
+  <cf-diagram-node id="system-note" shape="note" label="Note" detail="A person moves the last orders by hand." style="grid-column: 3"></cf-diagram-node>
   <cf-connector from="system-shop" to="system-orders" label="Order"></cf-connector>
   <cf-connector from="system-orders" to="system-data" arrows="both"></cf-connector>
   <cf-connector from="system-shop" to="system-pay"></cf-connector>
   <cf-connector from="system-orders" to="system-queue" line="dashed"></cf-connector>
   <cf-connector from="system-queue" to="system-old" arrows="none" state="closed"></cf-connector>
+  <cf-connector from="system-old" to="system-note" line="dotted" arrows="none"></cf-connector>
 </div>`,
   },
   {

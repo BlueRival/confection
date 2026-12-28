@@ -5,7 +5,7 @@
 
 ## When not to use
 
-- The messages between systems in the order of time: use `sequence-diagram-canvas`.
+- The messages between systems in the order of time: use `sequence-diagram`.
 - Steps in one row with no choice between them: use `process-list` or `stepper`.
 - Amounts that flow from one thing to another: use `sankey-diagram`.
 - A list that opens and closes: use `tree-view`.

@@ -1,56 +1,42 @@
-/* Implements components/diagram-legend/spec.md, spec version 0.1.0. */
-/** A diagram legend is a key that shows each node kind, connector kind, boundary, and marker that a diagram uses, with the same symbol as the diagram. */
+/** A diagram legend says what the shapes, the lines and the colors of a diagram mean. */
 @layer cf.elements {
   .cf-diagram-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--cf-space-200) var(--cf-space-500);
-    min-width: 0;
-    margin: 0;
+    display: grid;
+    gap: var(--cf-space-100);
     padding: var(--cf-space-200) var(--cf-space-300);
     border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
     border-radius: var(--cf-radius-container);
     background: var(--cf-color-background-surface);
   }
 
-  .cf-diagram-legend--stacked {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    gap: var(--cf-space-200);
-  }
-
-  .cf-diagram-legend__group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--cf-space-100);
-    min-width: 0;
-  }
-
   .cf-diagram-legend__title {
     margin: 0;
-    color: var(--cf-color-text-secondary);
-    font-family: var(--cf-type-eyebrow-font-family);
-    font-weight: var(--cf-type-eyebrow-font-weight);
-    font-size: var(--cf-type-eyebrow-font-size);
-    line-height: var(--cf-type-eyebrow-line-height);
-    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
-    text-transform: var(--cf-type-eyebrow-text-transform);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
   .cf-diagram-legend__list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--cf-space-100);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
+    gap: var(--cf-space-100) var(--cf-space-300);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .cf-diagram-legend--down .cf-diagram-legend__list {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cf-diagram-legend__item {
     display: flex;
     align-items: center;
     gap: var(--cf-space-150);
-    min-width: 0;
+    min-inline-size: 0;
     color: var(--cf-color-text-secondary);
     font-family: var(--cf-type-label-sm-font-family);
     font-weight: var(--cf-type-label-sm-font-weight);
@@ -60,32 +46,37 @@
   }
 
   .cf-diagram-legend__symbol {
+    display: grid;
     flex: none;
-    inline-size: 4em;
-    block-size: 2em;
-    overflow: visible;
+    grid-template: 100% / 100%;
+    place-items: center;
+    inline-size: 56px;
+    block-size: 32px;
+  }
+
+  /* A node or a group at half its size, with a border that keeps its width. */
+  .cf-diagram-legend__shape {
+    --_width: calc(2 * max(var(--cf-border-width-thin), 1px));
+
+    inline-size: 88px;
+    block-size: 52px;
+    min-block-size: 0;
+    padding: 0;
+    border-width: var(--_width);
+    scale: 0.5;
+  }
+
+  .cf-diagram-legend__shape.cf-diagram-node--strong {
+    --_width: calc(2 * max(var(--cf-border-width-thick), 2px));
+  }
+
+  .cf-diagram-legend__shape .cf-diagram-node__icon {
+    inline-size: 36px;
+    block-size: 36px;
   }
 
   .cf-diagram-legend__label {
-    min-width: 0;
+    min-inline-size: 0;
     overflow-wrap: anywhere;
-  }
-
-  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
-  .cf-diagram-legend__canvas {
-    display: block;
-    inline-size: 100%;
-    min-inline-size: 40em;
-    max-inline-size: 64em;
-    margin-inline: auto;
-    block-size: auto;
-  }
-
-  @container (min-width: 480px) {
-    .cf-diagram-legend__list--columns {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--cf-space-100) var(--cf-space-300);
-    }
   }
 }

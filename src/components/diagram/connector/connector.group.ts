@@ -7,15 +7,20 @@ import { edgesIn } from './connector.helpers';
 import { spotsOf } from './connector.labels';
 import type { Spot, Tag } from './connector.labels';
 import { layoutOf } from './connector.layout';
+import type { Job } from './connector.layout';
+import { levelPath, lifelineOf } from './connector.level';
+import type { Level } from './connector.level';
 import type { Edges, Point, Side } from './connector.route';
 
 export interface Link {
   readonly host: HTMLElement;
   readonly ends: () => readonly [Element | null, Element | null];
   readonly sides: () => readonly [readonly Side[], readonly Side[]];
+  /** The height that a sequence diagram gives the connector, and where its line to itself goes. */
+  readonly level: () => (Level & { readonly side: 1 | -1 }) | undefined;
   /** How the line looks. */
   readonly look: () => string;
-  /** The width of the label with its step, and whether the line has a mark. */
+  /** The width of the label with its step, and whether it lies beside the line. */
   readonly tag: () => Omit<Tag, 'path'>;
   /** Draws the path, with its label at the spot. */
   readonly draw: (path: readonly Point[], spot: Spot) => void;
@@ -28,6 +33,24 @@ const byId = (root: Node, id: string): Element | null => (id !== '' && holdsIds(
 
 /** The element with this id beside the connector, or in the page. */
 export const endOf = (host: HTMLElement, id: string): Element | null => byId(host.getRootNode(), id) ?? byId(document, id);
+
+const jobOf = (link: Link): Job<Element | null> => {
+  const [[from, to], [fromSides, toSides]] = [link.ends(), link.sides()];
+  return { from, to, fromSides, toSides, look: link.look() };
+};
+
+/** The paths in a sequence diagram, which gives its connectors a level each. One without a level gets no path. */
+function levelPaths(links: readonly Link[], boxes: ReadonlyMap<Element | null, Edges>, height: number): Point[][] | undefined {
+  const levels = links.map((link) => link.level());
+  if (levels.every((level) => level === undefined)) {
+    return undefined;
+  }
+  return links.map((link, index) => {
+    const [from, to] = link.ends().map((end) => boxes.get(end));
+    const level = levels[index];
+    return level && from && to ? levelPath(level, from, to, { height, side: level.side }) : [];
+  });
+}
 
 export class LinkGroup {
   private readonly parent: Element;
@@ -45,7 +68,7 @@ export class LinkGroup {
     }
   };
   private readonly size = resizeObserver(this.redraw);
-  // An end can come later than its connector, or get its id later.
+  // An end can come later than its connector, or get its id later. A canvas tells a connector its sides or its level in its style.
   private readonly content = mutationObserver(this.redraw);
 
   private constructor(parent: Element) {
@@ -67,7 +90,7 @@ export class LinkGroup {
     if (this.links.size === 0) {
       this.stopFonts = watchFonts(this.redraw);
       this.size.observe(this.parent);
-      this.content.observe(this.parent, { childList: true, subtree: true, attributes: true, attributeFilter: ['id'] });
+      this.content.observe(this.parent, { childList: true, subtree: true, attributes: true, attributeFilter: ['id', 'style'] });
     }
     this.links.add(link);
     this.redraw();
@@ -110,13 +133,11 @@ export class LinkGroup {
       return;
     }
     const boxes = new Map<Element | null, Edges>(this.ends().map((end) => [end, edgesIn(area, end)]));
-    const jobs = links.map((link) => {
-      const [[from, to], [fromSides, toSides]] = [link.ends(), link.sides()];
-      return { from, to, fromSides, toSides, look: link.look() };
-    });
-    const paths = layoutOf(jobs, boxes, { width: area.offsetWidth, height: area.offsetHeight });
+    const size = { width: area.offsetWidth, height: area.offsetHeight };
+    const levels = levelPaths(links, boxes, size.height);
+    const paths = levels ?? layoutOf(links.map(jobOf), boxes, size);
     const tags = links.map((link, index) => ({ path: paths[index] ?? [], ...link.tag() }));
-    const spots = spotsOf(tags, [...boxes.values()]);
+    const spots = spotsOf(tags, levels ? [...boxes.values()].map(lifelineOf) : [...boxes.values()]);
     links.forEach((link, index) => {
       const [path, spot] = [paths[index], spots[index]];
       if (path && spot) {

@@ -1,12 +1,13 @@
 // Places the labels of all connectors of a drawing together: each on its own line, clear of the other labels, the other lines and the boxes.
 import type { Edges, Point } from './connector.route';
 
-/** The label of one connector, with its step. A connector with a mark has the label beside its line. */
+/** The label of one connector, with its step. */
 export interface Tag {
   readonly path: readonly Point[];
   /** The width of the label and the step together, or 0 without both. */
   readonly width: number;
-  readonly marked: boolean;
+  /** Where the label lies beside the line, or above it on a line across: 1 for the right, -1 for the left, 0 for on the line. */
+  readonly beside: 0 | 1 | -1;
 }
 
 /** Where the label of a connector is, and whether the line runs across the page there. */
@@ -19,7 +20,7 @@ export const [HALF, BESIDE] = [11, 26];
 /** The room for an arrowhead and a piece of line at each end of a label. */
 const ROOM = 16;
 /** The parts of a piece of the line where a label can be, the best first. */
-const PARTS = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8];
+const PARTS = [0.5, 0.4, 0.6, 0.3, 0.7, 0.25, 0.75, 0.2, 0.8];
 /** What it costs to be away from the middle, on a shorter piece, on a piece without room, on another line, on a box, and on another label. */
 const [AWAY, SHORT, TIGHT, LINE, BOX, LABEL] = [60, 80, 200, 400, 600, 1000];
 
@@ -41,9 +42,9 @@ const piecesOf = (path: readonly Point[]): Piece[] =>
   });
 
 /** The middle of the label for a spot on the line. */
-export const labelCenter = ({ x, y, across }: Spot, { width, marked }: Pick<Tag, 'width' | 'marked'>): Point => ({
-  x: x + (marked && !across ? BESIDE - HALF + width / 2 : 0),
-  y: y - (marked && across ? BESIDE : 0),
+export const labelCenter = ({ x, y, across }: Spot, { width, beside }: Pick<Tag, 'width' | 'beside'>): Point => ({
+  x: x + (across ? 0 : beside * (BESIDE - HALF + width / 2)),
+  y: y - (across ? Math.abs(beside) * BESIDE : 0),
 });
 
 const rectOf = (spot: Spot, tag: Tag): Edges => {

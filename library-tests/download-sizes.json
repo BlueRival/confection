@@ -1,5 +1,5 @@
 {
-  "total": 1147,
+  "total": 1155,
   "components": {
     "cf-access-explainer-page": 27,
     "cf-access-explainer-section": 13,
@@ -58,7 +58,7 @@
     "cf-confidential-label": 27,
     "cf-confirmation-dialog": 50,
     "cf-confirmation-page": 32,
-    "cf-connector": 27,
+    "cf-connector": 28,
     "cf-contact-card": 29,
     "cf-context-menu": 33,
     "cf-count-pill": 13,
@@ -75,6 +75,8 @@
     "cf-detail-panel": 16,
     "cf-diagram-canvas": 16,
     "cf-diagram-group": 13,
+    "cf-diagram-legend-item": 13,
+    "cf-diagram-legend": 22,
     "cf-diagram-node": 30,
     "cf-disclosure": 21,
     "cf-diverging-bar-chart": 34,
@@ -200,6 +202,7 @@
     "cf-section-landing-page": 30,
     "cf-select": 34,
     "cf-selectable-table": 39,
+    "cf-sequence-diagram": 16,
     "cf-settings-actions": 20,
     "cf-settings-row": 14,
     "cf-settings-screen": 32,
@@ -250,7 +253,7 @@
     "cf-tree-view": 29,
     "cf-treemap": 35,
     "cf-unordered-list": 20,
-    "cf-user-menu": 36,
+    "cf-user-menu": 35,
     "cf-video-embed": 21,
     "cf-warning-callout": 20,
     "cf-waterfall-chart": 38

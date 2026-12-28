@@ -17,14 +17,6 @@
     min-width: 0;
   }
 
-  /* The drawing keeps a readable size. Below that width the figure scrolls. */
-  .cf-architecture-diagram-slide__canvas {
-    display: block;
-    inline-size: 100%;
-    min-inline-size: 30em;
-    block-size: auto;
-  }
-
   .cf-architecture-diagram-slide__steps {
     display: flex;
     flex-direction: column;

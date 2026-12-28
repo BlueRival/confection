@@ -94,16 +94,18 @@
   }
 
   /* The corner is cut off, and the fold lies over the cut. */
-  .cf-diagram-node--document {
+  .cf-diagram-node--document,
+  .cf-diagram-node--note {
     --_fold: 1rem;
 
     padding-inline-end: var(--cf-space-300);
     border-radius: 0;
-    background: linear-gradient(to bottom left, transparent calc(var(--_fold) * 0.7071), var(--_fill) 0);
+    background: linear-gradient(225deg, transparent calc(var(--_fold) * 0.7071), var(--_fill) 0);
     clip-path: polygon(0 0, calc(100% - var(--_fold)) 0, 100% var(--_fold), 100% 100%, 0 100%);
   }
 
-  .cf-diagram-node--document::before {
+  .cf-diagram-node--document::before,
+  .cf-diagram-node--note::before {
     content: "";
     position: absolute;
     inset-block-start: calc(-1 * var(--_width));
@@ -118,6 +120,18 @@
       var(--_line) 50% calc(50% + var(--_width)),
       var(--cf-color-background-surface-sunken) 0
     );
+  }
+
+  /* A note is text to read, so it starts at the edge. */
+  .cf-diagram-node--note {
+    --_fill: var(--cf-color-background-surface-subtle);
+
+    justify-content: start;
+    text-align: start;
+  }
+
+  .cf-diagram-node--note .cf-diagram-node__text {
+    justify-items: start;
   }
 
   .cf-diagram-node--stack::before {
