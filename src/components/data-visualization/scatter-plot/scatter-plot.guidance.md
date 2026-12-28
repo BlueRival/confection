@@ -37,5 +37,5 @@
 - `reference-line`, `chart-annotation`: the parts it reuses.
 - `interactive-legend`: the legend that switches groups.
 - `chart-empty-state`: the display when there is no data.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `chart-with-table-fallback`: the rules for the summary and the data table.

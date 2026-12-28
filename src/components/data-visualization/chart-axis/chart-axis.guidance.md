@@ -28,4 +28,3 @@
 
 - `bar-chart`, `horizontal-bar-chart`, `column-chart`, `stacked-bar-chart`, `line-chart`: use the axis.
 - `chart-tooltip`: the panel that shows a value.
-- `chart-data-table`: the same values as a table.

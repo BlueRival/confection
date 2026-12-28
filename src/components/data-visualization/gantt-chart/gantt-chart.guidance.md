@@ -36,6 +36,6 @@
 - `roadmap-chart`: initiatives by quarter, without task detail.
 - `reference-line`: the today line.
 - `chart-empty-state`: the display when there are no tasks.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `phased-plan-sequence`: the layout that places a plan next to its phases.
 - `chart-with-table-fallback`: the rules for the summary and the data table.

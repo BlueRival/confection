@@ -36,5 +36,4 @@
 ## Related items
 
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
-- `chart-data-table`: the data table markup it reuses.
 - `line-chart`, `bar-chart`, `heatmap`, `treemap`: the charts to use for the cases they cover.

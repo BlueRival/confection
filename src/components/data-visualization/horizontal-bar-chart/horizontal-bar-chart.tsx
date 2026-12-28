@@ -30,7 +30,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'horizontal-bar-chart.css',
     '../../../shared/skeleton-shape.css',
     'horizontal-bar-chart.host.css',

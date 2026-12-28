@@ -23,7 +23,7 @@ import { CfDonutChartBase } from '../../../shared/donut-chart/donut-chart-base';
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'donut-chart.css',
     '../../../shared/skeleton-shape.css',
     'donut-chart.host.css',

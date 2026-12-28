@@ -41,7 +41,7 @@
 ## Related items
 
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `radial-bar-chart`: the values of one cycle.
 - `multi-series-line-chart`: the same lines on a straight axis, for exact changes.
 - `radar-chart`: a profile of 3 to 6 measures that are not a cycle.

@@ -22,7 +22,7 @@ import { CfStackedBarChartBase } from '../../../shared/stacked-bar-chart/stacked
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'stacked-bar-chart.css',
     '../../../shared/skeleton-shape.css',
     'stacked-bar-chart.host.css',

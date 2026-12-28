@@ -37,7 +37,7 @@ const axisWidth = (text: string): number => textWidth(text, FONT, AXIS_GLYPH);
     '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'heatmap.css',
     '../../../generated/heatmap-info-scale.css',
     '../../../shared/skeleton-shape.css',

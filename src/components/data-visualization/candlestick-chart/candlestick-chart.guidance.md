@@ -42,7 +42,7 @@
 ## Related items
 
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `line-chart`: the trend of one value over time.
 - `range-bar-chart`: a low and a high value for each category.
 - `column-chart`: one value for each period.

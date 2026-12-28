@@ -35,7 +35,7 @@ const FONT = 12;
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     '../stacked-bar-chart/stacked-bar-chart.css',
     'stacked-column-chart.css',
     '../../../shared/skeleton-shape.css',

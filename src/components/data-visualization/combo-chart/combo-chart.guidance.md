@@ -40,4 +40,4 @@
 - `column-chart`: bars only.
 - `stacked-column-chart`: parts of a whole.
 - `throughput-chart`: weekly counts with a rolling average.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

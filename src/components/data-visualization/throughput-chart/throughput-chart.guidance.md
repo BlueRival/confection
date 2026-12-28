@@ -39,4 +39,4 @@
 - `combo-chart`: any other mix of columns and lines on one scale.
 - `column-chart`: the weekly counts with no average.
 - `burn-down-chart`, `burn-up-chart`: progress toward a fixed end date.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

@@ -34,7 +34,7 @@ import type { TextKey } from '../../../shared/language/english';
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'diverging-bar-chart.css',
     '../../../shared/skeleton-shape.css',
     'diverging-bar-chart.host.css',

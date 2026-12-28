@@ -46,5 +46,5 @@ Example: a security posture score for 2 accounts across 5 domains, each scored f
 - `bar-chart`: 1 small chart for each series, for small multiples, and exact values.
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line. One for each series in small multiples.
 - `chart-with-table-fallback`: the rules for the summary and the data table.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `line-chart`: change over time.

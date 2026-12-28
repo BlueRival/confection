@@ -41,7 +41,7 @@
 ## Related items
 
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `funnel-chart`: how many remain at each step of a process.
 - `donut-chart`: parts of a whole that have no order.
 - `proportion-bar`: parts of a whole in one line.

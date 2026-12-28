@@ -23,7 +23,7 @@ import { CfBarChartBase } from '../../../shared/bar-chart/bar-chart-base';
     '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     '../reference-line/reference-line.css',
     '../chart-annotation/chart-annotation.css',
     'bar-chart.css',

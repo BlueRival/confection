@@ -5,7 +5,8 @@
 
 ### With a chart of the library
 
-There is nothing to add. Set `summary` to the sentence. The chart makes the table and writes its values in the `format` of the chart.
+There is nothing to add. Set `summary` to the sentence. The chart makes the table, behind the line "Show the data as a table", and writes its values in the
+`format` of the chart. `category-label` and `value-label` name its columns. Hide it with `hide-table` only when the page shows the same values in a table beside the chart.
 
 ### With a chart from elsewhere
 
@@ -27,7 +28,8 @@ There is nothing to add. Set `summary` to the sentence. The chart makes the tabl
 3. The table caption is the name of the chart.
 4. Column headers name the measure and the unit: "Spend, October 2026".
 5. A value with no data shows "No data".
-6. Dates in a table are written in full: "October 12, 2026".
+6. Write numbers in full in the table: $73,910, also where the chart shows $74K.
+7. Dates in a table are written in full: "October 12, 2026".
 
 ## Accessibility
 
@@ -43,5 +45,5 @@ There is nothing to add. Set `summary` to the sentence. The chart makes the tabl
 
 - `bar-chart`, `line-chart`, `scatter-plot`: three of the charts that have both built in.
 - `chart-tooltip`: the value of one mark, for a chart that you draw yourself.
-- `chart-data-table`: the table.
+- `table`, `data-table`: a table that is the content of a page, and not the text alternative of a chart.
 - `chart-card`: the card around a chart that applies the component.

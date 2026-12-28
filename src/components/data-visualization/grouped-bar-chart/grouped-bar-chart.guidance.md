@@ -43,4 +43,4 @@
 - `stacked-column-chart`: the series stacked into a total.
 - `horizontal-bar-chart`: the same comparison with long category names.
 - `legend`: names the series.
-- `chart-axis, chart-tooltip, chart-data-table`: the parts every chart shares.
+- `chart-axis`, `chart-tooltip`: the parts every chart shares.

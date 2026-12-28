@@ -30,7 +30,7 @@ const shareCell = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'):
     '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'funnel-chart.css',
     '../../../shared/skeleton-shape.css',
     'funnel-chart.host.css',

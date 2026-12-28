@@ -38,5 +38,5 @@
 - `reference-line`: the today line.
 - `chart-empty-state`: the display when there are no initiatives.
 - `status`, `legend`: the status words and the key.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`: the parts it reuses.
 - `phased-plan-sequence`: the layout that places a plan next to its phases.

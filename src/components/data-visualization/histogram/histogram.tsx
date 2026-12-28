@@ -49,7 +49,7 @@ interface Plot {
     '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'histogram.css',
     '../../../shared/skeleton-shape.css',
     'histogram.host.css',

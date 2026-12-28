@@ -25,7 +25,7 @@ Add the table with `chart-with-table-fallback`.
 ## When not to use
 
 - A control needs a hint: use `tooltip`.
-- A value must be seen without any action: print it on the chart as a label, or put it in `chart-data-table`.
+- A value must be seen without any action: print it on the chart as a label, or leave it to the data table under the chart.
 - A message must be read: use `toast` or `inline-validation-message`. A chart tooltip takes no pointer or focus.
 
 ## Content rules
@@ -48,4 +48,3 @@ Add the table with `chart-with-table-fallback`.
 - `tooltip`: the hint for a control.
 - `line-chart`, `bar-chart`, `scatter-plot`: three of the charts that make it themselves.
 - `chart-with-table-fallback`: the sentence and the table for a chart from elsewhere.
-- `chart-data-table`: the same values without a pointer.

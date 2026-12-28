@@ -44,4 +44,4 @@
 - `proportion-bar`: 2 to 4 parts in one bar.
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
 - `chart-with-table-fallback`: the rules for the summary and the data table.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

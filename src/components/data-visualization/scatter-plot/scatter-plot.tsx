@@ -26,7 +26,7 @@ import { CfScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-bas
     '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     '../reference-line/reference-line.css',
     '../chart-annotation/chart-annotation.css',
     'scatter-plot.css',

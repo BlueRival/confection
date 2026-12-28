@@ -41,7 +41,7 @@
 ## Related items
 
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `bar-chart`: values with no running order.
 - `line-chart`: a trend over time.
 - `stacked-bar-chart`: parts of a whole.

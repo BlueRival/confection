@@ -41,7 +41,7 @@
 ## Related items
 
 - `chart-card`: the card that holds the chart, its title, takeaway, and freshness line.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.
 - `bar-chart`: positive values by category.
 - `horizontal-bar-chart`: positive values by category with long names.
 - `column-chart`: a value for each period.

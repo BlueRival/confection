@@ -71,7 +71,7 @@ const WARNING =
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../data-display/table/table.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'echart.css',
     'echart.host.css',
   ],

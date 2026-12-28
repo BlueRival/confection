@@ -38,4 +38,4 @@
 - `burn-down-chart`: the work remaining against an ideal line, for a fixed scope.
 - `line-chart`: any other value over dates.
 - `throughput-chart`: items completed in each week.
-- `chart-axis`, `chart-tooltip`, `chart-data-table`, `legend`: the parts it reuses.
+- `chart-axis`, `chart-tooltip`, `legend`: the parts it reuses.

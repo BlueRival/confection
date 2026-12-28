@@ -54,7 +54,7 @@ const colorOf = ({ slot }: AlluvialNode): string => `cf-alluvial-chart__mark--${
     '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'alluvial-chart.css',
     '../../../shared/skeleton-shape.css',
     'alluvial-chart.host.css',

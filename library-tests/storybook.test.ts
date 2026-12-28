@@ -346,9 +346,13 @@ describe('the links to other items', () => {
   it('each lead to a page that exists', () => {
     const stories = path.join(ROOT, 'dist', 'storybook', 'stories');
     const files = fs.readdirSync(stories, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.stories.js'));
-    const links = files.flatMap((file) => fs.readFileSync(path.join(stories, file), 'utf8').match(/(?<=\]\(\?path=\/(?:docs|story)\/)[^)]+/g) ?? []);
+    const linksOf = (file: string): string[] =>
+      fs.readFileSync(path.join(stories, file), 'utf8').match(/(?<=\]\(\?path=\/(?:docs|story)\/)[^)]+/g) ?? [];
+    const links = files.flatMap(linksOf);
     const ids = new Set(entries.map(({ id }) => id));
-    expect(links.length).toBeGreaterThan(3000);
+    // Every component has related items, so its page has links.
+    expect(files.filter((file) => file.startsWith('components') && linksOf(file).length === 0)).toEqual([]);
+    expect(files.filter((file) => file.startsWith('components')).length).toBeGreaterThan(200);
     expect(links.filter((id) => !ids.has(id))).toEqual([]);
   });
 

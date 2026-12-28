@@ -38,7 +38,7 @@ const COLORS = 8;
     '../chart-axis/chart-axis.css',
     '../../../shared/chart-circle.css',
     '../chart-tooltip/chart-tooltip.css',
-    '../chart-data-table/chart-data-table.css',
+    '../../../shared/chart-data-table.css',
     'radial-line-chart.css',
     '../../../shared/skeleton-shape.css',
     'radial-line-chart.host.css',

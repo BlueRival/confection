@@ -43,4 +43,4 @@
 - `stacked-area-chart`: the same parts as continuous bands.
 - `grouped-bar-chart`: the parts side by side.
 - `legend`: names the parts.
-- `chart-axis, chart-tooltip, chart-data-table`: the parts every chart shares.
+- `chart-axis`, `chart-tooltip`: the parts every chart shares.
