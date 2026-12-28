@@ -6,7 +6,7 @@ import type { IconName } from '../../../shared/icon/icon-paths';
 import { textOf } from '../../../shared/language/language';
 
 /**
- * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and
+ * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
  * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
  * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
  * moves the focus to the next tag.
@@ -31,6 +31,8 @@ export class CfTag {
   @Prop() label = '';
   /** The look of the tag: neutral or brand. */
   @Prop({ reflect: true }) variant: 'neutral' | 'brand' = 'neutral';
+  /** Fills the tag with its color, so it stands out: for a stage such as Alpha or Beta. A tag with a palette color is filled already. */
+  @Prop({ reflect: true }) solid = false;
   /** The name of a palette color, such as blue-20. */
   @Prop({ reflect: true }) color = '';
   /** The name of the icon before the label. */
@@ -79,6 +81,7 @@ export class CfTag {
     const classes = {
       'cf-tag': true,
       'cf-tag--brand': this.variant === 'brand',
+      'cf-tag--solid': this.solid,
       'cf-tag--action': this.clickable || Boolean(this.href),
       'cf-tag--removable': this.removable,
     };

@@ -3,11 +3,13 @@
 - Name the services a workload uses.
 - Name the account or program that owns a record.
 - Add a date, a stage, or a compliance scope to a card or a list row.
+- Say that a service is not finished yet, such as an alpha, a beta or a pilot: use `solid`, beside a sentence that says what it means for the reader.
 - Show a choice that a reader can take away, such as a topic added to a record: use `removable`.
 - Lead from a tag to everything with the same tag: use `href`, or `clickable` when the page stays.
 
 ## When not to use
 
+- A finished service needs no tag for its stage.
 - A count or a state: use `badge`.
 - The health of a system: use `status`.
 - The filters of a list: use `filter-bar`.
@@ -19,7 +21,8 @@
 1. A label is the official name in its own capitalization: "BigQuery", "Cloud Run", "Harbor Supply Company".
 2. A label is 1 to 4 words with no final period.
 3. List tags in descending order of importance. Put the account first and the services after it.
-4. Use the same icon for the same kind of tag everywhere.
+4. A stage stands before a sentence about it: "This is a new service. Your feedback will help us improve it."
+5. Use the same icon for the same kind of tag everywhere.
 
 ## Accessibility
 

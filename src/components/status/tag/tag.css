@@ -23,6 +23,20 @@
     color: var(--cf-color-text-brand);
   }
 
+  /* Filled: the color of the variant under text that is made for it. */
+  .cf-tag--solid {
+    border-color: transparent;
+    background: var(--cf-color-status-neutral-solid);
+    color: var(--cf-color-status-neutral-on-solid);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cf-tag--solid.cf-tag--brand {
+    background: var(--cf-color-background-brand);
+    color: var(--cf-color-text-on-brand);
+  }
+
   /* A palette color. The data-color attribute picks the colors; no attribute keeps the default look. */
   .cf-tag[data-color] {
     border-color: var(--cf-palette-border, var(--cf-color-border-default));
@@ -37,7 +51,8 @@
     color: var(--cf-color-text-secondary);
   }
 
-  .cf-tag--brand .cf-tag__icon {
+  .cf-tag--brand .cf-tag__icon,
+  .cf-tag--solid .cf-tag__icon {
     color: currentColor;
   }
 
