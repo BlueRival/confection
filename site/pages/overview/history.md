@@ -1,3 +1,61 @@
+## 0.27.0 - 2026-12-28
+
+- Added: `cf-date-picker` has the setting `autocomplete`. `bday` is for a date of birth.
+- Added: `cf-date-range-picker` has `presets`, the ready ranges to offer, and `preset`, the one that is chosen.
+- Added: `cf-form` checks the answers of a form, shows and hides fields by other answers, and lists what to fix.
+- Added: `getProblem()` on the fields, and `showProblems()` on `cf-address-entry`, `cf-date-range-picker`, `cf-date-time-picker` and `cf-time-range-picker`.
+- Added: a step of `cf-multi-step-form` with a `cf-form` in it checks its answers before it goes on.
+- Added: `cf-filter-bar` has `table`, the table that it filters and counts by itself.
+- Added: `cf-data-table` and `cf-selectable-table` have `filters`, which rows to show.
+- Added: the fields of `cf-filter-bar` are a `search` landmark.
+- Added: `cf-button` and `cf-confirmation-dialog` have the variant `destructive`, and the tokens `color.action.destructive` hold its colors.
+- Added: `cf-slider` has the setting `range`, for a lowest and a highest number on one track.
+- Added: `cf-dropdown-menu` has the settings `icon-start` and `show`.
+- Added: `cf-skeleton` holds the place of content that is loading, with one shape or a ready layout.
+- Added: `cf-empty-state` has the settings `kind`, for a search that found nothing and for content that failed to load, `page`, and `suggestions`.
+- Added: `cf-status` shows a state as text, a dot or a pill, and announces a change.
+- Added: the examples "Contact card", "Summary card" and "Status card", to copy into a page.
+- Added: the examples "Agenda slide", "Content slide", "Metrics slide", "Quote slide", "Chart slide", "Table slide", "Appendix slide" and "Architecture slide", to copy into a page.
+- Changed: in the component browser the cell grid is under Layout primitives and the marker under Data display. To upgrade: nothing, the tags and the classes are the same.
+- Changed: `cf-date-input` is removed. To upgrade: use `cf-date-picker` with the same `label`, `name`, `value`, `min`, `max` and `autocomplete`. The value and what the form sends stay the same, such as `2026-10-30`.
+- Changed: `cf-date-picker` and `cf-date-range-picker` read a date in any common form, write it in the format of the page when the field is left, and show it in words below the label.
+- Changed: `cf-period-picker` and `cf-period-selection` are removed. To upgrade: use `cf-date-range-picker` with `presets`. `preset` takes the same names, `custom` is now an empty `preset`, and the names in the form stay `<name>-start` and `<name>-end`. Listen to `change` in place of `cf-period-change`, and read `start`, `end` and `preset` from the element.
+- Changed: the texts `applyPeriod`, `brandFiscalYearStarts`, `customRange`, `endAfterToday`, `fiscalYearStarts`, `fixProblemsBeforePeriod`, `forExample`, `reportingPeriod` and `startAfterEnd` are removed from the languages, and `commonRanges` is new. To upgrade: take the old ones out of a language of your own, and add the new one.
+- Changed: `cf-error-summary` is removed. To upgrade: put `cf-form` around the fields and give it `rules`. Give it `errors`, by the name of the field, for problems that a server found.
+- Changed: the page of the filter bar explains what the bar adds and how to connect it.
+- Changed: `cf-filtering-and-search` is removed. To upgrade: use `cf-filter-bar`. Put a `cf-text-input` with `type="search"` in its slot `search`, the filters in its default slot, and the results after the bar. In place of `applied`, `count-text`, `cf-search-change`, `cf-filter-remove` and `cf-clear-all`, give the bar `table`, or listen to `cf-filters-change` and set `count` and `total`.
+- Changed: the text `closeFilters` is removed from the languages. To upgrade: take it out of a language of your own.
+- Changed: the classes `cf-destructive-confirmation__list`, `__row` and `__name` are removed. To upgrade: use `cf-confirmation-dialog` with `variant="destructive"`, and a list of your own around the buttons that open it.
+- Changed: `cf-range-slider` is removed. To upgrade: write `<cf-slider range>` in place of `<cf-range-slider>`. Every other setting, event and part keeps its name.
+- Changed: `cf-menu-button` is removed. To upgrade: use `<cf-dropdown-menu icon-start="menu">` in place of `<cf-menu-button>`, and `icon-start` in place of `leading-icon`.
+- Changed: the setting `icon-only` of `cf-dropdown-menu` and `cf-column-chooser` is removed. To upgrade: write `show="icon"`.
+- Changed: `cf-skeleton-loader` is removed. To upgrade: use `cf-skeleton`, with `shape` in place of `preset` (`table-rows` is `row`), and set `loaded` when the content is there in place of removing `loading`.
+- Changed: `cf-loading-state` is removed. To upgrade: use `cf-skeleton` with `shape="card" count="3"` for `cards`, `row` for `table`, and `card` for `detail`, and set `loaded` when the content is there.
+- Changed: the classes `cf-skeleton-shape` and `cf-skeleton-shape--...` are removed. To upgrade: use `<cf-skeleton shape="text">`, `title`, `circle` or `box`, with `width` and `height`.
+- Changed: `cf-no-results-state` is removed. To upgrade: use `<cf-empty-state kind="no-results" bordered>`. The other settings and the event `clear` stay.
+- Changed: `cf-error-state` is removed. To upgrade: use `<cf-empty-state kind="error" bordered>`, or `kind="error" page` in place of `variant="page"`, and set `status-href` for the link to the status of the service. The other settings and the event `retry` stay.
+- Changed: `cf-status-indicator` is removed. To upgrade: use `<cf-status>` and rename the setting `status` to `state`.
+- Changed: `cf-status-dot` is removed. To upgrade: use `<cf-status form="dot">`. The settings `label`, `tone` and `detail` stay.
+- Changed: the class `cf-status-pill` is removed. To upgrade: use `<cf-status form="pill" tone="success" label="Healthy"></cf-status>`, also in the cells of a table.
+- Changed: the class `cf-badge` is replaced by the tag `cf-badge`. To upgrade: use `<cf-badge label="Beta" tone="brand"></cf-badge>`, and `solid` in place of `cf-badge--solid`.
+- Changed: `cf-count-pill` is removed. To upgrade: use `<cf-badge count="47" counts="open findings">`, with a plain number in `count`. The badge writes "99+" itself. For the look of `tone="error"`, add `solid`.
+- Changed: `cf-draft-marker` is removed. To upgrade: use `<cf-tag label="Draft">` with a line of text, as the example "Draft marker" shows.
+- Changed: `cf-contact-card` is removed. To upgrade: use `<cf-card>` with a `<cf-key-value-list>` in it, and write the address and the number as links.
+- Changed: `cf-summary-card` is removed. To upgrade: use `<cf-card>` with a `<cf-key-value-list>` in it. `link-text` becomes `cue` of the card, and the whole card is the link. For a card that loads, set `skeleton="cascade"` on the card.
+- Changed: `cf-status-card` is removed. To upgrade: use `<cf-card>` with a `<cf-status form="pill">`, and a `<cf-freshness-timestamp slot="footer">` for the time of the check.
+- Changed: tables, lists and cards inside `cf-slide-frame` have larger text, for a slide. To upgrade: nothing to do.
+- Changed: `cf-agenda-slide` is removed. To upgrade: put the `cf-agenda-item` rows in an `<ol class="cf-ordered-list cf-ordered-list--plain">` in the body of a `cf-slide-frame`, and the decision in a `cf-inset-text`.
+- Changed: `cf-content-slide` and `cf-chart-slide` are removed. To upgrade: use `<cf-unordered-list spaced>` or the chart in the body of a `cf-slide-frame`, and `cf-inset-text` for the key point or the annotation.
+- Changed: `cf-metric-slide` is removed. To upgrade: use `cf-grid` with a `<cf-card variant="subtle">` around each `cf-big-number-block`.
+- Changed: `cf-quote-slide` is removed. To upgrade: use `cf-slide-frame__header--centered` with a title in the display size, or with a `<cf-pull-quote>`.
+- Changed: `cf-table-slide` and `cf-appendix-slide` are removed. To upgrade: use `<cf-table>`, or `<cf-key-value-list>` for terms, in the body of a `cf-slide-frame`.
+- Changed: `cf-architecture-diagram-slide` is removed. To upgrade: put the `<cf-diagram-canvas>` and an `<cf-ordered-list>` of the steps in the body of a `cf-slide-frame`.
+- Fixed: Enter in a step of `cf-multi-step-form` no longer sends a form inside the step as well.
+- Fixed: `cf-confirmation-dialog` puts the focus on "Cancel" also when the page starts with the dialog open, and other elements wait for a part that is still loading before they move the focus to it.
+- Internal: the sample app of the website shows the routes between its hubs again.
+- Internal: the library tests of a pull request run on two machines.
+- Internal: the test of the time limit in `retry.mts` no longer fails on a busy machine.
+
 ## 0.26.0 - 2026-12-28
 
 - Added: The brand file sets how dates, times and numbers are written, with `formats`: a preset such as `uk` or `canada-en`, and single values. A page or a component differs with `data-formats`, and `formatsOf` reads the formats of an element.
