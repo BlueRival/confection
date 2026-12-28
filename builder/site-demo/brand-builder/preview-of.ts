@@ -14,6 +14,7 @@ import { SOURCE_PREFIX, themeOf } from '../../theme.ts';
 import type { Theme, ThemeSource } from '../../theme.ts';
 import { z } from 'zod';
 import type { Brand } from './brand-file.ts';
+import { colorList, OTHER_USES, scalesSchema } from './color-list.ts';
 
 /** The files of the stock by their path, and the stylesheet of the code block. */
 export const stockTextSchema = z.object({ files: z.record(z.string(), z.string()), codeBlockCss: z.string() }).readonly();
@@ -37,11 +38,15 @@ export interface Preview {
   readonly notes: readonly string[];
   /** The eight color families, the primary one first and the gray one last, each with the color it is made from. */
   readonly families: readonly NamedColor[];
+  /** The colors of the brand in the two modes, each color once with what the library uses it for. */
+  readonly colors: Readonly<Record<'light' | 'dark', ListOfColors>>;
   /** The names of the three fonts of the brand. */
   readonly fonts: Readonly<Record<FontUse, string>>;
   /** The color of each setting of color.palette in the two modes, stated or made. */
   readonly palette: Readonly<Record<'light' | 'dark', Readonly<Record<string, string>>>>;
 }
+
+export type ListOfColors = ReturnType<typeof colorList>;
 
 export type PreviewResult = { readonly preview: Preview } | { readonly problems: readonly Problem[] };
 
@@ -69,7 +74,8 @@ const SHOWN_BY: Readonly<Record<string, string>> = {
 const family = z.object({ family: z.string() });
 const dataSchema = z.object({
   fam: z.record(z.string(), z.object({ name: z.string() })),
-  hex: z.object({ color: z.record(z.string(), z.json()) }),
+  hex: z.object({ color: scalesSchema }),
+  families: z.record(z.string(), z.string()),
   fonts: z.object({ display: family, text: family, mono: family }),
 });
 
@@ -90,8 +96,25 @@ function fontsOf(theme: Theme): Preview['fonts'] {
   return { headings: display.family, body: text.family, plain: mono.family };
 }
 
-const paletteOf = (tokens: Theme['outputs']['light']): Readonly<Record<string, string>> =>
-  Object.fromEntries(Object.entries(SHOWN_BY).map(([setting, token]) => [setting, String(tokens[token] ?? '')]));
+type Tokens = Theme['outputs']['light'];
+
+const valuesOf = (tokens: Tokens, shownBy: Readonly<Record<string, string>>): Readonly<Record<string, string>> =>
+  Object.fromEntries(Object.entries(shownBy).map(([setting, token]) => [setting, String(tokens[token] ?? '')]));
+
+const paletteOf = (tokens: Tokens): Readonly<Record<string, string>> => valuesOf(tokens, SHOWN_BY);
+
+/** The colors that a brand file states as its own, in its order. The colors of a logo are not in the file. */
+function statedIn({ seeds, brand = [], families = [] }: Config['color']): readonly string[] {
+  const stated = [...(seeds?.keys ?? []).map(({ hex }) => hex), ...brand.map(({ hex }) => hex), ...families.map(({ anchor }) => anchor)];
+  return stated.filter((hex) => hex !== undefined).map((hex) => hex.toUpperCase());
+}
+
+function colorsOf(theme: Theme, config: Config): Preview['colors'] {
+  const { hex, families: renamed } = dataSchema.parse(theme.data);
+  const facts = { families: familiesOf(theme), stated: statedIn(config.color), scales: hex.color, renamed };
+  const listOf = (tokens: Tokens): ListOfColors => colorList({ ...facts, palette: { ...paletteOf(tokens), ...valuesOf(tokens, OTHER_USES) } });
+  return { light: listOf(theme.outputs.light), dark: listOf(theme.outputs.dark) };
+}
 
 // A message of the engines starts with the path of the setting it is about: "config.type.body.family: ...".
 function problemOf(message: string): Problem {
@@ -121,6 +144,7 @@ export function previewsWith(stock: StockText): (brand: Brand, colorsOfLogo?: Re
       mode: config.theme.default,
       notes: theme.report,
       families: familiesOf(theme),
+      colors: colorsOf(theme, config),
       fonts: fontsOf(theme),
       palette: { light: paletteOf(theme.outputs.light), dark: paletteOf(theme.outputs.dark) },
     };
