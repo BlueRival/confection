@@ -15,5 +15,10 @@
     "@embroider/core": "4.6.11",
     "@embroider/vite": "1.8.6",
     "vite": "8.4.5"
+  },
+  "overrides": {
+    "jsdom": {
+      "parse5": "8.1.1"
+    }
   }
 }

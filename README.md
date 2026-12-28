@@ -17,8 +17,8 @@ component needs styling of its own. It is for teams that build web applications,
 brand.
 
 - **Over 250 elements:** buttons and form fields up to data tables, charts, emails and slides.
-- **Six targets:** custom elements for plain HTML, typed wrappers for React, Vue and Angular, components for Ember, and components for Astro that are
-  drawn on the server.
+- **Six targets:** custom elements for plain HTML, typed wrappers for React, Vue and Angular, components for Ember, and components for Astro that
+  render on the server.
 - **Light and dark:** every other color is worked out from the brand colors, for a light and a dark theme.
 - **Five languages built in:** English, Spanish, Mandarin Chinese, Hindi and Arabic, and any other one you add.
 - **Tested in three engines:** Chromium, Firefox and WebKit.
@@ -127,8 +127,8 @@ import confection from 'design-system/astro';
 export default defineConfig({ integrations: [confection()] });
 ```
 
-In Ember, a setting is an argument, an event has a handler as an argument or with `on`, and a named slot is filled with the `slot` attribute. The
-application is built with Embroider and Vite.
+In Ember, pass settings as arguments that start with `@`. Pass event handlers as arguments or use `on`. Use the `slot` attribute to fill a named slot.
+Build the application with Embroider and Vite.
 
 ```hbs
 <CfModalDialog @heading='Delete all alerts?' @open={{alert.asking}} @onCfClose={{close}}>

@@ -1,12 +1,12 @@
 // The entry of the library for Astro: one component for each tag, and the integration that draws the components on the server. An Astro component is a
 // text file that the build of the application compiles. Decided here, without a file.
 import type { DocsComponent } from '../../boundaries/stencil-docs.ts';
+import { componentName } from '../component-name.ts';
 
 /** The folder of the entry in the library, and the file in it that every other one calls. */
 export const ASTRO_FOLDER = 'astro';
 export const ASTRO_RUNTIME = 'runtime.js';
 
-const nameOf = (tag: string): string => tag.replace(/(?:^|-)([a-z0-9])/gu, (_, letter: string) => letter.toUpperCase());
 const dashed = (name: string): string => name.replace(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
 
 const namedSlot = (name: string): string =>
@@ -81,7 +81,7 @@ export default function confection(): {
 
 /** The files of the entry for Astro, by their place in its folder. */
 export function astroFiles(components: readonly DocsComponent[]): ReadonlyMap<string, string> {
-  const names = components.map(({ tag }) => nameOf(tag));
+  const names = components.map(({ tag }) => componentName(tag));
   return new Map([
     ['index.js', INTEGRATION],
     ['index.d.ts', INTEGRATION_TYPES],
@@ -89,6 +89,6 @@ export function astroFiles(components: readonly DocsComponent[]): ReadonlyMap<st
     ['attributes.js', ATTRIBUTES],
     ['components/index.js', names.map((name) => `export { default as ${name} } from './${name}.astro';\n`).join('')],
     ['components/index.d.ts', COMPONENT_TYPES + names.map((name) => `export declare const ${name}: Component<JSX.${name}>;\n`).join('')],
-    ...components.map((component) => [`components/${nameOf(component.tag)}.astro`, componentFile(component)] as const),
+    ...components.map((component) => [`components/${componentName(component.tag)}.astro`, componentFile(component)] as const),
   ]);
 }

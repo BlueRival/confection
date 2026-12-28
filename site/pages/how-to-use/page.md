@@ -5,7 +5,7 @@ confection takes your company's colors, fonts, corners and line thickness and bu
 - [Start a new project](/oss/confection/how-to-use#new) creates an app that uses the library from its first page.
 - [Add confection to an existing project](/oss/confection/how-to-use#existing) keeps the app you have and adds the library to it.
 
-Both begin with the same brand file and end with buttons in your company's colors and font on the screen. Each covers plain HTML, React, Vue, Angular and Astro. The second one covers Ember too.
+Both sections start with the same brand file and end with buttons in your company's colors and font on the screen. Both cover plain HTML, React, Vue, Angular and Astro. The section for an existing project also covers Ember.
 
 ## How the library fits into your app {#what}
 
@@ -510,7 +510,7 @@ import { on } from '@ember/modifier';
 import { CfButton } from 'design-system/ember';
 ```
 
-Put the button in the `<template>`. `save` is a function in the same file that runs on a click. Settings start with `@`, as in `@variant="secondary"`.
+Put the button in the `<template>`. Define `save` in the same file. It runs on a click. Pass settings as arguments that start with `@`, as in `@variant="secondary"`.
 
 ```markup In the template of your component
 <CfButton {{on "click" save}}>Save</CfButton>

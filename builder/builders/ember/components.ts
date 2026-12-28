@@ -1,17 +1,19 @@
 // The entry of the library for Ember: one component for each tag, in the format of an Ember addon. The build of the application compiles the templates.
 // Decided here, without a file.
 import type { DocsComponent } from '../../boundaries/stencil-docs.ts';
+import { componentName } from '../component-name.ts';
 
 /** The folder of the entry in the library, and the file in it that needs nothing of Ember. */
 export const EMBER_FOLDER = 'ember';
 export const EMBER_RUNTIME = 'runtime.js';
 
-const nameOf = (tag: string): string => tag.replace(/(?:^|-)([a-z0-9])/gu, (_, letter: string) => letter.toUpperCase());
+// The packages that the application brings.
+const EMBER = '@ember';
 
 // Ember tracks each argument that is read here, and calls updateModifier when one of them changes. The component has no class: `this` in its template is
 // what the application gave it.
-const SETTINGS = `import { capabilities as ofComponent, setComponentManager } from '@ember/component';
-import { capabilities as ofModifier, setModifierManager } from '@ember/modifier';
+const SETTINGS = `import { capabilities as ofComponent, setComponentManager } from '${EMBER}/component';
+import { capabilities as ofModifier, setModifierManager } from '${EMBER}/modifier';
 import { applySettings } from './${EMBER_RUNTIME}';
 const modifiers = {
   capabilities: ofModifier('3.22'),
@@ -34,9 +36,9 @@ export const component = (name) => setComponentManager(() => components, { name 
 
 // A file for each component, so that an application loads only those it uses.
 function componentFile(tag: string): string {
-  const name = nameOf(tag);
-  return `import { setComponentTemplate } from '@ember/component';
-import { precompileTemplate } from '@ember/template-compilation';
+  const name = componentName(tag);
+  return `import { setComponentTemplate } from '${EMBER}/component';
+import { precompileTemplate } from '${EMBER}/template-compilation';
 import { defineCustomElement } from '../../html/${tag}.js';
 import { component, settings } from '../settings.js';
 defineCustomElement();
@@ -47,7 +49,7 @@ export const ${name} = setComponentTemplate(
 `;
 }
 
-const TYPES = `import type { TemplateOnlyComponent } from '@ember/component/template-only';
+const TYPES = `import type { TemplateOnlyComponent } from '${EMBER}/component/template-only';
 import type { JSX } from '../html/index.js';
 type Component<Own, Tag extends keyof HTMLElementTagNameMap> = TemplateOnlyComponent<{
   Element: HTMLElementTagNameMap[Tag];
@@ -63,8 +65,11 @@ const mainFile = (library: string): string => `module.exports = { name: ${JSON.s
 export function emberFiles(components: readonly DocsComponent[], library: string): ReadonlyMap<string, string> {
   const tags = components.map(({ tag }) => tag);
   return new Map([
-    ['index.js', tags.map((tag) => `export { ${nameOf(tag)} } from './components/${tag}.js';\n`).join('')],
-    ['index.d.ts', TYPES + tags.map((tag) => `export declare const ${nameOf(tag)}: Component<JSX.${nameOf(tag)}, '${tag}'>;\n`).join('')],
+    ['index.js', tags.map((tag) => `export { ${componentName(tag)} } from './components/${tag}.js';\n`).join('')],
+    [
+      'index.d.ts',
+      TYPES + tags.map((tag) => `export declare const ${componentName(tag)}: Component<JSX.${componentName(tag)}, '${tag}'>;\n`).join(''),
+    ],
     ['settings.js', SETTINGS],
     ['addon-main.cjs', mainFile(library)],
     ...tags.map((tag) => [`components/${tag}.js`, componentFile(tag)] as const),
