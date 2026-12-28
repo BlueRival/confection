@@ -129,7 +129,7 @@
     "main": "./dist/ember/addon-main.cjs"
   },
   "dependencies": {
-    "@stencil/core": "4.45.7",
+    "@stencil/core": "4.45.8",
     "culori": "4.0.2",
     "echarts": "6.1.0",
     "esbuild": "0.28.2",
