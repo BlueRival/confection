@@ -1,3 +1,15 @@
+## 0.34.0 - 2026-12-28
+
+- Added: `document-canvas` shows content as sheets of paper, with a header, a footer and page numbers on each, and splits it into pages by itself.
+- Added: `loading-overlay` blocks and veils content while it loads again or is saved, and gives the focus back at the end.
+- Added: `splitter` gives a page two panes that the user resizes.
+- Added: a double click on the divider of `split-panel-screen` switches between the smallest size and the one before.
+- Added: `chat` and `chat-message` show a conversation, stay at the newest message, and say whether a message was sent.
+- Added: `toolbar` holds buttons, groups of buttons and fields in one bar, and moves the buttons that do not fit into a menu.
+- Changed: `diagram-canvas` is in the group Canvases, with `document-canvas`.
+- Changed: `button-group` has no `toolbar` setting any more. To upgrade: put the buttons in a `toolbar` in place of `<button-group toolbar>`.
+- Fixed: `media-player` shows the length of a video or sound that the browser loaded before the player started, as on a page from a server.
+
 ## 0.33.0 - 2026-12-28
 
 - Added: horizontal and stacked bars take reference lines and values as labels, and an area chart with several series takes an end of its value axis with `max`.

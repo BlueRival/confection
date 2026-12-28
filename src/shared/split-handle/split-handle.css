@@ -1,0 +1,81 @@
+/* The handle between two panes: a line in the middle of a target of the minimum size, with a short bar that shows where to grab. */
+@layer cf.elements {
+  .cf-split-handle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--cf-size-target-min);
+    min-block-size: var(--cf-size-target-min);
+    border-radius: var(--cf-radius-control);
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .cf-split-handle::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(50% - var(--cf-border-width-thin) / 2);
+    background: var(--cf-color-border-default);
+    transition:
+      inset var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+  }
+
+  .cf-split-handle::after {
+    content: "";
+    position: relative;
+    inline-size: var(--cf-space-100);
+    block-size: var(--cf-space-400);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-background-surface);
+  }
+
+  .cf-split-handle:is(:hover, :focus-visible, .cf-split-handle--held)::before {
+    inset-inline: calc(50% - var(--cf-border-width-heavy) / 2);
+    background: var(--cf-color-border-brand);
+  }
+
+  .cf-split-handle:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(-1 * var(--cf-focus-ring-width));
+  }
+
+  .cf-split-handle[aria-orientation="horizontal"] {
+    cursor: row-resize;
+  }
+
+  .cf-split-handle[aria-orientation="horizontal"]::before {
+    inset-block: calc(50% - var(--cf-border-width-thin) / 2);
+    inset-inline: 0;
+  }
+
+  .cf-split-handle[aria-orientation="horizontal"]::after {
+    inline-size: var(--cf-space-400);
+    block-size: var(--cf-space-100);
+  }
+
+  .cf-split-handle[aria-orientation="horizontal"]:is(:hover, :focus-visible, .cf-split-handle--held)::before {
+    inset-block: calc(50% - var(--cf-border-width-heavy) / 2);
+    inset-inline: 0;
+  }
+
+  @media (forced-colors: active) {
+    .cf-split-handle::before {
+      background: CanvasText;
+    }
+
+    .cf-split-handle:is(:hover, :focus-visible, .cf-split-handle--held)::before {
+      background: Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-split-handle::before {
+      transition: none;
+    }
+  }
+}

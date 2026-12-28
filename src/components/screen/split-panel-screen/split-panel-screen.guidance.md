@@ -22,7 +22,7 @@
 
 - 1.3.1 Info and relationships: the panel is a `complementary` landmark labelled by its title.
 - 2.1.1 Keyboard: on the divider, the arrow keys move it by 1 step of `space.200`, Home and End set the panel to its minimum or maximum width, and Enter toggles between the last width and the minimum width. A drag is not the only way to resize.
-- 2.5.7 Dragging movements: every drag has a keyboard alternative, and the panel width presets (minimum, default, maximum) are reachable with Home, End, and Enter.
+- 2.5.7 Dragging movements: a double click on the divider switches between the smallest size and the one before, so both are reached without a drag.
 - 2.4.3 Focus order: the panel follows `main` in the DOM and on the screen, and focus returns to the opener on close.
 - 4.1.3 Status messages: a change in the panel content is announced in the polite status region.
 - 1.3.1 Info and relationships: the panel title is a heading at the level of `heading-level` (1 to 6, default 2).
@@ -34,4 +34,5 @@
 - `app-shell`: the frame, and the supporting pane that does not resize.
 - `list-and-detail`: the list and detail layout that becomes 2 views on narrow screens.
 - `data-table`: the usual `main` content.
+- `splitter`: two panes that the user resizes, without a title or a close button.
 - `modal-dialog`: for a task that must finish before the user continues.

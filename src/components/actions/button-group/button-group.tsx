@@ -1,16 +1,15 @@
 // A set of related buttons shown as one unit. Renders the button group inside its shadow root and slots the buttons.
 import { AttachInternals, Component, Element, Prop, State, Watch, h } from '@stencil/core';
-import { flipped, focusable, formValueOf, isEnabled, keysOf, tellChoice, valueOf } from './button-group.helpers';
+import { flipped, formValueOf, keysOf, tellChoice, valueOf } from './button-group.helpers';
 import { whenDrawn } from '../../../shared/drawn';
+import { focusable, isEnabled } from '../../../shared/focusable';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import { savedEntries } from '../../../shared/form-state';
 import type { FormValue } from '../../../shared/form-state';
 
 /**
- * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. With
- * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
- * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
- * button is a Tab stop.
+ * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. It is a labeled group, and every
+ * button is a Tab stop. For a bar of controls with 1 Tab stop, put it in a `cf-toolbar`.
  *
  * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
  * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
@@ -21,7 +20,7 @@ import type { FormValue } from '../../../shared/form-state';
  * @fires change - With `selection`, when the user changes the choice. `detail.value` is the value of the button, and with several choices
  *   `detail.values` holds all chosen values. The `value` or `values` property already holds them.
  * @fires input - With `selection`, when the user changes the choice, before `change`. `detail` is the same.
- * @part group - The element with the `group`, `toolbar` or `radiogroup` role that holds the buttons.
+ * @part group - The element with the `group` or `radiogroup` role that holds the buttons.
  */
 @Component({
   tag: 'cf-button-group',
@@ -35,8 +34,6 @@ export class CfButtonGroup {
 
   /** The accessible name of the group. */
   @Prop() label = '';
-  /** Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons. */
-  @Prop({ reflect: true }) toolbar = false;
   /** The direction of the buttons: horizontal or vertical. */
   @Prop({ reflect: true }) orientation: 'horizontal' | 'vertical' = 'horizontal';
   /** How the buttons sit: attached or spaced. A group with a `selection` has a look of its own. */
@@ -54,6 +51,12 @@ export class CfButtonGroup {
   @Prop({ reflect: true, mutable: true }) disabled = false;
   /** Fills the width of its container. The buttons share it. */
   @Prop({ reflect: true }) fullWidth = false;
+
+  /**
+   * Whether the group stands in a `cf-toolbar`, which moves the focus between its buttons. The toolbar sets it.
+   * @internal
+   */
+  @Prop() held = false;
 
   @State() private stacked = false;
 
@@ -116,7 +119,7 @@ export class CfButtonGroup {
   }
 
   componentDidRender(): void {
-    const now = [this.toolbar, this.orientation, this.variant, this.selection, this.value, this.values, this.disabled].join('|');
+    const now = [this.held, this.orientation, this.variant, this.selection, this.value, this.values, this.disabled].join('|');
     if (now === this.seen) {
       return;
     }
@@ -167,7 +170,7 @@ export class CfButtonGroup {
 
   // Whether the group is 1 Tab stop, with the arrow keys between its buttons.
   private get roving(): boolean {
-    return this.selection ? this.selection === 'single' : this.toolbar;
+    return this.selection === 'single' && !this.held;
   }
 
   private items(): HTMLElement[] {
@@ -210,6 +213,9 @@ export class CfButtonGroup {
   private async syncRoving(): Promise<void> {
     const items = this.items();
     await Promise.all(items.map(whenDrawn));
+    if (this.held) {
+      return;
+    }
     if (!this.roving) {
       for (const el of items) {
         if (this.rovingSet.has(el)) {
@@ -220,7 +226,7 @@ export class CfButtonGroup {
       return;
     }
     const enabled = this.enabledItems();
-    const chosen = this.selection ? enabled.find((button) => this.isChosen(button)) : undefined;
+    const chosen = enabled.find((button) => this.isChosen(button));
     if (chosen) {
       this.active = chosen;
     } else if (!this.active || !enabled.includes(this.active)) {
@@ -250,8 +256,7 @@ export class CfButtonGroup {
 
   // The button that a key goes to. Undefined for a key that does not move.
   private target(event: KeyboardEvent): { readonly button?: HTMLElement } | undefined {
-    const vertical = this.orientation === 'vertical' || this.stacked;
-    const { forward, back } = keysOf(vertical, getComputedStyle(this.host).direction === 'rtl', Boolean(this.selection));
+    const { forward, back } = keysOf(getComputedStyle(this.host).direction === 'rtl');
     const enabled = this.enabledItems();
     const item = this.itemFor(event);
     const current = item ? enabled.indexOf(item) : -1;
@@ -274,9 +279,7 @@ export class CfButtonGroup {
     if (!button || this.disabled) {
       return;
     }
-    if (this.selection) {
-      this.choose(button);
-    }
+    this.choose(button);
     this.active = button;
     void this.syncRoving();
     button.focus();
@@ -294,13 +297,6 @@ export class CfButtonGroup {
     this.fit();
   };
 
-  private role(): string {
-    if (this.selection === 'single') {
-      return 'radiogroup';
-    }
-    return this.toolbar && !this.selection ? 'toolbar' : 'group';
-  }
-
   private classes(vertical: boolean): Record<string, boolean> {
     return {
       'cf-button-group': true,
@@ -314,15 +310,13 @@ export class CfButtonGroup {
 
   render() {
     const vertical = this.orientation === 'vertical';
-    const role = this.role();
     return (
       <div
         part="group"
         class={this.classes(vertical)}
-        role={role}
+        role={this.selection === 'single' ? 'radiogroup' : 'group'}
         aria-label={this.label || undefined}
         aria-disabled={this.selection && this.disabled ? 'true' : undefined}
-        aria-orientation={role === 'toolbar' ? (vertical || this.stacked ? 'vertical' : 'horizontal') : undefined}
         onFocusin={this.handleFocusin}
         onKeyDown={this.handleKeydown}
         onClick={this.handleClick}

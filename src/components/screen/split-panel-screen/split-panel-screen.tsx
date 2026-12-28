@@ -3,7 +3,8 @@ import { Component, Element, Event, Prop, State, Watch, h } from '@stencil/core'
 import type { EventEmitter, VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
-import { DEFAULT, MAX, MIN, clamp, openerOf, tokenPx } from './split-panel-screen.helpers';
+import { SplitHandle } from '../../../shared/split-handle/split-handle';
+import { DEFAULT, MAX, MIN, clamp, openerOf } from './split-panel-screen.helpers';
 import { textOf } from '../../../shared/language/language';
 
 /**
@@ -33,7 +34,13 @@ import { textOf } from '../../../shared/language/language';
  */
 @Component({
   tag: 'cf-split-panel-screen',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'split-panel-screen.css', 'split-panel-screen.host.css'],
+  styleUrls: [
+    '../../../shared/shadow-base.css',
+    '../../../shared/visually-hidden-text.css',
+    '../../../shared/split-handle/split-handle.css',
+    'split-panel-screen.css',
+    'split-panel-screen.host.css',
+  ],
   shadow: true,
 })
 export class CfSplitPanelScreen {
@@ -69,7 +76,20 @@ export class CfSplitPanelScreen {
 
   @State() dragging = false;
 
-  private lastSize = DEFAULT;
+  private readonly handle = new SplitHandle(
+    {
+      host: () => this.host,
+      box: () => this.body(),
+      size: () => ({ now: this.size, least: MIN, greatest: MAX }),
+      resize: (size) => this.setSize(size),
+      isStacked: () => this.variant === 'bottom',
+      sized: 'end',
+      changed: (isDragging) => {
+        this.dragging = isDragging;
+      },
+    },
+    DEFAULT,
+  );
   private opener: HTMLElement | SVGElement | null = null;
   // True when the panel has just opened: focus moves to its title after the draw.
   private opened = false;
@@ -97,10 +117,6 @@ export class CfSplitPanelScreen {
     if (opener?.isConnected) {
       opener.focus();
     }
-  }
-
-  private get horizontal(): boolean {
-    return this.variant === 'bottom';
   }
 
   private body(): HTMLElement | null {
@@ -142,61 +158,6 @@ export class CfSplitPanelScreen {
     this.cfResize.emit({ size: next });
   }
 
-  private readonly handlePointerDown = (event: PointerEvent): void => {
-    if (event.currentTarget instanceof HTMLElement) {
-      event.currentTarget.setPointerCapture(event.pointerId);
-    }
-    this.dragging = true;
-  };
-
-  private readonly handlePointerMove = (event: PointerEvent): void => {
-    const body = this.body();
-    if (!this.dragging || !body) {
-      return;
-    }
-    const rect = body.getBoundingClientRect();
-    const rtl = getComputedStyle(this.host).direction === 'rtl';
-    const horizontalShare = (rect.bottom - event.clientY) / rect.height;
-    const sideShare = rtl ? (event.clientX - rect.left) / rect.width : (rect.right - event.clientX) / rect.width;
-    this.setSize((this.horizontal ? horizontalShare : sideShare) * 100);
-  };
-
-  private readonly handlePointerUp = (): void => {
-    this.dragging = false;
-  };
-
-  // Enter moves the panel to its smallest size, and back to the size it had.
-  private toggleSmallest(): void {
-    if (this.size === MIN) {
-      this.setSize(this.lastSize);
-      return;
-    }
-    this.lastSize = this.size;
-    this.setSize(MIN);
-  }
-
-  private readonly handleDividerKey = (event: KeyboardEvent): void => {
-    const rtl = getComputedStyle(this.host).direction === 'rtl';
-    const box = this.body()?.getBoundingClientRect();
-    const step = box ? (tokenPx(this.host, '--cf-space-200') / (this.horizontal ? box.height : box.width)) * 100 : 0;
-    const grow = this.horizontal ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft';
-    const shrink = this.horizontal ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight';
-    if (event.key === grow) {
-      this.setSize(this.size + step);
-    } else if (event.key === shrink) {
-      this.setSize(this.size - step);
-    } else if (event.key === 'Home') {
-      this.setSize(MIN);
-    } else if (event.key === 'End') {
-      this.setSize(MAX);
-    } else if (event.key === 'Enter') {
-      this.toggleSmallest();
-    } else {
-      return;
-    }
-    event.preventDefault();
-  };
-
   // Escape in the panel closes it when the panel replaces the main content.
   private readonly handlePanelKey = (event: KeyboardEvent): void => {
     if (event.key === 'Escape' && this.narrow()) {
@@ -204,29 +165,6 @@ export class CfSplitPanelScreen {
       this.handleClose();
     }
   };
-
-  private renderDivider(size: number): VNode {
-    return (
-      <div
-        part="divider"
-        class="cf-split-panel-screen__divider"
-        role="separator"
-        tabindex="0"
-        aria-label={textOf(this.host, 'resizePanel')}
-        aria-orientation={this.horizontal ? 'horizontal' : 'vertical'}
-        aria-controls="panel"
-        aria-valuenow={size}
-        aria-valuemin={MIN}
-        aria-valuemax={MAX}
-        aria-valuetext={textOf(this.host, 'panelPercent', { size })}
-        onKeyDown={this.handleDividerKey}
-        onPointerDown={this.handlePointerDown}
-        onPointerMove={this.handlePointerMove}
-        onPointerUp={this.handlePointerUp}
-        onPointerCancel={this.handlePointerUp}
-      ></div>
-    );
-  }
 
   private renderPanel(): VNode {
     const Title = headingTag(this.headingLevel, 2);
@@ -263,7 +201,6 @@ export class CfSplitPanelScreen {
   }
 
   render(): VNode {
-    const size = Math.round(this.size);
     return (
       <section
         part="base"
@@ -277,7 +214,7 @@ export class CfSplitPanelScreen {
           <div part="main" class="cf-split-panel-screen__main" onClick={this.handleRemember}>
             <slot></slot>
           </div>
-          {this.renderDivider(size)}
+          {this.handle.render({ controls: 'panel' })}
           {this.renderPanel()}
         </div>
         <p class="cf-visually-hidden-text" role="status">

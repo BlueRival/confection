@@ -2288,7 +2288,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 
 - A flow between components: use the example "Architecture slide".
 - Three equal items with no order: use [\`three-column-slide\`](?path=/docs/components-slides-three-column-slide--docs).
-- A hierarchy of people: use [\`diagram-canvas\`](?path=/docs/components-diagram-diagram-canvas--docs) with \`direction="down"\`.
+- A hierarchy of people: use [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs) with \`direction="down"\`.
 
 ## Content rules
 
@@ -4529,8 +4529,8 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - More than 6 milestones: group them into phases and show the phases.
-- Parallel tracks owned by different teams: use [\`diagram-canvas\`](?path=/docs/components-diagram-diagram-canvas--docs) with \`lanes\`, after the talk.
-- Dependencies between tasks: use [\`diagram-canvas\`](?path=/docs/components-diagram-diagram-canvas--docs).
+- Parallel tracks owned by different teams: use [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs) with \`lanes\`, after the talk.
+- Dependencies between tasks: use [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs).
 
 ## Content rules
 
@@ -4552,7 +4552,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`phased-plan-sequence\`](?path=/docs/components-slides-phased-plan-sequence--docs): the slides that follow a phase overview.
-- [\`diagram-canvas\`](?path=/docs/components-diagram-diagram-canvas--docs): parallel tracks.
+- [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs): parallel tracks.
 - [\`capability-map-slide\`](?path=/docs/components-slides-capability-map-slide--docs): status by capability.`,components:{},events:[]}}},Z={name:`Six milestones with phases and report date`,args:{innerHTML:`<section
   class="cf-slide-frame cf-timeline-slide"
   aria-labelledby="slide-the-first-3-business-units-reach-product"

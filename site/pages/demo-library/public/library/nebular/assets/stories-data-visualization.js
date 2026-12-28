@@ -14,7 +14,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 - One amount that gets smaller in each step: use [\`funnel-chart\`](?path=/docs/components-data-visualization-funnel-chart--docs).
 - Parts of a whole with no flow between them: use [\`treemap\`](?path=/docs/components-data-visualization-treemap--docs) or [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs) with \`stacked\`.
 - Amounts that must be compared exactly: use [\`bar-chart\`](?path=/docs/components-data-visualization-bar-chart--docs). A band is harder to compare than a bar.
-- Steps of a process, with no amounts: use [\`diagram-canvas\`](?path=/docs/components-diagram-diagram-canvas--docs).
+- Steps of a process, with no amounts: use [\`diagram-canvas\`](?path=/docs/components-canvases-diagram-canvas--docs).
 - A flow that leads back to an earlier stage. The chart cannot show it. It draws nothing and writes the flow to the console.
 
 ## Content rules

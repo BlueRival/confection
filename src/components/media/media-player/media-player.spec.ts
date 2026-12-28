@@ -86,6 +86,13 @@ describe('what the player works out', () => {
 });
 
 describe('a player', () => {
+  it('shows the length of a sound that had loaded before the player started, as on a page from a server', async () => {
+    vi.spyOn(HTMLMediaElement.prototype, 'readyState', 'get').mockReturnValue(1);
+    const host = await mountElement('cf-media-player', { ...VIDEO });
+    await rendered();
+    expect(inside(host, '[part="time"]').textContent).toContain('1:40');
+  });
+
   it('shows the poster and the length until it plays, and then says so', async () => {
     const { host, button } = await player();
     const plays = heard(host, 'cf-play');

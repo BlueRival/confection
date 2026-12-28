@@ -1,0 +1,90 @@
+:host {
+  --_paper-inline: 8.5in;
+  --_paper-block: 11in;
+  --_margin: 1in;
+
+  display: block;
+  min-inline-size: 0;
+  page: letter-portrait;
+}
+
+:host([orientation="landscape"]) {
+  --_paper-inline: 11in;
+  --_paper-block: 8.5in;
+
+  page: letter-landscape;
+}
+
+:host([size="legal"]) {
+  --_paper-block: 14in;
+
+  page: legal-portrait;
+}
+
+:host([size="legal"][orientation="landscape"]) {
+  --_paper-inline: 14in;
+  --_paper-block: 8.5in;
+
+  page: legal-landscape;
+}
+
+:host([size="tabloid"]) {
+  --_paper-inline: 11in;
+  --_paper-block: 17in;
+
+  page: tabloid-portrait;
+}
+
+:host([size="tabloid"][orientation="landscape"]) {
+  --_paper-inline: 17in;
+  --_paper-block: 11in;
+
+  page: tabloid;
+}
+
+:host([size="a4"]) {
+  --_paper-inline: 210mm;
+  --_paper-block: 297mm;
+
+  page: a4-portrait;
+}
+
+:host([size="a4"][orientation="landscape"]) {
+  --_paper-inline: 297mm;
+  --_paper-block: 210mm;
+
+  page: a4-landscape;
+}
+
+:host([size="a3"]) {
+  --_paper-inline: 297mm;
+  --_paper-block: 420mm;
+
+  page: a3-portrait;
+}
+
+:host([size="a3"][orientation="landscape"]) {
+  --_paper-inline: 420mm;
+  --_paper-block: 297mm;
+
+  page: a3-landscape;
+}
+
+:host([margins="narrow"]) {
+  --_margin: 0.5in;
+}
+
+/* The sheet sets the space between its blocks, whatever margins the page gives them, so that it is the same on every sheet. */
+::slotted(*) {
+  margin-block: 0 !important;
+}
+
+/* A heading stands nearer to the text after it than to the text before it, and stays on its sheet. */
+::slotted(:is(h1, h2, h3, h4, h5, h6, .cf-heading)) {
+  margin-block-end: calc(-1 * var(--cf-space-050)) !important;
+  break-after: avoid;
+}
+
+::slotted(:is(h1, h2, h3, h4, h5, h6, .cf-heading):not(:first-child)) {
+  margin-block-start: var(--cf-space-100) !important;
+}

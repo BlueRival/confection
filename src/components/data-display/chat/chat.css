@@ -1,0 +1,53 @@
+@layer cf.elements {
+  .cf-chat {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .cf-chat__messages {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    padding: var(--cf-space-200);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .cf-chat__messages:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(-1 * var(--cf-focus-ring-width));
+  }
+
+  .cf-chat__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-200);
+  }
+
+  .cf-chat__content ::slotted([continued]) {
+    margin-block-start: calc(-1 * var(--cf-space-100));
+  }
+
+  .cf-chat__newest {
+    position: absolute;
+    inset-block-end: var(--cf-space-200);
+    inset-inline: 0;
+    inline-size: fit-content;
+    margin-inline: auto;
+    background: var(--cf-color-background-surface);
+    border-radius: var(--cf-radius-control);
+    box-shadow: var(--cf-elevation-2);
+  }
+
+  @media print {
+    .cf-chat__messages {
+      overflow: visible;
+    }
+
+    .cf-chat__newest {
+      display: none;
+    }
+  }
+}

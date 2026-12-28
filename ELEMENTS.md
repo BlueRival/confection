@@ -92,9 +92,12 @@ each spec file.
 | actions/floating-button-group                | [elements/components/actions/floating-button-group.md](elements/components/actions/floating-button-group.md)                               |
 | actions/link                                 | [elements/components/actions/link.md](elements/components/actions/link.md)                                                                 |
 | actions/print-this-page                      | [elements/components/actions/print-this-page.md](elements/components/actions/print-this-page.md)                                           |
+| actions/toolbar                              | [elements/components/actions/toolbar.md](elements/components/actions/toolbar.md)                                                           |
 | callouts/callout                             | [elements/components/callouts/callout.md](elements/components/callouts/callout.md)                                                         |
 | callouts/recommendation-block                | [elements/components/callouts/recommendation-block.md](elements/components/callouts/recommendation-block.md)                               |
 | callouts/source-reference-line               | [elements/components/callouts/source-reference-line.md](elements/components/callouts/source-reference-line.md)                             |
+| canvases/diagram-canvas                      | [elements/components/canvases/diagram-canvas.md](elements/components/canvases/diagram-canvas.md)                                           |
+| canvases/document-canvas                     | [elements/components/canvases/document-canvas.md](elements/components/canvases/document-canvas.md)                                         |
 | cards/card                                   | [elements/components/cards/card.md](elements/components/cards/card.md)                                                                     |
 | cards/metric-card                            | [elements/components/cards/metric-card.md](elements/components/cards/metric-card.md)                                                       |
 | content/address-block                        | [elements/components/content/address-block.md](elements/components/content/address-block.md)                                               |
@@ -121,6 +124,8 @@ each spec file.
 | content/visually-hidden-text                 | [elements/components/content/visually-hidden-text.md](elements/components/content/visually-hidden-text.md)                                 |
 | data-display/accordion                       | [elements/components/data-display/accordion.md](elements/components/data-display/accordion.md)                                             |
 | data-display/card-collection                 | [elements/components/data-display/card-collection.md](elements/components/data-display/card-collection.md)                                 |
+| data-display/chat                            | [elements/components/data-display/chat.md](elements/components/data-display/chat.md)                                                       |
+| data-display/chat-message                    | [elements/components/data-display/chat-message.md](elements/components/data-display/chat-message.md)                                       |
 | data-display/column-chooser                  | [elements/components/data-display/column-chooser.md](elements/components/data-display/column-chooser.md)                                   |
 | data-display/data-table                      | [elements/components/data-display/data-table.md](elements/components/data-display/data-table.md)                                           |
 | data-display/delta-indicator                 | [elements/components/data-display/delta-indicator.md](elements/components/data-display/delta-indicator.md)                                 |
@@ -181,7 +186,6 @@ each spec file.
 | data-visualization/treemap                   | [elements/components/data-visualization/treemap.md](elements/components/data-visualization/treemap.md)                                     |
 | data-visualization/waterfall-chart           | [elements/components/data-visualization/waterfall-chart.md](elements/components/data-visualization/waterfall-chart.md)                     |
 | diagram/connector                            | [elements/components/diagram/connector.md](elements/components/diagram/connector.md)                                                       |
-| diagram/diagram-canvas                       | [elements/components/diagram/diagram-canvas.md](elements/components/diagram/diagram-canvas.md)                                             |
 | diagram/diagram-group                        | [elements/components/diagram/diagram-group.md](elements/components/diagram/diagram-group.md)                                               |
 | diagram/diagram-legend                       | [elements/components/diagram/diagram-legend.md](elements/components/diagram/diagram-legend.md)                                             |
 | diagram/diagram-node                         | [elements/components/diagram/diagram-node.md](elements/components/diagram/diagram-node.md)                                                 |
@@ -200,6 +204,7 @@ each spec file.
 | feedback/inline-message                      | [elements/components/feedback/inline-message.md](elements/components/feedback/inline-message.md)                                           |
 | feedback/inline-validation-message           | [elements/components/feedback/inline-validation-message.md](elements/components/feedback/inline-validation-message.md)                     |
 | feedback/live-region-announcer               | [elements/components/feedback/live-region-announcer.md](elements/components/feedback/live-region-announcer.md)                             |
+| feedback/loading-overlay                     | [elements/components/feedback/loading-overlay.md](elements/components/feedback/loading-overlay.md)                                         |
 | feedback/progress-bar                        | [elements/components/feedback/progress-bar.md](elements/components/feedback/progress-bar.md)                                               |
 | feedback/skeleton                            | [elements/components/feedback/skeleton.md](elements/components/feedback/skeleton.md)                                                       |
 | feedback/spinner                             | [elements/components/feedback/spinner.md](elements/components/feedback/spinner.md)                                                         |
@@ -245,6 +250,7 @@ each spec file.
 | layout-primitives/grid                       | [elements/components/layout-primitives/grid.md](elements/components/layout-primitives/grid.md)                                             |
 | layout-primitives/masonry                    | [elements/components/layout-primitives/masonry.md](elements/components/layout-primitives/masonry.md)                                       |
 | layout-primitives/scroll-wrapper             | [elements/components/layout-primitives/scroll-wrapper.md](elements/components/layout-primitives/scroll-wrapper.md)                         |
+| layout-primitives/splitter                   | [elements/components/layout-primitives/splitter.md](elements/components/layout-primitives/splitter.md)                                     |
 | layout-primitives/stack                      | [elements/components/layout-primitives/stack.md](elements/components/layout-primitives/stack.md)                                           |
 | layout-primitives/text-columns               | [elements/components/layout-primitives/text-columns.md](elements/components/layout-primitives/text-columns.md)                             |
 | media/avatar                                 | [elements/components/media/avatar.md](elements/components/media/avatar.md)                                                                 |

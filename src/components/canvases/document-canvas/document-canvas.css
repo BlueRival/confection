@@ -1,0 +1,101 @@
+/* A document canvas is a surface with the sheets of a document on it, one below the other. */
+@layer cf.elements {
+  /* The canvas is the surface behind the sheets. On a phone its edge is thinner, so that the sheets get the room. */
+  .cf-document-canvas {
+    padding: min(var(--cf-space-400), 5%);
+    background: var(--cf-color-background-surface-sunken);
+    border-radius: var(--cf-radius-container);
+  }
+
+  /* The sheets have the size of paper. On a narrower canvas they are drawn smaller as a whole, so every line and page breaks as on paper. */
+  .cf-document-canvas__sheets {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--cf-space-400);
+    zoom: var(--_scale, 1);
+  }
+
+  .cf-document-canvas__sheet {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    inline-size: var(--_paper-inline);
+    min-block-size: var(--_paper-block);
+    padding: var(--_margin);
+    background: var(--cf-color-background-surface);
+    box-shadow: var(--cf-elevation-2);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
+    letter-spacing: var(--cf-type-body-md-letter-spacing);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cf-document-canvas__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-200);
+    min-block-size: calc(var(--_paper-block) - 2 * var(--_margin));
+  }
+
+  /* The header and the footer stand in the margin, so they take no room from the body. */
+  .cf-document-canvas__row {
+    position: absolute;
+    inset-inline: var(--_margin);
+    display: flex;
+    justify-content: space-between;
+    gap: var(--cf-space-200);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
+    letter-spacing: var(--cf-type-caption-letter-spacing);
+  }
+
+  .cf-document-canvas__header {
+    inset-block-end: calc(100% - var(--_margin) * 0.75);
+    padding-block-end: var(--cf-space-050);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+  }
+
+  .cf-document-canvas__footer {
+    inset-block-start: calc(100% - var(--_margin) * 0.75);
+    padding-block-start: var(--cf-space-050);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+  }
+
+  .cf-document-canvas__text {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media print {
+    .cf-document-canvas {
+      padding: 0;
+      background: none;
+      border-radius: 0;
+    }
+
+    .cf-document-canvas__sheets {
+      display: block;
+      zoom: 1;
+    }
+
+    .cf-document-canvas__sheet {
+      box-shadow: none;
+      break-after: page;
+    }
+
+    .cf-document-canvas__sheet:last-child {
+      break-after: auto;
+    }
+  }
+}

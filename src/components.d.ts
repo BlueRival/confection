@@ -39,6 +39,7 @@ import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
+import { PaperMargins, PaperOrientation, PaperSize } from "./components/canvases/document-canvas/document-canvas.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
@@ -131,6 +132,7 @@ export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, RowFilter, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { DateRangePreset } from "./components/inputs/date-range-picker/date-range-picker.presets";
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
+export { PaperMargins, PaperOrientation, PaperSize } from "./components/canvases/document-canvas/document-canvas.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
@@ -1388,10 +1390,8 @@ export namespace Components {
         "variant": ButtonVariant;
     }
     /**
-     * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. With
-     * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
-     * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
-     * button is a Tab stop.
+     * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. It is a labeled group, and every
+     * button is a Tab stop. For a bar of controls with 1 Tab stop, put it in a `cf-toolbar`.
      * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
      * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
      * buttons on and off, and the choice is in `values`. Put `cf-button` elements inside it, each with a `value`. Without one, the label is
@@ -1412,6 +1412,11 @@ export namespace Components {
          */
         "fullWidth": boolean;
         /**
+          * Whether the group stands in a `cf-toolbar`, which moves the focus between its buttons. The toolbar sets it.
+          * @default false
+         */
+        "held": boolean;
+        /**
           * The accessible name of the group.
           * @default ''
          */
@@ -1429,11 +1434,6 @@ export namespace Components {
           * Keeps a choice: single for one chosen button, multiple for any number of them.
          */
         "selection"?: 'single' | 'multiple';
-        /**
-          * Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
-          * @default false
-         */
-        "toolbar": boolean;
         /**
           * The value of the chosen button, with `selection="single"`.
           * @default ''
@@ -2003,6 +2003,55 @@ export namespace Components {
           * @default false
          */
         "wide": boolean;
+    }
+    /**
+     * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
+     * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
+     * each new message once. Messages of one person that follow each other show the name and the picture once.
+     * It scrolls when it has a height. The field for a new message is not part of it.
+     */
+    interface CfChat {
+        /**
+          * Who or what the conversation is with, for screen readers, such as "Conversation with Mara Lind". Without it, the text `conversation` of the language of the page: "Conversation" in English.
+         */
+        "label"?: string;
+    }
+    /**
+     * One message of a `cf-chat`, with who wrote it, when, and whether it was sent. The user's own messages are at the end of the
+     * line, and those of others at the start.
+     * @fires cf-retry - The user asks to send the message again, after `state` was failed.
+     */
+    interface CfChatMessage {
+        /**
+          * Who wrote the message. For the user's own, the text `you` of the language of the page is read when there is no name: "You" in English.
+          * @default ''
+         */
+        "author": string;
+        /**
+          * The message follows one of the same person, so it shows no name and no picture. The chat sets it.
+          * @default false
+         */
+        "continued": boolean;
+        /**
+          * The same moment for a machine to read, such as "2026-10-30T09:42".
+          * @default ''
+         */
+        "datetime": string;
+        /**
+          * The user wrote the message.
+          * @default false
+         */
+        "own": boolean;
+        /**
+          * What happens with the message: sent, sending, failed, or writing for one that its author is still writing.
+          * @default 'sent'
+         */
+        "state": 'sent' | 'sending' | 'failed' | 'writing';
+        /**
+          * When it was written, as the text to show, such as "9:42 AM".
+          * @default ''
+         */
+        "time": string;
     }
     /**
      * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
@@ -4012,6 +4061,56 @@ export namespace Components {
           * The name of the value column in the table of the data. Without it, the text `change` of the language of the page: "Change" in English.
          */
         "valueLabel"?: string;
+    }
+    /**
+     * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
+     * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
+     * each sheet is one page.
+     * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+     * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
+     * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
+     */
+    interface CfDocumentCanvas {
+        /**
+          * Leaves out the header and the footer of the first sheet, for a cover. It still counts as page 1.
+          * @default false
+         */
+        "cover": boolean;
+        /**
+          * The text at the start of every footer, such as the classification.
+          * @default ''
+         */
+        "footerStart": string;
+        /**
+          * The text at the end of every header, such as the name of the section.
+          * @default ''
+         */
+        "headerEnd": string;
+        /**
+          * The text at the start of every header, such as the title of the document.
+          * @default ''
+         */
+        "headerStart": string;
+        /**
+          * Leaves out the page number at the end of every footer.
+          * @default false
+         */
+        "hidePageNumbers": boolean;
+        /**
+          * The empty edge of a sheet: normal, 1 inch, or narrow, half an inch.
+          * @default 'normal'
+         */
+        "margins": PaperMargins;
+        /**
+          * How the paper is turned: portrait or landscape.
+          * @default 'portrait'
+         */
+        "orientation": PaperOrientation;
+        /**
+          * The size of the paper: letter, legal, tabloid, a4 or a3.
+          * @default 'letter'
+         */
+        "size": PaperSize;
     }
     /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
@@ -6187,6 +6286,31 @@ export namespace Components {
           * Queues a message on the region for its politeness and returns at once, without waiting for the queue to drain. An unknown politeness is read as polite.
          */
         "announce": (message: string, politeness?: string) => Promise<void>;
+    }
+    /**
+     * A loading overlay lies over content that loads again or is being saved. The old content stays in sight behind a veil, and
+     * nothing in it takes a click, a key or the focus until `loading` ends. Then the focus goes back to the control that had it.
+     * It blocks the content at once. The veil comes only after a moment, so a fast answer does not flicker.
+     */
+    interface CfLoadingOverlay {
+        /**
+          * How long the overlay waits before it shows, in milliseconds.
+          * @default 300
+         */
+        "delay": number;
+        /**
+          * What loads, such as "Loading the orders". Without it, the text `loading` of the language of the page: "Loading" in English.
+         */
+        "label"?: string;
+        /**
+          * The message for a screen reader at the end. Without it, the text `loaded` of the language of the page: "Loaded" in English.
+         */
+        "loadedLabel"?: string;
+        /**
+          * Lays the overlay over the content.
+          * @default false
+         */
+        "loading": boolean;
     }
     /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
@@ -9681,6 +9805,38 @@ export namespace Components {
         "expanded": boolean;
     }
     /**
+     * Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the
+     * keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is
+     * narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
+     * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
+     */
+    interface CfSplitter {
+        /**
+          * What the handle resizes, for screen readers, such as "Resize the list". Without it, the text `resizePanel` of the language of the page: "Resize panel" in English.
+         */
+        "label"?: string;
+        /**
+          * The most that the user can give the first pane, in percent.
+          * @default 80
+         */
+        "max": number;
+        /**
+          * The least that the user can give the first pane, in percent.
+          * @default 20
+         */
+        "min": number;
+        /**
+          * Where the panes are: side by side (horizontal), or one above the other (vertical).
+          * @default 'horizontal'
+         */
+        "orientation": 'horizontal' | 'vertical';
+        /**
+          * The part of the space that the first pane takes, in percent.
+          * @default 50
+         */
+        "size": number;
+    }
+    /**
      * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
      * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
      * whether that is good or bad. With `href`, the label is a link that covers the whole block.
@@ -10961,6 +11117,27 @@ export namespace Components {
     interface CfToastRegion {
     }
     /**
+     * A bar of controls for one thing, such as a text, a picture or a list: buttons, groups of buttons, and fields. Follows the Toolbar pattern of the WAI-ARIA
+     * Authoring Practices: the bar is 1 Tab stop, and the arrow keys along the bar, Home and End move between its controls. The arrow keys across the bar belong to
+     * the control, and so do the ones along it while there is text for the cursor to pass.
+     * Put `cf-button`, `cf-button-group`, `cf-select`, `cf-search-input` and native controls inside it, with an `<hr>` where a line parts two groups.
+     * Buttons that have no room move into a menu at the end, from the last one on, and come back when there is room. A group of buttons moves whole. To choose an
+     * item of the menu is to click its button, so the page listens to the buttons alone. A field never moves: when the fields alone have no room, the bar takes a
+     * second row.
+     */
+    interface CfToolbar {
+        /**
+          * The accessible name of the bar: what its controls work on.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The direction of the bar: horizontal or vertical. A vertical bar shows all its controls, and has no menu.
+          * @default 'horizontal'
+         */
+        "orientation": 'horizontal' | 'vertical';
+    }
+    /**
      * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
      * plain text and never holds a link or a button. Follows the Tooltip pattern of the WAI-ARIA Authoring Practices.
      * The text is added to the trigger as `aria-description`, so a screen reader announces it after the trigger's name.
@@ -11369,6 +11546,10 @@ export interface CfCarouselCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfCarouselElement;
 }
+export interface CfChatMessageCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfChatMessageElement;
+}
 export interface CfCheckYourAnswersCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfCheckYourAnswersElement;
@@ -11424,6 +11605,10 @@ export interface CfDataTableCustomEvent<T> extends CustomEvent<T> {
 export interface CfDivergingBarChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfDivergingBarChartElement;
+}
+export interface CfDocumentCanvasCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfDocumentCanvasElement;
 }
 export interface CfDrawerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11628,6 +11813,10 @@ export interface CfSignInPageCustomEvent<T> extends CustomEvent<T> {
 export interface CfSplitPanelScreenCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfSplitPanelScreenElement;
+}
+export interface CfSplitterCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfSplitterElement;
 }
 export interface CfStatusStripCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -12166,10 +12355,8 @@ declare global {
         new (): HTMLCfButtonElement;
     };
     /**
-     * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. With
-     * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
-     * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
-     * button is a Tab stop.
+     * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. It is a labeled group, and every
+     * button is a Tab stop. For a bar of controls with 1 Tab stop, put it in a `cf-toolbar`.
      * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
      * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
      * buttons on and off, and the choice is in `values`. Put `cf-button` elements inside it, each with a `value`. Without one, the label is
@@ -12374,6 +12561,40 @@ declare global {
     var HTMLCfChartPageItemElement: {
         prototype: HTMLCfChartPageItemElement;
         new (): HTMLCfChartPageItemElement;
+    };
+    /**
+     * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
+     * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
+     * each new message once. Messages of one person that follow each other show the name and the picture once.
+     * It scrolls when it has a height. The field for a new message is not part of it.
+     */
+    interface HTMLCfChatElement extends Components.CfChat, HTMLStencilElement {
+    }
+    var HTMLCfChatElement: {
+        prototype: HTMLCfChatElement;
+        new (): HTMLCfChatElement;
+    };
+    interface HTMLCfChatMessageElementEventMap {
+        "cf-retry": void;
+    }
+    /**
+     * One message of a `cf-chat`, with who wrote it, when, and whether it was sent. The user's own messages are at the end of the
+     * line, and those of others at the start.
+     * @fires cf-retry - The user asks to send the message again, after `state` was failed.
+     */
+    interface HTMLCfChatMessageElement extends Components.CfChatMessage, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfChatMessageElementEventMap>(type: K, listener: (this: HTMLCfChatMessageElement, ev: CfChatMessageCustomEvent<HTMLCfChatMessageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfChatMessageElementEventMap>(type: K, listener: (this: HTMLCfChatMessageElement, ev: CfChatMessageCustomEvent<HTMLCfChatMessageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfChatMessageElement: {
+        prototype: HTMLCfChatMessageElement;
+        new (): HTMLCfChatMessageElement;
     };
     interface HTMLCfCheckYourAnswersElementEventMap {
         "cf-back": void;
@@ -13019,6 +13240,31 @@ declare global {
     var HTMLCfDivergingBarChartElement: {
         prototype: HTMLCfDivergingBarChartElement;
         new (): HTMLCfDivergingBarChartElement;
+    };
+    interface HTMLCfDocumentCanvasElementEventMap {
+        "cf-pages-change": { pages: number };
+    }
+    /**
+     * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
+     * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
+     * each sheet is one page.
+     * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+     * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
+     * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
+     */
+    interface HTMLCfDocumentCanvasElement extends Components.CfDocumentCanvas, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfDocumentCanvasElementEventMap>(type: K, listener: (this: HTMLCfDocumentCanvasElement, ev: CfDocumentCanvasCustomEvent<HTMLCfDocumentCanvasElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfDocumentCanvasElementEventMap>(type: K, listener: (this: HTMLCfDocumentCanvasElement, ev: CfDocumentCanvasCustomEvent<HTMLCfDocumentCanvasElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfDocumentCanvasElement: {
+        prototype: HTMLCfDocumentCanvasElement;
+        new (): HTMLCfDocumentCanvasElement;
     };
     interface HTMLCfDrawerElementEventMap {
         "cf-open": void;
@@ -13999,6 +14245,17 @@ declare global {
     var HTMLCfLiveRegionAnnouncerElement: {
         prototype: HTMLCfLiveRegionAnnouncerElement;
         new (): HTMLCfLiveRegionAnnouncerElement;
+    };
+    /**
+     * A loading overlay lies over content that loads again or is being saved. The old content stays in sight behind a veil, and
+     * nothing in it takes a click, a key or the focus until `loading` ends. Then the focus goes back to the control that had it.
+     * It blocks the content at once. The veil comes only after a moment, so a fast answer does not flicker.
+     */
+    interface HTMLCfLoadingOverlayElement extends Components.CfLoadingOverlay, HTMLStencilElement {
+    }
+    var HTMLCfLoadingOverlayElement: {
+        prototype: HTMLCfLoadingOverlayElement;
+        new (): HTMLCfLoadingOverlayElement;
     };
     /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
@@ -15232,6 +15489,29 @@ declare global {
         prototype: HTMLCfSplitPanelTriggerElement;
         new (): HTMLCfSplitPanelTriggerElement;
     };
+    interface HTMLCfSplitterElementEventMap {
+        "cf-resize": { size: number };
+    }
+    /**
+     * Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the
+     * keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is
+     * narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
+     * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
+     */
+    interface HTMLCfSplitterElement extends Components.CfSplitter, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfSplitterElementEventMap>(type: K, listener: (this: HTMLCfSplitterElement, ev: CfSplitterCustomEvent<HTMLCfSplitterElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfSplitterElementEventMap>(type: K, listener: (this: HTMLCfSplitterElement, ev: CfSplitterCustomEvent<HTMLCfSplitterElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfSplitterElement: {
+        prototype: HTMLCfSplitterElement;
+        new (): HTMLCfSplitterElement;
+    };
     /**
      * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
      * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
@@ -15632,6 +15912,21 @@ declare global {
         new (): HTMLCfToastRegionElement;
     };
     /**
+     * A bar of controls for one thing, such as a text, a picture or a list: buttons, groups of buttons, and fields. Follows the Toolbar pattern of the WAI-ARIA
+     * Authoring Practices: the bar is 1 Tab stop, and the arrow keys along the bar, Home and End move between its controls. The arrow keys across the bar belong to
+     * the control, and so do the ones along it while there is text for the cursor to pass.
+     * Put `cf-button`, `cf-button-group`, `cf-select`, `cf-search-input` and native controls inside it, with an `<hr>` where a line parts two groups.
+     * Buttons that have no room move into a menu at the end, from the last one on, and come back when there is room. A group of buttons moves whole. To choose an
+     * item of the menu is to click its button, so the page listens to the buttons alone. A field never moves: when the fields alone have no room, the bar takes a
+     * second row.
+     */
+    interface HTMLCfToolbarElement extends Components.CfToolbar, HTMLStencilElement {
+    }
+    var HTMLCfToolbarElement: {
+        prototype: HTMLCfToolbarElement;
+        new (): HTMLCfToolbarElement;
+    };
+    /**
      * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
      * plain text and never holds a link or a button. Follows the Tooltip pattern of the WAI-ARIA Authoring Practices.
      * The text is added to the trigger as `aria-description`, so a screen reader announces it after the trigger's name.
@@ -15813,6 +16108,8 @@ declare global {
         "cf-chart-layout": HTMLCfChartLayoutElement;
         "cf-chart-page": HTMLCfChartPageElement;
         "cf-chart-page-item": HTMLCfChartPageItemElement;
+        "cf-chat": HTMLCfChatElement;
+        "cf-chat-message": HTMLCfChatMessageElement;
         "cf-check-your-answers": HTMLCfCheckYourAnswersElement;
         "cf-check-your-answers-row": HTMLCfCheckYourAnswersRowElement;
         "cf-check-your-answers-section": HTMLCfCheckYourAnswersSectionElement;
@@ -15849,6 +16146,7 @@ declare global {
         "cf-diagram-legend-item": HTMLCfDiagramLegendItemElement;
         "cf-diagram-node": HTMLCfDiagramNodeElement;
         "cf-diverging-bar-chart": HTMLCfDivergingBarChartElement;
+        "cf-document-canvas": HTMLCfDocumentCanvasElement;
         "cf-drawer": HTMLCfDrawerElement;
         "cf-drill-down": HTMLCfDrillDownElement;
         "cf-dropdown-menu": HTMLCfDropdownMenuElement;
@@ -15902,6 +16200,7 @@ declare global {
         "cf-list-and-detail-item": HTMLCfListAndDetailItemElement;
         "cf-list-page": HTMLCfListPageElement;
         "cf-live-region-announcer": HTMLCfLiveRegionAnnouncerElement;
+        "cf-loading-overlay": HTMLCfLoadingOverlayElement;
         "cf-masonry": HTMLCfMasonryElement;
         "cf-matrix-grid": HTMLCfMatrixGridElement;
         "cf-media-player": HTMLCfMediaPlayerElement;
@@ -15974,6 +16273,7 @@ declare global {
         "cf-spinner": HTMLCfSpinnerElement;
         "cf-split-panel-screen": HTMLCfSplitPanelScreenElement;
         "cf-split-panel-trigger": HTMLCfSplitPanelTriggerElement;
+        "cf-splitter": HTMLCfSplitterElement;
         "cf-stat-block": HTMLCfStatBlockElement;
         "cf-status": HTMLCfStatusElement;
         "cf-status-notice": HTMLCfStatusNoticeElement;
@@ -15999,6 +16299,7 @@ declare global {
         "cf-timeline-event": HTMLCfTimelineEventElement;
         "cf-toast": HTMLCfToastElement;
         "cf-toast-region": HTMLCfToastRegionElement;
+        "cf-toolbar": HTMLCfToolbarElement;
         "cf-tooltip": HTMLCfTooltipElement;
         "cf-transfer-list": HTMLCfTransferListElement;
         "cf-tree-view": HTMLCfTreeViewElement;
@@ -17259,10 +17560,8 @@ declare namespace LocalJSX {
         "variant"?: ButtonVariant;
     }
     /**
-     * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. With
-     * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
-     * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
-     * button is a Tab stop.
+     * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. It is a labeled group, and every
+     * button is a Tab stop. For a bar of controls with 1 Tab stop, put it in a `cf-toolbar`.
      * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
      * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
      * buttons on and off, and the choice is in `values`. Put `cf-button` elements inside it, each with a `value`. Without one, the label is
@@ -17287,6 +17586,11 @@ declare namespace LocalJSX {
          */
         "fullWidth"?: boolean;
         /**
+          * Whether the group stands in a `cf-toolbar`, which moves the focus between its buttons. The toolbar sets it.
+          * @default false
+         */
+        "held"?: boolean;
+        /**
           * The accessible name of the group.
           * @default ''
          */
@@ -17304,11 +17608,6 @@ declare namespace LocalJSX {
           * Keeps a choice: single for one chosen button, multiple for any number of them.
          */
         "selection"?: 'single' | 'multiple';
-        /**
-          * Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
-          * @default false
-         */
-        "toolbar"?: boolean;
         /**
           * The value of the chosen button, with `selection="single"`.
           * @default ''
@@ -17885,6 +18184,59 @@ declare namespace LocalJSX {
           * @default false
          */
         "wide"?: boolean;
+    }
+    /**
+     * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
+     * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
+     * each new message once. Messages of one person that follow each other show the name and the picture once.
+     * It scrolls when it has a height. The field for a new message is not part of it.
+     */
+    interface CfChat {
+        /**
+          * Who or what the conversation is with, for screen readers, such as "Conversation with Mara Lind". Without it, the text `conversation` of the language of the page: "Conversation" in English.
+         */
+        "label"?: string;
+    }
+    /**
+     * One message of a `cf-chat`, with who wrote it, when, and whether it was sent. The user's own messages are at the end of the
+     * line, and those of others at the start.
+     * @fires cf-retry - The user asks to send the message again, after `state` was failed.
+     */
+    interface CfChatMessage {
+        /**
+          * Who wrote the message. For the user's own, the text `you` of the language of the page is read when there is no name: "You" in English.
+          * @default ''
+         */
+        "author"?: string;
+        /**
+          * The message follows one of the same person, so it shows no name and no picture. The chat sets it.
+          * @default false
+         */
+        "continued"?: boolean;
+        /**
+          * The same moment for a machine to read, such as "2026-10-30T09:42".
+          * @default ''
+         */
+        "datetime"?: string;
+        /**
+          * The user asks to send the message again, after `state` was failed.
+         */
+        "onCf-retry"?: (event: CfChatMessageCustomEvent<void>) => void;
+        /**
+          * The user wrote the message.
+          * @default false
+         */
+        "own"?: boolean;
+        /**
+          * What happens with the message: sent, sending, failed, or writing for one that its author is still writing.
+          * @default 'sent'
+         */
+        "state"?: 'sent' | 'sending' | 'failed' | 'writing';
+        /**
+          * When it was written, as the text to show, such as "9:42 AM".
+          * @default ''
+         */
+        "time"?: string;
     }
     /**
      * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
@@ -19925,6 +20277,60 @@ declare namespace LocalJSX {
           * The name of the value column in the table of the data. Without it, the text `change` of the language of the page: "Change" in English.
          */
         "valueLabel"?: string;
+    }
+    /**
+     * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
+     * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
+     * each sheet is one page.
+     * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+     * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
+     * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
+     */
+    interface CfDocumentCanvas {
+        /**
+          * Leaves out the header and the footer of the first sheet, for a cover. It still counts as page 1.
+          * @default false
+         */
+        "cover"?: boolean;
+        /**
+          * The text at the start of every footer, such as the classification.
+          * @default ''
+         */
+        "footerStart"?: string;
+        /**
+          * The text at the end of every header, such as the name of the section.
+          * @default ''
+         */
+        "headerEnd"?: string;
+        /**
+          * The text at the start of every header, such as the title of the document.
+          * @default ''
+         */
+        "headerStart"?: string;
+        /**
+          * Leaves out the page number at the end of every footer.
+          * @default false
+         */
+        "hidePageNumbers"?: boolean;
+        /**
+          * The empty edge of a sheet: normal, 1 inch, or narrow, half an inch.
+          * @default 'normal'
+         */
+        "margins"?: PaperMargins;
+        /**
+          * The document has another number of pages. detail: { pages }.
+         */
+        "onCf-pages-change"?: (event: CfDocumentCanvasCustomEvent<{ pages: number }>) => void;
+        /**
+          * How the paper is turned: portrait or landscape.
+          * @default 'portrait'
+         */
+        "orientation"?: PaperOrientation;
+        /**
+          * The size of the paper: letter, legal, tabloid, a4 or a3.
+          * @default 'letter'
+         */
+        "size"?: PaperSize;
     }
     /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
@@ -22175,6 +22581,31 @@ declare namespace LocalJSX {
     message: string;
     politeness: Politeness;
   }>) => void;
+    }
+    /**
+     * A loading overlay lies over content that loads again or is being saved. The old content stays in sight behind a veil, and
+     * nothing in it takes a click, a key or the focus until `loading` ends. Then the focus goes back to the control that had it.
+     * It blocks the content at once. The veil comes only after a moment, so a fast answer does not flicker.
+     */
+    interface CfLoadingOverlay {
+        /**
+          * How long the overlay waits before it shows, in milliseconds.
+          * @default 300
+         */
+        "delay"?: number;
+        /**
+          * What loads, such as "Loading the orders". Without it, the text `loading` of the language of the page: "Loading" in English.
+         */
+        "label"?: string;
+        /**
+          * The message for a screen reader at the end. Without it, the text `loaded` of the language of the page: "Loaded" in English.
+         */
+        "loadedLabel"?: string;
+        /**
+          * Lays the overlay over the content.
+          * @default false
+         */
+        "loading"?: boolean;
     }
     /**
      * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
@@ -25758,6 +26189,42 @@ declare namespace LocalJSX {
         "expanded"?: boolean;
     }
     /**
+     * Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the
+     * keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is
+     * narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
+     * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
+     */
+    interface CfSplitter {
+        /**
+          * What the handle resizes, for screen readers, such as "Resize the list". Without it, the text `resizePanel` of the language of the page: "Resize panel" in English.
+         */
+        "label"?: string;
+        /**
+          * The most that the user can give the first pane, in percent.
+          * @default 80
+         */
+        "max"?: number;
+        /**
+          * The least that the user can give the first pane, in percent.
+          * @default 20
+         */
+        "min"?: number;
+        /**
+          * The user moved the handle. The detail holds `size`, in percent.
+         */
+        "onCf-resize"?: (event: CfSplitterCustomEvent<{ size: number }>) => void;
+        /**
+          * Where the panes are: side by side (horizontal), or one above the other (vertical).
+          * @default 'horizontal'
+         */
+        "orientation"?: 'horizontal' | 'vertical';
+        /**
+          * The part of the space that the first pane takes, in percent.
+          * @default 50
+         */
+        "size"?: number;
+    }
+    /**
      * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
      * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
      * whether that is good or bad. With `href`, the label is a link that covers the whole block.
@@ -27064,6 +27531,27 @@ declare namespace LocalJSX {
     interface CfToastRegion {
     }
     /**
+     * A bar of controls for one thing, such as a text, a picture or a list: buttons, groups of buttons, and fields. Follows the Toolbar pattern of the WAI-ARIA
+     * Authoring Practices: the bar is 1 Tab stop, and the arrow keys along the bar, Home and End move between its controls. The arrow keys across the bar belong to
+     * the control, and so do the ones along it while there is text for the cursor to pass.
+     * Put `cf-button`, `cf-button-group`, `cf-select`, `cf-search-input` and native controls inside it, with an `<hr>` where a line parts two groups.
+     * Buttons that have no room move into a menu at the end, from the last one on, and come back when there is room. A group of buttons moves whole. To choose an
+     * item of the menu is to click its button, so the page listens to the buttons alone. A field never moves: when the fields alone have no room, the bar takes a
+     * second row.
+     */
+    interface CfToolbar {
+        /**
+          * The accessible name of the bar: what its controls work on.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The direction of the bar: horizontal or vertical. A vertical bar shows all its controls, and has no menu.
+          * @default 'horizontal'
+         */
+        "orientation"?: 'horizontal' | 'vertical';
+    }
+    /**
      * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
      * plain text and never holds a link or a button. Follows the Tooltip pattern of the WAI-ARIA Authoring Practices.
      * The text is added to the trigger as `aria-description`, so a screen reader announces it after the trigger's name.
@@ -27647,7 +28135,6 @@ declare namespace LocalJSX {
     }
     interface CfButtonGroupAttributes {
         "label": string;
-        "toolbar": boolean;
         "orientation": 'horizontal' | 'vertical';
         "variant": 'attached' | 'spaced';
         "selection": 'single' | 'multiple';
@@ -27655,6 +28142,7 @@ declare namespace LocalJSX {
         "name": string;
         "disabled": boolean;
         "fullWidth": boolean;
+        "held": boolean;
     }
     interface CfCalendarAttributes {
         "value": string;
@@ -27767,6 +28255,17 @@ declare namespace LocalJSX {
     }
     interface CfChartPageItemAttributes {
         "wide": boolean;
+    }
+    interface CfChatAttributes {
+        "label": string;
+    }
+    interface CfChatMessageAttributes {
+        "author": string;
+        "own": boolean;
+        "time": string;
+        "datetime": string;
+        "state": 'sent' | 'sending' | 'failed' | 'writing';
+        "continued": boolean;
     }
     interface CfCheckYourAnswersAttributes {
         "eyebrow": string;
@@ -28139,6 +28638,16 @@ declare namespace LocalJSX {
         "valueLabel": string;
         "positiveLabel": string;
         "negativeLabel": string;
+    }
+    interface CfDocumentCanvasAttributes {
+        "size": PaperSize;
+        "orientation": PaperOrientation;
+        "margins": PaperMargins;
+        "headerStart": string;
+        "headerEnd": string;
+        "footerStart": string;
+        "hidePageNumbers": boolean;
+        "cover": boolean;
     }
     interface CfDrawerAttributes {
         "open": boolean;
@@ -28539,6 +29048,12 @@ declare namespace LocalJSX {
         "total": number | null;
         "countText": string;
         "filtersLabel": string;
+    }
+    interface CfLoadingOverlayAttributes {
+        "loading": boolean;
+        "label": string;
+        "loadedLabel": string;
+        "delay": number;
     }
     interface CfMasonryAttributes {
         "columnWidth": 'sm' | 'md' | 'lg';
@@ -29199,6 +29714,13 @@ declare namespace LocalJSX {
         "expanded": boolean;
         "action": string;
     }
+    interface CfSplitterAttributes {
+        "orientation": 'horizontal' | 'vertical';
+        "size": number;
+        "min": number;
+        "max": number;
+        "label": string;
+    }
     interface CfStatBlockAttributes {
         "label": string;
         "value": string;
@@ -29449,6 +29971,10 @@ declare namespace LocalJSX {
         "duration": number;
         "leaving": boolean;
     }
+    interface CfToolbarAttributes {
+        "label": string;
+        "orientation": 'horizontal' | 'vertical';
+    }
     interface CfTooltipAttributes {
         "text": string;
         "placement": 'top' | 'bottom';
@@ -29554,6 +30080,8 @@ declare namespace LocalJSX {
         "cf-chart-layout": Omit<CfChartLayout, keyof CfChartLayoutAttributes> & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes]?: CfChartLayout[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `attr:${K}`]?: CfChartLayoutAttributes[K] } & { [K in keyof CfChartLayout & keyof CfChartLayoutAttributes as `prop:${K}`]?: CfChartLayout[K] };
         "cf-chart-page": Omit<CfChartPage, keyof CfChartPageAttributes> & { [K in keyof CfChartPage & keyof CfChartPageAttributes]?: CfChartPage[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `attr:${K}`]?: CfChartPageAttributes[K] } & { [K in keyof CfChartPage & keyof CfChartPageAttributes as `prop:${K}`]?: CfChartPage[K] };
         "cf-chart-page-item": Omit<CfChartPageItem, keyof CfChartPageItemAttributes> & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes]?: CfChartPageItem[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `attr:${K}`]?: CfChartPageItemAttributes[K] } & { [K in keyof CfChartPageItem & keyof CfChartPageItemAttributes as `prop:${K}`]?: CfChartPageItem[K] };
+        "cf-chat": Omit<CfChat, keyof CfChatAttributes> & { [K in keyof CfChat & keyof CfChatAttributes]?: CfChat[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `attr:${K}`]?: CfChatAttributes[K] } & { [K in keyof CfChat & keyof CfChatAttributes as `prop:${K}`]?: CfChat[K] };
+        "cf-chat-message": Omit<CfChatMessage, keyof CfChatMessageAttributes> & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes]?: CfChatMessage[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `attr:${K}`]?: CfChatMessageAttributes[K] } & { [K in keyof CfChatMessage & keyof CfChatMessageAttributes as `prop:${K}`]?: CfChatMessage[K] };
         "cf-check-your-answers": Omit<CfCheckYourAnswers, keyof CfCheckYourAnswersAttributes> & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes]?: CfCheckYourAnswers[K] } & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes as `attr:${K}`]?: CfCheckYourAnswersAttributes[K] } & { [K in keyof CfCheckYourAnswers & keyof CfCheckYourAnswersAttributes as `prop:${K}`]?: CfCheckYourAnswers[K] };
         "cf-check-your-answers-row": Omit<CfCheckYourAnswersRow, keyof CfCheckYourAnswersRowAttributes> & { [K in keyof CfCheckYourAnswersRow & keyof CfCheckYourAnswersRowAttributes]?: CfCheckYourAnswersRow[K] } & { [K in keyof CfCheckYourAnswersRow & keyof CfCheckYourAnswersRowAttributes as `attr:${K}`]?: CfCheckYourAnswersRowAttributes[K] } & { [K in keyof CfCheckYourAnswersRow & keyof CfCheckYourAnswersRowAttributes as `prop:${K}`]?: CfCheckYourAnswersRow[K] };
         "cf-check-your-answers-section": Omit<CfCheckYourAnswersSection, keyof CfCheckYourAnswersSectionAttributes> & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes]?: CfCheckYourAnswersSection[K] } & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes as `attr:${K}`]?: CfCheckYourAnswersSectionAttributes[K] } & { [K in keyof CfCheckYourAnswersSection & keyof CfCheckYourAnswersSectionAttributes as `prop:${K}`]?: CfCheckYourAnswersSection[K] };
@@ -29590,6 +30118,7 @@ declare namespace LocalJSX {
         "cf-diagram-legend-item": Omit<CfDiagramLegendItem, keyof CfDiagramLegendItemAttributes> & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes]?: CfDiagramLegendItem[K] } & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes as `attr:${K}`]?: CfDiagramLegendItemAttributes[K] } & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes as `prop:${K}`]?: CfDiagramLegendItem[K] };
         "cf-diagram-node": Omit<CfDiagramNode, keyof CfDiagramNodeAttributes> & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes]?: CfDiagramNode[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `attr:${K}`]?: CfDiagramNodeAttributes[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `prop:${K}`]?: CfDiagramNode[K] };
         "cf-diverging-bar-chart": Omit<CfDivergingBarChart, keyof CfDivergingBarChartAttributes> & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes]?: CfDivergingBarChart[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `attr:${K}`]?: CfDivergingBarChartAttributes[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `prop:${K}`]?: CfDivergingBarChart[K] };
+        "cf-document-canvas": Omit<CfDocumentCanvas, keyof CfDocumentCanvasAttributes> & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes]?: CfDocumentCanvas[K] } & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes as `attr:${K}`]?: CfDocumentCanvasAttributes[K] } & { [K in keyof CfDocumentCanvas & keyof CfDocumentCanvasAttributes as `prop:${K}`]?: CfDocumentCanvas[K] };
         "cf-drawer": Omit<CfDrawer, keyof CfDrawerAttributes> & { [K in keyof CfDrawer & keyof CfDrawerAttributes]?: CfDrawer[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `attr:${K}`]?: CfDrawerAttributes[K] } & { [K in keyof CfDrawer & keyof CfDrawerAttributes as `prop:${K}`]?: CfDrawer[K] };
         "cf-drill-down": Omit<CfDrillDown, keyof CfDrillDownAttributes> & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes]?: CfDrillDown[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `attr:${K}`]?: CfDrillDownAttributes[K] } & { [K in keyof CfDrillDown & keyof CfDrillDownAttributes as `prop:${K}`]?: CfDrillDown[K] };
         "cf-dropdown-menu": Omit<CfDropdownMenu, keyof CfDropdownMenuAttributes> & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes]?: CfDropdownMenu[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `attr:${K}`]?: CfDropdownMenuAttributes[K] } & { [K in keyof CfDropdownMenu & keyof CfDropdownMenuAttributes as `prop:${K}`]?: CfDropdownMenu[K] };
@@ -29643,6 +30172,7 @@ declare namespace LocalJSX {
         "cf-list-and-detail-item": Omit<CfListAndDetailItem, keyof CfListAndDetailItemAttributes> & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes]?: CfListAndDetailItem[K] } & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes as `attr:${K}`]?: CfListAndDetailItemAttributes[K] } & { [K in keyof CfListAndDetailItem & keyof CfListAndDetailItemAttributes as `prop:${K}`]?: CfListAndDetailItem[K] };
         "cf-list-page": Omit<CfListPage, keyof CfListPageAttributes> & { [K in keyof CfListPage & keyof CfListPageAttributes]?: CfListPage[K] } & { [K in keyof CfListPage & keyof CfListPageAttributes as `attr:${K}`]?: CfListPageAttributes[K] } & { [K in keyof CfListPage & keyof CfListPageAttributes as `prop:${K}`]?: CfListPage[K] };
         "cf-live-region-announcer": CfLiveRegionAnnouncer;
+        "cf-loading-overlay": Omit<CfLoadingOverlay, keyof CfLoadingOverlayAttributes> & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes]?: CfLoadingOverlay[K] } & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes as `attr:${K}`]?: CfLoadingOverlayAttributes[K] } & { [K in keyof CfLoadingOverlay & keyof CfLoadingOverlayAttributes as `prop:${K}`]?: CfLoadingOverlay[K] };
         "cf-masonry": Omit<CfMasonry, keyof CfMasonryAttributes> & { [K in keyof CfMasonry & keyof CfMasonryAttributes]?: CfMasonry[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `attr:${K}`]?: CfMasonryAttributes[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `prop:${K}`]?: CfMasonry[K] };
         "cf-matrix-grid": Omit<CfMatrixGrid, keyof CfMatrixGridAttributes> & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes]?: CfMatrixGrid[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `attr:${K}`]?: CfMatrixGridAttributes[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `prop:${K}`]?: CfMatrixGrid[K] };
         "cf-media-player": Omit<CfMediaPlayer, keyof CfMediaPlayerAttributes> & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes]?: CfMediaPlayer[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `attr:${K}`]?: CfMediaPlayerAttributes[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `prop:${K}`]?: CfMediaPlayer[K] };
@@ -29715,6 +30245,7 @@ declare namespace LocalJSX {
         "cf-spinner": Omit<CfSpinner, keyof CfSpinnerAttributes> & { [K in keyof CfSpinner & keyof CfSpinnerAttributes]?: CfSpinner[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `attr:${K}`]?: CfSpinnerAttributes[K] } & { [K in keyof CfSpinner & keyof CfSpinnerAttributes as `prop:${K}`]?: CfSpinner[K] };
         "cf-split-panel-screen": Omit<CfSplitPanelScreen, keyof CfSplitPanelScreenAttributes> & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes]?: CfSplitPanelScreen[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `attr:${K}`]?: CfSplitPanelScreenAttributes[K] } & { [K in keyof CfSplitPanelScreen & keyof CfSplitPanelScreenAttributes as `prop:${K}`]?: CfSplitPanelScreen[K] };
         "cf-split-panel-trigger": Omit<CfSplitPanelTrigger, keyof CfSplitPanelTriggerAttributes> & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes]?: CfSplitPanelTrigger[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `attr:${K}`]?: CfSplitPanelTriggerAttributes[K] } & { [K in keyof CfSplitPanelTrigger & keyof CfSplitPanelTriggerAttributes as `prop:${K}`]?: CfSplitPanelTrigger[K] };
+        "cf-splitter": Omit<CfSplitter, keyof CfSplitterAttributes> & { [K in keyof CfSplitter & keyof CfSplitterAttributes]?: CfSplitter[K] } & { [K in keyof CfSplitter & keyof CfSplitterAttributes as `attr:${K}`]?: CfSplitterAttributes[K] } & { [K in keyof CfSplitter & keyof CfSplitterAttributes as `prop:${K}`]?: CfSplitter[K] };
         "cf-stat-block": Omit<CfStatBlock, keyof CfStatBlockAttributes> & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes]?: CfStatBlock[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `attr:${K}`]?: CfStatBlockAttributes[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `prop:${K}`]?: CfStatBlock[K] };
         "cf-status": Omit<CfStatus, keyof CfStatusAttributes> & { [K in keyof CfStatus & keyof CfStatusAttributes]?: CfStatus[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `attr:${K}`]?: CfStatusAttributes[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `prop:${K}`]?: CfStatus[K] };
         "cf-status-notice": Omit<CfStatusNotice, keyof CfStatusNoticeAttributes> & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes]?: CfStatusNotice[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `attr:${K}`]?: CfStatusNoticeAttributes[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `prop:${K}`]?: CfStatusNotice[K] };
@@ -29740,6 +30271,7 @@ declare namespace LocalJSX {
         "cf-timeline-event": Omit<CfTimelineEvent, keyof CfTimelineEventAttributes> & { [K in keyof CfTimelineEvent & keyof CfTimelineEventAttributes]?: CfTimelineEvent[K] } & { [K in keyof CfTimelineEvent & keyof CfTimelineEventAttributes as `attr:${K}`]?: CfTimelineEventAttributes[K] } & { [K in keyof CfTimelineEvent & keyof CfTimelineEventAttributes as `prop:${K}`]?: CfTimelineEvent[K] };
         "cf-toast": Omit<CfToast, keyof CfToastAttributes> & { [K in keyof CfToast & keyof CfToastAttributes]?: CfToast[K] } & { [K in keyof CfToast & keyof CfToastAttributes as `attr:${K}`]?: CfToastAttributes[K] } & { [K in keyof CfToast & keyof CfToastAttributes as `prop:${K}`]?: CfToast[K] };
         "cf-toast-region": CfToastRegion;
+        "cf-toolbar": Omit<CfToolbar, keyof CfToolbarAttributes> & { [K in keyof CfToolbar & keyof CfToolbarAttributes]?: CfToolbar[K] } & { [K in keyof CfToolbar & keyof CfToolbarAttributes as `attr:${K}`]?: CfToolbarAttributes[K] } & { [K in keyof CfToolbar & keyof CfToolbarAttributes as `prop:${K}`]?: CfToolbar[K] };
         "cf-tooltip": Omit<CfTooltip, keyof CfTooltipAttributes> & { [K in keyof CfTooltip & keyof CfTooltipAttributes]?: CfTooltip[K] } & { [K in keyof CfTooltip & keyof CfTooltipAttributes as `attr:${K}`]?: CfTooltipAttributes[K] } & { [K in keyof CfTooltip & keyof CfTooltipAttributes as `prop:${K}`]?: CfTooltip[K] };
         "cf-transfer-list": Omit<CfTransferList, keyof CfTransferListAttributes> & { [K in keyof CfTransferList & keyof CfTransferListAttributes]?: CfTransferList[K] } & { [K in keyof CfTransferList & keyof CfTransferListAttributes as `attr:${K}`]?: CfTransferListAttributes[K] } & { [K in keyof CfTransferList & keyof CfTransferListAttributes as `prop:${K}`]?: CfTransferList[K] };
         "cf-tree-view": Omit<CfTreeView, keyof CfTreeViewAttributes> & { [K in keyof CfTreeView & keyof CfTreeViewAttributes]?: CfTreeView[K] } & { [K in keyof CfTreeView & keyof CfTreeViewAttributes as `attr:${K}`]?: CfTreeViewAttributes[K] } & { [K in keyof CfTreeView & keyof CfTreeViewAttributes as `prop:${K}`]?: CfTreeView[K] };
@@ -29942,10 +30474,8 @@ declare module "@stencil/core" {
              */
             "cf-button": LocalJSX.IntrinsicElements["cf-button"] & JSXBase.HTMLAttributes<HTMLCfButtonElement>;
             /**
-             * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. With
-             * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
-             * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
-             * button is a Tab stop.
+             * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. It is a labeled group, and every
+             * button is a Tab stop. For a bar of controls with 1 Tab stop, put it in a `cf-toolbar`.
              * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
              * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
              * buttons on and off, and the choice is in `values`. Put `cf-button` elements inside it, each with a `value`. Without one, the label is
@@ -30035,6 +30565,19 @@ declare module "@stencil/core" {
              * One chart of a chart page. It holds a `cf-card` with one `cf-chart-layout`. With `wide`, the chart spans every column from the wide range up.
              */
             "cf-chart-page-item": LocalJSX.IntrinsicElements["cf-chart-page-item"] & JSXBase.HTMLAttributes<HTMLCfChartPageItemElement>;
+            /**
+             * The messages of a conversation, oldest first: `cf-chat-message` elements between the tags. It stays at the newest message as
+             * messages arrive and grow, until the user scrolls up. Then a button says that there are new ones. A screen reader reads
+             * each new message once. Messages of one person that follow each other show the name and the picture once.
+             * It scrolls when it has a height. The field for a new message is not part of it.
+             */
+            "cf-chat": LocalJSX.IntrinsicElements["cf-chat"] & JSXBase.HTMLAttributes<HTMLCfChatElement>;
+            /**
+             * One message of a `cf-chat`, with who wrote it, when, and whether it was sent. The user's own messages are at the end of the
+             * line, and those of others at the start.
+             * @fires cf-retry - The user asks to send the message again, after `state` was failed.
+             */
+            "cf-chat-message": LocalJSX.IntrinsicElements["cf-chat-message"] & JSXBase.HTMLAttributes<HTMLCfChatMessageElement>;
             /**
              * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
              * reader submits. The sections are `cf-check-your-answers-section` tags between the tags, and each section holds
@@ -30314,6 +30857,15 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
              */
             "cf-diverging-bar-chart": LocalJSX.IntrinsicElements["cf-diverging-bar-chart"] & JSXBase.HTMLAttributes<HTMLCfDivergingBarChartElement>;
+            /**
+             * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
+             * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
+             * each sheet is one page.
+             * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+             * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
+             * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
+             */
+            "cf-document-canvas": LocalJSX.IntrinsicElements["cf-document-canvas"] & JSXBase.HTMLAttributes<HTMLCfDocumentCanvasElement>;
             /**
              * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
              * dialog element and `showModal()`.
@@ -30721,6 +31273,12 @@ declare module "@stencil/core" {
              * @fires cf-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
              */
             "cf-live-region-announcer": LocalJSX.IntrinsicElements["cf-live-region-announcer"] & JSXBase.HTMLAttributes<HTMLCfLiveRegionAnnouncerElement>;
+            /**
+             * A loading overlay lies over content that loads again or is being saved. The old content stays in sight behind a veil, and
+             * nothing in it takes a click, a key or the focus until `loading` ends. Then the focus goes back to the control that had it.
+             * It blocks the content at once. The veil comes only after a moment, so a fast answer does not flicker.
+             */
+            "cf-loading-overlay": LocalJSX.IntrinsicElements["cf-loading-overlay"] & JSXBase.HTMLAttributes<HTMLCfLoadingOverlayElement>;
             /**
              * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
              * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
@@ -31238,6 +31796,13 @@ declare module "@stencil/core" {
              */
             "cf-split-panel-trigger": LocalJSX.IntrinsicElements["cf-split-panel-trigger"] & JSXBase.HTMLAttributes<HTMLCfSplitPanelTriggerElement>;
             /**
+             * Two panes that share a space, and a handle that the user moves to give one of them more of it: with a mouse, a finger, or the
+             * keyboard. Each pane scrolls by itself. Panes side by side come one under the other, without the handle, where the element is
+             * narrower than 480 pixels. Three or more panes are a splitter inside a pane of another one.
+             * @fires cf-resize - The user moved the handle. The detail holds `size`, in percent.
+             */
+            "cf-splitter": LocalJSX.IntrinsicElements["cf-splitter"] & JSXBase.HTMLAttributes<HTMLCfSplitterElement>;
+            /**
              * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
              * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
              * whether that is good or bad. With `href`, the label is a link that covers the whole block.
@@ -31411,6 +31976,16 @@ declare module "@stencil/core" {
              * The container that holds every visible toast. The `showToast` function of `toast.helpers` creates one on `document.body`.
              */
             "cf-toast-region": LocalJSX.IntrinsicElements["cf-toast-region"] & JSXBase.HTMLAttributes<HTMLCfToastRegionElement>;
+            /**
+             * A bar of controls for one thing, such as a text, a picture or a list: buttons, groups of buttons, and fields. Follows the Toolbar pattern of the WAI-ARIA
+             * Authoring Practices: the bar is 1 Tab stop, and the arrow keys along the bar, Home and End move between its controls. The arrow keys across the bar belong to
+             * the control, and so do the ones along it while there is text for the cursor to pass.
+             * Put `cf-button`, `cf-button-group`, `cf-select`, `cf-search-input` and native controls inside it, with an `<hr>` where a line parts two groups.
+             * Buttons that have no room move into a menu at the end, from the last one on, and come back when there is room. A group of buttons moves whole. To choose an
+             * item of the menu is to click its button, so the page listens to the buttons alone. A field never moves: when the fields alone have no room, the bar takes a
+             * second row.
+             */
+            "cf-toolbar": LocalJSX.IntrinsicElements["cf-toolbar"] & JSXBase.HTMLAttributes<HTMLCfToolbarElement>;
             /**
              * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
              * plain text and never holds a link or a button. Follows the Tooltip pattern of the WAI-ARIA Authoring Practices.

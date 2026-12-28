@@ -65,6 +65,10 @@ export class Playback {
     media.addEventListener('pause', () => this.listener.happened('pause'), { signal });
     media.addEventListener('ended', () => this.listener.happened('end'), { signal });
     media.addEventListener('loadedmetadata', this.handleLoaded, { signal });
+    // On a page from a server, the browser may have loaded the file before the player started. No event comes any more then.
+    if (media.readyState > 0) {
+      this.read();
+    }
   };
 
   private readonly read = (): void => {
