@@ -20,6 +20,8 @@ checkContract(import.meta.dirname, samples, {
     'cf-dashboard__card-footer',
     'cf-dashboard__card-header',
     'cf-dashboard__content',
+    'cf-dashboard__link',
+    'cf-dashboard__link-icon',
     'cf-dashboard__message',
   ],
 });

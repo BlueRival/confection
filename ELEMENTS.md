@@ -101,10 +101,7 @@ each spec file.
 | callouts/success-callout                     | [elements/components/callouts/success-callout.md](elements/components/callouts/success-callout.md)                                         |
 | callouts/warning-callout                     | [elements/components/callouts/warning-callout.md](elements/components/callouts/warning-callout.md)                                         |
 | cards/card                                   | [elements/components/cards/card.md](elements/components/cards/card.md)                                                                     |
-| cards/contact-card                           | [elements/components/cards/contact-card.md](elements/components/cards/contact-card.md)                                                     |
 | cards/metric-card                            | [elements/components/cards/metric-card.md](elements/components/cards/metric-card.md)                                                       |
-| cards/status-card                            | [elements/components/cards/status-card.md](elements/components/cards/status-card.md)                                                       |
-| cards/summary-card                           | [elements/components/cards/summary-card.md](elements/components/cards/summary-card.md)                                                     |
 | content/address-block                        | [elements/components/content/address-block.md](elements/components/content/address-block.md)                                               |
 | content/block-quote                          | [elements/components/content/block-quote.md](elements/components/content/block-quote.md)                                                   |
 | content/citation-reference                   | [elements/components/content/citation-reference.md](elements/components/content/citation-reference.md)                                     |

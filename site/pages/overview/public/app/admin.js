@@ -1,6 +1,6 @@
 // Administration: people and their roles, the rules of the alerts, the connections to other systems, and who changed what.
 import { people } from './data.js';
-import { cluster, el, pill } from './dom.js';
+import { cluster, el, pill, stateCard } from './dom.js';
 import { say } from './shell.js';
 
 const ROLES = ['Administrator', 'Hub manager', 'Dispatcher', 'Finance', 'Read only'];
@@ -103,11 +103,7 @@ const SYSTEMS = [
   ['Payroll', 'Maintenance', 'Back on Monday at 6 a.m.'],
 ];
 const systems = () =>
-  el(
-    'div',
-    { class: 'app-grid app-grid--thirds' },
-    ...SYSTEMS.map(([heading, state, detail]) => el('cf-status-card', { heading, headingLevel: 3, state, detail })),
-  );
+  el('div', { class: 'app-grid app-grid--thirds' }, ...SYSTEMS.map(([heading, state, detail]) => stateCard({ heading, state, detail })));
 
 const LOG = [
   ['Dana Ortiz', 'raised the limit for Denver from 90% to 95%', '9:36 a.m.'],

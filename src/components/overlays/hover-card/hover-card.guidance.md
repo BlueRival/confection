@@ -33,4 +33,4 @@
 - `popover`: content that opens with a click.
 - `tooltip`: a short name or hint.
 - `link`: the trigger.
-- `contact-card`: the details of a person, on the page.
+- `card`: the same details on the page. The example "Contact card" shows the ways to reach a team.

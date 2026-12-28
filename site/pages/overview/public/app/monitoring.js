@@ -1,6 +1,6 @@
 // The live screen: numbers that move, the state of each hub, and the open incident.
 import { TODAY, between, day, hubs, next } from './data.js';
-import { chartCard, el, grid, stack } from './dom.js';
+import { chartCard, el, grid, stack, stateCard } from './dom.js';
 
 const PACE = 2000;
 const POINTS = 40;
@@ -35,18 +35,10 @@ const gauge = ({ name, load }) =>
   });
 
 const hubCard = (hub) =>
-  el(
-    'cf-status-card',
-    {
-      eyebrow: hub.manager,
-      heading: hub.name,
-      headingLevel: 3,
-      state: hub.status,
-      detail: `${String(hub.load)}% of capacity`,
-      freshness: '1 minute ago',
-      datetime: `${TODAY}T14:40:00Z`,
-    },
+  stateCard(
+    { eyebrow: hub.manager, heading: hub.name, state: hub.status, detail: `${String(hub.load)}% of capacity` },
     gauge(hub),
+    el('cf-freshness-timestamp', { state: 'fresh', label: 'Checked', time: '1 minute ago', datetime: `${TODAY}T14:40:00Z` }),
   );
 
 const incident = () =>

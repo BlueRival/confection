@@ -26,7 +26,6 @@ import { textOf } from '../../../shared/language/language';
     '../../../shared/shadow-base.css',
     '../../../shared/visually-hidden-text.css',
     '../../cards/card/card.css',
-    '../../cards/summary-card/summary-card.css',
     'dashboard.css',
     'dashboard-card.host.css',
   ],
@@ -58,10 +57,10 @@ export class CfDashboardCard {
     }
     return (
       <div part="footer" class="cf-dashboard__card-footer">
-        <a part="link" class="cf-summary-card__link" href={this.linkHref}>
+        <a part="link" class="cf-dashboard__link" href={this.linkHref}>
           {this.linkLabel}
           <span class="cf-visually-hidden-text"> {textOf(this.host, 'forItem', { name: this.heading })}</span>
-          <Icon name="arrow-right" class="cf-summary-card__icon" />
+          <Icon name="arrow-right" class="cf-dashboard__link-icon" />
         </a>
       </div>
     );

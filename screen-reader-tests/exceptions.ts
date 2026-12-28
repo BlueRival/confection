@@ -8,7 +8,6 @@ export const SAYS_NOTHING: Readonly<Record<string, string>> = {
   'brand-band: Thick band': 'decoration',
   'brand-band: Thin band': 'decoration',
   'cell-grid: Five rows by six columns': 'the sample gives no label',
-  'character-count: Count for a field by id': 'the sample has no field to count',
   'error-callout: Form errors list': 'an alert is said when it appears, not when the page is read',
   'error-callout: Single problem with a link': 'an alert is said when it appears, not when the page is read',
   'percent-sparkline: MFA sign-ins, decorative': 'decoration',
@@ -17,10 +16,6 @@ export const SAYS_NOTHING: Readonly<Record<string, string>> = {
   'pull-quote: Without attribution': 'hidden on purpose: it repeats a sentence of the article',
   'search-input: Search projects': 'an empty field is said when it has the focus',
   'search-input: Small with hidden label': 'an empty field is said when it has the focus',
-  'skeleton-loader: Own shapes loading': 'shapes in place of content that is loading',
-  'skeleton-loader: Table rows loading': 'shapes in place of content that is loading',
-  'skeleton-loader: Text layout loading': 'shapes in place of content that is loading',
-  'summary-card: While the rows load': 'shapes in place of content that is loading',
 };
 
 const REGION = 'Orca leaves out the name of a region that comes right after a link or a button';

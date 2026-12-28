@@ -70,6 +70,29 @@
     margin-block-start: auto;
   }
 
+  .cf-dashboard__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cf-space-050);
+    min-block-size: var(--cf-size-target-min);
+    color: var(--cf-color-text-link);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    text-decoration-line: underline;
+  }
+
+  .cf-dashboard__link:hover {
+    color: var(--cf-color-text-link-hover);
+  }
+
+  .cf-dashboard__link-icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
   /* The body of a card with columns lays its children out in that many columns, kept at any card width. */
   .cf-dashboard__body[data-columns="2"] {
     display: grid;

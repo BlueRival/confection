@@ -34,6 +34,6 @@
 ## Related items
 
 - `app-shell`: the frame.
-- `breadcrumb`, `card`, `summary-card`: the parts.
+- `breadcrumb`, `card`, `key-value-list`: the parts.
 - `home-page`: the front page of the service.
 - `list-page`: for a long list of child pages.

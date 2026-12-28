@@ -46,6 +46,10 @@ export const grid = (columns, ...children) => el('div', { class: `app-grid app-g
 /** A word in a colored pill: success, warning, error, info, or none. */
 export const pill = (label, tone) => el('cf-status', { form: 'pill', label, tone });
 
+/** The state of one service in a card, with more parts under it. */
+export const stateCard = ({ state, detail, ...settings }, ...children) =>
+  el('cf-card', { headingLevel: 3, ...settings }, stack(el('cf-status', { form: 'pill', state: state.toLowerCase(), detail }), ...children));
+
 export const text = (words) => el('p', { class: 'cf-paragraph cf-body-text' }, words);
 
 /** A chart in its card. */

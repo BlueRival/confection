@@ -91,7 +91,6 @@ import { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.type
 import { IdentifierLink } from "./components/navigation/site-identifier/site-identifier.types";
 import { StackSeries } from "./shared/stacked-bar-chart/stacked-bar-chart.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
-import { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TaskSection } from "./components/data-display/task-list/task-list.types";
 import { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
@@ -184,7 +183,6 @@ export { SignInHelpLink } from "./components/page/sign-in-page/sign-in-page.type
 export { IdentifierLink } from "./components/navigation/site-identifier/site-identifier.types";
 export { StackSeries } from "./shared/stacked-bar-chart/stacked-bar-chart.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
-export { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TaskSection } from "./components/data-display/task-list/task-list.types";
 export { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
@@ -2912,52 +2910,6 @@ export namespace Components {
           * @default 'auto'
          */
         "toSide": NamedSide;
-    }
-    /**
-     * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
-     * answers. All content is set with attributes.
-     */
-    interface CfContactCard {
-        /**
-          * Shows a circle with the person icon before the name.
-          * @default false
-         */
-        "avatar": boolean;
-        /**
-          * The email address of the contact.
-          * @default ''
-         */
-        "email": string;
-        /**
-          * The line above the heading, usually the organization.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The team or role name.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel": number;
-        /**
-          * When the contact answers.
-          * @default ''
-         */
-        "hours": string;
-        /**
-          * The phone number of the contact.
-          * @default ''
-         */
-        "phone": string;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant": CardVariant;
     }
     /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a
@@ -10381,57 +10333,6 @@ export namespace Components {
         "tone"?: StatusTone;
     }
     /**
-     * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
-     * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
-     */
-    interface CfStatusCard {
-        /**
-          * The time of the last check, as a machine readable date and time.
-          * @default ''
-         */
-        "datetime": string;
-        /**
-          * A short phrase about the state.
-          * @default ''
-         */
-        "detail": string;
-        /**
-          * The category line above the heading.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The time of the last check, as text. Without it no freshness line is shown.
-          * @default ''
-         */
-        "freshness": string;
-        /**
-          * The name of the service.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel": number;
-        /**
-          * Says the status is out of date, so the freshness line warns the reader.
-          * @default false
-         */
-        "stale": boolean;
-        /**
-          * The state of the service: Operational, Degraded, Outage, Maintenance, or Unknown.
-          * @default 'Unknown'
-         */
-        "state": 'Operational' | 'Degraded' | 'Outage' | 'Maintenance' | 'Unknown';
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant": CardVariant;
-    }
-    /**
      * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
      * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
      * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
@@ -10637,61 +10538,6 @@ export namespace Components {
           * @default ''
          */
         "heading": string;
-    }
-    /**
-     * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
-     * the full record. The heading, eyebrow, and link text are attributes. The rows are the `rows` property.
-     */
-    interface CfSummaryCard {
-        /**
-          * The category line above the heading.
-          * @default ''
-         */
-        "eyebrow": string;
-        /**
-          * The heading of the card.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel": number;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href": string;
-        /**
-          * The text of the link to the full record. Without it no link is shown.
-          * @default ''
-         */
-        "linkText": string;
-        /**
-          * The rows to show, as a list.
-          * @default []
-         */
-        "rows": SummaryRow[];
-        /**
-          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
-         */
-        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive": boolean;
-        /**
-          * The number of rows that the skeleton draws while it is a skeleton. The default is 5.
-          * @default 5
-         */
-        "skeletonRows": number;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant": CardVariant;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -13502,16 +13348,6 @@ declare global {
         prototype: HTMLCfConnectorElement;
         new (): HTMLCfConnectorElement;
     };
-    /**
-     * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
-     * answers. All content is set with attributes.
-     */
-    interface HTMLCfContactCardElement extends Components.CfContactCard, HTMLStencilElement {
-    }
-    var HTMLCfContactCardElement: {
-        prototype: HTMLCfContactCardElement;
-        new (): HTMLCfContactCardElement;
-    };
     interface HTMLCfContextMenuElementEventMap {
         "cf-context-open": { context: string };
         "cf-select": MenuChoice & { context: string };
@@ -16218,16 +16054,6 @@ declare global {
         new (): HTMLCfStatusElement;
     };
     /**
-     * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
-     * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
-     */
-    interface HTMLCfStatusCardElement extends Components.CfStatusCard, HTMLStencilElement {
-    }
-    var HTMLCfStatusCardElement: {
-        prototype: HTMLCfStatusCardElement;
-        new (): HTMLCfStatusCardElement;
-    };
-    /**
      * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
      * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
      * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
@@ -16315,16 +16141,6 @@ declare global {
     var HTMLCfSuccessCalloutElement: {
         prototype: HTMLCfSuccessCalloutElement;
         new (): HTMLCfSuccessCalloutElement;
-    };
-    /**
-     * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
-     * the full record. The heading, eyebrow, and link text are attributes. The rows are the `rows` property.
-     */
-    interface HTMLCfSummaryCardElement extends Components.CfSummaryCard, HTMLStencilElement {
-    }
-    var HTMLCfSummaryCardElement: {
-        prototype: HTMLCfSummaryCardElement;
-        new (): HTMLCfSummaryCardElement;
     };
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -16842,7 +16658,6 @@ declare global {
         "cf-confirmation-dialog": HTMLCfConfirmationDialogElement;
         "cf-confirmation-page": HTMLCfConfirmationPageElement;
         "cf-connector": HTMLCfConnectorElement;
-        "cf-contact-card": HTMLCfContactCardElement;
         "cf-context-menu": HTMLCfContextMenuElement;
         "cf-create-resource-flow": HTMLCfCreateResourceFlowElement;
         "cf-dashboard": HTMLCfDashboardElement;
@@ -16998,7 +16813,6 @@ declare global {
         "cf-stacked-column-chart": HTMLCfStackedColumnChartElement;
         "cf-stat-block": HTMLCfStatBlockElement;
         "cf-status": HTMLCfStatusElement;
-        "cf-status-card": HTMLCfStatusCardElement;
         "cf-status-notice": HTMLCfStatusNoticeElement;
         "cf-status-page": HTMLCfStatusPageElement;
         "cf-status-service": HTMLCfStatusServiceElement;
@@ -17006,7 +16820,6 @@ declare global {
         "cf-stepper": HTMLCfStepperElement;
         "cf-stepper-step": HTMLCfStepperStepElement;
         "cf-success-callout": HTMLCfSuccessCalloutElement;
-        "cf-summary-card": HTMLCfSummaryCardElement;
         "cf-switch": HTMLCfSwitchElement;
         "cf-table": HTMLCfTableElement;
         "cf-table-of-contents": HTMLCfTableOfContentsElement;
@@ -19851,52 +19664,6 @@ declare namespace LocalJSX {
           * @default 'auto'
          */
         "toSide"?: NamedSide;
-    }
-    /**
-     * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
-     * answers. All content is set with attributes.
-     */
-    interface CfContactCard {
-        /**
-          * Shows a circle with the person icon before the name.
-          * @default false
-         */
-        "avatar"?: boolean;
-        /**
-          * The email address of the contact.
-          * @default ''
-         */
-        "email"?: string;
-        /**
-          * The line above the heading, usually the organization.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The team or role name.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel"?: number;
-        /**
-          * When the contact answers.
-          * @default ''
-         */
-        "hours"?: string;
-        /**
-          * The phone number of the contact.
-          * @default ''
-         */
-        "phone"?: string;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant"?: CardVariant;
     }
     /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a
@@ -27501,57 +27268,6 @@ declare namespace LocalJSX {
         "tone"?: StatusTone;
     }
     /**
-     * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
-     * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
-     */
-    interface CfStatusCard {
-        /**
-          * The time of the last check, as a machine readable date and time.
-          * @default ''
-         */
-        "datetime"?: string;
-        /**
-          * A short phrase about the state.
-          * @default ''
-         */
-        "detail"?: string;
-        /**
-          * The category line above the heading.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The time of the last check, as text. Without it no freshness line is shown.
-          * @default ''
-         */
-        "freshness"?: string;
-        /**
-          * The name of the service.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel"?: number;
-        /**
-          * Says the status is out of date, so the freshness line warns the reader.
-          * @default false
-         */
-        "stale"?: boolean;
-        /**
-          * The state of the service: Operational, Degraded, Outage, Maintenance, or Unknown.
-          * @default 'Unknown'
-         */
-        "state"?: 'Operational' | 'Degraded' | 'Outage' | 'Maintenance' | 'Unknown';
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant"?: CardVariant;
-    }
-    /**
      * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
      * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
      * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
@@ -27757,57 +27473,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "heading"?: string;
-    }
-    /**
-     * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
-     * the full record. The heading, eyebrow, and link text are attributes. The rows are the `rows` property.
-     */
-    interface CfSummaryCard {
-        /**
-          * The category line above the heading.
-          * @default ''
-         */
-        "eyebrow"?: string;
-        /**
-          * The heading of the card.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel"?: number;
-        /**
-          * The address the link opens.
-          * @default ''
-         */
-        "href"?: string;
-        /**
-          * The text of the link to the full record. Without it no link is shown.
-          * @default ''
-         */
-        "linkText"?: string;
-        /**
-          * The rows to show, as a list.
-          * @default []
-         */
-        "rows"?: SummaryRow[];
-        /**
-          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
-          * @default false
-         */
-        "skeletonActive"?: boolean;
-        /**
-          * The number of rows that the skeleton draws while it is a skeleton. The default is 5.
-          * @default 5
-         */
-        "skeletonRows"?: number;
-        /**
-          * The look of the surface.
-          * @default 'outlined'
-         */
-        "variant"?: CardVariant;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -29740,16 +29405,6 @@ declare namespace LocalJSX {
         "fromSide": NamedSide;
         "toSide": NamedSide;
     }
-    interface CfContactCardAttributes {
-        "variant": CardVariant;
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "avatar": boolean;
-        "email": string;
-        "phone": string;
-        "hours": string;
-    }
     interface CfContextMenuAttributes {
         "label": string;
         "open": boolean;
@@ -31129,17 +30784,6 @@ declare namespace LocalJSX {
         "name": string;
         "detail": string;
     }
-    interface CfStatusCardAttributes {
-        "variant": CardVariant;
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "state": 'Operational' | 'Degraded' | 'Outage' | 'Maintenance' | 'Unknown';
-        "detail": string;
-        "freshness": string;
-        "datetime": string;
-        "stale": boolean;
-    }
     interface CfStatusNoticeAttributes {
         "kind": '' | 'incident' | 'maintenance';
         "heading": string;
@@ -31182,16 +30826,6 @@ declare namespace LocalJSX {
     }
     interface CfSuccessCalloutAttributes {
         "heading": string;
-    }
-    interface CfSummaryCardAttributes {
-        "skeletonActive": boolean;
-        "variant": CardVariant;
-        "eyebrow": string;
-        "heading": string;
-        "headingLevel": number;
-        "linkText": string;
-        "href": string;
-        "skeletonRows": number;
     }
     interface CfSwitchAttributes {
         "label": string;
@@ -31515,7 +31149,6 @@ declare namespace LocalJSX {
         "cf-confirmation-dialog": Omit<CfConfirmationDialog, keyof CfConfirmationDialogAttributes> & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes]?: CfConfirmationDialog[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `attr:${K}`]?: CfConfirmationDialogAttributes[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `prop:${K}`]?: CfConfirmationDialog[K] };
         "cf-confirmation-page": Omit<CfConfirmationPage, keyof CfConfirmationPageAttributes> & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes]?: CfConfirmationPage[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `attr:${K}`]?: CfConfirmationPageAttributes[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `prop:${K}`]?: CfConfirmationPage[K] };
         "cf-connector": Omit<CfConnector, keyof CfConnectorAttributes> & { [K in keyof CfConnector & keyof CfConnectorAttributes]?: CfConnector[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `attr:${K}`]?: CfConnectorAttributes[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `prop:${K}`]?: CfConnector[K] };
-        "cf-contact-card": Omit<CfContactCard, keyof CfContactCardAttributes> & { [K in keyof CfContactCard & keyof CfContactCardAttributes]?: CfContactCard[K] } & { [K in keyof CfContactCard & keyof CfContactCardAttributes as `attr:${K}`]?: CfContactCardAttributes[K] } & { [K in keyof CfContactCard & keyof CfContactCardAttributes as `prop:${K}`]?: CfContactCard[K] };
         "cf-context-menu": Omit<CfContextMenu, keyof CfContextMenuAttributes> & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes]?: CfContextMenu[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `attr:${K}`]?: CfContextMenuAttributes[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `prop:${K}`]?: CfContextMenu[K] };
         "cf-create-resource-flow": Omit<CfCreateResourceFlow, keyof CfCreateResourceFlowAttributes> & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes]?: CfCreateResourceFlow[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `attr:${K}`]?: CfCreateResourceFlowAttributes[K] } & { [K in keyof CfCreateResourceFlow & keyof CfCreateResourceFlowAttributes as `prop:${K}`]?: CfCreateResourceFlow[K] };
         "cf-dashboard": Omit<CfDashboard, keyof CfDashboardAttributes> & { [K in keyof CfDashboard & keyof CfDashboardAttributes]?: CfDashboard[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `attr:${K}`]?: CfDashboardAttributes[K] } & { [K in keyof CfDashboard & keyof CfDashboardAttributes as `prop:${K}`]?: CfDashboard[K] };
@@ -31671,7 +31304,6 @@ declare namespace LocalJSX {
         "cf-stacked-column-chart": Omit<CfStackedColumnChart, keyof CfStackedColumnChartAttributes> & { [K in keyof CfStackedColumnChart & keyof CfStackedColumnChartAttributes]?: CfStackedColumnChart[K] } & { [K in keyof CfStackedColumnChart & keyof CfStackedColumnChartAttributes as `attr:${K}`]?: CfStackedColumnChartAttributes[K] } & { [K in keyof CfStackedColumnChart & keyof CfStackedColumnChartAttributes as `prop:${K}`]?: CfStackedColumnChart[K] };
         "cf-stat-block": Omit<CfStatBlock, keyof CfStatBlockAttributes> & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes]?: CfStatBlock[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `attr:${K}`]?: CfStatBlockAttributes[K] } & { [K in keyof CfStatBlock & keyof CfStatBlockAttributes as `prop:${K}`]?: CfStatBlock[K] };
         "cf-status": Omit<CfStatus, keyof CfStatusAttributes> & { [K in keyof CfStatus & keyof CfStatusAttributes]?: CfStatus[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `attr:${K}`]?: CfStatusAttributes[K] } & { [K in keyof CfStatus & keyof CfStatusAttributes as `prop:${K}`]?: CfStatus[K] };
-        "cf-status-card": Omit<CfStatusCard, keyof CfStatusCardAttributes> & { [K in keyof CfStatusCard & keyof CfStatusCardAttributes]?: CfStatusCard[K] } & { [K in keyof CfStatusCard & keyof CfStatusCardAttributes as `attr:${K}`]?: CfStatusCardAttributes[K] } & { [K in keyof CfStatusCard & keyof CfStatusCardAttributes as `prop:${K}`]?: CfStatusCard[K] };
         "cf-status-notice": Omit<CfStatusNotice, keyof CfStatusNoticeAttributes> & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes]?: CfStatusNotice[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `attr:${K}`]?: CfStatusNoticeAttributes[K] } & { [K in keyof CfStatusNotice & keyof CfStatusNoticeAttributes as `prop:${K}`]?: CfStatusNotice[K] };
         "cf-status-page": Omit<CfStatusPage, keyof CfStatusPageAttributes> & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes]?: CfStatusPage[K] } & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes as `attr:${K}`]?: CfStatusPageAttributes[K] } & { [K in keyof CfStatusPage & keyof CfStatusPageAttributes as `prop:${K}`]?: CfStatusPage[K] };
         "cf-status-service": Omit<CfStatusService, keyof CfStatusServiceAttributes> & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes]?: CfStatusService[K] } & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes as `attr:${K}`]?: CfStatusServiceAttributes[K] } & { [K in keyof CfStatusService & keyof CfStatusServiceAttributes as `prop:${K}`]?: CfStatusService[K] };
@@ -31679,7 +31311,6 @@ declare namespace LocalJSX {
         "cf-stepper": Omit<CfStepper, keyof CfStepperAttributes> & { [K in keyof CfStepper & keyof CfStepperAttributes]?: CfStepper[K] } & { [K in keyof CfStepper & keyof CfStepperAttributes as `attr:${K}`]?: CfStepperAttributes[K] } & { [K in keyof CfStepper & keyof CfStepperAttributes as `prop:${K}`]?: CfStepper[K] };
         "cf-stepper-step": Omit<CfStepperStep, keyof CfStepperStepAttributes> & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes]?: CfStepperStep[K] } & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes as `attr:${K}`]?: CfStepperStepAttributes[K] } & { [K in keyof CfStepperStep & keyof CfStepperStepAttributes as `prop:${K}`]?: CfStepperStep[K] };
         "cf-success-callout": Omit<CfSuccessCallout, keyof CfSuccessCalloutAttributes> & { [K in keyof CfSuccessCallout & keyof CfSuccessCalloutAttributes]?: CfSuccessCallout[K] } & { [K in keyof CfSuccessCallout & keyof CfSuccessCalloutAttributes as `attr:${K}`]?: CfSuccessCalloutAttributes[K] } & { [K in keyof CfSuccessCallout & keyof CfSuccessCalloutAttributes as `prop:${K}`]?: CfSuccessCallout[K] };
-        "cf-summary-card": Omit<CfSummaryCard, keyof CfSummaryCardAttributes> & { [K in keyof CfSummaryCard & keyof CfSummaryCardAttributes]?: CfSummaryCard[K] } & { [K in keyof CfSummaryCard & keyof CfSummaryCardAttributes as `attr:${K}`]?: CfSummaryCardAttributes[K] } & { [K in keyof CfSummaryCard & keyof CfSummaryCardAttributes as `prop:${K}`]?: CfSummaryCard[K] };
         "cf-switch": Omit<CfSwitch, keyof CfSwitchAttributes> & { [K in keyof CfSwitch & keyof CfSwitchAttributes]?: CfSwitch[K] } & { [K in keyof CfSwitch & keyof CfSwitchAttributes as `attr:${K}`]?: CfSwitchAttributes[K] } & { [K in keyof CfSwitch & keyof CfSwitchAttributes as `prop:${K}`]?: CfSwitch[K] };
         "cf-table": Omit<CfTable, keyof CfTableAttributes> & { [K in keyof CfTable & keyof CfTableAttributes]?: CfTable[K] } & { [K in keyof CfTable & keyof CfTableAttributes as `attr:${K}`]?: CfTableAttributes[K] } & { [K in keyof CfTable & keyof CfTableAttributes as `prop:${K}`]?: CfTable[K] };
         "cf-table-of-contents": Omit<CfTableOfContents, keyof CfTableOfContentsAttributes> & { [K in keyof CfTableOfContents & keyof CfTableOfContentsAttributes]?: CfTableOfContents[K] } & { [K in keyof CfTableOfContents & keyof CfTableOfContentsAttributes as `attr:${K}`]?: CfTableOfContentsAttributes[K] } & { [K in keyof CfTableOfContents & keyof CfTableOfContentsAttributes as `prop:${K}`]?: CfTableOfContents[K] };
@@ -32126,11 +31757,6 @@ declare module "@stencil/core" {
              * A screen reader hears each connector as one sentence with the names of its ends, its label and its state.
              */
             "cf-connector": LocalJSX.IntrinsicElements["cf-connector"] & JSXBase.HTMLAttributes<HTMLCfConnectorElement>;
-            /**
-             * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
-             * answers. All content is set with attributes.
-             */
-            "cf-contact-card": LocalJSX.IntrinsicElements["cf-contact-card"] & JSXBase.HTMLAttributes<HTMLCfContactCardElement>;
             /**
              * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a
              * visible control.
@@ -33261,11 +32887,6 @@ declare module "@stencil/core" {
              */
             "cf-status": LocalJSX.IntrinsicElements["cf-status"] & JSXBase.HTMLAttributes<HTMLCfStatusElement>;
             /**
-             * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
-             * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
-             */
-            "cf-status-card": LocalJSX.IntrinsicElements["cf-status-card"] & JSXBase.HTMLAttributes<HTMLCfStatusCardElement>;
-            /**
              * One notice of a `cf-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
              * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
              * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
@@ -33308,11 +32929,6 @@ declare module "@stencil/core" {
              * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
              */
             "cf-success-callout": LocalJSX.IntrinsicElements["cf-success-callout"] & JSXBase.HTMLAttributes<HTMLCfSuccessCalloutElement>;
-            /**
-             * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
-             * the full record. The heading, eyebrow, and link text are attributes. The rows are the `rows` property.
-             */
-            "cf-summary-card": LocalJSX.IntrinsicElements["cf-summary-card"] & JSXBase.HTMLAttributes<HTMLCfSummaryCardElement>;
             /**
              * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
              * "On" or "Off" word. It submits its value while it is on.
