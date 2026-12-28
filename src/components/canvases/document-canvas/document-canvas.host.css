@@ -3,6 +3,11 @@
   --_paper-block: 11in;
   --_margin: 1in;
 
+  /* For a block that goes on on the next sheet (src/shared/sheet-parts.ts): the way from the body of a sheet to the body of the next, and how a sheet ends. */
+  --_on-screen: 1;
+  --_between-sheets: calc(2 * var(--_margin) + var(--cf-space-400));
+  --_sheet-break: auto;
+
   display: block;
   min-inline-size: 0;
   page: letter-portrait;
@@ -76,6 +81,7 @@
 
 /* The sheet sets the space between its blocks, whatever margins the page gives them, so that it is the same on every sheet. */
 ::slotted(*) {
+  flex-shrink: 0;
   margin-block: 0 !important;
 }
 
@@ -87,4 +93,13 @@
 
 ::slotted(:is(h1, h2, h3, h4, h5, h6, .cf-heading):not(:first-child)) {
   margin-block-start: var(--cf-space-100) !important;
+}
+
+/* Printed, each sheet is a page: the page itself ends, and the next one starts with its margin. */
+@media print {
+  :host {
+    --_on-screen: 0;
+    --_between-sheets: var(--_margin);
+    --_sheet-break: page;
+  }
 }

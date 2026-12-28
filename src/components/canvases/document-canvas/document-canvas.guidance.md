@@ -11,15 +11,15 @@
 
 ## Content rules
 
-1. Put headings, paragraphs, figures and tables between the tags one after another, without a wrapper around them. Each stays whole on one sheet, and the canvas sets the space between them.
-2. Split a table or a list that is longer than one sheet into parts, each with its caption. A block that is taller than a sheet makes its sheet longer.
+1. Put headings, paragraphs, figures and tables between the tags one after another, without a wrapper around them. Each that fits on a sheet stays whole, and the canvas sets the space between them.
+2. Write a long table as one `table` and a long list as one list. One that is longer than a sheet goes on on the next, between two rows or items, and the table shows its header row there again. A picture, or any other block that is taller than a sheet, makes its sheet longer.
 3. Start a chapter on a new sheet with the class `cf-page-break-rule--start-new-page` on its heading.
 4. `header-start` holds the title of the document and `footer-start` its classification. Keep each to a few words: a header is one line.
 5. Choose `letter` for readers in North America and `a4` for the rest of the world.
 
 ## Accessibility
 
-- 1.3.2 Meaningful sequence: the blocks keep their order, on the sheets and for a screen reader.
+- 1.3.2 Meaningful sequence: the blocks keep their order, on the sheets and for a screen reader. A table or a list on several sheets is still one, and the repeated header rows are hidden from a screen reader.
 - 1.4.10 Reflow: a sheet keeps the layout of paper, so it gets smaller on a narrow screen and does not reflow. Offer the same text as a page too.
 - 2.4.6 Headings and labels: each sheet is a region named "Page 2 of 6".
 - ARIA pattern: none. Each sheet is a `section` with its name.

@@ -4159,7 +4159,9 @@ export namespace Components {
      * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
      * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
      * each sheet is one page.
-     * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+     * A block, which is one element between the tags, stands whole on one sheet. A table (`cf-table`) or a list that is longer than a
+     * sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the
+     * block after it. The CSS
      * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
      * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
      */
@@ -13354,7 +13356,9 @@ declare global {
      * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
      * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
      * each sheet is one page.
-     * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+     * A block, which is one element between the tags, stands whole on one sheet. A table (`cf-table`) or a list that is longer than a
+     * sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the
+     * block after it. The CSS
      * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
      * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
      */
@@ -20472,7 +20476,9 @@ declare namespace LocalJSX {
      * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
      * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
      * each sheet is one page.
-     * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+     * A block, which is one element between the tags, stands whole on one sheet. A table (`cf-table`) or a list that is longer than a
+     * sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the
+     * block after it. The CSS
      * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
      * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
      */
@@ -31075,7 +31081,9 @@ declare module "@stencil/core" {
              * A document canvas shows the content between its tags as a document on paper. It splits the content into sheets by itself,
              * repeats the running header and footer on each, and counts the pages. When the content changes, it splits it again. Printed,
              * each sheet is one page.
-             * A block, which is one element between the tags, stands whole on one sheet. A heading stays with the block after it. The CSS
+             * A block, which is one element between the tags, stands whole on one sheet. A table (`cf-table`) or a list that is longer than a
+             * sheet goes on on the next one, between two rows or items, and a table shows its header row again there. A heading stays with the
+             * block after it. The CSS
              * properties `break-before: page` and `break-after: page` on a block start a sheet, and `page-break-rule` has classes for them.
              * @fires cf-pages-change - The document has another number of pages. detail: { pages }.
              */

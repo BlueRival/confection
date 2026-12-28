@@ -7,13 +7,30 @@
     border-radius: var(--cf-radius-container);
   }
 
-  /* The sheets have the size of paper. On a narrower canvas they are drawn smaller as a whole, so every line and page breaks as on paper. */
+  /* The sheets have the size of paper. On a narrower canvas they are drawn smaller as a whole, so every line and page breaks as on paper. The frame takes the
+     room of the smaller picture. `zoom` would round every row to the pixels of the screen, and a long table would drift away from its sheets. */
+  .cf-document-canvas__frame--smaller {
+    position: relative;
+    inline-size: calc(var(--_paper-inline) * var(--_scale));
+    block-size: calc(var(--_sheets-block) * var(--_scale));
+    margin-inline: auto;
+  }
+
+  .cf-document-canvas__frame--smaller > .cf-document-canvas__sheets {
+    position: absolute;
+    top: 0;
+    left: 0;
+    inline-size: var(--_paper-inline);
+    transform: scale(var(--_scale));
+    transform-origin: 0 0;
+  }
+
   .cf-document-canvas__sheets {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--cf-space-400);
-    zoom: var(--_scale, 1);
+    isolation: isolate;
   }
 
   .cf-document-canvas__sheet {
@@ -35,7 +52,10 @@
     print-color-adjust: exact;
   }
 
+  /* A block that goes on on the next sheet lies over the paper of that sheet, so every body is above every sheet. */
   .cf-document-canvas__body {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     gap: var(--cf-space-200);
@@ -84,9 +104,15 @@
       border-radius: 0;
     }
 
-    .cf-document-canvas__sheets {
+    .cf-document-canvas__frame--smaller {
+      inline-size: auto;
+      block-size: auto;
+    }
+
+    .cf-document-canvas__frame .cf-document-canvas__sheets {
       display: block;
-      zoom: 1;
+      position: static;
+      transform: none;
     }
 
     .cf-document-canvas__sheet {
