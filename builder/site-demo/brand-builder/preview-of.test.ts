@@ -60,6 +60,16 @@ describe('a preview', () => {
     expect(shown(previewOf(material)).palette.light).toMatchObject(valueAt(material, 'color.palette.light') as object);
   });
 
+  it.each(themes)('of %s lists each color once, and the primary brand color first', (_name, brand) => {
+    const { colors } = shown(previewOf(brand));
+    for (const { used, others } of [colors.light, colors.dark]) {
+      const codes = [...used, ...others].map(({ hex }) => hex);
+      expect(new Set(codes).size).toBe(codes.length);
+      expect(used[0]?.uses[0]).toBe('Primary brand color');
+      expect(used.every(({ uses }) => uses.length > 0)).toBe(true);
+    }
+  });
+
   it('has the names of the library whatever prefix the brand gives', () => {
     expect(shown(previewOf({ prefix: 'acme' })).css).toBe(built.css);
   });

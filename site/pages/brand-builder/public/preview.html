@@ -18,9 +18,13 @@
     <section class="brand" aria-label="Your brand">
       <div class="brand__part">
         <h2 class="brand__heading">Brand colors</h2>
-        <ul id="brand-families" class="brand__colors"></ul>
-        <h2 class="brand__heading">Colors in use</h2>
+        <p class="brand__use">Each color with what the library uses it for.</p>
         <ul id="brand-colors" class="brand__colors"></ul>
+        <details class="brand__shades">
+          <summary class="brand__heading">Other available shades (<span id="brand-shade-count"></span>)</summary>
+          <p class="brand__use">Made from your colors, for your own pages. A low number is a light shade, a high number a dark one.</p>
+          <ul id="brand-shades" class="brand__colors brand__colors--small"></ul>
+        </details>
       </div>
       <div class="brand__pair">
         <div class="brand__part">

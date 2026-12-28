@@ -112,7 +112,9 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     await aleo.click();
     await expect.poll(() => preview.locator('#brand-font-headings').textContent()).toBe('Aleo');
     expect(await preview.locator('.brand__sample--headings').evaluate((sample) => getComputedStyle(sample).fontFamily)).toMatch(/^"?Aleo"?,/u);
-    expect(await preview.locator('#brand-families li').count()).toBe(8);
+    const codes = await preview.locator('.brand__hex').allTextContents();
+    expect(codes.length).toBeGreaterThan(50);
+    expect(new Set(codes).size).toBe(codes.length);
     expect(faults).toEqual([]);
   });
 
