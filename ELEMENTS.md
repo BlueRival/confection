@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (332)
+## Components and layouts (326)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -198,18 +198,14 @@ each spec file.
 | diagram/actor-node                           | [elements/components/diagram/actor-node.md](elements/components/diagram/actor-node.md)                                                     |
 | diagram/annotation-note                      | [elements/components/diagram/annotation-note.md](elements/components/diagram/annotation-note.md)                                           |
 | diagram/architecture-sheet                   | [elements/components/diagram/architecture-sheet.md](elements/components/diagram/architecture-sheet.md)                                     |
-| diagram/bidirectional-connector              | [elements/components/diagram/bidirectional-connector.md](elements/components/diagram/bidirectional-connector.md)                           |
 | diagram/boundary                             | [elements/components/diagram/boundary.md](elements/components/diagram/boundary.md)                                                         |
+| diagram/connector                            | [elements/components/diagram/connector.md](elements/components/diagram/connector.md)                                                       |
 | diagram/corner-badge                         | [elements/components/diagram/corner-badge.md](elements/components/diagram/corner-badge.md)                                                 |
-| diagram/data-flow-connector                  | [elements/components/diagram/data-flow-connector.md](elements/components/diagram/data-flow-connector.md)                                   |
 | diagram/data-store-node                      | [elements/components/diagram/data-store-node.md](elements/components/diagram/data-store-node.md)                                           |
 | diagram/decision-node                        | [elements/components/diagram/decision-node.md](elements/components/diagram/decision-node.md)                                               |
-| diagram/dependency-connector                 | [elements/components/diagram/dependency-connector.md](elements/components/diagram/dependency-connector.md)                                 |
 | diagram/diagram-legend                       | [elements/components/diagram/diagram-legend.md](elements/components/diagram/diagram-legend.md)                                             |
 | diagram/document-node                        | [elements/components/diagram/document-node.md](elements/components/diagram/document-node.md)                                               |
 | diagram/drawing-title-block                  | [elements/components/diagram/drawing-title-block.md](elements/components/diagram/drawing-title-block.md)                                   |
-| diagram/edge-label                           | [elements/components/diagram/edge-label.md](elements/components/diagram/edge-label.md)                                                     |
-| diagram/event-connector                      | [elements/components/diagram/event-connector.md](elements/components/diagram/event-connector.md)                                           |
 | diagram/external-system-node                 | [elements/components/diagram/external-system-node.md](elements/components/diagram/external-system-node.md)                                 |
 | diagram/nested-container                     | [elements/components/diagram/nested-container.md](elements/components/diagram/nested-container.md)                                         |
 | diagram/network-diagram-canvas               | [elements/components/diagram/network-diagram-canvas.md](elements/components/diagram/network-diagram-canvas.md)                             |
@@ -221,10 +217,8 @@ each spec file.
 | diagram/sequence-diagram-canvas              | [elements/components/diagram/sequence-diagram-canvas.md](elements/components/diagram/sequence-diagram-canvas.md)                           |
 | diagram/service-node                         | [elements/components/diagram/service-node.md](elements/components/diagram/service-node.md)                                                 |
 | diagram/start-and-end-node                   | [elements/components/diagram/start-and-end-node.md](elements/components/diagram/start-and-end-node.md)                                     |
-| diagram/step-badge                           | [elements/components/diagram/step-badge.md](elements/components/diagram/step-badge.md)                                                     |
 | diagram/swimlane                             | [elements/components/diagram/swimlane.md](elements/components/diagram/swimlane.md)                                                         |
 | diagram/swimlane-canvas                      | [elements/components/diagram/swimlane-canvas.md](elements/components/diagram/swimlane-canvas.md)                                           |
-| diagram/unavailable-connector                | [elements/components/diagram/unavailable-connector.md](elements/components/diagram/unavailable-connector.md)                               |
 | document/address-block                       | [elements/components/document/address-block.md](elements/components/document/address-block.md)                                             |
 | document/appendix-section                    | [elements/components/document/appendix-section.md](elements/components/document/appendix-section.md)                                       |
 | document/citation-reference                  | [elements/components/document/citation-reference.md](elements/components/document/citation-reference.md)                                   |

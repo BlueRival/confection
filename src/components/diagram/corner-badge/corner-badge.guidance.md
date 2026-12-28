@@ -5,7 +5,7 @@
 ## When not to use
 
 - A status: use the status part of `service-node`.
-- A step number: use `step-badge`.
+- A step number: use `connector` with `step`.
 
 ## Content rules
 
@@ -22,4 +22,4 @@
 
 ## Related items
 
-- `service-node`, `retired-marker`, `step-badge`.
+- `service-node`, `retired-marker`, `connector`.

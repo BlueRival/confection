@@ -32,6 +32,7 @@ import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 import { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 import { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
+import { NamedSide } from "./components/diagram/connector/connector.helpers";
 import { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
@@ -125,6 +126,7 @@ export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 export { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 export { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
+export { NamedSide } from "./components/diagram/connector/connector.helpers";
 export { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
@@ -2807,6 +2809,63 @@ export namespace Components {
           * The word before the reference number. Without it, the text `request` of the language of the page: "Request" in English.
          */
         "referenceLabel"?: string;
+    }
+    /**
+     * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
+     * path by itself. It bends around every other element that a connector beside it joins, and it is drawn again when an end moves or changes its size.
+     * Put the connectors beside the elements they join, in one parent. The nearest box around them that has a `position` is the area they are drawn in.
+     * A screen reader hears each connector as one sentence with the names of its ends, its label and its state.
+     */
+    interface CfConnector {
+        /**
+          * Which ends have an arrowhead.
+          * @default 'end'
+         */
+        "arrows": 'end' | 'start' | 'both' | 'none';
+        /**
+          * The color of the line: 0 for neutral, or 1 to 8 for a chart color of the brand.
+          * @default 0
+         */
+        "color": number;
+        /**
+          * The id of the element where the connector starts.
+          * @default ''
+         */
+        "from": string;
+        /**
+          * The side of the first element where the connector leaves. Without it the connector picks the side.
+          * @default 'auto'
+         */
+        "fromSide": NamedSide;
+        /**
+          * The text on the line.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The line: solid, such as for data that moves; dashed, such as for an event; dotted, such as for a dependency.
+          * @default 'solid'
+         */
+        "line": 'solid' | 'dashed' | 'dotted';
+        /**
+          * Whether the path carries anything: open, closed on purpose, or broken.
+          * @default 'open'
+         */
+        "state": 'open' | 'closed' | 'broken';
+        /**
+          * The number of a step, in a circle on the line.
+         */
+        "step"?: number;
+        /**
+          * The id of the element where the connector ends.
+          * @default ''
+         */
+        "to": string;
+        /**
+          * The side of the second element where the connector arrives. Without it the connector picks the side.
+          * @default 'auto'
+         */
+        "toSide": NamedSide;
     }
     /**
      * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
@@ -13397,6 +13456,18 @@ declare global {
         new (): HTMLCfConfirmationPageElement;
     };
     /**
+     * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
+     * path by itself. It bends around every other element that a connector beside it joins, and it is drawn again when an end moves or changes its size.
+     * Put the connectors beside the elements they join, in one parent. The nearest box around them that has a `position` is the area they are drawn in.
+     * A screen reader hears each connector as one sentence with the names of its ends, its label and its state.
+     */
+    interface HTMLCfConnectorElement extends Components.CfConnector, HTMLStencilElement {
+    }
+    var HTMLCfConnectorElement: {
+        prototype: HTMLCfConnectorElement;
+        new (): HTMLCfConnectorElement;
+    };
+    /**
      * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
      * answers. All content is set with attributes.
      */
@@ -16821,6 +16892,7 @@ declare global {
         "cf-confidential-label": HTMLCfConfidentialLabelElement;
         "cf-confirmation-dialog": HTMLCfConfirmationDialogElement;
         "cf-confirmation-page": HTMLCfConfirmationPageElement;
+        "cf-connector": HTMLCfConnectorElement;
         "cf-contact-card": HTMLCfContactCardElement;
         "cf-context-menu": HTMLCfContextMenuElement;
         "cf-count-pill": HTMLCfCountPillElement;
@@ -19742,6 +19814,63 @@ declare namespace LocalJSX {
           * The word before the reference number. Without it, the text `request` of the language of the page: "Request" in English.
          */
         "referenceLabel"?: string;
+    }
+    /**
+     * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
+     * path by itself. It bends around every other element that a connector beside it joins, and it is drawn again when an end moves or changes its size.
+     * Put the connectors beside the elements they join, in one parent. The nearest box around them that has a `position` is the area they are drawn in.
+     * A screen reader hears each connector as one sentence with the names of its ends, its label and its state.
+     */
+    interface CfConnector {
+        /**
+          * Which ends have an arrowhead.
+          * @default 'end'
+         */
+        "arrows"?: 'end' | 'start' | 'both' | 'none';
+        /**
+          * The color of the line: 0 for neutral, or 1 to 8 for a chart color of the brand.
+          * @default 0
+         */
+        "color"?: number;
+        /**
+          * The id of the element where the connector starts.
+          * @default ''
+         */
+        "from"?: string;
+        /**
+          * The side of the first element where the connector leaves. Without it the connector picks the side.
+          * @default 'auto'
+         */
+        "fromSide"?: NamedSide;
+        /**
+          * The text on the line.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The line: solid, such as for data that moves; dashed, such as for an event; dotted, such as for a dependency.
+          * @default 'solid'
+         */
+        "line"?: 'solid' | 'dashed' | 'dotted';
+        /**
+          * Whether the path carries anything: open, closed on purpose, or broken.
+          * @default 'open'
+         */
+        "state"?: 'open' | 'closed' | 'broken';
+        /**
+          * The number of a step, in a circle on the line.
+         */
+        "step"?: number;
+        /**
+          * The id of the element where the connector ends.
+          * @default ''
+         */
+        "to"?: string;
+        /**
+          * The side of the second element where the connector arrives. Without it the connector picks the side.
+          * @default 'auto'
+         */
+        "toSide"?: NamedSide;
     }
     /**
      * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
@@ -29739,6 +29868,18 @@ declare namespace LocalJSX {
         "email": string;
         "nextHeading": string;
     }
+    interface CfConnectorAttributes {
+        "from": string;
+        "to": string;
+        "line": 'solid' | 'dashed' | 'dotted';
+        "arrows": 'end' | 'start' | 'both' | 'none';
+        "state": 'open' | 'closed' | 'broken';
+        "color": number;
+        "label": string;
+        "step": number;
+        "fromSide": NamedSide;
+        "toSide": NamedSide;
+    }
     interface CfContactCardAttributes {
         "variant": CardVariant;
         "eyebrow": string;
@@ -31524,6 +31665,7 @@ declare namespace LocalJSX {
         "cf-confidential-label": Omit<CfConfidentialLabel, keyof CfConfidentialLabelAttributes> & { [K in keyof CfConfidentialLabel & keyof CfConfidentialLabelAttributes]?: CfConfidentialLabel[K] } & { [K in keyof CfConfidentialLabel & keyof CfConfidentialLabelAttributes as `attr:${K}`]?: CfConfidentialLabelAttributes[K] } & { [K in keyof CfConfidentialLabel & keyof CfConfidentialLabelAttributes as `prop:${K}`]?: CfConfidentialLabel[K] };
         "cf-confirmation-dialog": Omit<CfConfirmationDialog, keyof CfConfirmationDialogAttributes> & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes]?: CfConfirmationDialog[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `attr:${K}`]?: CfConfirmationDialogAttributes[K] } & { [K in keyof CfConfirmationDialog & keyof CfConfirmationDialogAttributes as `prop:${K}`]?: CfConfirmationDialog[K] };
         "cf-confirmation-page": Omit<CfConfirmationPage, keyof CfConfirmationPageAttributes> & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes]?: CfConfirmationPage[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `attr:${K}`]?: CfConfirmationPageAttributes[K] } & { [K in keyof CfConfirmationPage & keyof CfConfirmationPageAttributes as `prop:${K}`]?: CfConfirmationPage[K] };
+        "cf-connector": Omit<CfConnector, keyof CfConnectorAttributes> & { [K in keyof CfConnector & keyof CfConnectorAttributes]?: CfConnector[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `attr:${K}`]?: CfConnectorAttributes[K] } & { [K in keyof CfConnector & keyof CfConnectorAttributes as `prop:${K}`]?: CfConnector[K] };
         "cf-contact-card": Omit<CfContactCard, keyof CfContactCardAttributes> & { [K in keyof CfContactCard & keyof CfContactCardAttributes]?: CfContactCard[K] } & { [K in keyof CfContactCard & keyof CfContactCardAttributes as `attr:${K}`]?: CfContactCardAttributes[K] } & { [K in keyof CfContactCard & keyof CfContactCardAttributes as `prop:${K}`]?: CfContactCard[K] };
         "cf-context-menu": Omit<CfContextMenu, keyof CfContextMenuAttributes> & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes]?: CfContextMenu[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `attr:${K}`]?: CfContextMenuAttributes[K] } & { [K in keyof CfContextMenu & keyof CfContextMenuAttributes as `prop:${K}`]?: CfContextMenu[K] };
         "cf-count-pill": Omit<CfCountPill, keyof CfCountPillAttributes> & { [K in keyof CfCountPill & keyof CfCountPillAttributes]?: CfCountPill[K] } & { [K in keyof CfCountPill & keyof CfCountPillAttributes as `attr:${K}`]?: CfCountPillAttributes[K] } & { [K in keyof CfCountPill & keyof CfCountPillAttributes as `prop:${K}`]?: CfCountPill[K] };
@@ -32128,6 +32270,13 @@ declare module "@stencil/core" {
              * drawn.
              */
             "cf-confirmation-page": LocalJSX.IntrinsicElements["cf-confirmation-page"] & JSXBase.HTMLAttributes<HTMLCfConfirmationPageElement>;
+            /**
+             * A connector joins two elements of a drawing by their ids: `from` and `to`. An end can be any element, such as a node, a card or a group. The connector finds its
+             * path by itself. It bends around every other element that a connector beside it joins, and it is drawn again when an end moves or changes its size.
+             * Put the connectors beside the elements they join, in one parent. The nearest box around them that has a `position` is the area they are drawn in.
+             * A screen reader hears each connector as one sentence with the names of its ends, its label and its state.
+             */
+            "cf-connector": LocalJSX.IntrinsicElements["cf-connector"] & JSXBase.HTMLAttributes<HTMLCfConnectorElement>;
             /**
              * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
              * answers. All content is set with attributes.

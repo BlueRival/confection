@@ -1,0 +1,84 @@
+/** A connector joins two elements of a drawing with a line. */
+@layer cf.elements {
+  .cf-connector {
+    --_color: var(--cf-color-text-secondary);
+
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .cf-connector__line {
+    fill: none;
+    stroke: var(--_color, var(--cf-color-text-secondary));
+    stroke-width: var(--cf-border-width-thick);
+    stroke-linejoin: round;
+  }
+
+  .cf-connector__arrowhead {
+    fill: var(--_color, var(--cf-color-text-secondary));
+    stroke: none;
+  }
+
+  .cf-connector--dashed .cf-connector__line {
+    stroke-dasharray: 7 5;
+  }
+
+  .cf-connector--dotted .cf-connector__line {
+    stroke-dasharray: 0 6;
+    stroke-linecap: round;
+  }
+
+  .cf-connector--closed {
+    --_color: var(--cf-color-text-tertiary);
+  }
+
+  .cf-connector--broken {
+    --_color: var(--cf-color-status-error-icon);
+  }
+
+  .cf-connector__mark {
+    fill: var(--cf-color-background-surface);
+    stroke: var(--_color);
+    stroke-width: var(--cf-border-width-thick);
+    stroke-linecap: round;
+  }
+
+  .cf-connector__label {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  /* The shape of the label in the mask of the line: what is black is cut out. */
+  .cf-connector__label--gap {
+    fill: black;
+    stroke: black;
+    stroke-width: 10px;
+    stroke-linejoin: round;
+  }
+
+  .cf-connector__step-circle {
+    fill: var(--cf-color-background-inverse);
+  }
+
+  .cf-connector__step-number {
+    fill: var(--cf-color-text-inverse);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-sm-font-size);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  @media (forced-colors: active) {
+    .cf-connector {
+      --_color: CanvasText;
+    }
+  }
+}

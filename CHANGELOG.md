@@ -6,6 +6,12 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.17.0 - 2026-12-28
+
+- Added: `cf-connector` joins two elements by their ids and finds its path around the others, with the settings `line`, `arrows`, `state`, `color`, `label`, `step`, `from-side` and `to-side`.
+- Changed: the data flow, event, dependency, bidirectional and unavailable connectors, the edge label and the step badge are removed. To upgrade: write `<cf-connector from="..." to="...">`. An event has `line="dashed"`, a dependency `line="dotted"`, a bidirectional connector `arrows="both"`, and an unavailable one `state="closed"` or `state="broken"`. The text of an edge label is `label`, and the number of a step badge is `step`. In a drawing made by hand, use the classes `cf-connector`, `cf-connector--dashed`, `cf-connector--dotted`, `cf-connector__line`, `cf-connector__arrowhead`, `cf-connector__label`, `cf-connector__step-circle` and `cf-connector__step-number`.
+- Fixed: a build with `obfuscate` failed on a class with a private constructor.
+
 ## 0.16.2 - 2026-12-27
 
 - Added: `cf-plain-text` shows text with its spaces and line breaks, with the settings `wrap`, `bordered` and `label`.

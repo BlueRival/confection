@@ -4,6 +4,7 @@ import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { syntaxPieces } from '../../../shared/syntax';
 import { copyText } from '../../../shared/clipboard';
+import { watchFonts } from '../../../shared/font-watch';
 import { dedent } from '../../../shared/plain-text';
 import { shortenStart } from './code-block.helpers';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
@@ -57,18 +58,18 @@ export class CfCodeBlock {
 
   private readonly observer = mutationObserver(() => forceUpdate(this.host));
   private readonly resizeObserver = resizeObserver(() => this.fitFile());
-  private readonly fontsDone = (): void => this.fitFile();
+  private stopFonts: (() => void) | undefined;
 
   connectedCallback(): void {
     this.observer.observe(this.host, { childList: true, characterData: true, subtree: true });
     this.resizeObserver.observe(this.host);
-    document.fonts?.addEventListener?.('loadingdone', this.fontsDone);
+    this.stopFonts = watchFonts(() => this.fitFile());
   }
 
   disconnectedCallback(): void {
     this.observer.disconnect();
     this.resizeObserver.disconnect();
-    document.fonts?.removeEventListener?.('loadingdone', this.fontsDone);
+    this.stopFonts?.();
   }
 
   componentDidRender(): void {

@@ -5,8 +5,8 @@
 import { createHash } from 'node:crypto';
 
 // A private member of an object, at the start of its line. A static member is read through the name of its class, so it is left as written, and a name
-// that starts with an underscore has a rule of its own below.
-const PRIVATE_MEMBER = /^(\s*(?:@\w+\([^)]*\)\s*)?private (?:(?:readonly|async|get|set|override) )*)(?!static\b|_)(\w+)/gm;
+// that starts with an underscore has a rule of its own below. The word `constructor` is no name: it is the same in every class.
+const PRIVATE_MEMBER = /^(\s*(?:@\w+\([^)]*\)\s*)?private (?:(?:readonly|async|get|set|override) )*)(?!static\b|constructor\b|_)(\w+)/gm;
 const OWN_MEMBER = /\b(this\??\.)(\w+)/g;
 // The names between the braces of `const { name, other: alias } = this;`, and each name with its alias.
 const TAKEN_FROM_THIS = /\{([^{}]*)\}(?= = this;)/g;

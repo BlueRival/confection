@@ -7,17 +7,17 @@
       "branches": 96.55
     },
     "elements": {
-      "lines": 99.97,
-      "functions": 99.45,
-      "statements": 99.96,
-      "branches": 93.59
+      "lines": 99.87,
+      "functions": 99.4,
+      "statements": 99.87,
+      "branches": 93.5
     }
   },
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.16.0",
-    "minutes": 12.5
+    "version": "0.16.2",
+    "minutes": 10.5
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",

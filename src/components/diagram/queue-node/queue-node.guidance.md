@@ -20,5 +20,5 @@
 
 ## Related items
 
-- `event-connector`: the arrow that publishes to a queue.
+- `connector` with a dashed line: the arrow that publishes to a queue.
 - `data-store-node`.
