@@ -32,7 +32,13 @@ describe('table', () => {
     splitter?.breakBefore([{ piece: 2, rest: 40 }]);
     await rendered();
     expect(textsOf(host, 'tbody tr')).toEqual(['Denver1', 'Austin2', '', '', 'CityDesks', 'Boston3']);
-    expect(allInside(host, 'tbody tr').map((row) => row.getAttribute('aria-hidden'))).toEqual([null, null, 'true', 'true', 'true', null]);
+    expect(allInside(host, 'tbody').map((group) => [group.getAttribute('aria-hidden'), group.children.length])).toEqual([
+      [null, 2],
+      ['true', 3],
+      [null, 1],
+    ]);
+    // The stripes go on over the sheets: the second row of the whole table, and not the first of the next sheet.
+    expect(textsOf(host, '.cf-table__row--even')).toEqual(['Austin2']);
     expect(splitter?.pieces().list).toHaveLength(3);
     splitter?.breakBefore([]);
     await rendered();

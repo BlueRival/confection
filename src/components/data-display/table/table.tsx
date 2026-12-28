@@ -1,6 +1,6 @@
 // Implements components/table/spec.md, spec version 0.3.0. Renders the css-elements table, table caption, table totals
 // row, and numeric cell inside its shadow root.
-import { Component, Element, Fragment, Prop, State, h } from '@stencil/core';
+import { Component, Element, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../../../shared/skeleton';
@@ -202,38 +202,48 @@ export class CfTable extends CfSkeletonElement {
     );
   }
 
-  // The end of a sheet and the start of the next: the empty rest, the margins, and the header row again. A screen reader has read that row already.
+  // The end of a sheet and the start of the next: the empty rest, the margins, and the header row again. A screen reader has read that row already, so
+  // the group is hidden from it.
   private renderBreak(rest: number): VNode {
     const space = (height: string, name: string): VNode => (
-      <tr class={`cf-table__space ${name}`} aria-hidden="true">
+      <tr class={`cf-table__space ${name}`}>
         <td colSpan={this.columns.length} style={{ blockSize: height }}></td>
       </tr>
     );
     return (
-      <Fragment>
+      <tbody aria-hidden="true">
         {space(restHeight(rest), 'cf-table__space--rest')}
         {space('var(--_between-sheets)', 'cf-table__space--between')}
-        <tr class="cf-table__row cf-table__row--starts-sheet" aria-hidden="true" data-repeated>
+        <tr class="cf-table__row cf-table__row--starts-sheet" data-repeated>
           {this.columns.map((column) => (
             <td class={{ 'cf-table__header-cell': true, 'cf-numeric-cell': Boolean(column.numeric) }}>{column.label}</td>
           ))}
         </tr>
-      </Fragment>
+      </tbody>
     );
   }
 
-  // The rows of the data. Before a row that starts a sheet stand the end of the sheet before and the header row.
-  private renderRows(): (VNode | null)[] {
-    const rests = new Map(this._breaks?.map(({ piece, rest }) => [piece, rest]));
-    return this.rows.flatMap((row, index) => {
-      const rest = rests.get(index);
-      return [rest === undefined ? null : this.renderBreak(rest), this.renderRow(row, rests.has(index + 1))];
+  // The rows of the data in one group, or in one for each sheet of paper with a break before each group after the first.
+  private renderGroups(): (VNode | null)[] {
+    const breaks = this._breaks ?? [];
+    const starts: readonly Partial<SheetBreak>[] = [{}, ...breaks];
+    return starts.flatMap(({ piece = 0, rest }, index) => {
+      const end = breaks[index]?.piece ?? this.rows.length;
+      const rows = this.rows
+        .slice(piece, end)
+        .map((row, at) => this.renderRow(row, { even: (piece + at) % 2 === 1, endsSheet: end < this.rows.length && piece + at === end - 1 }));
+      return [
+        rest === undefined ? null : this.renderBreak(rest),
+        <tbody part="body" class="cf-table__body" role="rowgroup">
+          {rows}
+        </tbody>,
+      ];
     });
   }
 
-  private renderRow(row: TableCell[], endsSheet: boolean): VNode {
+  private renderRow(row: TableCell[], { even, endsSheet }: { even: boolean; endsSheet: boolean }): VNode {
     return (
-      <tr part="row" class={{ 'cf-table__row': true, 'cf-table__row--ends-sheet': endsSheet }} role="row">
+      <tr part="row" class={{ 'cf-table__row': true, 'cf-table__row--even': even, 'cf-table__row--ends-sheet': endsSheet }} role="row">
         {this.columns.map((column, index) =>
           index === 0 ? (
             <th part="cell" scope="row" class="cf-table__cell cf-table__cell--row-header" data-label={column.label} role="rowheader">
@@ -294,9 +304,7 @@ export class CfTable extends CfSkeletonElement {
               ))}
             </tr>
           </thead>
-          <tbody part="body" class="cf-table__body" role="rowgroup">
-            {this.renderRows()}
-          </tbody>
+          {this.renderGroups()}
           {hasTotals ? this.renderTotals() : null}
         </table>
       </div>

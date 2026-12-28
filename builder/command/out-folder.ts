@@ -51,7 +51,7 @@ function refuseFilesOfUser(out: string, files: readonly string[], before: readon
  * package.json comes first and names the old files and the new ones, so after a copy that was cut off the next build may still replace what is there. */
 export function replaceLibrary(from: string, out: string): void {
   const built = path.join(from, 'dist');
-  const files = [...fs.readdirSync(built), NOTICE].toSorted();
+  const files = [...fs.readdirSync(built), NOTICE].toSorted((a, b) => a.localeCompare(b, 'en'));
   const before = filesOfLibrary(readJson(path.join(out, PACKAGE)));
   refuseFilesOfUser(out, files, before);
   const packageJson: JsonValue = JSON.parse(fs.readFileSync(path.join(from, PACKAGE), 'utf8'));

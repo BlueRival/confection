@@ -61,7 +61,7 @@ describe('the folder of a library', () => {
     replaceLibrary(at('work'), at('ui'));
     expect(fs.readdirSync(at('ui')).toSorted()).toEqual(['LICENSE', 'NOTICE', 'html', 'package.json', 'styles.css']);
     expect(fs.readdirSync(at('ui', 'html'))).toEqual(['new.js']);
-    expect(previousLibrary(at('ui'))).toMatchObject({ name: 'ui', files: ['NOTICE', 'html', 'styles.css'] });
+    expect(previousLibrary(at('ui'))).toMatchObject({ name: 'ui', files: ['html', 'NOTICE', 'styles.css'] });
   });
 
   it('loses the folder dist of a library that version 0.3 wrote', () => {

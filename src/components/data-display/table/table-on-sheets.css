@@ -30,7 +30,7 @@
     border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
-  .cf-table--on-sheets.cf-table--striped .cf-table__row:nth-child(even of [part="row"]) > * {
+  .cf-table--on-sheets.cf-table--striped .cf-table__row--even > * {
     background: var(--cf-color-background-surface-subtle);
   }
 
