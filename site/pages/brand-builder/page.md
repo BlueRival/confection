@@ -2,7 +2,7 @@
 
 Start a new brand, choose one of nine themes or open an existing brand file. If your colors are already in a logo, use the SVG or PNG file as your color source.
 
-Each visual setting you change updates a sample page with a header, buttons, a form, a table, a chart and messages. Switch between light and dark mode to check both.
+Each visual setting you change shows at once in the preview. Your color palette, fonts, boxes and lines are at the top. Below them is a sample page with a header, buttons, a form, a table, a chart and messages. Switch between light and dark mode to check both.
 
 ## Brand builder {#builder}
 

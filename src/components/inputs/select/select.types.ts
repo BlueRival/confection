@@ -5,6 +5,8 @@ export interface SelectOption {
   value: string;
   label: string;
   disabled?: boolean;
+  /** The font that the label is drawn in, as a CSS font-family, for a list of fonts. It is loaded once the option is on the screen. */
+  font?: string;
 }
 
 /** A heading with the choices that sit under it. */

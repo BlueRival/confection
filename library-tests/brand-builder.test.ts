@@ -92,6 +92,30 @@ describe.each(ENGINE_NAMES)('a visitor of the brand builder in %s', (engine) => 
     expect(faults).toEqual([]);
   });
 
+  it('shows the brand above the sample page, and each font of a list in its own letters', async () => {
+    const builder = page.frameLocator('iframe');
+    const preview = builder.frameLocator('#preview');
+    const loaded = (): Promise<string[]> =>
+      builder
+        .locator('body')
+        .evaluate(() => [...document.fonts].filter(({ status }) => status === 'loaded').map(({ family }) => family.replaceAll('"', '')));
+    expect(await loaded()).not.toContain('Aleo');
+    await builder.getByRole('combobox', { name: 'Heading font', exact: true }).click();
+    const aleo = builder.getByRole('option', { name: 'Aleo' });
+    expect(
+      await aleo
+        .locator('span')
+        .first()
+        .evaluate((label) => getComputedStyle(label).fontFamily),
+    ).toMatch(/^"?Aleo"?,/u);
+    await expect.poll(loaded).toContain('Aleo');
+    await aleo.click();
+    await expect.poll(() => preview.locator('#brand-font-headings').textContent()).toBe('Aleo');
+    expect(await preview.locator('.brand__sample--headings').evaluate((sample) => getComputedStyle(sample).fontFamily)).toMatch(/^"?Aleo"?,/u);
+    expect(await preview.locator('#brand-families li').count()).toBe(8);
+    expect(faults).toEqual([]);
+  });
+
   it('opens a brand file, and hears what is wrong with one', async () => {
     const builder = page.frameLocator('iframe');
     const open = async (text: string): Promise<void> => {

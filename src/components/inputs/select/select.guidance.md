@@ -17,7 +17,8 @@
 3. Option labels are sentence case, short, and different from each other in their first words, because users scan by first word.
 4. Sort options in an order the user expects: alphabetical, or by size or time when that is how people think of them.
 5. The error states the problem and the fix: "Select the account that owns the workload".
-6. Mark the fields that are optional with "(optional)". Do not mark required fields with an asterisk.
+6. In a list of fonts, give each option its `font`, so its name shows what the font looks like. Everywhere else the options keep the font of the page.
+7. Mark the fields that are optional with "(optional)". Do not mark required fields with an asterisk.
 
 ## Accessibility
 
