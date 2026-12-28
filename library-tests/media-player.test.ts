@@ -78,6 +78,22 @@ describe.each(ENGINE_NAMES)('the media player in %s', (engine) => {
     await expect.poll(() => part('words').innerText()).toBe('Wind in the trees');
   });
 
+  it('takes a key pressed in the stage, and none pressed in the playlist', async () => {
+    await set({
+      playlist: [
+        { src: SOUND, heading: 'First' },
+        { src: SOUND, heading: 'Second' },
+      ],
+    });
+    await expect.poll(() => part('time').innerText()).toContain('0:06');
+    await part('item').first().focus();
+    await page.keyboard.press('5');
+    await part('play-button').focus();
+    expect((await media()).time).toBe(0);
+    await page.keyboard.press('5');
+    await expect.poll(async () => (await media()).time).toBeGreaterThan(2);
+  });
+
   it('goes to the chapter that the reader picks from the menu', async () => {
     await set({});
     await expect.poll(() => part('time').innerText()).toContain('0:06');

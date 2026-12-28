@@ -167,10 +167,14 @@ describe.each(ENGINE_NAMES)('a form in %s', (engine) => {
     await page.evaluate(() => Object.assign(document.getElementById('first') ?? {}, { rules: { a: { required: true } } }));
     const at = (): Promise<number> => page.evaluate(() => Number(Reflect.get(document.getElementById('steps') ?? {}, 'step')));
     const { href } = new URL(page.url());
+    // The list of problems takes the focus in the frame after it is drawn. Text that is typed before that would go nowhere.
+    const inList = (): Promise<boolean> => page.evaluate(() => document.activeElement?.id === 'first');
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect.poll(() => page.locator('#first [part="error-summary"] a').allInnerTexts()).toEqual(['Name: enter an answer']);
+    await expect.poll(inList).toBe(true);
     await page.locator('#a').fill('');
     await page.locator('#a').press('Enter');
+    await expect.poll(inList).toBe(true);
     expect(await at()).toBe(0);
     await page.locator('#a').fill('Sam');
     await page.locator('#a').press('Enter');

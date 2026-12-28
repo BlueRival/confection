@@ -1,5 +1,5 @@
 // Plays a video, a sound or a virtual tour, with controls in the look of the brand.
-import { Component, Element, Event, Method, Prop, State, Watch, forceUpdate, h } from '@stencil/core';
+import { Component, Element, Event, Listen, Method, Prop, State, Watch, forceUpdate, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
@@ -305,17 +305,21 @@ export class CfMediaPlayer {
     }
   };
 
+  // Only the keys pressed in the stage: the playlist and the transcript have their own.
   // The keys of a menu belong to the menu, those of the volume to its slider, and Space and Enter to the button that has the focus.
-  private readonly handleKeydown = (event: KeyboardEvent): void => {
-    const target = event.target instanceof HTMLElement ? event.target : null;
+  @Listen('keydown')
+  handleKeydown(event: KeyboardEvent): void {
+    const path = event.composedPath();
+    const depth = this.stage ? path.indexOf(this.stage) : -1;
+    const isIn = (selector: string): boolean => path.slice(0, depth).some((one) => one instanceof HTMLElement && one.matches(selector));
     const isTaken = event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || this.kind === 'tour';
-    const isOwn = target?.closest('cf-dropdown-menu, [part="volume-slider"]') || (event.key === ' ' && target?.closest('button'));
-    const action = isTaken || isOwn ? undefined : actionOf(event.key);
+    const isOwn = isIn('cf-dropdown-menu, [part="volume-slider"]') || (event.key === ' ' && isIn('button'));
+    const action = depth < 0 || isTaken || isOwn ? undefined : actionOf(event.key);
     if (action) {
       event.preventDefault();
       this.act(action);
     }
-  };
+  }
 
   private act(action: KeyAction): void {
     const { playback } = this;
@@ -538,7 +542,6 @@ export class CfMediaPlayer {
         }}
         ref={(stage) => (this.stage = stage)}
         onFullscreenchange={this.handleFull}
-        onKeyDown={this.handleKeydown}
       >
         {hasFrame ? this.renderFrame() : this.renderMedia()}
         {this.playback.state.hasFailed ? (

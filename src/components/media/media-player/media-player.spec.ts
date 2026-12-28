@@ -3,7 +3,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import type { SettingValue } from '../../../../spec-support/sample.ts';
-import { allInside, click, heard, inside, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import '../lightbox/lightbox.tsx';
 import { actionOf, chapterAt, clockText, controlsOf } from './media-player.helpers.ts';
 import './media-player.tsx';
@@ -15,6 +15,13 @@ interface PlayerHost extends HTMLElement {
   pause(): Promise<void>;
   seek(time: number): Promise<void>;
 }
+
+// Presses a key in the stage, or in one of its parts. The DOM here sends no event out of a component, so the player gets it with the path it took.
+const keyIn = (host: HTMLElement, from: HTMLElement[], key: string, more: KeyboardEventInit = {}): Promise<Event> => {
+  const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, composed: true, key, ...more });
+  Object.defineProperty(event, 'composedPath', { value: () => [...from, inside(host, '[part="stage"]'), host] });
+  return send(host, event);
+};
 
 // The DOM of the specs plays nothing. This mock keeps what the player asks for and says so by the events of a browser.
 beforeEach(() => {
@@ -139,16 +146,17 @@ describe('a player', () => {
 
   it('answers the keys, and leaves those of the browser, a button and the volume alone', async () => {
     const { host, media, button } = await player();
-    const stage = inside(host, '[part="stage"]');
-    await press(stage, ['ArrowRight', 'l', 'ArrowLeft']);
+    await keyIn(host, [], 'ArrowRight');
+    await keyIn(host, [], 'l');
+    await keyIn(host, [], 'ArrowLeft');
     expect(media().currentTime).toBe(10);
-    await press(stage, 'k');
+    await keyIn(host, [], 'k');
     expect(media().paused).toBe(false);
-    await press(stage, '5');
+    await keyIn(host, [], '5');
     expect(media().currentTime).toBe(50);
-    await press(inside(host, '[part="volume-slider"]'), 'ArrowRight');
-    await press(stage, 'ArrowRight', { altKey: true });
-    expect([media().currentTime, (await press(button('sound'), ' ')).defaultPrevented]).toEqual([50, false]);
+    await keyIn(host, [inside(host, '[part="volume-slider"]')], 'ArrowRight');
+    await keyIn(host, [], 'ArrowRight', { altKey: true });
+    expect([media().currentTime, (await keyIn(host, [button('sound')], ' ')).defaultPrevented]).toEqual([50, false]);
   });
 
   it('says when a file cannot be played', async () => {

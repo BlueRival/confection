@@ -21,7 +21,6 @@ export const SAYS_NOTHING: Readonly<Record<string, string>> = {
 
 const REGION = 'Orca leaves out the name of a region or a navigation that comes right after a link or a button';
 const FRAME = 'Orca reads what is in a frame and leaves out its title; the title is said when the focus comes into the frame';
-const FORM = 'Orca leaves out the name of a form of which the first field has a hint';
 const CLOSE = 'Orca leaves out a button with only an icon at the end of a message; the button is said when it has the focus';
 const NUMBER = 'the number is drawn by the style, and Orca reads the steps in order without it';
 
@@ -44,9 +43,6 @@ export const PASSED_OVER: Readonly<Record<string, string>> = {
     'Orca leaves out an article of which the only text is also its name',
   'page-footer-block: Four link groups with a legal line: region "Site identifier"': REGION,
   'page-footer-block: Two link groups: region "Site identifier"': REGION,
-  'period-selection: Custom range: form "Reporting period"': FORM,
-  'period-selection: Last 30 days with data: form "Reporting period"': FORM,
-  'period-selection: This fiscal year: form "Cloud spend period"': FORM,
   'popover: Open': 'Orca leaves out an open dialog that is not modal; the dialog and its controls are said when they have the focus',
   'ring-progress: Servers patched, large: StaticText "87.9%"': 'Orca says a whole number: 87 percent',
   'table-of-contents: Contents of a printed report, with the page of each section: region "Report, page 2 of 3"': REGION,

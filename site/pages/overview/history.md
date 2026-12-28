@@ -1,3 +1,9 @@
+## 0.29.2 - 2026-12-28
+
+- Internal: the screen reader test no longer lists a removed component.
+- Internal: the media player listens to keys on the component, as SonarQube asks.
+- Internal: a test of the multi-step form no longer fails now and then.
+
 ## 0.29.1 - 2026-12-28
 
 - Changed: A code block takes the focus of the Tab key only while a line of it does not fit.
