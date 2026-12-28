@@ -1,0 +1,89 @@
+@layer cf.elements {
+  .cf-alluvial-chart__mark--s1 {
+    fill: var(--cf-color-dataviz-categorical-1);
+  }
+  .cf-alluvial-chart__mark--s2 {
+    fill: var(--cf-color-dataviz-categorical-2);
+  }
+  .cf-alluvial-chart__mark--s3 {
+    fill: var(--cf-color-dataviz-categorical-3);
+  }
+  .cf-alluvial-chart__mark--s4 {
+    fill: var(--cf-color-dataviz-categorical-4);
+  }
+  .cf-alluvial-chart__mark--s5 {
+    fill: var(--cf-color-dataviz-categorical-5);
+  }
+  .cf-alluvial-chart__mark--s6 {
+    fill: var(--cf-color-dataviz-categorical-6);
+  }
+  .cf-alluvial-chart__mark--s7 {
+    fill: var(--cf-color-dataviz-categorical-7);
+  }
+  .cf-alluvial-chart__mark--s8 {
+    fill: var(--cf-color-dataviz-categorical-8);
+  }
+
+  /* The items after the first 8, when there are more items than series colors. */
+  .cf-alluvial-chart__mark--other {
+    fill: var(--cf-color-status-neutral-solid);
+  }
+
+  /* A flow is a faint form of the color of the item that it comes from, so the names over it stay readable. */
+  .cf-alluvial-chart__flow {
+    opacity: 0.3;
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+  }
+
+  .cf-alluvial-chart__flow--behind {
+    opacity: 0.12;
+  }
+
+  .cf-alluvial-chart__flow--active {
+    opacity: 0.75;
+  }
+
+  .cf-alluvial-chart__name {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-sm-font-size);
+  }
+
+  .cf-alluvial-chart__amount,
+  .cf-alluvial-chart__stage {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-font-weight-regular);
+    font-size: var(--cf-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-alluvial-chart__flow {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cf-alluvial-chart__item {
+      fill: CanvasText;
+    }
+
+    .cf-alluvial-chart__flow {
+      fill: Canvas;
+      stroke: CanvasText;
+      opacity: 1;
+    }
+
+    .cf-alluvial-chart__flow--active {
+      fill: Highlight;
+    }
+
+    .cf-alluvial-chart__name,
+    .cf-alluvial-chart__amount,
+    .cf-alluvial-chart__stage {
+      fill: CanvasText;
+    }
+  }
+}

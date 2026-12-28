@@ -6,9 +6,10 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
+import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+import { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-import { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 import { ChartRow, RowFocus } from "./shared/chart.helpers";
 import { LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -98,9 +99,10 @@ import { TimelineEvent, TimelineStatus } from "./components/data-display/timelin
 import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressColumns, AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
+export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
+export { Flow } from "./components/data-visualization/alluvial-chart/alluvial-chart.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
-export { BadgeTone, ButtonChoice, ButtonShow, ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, EmptyKind, HealthState, MenuAlign, MenuButtonVariant, NumberFormat, Size, SkeletonShape, SortOrder, StatusForm, StatusTone, ToastVariant } from "./shared/setting-types";
 export { ChartRow, RowFocus } from "./shared/chart.helpers";
 export { LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
@@ -390,6 +392,67 @@ export namespace Components {
           * @default 'info'
          */
         "variant": 'info' | 'success' | 'warning' | 'error' | 'emergency';
+    }
+    /**
+     * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
+     * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
+     * stages, each flow has the number of the `stage` it starts in, from 1.
+     * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
+     */
+    interface CfAlluvialChart {
+        /**
+          * The flows to draw, as a list: where each one comes from, where it goes, and its value. `stage` is the stage it starts in, from 1, for items that are in more than one stage.
+          * @default []
+         */
+        "data": Flow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * The names of the stages, written above them, as a list.
+          * @default []
+         */
+        "stages": string[];
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+         */
+        "valueLabel"?: string;
     }
     /**
      * The bottom of an application: the brand band, columns of links, the site identifier with the standard
@@ -11928,6 +11991,10 @@ export interface CfAlertBannerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAlertBannerElement;
 }
+export interface CfAlluvialChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfAlluvialChartElement;
+}
 export interface CfAppHeaderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfAppHeaderElement;
@@ -12426,6 +12493,35 @@ declare global {
     var HTMLCfAlertBannerElement: {
         prototype: HTMLCfAlertBannerElement;
         new (): HTMLCfAlertBannerElement;
+    };
+    interface HTMLCfAlluvialChartElementEventMap {
+        "cf-point-focus": {
+    index: number;
+    from: string;
+    to: string;
+    value: number;
+    share: number;
+  };
+    }
+    /**
+     * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
+     * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
+     * stages, each flow has the number of the `stage` it starts in, from 1.
+     * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
+     */
+    interface HTMLCfAlluvialChartElement extends Components.CfAlluvialChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfAlluvialChartElementEventMap>(type: K, listener: (this: HTMLCfAlluvialChartElement, ev: CfAlluvialChartCustomEvent<HTMLCfAlluvialChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfAlluvialChartElementEventMap>(type: K, listener: (this: HTMLCfAlluvialChartElement, ev: CfAlluvialChartCustomEvent<HTMLCfAlluvialChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfAlluvialChartElement: {
+        prototype: HTMLCfAlluvialChartElement;
+        new (): HTMLCfAlluvialChartElement;
     };
     /**
      * The bottom of an application: the brand band, columns of links, the site identifier with the standard
@@ -16607,6 +16703,7 @@ declare global {
         "cf-activity-item": HTMLCfActivityItemElement;
         "cf-address-entry": HTMLCfAddressEntryElement;
         "cf-alert-banner": HTMLCfAlertBannerElement;
+        "cf-alluvial-chart": HTMLCfAlluvialChartElement;
         "cf-app-footer": HTMLCfAppFooterElement;
         "cf-app-header": HTMLCfAppHeaderElement;
         "cf-app-shell": HTMLCfAppShellElement;
@@ -17055,6 +17152,73 @@ declare namespace LocalJSX {
           * @default 'info'
          */
         "variant"?: 'info' | 'success' | 'warning' | 'error' | 'emergency';
+    }
+    /**
+     * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
+     * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
+     * stages, each flow has the number of the `stage` it starts in, from 1.
+     * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
+     */
+    interface CfAlluvialChart {
+        /**
+          * The flows to draw, as a list: where each one comes from, where it goes, and its value. `stage` is the stage it starts in, from 1, for items that are in more than one stage.
+          * @default []
+         */
+        "data"?: Flow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
+         */
+        "onCf-point-focus"?: (event: CfAlluvialChartCustomEvent<{
+    index: number;
+    from: string;
+    to: string;
+    value: number;
+    share: number;
+  }>) => void;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * The names of the stages, written above them, as a list.
+          * @default []
+         */
+        "stages"?: string[];
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English.
+         */
+        "valueLabel"?: string;
     }
     /**
      * The bottom of an application: the brand band, columns of links, the site identifier with the standard
@@ -28930,6 +29094,16 @@ declare namespace LocalJSX {
         "live": boolean;
         "edgeToEdge": boolean;
     }
+    interface CfAlluvialChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": NumberFormat;
+        "unit": string;
+        "size": Size;
+        "hideTable": boolean;
+        "valueLabel": string;
+    }
     interface CfAppFooterAttributes {
         "accountName": string;
         "copyright": string;
@@ -31098,6 +31272,7 @@ declare namespace LocalJSX {
         "cf-activity-item": Omit<CfActivityItem, keyof CfActivityItemAttributes> & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes]?: CfActivityItem[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `attr:${K}`]?: CfActivityItemAttributes[K] } & { [K in keyof CfActivityItem & keyof CfActivityItemAttributes as `prop:${K}`]?: CfActivityItem[K] };
         "cf-address-entry": Omit<CfAddressEntry, keyof CfAddressEntryAttributes> & { [K in keyof CfAddressEntry & keyof CfAddressEntryAttributes]?: CfAddressEntry[K] } & { [K in keyof CfAddressEntry & keyof CfAddressEntryAttributes as `attr:${K}`]?: CfAddressEntryAttributes[K] } & { [K in keyof CfAddressEntry & keyof CfAddressEntryAttributes as `prop:${K}`]?: CfAddressEntry[K] };
         "cf-alert-banner": Omit<CfAlertBanner, keyof CfAlertBannerAttributes> & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes]?: CfAlertBanner[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `attr:${K}`]?: CfAlertBannerAttributes[K] } & { [K in keyof CfAlertBanner & keyof CfAlertBannerAttributes as `prop:${K}`]?: CfAlertBanner[K] };
+        "cf-alluvial-chart": Omit<CfAlluvialChart, keyof CfAlluvialChartAttributes> & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes]?: CfAlluvialChart[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `attr:${K}`]?: CfAlluvialChartAttributes[K] } & { [K in keyof CfAlluvialChart & keyof CfAlluvialChartAttributes as `prop:${K}`]?: CfAlluvialChart[K] };
         "cf-app-footer": Omit<CfAppFooter, keyof CfAppFooterAttributes> & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes]?: CfAppFooter[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `attr:${K}`]?: CfAppFooterAttributes[K] } & { [K in keyof CfAppFooter & keyof CfAppFooterAttributes as `prop:${K}`]?: CfAppFooter[K] };
         "cf-app-header": Omit<CfAppHeader, keyof CfAppHeaderAttributes> & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes]?: CfAppHeader[K] } & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes as `attr:${K}`]?: CfAppHeaderAttributes[K] } & { [K in keyof CfAppHeader & keyof CfAppHeaderAttributes as `prop:${K}`]?: CfAppHeader[K] };
         "cf-app-shell": Omit<CfAppShell, keyof CfAppShellAttributes> & { [K in keyof CfAppShell & keyof CfAppShellAttributes]?: CfAppShell[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `attr:${K}`]?: CfAppShellAttributes[K] } & { [K in keyof CfAppShell & keyof CfAppShellAttributes as `prop:${K}`]?: CfAppShell[K] };
@@ -31391,6 +31566,13 @@ declare module "@stencil/core" {
              * @fires cf-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
              */
             "cf-alert-banner": LocalJSX.IntrinsicElements["cf-alert-banner"] & JSXBase.HTMLAttributes<HTMLCfAlertBannerElement>;
+            /**
+             * A chart that shows how amounts flow from one stage to the next, such as where the budget of a year goes, or how customers move between plans. It is also
+             * known as a Sankey diagram. `data` is a list of flows, [{ from, to, value }]. The stage of each item follows from the flows. For items that are in several
+             * stages, each flow has the number of the `stage` it starts in, from 1.
+             * @fires cf-point-focus - When a flow becomes the active reading, by pointer or keyboard. detail: { index, from, to, value, share }.
+             */
+            "cf-alluvial-chart": LocalJSX.IntrinsicElements["cf-alluvial-chart"] & JSXBase.HTMLAttributes<HTMLCfAlluvialChartElement>;
             /**
              * The bottom of an application: the brand band, columns of links, the site identifier with the standard
              * links, and a copyright line.

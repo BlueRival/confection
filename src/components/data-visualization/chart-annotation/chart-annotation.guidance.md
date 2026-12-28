@@ -18,7 +18,7 @@ In a chart with several series, `series` holds the key of the one that the note 
 
 - Their marks lie close together, so a note would cover the ones beside it: `choropleth-map`, `diverging-bar-chart`, `gantt-chart`, `heatmap`, `horizontal-bar-chart`, `matrix-grid`, `pyramid-chart`, `range-bar-chart`, `region-map`, `roadmap-chart`, `stacked-bar-chart`, `stacked-column-chart`, `status-strip`, `treemap`.
 - The room around the circle belongs to the names of the parts: `donut-chart`, `pie-chart`, `radar-chart`, `radial-bar-chart`, `radial-line-chart`.
-- Every part already has its name and its value beside it: `funnel-chart`, `gauge`, `meter-and-progress-chart`, `proportion-bar`.
+- Every part already has its name and its value beside it: `alluvial-chart`, `funnel-chart`, `gauge`, `meter-and-progress-chart`, `proportion-bar`.
 - A bar is a range of values and not one thing: `histogram`.
 - The chart is a small picture beside a number: `mini-bars`, `percent-sparkline`, `ring-progress`, `sparkline`.
 - Another component draws it: `multi-series-line-chart` holds line charts, and `echart` takes the marks of ECharts in its `option`.

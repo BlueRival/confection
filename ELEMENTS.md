@@ -145,6 +145,7 @@ each spec file.
 | data-display/task-list                       | [elements/components/data-display/task-list.md](elements/components/data-display/task-list.md)                                             |
 | data-display/timeline                        | [elements/components/data-display/timeline.md](elements/components/data-display/timeline.md)                                               |
 | data-display/tree-view                       | [elements/components/data-display/tree-view.md](elements/components/data-display/tree-view.md)                                             |
+| data-visualization/alluvial-chart            | [elements/components/data-visualization/alluvial-chart.md](elements/components/data-visualization/alluvial-chart.md)                       |
 | data-visualization/area-chart                | [elements/components/data-visualization/area-chart.md](elements/components/data-visualization/area-chart.md)                               |
 | data-visualization/bar-chart                 | [elements/components/data-visualization/bar-chart.md](elements/components/data-visualization/bar-chart.md)                                 |
 | data-visualization/bubble-chart              | [elements/components/data-visualization/bubble-chart.md](elements/components/data-visualization/bubble-chart.md)                           |
