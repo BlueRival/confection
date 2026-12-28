@@ -10,14 +10,14 @@
       "lines": 98.97,
       "functions": 98.22,
       "statements": 98.99,
-      "branches": 92.33
+      "branches": 92.32
     }
   },
   "vulnerabilities": 0,
   "scorecard": 9,
   "release": {
-    "version": "0.35.0",
-    "minutes": 12
+    "version": "0.35.2",
+    "minutes": 11.8
   },
   "elsewhere": {
     "downloadSizes": "library-tests/download-sizes.json",
