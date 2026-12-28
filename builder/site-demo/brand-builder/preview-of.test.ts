@@ -28,6 +28,8 @@ const shown = (result: PreviewResult): Preview => {
 const problems = (result: PreviewResult) => ('problems' in result ? result.problems.map(({ path: setting }) => setting) : []);
 const built = shown(previewOf({}));
 
+const fontsWith = (place: string, family: string) => shown(previewOf(withValue(NEW_BRAND, place, family))).fonts;
+
 describe('a preview', () => {
   it.each(themes)('of %s sets every custom property of the library on the page', (_name, brand) => {
     const { css, icons, families, palette } = shown(previewOf(brand));
@@ -35,6 +37,22 @@ describe('a preview', () => {
     expect(icons).toContain('.cf-icon-search ');
     expect(families.map(({ hex }) => hex)).toEqual(Array.from({ length: 8 }, () => expect.stringMatching(/^#[0-9A-F]{6}$/u)));
     expect(Object.entries(palette.light).filter(([name, hex]) => hex === '' && name !== 'accent')).toEqual([]);
+  });
+
+  it.each([
+    ['#111111', 'charcoal'],
+    ['#8A8A8A', 'silver'],
+    ['#F4F4F4', 'pearl'],
+    ['#C8102E', 'red'],
+  ])('names the family of the main color %s %s', (color, name) => {
+    const brand = withValue(NEW_BRAND, 'color.seeds.keys', [{ hex: color }]);
+    expect(shown(previewOf(brand)).families[0]?.name).toBe(name);
+  });
+
+  it('names the fonts of the brand, chosen or not', () => {
+    expect(fontsWith('type.headings.family', 'Aleo').headings).toBe('Aleo');
+    expect(fontsWith('type.body.family', 'Inter').body).toBe('Inter');
+    expect(Object.values(built.fonts)).not.toContain('');
   });
 
   it('shows the colors that the brand states', () => {

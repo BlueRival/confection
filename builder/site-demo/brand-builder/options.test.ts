@@ -34,6 +34,14 @@ describe('the options of a list', () => {
     expect(values('plain-font', NEW_BRAND)).not.toContain('Inter');
   });
 
+  it('name each font in its own letters, and a font of the system in those of the system', () => {
+    const css = (family: string) => fonts.find((font) => font.family === family)?.css;
+    expect(css('Aleo')).toMatch(/^"Aleo", .*serif$/u);
+    expect(css('System UI')).toMatch(/^system-ui, /u);
+    const [, group] = optionsOf(field('font'), 'color.roles.accent', { brand: NEW_BRAND, colors: [], fonts });
+    expect(group !== undefined && 'group' in group ? group.options.every(({ font }) => font !== undefined) : false).toBe(true);
+  });
+
   it('keep a value of the brand file that is none of them', () => {
     expect(values('role', { color: { roles: { accent: 'coral' } } })).toEqual([UNSET, 'seed:2', 'seed:3', 'coral']);
   });

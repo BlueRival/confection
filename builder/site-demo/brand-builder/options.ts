@@ -5,6 +5,7 @@ import { textAt } from './brand-file.ts';
 import type { Brand } from './brand-file.ts';
 import { familyNames, sourceOf } from './color-source.ts';
 import type { Choice, Field } from './fields.ts';
+import { cssStack } from '../../lib/engines/fonts.ts';
 
 /** Options under a heading. */
 export interface ChoiceGroup {
@@ -17,10 +18,12 @@ export interface FontChoice {
   /** The kind of the font in one or two words, such as "Slab serif". */
   readonly kind: string;
   readonly mono: boolean;
+  /** The font as CSS names it, which draws its name in the list. */
+  readonly css: string;
 }
 
 const fontsSchema = z.object({
-  families: z.record(z.string(), z.object({ category: z.string() })),
+  families: z.record(z.string(), z.object({ category: z.string(), system: z.boolean().default(false), fallback: z.array(z.string()) })),
   categoryWords: z.record(z.string(), z.string()),
 });
 
@@ -28,14 +31,19 @@ const fontsSchema = z.object({
 export function fontsOf(text: string): readonly FontChoice[] {
   const { families, categoryWords } = fontsSchema.parse(JSON.parse(text));
   return Object.entries(families)
-    .map(([family, { category }]) => ({ family, kind: categoryWords[category] ?? category, mono: category === 'mono' }))
+    .map(([family, { category, system, fallback }]) => ({
+      family,
+      kind: categoryWords[category] ?? category,
+      mono: category === 'mono',
+      css: cssStack(system ? fallback : [family, ...fallback]),
+    }))
     .toSorted((a, b) => a.family.localeCompare(b.family, 'en'));
 }
 
 function fontGroups(fonts: readonly FontChoice[]): readonly ChoiceGroup[] {
   return [...Map.groupBy(fonts, ({ kind }) => kind)]
     .toSorted(([a], [b]) => a.localeCompare(b, 'en'))
-    .map(([group, members]) => ({ group, options: members.map(({ family }) => ({ value: family, label: family })) }));
+    .map(([group, members]) => ({ group, options: members.map(({ family, css }) => ({ value: family, label: family, font: css })) }));
 }
 
 /** What an option list is made from: the brand file, its colors in their order, the families on show, and the fonts. */

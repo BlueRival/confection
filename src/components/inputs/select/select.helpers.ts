@@ -35,3 +35,6 @@ export const matchIndex = (entries: readonly SelectEntry[], typed: string, after
   }
   return [...typed].every((c) => c === typed[0]) ? (startsWith(typed[0] ?? '')?.index ?? -1) : -1;
 };
+
+// The style of a label: the font of its own option, or none, so that it has the font of the brand.
+export const inFontOf = (entry: SelectOption | null): Record<string, string> | undefined => (entry?.font ? { fontFamily: entry.font } : undefined);

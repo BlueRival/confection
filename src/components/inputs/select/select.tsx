@@ -5,7 +5,7 @@ import type { VNode } from '@stencil/core';
 import { CfTextControl } from '../../../shared/text-control';
 import { Icon } from '../../../shared/icon/icon';
 import { inWindow, opensAbove } from '../../../shared/popup';
-import { entriesOf, matchIndex, nearestEnabled } from './select.helpers';
+import { entriesOf, inFontOf, matchIndex, nearestEnabled } from './select.helpers';
 import type { SelectEntry, SelectItem } from './select.types';
 import { textOf } from '../../../shared/language/language';
 import type { NativeControl } from '../../../shared/field';
@@ -27,8 +27,9 @@ const toPixels = (text: string): number => {
  * in the top layer of the page, so no parent clips it. Follows the Select-Only Combobox pattern of the WAI-ARIA Authoring
  * Practices.
  *
- * `options` is a list of `{ value, label, disabled }` or `{ group, options }`. The element gives its value to the form it
- * stands in, as the native control does.
+ * `options` is a list of `{ value, label, disabled, font }` or `{ group, options }`.
+ * `font` draws a label in a font of its own, for a list of fonts. The element gives its value to the form it stands in, as
+ * the native control does.
  *
  * @fires input - When the user chooses another option.
  * @fires change - When the user chooses another option, after `input`.
@@ -57,7 +58,7 @@ export class CfSelect extends CfTextControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
-  /** The choices, each as `{ value, label, disabled }`, or as `{ group, options }` for a group. */
+  /** The choices, each as `{ value, label, disabled, font }`, or as `{ group, options }` for a group. */
   @Prop() options: SelectItem[] = [];
   /** Text shown while no option is chosen. The list then starts with this entry. */
   @Prop() placeholder = '';
@@ -389,7 +390,9 @@ export class CfSelect extends CfTextControl {
           }
         }}
       >
-        <span class="cf-select__item-label">{entry.label}</span>
+        <span class="cf-select__item-label" style={inFontOf(entry)}>
+          {entry.label}
+        </span>
         <span class="cf-select__check" aria-hidden="true">
           {selected ? <Icon name="check" class="cf-select__check-icon" /> : null}
         </span>
@@ -448,7 +451,9 @@ export class CfSelect extends CfTextControl {
         onClick={this.handleClick}
         onKeyDown={this.handleKeydown}
       >
-        <span class="cf-select__value">{this.chosen?.label ?? ''}</span>
+        <span class="cf-select__value" style={inFontOf(this.chosen)}>
+          {this.chosen?.label ?? ''}
+        </span>
       </div>
     );
   }

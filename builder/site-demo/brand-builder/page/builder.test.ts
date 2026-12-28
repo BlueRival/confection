@@ -20,7 +20,8 @@ const PREVIEW: Preview = {
   mode: 'light',
   notes: ['A note.'],
   families: [{ name: 'blue', hex: '#2557D6' }],
-  palette: { light: { primary: '#2557D6' }, dark: {} },
+  fonts: { headings: 'Aleo', body: 'Inter', plain: 'Fira Code' },
+  palette: { light: { primary: '#2557D6' }, dark: { primary: '#8FB0FF', accent: '' } },
 };
 
 const previewOf = vi.fn<Setup['previewOf']>();
@@ -62,6 +63,9 @@ beforeEach(async () => {
     .replace(/^.*<body>|<\/body>.*$|<iframe.*?<\/iframe>/gsu, '');
   page = document.implementation.createHTMLDocument();
   page.head.innerHTML = '<style id="theme"></style><style id="icons"></style>';
+  page.body.innerHTML = fs
+    .readFileSync(path.join(PAGES, 'brand-builder', 'public', 'preview.html'), 'utf8')
+    .replace(/^.*(?=<section class="brand")|(?<=<\/section>).*$/gsu, '');
   previewOf.mockReset().mockReturnValue({ preview: PREVIEW } satisfies PreviewResult);
   themeFile.mockReset().mockResolvedValue(HARBOR);
   await open();
@@ -75,6 +79,15 @@ describe('the brand builder', () => {
     expect(page.documentElement.dataset).toMatchObject({ formats: 'us', theme: 'light' });
     expect(find('#notes').textContent).toBe('A note.');
     expect(find('#command').textContent).toBe('npx confection build my-brand.json');
+  });
+
+  it('shows the brand above the sample page: its colors in the mode on show, and the names of its fonts', () => {
+    const colors = (): string => find('#brand-colors', page).textContent;
+    expect(find('#brand-families', page).textContent).toBe('Blue#2557D6');
+    expect(colors()).toBe('Primary#2557D6');
+    expect(['headings', 'body', 'plain'].map((use) => find(`#brand-font-${use}`, page).textContent)).toEqual(['Aleo', 'Inter', 'Fira Code']);
+    Object.assign(find('#mode'), { value: 'dark' }).dispatchEvent(new Event('change'));
+    expect(colors()).toBe('Primary#8FB0FF');
   });
 
   it('starts with the theme of the address', async () => {
