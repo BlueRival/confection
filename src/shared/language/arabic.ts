@@ -228,6 +228,7 @@ export const arabic: Record<TextKey, Text> = {
   errorBefore: 'خطأ: ',
   evidence: 'الدليل',
   exactValue: '{field}، القيمة الدقيقة',
+  exitFullScreen: 'إنهاء ملء الشاشة',
   exiting: 'جارٍ الخروج',
   exitPage: 'الخروج من هذه الصفحة',
   exitPageHint: 'اضغط Shift 3 مرات',
@@ -248,6 +249,7 @@ export const arabic: Record<TextKey, Text> = {
   forItem: 'لـ {name}',
   from: 'من',
   fromTo: 'من {from} إلى {to}',
+  fullScreen: 'ملء الشاشة',
   funnelChart: 'مخطط قمعي',
   ganttChart: 'مخطط جانت',
   gauge: 'مقياس',
@@ -707,4 +709,6 @@ export const arabic: Record<TextKey, Text> = {
   years: 'السنوات',
   yes: 'نعم',
   zipCode: 'الرمز البريدي',
+  zoomIn: 'تكبير',
+  zoomOut: 'تصغير',
 };

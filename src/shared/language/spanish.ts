@@ -199,6 +199,7 @@ export const spanish: Record<TextKey, Text> = {
   errorBefore: 'Error: ',
   evidence: 'Evidencia',
   exactValue: '{field}, valor exacto',
+  exitFullScreen: 'Salir de pantalla completa',
   exiting: 'Saliendo',
   exitPage: 'Salir de esta página',
   exitPageHint: 'Pulse Mayús 3 veces',
@@ -219,6 +220,7 @@ export const spanish: Record<TextKey, Text> = {
   forItem: 'de {name}',
   from: 'Desde',
   fromTo: '{from} a {to}',
+  fullScreen: 'Pantalla completa',
   funnelChart: 'Gráfico de embudo',
   ganttChart: 'Diagrama de Gantt',
   gauge: 'Indicador',
@@ -644,4 +646,6 @@ export const spanish: Record<TextKey, Text> = {
   years: 'Años',
   yes: 'Sí',
   zipCode: 'Código postal',
+  zoomIn: 'Ampliar',
+  zoomOut: 'Reducir',
 };

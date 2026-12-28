@@ -200,6 +200,7 @@ export const chinese: Record<TextKey, Text> = {
   errorBefore: '错误： ',
   evidence: '证据',
   exactValue: '{field}，精确值',
+  exitFullScreen: '退出全屏',
   exiting: '正在退出',
   exitPage: '退出此页面',
   exitPageHint: '按 3 次 Shift 键',
@@ -220,6 +221,7 @@ export const chinese: Record<TextKey, Text> = {
   forItem: '{name} 的',
   from: '从',
   fromTo: '{from} 至 {to}',
+  fullScreen: '全屏',
   funnelChart: '漏斗图',
   ganttChart: '甘特图',
   gauge: '仪表',
@@ -645,4 +647,6 @@ export const chinese: Record<TextKey, Text> = {
   years: '年份',
   yes: '是',
   zipCode: '邮政编码',
+  zoomIn: '放大',
+  zoomOut: '缩小',
 };

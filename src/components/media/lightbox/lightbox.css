@@ -1,0 +1,96 @@
+/* One item large over the page. The dialog around it gives the window, the heading and the close button. */
+@layer cf.elements {
+  .cf-lightbox {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-150);
+    block-size: 100%;
+    min-block-size: 8rem;
+    background: var(--cf-color-background-surface-raised);
+  }
+
+  .cf-lightbox:fullscreen {
+    padding: var(--cf-space-200);
+  }
+
+  .cf-lightbox__stage {
+    flex: 1;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--cf-radius-container);
+  }
+
+  .cf-lightbox__stage:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(var(--cf-focus-ring-width) * -1);
+  }
+
+  /* A finger that goes sideways over a picture belongs to the lightbox, and one that goes up or down to the browser. */
+  .cf-lightbox__stage--picture {
+    touch-action: pan-y pinch-zoom;
+    cursor: zoom-in;
+  }
+
+  .cf-lightbox__stage--zoomed {
+    touch-action: auto;
+    cursor: grab;
+  }
+
+  /* The item is in the middle when it is smaller than the stage, and starts at the top when it is taller. */
+  .cf-lightbox__canvas {
+    display: grid;
+    align-items: safe center;
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: calc(100% * var(--_zoom));
+    min-block-size: calc(100% * var(--_zoom));
+  }
+
+  .cf-lightbox__stage--picture .cf-lightbox__canvas {
+    block-size: calc(100% * var(--_zoom));
+  }
+
+  .cf-lightbox__canvas ::slotted(*) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  /* The base rule `height: auto` for img, svg, and video comes from the page and beats a normal rule of the shadow root, so the height is important. */
+  .cf-lightbox__canvas ::slotted(:is(img, svg, video, iframe)) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100% !important;
+    min-block-size: 0;
+    border: 0;
+    object-fit: contain;
+    user-select: none;
+  }
+
+  .cf-lightbox__bar {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cf-space-100) var(--cf-space-200);
+  }
+
+  /* Two lines, so a short caption and a longer one leave the buttons in the same place. */
+  .cf-lightbox__caption {
+    flex: 1 1 16rem;
+    min-block-size: 2lh;
+    margin: 0;
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  .cf-lightbox__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cf-space-100);
+  }
+}

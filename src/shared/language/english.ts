@@ -199,6 +199,7 @@ export const english = {
   errorBefore: 'Error: ',
   evidence: 'Evidence',
   exactValue: '{field}, exact value',
+  exitFullScreen: 'Exit full screen',
   exiting: 'Exiting',
   exitPage: 'Exit this page',
   exitPageHint: 'Press Shift 3 times',
@@ -219,6 +220,7 @@ export const english = {
   forItem: 'for {name}',
   from: 'From',
   fromTo: '{from} to {to}',
+  fullScreen: 'Full screen',
   funnelChart: 'Funnel chart',
   ganttChart: 'Gantt chart',
   gauge: 'Gauge',
@@ -644,6 +646,8 @@ export const english = {
   years: 'Years',
   yes: 'Yes',
   zipCode: 'ZIP code',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
 } as const;
 
 /** The key of a text of the library. */

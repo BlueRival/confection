@@ -164,6 +164,15 @@
       border-radius: var(--cf-radius-overlay);
     }
 
+    .cf-modal-dialog--full .cf-modal-dialog__frame {
+      padding: var(--cf-space-200);
+    }
+
+    .cf-modal-dialog--full .cf-modal-dialog__surface {
+      max-inline-size: none;
+      block-size: 100%;
+    }
+
     .cf-modal-dialog__header {
       padding: var(--cf-space-250) var(--cf-space-200) var(--cf-space-250) var(--cf-space-300);
     }

@@ -199,6 +199,7 @@ export const hindi: Record<TextKey, Text> = {
   errorBefore: 'त्रुटि: ',
   evidence: 'प्रमाण',
   exactValue: '{field}, सटीक मान',
+  exitFullScreen: 'पूरी स्क्रीन से बाहर निकलें',
   exiting: 'बाहर निकल रहे हैं',
   exitPage: 'इस पेज से बाहर निकलें',
   exitPageHint: 'Shift 3 बार दबाएँ',
@@ -219,6 +220,7 @@ export const hindi: Record<TextKey, Text> = {
   forItem: '{name} के लिए',
   from: 'से',
   fromTo: '{from} से {to}',
+  fullScreen: 'पूरी स्क्रीन',
   funnelChart: 'फ़नल चार्ट',
   ganttChart: 'गैंट चार्ट',
   gauge: 'गेज',
@@ -644,4 +646,6 @@ export const hindi: Record<TextKey, Text> = {
   years: 'साल',
   yes: 'हाँ',
   zipCode: 'पिन कोड',
+  zoomIn: 'बड़ा करें',
+  zoomOut: 'छोटा करें',
 };

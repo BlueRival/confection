@@ -5752,9 +5752,9 @@ export namespace Components {
         "ratio": Ratio;
     }
     /**
-     * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
-     * to the picture before and after it.
-     * @fires cf-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+     * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
+     * it, and where it can be made larger.
+     * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
      */
     interface CfImageGallery {
         /**
@@ -6151,6 +6151,36 @@ export namespace Components {
           * @default false
          */
         "showValues": boolean;
+    }
+    /**
+     * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
+     * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
+     * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
+     */
+    interface CfLightbox {
+        /**
+          * Closes the lightbox.
+         */
+        "close": () => Promise<void>;
+        /**
+          * The position of the item that shows, counted from 1. 0 closes the lightbox.
+          * @default 0
+         */
+        "current": number;
+        /**
+          * What the items are about. It is the heading of the window, in front of the position.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Opens the lightbox with the item at a position, counted from 1.
+         */
+        "show": (position?: number) => Promise<void>;
+        /**
+          * A CSS selector of the elements of the page that open the lightbox: a press on the first one opens the first item, and so on.
+          * @default ''
+         */
+        "trigger": string;
     }
     /**
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
@@ -6841,10 +6871,10 @@ export namespace Components {
          */
         "show": () => Promise<void>;
         /**
-          * The width of the window: sm, md, or lg.
+          * The size of the window: sm, md, lg, or full, which leaves only a narrow edge of the page.
           * @default 'md'
          */
-        "size": Size;
+        "size": Size | 'full';
     }
     /**
      * A multi-series line chart compares up to 4 series over time in one line chart, and shows a row of small line charts,
@@ -12218,6 +12248,10 @@ export interface CfLanguageSelectorCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfLanguageSelectorElement;
 }
+export interface CfLightboxCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfLightboxElement;
+}
 export interface CfLineChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfLineChartElement;
@@ -14472,9 +14506,9 @@ declare global {
         "cf-picture-change": { current: number };
     }
     /**
-     * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
-     * to the picture before and after it.
-     * @fires cf-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+     * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
+     * it, and where it can be made larger.
+     * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
      */
     interface HTMLCfImageGalleryElement extends Components.CfImageGallery, HTMLStencilElement {
         addEventListener<K extends keyof HTMLCfImageGalleryElementEventMap>(type: K, listener: (this: HTMLCfImageGalleryElement, ev: CfImageGalleryCustomEvent<HTMLCfImageGalleryElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -14668,6 +14702,28 @@ declare global {
     var HTMLCfLegendElement: {
         prototype: HTMLCfLegendElement;
         new (): HTMLCfLegendElement;
+    };
+    interface HTMLCfLightboxElementEventMap {
+        "cf-item-change": { current: number };
+    }
+    /**
+     * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
+     * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
+     * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
+     */
+    interface HTMLCfLightboxElement extends Components.CfLightbox, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfLightboxElementEventMap>(type: K, listener: (this: HTMLCfLightboxElement, ev: CfLightboxCustomEvent<HTMLCfLightboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfLightboxElementEventMap>(type: K, listener: (this: HTMLCfLightboxElement, ev: CfLightboxCustomEvent<HTMLCfLightboxElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfLightboxElement: {
+        prototype: HTMLCfLightboxElement;
+        new (): HTMLCfLightboxElement;
     };
     interface HTMLCfLineChartElementEventMap {
         "cf-point-focus": {
@@ -16856,6 +16912,7 @@ declare global {
         "cf-key-value-list-row": HTMLCfKeyValueListRowElement;
         "cf-language-selector": HTMLCfLanguageSelectorElement;
         "cf-legend": HTMLCfLegendElement;
+        "cf-lightbox": HTMLCfLightboxElement;
         "cf-line-chart": HTMLCfLineChartElement;
         "cf-link": HTMLCfLinkElement;
         "cf-link-list": HTMLCfLinkListElement;
@@ -22694,9 +22751,9 @@ declare namespace LocalJSX {
         "ratio"?: Ratio;
     }
     /**
-     * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
-     * to the picture before and after it.
-     * @fires cf-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+     * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
+     * it, and where it can be made larger.
+     * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
      */
     interface CfImageGallery {
         /**
@@ -22715,7 +22772,7 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * When another picture is shown large, and when the dialog closes.
+          * When another picture is shown large, and when the lightbox closes.
          */
         "onCf-picture-change"?: (event: CfImageGalleryCustomEvent<{ current: number }>) => void;
         /**
@@ -23104,6 +23161,32 @@ declare namespace LocalJSX {
           * @default false
          */
         "showValues"?: boolean;
+    }
+    /**
+     * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
+     * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
+     * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
+     */
+    interface CfLightbox {
+        /**
+          * The position of the item that shows, counted from 1. 0 closes the lightbox.
+          * @default 0
+         */
+        "current"?: number;
+        /**
+          * What the items are about. It is the heading of the window, in front of the position.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * When another item shows, and when the lightbox closes.
+         */
+        "onCf-item-change"?: (event: CfLightboxCustomEvent<{ current: number }>) => void;
+        /**
+          * A CSS selector of the elements of the page that open the lightbox: a press on the first one opens the first item, and so on.
+          * @default ''
+         */
+        "trigger"?: string;
     }
     /**
      * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
@@ -23820,10 +23903,10 @@ declare namespace LocalJSX {
          */
         "persistent"?: boolean;
         /**
-          * The width of the window: sm, md, or lg.
+          * The size of the window: sm, md, lg, or full, which leaves only a narrow edge of the page.
           * @default 'md'
          */
-        "size"?: Size;
+        "size"?: Size | 'full';
     }
     /**
      * A multi-series line chart compares up to 4 series over time in one line chart, and shows a row of small line charts,
@@ -30221,6 +30304,11 @@ declare namespace LocalJSX {
         "showValues": boolean;
         "label": string;
     }
+    interface CfLightboxAttributes {
+        "current": number;
+        "label": string;
+        "trigger": string;
+    }
     interface CfLineChartAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -30343,7 +30431,7 @@ declare namespace LocalJSX {
     interface CfModalDialogAttributes {
         "open": boolean;
         "heading": string;
-        "size": Size;
+        "size": Size | 'full';
         "persistent": boolean;
         "alert": boolean;
     }
@@ -31452,6 +31540,7 @@ declare namespace LocalJSX {
         "cf-key-value-list-row": Omit<CfKeyValueListRow, keyof CfKeyValueListRowAttributes> & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes]?: CfKeyValueListRow[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `attr:${K}`]?: CfKeyValueListRowAttributes[K] } & { [K in keyof CfKeyValueListRow & keyof CfKeyValueListRowAttributes as `prop:${K}`]?: CfKeyValueListRow[K] };
         "cf-language-selector": Omit<CfLanguageSelector, keyof CfLanguageSelectorAttributes> & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes]?: CfLanguageSelector[K] } & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes as `attr:${K}`]?: CfLanguageSelectorAttributes[K] } & { [K in keyof CfLanguageSelector & keyof CfLanguageSelectorAttributes as `prop:${K}`]?: CfLanguageSelector[K] };
         "cf-legend": Omit<CfLegend, keyof CfLegendAttributes> & { [K in keyof CfLegend & keyof CfLegendAttributes]?: CfLegend[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `attr:${K}`]?: CfLegendAttributes[K] } & { [K in keyof CfLegend & keyof CfLegendAttributes as `prop:${K}`]?: CfLegend[K] };
+        "cf-lightbox": Omit<CfLightbox, keyof CfLightboxAttributes> & { [K in keyof CfLightbox & keyof CfLightboxAttributes]?: CfLightbox[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `attr:${K}`]?: CfLightboxAttributes[K] } & { [K in keyof CfLightbox & keyof CfLightboxAttributes as `prop:${K}`]?: CfLightbox[K] };
         "cf-line-chart": Omit<CfLineChart, keyof CfLineChartAttributes> & { [K in keyof CfLineChart & keyof CfLineChartAttributes]?: CfLineChart[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `attr:${K}`]?: CfLineChartAttributes[K] } & { [K in keyof CfLineChart & keyof CfLineChartAttributes as `prop:${K}`]?: CfLineChart[K] };
         "cf-link": Omit<CfLink, keyof CfLinkAttributes> & { [K in keyof CfLink & keyof CfLinkAttributes]?: CfLink[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `attr:${K}`]?: CfLinkAttributes[K] } & { [K in keyof CfLink & keyof CfLinkAttributes as `prop:${K}`]?: CfLink[K] };
         "cf-link-list": Omit<CfLinkList, keyof CfLinkListAttributes> & { [K in keyof CfLinkList & keyof CfLinkListAttributes]?: CfLinkList[K] } & { [K in keyof CfLinkList & keyof CfLinkListAttributes as `attr:${K}`]?: CfLinkListAttributes[K] } & { [K in keyof CfLinkList & keyof CfLinkListAttributes as `prop:${K}`]?: CfLinkList[K] };
@@ -32428,9 +32517,9 @@ declare module "@stencil/core" {
              */
             "cf-image": LocalJSX.IntrinsicElements["cf-image"] & JSXBase.HTMLAttributes<HTMLCfImageElement>;
             /**
-             * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
-             * to the picture before and after it.
-             * @fires cf-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+             * A set of small pictures in a grid. A press on one opens it in a lightbox, where the buttons, the arrow keys and a swipe go to the picture before and after
+             * it, and where it can be made larger.
+             * @fires cf-picture-change - When another picture is shown large, and when the lightbox closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
              */
             "cf-image-gallery": LocalJSX.IntrinsicElements["cf-image-gallery"] & JSXBase.HTMLAttributes<HTMLCfImageGalleryElement>;
             /**
@@ -32509,6 +32598,12 @@ declare module "@stencil/core" {
              * its position. `color` is a palette color name, for a category that is not a chart series.
              */
             "cf-legend": LocalJSX.IntrinsicElements["cf-legend"] & JSXBase.HTMLAttributes<HTMLCfLegendElement>;
+            /**
+             * A lightbox opens anything of a page large over it: a picture, a video, a map, a chart. Each element between its tags is one item, and none of them shows
+             * until the lightbox opens. With more than one item, buttons, the arrow keys and a swipe go to the one before and after. A picture can be made larger.
+             * @fires cf-item-change - When another item shows, and when the lightbox closes. `detail.current` is the position of the item, counted from 1, or 0 when it is closed.
+             */
+            "cf-lightbox": LocalJSX.IntrinsicElements["cf-lightbox"] & JSXBase.HTMLAttributes<HTMLCfLightboxElement>;
             /**
              * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
              * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
