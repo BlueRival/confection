@@ -1,10 +1,11 @@
-/* Implements components/signature-block/spec.md, spec version 0.1.0. */
-/** A signature block holds the closing, the space for a signature, and the typed name, title, and organization of each signer. */
+/** A signature block is the place where one or more people sign: by hand on paper, with a typed name, or by an approval online. */
 @layer cf.elements {
+  /* The closing, the signature and the name stay together on one printed page. */
   .cf-signature-block {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
+    gap: var(--cf-space-100);
     min-width: 0;
     color: var(--cf-color-text-primary);
     font-family: var(--cf-type-body-md-font-family);
@@ -35,46 +36,95 @@
     margin: 0;
   }
 
-  /* The signature space is 54 pt tall, which is 4.5 lines of body text. */
+  /* The room for a signature by hand is 54 pt tall, which is 4.5 lines of body text. A picture of a signature stands at its foot. */
   .cf-signature-block__space {
-    block-size: 4.5em;
+    display: flex;
+    align-items: flex-end;
+    min-block-size: 4.5em;
+  }
+
+  .cf-signature-block__space--typed,
+  .cf-signature-block__space--online {
+    min-block-size: 3em;
+    padding-block-end: var(--cf-space-050);
+  }
+
+  .cf-signature-block--lines .cf-signature-block__space {
+    margin-block-end: var(--cf-space-050);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
+  }
+
+  .cf-signature-block__typed {
+    font-family: var(--cf-type-headline-sm-font-family);
+    font-size: var(--cf-type-headline-sm-font-size);
+    line-height: var(--cf-type-headline-sm-line-height);
+    font-style: italic;
+    overflow-wrap: anywhere;
+  }
+
+  .cf-signature-block__state {
+    display: flex;
+    align-items: center;
+    gap: var(--cf-space-100);
+    color: var(--cf-color-text-secondary);
+  }
+
+  .cf-signature-block__state--done {
+    color: var(--cf-color-status-success-text);
+    font-weight: var(--cf-font-weight-semibold);
+  }
+
+  .cf-signature-block__icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  .cf-signature-block__icon svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
   }
 
   .cf-signature-block__name,
   .cf-signature-block__title,
-  .cf-signature-block__office {
+  .cf-signature-block__organization {
     margin: 0;
     overflow-wrap: anywhere;
   }
 
-  /* The date line is a rule with the word "Date" under it. */
-  .cf-signature-block__date {
-    margin: var(--cf-space-300) 0 0;
-    padding-block-start: var(--cf-space-050);
-    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
-    color: var(--cf-color-text-secondary);
-    font-family: var(--cf-type-label-md-font-family);
-    font-weight: var(--cf-type-label-md-font-weight);
-    font-size: var(--cf-type-label-md-font-size);
-    line-height: var(--cf-type-label-md-line-height);
-    letter-spacing: var(--cf-type-label-md-letter-spacing);
-  }
-
-  /* The approval variant draws a signature line above each name and sets the signers in columns. */
-  .cf-signature-block--approval .cf-signature-block__space {
-    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
-  }
-
-  .cf-signature-block--approval .cf-signature-block__name {
-    margin-block-start: var(--cf-space-050);
+  .cf-signature-block__name {
     font-weight: var(--cf-font-weight-semibold);
   }
 
-  .cf-signature-block--approval .cf-signature-block__title,
-  .cf-signature-block--approval .cf-signature-block__office {
+  .cf-signature-block__title,
+  .cf-signature-block__organization,
+  .cf-signature-block__signed {
     color: var(--cf-color-text-secondary);
     font-size: var(--cf-type-body-sm-font-size);
     line-height: var(--cf-type-body-sm-line-height);
+  }
+
+  .cf-signature-block__signed {
+    margin: var(--cf-space-050) 0 0;
+  }
+
+  /* A line to write the date on, with the word for it below. */
+  .cf-signature-block__date {
+    margin: 0;
+    color: var(--cf-color-text-secondary);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+  }
+
+  .cf-signature-block__date-space {
+    display: flex;
+    align-items: flex-end;
+    min-block-size: 3em;
+    margin-block-end: var(--cf-space-050);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
+    color: var(--cf-color-text-primary);
+    font-size: var(--cf-type-body-md-font-size);
   }
 
   @container (min-width: 480px) {

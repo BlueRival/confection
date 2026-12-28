@@ -1198,164 +1198,121 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...U.parameters?.docs?.source}}}})))()}var K=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>Z,default:()=>q}),q,J,Y,X,Z;function Q(){return(Q=e((()=>{n(),q={render:r,title:`Components/Document/Signature block`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:`A signature block holds the closing, the space for a signature, and the typed name, title, and organization of each signer.
+}`,...U.parameters?.docs?.source}}}})))()}var K=t({Sample1:()=>J,Sample2:()=>Y,Sample3:()=>X,__namedExportsOrder:()=>Z,default:()=>q}),q,J,Y,X,Z;function Q(){return(Q=e((()=>{n(),q={render:r,title:`Components/Document/Signature block`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}},closing:{control:`text`,name:`closing`,description:`The closing words of a letter, such as "Sincerely,".`,table:{category:`Settings`,type:{summary:`string`},defaultValue:{summary:`""`}}},lines:{control:`boolean`,name:`lines`,description:`Draws a line to sign on, and for a signature by hand a second one for the date.`,table:{category:`Settings`,type:{summary:`boolean`},defaultValue:{summary:`false`}}},signing:{control:`select`,options:[`hand`,`typed`,`online`],name:`signing`,description:`How the people sign: by hand on paper, with their typed name, or by an approval online.`,table:{category:`Settings`,type:{summary:`'hand' | 'typed' | 'online'`},defaultValue:{summary:`"hand"`}}},"cf-signature-block-signer date":{control:!1,name:`date`,description:`The day of the signature, as in "2026-10-30", or the day and the time, as in "2026-10-30T14:05". Without it, a typed or online signature is still open.`,table:{category:`Settings of cf-signature-block-signer`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-signature-block-signer jobTitle":{control:!1,name:`jobTitle`,description:`The job of the person, such as "Chief Technology Officer".`,table:{category:`Settings of cf-signature-block-signer`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-signature-block-signer name":{control:!1,name:`name`,description:`The name of the person.`,table:{category:`Settings of cf-signature-block-signer`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-signature-block-signer organization":{control:!1,name:`organization`,description:`The company, the department or the team.`,table:{category:`Settings of cf-signature-block-signer`,type:{summary:`string`},defaultValue:{summary:`""`}}},"cf-signature-block-signer slot ":{name:`default`,description:`A picture of the signature, for a block that is signed by hand. Give the picture the text "Signature of" and the name.`,control:!1,table:{category:`Slots of cf-signature-block-signer`}}},parameters:{docs:{description:{component:'A signature block is the place where one or more people sign. Put a `cf-signature-block-signer` in it for each person. The people sign by hand on paper, with their typed name, or by an approval online. The block keeps the closing, the signatures and the names together on one printed page. With `signing="typed"` or `signing="online"`, a signer with a `date` has signed, and one without a date has not yet. The block says so in the language of the page.\n\n`<cf-signature-block>` `<cf-signature-block-signer>`'}},confection:{guidance:`## When to use
 
-\`.cf-signature-block\``}},confection:{guidance:`## When to use
-
-- End a letter with the closing, the signature space, and the sender name, title, and team.
-- End a plan or a standard with the approval lines of the people who approve it.
+- End a letter with the closing, the signature and the name of the sender.
+- End a contract, a plan or a standard with the people who sign or approve it: on paper, with a typed name, or online.
+- Show who has approved a document online and who has not yet.
 
 ## When not to use
 
-- Approving in an application: use a button and a confirmation dialog.
+- The act of approving in an application: use [\`button\`](?path=/docs/components-actions-button--docs) and [\`confirmation-dialog\`](?path=/docs/components-overlays-confirmation-dialog--docs), and show the result here.
+- The state of each step of an approval: use [\`approval-flow\`](?path=/docs/components-page-approval-flow--docs).
 - The owner and approver facts at the top of a policy: use [\`document-control-block\`](?path=/docs/components-document-document-control-block--docs).
-- A list of authors in a byline: write them as text.
+- A list of authors: write them as text.
 
 ## Content rules
 
-1. The closing of a letter is "Sincerely,".
-2. Leave 54 pt (0.75 in) for the signature.
-3. Type the name, the title, and the team, each on its own line.
-4. A page break never leaves the closing, the signature space, or the name alone on a page.
-5. An approval block lists at most 4 signers. Each names a role and a person.
-6. Write no title such as "Signed:" in the space.
+1. Set \`signing\` for the whole block: \`hand\` for paper, \`typed\` for a name written by its owner, \`online\` for an approval in an application.
+2. Set \`date\` on a signer only when that person has signed. The application records who signed and when: this block shows it and proves nothing.
+3. Use \`lines\` on paper that people sign with a pen, so that the place for the signature and the date is clear. A letter needs none.
+4. A letter closes with "Sincerely,". An approval may open with "Approved by".
+5. Give each signer a name and a job title. Add the organization when the people come from more than one.
+6. List at most 4 signers. Order them by the order in which they sign.
+7. Give a picture of a signature the text "Signature of" and the name.
 
 ## Accessibility
 
-- 1.3.2 Meaningful sequence: closing, then name, title, team, then date.
-- 1.4.3 Contrast (minimum): all text meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes. The signature line meets 3:1.
-- 2.1.1 Keyboard: in a PDF the signature space is a form field that takes keyboard focus and has a name such as "Signature of Priya Raman".
+- 1.3.1 Info and relationships: the signers are a list. Each entry holds the signature, the name, the job, the organization and the date, in this order.
+- 1.4.1 Use of color: an approval has an icon and words, not only a color.
+- 1.4.3 Contrast (minimum): all text meets 4.5:1 on [\`color.background.surface\`](?path=/story/tokens-colors--all) in both modes. The line meets 3:1.
+- A typed signature repeats the name, so a screen reader hears the name once and then the date.
 - ARIA pattern: none.
 
 ## Related items
 
-- [\`address-block\`](?path=/docs/components-content-address-block--docs): the recipient above the letter body.
-- [\`page-break-rule\`](?path=/docs/components-document-page-break-rule--docs): keeps the block on one page.
+- [\`address-block\`](?path=/docs/components-content-address-block--docs): the recipient above the letter.
+- [\`page-break-rule\`](?path=/docs/components-document-page-break-rule--docs): keeps other blocks on one page. This block does it by itself.
 - [\`document-control-block\`](?path=/docs/components-document-document-control-block--docs): the owner and approver facts.
-- [\`letter-document\`](?path=/docs/examples-letter-document--docs): the layout that places the block.`,components:{},events:[]}}},J={name:`Letter signature`,args:{innerHTML:`<div class="cf-document-page__canvas">
-  <section class="cf-document-page" aria-label="Letter">
-    <div class="cf-document-page__body">
-      <header class="cf-cluster cf-cluster--between">
-        <svg
-          width="48"
-          height="48"
-          viewBox="0 0 48 48"
-          role="img"
-          aria-label="Logo"
-        >
-          <rect
-            width="48"
-            height="48"
-            rx="10"
-            style="fill: var(--cf-color-dataviz-categorical-1)"
-          ></rect>
-          <circle
-            cx="24"
-            cy="24"
-            r="11"
-            style="fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5"
-          ></circle>
-          <circle
-            cx="24"
-            cy="24"
-            r="3"
-            style="fill: var(--cf-color-text-on-brand)"
-          ></circle>
-        </svg>
-        <address class="cf-address-block cf-address-block--compact">
-          <p class="cf-address-block__name">Records office</p>
-          <p class="cf-address-block__line">100 Example Avenue</p>
-          <p class="cf-address-block__line">Exampleville, CO 80000</p>
-          <p class="cf-address-block__line">records.example</p>
-        </address>
-      </header>
-      <p class="cf-paragraph">Dear Ms. Raman:</p>
-      <p class="cf-paragraph">
-        The Records office approved your request for the project
-        parks-portal-prod on November 2, 2026.
-      </p>
-      <div class="cf-signature-block">
-        <p class="cf-signature-block__closing">Sincerely,</p>
-        <div class="cf-signature-block__signers">
-          <div class="cf-signature-block__signer">
-            <div class="cf-signature-block__space" aria-hidden="true"></div>
-            <p class="cf-signature-block__name">Maria Torres</p>
-            <p class="cf-signature-block__title">Chief Technology Officer</p>
-            <p class="cf-signature-block__office">Records office</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Y={name:`Approval with four signers`,args:{innerHTML:`<div class="cf-signature-block cf-signature-block--approval">
-  <div class="cf-signature-block__signers">
-    <div class="cf-signature-block__signer">
-      <div class="cf-signature-block__space" aria-hidden="true"></div>
-      <p class="cf-signature-block__name">Maria Torres</p>
-      <p class="cf-signature-block__title">Chief Technology Officer</p>
-      <p class="cf-signature-block__office">Records office</p>
-      <p class="cf-signature-block__date">Date</p>
-    </div>
-    <div class="cf-signature-block__signer">
-      <div class="cf-signature-block__space" aria-hidden="true"></div>
-      <p class="cf-signature-block__name">James Whitfield</p>
-      <p class="cf-signature-block__title">
-        Chief Information Security Officer
-      </p>
-      <p class="cf-signature-block__office">Records office</p>
-      <p class="cf-signature-block__date">Date</p>
-    </div>
-    <div class="cf-signature-block__signer">
-      <div class="cf-signature-block__space" aria-hidden="true"></div>
-      <p class="cf-signature-block__name">Priya Raman</p>
-      <p class="cf-signature-block__title">Director</p>
-      <p class="cf-signature-block__office">Parks department</p>
-      <p class="cf-signature-block__date">Date</p>
-    </div>
-    <div class="cf-signature-block__signer">
-      <div class="cf-signature-block__space" aria-hidden="true"></div>
-      <p class="cf-signature-block__name">Daniel Ortiz</p>
-      <p class="cf-signature-block__title">Executive Director</p>
-      <p class="cf-signature-block__office">Library district</p>
-      <p class="cf-signature-block__date">Date</p>
-    </div>
-  </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},X={name:`Approval with two signers`,args:{innerHTML:`<div class="cf-signature-block cf-signature-block--approval">
-  <div class="cf-signature-block__signers">
-    <div class="cf-signature-block__signer">
-      <div class="cf-signature-block__space" aria-hidden="true"></div>
-      <p class="cf-signature-block__name">Maria Torres</p>
-      <p class="cf-signature-block__title">Chief Technology Officer</p>
-      <p class="cf-signature-block__office">Records office</p>
-      <p class="cf-signature-block__date">Date</p>
-    </div>
-    <div class="cf-signature-block__signer">
-      <div class="cf-signature-block__space" aria-hidden="true"></div>
-      <p class="cf-signature-block__name">James Whitfield</p>
-      <p class="cf-signature-block__title">
-        Chief Information Security Officer
-      </p>
-      <p class="cf-signature-block__office">Records office</p>
-      <p class="cf-signature-block__date">Date</p>
-    </div>
-  </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Z=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
-  "name": "Letter signature",
+- [\`approval-flow\`](?path=/docs/components-page-approval-flow--docs): the steps of an approval.`,components:{"cf-signature-block":{attributes:{closing:`closing`,lines:`lines`,signing:`signing`},defaults:{closing:``,lines:!1,signing:`hand`}},"cf-signature-block-signer":{attributes:{date:`date`,jobTitle:`job-title`,name:`name`,organization:`organization`},defaults:{date:``,jobTitle:``,name:``,organization:``}}},events:[]}}},J={name:`Signed online: two people approved, and one has not yet`,args:{closing:`Approved by`,lines:!0,signing:`online`,innerHTML:`<cf-signature-block-signer
+  name="Maria Torres"
+  job-title="Chief Technology Officer"
+  organization="Records office"
+  date="2026-10-30T14:05"
+></cf-signature-block-signer>
+<cf-signature-block-signer
+  name="James Whitfield"
+  job-title="Chief Information Security Officer"
+  organization="Records office"
+  date="2026-11-02T09:30"
+></cf-signature-block-signer>
+<cf-signature-block-signer
+  name="Priya Raman"
+  job-title="Director"
+  organization="Parks department"
+></cf-signature-block-signer>`},parameters:{confection:{tag:`cf-signature-block`}}},Y={name:`Signed by hand: a letter with a picture of the signature, and lines on paper to sign and date`,args:{innerHTML:`<div class="cf-stack cf-stack--loose">
+  <cf-signature-block closing="Sincerely,">
+    <cf-signature-block-signer
+      name="Maria Torres"
+      job-title="Chief Technology Officer"
+      organization="Records office"
+    >
+      <svg
+        width="150"
+        height="48"
+        viewBox="0 0 150 48"
+        role="img"
+        aria-label="Signature of Maria Torres"
+      >
+        <path
+          d="M4 38C14 6 22 4 24 34C32 8 40 6 40 32C46 20 54 20 54 30C60 34 64 20 70 24C74 34 84 30 88 20M84 8C92 4 118 4 128 8M106 6C100 22 98 32 104 40C116 26 132 20 146 28"
+          style="fill: none; stroke: var(--cf-color-text-primary); stroke-width: 2; stroke-linecap: round"
+        ></path>
+      </svg>
+    </cf-signature-block-signer>
+  </cf-signature-block>
+  <hr class="cf-divider">
+  <cf-signature-block lines>
+    <cf-signature-block-signer
+      name="James Whitfield"
+      job-title="Chief Information Security Officer"
+      organization="Records office"
+    ></cf-signature-block-signer>
+    <cf-signature-block-signer
+      name="Priya Raman"
+      job-title="Director"
+      organization="Parks department"
+    ></cf-signature-block-signer>
+  </cf-signature-block>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},X={name:`Signed with a typed name`,args:{innerHTML:`<cf-signature-block signing="typed" lines closing="Agreed by">
+  <cf-signature-block-signer
+    name="Maria Torres"
+    job-title="Chief Technology Officer"
+    organization="Records office"
+    date="2026-10-30"
+  ></cf-signature-block-signer>
+  <cf-signature-block-signer
+    name="Priya Raman"
+    job-title="Director"
+    organization="Parks department"
+  ></cf-signature-block-signer>
+</cf-signature-block>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},Z=[`Sample1`,`Sample2`,`Sample3`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+  "name": "Signed online: two people approved, and one has not yet",
   "args": {
-    "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Letter\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <header class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <address class=\\"cf-address-block cf-address-block--compact\\">\\n          <p class=\\"cf-address-block__name\\">Records office</p>\\n          <p class=\\"cf-address-block__line\\">100 Example Avenue</p>\\n          <p class=\\"cf-address-block__line\\">Exampleville, CO 80000</p>\\n          <p class=\\"cf-address-block__line\\">records.example</p>\\n        </address>\\n      </header>\\n      <p class=\\"cf-paragraph\\">Dear Ms. Raman:</p>\\n      <p class=\\"cf-paragraph\\">\\n        The Records office approved your request for the project\\n        parks-portal-prod on November 2, 2026.\\n      </p>\\n      <div class=\\"cf-signature-block\\">\\n        <p class=\\"cf-signature-block__closing\\">Sincerely,</p>\\n        <div class=\\"cf-signature-block__signers\\">\\n          <div class=\\"cf-signature-block__signer\\">\\n            <div class=\\"cf-signature-block__space\\" aria-hidden=\\"true\\"></div>\\n            <p class=\\"cf-signature-block__name\\">Maria Torres</p>\\n            <p class=\\"cf-signature-block__title\\">Chief Technology Officer</p>\\n            <p class=\\"cf-signature-block__office\\">Records office</p>\\n          </div>\\n        </div>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
+    "closing": "Approved by",
+    "lines": true,
+    "signing": "online",
+    "innerHTML": "<cf-signature-block-signer\\n  name=\\"Maria Torres\\"\\n  job-title=\\"Chief Technology Officer\\"\\n  organization=\\"Records office\\"\\n  date=\\"2026-10-30T14:05\\"\\n></cf-signature-block-signer>\\n<cf-signature-block-signer\\n  name=\\"James Whitfield\\"\\n  job-title=\\"Chief Information Security Officer\\"\\n  organization=\\"Records office\\"\\n  date=\\"2026-11-02T09:30\\"\\n></cf-signature-block-signer>\\n<cf-signature-block-signer\\n  name=\\"Priya Raman\\"\\n  job-title=\\"Director\\"\\n  organization=\\"Parks department\\"\\n></cf-signature-block-signer>"
   },
   "parameters": {
-    "controls": {
-      "include": [
-        "HTML",
-        "Data in the HTML"
-      ]
+    "confection": {
+      "tag": "cf-signature-block"
     }
   }
 }`,...J.parameters?.docs?.source}}},Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
-  "name": "Approval with four signers",
+  "name": "Signed by hand: a letter with a picture of the signature, and lines on paper to sign and date",
   "args": {
-    "innerHTML": "<div class=\\"cf-signature-block cf-signature-block--approval\\">\\n  <div class=\\"cf-signature-block__signers\\">\\n    <div class=\\"cf-signature-block__signer\\">\\n      <div class=\\"cf-signature-block__space\\" aria-hidden=\\"true\\"></div>\\n      <p class=\\"cf-signature-block__name\\">Maria Torres</p>\\n      <p class=\\"cf-signature-block__title\\">Chief Technology Officer</p>\\n      <p class=\\"cf-signature-block__office\\">Records office</p>\\n      <p class=\\"cf-signature-block__date\\">Date</p>\\n    </div>\\n    <div class=\\"cf-signature-block__signer\\">\\n      <div class=\\"cf-signature-block__space\\" aria-hidden=\\"true\\"></div>\\n      <p class=\\"cf-signature-block__name\\">James Whitfield</p>\\n      <p class=\\"cf-signature-block__title\\">\\n        Chief Information Security Officer\\n      </p>\\n      <p class=\\"cf-signature-block__office\\">Records office</p>\\n      <p class=\\"cf-signature-block__date\\">Date</p>\\n    </div>\\n    <div class=\\"cf-signature-block__signer\\">\\n      <div class=\\"cf-signature-block__space\\" aria-hidden=\\"true\\"></div>\\n      <p class=\\"cf-signature-block__name\\">Priya Raman</p>\\n      <p class=\\"cf-signature-block__title\\">Director</p>\\n      <p class=\\"cf-signature-block__office\\">Parks department</p>\\n      <p class=\\"cf-signature-block__date\\">Date</p>\\n    </div>\\n    <div class=\\"cf-signature-block__signer\\">\\n      <div class=\\"cf-signature-block__space\\" aria-hidden=\\"true\\"></div>\\n      <p class=\\"cf-signature-block__name\\">Daniel Ortiz</p>\\n      <p class=\\"cf-signature-block__title\\">Executive Director</p>\\n      <p class=\\"cf-signature-block__office\\">Library district</p>\\n      <p class=\\"cf-signature-block__date\\">Date</p>\\n    </div>\\n  </div>\\n</div>"
+    "innerHTML": "<div class=\\"cf-stack cf-stack--loose\\">\\n  <cf-signature-block closing=\\"Sincerely,\\">\\n    <cf-signature-block-signer\\n      name=\\"Maria Torres\\"\\n      job-title=\\"Chief Technology Officer\\"\\n      organization=\\"Records office\\"\\n    >\\n      <svg\\n        width=\\"150\\"\\n        height=\\"48\\"\\n        viewBox=\\"0 0 150 48\\"\\n        role=\\"img\\"\\n        aria-label=\\"Signature of Maria Torres\\"\\n      >\\n        <path\\n          d=\\"M4 38C14 6 22 4 24 34C32 8 40 6 40 32C46 20 54 20 54 30C60 34 64 20 70 24C74 34 84 30 88 20M84 8C92 4 118 4 128 8M106 6C100 22 98 32 104 40C116 26 132 20 146 28\\"\\n          style=\\"fill: none; stroke: var(--cf-color-text-primary); stroke-width: 2; stroke-linecap: round\\"\\n        ></path>\\n      </svg>\\n    </cf-signature-block-signer>\\n  </cf-signature-block>\\n  <hr class=\\"cf-divider\\">\\n  <cf-signature-block lines>\\n    <cf-signature-block-signer\\n      name=\\"James Whitfield\\"\\n      job-title=\\"Chief Information Security Officer\\"\\n      organization=\\"Records office\\"\\n    ></cf-signature-block-signer>\\n    <cf-signature-block-signer\\n      name=\\"Priya Raman\\"\\n      job-title=\\"Director\\"\\n      organization=\\"Parks department\\"\\n    ></cf-signature-block-signer>\\n  </cf-signature-block>\\n</div>"
   },
   "parameters": {
     "controls": {
@@ -1366,9 +1323,9 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     }
   }
 }`,...Y.parameters?.docs?.source}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
-  "name": "Approval with two signers",
+  "name": "Signed with a typed name",
   "args": {
-    "innerHTML": "<div class=\\"cf-signature-block cf-signature-block--approval\\">\\n  <div class=\\"cf-signature-block__signers\\">\\n    <div class=\\"cf-signature-block__signer\\">\\n      <div class=\\"cf-signature-block__space\\" aria-hidden=\\"true\\"></div>\\n      <p class=\\"cf-signature-block__name\\">Maria Torres</p>\\n      <p class=\\"cf-signature-block__title\\">Chief Technology Officer</p>\\n      <p class=\\"cf-signature-block__office\\">Records office</p>\\n      <p class=\\"cf-signature-block__date\\">Date</p>\\n    </div>\\n    <div class=\\"cf-signature-block__signer\\">\\n      <div class=\\"cf-signature-block__space\\" aria-hidden=\\"true\\"></div>\\n      <p class=\\"cf-signature-block__name\\">James Whitfield</p>\\n      <p class=\\"cf-signature-block__title\\">\\n        Chief Information Security Officer\\n      </p>\\n      <p class=\\"cf-signature-block__office\\">Records office</p>\\n      <p class=\\"cf-signature-block__date\\">Date</p>\\n    </div>\\n  </div>\\n</div>"
+    "innerHTML": "<cf-signature-block signing=\\"typed\\" lines closing=\\"Agreed by\\">\\n  <cf-signature-block-signer\\n    name=\\"Maria Torres\\"\\n    job-title=\\"Chief Technology Officer\\"\\n    organization=\\"Records office\\"\\n    date=\\"2026-10-30\\"\\n  ></cf-signature-block-signer>\\n  <cf-signature-block-signer\\n    name=\\"Priya Raman\\"\\n    job-title=\\"Director\\"\\n    organization=\\"Parks department\\"\\n  ></cf-signature-block-signer>\\n</cf-signature-block>"
   },
   "parameters": {
     "controls": {

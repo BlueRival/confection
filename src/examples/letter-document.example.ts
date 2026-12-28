@@ -103,17 +103,9 @@ export const example: Example = {
           UTC.
         </p>
       </div>
-      <p class="cf-paragraph">Sincerely,</p>
-      <div class="cf-signature-block">
-        <div class="cf-signature-block__signers">
-          <div class="cf-signature-block__signer">
-            <div class="cf-signature-block__space" aria-hidden="true"></div>
-            <p class="cf-signature-block__name">Maria Torres</p>
-            <p class="cf-signature-block__title">Chief Technology Officer</p>
-            <p class="cf-signature-block__office">Records office</p>
-          </div>
-        </div>
-      </div>
+      <cf-signature-block closing="Sincerely,">
+        <cf-signature-block-signer name="Maria Torres" job-title="Chief Technology Officer" organization="Records office"></cf-signature-block-signer>
+      </cf-signature-block>
       <div class="cf-caption-text">
         <p>Enclosure: Maintenance page text</p>
         <p>cc: Chief Information Security Officer</p>
@@ -220,17 +212,9 @@ export const example: Example = {
           UTC.
         </p>
       </div>
-      <p class="cf-paragraph">Sincerely,</p>
-      <div class="cf-signature-block">
-        <div class="cf-signature-block__signers">
-          <div class="cf-signature-block__signer">
-            <div class="cf-signature-block__space" aria-hidden="true"></div>
-            <p class="cf-signature-block__name">Maria Torres</p>
-            <p class="cf-signature-block__title">Chief Technology Officer</p>
-            <p class="cf-signature-block__office">Records office</p>
-          </div>
-        </div>
-      </div>
+      <cf-signature-block signing="typed" closing="Sincerely,">
+        <cf-signature-block-signer name="Maria Torres" job-title="Chief Technology Officer" organization="Records office" date="2026-11-02"></cf-signature-block-signer>
+      </cf-signature-block>
       <div class="cf-caption-text">
         <p>Enclosure: Maintenance page text</p>
         <p>cc: Chief Information Security Officer</p>
