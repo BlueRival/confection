@@ -1,0 +1,114 @@
+/* The field and its popup are the date picker; this file adds the area, the tracks, and the colors to choose from. */
+@layer cf.elements {
+  /* A transparent color lies on a checkered ground, so it differs from a pale one. */
+  .cf-color-picker__ground {
+    background-image: repeating-conic-gradient(var(--cf-color-border-default) 0% 25%, var(--cf-color-background-surface) 0% 50%);
+    background-size: var(--cf-space-100) var(--cf-space-100);
+  }
+
+  .cf-color-picker__sample {
+    display: block;
+    inline-size: var(--cf-space-300);
+    block-size: var(--cf-space-300);
+    border: var(--cf-border-width-thin) solid var(--cf-color-control-border);
+    border-radius: var(--cf-radius-control);
+    overflow: hidden;
+    forced-color-adjust: none;
+  }
+
+  .cf-color-picker__fill {
+    display: block;
+    block-size: 100%;
+  }
+
+  .cf-color-picker__panel {
+    --_slider-thumb: var(--cf-size-target-min);
+    --_slider-track: var(--cf-space-150);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-100);
+  }
+
+  .cf-color-picker__area {
+    position: relative;
+    block-size: calc(var(--cf-size-control-md) * 4);
+    border-radius: var(--cf-radius-control);
+    cursor: crosshair;
+    touch-action: none;
+    forced-color-adjust: none;
+  }
+
+  /* The sliders of the area for the keyboard and for screen readers. The mark in the area shows their values and their focus. */
+  .cf-color-picker__axis {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cf-color-picker__thumb {
+    position: absolute;
+    inline-size: var(--cf-size-target-min);
+    block-size: var(--cf-size-target-min);
+    border: var(--cf-border-width-thick) solid var(--cf-color-control-background);
+    border-radius: var(--cf-radius-pill);
+    box-shadow:
+      var(--cf-elevation-1),
+      0 0 0 var(--cf-border-width-thin) var(--cf-color-control-border);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .cf-color-picker__area:has(:focus-visible) .cf-color-picker__thumb {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
+  }
+
+  .cf-color-picker__rail {
+    position: absolute;
+    inset-inline: 0;
+    block-size: var(--cf-space-150);
+    border-radius: var(--cf-radius-pill);
+    overflow: hidden;
+    pointer-events: none;
+    forced-color-adjust: none;
+  }
+
+  .cf-color-picker__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cf-space-100);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cf-color-picker__choice {
+    display: block;
+    inline-size: var(--cf-size-control-sm);
+    block-size: var(--cf-size-control-sm);
+    margin: 0;
+    padding: 0;
+    border: var(--cf-border-width-thin) solid var(--cf-color-control-border);
+    border-radius: var(--cf-radius-control);
+    overflow: hidden;
+    cursor: pointer;
+    forced-color-adjust: none;
+  }
+
+  /* The chosen color has a ring with a gap, which no color of its own can hide. */
+  .cf-color-picker__choice[aria-pressed="true"] {
+    box-shadow:
+      0 0 0 var(--cf-border-width-thick) var(--cf-color-background-surface-raised),
+      0 0 0 calc(var(--cf-border-width-thick) * 2) var(--cf-color-control-selected);
+  }
+
+  .cf-color-picker__choice:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
+  }
+}
