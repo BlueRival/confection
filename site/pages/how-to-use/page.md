@@ -5,7 +5,7 @@ confection takes your company's colors, fonts, corners and line thickness and bu
 - [Start a new project](/oss/confection/how-to-use#new) creates an app that uses the library from its first page.
 - [Add confection to an existing project](/oss/confection/how-to-use#existing) keeps the app you have and adds the library to it.
 
-Both begin with the same brand file and end with buttons in your company's colors and font on the screen. Each covers plain HTML, React, Vue, Angular and Astro.
+Both begin with the same brand file and end with buttons in your company's colors and font on the screen. Each covers plain HTML, React, Vue, Angular and Astro. The second one covers Ember too.
 
 ## How the library fits into your app {#what}
 
@@ -342,7 +342,7 @@ Run `npm run dev`, then open `http://localhost:4321` in your browser. The Save a
 
 <h3 class="confection-step">Step 1. Open your app's folder</h3>
 
-The library works with React 18 or newer, Vue 3.4.38 or newer, Angular 22 and Astro 7. Open a terminal in the folder that holds your app's `package.json`.
+The library works with React 18 or newer, Vue 3.4.38 or newer, Angular 22, Astro 7 and Ember 7. Open a terminal in the folder that holds your app's `package.json`.
 
 If a site of plain HTML has no `package.json`, create one.
 
@@ -492,6 +492,32 @@ Put the button where you want it in the page. To act on a click, find the button
 
 </details>
 
+<details class="confection-fold">
+<summary>Existing Ember app</summary>
+
+Your app needs Embroider with Vite, and components written in `.gjs` or `.gts` files.
+
+Add this line at the top of the file that starts your app, before the import of your own styles.
+
+```javascript At the top of the file that starts your app
+import 'design-system/styles.css';
+```
+
+Import the button in the file of the component that shows it.
+
+```javascript At the top of your component's file
+import { on } from '@ember/modifier';
+import { CfButton } from 'design-system/ember';
+```
+
+Put the button in the `<template>`. `save` is a function in the same file that runs on a click. Settings start with `@`, as in `@variant="secondary"`.
+
+```markup In the template of your component
+<CfButton {{on "click" save}}>Save</CfButton>
+```
+
+</details>
+
 <h3 class="confection-step">Step 5. Start your app</h3>
 
 Start your app as you always do and open the page you changed. It shows a Save button in your brand's colors and font.
@@ -519,6 +545,7 @@ Inside `packages/design-system/` you'll find these files and folders.
 - `html/` holds components you can use as HTML tags.
 - `react/` and `vue/` hold the components you can import in React and Vue.
 - `astro/` holds the components and the integration for Astro.
+- `ember/` holds the components for Ember.
 - `angular/` holds the Angular components. It appears only when you run the library build inside an Angular app.
 - `package.json` makes the folder an npm package. Its name, `design-system`, comes from the folder name.
 
@@ -624,11 +651,11 @@ The CDN must send the `Access-Control-Allow-Origin` header with your app's addre
 
 Upload each new library version to a new path. Your app moves to that version when you change the address in the page.
 
-The React, Vue, Angular and Astro components need no separate CDN. The app's build puts them in its own files, which you can serve from a CDN with the rest of your app.
+The React, Vue, Angular, Astro and Ember components need no separate CDN. The app's build puts them in its own files, which you can serve from a CDN with the rest of your app.
 
 <h3 class="confection-step">How do I load only the components a page uses?</h3>
 
-With React, Vue, Angular and Astro, a page loads only the components your app uses. In plain HTML, `loadConfection()` registers every component and makes more than 300 requests. To load less, replace that script with one import for each component your page uses.
+With React, Vue, Angular, Astro and Ember, a page loads only the components your app uses. In plain HTML, `loadConfection()` registers every component and makes more than 300 requests. To load less, import each component your page uses instead.
 
 ```markup index.html
 <script type="module">

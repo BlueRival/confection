@@ -10,6 +10,7 @@ const FILES: Readonly<Record<Exclude<Application, 'html' | 'astro'>, readonly st
   react: ['react/main.jsx'],
   vue: ['vue/main.js', 'vue/App.vue'],
   angular: ['angular/main.ts'],
+  ember: ['ember/main.gjs'],
 };
 
 const stylesSchema = z.object({ styles: z.array(z.string().min(1)).min(1) }).strict();

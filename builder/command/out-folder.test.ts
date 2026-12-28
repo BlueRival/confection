@@ -15,7 +15,9 @@ const write = (file: string, text: string): void => {
 };
 // A build that made one script with this name.
 const writeBuild = (script: string): void => {
-  write('work/package.json', JSON.stringify({ name: 'ui', exports: { './styles.css': './dist/styles.css' }, confection: { builtWith: '0.4.0' } }));
+  const ember = { version: 2, type: 'addon', main: './dist/ember/addon-main.cjs' };
+  const exports = { './styles.css': './dist/styles.css' };
+  write('work/package.json', JSON.stringify({ name: 'ui', exports, 'ember-addon': ember, confection: { builtWith: '0.4.0' } }));
   write('work/LICENSE', 'license');
   write('work/NOTICE', 'notice');
   write(`work/dist/html/${script}`, script);

@@ -10,7 +10,7 @@ import { removeWhole } from '../builder/pipeline/remove-tree.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const ANGULAR = path.join(ROOT, 'wrappers', 'angular', 'node_modules');
-const ENTRIES = ['', '/confection', '/react', '/vue', '/angular', '/astro', '/astro/components', '/email', '/tokens', '/hydrate'];
+const ENTRIES = ['', '/confection', '/react', '/vue', '/angular', '/astro', '/astro/components', '/ember', '/email', '/tokens', '/hydrate'];
 const MISUSE = 'misuse.ts';
 const MARK = /\/\/ does not compile: \S/u;
 
@@ -35,6 +35,12 @@ function readErrors(output: string): { readonly misuse: readonly number[]; reado
   return { misuse: [...misuse].toSorted((a, b) => a - b), elsewhere };
 }
 
+// The one type of Ember that the library names, in the shape that Ember gives it. Ember itself is only in its trial application.
+const EMBER = `declare module '@ember/component/template-only' {
+  export interface TemplateOnlyComponent<Signature> { signature: Signature }
+}
+`;
+
 let application = '';
 
 beforeAll(() => {
@@ -51,8 +57,9 @@ beforeAll(() => {
     typeRoots: [path.join(ROOT, 'node_modules', '@types')],
     paths: { '@angular/*': [path.join(ANGULAR, '@angular', '*')], rxjs: [path.join(ANGULAR, 'rxjs')] },
   };
-  fs.writeFileSync(path.join(application, 'tsconfig.json'), JSON.stringify({ compilerOptions, files: ['application.ts', MISUSE] }));
+  fs.writeFileSync(path.join(application, 'tsconfig.json'), JSON.stringify({ compilerOptions, files: ['application.ts', 'ember.d.ts', MISUSE] }));
   fs.copyFileSync(path.join(import.meta.dirname, MISUSE), path.join(application, MISUSE));
+  fs.writeFileSync(path.join(application, 'ember.d.ts'), EMBER);
   fs.writeFileSync(path.join(application, 'application.ts'), ENTRIES.map((entry) => `import 'confection${entry}';\n`).join(''));
   fs.mkdirSync(path.join(application, 'node_modules'));
   fs.symlinkSync(ROOT, path.join(application, 'node_modules', 'confection'));

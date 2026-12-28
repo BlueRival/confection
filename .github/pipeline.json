@@ -48,8 +48,8 @@
       "on": [{ "node": "26" }]
     },
     {
-      "name": "Trial applications, Angular and HTML",
-      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium firefox webkit\" test:trial -- --project angular-html",
+      "name": "Trial applications, Angular, Ember and HTML",
+      "run": "sh test/real/built-tests.sh confection-*.tgz \"chromium firefox webkit\" test:trial -- --project angular-ember-html",
       "on": [{ "node": "26" }]
     },
     {

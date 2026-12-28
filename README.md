@@ -8,7 +8,7 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/BlueRival/confection/badge)](https://scorecard.dev/viewer/?uri=github.com/BlueRival/confection)
 [![Socket Badge](https://badge.socket.dev/npm/package/confection)](https://badge.socket.dev/npm/package/confection)
 
-**Web components for React, Vue, Angular, Astro and plain HTML, built to match any brand from one config.**
+**Web components for React, Vue, Angular, Astro, Ember and plain HTML, built to match any brand from one config.**
 
 [Documentation and examples](https://bluerival.com/oss/confection) · [Change log](https://github.com/BlueRival/confection/blob/main/CHANGELOG.md)
 
@@ -17,7 +17,8 @@ component needs styling of its own. It is for teams that build web applications,
 brand.
 
 - **Over 250 elements:** buttons and form fields up to data tables, charts, emails and slides.
-- **Five targets:** custom elements for plain HTML, typed wrappers for React, Vue and Angular, and components for Astro that are drawn on the server.
+- **Six targets:** custom elements for plain HTML, typed wrappers for React, Vue and Angular, components for Ember, and components for Astro that are
+  drawn on the server.
 - **Light and dark:** every other color is worked out from the brand colors, for a light and a dark theme.
 - **Five languages built in:** English, Spanish, Mandarin Chinese, Hindi and Arabic, and any other one you add.
 - **Tested in three engines:** Chromium, Firefox and WebKit.
@@ -110,6 +111,10 @@ import { CfButton } from 'design-system/angular';
 import { CfButton } from 'design-system/astro/components';
 ```
 
+```js
+import { CfButton } from 'design-system/ember';
+```
+
 Vue and Angular write the elements by their tag, as in `<cf-button>`. Angular lists `CfButton` in the `imports` of the component that uses it.
 
 Astro also needs the integration in `astro.config.mjs`. It draws the components on the server, so a page shows them before any script runs, and also with
@@ -120,6 +125,15 @@ import { defineConfig } from 'astro/config';
 import confection from 'design-system/astro';
 
 export default defineConfig({ integrations: [confection()] });
+```
+
+In Ember, a setting is an argument, an event has a handler as an argument or with `on`, and a named slot is filled with the `slot` attribute. The
+application is built with Embroider and Vite.
+
+```hbs
+<CfModalDialog @heading='Delete all alerts?' @open={{alert.asking}} @onCfClose={{close}}>
+  <CfButton slot='footer' @variant='warning' {{on 'click' remove}}>Delete alerts</CfButton>
+</CfModalDialog>
 ```
 
 The functions come from the main entry, with `import` only:

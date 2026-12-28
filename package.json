@@ -13,6 +13,7 @@
     "react",
     "vue",
     "angular",
+    "ember-addon",
     "stencil"
   ],
   "homepage": "https://bluerival.com/oss/confection",
@@ -94,6 +95,10 @@
       "types": "./dist/astro/components/index.d.ts",
       "import": "./dist/astro/components/index.js"
     },
+    "./ember": {
+      "types": "./dist/ember/index.d.ts",
+      "import": "./dist/ember/index.js"
+    },
     "./email": {
       "types": "./dist/email/index.d.ts",
       "import": "./dist/email/index.js"
@@ -113,6 +118,11 @@
     "**/storybook/preview.js",
     "**/storybook/manager.js"
   ],
+  "ember-addon": {
+    "version": 2,
+    "type": "addon",
+    "main": "./dist/ember/addon-main.cjs"
+  },
   "dependencies": {
     "@stencil/core": "4.45.7",
     "culori": "4.0.2",
@@ -124,6 +134,7 @@
   "peerDependencies": {
     "@angular/core": "^22.0.0",
     "astro": ">=7.0.0",
+    "ember-source": ">=7.0.0",
     "react": "^18.0.0 || ^19.0.0",
     "rxjs": "^7.0.0",
     "vue": "^3.4.38"
@@ -133,6 +144,9 @@
       "optional": true
     },
     "astro": {
+      "optional": true
+    },
+    "ember-source": {
       "optional": true
     },
     "react": {

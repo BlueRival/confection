@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { DESCRIPTION_FILE, SOURCE_ITEMS_FILE, sourceItemsSchema } from './boundaries/library-description.ts';
 import { stencilDocsSchema } from './boundaries/stencil-docs.ts';
 import { ASTRO_FOLDER, ASTRO_RUNTIME, astroFiles } from './builders/astro/components.ts';
+import { EMBER_FOLDER, EMBER_RUNTIME, emberFiles } from './builders/ember/components.ts';
 import { namedOutputs } from './builders/angular/outputs.ts';
 import { describeLibrary } from './builders/describe/describe-library.ts';
 import { declarationsIn } from './builders/describe/nested-types.ts';
@@ -34,6 +35,8 @@ const CUSTOM_MEDIA = 'custom-media.css';
 const sourceChoiceSchema = z.object({ srcDir: z.string() });
 /** What tells every compiler whether to write source maps. */
 const sourceMapsSchema = z.object({ compilerOptions: z.object({ sourceMap: z.boolean().default(false) }) });
+
+const packageSchema = z.object({ name: z.string() });
 
 /** What tells whether to minify the scripts. */
 const minifySchema = z.object({ minify: z.boolean() });
@@ -114,15 +117,21 @@ async function writeEmail(root: string): Promise<void> {
   fs.copyFileSync(path.join(root, '.build', 'email', 'index.d.ts'), path.join(email, 'index.d.ts'));
 }
 
-// The entry for Astro: a component for each tag, and the integration that draws them on the server.
-async function writeAstro(root: string): Promise<void> {
-  const astro = path.join(root, 'dist', ASTRO_FOLDER);
-  const { components } = stencilDocsSchema.parse(JSON.parse(read(root, 'dist', 'docs.json')));
-  await bundle(root, 'astro', path.join(astro, ASTRO_RUNTIME));
-  for (const [file, content] of astroFiles(components)) {
-    fs.mkdirSync(path.dirname(path.join(astro, file)), { recursive: true });
-    fs.writeFileSync(path.join(astro, file), content);
+function writeEntry(folder: string, files: ReadonlyMap<string, string>): void {
+  for (const [file, content] of files) {
+    fs.mkdirSync(path.dirname(path.join(folder, file)), { recursive: true });
+    fs.writeFileSync(path.join(folder, file), content);
   }
+}
+
+// The entries for Astro and Ember, whose components the build of the application compiles: a component for each tag, and what they run.
+async function writeCompiledEntries(root: string): Promise<void> {
+  const [astro, ember] = [path.join(root, 'dist', ASTRO_FOLDER), path.join(root, 'dist', EMBER_FOLDER)];
+  const { components } = stencilDocsSchema.parse(JSON.parse(read(root, 'dist', 'docs.json')));
+  const { name } = packageSchema.parse(JSON.parse(read(root, 'package.json')));
+  await Promise.all([bundle(root, 'astro', path.join(astro, ASTRO_RUNTIME)), bundle(root, 'ember', path.join(ember, EMBER_RUNTIME))]);
+  writeEntry(astro, astroFiles(components));
+  writeEntry(ember, emberFiles(components, name));
 }
 
 const TYPES_END = '.d.ts';
@@ -164,7 +173,7 @@ export async function finishLibrary(root: string): Promise<void> {
   writeRuntimes(root);
   fs.copyFileSync(path.join(COMPILED_FOLDER, LICENSES_FILE), path.join(root, 'dist', LICENSES_FILE));
   await writeEmail(root);
-  await writeAstro(root);
+  await writeCompiledEntries(root);
   writeDescription(root);
   writeStyles(root);
   // The token values of both themes as a module of the package, with its types.

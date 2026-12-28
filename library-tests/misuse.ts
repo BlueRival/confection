@@ -2,6 +2,7 @@
 // library-tests/types.test.ts compiles this file as an application would, and builder/tsconfig.json leaves it out of the type check of the project.
 import 'confection';
 import { CfButton as CfButtonOfAstro, CfDataTable as CfDataTableOfAstro } from 'confection/astro/components';
+import type { CfButton as CfButtonOfEmber } from 'confection/ember';
 
 const button = document.createElement('cf-button');
 button.variant = 'loud'; // does not compile: a variant is one of the listed values
@@ -46,3 +47,6 @@ CfButtonOfAstro({ variant: 'secondary', id: 'save', 'data-from': 'page', 'class:
 CfButtonOfAstro({ variant: 'secnodary' }); // does not compile: the variant is not one of the button
 CfDataTableOfAstro({ rows: 'Denver' }); // does not compile: the rows are a list
 CfButtonOfAstro({ onClick: () => true }); // does not compile: Astro has no handlers
+
+const inEmber: Partial<(typeof CfButtonOfEmber)['signature']['Args']> = { variant: 'secondary' };
+inEmber.variant = 'secnodary'; // does not compile: the variant is not one of the button

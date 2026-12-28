@@ -10,7 +10,7 @@ const half = (name: string, applications: readonly string[], include: readonly s
 export default defineConfig({
   test: {
     projects: [
-      half('angular-html', ['angular', 'html'], [TESTS]),
+      half('angular-ember-html', ['angular', 'ember', 'html'], [TESTS]),
       half('react-vue-astro', ['react', 'vue', 'astro'], [TESTS, 'trial-apps/use-app.test.ts']),
     ],
   },

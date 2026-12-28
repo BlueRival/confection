@@ -18,7 +18,7 @@ const OUTPUT = 64 * 1024 * 1024;
 // Ends a command that hangs before the limit of the hook around it (vitest.trial.config.ts), so the error names the command.
 const LIMIT = 240_000;
 
-export const APPLICATIONS = ['react', 'vue', 'angular', 'astro', 'html'] as const;
+export const APPLICATIONS = ['react', 'vue', 'angular', 'astro', 'ember', 'html'] as const;
 export type Application = (typeof APPLICATIONS)[number];
 
 const packedEntrySchema = z.object({ filename: z.string().min(1), files: z.array(z.object({ path: z.string() })) });
