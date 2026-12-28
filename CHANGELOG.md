@@ -6,6 +6,14 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.29.0 - 2026-12-28
+
+- Added: `media-player` for video, sound and virtual tours: three sets of controls, captions, chapters, sizes, speeds, a playlist, a transcript, picture in picture and full screen.
+- Changed: `video-embed` is gone. To upgrade: use `media-player` with the same `heading`, `description`, `duration`, `ratio` and `transcript`, and put the `iframe` between its tags as before. A `video` element goes away: give its address in `src`.
+- Changed: a language of your own needs 16 new texts for the player, from `back10` to `volume`.
+- Fixed: The arrow keys work in the menubar, a button with `formnovalidate` sends the form without a check, and the focus goes back to the button that opened a popover, a menu or a tour, when the components are loaded one by one or as the standalone library.
+- Fixed: A form no longer takes the focus out of a field when the person types the correction right after sending it.
+
 ## 0.28.0 - 2026-12-28
 
 - Added: `cf-alluvial-chart`, which shows how amounts flow from one stage to the next.

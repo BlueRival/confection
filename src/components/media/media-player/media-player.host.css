@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+/* From one edge of the window to the other, also when the text around it is narrower. */
+:host([place="wide"]) {
+  inline-size: 100vw;
+  margin-inline: calc(50% - 50vw);
+}

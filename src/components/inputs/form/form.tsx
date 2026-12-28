@@ -166,6 +166,8 @@ export class CfForm {
 
   private readonly handleInput = (event: Event): void => {
     this.changes += 1;
+    // The person is already typing: the list of problems, which is drawn in the next frame, must not pull the focus out of the field.
+    this.focusWanted = false;
     this.follow();
     void this.recheck(event, false);
   };

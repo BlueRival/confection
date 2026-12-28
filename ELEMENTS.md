@@ -272,7 +272,7 @@ each spec file.
 | media/image                                  | [elements/components/media/image.md](elements/components/media/image.md)                                                                   |
 | media/image-gallery                          | [elements/components/media/image-gallery.md](elements/components/media/image-gallery.md)                                                   |
 | media/lightbox                               | [elements/components/media/lightbox.md](elements/components/media/lightbox.md)                                                             |
-| media/video-embed                            | [elements/components/media/video-embed.md](elements/components/media/video-embed.md)                                                       |
+| media/media-player                           | [elements/components/media/media-player.md](elements/components/media/media-player.md)                                                     |
 | navigation/app-footer                        | [elements/components/navigation/app-footer.md](elements/components/navigation/app-footer.md)                                               |
 | navigation/app-header                        | [elements/components/navigation/app-header.md](elements/components/navigation/app-header.md)                                               |
 | navigation/back-link                         | [elements/components/navigation/back-link.md](elements/components/navigation/back-link.md)                                                 |

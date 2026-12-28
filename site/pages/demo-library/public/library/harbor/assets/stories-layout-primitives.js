@@ -9,7 +9,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## When not to use
 
 - A picture with a caption, corners or a border: use [\`image\`](?path=/docs/components-media-image--docs). It has the same shapes.
-- A video with a title and a transcript: use [\`video-embed\`](?path=/docs/components-media-video-embed--docs). It has the same shapes.
+- A video with a title and a transcript: use [\`media-player\`](?path=/docs/components-media-media-player--docs). It has the same shapes.
 - Text, a form, or a card. Text that is longer than the box is cut off, above all when a reader makes it larger.
 - A chart of this library: it sets its own height with \`size\`.
 
@@ -31,7 +31,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 ## Related items
 
 - [\`image\`](?path=/docs/components-media-image--docs): a picture with a caption, corners, and a border.
-- [\`video-embed\`](?path=/docs/components-media-video-embed--docs): a video with its title, its description, and its transcript.
+- [\`media-player\`](?path=/docs/components-media-media-player--docs): a video with its controls, its title, and its transcript.
 - [\`grid\`](?path=/docs/components-layout-primitives-grid--docs): places several boxes in equal columns.`,components:{"cf-aspect-ratio":{attributes:{fit:`fit`,ratio:`ratio`},defaults:{fit:`cover`,ratio:`16x9`}}},events:[]}}},i={name:`A map, 16 by 9`,args:{fit:`cover`,ratio:`16x9`,innerHTML:`<svg
   xmlns="http://www.w3.org/2000/svg"
   viewBox="0 0 640 360"

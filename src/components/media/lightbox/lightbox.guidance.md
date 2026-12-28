@@ -50,5 +50,5 @@ A link to the large file, as in the first line, still works before the page has 
 
 - `image-gallery`: a grid of small pictures that open in a lightbox.
 - `modal-dialog`: the window around the item.
-- `video-embed`: a video in the page, with its title and transcript.
+- `media-player`: a video in the page. With `place="lightbox"` it opens in this lightbox.
 - `aspect-ratio`: keeps the shape of a map or a frame in the page.

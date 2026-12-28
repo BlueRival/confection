@@ -63,6 +63,7 @@ import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
 import { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
 import { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
+import { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
 import { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 import { StatBlockData } from "./shared/stat-block/stat-block.types";
 import { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
@@ -157,6 +158,7 @@ export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
 export { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
 export { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
+export { MediaChapter, MediaItem, MediaKind, MediaPlace, MediaQuality, MediaTrack } from "./components/media/media-player/media-player.types";
 export { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 export { StatBlockData } from "./shared/stat-block/stat-block.types";
 export { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
@@ -6591,6 +6593,135 @@ export namespace Components {
         "unit": string;
     }
     /**
+     * A player for a video, a sound, or a virtual tour. Its controls stand under the picture and always show. `controls` chooses how many there are, and `place` where
+     * it shows. Nothing plays before the reader asks for it, and only one player of a page plays at a time.
+     * With the focus in the player, Space or K plays and pauses, Left and Right go 5 seconds, J and L 10 seconds, Up and Down change the volume, M turns the
+     * sound off, C shows captions, F fills the screen, and 0 to 9 go to a tenth of the length.
+     * @fires cf-play - When it plays. `detail.current` is the position in the playlist, counted from 1.
+     * @fires cf-pause - When it pauses.
+     * @fires cf-end - When it has played to its end.
+     * @fires cf-item-change - When another item of the playlist is chosen, by the reader or because the one before it ended.
+     */
+    interface CfMediaPlayer {
+        /**
+          * Places to jump to: a list of `{ start, label }` in their order. `start` is in seconds.
+          * @default []
+         */
+        "chapters": MediaChapter[];
+        /**
+          * How many controls it has: none, simple (play, time, sound), or full, which adds steps of 10 seconds, speed, captions, chapters, quality, picture in picture and full screen. A control without anything to choose is left out.
+          * @default 'simple'
+         */
+        "controls": 'none' | 'simple' | 'full';
+        /**
+          * The position of the item of the playlist, counted from 1.
+          * @default 1
+         */
+        "current": number;
+        /**
+          * A short description.
+          * @default ''
+         */
+        "description": string;
+        /**
+          * The length, as the text to show before it plays, such as 4:12.
+          * @default ''
+         */
+        "duration": string;
+        /**
+          * The title.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel": number;
+        /**
+          * What it plays: video, audio, or tour, which is a page of its own such as a virtual walk through a building.
+          * @default 'video'
+         */
+        "kind": MediaKind;
+        /**
+          * Starts again at the end.
+          * @default false
+         */
+        "loop": boolean;
+        /**
+          * Starts with the sound off.
+          * @default false
+         */
+        "muted": boolean;
+        /**
+          * Pauses it.
+         */
+        "pause": () => Promise<void>;
+        /**
+          * Where it shows: text (as wide as the text around it), wide (from one edge of the window to the other), lightbox (large over the page when it plays), or full-screen (over the whole screen when it plays).
+          * @default 'text'
+         */
+        "place": MediaPlace;
+        /**
+          * Plays it. A browser may refuse when the reader has not pressed anything on the page yet.
+         */
+        "play": () => Promise<void>;
+        /**
+          * Several things to play after each other: a list of `{ src, heading, description, duration, poster, tracks, chapters, qualities }`. It takes the place of the settings with these names.
+          * @default []
+         */
+        "playlist": MediaItem[];
+        /**
+          * The address of the picture that shows before it plays.
+          * @default ''
+         */
+        "poster": string;
+        /**
+          * The same video in several sizes: a list of `{ label, src }`, the best one for most readers first.
+          * @default []
+         */
+        "qualities": MediaQuality[];
+        /**
+          * The shape of the picture, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
+          * @default '16x9'
+         */
+        "ratio": Ratio;
+        /**
+          * Goes to a time in seconds.
+         */
+        "seek": (time: number) => Promise<void>;
+        /**
+          * The address of the file, the stream, or the page of the tour.
+          * @default ''
+         */
+        "src": string;
+        /**
+          * The captions: a list of `{ src, language, label, default }`. `src` is a file in the WebVTT format from the same site.
+          * @default []
+         */
+        "tracks": MediaTrack[];
+        /**
+          * The text of the link to the transcript. The link is drawn only when this is set.
+          * @default ''
+         */
+        "transcript": string;
+        /**
+          * The address of the link to the transcript.
+          * @default '#'
+         */
+        "transcriptHref": string;
+        /**
+          * Controls to add to the set, with a space between them: play, time, sound, skip, speed, captions, chapters, quality, picture-in-picture, full-screen.
+          * @default ''
+         */
+        "withControls": string;
+        /**
+          * Controls to leave out of the set, with a space between them. The names are those of `with-controls`.
+          * @default ''
+         */
+        "withoutControls": string;
+    }
+    /**
      * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
      * Authoring Practices.
      * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked,
@@ -11918,49 +12049,6 @@ export namespace Components {
         "variant": MenuButtonVariant;
     }
     /**
-     * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
-     * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
-     * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
-     * `title`, because it is a frame.
-     */
-    interface CfVideoEmbed {
-        /**
-          * A short description of the video.
-          * @default ''
-         */
-        "description": string;
-        /**
-          * The length of the video, as the text to show on the poster.
-          * @default ''
-         */
-        "duration": string;
-        /**
-          * The title of the video.
-          * @default ''
-         */
-        "heading": string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel": number;
-        /**
-          * The shape of the frame, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
-          * @default '16x9'
-         */
-        "ratio": Ratio;
-        /**
-          * The text of the link to the transcript. The link is drawn only when this is set.
-          * @default ''
-         */
-        "transcript": string;
-        /**
-          * The address of the link to the transcript.
-          * @default '#'
-         */
-        "transcriptHref": string;
-    }
-    /**
      * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
      */
     interface CfWarningCallout {
@@ -12267,6 +12355,10 @@ export interface CfLiveRegionAnnouncerCustomEvent<T> extends CustomEvent<T> {
 export interface CfMatrixGridCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfMatrixGridElement;
+}
+export interface CfMediaPlayerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCfMediaPlayerElement;
 }
 export interface CfMenubarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -14908,6 +15000,36 @@ declare global {
         prototype: HTMLCfMatrixGridElement;
         new (): HTMLCfMatrixGridElement;
     };
+    interface HTMLCfMediaPlayerElementEventMap {
+        "cf-play": { current: number };
+        "cf-pause": { current: number };
+        "cf-end": { current: number };
+        "cf-item-change": { current: number };
+    }
+    /**
+     * A player for a video, a sound, or a virtual tour. Its controls stand under the picture and always show. `controls` chooses how many there are, and `place` where
+     * it shows. Nothing plays before the reader asks for it, and only one player of a page plays at a time.
+     * With the focus in the player, Space or K plays and pauses, Left and Right go 5 seconds, J and L 10 seconds, Up and Down change the volume, M turns the
+     * sound off, C shows captions, F fills the screen, and 0 to 9 go to a tenth of the length.
+     * @fires cf-play - When it plays. `detail.current` is the position in the playlist, counted from 1.
+     * @fires cf-pause - When it pauses.
+     * @fires cf-end - When it has played to its end.
+     * @fires cf-item-change - When another item of the playlist is chosen, by the reader or because the one before it ended.
+     */
+    interface HTMLCfMediaPlayerElement extends Components.CfMediaPlayer, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCfMediaPlayerElementEventMap>(type: K, listener: (this: HTMLCfMediaPlayerElement, ev: CfMediaPlayerCustomEvent<HTMLCfMediaPlayerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCfMediaPlayerElementEventMap>(type: K, listener: (this: HTMLCfMediaPlayerElement, ev: CfMediaPlayerCustomEvent<HTMLCfMediaPlayerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCfMediaPlayerElement: {
+        prototype: HTMLCfMediaPlayerElement;
+        new (): HTMLCfMediaPlayerElement;
+    };
     interface HTMLCfMenubarElementEventMap {
         "cf-select": MenuChoice;
     }
@@ -16736,18 +16858,6 @@ declare global {
         new (): HTMLCfUserMenuElement;
     };
     /**
-     * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
-     * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
-     * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
-     * `title`, because it is a frame.
-     */
-    interface HTMLCfVideoEmbedElement extends Components.CfVideoEmbed, HTMLStencilElement {
-    }
-    var HTMLCfVideoEmbedElement: {
-        prototype: HTMLCfVideoEmbedElement;
-        new (): HTMLCfVideoEmbedElement;
-    };
-    /**
      * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
      */
     interface HTMLCfWarningCalloutElement extends Components.CfWarningCallout, HTMLStencilElement {
@@ -16923,6 +17033,7 @@ declare global {
         "cf-live-region-announcer": HTMLCfLiveRegionAnnouncerElement;
         "cf-masonry": HTMLCfMasonryElement;
         "cf-matrix-grid": HTMLCfMatrixGridElement;
+        "cf-media-player": HTMLCfMediaPlayerElement;
         "cf-menubar": HTMLCfMenubarElement;
         "cf-meter-and-progress-chart": HTMLCfMeterAndProgressChartElement;
         "cf-meter-bar": HTMLCfMeterBarElement;
@@ -17031,7 +17142,6 @@ declare global {
         "cf-treemap": HTMLCfTreemapElement;
         "cf-unordered-list": HTMLCfUnorderedListElement;
         "cf-user-menu": HTMLCfUserMenuElement;
-        "cf-video-embed": HTMLCfVideoEmbedElement;
         "cf-warning-callout": HTMLCfWarningCalloutElement;
         "cf-waterfall-chart": HTMLCfWaterfallChartElement;
     }
@@ -23618,6 +23728,139 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
+     * A player for a video, a sound, or a virtual tour. Its controls stand under the picture and always show. `controls` chooses how many there are, and `place` where
+     * it shows. Nothing plays before the reader asks for it, and only one player of a page plays at a time.
+     * With the focus in the player, Space or K plays and pauses, Left and Right go 5 seconds, J and L 10 seconds, Up and Down change the volume, M turns the
+     * sound off, C shows captions, F fills the screen, and 0 to 9 go to a tenth of the length.
+     * @fires cf-play - When it plays. `detail.current` is the position in the playlist, counted from 1.
+     * @fires cf-pause - When it pauses.
+     * @fires cf-end - When it has played to its end.
+     * @fires cf-item-change - When another item of the playlist is chosen, by the reader or because the one before it ended.
+     */
+    interface CfMediaPlayer {
+        /**
+          * Places to jump to: a list of `{ start, label }` in their order. `start` is in seconds.
+          * @default []
+         */
+        "chapters"?: MediaChapter[];
+        /**
+          * How many controls it has: none, simple (play, time, sound), or full, which adds steps of 10 seconds, speed, captions, chapters, quality, picture in picture and full screen. A control without anything to choose is left out.
+          * @default 'simple'
+         */
+        "controls"?: 'none' | 'simple' | 'full';
+        /**
+          * The position of the item of the playlist, counted from 1.
+          * @default 1
+         */
+        "current"?: number;
+        /**
+          * A short description.
+          * @default ''
+         */
+        "description"?: string;
+        /**
+          * The length, as the text to show before it plays, such as 4:12.
+          * @default ''
+         */
+        "duration"?: string;
+        /**
+          * The title.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel"?: number;
+        /**
+          * What it plays: video, audio, or tour, which is a page of its own such as a virtual walk through a building.
+          * @default 'video'
+         */
+        "kind"?: MediaKind;
+        /**
+          * Starts again at the end.
+          * @default false
+         */
+        "loop"?: boolean;
+        /**
+          * Starts with the sound off.
+          * @default false
+         */
+        "muted"?: boolean;
+        /**
+          * When it has played to its end.
+         */
+        "onCf-end"?: (event: CfMediaPlayerCustomEvent<{ current: number }>) => void;
+        /**
+          * When another item of the playlist is chosen, by the reader or because the one before it ended.
+         */
+        "onCf-item-change"?: (event: CfMediaPlayerCustomEvent<{ current: number }>) => void;
+        /**
+          * When it pauses.
+         */
+        "onCf-pause"?: (event: CfMediaPlayerCustomEvent<{ current: number }>) => void;
+        /**
+          * When it plays. `detail.current` is the position in the playlist, counted from 1.
+         */
+        "onCf-play"?: (event: CfMediaPlayerCustomEvent<{ current: number }>) => void;
+        /**
+          * Where it shows: text (as wide as the text around it), wide (from one edge of the window to the other), lightbox (large over the page when it plays), or full-screen (over the whole screen when it plays).
+          * @default 'text'
+         */
+        "place"?: MediaPlace;
+        /**
+          * Several things to play after each other: a list of `{ src, heading, description, duration, poster, tracks, chapters, qualities }`. It takes the place of the settings with these names.
+          * @default []
+         */
+        "playlist"?: MediaItem[];
+        /**
+          * The address of the picture that shows before it plays.
+          * @default ''
+         */
+        "poster"?: string;
+        /**
+          * The same video in several sizes: a list of `{ label, src }`, the best one for most readers first.
+          * @default []
+         */
+        "qualities"?: MediaQuality[];
+        /**
+          * The shape of the picture, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
+          * @default '16x9'
+         */
+        "ratio"?: Ratio;
+        /**
+          * The address of the file, the stream, or the page of the tour.
+          * @default ''
+         */
+        "src"?: string;
+        /**
+          * The captions: a list of `{ src, language, label, default }`. `src` is a file in the WebVTT format from the same site.
+          * @default []
+         */
+        "tracks"?: MediaTrack[];
+        /**
+          * The text of the link to the transcript. The link is drawn only when this is set.
+          * @default ''
+         */
+        "transcript"?: string;
+        /**
+          * The address of the link to the transcript.
+          * @default '#'
+         */
+        "transcriptHref"?: string;
+        /**
+          * Controls to add to the set, with a space between them: play, time, sound, skip, speed, captions, chapters, quality, picture-in-picture, full-screen.
+          * @default ''
+         */
+        "withControls"?: string;
+        /**
+          * Controls to leave out of the set, with a space between them. The names are those of `with-controls`.
+          * @default ''
+         */
+        "withoutControls"?: string;
+    }
+    /**
      * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
      * Authoring Practices.
      * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked,
@@ -29075,49 +29318,6 @@ declare namespace LocalJSX {
         "variant"?: MenuButtonVariant;
     }
     /**
-     * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
-     * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
-     * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
-     * `title`, because it is a frame.
-     */
-    interface CfVideoEmbed {
-        /**
-          * A short description of the video.
-          * @default ''
-         */
-        "description"?: string;
-        /**
-          * The length of the video, as the text to show on the poster.
-          * @default ''
-         */
-        "duration"?: string;
-        /**
-          * The title of the video.
-          * @default ''
-         */
-        "heading"?: string;
-        /**
-          * The level of the heading, from 1 to 6, that fits the outline of the page.
-          * @default 3
-         */
-        "headingLevel"?: number;
-        /**
-          * The shape of the frame, as width x height: 16x9, 21x9, 4x3, 3x2, 1x1, 2x3, 3x4, 9x16, or any other two numbers, such as 5x2.
-          * @default '16x9'
-         */
-        "ratio"?: Ratio;
-        /**
-          * The text of the link to the transcript. The link is drawn only when this is set.
-          * @default ''
-         */
-        "transcript"?: string;
-        /**
-          * The address of the link to the transcript.
-          * @default '#'
-         */
-        "transcriptHref"?: string;
-    }
-    /**
      * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
      */
     interface CfWarningCallout {
@@ -30381,6 +30581,25 @@ declare namespace LocalJSX {
         "emptyHeading": string;
         "emptyText": string;
     }
+    interface CfMediaPlayerAttributes {
+        "kind": MediaKind;
+        "src": string;
+        "controls": 'none' | 'simple' | 'full';
+        "withControls": string;
+        "withoutControls": string;
+        "place": MediaPlace;
+        "ratio": Ratio;
+        "poster": string;
+        "duration": string;
+        "heading": string;
+        "headingLevel": number;
+        "description": string;
+        "transcript": string;
+        "transcriptHref": string;
+        "current": number;
+        "loop": boolean;
+        "muted": boolean;
+    }
     interface CfMenubarAttributes {
         "label": string;
     }
@@ -31389,15 +31608,6 @@ declare namespace LocalJSX {
         "account": string;
         "avatarOnly": boolean;
     }
-    interface CfVideoEmbedAttributes {
-        "heading": string;
-        "headingLevel": number;
-        "description": string;
-        "ratio": Ratio;
-        "duration": string;
-        "transcript": string;
-        "transcriptHref": string;
-    }
     interface CfWarningCalloutAttributes {
         "heading": string;
     }
@@ -31551,6 +31761,7 @@ declare namespace LocalJSX {
         "cf-live-region-announcer": CfLiveRegionAnnouncer;
         "cf-masonry": Omit<CfMasonry, keyof CfMasonryAttributes> & { [K in keyof CfMasonry & keyof CfMasonryAttributes]?: CfMasonry[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `attr:${K}`]?: CfMasonryAttributes[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `prop:${K}`]?: CfMasonry[K] };
         "cf-matrix-grid": Omit<CfMatrixGrid, keyof CfMatrixGridAttributes> & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes]?: CfMatrixGrid[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `attr:${K}`]?: CfMatrixGridAttributes[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `prop:${K}`]?: CfMatrixGrid[K] };
+        "cf-media-player": Omit<CfMediaPlayer, keyof CfMediaPlayerAttributes> & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes]?: CfMediaPlayer[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `attr:${K}`]?: CfMediaPlayerAttributes[K] } & { [K in keyof CfMediaPlayer & keyof CfMediaPlayerAttributes as `prop:${K}`]?: CfMediaPlayer[K] };
         "cf-menubar": Omit<CfMenubar, keyof CfMenubarAttributes> & { [K in keyof CfMenubar & keyof CfMenubarAttributes]?: CfMenubar[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `attr:${K}`]?: CfMenubarAttributes[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `prop:${K}`]?: CfMenubar[K] };
         "cf-meter-and-progress-chart": Omit<CfMeterAndProgressChart, keyof CfMeterAndProgressChartAttributes> & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes]?: CfMeterAndProgressChart[K] } & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes as `attr:${K}`]?: CfMeterAndProgressChartAttributes[K] } & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes as `prop:${K}`]?: CfMeterAndProgressChart[K] };
         "cf-meter-bar": Omit<CfMeterBar, keyof CfMeterBarAttributes> & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes]?: CfMeterBar[K] } & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes as `attr:${K}`]?: CfMeterBarAttributes[K] } & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes as `prop:${K}`]?: CfMeterBar[K] };
@@ -31659,7 +31870,6 @@ declare namespace LocalJSX {
         "cf-treemap": Omit<CfTreemap, keyof CfTreemapAttributes> & { [K in keyof CfTreemap & keyof CfTreemapAttributes]?: CfTreemap[K] } & { [K in keyof CfTreemap & keyof CfTreemapAttributes as `attr:${K}`]?: CfTreemapAttributes[K] } & { [K in keyof CfTreemap & keyof CfTreemapAttributes as `prop:${K}`]?: CfTreemap[K] };
         "cf-unordered-list": Omit<CfUnorderedList, keyof CfUnorderedListAttributes> & { [K in keyof CfUnorderedList & keyof CfUnorderedListAttributes]?: CfUnorderedList[K] } & { [K in keyof CfUnorderedList & keyof CfUnorderedListAttributes as `attr:${K}`]?: CfUnorderedListAttributes[K] } & { [K in keyof CfUnorderedList & keyof CfUnorderedListAttributes as `prop:${K}`]?: CfUnorderedList[K] };
         "cf-user-menu": Omit<CfUserMenu, keyof CfUserMenuAttributes> & { [K in keyof CfUserMenu & keyof CfUserMenuAttributes]?: CfUserMenu[K] } & { [K in keyof CfUserMenu & keyof CfUserMenuAttributes as `attr:${K}`]?: CfUserMenuAttributes[K] } & { [K in keyof CfUserMenu & keyof CfUserMenuAttributes as `prop:${K}`]?: CfUserMenu[K] };
-        "cf-video-embed": Omit<CfVideoEmbed, keyof CfVideoEmbedAttributes> & { [K in keyof CfVideoEmbed & keyof CfVideoEmbedAttributes]?: CfVideoEmbed[K] } & { [K in keyof CfVideoEmbed & keyof CfVideoEmbedAttributes as `attr:${K}`]?: CfVideoEmbedAttributes[K] } & { [K in keyof CfVideoEmbed & keyof CfVideoEmbedAttributes as `prop:${K}`]?: CfVideoEmbed[K] };
         "cf-warning-callout": Omit<CfWarningCallout, keyof CfWarningCalloutAttributes> & { [K in keyof CfWarningCallout & keyof CfWarningCalloutAttributes]?: CfWarningCallout[K] } & { [K in keyof CfWarningCallout & keyof CfWarningCalloutAttributes as `attr:${K}`]?: CfWarningCalloutAttributes[K] } & { [K in keyof CfWarningCallout & keyof CfWarningCalloutAttributes as `prop:${K}`]?: CfWarningCallout[K] };
         "cf-waterfall-chart": Omit<CfWaterfallChart, keyof CfWaterfallChartAttributes> & { [K in keyof CfWaterfallChart & keyof CfWaterfallChartAttributes]?: CfWaterfallChart[K] } & { [K in keyof CfWaterfallChart & keyof CfWaterfallChartAttributes as `attr:${K}`]?: CfWaterfallChartAttributes[K] } & { [K in keyof CfWaterfallChart & keyof CfWaterfallChartAttributes as `prop:${K}`]?: CfWaterfallChart[K] };
     }
@@ -32680,6 +32890,17 @@ declare module "@stencil/core" {
              */
             "cf-matrix-grid": LocalJSX.IntrinsicElements["cf-matrix-grid"] & JSXBase.HTMLAttributes<HTMLCfMatrixGridElement>;
             /**
+             * A player for a video, a sound, or a virtual tour. Its controls stand under the picture and always show. `controls` chooses how many there are, and `place` where
+             * it shows. Nothing plays before the reader asks for it, and only one player of a page plays at a time.
+             * With the focus in the player, Space or K plays and pauses, Left and Right go 5 seconds, J and L 10 seconds, Up and Down change the volume, M turns the
+             * sound off, C shows captions, F fills the screen, and 0 to 9 go to a tenth of the length.
+             * @fires cf-play - When it plays. `detail.current` is the position in the playlist, counted from 1.
+             * @fires cf-pause - When it pauses.
+             * @fires cf-end - When it has played to its end.
+             * @fires cf-item-change - When another item of the playlist is chosen, by the reader or because the one before it ended.
+             */
+            "cf-media-player": LocalJSX.IntrinsicElements["cf-media-player"] & JSXBase.HTMLAttributes<HTMLCfMediaPlayerElement>;
+            /**
              * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
              * Authoring Practices.
              * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked,
@@ -33436,13 +33657,6 @@ declare module "@stencil/core" {
              * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`. "Sign out" is `sign-out`.
              */
             "cf-user-menu": LocalJSX.IntrinsicElements["cf-user-menu"] & JSXBase.HTMLAttributes<HTMLCfUserMenuElement>;
-            /**
-             * A video embed shows a video in a frame that keeps its shape, with its title, a short description, and a link to the transcript
-             * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
-             * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
-             * `title`, because it is a frame.
-             */
-            "cf-video-embed": LocalJSX.IntrinsicElements["cf-video-embed"] & JSXBase.HTMLAttributes<HTMLCfVideoEmbedElement>;
             /**
              * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
              */

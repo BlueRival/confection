@@ -1,0 +1,331 @@
+/* A player for a video, a sound, or a tour. The picture is on top, the controls stand under it and never cover it. */
+@layer cf.elements {
+  .cf-media-player {
+    --_slider-thumb: var(--cf-space-200);
+    --_slider-track: var(--cf-space-050);
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-150);
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .cf-media-player__stage {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow: hidden;
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface);
+    container-type: inline-size;
+  }
+
+  .cf-media-player--wide .cf-media-player__stage {
+    border-inline: 0;
+    border-radius: var(--cf-radius-none);
+  }
+
+  .cf-media-player--wide .cf-media-player__caption {
+    padding-inline: var(--cf-space-200);
+  }
+
+  /* In a lightbox it is as large as the window lets it be, with room for the heading, the controls and the buttons. */
+  .cf-media-player__stage--large {
+    inline-size: min(100%, (100dvh - 18rem) * (var(--_ratio)));
+    margin-inline: auto;
+  }
+
+  .cf-media-player__stage--full {
+    block-size: 100%;
+    border: 0;
+    border-radius: var(--cf-radius-none);
+  }
+
+  .cf-media-player__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--_ratio);
+    background: var(--cf-color-background-surface-sunken);
+  }
+
+  /* The frame of the page itself, when the player opens in a lightbox. */
+  .cf-media-player > .cf-media-player__frame {
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+  }
+
+  .cf-media-player__stage--full .cf-media-player__frame {
+    flex: 1;
+    min-block-size: 0;
+    aspect-ratio: auto;
+  }
+
+  /* The base rule `height: auto` for img, svg, and video comes from the page and beats a normal rule of the shadow root, so the height is important. */
+  .cf-media-player__media,
+  .cf-media-player__poster,
+  .cf-media-player__frame ::slotted(*) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100% !important;
+    border: 0;
+  }
+
+  .cf-media-player__media--sound {
+    display: none;
+  }
+
+  .cf-media-player__poster {
+    object-fit: cover;
+  }
+
+  .cf-media-player__start {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .cf-media-player__start:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(var(--cf-focus-ring-width) * -1);
+  }
+
+  /* A thin edge in the color of the mark keeps the button clear on a picture of any color. */
+  .cf-media-player__mark {
+    display: grid;
+    place-items: center;
+    inline-size: var(--cf-space-800);
+    block-size: var(--cf-space-800);
+    border: var(--cf-border-width-thick) solid var(--cf-color-text-on-brand);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-background-brand);
+    color: var(--cf-color-text-on-brand);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cf-media-player__mark-icon {
+    inline-size: 50%;
+    block-size: 50%;
+  }
+
+  .cf-media-player__duration {
+    position: absolute;
+    inset-block-end: var(--cf-space-150);
+    inset-inline-end: var(--cf-space-150);
+    padding: var(--cf-space-025) var(--cf-space-100);
+    border-radius: var(--cf-radius-detail);
+    background: var(--cf-color-background-inverse);
+    color: var(--cf-color-text-inverse);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Captions of a video stand on its lower edge, those of a sound above the controls. */
+  .cf-media-player__words {
+    margin: 0;
+    padding: var(--cf-space-150);
+    font-family: var(--cf-type-body-lg-font-family);
+    font-weight: var(--cf-type-body-lg-font-weight);
+    font-size: var(--cf-type-body-lg-font-size);
+    line-height: var(--cf-type-body-lg-line-height);
+    text-align: center;
+    text-wrap: balance;
+    white-space: pre-line;
+  }
+
+  .cf-media-player__frame .cf-media-player__words {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    pointer-events: none;
+  }
+
+  .cf-media-player__words > span {
+    padding: var(--cf-space-025) var(--cf-space-100);
+    border-radius: var(--cf-radius-detail);
+    background: var(--cf-color-background-inverse);
+    color: var(--cf-color-text-inverse);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .cf-media-player__message {
+    display: flex;
+    align-items: center;
+    gap: var(--cf-space-100);
+    margin: 0;
+    padding: var(--cf-space-150);
+    color: var(--cf-color-text-error);
+    font-family: var(--cf-type-body-md-font-family);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
+  }
+
+  .cf-media-player__message-icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  .cf-media-player__bar {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cf-space-050);
+    padding: var(--cf-space-050) var(--cf-space-100);
+  }
+
+  /* The time takes what is left of the row, and a row of its own when that is too little. */
+  .cf-media-player__times {
+    display: flex;
+    flex: 1 1 12rem;
+    align-items: center;
+    gap: var(--cf-space-150);
+    min-inline-size: 0;
+    padding-inline: var(--cf-space-050);
+  }
+
+  .cf-media-player__time {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .cf-media-player__clock {
+    flex: none;
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cf-media-player__sound,
+  .cf-media-player__more {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+
+  .cf-media-player__more {
+    margin-inline-start: auto;
+  }
+
+  .cf-media-player__more:empty {
+    display: none;
+  }
+
+  .cf-media-player__volume {
+    inline-size: 5rem;
+  }
+
+  /* A phone has buttons of its own for the volume. */
+  @container (max-width: 400px) {
+    .cf-media-player__volume {
+      display: none;
+    }
+
+    .cf-media-player__times {
+      flex-basis: 100%;
+      order: -1;
+    }
+  }
+
+  .cf-media-player__caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-space-050);
+    min-inline-size: 0;
+  }
+
+  .cf-media-player__caption:empty {
+    display: none;
+  }
+
+  .cf-media-player__transcript {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: var(--cf-space-050);
+    margin-block-start: var(--cf-space-050);
+  }
+
+  .cf-media-player__summary {
+    padding-inline: 0;
+  }
+
+  .cf-media-player__transcript-icon {
+    flex: none;
+    inline-size: 1.125em;
+    block-size: 1.125em;
+  }
+
+  .cf-media-player__playlist {
+    margin: var(--cf-space-100) 0 0;
+    padding: 0;
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    overflow: hidden;
+    list-style: none;
+  }
+
+  .cf-media-player__playlist > li + li {
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+  }
+
+  .cf-media-player__item {
+    display: flex;
+    gap: var(--cf-space-200);
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: var(--cf-size-target-comfortable);
+    padding: var(--cf-space-100) var(--cf-space-150);
+    border: 0;
+    background: transparent;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .cf-media-player__item:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
+  }
+
+  .cf-media-player__item:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(var(--cf-focus-ring-width) * -1);
+  }
+
+  .cf-media-player__item[aria-current="true"] {
+    background: var(--cf-color-state-selected);
+    font-weight: var(--cf-font-weight-semibold);
+  }
+
+  .cf-media-player__item-name {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .cf-media-player__item-duration {
+    flex: none;
+    color: var(--cf-color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+}
