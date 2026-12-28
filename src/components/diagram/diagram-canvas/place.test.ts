@@ -81,6 +81,19 @@ describe('the places in a diagram', () => {
     ]);
   });
 
+  it('are not the same for two things that share one of those that lead to them', () => {
+    const shared: Way[] = [
+      [2, 3],
+      [0, 4],
+      [1, 3],
+      [1, 4],
+    ];
+    expect(tracks(shared, 5).slice(3)).toEqual([
+      [1, 1, 2],
+      [1, 0, 0],
+    ]);
+  });
+
   it('are never the same for two things, whatever joins them', async () => {
     await fc.assert(
       fc.property(waysOf, fc.constantFrom('center', 'start'), (ways, align) => {
