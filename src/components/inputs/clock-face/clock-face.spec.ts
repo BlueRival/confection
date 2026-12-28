@@ -129,10 +129,10 @@ describe('clock-face', () => {
   it('shows a minute between two numbers of the dial, with the hand on it and no number chosen', async () => {
     const host = await clock({ value: '21:37' });
     expect([shown(host), chosen(host)]).toEqual(['9:37', ['9 p.m.']]);
-    expect(inside(host, 'line').getAttribute('x2')).toBe('-40.00');
+    expect(inside(host, 'line').getAttribute('x2')).toBe('-37.00');
     await click(inside(host, '[aria-label="Minute, 37"]'));
     expect([dial(host), chosen(host)]).toEqual(['Minutes', []]);
-    expect([inside(host, 'line').getAttribute('x2'), inside(host, 'line').getAttribute('y2')]).toEqual(['-26.77', '29.73']);
+    expect([inside(host, 'line').getAttribute('x2'), inside(host, 'line').getAttribute('y2')]).toEqual(['-24.76', '27.50']);
   });
 
   it('follows a value the page sets, drops a half chosen time, and reads text that is no time as empty', async () => {
@@ -183,4 +183,7 @@ describe('clock-face', () => {
 
 // The inner ring shows only in a language that counts 24 hours. A sample cannot set the language, which is not a setting, so the test of the
 // 24-hour dial above checks it.
-checkContract(import.meta.dirname, samples, { settings: ['max', 'min', 'step'], classes: ['cf-clock-face__option--inner'] });
+checkContract(import.meta.dirname, samples, {
+  settings: ['max', 'min', 'step'],
+  classes: ['cf-clock-face__mark--minute', 'cf-clock-face__option--inner'],
+});

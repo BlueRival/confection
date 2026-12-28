@@ -245,10 +245,10 @@ export class CfClockFace {
             value={this.late ? 'pm' : 'am'}
             onInput={this.handleHalf}
           >
-            <cf-button value="am" disabled={!this.hasTimes(false)}>
+            <cf-button value="am" size="sm" disabled={!this.hasTimes(false)}>
               {textIn(this.host, 'am')}
             </cf-button>
-            <cf-button value="pm" disabled={!this.hasTimes(true)}>
+            <cf-button value="pm" size="sm" disabled={!this.hasTimes(true)}>
               {textIn(this.host, 'pm')}
             </cf-button>
           </cf-button-group>
@@ -264,14 +264,25 @@ export class CfClockFace {
       return null;
     }
     const angle = (this.view === 'hour' ? (at % 12) / 12 : (at % 60) / 60) * 2 * Math.PI;
-    // The rings sit at 40% and 25% of the width of the dial, as in the styles; the box of the hand is 100 wide.
-    const length = this.view === 'hour' && !this.halfDays && at >= 12 ? 25 : 40;
+    // The rings sit at 37% and 22% of the width of the dial, as in the styles; the box of the hand is 100 wide.
+    const length = this.view === 'hour' && !this.halfDays && at >= 12 ? 22 : 37;
     const [x, y] = [length * Math.sin(angle), -length * Math.cos(angle)].map((n) => n.toFixed(2));
+    const isBetween = this.view === 'minute' && !this.options.some((option) => option.selected);
     return (
       <svg part="hand" class="cf-clock-face__hand" viewBox="-50 -50 100 100" aria-hidden="true">
         <line x1="0" y1="0" x2={x} y2={y}></line>
         <circle r="1.5"></circle>
-        <circle cx={x} cy={y} r="2"></circle>
+        {isBetween && <circle cx={x} cy={y} r="2.5"></circle>}
+      </svg>
+    );
+  }
+
+  // A mark for each hour, and on the dial of the minutes a finer one for each minute.
+  private renderMarks(): VNode {
+    return (
+      <svg class="cf-clock-face__marks" viewBox="-50 -50 100 100" aria-hidden="true">
+        {this.view === 'minute' && <circle class="cf-clock-face__mark cf-clock-face__mark--minute" r="46.75" pathLength={60}></circle>}
+        <circle class="cf-clock-face__mark" r="46.25" pathLength={12}></circle>
       </svg>
     );
   }
@@ -288,6 +299,7 @@ export class CfClockFace {
         onClick={this.handleClick}
         onKeyDown={this.handleKeydown}
       >
+        {this.renderMarks()}
         {this.renderHand()}
         {options.map((option, i) => (
           <div
