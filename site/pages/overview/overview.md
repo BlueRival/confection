@@ -17,3 +17,21 @@ There are over 250 components and layouts. They include forms, tables, charts, d
 You choose your brand colors. Then confection works out the remaining colors for the light and dark themes.
 
 [The documentation: how to install confection, set up your brand and use the components](https://github.com/BlueRival/confection#readme)
+
+## Design once for apps in different frameworks {#frameworks}
+
+You find the form controls you want for a Vue app. Then you open the install guide and see that the library requires React.
+
+Set the look of confection's components in one brand file. Build once and use your branded library in plain HTML, React, Vue or Angular. Native libraries for Android and iOS are planned.
+
+<div class="confection-frameworks" role="group" aria-label="Supported and planned frameworks">
+<button class="confection-frameworks-pause" type="button" aria-pressed="false" hidden>Pause</button>
+<ul class="confection-frameworks-row">
+<li><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="#e44d26" d="M8 4H56L51.6 53L32 60L12.4 53Z"/><path fill="#f16529" d="M32 8H51.6L47.9 50.1L32 55.8Z"/><path fill="none" stroke="#fff" stroke-width="5" d="M45 18.5H21.5L22.6 31.5H42.5L41.3 43.3L32 46.3L22.9 43.3L22.5 38"/></svg><span>HTML and JavaScript</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="5.5" fill="#61dafb"/><g fill="none" stroke="#61dafb" stroke-width="3"><ellipse cx="32" cy="32" rx="28" ry="11"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(120 32 32)"/></g></svg><span>React</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="#41b883" d="M2 8H14.5L32 38.5L49.5 8H62L32 60Z"/><path fill="#5d7690" d="M14.5 8H25.5L32 19.5L38.5 8H49.5L32 38.5Z"/></svg><span>Vue</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="#dd0031" d="M32 3L59 12.5L54.9 47.5L32 61L9.1 47.5L5 12.5Z"/><path fill="#c3002f" d="M32 3L59 12.5L54.9 47.5L32 61Z"/><path fill="#fff" fill-rule="evenodd" d="M32 10L15 48H21.5L25 39.5H39L42.5 48H49ZM32 22.5L36.7 34H27.3Z"/></svg><span>Angular</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="#7f52ff" d="M6 6H58L32 32L58 58H6Z"/><path fill="#e24462" d="M6 6H34L6 35Z"/><path fill="#c711e1" d="M34 6H58L6 58V35Z"/></svg><span>Kotlin for Android <small>Planned</small></span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="3" y="3" width="58" height="58" rx="13" fill="#f05138"/><path fill="#fff" d="M38 13C50 22 52.5 32 49.6 40C53.5 45 53.5 49.5 52.5 51.5C50 47.5 46.5 48 44 49C33 54 18.5 50 11 38.5C19 44 28 45.5 34.5 42C26 35.5 19 27 14.5 20.5C20.5 25.5 27 30.5 31.5 33C27 28 22 21.5 19 17C26 23.5 34.5 30.5 41 34.5C43 28 42 20 38 13Z"/></svg><span>Swift for iOS <small>Planned</small></span></li>
+</ul>
+</div>
