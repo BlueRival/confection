@@ -4,6 +4,8 @@ import { watchFonts } from '../../../shared/font-watch';
 import { watchMoves } from '../../../shared/move-watch';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import { edgesIn } from './connector.helpers';
+import { spotsOf } from './connector.labels';
+import type { Spot, Tag } from './connector.labels';
 import { layoutOf } from './connector.layout';
 import type { Edges, Point, Side } from './connector.route';
 
@@ -13,8 +15,10 @@ export interface Link {
   readonly sides: () => readonly [readonly Side[], readonly Side[]];
   /** How the line looks. */
   readonly look: () => string;
-  /** Draws the path, with its label a part of the way along it. */
-  readonly draw: (path: readonly Point[], part: number) => void;
+  /** The width of the label with its step, and whether the line has a mark. */
+  readonly tag: () => Omit<Tag, 'path'>;
+  /** Draws the path, with its label at the spot. */
+  readonly draw: (path: readonly Point[], spot: Spot) => void;
 }
 
 const groups = new WeakMap<Node, LinkGroup>();
@@ -87,16 +91,6 @@ export class LinkGroup {
     return [...new Set([...this.links].flatMap((link) => link.ends()).filter((end) => end !== null))];
   }
 
-  /** Where the label of a connector is along its line. Those between the same two elements have their labels at different parts. */
-  private partOf(link: Link): number {
-    const [from, to] = link.ends();
-    const pair = [...this.links].filter((other) => {
-      const ends = other.ends();
-      return ends.includes(from) && ends.includes(to);
-    });
-    return (pair.indexOf(link) + 1) / (pair.length + 1);
-  }
-
   /** Draws the connectors again in the next frame. */
   changed(): void {
     this.redraw();
@@ -121,7 +115,14 @@ export class LinkGroup {
       return { from, to, fromSides, toSides, look: link.look() };
     });
     const paths = layoutOf(jobs, boxes, { width: area.offsetWidth, height: area.offsetHeight });
-    links.forEach((link, index) => link.draw(paths[index] ?? [], this.partOf(link)));
+    const tags = links.map((link, index) => ({ path: paths[index] ?? [], ...link.tag() }));
+    const spots = spotsOf(tags, [...boxes.values()]);
+    links.forEach((link, index) => {
+      const [path, spot] = [paths[index], spots[index]];
+      if (path && spot) {
+        link.draw(path, spot);
+      }
+    });
   }
 
   private watchEnds(): void {

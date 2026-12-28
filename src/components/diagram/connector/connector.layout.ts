@@ -12,8 +12,8 @@ export interface Job<Key> {
   readonly look: string;
 }
 
-/** The largest space between two connectors on one side of a box: enough for a label on each. */
-const APART = 28;
+/** The largest space between two connectors on one side of a box: enough for a label on each. A label is wider than it is high, so the top and the bottom have more. */
+const [APART, APART_ABOVE] = [28, 48];
 
 interface End<Key> {
   readonly job: Job<Key>;
@@ -101,8 +101,8 @@ function shiftsOf<Key>(ends: readonly End<Key>[], boxes: ReadonlyMap<Key, Edges>
     for (const side of ['top', 'right', 'bottom', 'left'] as const) {
       const here = ends.filter((end) => end.side === side && end.job[end.role] === key);
       const places = placesOn(here, boxes, side);
-      const length = side === 'left' || side === 'right' ? box.bottom - box.top : box.right - box.left;
-      const apart = Math.min(APART, length / (places.length + 1));
+      const [length, most] = side === 'left' || side === 'right' ? [box.bottom - box.top, APART] : [box.right - box.left, APART_ABOVE];
+      const apart = Math.min(most, length / (places.length + 1));
       places.forEach((group, index) => group.forEach((end) => shifts.set(end, Math.round((index - (places.length - 1) / 2) * apart))));
     }
   }
