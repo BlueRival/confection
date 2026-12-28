@@ -8,7 +8,7 @@
 
 - The elements are steps in one row: use `stepper` or `process-list`.
 - The amounts that flow matter: use `sankey-diagram`.
-- The order of messages between systems over time matters: use `sequence-diagram-canvas`.
+- The order of messages between systems over time matters: use `sequence-diagram`.
 
 ## Content rules
 

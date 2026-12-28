@@ -7,7 +7,6 @@
 
 - The item needs a paragraph, a list or a button: use `card`. A connector joins cards too.
 - A zone around several things: use `diagram-group`.
-- A note about the drawing: use `annotation-note`.
 
 ## Content rules
 
@@ -23,13 +22,15 @@
 | A document or a file                | `shape="document"`                                   |
 | A person                            | `shape="box"` with `icon="person"`                   |
 | Several of the same, such as a team | `shape="stack"`                                      |
+| A remark about another node         | `shape="note"`, with a dotted connector              |
 | A system that somebody else runs    | `emphasis="quiet"` with `icon="external"`            |
 
 2. The label of a system is a name: "Booking service". The label of a step starts with a verb: "Pack the order". The label of a decision is a question: "In stock?".
 3. The detail names the product, the owner or the kind, in 1 to 3 words.
 4. The status is one word: "Healthy", "Slow". The badge is 1 or 2 words: "New", "Phase 2".
 5. Give each color one meaning, such as one team, and say it in a `diagram-legend`.
-6. Put a logo in the `icon` slot. Hide it from assistive technology, because the label has the name.
+6. A note states one point in 1 or 2 sentences, in its `detail`. Join it to its node with `line="dotted"` and `arrows="none"`. Show at most 5 notes.
+7. Put a logo in the `icon` slot. Hide it from assistive technology, because the label has the name.
 
 ## Accessibility
 

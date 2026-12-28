@@ -34,8 +34,8 @@ export class CfDiagramNode {
   @Prop() label = '';
   /** A second line, such as the product or the owner. */
   @Prop() detail = '';
-  /** The shape: a box for a system or a step, a pill for a start or an end, a diamond for a decision, a cylinder for stored data, a tube for a queue, a document for a file, a stack for several of the same. */
-  @Prop({ reflect: true }) shape: 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' = 'box';
+  /** The shape: a box for a system or a step, a pill for a start or an end, a diamond for a decision, a cylinder for stored data, a tube for a queue, a document for a file, a stack for several of the same, a note for a remark about another node. */
+  @Prop({ reflect: true }) shape: 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note' = 'box';
   /** The icon before the text. */
   @Prop() icon?: IconName;
   /** The color: 0 for neutral, or 1 to 8 for a chart color of the brand. */
@@ -88,7 +88,7 @@ export class CfDiagramNode {
       [`cf-diagram-node--${this.emphasis}`]: this.emphasis !== 'none',
       'cf-diagram-node--colored': this.isColored(),
       'cf-diagram-node--retired': this.retired,
-      'cf-diagram-node--badged': hasBadge && ['box', 'document', 'stack'].includes(this.shape),
+      'cf-diagram-node--badged': hasBadge && ['box', 'document', 'stack', 'note'].includes(this.shape),
     };
   }
 

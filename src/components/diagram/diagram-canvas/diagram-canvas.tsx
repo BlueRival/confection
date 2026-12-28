@@ -1,6 +1,7 @@
 // A canvas for a diagram of nodes, groups and connectors. It places the nodes itself, from the connectors between them.
 import { Component, Element, Prop, State, h } from '@stencil/core';
-import { mutationObserver, resizeObserver } from '../../../shared/observers';
+import { mutationObserver } from '../../../shared/observers';
+import { ScrollWatch } from '../../../shared/scroll-watch';
 import { arrange } from './arrange';
 
 /**
@@ -34,7 +35,12 @@ export class CfDiagramCanvas {
 
   private base: HTMLElement | undefined;
   private readonly content = mutationObserver(() => this.place());
-  private readonly size = resizeObserver(() => this.measure());
+  private readonly scroll = new ScrollWatch(
+    () => this.base,
+    (scrolls) => {
+      this.scrolls = scrolls;
+    },
+  );
 
   connectedCallback(): void {
     this.content.observe(this.host, {
@@ -46,18 +52,16 @@ export class CfDiagramCanvas {
   }
 
   componentDidLoad(): void {
-    if (this.base) {
-      this.size.observe(this.base);
-    }
+    this.scroll.connect();
   }
 
   componentDidRender(): void {
-    this.measure();
+    this.scroll.measure();
   }
 
   disconnectedCallback(): void {
     this.content.disconnect();
-    this.size.disconnect();
+    this.scroll.disconnect();
   }
 
   componentWillRender(): void {
@@ -69,10 +73,6 @@ export class CfDiagramCanvas {
     const { direction, align, lanes, host } = this;
     const columns = arrange(host, { direction, align, lanes });
     host.style.setProperty('--_columns', String(columns || 1));
-  }
-
-  private measure(): void {
-    this.scrolls = this.base !== undefined && this.base.scrollWidth > this.base.clientWidth;
   }
 
   render() {

@@ -3799,6 +3799,77 @@ export namespace Components {
         "label": string;
     }
     /**
+     * A diagram legend says what the shapes, the lines and the colors of a diagram mean. Put a `cf-diagram-legend-item` in it for each, with the same settings as
+     * in the diagram.
+     */
+    interface CfDiagramLegend {
+        /**
+          * How the entries lie: in columns, or one below the other, such as beside a diagram.
+          * @default 'across'
+         */
+        "direction": 'across' | 'down';
+        /**
+          * The heading, such as "Legend". It also names the list for a screen reader.
+          * @default ''
+         */
+        "label": string;
+    }
+    /**
+     * One entry of a `cf-diagram-legend`: a symbol and what it means. It draws nothing itself: the legend draws it. Give it the same settings as the node, the
+     * connector or the group that it explains, so the symbol looks the same.
+     */
+    interface CfDiagramLegendItem {
+        /**
+          * Which ends of a connector have an arrowhead.
+          * @default 'end'
+         */
+        "arrows": 'end' | 'start' | 'both' | 'none';
+        /**
+          * The border of a group.
+          * @default 'solid'
+         */
+        "border": 'solid' | 'dashed';
+        /**
+          * The color: 0 for neutral, or 1 to 8 for a chart color of the brand.
+          * @default 0
+         */
+        "color": number;
+        /**
+          * How much a node stands out.
+          * @default 'none'
+         */
+        "emphasis": 'none' | 'strong' | 'quiet';
+        /**
+          * The icon of a node.
+         */
+        "icon"?: IconName;
+        /**
+          * What the symbol means, in 1 to 5 words.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The line of a connector.
+          * @default 'solid'
+         */
+        "line": 'solid' | 'dashed' | 'dotted';
+        /**
+          * The shape of a node.
+          * @default 'box'
+         */
+        "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        /**
+          * Whether the path of a connector carries anything.
+          * @default 'open'
+         */
+        "state": 'open' | 'closed' | 'broken';
+        /**
+          * What the entry explains: a node, a connector, a group, or the number of a step.
+          * @default 'node'
+         */
+        "symbol": 'node' | 'connector' | 'group' | 'step';
+    }
+    /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
      * Give it an `id` and join it to others with `connector`.
@@ -3839,10 +3910,10 @@ export namespace Components {
          */
         "retired": boolean;
         /**
-          * The shape: a box for a system or a step, a pill for a start or an end, a diamond for a decision, a cylinder for stored data, a tube for a queue, a document for a file, a stack for several of the same.
+          * The shape: a box for a system or a step, a pill for a start or an end, a diamond for a decision, a cylinder for stored data, a tube for a queue, a document for a file, a stack for several of the same, a note for a remark about another node.
           * @default 'box'
          */
-        "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack';
+        "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
         /**
           * The meaning of the status. It shows with `status-text`.
           * @default 'neutral'
@@ -9668,6 +9739,20 @@ export namespace Components {
         "striped": boolean;
     }
     /**
+     * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
+     * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
+     * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
+     * itself is a step that it does alone.
+     * It scrolls sideways where it is wider than the page.
+     */
+    interface CfSequenceDiagram {
+        /**
+          * What the diagram shows, in one sentence. A screen reader says it before the content.
+          * @default ''
+         */
+        "label": string;
+    }
+    /**
      * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
      * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
      * is announced politely.
@@ -13828,6 +13913,26 @@ declare global {
         new (): HTMLCfDiagramGroupElement;
     };
     /**
+     * A diagram legend says what the shapes, the lines and the colors of a diagram mean. Put a `cf-diagram-legend-item` in it for each, with the same settings as
+     * in the diagram.
+     */
+    interface HTMLCfDiagramLegendElement extends Components.CfDiagramLegend, HTMLStencilElement {
+    }
+    var HTMLCfDiagramLegendElement: {
+        prototype: HTMLCfDiagramLegendElement;
+        new (): HTMLCfDiagramLegendElement;
+    };
+    /**
+     * One entry of a `cf-diagram-legend`: a symbol and what it means. It draws nothing itself: the legend draws it. Give it the same settings as the node, the
+     * connector or the group that it explains, so the symbol looks the same.
+     */
+    interface HTMLCfDiagramLegendItemElement extends Components.CfDiagramLegendItem, HTMLStencilElement {
+    }
+    var HTMLCfDiagramLegendItemElement: {
+        prototype: HTMLCfDiagramLegendItemElement;
+        new (): HTMLCfDiagramLegendItemElement;
+    };
+    /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
      * Give it an `id` and join it to others with `connector`.
@@ -16098,6 +16203,19 @@ declare global {
         new (): HTMLCfSelectableTableElement;
     };
     /**
+     * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
+     * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
+     * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
+     * itself is a step that it does alone.
+     * It scrolls sideways where it is wider than the page.
+     */
+    interface HTMLCfSequenceDiagramElement extends Components.CfSequenceDiagram, HTMLStencilElement {
+    }
+    var HTMLCfSequenceDiagramElement: {
+        prototype: HTMLCfSequenceDiagramElement;
+        new (): HTMLCfSequenceDiagramElement;
+    };
+    /**
      * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
      * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
      * is announced politely.
@@ -17052,6 +17170,8 @@ declare global {
         "cf-detail-panel": HTMLCfDetailPanelElement;
         "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
         "cf-diagram-group": HTMLCfDiagramGroupElement;
+        "cf-diagram-legend": HTMLCfDiagramLegendElement;
+        "cf-diagram-legend-item": HTMLCfDiagramLegendItemElement;
         "cf-diagram-node": HTMLCfDiagramNodeElement;
         "cf-disclosure": HTMLCfDisclosureElement;
         "cf-diverging-bar-chart": HTMLCfDivergingBarChartElement;
@@ -17177,6 +17297,7 @@ declare global {
         "cf-section-landing-page": HTMLCfSectionLandingPageElement;
         "cf-select": HTMLCfSelectElement;
         "cf-selectable-table": HTMLCfSelectableTableElement;
+        "cf-sequence-diagram": HTMLCfSequenceDiagramElement;
         "cf-settings-actions": HTMLCfSettingsActionsElement;
         "cf-settings-row": HTMLCfSettingsRowElement;
         "cf-settings-screen": HTMLCfSettingsScreenElement;
@@ -20963,6 +21084,77 @@ declare namespace LocalJSX {
         "label"?: string;
     }
     /**
+     * A diagram legend says what the shapes, the lines and the colors of a diagram mean. Put a `cf-diagram-legend-item` in it for each, with the same settings as
+     * in the diagram.
+     */
+    interface CfDiagramLegend {
+        /**
+          * How the entries lie: in columns, or one below the other, such as beside a diagram.
+          * @default 'across'
+         */
+        "direction"?: 'across' | 'down';
+        /**
+          * The heading, such as "Legend". It also names the list for a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+    }
+    /**
+     * One entry of a `cf-diagram-legend`: a symbol and what it means. It draws nothing itself: the legend draws it. Give it the same settings as the node, the
+     * connector or the group that it explains, so the symbol looks the same.
+     */
+    interface CfDiagramLegendItem {
+        /**
+          * Which ends of a connector have an arrowhead.
+          * @default 'end'
+         */
+        "arrows"?: 'end' | 'start' | 'both' | 'none';
+        /**
+          * The border of a group.
+          * @default 'solid'
+         */
+        "border"?: 'solid' | 'dashed';
+        /**
+          * The color: 0 for neutral, or 1 to 8 for a chart color of the brand.
+          * @default 0
+         */
+        "color"?: number;
+        /**
+          * How much a node stands out.
+          * @default 'none'
+         */
+        "emphasis"?: 'none' | 'strong' | 'quiet';
+        /**
+          * The icon of a node.
+         */
+        "icon"?: IconName;
+        /**
+          * What the symbol means, in 1 to 5 words.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The line of a connector.
+          * @default 'solid'
+         */
+        "line"?: 'solid' | 'dashed' | 'dotted';
+        /**
+          * The shape of a node.
+          * @default 'box'
+         */
+        "shape"?: 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        /**
+          * Whether the path of a connector carries anything.
+          * @default 'open'
+         */
+        "state"?: 'open' | 'closed' | 'broken';
+        /**
+          * What the entry explains: a node, a connector, a group, or the number of a step.
+          * @default 'node'
+         */
+        "symbol"?: 'node' | 'connector' | 'group' | 'step';
+    }
+    /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
      * Give it an `id` and join it to others with `connector`.
@@ -21003,10 +21195,10 @@ declare namespace LocalJSX {
          */
         "retired"?: boolean;
         /**
-          * The shape: a box for a system or a step, a pill for a start or an end, a diamond for a decision, a cylinder for stored data, a tube for a queue, a document for a file, a stack for several of the same.
+          * The shape: a box for a system or a step, a pill for a start or an end, a diamond for a decision, a cylinder for stored data, a tube for a queue, a document for a file, a stack for several of the same, a note for a remark about another node.
           * @default 'box'
          */
-        "shape"?: 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack';
+        "shape"?: 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
         /**
           * The meaning of the status. It shows with `status-text`.
           * @default 'neutral'
@@ -27083,6 +27275,20 @@ declare namespace LocalJSX {
         "striped"?: boolean;
     }
     /**
+     * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
+     * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
+     * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
+     * itself is a step that it does alone.
+     * It scrolls sideways where it is wider than the page.
+     */
+    interface CfSequenceDiagram {
+        /**
+          * What the diagram shows, in one sentence. A screen reader says it before the content.
+          * @default ''
+         */
+        "label"?: string;
+    }
+    /**
      * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
      * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
      * is announced politely.
@@ -30309,10 +30515,26 @@ declare namespace LocalJSX {
         "border": 'solid' | 'dashed';
         "color": number;
     }
+    interface CfDiagramLegendAttributes {
+        "label": string;
+        "direction": 'across' | 'down';
+    }
+    interface CfDiagramLegendItemAttributes {
+        "label": string;
+        "symbol": 'node' | 'connector' | 'group' | 'step';
+        "color": number;
+        "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
+        "icon": IconName;
+        "emphasis": 'none' | 'strong' | 'quiet';
+        "line": 'solid' | 'dashed' | 'dotted';
+        "arrows": 'end' | 'start' | 'both' | 'none';
+        "state": 'open' | 'closed' | 'broken';
+        "border": 'solid' | 'dashed';
+    }
     interface CfDiagramNodeAttributes {
         "label": string;
         "detail": string;
-        "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack';
+        "shape": 'box' | 'pill' | 'diamond' | 'cylinder' | 'tube' | 'document' | 'stack' | 'note';
         "icon": IconName;
         "color": number;
         "emphasis": 'none' | 'strong' | 'quiet';
@@ -31407,6 +31629,9 @@ declare namespace LocalJSX {
         "selectable": boolean;
         "itemName": string;
     }
+    interface CfSequenceDiagramAttributes {
+        "label": string;
+    }
     interface CfSettingsActionsAttributes {
         "status": string;
         "saved": boolean;
@@ -31962,6 +32187,8 @@ declare namespace LocalJSX {
         "cf-detail-panel": Omit<CfDetailPanel, keyof CfDetailPanelAttributes> & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes]?: CfDetailPanel[K] } & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes as `attr:${K}`]?: CfDetailPanelAttributes[K] } & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes as `prop:${K}`]?: CfDetailPanel[K] };
         "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
         "cf-diagram-group": Omit<CfDiagramGroup, keyof CfDiagramGroupAttributes> & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes]?: CfDiagramGroup[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `attr:${K}`]?: CfDiagramGroupAttributes[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `prop:${K}`]?: CfDiagramGroup[K] };
+        "cf-diagram-legend": Omit<CfDiagramLegend, keyof CfDiagramLegendAttributes> & { [K in keyof CfDiagramLegend & keyof CfDiagramLegendAttributes]?: CfDiagramLegend[K] } & { [K in keyof CfDiagramLegend & keyof CfDiagramLegendAttributes as `attr:${K}`]?: CfDiagramLegendAttributes[K] } & { [K in keyof CfDiagramLegend & keyof CfDiagramLegendAttributes as `prop:${K}`]?: CfDiagramLegend[K] };
+        "cf-diagram-legend-item": Omit<CfDiagramLegendItem, keyof CfDiagramLegendItemAttributes> & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes]?: CfDiagramLegendItem[K] } & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes as `attr:${K}`]?: CfDiagramLegendItemAttributes[K] } & { [K in keyof CfDiagramLegendItem & keyof CfDiagramLegendItemAttributes as `prop:${K}`]?: CfDiagramLegendItem[K] };
         "cf-diagram-node": Omit<CfDiagramNode, keyof CfDiagramNodeAttributes> & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes]?: CfDiagramNode[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `attr:${K}`]?: CfDiagramNodeAttributes[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `prop:${K}`]?: CfDiagramNode[K] };
         "cf-disclosure": Omit<CfDisclosure, keyof CfDisclosureAttributes> & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes]?: CfDisclosure[K] } & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes as `attr:${K}`]?: CfDisclosureAttributes[K] } & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes as `prop:${K}`]?: CfDisclosure[K] };
         "cf-diverging-bar-chart": Omit<CfDivergingBarChart, keyof CfDivergingBarChartAttributes> & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes]?: CfDivergingBarChart[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `attr:${K}`]?: CfDivergingBarChartAttributes[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `prop:${K}`]?: CfDivergingBarChart[K] };
@@ -32087,6 +32314,7 @@ declare namespace LocalJSX {
         "cf-section-landing-page": Omit<CfSectionLandingPage, keyof CfSectionLandingPageAttributes> & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes]?: CfSectionLandingPage[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `attr:${K}`]?: CfSectionLandingPageAttributes[K] } & { [K in keyof CfSectionLandingPage & keyof CfSectionLandingPageAttributes as `prop:${K}`]?: CfSectionLandingPage[K] };
         "cf-select": Omit<CfSelect, keyof CfSelectAttributes> & { [K in keyof CfSelect & keyof CfSelectAttributes]?: CfSelect[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `attr:${K}`]?: CfSelectAttributes[K] } & { [K in keyof CfSelect & keyof CfSelectAttributes as `prop:${K}`]?: CfSelect[K] };
         "cf-selectable-table": Omit<CfSelectableTable, keyof CfSelectableTableAttributes> & { [K in keyof CfSelectableTable & keyof CfSelectableTableAttributes]?: CfSelectableTable[K] } & { [K in keyof CfSelectableTable & keyof CfSelectableTableAttributes as `attr:${K}`]?: CfSelectableTableAttributes[K] } & { [K in keyof CfSelectableTable & keyof CfSelectableTableAttributes as `prop:${K}`]?: CfSelectableTable[K] };
+        "cf-sequence-diagram": Omit<CfSequenceDiagram, keyof CfSequenceDiagramAttributes> & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes]?: CfSequenceDiagram[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `attr:${K}`]?: CfSequenceDiagramAttributes[K] } & { [K in keyof CfSequenceDiagram & keyof CfSequenceDiagramAttributes as `prop:${K}`]?: CfSequenceDiagram[K] };
         "cf-settings-actions": Omit<CfSettingsActions, keyof CfSettingsActionsAttributes> & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes]?: CfSettingsActions[K] } & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes as `attr:${K}`]?: CfSettingsActionsAttributes[K] } & { [K in keyof CfSettingsActions & keyof CfSettingsActionsAttributes as `prop:${K}`]?: CfSettingsActions[K] };
         "cf-settings-row": Omit<CfSettingsRow, keyof CfSettingsRowAttributes> & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes]?: CfSettingsRow[K] } & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes as `attr:${K}`]?: CfSettingsRowAttributes[K] } & { [K in keyof CfSettingsRow & keyof CfSettingsRowAttributes as `prop:${K}`]?: CfSettingsRow[K] };
         "cf-settings-screen": Omit<CfSettingsScreen, keyof CfSettingsScreenAttributes> & { [K in keyof CfSettingsScreen & keyof CfSettingsScreenAttributes]?: CfSettingsScreen[K] } & { [K in keyof CfSettingsScreen & keyof CfSettingsScreenAttributes as `attr:${K}`]?: CfSettingsScreenAttributes[K] } & { [K in keyof CfSettingsScreen & keyof CfSettingsScreenAttributes as `prop:${K}`]?: CfSettingsScreen[K] };
@@ -32686,6 +32914,16 @@ declare module "@stencil/core" {
              * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
              */
             "cf-diagram-group": LocalJSX.IntrinsicElements["cf-diagram-group"] & JSXBase.HTMLAttributes<HTMLCfDiagramGroupElement>;
+            /**
+             * A diagram legend says what the shapes, the lines and the colors of a diagram mean. Put a `cf-diagram-legend-item` in it for each, with the same settings as
+             * in the diagram.
+             */
+            "cf-diagram-legend": LocalJSX.IntrinsicElements["cf-diagram-legend"] & JSXBase.HTMLAttributes<HTMLCfDiagramLegendElement>;
+            /**
+             * One entry of a `cf-diagram-legend`: a symbol and what it means. It draws nothing itself: the legend draws it. Give it the same settings as the node, the
+             * connector or the group that it explains, so the symbol looks the same.
+             */
+            "cf-diagram-legend-item": LocalJSX.IntrinsicElements["cf-diagram-legend-item"] & JSXBase.HTMLAttributes<HTMLCfDiagramLegendItemElement>;
             /**
              * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
              * kind it is, and the label names it. It grows with its text.
@@ -33596,6 +33834,14 @@ declare module "@stencil/core" {
              * @fires cf-sort - The user changed the sort. `detail.key` and `detail.direction`.
              */
             "cf-selectable-table": LocalJSX.IntrinsicElements["cf-selectable-table"] & JSXBase.HTMLAttributes<HTMLCfSelectableTableElement>;
+            /**
+             * A sequence diagram shows who sends what to whom, in the order of time. Put a `diagram-node` in it for each participant, and then a `connector` for each
+             * message, in the order in which they happen. The diagram draws the line of each participant and places every message on it.
+             * A dashed connector is a reply. A participant is busy from a message to its reply, and the diagram shows that as a bar. A connector from a participant to
+             * itself is a step that it does alone.
+             * It scrolls sideways where it is wider than the page.
+             */
+            "cf-sequence-diagram": LocalJSX.IntrinsicElements["cf-sequence-diagram"] & JSXBase.HTMLAttributes<HTMLCfSequenceDiagramElement>;
             /**
              * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
              * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and

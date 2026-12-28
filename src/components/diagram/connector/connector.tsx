@@ -5,6 +5,7 @@ import { textOf } from '../../../shared/language/language';
 import { LinkGroup, endOf } from './connector.group';
 import type { Link } from './connector.group';
 import { labelCenter } from './connector.labels';
+import { levelOf } from './connector.level';
 import type { Spot } from './connector.labels';
 import { pathText } from './connector.route';
 import type { Point } from './connector.route';
@@ -71,8 +72,12 @@ export class CfConnector {
         sidesOf(this.toSide === 'auto' ? to : this.toSide, isRightToLeft),
       ];
     },
+    level: () => {
+      const level = levelOf(getComputedStyle(this.host).getPropertyValue('--cf-connector-level'));
+      return level && { ...level, side: this.outward() };
+    },
     look: () => [this.line, this.color, this.state, this.arrows].join(' '),
-    tag: () => ({ width: this.tagWidth(), marked: this.state !== 'open' }),
+    tag: () => ({ width: this.tagWidth(), beside: this.beside() }),
     draw: (path, spot) => {
       this.spot = spot;
       this.radius = Number.parseFloat(getComputedStyle(this.host).borderTopLeftRadius) || 0;
@@ -127,6 +132,17 @@ export class CfConnector {
     return parts.filter(Boolean).join(', ');
   }
 
+  // The side where a connector from an element to itself goes: on in the direction of the text.
+  private outward(): 1 | -1 {
+    return getComputedStyle(this.host).direction === 'rtl' ? -1 : 1;
+  }
+
+  // A label lies beside a line that has a mark, and beside a small loop.
+  private beside(): 0 | 1 | -1 {
+    const isLoop = this.from !== '' && this.from === this.to;
+    return isLoop ? this.outward() : this.state === 'open' ? 0 : 1;
+  }
+
   // The width of the step and the label together.
   private tagWidth(): number {
     const [step, label] = [this.step === undefined ? 0 : 2 * STEP, this.label ? this.textWidth || this.label.length * LETTER : 0];
@@ -136,7 +152,7 @@ export class CfConnector {
   // Where the label, the step and the mark are. A label moves off a line that has a mark.
   private places(): { readonly mark: Point; readonly step: Point; readonly label: Point } {
     const width = this.tagWidth();
-    const { x, y } = labelCenter(this.spot, { width, marked: this.state !== 'open' });
+    const { x, y } = labelCenter(this.spot, { width, beside: this.beside() });
     return {
       mark: this.spot,
       step: { x: x - width / 2 + STEP, y },

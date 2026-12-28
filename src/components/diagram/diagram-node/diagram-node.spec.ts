@@ -54,4 +54,5 @@ checkContract(import.meta.dirname, [
   one({ shape: 'tube' }),
   one({ shape: 'document' }),
   one({ shape: 'stack' }),
+  one({ shape: 'note' }),
 ]);

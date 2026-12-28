@@ -776,242 +776,49 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   </header>
   <div class="cf-slide-frame__body ">
     <div class="cf-appendix-slide__diagram">
-      <svg
-        class="cf-architecture-diagram-slide__canvas"
-        viewBox="0 0 720 270"
-        role="img"
-        aria-label="Business unit traffic reaches the container service through the VPN gateway and the shared network, and the service reads the database."
-      >
-        <defs>
-          <marker
-            id="arr"
-            viewBox="0 0 10 10"
-            refX="9"
-            refY="5"
-            markerWidth="7"
-            markerHeight="7"
-            orient="auto"
-          >
-            <path d="M0 0L10 5L0 10z" fill="currentColor" />
-          </marker>
-        </defs>
-        <rect
-          x="8"
-          y="8"
-          width="190"
-          height="254"
-          rx="8"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-dasharray="6 4"
-        />
-        <text
-          x="20"
-          y="30"
-          font-size="13"
-          font-weight="bold"
-          fill="currentColor"
-        >
-          On-premises network
-        </text>
-        <rect
-          x="226"
-          y="8"
-          width="486"
-          height="254"
-          rx="8"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-dasharray="6 4"
-        />
-        <text
-          x="238"
-          y="30"
-          font-size="13"
-          font-weight="bold"
-          fill="currentColor"
-        >
-          Cloud organization
-        </text>
-        <rect
-          x="18"
-          y="80"
-          width="170"
-          height="56"
-          rx="6"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        />
-        <text
-          x="103"
-          y="106"
-          text-anchor="middle"
-          font-size="14"
-          fill="currentColor"
-        >
-          Business unit users
-        </text>
-        <text
-          x="103"
-          y="124"
-          text-anchor="middle"
-          font-size="11"
-          fill="currentColor"
-        >
-          Business unit network
-        </text>
-        <rect
-          x="246"
-          y="80"
-          width="120"
-          height="56"
-          rx="6"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        />
-        <text
-          x="306"
-          y="106"
-          text-anchor="middle"
-          font-size="14"
-          fill="currentColor"
-        >
-          VPN gateway
-        </text>
-        <text
-          x="306"
-          y="124"
-          text-anchor="middle"
-          font-size="11"
-          fill="currentColor"
-        >
-          Networking
-        </text>
-        <rect
-          x="420"
-          y="80"
-          width="120"
-          height="56"
-          rx="6"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        />
-        <text
-          x="480"
-          y="106"
-          text-anchor="middle"
-          font-size="14"
-          fill="currentColor"
-        >
-          Shared network
-        </text>
-        <text
-          x="480"
-          y="124"
-          text-anchor="middle"
-          font-size="11"
-          fill="currentColor"
-        >
-          Networking
-        </text>
-        <rect
-          x="420"
-          y="180"
-          width="120"
-          height="56"
-          rx="6"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        />
-        <text
-          x="480"
-          y="206"
-          text-anchor="middle"
-          font-size="14"
-          fill="currentColor"
-        >
-          Container service
-        </text>
-        <text
-          x="480"
-          y="224"
-          text-anchor="middle"
-          font-size="11"
-          fill="currentColor"
-        >
-          Business unit project
-        </text>
-        <rect
-          x="580"
-          y="170"
-          width="112"
-          height="76"
-          rx="6"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        />
-        <text
-          x="636"
-          y="206"
-          text-anchor="middle"
-          font-size="14"
-          fill="currentColor"
-        >
-          Database
-        </text>
-        <text
-          x="636"
-          y="224"
-          text-anchor="middle"
-          font-size="11"
-          fill="currentColor"
-        >
-          Business unit project
-        </text>
-        <line
-          x1="188"
-          y1="108"
-          x2="246"
-          y2="108"
-          stroke="currentColor"
-          stroke-width="2"
-          marker-end="url(#arr)"
-        />
-        <line
-          x1="366"
-          y1="108"
-          x2="420"
-          y2="108"
-          stroke="currentColor"
-          stroke-width="2"
-          marker-end="url(#arr)"
-        />
-        <line
-          x1="480"
-          y1="136"
-          x2="480"
-          y2="180"
-          stroke="currentColor"
-          stroke-width="2"
-          marker-end="url(#arr)"
-        />
-        <line
-          x1="540"
-          y1="208"
-          x2="580"
-          y2="208"
-          stroke="currentColor"
-          stroke-width="2"
-          marker-end="url(#arr)"
-        />
-      </svg>
+      <cf-diagram-canvas label="Business unit traffic reaches the container service through the VPN gateway and the shared network, and the service reads the database">
+        <cf-diagram-group label="On-premises network" border="dashed">
+          <cf-diagram-node
+            id="appendix1-users"
+            shape="stack"
+            label="Business unit users"
+            icon="users"
+          ></cf-diagram-node>
+        </cf-diagram-group>
+        <cf-diagram-group label="Cloud organization" color="1">
+          <cf-diagram-node
+            id="appendix1-gateway"
+            label="VPN gateway"
+            detail="Networking"
+            icon="shield"
+          ></cf-diagram-node>
+          <cf-diagram-node
+            id="appendix1-network"
+            label="Shared network"
+            detail="Networking"
+            icon="wifi"
+          ></cf-diagram-node>
+          <cf-diagram-node
+            id="appendix1-service"
+            label="Container service"
+            detail="Business unit project"
+            icon="server"
+          ></cf-diagram-node>
+          <cf-diagram-node
+            id="appendix1-data"
+            shape="cylinder"
+            label="Database"
+          ></cf-diagram-node>
+        </cf-diagram-group>
+        <cf-connector from="appendix1-users" to="appendix1-gateway"></cf-connector>
+        <cf-connector from="appendix1-gateway" to="appendix1-network"></cf-connector>
+        <cf-connector from="appendix1-network" to="appendix1-service"></cf-connector>
+        <cf-connector
+          from="appendix1-service"
+          to="appendix1-data"
+          arrows="both"
+        ></cf-connector>
+      </cf-diagram-canvas>
     </div>
   </div>
   <div class="cf-slide-frame__source">
@@ -1055,7 +862,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
   "name": "Diagram appendix",
   "args": {
-    "innerHTML": "<section\\n  class=\\"cf-slide-frame cf-appendix-slide\\"\\n  aria-labelledby=\\"slide-landing-zone-architecture-in-detail\\"\\n>\\n  <header class=\\"cf-slide-frame__header\\">\\n    <p class=\\"cf-slide-eyebrow\\">\\n      <span class=\\"cf-slide-eyebrow__label\\">Appendix C</span>\\n    </p>\\n    <h2\\n      class=\\"cf-slide-frame__title\\"\\n      id=\\"slide-landing-zone-architecture-in-detail\\"\\n    >\\n      Landing zone architecture in detail\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body \\">\\n    <div class=\\"cf-appendix-slide__diagram\\">\\n      <svg\\n        class=\\"cf-architecture-diagram-slide__canvas\\"\\n        viewBox=\\"0 0 720 270\\"\\n        role=\\"img\\"\\n        aria-label=\\"Business unit traffic reaches the container service through the VPN gateway and the shared network, and the service reads the database.\\"\\n      >\\n        <defs>\\n          <marker\\n            id=\\"arr\\"\\n            viewBox=\\"0 0 10 10\\"\\n            refX=\\"9\\"\\n            refY=\\"5\\"\\n            markerWidth=\\"7\\"\\n            markerHeight=\\"7\\"\\n            orient=\\"auto\\"\\n          >\\n            <path d=\\"M0 0L10 5L0 10z\\" fill=\\"currentColor\\" />\\n          </marker>\\n        </defs>\\n        <rect\\n          x=\\"8\\"\\n          y=\\"8\\"\\n          width=\\"190\\"\\n          height=\\"254\\"\\n          rx=\\"8\\"\\n          fill=\\"none\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"1.5\\"\\n          stroke-dasharray=\\"6 4\\"\\n        />\\n        <text\\n          x=\\"20\\"\\n          y=\\"30\\"\\n          font-size=\\"13\\"\\n          font-weight=\\"bold\\"\\n          fill=\\"currentColor\\"\\n        >\\n          On-premises network\\n        </text>\\n        <rect\\n          x=\\"226\\"\\n          y=\\"8\\"\\n          width=\\"486\\"\\n          height=\\"254\\"\\n          rx=\\"8\\"\\n          fill=\\"none\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"1.5\\"\\n          stroke-dasharray=\\"6 4\\"\\n        />\\n        <text\\n          x=\\"238\\"\\n          y=\\"30\\"\\n          font-size=\\"13\\"\\n          font-weight=\\"bold\\"\\n          fill=\\"currentColor\\"\\n        >\\n          Cloud organization\\n        </text>\\n        <rect\\n          x=\\"18\\"\\n          y=\\"80\\"\\n          width=\\"170\\"\\n          height=\\"56\\"\\n          rx=\\"6\\"\\n          fill=\\"none\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n        />\\n        <text\\n          x=\\"103\\"\\n          y=\\"106\\"\\n          text-anchor=\\"middle\\"\\n          font-size=\\"14\\"\\n          fill=\\"currentColor\\"\\n        >\\n          Business unit users\\n        </text>\\n        <text\\n          x=\\"103\\"\\n          y=\\"124\\"\\n          text-anchor=\\"middle\\"\\n          font-size=\\"11\\"\\n          fill=\\"currentColor\\"\\n        >\\n          Business unit network\\n        </text>\\n        <rect\\n          x=\\"246\\"\\n          y=\\"80\\"\\n          width=\\"120\\"\\n          height=\\"56\\"\\n          rx=\\"6\\"\\n          fill=\\"none\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n        />\\n        <text\\n          x=\\"306\\"\\n          y=\\"106\\"\\n          text-anchor=\\"middle\\"\\n          font-size=\\"14\\"\\n          fill=\\"currentColor\\"\\n        >\\n          VPN gateway\\n        </text>\\n        <text\\n          x=\\"306\\"\\n          y=\\"124\\"\\n          text-anchor=\\"middle\\"\\n          font-size=\\"11\\"\\n          fill=\\"currentColor\\"\\n        >\\n          Networking\\n        </text>\\n        <rect\\n          x=\\"420\\"\\n          y=\\"80\\"\\n          width=\\"120\\"\\n          height=\\"56\\"\\n          rx=\\"6\\"\\n          fill=\\"none\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n        />\\n        <text\\n          x=\\"480\\"\\n          y=\\"106\\"\\n          text-anchor=\\"middle\\"\\n          font-size=\\"14\\"\\n          fill=\\"currentColor\\"\\n        >\\n          Shared network\\n        </text>\\n        <text\\n          x=\\"480\\"\\n          y=\\"124\\"\\n          text-anchor=\\"middle\\"\\n          font-size=\\"11\\"\\n          fill=\\"currentColor\\"\\n        >\\n          Networking\\n        </text>\\n        <rect\\n          x=\\"420\\"\\n          y=\\"180\\"\\n          width=\\"120\\"\\n          height=\\"56\\"\\n          rx=\\"6\\"\\n          fill=\\"none\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n        />\\n        <text\\n          x=\\"480\\"\\n          y=\\"206\\"\\n          text-anchor=\\"middle\\"\\n          font-size=\\"14\\"\\n          fill=\\"currentColor\\"\\n        >\\n          Container service\\n        </text>\\n        <text\\n          x=\\"480\\"\\n          y=\\"224\\"\\n          text-anchor=\\"middle\\"\\n          font-size=\\"11\\"\\n          fill=\\"currentColor\\"\\n        >\\n          Business unit project\\n        </text>\\n        <rect\\n          x=\\"580\\"\\n          y=\\"170\\"\\n          width=\\"112\\"\\n          height=\\"76\\"\\n          rx=\\"6\\"\\n          fill=\\"none\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n        />\\n        <text\\n          x=\\"636\\"\\n          y=\\"206\\"\\n          text-anchor=\\"middle\\"\\n          font-size=\\"14\\"\\n          fill=\\"currentColor\\"\\n        >\\n          Database\\n        </text>\\n        <text\\n          x=\\"636\\"\\n          y=\\"224\\"\\n          text-anchor=\\"middle\\"\\n          font-size=\\"11\\"\\n          fill=\\"currentColor\\"\\n        >\\n          Business unit project\\n        </text>\\n        <line\\n          x1=\\"188\\"\\n          y1=\\"108\\"\\n          x2=\\"246\\"\\n          y2=\\"108\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n          marker-end=\\"url(#arr)\\"\\n        />\\n        <line\\n          x1=\\"366\\"\\n          y1=\\"108\\"\\n          x2=\\"420\\"\\n          y2=\\"108\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n          marker-end=\\"url(#arr)\\"\\n        />\\n        <line\\n          x1=\\"480\\"\\n          y1=\\"136\\"\\n          x2=\\"480\\"\\n          y2=\\"180\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n          marker-end=\\"url(#arr)\\"\\n        />\\n        <line\\n          x1=\\"540\\"\\n          y1=\\"208\\"\\n          x2=\\"580\\"\\n          y2=\\"208\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n          marker-end=\\"url(#arr)\\"\\n        />\\n      </svg>\\n    </div>\\n  </div>\\n  <div class=\\"cf-slide-frame__source\\">\\n    <p class=\\"cf-slide-source-line\\">\\n      <span class=\\"cf-slide-source-line__label\\">Source:</span> Platform team\\n      architecture sheet, October 31, 2026\\n    </p>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <div class=\\"cf-slide-footer__number\\">\\n      <p class=\\"cf-slide-number\\">Appendix C</p>\\n    </div>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-slide-frame cf-appendix-slide\\"\\n  aria-labelledby=\\"slide-landing-zone-architecture-in-detail\\"\\n>\\n  <header class=\\"cf-slide-frame__header\\">\\n    <p class=\\"cf-slide-eyebrow\\">\\n      <span class=\\"cf-slide-eyebrow__label\\">Appendix C</span>\\n    </p>\\n    <h2\\n      class=\\"cf-slide-frame__title\\"\\n      id=\\"slide-landing-zone-architecture-in-detail\\"\\n    >\\n      Landing zone architecture in detail\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body \\">\\n    <div class=\\"cf-appendix-slide__diagram\\">\\n      <cf-diagram-canvas label=\\"Business unit traffic reaches the container service through the VPN gateway and the shared network, and the service reads the database\\">\\n        <cf-diagram-group label=\\"On-premises network\\" border=\\"dashed\\">\\n          <cf-diagram-node\\n            id=\\"appendix1-users\\"\\n            shape=\\"stack\\"\\n            label=\\"Business unit users\\"\\n            icon=\\"users\\"\\n          ></cf-diagram-node>\\n        </cf-diagram-group>\\n        <cf-diagram-group label=\\"Cloud organization\\" color=\\"1\\">\\n          <cf-diagram-node\\n            id=\\"appendix1-gateway\\"\\n            label=\\"VPN gateway\\"\\n            detail=\\"Networking\\"\\n            icon=\\"shield\\"\\n          ></cf-diagram-node>\\n          <cf-diagram-node\\n            id=\\"appendix1-network\\"\\n            label=\\"Shared network\\"\\n            detail=\\"Networking\\"\\n            icon=\\"wifi\\"\\n          ></cf-diagram-node>\\n          <cf-diagram-node\\n            id=\\"appendix1-service\\"\\n            label=\\"Container service\\"\\n            detail=\\"Business unit project\\"\\n            icon=\\"server\\"\\n          ></cf-diagram-node>\\n          <cf-diagram-node\\n            id=\\"appendix1-data\\"\\n            shape=\\"cylinder\\"\\n            label=\\"Database\\"\\n          ></cf-diagram-node>\\n        </cf-diagram-group>\\n        <cf-connector from=\\"appendix1-users\\" to=\\"appendix1-gateway\\"></cf-connector>\\n        <cf-connector from=\\"appendix1-gateway\\" to=\\"appendix1-network\\"></cf-connector>\\n        <cf-connector from=\\"appendix1-network\\" to=\\"appendix1-service\\"></cf-connector>\\n        <cf-connector\\n          from=\\"appendix1-service\\"\\n          to=\\"appendix1-data\\"\\n          arrows=\\"both\\"\\n        ></cf-connector>\\n      </cf-diagram-canvas>\\n    </div>\\n  </div>\\n  <div class=\\"cf-slide-frame__source\\">\\n    <p class=\\"cf-slide-source-line\\">\\n      <span class=\\"cf-slide-source-line__label\\">Source:</span> Platform team\\n      architecture sheet, October 31, 2026\\n    </p>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <div class=\\"cf-slide-footer__number\\">\\n      <p class=\\"cf-slide-number\\">Appendix C</p>\\n    </div>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -1114,449 +921,78 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   <div class="cf-slide-frame__body ">
     <div class="cf-architecture-diagram-slide__layout cf-architecture-diagram-slide__layout--steps">
       <div class="cf-architecture-diagram-slide__diagram">
-        <svg
-          class="cf-architecture-diagram-slide__canvas"
-          viewBox="0 0 768 250"
-          role="img"
-          aria-label="Business unit traffic reaches the container service through the VPN gateway and the shared network, and the service reads the database."
-        >
-          <defs>
-            <marker
-              id="ads1-flow"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path class="cf-connector__arrowhead" d="M0 0L10 5L0 10z"></path>
-            </marker>
-            <marker
-              id="ads1-bidir"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path class="cf-connector__arrowhead" d="M0 0L10 5L0 10z"></path>
-            </marker>
-          </defs>
-          <g class="cf-connector">
-            <rect
-              style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4"
-              x="8"
-              y="8"
-              width="206"
-              height="234"
-            ></rect>
-            <text
-              style="fill: var(--cf-color-text-secondary); font: var(--cf-type-label-sm-font-weight) var(--cf-type-label-sm-font-size) var(--cf-type-label-sm-font-family); dominant-baseline: central"
-              x="22"
-              y="28"
-            >
-              On-premises network
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4"
-              x="264"
-              y="8"
-              width="496"
-              height="234"
-            ></rect>
-            <text
-              style="fill: var(--cf-color-text-secondary); font: var(--cf-type-label-sm-font-weight) var(--cf-type-label-sm-font-size) var(--cf-type-label-sm-font-family); dominant-baseline: central"
-              x="278"
-              y="28"
-            >
-              Cloud organization
-            </text>
-          </g>
-          <g class="cf-connector">
-            <path
-              class="cf-connector__line"
-              d="M200 84 L280 84"
-              marker-end="url(#ads1-flow)"
-            ></path>
-          </g>
-          <g class="cf-connector">
-            <path
-              class="cf-connector__line"
-              d="M392 84 L432 84"
-              marker-end="url(#ads1-flow)"
-            ></path>
-          </g>
-          <g class="cf-connector">
-            <path
-              class="cf-connector__line"
-              d="M498 112 L498 160"
-              marker-end="url(#ads1-flow)"
-            ></path>
-          </g>
-          <g class="cf-connector">
-            <path
-              class="cf-connector__line"
-              d="M564 188 L616 188"
-              marker-start="url(#ads1-bidir)"
-              marker-end="url(#ads1-bidir)"
-            ></path>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="24"
-              y="50"
-              width="182"
-              height="56"
-            ></rect>
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="18"
-              y="56"
-              width="182"
-              height="56"
-            ></rect>
-            <svg x="32" y="73" width="22" height="22" overflow="visible">
-              <svg
-                color="var(--cf-color-text-secondary)"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                style="stroke-width: var(--cf-icon-stroke-width); stroke-linecap: var(--cf-icon-line-cap); stroke-linejoin: var(--cf-icon-line-join)"
-                role="presentation"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-              </svg>
-            </svg>
-            <text class="cf-connector__label" x="129" y="76.5">
-              Business unit users
-            </text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="129"
-              y="92.5"
-            >
-              Business unit network
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="280"
-              y="56"
-              width="112"
-              height="56"
-            ></rect>
-            <text class="cf-connector__label" x="336" y="76.5">
-              VPN gateway
-            </text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="336"
-              y="92.5"
-            >
-              Networking
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="432"
-              y="56"
-              width="132"
-              height="56"
-            ></rect>
-            <text class="cf-connector__label" x="498" y="76.5">
-              Shared network
-            </text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="498"
-              y="92.5"
-            >
-              Networking
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="432"
-              y="160"
-              width="132"
-              height="56"
-            ></rect>
-            <text class="cf-connector__label" x="498" y="180.5">
-              Container service
-            </text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="498"
-              y="196.5"
-            >
-              Business unit project
-            </text>
-          </g>
-          <g class="cf-connector">
-            <path
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)"
-              d="M616 159 A68 9 0 0 1 752 159 V217 A68 9 0 0 1 616 217 Z"
-            ></path>
-            <path
-              style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)"
-              d="M616 159 A68 9 0 0 0 752 159"
-            ></path>
-            <text class="cf-connector__label" x="684" y="185.5">Database</text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="684"
-              y="201.5"
-            >
-              Business unit project
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              fill="var(--cf-color-background-canvas)"
-              x="222.1"
-              y="48"
-              width="33.8"
-              height="20"
-            ></rect>
-            <text class="cf-connector__label" x="239" y="58">VPN</text>
-          </g>
-          <g class="cf-connector">
-            <circle class="cf-connector__step-circle" cx="239" cy="104" r="12"></circle>
-            <text class="cf-connector__step-number" x="239" y="104">1</text>
-          </g>
-          <g class="cf-connector">
-            <circle class="cf-connector__step-circle" cx="412" cy="84" r="12"></circle>
-            <text class="cf-connector__step-number" x="412" y="84">2</text>
-          </g>
-          <g class="cf-connector">
-            <circle class="cf-connector__step-circle" cx="498" cy="136" r="12"></circle>
-            <text class="cf-connector__step-number" x="498" y="136">3</text>
-          </g>
-          <g class="cf-connector">
-            <circle class="cf-connector__step-circle" cx="590" cy="188" r="12"></circle>
-            <text class="cf-connector__step-number" x="590" y="188">4</text>
-          </g>
-        </svg>
-        <div class="cf-diagram-legend" role="group" aria-label="Diagram legend">
-          <div class="cf-diagram-legend__group">
-            <p class="cf-diagram-legend__title">Legend</p>
-            <ul
-              class="cf-diagram-legend__list cf-diagram-legend__list--columns"
-              role="list"
-              aria-label="Legend"
-            >
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <rect
-                      style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-                      x="2"
-                      y="2"
-                      width="48"
-                      height="22"
-                    ></rect>
-                    <svg x="17" y="4" width="18" height="18" overflow="visible">
-                      <svg
-                        color="var(--cf-color-text-secondary)"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        style="stroke-width: var(--cf-icon-stroke-width); stroke-linecap: var(--cf-icon-line-cap); stroke-linejoin: var(--cf-icon-line-join)"
-                        role="presentation"
-                        aria-hidden="true"
-                        focusable="false"
-                      >
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-                      </svg>
-                    </svg>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Person or group</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <rect
-                      style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-                      x="2"
-                      y="4"
-                      width="48"
-                      height="18"
-                    ></rect>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Service</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <path
-                      style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)"
-                      d="M10 7 A16 5 0 0 1 42 7 V19 A16 5 0 0 1 10 19 Z"
-                    ></path>
-                    <path
-                      style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)"
-                      d="M10 7 A16 5 0 0 0 42 7"
-                    ></path>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Data store</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <defs>
-                    <marker
-                      id="ads1l-flow"
-                      viewBox="0 0 10 10"
-                      refX="9"
-                      refY="5"
-                      markerWidth="7"
-                      markerHeight="7"
-                      orient="auto-start-reverse"
-                    >
-                      <path class="cf-connector__arrowhead" d="M0 0L10 5L0 10z"></path>
-                    </marker>
-                  </defs>
-                  <g class="cf-connector">
-                    <path
-                      class="cf-connector__line"
-                      d="M2 13 L48 13"
-                      marker-end="url(#ads1l-flow)"
-                    ></path>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Data flow</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <defs>
-                    <marker
-                      id="ads1l-bidir"
-                      viewBox="0 0 10 10"
-                      refX="9"
-                      refY="5"
-                      markerWidth="7"
-                      markerHeight="7"
-                      orient="auto-start-reverse"
-                    >
-                      <path class="cf-connector__arrowhead" d="M0 0L10 5L0 10z"></path>
-                    </marker>
-                  </defs>
-                  <g class="cf-connector">
-                    <path
-                      class="cf-connector__line"
-                      d="M6 13 L46 13"
-                      marker-start="url(#ads1l-bidir)"
-                      marker-end="url(#ads1l-bidir)"
-                    ></path>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Two-way flow</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <rect
-                      style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4"
-                      x="2"
-                      y="3"
-                      width="48"
-                      height="20"
-                    ></rect>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Environment</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <rect
-                      style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4"
-                      x="2"
-                      y="3"
-                      width="48"
-                      height="20"
-                    ></rect>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Other zone</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <circle
-                      class="cf-connector__step-circle"
-                      cx="26"
-                      cy="13"
-                      r="10"
-                    ></circle>
-                    <text class="cf-connector__step-number" x="26" y="13">
-                      1
-                    </text>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Step number</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <cf-diagram-canvas label="Business unit traffic reaches the container service through the VPN gateway and the shared network, and the service reads the database">
+          <cf-diagram-group label="On-premises network" border="dashed">
+            <cf-diagram-node
+              id="slide1-users"
+              shape="stack"
+              label="Users"
+              icon="users"
+            ></cf-diagram-node>
+          </cf-diagram-group>
+          <cf-diagram-group label="Cloud organization" color="1">
+            <cf-diagram-node
+              id="slide1-gateway"
+              style="grid-area: 1 / 1"
+              label="VPN gateway"
+              detail="Networking"
+              icon="shield"
+            ></cf-diagram-node>
+            <cf-diagram-node
+              id="slide1-network"
+              style="grid-area: 1 / 2"
+              label="Shared network"
+              detail="Networking"
+              icon="wifi"
+            ></cf-diagram-node>
+            <cf-diagram-node
+              id="slide1-service"
+              style="grid-area: 2 / 2"
+              label="Container service"
+              detail="Project"
+              icon="server"
+            ></cf-diagram-node>
+            <cf-diagram-node
+              id="slide1-data"
+              style="grid-area: 2 / 1"
+              shape="cylinder"
+              label="Database"
+            ></cf-diagram-node>
+          </cf-diagram-group>
+          <cf-connector from="slide1-users" to="slide1-gateway" step="1"></cf-connector>
+          <cf-connector from="slide1-gateway" to="slide1-network" step="2"></cf-connector>
+          <cf-connector
+            from="slide1-network"
+            to="slide1-service"
+            from-side="bottom"
+            to-side="top"
+            step="3"
+          ></cf-connector>
+          <cf-connector
+            from="slide1-service"
+            to="slide1-data"
+            from-side="start"
+            to-side="end"
+            arrows="both"
+            step="4"
+          ></cf-connector>
+        </cf-diagram-canvas>
+        <cf-diagram-legend label="Legend">
+          <cf-diagram-legend-item
+            label="Group of people"
+            shape="stack"
+            icon="users"
+          ></cf-diagram-legend-item>
+          <cf-diagram-legend-item label="Service"></cf-diagram-legend-item>
+          <cf-diagram-legend-item label="Data store" shape="cylinder"></cf-diagram-legend-item>
+          <cf-diagram-legend-item label="Data" symbol="connector"></cf-diagram-legend-item>
+          <cf-diagram-legend-item
+            label="Both ways"
+            symbol="connector"
+            arrows="both"
+          ></cf-diagram-legend-item>
+          <cf-diagram-legend-item label="Number of a step" symbol="step"></cf-diagram-legend-item>
+        </cf-diagram-legend>
       </div>
       <ol class="cf-architecture-diagram-slide__steps" aria-label="Steps">
         <li class="cf-architecture-diagram-slide__step">
@@ -1595,412 +1031,56 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   <div class="cf-slide-frame__body ">
     <div class="cf-architecture-diagram-slide__layout">
       <div class="cf-architecture-diagram-slide__diagram">
-        <svg
-          class="cf-architecture-diagram-slide__canvas"
-          viewBox="0 0 768 250"
-          role="img"
-          aria-label="Two zones: the on-premises network and the cloud organization."
-        >
-          <defs>
-            <marker
-              id="ads2-flow"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path class="cf-connector__arrowhead" d="M0 0L10 5L0 10z"></path>
-            </marker>
-            <marker
-              id="ads2-bidir"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path class="cf-connector__arrowhead" d="M0 0L10 5L0 10z"></path>
-            </marker>
-          </defs>
-          <g class="cf-connector">
-            <rect
-              style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4"
-              x="8"
-              y="8"
-              width="206"
-              height="234"
-            ></rect>
-            <text
-              style="fill: var(--cf-color-text-secondary); font: var(--cf-type-label-sm-font-weight) var(--cf-type-label-sm-font-size) var(--cf-type-label-sm-font-family); dominant-baseline: central"
-              x="22"
-              y="28"
-            >
-              On-premises network
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4"
-              x="264"
-              y="8"
-              width="496"
-              height="234"
-            ></rect>
-            <text
-              style="fill: var(--cf-color-text-secondary); font: var(--cf-type-label-sm-font-weight) var(--cf-type-label-sm-font-size) var(--cf-type-label-sm-font-family); dominant-baseline: central"
-              x="278"
-              y="28"
-            >
-              Cloud organization
-            </text>
-          </g>
-          <g class="cf-connector">
-            <path
-              class="cf-connector__line"
-              d="M200 84 L280 84"
-              marker-end="url(#ads2-flow)"
-            ></path>
-          </g>
-          <g class="cf-connector">
-            <path
-              class="cf-connector__line"
-              d="M392 84 L432 84"
-              marker-end="url(#ads2-flow)"
-            ></path>
-          </g>
-          <g class="cf-connector">
-            <path
-              class="cf-connector__line"
-              d="M498 112 L498 160"
-              marker-end="url(#ads2-flow)"
-            ></path>
-          </g>
-          <g class="cf-connector">
-            <path
-              class="cf-connector__line"
-              d="M564 188 L616 188"
-              marker-start="url(#ads2-bidir)"
-              marker-end="url(#ads2-bidir)"
-            ></path>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="24"
-              y="50"
-              width="182"
-              height="56"
-            ></rect>
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="18"
-              y="56"
-              width="182"
-              height="56"
-            ></rect>
-            <svg x="32" y="73" width="22" height="22" overflow="visible">
-              <svg
-                color="var(--cf-color-text-secondary)"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                style="stroke-width: var(--cf-icon-stroke-width); stroke-linecap: var(--cf-icon-line-cap); stroke-linejoin: var(--cf-icon-line-join)"
-                role="presentation"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-              </svg>
-            </svg>
-            <text class="cf-connector__label" x="129" y="76.5">
-              Business unit users
-            </text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="129"
-              y="92.5"
-            >
-              Business unit network
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="280"
-              y="56"
-              width="112"
-              height="56"
-            ></rect>
-            <text class="cf-connector__label" x="336" y="76.5">
-              VPN gateway
-            </text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="336"
-              y="92.5"
-            >
-              Networking
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="432"
-              y="56"
-              width="132"
-              height="56"
-            ></rect>
-            <text class="cf-connector__label" x="498" y="76.5">
-              Shared network
-            </text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="498"
-              y="92.5"
-            >
-              Networking
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="432"
-              y="160"
-              width="132"
-              height="56"
-            ></rect>
-            <text class="cf-connector__label" x="498" y="180.5">
-              Container service
-            </text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="498"
-              y="196.5"
-            >
-              Business unit project
-            </text>
-          </g>
-          <g class="cf-connector">
-            <path
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)"
-              d="M616 159 A68 9 0 0 1 752 159 V217 A68 9 0 0 1 616 217 Z"
-            ></path>
-            <path
-              style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)"
-              d="M616 159 A68 9 0 0 0 752 159"
-            ></path>
-            <text class="cf-connector__label" x="684" y="185.5">Database</text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="684"
-              y="201.5"
-            >
-              Business unit project
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              fill="var(--cf-color-background-canvas)"
-              x="222.1"
-              y="48"
-              width="33.8"
-              height="20"
-            ></rect>
-            <text class="cf-connector__label" x="239" y="58">VPN</text>
-          </g>
-        </svg>
-        <div class="cf-diagram-legend" role="group" aria-label="Diagram legend">
-          <div class="cf-diagram-legend__group">
-            <p class="cf-diagram-legend__title">Legend</p>
-            <ul
-              class="cf-diagram-legend__list cf-diagram-legend__list--columns"
-              role="list"
-              aria-label="Legend"
-            >
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <rect
-                      style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-                      x="2"
-                      y="2"
-                      width="48"
-                      height="22"
-                    ></rect>
-                    <svg x="17" y="4" width="18" height="18" overflow="visible">
-                      <svg
-                        color="var(--cf-color-text-secondary)"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        style="stroke-width: var(--cf-icon-stroke-width); stroke-linecap: var(--cf-icon-line-cap); stroke-linejoin: var(--cf-icon-line-join)"
-                        role="presentation"
-                        aria-hidden="true"
-                        focusable="false"
-                      >
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-                      </svg>
-                    </svg>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Person or group</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <rect
-                      style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-                      x="2"
-                      y="4"
-                      width="48"
-                      height="18"
-                    ></rect>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Service</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <path
-                      style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)"
-                      d="M10 7 A16 5 0 0 1 42 7 V19 A16 5 0 0 1 10 19 Z"
-                    ></path>
-                    <path
-                      style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)"
-                      d="M10 7 A16 5 0 0 0 42 7"
-                    ></path>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Data store</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <defs>
-                    <marker
-                      id="ads2l-flow"
-                      viewBox="0 0 10 10"
-                      refX="9"
-                      refY="5"
-                      markerWidth="7"
-                      markerHeight="7"
-                      orient="auto-start-reverse"
-                    >
-                      <path class="cf-connector__arrowhead" d="M0 0L10 5L0 10z"></path>
-                    </marker>
-                  </defs>
-                  <g class="cf-connector">
-                    <path
-                      class="cf-connector__line"
-                      d="M2 13 L48 13"
-                      marker-end="url(#ads2l-flow)"
-                    ></path>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Data flow</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <defs>
-                    <marker
-                      id="ads2l-bidir"
-                      viewBox="0 0 10 10"
-                      refX="9"
-                      refY="5"
-                      markerWidth="7"
-                      markerHeight="7"
-                      orient="auto-start-reverse"
-                    >
-                      <path class="cf-connector__arrowhead" d="M0 0L10 5L0 10z"></path>
-                    </marker>
-                  </defs>
-                  <g class="cf-connector">
-                    <path
-                      class="cf-connector__line"
-                      d="M6 13 L46 13"
-                      marker-start="url(#ads2l-bidir)"
-                      marker-end="url(#ads2l-bidir)"
-                    ></path>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Two-way flow</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <rect
-                      style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4"
-                      x="2"
-                      y="3"
-                      width="48"
-                      height="20"
-                    ></rect>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Environment</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <rect
-                      style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4"
-                      x="2"
-                      y="3"
-                      width="48"
-                      height="20"
-                    ></rect>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Other zone</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <cf-diagram-canvas label="Two zones: the on-premises network and the cloud organization">
+          <cf-diagram-group label="On-premises network" border="dashed">
+            <cf-diagram-node
+              id="slide2-users"
+              shape="stack"
+              label="Business unit users"
+              icon="users"
+            ></cf-diagram-node>
+          </cf-diagram-group>
+          <cf-diagram-group label="Cloud organization" color="1">
+            <cf-diagram-node
+              id="slide2-gateway"
+              label="VPN gateway"
+              detail="Networking"
+              icon="shield"
+            ></cf-diagram-node>
+            <cf-diagram-node
+              id="slide2-network"
+              label="Shared network"
+              detail="Networking"
+              icon="wifi"
+            ></cf-diagram-node>
+            <cf-diagram-node
+              id="slide2-service"
+              label="Container service"
+              detail="Business unit project"
+              icon="server"
+            ></cf-diagram-node>
+            <cf-diagram-node id="slide2-data" shape="cylinder" label="Database"></cf-diagram-node>
+          </cf-diagram-group>
+          <cf-connector from="slide2-users" to="slide2-gateway"></cf-connector>
+          <cf-connector from="slide2-gateway" to="slide2-network"></cf-connector>
+          <cf-connector from="slide2-network" to="slide2-service"></cf-connector>
+          <cf-connector from="slide2-service" to="slide2-data" arrows="both"></cf-connector>
+        </cf-diagram-canvas>
+        <cf-diagram-legend label="Legend">
+          <cf-diagram-legend-item
+            label="Group of people"
+            shape="stack"
+            icon="users"
+          ></cf-diagram-legend-item>
+          <cf-diagram-legend-item label="Service"></cf-diagram-legend-item>
+          <cf-diagram-legend-item label="Data store" shape="cylinder"></cf-diagram-legend-item>
+          <cf-diagram-legend-item label="Data" symbol="connector"></cf-diagram-legend-item>
+          <cf-diagram-legend-item
+            label="Both ways"
+            symbol="connector"
+            arrows="both"
+          ></cf-diagram-legend-item>
+        </cf-diagram-legend>
       </div>
     </div>
   </div>
@@ -2025,449 +1105,78 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   <div class="cf-slide-frame__body ">
     <div class="cf-architecture-diagram-slide__layout cf-architecture-diagram-slide__layout--steps">
       <div class="cf-architecture-diagram-slide__diagram">
-        <svg
-          class="cf-architecture-diagram-slide__canvas"
-          viewBox="0 0 768 250"
-          role="img"
-          aria-label="Business unit traffic reaches the container service through the VPN gateway and the shared network, and the service reads the database."
-        >
-          <defs>
-            <marker
-              id="ads3-flow"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path class="cf-connector__arrowhead" d="M0 0L10 5L0 10z"></path>
-            </marker>
-            <marker
-              id="ads3-bidir"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path class="cf-connector__arrowhead" d="M0 0L10 5L0 10z"></path>
-            </marker>
-          </defs>
-          <g class="cf-connector">
-            <rect
-              style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4"
-              x="8"
-              y="8"
-              width="206"
-              height="234"
-            ></rect>
-            <text
-              style="fill: var(--cf-color-text-secondary); font: var(--cf-type-label-sm-font-weight) var(--cf-type-label-sm-font-size) var(--cf-type-label-sm-font-family); dominant-baseline: central"
-              x="22"
-              y="28"
-            >
-              On-premises network
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4"
-              x="264"
-              y="8"
-              width="496"
-              height="234"
-            ></rect>
-            <text
-              style="fill: var(--cf-color-text-secondary); font: var(--cf-type-label-sm-font-weight) var(--cf-type-label-sm-font-size) var(--cf-type-label-sm-font-family); dominant-baseline: central"
-              x="278"
-              y="28"
-            >
-              Cloud organization
-            </text>
-          </g>
-          <g class="cf-connector">
-            <path
-              class="cf-connector__line"
-              d="M200 84 L280 84"
-              marker-end="url(#ads3-flow)"
-            ></path>
-          </g>
-          <g class="cf-connector">
-            <path
-              class="cf-connector__line"
-              d="M392 84 L432 84"
-              marker-end="url(#ads3-flow)"
-            ></path>
-          </g>
-          <g class="cf-connector">
-            <path
-              class="cf-connector__line"
-              d="M498 112 L498 160"
-              marker-end="url(#ads3-flow)"
-            ></path>
-          </g>
-          <g class="cf-connector">
-            <path
-              class="cf-connector__line"
-              d="M564 188 L616 188"
-              marker-start="url(#ads3-bidir)"
-              marker-end="url(#ads3-bidir)"
-            ></path>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="24"
-              y="50"
-              width="182"
-              height="56"
-            ></rect>
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="18"
-              y="56"
-              width="182"
-              height="56"
-            ></rect>
-            <svg x="32" y="73" width="22" height="22" overflow="visible">
-              <svg
-                color="var(--cf-color-text-secondary)"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                style="stroke-width: var(--cf-icon-stroke-width); stroke-linecap: var(--cf-icon-line-cap); stroke-linejoin: var(--cf-icon-line-join)"
-                role="presentation"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-              </svg>
-            </svg>
-            <text class="cf-connector__label" x="129" y="76.5">
-              Business unit users
-            </text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="129"
-              y="92.5"
-            >
-              Business unit network
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="280"
-              y="56"
-              width="112"
-              height="56"
-            ></rect>
-            <text class="cf-connector__label" x="336" y="76.5">
-              VPN gateway
-            </text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="336"
-              y="92.5"
-            >
-              Networking
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="432"
-              y="56"
-              width="132"
-              height="56"
-            ></rect>
-            <text class="cf-connector__label" x="498" y="76.5">
-              Shared network
-            </text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="498"
-              y="92.5"
-            >
-              Networking
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-              x="432"
-              y="160"
-              width="132"
-              height="56"
-            ></rect>
-            <text class="cf-connector__label" x="498" y="180.5">
-              Container service
-            </text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="498"
-              y="196.5"
-            >
-              Business unit project
-            </text>
-          </g>
-          <g class="cf-connector">
-            <path
-              style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)"
-              d="M616 159 A68 9 0 0 1 752 159 V217 A68 9 0 0 1 616 217 Z"
-            ></path>
-            <path
-              style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)"
-              d="M616 159 A68 9 0 0 0 752 159"
-            ></path>
-            <text class="cf-connector__label" x="684" y="185.5">Database</text>
-            <text
-              class="cf-connector__label"
-              style="fill: var(--cf-color-text-secondary)"
-              x="684"
-              y="201.5"
-            >
-              Business unit project
-            </text>
-          </g>
-          <g class="cf-connector">
-            <rect
-              fill="var(--cf-color-background-canvas)"
-              x="222.1"
-              y="48"
-              width="33.8"
-              height="20"
-            ></rect>
-            <text class="cf-connector__label" x="239" y="58">VPN</text>
-          </g>
-          <g class="cf-connector">
-            <circle class="cf-connector__step-circle" cx="239" cy="104" r="12"></circle>
-            <text class="cf-connector__step-number" x="239" y="104">1</text>
-          </g>
-          <g class="cf-connector">
-            <circle class="cf-connector__step-circle" cx="412" cy="84" r="12"></circle>
-            <text class="cf-connector__step-number" x="412" y="84">2</text>
-          </g>
-          <g class="cf-connector">
-            <circle class="cf-connector__step-circle" cx="498" cy="136" r="12"></circle>
-            <text class="cf-connector__step-number" x="498" y="136">3</text>
-          </g>
-          <g class="cf-connector">
-            <circle class="cf-connector__step-circle" cx="590" cy="188" r="12"></circle>
-            <text class="cf-connector__step-number" x="590" y="188">4</text>
-          </g>
-        </svg>
-        <div class="cf-diagram-legend" role="group" aria-label="Diagram legend">
-          <div class="cf-diagram-legend__group">
-            <p class="cf-diagram-legend__title">Legend</p>
-            <ul
-              class="cf-diagram-legend__list cf-diagram-legend__list--columns"
-              role="list"
-              aria-label="Legend"
-            >
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <rect
-                      style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-                      x="2"
-                      y="2"
-                      width="48"
-                      height="22"
-                    ></rect>
-                    <svg x="17" y="4" width="18" height="18" overflow="visible">
-                      <svg
-                        color="var(--cf-color-text-secondary)"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        style="stroke-width: var(--cf-icon-stroke-width); stroke-linecap: var(--cf-icon-line-cap); stroke-linejoin: var(--cf-icon-line-join)"
-                        role="presentation"
-                        aria-hidden="true"
-                        focusable="false"
-                      >
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-                      </svg>
-                    </svg>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Person or group</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <rect
-                      style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))"
-                      x="2"
-                      y="4"
-                      width="48"
-                      height="18"
-                    ></rect>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Service</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <path
-                      style="fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)"
-                      d="M10 7 A16 5 0 0 1 42 7 V19 A16 5 0 0 1 10 19 Z"
-                    ></path>
-                    <path
-                      style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)"
-                      d="M10 7 A16 5 0 0 0 42 7"
-                    ></path>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Data store</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <defs>
-                    <marker
-                      id="ads3l-flow"
-                      viewBox="0 0 10 10"
-                      refX="9"
-                      refY="5"
-                      markerWidth="7"
-                      markerHeight="7"
-                      orient="auto-start-reverse"
-                    >
-                      <path class="cf-connector__arrowhead" d="M0 0L10 5L0 10z"></path>
-                    </marker>
-                  </defs>
-                  <g class="cf-connector">
-                    <path
-                      class="cf-connector__line"
-                      d="M2 13 L48 13"
-                      marker-end="url(#ads3l-flow)"
-                    ></path>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Data flow</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <defs>
-                    <marker
-                      id="ads3l-bidir"
-                      viewBox="0 0 10 10"
-                      refX="9"
-                      refY="5"
-                      markerWidth="7"
-                      markerHeight="7"
-                      orient="auto-start-reverse"
-                    >
-                      <path class="cf-connector__arrowhead" d="M0 0L10 5L0 10z"></path>
-                    </marker>
-                  </defs>
-                  <g class="cf-connector">
-                    <path
-                      class="cf-connector__line"
-                      d="M6 13 L46 13"
-                      marker-start="url(#ads3l-bidir)"
-                      marker-end="url(#ads3l-bidir)"
-                    ></path>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Two-way flow</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <rect
-                      style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4"
-                      x="2"
-                      y="3"
-                      width="48"
-                      height="20"
-                    ></rect>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Environment</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <rect
-                      style="fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4"
-                      x="2"
-                      y="3"
-                      width="48"
-                      height="20"
-                    ></rect>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Other zone</span>
-              </li>
-              <li class="cf-diagram-legend__item">
-                <svg
-                  class="cf-diagram-legend__symbol"
-                  viewBox="0 0 52 26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <g class="cf-connector">
-                    <circle
-                      class="cf-connector__step-circle"
-                      cx="26"
-                      cy="13"
-                      r="10"
-                    ></circle>
-                    <text class="cf-connector__step-number" x="26" y="13">
-                      1
-                    </text>
-                  </g>
-                </svg>
-                <span class="cf-diagram-legend__label">Step number</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <cf-diagram-canvas label="Business unit traffic reaches the container service through the VPN gateway and the shared network, and the service reads the database">
+          <cf-diagram-group label="On-premises network" border="dashed">
+            <cf-diagram-node
+              id="slide3-users"
+              shape="stack"
+              label="Users"
+              icon="users"
+            ></cf-diagram-node>
+          </cf-diagram-group>
+          <cf-diagram-group label="Cloud organization" color="1">
+            <cf-diagram-node
+              id="slide3-gateway"
+              style="grid-area: 1 / 1"
+              label="VPN gateway"
+              detail="Networking"
+              icon="shield"
+            ></cf-diagram-node>
+            <cf-diagram-node
+              id="slide3-network"
+              style="grid-area: 1 / 2"
+              label="Shared network"
+              detail="Networking"
+              icon="wifi"
+            ></cf-diagram-node>
+            <cf-diagram-node
+              id="slide3-service"
+              style="grid-area: 2 / 2"
+              label="Container service"
+              detail="Project"
+              icon="server"
+            ></cf-diagram-node>
+            <cf-diagram-node
+              id="slide3-data"
+              style="grid-area: 2 / 1"
+              shape="cylinder"
+              label="Database"
+            ></cf-diagram-node>
+          </cf-diagram-group>
+          <cf-connector from="slide3-users" to="slide3-gateway" step="1"></cf-connector>
+          <cf-connector from="slide3-gateway" to="slide3-network" step="2"></cf-connector>
+          <cf-connector
+            from="slide3-network"
+            to="slide3-service"
+            from-side="bottom"
+            to-side="top"
+            step="3"
+          ></cf-connector>
+          <cf-connector
+            from="slide3-service"
+            to="slide3-data"
+            from-side="start"
+            to-side="end"
+            arrows="both"
+            step="4"
+          ></cf-connector>
+        </cf-diagram-canvas>
+        <cf-diagram-legend label="Legend">
+          <cf-diagram-legend-item
+            label="Group of people"
+            shape="stack"
+            icon="users"
+          ></cf-diagram-legend-item>
+          <cf-diagram-legend-item label="Service"></cf-diagram-legend-item>
+          <cf-diagram-legend-item label="Data store" shape="cylinder"></cf-diagram-legend-item>
+          <cf-diagram-legend-item label="Data" symbol="connector"></cf-diagram-legend-item>
+          <cf-diagram-legend-item
+            label="Both ways"
+            symbol="connector"
+            arrows="both"
+          ></cf-diagram-legend-item>
+          <cf-diagram-legend-item label="Number of a step" symbol="step"></cf-diagram-legend-item>
+        </cf-diagram-legend>
       </div>
       <ol class="cf-architecture-diagram-slide__steps" aria-label="Steps">
         <li class="cf-architecture-diagram-slide__step">
@@ -2494,7 +1203,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 </section>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},nt=[`Sample1`,`Sample2`,`Sample3`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
   "name": "Diagram with step list",
   "args": {
-    "innerHTML": "<section\\n  class=\\"cf-slide-frame cf-architecture-diagram-slide\\"\\n  aria-labelledby=\\"slide-business-unit-traffic-reaches-on-premise\\"\\n>\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2\\n      class=\\"cf-slide-frame__title\\"\\n      id=\\"slide-business-unit-traffic-reaches-on-premise\\"\\n    >\\n      Business unit traffic reaches on-premises systems through the shared\\n      network\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body \\">\\n    <div class=\\"cf-architecture-diagram-slide__layout cf-architecture-diagram-slide__layout--steps\\">\\n      <div class=\\"cf-architecture-diagram-slide__diagram\\">\\n        <svg\\n          class=\\"cf-architecture-diagram-slide__canvas\\"\\n          viewBox=\\"0 0 768 250\\"\\n          role=\\"img\\"\\n          aria-label=\\"Business unit traffic reaches the container service through the VPN gateway and the shared network, and the service reads the database.\\"\\n        >\\n          <defs>\\n            <marker\\n              id=\\"ads1-flow\\"\\n              viewBox=\\"0 0 10 10\\"\\n              refX=\\"9\\"\\n              refY=\\"5\\"\\n              markerWidth=\\"7\\"\\n              markerHeight=\\"7\\"\\n              orient=\\"auto-start-reverse\\"\\n            >\\n              <path class=\\"cf-connector__arrowhead\\" d=\\"M0 0L10 5L0 10z\\"></path>\\n            </marker>\\n            <marker\\n              id=\\"ads1-bidir\\"\\n              viewBox=\\"0 0 10 10\\"\\n              refX=\\"9\\"\\n              refY=\\"5\\"\\n              markerWidth=\\"7\\"\\n              markerHeight=\\"7\\"\\n              orient=\\"auto-start-reverse\\"\\n            >\\n              <path class=\\"cf-connector__arrowhead\\" d=\\"M0 0L10 5L0 10z\\"></path>\\n            </marker>\\n          </defs>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4\\"\\n              x=\\"8\\"\\n              y=\\"8\\"\\n              width=\\"206\\"\\n              height=\\"234\\"\\n            ></rect>\\n            <text\\n              style=\\"fill: var(--cf-color-text-secondary); font: var(--cf-type-label-sm-font-weight) var(--cf-type-label-sm-font-size) var(--cf-type-label-sm-font-family); dominant-baseline: central\\"\\n              x=\\"22\\"\\n              y=\\"28\\"\\n            >\\n              On-premises network\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4\\"\\n              x=\\"264\\"\\n              y=\\"8\\"\\n              width=\\"496\\"\\n              height=\\"234\\"\\n            ></rect>\\n            <text\\n              style=\\"fill: var(--cf-color-text-secondary); font: var(--cf-type-label-sm-font-weight) var(--cf-type-label-sm-font-size) var(--cf-type-label-sm-font-family); dominant-baseline: central\\"\\n              x=\\"278\\"\\n              y=\\"28\\"\\n            >\\n              Cloud organization\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              class=\\"cf-connector__line\\"\\n              d=\\"M200 84 L280 84\\"\\n              marker-end=\\"url(#ads1-flow)\\"\\n            ></path>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              class=\\"cf-connector__line\\"\\n              d=\\"M392 84 L432 84\\"\\n              marker-end=\\"url(#ads1-flow)\\"\\n            ></path>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              class=\\"cf-connector__line\\"\\n              d=\\"M498 112 L498 160\\"\\n              marker-end=\\"url(#ads1-flow)\\"\\n            ></path>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              class=\\"cf-connector__line\\"\\n              d=\\"M564 188 L616 188\\"\\n              marker-start=\\"url(#ads1-bidir)\\"\\n              marker-end=\\"url(#ads1-bidir)\\"\\n            ></path>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"24\\"\\n              y=\\"50\\"\\n              width=\\"182\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"18\\"\\n              y=\\"56\\"\\n              width=\\"182\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <svg x=\\"32\\" y=\\"73\\" width=\\"22\\" height=\\"22\\" overflow=\\"visible\\">\\n              <svg\\n                color=\\"var(--cf-color-text-secondary)\\"\\n                viewBox=\\"0 0 24 24\\"\\n                fill=\\"none\\"\\n                stroke=\\"currentColor\\"\\n                style=\\"stroke-width: var(--cf-icon-stroke-width); stroke-linecap: var(--cf-icon-line-cap); stroke-linejoin: var(--cf-icon-line-join)\\"\\n                role=\\"presentation\\"\\n                aria-hidden=\\"true\\"\\n                focusable=\\"false\\"\\n              >\\n                <circle cx=\\"12\\" cy=\\"8\\" r=\\"4\\" />\\n                <path d=\\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\\" />\\n              </svg>\\n            </svg>\\n            <text class=\\"cf-connector__label\\" x=\\"129\\" y=\\"76.5\\">\\n              Business unit users\\n            </text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"129\\"\\n              y=\\"92.5\\"\\n            >\\n              Business unit network\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"280\\"\\n              y=\\"56\\"\\n              width=\\"112\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <text class=\\"cf-connector__label\\" x=\\"336\\" y=\\"76.5\\">\\n              VPN gateway\\n            </text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"336\\"\\n              y=\\"92.5\\"\\n            >\\n              Networking\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"432\\"\\n              y=\\"56\\"\\n              width=\\"132\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <text class=\\"cf-connector__label\\" x=\\"498\\" y=\\"76.5\\">\\n              Shared network\\n            </text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"498\\"\\n              y=\\"92.5\\"\\n            >\\n              Networking\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"432\\"\\n              y=\\"160\\"\\n              width=\\"132\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <text class=\\"cf-connector__label\\" x=\\"498\\" y=\\"180.5\\">\\n              Container service\\n            </text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"498\\"\\n              y=\\"196.5\\"\\n            >\\n              Business unit project\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)\\"\\n              d=\\"M616 159 A68 9 0 0 1 752 159 V217 A68 9 0 0 1 616 217 Z\\"\\n            ></path>\\n            <path\\n              style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)\\"\\n              d=\\"M616 159 A68 9 0 0 0 752 159\\"\\n            ></path>\\n            <text class=\\"cf-connector__label\\" x=\\"684\\" y=\\"185.5\\">Database</text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"684\\"\\n              y=\\"201.5\\"\\n            >\\n              Business unit project\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              fill=\\"var(--cf-color-background-canvas)\\"\\n              x=\\"222.1\\"\\n              y=\\"48\\"\\n              width=\\"33.8\\"\\n              height=\\"20\\"\\n            ></rect>\\n            <text class=\\"cf-connector__label\\" x=\\"239\\" y=\\"58\\">VPN</text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <circle class=\\"cf-connector__step-circle\\" cx=\\"239\\" cy=\\"104\\" r=\\"12\\"></circle>\\n            <text class=\\"cf-connector__step-number\\" x=\\"239\\" y=\\"104\\">1</text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <circle class=\\"cf-connector__step-circle\\" cx=\\"412\\" cy=\\"84\\" r=\\"12\\"></circle>\\n            <text class=\\"cf-connector__step-number\\" x=\\"412\\" y=\\"84\\">2</text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <circle class=\\"cf-connector__step-circle\\" cx=\\"498\\" cy=\\"136\\" r=\\"12\\"></circle>\\n            <text class=\\"cf-connector__step-number\\" x=\\"498\\" y=\\"136\\">3</text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <circle class=\\"cf-connector__step-circle\\" cx=\\"590\\" cy=\\"188\\" r=\\"12\\"></circle>\\n            <text class=\\"cf-connector__step-number\\" x=\\"590\\" y=\\"188\\">4</text>\\n          </g>\\n        </svg>\\n        <div class=\\"cf-diagram-legend\\" role=\\"group\\" aria-label=\\"Diagram legend\\">\\n          <div class=\\"cf-diagram-legend__group\\">\\n            <p class=\\"cf-diagram-legend__title\\">Legend</p>\\n            <ul\\n              class=\\"cf-diagram-legend__list cf-diagram-legend__list--columns\\"\\n              role=\\"list\\"\\n              aria-label=\\"Legend\\"\\n            >\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <rect\\n                      style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n                      x=\\"2\\"\\n                      y=\\"2\\"\\n                      width=\\"48\\"\\n                      height=\\"22\\"\\n                    ></rect>\\n                    <svg x=\\"17\\" y=\\"4\\" width=\\"18\\" height=\\"18\\" overflow=\\"visible\\">\\n                      <svg\\n                        color=\\"var(--cf-color-text-secondary)\\"\\n                        viewBox=\\"0 0 24 24\\"\\n                        fill=\\"none\\"\\n                        stroke=\\"currentColor\\"\\n                        style=\\"stroke-width: var(--cf-icon-stroke-width); stroke-linecap: var(--cf-icon-line-cap); stroke-linejoin: var(--cf-icon-line-join)\\"\\n                        role=\\"presentation\\"\\n                        aria-hidden=\\"true\\"\\n                        focusable=\\"false\\"\\n                      >\\n                        <circle cx=\\"12\\" cy=\\"8\\" r=\\"4\\" />\\n                        <path d=\\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\\" />\\n                      </svg>\\n                    </svg>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Person or group</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <rect\\n                      style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n                      x=\\"2\\"\\n                      y=\\"4\\"\\n                      width=\\"48\\"\\n                      height=\\"18\\"\\n                    ></rect>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Service</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <path\\n                      style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)\\"\\n                      d=\\"M10 7 A16 5 0 0 1 42 7 V19 A16 5 0 0 1 10 19 Z\\"\\n                    ></path>\\n                    <path\\n                      style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)\\"\\n                      d=\\"M10 7 A16 5 0 0 0 42 7\\"\\n                    ></path>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Data store</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <defs>\\n                    <marker\\n                      id=\\"ads1l-flow\\"\\n                      viewBox=\\"0 0 10 10\\"\\n                      refX=\\"9\\"\\n                      refY=\\"5\\"\\n                      markerWidth=\\"7\\"\\n                      markerHeight=\\"7\\"\\n                      orient=\\"auto-start-reverse\\"\\n                    >\\n                      <path class=\\"cf-connector__arrowhead\\" d=\\"M0 0L10 5L0 10z\\"></path>\\n                    </marker>\\n                  </defs>\\n                  <g class=\\"cf-connector\\">\\n                    <path\\n                      class=\\"cf-connector__line\\"\\n                      d=\\"M2 13 L48 13\\"\\n                      marker-end=\\"url(#ads1l-flow)\\"\\n                    ></path>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Data flow</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <defs>\\n                    <marker\\n                      id=\\"ads1l-bidir\\"\\n                      viewBox=\\"0 0 10 10\\"\\n                      refX=\\"9\\"\\n                      refY=\\"5\\"\\n                      markerWidth=\\"7\\"\\n                      markerHeight=\\"7\\"\\n                      orient=\\"auto-start-reverse\\"\\n                    >\\n                      <path class=\\"cf-connector__arrowhead\\" d=\\"M0 0L10 5L0 10z\\"></path>\\n                    </marker>\\n                  </defs>\\n                  <g class=\\"cf-connector\\">\\n                    <path\\n                      class=\\"cf-connector__line\\"\\n                      d=\\"M6 13 L46 13\\"\\n                      marker-start=\\"url(#ads1l-bidir)\\"\\n                      marker-end=\\"url(#ads1l-bidir)\\"\\n                    ></path>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Two-way flow</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <rect\\n                      style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4\\"\\n                      x=\\"2\\"\\n                      y=\\"3\\"\\n                      width=\\"48\\"\\n                      height=\\"20\\"\\n                    ></rect>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Environment</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <rect\\n                      style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4\\"\\n                      x=\\"2\\"\\n                      y=\\"3\\"\\n                      width=\\"48\\"\\n                      height=\\"20\\"\\n                    ></rect>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Other zone</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <circle\\n                      class=\\"cf-connector__step-circle\\"\\n                      cx=\\"26\\"\\n                      cy=\\"13\\"\\n                      r=\\"10\\"\\n                    ></circle>\\n                    <text class=\\"cf-connector__step-number\\" x=\\"26\\" y=\\"13\\">\\n                      1\\n                    </text>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Step number</span>\\n              </li>\\n            </ul>\\n          </div>\\n        </div>\\n      </div>\\n      <ol class=\\"cf-architecture-diagram-slide__steps\\" aria-label=\\"Steps\\">\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          Business unit users connect from the business unit network.\\n        </li>\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          The VPN gateway receives traffic over the encrypted tunnel.\\n        </li>\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          The shared network routes the request to the container service.\\n        </li>\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          The container service reads the database.\\n        </li>\\n      </ol>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <div class=\\"cf-slide-footer__number\\">\\n      <p class=\\"cf-slide-number\\">11</p>\\n    </div>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-slide-frame cf-architecture-diagram-slide\\"\\n  aria-labelledby=\\"slide-business-unit-traffic-reaches-on-premise\\"\\n>\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2\\n      class=\\"cf-slide-frame__title\\"\\n      id=\\"slide-business-unit-traffic-reaches-on-premise\\"\\n    >\\n      Business unit traffic reaches on-premises systems through the shared\\n      network\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body \\">\\n    <div class=\\"cf-architecture-diagram-slide__layout cf-architecture-diagram-slide__layout--steps\\">\\n      <div class=\\"cf-architecture-diagram-slide__diagram\\">\\n        <cf-diagram-canvas label=\\"Business unit traffic reaches the container service through the VPN gateway and the shared network, and the service reads the database\\">\\n          <cf-diagram-group label=\\"On-premises network\\" border=\\"dashed\\">\\n            <cf-diagram-node\\n              id=\\"slide1-users\\"\\n              shape=\\"stack\\"\\n              label=\\"Users\\"\\n              icon=\\"users\\"\\n            ></cf-diagram-node>\\n          </cf-diagram-group>\\n          <cf-diagram-group label=\\"Cloud organization\\" color=\\"1\\">\\n            <cf-diagram-node\\n              id=\\"slide1-gateway\\"\\n              style=\\"grid-area: 1 / 1\\"\\n              label=\\"VPN gateway\\"\\n              detail=\\"Networking\\"\\n              icon=\\"shield\\"\\n            ></cf-diagram-node>\\n            <cf-diagram-node\\n              id=\\"slide1-network\\"\\n              style=\\"grid-area: 1 / 2\\"\\n              label=\\"Shared network\\"\\n              detail=\\"Networking\\"\\n              icon=\\"wifi\\"\\n            ></cf-diagram-node>\\n            <cf-diagram-node\\n              id=\\"slide1-service\\"\\n              style=\\"grid-area: 2 / 2\\"\\n              label=\\"Container service\\"\\n              detail=\\"Project\\"\\n              icon=\\"server\\"\\n            ></cf-diagram-node>\\n            <cf-diagram-node\\n              id=\\"slide1-data\\"\\n              style=\\"grid-area: 2 / 1\\"\\n              shape=\\"cylinder\\"\\n              label=\\"Database\\"\\n            ></cf-diagram-node>\\n          </cf-diagram-group>\\n          <cf-connector from=\\"slide1-users\\" to=\\"slide1-gateway\\" step=\\"1\\"></cf-connector>\\n          <cf-connector from=\\"slide1-gateway\\" to=\\"slide1-network\\" step=\\"2\\"></cf-connector>\\n          <cf-connector\\n            from=\\"slide1-network\\"\\n            to=\\"slide1-service\\"\\n            from-side=\\"bottom\\"\\n            to-side=\\"top\\"\\n            step=\\"3\\"\\n          ></cf-connector>\\n          <cf-connector\\n            from=\\"slide1-service\\"\\n            to=\\"slide1-data\\"\\n            from-side=\\"start\\"\\n            to-side=\\"end\\"\\n            arrows=\\"both\\"\\n            step=\\"4\\"\\n          ></cf-connector>\\n        </cf-diagram-canvas>\\n        <cf-diagram-legend label=\\"Legend\\">\\n          <cf-diagram-legend-item\\n            label=\\"Group of people\\"\\n            shape=\\"stack\\"\\n            icon=\\"users\\"\\n          ></cf-diagram-legend-item>\\n          <cf-diagram-legend-item label=\\"Service\\"></cf-diagram-legend-item>\\n          <cf-diagram-legend-item label=\\"Data store\\" shape=\\"cylinder\\"></cf-diagram-legend-item>\\n          <cf-diagram-legend-item label=\\"Data\\" symbol=\\"connector\\"></cf-diagram-legend-item>\\n          <cf-diagram-legend-item\\n            label=\\"Both ways\\"\\n            symbol=\\"connector\\"\\n            arrows=\\"both\\"\\n          ></cf-diagram-legend-item>\\n          <cf-diagram-legend-item label=\\"Number of a step\\" symbol=\\"step\\"></cf-diagram-legend-item>\\n        </cf-diagram-legend>\\n      </div>\\n      <ol class=\\"cf-architecture-diagram-slide__steps\\" aria-label=\\"Steps\\">\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          Business unit users connect from the business unit network.\\n        </li>\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          The VPN gateway receives traffic over the encrypted tunnel.\\n        </li>\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          The shared network routes the request to the container service.\\n        </li>\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          The container service reads the database.\\n        </li>\\n      </ol>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <div class=\\"cf-slide-footer__number\\">\\n      <p class=\\"cf-slide-number\\">11</p>\\n    </div>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -2507,7 +1216,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
   "name": "Structure only",
   "args": {
-    "innerHTML": "<section\\n  class=\\"cf-slide-frame cf-architecture-diagram-slide\\"\\n  aria-labelledby=\\"slide-business-unit-workloads-sit-in-projects-\\"\\n>\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2\\n      class=\\"cf-slide-frame__title\\"\\n      id=\\"slide-business-unit-workloads-sit-in-projects-\\"\\n    >\\n      Business unit workloads sit in projects under the organization\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body \\">\\n    <div class=\\"cf-architecture-diagram-slide__layout\\">\\n      <div class=\\"cf-architecture-diagram-slide__diagram\\">\\n        <svg\\n          class=\\"cf-architecture-diagram-slide__canvas\\"\\n          viewBox=\\"0 0 768 250\\"\\n          role=\\"img\\"\\n          aria-label=\\"Two zones: the on-premises network and the cloud organization.\\"\\n        >\\n          <defs>\\n            <marker\\n              id=\\"ads2-flow\\"\\n              viewBox=\\"0 0 10 10\\"\\n              refX=\\"9\\"\\n              refY=\\"5\\"\\n              markerWidth=\\"7\\"\\n              markerHeight=\\"7\\"\\n              orient=\\"auto-start-reverse\\"\\n            >\\n              <path class=\\"cf-connector__arrowhead\\" d=\\"M0 0L10 5L0 10z\\"></path>\\n            </marker>\\n            <marker\\n              id=\\"ads2-bidir\\"\\n              viewBox=\\"0 0 10 10\\"\\n              refX=\\"9\\"\\n              refY=\\"5\\"\\n              markerWidth=\\"7\\"\\n              markerHeight=\\"7\\"\\n              orient=\\"auto-start-reverse\\"\\n            >\\n              <path class=\\"cf-connector__arrowhead\\" d=\\"M0 0L10 5L0 10z\\"></path>\\n            </marker>\\n          </defs>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4\\"\\n              x=\\"8\\"\\n              y=\\"8\\"\\n              width=\\"206\\"\\n              height=\\"234\\"\\n            ></rect>\\n            <text\\n              style=\\"fill: var(--cf-color-text-secondary); font: var(--cf-type-label-sm-font-weight) var(--cf-type-label-sm-font-size) var(--cf-type-label-sm-font-family); dominant-baseline: central\\"\\n              x=\\"22\\"\\n              y=\\"28\\"\\n            >\\n              On-premises network\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4\\"\\n              x=\\"264\\"\\n              y=\\"8\\"\\n              width=\\"496\\"\\n              height=\\"234\\"\\n            ></rect>\\n            <text\\n              style=\\"fill: var(--cf-color-text-secondary); font: var(--cf-type-label-sm-font-weight) var(--cf-type-label-sm-font-size) var(--cf-type-label-sm-font-family); dominant-baseline: central\\"\\n              x=\\"278\\"\\n              y=\\"28\\"\\n            >\\n              Cloud organization\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              class=\\"cf-connector__line\\"\\n              d=\\"M200 84 L280 84\\"\\n              marker-end=\\"url(#ads2-flow)\\"\\n            ></path>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              class=\\"cf-connector__line\\"\\n              d=\\"M392 84 L432 84\\"\\n              marker-end=\\"url(#ads2-flow)\\"\\n            ></path>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              class=\\"cf-connector__line\\"\\n              d=\\"M498 112 L498 160\\"\\n              marker-end=\\"url(#ads2-flow)\\"\\n            ></path>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              class=\\"cf-connector__line\\"\\n              d=\\"M564 188 L616 188\\"\\n              marker-start=\\"url(#ads2-bidir)\\"\\n              marker-end=\\"url(#ads2-bidir)\\"\\n            ></path>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"24\\"\\n              y=\\"50\\"\\n              width=\\"182\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"18\\"\\n              y=\\"56\\"\\n              width=\\"182\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <svg x=\\"32\\" y=\\"73\\" width=\\"22\\" height=\\"22\\" overflow=\\"visible\\">\\n              <svg\\n                color=\\"var(--cf-color-text-secondary)\\"\\n                viewBox=\\"0 0 24 24\\"\\n                fill=\\"none\\"\\n                stroke=\\"currentColor\\"\\n                style=\\"stroke-width: var(--cf-icon-stroke-width); stroke-linecap: var(--cf-icon-line-cap); stroke-linejoin: var(--cf-icon-line-join)\\"\\n                role=\\"presentation\\"\\n                aria-hidden=\\"true\\"\\n                focusable=\\"false\\"\\n              >\\n                <circle cx=\\"12\\" cy=\\"8\\" r=\\"4\\" />\\n                <path d=\\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\\" />\\n              </svg>\\n            </svg>\\n            <text class=\\"cf-connector__label\\" x=\\"129\\" y=\\"76.5\\">\\n              Business unit users\\n            </text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"129\\"\\n              y=\\"92.5\\"\\n            >\\n              Business unit network\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"280\\"\\n              y=\\"56\\"\\n              width=\\"112\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <text class=\\"cf-connector__label\\" x=\\"336\\" y=\\"76.5\\">\\n              VPN gateway\\n            </text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"336\\"\\n              y=\\"92.5\\"\\n            >\\n              Networking\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"432\\"\\n              y=\\"56\\"\\n              width=\\"132\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <text class=\\"cf-connector__label\\" x=\\"498\\" y=\\"76.5\\">\\n              Shared network\\n            </text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"498\\"\\n              y=\\"92.5\\"\\n            >\\n              Networking\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"432\\"\\n              y=\\"160\\"\\n              width=\\"132\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <text class=\\"cf-connector__label\\" x=\\"498\\" y=\\"180.5\\">\\n              Container service\\n            </text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"498\\"\\n              y=\\"196.5\\"\\n            >\\n              Business unit project\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)\\"\\n              d=\\"M616 159 A68 9 0 0 1 752 159 V217 A68 9 0 0 1 616 217 Z\\"\\n            ></path>\\n            <path\\n              style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)\\"\\n              d=\\"M616 159 A68 9 0 0 0 752 159\\"\\n            ></path>\\n            <text class=\\"cf-connector__label\\" x=\\"684\\" y=\\"185.5\\">Database</text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"684\\"\\n              y=\\"201.5\\"\\n            >\\n              Business unit project\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              fill=\\"var(--cf-color-background-canvas)\\"\\n              x=\\"222.1\\"\\n              y=\\"48\\"\\n              width=\\"33.8\\"\\n              height=\\"20\\"\\n            ></rect>\\n            <text class=\\"cf-connector__label\\" x=\\"239\\" y=\\"58\\">VPN</text>\\n          </g>\\n        </svg>\\n        <div class=\\"cf-diagram-legend\\" role=\\"group\\" aria-label=\\"Diagram legend\\">\\n          <div class=\\"cf-diagram-legend__group\\">\\n            <p class=\\"cf-diagram-legend__title\\">Legend</p>\\n            <ul\\n              class=\\"cf-diagram-legend__list cf-diagram-legend__list--columns\\"\\n              role=\\"list\\"\\n              aria-label=\\"Legend\\"\\n            >\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <rect\\n                      style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n                      x=\\"2\\"\\n                      y=\\"2\\"\\n                      width=\\"48\\"\\n                      height=\\"22\\"\\n                    ></rect>\\n                    <svg x=\\"17\\" y=\\"4\\" width=\\"18\\" height=\\"18\\" overflow=\\"visible\\">\\n                      <svg\\n                        color=\\"var(--cf-color-text-secondary)\\"\\n                        viewBox=\\"0 0 24 24\\"\\n                        fill=\\"none\\"\\n                        stroke=\\"currentColor\\"\\n                        style=\\"stroke-width: var(--cf-icon-stroke-width); stroke-linecap: var(--cf-icon-line-cap); stroke-linejoin: var(--cf-icon-line-join)\\"\\n                        role=\\"presentation\\"\\n                        aria-hidden=\\"true\\"\\n                        focusable=\\"false\\"\\n                      >\\n                        <circle cx=\\"12\\" cy=\\"8\\" r=\\"4\\" />\\n                        <path d=\\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\\" />\\n                      </svg>\\n                    </svg>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Person or group</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <rect\\n                      style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n                      x=\\"2\\"\\n                      y=\\"4\\"\\n                      width=\\"48\\"\\n                      height=\\"18\\"\\n                    ></rect>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Service</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <path\\n                      style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)\\"\\n                      d=\\"M10 7 A16 5 0 0 1 42 7 V19 A16 5 0 0 1 10 19 Z\\"\\n                    ></path>\\n                    <path\\n                      style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)\\"\\n                      d=\\"M10 7 A16 5 0 0 0 42 7\\"\\n                    ></path>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Data store</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <defs>\\n                    <marker\\n                      id=\\"ads2l-flow\\"\\n                      viewBox=\\"0 0 10 10\\"\\n                      refX=\\"9\\"\\n                      refY=\\"5\\"\\n                      markerWidth=\\"7\\"\\n                      markerHeight=\\"7\\"\\n                      orient=\\"auto-start-reverse\\"\\n                    >\\n                      <path class=\\"cf-connector__arrowhead\\" d=\\"M0 0L10 5L0 10z\\"></path>\\n                    </marker>\\n                  </defs>\\n                  <g class=\\"cf-connector\\">\\n                    <path\\n                      class=\\"cf-connector__line\\"\\n                      d=\\"M2 13 L48 13\\"\\n                      marker-end=\\"url(#ads2l-flow)\\"\\n                    ></path>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Data flow</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <defs>\\n                    <marker\\n                      id=\\"ads2l-bidir\\"\\n                      viewBox=\\"0 0 10 10\\"\\n                      refX=\\"9\\"\\n                      refY=\\"5\\"\\n                      markerWidth=\\"7\\"\\n                      markerHeight=\\"7\\"\\n                      orient=\\"auto-start-reverse\\"\\n                    >\\n                      <path class=\\"cf-connector__arrowhead\\" d=\\"M0 0L10 5L0 10z\\"></path>\\n                    </marker>\\n                  </defs>\\n                  <g class=\\"cf-connector\\">\\n                    <path\\n                      class=\\"cf-connector__line\\"\\n                      d=\\"M6 13 L46 13\\"\\n                      marker-start=\\"url(#ads2l-bidir)\\"\\n                      marker-end=\\"url(#ads2l-bidir)\\"\\n                    ></path>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Two-way flow</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <rect\\n                      style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4\\"\\n                      x=\\"2\\"\\n                      y=\\"3\\"\\n                      width=\\"48\\"\\n                      height=\\"20\\"\\n                    ></rect>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Environment</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <rect\\n                      style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4\\"\\n                      x=\\"2\\"\\n                      y=\\"3\\"\\n                      width=\\"48\\"\\n                      height=\\"20\\"\\n                    ></rect>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Other zone</span>\\n              </li>\\n            </ul>\\n          </div>\\n        </div>\\n      </div>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <div class=\\"cf-slide-footer__number\\">\\n      <p class=\\"cf-slide-number\\">10</p>\\n    </div>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-slide-frame cf-architecture-diagram-slide\\"\\n  aria-labelledby=\\"slide-business-unit-workloads-sit-in-projects-\\"\\n>\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2\\n      class=\\"cf-slide-frame__title\\"\\n      id=\\"slide-business-unit-workloads-sit-in-projects-\\"\\n    >\\n      Business unit workloads sit in projects under the organization\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body \\">\\n    <div class=\\"cf-architecture-diagram-slide__layout\\">\\n      <div class=\\"cf-architecture-diagram-slide__diagram\\">\\n        <cf-diagram-canvas label=\\"Two zones: the on-premises network and the cloud organization\\">\\n          <cf-diagram-group label=\\"On-premises network\\" border=\\"dashed\\">\\n            <cf-diagram-node\\n              id=\\"slide2-users\\"\\n              shape=\\"stack\\"\\n              label=\\"Business unit users\\"\\n              icon=\\"users\\"\\n            ></cf-diagram-node>\\n          </cf-diagram-group>\\n          <cf-diagram-group label=\\"Cloud organization\\" color=\\"1\\">\\n            <cf-diagram-node\\n              id=\\"slide2-gateway\\"\\n              label=\\"VPN gateway\\"\\n              detail=\\"Networking\\"\\n              icon=\\"shield\\"\\n            ></cf-diagram-node>\\n            <cf-diagram-node\\n              id=\\"slide2-network\\"\\n              label=\\"Shared network\\"\\n              detail=\\"Networking\\"\\n              icon=\\"wifi\\"\\n            ></cf-diagram-node>\\n            <cf-diagram-node\\n              id=\\"slide2-service\\"\\n              label=\\"Container service\\"\\n              detail=\\"Business unit project\\"\\n              icon=\\"server\\"\\n            ></cf-diagram-node>\\n            <cf-diagram-node id=\\"slide2-data\\" shape=\\"cylinder\\" label=\\"Database\\"></cf-diagram-node>\\n          </cf-diagram-group>\\n          <cf-connector from=\\"slide2-users\\" to=\\"slide2-gateway\\"></cf-connector>\\n          <cf-connector from=\\"slide2-gateway\\" to=\\"slide2-network\\"></cf-connector>\\n          <cf-connector from=\\"slide2-network\\" to=\\"slide2-service\\"></cf-connector>\\n          <cf-connector from=\\"slide2-service\\" to=\\"slide2-data\\" arrows=\\"both\\"></cf-connector>\\n        </cf-diagram-canvas>\\n        <cf-diagram-legend label=\\"Legend\\">\\n          <cf-diagram-legend-item\\n            label=\\"Group of people\\"\\n            shape=\\"stack\\"\\n            icon=\\"users\\"\\n          ></cf-diagram-legend-item>\\n          <cf-diagram-legend-item label=\\"Service\\"></cf-diagram-legend-item>\\n          <cf-diagram-legend-item label=\\"Data store\\" shape=\\"cylinder\\"></cf-diagram-legend-item>\\n          <cf-diagram-legend-item label=\\"Data\\" symbol=\\"connector\\"></cf-diagram-legend-item>\\n          <cf-diagram-legend-item\\n            label=\\"Both ways\\"\\n            symbol=\\"connector\\"\\n            arrows=\\"both\\"\\n          ></cf-diagram-legend-item>\\n        </cf-diagram-legend>\\n      </div>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <div class=\\"cf-slide-footer__number\\">\\n      <p class=\\"cf-slide-number\\">10</p>\\n    </div>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
@@ -2520,7 +1229,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
 }`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
   "name": "Diagram with step list, later slide",
   "args": {
-    "innerHTML": "<section\\n  class=\\"cf-slide-frame cf-architecture-diagram-slide\\"\\n  aria-labelledby=\\"slide-the-vpn-is-the-only-path-between-the-bus\\"\\n>\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2\\n      class=\\"cf-slide-frame__title\\"\\n      id=\\"slide-the-vpn-is-the-only-path-between-the-bus\\"\\n    >\\n      The VPN is the only path between the business unit network and the hub\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body \\">\\n    <div class=\\"cf-architecture-diagram-slide__layout cf-architecture-diagram-slide__layout--steps\\">\\n      <div class=\\"cf-architecture-diagram-slide__diagram\\">\\n        <svg\\n          class=\\"cf-architecture-diagram-slide__canvas\\"\\n          viewBox=\\"0 0 768 250\\"\\n          role=\\"img\\"\\n          aria-label=\\"Business unit traffic reaches the container service through the VPN gateway and the shared network, and the service reads the database.\\"\\n        >\\n          <defs>\\n            <marker\\n              id=\\"ads3-flow\\"\\n              viewBox=\\"0 0 10 10\\"\\n              refX=\\"9\\"\\n              refY=\\"5\\"\\n              markerWidth=\\"7\\"\\n              markerHeight=\\"7\\"\\n              orient=\\"auto-start-reverse\\"\\n            >\\n              <path class=\\"cf-connector__arrowhead\\" d=\\"M0 0L10 5L0 10z\\"></path>\\n            </marker>\\n            <marker\\n              id=\\"ads3-bidir\\"\\n              viewBox=\\"0 0 10 10\\"\\n              refX=\\"9\\"\\n              refY=\\"5\\"\\n              markerWidth=\\"7\\"\\n              markerHeight=\\"7\\"\\n              orient=\\"auto-start-reverse\\"\\n            >\\n              <path class=\\"cf-connector__arrowhead\\" d=\\"M0 0L10 5L0 10z\\"></path>\\n            </marker>\\n          </defs>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4\\"\\n              x=\\"8\\"\\n              y=\\"8\\"\\n              width=\\"206\\"\\n              height=\\"234\\"\\n            ></rect>\\n            <text\\n              style=\\"fill: var(--cf-color-text-secondary); font: var(--cf-type-label-sm-font-weight) var(--cf-type-label-sm-font-size) var(--cf-type-label-sm-font-family); dominant-baseline: central\\"\\n              x=\\"22\\"\\n              y=\\"28\\"\\n            >\\n              On-premises network\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4\\"\\n              x=\\"264\\"\\n              y=\\"8\\"\\n              width=\\"496\\"\\n              height=\\"234\\"\\n            ></rect>\\n            <text\\n              style=\\"fill: var(--cf-color-text-secondary); font: var(--cf-type-label-sm-font-weight) var(--cf-type-label-sm-font-size) var(--cf-type-label-sm-font-family); dominant-baseline: central\\"\\n              x=\\"278\\"\\n              y=\\"28\\"\\n            >\\n              Cloud organization\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              class=\\"cf-connector__line\\"\\n              d=\\"M200 84 L280 84\\"\\n              marker-end=\\"url(#ads3-flow)\\"\\n            ></path>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              class=\\"cf-connector__line\\"\\n              d=\\"M392 84 L432 84\\"\\n              marker-end=\\"url(#ads3-flow)\\"\\n            ></path>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              class=\\"cf-connector__line\\"\\n              d=\\"M498 112 L498 160\\"\\n              marker-end=\\"url(#ads3-flow)\\"\\n            ></path>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              class=\\"cf-connector__line\\"\\n              d=\\"M564 188 L616 188\\"\\n              marker-start=\\"url(#ads3-bidir)\\"\\n              marker-end=\\"url(#ads3-bidir)\\"\\n            ></path>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"24\\"\\n              y=\\"50\\"\\n              width=\\"182\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"18\\"\\n              y=\\"56\\"\\n              width=\\"182\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <svg x=\\"32\\" y=\\"73\\" width=\\"22\\" height=\\"22\\" overflow=\\"visible\\">\\n              <svg\\n                color=\\"var(--cf-color-text-secondary)\\"\\n                viewBox=\\"0 0 24 24\\"\\n                fill=\\"none\\"\\n                stroke=\\"currentColor\\"\\n                style=\\"stroke-width: var(--cf-icon-stroke-width); stroke-linecap: var(--cf-icon-line-cap); stroke-linejoin: var(--cf-icon-line-join)\\"\\n                role=\\"presentation\\"\\n                aria-hidden=\\"true\\"\\n                focusable=\\"false\\"\\n              >\\n                <circle cx=\\"12\\" cy=\\"8\\" r=\\"4\\" />\\n                <path d=\\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\\" />\\n              </svg>\\n            </svg>\\n            <text class=\\"cf-connector__label\\" x=\\"129\\" y=\\"76.5\\">\\n              Business unit users\\n            </text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"129\\"\\n              y=\\"92.5\\"\\n            >\\n              Business unit network\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"280\\"\\n              y=\\"56\\"\\n              width=\\"112\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <text class=\\"cf-connector__label\\" x=\\"336\\" y=\\"76.5\\">\\n              VPN gateway\\n            </text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"336\\"\\n              y=\\"92.5\\"\\n            >\\n              Networking\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"432\\"\\n              y=\\"56\\"\\n              width=\\"132\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <text class=\\"cf-connector__label\\" x=\\"498\\" y=\\"76.5\\">\\n              Shared network\\n            </text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"498\\"\\n              y=\\"92.5\\"\\n            >\\n              Networking\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n              x=\\"432\\"\\n              y=\\"160\\"\\n              width=\\"132\\"\\n              height=\\"56\\"\\n            ></rect>\\n            <text class=\\"cf-connector__label\\" x=\\"498\\" y=\\"180.5\\">\\n              Container service\\n            </text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"498\\"\\n              y=\\"196.5\\"\\n            >\\n              Business unit project\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <path\\n              style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)\\"\\n              d=\\"M616 159 A68 9 0 0 1 752 159 V217 A68 9 0 0 1 616 217 Z\\"\\n            ></path>\\n            <path\\n              style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)\\"\\n              d=\\"M616 159 A68 9 0 0 0 752 159\\"\\n            ></path>\\n            <text class=\\"cf-connector__label\\" x=\\"684\\" y=\\"185.5\\">Database</text>\\n            <text\\n              class=\\"cf-connector__label\\"\\n              style=\\"fill: var(--cf-color-text-secondary)\\"\\n              x=\\"684\\"\\n              y=\\"201.5\\"\\n            >\\n              Business unit project\\n            </text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <rect\\n              fill=\\"var(--cf-color-background-canvas)\\"\\n              x=\\"222.1\\"\\n              y=\\"48\\"\\n              width=\\"33.8\\"\\n              height=\\"20\\"\\n            ></rect>\\n            <text class=\\"cf-connector__label\\" x=\\"239\\" y=\\"58\\">VPN</text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <circle class=\\"cf-connector__step-circle\\" cx=\\"239\\" cy=\\"104\\" r=\\"12\\"></circle>\\n            <text class=\\"cf-connector__step-number\\" x=\\"239\\" y=\\"104\\">1</text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <circle class=\\"cf-connector__step-circle\\" cx=\\"412\\" cy=\\"84\\" r=\\"12\\"></circle>\\n            <text class=\\"cf-connector__step-number\\" x=\\"412\\" y=\\"84\\">2</text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <circle class=\\"cf-connector__step-circle\\" cx=\\"498\\" cy=\\"136\\" r=\\"12\\"></circle>\\n            <text class=\\"cf-connector__step-number\\" x=\\"498\\" y=\\"136\\">3</text>\\n          </g>\\n          <g class=\\"cf-connector\\">\\n            <circle class=\\"cf-connector__step-circle\\" cx=\\"590\\" cy=\\"188\\" r=\\"12\\"></circle>\\n            <text class=\\"cf-connector__step-number\\" x=\\"590\\" y=\\"188\\">4</text>\\n          </g>\\n        </svg>\\n        <div class=\\"cf-diagram-legend\\" role=\\"group\\" aria-label=\\"Diagram legend\\">\\n          <div class=\\"cf-diagram-legend__group\\">\\n            <p class=\\"cf-diagram-legend__title\\">Legend</p>\\n            <ul\\n              class=\\"cf-diagram-legend__list cf-diagram-legend__list--columns\\"\\n              role=\\"list\\"\\n              aria-label=\\"Legend\\"\\n            >\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <rect\\n                      style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n                      x=\\"2\\"\\n                      y=\\"2\\"\\n                      width=\\"48\\"\\n                      height=\\"22\\"\\n                    ></rect>\\n                    <svg x=\\"17\\" y=\\"4\\" width=\\"18\\" height=\\"18\\" overflow=\\"visible\\">\\n                      <svg\\n                        color=\\"var(--cf-color-text-secondary)\\"\\n                        viewBox=\\"0 0 24 24\\"\\n                        fill=\\"none\\"\\n                        stroke=\\"currentColor\\"\\n                        style=\\"stroke-width: var(--cf-icon-stroke-width); stroke-linecap: var(--cf-icon-line-cap); stroke-linejoin: var(--cf-icon-line-join)\\"\\n                        role=\\"presentation\\"\\n                        aria-hidden=\\"true\\"\\n                        focusable=\\"false\\"\\n                      >\\n                        <circle cx=\\"12\\" cy=\\"8\\" r=\\"4\\" />\\n                        <path d=\\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\\" />\\n                      </svg>\\n                    </svg>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Person or group</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <rect\\n                      style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); rx: min(var(--cf-radius-container), var(--cf-radius-lg))\\"\\n                      x=\\"2\\"\\n                      y=\\"4\\"\\n                      width=\\"48\\"\\n                      height=\\"18\\"\\n                    ></rect>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Service</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <path\\n                      style=\\"fill: var(--cf-color-background-surface); stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)\\"\\n                      d=\\"M10 7 A16 5 0 0 1 42 7 V19 A16 5 0 0 1 10 19 Z\\"\\n                    ></path>\\n                    <path\\n                      style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin)\\"\\n                      d=\\"M10 7 A16 5 0 0 0 42 7\\"\\n                    ></path>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Data store</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <defs>\\n                    <marker\\n                      id=\\"ads3l-flow\\"\\n                      viewBox=\\"0 0 10 10\\"\\n                      refX=\\"9\\"\\n                      refY=\\"5\\"\\n                      markerWidth=\\"7\\"\\n                      markerHeight=\\"7\\"\\n                      orient=\\"auto-start-reverse\\"\\n                    >\\n                      <path class=\\"cf-connector__arrowhead\\" d=\\"M0 0L10 5L0 10z\\"></path>\\n                    </marker>\\n                  </defs>\\n                  <g class=\\"cf-connector\\">\\n                    <path\\n                      class=\\"cf-connector__line\\"\\n                      d=\\"M2 13 L48 13\\"\\n                      marker-end=\\"url(#ads3l-flow)\\"\\n                    ></path>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Data flow</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <defs>\\n                    <marker\\n                      id=\\"ads3l-bidir\\"\\n                      viewBox=\\"0 0 10 10\\"\\n                      refX=\\"9\\"\\n                      refY=\\"5\\"\\n                      markerWidth=\\"7\\"\\n                      markerHeight=\\"7\\"\\n                      orient=\\"auto-start-reverse\\"\\n                    >\\n                      <path class=\\"cf-connector__arrowhead\\" d=\\"M0 0L10 5L0 10z\\"></path>\\n                    </marker>\\n                  </defs>\\n                  <g class=\\"cf-connector\\">\\n                    <path\\n                      class=\\"cf-connector__line\\"\\n                      d=\\"M6 13 L46 13\\"\\n                      marker-start=\\"url(#ads3l-bidir)\\"\\n                      marker-end=\\"url(#ads3l-bidir)\\"\\n                    ></path>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Two-way flow</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <rect\\n                      style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4\\"\\n                      x=\\"2\\"\\n                      y=\\"3\\"\\n                      width=\\"48\\"\\n                      height=\\"20\\"\\n                    ></rect>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Environment</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <rect\\n                      style=\\"fill: none; stroke: var(--cf-color-border-strong); stroke-width: var(--cf-border-width-thin); stroke-dasharray: 6 4\\"\\n                      x=\\"2\\"\\n                      y=\\"3\\"\\n                      width=\\"48\\"\\n                      height=\\"20\\"\\n                    ></rect>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Other zone</span>\\n              </li>\\n              <li class=\\"cf-diagram-legend__item\\">\\n                <svg\\n                  class=\\"cf-diagram-legend__symbol\\"\\n                  viewBox=\\"0 0 52 26\\"\\n                  aria-hidden=\\"true\\"\\n                  focusable=\\"false\\"\\n                >\\n                  <g class=\\"cf-connector\\">\\n                    <circle\\n                      class=\\"cf-connector__step-circle\\"\\n                      cx=\\"26\\"\\n                      cy=\\"13\\"\\n                      r=\\"10\\"\\n                    ></circle>\\n                    <text class=\\"cf-connector__step-number\\" x=\\"26\\" y=\\"13\\">\\n                      1\\n                    </text>\\n                  </g>\\n                </svg>\\n                <span class=\\"cf-diagram-legend__label\\">Step number</span>\\n              </li>\\n            </ul>\\n          </div>\\n        </div>\\n      </div>\\n      <ol class=\\"cf-architecture-diagram-slide__steps\\" aria-label=\\"Steps\\">\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          Business unit users connect from the business unit network.\\n        </li>\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          The VPN gateway receives traffic over the encrypted tunnel.\\n        </li>\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          The shared network routes the request to the container service.\\n        </li>\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          The container service reads the database.\\n        </li>\\n      </ol>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <div class=\\"cf-slide-footer__number\\">\\n      <p class=\\"cf-slide-number\\">12</p>\\n    </div>\\n  </footer>\\n</section>"
+    "innerHTML": "<section\\n  class=\\"cf-slide-frame cf-architecture-diagram-slide\\"\\n  aria-labelledby=\\"slide-the-vpn-is-the-only-path-between-the-bus\\"\\n>\\n  <header class=\\"cf-slide-frame__header\\">\\n    <h2\\n      class=\\"cf-slide-frame__title\\"\\n      id=\\"slide-the-vpn-is-the-only-path-between-the-bus\\"\\n    >\\n      The VPN is the only path between the business unit network and the hub\\n    </h2>\\n  </header>\\n  <div class=\\"cf-slide-frame__body \\">\\n    <div class=\\"cf-architecture-diagram-slide__layout cf-architecture-diagram-slide__layout--steps\\">\\n      <div class=\\"cf-architecture-diagram-slide__diagram\\">\\n        <cf-diagram-canvas label=\\"Business unit traffic reaches the container service through the VPN gateway and the shared network, and the service reads the database\\">\\n          <cf-diagram-group label=\\"On-premises network\\" border=\\"dashed\\">\\n            <cf-diagram-node\\n              id=\\"slide3-users\\"\\n              shape=\\"stack\\"\\n              label=\\"Users\\"\\n              icon=\\"users\\"\\n            ></cf-diagram-node>\\n          </cf-diagram-group>\\n          <cf-diagram-group label=\\"Cloud organization\\" color=\\"1\\">\\n            <cf-diagram-node\\n              id=\\"slide3-gateway\\"\\n              style=\\"grid-area: 1 / 1\\"\\n              label=\\"VPN gateway\\"\\n              detail=\\"Networking\\"\\n              icon=\\"shield\\"\\n            ></cf-diagram-node>\\n            <cf-diagram-node\\n              id=\\"slide3-network\\"\\n              style=\\"grid-area: 1 / 2\\"\\n              label=\\"Shared network\\"\\n              detail=\\"Networking\\"\\n              icon=\\"wifi\\"\\n            ></cf-diagram-node>\\n            <cf-diagram-node\\n              id=\\"slide3-service\\"\\n              style=\\"grid-area: 2 / 2\\"\\n              label=\\"Container service\\"\\n              detail=\\"Project\\"\\n              icon=\\"server\\"\\n            ></cf-diagram-node>\\n            <cf-diagram-node\\n              id=\\"slide3-data\\"\\n              style=\\"grid-area: 2 / 1\\"\\n              shape=\\"cylinder\\"\\n              label=\\"Database\\"\\n            ></cf-diagram-node>\\n          </cf-diagram-group>\\n          <cf-connector from=\\"slide3-users\\" to=\\"slide3-gateway\\" step=\\"1\\"></cf-connector>\\n          <cf-connector from=\\"slide3-gateway\\" to=\\"slide3-network\\" step=\\"2\\"></cf-connector>\\n          <cf-connector\\n            from=\\"slide3-network\\"\\n            to=\\"slide3-service\\"\\n            from-side=\\"bottom\\"\\n            to-side=\\"top\\"\\n            step=\\"3\\"\\n          ></cf-connector>\\n          <cf-connector\\n            from=\\"slide3-service\\"\\n            to=\\"slide3-data\\"\\n            from-side=\\"start\\"\\n            to-side=\\"end\\"\\n            arrows=\\"both\\"\\n            step=\\"4\\"\\n          ></cf-connector>\\n        </cf-diagram-canvas>\\n        <cf-diagram-legend label=\\"Legend\\">\\n          <cf-diagram-legend-item\\n            label=\\"Group of people\\"\\n            shape=\\"stack\\"\\n            icon=\\"users\\"\\n          ></cf-diagram-legend-item>\\n          <cf-diagram-legend-item label=\\"Service\\"></cf-diagram-legend-item>\\n          <cf-diagram-legend-item label=\\"Data store\\" shape=\\"cylinder\\"></cf-diagram-legend-item>\\n          <cf-diagram-legend-item label=\\"Data\\" symbol=\\"connector\\"></cf-diagram-legend-item>\\n          <cf-diagram-legend-item\\n            label=\\"Both ways\\"\\n            symbol=\\"connector\\"\\n            arrows=\\"both\\"\\n          ></cf-diagram-legend-item>\\n          <cf-diagram-legend-item label=\\"Number of a step\\" symbol=\\"step\\"></cf-diagram-legend-item>\\n        </cf-diagram-legend>\\n      </div>\\n      <ol class=\\"cf-architecture-diagram-slide__steps\\" aria-label=\\"Steps\\">\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          Business unit users connect from the business unit network.\\n        </li>\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          The VPN gateway receives traffic over the encrypted tunnel.\\n        </li>\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          The shared network routes the request to the container service.\\n        </li>\\n        <li class=\\"cf-architecture-diagram-slide__step\\">\\n          The container service reads the database.\\n        </li>\\n      </ol>\\n    </div>\\n  </div>\\n  <footer class=\\"cf-slide-footer\\">\\n    <p class=\\"cf-slide-footer__name\\">Cloud platform briefing, October 2026</p>\\n    <div class=\\"cf-slide-footer__number\\">\\n      <p class=\\"cf-slide-number\\">12</p>\\n    </div>\\n  </footer>\\n</section>"
   },
   "parameters": {
     "controls": {
