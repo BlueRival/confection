@@ -3745,6 +3745,60 @@ export namespace Components {
         "headingLevel": number;
     }
     /**
+     * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
+     * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
+     * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
+     */
+    interface CfDiagramCanvas {
+        /**
+          * Where a node lies that several others follow: in the middle of them, or level with the first of them, which keeps the main path of a process straight.
+          * @default 'center'
+         */
+        "align": 'center' | 'start';
+        /**
+          * Which way the diagram runs: across the page, or down it, such as for an organization.
+          * @default 'across'
+         */
+        "direction": 'across' | 'down';
+        /**
+          * What the diagram shows, in one sentence. A screen reader says it before the content.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Makes each group a lane across the whole diagram, such as for the teams in a process. Every node lies in a group then.
+          * @default false
+         */
+        "lanes": boolean;
+    }
+    /**
+     * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
+     * `diagram-canvas` with `lanes` each group is one lane.
+     * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+     */
+    interface CfDiagramGroup {
+        /**
+          * The border: solid with a light surface, or dashed with none, such as for a zone of trust.
+          * @default 'solid'
+         */
+        "border": 'solid' | 'dashed';
+        /**
+          * The color: 0 for neutral, or 1 to 8 for a chart color of the brand.
+          * @default 0
+         */
+        "color": number;
+        /**
+          * A second line, such as the owner.
+          * @default ''
+         */
+        "detail": string;
+        /**
+          * The name of the group.
+          * @default ''
+         */
+        "label": string;
+    }
+    /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
      * Give it an `id` and join it to others with `connector`.
@@ -13752,6 +13806,28 @@ declare global {
         new (): HTMLCfDetailPanelElement;
     };
     /**
+     * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
+     * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
+     * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
+     */
+    interface HTMLCfDiagramCanvasElement extends Components.CfDiagramCanvas, HTMLStencilElement {
+    }
+    var HTMLCfDiagramCanvasElement: {
+        prototype: HTMLCfDiagramCanvasElement;
+        new (): HTMLCfDiagramCanvasElement;
+    };
+    /**
+     * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
+     * `diagram-canvas` with `lanes` each group is one lane.
+     * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+     */
+    interface HTMLCfDiagramGroupElement extends Components.CfDiagramGroup, HTMLStencilElement {
+    }
+    var HTMLCfDiagramGroupElement: {
+        prototype: HTMLCfDiagramGroupElement;
+        new (): HTMLCfDiagramGroupElement;
+    };
+    /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
      * kind it is, and the label names it. It grows with its text.
      * Give it an `id` and join it to others with `connector`.
@@ -16974,6 +17050,8 @@ declare global {
         "cf-delta-indicator": HTMLCfDeltaIndicatorElement;
         "cf-detail-page": HTMLCfDetailPageElement;
         "cf-detail-panel": HTMLCfDetailPanelElement;
+        "cf-diagram-canvas": HTMLCfDiagramCanvasElement;
+        "cf-diagram-group": HTMLCfDiagramGroupElement;
         "cf-diagram-node": HTMLCfDiagramNodeElement;
         "cf-disclosure": HTMLCfDisclosureElement;
         "cf-diverging-bar-chart": HTMLCfDivergingBarChartElement;
@@ -20829,6 +20907,60 @@ declare namespace LocalJSX {
           * @default 2
          */
         "headingLevel"?: number;
+    }
+    /**
+     * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
+     * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
+     * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
+     */
+    interface CfDiagramCanvas {
+        /**
+          * Where a node lies that several others follow: in the middle of them, or level with the first of them, which keeps the main path of a process straight.
+          * @default 'center'
+         */
+        "align"?: 'center' | 'start';
+        /**
+          * Which way the diagram runs: across the page, or down it, such as for an organization.
+          * @default 'across'
+         */
+        "direction"?: 'across' | 'down';
+        /**
+          * What the diagram shows, in one sentence. A screen reader says it before the content.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Makes each group a lane across the whole diagram, such as for the teams in a process. Every node lies in a group then.
+          * @default false
+         */
+        "lanes"?: boolean;
+    }
+    /**
+     * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
+     * `diagram-canvas` with `lanes` each group is one lane.
+     * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+     */
+    interface CfDiagramGroup {
+        /**
+          * The border: solid with a light surface, or dashed with none, such as for a zone of trust.
+          * @default 'solid'
+         */
+        "border"?: 'solid' | 'dashed';
+        /**
+          * The color: 0 for neutral, or 1 to 8 for a chart color of the brand.
+          * @default 0
+         */
+        "color"?: number;
+        /**
+          * A second line, such as the owner.
+          * @default ''
+         */
+        "detail"?: string;
+        /**
+          * The name of the group.
+          * @default ''
+         */
+        "label"?: string;
     }
     /**
      * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
@@ -30165,6 +30297,18 @@ declare namespace LocalJSX {
         "heading": string;
         "headingLevel": number;
     }
+    interface CfDiagramCanvasAttributes {
+        "label": string;
+        "direction": 'across' | 'down';
+        "align": 'center' | 'start';
+        "lanes": boolean;
+    }
+    interface CfDiagramGroupAttributes {
+        "label": string;
+        "detail": string;
+        "border": 'solid' | 'dashed';
+        "color": number;
+    }
     interface CfDiagramNodeAttributes {
         "label": string;
         "detail": string;
@@ -31816,6 +31960,8 @@ declare namespace LocalJSX {
         "cf-delta-indicator": Omit<CfDeltaIndicator, keyof CfDeltaIndicatorAttributes> & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes]?: CfDeltaIndicator[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `attr:${K}`]?: CfDeltaIndicatorAttributes[K] } & { [K in keyof CfDeltaIndicator & keyof CfDeltaIndicatorAttributes as `prop:${K}`]?: CfDeltaIndicator[K] };
         "cf-detail-page": Omit<CfDetailPage, keyof CfDetailPageAttributes> & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes]?: CfDetailPage[K] } & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes as `attr:${K}`]?: CfDetailPageAttributes[K] } & { [K in keyof CfDetailPage & keyof CfDetailPageAttributes as `prop:${K}`]?: CfDetailPage[K] };
         "cf-detail-panel": Omit<CfDetailPanel, keyof CfDetailPanelAttributes> & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes]?: CfDetailPanel[K] } & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes as `attr:${K}`]?: CfDetailPanelAttributes[K] } & { [K in keyof CfDetailPanel & keyof CfDetailPanelAttributes as `prop:${K}`]?: CfDetailPanel[K] };
+        "cf-diagram-canvas": Omit<CfDiagramCanvas, keyof CfDiagramCanvasAttributes> & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes]?: CfDiagramCanvas[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `attr:${K}`]?: CfDiagramCanvasAttributes[K] } & { [K in keyof CfDiagramCanvas & keyof CfDiagramCanvasAttributes as `prop:${K}`]?: CfDiagramCanvas[K] };
+        "cf-diagram-group": Omit<CfDiagramGroup, keyof CfDiagramGroupAttributes> & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes]?: CfDiagramGroup[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `attr:${K}`]?: CfDiagramGroupAttributes[K] } & { [K in keyof CfDiagramGroup & keyof CfDiagramGroupAttributes as `prop:${K}`]?: CfDiagramGroup[K] };
         "cf-diagram-node": Omit<CfDiagramNode, keyof CfDiagramNodeAttributes> & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes]?: CfDiagramNode[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `attr:${K}`]?: CfDiagramNodeAttributes[K] } & { [K in keyof CfDiagramNode & keyof CfDiagramNodeAttributes as `prop:${K}`]?: CfDiagramNode[K] };
         "cf-disclosure": Omit<CfDisclosure, keyof CfDisclosureAttributes> & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes]?: CfDisclosure[K] } & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes as `attr:${K}`]?: CfDisclosureAttributes[K] } & { [K in keyof CfDisclosure & keyof CfDisclosureAttributes as `prop:${K}`]?: CfDisclosure[K] };
         "cf-diverging-bar-chart": Omit<CfDivergingBarChart, keyof CfDivergingBarChartAttributes> & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes]?: CfDivergingBarChart[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `attr:${K}`]?: CfDivergingBarChartAttributes[K] } & { [K in keyof CfDivergingBarChart & keyof CfDivergingBarChartAttributes as `prop:${K}`]?: CfDivergingBarChart[K] };
@@ -32528,6 +32674,18 @@ declare module "@stencil/core" {
              * `link` slot beside the title. Put the panels in a `cf-tabs-panel` of a `cf-detail-page`.
              */
             "cf-detail-panel": LocalJSX.IntrinsicElements["cf-detail-panel"] & JSXBase.HTMLAttributes<HTMLCfDetailPanelElement>;
+            /**
+             * A diagram canvas is the area of a diagram: a network, a system, a process, an organization. Put the nodes, the groups and the connectors in it, in the order in
+             * which they are read. The canvas places them by itself: a node that a connector leads to comes after the node that the connector comes from.
+             * It scrolls sideways where the diagram is wider than the page. To place one thing yourself, give it the CSS property `grid-area`.
+             */
+            "cf-diagram-canvas": LocalJSX.IntrinsicElements["cf-diagram-canvas"] & JSXBase.HTMLAttributes<HTMLCfDiagramCanvasElement>;
+            /**
+             * A diagram group is a frame with a name around the nodes that belong together: a place, a network, a project, a team. A group can lie in a group. In a
+             * `diagram-canvas` with `lanes` each group is one lane.
+             * Put the connectors beside the groups, in the canvas, also those between two nodes of one group.
+             */
+            "cf-diagram-group": LocalJSX.IntrinsicElements["cf-diagram-group"] & JSXBase.HTMLAttributes<HTMLCfDiagramGroupElement>;
             /**
              * A diagram node is one thing in a drawing: a system, a step, a decision, a person, a document or a store of data. The shape, the icon and the color say what
              * kind it is, and the label names it. It grows with its text.

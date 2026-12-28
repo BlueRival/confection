@@ -7,7 +7,7 @@
 
 - A flow between components: use `architecture-diagram-slide`.
 - Three equal items with no order: use `three-column-slide`.
-- A hierarchy of people: use `org-chart-canvas`.
+- A hierarchy of people: use `diagram-canvas` with `direction="down"`.
 
 ## Content rules
 

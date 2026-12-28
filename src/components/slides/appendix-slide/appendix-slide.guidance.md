@@ -31,4 +31,4 @@
 
 - `closing-slide`: the slide before the appendix.
 - `chart-slide`, `table-slide`: the slides the appendix backs.
-- `architecture-sheet`: the detailed diagram.
+- `diagram-canvas`: the detailed diagram.

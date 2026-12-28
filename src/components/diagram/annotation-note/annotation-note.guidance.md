@@ -22,4 +22,4 @@
 
 ## Related items
 
-- `architecture-sheet`: the layout that holds notes.
+- `diagram-canvas`: the drawing that a note is about.

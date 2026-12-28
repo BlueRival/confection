@@ -6,8 +6,8 @@
 ## When not to use
 
 - More than 6 milestones: group them into phases and show the phases.
-- Parallel tracks owned by different teams: use `swimlane-canvas` on an `appendix-slide`.
-- Dependencies between tasks: use `process-flow-canvas`.
+- Parallel tracks owned by different teams: use `diagram-canvas` with `lanes` on an `appendix-slide`.
+- Dependencies between tasks: use `diagram-canvas`.
 
 ## Content rules
 
@@ -29,5 +29,5 @@
 ## Related items
 
 - `phased-plan-sequence`: the slides that follow a phase overview.
-- `swimlane-canvas`: parallel tracks.
+- `diagram-canvas`: parallel tracks.
 - `capability-map-slide`: status by capability.

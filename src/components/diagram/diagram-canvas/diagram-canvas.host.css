@@ -1,0 +1,25 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+  /* Browsers read an attribute with the name align as the alignment of text. */
+  text-align: start;
+}
+
+/* What a group needs to know of its canvas. */
+:host([direction="down"]) {
+  --_group-gap: 3.5rem 1.5rem;
+}
+
+::slotted(*) {
+  grid-area: var(--cf-place, auto);
+}
+
+/* A lane is as wide as the diagram and takes over the columns of the canvas: first its name, then one column for each step. */
+:host([lanes]) ::slotted(:not([from])) {
+  --_lane: subgrid;
+  --_lane-area: 2 / -1;
+  --_lane-gap: normal;
+
+  grid-column: 1 / -1;
+  justify-self: stretch;
+}

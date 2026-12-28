@@ -1,0 +1,55 @@
+/** A diagram group is a frame with a name around the nodes that belong together. */
+@layer cf.elements {
+  .cf-diagram-group {
+    --_line: var(--cf-color-border-strong);
+    --_fill: var(--cf-color-background-surface-subtle);
+
+    display: grid;
+    grid-template-columns: var(--_lane, minmax(0, 1fr));
+    gap: var(--_lane-gap, var(--cf-space-150));
+    grid-column: 1 / -1;
+    block-size: 100%;
+    padding: var(--cf-space-150) var(--cf-space-200) var(--cf-space-200);
+    border: var(--cf-border-width-thin) solid var(--_line);
+    border-radius: min(var(--cf-radius-container), var(--cf-radius-lg));
+    background: var(--_fill);
+  }
+
+  .cf-diagram-group--colored {
+    --_line: var(--_color);
+    --_fill: color-mix(in srgb, var(--_color) 7%, var(--cf-color-background-surface));
+  }
+
+  .cf-diagram-group--dashed {
+    border-style: dashed;
+    background: none;
+  }
+
+  .cf-diagram-group__header {
+    display: grid;
+    align-content: start;
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
+  }
+
+  .cf-diagram-group__label {
+    font-weight: var(--cf-type-label-sm-font-weight);
+    color: var(--cf-color-text-primary);
+  }
+
+  .cf-diagram-group__detail {
+    color: var(--cf-color-text-secondary);
+  }
+
+  .cf-diagram-group__content {
+    display: grid;
+    grid-column: var(--_lane-area, auto);
+    grid-template-columns: var(--_lane, none);
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
+    gap: var(--_lane-gap, var(--_group-gap, 1.5rem calc(3.5rem + var(--cf-label-length, 0) * 0.45rem)));
+  }
+}

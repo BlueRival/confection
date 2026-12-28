@@ -5,9 +5,9 @@
 
 ## When not to use
 
-- Steps performed by people with decisions: use `process-flow-canvas`.
-- Systems and their static connections: use `architecture-sheet`.
-- Handoffs between teams: use `swimlane-canvas`.
+- Steps performed by people with decisions: use `diagram-canvas`.
+- Systems and their static connections: use `diagram-canvas`.
+- Handoffs between teams: use `diagram-canvas` with `lanes`.
 
 ## Content rules
 
@@ -29,4 +29,4 @@
 ## Related items
 
 - `connector`: solid for a call, dashed for an event.
-- `architecture-sheet`: the static view of the same systems.
+- `diagram-canvas`: the static view of the same systems.

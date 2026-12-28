@@ -6,7 +6,7 @@ import { LinkGroup, endOf } from './connector.group';
 import type { Link } from './connector.group';
 import { labelPlace, pathText } from './connector.route';
 import type { Point } from './connector.route';
-import { nameOf, sidesOf } from './connector.helpers';
+import { nameOf, sidesOf, usualSides } from './connector.helpers';
 import type { NamedSide } from './connector.helpers';
 
 /** The radius of the step circle and of the mark on a line that is not open, and the space beside them. */
@@ -31,9 +31,9 @@ export class CfConnector {
   @Element() host!: HTMLElement;
 
   /** The id of the element where the connector starts. */
-  @Prop() from = '';
+  @Prop({ reflect: true }) from = '';
   /** The id of the element where the connector ends. */
-  @Prop() to = '';
+  @Prop({ reflect: true }) to = '';
   /** The line: solid, such as for data that moves; dashed, such as for an event; dotted, such as for a dependency. */
   @Prop({ reflect: true }) line: 'solid' | 'dashed' | 'dotted' = 'solid';
   /** Which ends have an arrowhead. */
@@ -43,9 +43,9 @@ export class CfConnector {
   /** The color of the line: 0 for neutral, or 1 to 8 for a chart color of the brand. */
   @Prop({ reflect: true }) color = 0;
   /** The text on the line. */
-  @Prop() label = '';
+  @Prop({ reflect: true }) label = '';
   /** The number of a step, in a circle on the line. */
-  @Prop() step?: number;
+  @Prop({ reflect: true }) step?: number;
   /** The side of the first element where the connector leaves. Without it the connector picks the side. */
   @Prop() fromSide: NamedSide = 'auto';
   /** The side of the second element where the connector arrives. Without it the connector picks the side. */
@@ -62,8 +62,13 @@ export class CfConnector {
     host: this.host,
     ends: () => [endOf(this.host, this.from), endOf(this.host, this.to)],
     sides: () => {
-      const isRightToLeft = getComputedStyle(this.host).direction === 'rtl';
-      return [sidesOf(this.fromSide, isRightToLeft), sidesOf(this.toSide, isRightToLeft)];
+      const style = getComputedStyle(this.host);
+      const [from, to] = usualSides(style.getPropertyValue('--cf-connector-sides'));
+      const isRightToLeft = style.direction === 'rtl';
+      return [
+        sidesOf(this.fromSide === 'auto' ? from : this.fromSide, isRightToLeft),
+        sidesOf(this.toSide === 'auto' ? to : this.toSide, isRightToLeft),
+      ];
     },
     look: () => [this.line, this.color, this.state, this.arrows].join(' '),
     draw: (path, part) => {

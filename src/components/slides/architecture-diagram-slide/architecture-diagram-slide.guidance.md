@@ -5,9 +5,9 @@
 
 ## When not to use
 
-- The full architecture with more than 9 nodes: use an `architecture-sheet` and link it from an `appendix-slide`.
+- The full architecture with more than 9 nodes: use a `diagram-canvas` and link it from an `appendix-slide`.
 - Layers with no flow between them: use `layer-stack-slide`.
-- An organization hierarchy: use `org-chart-canvas`.
+- An organization hierarchy: use `diagram-canvas` with `direction="down"`.
 
 ## Content rules
 
@@ -30,5 +30,5 @@
 
 ## Related items
 
-- `architecture-sheet`: the full diagram.
+- `diagram-canvas`: the full diagram.
 - `phased-plan-sequence`: the phases as a sequence.
