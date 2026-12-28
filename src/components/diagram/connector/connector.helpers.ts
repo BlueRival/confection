@@ -25,6 +25,17 @@ export const sidesOf = (side: NamedSide, isRightToLeft: boolean): readonly Side[
   return [{ top: 'top', end, bottom: 'bottom', start } as const].map((sides) => sides[side]);
 };
 
+const NAMED: readonly NamedSide[] = ['auto', 'top', 'end', 'bottom', 'start'];
+
+/** The sides that a canvas gives its connectors, as the two words of a custom property. A connector outside a canvas picks its sides. */
+export const usualSides = (text: string): readonly [NamedSide, NamedSide] => {
+  const [from, to] = text
+    .trim()
+    .split(/\s+/)
+    .map((word) => NAMED.find((side) => side === word) ?? 'auto');
+  return [from ?? 'auto', to ?? 'auto'];
+};
+
 /** What an element is called: its accessible name where it has one, its label or heading, else its text. */
 export const nameOf = (element: Element | null): string => {
   if (!element) {

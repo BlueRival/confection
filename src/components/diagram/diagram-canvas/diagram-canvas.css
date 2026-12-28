@@ -1,0 +1,30 @@
+/** A diagram canvas is the area of a diagram. It places the nodes from the connectors between them. */
+@layer cf.elements {
+  .cf-diagram-canvas {
+    overflow-x: auto;
+  }
+
+  /* The grid is the area of the connectors. It is as wide as the diagram, and the space around it leaves room for a connector that goes around a node. */
+  .cf-diagram-canvas__drawing {
+    position: relative;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
+    gap: 2rem calc(3.5rem + var(--cf-label-length, 0) * 0.45rem);
+    inline-size: max-content;
+    min-inline-size: 100%;
+    padding: 2rem;
+  }
+
+  .cf-diagram-canvas__drawing--down {
+    gap: 3.5rem 2rem;
+  }
+
+  .cf-diagram-canvas__drawing--lanes {
+    grid-template-columns: auto repeat(var(--_columns), auto);
+    justify-content: stretch;
+    row-gap: var(--cf-space-100);
+    padding: 0;
+  }
+}

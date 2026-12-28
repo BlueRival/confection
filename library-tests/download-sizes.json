@@ -1,5 +1,5 @@
 {
-  "total": 1142,
+  "total": 1146,
   "components": {
     "cf-access-explainer-page": 27,
     "cf-access-explainer-section": 13,
@@ -73,6 +73,8 @@
     "cf-delta-indicator": 13,
     "cf-detail-page": 16,
     "cf-detail-panel": 16,
+    "cf-diagram-canvas": 16,
+    "cf-diagram-group": 13,
     "cf-diagram-node": 30,
     "cf-disclosure": 21,
     "cf-diverging-bar-chart": 34,

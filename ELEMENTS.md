@@ -82,7 +82,7 @@ each spec file.
 | ------- | ---------------------------------------------- |
 | base    | [elements/base/base.md](elements/base/base.md) |
 
-## Components and layouts (316)
+## Components and layouts (310)
 
 | Element                                      | Entry                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -196,19 +196,13 @@ each spec file.
 | data-visualization/treemap                   | [elements/components/data-visualization/treemap.md](elements/components/data-visualization/treemap.md)                                     |
 | data-visualization/waterfall-chart           | [elements/components/data-visualization/waterfall-chart.md](elements/components/data-visualization/waterfall-chart.md)                     |
 | diagram/annotation-note                      | [elements/components/diagram/annotation-note.md](elements/components/diagram/annotation-note.md)                                           |
-| diagram/architecture-sheet                   | [elements/components/diagram/architecture-sheet.md](elements/components/diagram/architecture-sheet.md)                                     |
-| diagram/boundary                             | [elements/components/diagram/boundary.md](elements/components/diagram/boundary.md)                                                         |
 | diagram/connector                            | [elements/components/diagram/connector.md](elements/components/diagram/connector.md)                                                       |
+| diagram/diagram-canvas                       | [elements/components/diagram/diagram-canvas.md](elements/components/diagram/diagram-canvas.md)                                             |
+| diagram/diagram-group                        | [elements/components/diagram/diagram-group.md](elements/components/diagram/diagram-group.md)                                               |
 | diagram/diagram-legend                       | [elements/components/diagram/diagram-legend.md](elements/components/diagram/diagram-legend.md)                                             |
 | diagram/diagram-node                         | [elements/components/diagram/diagram-node.md](elements/components/diagram/diagram-node.md)                                                 |
 | diagram/drawing-title-block                  | [elements/components/diagram/drawing-title-block.md](elements/components/diagram/drawing-title-block.md)                                   |
-| diagram/nested-container                     | [elements/components/diagram/nested-container.md](elements/components/diagram/nested-container.md)                                         |
-| diagram/network-diagram-canvas               | [elements/components/diagram/network-diagram-canvas.md](elements/components/diagram/network-diagram-canvas.md)                             |
-| diagram/org-chart-canvas                     | [elements/components/diagram/org-chart-canvas.md](elements/components/diagram/org-chart-canvas.md)                                         |
-| diagram/process-flow-canvas                  | [elements/components/diagram/process-flow-canvas.md](elements/components/diagram/process-flow-canvas.md)                                   |
 | diagram/sequence-diagram-canvas              | [elements/components/diagram/sequence-diagram-canvas.md](elements/components/diagram/sequence-diagram-canvas.md)                           |
-| diagram/swimlane                             | [elements/components/diagram/swimlane.md](elements/components/diagram/swimlane.md)                                                         |
-| diagram/swimlane-canvas                      | [elements/components/diagram/swimlane-canvas.md](elements/components/diagram/swimlane-canvas.md)                                           |
 | document/address-block                       | [elements/components/document/address-block.md](elements/components/document/address-block.md)                                             |
 | document/appendix-section                    | [elements/components/document/appendix-section.md](elements/components/document/appendix-section.md)                                       |
 | document/citation-reference                  | [elements/components/document/citation-reference.md](elements/components/document/citation-reference.md)                                   |

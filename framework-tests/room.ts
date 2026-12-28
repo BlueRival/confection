@@ -34,6 +34,25 @@ export function roomNeeded(section: HTMLElement): Room {
     }
     return false;
   };
+  // How much of a part shows on the right. A box that scrolls sideways cuts off what is wider than itself, and what is cut off covers nothing. The box
+  // cuts a part only where it holds the element that the part is placed against, so a menu that is placed against something outside the box still counts whole.
+  const shownRight = (part: Element, right: number): number => {
+    if (getComputedStyle(part).position === 'fixed' || part.matches(':popover-open')) {
+      return right;
+    }
+    let shown = right;
+    let isHeld = false;
+    for (let at: Element | null = part; at !== null && at !== section;) {
+      const root: Node = at.getRootNode();
+      at = at.assignedSlot ?? at.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+      const around = at === null ? null : getComputedStyle(at);
+      isHeld ||= around !== null && around.position !== 'static';
+      if (at !== null && isHeld && around !== null && ['auto', 'scroll', 'hidden', 'clip'].includes(around.overflowX)) {
+        shown = Math.min(shown, at.getBoundingClientRect().right);
+      }
+    }
+    return shown;
+  };
   // Every component inside the section, at any depth: a component may draw its menu through another component inside itself.
   const roots: (HTMLElement | ShadowRoot)[] = [section];
   const open: ParentNode[] = [section];
@@ -76,7 +95,7 @@ export function roomNeeded(section: HTMLElement): Room {
       }
       need.top = Math.max(need.top, room.top - at.top);
       need.left = Math.max(need.left, room.left - at.left);
-      need.right = Math.max(need.right, at.right - room.right);
+      need.right = Math.max(need.right, shownRight(one, at.right) - room.right);
       need.bottom = Math.max(need.bottom, at.bottom - box.bottom);
     }
   }

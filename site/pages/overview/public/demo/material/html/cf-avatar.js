@@ -1,2 +1,2 @@
-import{C as s,d as o}from"./p-C798HsbV.js";const t=s;const p=o;export{t as CfAvatar,p as defineCustomElement};
+import{C as o,d as s}from"./p-DSVjdpcT.js";const p=o;const t=s;export{p as CfAvatar,t as defineCustomElement};
 //# sourceMappingURL=cf-avatar.js.map

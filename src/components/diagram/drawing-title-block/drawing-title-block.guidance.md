@@ -1,6 +1,6 @@
 ## When to use
 
-- Close an architecture sheet, a process flow canvas, or a swimlane canvas.
+- Close a drawing that is reviewed, approved or printed, such as a `diagram-canvas`.
 
 ## When not to use
 
@@ -27,4 +27,4 @@
 
 - `divider`: its brand look is the stripes.
 - `document-title-block`.
-- `architecture-sheet`.
+- `diagram-canvas`.

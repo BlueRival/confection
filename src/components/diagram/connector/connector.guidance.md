@@ -28,5 +28,6 @@
 
 ## Related items
 
+- `diagram-canvas`: places the ends by itself.
 - `diagram-legend`: explains the lines of a drawing.
 - `card`: an end of a connector outside a diagram.

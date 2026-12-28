@@ -6,7 +6,7 @@
 ## When not to use
 
 - The item needs a paragraph, a list or a button: use `card`. A connector joins cards too.
-- A zone around several things: use `boundary` or `nested-container`.
+- A zone around several things: use `diagram-group`.
 - A note about the drawing: use `annotation-note`.
 
 ## Content rules
@@ -42,4 +42,5 @@
 ## Related items
 
 - `connector`: joins two nodes.
+- `diagram-canvas`: places the nodes by itself.
 - `diagram-legend`: explains the shapes and the colors of a drawing.

@@ -1,0 +1,12 @@
+:host {
+  display: grid;
+  grid-template-columns: var(--_lane, minmax(0, 1fr));
+}
+
+::slotted(*) {
+  --_lane: initial;
+  --_lane-area: initial;
+  --_lane-gap: initial;
+
+  grid-area: var(--cf-place, auto);
+}
