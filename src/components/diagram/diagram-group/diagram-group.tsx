@@ -38,16 +38,17 @@ export class CfDiagramGroup {
         style={this.isColored() ? { '--_color': `var(--cf-color-dataviz-categorical-${this.color})` } : {}}
         part="base"
         role="group"
-        aria-label={this.label || undefined}
+        aria-labelledby={this.label ? 'label' : undefined}
+        aria-describedby={this.detail ? 'detail' : undefined}
       >
         <div class="cf-diagram-group__header">
-          <span class="cf-diagram-group__label" part="label">
+          <p id="label" class="cf-diagram-group__label" part="label">
             {this.label}
-          </span>
+          </p>
           {this.detail && (
-            <span class="cf-diagram-group__detail" part="detail">
+            <p id="detail" class="cf-diagram-group__detail" part="detail">
               {this.detail}
-            </span>
+            </p>
           )}
         </div>
         <div class="cf-diagram-group__content" part="content">

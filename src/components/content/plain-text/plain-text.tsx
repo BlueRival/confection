@@ -10,7 +10,7 @@ import { scrollBox } from '../../../shared/scroll-watch';
  * a long line goes on in the next one instead.
  *
  * @slot - The text. The element draws it, so markup between the tags is not shown.
- * @part base - The `pre` element with the text. It scrolls.
+ * @part base - The box around the text. It scrolls.
  */
 @Component({
   tag: 'cf-plain-text',
@@ -54,7 +54,7 @@ export class CfPlainText {
 
   render() {
     return (
-      <pre
+      <div
         part="base"
         class={{ 'cf-plain-text': true, 'cf-plain-text--wrap': this.wrap, 'cf-plain-text--bordered': this.bordered }}
         {...scrollBox(this.label ? 'region' : undefined, this.label, this.scrolls)}
@@ -62,8 +62,8 @@ export class CfPlainText {
           this.base = one;
         }}
       >
-        {dedent(this.host.textContent ?? '')}
-      </pre>
+        <pre class="cf-plain-text__text">{dedent(this.host.textContent ?? '')}</pre>
+      </div>
     );
   }
 }

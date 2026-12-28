@@ -15,9 +15,24 @@
     white-space: pre;
   }
 
+  /* A box around the `pre` has the name of the text: a screen reader leaves out the name of a `pre`. */
+  .cf-plain-text__text {
+    /* As wide as its longest line, so the space at the end of the box stays after that line. */
+    inline-size: max-content;
+    min-inline-size: 100%;
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    white-space: inherit;
+  }
+
   .cf-plain-text--wrap {
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+  }
+
+  .cf-plain-text--wrap .cf-plain-text__text {
+    inline-size: auto;
   }
 
   .cf-plain-text--bordered {

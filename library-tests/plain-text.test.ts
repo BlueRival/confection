@@ -23,7 +23,7 @@ describe.each(ENGINE_NAMES)('plain text in %s', (engine) => {
   afterAll(() => browser.close());
 
   const facts = (id: string) =>
-    page.locator(`#${id} pre`).evaluate((pre) => {
+    page.locator(`#${id} [part="base"]`).evaluate((pre) => {
       const { borderTopWidth } = getComputedStyle(pre);
       return { over: pre.scrollWidth - pre.clientWidth, height: pre.clientHeight, border: borderTopWidth };
     });
@@ -31,7 +31,7 @@ describe.each(ENGINE_NAMES)('plain text in %s', (engine) => {
   it('has no border and no stop of the Tab key when its text fits', async () => {
     const { over, border } = await facts('fits');
     expect([over, border]).toEqual([0, '0px']);
-    expect(await page.locator('#fits pre').getAttribute('tabindex')).toBeNull();
+    expect(await page.locator('#fits [part="base"]').getAttribute('tabindex')).toBeNull();
   });
 
   it('scrolls a long line by the keyboard, and stays one line high', async () => {

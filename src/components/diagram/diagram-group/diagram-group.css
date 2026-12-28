@@ -34,6 +34,12 @@
     letter-spacing: var(--cf-type-label-sm-letter-spacing);
   }
 
+  /* Paragraphs, because a screen reader leaves out both lines when they are plain boxes of a grid. */
+  .cf-diagram-group__label,
+  .cf-diagram-group__detail {
+    margin: 0;
+  }
+
   .cf-diagram-group__label {
     font-weight: var(--cf-type-label-sm-font-weight);
     color: var(--cf-color-text-primary);
