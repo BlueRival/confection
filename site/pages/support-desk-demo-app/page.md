@@ -1,6 +1,6 @@
 ## Inside the support desk app {#about}
 
-Your website and app may use different code and still need matching buttons. From one brand file, confection builds a component library of over 300 ready-made parts for web apps and pages. The parts work in plain JavaScript, Vue, React and Angular.
+Your website and app may use different code and still need matching buttons. From one brand file, confection builds a component library of over 250 ready-made parts for web apps and pages. The parts work in plain JavaScript, Vue, React and Angular.
 
 At shift change, a support team lead checks whether waits are getting longer. This screen shows how many tickets are open, how long a first reply takes and how many customers have waited over an hour. Each figure shows the change from the previous period.
 

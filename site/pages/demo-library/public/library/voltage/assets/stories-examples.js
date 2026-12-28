@@ -102,7 +102,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...i.parameters?.docs?.source}}}})))()}var ne=t({Sample1:()=>s,Sample2:()=>c,__namedExportsOrder:()=>l,default:()=>re}),re,s,c,l;function u(){return(u=e((()=>{n(),re={render:r,title:`Examples/Decision request`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One decision that a named person makes by a date: the question, the facts, the options in a [`table`](?path=/docs/components-data-display-table--docs), and the recommendation. It is a [`card`](?path=/docs/components-cards-card--docs) with an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), a [`heading`](?path=/docs/components-content-heading--docs) and a [`key-value-list`](?path=/docs/components-content-key-value-list--docs)."}},confection:{guidance:``,components:{},events:[]}}},s={name:`Full decision request`,args:{innerHTML:`<cf-card>
+}`,...i.parameters?.docs?.source}}}})))()}var ne=t({Sample1:()=>c,Sample2:()=>l,__namedExportsOrder:()=>re,default:()=>s}),s,c,l,re;function ie(){return(ie=e((()=>{n(),s={render:r,title:`Examples/Decision request`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"One decision that a named person makes by a date: the question, the facts, the options in a [`table`](?path=/docs/components-data-display-table--docs), and the recommendation. It is a [`card`](?path=/docs/components-cards-card--docs) with an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), a [`heading`](?path=/docs/components-content-heading--docs) and a [`key-value-list`](?path=/docs/components-content-key-value-list--docs)."}},confection:{guidance:``,components:{},events:[]}}},c={name:`Full decision request`,args:{innerHTML:`<cf-card>
   <section class="cf-stack" aria-labelledby="decision-question-full">
     <p class="cf-eyebrow-label">Decision needed</p>
     <h2 class="cf-heading cf-heading--headline-md" id="decision-question-full">
@@ -179,7 +179,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       prices.
     </p>
   </section>
-</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},c={name:`Decision request with approval line`,args:{innerHTML:`<cf-card>
+</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},l={name:`Decision request with approval line`,args:{innerHTML:`<cf-card>
   <section class="cf-stack" aria-labelledby="decision-question-approval">
     <p class="cf-eyebrow-label">Decision needed</p>
     <h2
@@ -277,7 +277,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},l=[`Sample1`,`Sample2`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+</cf-card>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},re=[`Sample1`,`Sample2`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
   "name": "Full decision request",
   "args": {
     "innerHTML": "<cf-card>\\n  <section class=\\"cf-stack\\" aria-labelledby=\\"decision-question-full\\">\\n    <p class=\\"cf-eyebrow-label\\">Decision needed</p>\\n    <h2 class=\\"cf-heading cf-heading--headline-md\\" id=\\"decision-question-full\\">\\n      Do you approve a 12-month virtual machine commitment of $18,500 per month?\\n    </h2>\\n    <cf-key-value-list>\\n      <cf-key-value-list-row label=\\"Decision needed by\\">November 20, 2026</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Decision maker\\">Chief Technology Officer</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Requested by\\">Records office platform team</cf-key-value-list-row>\\n    </cf-key-value-list>\\n    <p class=\\"cf-paragraph\\">\\n      The current discount price ends on November 30, 2026. The 41 workloads in\\n      scope cost $70,750 at on-demand prices in the third quarter.\\n    </p>\\n    <div class=\\"cf-table__wrapper\\">\\n      <table class=\\"cf-table cf-table--compact\\">\\n        <caption class=\\"cf-table__caption\\">\\n          Options for the virtual machine commitment\\n        </caption>\\n        <thead class=\\"cf-table__head\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Option</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">What happens</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Cost</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Risk</th>\\n          </tr>\\n        </thead>\\n        <tbody class=\\"cf-table__body\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              Recommended: A. Commit for 12 months\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              The office buys 12 months of capacity at $18,500 per month\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              $222,000 over 12 months, saves about $61,000\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              Low. The 41 workloads have run for more than 12 months\\n            </td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              B. Commit for 36 months\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              The office buys 36 months at $15,000 per month\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              $540,000 over 36 months, saves about $309,000\\n            </td>\\n            <td class=\\"cf-table__cell\\">Medium. 6 workloads move in 2027</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              C. Do nothing\\n            </th>\\n            <td class=\\"cf-table__cell\\">The office pays on-demand prices</td>\\n            <td class=\\"cf-table__cell\\">$0 committed</td>\\n            <td class=\\"cf-table__cell\\">\\n              Low. Costs stay about $61,000 higher per year\\n            </td>\\n          </tr>\\n        </tbody>\\n      </table>\\n    </div>\\n    <p class=\\"cf-paragraph\\">\\n      The platform team recommends option A, because it saves about $61,000 and\\n      carries the lowest risk.\\n    </p>\\n    <p class=\\"cf-paragraph\\">\\n      If no decision is made by November 20, 2026, the office pays on-demand\\n      prices.\\n    </p>\\n  </section>\\n</cf-card>"
@@ -290,7 +290,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...s.parameters?.docs?.source}}},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+}`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
   "name": "Decision request with approval line",
   "args": {
     "innerHTML": "<cf-card>\\n  <section class=\\"cf-stack\\" aria-labelledby=\\"decision-question-approval\\">\\n    <p class=\\"cf-eyebrow-label\\">Decision needed</p>\\n    <h2\\n      class=\\"cf-heading cf-heading--headline-md\\"\\n      id=\\"decision-question-approval\\"\\n    >\\n      Do you approve a 12-month virtual machine commitment of $18,500 per month?\\n    </h2>\\n    <cf-key-value-list>\\n      <cf-key-value-list-row label=\\"Decision needed by\\">November 20, 2026</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Decision maker\\">Chief Technology Officer</cf-key-value-list-row>\\n      <cf-key-value-list-row label=\\"Requested by\\">Records office platform team</cf-key-value-list-row>\\n    </cf-key-value-list>\\n    <p class=\\"cf-paragraph\\">\\n      The current discount price ends on November 30, 2026. The 41 workloads in\\n      scope cost $70,750 at on-demand prices in the third quarter.\\n    </p>\\n    <div class=\\"cf-table__wrapper\\">\\n      <table class=\\"cf-table cf-table--compact\\">\\n        <caption class=\\"cf-table__caption\\">\\n          Options for the virtual machine commitment\\n        </caption>\\n        <thead class=\\"cf-table__head\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Option</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">What happens</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Cost</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Risk</th>\\n          </tr>\\n        </thead>\\n        <tbody class=\\"cf-table__body\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              Recommended: A. Commit for 12 months\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              The office buys 12 months of capacity at $18,500 per month\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              $222,000 over 12 months, saves about $61,000\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              Low. The 41 workloads have run for more than 12 months\\n            </td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              B. Commit for 36 months\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              The office buys 36 months at $15,000 per month\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              $540,000 over 36 months, saves about $309,000\\n            </td>\\n            <td class=\\"cf-table__cell\\">Medium. 6 workloads move in 2027</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              C. Do nothing\\n            </th>\\n            <td class=\\"cf-table__cell\\">The office pays on-demand prices</td>\\n            <td class=\\"cf-table__cell\\">$0 committed</td>\\n            <td class=\\"cf-table__cell\\">\\n              Low. Costs stay about $61,000 higher per year\\n            </td>\\n          </tr>\\n        </tbody>\\n      </table>\\n    </div>\\n    <p class=\\"cf-paragraph\\">\\n      The platform team recommends option A, because it saves about $61,000 and\\n      carries the lowest risk.\\n    </p>\\n    <p class=\\"cf-paragraph\\">\\n      If no decision is made by November 20, 2026, the office pays on-demand\\n      prices.\\n    </p>\\n    <div class=\\"cf-grid cf-grid--cols-4\\">\\n      <div class=\\"cf-stack cf-stack--tight\\">\\n        <hr class=\\"cf-divider cf-divider--strong\\" />\\n        <p class=\\"cf-caption-text\\">Decision (Approve / Decline)</p>\\n      </div>\\n      <div class=\\"cf-stack cf-stack--tight\\">\\n        <hr class=\\"cf-divider cf-divider--strong\\" />\\n        <p class=\\"cf-caption-text\\">Name</p>\\n      </div>\\n      <div class=\\"cf-stack cf-stack--tight\\">\\n        <hr class=\\"cf-divider cf-divider--strong\\" />\\n        <p class=\\"cf-caption-text\\">Title</p>\\n      </div>\\n      <div class=\\"cf-stack cf-stack--tight\\">\\n        <hr class=\\"cf-divider cf-divider--strong\\" />\\n        <p class=\\"cf-caption-text\\">Date</p>\\n      </div>\\n    </div>\\n  </section>\\n</cf-card>"
@@ -303,7 +303,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...c.parameters?.docs?.source}}}})))()}var ie=t({Sample1:()=>f,Sample2:()=>p,__namedExportsOrder:()=>m,default:()=>d}),d,f,p,m;function h(){return(h=e((()=>{n(),d={render:r,title:`Examples/Document title block`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The title of a document with the office, a subtitle and the facts of the document. It is a [`stack`](?path=/docs/components-layout-primitives-stack--docs) with a brand [`divider`](?path=/docs/components-content-divider--docs) at its top, an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), a [`heading`](?path=/docs/components-content-heading--docs) and a [`key-value-list`](?path=/docs/components-content-key-value-list--docs)."}},confection:{guidance:``,components:{},events:[]}}},f={name:`Title block with all facts`,args:{innerHTML:`<header class="cf-stack">
+}`,...l.parameters?.docs?.source}}}})))()}var ae=t({Sample1:()=>u,Sample2:()=>d,__namedExportsOrder:()=>f,default:()=>oe}),oe,u,d,f;function p(){return(p=e((()=>{n(),oe={render:r,title:`Examples/Document title block`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The title of a document with the office, a subtitle and the facts of the document. It is a [`stack`](?path=/docs/components-layout-primitives-stack--docs) with a brand [`divider`](?path=/docs/components-content-divider--docs) at its top, an [`eyebrow-label`](?path=/docs/components-text-styles-eyebrow-label--docs), a [`heading`](?path=/docs/components-content-heading--docs) and a [`key-value-list`](?path=/docs/components-content-key-value-list--docs)."}},confection:{guidance:``,components:{},events:[]}}},u={name:`Title block with all facts`,args:{innerHTML:`<header class="cf-stack">
   <hr class="cf-divider cf-divider--brand cf-divider--thick" />
   <p class="cf-eyebrow-label">Records office</p>
   <h1 class="cf-heading cf-heading--display-sm">
@@ -318,10 +318,10 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     <cf-key-value-list-row label="Classification">Internal</cf-key-value-list-row>
     <cf-key-value-list-row label="Prepared by">Platform team</cf-key-value-list-row>
   </cf-key-value-list>
-</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},p={name:`Title block with the title only`,args:{innerHTML:`<header class="cf-stack">
+</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},d={name:`Title block with the title only`,args:{innerHTML:`<header class="cf-stack">
   <hr class="cf-divider cf-divider--brand cf-divider--thick" />
   <h1 class="cf-heading cf-heading--display-sm">Annual security report</h1>
-</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},m=[`Sample1`,`Sample2`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},f=[`Sample1`,`Sample2`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
   "name": "Title block with all facts",
   "args": {
     "innerHTML": "<header class=\\"cf-stack\\">\\n  <hr class=\\"cf-divider cf-divider--brand cf-divider--thick\\" />\\n  <p class=\\"cf-eyebrow-label\\">Records office</p>\\n  <h1 class=\\"cf-heading cf-heading--display-sm\\">\\n    Cloud landing zone assessment\\n  </h1>\\n  <p class=\\"cf-lead-paragraph\\">\\n    Network, logging, and identity settings for 19 department workloads.\\n  </p>\\n  <cf-key-value-list variant=\\"inline\\">\\n    <cf-key-value-list-row label=\\"Date\\">October 28, 2026</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Version\\">1.2</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Classification\\">Internal</cf-key-value-list-row>\\n    <cf-key-value-list-row label=\\"Prepared by\\">Platform team</cf-key-value-list-row>\\n  </cf-key-value-list>\\n</header>"
@@ -334,7 +334,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+}`,...u.parameters?.docs?.source}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
   "name": "Title block with the title only",
   "args": {
     "innerHTML": "<header class=\\"cf-stack\\">\\n  <hr class=\\"cf-divider cf-divider--brand cf-divider--thick\\" />\\n  <h1 class=\\"cf-heading cf-heading--display-sm\\">Annual security report</h1>\\n</header>"
@@ -347,7 +347,1466 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...p.parameters?.docs?.source}}}})))()}var ae=t({Sample1:()=>_,Sample2:()=>v,__namedExportsOrder:()=>oe,default:()=>g}),g,_,v,oe;function se(){return(se=e((()=>{n(),g={render:r,title:`Examples/Executive summary`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The page of a report that a reader with one minute reads: the conclusion, the figures, the main points, and the decision that is asked. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`heading`](?path=/docs/components-content-heading--docs), [`stat-block`](?path=/docs/components-data-display-stat-block--docs) figures and an [`unordered-list`](?path=/docs/components-content-unordered-list--docs)."}},confection:{guidance:``,components:{},events:[]}}},_={name:`Summary with a decision request`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,...d.parameters?.docs?.source}}}})))()}var se=t({Sample1:()=>h,Sample2:()=>g,Sample3:()=>_,Sample4:()=>v,__namedExportsOrder:()=>ce,default:()=>m}),m,h,g,_,v,ce;function le(){return(le=e((()=>{n(),m={render:r,title:`Examples/Emails`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Whole emails as plain HTML, each made from one message by `renderEmail(layout, message)` of `confection/email`. Mail programs run no scripts and know no custom properties, so an email holds no components: `renderEmail` writes the colors and sizes of your brand as values, adds the line that an inbox shows beside the subject, and gives a text part too. The layouts are `alert-email`, `announcement-email`, `digest-email` and `single-column-email`."}},confection:{guidance:``,components:{},events:[]}}},h={name:`Alert, with what happened and what to do`,args:{innerHTML:`<div
+  role="article"
+  aria-roledescription="email"
+  aria-label="Records search was unavailable from 14:05 to 14:40 UTC"
+  lang="en"
+  style="background-color: var(--cf-color-background-surface-subtle)"
+>
+  <table
+    role="presentation"
+    width="100%"
+    cellpadding="0"
+    cellspacing="0"
+    border="0"
+    style="width: 100%; background-color: var(--cf-color-background-surface-subtle)"
+  >
+    <tr>
+      <td
+        align="center"
+        style="padding: var(--cf-space-300) var(--cf-space-200)"
+      >
+        <table
+          role="presentation"
+          width="600"
+          align="center"
+          cellpadding="0"
+          cellspacing="0"
+          border="0"
+          style="width: 100%; max-width: 600px; margin: 0 auto"
+        >
+          <tr>
+            <td style="background-color: var(--cf-color-background-brand); padding: var(--cf-space-300)">
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+              >
+                <tr>
+                  <td
+                    width="180"
+                    height="56"
+                    style="
+                      width: 180px;
+                      height: 56px;
+                      vertical-align: middle;
+                      background-color: var(--cf-color-background-brand);
+                    "
+                  ></td>
+                  <td
+                    align="right"
+                    style="
+                      vertical-align: middle;
+                      text-align: right;
+                      color: var(--cf-color-text-on-brand);
+                      font-family: var(--cf-type-label-md-font-family);
+                      font-size: var(--cf-type-label-md-font-size);
+                      font-weight: var(--cf-type-label-md-font-weight);
+                      line-height: var(--cf-type-label-md-line-height);
+                    "
+                  >
+                    Example service
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="
+                background-color: var(--cf-color-background-surface);
+                padding: var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);
+              ">
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+                style="width: 100%; margin: 0 0 var(--cf-space-300)"
+              >
+                <tr>
+                  <td style="
+                      background-color: var(--cf-color-status-success-background);
+                      border-left: var(--cf-border-width-heavy) solid var(--cf-color-status-success-icon);
+                      padding: var(--cf-space-150) var(--cf-space-200);
+                      color: var(--cf-color-status-success-text);
+                      font-family: var(--cf-type-title-md-font-family);
+                      font-size: var(--cf-type-title-md-font-size);
+                      font-weight: var(--cf-type-title-md-font-weight);
+                      line-height: var(--cf-type-title-md-line-height);
+                    ">
+                    Resolved, November 9, 2026, 14:40 UTC
+                  </td>
+                </tr>
+              </table>
+              <h1 style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-headline-sm-font-family);
+                  font-size: var(--cf-type-headline-sm-font-size);
+                  font-weight: var(--cf-type-headline-sm-font-weight);
+                  line-height: var(--cf-type-headline-sm-line-height);
+                  letter-spacing: var(--cf-type-headline-sm-letter-spacing);
+                ">
+                Records search was unavailable for 35 minutes
+              </h1>
+              <p style="
+                  margin: 0 0 var(--cf-space-300);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-lg-font-family);
+                  font-size: var(--cf-type-body-lg-font-size);
+                  font-weight: var(--cf-type-body-lg-font-weight);
+                  line-height: var(--cf-type-body-lg-line-height);
+                ">
+                Between 14:05 and 14:40 UTC nobody could sign in to the search.
+                No data was lost.
+              </p>
+              <table
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+                style="
+                  width: 100%;
+                  margin: 0 0 var(--cf-space-200);
+                  background-color: var(--cf-color-background-surface-subtle);
+                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                "
+              >
+                <tr>
+                  <th
+                    scope="row"
+                    align="left"
+                    valign="top"
+                    width="160"
+                    style="
+                      width: 160px;
+                      padding: var(--cf-space-150) var(--cf-space-200);
+                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                      text-align: left;
+                      vertical-align: top;
+                      color: var(--cf-color-text-secondary);
+                      font-family: var(--cf-type-label-md-font-family);
+                      font-size: var(--cf-type-label-md-font-size);
+                      font-weight: var(--cf-type-label-md-font-weight);
+                      line-height: var(--cf-type-label-md-line-height);
+                    "
+                  >
+                    Start
+                  </th>
+                  <td
+                    valign="top"
+                    style="
+                      padding: var(--cf-space-150) var(--cf-space-200);
+                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                      vertical-align: top;
+                      color: var(--cf-color-text-primary);
+                      font-family: var(--cf-type-body-md-font-family);
+                      font-size: var(--cf-type-body-md-font-size);
+                      font-weight: var(--cf-type-body-md-font-weight);
+                      line-height: var(--cf-type-body-md-line-height);
+                    "
+                  >
+                    14:05 UTC
+                  </td>
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                    align="left"
+                    valign="top"
+                    width="160"
+                    style="
+                      width: 160px;
+                      padding: var(--cf-space-150) var(--cf-space-200);
+                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                      text-align: left;
+                      vertical-align: top;
+                      color: var(--cf-color-text-secondary);
+                      font-family: var(--cf-type-label-md-font-family);
+                      font-size: var(--cf-type-label-md-font-size);
+                      font-weight: var(--cf-type-label-md-font-weight);
+                      line-height: var(--cf-type-label-md-line-height);
+                    "
+                  >
+                    End
+                  </th>
+                  <td
+                    valign="top"
+                    style="
+                      padding: var(--cf-space-150) var(--cf-space-200);
+                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                      vertical-align: top;
+                      color: var(--cf-color-text-primary);
+                      font-family: var(--cf-type-body-md-font-family);
+                      font-size: var(--cf-type-body-md-font-size);
+                      font-weight: var(--cf-type-body-md-font-weight);
+                      line-height: var(--cf-type-body-md-line-height);
+                    "
+                  >
+                    14:40 UTC
+                  </td>
+                </tr>
+              </table>
+              <h2 style="
+                  margin: var(--cf-space-300) 0 var(--cf-space-100);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-title-sm-font-family);
+                  font-size: var(--cf-type-title-sm-font-size);
+                  font-weight: var(--cf-type-title-sm-font-weight);
+                  line-height: var(--cf-type-title-sm-line-height);
+                ">
+                What we are doing
+              </h2>
+              <p style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-md-font-family);
+                  font-size: var(--cf-type-body-md-font-size);
+                  font-weight: var(--cf-type-body-md-font-weight);
+                  line-height: var(--cf-type-body-md-line-height);
+                ">
+                We took back the change that blocked the sign-in. A test now
+                covers it.
+              </p>
+              <h2 style="
+                  margin: var(--cf-space-300) 0 var(--cf-space-100);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-title-sm-font-family);
+                  font-size: var(--cf-type-title-sm-font-size);
+                  font-weight: var(--cf-type-title-sm-font-weight);
+                  line-height: var(--cf-type-title-sm-line-height);
+                ">
+                What you need to do
+              </h2>
+              <ol style="
+                  margin: 0 0 var(--cf-space-200);
+                  padding: 0 0 0 var(--cf-space-300);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-md-font-family);
+                  font-size: var(--cf-type-body-md-font-size);
+                  line-height: var(--cf-type-body-md-line-height);
+                ">
+                <li style="margin: 0 0 var(--cf-space-050); padding: 0">
+                  Sign in again.
+                </li>
+                <li style="margin: 0 0 var(--cf-space-050); padding: 0">
+                  Repeat a search that failed.
+                </li>
+              </ol>
+              <p style="
+                  margin: var(--cf-space-100) 0 0;
+                  color: var(--cf-color-text-secondary);
+                  font-family: var(--cf-type-body-sm-font-family);
+                  font-size: var(--cf-type-body-sm-font-size);
+                  line-height: var(--cf-type-body-sm-line-height);
+                ">
+                Questions: write to <a
+                                  href="mailto:platform@example.com"
+                                  style="color: var(--cf-color-text-link); text-decoration: underline"
+                                  >platform@example.com</a                 >.
+                For an urgent question, call 303-555-0142.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td
+              height="32"
+              style="height: 32px; font-size: 0; line-height: 0; background-color: var(--cf-color-background-surface)"
+            >
+              &nbsp;
+            </td>
+          </tr>
+          <tr>
+            <td style="
+                background-color: var(--cf-color-background-surface-subtle);
+                padding: var(--cf-space-300) var(--cf-space-400);
+                color: var(--cf-color-text-secondary);
+                font-family: var(--cf-type-caption-font-family);
+                font-size: var(--cf-type-caption-font-size);
+                font-weight: var(--cf-type-caption-font-weight);
+                line-height: var(--cf-type-caption-line-height);
+              ">
+              <p style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-sm-font-family);
+                  font-size: var(--cf-type-body-sm-font-size);
+                  line-height: var(--cf-type-body-sm-line-height);
+                ">
+                You received this alert because you are a contact of the search
+                service.
+              </p>
+              <p
+                data-tight
+                style="margin: 0; color: var(--cf-color-text-primary); font-weight: var(--cf-font-weight-semibold)"
+              >
+                Example service
+              </p>
+              <p style="margin: 0 0 var(--cf-space-200)">
+                100 Example Street, Exampleville, EX 00000
+              </p>
+              <p style="margin: 0 0 var(--cf-space-200)">
+                <a                   href="https://example.com/message"
+                                  style="color: var(--cf-color-text-link); text-decoration: underline"
+                                  >View in browser</a
+                                ><span style="padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)">|</span
+                                ><a
+                                  href="https://example.com/privacy"
+                                  style="color: var(--cf-color-text-link); text-decoration: underline"
+                                  >Privacy policy</a                 >
+              </p>
+              <p style="
+                  margin: 0;
+                  padding-top: var(--cf-space-200);
+                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                ">
+                This message is for the person it is addressed to. If you
+                received it by mistake, tell the sender and delete it.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},g={name:`Announcement, with a button and a way to unsubscribe`,args:{innerHTML:`<div
+  role="article"
+  aria-roledescription="email"
+  aria-label="The project portal opens on November 16"
+  lang="en"
+  style="background-color: var(--cf-color-background-surface-subtle)"
+>
+  <table
+    role="presentation"
+    width="100%"
+    cellpadding="0"
+    cellspacing="0"
+    border="0"
+    style="width: 100%; background-color: var(--cf-color-background-surface-subtle)"
+  >
+    <tr>
+      <td
+        align="center"
+        style="padding: var(--cf-space-300) var(--cf-space-200)"
+      >
+        <table
+          role="presentation"
+          width="600"
+          align="center"
+          cellpadding="0"
+          cellspacing="0"
+          border="0"
+          style="width: 100%; max-width: 600px; margin: 0 auto"
+        >
+          <tr>
+            <td style="background-color: var(--cf-color-background-brand); padding: var(--cf-space-300)">
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+              >
+                <tr>
+                  <td
+                    width="180"
+                    height="56"
+                    style="
+                      width: 180px;
+                      height: 56px;
+                      vertical-align: middle;
+                      background-color: var(--cf-color-background-brand);
+                    "
+                  ></td>
+                  <td
+                    align="right"
+                    style="
+                      vertical-align: middle;
+                      text-align: right;
+                      color: var(--cf-color-text-on-brand);
+                      font-family: var(--cf-type-label-md-font-family);
+                      font-size: var(--cf-type-label-md-font-size);
+                      font-weight: var(--cf-type-label-md-font-weight);
+                      line-height: var(--cf-type-label-md-line-height);
+                    "
+                  >
+                    Example service
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="
+                background-color: var(--cf-color-background-surface);
+                padding: var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);
+              ">
+              <p style="
+                  margin: 0 0 var(--cf-space-100);
+                  color: var(--cf-color-text-brand);
+                  font-family: var(--cf-type-eyebrow-font-family);
+                  font-size: var(--cf-type-eyebrow-font-size);
+                  font-weight: var(--cf-type-eyebrow-font-weight);
+                  line-height: var(--cf-type-eyebrow-line-height);
+                  letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+                  text-transform: var(--cf-type-eyebrow-text-transform);
+                ">
+                New service
+              </p>
+              <h1 style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-headline-sm-font-family);
+                  font-size: var(--cf-type-headline-sm-font-size);
+                  font-weight: var(--cf-type-headline-sm-font-weight);
+                  line-height: var(--cf-type-headline-sm-line-height);
+                  letter-spacing: var(--cf-type-headline-sm-letter-spacing);
+                ">
+                The project portal opens on November 16
+              </h1>
+              <p style="
+                  margin: 0 0 var(--cf-space-300);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-lg-font-family);
+                  font-size: var(--cf-type-body-lg-font-size);
+                  font-weight: var(--cf-type-body-lg-font-weight);
+                  line-height: var(--cf-type-body-lg-line-height);
+                ">
+                Request projects, follow approvals and see the cost of each
+                month in one place.
+              </p>
+              <table
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+                style="
+                  width: 100%;
+                  margin: 0 0 var(--cf-space-200);
+                  background-color: var(--cf-color-background-surface-subtle);
+                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                "
+              >
+                <tr>
+                  <th
+                    scope="row"
+                    align="left"
+                    valign="top"
+                    width="160"
+                    style="
+                      width: 160px;
+                      padding: var(--cf-space-150) var(--cf-space-200);
+                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                      text-align: left;
+                      vertical-align: top;
+                      color: var(--cf-color-text-secondary);
+                      font-family: var(--cf-type-label-md-font-family);
+                      font-size: var(--cf-type-label-md-font-size);
+                      font-weight: var(--cf-type-label-md-font-weight);
+                      line-height: var(--cf-type-label-md-line-height);
+                    "
+                  >
+                    Opens
+                  </th>
+                  <td
+                    valign="top"
+                    style="
+                      padding: var(--cf-space-150) var(--cf-space-200);
+                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                      vertical-align: top;
+                      color: var(--cf-color-text-primary);
+                      font-family: var(--cf-type-body-md-font-family);
+                      font-size: var(--cf-type-body-md-font-size);
+                      font-weight: var(--cf-type-body-md-font-weight);
+                      line-height: var(--cf-type-body-md-line-height);
+                    "
+                  >
+                    November 16, 2026
+                  </td>
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                    align="left"
+                    valign="top"
+                    width="160"
+                    style="
+                      width: 160px;
+                      padding: var(--cf-space-150) var(--cf-space-200);
+                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                      text-align: left;
+                      vertical-align: top;
+                      color: var(--cf-color-text-secondary);
+                      font-family: var(--cf-type-label-md-font-family);
+                      font-size: var(--cf-type-label-md-font-size);
+                      font-weight: var(--cf-type-label-md-font-weight);
+                      line-height: var(--cf-type-label-md-line-height);
+                    "
+                  >
+                    For
+                  </th>
+                  <td
+                    valign="top"
+                    style="
+                      padding: var(--cf-space-150) var(--cf-space-200);
+                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                      vertical-align: top;
+                      color: var(--cf-color-text-primary);
+                      font-family: var(--cf-type-body-md-font-family);
+                      font-size: var(--cf-type-body-md-font-size);
+                      font-weight: var(--cf-type-body-md-font-weight);
+                      line-height: var(--cf-type-body-md-line-height);
+                    "
+                  >
+                    All departments
+                  </td>
+                </tr>
+              </table>
+              <p style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-md-font-family);
+                  font-size: var(--cf-type-body-md-font-size);
+                  font-weight: var(--cf-type-body-md-font-weight);
+                  line-height: var(--cf-type-body-md-line-height);
+                ">
+                The portal takes the place of requests by email.
+              </p>
+              <p style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-md-font-family);
+                  font-size: var(--cf-type-body-md-font-size);
+                  font-weight: var(--cf-type-body-md-font-weight);
+                  line-height: var(--cf-type-body-md-line-height);
+                ">
+                Each department names 2 administrators, who add the owners of
+                its projects.
+              </p>
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+              >
+                <tr>
+                  <td style="padding: var(--cf-space-100) 0 var(--cf-space-300)">
+                    <table
+                      role="presentation"
+                      cellpadding="0"
+                      cellspacing="0"
+                      border="0"
+                      style="margin: 0"
+                    >
+                      <tr>
+                        <td style="
+                            background-color: var(--cf-color-action-primary-background);
+                            border-radius: var(--cf-radius-action);
+                            mso-padding-alt: var(--cf-space-150) var(--cf-space-300);
+                          ">
+                          <a
+                            data-button
+                            href="https://example.com/portal"
+                            style="
+                              display: inline-block;
+                              padding: var(--cf-space-150) var(--cf-space-300);
+                              min-height: 44px;
+                              box-sizing: border-box;
+                              color: var(--cf-color-action-primary-text);
+                              background-color: var(--cf-color-action-primary-background);
+                              border-radius: var(--cf-radius-action);
+                              font-family: var(--cf-type-label-lg-font-family);
+                              font-size: var(--cf-type-label-lg-font-size);
+                              font-weight: var(--cf-type-label-lg-font-weight);
+                              line-height: var(--cf-type-label-lg-line-height);
+                              text-decoration: none;
+                            "
+                          >
+                            Name your administrators
+                          </a
+                          >
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+              <p style="
+                  margin: var(--cf-space-100) 0 0;
+                  color: var(--cf-color-text-secondary);
+                  font-family: var(--cf-type-body-sm-font-family);
+                  font-size: var(--cf-type-body-sm-font-size);
+                  line-height: var(--cf-type-body-sm-line-height);
+                ">
+                Questions: write to <a
+                                  href="mailto:platform@example.com"
+                                  style="color: var(--cf-color-text-link); text-decoration: underline"
+                                  >platform@example.com</a                 >,
+                weekdays from 8:00 to 17:00.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td
+              height="32"
+              style="height: 32px; font-size: 0; line-height: 0; background-color: var(--cf-color-background-surface)"
+            >
+              &nbsp;
+            </td>
+          </tr>
+          <tr>
+            <td style="
+                background-color: var(--cf-color-background-surface-subtle);
+                padding: var(--cf-space-300) var(--cf-space-400);
+                color: var(--cf-color-text-secondary);
+                font-family: var(--cf-type-caption-font-family);
+                font-size: var(--cf-type-caption-font-size);
+                font-weight: var(--cf-type-caption-font-weight);
+                line-height: var(--cf-type-caption-line-height);
+              ">
+              <p style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-sm-font-family);
+                  font-size: var(--cf-type-body-sm-font-size);
+                  line-height: var(--cf-type-body-sm-line-height);
+                ">
+                You received this email because you own a project.
+              </p>
+              <p
+                data-tight
+                style="margin: 0; color: var(--cf-color-text-primary); font-weight: var(--cf-font-weight-semibold)"
+              >
+                Example service
+              </p>
+              <p style="margin: 0 0 var(--cf-space-200)">
+                100 Example Street, Exampleville, EX 00000
+              </p>
+              <p style="margin: 0 0 var(--cf-space-200)">
+                <a                   href="https://example.com/message"
+                                  style="color: var(--cf-color-text-link); text-decoration: underline"
+                                  >View in browser</a
+                                ><span style="padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)">|</span
+                                ><a
+                                  href="https://example.com/privacy"
+                                  style="color: var(--cf-color-text-link); text-decoration: underline"
+                                  >Privacy policy</a                 >
+              </p>
+              <p style="
+                  margin: 0;
+                  padding-top: var(--cf-space-200);
+                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                ">
+                This message is for the person it is addressed to. If you
+                received it by mistake, tell the sender and delete it.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="
+                background-color: var(--cf-color-background-surface-subtle);
+                border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                padding: var(--cf-space-200) var(--cf-space-400);
+                color: var(--cf-color-text-secondary);
+                font-family: var(--cf-type-caption-font-family);
+                font-size: var(--cf-type-caption-font-size);
+                font-weight: var(--cf-type-caption-font-weight);
+                line-height: var(--cf-type-caption-line-height);
+              ">
+              <p style="margin: 0">
+                You are on the list for platform updates. <a
+                                  href="https://example.com/unsubscribe"
+                                  style="
+                                    color: var(--cf-color-text-link);
+                                    font-weight: var(--cf-font-weight-semibold);
+                                    text-decoration: underline;
+                                  "                   >Unsubscribe</a
+                                ><span style="padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)">|</span
+                                ><a
+                                  href="https://example.com/preferences"
+                                  style="
+                                    color: var(--cf-color-text-link);
+                                    font-weight: var(--cf-font-weight-semibold);
+                                    text-decoration: underline;
+                                  "                   >Manage preferences</a
+                                >
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},_={name:`Digest of a week`,args:{innerHTML:`<div
+  role="article"
+  aria-roledescription="email"
+  aria-label="Platform weekly, November 9, 2026"
+  lang="en"
+  style="background-color: var(--cf-color-background-surface-subtle)"
+>
+  <table
+    role="presentation"
+    width="100%"
+    cellpadding="0"
+    cellspacing="0"
+    border="0"
+    style="width: 100%; background-color: var(--cf-color-background-surface-subtle)"
+  >
+    <tr>
+      <td
+        align="center"
+        style="padding: var(--cf-space-300) var(--cf-space-200)"
+      >
+        <table
+          role="presentation"
+          width="600"
+          align="center"
+          cellpadding="0"
+          cellspacing="0"
+          border="0"
+          style="width: 100%; max-width: 600px; margin: 0 auto"
+        >
+          <tr>
+            <td style="background-color: var(--cf-color-background-brand); padding: var(--cf-space-300)">
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+              >
+                <tr>
+                  <td
+                    width="180"
+                    height="56"
+                    style="
+                      width: 180px;
+                      height: 56px;
+                      vertical-align: middle;
+                      background-color: var(--cf-color-background-brand);
+                    "
+                  ></td>
+                  <td
+                    align="right"
+                    style="
+                      vertical-align: middle;
+                      text-align: right;
+                      color: var(--cf-color-text-on-brand);
+                      font-family: var(--cf-type-label-md-font-family);
+                      font-size: var(--cf-type-label-md-font-size);
+                      font-weight: var(--cf-type-label-md-font-weight);
+                      line-height: var(--cf-type-label-md-line-height);
+                    "
+                  >
+                    Example service
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="
+                background-color: var(--cf-color-background-surface);
+                padding: var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);
+              ">
+              <h1 style="
+                  margin: 0 0 var(--cf-space-050);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-headline-sm-font-family);
+                  font-size: var(--cf-type-headline-sm-font-size);
+                  font-weight: var(--cf-type-headline-sm-font-weight);
+                  line-height: var(--cf-type-headline-sm-line-height);
+                  letter-spacing: var(--cf-type-headline-sm-letter-spacing);
+                ">
+                Platform weekly
+              </h1>
+              <p style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-brand);
+                  font-family: var(--cf-type-eyebrow-font-family);
+                  font-size: var(--cf-type-eyebrow-font-size);
+                  font-weight: var(--cf-type-eyebrow-font-weight);
+                  line-height: var(--cf-type-eyebrow-line-height);
+                  letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+                  text-transform: var(--cf-type-eyebrow-text-transform);
+                ">
+                November 9, 2026
+              </p>
+              <p style="
+                  margin: 0 0 var(--cf-space-300);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-lg-font-family);
+                  font-size: var(--cf-type-body-lg-font-size);
+                  font-weight: var(--cf-type-body-lg-font-weight);
+                  line-height: var(--cf-type-body-lg-line-height);
+                ">
+                Two changes this week, and one decision.
+              </p>
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+                style="width: 100%; margin: 0 0 var(--cf-space-200)"
+              >
+                <tr>
+                  <td style="
+                      background-color: var(--cf-color-status-warning-background);
+                      border-left: var(--cf-border-width-heavy) solid var(--cf-color-status-warning-icon);
+                      padding: var(--cf-space-200);
+                      color: var(--cf-color-status-warning-text);
+                      font-family: var(--cf-type-body-md-font-family);
+                      font-size: var(--cf-type-body-md-font-size);
+                      line-height: var(--cf-type-body-md-line-height);
+                    ">
+                    <p style="
+                        margin: 0 0 var(--cf-space-050);
+                        color: var(--cf-color-status-warning-text);
+                        font-family: var(--cf-type-title-sm-font-family);
+                        font-size: var(--cf-type-title-sm-font-size);
+                        font-weight: var(--cf-type-title-sm-font-weight);
+                        line-height: var(--cf-type-title-sm-line-height);
+                      ">
+                      Decision by November 20
+                    </p>
+                    <p style="margin: 0; color: var(--cf-color-status-warning-text)">
+                      Approve or decline the discount for virtual machines.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+                style="width: 100%; margin: 0 0 var(--cf-space-200)"
+              >
+                <tr>
+                  <td
+                    width="33%"
+                    valign="top"
+                    style="
+                      width: 33%;
+                      background-color: var(--cf-color-background-surface-subtle);
+                      padding: var(--cf-space-150) var(--cf-space-200);
+                      border-left: var(--cf-border-width-thick) solid var(--cf-color-background-surface);
+                    "
+                  >
+                    <p style="
+                        margin: 0;
+                        color: var(--cf-color-text-secondary);
+                        font-family: var(--cf-type-label-md-font-family);
+                        font-size: var(--cf-type-label-md-font-size);
+                        font-weight: var(--cf-type-label-md-font-weight);
+                        line-height: var(--cf-type-label-md-line-height);
+                      ">
+                      Projects
+                    </p>
+                    <p style="
+                        margin: var(--cf-space-050) 0 0;
+                        color: var(--cf-color-text-primary);
+                        font-family: var(--cf-type-headline-sm-font-family);
+                        font-size: var(--cf-type-metric-md-font-size);
+                        font-weight: var(--cf-type-metric-md-font-weight);
+                        line-height: var(--cf-type-metric-md-line-height);
+                        letter-spacing: var(--cf-type-metric-md-letter-spacing);
+                      ">
+                      212
+                    </p>
+                  </td>
+                  <td
+                    width="33%"
+                    valign="top"
+                    style="
+                      width: 33%;
+                      background-color: var(--cf-color-background-surface-subtle);
+                      padding: var(--cf-space-150) var(--cf-space-200);
+                      border-left: var(--cf-border-width-thick) solid var(--cf-color-background-surface);
+                    "
+                  >
+                    <p style="
+                        margin: 0;
+                        color: var(--cf-color-text-secondary);
+                        font-family: var(--cf-type-label-md-font-family);
+                        font-size: var(--cf-type-label-md-font-size);
+                        font-weight: var(--cf-type-label-md-font-weight);
+                        line-height: var(--cf-type-label-md-line-height);
+                      ">
+                      Critical findings
+                    </p>
+                    <p style="
+                        margin: var(--cf-space-050) 0 0;
+                        color: var(--cf-color-text-primary);
+                        font-family: var(--cf-type-headline-sm-font-family);
+                        font-size: var(--cf-type-metric-md-font-size);
+                        font-weight: var(--cf-type-metric-md-font-weight);
+                        line-height: var(--cf-type-metric-md-line-height);
+                        letter-spacing: var(--cf-type-metric-md-letter-spacing);
+                      ">
+                      3
+                    </p>
+                  </td>
+                </tr>
+              </table>
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+                style="width: 100%"
+              >
+                <tr>
+                  <td style="
+                      padding: var(--cf-space-300) 0;
+                      border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                    ">
+                    <p style="
+                        margin: 0 0 var(--cf-space-050);
+                        color: var(--cf-color-text-brand);
+                        font-family: var(--cf-type-eyebrow-font-family);
+                        font-size: var(--cf-type-eyebrow-font-size);
+                        font-weight: var(--cf-type-eyebrow-font-weight);
+                        line-height: var(--cf-type-eyebrow-line-height);
+                        letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+                        text-transform: var(--cf-type-eyebrow-text-transform);
+                      ">
+                      Security
+                    </p>
+                    <p style="
+                        margin: 0 0 var(--cf-space-100);
+                        font-family: var(--cf-type-title-md-font-family);
+                        font-size: var(--cf-type-title-md-font-size);
+                        font-weight: var(--cf-type-title-md-font-weight);
+                        line-height: var(--cf-type-title-md-line-height);
+                      ">
+                      <a
+                        href="https://example.com/findings"
+                        style="color: var(--cf-color-text-link); text-decoration: underline"
+                      >
+                        Critical findings fell from 5 to 3
+                      </a
+                      >
+                    </p>
+                    <p style="
+                        margin: 0 0 var(--cf-space-100);
+                        color: var(--cf-color-text-primary);
+                        font-family: var(--cf-type-body-md-font-family);
+                        font-size: var(--cf-type-body-md-font-size);
+                        font-weight: var(--cf-type-body-md-font-weight);
+                        line-height: var(--cf-type-body-md-line-height);
+                      ">
+                      One of them is past its target of 7 days.
+                    </p>
+                    <p style="
+                        margin: 0;
+                        color: var(--cf-color-text-secondary);
+                        font-family: var(--cf-type-caption-font-family);
+                        font-size: var(--cf-type-caption-font-size);
+                        font-weight: var(--cf-type-caption-font-weight);
+                        line-height: var(--cf-type-caption-line-height);
+                      ">
+                      November 6
+                    </p>
+                  </td>
+                </tr>
+              </table>
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+                style="width: 100%"
+              >
+                <tr>
+                  <td style="
+                      padding: var(--cf-space-300) 0;
+                      border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                    ">
+                    <p style="
+                        margin: 0 0 var(--cf-space-050);
+                        color: var(--cf-color-text-brand);
+                        font-family: var(--cf-type-eyebrow-font-family);
+                        font-size: var(--cf-type-eyebrow-font-size);
+                        font-weight: var(--cf-type-eyebrow-font-weight);
+                        line-height: var(--cf-type-eyebrow-line-height);
+                        letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+                        text-transform: var(--cf-type-eyebrow-text-transform);
+                      ">
+                      Cost
+                    </p>
+                    <p style="
+                        margin: 0 0 var(--cf-space-100);
+                        font-family: var(--cf-type-title-md-font-family);
+                        font-size: var(--cf-type-title-md-font-size);
+                        font-weight: var(--cf-type-title-md-font-weight);
+                        line-height: var(--cf-type-title-md-line-height);
+                      ">
+                      <a
+                        href="https://example.com/cost"
+                        style="color: var(--cf-color-text-link); text-decoration: underline"
+                      >
+                        Spend rose 8.0 percent in the third quarter
+                      </a
+                      >
+                    </p>
+                    <p style="
+                        margin: 0 0 var(--cf-space-100);
+                        color: var(--cf-color-text-primary);
+                        font-family: var(--cf-type-body-md-font-family);
+                        font-size: var(--cf-type-body-md-font-size);
+                        font-weight: var(--cf-type-body-md-font-weight);
+                        line-height: var(--cf-type-body-md-line-height);
+                      ">
+                      It is $34,600 under the approved budget.
+                    </p>
+                    <p style="
+                        margin: 0;
+                        color: var(--cf-color-text-secondary);
+                        font-family: var(--cf-type-caption-font-family);
+                        font-size: var(--cf-type-caption-font-size);
+                        font-weight: var(--cf-type-caption-font-weight);
+                        line-height: var(--cf-type-caption-line-height);
+                      ">
+                      November 4
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="
+                background-color: var(--cf-color-background-surface-subtle);
+                padding: var(--cf-space-300) var(--cf-space-400);
+                color: var(--cf-color-text-secondary);
+                font-family: var(--cf-type-caption-font-family);
+                font-size: var(--cf-type-caption-font-size);
+                font-weight: var(--cf-type-caption-font-weight);
+                line-height: var(--cf-type-caption-line-height);
+              ">
+              <p style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-sm-font-family);
+                  font-size: var(--cf-type-body-sm-font-size);
+                  line-height: var(--cf-type-body-sm-line-height);
+                ">
+                You received this email because you subscribed to the weekly
+                digest.
+              </p>
+              <p
+                data-tight
+                style="margin: 0; color: var(--cf-color-text-primary); font-weight: var(--cf-font-weight-semibold)"
+              >
+                Example service
+              </p>
+              <p style="margin: 0 0 var(--cf-space-200)">
+                100 Example Street, Exampleville, EX 00000
+              </p>
+              <p style="margin: 0 0 var(--cf-space-200)">
+                <a                   href="https://example.com/message"
+                                  style="color: var(--cf-color-text-link); text-decoration: underline"
+                                  >View in browser</a
+                                ><span style="padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)">|</span
+                                ><a
+                                  href="https://example.com/privacy"
+                                  style="color: var(--cf-color-text-link); text-decoration: underline"
+                                  >Privacy policy</a                 >
+              </p>
+              <p style="
+                  margin: 0;
+                  padding-top: var(--cf-space-200);
+                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                ">
+                This message is for the person it is addressed to. If you
+                received it by mistake, tell the sender and delete it.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="
+                background-color: var(--cf-color-background-surface-subtle);
+                border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                padding: var(--cf-space-200) var(--cf-space-400);
+                color: var(--cf-color-text-secondary);
+                font-family: var(--cf-type-caption-font-family);
+                font-size: var(--cf-type-caption-font-size);
+                font-weight: var(--cf-type-caption-font-weight);
+                line-height: var(--cf-type-caption-line-height);
+              ">
+              <p style="margin: 0">
+                You are on the list for platform updates. <a
+                                  href="https://example.com/unsubscribe"
+                                  style="
+                                    color: var(--cf-color-text-link);
+                                    font-weight: var(--cf-font-weight-semibold);
+                                    text-decoration: underline;
+                                  "                   >Unsubscribe</a
+                                ><span style="padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)">|</span
+                                ><a
+                                  href="https://example.com/preferences"
+                                  style="
+                                    color: var(--cf-color-text-link);
+                                    font-weight: var(--cf-font-weight-semibold);
+                                    text-decoration: underline;
+                                  "                   >Manage preferences</a
+                                >
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},v={name:`Message in one column`,args:{innerHTML:`<div
+  role="article"
+  aria-roledescription="email"
+  aria-label="Your project parks-portal-prod is ready"
+  lang="en"
+  style="background-color: var(--cf-color-background-surface-subtle)"
+>
+  <table
+    role="presentation"
+    width="100%"
+    cellpadding="0"
+    cellspacing="0"
+    border="0"
+    style="width: 100%; background-color: var(--cf-color-background-surface-subtle)"
+  >
+    <tr>
+      <td
+        align="center"
+        style="padding: var(--cf-space-300) var(--cf-space-200)"
+      >
+        <table
+          role="presentation"
+          width="600"
+          align="center"
+          cellpadding="0"
+          cellspacing="0"
+          border="0"
+          style="width: 100%; max-width: 600px; margin: 0 auto"
+        >
+          <tr>
+            <td style="background-color: var(--cf-color-background-brand); padding: var(--cf-space-300)">
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+              >
+                <tr>
+                  <td
+                    width="180"
+                    height="56"
+                    style="
+                      width: 180px;
+                      height: 56px;
+                      vertical-align: middle;
+                      background-color: var(--cf-color-background-brand);
+                    "
+                  ></td>
+                  <td
+                    align="right"
+                    style="
+                      vertical-align: middle;
+                      text-align: right;
+                      color: var(--cf-color-text-on-brand);
+                      font-family: var(--cf-type-label-md-font-family);
+                      font-size: var(--cf-type-label-md-font-size);
+                      font-weight: var(--cf-type-label-md-font-weight);
+                      line-height: var(--cf-type-label-md-line-height);
+                    "
+                  >
+                    Example service
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="
+                background-color: var(--cf-color-background-surface);
+                padding: var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);
+              ">
+              <h1 style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-headline-sm-font-family);
+                  font-size: var(--cf-type-headline-sm-font-size);
+                  font-weight: var(--cf-type-headline-sm-font-weight);
+                  line-height: var(--cf-type-headline-sm-line-height);
+                  letter-spacing: var(--cf-type-headline-sm-letter-spacing);
+                ">
+                Your project is ready
+              </h1>
+              <p style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-lg-font-family);
+                  font-size: var(--cf-type-body-lg-font-size);
+                  font-weight: var(--cf-type-body-lg-font-weight);
+                  line-height: var(--cf-type-body-lg-line-height);
+                ">
+                The project parks-portal-prod was made on November 2, 2026.
+              </p>
+              <p style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-md-font-family);
+                  font-size: var(--cf-type-body-md-font-size);
+                  font-weight: var(--cf-type-body-md-font-weight);
+                  line-height: var(--cf-type-body-md-line-height);
+                ">
+                Sign in with your office account to add the people who work on
+                it.
+              </p>
+              <ul style="
+                  margin: 0 0 var(--cf-space-200);
+                  padding: 0 0 0 var(--cf-space-300);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-md-font-family);
+                  font-size: var(--cf-type-body-md-font-size);
+                  line-height: var(--cf-type-body-md-line-height);
+                ">
+                <li style="margin: 0 0 var(--cf-space-050); padding: 0">
+                  The budget is $4,000 a month.
+                </li>
+                <li style="margin: 0 0 var(--cf-space-050); padding: 0">
+                  The first cost report comes on December 1.
+                </li>
+              </ul>
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+                style="width: 100%; margin: 0 0 var(--cf-space-200)"
+              >
+                <tr>
+                  <td style="
+                      background-color: var(--cf-color-status-info-background);
+                      border-left: var(--cf-border-width-heavy) solid var(--cf-color-status-info-icon);
+                      padding: var(--cf-space-200);
+                      color: var(--cf-color-status-info-text);
+                      font-family: var(--cf-type-body-md-font-family);
+                      font-size: var(--cf-type-body-md-font-size);
+                      line-height: var(--cf-type-body-md-line-height);
+                    ">
+                    <p style="
+                        margin: 0 0 var(--cf-space-050);
+                        color: var(--cf-color-status-info-text);
+                        font-family: var(--cf-type-title-sm-font-family);
+                        font-size: var(--cf-type-title-sm-font-size);
+                        font-weight: var(--cf-type-title-sm-font-weight);
+                        line-height: var(--cf-type-title-sm-line-height);
+                      ">
+                      Backups
+                    </p>
+                    <p style="margin: 0; color: var(--cf-color-status-info-text)">
+                      A backup is made each night and kept for 30 days.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+              <table
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+              >
+                <tr>
+                  <td style="padding: var(--cf-space-100) 0 var(--cf-space-300)">
+                    <table
+                      role="presentation"
+                      cellpadding="0"
+                      cellspacing="0"
+                      border="0"
+                      style="margin: 0"
+                    >
+                      <tr>
+                        <td style="
+                            background-color: var(--cf-color-action-primary-background);
+                            border-radius: var(--cf-radius-action);
+                            mso-padding-alt: var(--cf-space-150) var(--cf-space-300);
+                          ">
+                          <a
+                            data-button
+                            href="https://example.com/projects/parks-portal-prod"
+                            style="
+                              display: inline-block;
+                              padding: var(--cf-space-150) var(--cf-space-300);
+                              min-height: 44px;
+                              box-sizing: border-box;
+                              color: var(--cf-color-action-primary-text);
+                              background-color: var(--cf-color-action-primary-background);
+                              border-radius: var(--cf-radius-action);
+                              font-family: var(--cf-type-label-lg-font-family);
+                              font-size: var(--cf-type-label-lg-font-size);
+                              font-weight: var(--cf-type-label-lg-font-weight);
+                              line-height: var(--cf-type-label-lg-line-height);
+                              text-decoration: none;
+                            "
+                          >
+                            Open the project
+                          </a
+                          >
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+              <p style="
+                  margin: var(--cf-space-100) 0 0;
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-md-font-family);
+                  font-size: var(--cf-type-body-md-font-size);
+                  font-weight: var(--cf-font-weight-semibold);
+                  line-height: var(--cf-type-body-md-line-height);
+                ">
+                The platform team
+              </p>
+              <p style="
+                  margin: 0;
+                  color: var(--cf-color-text-secondary);
+                  font-family: var(--cf-type-body-sm-font-family);
+                  font-size: var(--cf-type-body-sm-font-size);
+                  line-height: var(--cf-type-body-sm-line-height);
+                ">
+                Questions: write to <a
+                                  href="mailto:platform@example.com"
+                                  style="color: var(--cf-color-text-link); text-decoration: underline"
+                                  >platform@example.com</a                 >
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td
+              height="32"
+              style="height: 32px; font-size: 0; line-height: 0; background-color: var(--cf-color-background-surface)"
+            >
+              &nbsp;
+            </td>
+          </tr>
+          <tr>
+            <td style="
+                background-color: var(--cf-color-background-surface-subtle);
+                padding: var(--cf-space-300) var(--cf-space-400);
+                color: var(--cf-color-text-secondary);
+                font-family: var(--cf-type-caption-font-family);
+                font-size: var(--cf-type-caption-font-size);
+                font-weight: var(--cf-type-caption-font-weight);
+                line-height: var(--cf-type-caption-line-height);
+              ">
+              <p style="
+                  margin: 0 0 var(--cf-space-200);
+                  color: var(--cf-color-text-primary);
+                  font-family: var(--cf-type-body-sm-font-family);
+                  font-size: var(--cf-type-body-sm-font-size);
+                  line-height: var(--cf-type-body-sm-line-height);
+                ">
+                You received this email because you asked for the project.
+              </p>
+              <p
+                data-tight
+                style="margin: 0; color: var(--cf-color-text-primary); font-weight: var(--cf-font-weight-semibold)"
+              >
+                Example service
+              </p>
+              <p style="margin: 0 0 var(--cf-space-200)">
+                100 Example Street, Exampleville, EX 00000
+              </p>
+              <p style="margin: 0 0 var(--cf-space-200)">
+                <a                   href="https://example.com/message"
+                                  style="color: var(--cf-color-text-link); text-decoration: underline"
+                                  >View in browser</a
+                                ><span style="padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)">|</span
+                                ><a
+                                  href="https://example.com/privacy"
+                                  style="color: var(--cf-color-text-link); text-decoration: underline"
+                                  >Privacy policy</a                 >
+              </p>
+              <p style="
+                  margin: 0;
+                  padding-top: var(--cf-space-200);
+                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+                ">
+                This message is for the person it is addressed to. If you
+                received it by mistake, tell the sender and delete it.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ce=[`Sample1`,`Sample2`,`Sample3`,`Sample4`],h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  "name": "Alert, with what happened and what to do",
+  "args": {
+    "innerHTML": "<div\\n  role=\\"article\\"\\n  aria-roledescription=\\"email\\"\\n  aria-label=\\"Records search was unavailable from 14:05 to 14:40 UTC\\"\\n  lang=\\"en\\"\\n  style=\\"background-color: var(--cf-color-background-surface-subtle)\\"\\n>\\n  <table\\n    role=\\"presentation\\"\\n    width=\\"100%\\"\\n    cellpadding=\\"0\\"\\n    cellspacing=\\"0\\"\\n    border=\\"0\\"\\n    style=\\"width: 100%; background-color: var(--cf-color-background-surface-subtle)\\"\\n  >\\n    <tr>\\n      <td\\n        align=\\"center\\"\\n        style=\\"padding: var(--cf-space-300) var(--cf-space-200)\\"\\n      >\\n        <table\\n          role=\\"presentation\\"\\n          width=\\"600\\"\\n          align=\\"center\\"\\n          cellpadding=\\"0\\"\\n          cellspacing=\\"0\\"\\n          border=\\"0\\"\\n          style=\\"width: 100%; max-width: 600px; margin: 0 auto\\"\\n        >\\n          <tr>\\n            <td style=\\"background-color: var(--cf-color-background-brand); padding: var(--cf-space-300)\\">\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n              >\\n                <tr>\\n                  <td\\n                    width=\\"180\\"\\n                    height=\\"56\\"\\n                    style=\\"\\n                      width: 180px;\\n                      height: 56px;\\n                      vertical-align: middle;\\n                      background-color: var(--cf-color-background-brand);\\n                    \\"\\n                  ></td>\\n                  <td\\n                    align=\\"right\\"\\n                    style=\\"\\n                      vertical-align: middle;\\n                      text-align: right;\\n                      color: var(--cf-color-text-on-brand);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    Example service\\n                  </td>\\n                </tr>\\n              </table>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface);\\n                padding: var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);\\n              \\">\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"width: 100%; margin: 0 0 var(--cf-space-300)\\"\\n              >\\n                <tr>\\n                  <td style=\\"\\n                      background-color: var(--cf-color-status-success-background);\\n                      border-left: var(--cf-border-width-heavy) solid var(--cf-color-status-success-icon);\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      color: var(--cf-color-status-success-text);\\n                      font-family: var(--cf-type-title-md-font-family);\\n                      font-size: var(--cf-type-title-md-font-size);\\n                      font-weight: var(--cf-type-title-md-font-weight);\\n                      line-height: var(--cf-type-title-md-line-height);\\n                    \\">\\n                    Resolved, November 9, 2026, 14:40 UTC\\n                  </td>\\n                </tr>\\n              </table>\\n              <h1 style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-headline-sm-font-family);\\n                  font-size: var(--cf-type-headline-sm-font-size);\\n                  font-weight: var(--cf-type-headline-sm-font-weight);\\n                  line-height: var(--cf-type-headline-sm-line-height);\\n                  letter-spacing: var(--cf-type-headline-sm-letter-spacing);\\n                \\">\\n                Records search was unavailable for 35 minutes\\n              </h1>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-300);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-lg-font-family);\\n                  font-size: var(--cf-type-body-lg-font-size);\\n                  font-weight: var(--cf-type-body-lg-font-weight);\\n                  line-height: var(--cf-type-body-lg-line-height);\\n                \\">\\n                Between 14:05 and 14:40 UTC nobody could sign in to the search.\\n                No data was lost.\\n              </p>\\n              <table\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"\\n                  width: 100%;\\n                  margin: 0 0 var(--cf-space-200);\\n                  background-color: var(--cf-color-background-surface-subtle);\\n                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                \\"\\n              >\\n                <tr>\\n                  <th\\n                    scope=\\"row\\"\\n                    align=\\"left\\"\\n                    valign=\\"top\\"\\n                    width=\\"160\\"\\n                    style=\\"\\n                      width: 160px;\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      text-align: left;\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-secondary);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    Start\\n                  </th>\\n                  <td\\n                    valign=\\"top\\"\\n                    style=\\"\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-primary);\\n                      font-family: var(--cf-type-body-md-font-family);\\n                      font-size: var(--cf-type-body-md-font-size);\\n                      font-weight: var(--cf-type-body-md-font-weight);\\n                      line-height: var(--cf-type-body-md-line-height);\\n                    \\"\\n                  >\\n                    14:05 UTC\\n                  </td>\\n                </tr>\\n                <tr>\\n                  <th\\n                    scope=\\"row\\"\\n                    align=\\"left\\"\\n                    valign=\\"top\\"\\n                    width=\\"160\\"\\n                    style=\\"\\n                      width: 160px;\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      text-align: left;\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-secondary);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    End\\n                  </th>\\n                  <td\\n                    valign=\\"top\\"\\n                    style=\\"\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-primary);\\n                      font-family: var(--cf-type-body-md-font-family);\\n                      font-size: var(--cf-type-body-md-font-size);\\n                      font-weight: var(--cf-type-body-md-font-weight);\\n                      line-height: var(--cf-type-body-md-line-height);\\n                    \\"\\n                  >\\n                    14:40 UTC\\n                  </td>\\n                </tr>\\n              </table>\\n              <h2 style=\\"\\n                  margin: var(--cf-space-300) 0 var(--cf-space-100);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-title-sm-font-family);\\n                  font-size: var(--cf-type-title-sm-font-size);\\n                  font-weight: var(--cf-type-title-sm-font-weight);\\n                  line-height: var(--cf-type-title-sm-line-height);\\n                \\">\\n                What we are doing\\n              </h2>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  font-weight: var(--cf-type-body-md-font-weight);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                We took back the change that blocked the sign-in. A test now\\n                covers it.\\n              </p>\\n              <h2 style=\\"\\n                  margin: var(--cf-space-300) 0 var(--cf-space-100);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-title-sm-font-family);\\n                  font-size: var(--cf-type-title-sm-font-size);\\n                  font-weight: var(--cf-type-title-sm-font-weight);\\n                  line-height: var(--cf-type-title-sm-line-height);\\n                \\">\\n                What you need to do\\n              </h2>\\n              <ol style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  padding: 0 0 0 var(--cf-space-300);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                <li style=\\"margin: 0 0 var(--cf-space-050); padding: 0\\">\\n                  Sign in again.\\n                </li>\\n                <li style=\\"margin: 0 0 var(--cf-space-050); padding: 0\\">\\n                  Repeat a search that failed.\\n                </li>\\n              </ol>\\n              <p style=\\"\\n                  margin: var(--cf-space-100) 0 0;\\n                  color: var(--cf-color-text-secondary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                Questions: write to <a\\n                                  href=\\"mailto:platform@example.com\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >platform@example.com</a                 >.\\n                For an urgent question, call 303-555-0142.\\n              </p>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td\\n              height=\\"32\\"\\n              style=\\"height: 32px; font-size: 0; line-height: 0; background-color: var(--cf-color-background-surface)\\"\\n            >\\n              &nbsp;\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface-subtle);\\n                padding: var(--cf-space-300) var(--cf-space-400);\\n                color: var(--cf-color-text-secondary);\\n                font-family: var(--cf-type-caption-font-family);\\n                font-size: var(--cf-type-caption-font-size);\\n                font-weight: var(--cf-type-caption-font-weight);\\n                line-height: var(--cf-type-caption-line-height);\\n              \\">\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                You received this alert because you are a contact of the search\\n                service.\\n              </p>\\n              <p\\n                data-tight\\n                style=\\"margin: 0; color: var(--cf-color-text-primary); font-weight: var(--cf-font-weight-semibold)\\"\\n              >\\n                Example service\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                100 Example Street, Exampleville, EX 00000\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                <a                   href=\\"https://example.com/message\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >View in browser</a\\n                                ><span style=\\"padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)\\">|</span\\n                                ><a\\n                                  href=\\"https://example.com/privacy\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >Privacy policy</a                 >\\n              </p>\\n              <p style=\\"\\n                  margin: 0;\\n                  padding-top: var(--cf-space-200);\\n                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                \\">\\n                This message is for the person it is addressed to. If you\\n                received it by mistake, tell the sender and delete it.\\n              </p>\\n            </td>\\n          </tr>\\n        </table>\\n      </td>\\n    </tr>\\n  </table>\\n</div>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  "name": "Announcement, with a button and a way to unsubscribe",
+  "args": {
+    "innerHTML": "<div\\n  role=\\"article\\"\\n  aria-roledescription=\\"email\\"\\n  aria-label=\\"The project portal opens on November 16\\"\\n  lang=\\"en\\"\\n  style=\\"background-color: var(--cf-color-background-surface-subtle)\\"\\n>\\n  <table\\n    role=\\"presentation\\"\\n    width=\\"100%\\"\\n    cellpadding=\\"0\\"\\n    cellspacing=\\"0\\"\\n    border=\\"0\\"\\n    style=\\"width: 100%; background-color: var(--cf-color-background-surface-subtle)\\"\\n  >\\n    <tr>\\n      <td\\n        align=\\"center\\"\\n        style=\\"padding: var(--cf-space-300) var(--cf-space-200)\\"\\n      >\\n        <table\\n          role=\\"presentation\\"\\n          width=\\"600\\"\\n          align=\\"center\\"\\n          cellpadding=\\"0\\"\\n          cellspacing=\\"0\\"\\n          border=\\"0\\"\\n          style=\\"width: 100%; max-width: 600px; margin: 0 auto\\"\\n        >\\n          <tr>\\n            <td style=\\"background-color: var(--cf-color-background-brand); padding: var(--cf-space-300)\\">\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n              >\\n                <tr>\\n                  <td\\n                    width=\\"180\\"\\n                    height=\\"56\\"\\n                    style=\\"\\n                      width: 180px;\\n                      height: 56px;\\n                      vertical-align: middle;\\n                      background-color: var(--cf-color-background-brand);\\n                    \\"\\n                  ></td>\\n                  <td\\n                    align=\\"right\\"\\n                    style=\\"\\n                      vertical-align: middle;\\n                      text-align: right;\\n                      color: var(--cf-color-text-on-brand);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    Example service\\n                  </td>\\n                </tr>\\n              </table>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface);\\n                padding: var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);\\n              \\">\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-100);\\n                  color: var(--cf-color-text-brand);\\n                  font-family: var(--cf-type-eyebrow-font-family);\\n                  font-size: var(--cf-type-eyebrow-font-size);\\n                  font-weight: var(--cf-type-eyebrow-font-weight);\\n                  line-height: var(--cf-type-eyebrow-line-height);\\n                  letter-spacing: var(--cf-type-eyebrow-letter-spacing);\\n                  text-transform: var(--cf-type-eyebrow-text-transform);\\n                \\">\\n                New service\\n              </p>\\n              <h1 style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-headline-sm-font-family);\\n                  font-size: var(--cf-type-headline-sm-font-size);\\n                  font-weight: var(--cf-type-headline-sm-font-weight);\\n                  line-height: var(--cf-type-headline-sm-line-height);\\n                  letter-spacing: var(--cf-type-headline-sm-letter-spacing);\\n                \\">\\n                The project portal opens on November 16\\n              </h1>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-300);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-lg-font-family);\\n                  font-size: var(--cf-type-body-lg-font-size);\\n                  font-weight: var(--cf-type-body-lg-font-weight);\\n                  line-height: var(--cf-type-body-lg-line-height);\\n                \\">\\n                Request projects, follow approvals and see the cost of each\\n                month in one place.\\n              </p>\\n              <table\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"\\n                  width: 100%;\\n                  margin: 0 0 var(--cf-space-200);\\n                  background-color: var(--cf-color-background-surface-subtle);\\n                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                \\"\\n              >\\n                <tr>\\n                  <th\\n                    scope=\\"row\\"\\n                    align=\\"left\\"\\n                    valign=\\"top\\"\\n                    width=\\"160\\"\\n                    style=\\"\\n                      width: 160px;\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      text-align: left;\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-secondary);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    Opens\\n                  </th>\\n                  <td\\n                    valign=\\"top\\"\\n                    style=\\"\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-primary);\\n                      font-family: var(--cf-type-body-md-font-family);\\n                      font-size: var(--cf-type-body-md-font-size);\\n                      font-weight: var(--cf-type-body-md-font-weight);\\n                      line-height: var(--cf-type-body-md-line-height);\\n                    \\"\\n                  >\\n                    November 16, 2026\\n                  </td>\\n                </tr>\\n                <tr>\\n                  <th\\n                    scope=\\"row\\"\\n                    align=\\"left\\"\\n                    valign=\\"top\\"\\n                    width=\\"160\\"\\n                    style=\\"\\n                      width: 160px;\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      text-align: left;\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-secondary);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    For\\n                  </th>\\n                  <td\\n                    valign=\\"top\\"\\n                    style=\\"\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-bottom: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                      vertical-align: top;\\n                      color: var(--cf-color-text-primary);\\n                      font-family: var(--cf-type-body-md-font-family);\\n                      font-size: var(--cf-type-body-md-font-size);\\n                      font-weight: var(--cf-type-body-md-font-weight);\\n                      line-height: var(--cf-type-body-md-line-height);\\n                    \\"\\n                  >\\n                    All departments\\n                  </td>\\n                </tr>\\n              </table>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  font-weight: var(--cf-type-body-md-font-weight);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                The portal takes the place of requests by email.\\n              </p>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  font-weight: var(--cf-type-body-md-font-weight);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                Each department names 2 administrators, who add the owners of\\n                its projects.\\n              </p>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n              >\\n                <tr>\\n                  <td style=\\"padding: var(--cf-space-100) 0 var(--cf-space-300)\\">\\n                    <table\\n                      role=\\"presentation\\"\\n                      cellpadding=\\"0\\"\\n                      cellspacing=\\"0\\"\\n                      border=\\"0\\"\\n                      style=\\"margin: 0\\"\\n                    >\\n                      <tr>\\n                        <td style=\\"\\n                            background-color: var(--cf-color-action-primary-background);\\n                            border-radius: var(--cf-radius-action);\\n                            mso-padding-alt: var(--cf-space-150) var(--cf-space-300);\\n                          \\">\\n                          <a\\n                            data-button\\n                            href=\\"https://example.com/portal\\"\\n                            style=\\"\\n                              display: inline-block;\\n                              padding: var(--cf-space-150) var(--cf-space-300);\\n                              min-height: 44px;\\n                              box-sizing: border-box;\\n                              color: var(--cf-color-action-primary-text);\\n                              background-color: var(--cf-color-action-primary-background);\\n                              border-radius: var(--cf-radius-action);\\n                              font-family: var(--cf-type-label-lg-font-family);\\n                              font-size: var(--cf-type-label-lg-font-size);\\n                              font-weight: var(--cf-type-label-lg-font-weight);\\n                              line-height: var(--cf-type-label-lg-line-height);\\n                              text-decoration: none;\\n                            \\"\\n                          >\\n                            Name your administrators\\n                          </a\\n                          >\\n                        </td>\\n                      </tr>\\n                    </table>\\n                  </td>\\n                </tr>\\n              </table>\\n              <p style=\\"\\n                  margin: var(--cf-space-100) 0 0;\\n                  color: var(--cf-color-text-secondary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                Questions: write to <a\\n                                  href=\\"mailto:platform@example.com\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >platform@example.com</a                 >,\\n                weekdays from 8:00 to 17:00.\\n              </p>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td\\n              height=\\"32\\"\\n              style=\\"height: 32px; font-size: 0; line-height: 0; background-color: var(--cf-color-background-surface)\\"\\n            >\\n              &nbsp;\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface-subtle);\\n                padding: var(--cf-space-300) var(--cf-space-400);\\n                color: var(--cf-color-text-secondary);\\n                font-family: var(--cf-type-caption-font-family);\\n                font-size: var(--cf-type-caption-font-size);\\n                font-weight: var(--cf-type-caption-font-weight);\\n                line-height: var(--cf-type-caption-line-height);\\n              \\">\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                You received this email because you own a project.\\n              </p>\\n              <p\\n                data-tight\\n                style=\\"margin: 0; color: var(--cf-color-text-primary); font-weight: var(--cf-font-weight-semibold)\\"\\n              >\\n                Example service\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                100 Example Street, Exampleville, EX 00000\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                <a                   href=\\"https://example.com/message\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >View in browser</a\\n                                ><span style=\\"padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)\\">|</span\\n                                ><a\\n                                  href=\\"https://example.com/privacy\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >Privacy policy</a                 >\\n              </p>\\n              <p style=\\"\\n                  margin: 0;\\n                  padding-top: var(--cf-space-200);\\n                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                \\">\\n                This message is for the person it is addressed to. If you\\n                received it by mistake, tell the sender and delete it.\\n              </p>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface-subtle);\\n                border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                padding: var(--cf-space-200) var(--cf-space-400);\\n                color: var(--cf-color-text-secondary);\\n                font-family: var(--cf-type-caption-font-family);\\n                font-size: var(--cf-type-caption-font-size);\\n                font-weight: var(--cf-type-caption-font-weight);\\n                line-height: var(--cf-type-caption-line-height);\\n              \\">\\n              <p style=\\"margin: 0\\">\\n                You are on the list for platform updates. <a\\n                                  href=\\"https://example.com/unsubscribe\\"\\n                                  style=\\"\\n                                    color: var(--cf-color-text-link);\\n                                    font-weight: var(--cf-font-weight-semibold);\\n                                    text-decoration: underline;\\n                                  \\"                   >Unsubscribe</a\\n                                ><span style=\\"padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)\\">|</span\\n                                ><a\\n                                  href=\\"https://example.com/preferences\\"\\n                                  style=\\"\\n                                    color: var(--cf-color-text-link);\\n                                    font-weight: var(--cf-font-weight-semibold);\\n                                    text-decoration: underline;\\n                                  \\"                   >Manage preferences</a\\n                                >\\n              </p>\\n            </td>\\n          </tr>\\n        </table>\\n      </td>\\n    </tr>\\n  </table>\\n</div>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+  "name": "Digest of a week",
+  "args": {
+    "innerHTML": "<div\\n  role=\\"article\\"\\n  aria-roledescription=\\"email\\"\\n  aria-label=\\"Platform weekly, November 9, 2026\\"\\n  lang=\\"en\\"\\n  style=\\"background-color: var(--cf-color-background-surface-subtle)\\"\\n>\\n  <table\\n    role=\\"presentation\\"\\n    width=\\"100%\\"\\n    cellpadding=\\"0\\"\\n    cellspacing=\\"0\\"\\n    border=\\"0\\"\\n    style=\\"width: 100%; background-color: var(--cf-color-background-surface-subtle)\\"\\n  >\\n    <tr>\\n      <td\\n        align=\\"center\\"\\n        style=\\"padding: var(--cf-space-300) var(--cf-space-200)\\"\\n      >\\n        <table\\n          role=\\"presentation\\"\\n          width=\\"600\\"\\n          align=\\"center\\"\\n          cellpadding=\\"0\\"\\n          cellspacing=\\"0\\"\\n          border=\\"0\\"\\n          style=\\"width: 100%; max-width: 600px; margin: 0 auto\\"\\n        >\\n          <tr>\\n            <td style=\\"background-color: var(--cf-color-background-brand); padding: var(--cf-space-300)\\">\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n              >\\n                <tr>\\n                  <td\\n                    width=\\"180\\"\\n                    height=\\"56\\"\\n                    style=\\"\\n                      width: 180px;\\n                      height: 56px;\\n                      vertical-align: middle;\\n                      background-color: var(--cf-color-background-brand);\\n                    \\"\\n                  ></td>\\n                  <td\\n                    align=\\"right\\"\\n                    style=\\"\\n                      vertical-align: middle;\\n                      text-align: right;\\n                      color: var(--cf-color-text-on-brand);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    Example service\\n                  </td>\\n                </tr>\\n              </table>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface);\\n                padding: var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);\\n              \\">\\n              <h1 style=\\"\\n                  margin: 0 0 var(--cf-space-050);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-headline-sm-font-family);\\n                  font-size: var(--cf-type-headline-sm-font-size);\\n                  font-weight: var(--cf-type-headline-sm-font-weight);\\n                  line-height: var(--cf-type-headline-sm-line-height);\\n                  letter-spacing: var(--cf-type-headline-sm-letter-spacing);\\n                \\">\\n                Platform weekly\\n              </h1>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-brand);\\n                  font-family: var(--cf-type-eyebrow-font-family);\\n                  font-size: var(--cf-type-eyebrow-font-size);\\n                  font-weight: var(--cf-type-eyebrow-font-weight);\\n                  line-height: var(--cf-type-eyebrow-line-height);\\n                  letter-spacing: var(--cf-type-eyebrow-letter-spacing);\\n                  text-transform: var(--cf-type-eyebrow-text-transform);\\n                \\">\\n                November 9, 2026\\n              </p>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-300);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-lg-font-family);\\n                  font-size: var(--cf-type-body-lg-font-size);\\n                  font-weight: var(--cf-type-body-lg-font-weight);\\n                  line-height: var(--cf-type-body-lg-line-height);\\n                \\">\\n                Two changes this week, and one decision.\\n              </p>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"width: 100%; margin: 0 0 var(--cf-space-200)\\"\\n              >\\n                <tr>\\n                  <td style=\\"\\n                      background-color: var(--cf-color-status-warning-background);\\n                      border-left: var(--cf-border-width-heavy) solid var(--cf-color-status-warning-icon);\\n                      padding: var(--cf-space-200);\\n                      color: var(--cf-color-status-warning-text);\\n                      font-family: var(--cf-type-body-md-font-family);\\n                      font-size: var(--cf-type-body-md-font-size);\\n                      line-height: var(--cf-type-body-md-line-height);\\n                    \\">\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-050);\\n                        color: var(--cf-color-status-warning-text);\\n                        font-family: var(--cf-type-title-sm-font-family);\\n                        font-size: var(--cf-type-title-sm-font-size);\\n                        font-weight: var(--cf-type-title-sm-font-weight);\\n                        line-height: var(--cf-type-title-sm-line-height);\\n                      \\">\\n                      Decision by November 20\\n                    </p>\\n                    <p style=\\"margin: 0; color: var(--cf-color-status-warning-text)\\">\\n                      Approve or decline the discount for virtual machines.\\n                    </p>\\n                  </td>\\n                </tr>\\n              </table>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"width: 100%; margin: 0 0 var(--cf-space-200)\\"\\n              >\\n                <tr>\\n                  <td\\n                    width=\\"33%\\"\\n                    valign=\\"top\\"\\n                    style=\\"\\n                      width: 33%;\\n                      background-color: var(--cf-color-background-surface-subtle);\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-left: var(--cf-border-width-thick) solid var(--cf-color-background-surface);\\n                    \\"\\n                  >\\n                    <p style=\\"\\n                        margin: 0;\\n                        color: var(--cf-color-text-secondary);\\n                        font-family: var(--cf-type-label-md-font-family);\\n                        font-size: var(--cf-type-label-md-font-size);\\n                        font-weight: var(--cf-type-label-md-font-weight);\\n                        line-height: var(--cf-type-label-md-line-height);\\n                      \\">\\n                      Projects\\n                    </p>\\n                    <p style=\\"\\n                        margin: var(--cf-space-050) 0 0;\\n                        color: var(--cf-color-text-primary);\\n                        font-family: var(--cf-type-headline-sm-font-family);\\n                        font-size: var(--cf-type-metric-md-font-size);\\n                        font-weight: var(--cf-type-metric-md-font-weight);\\n                        line-height: var(--cf-type-metric-md-line-height);\\n                        letter-spacing: var(--cf-type-metric-md-letter-spacing);\\n                      \\">\\n                      212\\n                    </p>\\n                  </td>\\n                  <td\\n                    width=\\"33%\\"\\n                    valign=\\"top\\"\\n                    style=\\"\\n                      width: 33%;\\n                      background-color: var(--cf-color-background-surface-subtle);\\n                      padding: var(--cf-space-150) var(--cf-space-200);\\n                      border-left: var(--cf-border-width-thick) solid var(--cf-color-background-surface);\\n                    \\"\\n                  >\\n                    <p style=\\"\\n                        margin: 0;\\n                        color: var(--cf-color-text-secondary);\\n                        font-family: var(--cf-type-label-md-font-family);\\n                        font-size: var(--cf-type-label-md-font-size);\\n                        font-weight: var(--cf-type-label-md-font-weight);\\n                        line-height: var(--cf-type-label-md-line-height);\\n                      \\">\\n                      Critical findings\\n                    </p>\\n                    <p style=\\"\\n                        margin: var(--cf-space-050) 0 0;\\n                        color: var(--cf-color-text-primary);\\n                        font-family: var(--cf-type-headline-sm-font-family);\\n                        font-size: var(--cf-type-metric-md-font-size);\\n                        font-weight: var(--cf-type-metric-md-font-weight);\\n                        line-height: var(--cf-type-metric-md-line-height);\\n                        letter-spacing: var(--cf-type-metric-md-letter-spacing);\\n                      \\">\\n                      3\\n                    </p>\\n                  </td>\\n                </tr>\\n              </table>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"width: 100%\\"\\n              >\\n                <tr>\\n                  <td style=\\"\\n                      padding: var(--cf-space-300) 0;\\n                      border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                    \\">\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-050);\\n                        color: var(--cf-color-text-brand);\\n                        font-family: var(--cf-type-eyebrow-font-family);\\n                        font-size: var(--cf-type-eyebrow-font-size);\\n                        font-weight: var(--cf-type-eyebrow-font-weight);\\n                        line-height: var(--cf-type-eyebrow-line-height);\\n                        letter-spacing: var(--cf-type-eyebrow-letter-spacing);\\n                        text-transform: var(--cf-type-eyebrow-text-transform);\\n                      \\">\\n                      Security\\n                    </p>\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-100);\\n                        font-family: var(--cf-type-title-md-font-family);\\n                        font-size: var(--cf-type-title-md-font-size);\\n                        font-weight: var(--cf-type-title-md-font-weight);\\n                        line-height: var(--cf-type-title-md-line-height);\\n                      \\">\\n                      <a\\n                        href=\\"https://example.com/findings\\"\\n                        style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                      >\\n                        Critical findings fell from 5 to 3\\n                      </a\\n                      >\\n                    </p>\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-100);\\n                        color: var(--cf-color-text-primary);\\n                        font-family: var(--cf-type-body-md-font-family);\\n                        font-size: var(--cf-type-body-md-font-size);\\n                        font-weight: var(--cf-type-body-md-font-weight);\\n                        line-height: var(--cf-type-body-md-line-height);\\n                      \\">\\n                      One of them is past its target of 7 days.\\n                    </p>\\n                    <p style=\\"\\n                        margin: 0;\\n                        color: var(--cf-color-text-secondary);\\n                        font-family: var(--cf-type-caption-font-family);\\n                        font-size: var(--cf-type-caption-font-size);\\n                        font-weight: var(--cf-type-caption-font-weight);\\n                        line-height: var(--cf-type-caption-line-height);\\n                      \\">\\n                      November 6\\n                    </p>\\n                  </td>\\n                </tr>\\n              </table>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"width: 100%\\"\\n              >\\n                <tr>\\n                  <td style=\\"\\n                      padding: var(--cf-space-300) 0;\\n                      border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                    \\">\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-050);\\n                        color: var(--cf-color-text-brand);\\n                        font-family: var(--cf-type-eyebrow-font-family);\\n                        font-size: var(--cf-type-eyebrow-font-size);\\n                        font-weight: var(--cf-type-eyebrow-font-weight);\\n                        line-height: var(--cf-type-eyebrow-line-height);\\n                        letter-spacing: var(--cf-type-eyebrow-letter-spacing);\\n                        text-transform: var(--cf-type-eyebrow-text-transform);\\n                      \\">\\n                      Cost\\n                    </p>\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-100);\\n                        font-family: var(--cf-type-title-md-font-family);\\n                        font-size: var(--cf-type-title-md-font-size);\\n                        font-weight: var(--cf-type-title-md-font-weight);\\n                        line-height: var(--cf-type-title-md-line-height);\\n                      \\">\\n                      <a\\n                        href=\\"https://example.com/cost\\"\\n                        style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                      >\\n                        Spend rose 8.0 percent in the third quarter\\n                      </a\\n                      >\\n                    </p>\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-100);\\n                        color: var(--cf-color-text-primary);\\n                        font-family: var(--cf-type-body-md-font-family);\\n                        font-size: var(--cf-type-body-md-font-size);\\n                        font-weight: var(--cf-type-body-md-font-weight);\\n                        line-height: var(--cf-type-body-md-line-height);\\n                      \\">\\n                      It is $34,600 under the approved budget.\\n                    </p>\\n                    <p style=\\"\\n                        margin: 0;\\n                        color: var(--cf-color-text-secondary);\\n                        font-family: var(--cf-type-caption-font-family);\\n                        font-size: var(--cf-type-caption-font-size);\\n                        font-weight: var(--cf-type-caption-font-weight);\\n                        line-height: var(--cf-type-caption-line-height);\\n                      \\">\\n                      November 4\\n                    </p>\\n                  </td>\\n                </tr>\\n              </table>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface-subtle);\\n                padding: var(--cf-space-300) var(--cf-space-400);\\n                color: var(--cf-color-text-secondary);\\n                font-family: var(--cf-type-caption-font-family);\\n                font-size: var(--cf-type-caption-font-size);\\n                font-weight: var(--cf-type-caption-font-weight);\\n                line-height: var(--cf-type-caption-line-height);\\n              \\">\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                You received this email because you subscribed to the weekly\\n                digest.\\n              </p>\\n              <p\\n                data-tight\\n                style=\\"margin: 0; color: var(--cf-color-text-primary); font-weight: var(--cf-font-weight-semibold)\\"\\n              >\\n                Example service\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                100 Example Street, Exampleville, EX 00000\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                <a                   href=\\"https://example.com/message\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >View in browser</a\\n                                ><span style=\\"padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)\\">|</span\\n                                ><a\\n                                  href=\\"https://example.com/privacy\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >Privacy policy</a                 >\\n              </p>\\n              <p style=\\"\\n                  margin: 0;\\n                  padding-top: var(--cf-space-200);\\n                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                \\">\\n                This message is for the person it is addressed to. If you\\n                received it by mistake, tell the sender and delete it.\\n              </p>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface-subtle);\\n                border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                padding: var(--cf-space-200) var(--cf-space-400);\\n                color: var(--cf-color-text-secondary);\\n                font-family: var(--cf-type-caption-font-family);\\n                font-size: var(--cf-type-caption-font-size);\\n                font-weight: var(--cf-type-caption-font-weight);\\n                line-height: var(--cf-type-caption-line-height);\\n              \\">\\n              <p style=\\"margin: 0\\">\\n                You are on the list for platform updates. <a\\n                                  href=\\"https://example.com/unsubscribe\\"\\n                                  style=\\"\\n                                    color: var(--cf-color-text-link);\\n                                    font-weight: var(--cf-font-weight-semibold);\\n                                    text-decoration: underline;\\n                                  \\"                   >Unsubscribe</a\\n                                ><span style=\\"padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)\\">|</span\\n                                ><a\\n                                  href=\\"https://example.com/preferences\\"\\n                                  style=\\"\\n                                    color: var(--cf-color-text-link);\\n                                    font-weight: var(--cf-font-weight-semibold);\\n                                    text-decoration: underline;\\n                                  \\"                   >Manage preferences</a\\n                                >\\n              </p>\\n            </td>\\n          </tr>\\n        </table>\\n      </td>\\n    </tr>\\n  </table>\\n</div>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,..._.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+  "name": "Message in one column",
+  "args": {
+    "innerHTML": "<div\\n  role=\\"article\\"\\n  aria-roledescription=\\"email\\"\\n  aria-label=\\"Your project parks-portal-prod is ready\\"\\n  lang=\\"en\\"\\n  style=\\"background-color: var(--cf-color-background-surface-subtle)\\"\\n>\\n  <table\\n    role=\\"presentation\\"\\n    width=\\"100%\\"\\n    cellpadding=\\"0\\"\\n    cellspacing=\\"0\\"\\n    border=\\"0\\"\\n    style=\\"width: 100%; background-color: var(--cf-color-background-surface-subtle)\\"\\n  >\\n    <tr>\\n      <td\\n        align=\\"center\\"\\n        style=\\"padding: var(--cf-space-300) var(--cf-space-200)\\"\\n      >\\n        <table\\n          role=\\"presentation\\"\\n          width=\\"600\\"\\n          align=\\"center\\"\\n          cellpadding=\\"0\\"\\n          cellspacing=\\"0\\"\\n          border=\\"0\\"\\n          style=\\"width: 100%; max-width: 600px; margin: 0 auto\\"\\n        >\\n          <tr>\\n            <td style=\\"background-color: var(--cf-color-background-brand); padding: var(--cf-space-300)\\">\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n              >\\n                <tr>\\n                  <td\\n                    width=\\"180\\"\\n                    height=\\"56\\"\\n                    style=\\"\\n                      width: 180px;\\n                      height: 56px;\\n                      vertical-align: middle;\\n                      background-color: var(--cf-color-background-brand);\\n                    \\"\\n                  ></td>\\n                  <td\\n                    align=\\"right\\"\\n                    style=\\"\\n                      vertical-align: middle;\\n                      text-align: right;\\n                      color: var(--cf-color-text-on-brand);\\n                      font-family: var(--cf-type-label-md-font-family);\\n                      font-size: var(--cf-type-label-md-font-size);\\n                      font-weight: var(--cf-type-label-md-font-weight);\\n                      line-height: var(--cf-type-label-md-line-height);\\n                    \\"\\n                  >\\n                    Example service\\n                  </td>\\n                </tr>\\n              </table>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface);\\n                padding: var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);\\n              \\">\\n              <h1 style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-headline-sm-font-family);\\n                  font-size: var(--cf-type-headline-sm-font-size);\\n                  font-weight: var(--cf-type-headline-sm-font-weight);\\n                  line-height: var(--cf-type-headline-sm-line-height);\\n                  letter-spacing: var(--cf-type-headline-sm-letter-spacing);\\n                \\">\\n                Your project is ready\\n              </h1>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-lg-font-family);\\n                  font-size: var(--cf-type-body-lg-font-size);\\n                  font-weight: var(--cf-type-body-lg-font-weight);\\n                  line-height: var(--cf-type-body-lg-line-height);\\n                \\">\\n                The project parks-portal-prod was made on November 2, 2026.\\n              </p>\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  font-weight: var(--cf-type-body-md-font-weight);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                Sign in with your office account to add the people who work on\\n                it.\\n              </p>\\n              <ul style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  padding: 0 0 0 var(--cf-space-300);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                <li style=\\"margin: 0 0 var(--cf-space-050); padding: 0\\">\\n                  The budget is $4,000 a month.\\n                </li>\\n                <li style=\\"margin: 0 0 var(--cf-space-050); padding: 0\\">\\n                  The first cost report comes on December 1.\\n                </li>\\n              </ul>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n                style=\\"width: 100%; margin: 0 0 var(--cf-space-200)\\"\\n              >\\n                <tr>\\n                  <td style=\\"\\n                      background-color: var(--cf-color-status-info-background);\\n                      border-left: var(--cf-border-width-heavy) solid var(--cf-color-status-info-icon);\\n                      padding: var(--cf-space-200);\\n                      color: var(--cf-color-status-info-text);\\n                      font-family: var(--cf-type-body-md-font-family);\\n                      font-size: var(--cf-type-body-md-font-size);\\n                      line-height: var(--cf-type-body-md-line-height);\\n                    \\">\\n                    <p style=\\"\\n                        margin: 0 0 var(--cf-space-050);\\n                        color: var(--cf-color-status-info-text);\\n                        font-family: var(--cf-type-title-sm-font-family);\\n                        font-size: var(--cf-type-title-sm-font-size);\\n                        font-weight: var(--cf-type-title-sm-font-weight);\\n                        line-height: var(--cf-type-title-sm-line-height);\\n                      \\">\\n                      Backups\\n                    </p>\\n                    <p style=\\"margin: 0; color: var(--cf-color-status-info-text)\\">\\n                      A backup is made each night and kept for 30 days.\\n                    </p>\\n                  </td>\\n                </tr>\\n              </table>\\n              <table\\n                role=\\"presentation\\"\\n                width=\\"100%\\"\\n                cellpadding=\\"0\\"\\n                cellspacing=\\"0\\"\\n                border=\\"0\\"\\n              >\\n                <tr>\\n                  <td style=\\"padding: var(--cf-space-100) 0 var(--cf-space-300)\\">\\n                    <table\\n                      role=\\"presentation\\"\\n                      cellpadding=\\"0\\"\\n                      cellspacing=\\"0\\"\\n                      border=\\"0\\"\\n                      style=\\"margin: 0\\"\\n                    >\\n                      <tr>\\n                        <td style=\\"\\n                            background-color: var(--cf-color-action-primary-background);\\n                            border-radius: var(--cf-radius-action);\\n                            mso-padding-alt: var(--cf-space-150) var(--cf-space-300);\\n                          \\">\\n                          <a\\n                            data-button\\n                            href=\\"https://example.com/projects/parks-portal-prod\\"\\n                            style=\\"\\n                              display: inline-block;\\n                              padding: var(--cf-space-150) var(--cf-space-300);\\n                              min-height: 44px;\\n                              box-sizing: border-box;\\n                              color: var(--cf-color-action-primary-text);\\n                              background-color: var(--cf-color-action-primary-background);\\n                              border-radius: var(--cf-radius-action);\\n                              font-family: var(--cf-type-label-lg-font-family);\\n                              font-size: var(--cf-type-label-lg-font-size);\\n                              font-weight: var(--cf-type-label-lg-font-weight);\\n                              line-height: var(--cf-type-label-lg-line-height);\\n                              text-decoration: none;\\n                            \\"\\n                          >\\n                            Open the project\\n                          </a\\n                          >\\n                        </td>\\n                      </tr>\\n                    </table>\\n                  </td>\\n                </tr>\\n              </table>\\n              <p style=\\"\\n                  margin: var(--cf-space-100) 0 0;\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-md-font-family);\\n                  font-size: var(--cf-type-body-md-font-size);\\n                  font-weight: var(--cf-font-weight-semibold);\\n                  line-height: var(--cf-type-body-md-line-height);\\n                \\">\\n                The platform team\\n              </p>\\n              <p style=\\"\\n                  margin: 0;\\n                  color: var(--cf-color-text-secondary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                Questions: write to <a\\n                                  href=\\"mailto:platform@example.com\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >platform@example.com</a                 >\\n              </p>\\n            </td>\\n          </tr>\\n          <tr>\\n            <td\\n              height=\\"32\\"\\n              style=\\"height: 32px; font-size: 0; line-height: 0; background-color: var(--cf-color-background-surface)\\"\\n            >\\n              &nbsp;\\n            </td>\\n          </tr>\\n          <tr>\\n            <td style=\\"\\n                background-color: var(--cf-color-background-surface-subtle);\\n                padding: var(--cf-space-300) var(--cf-space-400);\\n                color: var(--cf-color-text-secondary);\\n                font-family: var(--cf-type-caption-font-family);\\n                font-size: var(--cf-type-caption-font-size);\\n                font-weight: var(--cf-type-caption-font-weight);\\n                line-height: var(--cf-type-caption-line-height);\\n              \\">\\n              <p style=\\"\\n                  margin: 0 0 var(--cf-space-200);\\n                  color: var(--cf-color-text-primary);\\n                  font-family: var(--cf-type-body-sm-font-family);\\n                  font-size: var(--cf-type-body-sm-font-size);\\n                  line-height: var(--cf-type-body-sm-line-height);\\n                \\">\\n                You received this email because you asked for the project.\\n              </p>\\n              <p\\n                data-tight\\n                style=\\"margin: 0; color: var(--cf-color-text-primary); font-weight: var(--cf-font-weight-semibold)\\"\\n              >\\n                Example service\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                100 Example Street, Exampleville, EX 00000\\n              </p>\\n              <p style=\\"margin: 0 0 var(--cf-space-200)\\">\\n                <a                   href=\\"https://example.com/message\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >View in browser</a\\n                                ><span style=\\"padding: 0 var(--cf-space-100); color: var(--cf-color-border-strong)\\">|</span\\n                                ><a\\n                                  href=\\"https://example.com/privacy\\"\\n                                  style=\\"color: var(--cf-color-text-link); text-decoration: underline\\"\\n                                  >Privacy policy</a                 >\\n              </p>\\n              <p style=\\"\\n                  margin: 0;\\n                  padding-top: var(--cf-space-200);\\n                  border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);\\n                \\">\\n                This message is for the person it is addressed to. If you\\n                received it by mistake, tell the sender and delete it.\\n              </p>\\n            </td>\\n          </tr>\\n        </table>\\n      </td>\\n    </tr>\\n  </table>\\n</div>"
+  },
+  "parameters": {
+    "controls": {
+      "include": [
+        "HTML",
+        "Data in the HTML"
+      ]
+    }
+  }
+}`,...v.parameters?.docs?.source}}}})))()}var ue=t({Sample1:()=>y,Sample2:()=>b,__namedExportsOrder:()=>et,default:()=>de}),de,y,b,et;function tt(){return(tt=e((()=>{n(),de={render:r,title:`Examples/Executive summary`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The page of a report that a reader with one minute reads: the conclusion, the figures, the main points, and the decision that is asked. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`heading`](?path=/docs/components-content-heading--docs), [`stat-block`](?path=/docs/components-data-display-stat-block--docs) figures and an [`unordered-list`](?path=/docs/components-content-unordered-list--docs)."}},confection:{guidance:``,components:{},events:[]}}},y={name:`Summary with a decision request`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Page 3 of 26">
     <div class="cf-document-page__header">
       <div class="cf-running-header-and-footer__header">
@@ -477,7 +1936,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},v={name:`Summary with a warning`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},b={name:`Summary with a warning`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Page 3 of 26">
     <div class="cf-document-page__header">
       <div class="cf-running-header-and-footer__header">
@@ -613,7 +2072,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},oe=[`Sample1`,`Sample2`],_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},et=[`Sample1`,`Sample2`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
   "name": "Summary with a decision request",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Page 3 of 26\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Quarterly platform report\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Executive summary</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <section class=\\"cf-stack\\" aria-labelledby=\\"exec-summary-decision\\">\\n        <h1\\n          class=\\"cf-heading cf-heading--headline-lg\\"\\n          id=\\"exec-summary-decision\\"\\n        >\\n          Executive summary\\n        </h1>\\n        <p class=\\"cf-lead-paragraph\\">\\n          Platform spend was $1,284,600 in the third quarter of 2026, which is\\n          8.0 percent more than the second quarter and $34,600 under the\\n          approved budget. The platform team asks the Chief Technology Officer\\n          to decide by November 20, 2026 whether to commit to 12 months of\\n          virtual machine capacity.\\n        </p>\\n        <section class=\\"cf-document-page__figures\\" aria-label=\\"Key figures\\">\\n          <p class=\\"cf-document-page__figures-period\\">\\n            Third quarter of 2026, compared with earlier periods\\n          </p>\\n          <ul class=\\"cf-document-page__figure-list\\" role=\\"list\\">\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Total spend</p>\\n                <p class=\\"cf-stat-block__value\\">$1.28M</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                  of </span>8.0\\n                  percent</span><span class=\\"cf-stat-block__context\\">since Q2\\n                  2026</span>\\n                </p>\\n              </div>\\n            </li>\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Under budget</p>\\n                <p class=\\"cf-stat-block__value\\">$34.6K</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--none\\"><span class=\\"cf-visually-hidden-text\\"></span>Of\\n                  $1.32M</span><span class=\\"cf-stat-block__context\\">approved</span>\\n                </p>\\n              </div>\\n            </li>\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Open findings</p>\\n                <p class=\\"cf-stat-block__value\\">154</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                  of </span>2</span><span class=\\"cf-stat-block__context\\">since\\n                  September</span>\\n                </p>\\n              </div>\\n            </li>\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Critical findings</p>\\n                <p class=\\"cf-stat-block__value\\">3</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--decrease cf-stat-block__delta--positive\\"><span class=\\"cf-visually-hidden-text\\">Decrease\\n                  of </span>2</span><span class=\\"cf-stat-block__context\\">since\\n                  September</span>\\n                </p>\\n              </div>\\n            </li>\\n          </ul>\\n        </section>\\n        <ul class=\\"cf-unordered-list\\">\\n          <li>\\n            The Water utility grew fastest, up 32.5 percent to $189,400, because\\n            2 billing systems moved to the platform (Section 3).\\n          </li>\\n          <li>\\n            Critical findings fell from 5 to 3, and 1 of the 3 is past its 7-day\\n            target (Section 4).\\n          </li>\\n          <li>\\n            Four actions close 2 Critical and 10 High findings by January 15,\\n            2027 (Section 5).\\n          </li>\\n        </ul>\\n        <cf-card>\\n          <section class=\\"cf-stack\\" aria-labelledby=\\"decision-question-short\\">\\n            <p class=\\"cf-eyebrow-label\\">Decision needed</p>\\n            <h2\\n              class=\\"cf-heading cf-heading--headline-md\\"\\n              id=\\"decision-question-short\\"\\n            >\\n              Do you approve a 12-month virtual machine commitment of $18,500\\n              per month?\\n            </h2>\\n            <cf-key-value-list>\\n              <cf-key-value-list-row label=\\"Decision needed by\\">November 20, 2026</cf-key-value-list-row>\\n              <cf-key-value-list-row label=\\"Decision maker\\">Chief Technology Officer</cf-key-value-list-row>\\n              <cf-key-value-list-row label=\\"Requested by\\">Records office platform team</cf-key-value-list-row>\\n            </cf-key-value-list>\\n            <p class=\\"cf-paragraph\\">\\n              The platform team recommends option A, because it saves about\\n              $61,000 and carries the lowest risk.\\n            </p>\\n          </section>\\n        </cf-card>\\n        <p class=\\"cf-caption-text\\">\\n          Prepared by the Records office platform team, October 30, 2026.\\n          Detail: Sections 1 to 6.\\n        </p>\\n      </section>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">\\n          <span class=\\"cf-page-number cf-page-number--tabular\\">\\n            <span>Page\\n            </span><span class=\\"cf-page-number__current\\">3</span><span> of\\n            </span><span class=\\"cf-page-number__total\\">26</span>\\n          </span>\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -626,7 +2085,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,..._.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+}`,...y.parameters?.docs?.source}}},b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
   "name": "Summary with a warning",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Page 3 of 26\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Quarterly platform report\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Executive summary</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <section class=\\"cf-stack\\" aria-labelledby=\\"exec-summary-status\\">\\n        <h1 class=\\"cf-heading cf-heading--headline-lg\\" id=\\"exec-summary-status\\">\\n          Executive summary\\n        </h1>\\n        <p class=\\"cf-lead-paragraph\\">\\n          Platform spend was $1,284,600 in the third quarter of 2026, which is\\n          8.0 percent more than the second quarter and $34,600 under the\\n          approved budget. The platform team asks the Chief Technology Officer\\n          to decide by November 20, 2026 whether to commit to 12 months of\\n          virtual machine capacity.\\n        </p>\\n        <section class=\\"cf-document-page__figures\\" aria-label=\\"Key figures\\">\\n          <p class=\\"cf-document-page__figures-period\\">\\n            Third quarter of 2026, compared with earlier periods\\n          </p>\\n          <ul class=\\"cf-document-page__figure-list\\" role=\\"list\\">\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Total spend</p>\\n                <p class=\\"cf-stat-block__value\\">$1.28M</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                  of </span>8.0\\n                  percent</span><span class=\\"cf-stat-block__context\\">since Q2\\n                  2026</span>\\n                </p>\\n              </div>\\n            </li>\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Under budget</p>\\n                <p class=\\"cf-stat-block__value\\">$34.6K</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--none\\"><span class=\\"cf-visually-hidden-text\\"></span>Of\\n                  $1.32M</span><span class=\\"cf-stat-block__context\\">approved</span>\\n                </p>\\n              </div>\\n            </li>\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Open findings</p>\\n                <p class=\\"cf-stat-block__value\\">154</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                  of </span>2</span><span class=\\"cf-stat-block__context\\">since\\n                  September</span>\\n                </p>\\n              </div>\\n            </li>\\n            <li class=\\"cf-document-page__figure\\">\\n              <div class=\\"cf-stat-block\\">\\n                <p class=\\"cf-stat-block__label\\">Critical findings</p>\\n                <p class=\\"cf-stat-block__value\\">3</p>\\n                <p class=\\"cf-stat-block__footer\\">\\n                  <span class=\\"cf-stat-block__delta cf-stat-block__delta--decrease cf-stat-block__delta--positive\\"><span class=\\"cf-visually-hidden-text\\">Decrease\\n                  of </span>2</span><span class=\\"cf-stat-block__context\\">since\\n                  September</span>\\n                </p>\\n              </div>\\n            </li>\\n          </ul>\\n        </section>\\n        <ul class=\\"cf-unordered-list\\">\\n          <li>\\n            The Water utility grew fastest, up 32.5 percent to $189,400, because\\n            2 billing systems moved to the platform (Section 3).\\n          </li>\\n          <li>\\n            Critical findings fell from 5 to 3, and 1 of the 3 is past its 7-day\\n            target (Section 4).\\n          </li>\\n          <li>\\n            Four actions close 2 Critical and 10 High findings by January 15,\\n            2027 (Section 5).\\n          </li>\\n        </ul>\\n        <div class=\\"cf-callout cf-warning-callout\\" role=\\"note\\">\\n          <svg\\n            class=\\"cf-callout__icon\\"\\n            viewBox=\\"0 0 24 24\\"\\n            width=\\"24\\"\\n            height=\\"24\\"\\n            aria-hidden=\\"true\\"\\n          >\\n            <circle\\n              cx=\\"12\\"\\n              cy=\\"12\\"\\n              r=\\"9\\"\\n              fill=\\"none\\"\\n              stroke=\\"currentColor\\"\\n              stroke-width=\\"2\\"\\n            ></circle>\\n            <path d=\\"M12 7v6M12 16v1\\" stroke=\\"currentColor\\" stroke-width=\\"2\\"></path>\\n          </svg>\\n          <div class=\\"cf-callout__content\\">\\n            <p class=\\"cf-callout__title\\">\\n              The virtual machine discount ends on November 30, 2026\\n            </p>\\n            <div class=\\"cf-callout__body\\">\\n              <p>\\n                A decision by November 20, 2026 keeps the price. Section 6\\n                states the options.\\n              </p>\\n            </div>\\n          </div>\\n        </div>\\n        <p class=\\"cf-caption-text\\">\\n          Prepared by the Records office platform team, October 30, 2026.\\n          Detail: Sections 1 to 6.\\n        </p>\\n      </section>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">\\n          <span class=\\"cf-page-number cf-page-number--tabular\\">\\n            <span>Page\\n            </span><span class=\\"cf-page-number__current\\">3</span><span> of\\n            </span><span class=\\"cf-page-number__total\\">26</span>\\n          </span>\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -639,7 +2098,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...v.parameters?.docs?.source}}}})))()}var ce=t({Sample1:()=>y,Sample2:()=>b,__namedExportsOrder:()=>ue,default:()=>le}),le,y,b,ue;function de(){return(de=e((()=>{n(),le={render:r,title:`Examples/Findings summary`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Open findings by severity, with the total, the change and what is late. It is a [`stat-block`](?path=/docs/components-data-display-stat-block--docs), a [`table`](?path=/docs/components-data-display-table--docs) with a [`severity-swatch`](?path=/docs/components-status-severity-swatch--docs) in each row, and a [`callout`](?path=/docs/components-callouts-callout--docs) for the most urgent finding."}},confection:{guidance:``,components:{},events:[]}}},y={name:`Severity table only`,args:{innerHTML:`<div class="cf-container">
+}`,...b.parameters?.docs?.source}}}})))()}var nt=t({Sample1:()=>x,Sample2:()=>S,__namedExportsOrder:()=>C,default:()=>rt}),rt,x,S,C;function w(){return(w=e((()=>{n(),rt={render:r,title:`Examples/Findings summary`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Open findings by severity, with the total, the change and what is late. It is a [`stat-block`](?path=/docs/components-data-display-stat-block--docs), a [`table`](?path=/docs/components-data-display-table--docs) with a [`severity-swatch`](?path=/docs/components-status-severity-swatch--docs) in each row, and a [`callout`](?path=/docs/components-callouts-callout--docs) for the most urgent finding."}},confection:{guidance:``,components:{},events:[]}}},x={name:`Severity table only`,args:{innerHTML:`<div class="cf-container">
   <div class="cf-stack">
     <p class="cf-caption-text">
       Security findings export, 212 projects in 4 departments, October 1 to
@@ -774,7 +2233,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},b={name:`Severity table with top findings`,args:{innerHTML:`<div class="cf-container">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},S={name:`Severity table with top findings`,args:{innerHTML:`<div class="cf-container">
   <div class="cf-stack">
     <p class="cf-caption-text">
       Security findings export, 212 projects in 4 departments, October 1 to
@@ -1008,7 +2467,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </div>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ue=[`Sample1`,`Sample2`],y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C=[`Sample1`,`Sample2`],x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
   "name": "Severity table only",
   "args": {
     "innerHTML": "<div class=\\"cf-container\\">\\n  <div class=\\"cf-stack\\">\\n    <p class=\\"cf-caption-text\\">\\n      Security findings export, 212 projects in 4 departments, October 1 to\\n      October 28, 2026. Export read 2026-10-28 06:00 UTC.\\n    </p>\\n    <div class=\\"cf-stat-block\\">\\n      <p class=\\"cf-stat-block__label\\">Open findings, October 28, 2026</p>\\n      <p class=\\"cf-stat-block__value\\">154</p>\\n      <p class=\\"cf-stat-block__footer\\">\\n        <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n        of </span>2</span><span class=\\"cf-stat-block__context\\">since\\n        September</span>\\n      </p>\\n    </div>\\n    <div class=\\"cf-table__wrapper\\">\\n      <table class=\\"cf-table cf-table--compact\\">\\n        <caption class=\\"cf-table__caption\\">\\n          Open findings by severity, October 2026\\n        </caption>\\n        <thead class=\\"cf-table__head\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Severity</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n              Findings\\n            </th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">\\n              Change since September\\n            </th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n              Overdue\\n            </th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Fix target</th>\\n          </tr>\\n        </thead>\\n        <tbody class=\\"cf-table__body\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--critical\\">\\n                Critical\\n              </span>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">3</td>\\n            <td class=\\"cf-table__cell\\">down 2</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">\\n              <strong>1</strong>\\n            </td>\\n            <td class=\\"cf-table__cell\\">7 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--high\\">\\n                High\\n              </span>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">14</td>\\n            <td class=\\"cf-table__cell\\">down 5</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">\\n              <strong>4</strong>\\n            </td>\\n            <td class=\\"cf-table__cell\\">30 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--medium\\">\\n                Medium\\n              </span>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">41</td>\\n            <td class=\\"cf-table__cell\\">up 3</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">\\n              <strong>6</strong>\\n            </td>\\n            <td class=\\"cf-table__cell\\">90 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--low\\">\\n                Low\\n              </span>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">96</td>\\n            <td class=\\"cf-table__cell\\">up 6</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">0</td>\\n            <td class=\\"cf-table__cell\\">180 days</td>\\n          </tr>\\n        </tbody>\\n        <tfoot class=\\"cf-table__foot\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              Total\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell cf-numeric-cell--total\\">\\n              154\\n            </td>\\n            <td class=\\"cf-table__cell\\">up 2</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell cf-numeric-cell--total\\">\\n              11\\n            </td>\\n            <td class=\\"cf-table__cell\\"></td>\\n          </tr>\\n        </tfoot>\\n      </table>\\n    </div>\\n    <div class=\\"cf-callout cf-error-callout\\" role=\\"note\\">\\n      <svg\\n        class=\\"cf-callout__icon\\"\\n        viewBox=\\"0 0 24 24\\"\\n        width=\\"24\\"\\n        height=\\"24\\"\\n        aria-hidden=\\"true\\"\\n      >\\n        <circle\\n          cx=\\"12\\"\\n          cy=\\"12\\"\\n          r=\\"9\\"\\n          fill=\\"none\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n        ></circle>\\n        <path d=\\"M12 7v6M12 16v1\\" stroke=\\"currentColor\\" stroke-width=\\"2\\"></path>\\n      </svg>\\n      <div class=\\"cf-callout__content\\">\\n        <p class=\\"cf-callout__title\\">\\n          1 Critical finding is past its 7-day fix target\\n        </p>\\n        <div class=\\"cf-callout__body\\">\\n          <p>\\n            The public storage bucket in parks-portal-prod has been open for 21\\n            days. The Parks department project owner group fixes it.\\n          </p>\\n        </div>\\n      </div>\\n    </div>\\n  </div>\\n</div>"
@@ -1021,7 +2480,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...y.parameters?.docs?.source}}},b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+}`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
   "name": "Severity table with top findings",
   "args": {
     "innerHTML": "<div class=\\"cf-container\\">\\n  <div class=\\"cf-stack\\">\\n    <p class=\\"cf-caption-text\\">\\n      Security findings export, 212 projects in 4 departments, October 1 to\\n      October 28, 2026. Export read 2026-10-28 06:00 UTC.\\n    </p>\\n    <div class=\\"cf-stat-block\\">\\n      <p class=\\"cf-stat-block__label\\">Open findings, October 28, 2026</p>\\n      <p class=\\"cf-stat-block__value\\">154</p>\\n      <p class=\\"cf-stat-block__footer\\">\\n        <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n        of </span>2</span><span class=\\"cf-stat-block__context\\">since\\n        September</span>\\n      </p>\\n    </div>\\n    <div class=\\"cf-table__wrapper\\">\\n      <table class=\\"cf-table cf-table--compact\\">\\n        <caption class=\\"cf-table__caption\\">\\n          Open findings by severity, October 2026\\n        </caption>\\n        <thead class=\\"cf-table__head\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Severity</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n              Findings\\n            </th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">\\n              Change since September\\n            </th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n              Overdue\\n            </th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Fix target</th>\\n          </tr>\\n        </thead>\\n        <tbody class=\\"cf-table__body\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--critical\\">\\n                Critical\\n              </span>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">3</td>\\n            <td class=\\"cf-table__cell\\">down 2</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">\\n              <strong>1</strong>\\n            </td>\\n            <td class=\\"cf-table__cell\\">7 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--high\\">\\n                High\\n              </span>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">14</td>\\n            <td class=\\"cf-table__cell\\">down 5</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">\\n              <strong>4</strong>\\n            </td>\\n            <td class=\\"cf-table__cell\\">30 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--medium\\">\\n                Medium\\n              </span>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">41</td>\\n            <td class=\\"cf-table__cell\\">up 3</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">\\n              <strong>6</strong>\\n            </td>\\n            <td class=\\"cf-table__cell\\">90 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--low\\">\\n                Low\\n              </span>\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">96</td>\\n            <td class=\\"cf-table__cell\\">up 6</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">0</td>\\n            <td class=\\"cf-table__cell\\">180 days</td>\\n          </tr>\\n        </tbody>\\n        <tfoot class=\\"cf-table__foot\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              Total\\n            </th>\\n            <td class=\\"cf-table__cell cf-numeric-cell cf-numeric-cell--total\\">\\n              154\\n            </td>\\n            <td class=\\"cf-table__cell\\">up 2</td>\\n            <td class=\\"cf-table__cell cf-numeric-cell cf-numeric-cell--total\\">\\n              11\\n            </td>\\n            <td class=\\"cf-table__cell\\"></td>\\n          </tr>\\n        </tfoot>\\n      </table>\\n    </div>\\n    <div class=\\"cf-table__wrapper\\">\\n      <table class=\\"cf-table cf-table--compact\\">\\n        <caption class=\\"cf-table__caption\\">\\n          Highest findings, October 2026\\n        </caption>\\n        <thead class=\\"cf-table__head\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">ID</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Finding</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Severity</th>\\n            <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n              Age\\n            </th>\\n          </tr>\\n        </thead>\\n        <tbody class=\\"cf-table__body\\">\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              SEC-2026-1042\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              Storage bucket allows public\\n              access<br><span class=\\"cf-caption-text\\">parks-portal-prod, Parks\\n              department application team</span>\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--critical\\">\\n                Critical\\n              </span>\\n            </td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">21 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              SEC-2026-1088\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              Firewall rule allows remote desktop from any\\n              address<br><span class=\\"cf-caption-text\\">water-billing-prod, Water\\n              utility application team</span>\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--critical\\">\\n                Critical\\n              </span>\\n            </td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">5 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              SEC-2026-1091\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              Database instance has a public IP\\n              address<br><span class=\\"cf-caption-text\\">library-catalog-prod,\\n              Library district application team</span>\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--critical\\">\\n                Critical\\n              </span>\\n            </td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">2 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              SEC-2026-0931\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              Service account key older than 90\\n              days<br><span class=\\"cf-caption-text\\">transit-trip-planner-prod,\\n              Transit agency application team</span>\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--high\\">\\n                High\\n              </span>\\n            </td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">64 days</td>\\n          </tr>\\n          <tr class=\\"cf-table__row\\">\\n            <th scope=\\"row\\" class=\\"cf-table__cell cf-table__cell--row-header\\">\\n              SEC-2026-0987\\n            </th>\\n            <td class=\\"cf-table__cell\\">\\n              Data access audit logs are\\n              off<br><span class=\\"cf-caption-text\\">water-meters-prod, Water\\n              utility application team</span>\\n            </td>\\n            <td class=\\"cf-table__cell\\">\\n              <span class=\\"cf-severity-swatch cf-severity-swatch--high\\">\\n                High\\n              </span>\\n            </td>\\n            <td class=\\"cf-table__cell cf-numeric-cell\\">41 days</td>\\n          </tr>\\n        </tbody>\\n      </table>\\n    </div>\\n    <div class=\\"cf-callout cf-error-callout\\" role=\\"note\\">\\n      <svg\\n        class=\\"cf-callout__icon\\"\\n        viewBox=\\"0 0 24 24\\"\\n        width=\\"24\\"\\n        height=\\"24\\"\\n        aria-hidden=\\"true\\"\\n      >\\n        <circle\\n          cx=\\"12\\"\\n          cy=\\"12\\"\\n          r=\\"9\\"\\n          fill=\\"none\\"\\n          stroke=\\"currentColor\\"\\n          stroke-width=\\"2\\"\\n        ></circle>\\n        <path d=\\"M12 7v6M12 16v1\\" stroke=\\"currentColor\\" stroke-width=\\"2\\"></path>\\n      </svg>\\n      <div class=\\"cf-callout__content\\">\\n        <p class=\\"cf-callout__title\\">\\n          1 Critical finding is past its 7-day fix target\\n        </p>\\n        <div class=\\"cf-callout__body\\">\\n          <p>\\n            The public storage bucket in parks-portal-prod has been open for 21\\n            days. The Parks department project owner group fixes it.\\n          </p>\\n        </div>\\n      </div>\\n    </div>\\n  </div>\\n</div>"
@@ -1034,7 +2493,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...b.parameters?.docs?.source}}}})))()}var et=t({Sample1:()=>S,Sample2:()=>C,__namedExportsOrder:()=>w,default:()=>x}),x,S,C,w;function T(){return(T=e((()=>{n(),x={render:r,title:`Examples/Letter document`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A letter with the sender, the address for a window envelope, a subject line and a signature. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) for the logo and the sender, the [`address-block`](?path=/docs/components-content-address-block--docs), [`paragraph`](?path=/docs/components-content-paragraph--docs) text and the [`signature-block`](?path=/docs/components-document-signature-block--docs)."}},confection:{guidance:``,components:{},events:[]}}},S={name:`Letter for a window envelope`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,...S.parameters?.docs?.source}}}})))()}var it=t({Sample1:()=>E,Sample2:()=>D,__namedExportsOrder:()=>O,default:()=>T}),T,E,D,O;function k(){return(k=e((()=>{n(),T={render:r,title:`Examples/Letter document`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A letter with the sender, the address for a window envelope, a subject line and a signature. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) for the logo and the sender, the [`address-block`](?path=/docs/components-content-address-block--docs), [`paragraph`](?path=/docs/components-content-paragraph--docs) text and the [`signature-block`](?path=/docs/components-document-signature-block--docs)."}},confection:{guidance:``,components:{},events:[]}}},E={name:`Letter for a window envelope`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Letter, page 1 of 2">
     <div class="cf-document-page__body">
       <header class="cf-cluster cf-cluster--between">
@@ -1143,7 +2602,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},C={name:`Letter with a digital signature`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},D={name:`Letter with a digital signature`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Letter, page 1 of 2">
     <div class="cf-document-page__body">
       <header class="cf-cluster cf-cluster--between">
@@ -1253,7 +2712,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},w=[`Sample1`,`Sample2`],S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O=[`Sample1`,`Sample2`],E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
   "name": "Letter for a window envelope",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Letter, page 1 of 2\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <header class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <address class=\\"cf-address-block cf-address-block--compact\\">\\n          <p class=\\"cf-address-block__name\\">Records office</p>\\n          <p class=\\"cf-address-block__line\\">100 Example Avenue</p>\\n          <p class=\\"cf-address-block__line\\">Exampleville, CO 80000</p>\\n          <p class=\\"cf-address-block__line\\">records.example</p>\\n        </address>\\n      </header>\\n      <p class=\\"cf-paragraph\\">November 2, 2026</p>\\n      <address class=\\"cf-address-block cf-address-block--window\\">\\n        <p class=\\"cf-address-block__line\\">Ms. Priya Raman, Director</p>\\n        <p class=\\"cf-address-block__line\\">Parks department</p>\\n        <p class=\\"cf-address-block__line\\">200 Sample Street</p>\\n        <p class=\\"cf-address-block__line\\">Exampleville, CO 80001</p>\\n      </address>\\n      <p class=\\"cf-paragraph\\">\\n        <strong>\\n          Re: Migration date for parks-portal-prod, November 14, 2026\\n        </strong>\\n      </p>\\n      <p class=\\"cf-paragraph\\">Dear Ms. Raman:</p>\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-paragraph\\">\\n          The Records office will move the parks portal, the project\\n          parks-portal-prod, to the new organization on Saturday, November 14,\\n          2026. The move starts at 6:00 a.m. UTC and ends by 2:00 p.m. UTC.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          The portal stays available for residents except for a 45-minute window\\n          between 9:00 a.m. and 10:00 a.m. UTC, when the production database\\n          moves. During that window the portal shows a maintenance page, and\\n          permit requests that are in progress resume afterward.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          The platform team has rehearsed the move in the test environment 3\\n          times. The last rehearsal finished in 38 minutes and the Parks\\n          department application team confirmed the results.\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>\\n<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Letter, page 2 of 2\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Ms. Priya Raman | November 2, 2026\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 2</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-paragraph\\">\\n          Before November 14, 2026, the department needs to complete 2 tasks.\\n          Name 1 person on the application team who is on call during the move,\\n          and tell us by November 9, 2026. Approve the maintenance page text\\n          that is attached to this letter, by November 11, 2026.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          If either date cannot be met, the platform team will move the portal\\n          on November 21, 2026 instead. Send your answer to the Records office\\n          mailbox, or call 303-555-0142 on weekdays from 8:00 a.m. to 5:00 p.m.\\n          UTC.\\n        </p>\\n      </div>\\n      <cf-signature-block closing=\\"Sincerely,\\">\\n        <cf-signature-block-signer\\n          name=\\"Maria Torres\\"\\n          job-title=\\"Chief Technology Officer\\"\\n          organization=\\"Records office\\"\\n        ></cf-signature-block-signer>\\n      </cf-signature-block>\\n      <div class=\\"cf-caption-text\\">\\n        <p>Enclosure: Maintenance page text</p>\\n        <p>cc: Chief Information Security Officer</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -1266,7 +2725,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
+}`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
   "name": "Letter with a digital signature",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Letter, page 1 of 2\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <header class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <address class=\\"cf-address-block cf-address-block--compact\\">\\n          <p class=\\"cf-address-block__name\\">Records office</p>\\n          <p class=\\"cf-address-block__line\\">100 Example Avenue</p>\\n          <p class=\\"cf-address-block__line\\">Exampleville, CO 80000</p>\\n          <p class=\\"cf-address-block__line\\">records.example</p>\\n        </address>\\n      </header>\\n      <p class=\\"cf-paragraph\\">November 2, 2026</p>\\n      <address class=\\"cf-address-block cf-address-block--window\\">\\n        <p class=\\"cf-address-block__line\\">Ms. Priya Raman, Director</p>\\n        <p class=\\"cf-address-block__line\\">Parks department</p>\\n        <p class=\\"cf-address-block__line\\">200 Sample Street</p>\\n        <p class=\\"cf-address-block__line\\">Exampleville, CO 80001</p>\\n      </address>\\n      <p class=\\"cf-paragraph\\">\\n        <strong>\\n          Re: Migration date for parks-portal-prod, November 14, 2026\\n        </strong>\\n      </p>\\n      <p class=\\"cf-paragraph\\">Dear Ms. Raman:</p>\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-paragraph\\">\\n          The Records office will move the parks portal, the project\\n          parks-portal-prod, to the new organization on Saturday, November 14,\\n          2026. The move starts at 6:00 a.m. UTC and ends by 2:00 p.m. UTC.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          The portal stays available for residents except for a 45-minute window\\n          between 9:00 a.m. and 10:00 a.m. UTC, when the production database\\n          moves. During that window the portal shows a maintenance page, and\\n          permit requests that are in progress resume afterward.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          The platform team has rehearsed the move in the test environment 3\\n          times. The last rehearsal finished in 38 minutes and the Parks\\n          department application team confirmed the results.\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>\\n<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Letter, page 2 of 2\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Ms. Priya Raman | November 2, 2026\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">Page 2</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <div class=\\"cf-stack\\">\\n        <p class=\\"cf-paragraph\\">\\n          Before November 14, 2026, the department needs to complete 2 tasks.\\n          Name 1 person on the application team who is on call during the move,\\n          and tell us by November 9, 2026. Approve the maintenance page text\\n          that is attached to this letter, by November 11, 2026.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          If either date cannot be met, the platform team will move the portal\\n          on November 21, 2026 instead. Send your answer to the Records office\\n          mailbox, or call 303-555-0142 on weekdays from 8:00 a.m. to 5:00 p.m.\\n          UTC.\\n        </p>\\n      </div>\\n      <cf-signature-block signing=\\"typed\\" closing=\\"Sincerely,\\">\\n        <cf-signature-block-signer\\n          name=\\"Maria Torres\\"\\n          job-title=\\"Chief Technology Officer\\"\\n          organization=\\"Records office\\"\\n          date=\\"2026-11-02\\"\\n        ></cf-signature-block-signer>\\n      </cf-signature-block>\\n      <div class=\\"cf-caption-text\\">\\n        <p>Enclosure: Maintenance page text</p>\\n        <p>cc: Chief Information Security Officer</p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -1279,7 +2738,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...C.parameters?.docs?.source}}}})))()}var tt=t({Sample1:()=>D,Sample2:()=>O,__namedExportsOrder:()=>k,default:()=>E}),E,D,O,k;function A(){return(A=e((()=>{n(),E={render:r,title:`Examples/Letterhead`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The top of the first page of a letter: the logo of the sender on the left, the name and address on the right, and a line under them. It is a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) with an [`address-block`](?path=/docs/components-content-address-block--docs), and a [`divider`](?path=/docs/components-content-divider--docs). Put your own logo in place of the drawing."}},confection:{guidance:``,components:{},events:[]}}},D={name:`Letterhead`,args:{innerHTML:`<header class="cf-stack">
+}`,...D.parameters?.docs?.source}}}})))()}var at=t({Sample1:()=>j,Sample2:()=>M,__namedExportsOrder:()=>N,default:()=>A}),A,j,M,N;function P(){return(P=e((()=>{n(),A={render:r,title:`Examples/Letterhead`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The top of the first page of a letter: the logo of the sender on the left, the name and address on the right, and a line under them. It is a [`cluster`](?path=/docs/components-layout-primitives-cluster--docs) with an [`address-block`](?path=/docs/components-content-address-block--docs), and a [`divider`](?path=/docs/components-content-divider--docs). Put your own logo in place of the drawing."}},confection:{guidance:``,components:{},events:[]}}},j={name:`Letterhead`,args:{innerHTML:`<header class="cf-stack">
   <div class="cf-cluster cf-cluster--between">
     <svg
       width="48"
@@ -1310,7 +2769,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     </address>
   </div>
   <hr class="cf-divider" />
-</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},O={name:`On the first page of a letter`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</header>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},M={name:`On the first page of a letter`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Letter">
     <div class="cf-document-page__body">
       <header class="cf-stack">
@@ -1368,7 +2827,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </p>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},k=[`Sample1`,`Sample2`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},N=[`Sample1`,`Sample2`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
   "name": "Letterhead",
   "args": {
     "innerHTML": "<header class=\\"cf-stack\\">\\n  <div class=\\"cf-cluster cf-cluster--between\\">\\n    <svg\\n      width=\\"48\\"\\n      height=\\"48\\"\\n      viewBox=\\"0 0 48 48\\"\\n      role=\\"img\\"\\n      aria-label=\\"Records office\\"\\n    >\\n      <rect\\n        width=\\"48\\"\\n        height=\\"48\\"\\n        rx=\\"10\\"\\n        style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n      ></rect>\\n      <circle\\n        cx=\\"24\\"\\n        cy=\\"24\\"\\n        r=\\"11\\"\\n        style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n      ></circle>\\n      <circle cx=\\"24\\" cy=\\"24\\" r=\\"3\\" style=\\"fill: var(--cf-color-text-on-brand)\\"></circle>\\n    </svg>\\n    <address class=\\"cf-address-block cf-address-block--compact\\">\\n      <p class=\\"cf-address-block__name\\">Records office</p>\\n      <p class=\\"cf-address-block__line\\">100 Example Avenue</p>\\n      <p class=\\"cf-address-block__line\\">Exampleville, CO 80000</p>\\n      <p class=\\"cf-address-block__line\\">records.example</p>\\n    </address>\\n  </div>\\n  <hr class=\\"cf-divider\\" />\\n</header>"
@@ -1381,7 +2840,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...D.parameters?.docs?.source}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
+}`,...j.parameters?.docs?.source}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
   "name": "On the first page of a letter",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Letter\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <header class=\\"cf-stack\\">\\n        <div class=\\"cf-cluster cf-cluster--between\\">\\n          <svg\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            viewBox=\\"0 0 48 48\\"\\n            role=\\"img\\"\\n            aria-label=\\"Records office\\"\\n          >\\n            <rect\\n              width=\\"48\\"\\n              height=\\"48\\"\\n              rx=\\"10\\"\\n              style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n            ></rect>\\n            <circle\\n              cx=\\"24\\"\\n              cy=\\"24\\"\\n              r=\\"11\\"\\n              style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n            ></circle>\\n            <circle\\n              cx=\\"24\\"\\n              cy=\\"24\\"\\n              r=\\"3\\"\\n              style=\\"fill: var(--cf-color-text-on-brand)\\"\\n            ></circle>\\n          </svg>\\n          <address class=\\"cf-address-block cf-address-block--compact\\">\\n            <p class=\\"cf-address-block__name\\">Records office</p>\\n            <p class=\\"cf-address-block__line\\">100 Example Avenue</p>\\n            <p class=\\"cf-address-block__line\\">Exampleville, CO 80000</p>\\n            <p class=\\"cf-address-block__line\\">records.example</p>\\n          </address>\\n        </div>\\n        <hr class=\\"cf-divider\\" />\\n      </header>\\n      <p class=\\"cf-paragraph\\">November 2, 2026</p>\\n      <address class=\\"cf-address-block cf-address-block--window\\">\\n        <p class=\\"cf-address-block__line\\">Ms. Priya Raman, Director</p>\\n        <p class=\\"cf-address-block__line\\">Parks department</p>\\n        <p class=\\"cf-address-block__line\\">200 Sample Street</p>\\n        <p class=\\"cf-address-block__line\\">Exampleville, CO 80001</p>\\n      </address>\\n      <p class=\\"cf-paragraph\\">\\n        <strong>Re: Approval of project parks-portal-prod</strong>\\n      </p>\\n      <p class=\\"cf-paragraph\\">Dear Ms. Raman:</p>\\n      <p class=\\"cf-paragraph\\">\\n        The Records office approved your request for the project\\n        parks-portal-prod on November 2, 2026. The platform team will create the\\n        project by November 9, 2026.\\n      </p>\\n    </div>\\n  </section>\\n</div>"
@@ -1394,7 +2853,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...O.parameters?.docs?.source}}}})))()}var nt=t({Sample1:()=>M,Sample2:()=>N,__namedExportsOrder:()=>P,default:()=>j}),j,M,N,P;function F(){return(F=e((()=>{n(),j={render:r,title:`Examples/Memo document`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"An internal memo with To, From, Date and Subject. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) for the first lines, a [`divider`](?path=/docs/components-content-divider--docs), and a [`heading`](?path=/docs/components-content-heading--docs) for each section."}},confection:{guidance:``,components:{},events:[]}}},M={name:`Memo that asks readers to act`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,...M.parameters?.docs?.source}}}})))()}var ot=t({Sample1:()=>I,Sample2:()=>L,__namedExportsOrder:()=>R,default:()=>F}),F,I,L,R;function z(){return(z=e((()=>{n(),F={render:r,title:`Examples/Memo document`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"An internal memo with To, From, Date and Subject. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`key-value-list`](?path=/docs/components-content-key-value-list--docs) for the first lines, a [`divider`](?path=/docs/components-content-divider--docs), and a [`heading`](?path=/docs/components-content-heading--docs) for each section."}},confection:{guidance:``,components:{},events:[]}}},I={name:`Memo that asks readers to act`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Memo, page 1 of 2">
     <div class="cf-document-page__body">
       <div class="cf-cluster cf-cluster--between">
@@ -1550,7 +3009,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},N={name:`Memo that asks for a decision`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},L={name:`Memo that asks for a decision`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section class="cf-document-page" aria-label="Memo, page 1 of 2">
     <div class="cf-document-page__body">
       <div class="cf-cluster cf-cluster--between">
@@ -1752,7 +3211,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},P=[`Sample1`,`Sample2`],M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},R=[`Sample1`,`Sample2`],I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
   "name": "Memo that asks readers to act",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Memo, page 1 of 2\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <div class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <p class=\\"cf-caption-text\\">Internal</p>\\n      </div>\\n      <p class=\\"cf-eyebrow-label\\">Memorandum</p>\\n      <cf-key-value-list>\\n        <cf-key-value-list-row label=\\"To\\">Department IT directors</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"From\\">Records office platform team</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Date\\">November 2, 2026</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Subject\\">\\n          <h1 class=\\"cf-heading cf-heading--headline-sm\\">\\n            Project portal opens November 16, 2026\\n          </h1>\\n        </cf-key-value-list-row>\\n      </cf-key-value-list>\\n      <hr class=\\"cf-divider\\" />\\n      <p class=\\"cf-lead-paragraph\\">\\n        The project portal opens to all departments on November 16, 2026.\\n        Departments request projects, track approvals, and see monthly cost\\n        there. Each department names 2 portal administrators by November 13,\\n        2026.\\n      </p>\\n      <div class=\\"cf-callout cf-callout--brand\\" role=\\"note\\">\\n        <svg\\n          class=\\"cf-callout__icon\\"\\n          viewBox=\\"0 0 24 24\\"\\n          width=\\"24\\"\\n          height=\\"24\\"\\n          aria-hidden=\\"true\\"\\n        >\\n          <circle\\n            cx=\\"12\\"\\n            cy=\\"12\\"\\n            r=\\"9\\"\\n            fill=\\"none\\"\\n            stroke=\\"currentColor\\"\\n            stroke-width=\\"2\\"\\n          ></circle>\\n          <path d=\\"M12 7v6M12 16v1\\" stroke=\\"currentColor\\" stroke-width=\\"2\\"></path>\\n        </svg>\\n        <div class=\\"cf-callout__content\\">\\n          <p class=\\"cf-callout__title\\">\\n            Name 2 portal administrators by November 13, 2026\\n          </p>\\n          <div class=\\"cf-callout__body\\">\\n            <p>Send the 2 names to the Records office mailbox.</p>\\n          </div>\\n        </div>\\n      </div>\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-heading cf-heading--title-md\\">What changes</h2>\\n        <p class=\\"cf-paragraph\\">\\n          Starting November 16, 2026, departments request projects in the portal\\n          instead of by email. The portal shows the status of each request and\\n          the monthly cost of each project.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          The platform team approves a request in 2 business days on average.\\n        </p>\\n      </section>\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-heading cf-heading--title-md\\">What you need to do</h2>\\n        <ol class=\\"cf-ordered-list\\">\\n          <li>\\n            Name 2 portal administrators for your department by November 13,\\n            2026.\\n          </li>\\n          <li>\\n            Sign in to the portal and select <strong>Department\\n            settings</strong>.\\n          </li>\\n          <li>\\n            Select <strong>Add administrator</strong> to confirm each name.\\n          </li>\\n        </ol>\\n      </section>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">\\n          <span class=\\"cf-page-number cf-page-number--tabular\\">\\n            <span>Page\\n            </span><span class=\\"cf-page-number__current\\">1</span><span> of\\n            </span><span class=\\"cf-page-number__total\\">2</span>\\n          </span>\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>\\n<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Memo, page 2 of 2\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Project portal opens November 16, 2026\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">November 2, 2026</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-heading cf-heading--title-md\\">Support</h2>\\n        <p class=\\"cf-paragraph\\">\\n          Write to the Records office mailbox, weekdays 8:00 to 17:00 UTC. The\\n          platform team holds an open session for department IT directors on\\n          November 9, 2026 at 10:00 UTC.\\n        </p>\\n      </section>\\n      <p class=\\"cf-caption-text\\">\\n        Attachment: Portal administrator checklist<br />cc: Department chief\\n        information security officers\\n      </p>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">\\n          <span class=\\"cf-page-number cf-page-number--tabular\\">\\n            <span>Page\\n            </span><span class=\\"cf-page-number__current\\">2</span><span> of\\n            </span><span class=\\"cf-page-number__total\\">2</span>\\n          </span>\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -1765,7 +3224,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...M.parameters?.docs?.source}}},N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+}`,...I.parameters?.docs?.source}}},L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
   "name": "Memo that asks for a decision",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Memo, page 1 of 2\\">\\n    <div class=\\"cf-document-page__body\\">\\n      <div class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <p class=\\"cf-caption-text\\">Internal</p>\\n      </div>\\n      <p class=\\"cf-eyebrow-label\\">Memorandum</p>\\n      <cf-key-value-list>\\n        <cf-key-value-list-row label=\\"To\\">Chief Technology Officer</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"From\\">Records office platform team</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Date\\">November 2, 2026</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Subject\\">\\n          <h1 class=\\"cf-heading cf-heading--headline-sm\\">\\n            Decision needed on virtual machine commitment\\n          </h1>\\n        </cf-key-value-list-row>\\n      </cf-key-value-list>\\n      <hr class=\\"cf-divider\\" />\\n      <p class=\\"cf-lead-paragraph\\">\\n        The platform team asks for a decision by November 20, 2026 on a 12-month\\n        commitment that saves about $61,000.\\n      </p>\\n      <section class=\\"cf-stack\\">\\n        <h2 class=\\"cf-heading cf-heading--title-md\\">Background</h2>\\n        <p class=\\"cf-paragraph\\">\\n          The discount price for the 41 virtual machine workloads ends on\\n          November 30, 2026. From December 1, 2026 the office pays on-demand\\n          prices unless it commits to a term.\\n        </p>\\n        <p class=\\"cf-paragraph\\">\\n          The platform team compared 3 options. The decision request on page 2\\n          gives the cost and the risk of each.\\n        </p>\\n      </section>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">\\n          <span class=\\"cf-page-number cf-page-number--tabular\\">\\n            <span>Page\\n            </span><span class=\\"cf-page-number__current\\">1</span><span> of\\n            </span><span class=\\"cf-page-number__total\\">2</span>\\n          </span>\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>\\n<div class=\\"cf-document-page__canvas\\">\\n  <section class=\\"cf-document-page\\" aria-label=\\"Memo, page 2 of 2\\">\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Decision needed on virtual machine commitment\\n        </p>\\n        <p class=\\"cf-running-header-and-footer__end\\">November 2, 2026</p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <cf-card>\\n        <section class=\\"cf-stack\\" aria-labelledby=\\"decision-question-full\\">\\n          <p class=\\"cf-eyebrow-label\\">Decision needed</p>\\n          <h2\\n            class=\\"cf-heading cf-heading--headline-md\\"\\n            id=\\"decision-question-full\\"\\n          >\\n            Do you approve a 12-month virtual machine commitment of $18,500 per\\n            month?\\n          </h2>\\n          <cf-key-value-list>\\n            <cf-key-value-list-row label=\\"Decision needed by\\">November 20, 2026</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Decision maker\\">Chief Technology Officer</cf-key-value-list-row>\\n            <cf-key-value-list-row label=\\"Requested by\\">Records office platform team</cf-key-value-list-row>\\n          </cf-key-value-list>\\n          <p class=\\"cf-paragraph\\">\\n            The current discount price ends on November 30, 2026. The 41\\n            workloads in scope cost $70,750 at on-demand prices in the third\\n            quarter.\\n          </p>\\n          <div class=\\"cf-table__wrapper\\">\\n            <table class=\\"cf-table cf-table--compact\\">\\n              <caption class=\\"cf-table__caption\\">\\n                Options for the virtual machine commitment\\n              </caption>\\n              <thead class=\\"cf-table__head\\">\\n                <tr class=\\"cf-table__row\\">\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Option</th>\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell\\">\\n                    What happens\\n                  </th>\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Cost</th>\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Risk</th>\\n                </tr>\\n              </thead>\\n              <tbody class=\\"cf-table__body\\">\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    Recommended: A. Commit for 12 months\\n                  </th>\\n                  <td class=\\"cf-table__cell\\">\\n                    The office buys 12 months of capacity at $18,500 per month\\n                  </td>\\n                  <td class=\\"cf-table__cell\\">\\n                    $222,000 over 12 months, saves about $61,000\\n                  </td>\\n                  <td class=\\"cf-table__cell\\">\\n                    Low. The 41 workloads have run for more than 12 months\\n                  </td>\\n                </tr>\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    B. Commit for 36 months\\n                  </th>\\n                  <td class=\\"cf-table__cell\\">\\n                    The office buys 36 months at $15,000 per month\\n                  </td>\\n                  <td class=\\"cf-table__cell\\">\\n                    $540,000 over 36 months, saves about $309,000\\n                  </td>\\n                  <td class=\\"cf-table__cell\\">\\n                    Medium. 6 workloads move in 2027\\n                  </td>\\n                </tr>\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    C. Do nothing\\n                  </th>\\n                  <td class=\\"cf-table__cell\\">\\n                    The office pays on-demand prices\\n                  </td>\\n                  <td class=\\"cf-table__cell\\">$0 committed</td>\\n                  <td class=\\"cf-table__cell\\">\\n                    Low. Costs stay about $61,000 higher per year\\n                  </td>\\n                </tr>\\n              </tbody>\\n            </table>\\n          </div>\\n          <p class=\\"cf-paragraph\\">\\n            The platform team recommends option A, because it saves about\\n            $61,000 and carries the lowest risk.\\n          </p>\\n          <p class=\\"cf-paragraph\\">\\n            If no decision is made by November 20, 2026, the office pays\\n            on-demand prices.\\n          </p>\\n        </section>\\n      </cf-card>\\n      <p class=\\"cf-caption-text\\">\\n        Attachment: Cost comparison of the 3 options<br />cc: Chief Financial\\n        Officer\\n      </p>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">\\n          <span class=\\"cf-page-number cf-page-number--tabular\\">\\n            <span>Page\\n            </span><span class=\\"cf-page-number__current\\">2</span><span> of\\n            </span><span class=\\"cf-page-number__total\\">2</span>\\n          </span>\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -1778,7 +3237,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...N.parameters?.docs?.source}}}})))()}var rt=t({Sample1:()=>L,Sample2:()=>R,__namedExportsOrder:()=>z,default:()=>I}),I,L,R,z;function B(){return(B=e((()=>{n(),I={render:r,title:`Examples/Newsletter`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A newsletter on paper: a masthead, and articles that run from one column to the next. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`heading`](?path=/docs/components-content-heading--docs) and a [`divider`](?path=/docs/components-content-divider--docs) over [`text-columns`](?path=/docs/components-layout-primitives-text-columns--docs)."}},confection:{guidance:``,components:{},events:[]}}},L={name:`First page of a newsletter`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,...L.parameters?.docs?.source}}}})))()}var st=t({Sample1:()=>V,Sample2:()=>H,__namedExportsOrder:()=>ct,default:()=>B}),B,V,H,ct;function lt(){return(lt=e((()=>{n(),B={render:r,title:`Examples/Newsletter`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A newsletter on paper: a masthead, and articles that run from one column to the next. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`heading`](?path=/docs/components-content-heading--docs) and a [`divider`](?path=/docs/components-content-divider--docs) over [`text-columns`](?path=/docs/components-layout-primitives-text-columns--docs)."}},confection:{guidance:``,components:{},events:[]}}},V={name:`First page of a newsletter`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page cf-document-page--narrow-margins"
     aria-label="Platform Update, page 1 of 2"
@@ -1888,7 +3347,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},R={name:`Second page, with a table across both columns`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},H={name:`Second page, with a table across both columns`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page cf-document-page--narrow-margins"
     aria-label="Platform Update, page 2 of 2"
@@ -2004,7 +3463,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},z=[`Sample1`,`Sample2`],L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ct=[`Sample1`,`Sample2`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
   "name": "First page of a newsletter",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page cf-document-page--narrow-margins\\"\\n    aria-label=\\"Platform Update, page 1 of 2\\"\\n  >\\n    <div class=\\"cf-document-page__body\\">\\n      <svg\\n        width=\\"48\\"\\n        height=\\"48\\"\\n        viewBox=\\"0 0 48 48\\"\\n        role=\\"img\\"\\n        aria-label=\\"Logo\\"\\n      >\\n        <rect\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          rx=\\"10\\"\\n          style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n        ></rect>\\n        <circle\\n          cx=\\"24\\"\\n          cy=\\"24\\"\\n          r=\\"11\\"\\n          style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n        ></circle>\\n        <circle\\n          cx=\\"24\\"\\n          cy=\\"24\\"\\n          r=\\"3\\"\\n          style=\\"fill: var(--cf-color-text-on-brand)\\"\\n        ></circle>\\n      </svg>\\n      <header class=\\"cf-stack cf-stack--tight\\">\\n        <h1 class=\\"cf-heading cf-heading--display-sm\\">Platform Update</h1>\\n        <p class=\\"cf-eyebrow-label\\">November 2026 | Issue 11</p>\\n      </header>\\n      <hr class=\\"cf-divider cf-divider--strong\\" />\\n      <div class=\\"cf-text-columns\\">\\n        <article>\\n          <h2 class=\\"cf-heading cf-heading--headline-sm cf-text-columns__across\\">\\n            Project portal opens November 16\\n          </h2>\\n          <p class=\\"cf-lead-paragraph\\">\\n            Requests move from email to the portal, and every department gets a\\n            monthly cost view.\\n          </p>\\n          <p>\\n            The project portal opens to all departments on November 16, 2026.\\n            Staff request projects, track approvals, and see monthly cost in one\\n            place.\\n          </p>\\n          <p>\\n            Each department names 2 portal administrators by November 13, 2026.\\n            Administrators add the project owners who may submit requests.\\n          </p>\\n        </article>\\n        <article>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            Project IDs follow a new naming standard\\n          </h2>\\n          <p>\\n            Standard PLAT-STD-009 takes effect on November 16, 2026. Every new\\n            project ID has the form department-workload-environment, such as\\n            parks-portal-prod.\\n          </p>\\n          <p>\\n            Existing projects keep their IDs. The portal rejects a request whose\\n            ID does not follow the standard.\\n          </p>\\n        </article>\\n        <article>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            Virtual machine discount ends November 30\\n          </h2>\\n          <p>\\n            The current committed use discount price ends on November 30, 2026.\\n            The office asks the Chief Technology Officer for a decision by\\n            November 20.\\n          </p>\\n          <p>\\n            A 12-month commitment of $18,500 per month saves about $61,000 over\\n            the year.\\n          </p>\\n        </article>\\n        <article>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            Critical findings fell to 3\\n          </h2>\\n          <p>\\n            Open Critical security findings fell from 5 to 3 in October 2026.\\n            One of the 3 is past its 7-day fix target.\\n          </p>\\n        </article>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Public</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">\\n          <span class=\\"cf-page-number cf-page-number--tabular\\">\\n            <span>Page </span\\n                        ><span class=\\"cf-page-number__current\\">1</span\\n                        ><span> of </span\\n                        ><span class=\\"cf-page-number__total\\">2</span>\\n          </span\\n          >\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -2017,7 +3476,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...L.parameters?.docs?.source}}},R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
+}`,...V.parameters?.docs?.source}}},H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
   "name": "Second page, with a table across both columns",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page cf-document-page--narrow-margins\\"\\n    aria-label=\\"Platform Update, page 2 of 2\\"\\n  >\\n    <div class=\\"cf-document-page__header\\">\\n      <div class=\\"cf-running-header-and-footer__header\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Platform Update</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">\\n          November 2026 | Issue 11\\n        </p>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__body\\">\\n      <div class=\\"cf-text-columns\\">\\n        <div class=\\"cf-text-columns__across\\">\\n          <div class=\\"cf-table__wrapper\\">\\n            <table class=\\"cf-table cf-table--compact\\">\\n              <caption class=\\"cf-table__caption\\">\\n                Spend by department, third quarter of 2026\\n              </caption>\\n              <thead class=\\"cf-table__head\\">\\n                <tr class=\\"cf-table__row\\">\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Department</th>\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n                    Q3 2026 (USD)\\n                  </th>\\n                  <th scope=\\"col\\" class=\\"cf-table__header-cell cf-numeric-cell\\">\\n                    Change\\n                  </th>\\n                </tr>\\n              </thead>\\n              <tbody class=\\"cf-table__body\\">\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    Parks department\\n                  </th>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">412,300</td>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">up 6.1 percent</td>\\n                </tr>\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    Transit agency\\n                  </th>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">318,900</td>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">up 5.9 percent</td>\\n                </tr>\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    Library district\\n                  </th>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">287,100</td>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">up 9.4 percent</td>\\n                </tr>\\n                <tr class=\\"cf-table__row\\">\\n                  <th\\n                    scope=\\"row\\"\\n                    class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                  >\\n                    Water utility\\n                  </th>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">189,400</td>\\n                  <td class=\\"cf-table__cell cf-numeric-cell\\">\\n                    up 32.5 percent\\n                  </td>\\n                </tr>\\n              </tbody>\\n            </table>\\n          </div>\\n        </div>\\n        <article>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            Office hours for department IT directors\\n          </h2>\\n          <p>\\n            The platform team holds an open session on November 9, 2026 at 10:00\\n            UTC. Bring questions about the portal, project IDs, or the cost\\n            view.\\n          </p>\\n        </article>\\n        <article>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            Audit logs are on in 200 of 212 projects\\n          </h2>\\n          <p>\\n            The 12 projects that do not export data access audit logs to the\\n            organization log sink are in 3 departments. The platform team\\n            contacts each owner by November 20, 2026.\\n          </p>\\n        </article>\\n      </div>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Public</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">\\n          <span class=\\"cf-page-number cf-page-number--tabular\\">\\n            <span>Page </span\\n                        ><span class=\\"cf-page-number__current\\">2</span\\n                        ><span> of </span\\n                        ><span class=\\"cf-page-number__total\\">2</span>\\n          </span\\n          >\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -2030,7 +3489,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...R.parameters?.docs?.source}}}})))()}var it=t({Sample1:()=>H,Sample2:()=>U,__namedExportsOrder:()=>at,default:()=>V}),V,H,U,at;function W(){return(W=e((()=>{n(),V={render:r,title:`Examples/One-pager`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A fact sheet on one page: what it is, who it is for, and how to use it. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with [`stat-block`](?path=/docs/components-data-display-stat-block--docs) figures, and a [`grid`](?path=/docs/components-layout-primitives-grid--docs) or a [`stack`](?path=/docs/components-layout-primitives-stack--docs) for the sections."}},confection:{guidance:``,components:{},events:[]}}},H={name:`Fact sheet with two columns`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,...H.parameters?.docs?.source}}}})))()}var ut=t({Sample1:()=>U,Sample2:()=>W,__namedExportsOrder:()=>en,default:()=>dt}),dt,U,W,en;function tn(){return(tn=e((()=>{n(),dt={render:r,title:`Examples/One-pager`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A fact sheet on one page: what it is, who it is for, and how to use it. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with [`stat-block`](?path=/docs/components-data-display-stat-block--docs) figures, and a [`grid`](?path=/docs/components-layout-primitives-grid--docs) or a [`stack`](?path=/docs/components-layout-primitives-stack--docs) for the sections."}},confection:{guidance:``,components:{},events:[]}}},U={name:`Fact sheet with two columns`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page cf-document-page--compact-margins"
     aria-label="One-pager, 1 page"
@@ -2169,7 +3628,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},U={name:`Fact sheet with one column`,args:{innerHTML:`<div class="cf-document-page__canvas">
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},W={name:`Fact sheet with one column`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page cf-document-page--compact-margins"
     aria-label="One-pager, 1 page"
@@ -2308,7 +3767,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},at=[`Sample1`,`Sample2`],H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},en=[`Sample1`,`Sample2`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
   "name": "Fact sheet with two columns",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page cf-document-page--compact-margins\\"\\n    aria-label=\\"One-pager, 1 page\\"\\n  >\\n    <div class=\\"cf-document-page__body\\">\\n      <header class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <p class=\\"cf-caption-text\\">Fact sheet, October 30, 2026</p>\\n      </header>\\n      <h1 class=\\"cf-heading cf-heading--headline-lg\\">Project portal</h1>\\n      <p class=\\"cf-lead-paragraph\\">\\n        The project portal is the single place where department staff request\\n        projects, track approvals, and see their monthly cost.\\n      </p>\\n      <section class=\\"cf-document-page__figures\\" aria-label=\\"Key facts\\">\\n        <p class=\\"cf-document-page__figures-period\\">\\n          Third quarter of 2026, compared with the second quarter\\n        </p>\\n        <ul class=\\"cf-document-page__figure-list\\" role=\\"list\\">\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Departments on the platform</p>\\n              <p class=\\"cf-stat-block__value\\">4</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--none\\"><span class=\\"cf-visually-hidden-text\\"></span>No\\n                change</span><span class=\\"cf-stat-block__context\\">since Q2\\n                2026</span>\\n              </p>\\n            </div>\\n          </li>\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Projects</p>\\n              <p class=\\"cf-stat-block__value\\">212</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                of </span>19</span><span class=\\"cf-stat-block__context\\">since Q2\\n                2026</span>\\n              </p>\\n            </div>\\n          </li>\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Quarterly spend</p>\\n              <p class=\\"cf-stat-block__value\\">$1.28M</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                of </span>8.0\\n                percent</span><span class=\\"cf-stat-block__context\\">since Q2\\n                2026</span>\\n              </p>\\n            </div>\\n          </li>\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Days to approve</p>\\n              <p class=\\"cf-stat-block__value\\">1.8</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--decrease cf-stat-block__delta--positive\\"><span class=\\"cf-visually-hidden-text\\">Decrease\\n                of </span>0.4</span><span class=\\"cf-stat-block__context\\">since\\n                Q2 2026</span>\\n              </p>\\n            </div>\\n          </li>\\n        </ul>\\n      </section>\\n      <div class=\\"cf-grid cf-grid--cols-2\\">\\n        <section class=\\"cf-stack\\">\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">What it is</h2>\\n          <p>\\n            The project portal is where department staff request projects, track\\n            approvals, and see monthly cost. It replaces requests by email and\\n            spreadsheet.\\n          </p>\\n        </section>\\n        <section class=\\"cf-stack\\">\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">Who can use it</h2>\\n          <p>\\n            Department chief technology officers, IT directors, and the project\\n            owners they name. Each department names 2 portal administrators.\\n          </p>\\n        </section>\\n        <section class=\\"cf-stack\\">\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            How to request a project\\n          </h2>\\n          <ol class=\\"cf-ordered-list\\">\\n            <li>Sign in to the portal with your office account.</li>\\n            <li>Select <strong>Request a project</strong>.</li>\\n            <li>\\n              Enter the department, workload, environment, and cost center.\\n            </li>\\n            <li>\\n              Select <strong>Submit request</strong>. The platform team replies\\n              in 2 business days.\\n            </li>\\n          </ol>\\n        </section>\\n      </div>\\n      <cf-key-value-list variant=\\"inline\\">\\n        <cf-key-value-list-row label=\\"Team\\">Records office platform team</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Mailbox\\">Records office mailbox</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Web\\">Project portal</cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Internal | OFC-FS-001 | Updated October 30, 2026\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -2321,7 +3780,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...H.parameters?.docs?.source}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+}`,...U.parameters?.docs?.source}}},W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
   "name": "Fact sheet with one column",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page cf-document-page--compact-margins\\"\\n    aria-label=\\"One-pager, 1 page\\"\\n  >\\n    <div class=\\"cf-document-page__body\\">\\n      <header class=\\"cf-cluster cf-cluster--between\\">\\n        <svg\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          viewBox=\\"0 0 48 48\\"\\n          role=\\"img\\"\\n          aria-label=\\"Logo\\"\\n        >\\n          <rect\\n            width=\\"48\\"\\n            height=\\"48\\"\\n            rx=\\"10\\"\\n            style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n          ></rect>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"11\\"\\n            style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n          ></circle>\\n          <circle\\n            cx=\\"24\\"\\n            cy=\\"24\\"\\n            r=\\"3\\"\\n            style=\\"fill: var(--cf-color-text-on-brand)\\"\\n          ></circle>\\n        </svg>\\n        <p class=\\"cf-caption-text\\">Fact sheet, October 30, 2026</p>\\n      </header>\\n      <h1 class=\\"cf-heading cf-heading--headline-lg\\">Project portal</h1>\\n      <p class=\\"cf-lead-paragraph\\">\\n        The project portal is the single place where department staff request\\n        projects, track approvals, and see their monthly cost.\\n      </p>\\n      <section class=\\"cf-document-page__figures\\" aria-label=\\"Key facts\\">\\n        <p class=\\"cf-document-page__figures-period\\">\\n          Third quarter of 2026, compared with the second quarter\\n        </p>\\n        <ul class=\\"cf-document-page__figure-list\\" role=\\"list\\">\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Departments on the platform</p>\\n              <p class=\\"cf-stat-block__value\\">4</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--none\\"><span class=\\"cf-visually-hidden-text\\"></span>No\\n                change</span><span class=\\"cf-stat-block__context\\">since Q2\\n                2026</span>\\n              </p>\\n            </div>\\n          </li>\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Projects</p>\\n              <p class=\\"cf-stat-block__value\\">212</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                of </span>19</span><span class=\\"cf-stat-block__context\\">since Q2\\n                2026</span>\\n              </p>\\n            </div>\\n          </li>\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Quarterly spend</p>\\n              <p class=\\"cf-stat-block__value\\">$1.28M</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--increase\\"><span class=\\"cf-visually-hidden-text\\">Increase\\n                of </span>8.0\\n                percent</span><span class=\\"cf-stat-block__context\\">since Q2\\n                2026</span>\\n              </p>\\n            </div>\\n          </li>\\n          <li class=\\"cf-document-page__figure\\">\\n            <div class=\\"cf-stat-block\\">\\n              <p class=\\"cf-stat-block__label\\">Days to approve</p>\\n              <p class=\\"cf-stat-block__value\\">1.8</p>\\n              <p class=\\"cf-stat-block__footer\\">\\n                <span class=\\"cf-stat-block__delta cf-stat-block__delta--decrease cf-stat-block__delta--positive\\"><span class=\\"cf-visually-hidden-text\\">Decrease\\n                of </span>0.4</span><span class=\\"cf-stat-block__context\\">since\\n                Q2 2026</span>\\n              </p>\\n            </div>\\n          </li>\\n        </ul>\\n      </section>\\n      <div class=\\"cf-stack\\">\\n        <section class=\\"cf-stack\\">\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">What it is</h2>\\n          <p>\\n            The project portal is where department staff request projects, track\\n            approvals, and see monthly cost. It replaces requests by email and\\n            spreadsheet.\\n          </p>\\n        </section>\\n        <section class=\\"cf-stack\\">\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">Who can use it</h2>\\n          <p>\\n            Department chief technology officers, IT directors, and the project\\n            owners they name. Each department names 2 portal administrators.\\n          </p>\\n        </section>\\n        <section class=\\"cf-stack\\">\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">\\n            How to request a project\\n          </h2>\\n          <ol class=\\"cf-ordered-list\\">\\n            <li>Sign in to the portal with your office account.</li>\\n            <li>Select <strong>Request a project</strong>.</li>\\n            <li>\\n              Enter the department, workload, environment, and cost center.\\n            </li>\\n            <li>\\n              Select <strong>Submit request</strong>. The platform team replies\\n              in 2 business days.\\n            </li>\\n          </ol>\\n        </section>\\n      </div>\\n      <cf-key-value-list variant=\\"inline\\">\\n        <cf-key-value-list-row label=\\"Team\\">Records office platform team</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Mailbox\\">Records office mailbox</cf-key-value-list-row>\\n        <cf-key-value-list-row label=\\"Web\\">Project portal</cf-key-value-list-row>\\n      </cf-key-value-list>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">\\n          Internal | OFC-FS-001 | Updated October 30, 2026\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -2334,7 +3793,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...U.parameters?.docs?.source}}}})))()}var ot=t({Sample1:()=>G,__namedExportsOrder:()=>ct,default:()=>st}),st,G,ct;function lt(){return(lt=e((()=>{n(),st={render:r,title:`Examples/Ownership chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Which company owns which, and how much of it. It is a [`diagram-canvas`](?path=/docs/components-diagram-diagram-canvas--docs) that runs down, with the share as the label of each [`connector`](?path=/docs/components-diagram-connector--docs). A dashed line is a part and a solid line the whole. The companies are made up."}},confection:{guidance:``,components:{},events:[]}}},G={name:`A holding and three companies`,args:{innerHTML:`<cf-diagram-canvas
+}`,...W.parameters?.docs?.source}}}})))()}var nn=t({Sample1:()=>G,__namedExportsOrder:()=>an,default:()=>rn}),rn,G,an;function on(){return(on=e((()=>{n(),rn={render:r,title:`Examples/Ownership chart`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"Which company owns which, and how much of it. It is a [`diagram-canvas`](?path=/docs/components-diagram-diagram-canvas--docs) that runs down, with the share as the label of each [`connector`](?path=/docs/components-diagram-connector--docs). A dashed line is a part and a solid line the whole. The companies are made up."}},confection:{guidance:``,components:{},events:[]}}},G={name:`A holding and three companies`,args:{innerHTML:`<cf-diagram-canvas
   direction="down"
   label="The holding owns all of Brightcart and Coinwell, and part of Northhaul"
 >
@@ -2381,7 +3840,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   <cf-connector from="own-top" to="own-shop" label="100%"></cf-connector>
   <cf-connector from="own-top" to="own-pay" label="100%"></cf-connector>
   <cf-connector from="own-top" to="own-ship" label="35%" line="dashed"></cf-connector>
-</cf-diagram-canvas>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ct=[`Sample1`],G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
+</cf-diagram-canvas>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},an=[`Sample1`],G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
   "name": "A holding and three companies",
   "args": {
     "innerHTML": "<cf-diagram-canvas\\n  direction=\\"down\\"\\n  label=\\"The holding owns all of Brightcart and Coinwell, and part of Northhaul\\"\\n>\\n  <cf-diagram-node\\n    id=\\"own-top\\"\\n    label=\\"Orchard Holding\\"\\n    icon=\\"briefcase\\"\\n    emphasis=\\"strong\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-node id=\\"own-shop\\" label=\\"Brightcart\\" color=\\"2\\">\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <rect\\n        width=\\"24\\"\\n        height=\\"24\\"\\n        rx=\\"6\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-2)\\"\\n      />\\n      <path d=\\"M6 8h12l-1.5 8h-9z\\" fill=\\"white\\" />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-diagram-node id=\\"own-pay\\" label=\\"Coinwell\\" color=\\"5\\">\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <circle\\n        cx=\\"9\\"\\n        cy=\\"12\\"\\n        r=\\"7\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-5)\\"\\n      />\\n      <circle\\n        cx=\\"16\\"\\n        cy=\\"12\\"\\n        r=\\"6\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-4)\\"\\n        fill-opacity=\\"0.85\\"\\n      />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-diagram-node id=\\"own-ship\\" label=\\"Northhaul\\" color=\\"1\\" badge=\\"New\\">\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <path d=\\"M12 1l11 21H1z\\" fill=\\"var(--cf-color-dataviz-categorical-1)\\" />\\n      <path d=\\"M12 9l5 10H7z\\" fill=\\"white\\" />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-connector from=\\"own-top\\" to=\\"own-shop\\" label=\\"100%\\"></cf-connector>\\n  <cf-connector from=\\"own-top\\" to=\\"own-pay\\" label=\\"100%\\"></cf-connector>\\n  <cf-connector from=\\"own-top\\" to=\\"own-ship\\" label=\\"35%\\" line=\\"dashed\\"></cf-connector>\\n</cf-diagram-canvas>"
@@ -2394,7 +3853,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...G.parameters?.docs?.source}}}})))()}var ut=t({Sample1:()=>K,Sample2:()=>q,__namedExportsOrder:()=>en,default:()=>dt}),dt,K,q,en;function tn(){return(tn=e((()=>{n(),dt={render:r,title:`Examples/Policy document`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A policy with an owner, a review date and numbered clauses. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`document-control-block`](?path=/docs/components-document-document-control-block--docs), and an [`ordered-list`](?path=/docs/components-content-ordered-list--docs) whose levels number the clauses."}},confection:{guidance:``,components:{},events:[]}}},K={name:`First page of a policy`,args:{innerHTML:`<div class="cf-document-page__canvas">
+}`,...G.parameters?.docs?.source}}}})))()}var sn=t({Sample1:()=>K,Sample2:()=>q,__namedExportsOrder:()=>ln,default:()=>cn}),cn,K,q,ln;function un(){return(un=e((()=>{n(),cn={render:r,title:`Examples/Policy document`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A policy with an owner, a review date and numbered clauses. It is a [`document-page`](?path=/docs/components-document-document-page--docs) with a [`document-control-block`](?path=/docs/components-document-document-control-block--docs), and an [`ordered-list`](?path=/docs/components-content-ordered-list--docs) whose levels number the clauses."}},confection:{guidance:``,components:{},events:[]}}},K={name:`First page of a policy`,args:{innerHTML:`<div class="cf-document-page__canvas">
   <section
     class="cf-document-page"
     aria-label="Project naming standard, page 1 of 3"
@@ -2584,7 +4043,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       </div>
     </div>
   </section>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},en=[`Sample1`,`Sample2`],K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ln=[`Sample1`,`Sample2`],K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
   "name": "First page of a policy",
   "args": {
     "innerHTML": "<div class=\\"cf-document-page__canvas\\">\\n  <section\\n    class=\\"cf-document-page\\"\\n    aria-label=\\"Project naming standard, page 1 of 3\\"\\n  >\\n    <div class=\\"cf-document-page__body\\">\\n      <svg\\n        width=\\"48\\"\\n        height=\\"48\\"\\n        viewBox=\\"0 0 48 48\\"\\n        role=\\"img\\"\\n        aria-label=\\"Logo\\"\\n      >\\n        <rect\\n          width=\\"48\\"\\n          height=\\"48\\"\\n          rx=\\"10\\"\\n          style=\\"fill: var(--cf-color-dataviz-categorical-1)\\"\\n        ></rect>\\n        <circle\\n          cx=\\"24\\"\\n          cy=\\"24\\"\\n          r=\\"11\\"\\n          style=\\"fill: none; stroke: var(--cf-color-text-on-brand); stroke-width: 5\\"\\n        ></circle>\\n        <circle\\n          cx=\\"24\\"\\n          cy=\\"24\\"\\n          r=\\"3\\"\\n          style=\\"fill: var(--cf-color-text-on-brand)\\"\\n        ></circle>\\n      </svg>\\n      <header class=\\"cf-stack\\">\\n        <p class=\\"cf-eyebrow-label\\">Records office</p>\\n        <h1 class=\\"cf-heading cf-heading--headline-lg\\">\\n          Project naming standard\\n        </h1>\\n      </header>\\n      <div class=\\"cf-document-control-block\\">\\n        <dl class=\\"cf-document-control-block__facts\\">\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Document ID</dt>\\n            <dd class=\\"cf-document-control-block__value cf-document-control-block__value--figure\\">\\n              PLAT-STD-009\\n            </dd>\\n          </div>\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Version</dt>\\n            <dd class=\\"cf-document-control-block__value cf-document-control-block__value--figure\\">\\n              1.0\\n            </dd>\\n          </div>\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Effective date</dt>\\n            <dd class=\\"cf-document-control-block__value\\">November 16, 2026</dd>\\n          </div>\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Owner</dt>\\n            <dd class=\\"cf-document-control-block__value\\">\\n              Records office platform team lead\\n            </dd>\\n          </div>\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Approved by</dt>\\n            <dd class=\\"cf-document-control-block__value\\">\\n              Chief Technology Officer\\n            </dd>\\n          </div>\\n          <div class=\\"cf-document-control-block__fact\\">\\n            <dt class=\\"cf-document-control-block__label\\">Next review</dt>\\n            <dd class=\\"cf-document-control-block__value\\">November 16, 2027</dd>\\n          </div>\\n        </dl>\\n      </div>\\n      <ol class=\\"cf-ordered-list cf-ordered-list--spaced\\" start=\\"1\\">\\n        <li>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">Purpose</h2>\\n          <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n            <li>\\n              This standard sets how every project is named, so that the\\n              department, the workload, and the environment are readable from\\n              the project ID.\\n            </li>\\n          </ol>\\n        </li>\\n        <li>\\n          <h2 class=\\"cf-heading cf-heading--title-md\\">Scope</h2>\\n          <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n            <li>\\n              This standard covers every project created on or after November\\n              16, 2026.\\n            </li>\\n            <li>\\n              This standard does not cover projects in the legacy organization.\\n            </li>\\n            <li>\\n              In this standard:\\n              <ol class=\\"cf-ordered-list cf-ordered-list--nested\\">\\n                <li><strong>Must</strong> means the rule is required.</li>\\n                <li>\\n                  <strong>Should</strong> means the rule is expected, and a team\\n                  that does not follow it records the reason.\\n                </li>\\n                <li><strong>May</strong> means the choice is the team's.</li>\\n              </ol>\\n            </li>\\n          </ol>\\n        </li>\\n      </ol>\\n    </div>\\n    <div class=\\"cf-document-page__footer\\">\\n      <div class=\\"cf-running-header-and-footer__footer\\">\\n        <p class=\\"cf-running-header-and-footer__start\\">Internal</p>\\n        <p class=\\"cf-running-header-and-footer__end\\">\\n          <span class=\\"cf-page-number cf-page-number--tabular\\">\\n            <span>Page\\n            </span><span class=\\"cf-page-number__current\\">1</span><span> of\\n            </span><span class=\\"cf-page-number__total\\">3</span>\\n          </span>\\n        </p>\\n      </div>\\n    </div>\\n  </section>\\n</div>"
@@ -2610,7 +4069,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...q.parameters?.docs?.source}}}})))()}var nn=t({Sample1:()=>J,Sample2:()=>Y,__namedExportsOrder:()=>an,default:()=>rn}),rn,J,Y,an;function on(){return(on=e((()=>{n(),rn={render:r,title:`Examples/Revision history table`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The approved versions of a document, the newest first, with a [`tag`](?path=/docs/components-status-tag--docs) on the current one. It is a [`heading`](?path=/docs/components-content-heading--docs) and a [`table`](?path=/docs/components-data-display-table--docs)."}},confection:{guidance:``,components:{},events:[]}}},J={name:`Three versions`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
+}`,...q.parameters?.docs?.source}}}})))()}var dn=t({Sample1:()=>J,Sample2:()=>Y,__namedExportsOrder:()=>tr,default:()=>er}),er,J,Y,tr;function nr(){return(nr=e((()=>{n(),er={render:r,title:`Examples/Revision history table`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"The approved versions of a document, the newest first, with a [`tag`](?path=/docs/components-status-tag--docs) on the current one. It is a [`heading`](?path=/docs/components-content-heading--docs) and a [`table`](?path=/docs/components-data-display-table--docs)."}},confection:{guidance:``,components:{},events:[]}}},J={name:`Three versions`,args:{innerHTML:`<div class="cf-running-header-and-footer cf-running-header-and-footer--preview">
   <header class="cf-running-header-and-footer__header">
     <span class="cf-running-header-and-footer__start">Quarterly cost
     report</span><span class="cf-running-header-and-footer__end">Revision
@@ -2793,7 +4252,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     </span><span class="cf-page-number__current">5</span><span> of
     </span><span class="cf-page-number__total">24</span></span></span>
   </footer>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},an=[`Sample1`,`Sample2`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},tr=[`Sample1`,`Sample2`],J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
   "name": "Three versions",
   "args": {
     "innerHTML": "<div class=\\"cf-running-header-and-footer cf-running-header-and-footer--preview\\">\\n  <header class=\\"cf-running-header-and-footer__header\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Quarterly cost\\n    report</span><span class=\\"cf-running-header-and-footer__end\\">Revision\\n    history</span>\\n  </header>\\n  <div class=\\"cf-running-header-and-footer__body\\">\\n    <section class=\\"cf-stack\\" aria-labelledby=\\"rev-heading-a\\">\\n      <h2 class=\\"cf-heading cf-heading--headline-md\\" id=\\"rev-heading-a\\">\\n        Revision history\\n      </h2>\\n      <div\\n        class=\\"cf-table__wrapper\\"\\n        tabindex=\\"0\\"\\n        role=\\"region\\"\\n        aria-labelledby=\\"rev-heading-a\\"\\n      >\\n        <table class=\\"cf-table cf-table--compact\\">\\n          <thead class=\\"cf-table__head\\">\\n            <tr class=\\"cf-table__row\\">\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Version</th>\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Date</th>\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Change</th>\\n              <th scope=\\"col\\" class=\\"cf-table__header-cell\\">Approved by</th>\\n            </tr>\\n          </thead>\\n          <tbody class=\\"cf-table__body\\">\\n            <tr class=\\"cf-table__row\\">\\n              <th\\n                scope=\\"row\\"\\n                class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                data-label=\\"Version\\"\\n              >\\n                1.2\\n              </th>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Date\\">\\n                Oct&nbsp;30,&nbsp;2026\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Change\\">\\n                Added clause 4.6 on label values.\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Approved by\\">\\n                Chief Information Security Officer\\n              </td>\\n            </tr>\\n            <tr class=\\"cf-table__row\\">\\n              <th\\n                scope=\\"row\\"\\n                class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                data-label=\\"Version\\"\\n              >\\n                1.1\\n              </th>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Date\\">\\n                Aug&nbsp;14,&nbsp;2026\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Change\\">\\n                Clarified the scope in clause 1.2 to include container services.\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Approved by\\">\\n                Chief Information Security Officer\\n              </td>\\n            </tr>\\n            <tr class=\\"cf-table__row\\">\\n              <th\\n                scope=\\"row\\"\\n                class=\\"cf-table__cell cf-table__cell--row-header\\"\\n                data-label=\\"Version\\"\\n              >\\n                1.0\\n              </th>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Date\\">\\n                May&nbsp;7,&nbsp;2026\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Change\\">\\n                First approved version.\\n              </td>\\n              <td class=\\"cf-table__cell\\" data-label=\\"Approved by\\">\\n                Chief Technology Officer\\n              </td>\\n            </tr>\\n          </tbody>\\n        </table>\\n      </div>\\n    </section>\\n  </div>\\n  <footer class=\\"cf-running-header-and-footer__footer\\">\\n    <span class=\\"cf-running-header-and-footer__start\\">Internal</span><span class=\\"cf-running-header-and-footer__end\\"><span class=\\"cf-page-number\\"><span>Page\\n    </span><span class=\\"cf-page-number__current\\">5</span><span> of\\n    </span><span class=\\"cf-page-number__total\\">24</span></span></span>\\n  </footer>\\n</div>"
@@ -2819,7 +4278,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...Y.parameters?.docs?.source}}}})))()}var sn=t({Sample1:()=>X,__namedExportsOrder:()=>ln,default:()=>cn}),cn,X,ln;function un(){return(un=e((()=>{n(),cn={render:r,title:`Examples/Supply chain`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'Who delivers what to whom, and where it is stuck. It is a [`diagram-canvas`](?path=/docs/components-diagram-diagram-canvas--docs) with one [`diagram-node`](?path=/docs/components-diagram-diagram-node--docs) for each company. The connector with `state="broken"` shows a delivery that does not arrive. The companies are made up.'}},confection:{guidance:``,components:{},events:[]}}},X={name:`Two suppliers, a factory and two ways to sell`,args:{innerHTML:`<cf-diagram-canvas label="Two suppliers deliver to the factory, which delivers to two shops">
+}`,...Y.parameters?.docs?.source}}}})))()}var rr=t({Sample1:()=>X,__namedExportsOrder:()=>ar,default:()=>ir}),ir,X,ar;function or(){return(or=e((()=>{n(),ir={render:r,title:`Examples/Supply chain`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:'Who delivers what to whom, and where it is stuck. It is a [`diagram-canvas`](?path=/docs/components-diagram-diagram-canvas--docs) with one [`diagram-node`](?path=/docs/components-diagram-diagram-node--docs) for each company. The connector with `state="broken"` shows a delivery that does not arrive. The companies are made up.'}},confection:{guidance:``,components:{},events:[]}}},X={name:`Two suppliers, a factory and two ways to sell`,args:{innerHTML:`<cf-diagram-canvas label="Two suppliers deliver to the factory, which delivers to two shops">
   <cf-diagram-node
     id="chain-wood"
     label="Mapleworks"
@@ -2914,7 +4373,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
   ></cf-connector>
   <cf-connector from="chain-factory" to="chain-shop" color="2"></cf-connector>
   <cf-connector from="chain-factory" to="chain-store"></cf-connector>
-</cf-diagram-canvas>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ln=[`Sample1`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+</cf-diagram-canvas>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ar=[`Sample1`],X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
   "name": "Two suppliers, a factory and two ways to sell",
   "args": {
     "innerHTML": "<cf-diagram-canvas label=\\"Two suppliers deliver to the factory, which delivers to two shops\\">\\n  <cf-diagram-node\\n    id=\\"chain-wood\\"\\n    label=\\"Mapleworks\\"\\n    detail=\\"Wood, 60% of the cost\\"\\n    color=\\"8\\"\\n  >\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <rect\\n        x=\\"1\\"\\n        y=\\"1\\"\\n        width=\\"10\\"\\n        height=\\"10\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-8)\\"\\n      />\\n      <rect\\n        x=\\"13\\"\\n        y=\\"1\\"\\n        width=\\"10\\"\\n        height=\\"10\\"\\n        rx=\\"5\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-8)\\"\\n      />\\n      <rect\\n        x=\\"1\\"\\n        y=\\"13\\"\\n        width=\\"10\\"\\n        height=\\"10\\"\\n        rx=\\"5\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-8)\\"\\n      />\\n      <rect\\n        x=\\"13\\"\\n        y=\\"13\\"\\n        width=\\"10\\"\\n        height=\\"10\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-8)\\"\\n      />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"chain-cloth\\"\\n    label=\\"Fibra\\"\\n    detail=\\"Cloth, 25% of the cost\\"\\n    color=\\"7\\"\\n  >\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <path\\n        d=\\"M2 6c5-5 15 5 20 0M2 12c5-5 15 5 20 0M2 18c5-5 15 5 20 0\\"\\n        fill=\\"none\\"\\n        stroke=\\"var(--cf-color-dataviz-categorical-7)\\"\\n        stroke-width=\\"3\\"\\n        stroke-linecap=\\"round\\"\\n      />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"chain-factory\\"\\n    label=\\"Our factory\\"\\n    icon=\\"wrench\\"\\n    emphasis=\\"strong\\"\\n    detail=\\"Chairs\\"\\n  ></cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"chain-shop\\"\\n    label=\\"Brightcart\\"\\n    detail=\\"Sells online\\"\\n    color=\\"2\\"\\n  >\\n    <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n      <rect\\n        width=\\"24\\"\\n        height=\\"24\\"\\n        rx=\\"6\\"\\n        fill=\\"var(--cf-color-dataviz-categorical-2)\\"\\n      />\\n      <path d=\\"M6 8h12l-1.5 8h-9z\\" fill=\\"white\\" />\\n    </svg>\\n  </cf-diagram-node>\\n  <cf-diagram-node\\n    id=\\"chain-store\\"\\n    label=\\"Own stores\\"\\n    icon=\\"bag\\"\\n    detail=\\"12 stores\\"\\n  ></cf-diagram-node>\\n  <cf-connector from=\\"chain-wood\\" to=\\"chain-factory\\" label=\\"Weekly\\" color=\\"8\\"></cf-connector>\\n  <cf-connector\\n    from=\\"chain-cloth\\"\\n    to=\\"chain-factory\\"\\n    label=\\"Monthly\\"\\n    color=\\"7\\"\\n    state=\\"broken\\"\\n  ></cf-connector>\\n  <cf-connector from=\\"chain-factory\\" to=\\"chain-shop\\" color=\\"2\\"></cf-connector>\\n  <cf-connector from=\\"chain-factory\\" to=\\"chain-store\\"></cf-connector>\\n</cf-diagram-canvas>"
@@ -2927,7 +4386,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...X.parameters?.docs?.source}}}})))()}var dn=t({Sample1:()=>Z,__namedExportsOrder:()=>tr,default:()=>er}),er,Z,tr;function nr(){return(nr=e((()=>{n(),er={render:r,title:`Examples/System with partners`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A system that hands work to other companies, each with its own logo and color. It is a [`diagram-canvas`](?path=/docs/components-diagram-diagram-canvas--docs) with a [`diagram-group`](?path=/docs/components-diagram-diagram-group--docs) for our side and one for the partners. The logo of a company goes into the slot [`icon`](?path=/docs/components-media-icon--docs) of its [`diagram-node`](?path=/docs/components-diagram-diagram-node--docs), and the connector to it has the same color. The companies are made up."}},confection:{guidance:``,components:{},events:[]}}},Z={name:`An online shop and three partners`,args:{innerHTML:`<cf-diagram-canvas label="Brightcart takes an order. Coinwell takes the money, Northhaul brings the parcel, and Pingpost tells the customer.">
+}`,...X.parameters?.docs?.source}}}})))()}var sr=t({Sample1:()=>Z,__namedExportsOrder:()=>lr,default:()=>cr}),cr,Z,lr;function ur(){return(ur=e((()=>{n(),cr={render:r,title:`Examples/System with partners`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A system that hands work to other companies, each with its own logo and color. It is a [`diagram-canvas`](?path=/docs/components-diagram-diagram-canvas--docs) with a [`diagram-group`](?path=/docs/components-diagram-diagram-group--docs) for our side and one for the partners. The logo of a company goes into the slot [`icon`](?path=/docs/components-media-icon--docs) of its [`diagram-node`](?path=/docs/components-diagram-diagram-node--docs), and the connector to it has the same color. The companies are made up."}},confection:{guidance:``,components:{},events:[]}}},Z={name:`An online shop and three partners`,args:{innerHTML:`<cf-diagram-canvas label="Brightcart takes an order. Coinwell takes the money, Northhaul brings the parcel, and Pingpost tells the customer.">
   <cf-diagram-node id="shop-customer" label="Customer" icon="person"></cf-diagram-node>
   <cf-diagram-group label="Brightcart" detail="Our own systems" color="2">
     <cf-diagram-node
@@ -3005,7 +4464,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     line="dashed"
     color="3"
   ></cf-connector>
-</cf-diagram-canvas>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},tr=[`Sample1`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
+</cf-diagram-canvas>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},lr=[`Sample1`],Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
   "name": "An online shop and three partners",
   "args": {
     "innerHTML": "<cf-diagram-canvas label=\\"Brightcart takes an order. Coinwell takes the money, Northhaul brings the parcel, and Pingpost tells the customer.\\">\\n  <cf-diagram-node id=\\"shop-customer\\" label=\\"Customer\\" icon=\\"person\\"></cf-diagram-node>\\n  <cf-diagram-group label=\\"Brightcart\\" detail=\\"Our own systems\\" color=\\"2\\">\\n    <cf-diagram-node\\n      id=\\"shop-site\\"\\n      label=\\"Online shop\\"\\n      detail=\\"Website\\"\\n      color=\\"2\\"\\n    >\\n      <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n        <rect\\n          width=\\"24\\"\\n          height=\\"24\\"\\n          rx=\\"6\\"\\n          fill=\\"var(--cf-color-dataviz-categorical-2)\\"\\n        />\\n        <path d=\\"M6 8h12l-1.5 8h-9z\\" fill=\\"white\\" />\\n      </svg>\\n    </cf-diagram-node>\\n    <cf-diagram-node id=\\"shop-orders\\" label=\\"Orders\\" icon=\\"server\\"></cf-diagram-node>\\n  </cf-diagram-group>\\n  <cf-diagram-group label=\\"Partners\\" border=\\"dashed\\">\\n    <cf-diagram-node id=\\"shop-pay\\" label=\\"Coinwell\\" detail=\\"Payments\\" color=\\"5\\">\\n      <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n        <circle\\n          cx=\\"9\\"\\n          cy=\\"12\\"\\n          r=\\"7\\"\\n          fill=\\"var(--cf-color-dataviz-categorical-5)\\"\\n        />\\n        <circle\\n          cx=\\"16\\"\\n          cy=\\"12\\"\\n          r=\\"6\\"\\n          fill=\\"var(--cf-color-dataviz-categorical-4)\\"\\n          fill-opacity=\\"0.85\\"\\n        />\\n      </svg>\\n    </cf-diagram-node>\\n    <cf-diagram-node\\n      id=\\"shop-ship\\"\\n      label=\\"Northhaul\\"\\n      detail=\\"Delivery\\"\\n      color=\\"1\\"\\n    >\\n      <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n        <path d=\\"M12 1l11 21H1z\\" fill=\\"var(--cf-color-dataviz-categorical-1)\\" />\\n        <path d=\\"M12 9l5 10H7z\\" fill=\\"white\\" />\\n      </svg>\\n    </cf-diagram-node>\\n    <cf-diagram-node\\n      id=\\"shop-mail\\"\\n      label=\\"Pingpost\\"\\n      detail=\\"Messages\\"\\n      color=\\"3\\"\\n    >\\n      <svg slot=\\"icon\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\">\\n        <circle\\n          cx=\\"12\\"\\n          cy=\\"12\\"\\n          r=\\"11\\"\\n          fill=\\"var(--cf-color-dataviz-categorical-3)\\"\\n        />\\n        <path d=\\"M5 9l7 5 7-5v7H5z\\" fill=\\"white\\" />\\n      </svg>\\n    </cf-diagram-node>\\n  </cf-diagram-group>\\n  <cf-connector from=\\"shop-customer\\" to=\\"shop-site\\"></cf-connector>\\n  <cf-connector from=\\"shop-site\\" to=\\"shop-orders\\"></cf-connector>\\n  <cf-connector from=\\"shop-orders\\" to=\\"shop-pay\\" label=\\"Charge\\" color=\\"5\\"></cf-connector>\\n  <cf-connector from=\\"shop-orders\\" to=\\"shop-ship\\" label=\\"Parcel\\" color=\\"1\\"></cf-connector>\\n  <cf-connector\\n    from=\\"shop-orders\\"\\n    to=\\"shop-mail\\"\\n    label=\\"Order sent\\"\\n    line=\\"dashed\\"\\n    color=\\"3\\"\\n  ></cf-connector>\\n</cf-diagram-canvas>"
@@ -3018,7 +4477,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...Z.parameters?.docs?.source}}}})))()}var rr=t({Sample1:()=>Q,Sample2:()=>$,__namedExportsOrder:()=>ar,default:()=>ir}),ir,Q,$,ar;function or(){return(or=e((()=>{n(),ir={render:r,title:`Examples/Value to copy`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A value that a reader needs somewhere else, with a button that copies it. The [`button`](?path=/docs/components-actions-button--docs) copies the text of the element that its setting `copy-from` points to, so the value is written once."}},confection:{guidance:``,components:{},events:[]}}},Q={name:`Identifiers of a project`,args:{innerHTML:`<cf-key-value-list>
+}`,...Z.parameters?.docs?.source}}}})))()}var dr=t({Sample1:()=>Q,Sample2:()=>$,__namedExportsOrder:()=>ti,default:()=>ei}),ei,Q,$,ti;function ni(){return(ni=e((()=>{n(),ei={render:r,title:`Examples/Value to copy`,tags:[`autodocs`],argTypes:{innerHTML:{name:`HTML`,control:`text`,description:`The HTML inside the element, or the whole sample when it has no element.`,table:{category:`Content`}},innerSettings:{name:`Data in the HTML`,control:`object`,description:`The settings that are lists or objects, of the components in the HTML: by the value of the attribute data-inner of each.`,table:{category:`Content`},if:{arg:`innerSettings`,exists:!0}}},parameters:{docs:{description:{component:"A value that a reader needs somewhere else, with a button that copies it. The [`button`](?path=/docs/components-actions-button--docs) copies the text of the element that its setting `copy-from` points to, so the value is written once."}},confection:{guidance:``,components:{},events:[]}}},Q={name:`Identifiers of a project`,args:{innerHTML:`<cf-key-value-list>
   <cf-key-value-list-row label="Project ID">
     <span class="cf-cluster cf-cluster--tight">
       <span class="cf-monospace-text" id="copy-project-id">
@@ -3056,7 +4515,7 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
     label="Copy endpoint"
     copy-from="#copy-endpoint"
   ></cf-button>
-</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ar=[`Sample1`,`Sample2`],Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
+</div>`},parameters:{controls:{include:[`HTML`,`Data in the HTML`]}}},ti=[`Sample1`,`Sample2`],Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
   "name": "Identifiers of a project",
   "args": {
     "innerHTML": "<cf-key-value-list>\\n  <cf-key-value-list-row label=\\"Project ID\\">\\n    <span class=\\"cf-cluster cf-cluster--tight\\">\\n      <span class=\\"cf-monospace-text\\" id=\\"copy-project-id\\">\\n        records-storefront-prod\\n      </span>\\n      <cf-button\\n        show=\\"icon\\"\\n        variant=\\"tertiary\\"\\n        size=\\"sm\\"\\n        label=\\"Copy project ID\\"\\n        copy-from=\\"#copy-project-id\\"\\n      ></cf-button>\\n    </span>\\n  </cf-key-value-list-row>\\n  <cf-key-value-list-row label=\\"Billing account ID\\">\\n    <span class=\\"cf-cluster cf-cluster--tight\\">\\n      <span class=\\"cf-monospace-text\\" id=\\"copy-billing-id\\">\\n        01F867-99257B-001217\\n      </span>\\n      <cf-button\\n        show=\\"icon\\"\\n        variant=\\"tertiary\\"\\n        size=\\"sm\\"\\n        label=\\"Copy billing account ID\\"\\n        copy-from=\\"#copy-billing-id\\"\\n      ></cf-button>\\n    </span>\\n  </cf-key-value-list-row>\\n</cf-key-value-list>"
@@ -3082,4 +4541,4 @@ import{__esmMin as e,__exportAll as t}from"./rolldown-runtime.js";import{init_ch
       ]
     }
   }
-}`,...$.parameters?.docs?.source}}}})))()}export{ee as architecture_sheet_stories_exports,ne as decision_request_stories_exports,ie as document_title_block_stories_exports,ae as executive_summary_stories_exports,ce as findings_summary_stories_exports,o as init_architecture_sheet_stories,u as init_decision_request_stories,h as init_document_title_block_stories,se as init_executive_summary_stories,de as init_findings_summary_stories,T as init_letter_document_stories,A as init_letterhead_stories,F as init_memo_document_stories,B as init_newsletter_stories,W as init_one_pager_stories,lt as init_ownership_chart_stories,tn as init_policy_document_stories,on as init_revision_history_table_stories,un as init_supply_chain_stories,nr as init_system_with_partners_stories,or as init_value_to_copy_stories,et as letter_document_stories_exports,tt as letterhead_stories_exports,nt as memo_document_stories_exports,rt as newsletter_stories_exports,it as one_pager_stories_exports,ot as ownership_chart_stories_exports,ut as policy_document_stories_exports,nn as revision_history_table_stories_exports,sn as supply_chain_stories_exports,dn as system_with_partners_stories_exports,rr as value_to_copy_stories_exports};
+}`,...$.parameters?.docs?.source}}}})))()}export{ee as architecture_sheet_stories_exports,ne as decision_request_stories_exports,ae as document_title_block_stories_exports,se as emails_stories_exports,ue as executive_summary_stories_exports,nt as findings_summary_stories_exports,o as init_architecture_sheet_stories,ie as init_decision_request_stories,p as init_document_title_block_stories,le as init_emails_stories,tt as init_executive_summary_stories,w as init_findings_summary_stories,k as init_letter_document_stories,P as init_letterhead_stories,z as init_memo_document_stories,lt as init_newsletter_stories,tn as init_one_pager_stories,on as init_ownership_chart_stories,un as init_policy_document_stories,nr as init_revision_history_table_stories,or as init_supply_chain_stories,ur as init_system_with_partners_stories,ni as init_value_to_copy_stories,it as letter_document_stories_exports,at as letterhead_stories_exports,ot as memo_document_stories_exports,st as newsletter_stories_exports,ut as one_pager_stories_exports,nn as ownership_chart_stories_exports,sn as policy_document_stories_exports,dn as revision_history_table_stories_exports,rr as supply_chain_stories_exports,sr as system_with_partners_stories_exports,dr as value_to_copy_stories_exports};
