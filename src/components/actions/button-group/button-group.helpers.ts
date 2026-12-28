@@ -1,25 +1,5 @@
 import type { ButtonChoice } from '../../../shared/setting-types';
 
-// A custom element button that delegates focus keeps its focusable element in its own shadow root, and tabindex on the
-// host does not remove that element from the Tab order. The tabindex goes on the focusable element.
-const INNER_FOCUSABLE = 'button, a[href], input, select, textarea, summary, [tabindex]';
-
-/** The element that takes the tabindex for a button: the host itself, or the focusable element inside nested shadow roots that delegate focus. */
-export const focusable = (element: Element): Element => {
-  let target = element;
-  for (;;) {
-    const root = target.shadowRoot;
-    const inner = root?.delegatesFocus ? root.querySelector(INNER_FOCUSABLE) : null;
-    if (!inner) {
-      return target;
-    }
-    target = inner;
-  }
-};
-
-/** Whether a button takes part in the arrow key order. A button that only has aria-disabled stays in it. */
-export const isEnabled = (element: HTMLElement): boolean => !element.hidden && !Reflect.get(element, 'disabled') && !element.hasAttribute('disabled');
-
 /** The value of a button as a choice: its `value`, or its label. */
 export const valueOf = (button: Element): string => {
   const given: string | undefined = Reflect.get(button, 'value') || Reflect.get(button, 'label');
@@ -50,15 +30,8 @@ export const formValueOf = (name: string | undefined, values: readonly string[])
   return data;
 };
 
-/** The keys that go to the next and to the button before, for the direction of the buttons and of the page. A choice takes the arrows of both directions. */
-export const keysOf = (
-  isVertical: boolean,
-  isRtl: boolean,
-  isChoice: boolean,
-): { readonly forward: readonly string[]; readonly back: readonly string[] } => {
+/** The keys that go to the next and to the button before in a choice, which takes the arrows of both directions, for the direction of the page. */
+export const keysOf = (isRtl: boolean): { readonly forward: readonly string[]; readonly back: readonly string[] } => {
   const [right, left] = isRtl ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft'];
-  if (isChoice) {
-    return { forward: [right, 'ArrowDown'], back: [left, 'ArrowUp'] };
-  }
-  return isVertical ? { forward: ['ArrowDown'], back: ['ArrowUp'] } : { forward: [right], back: [left] };
+  return { forward: [right, 'ArrowDown'], back: [left, 'ArrowUp'] };
 };

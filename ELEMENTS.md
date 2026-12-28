@@ -92,6 +92,7 @@ each spec file.
 | actions/floating-button-group                | [elements/components/actions/floating-button-group.md](elements/components/actions/floating-button-group.md)                               |
 | actions/link                                 | [elements/components/actions/link.md](elements/components/actions/link.md)                                                                 |
 | actions/print-this-page                      | [elements/components/actions/print-this-page.md](elements/components/actions/print-this-page.md)                                           |
+| actions/toolbar                              | [elements/components/actions/toolbar.md](elements/components/actions/toolbar.md)                                                           |
 | callouts/callout                             | [elements/components/callouts/callout.md](elements/components/callouts/callout.md)                                                         |
 | callouts/recommendation-block                | [elements/components/callouts/recommendation-block.md](elements/components/callouts/recommendation-block.md)                               |
 | callouts/source-reference-line               | [elements/components/callouts/source-reference-line.md](elements/components/callouts/source-reference-line.md)                             |

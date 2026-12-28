@@ -1,0 +1,49 @@
+/** A toolbar is a row or a column of controls. A line parts two groups of them. */
+@layer cf.elements {
+  .cf-toolbar {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cf-space-100);
+  }
+
+  .cf-toolbar--vertical {
+    flex-flow: column nowrap;
+    align-items: stretch;
+    inline-size: fit-content;
+  }
+
+  .cf-toolbar ::slotted(*) {
+    flex: none;
+    max-inline-size: 100%;
+  }
+
+  .cf-toolbar ::slotted(hr) {
+    align-self: stretch;
+    inline-size: 0;
+    block-size: auto;
+    margin: 0;
+    border: 0 solid var(--cf-color-border-subtle);
+    border-inline-start-width: var(--cf-border-width-thin);
+  }
+
+  .cf-toolbar--vertical ::slotted(hr) {
+    inline-size: auto;
+    block-size: 0;
+    border-inline-start-width: 0;
+    border-block-start-width: var(--cf-border-width-thin);
+  }
+
+  .cf-toolbar ::slotted([data-no-room]) {
+    display: none !important;
+  }
+
+  /* The button of the menu keeps its size while it is not needed, so the bar can count with it. */
+  .cf-toolbar__more--off {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    visibility: hidden;
+  }
+}

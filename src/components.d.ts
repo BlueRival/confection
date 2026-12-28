@@ -1390,10 +1390,8 @@ export namespace Components {
         "variant": ButtonVariant;
     }
     /**
-     * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. With
-     * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
-     * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
-     * button is a Tab stop.
+     * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. It is a labeled group, and every
+     * button is a Tab stop. For a bar of controls with 1 Tab stop, put it in a `cf-toolbar`.
      * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
      * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
      * buttons on and off, and the choice is in `values`. Put `cf-button` elements inside it, each with a `value`. Without one, the label is
@@ -1414,6 +1412,11 @@ export namespace Components {
          */
         "fullWidth": boolean;
         /**
+          * Whether the group stands in a `cf-toolbar`, which moves the focus between its buttons. The toolbar sets it.
+          * @default false
+         */
+        "held": boolean;
+        /**
           * The accessible name of the group.
           * @default ''
          */
@@ -1431,11 +1434,6 @@ export namespace Components {
           * Keeps a choice: single for one chosen button, multiple for any number of them.
          */
         "selection"?: 'single' | 'multiple';
-        /**
-          * Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
-          * @default false
-         */
-        "toolbar": boolean;
         /**
           * The value of the chosen button, with `selection="single"`.
           * @default ''
@@ -11119,6 +11117,27 @@ export namespace Components {
     interface CfToastRegion {
     }
     /**
+     * A bar of controls for one thing, such as a text, a picture or a list: buttons, groups of buttons, and fields. Follows the Toolbar pattern of the WAI-ARIA
+     * Authoring Practices: the bar is 1 Tab stop, and the arrow keys along the bar, Home and End move between its controls. The arrow keys across the bar belong to
+     * the control, and so do the ones along it while there is text for the cursor to pass.
+     * Put `cf-button`, `cf-button-group`, `cf-select`, `cf-search-input` and native controls inside it, with an `<hr>` where a line parts two groups.
+     * Buttons that have no room move into a menu at the end, from the last one on, and come back when there is room. A group of buttons moves whole. To choose an
+     * item of the menu is to click its button, so the page listens to the buttons alone. A field never moves: when the fields alone have no room, the bar takes a
+     * second row.
+     */
+    interface CfToolbar {
+        /**
+          * The accessible name of the bar: what its controls work on.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The direction of the bar: horizontal or vertical. A vertical bar shows all its controls, and has no menu.
+          * @default 'horizontal'
+         */
+        "orientation": 'horizontal' | 'vertical';
+    }
+    /**
      * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
      * plain text and never holds a link or a button. Follows the Tooltip pattern of the WAI-ARIA Authoring Practices.
      * The text is added to the trigger as `aria-description`, so a screen reader announces it after the trigger's name.
@@ -12336,10 +12355,8 @@ declare global {
         new (): HTMLCfButtonElement;
     };
     /**
-     * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. With
-     * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
-     * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
-     * button is a Tab stop.
+     * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. It is a labeled group, and every
+     * button is a Tab stop. For a bar of controls with 1 Tab stop, put it in a `cf-toolbar`.
      * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
      * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
      * buttons on and off, and the choice is in `values`. Put `cf-button` elements inside it, each with a `value`. Without one, the label is
@@ -15895,6 +15912,21 @@ declare global {
         new (): HTMLCfToastRegionElement;
     };
     /**
+     * A bar of controls for one thing, such as a text, a picture or a list: buttons, groups of buttons, and fields. Follows the Toolbar pattern of the WAI-ARIA
+     * Authoring Practices: the bar is 1 Tab stop, and the arrow keys along the bar, Home and End move between its controls. The arrow keys across the bar belong to
+     * the control, and so do the ones along it while there is text for the cursor to pass.
+     * Put `cf-button`, `cf-button-group`, `cf-select`, `cf-search-input` and native controls inside it, with an `<hr>` where a line parts two groups.
+     * Buttons that have no room move into a menu at the end, from the last one on, and come back when there is room. A group of buttons moves whole. To choose an
+     * item of the menu is to click its button, so the page listens to the buttons alone. A field never moves: when the fields alone have no room, the bar takes a
+     * second row.
+     */
+    interface HTMLCfToolbarElement extends Components.CfToolbar, HTMLStencilElement {
+    }
+    var HTMLCfToolbarElement: {
+        prototype: HTMLCfToolbarElement;
+        new (): HTMLCfToolbarElement;
+    };
+    /**
      * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
      * plain text and never holds a link or a button. Follows the Tooltip pattern of the WAI-ARIA Authoring Practices.
      * The text is added to the trigger as `aria-description`, so a screen reader announces it after the trigger's name.
@@ -16267,6 +16299,7 @@ declare global {
         "cf-timeline-event": HTMLCfTimelineEventElement;
         "cf-toast": HTMLCfToastElement;
         "cf-toast-region": HTMLCfToastRegionElement;
+        "cf-toolbar": HTMLCfToolbarElement;
         "cf-tooltip": HTMLCfTooltipElement;
         "cf-transfer-list": HTMLCfTransferListElement;
         "cf-tree-view": HTMLCfTreeViewElement;
@@ -17527,10 +17560,8 @@ declare namespace LocalJSX {
         "variant"?: ButtonVariant;
     }
     /**
-     * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. With
-     * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
-     * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
-     * button is a Tab stop.
+     * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. It is a labeled group, and every
+     * button is a Tab stop. For a bar of controls with 1 Tab stop, put it in a `cf-toolbar`.
      * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
      * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
      * buttons on and off, and the choice is in `values`. Put `cf-button` elements inside it, each with a `value`. Without one, the label is
@@ -17555,6 +17586,11 @@ declare namespace LocalJSX {
          */
         "fullWidth"?: boolean;
         /**
+          * Whether the group stands in a `cf-toolbar`, which moves the focus between its buttons. The toolbar sets it.
+          * @default false
+         */
+        "held"?: boolean;
+        /**
           * The accessible name of the group.
           * @default ''
          */
@@ -17572,11 +17608,6 @@ declare namespace LocalJSX {
           * Keeps a choice: single for one chosen button, multiple for any number of them.
          */
         "selection"?: 'single' | 'multiple';
-        /**
-          * Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
-          * @default false
-         */
-        "toolbar"?: boolean;
         /**
           * The value of the chosen button, with `selection="single"`.
           * @default ''
@@ -27500,6 +27531,27 @@ declare namespace LocalJSX {
     interface CfToastRegion {
     }
     /**
+     * A bar of controls for one thing, such as a text, a picture or a list: buttons, groups of buttons, and fields. Follows the Toolbar pattern of the WAI-ARIA
+     * Authoring Practices: the bar is 1 Tab stop, and the arrow keys along the bar, Home and End move between its controls. The arrow keys across the bar belong to
+     * the control, and so do the ones along it while there is text for the cursor to pass.
+     * Put `cf-button`, `cf-button-group`, `cf-select`, `cf-search-input` and native controls inside it, with an `<hr>` where a line parts two groups.
+     * Buttons that have no room move into a menu at the end, from the last one on, and come back when there is room. A group of buttons moves whole. To choose an
+     * item of the menu is to click its button, so the page listens to the buttons alone. A field never moves: when the fields alone have no room, the bar takes a
+     * second row.
+     */
+    interface CfToolbar {
+        /**
+          * The accessible name of the bar: what its controls work on.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The direction of the bar: horizontal or vertical. A vertical bar shows all its controls, and has no menu.
+          * @default 'horizontal'
+         */
+        "orientation"?: 'horizontal' | 'vertical';
+    }
+    /**
      * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
      * plain text and never holds a link or a button. Follows the Tooltip pattern of the WAI-ARIA Authoring Practices.
      * The text is added to the trigger as `aria-description`, so a screen reader announces it after the trigger's name.
@@ -28083,7 +28135,6 @@ declare namespace LocalJSX {
     }
     interface CfButtonGroupAttributes {
         "label": string;
-        "toolbar": boolean;
         "orientation": 'horizontal' | 'vertical';
         "variant": 'attached' | 'spaced';
         "selection": 'single' | 'multiple';
@@ -28091,6 +28142,7 @@ declare namespace LocalJSX {
         "name": string;
         "disabled": boolean;
         "fullWidth": boolean;
+        "held": boolean;
     }
     interface CfCalendarAttributes {
         "value": string;
@@ -29919,6 +29971,10 @@ declare namespace LocalJSX {
         "duration": number;
         "leaving": boolean;
     }
+    interface CfToolbarAttributes {
+        "label": string;
+        "orientation": 'horizontal' | 'vertical';
+    }
     interface CfTooltipAttributes {
         "text": string;
         "placement": 'top' | 'bottom';
@@ -30215,6 +30271,7 @@ declare namespace LocalJSX {
         "cf-timeline-event": Omit<CfTimelineEvent, keyof CfTimelineEventAttributes> & { [K in keyof CfTimelineEvent & keyof CfTimelineEventAttributes]?: CfTimelineEvent[K] } & { [K in keyof CfTimelineEvent & keyof CfTimelineEventAttributes as `attr:${K}`]?: CfTimelineEventAttributes[K] } & { [K in keyof CfTimelineEvent & keyof CfTimelineEventAttributes as `prop:${K}`]?: CfTimelineEvent[K] };
         "cf-toast": Omit<CfToast, keyof CfToastAttributes> & { [K in keyof CfToast & keyof CfToastAttributes]?: CfToast[K] } & { [K in keyof CfToast & keyof CfToastAttributes as `attr:${K}`]?: CfToastAttributes[K] } & { [K in keyof CfToast & keyof CfToastAttributes as `prop:${K}`]?: CfToast[K] };
         "cf-toast-region": CfToastRegion;
+        "cf-toolbar": Omit<CfToolbar, keyof CfToolbarAttributes> & { [K in keyof CfToolbar & keyof CfToolbarAttributes]?: CfToolbar[K] } & { [K in keyof CfToolbar & keyof CfToolbarAttributes as `attr:${K}`]?: CfToolbarAttributes[K] } & { [K in keyof CfToolbar & keyof CfToolbarAttributes as `prop:${K}`]?: CfToolbar[K] };
         "cf-tooltip": Omit<CfTooltip, keyof CfTooltipAttributes> & { [K in keyof CfTooltip & keyof CfTooltipAttributes]?: CfTooltip[K] } & { [K in keyof CfTooltip & keyof CfTooltipAttributes as `attr:${K}`]?: CfTooltipAttributes[K] } & { [K in keyof CfTooltip & keyof CfTooltipAttributes as `prop:${K}`]?: CfTooltip[K] };
         "cf-transfer-list": Omit<CfTransferList, keyof CfTransferListAttributes> & { [K in keyof CfTransferList & keyof CfTransferListAttributes]?: CfTransferList[K] } & { [K in keyof CfTransferList & keyof CfTransferListAttributes as `attr:${K}`]?: CfTransferListAttributes[K] } & { [K in keyof CfTransferList & keyof CfTransferListAttributes as `prop:${K}`]?: CfTransferList[K] };
         "cf-tree-view": Omit<CfTreeView, keyof CfTreeViewAttributes> & { [K in keyof CfTreeView & keyof CfTreeViewAttributes]?: CfTreeView[K] } & { [K in keyof CfTreeView & keyof CfTreeViewAttributes as `attr:${K}`]?: CfTreeViewAttributes[K] } & { [K in keyof CfTreeView & keyof CfTreeViewAttributes as `prop:${K}`]?: CfTreeView[K] };
@@ -30417,10 +30474,8 @@ declare module "@stencil/core" {
              */
             "cf-button": LocalJSX.IntrinsicElements["cf-button"] & JSXBase.HTMLAttributes<HTMLCfButtonElement>;
             /**
-             * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. With
-             * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
-             * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
-             * button is a Tab stop.
+             * A set of related buttons shown as one unit. Put `cf-button` or native buttons inside it. It is a labeled group, and every
+             * button is a Tab stop. For a bar of controls with 1 Tab stop, put it in a `cf-toolbar`.
              * With `selection="single"` the group keeps one button chosen, such as List, Board or Calendar for a view. The choice is in `value`. It
              * follows the Radio Group pattern: the arrow keys move the focus and choose. With `selection="multiple"` the user turns any number of
              * buttons on and off, and the choice is in `values`. Put `cf-button` elements inside it, each with a `value`. Without one, the label is
@@ -31921,6 +31976,16 @@ declare module "@stencil/core" {
              * The container that holds every visible toast. The `showToast` function of `toast.helpers` creates one on `document.body`.
              */
             "cf-toast-region": LocalJSX.IntrinsicElements["cf-toast-region"] & JSXBase.HTMLAttributes<HTMLCfToastRegionElement>;
+            /**
+             * A bar of controls for one thing, such as a text, a picture or a list: buttons, groups of buttons, and fields. Follows the Toolbar pattern of the WAI-ARIA
+             * Authoring Practices: the bar is 1 Tab stop, and the arrow keys along the bar, Home and End move between its controls. The arrow keys across the bar belong to
+             * the control, and so do the ones along it while there is text for the cursor to pass.
+             * Put `cf-button`, `cf-button-group`, `cf-select`, `cf-search-input` and native controls inside it, with an `<hr>` where a line parts two groups.
+             * Buttons that have no room move into a menu at the end, from the last one on, and come back when there is room. A group of buttons moves whole. To choose an
+             * item of the menu is to click its button, so the page listens to the buttons alone. A field never moves: when the fields alone have no room, the bar takes a
+             * second row.
+             */
+            "cf-toolbar": LocalJSX.IntrinsicElements["cf-toolbar"] & JSXBase.HTMLAttributes<HTMLCfToolbarElement>;
             /**
              * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
              * plain text and never holds a link or a button. Follows the Tooltip pattern of the WAI-ARIA Authoring Practices.
