@@ -86,7 +86,6 @@ export const hindi: Record<TextKey, Text> = {
   clearSearch: 'खोज साफ़ करें',
   clearSelection: 'चयन साफ़ करें',
   close: 'बंद करें',
-  closeFilters: 'फ़िल्टर बंद करें',
   closePanel: 'पैनल बंद करें',
   closingPrice: 'बंद भाव',
   code: 'कोड',

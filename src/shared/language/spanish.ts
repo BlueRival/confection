@@ -86,7 +86,6 @@ export const spanish: Record<TextKey, Text> = {
   clearSearch: 'Borrar búsqueda',
   clearSelection: 'Borrar selección',
   close: 'Cerrar',
-  closeFilters: 'Cerrar filtros',
   closePanel: 'Cerrar panel',
   closingPrice: 'Cierre',
   code: 'Código',

@@ -390,7 +390,7 @@ export class CfFilterBar {
     const countText = this.countText;
     return (
       <div part="bar" class={{ 'cf-filter-bar': true, 'cf-filter-bar--wide': this._wide }}>
-        <div class="cf-filter-bar__row">
+        <div class="cf-filter-bar__row" role="search">
           <slot name="search" {...SEARCH_SLOT} onSlotchange={this.refresh}></slot>
           {this.renderFilters()}
         </div>

@@ -87,7 +87,6 @@ export const chinese: Record<TextKey, Text> = {
   clearSearch: '清除搜索',
   clearSelection: '清除选择',
   close: '关闭',
-  closeFilters: '关闭筛选',
   closePanel: '关闭面板',
   closingPrice: '收盘',
   code: '代码',

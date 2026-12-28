@@ -36,7 +36,7 @@
 - `chart-card`: the card in the grid.
 - `line-chart`, `bar-chart`, `horizontal-bar-chart`, `stacked-bar-chart`, `donut-chart`, `column-chart`: the charts.
 - `date-range-picker`: the period filter.
-- `filtering-and-search`: the rules for other filters.
+- `filter-bar`: the rules for other filters.
 - `chart-with-table-fallback`: the rules for every chart.
 - `dashboard`: a page that leads with key figures.
 - `app-shell`: the frame around the page.

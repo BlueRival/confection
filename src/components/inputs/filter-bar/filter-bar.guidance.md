@@ -1,6 +1,7 @@
 ## When to use
 
 - A list or `data-table` holds more than 20 records, such as service projects, budgets, security findings, or approvals.
+- Users share a filtered view: the page writes the filters of `cf-filters-change` into its address.
 - Users narrow the list by name and by properties such as an account, an environment, or a status.
 - The page shows `no-results-state` when no record matches the search or the filters.
 
@@ -68,7 +69,7 @@ In the other frameworks only the way to listen differs:
 
 ## Accessibility
 
-- 1.3.1 Info and relationships: each control keeps its own label. The applied filters are a list named "Applied filters".
+- 1.3.1 Info and relationships: the search and the filters are a `search` landmark. Each control keeps its own label. The applied filters are a list named "Applied filters".
 - 1.4.1 Use of color: a tag is text with a close icon. It never relies on color alone.
 - 2.1.1 Keyboard: every action works with Tab, Enter, Space, and Escape.
 - 2.4.3 Focus order: removing a tag moves focus to the next tag, then to the search field.
@@ -78,7 +79,6 @@ In the other frameworks only the way to listen differs:
 
 ## Related items
 
-- `filtering-and-search`: the component that defines the rules this component follows.
 - `date-range-picker`: the time period, which sits beside the bar.
 - `multiselect`, `combobox`, `select`, `text-input`: the controls that go in the bar.
 - `drawer`: holds the filters on a narrow container.

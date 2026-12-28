@@ -108,7 +108,6 @@ export const arabic: Record<TextKey, Text> = {
   clearSearch: 'مسح البحث',
   clearSelection: 'مسح التحديد',
   close: 'إغلاق',
-  closeFilters: 'إغلاق عوامل التصفية',
   closePanel: 'إغلاق اللوحة',
   closingPrice: 'الإغلاق',
   code: 'الرمز',

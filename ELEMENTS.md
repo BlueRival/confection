@@ -241,7 +241,6 @@ each spec file.
 | inputs/fieldset                              | [elements/components/inputs/fieldset.md](elements/components/inputs/fieldset.md)                                                           |
 | inputs/file-upload                           | [elements/components/inputs/file-upload.md](elements/components/inputs/file-upload.md)                                                     |
 | inputs/filter-bar                            | [elements/components/inputs/filter-bar.md](elements/components/inputs/filter-bar.md)                                                       |
-| inputs/filtering-and-search                  | [elements/components/inputs/filtering-and-search.md](elements/components/inputs/filtering-and-search.md)                                   |
 | inputs/form                                  | [elements/components/inputs/form.md](elements/components/inputs/form.md)                                                                   |
 | inputs/form-field                            | [elements/components/inputs/form-field.md](elements/components/inputs/form-field.md)                                                       |
 | inputs/inline-edit                           | [elements/components/inputs/inline-edit.md](elements/components/inputs/inline-edit.md)                                                     |

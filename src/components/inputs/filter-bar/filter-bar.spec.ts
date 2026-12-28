@@ -74,6 +74,7 @@ describe('filter-bar', () => {
 
   it('shows a tag for each active filter and tells the page the filters with their exact detail', async () => {
     const { host, search, environment } = await bar({ noun: 'projects' });
+    expect(allInside(host, '[role="search"] slot')).toHaveLength(2);
     const changes = heard(host, 'cf-filters-change');
     await type(search, 'storefront');
     await choose(environment, 'prod');

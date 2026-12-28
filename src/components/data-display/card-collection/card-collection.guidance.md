@@ -35,4 +35,4 @@
 - `grid`: the layout primitive that the collection follows.
 - `data-table`: for comparing many fields.
 - `select`: the sort control.
-- `filtering-and-search`: the filters that go above the collection.
+- `filter-bar`: the filters that go above the collection.

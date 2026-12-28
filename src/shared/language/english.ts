@@ -86,7 +86,6 @@ export const english = {
   clearSearch: 'Clear search',
   clearSelection: 'Clear selection',
   close: 'Close',
-  closeFilters: 'Close filters',
   closePanel: 'Close panel',
   closingPrice: 'Close',
   code: 'Code',

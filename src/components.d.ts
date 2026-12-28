@@ -40,7 +40,6 @@ import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/
 import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
-import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
 import { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 import { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
 import { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
@@ -134,7 +133,6 @@ export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/
 export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
-export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
 export { Answers, FormRules } from "./shared/form-rules/form-rules.types";
 export { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
 export { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
@@ -4667,56 +4665,6 @@ export namespace Components {
           * The number of results there are without a filter.
          */
         "total"?: number;
-    }
-    /**
-     * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
-     * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
-     * `count-text`, and puts the results (a table or a list) between the tags.
-     * The controls of the filters, usually `cf-select`, go in the `filters` slot. On a narrow container they sit in a
-     * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
-     * search. The Filters button counts every tag, the search tag too.
-     * @fires cf-search-change - On each change of the search text. `detail.value` is the text.
-     * @fires cf-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
-     * @fires cf-clear-all - When the user chooses Clear all.
-     */
-    interface CfFilteringAndSearch {
-        /**
-          * The filters in use, each with a key and a label.
-          * @default []
-         */
-        "applied": AppliedFilter[];
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText": string;
-        /**
-          * The text of the button that closes the filters on a narrow page. Without it, the text `closeFilters` of the language of the page: "Close filters" in English.
-         */
-        "doneLabel"?: string;
-        /**
-          * Moves focus to the search field.
-         */
-        "focusSearch": () => Promise<void>;
-        /**
-          * Whether the filters panel is open.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * The search text.
-          * @default ''
-         */
-        "q": string;
-        /**
-          * The label of the search field. Without it, the text `search` of the language of the page: "Search" in English.
-         */
-        "searchLabel"?: string;
-        /**
-          * Text shown in the empty search field.
-          * @default ''
-         */
-        "searchPlaceholder": string;
     }
     /**
      * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
@@ -12447,10 +12395,6 @@ export interface CfFilterBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfFilterBarElement;
 }
-export interface CfFilteringAndSearchCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfFilteringAndSearchElement;
-}
 export interface CfFormCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfFormElement;
@@ -14351,36 +14295,6 @@ declare global {
     var HTMLCfFilterBarElement: {
         prototype: HTMLCfFilterBarElement;
         new (): HTMLCfFilterBarElement;
-    };
-    interface HTMLCfFilteringAndSearchElementEventMap {
-        "cf-search-change": { value: string };
-        "cf-filter-remove": { key: string };
-        "cf-clear-all": Record<string, never>;
-    }
-    /**
-     * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
-     * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
-     * `count-text`, and puts the results (a table or a list) between the tags.
-     * The controls of the filters, usually `cf-select`, go in the `filters` slot. On a narrow container they sit in a
-     * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
-     * search. The Filters button counts every tag, the search tag too.
-     * @fires cf-search-change - On each change of the search text. `detail.value` is the text.
-     * @fires cf-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
-     * @fires cf-clear-all - When the user chooses Clear all.
-     */
-    interface HTMLCfFilteringAndSearchElement extends Components.CfFilteringAndSearch, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfFilteringAndSearchElementEventMap>(type: K, listener: (this: HTMLCfFilteringAndSearchElement, ev: CfFilteringAndSearchCustomEvent<HTMLCfFilteringAndSearchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfFilteringAndSearchElementEventMap>(type: K, listener: (this: HTMLCfFilteringAndSearchElement, ev: CfFilteringAndSearchCustomEvent<HTMLCfFilteringAndSearchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfFilteringAndSearchElement: {
-        prototype: HTMLCfFilteringAndSearchElement;
-        new (): HTMLCfFilteringAndSearchElement;
     };
     /**
      * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
@@ -17237,7 +17151,6 @@ declare global {
         "cf-figure-and-caption": HTMLCfFigureAndCaptionElement;
         "cf-file-upload": HTMLCfFileUploadElement;
         "cf-filter-bar": HTMLCfFilterBarElement;
-        "cf-filtering-and-search": HTMLCfFilteringAndSearchElement;
         "cf-floating-button-group": HTMLCfFloatingButtonGroupElement;
         "cf-footnote": HTMLCfFootnoteElement;
         "cf-footnote-item": HTMLCfFootnoteItemElement;
@@ -21998,64 +21911,6 @@ declare namespace LocalJSX {
           * The number of results there are without a filter.
          */
         "total"?: number;
-    }
-    /**
-     * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
-     * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
-     * `count-text`, and puts the results (a table or a list) between the tags.
-     * The controls of the filters, usually `cf-select`, go in the `filters` slot. On a narrow container they sit in a
-     * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
-     * search. The Filters button counts every tag, the search tag too.
-     * @fires cf-search-change - On each change of the search text. `detail.value` is the text.
-     * @fires cf-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
-     * @fires cf-clear-all - When the user chooses Clear all.
-     */
-    interface CfFilteringAndSearch {
-        /**
-          * The filters in use, each with a key and a label.
-          * @default []
-         */
-        "applied"?: AppliedFilter[];
-        /**
-          * The text that states how many results there are.
-          * @default ''
-         */
-        "countText"?: string;
-        /**
-          * The text of the button that closes the filters on a narrow page. Without it, the text `closeFilters` of the language of the page: "Close filters" in English.
-         */
-        "doneLabel"?: string;
-        /**
-          * When the user chooses Clear all.
-         */
-        "onCf-clear-all"?: (event: CfFilteringAndSearchCustomEvent<Record<string, never>>) => void;
-        /**
-          * When the user removes an applied tag. `detail.key` is the key of the tag.
-         */
-        "onCf-filter-remove"?: (event: CfFilteringAndSearchCustomEvent<{ key: string }>) => void;
-        /**
-          * On each change of the search text. `detail.value` is the text.
-         */
-        "onCf-search-change"?: (event: CfFilteringAndSearchCustomEvent<{ value: string }>) => void;
-        /**
-          * Whether the filters panel is open.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * The search text.
-          * @default ''
-         */
-        "q"?: string;
-        /**
-          * The label of the search field. Without it, the text `search` of the language of the page: "Search" in English.
-         */
-        "searchLabel"?: string;
-        /**
-          * Text shown in the empty search field.
-          * @default ''
-         */
-        "searchPlaceholder"?: string;
     }
     /**
      * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
@@ -30670,14 +30525,6 @@ declare namespace LocalJSX {
         "noun": string;
         "debounce": number;
     }
-    interface CfFilteringAndSearchAttributes {
-        "q": string;
-        "searchLabel": string;
-        "searchPlaceholder": string;
-        "countText": string;
-        "doneLabel": string;
-        "open": boolean;
-    }
     interface CfFloatingButtonGroupAttributes {
         "label": string;
         "orientation": 'horizontal' | 'vertical';
@@ -32198,7 +32045,6 @@ declare namespace LocalJSX {
         "cf-figure-and-caption": Omit<CfFigureAndCaption, keyof CfFigureAndCaptionAttributes> & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes]?: CfFigureAndCaption[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `attr:${K}`]?: CfFigureAndCaptionAttributes[K] } & { [K in keyof CfFigureAndCaption & keyof CfFigureAndCaptionAttributes as `prop:${K}`]?: CfFigureAndCaption[K] };
         "cf-file-upload": Omit<CfFileUpload, keyof CfFileUploadAttributes> & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes]?: CfFileUpload[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `attr:${K}`]?: CfFileUploadAttributes[K] } & { [K in keyof CfFileUpload & keyof CfFileUploadAttributes as `prop:${K}`]?: CfFileUpload[K] };
         "cf-filter-bar": Omit<CfFilterBar, keyof CfFilterBarAttributes> & { [K in keyof CfFilterBar & keyof CfFilterBarAttributes]?: CfFilterBar[K] } & { [K in keyof CfFilterBar & keyof CfFilterBarAttributes as `attr:${K}`]?: CfFilterBarAttributes[K] } & { [K in keyof CfFilterBar & keyof CfFilterBarAttributes as `prop:${K}`]?: CfFilterBar[K] };
-        "cf-filtering-and-search": Omit<CfFilteringAndSearch, keyof CfFilteringAndSearchAttributes> & { [K in keyof CfFilteringAndSearch & keyof CfFilteringAndSearchAttributes]?: CfFilteringAndSearch[K] } & { [K in keyof CfFilteringAndSearch & keyof CfFilteringAndSearchAttributes as `attr:${K}`]?: CfFilteringAndSearchAttributes[K] } & { [K in keyof CfFilteringAndSearch & keyof CfFilteringAndSearchAttributes as `prop:${K}`]?: CfFilteringAndSearch[K] };
         "cf-floating-button-group": Omit<CfFloatingButtonGroup, keyof CfFloatingButtonGroupAttributes> & { [K in keyof CfFloatingButtonGroup & keyof CfFloatingButtonGroupAttributes]?: CfFloatingButtonGroup[K] } & { [K in keyof CfFloatingButtonGroup & keyof CfFloatingButtonGroupAttributes as `attr:${K}`]?: CfFloatingButtonGroupAttributes[K] } & { [K in keyof CfFloatingButtonGroup & keyof CfFloatingButtonGroupAttributes as `prop:${K}`]?: CfFloatingButtonGroup[K] };
         "cf-footnote": Omit<CfFootnote, keyof CfFootnoteAttributes> & { [K in keyof CfFootnote & keyof CfFootnoteAttributes]?: CfFootnote[K] } & { [K in keyof CfFootnote & keyof CfFootnoteAttributes as `attr:${K}`]?: CfFootnoteAttributes[K] } & { [K in keyof CfFootnote & keyof CfFootnoteAttributes as `prop:${K}`]?: CfFootnote[K] };
         "cf-footnote-item": Omit<CfFootnoteItem, keyof CfFootnoteItemAttributes> & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes]?: CfFootnoteItem[K] } & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes as `attr:${K}`]?: CfFootnoteItemAttributes[K] } & { [K in keyof CfFootnoteItem & keyof CfFootnoteItemAttributes as `prop:${K}`]?: CfFootnoteItem[K] };
@@ -33054,18 +32900,6 @@ declare module "@stencil/core" {
              * lists the active filters as `{ name, label, value, text, search }`.
              */
             "cf-filter-bar": LocalJSX.IntrinsicElements["cf-filter-bar"] & JSXBase.HTMLAttributes<HTMLCfFilterBarElement>;
-            /**
-             * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
-             * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
-             * `count-text`, and puts the results (a table or a list) between the tags.
-             * The controls of the filters, usually `cf-select`, go in the `filters` slot. On a narrow container they sit in a
-             * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
-             * search. The Filters button counts every tag, the search tag too.
-             * @fires cf-search-change - On each change of the search text. `detail.value` is the text.
-             * @fires cf-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
-             * @fires cf-clear-all - When the user chooses Clear all.
-             */
-            "cf-filtering-and-search": LocalJSX.IntrinsicElements["cf-filtering-and-search"] & JSXBase.HTMLAttributes<HTMLCfFilteringAndSearchElement>;
             /**
              * One button or a few that float above the page in a corner. Put `cf-button` inside it, or one `cf-button-group` for buttons that are joined.
              * The group stays in a corner of the window while the page scrolls. Place it last in the page for a bottom corner, where it takes its own room at the end, so it
