@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "Gazette",
+  "color": {
+    "palette": {
+      "light": { "page": "#FFFFFF", "brand": "#111111", "text": "#111111", "primary": "#111111", "onPrimary": "#FFFFFF", "accent": "#C8102E" },
+      "dark": { "page": "#111111", "brand": "#1C1C1C", "text": "#FFFFFF", "primary": "#FFFFFF", "onPrimary": "#111111", "accent": "#FF6B7A" }
+    }
+  },
+  "type": {
+    "headings": { "family": "Aleo" },
+    "body": { "family": "Jost" },
+    "plain": { "family": "Courier Prime" }
+  },
+  "shape": { "corners": 0, "lines": "fine" }
+}

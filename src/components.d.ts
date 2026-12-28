@@ -11021,7 +11021,7 @@ export namespace Components {
         "variant": 'default' | 'contained';
     }
     /**
-     * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and
+     * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
      * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
      * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
      * moves the focus to the next tag.
@@ -11058,6 +11058,11 @@ export namespace Components {
           * @default false
          */
         "removable": boolean;
+        /**
+          * Fills the tag with its color, so it stands out: for a stage such as Alpha or Beta. A tag with a palette color is filled already.
+          * @default false
+         */
+        "solid": boolean;
         /**
           * The look of the tag: neutral or brand.
           * @default 'neutral'
@@ -16526,7 +16531,7 @@ declare global {
         "cf-remove": { label: string };
     }
     /**
-     * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and
+     * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
      * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
      * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
      * moves the focus to the next tag.
@@ -28254,7 +28259,7 @@ declare namespace LocalJSX {
         "variant"?: 'default' | 'contained';
     }
     /**
-     * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and
+     * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
      * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
      * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
      * moves the focus to the next tag.
@@ -28295,6 +28300,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "removable"?: boolean;
+        /**
+          * Fills the tag with its color, so it stands out: for a stage such as Alpha or Beta. A tag with a palette color is filled already.
+          * @default false
+         */
+        "solid"?: boolean;
         /**
           * The look of the tag: neutral or brand.
           * @default 'neutral'
@@ -31416,6 +31426,7 @@ declare namespace LocalJSX {
     interface CfTagAttributes {
         "label": string;
         "variant": 'neutral' | 'brand';
+        "solid": boolean;
         "color": string;
         "iconName": IconName | '';
         "clickable": boolean;
@@ -33531,7 +33542,7 @@ declare module "@stencil/core" {
              */
             "cf-tabs-panel": LocalJSX.IntrinsicElements["cf-tabs-panel"] & JSXBase.HTMLAttributes<HTMLCfTabsPanelElement>;
             /**
-             * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and
+             * A tag names the category of an item, such as a service or an owner, or its stage, such as a beta. The label, the variant, the palette color, and
              * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
              * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
              * moves the focus to the next tag.

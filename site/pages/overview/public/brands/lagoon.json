@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "Lagoon",
+  "color": {
+    "seeds": { "from": "keys", "keys": [{ "hex": "#00757F" }, { "hex": "#FF7A66" }] }
+  },
+  "type": {
+    "headings": { "family": "Manrope" },
+    "body": { "family": "Atkinson Hyperlegible Next" },
+    "plain": { "family": "Fira Code" }
+  },
+  "shape": { "corners": 16, "lines": "fine", "elevation": "soft" }
+}

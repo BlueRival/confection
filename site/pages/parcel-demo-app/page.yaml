@@ -2,7 +2,7 @@ schema: 2
 type: content
 label: 'Demo app'
 title: 'Parcel app, confection - BlueRival'
-description: 'Track 240 shipments, monitor 6 hubs and plan deliveries in a sample back office built with confection. Compare seven themes on every screen.'
+description: 'Track 240 shipments, monitor 6 hubs and plan deliveries in a sample back office built with confection. Compare nine themes on every screen.'
 hero:
   title: 'Try a sample parcel delivery app'
-  lead: 'confection is a free, open source tool for making reusable parts that give web apps a consistent look. In this sample app, you can track parcels and see the same screens in seven themes, each with its own colors, fonts and corners.'
+  lead: 'confection is a free, open source tool for making reusable parts that give web apps a consistent look. In this sample app, you can track parcels and see the same screens in nine themes, each with its own colors, fonts and corners.'

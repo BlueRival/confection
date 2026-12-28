@@ -23,6 +23,11 @@ describe('tag', () => {
     expect([control?.tagName, control?.getAttribute('href'), control?.textContent, more.length]).toEqual([element, href, 'Records team', 0]);
   });
 
+  it('is filled with solid, and outlined without it', async () => {
+    const hosts = [await mountElement('cf-tag', { label: 'Beta', solid: true }), await mountElement('cf-tag', { label: 'Beta' })];
+    expect(hosts.map((host) => allInside(host, '.cf-tag--solid').length)).toEqual([1, 0]);
+  });
+
   it('asks the page to remove it, and its click is not a click of the tag', async () => {
     const host = await mountElement('cf-tag', { label: 'Records team', clickable: true, removable: true });
     const [removed, clicked] = [heard(host, 'cf-remove'), heard(host, 'click')];

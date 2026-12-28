@@ -89,16 +89,21 @@ export function placesOf(count: number, ways: readonly Way[], align: 'center' | 
       places[one] = { rank, first, last: align === 'center' ? last : first };
     }
   }
-  return align === 'center'
-    ? places.map((place, one) =>
-        between(
-          place,
-          places,
-          forward.filter(([, to]) => to === one).map(([from]) => from),
-        ),
-      )
-    : places;
+  return align === 'center' ? widened(places, forward) : places;
 }
+
+/** The places, with each thing over the tracks of those that lead to it. One after another, so that no two things take the same free track. */
+const widened = (places: readonly Place[], forward: readonly Way[]): Place[] => {
+  const all = [...places];
+  for (const [one, place] of places.entries()) {
+    all[one] = between(
+      place,
+      all,
+      forward.filter(([, to]) => to === one).map(([from]) => from),
+    );
+  }
+  return all;
+};
 
 /** The place of a thing that several others lead to, over the tracks of all of them where nothing else lies there. */
 const between = (place: Place, places: readonly Place[], leading: readonly number[]): Place => {
