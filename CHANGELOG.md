@@ -6,6 +6,13 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.31.0 - 2026-12-28
+
+- Changed: `cf-disclosure` is called `cf-details`. Its settings, slot, events and parts are the same. To upgrade: write `<cf-details>` in place of `<cf-disclosure>`.
+- Changed: `chart-data-table` is no item of its own. To upgrade: for a table under a chart from elsewhere, use the classes of `chart-with-table-fallback`. Charts of the library need no change.
+- Internal: the tests make no sound.
+- Internal: a test of the media player no longer fails now and then in Firefox.
+
 ## 0.30.0 - 2026-12-28
 
 - Added: two more themes to try on the project page, Gazette and Lagoon.
