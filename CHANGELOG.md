@@ -6,6 +6,12 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.24.2 - 2026-12-28
+
+- Added: `cf-form-layout`, columns for the fields of a form, always in order.
+- Added: `columns` and `field-columns` of `cf-address-entry`.
+- Changed: `cf-address-entry` shows city, state and ZIP code on one line where there is room. To upgrade: for one field on each line, as before, set `columns="1"`.
+
 ## 0.24.1 - 2026-12-28
 
 - Internal: the guide has a table of contents and two paths, for a new project and for one that exists.
