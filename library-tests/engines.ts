@@ -7,8 +7,8 @@ const ENGINES = { chromium, firefox, webkit } as const;
 export type Engine = keyof typeof ENGINES;
 export const ENGINE_NAMES: readonly Engine[] = ['chromium', 'firefox', 'webkit'];
 
-// The tests are silent. Firefox plays at a volume of 0. Without a sound device (media.cubeb.force_null_context) it would be silent as well, but there every
-// sound ends 2 seconds too early.
+// The tests are silent: Chromium has a setting for it, and in Firefox and WebKit what plays is muted. Firefox also plays at a volume of 0. The volume alone is
+// not enough there: Firefox then still waits for the sound device, and on a busy machine a sound that "plays" stood still at 0 now and then.
 // Firefox also warns in the console of a page that it will clear the cookies of a site that nobody clicks on. That is about the visit, not about the page,
 // and a test fails on any warning, so the Firefox of the tests has that protection off. The browser is new for each run and visits nothing but the tests.
 const PREFERENCES = { 'media.volume_scale': '0.0', 'privacy.bounceTrackingProtection.mode': 0 };
@@ -28,7 +28,7 @@ const optionsOf = (engine: Engine): LaunchOptions =>
 /** Starts the browser of an engine, silent. */
 export const launch = async (engine: Engine, options: LaunchOptions = {}): Promise<Browser> => {
   const browser = await ENGINES[engine].launch({ ...options, ...optionsOf(engine) });
-  if (engine === 'webkit') {
+  if (engine !== 'chromium') {
     // A page of its own opens in a new context as well.
     const open = browser.newContext.bind(browser);
     browser.newContext = async (settings?: BrowserContextOptions) => {

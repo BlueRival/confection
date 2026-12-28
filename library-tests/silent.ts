@@ -1,4 +1,4 @@
-// Runs in a page of WebKit, which has no setting that starts it silent. What plays is muted, and the page still reads and sets its own setting.
+// Runs in a page of Firefox and WebKit, which have no setting that starts them muted. What plays is muted, and the page still reads and sets its own setting.
 
 /** Mutes each video and sound of a page when it starts to play. */
 export const muteWhatPlays = (): void => {

@@ -40,7 +40,7 @@ describe.each(ENGINE_NAMES)('a sound in %s', (engine) => {
     expect([before, after, again]).toEqual([[false, 1], [true, 0.5], false]);
   });
 
-  it.runIf(engine === 'webkit')('is muted by the browser, whatever the page sets', async () => {
+  it.runIf(engine !== 'chromium')('is muted by the browser, whatever the page sets', async () => {
     expect(await sound((one) => [one.muted, one.matches(':muted')])).toEqual([false, true]);
   });
 });
