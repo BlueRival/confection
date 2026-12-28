@@ -19,7 +19,7 @@ export const samples: readonly Sample[] = [
   {
     name: 'Icon only, panel open at the end',
     tag: 'cf-column-chooser',
-    settings: { columns: COLUMNS, hidden: [], defaultHidden: ['created'], iconOnly: true, align: 'end', open: true, label: 'Choose columns' },
+    settings: { columns: COLUMNS, hidden: [], defaultHidden: ['created'], show: 'icon', align: 'end', open: true, label: 'Choose columns' },
     html: '',
   },
   {

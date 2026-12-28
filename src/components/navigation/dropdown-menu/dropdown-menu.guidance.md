@@ -1,19 +1,20 @@
 ## When to use
 
 - A page, card, or table row has 3 or more related actions and only room for one control, such as "View details", "Export", and "Delete project" on a table row.
+- A header has no room for its navigation: a menu with `icon-start="menu"` holds the links.
 - A secondary action set belongs next to a primary action, such as "More actions" next to "Save".
 
 ## When not to use
 
 - There is 1 action, or 2 actions that fit on the screen: use `button` or `button-group`.
 - The user chooses a value for a form field: use `select`.
-- The items go to other pages as site navigation: use navigation links or `tabs`.
+- The items go to other pages as site navigation, and there is room to show them: use navigation links or `tabs`.
 - The list is long, needs search, or holds more than 10 items: use a `combobox` or a dedicated page.
 - The content is not a list of actions, such as a form or a description: use `popover`.
 
 ## Content rules
 
-1. The trigger label names the group: "Actions", "More actions", "Export". An icon-only trigger has an accessible name that names the object: "Actions for storefront-prod".
+1. The trigger label names the group: "Actions", "More actions", "Export". A trigger with `show="icon"` has an accessible name that names the object: "Actions for storefront-prod".
 2. Each item starts with a verb and names the result: "View details", "Export CSV", "Delete project".
 3. Use sentence case and no final period. Keep the label to 1 to 4 words.
 4. Put the most used items first and destructive items last, below a divider.
@@ -39,6 +40,8 @@
 ## Related items
 
 - `button`: the trigger is a button.
+- `user-menu`: the menu of the person who is signed in.
+- `context-menu`: the menu that opens on a right click.
 - `button-group`: related actions that stay visible.
 - `combo-button`: one action with other ways to do it in a menu.
 - `select`: the user chooses a value for a field.

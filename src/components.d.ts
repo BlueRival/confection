@@ -2370,11 +2370,6 @@ export namespace Components {
          */
         "hidden": string[];
         /**
-          * Shows only the icon on the button.
-          * @default false
-         */
-        "iconOnly": boolean;
-        /**
           * The text of the button that opens the list. The accessible name when only the icon shows. Without it, the text `columns` of the language of the page: "Columns" in English.
          */
         "label"?: string;
@@ -2383,6 +2378,11 @@ export namespace Components {
           * @default false
          */
         "open": boolean;
+        /**
+          * What the button shows: both, icon, or label. The label stays the accessible name.
+          * @default 'both'
+         */
+        "show": ButtonShow;
     }
     /**
      * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
@@ -4195,6 +4195,8 @@ export namespace Components {
     }
     /**
      * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+     * The button shows its label and a chevron. `icon-start` puts an icon before the label, and `show="icon"` shows only the icon: 3 dots when there is no other.
+     * With `icon-start="menu"`, for the navigation of a narrow header, the button is named "Menu" and its icon becomes a cross while the menu is open.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
      * submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
@@ -4214,10 +4216,9 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
-          * Shows an icon in place of the label. The label stays as the accessible name.
-          * @default false
+          * The icon before the label. With `show="icon"` it is the icon of the button.
          */
-        "iconOnly": boolean;
+        "iconStart"?: IconName;
         /**
           * The entries to show, as a list.
           * @default []
@@ -4232,6 +4233,11 @@ export namespace Components {
           * @default false
          */
         "open": boolean;
+        /**
+          * What the button shows: both, icon, or label. The label stays the accessible name.
+          * @default 'both'
+         */
+        "show": ButtonShow;
         /**
           * The size of the button that opens the menu: sm, md, or lg.
           * @default 'md'
@@ -6536,61 +6542,6 @@ export namespace Components {
           * @default ''
          */
         "unit": string;
-    }
-    /**
-     * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring Practices and works like `cf-dropdown-menu`.
-     * Use it for the menu of a narrow header. Use `cf-dropdown-menu` for a group of actions on a page.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
-     * submenu.
-     * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
-     * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
-     */
-    interface CfMenuButton {
-        /**
-          * The edge of the trigger that the menu lines up with: start or end.
-          * @default 'start'
-         */
-        "align": MenuAlign;
-        /**
-          * Turns the menu off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled": boolean;
-        /**
-          * Shows an icon in place of the label. The label stays as the accessible name.
-          * @default false
-         */
-        "iconOnly": boolean;
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items": DropdownMenuItem[];
-        /**
-          * The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.
-         */
-        "label"?: string;
-        /**
-          * The icon before the label.
-          * @default 'menu'
-         */
-        "leadingIcon": IconName;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open": boolean;
-        /**
-          * The size of the button that opens the menu: sm, md, or lg.
-          * @default 'md'
-         */
-        "size": Size;
-        /**
-          * The look of the button that opens the menu: primary, secondary, or tertiary.
-          * @default 'secondary'
-         */
-        "variant": MenuButtonVariant;
     }
     /**
      * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
@@ -12029,11 +11980,6 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
-          * Shows an icon in place of the label. The label stays as the accessible name.
-          * @default false
-         */
-        "iconOnly": boolean;
-        /**
           * The entries to show, as a list.
           * @default [   { label: 'settings', value: 'settings' },   { label: 'signOut', value: 'sign-out', divider: true }, ]
          */
@@ -12400,10 +12346,6 @@ export interface CfLiveRegionAnnouncerCustomEvent<T> extends CustomEvent<T> {
 export interface CfMatrixGridCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCfMatrixGridElement;
-}
-export interface CfMenuButtonCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLCfMenuButtonElement;
 }
 export interface CfMenubarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -14008,6 +13950,8 @@ declare global {
     }
     /**
      * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+     * The button shows its label and a chevron. `icon-start` puts an icon before the label, and `show="icon"` shows only the icon: 3 dots when there is no other.
+     * With `icon-start="menu"`, for the navigation of a narrow header, the button is named "Menu" and its icon becomes a cross while the menu is open.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
      * submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
@@ -15024,32 +14968,6 @@ declare global {
     var HTMLCfMatrixGridElement: {
         prototype: HTMLCfMatrixGridElement;
         new (): HTMLCfMatrixGridElement;
-    };
-    interface HTMLCfMenuButtonElementEventMap {
-        "cf-select": MenuChoice;
-    }
-    /**
-     * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring Practices and works like `cf-dropdown-menu`.
-     * Use it for the menu of a narrow header. Use `cf-dropdown-menu` for a group of actions on a page.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
-     * submenu.
-     * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
-     * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
-     */
-    interface HTMLCfMenuButtonElement extends Components.CfMenuButton, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLCfMenuButtonElementEventMap>(type: K, listener: (this: HTMLCfMenuButtonElement, ev: CfMenuButtonCustomEvent<HTMLCfMenuButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLCfMenuButtonElementEventMap>(type: K, listener: (this: HTMLCfMenuButtonElement, ev: CfMenuButtonCustomEvent<HTMLCfMenuButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLCfMenuButtonElement: {
-        prototype: HTMLCfMenuButtonElement;
-        new (): HTMLCfMenuButtonElement;
     };
     interface HTMLCfMenubarElementEventMap {
         "cf-select": MenuChoice;
@@ -17116,7 +17034,6 @@ declare global {
         "cf-loading-state": HTMLCfLoadingStateElement;
         "cf-masonry": HTMLCfMasonryElement;
         "cf-matrix-grid": HTMLCfMatrixGridElement;
-        "cf-menu-button": HTMLCfMenuButtonElement;
         "cf-menubar": HTMLCfMenubarElement;
         "cf-meter-and-progress-chart": HTMLCfMeterAndProgressChartElement;
         "cf-meter-bar": HTMLCfMeterBarElement;
@@ -19486,11 +19403,6 @@ declare namespace LocalJSX {
          */
         "hidden"?: string[];
         /**
-          * Shows only the icon on the button.
-          * @default false
-         */
-        "iconOnly"?: boolean;
-        /**
           * The text of the button that opens the list. The accessible name when only the icon shows. Without it, the text `columns` of the language of the page: "Columns" in English.
          */
         "label"?: string;
@@ -19506,6 +19418,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
+        /**
+          * What the button shows: both, icon, or label. The label stays the accessible name.
+          * @default 'both'
+         */
+        "show"?: ButtonShow;
     }
     /**
      * A button with other ways to do the same action in a menu, such as Save with Save as draft, or Export with a list of file
@@ -21347,6 +21264,8 @@ declare namespace LocalJSX {
     }
     /**
      * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+     * The button shows its label and a chevron. `icon-start` puts an icon before the label, and `show="icon"` shows only the icon: 3 dots when there is no other.
+     * With `icon-start="menu"`, for the navigation of a narrow header, the button is named "Menu" and its icon becomes a cross while the menu is open.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
      * submenu. `divider: true` draws a line above the item.
      * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
@@ -21366,10 +21285,9 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
-          * Shows an icon in place of the label. The label stays as the accessible name.
-          * @default false
+          * The icon before the label. With `show="icon"` it is the icon of the button.
          */
-        "iconOnly"?: boolean;
+        "iconStart"?: IconName;
         /**
           * The entries to show, as a list.
           * @default []
@@ -21388,6 +21306,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
+        /**
+          * What the button shows: both, icon, or label. The label stays the accessible name.
+          * @default 'both'
+         */
+        "show"?: ButtonShow;
         /**
           * The size of the button that opens the menu: sm, md, or lg.
           * @default 'md'
@@ -23757,65 +23680,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "unit"?: string;
-    }
-    /**
-     * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring Practices and works like `cf-dropdown-menu`.
-     * Use it for the menu of a narrow header. Use `cf-dropdown-menu` for a group of actions on a page.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
-     * submenu.
-     * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
-     * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-     * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
-     */
-    interface CfMenuButton {
-        /**
-          * The edge of the trigger that the menu lines up with: start or end.
-          * @default 'start'
-         */
-        "align"?: MenuAlign;
-        /**
-          * Turns the menu off: it cannot be used and the keyboard skips it.
-          * @default false
-         */
-        "disabled"?: boolean;
-        /**
-          * Shows an icon in place of the label. The label stays as the accessible name.
-          * @default false
-         */
-        "iconOnly"?: boolean;
-        /**
-          * The entries to show, as a list.
-          * @default []
-         */
-        "items"?: DropdownMenuItem[];
-        /**
-          * The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English.
-         */
-        "label"?: string;
-        /**
-          * The icon before the label.
-          * @default 'menu'
-         */
-        "leadingIcon"?: IconName;
-        /**
-          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
-         */
-        "onCf-select"?: (event: CfMenuButtonCustomEvent<MenuChoice>) => void;
-        /**
-          * Whether the menu is open.
-          * @default false
-         */
-        "open"?: boolean;
-        /**
-          * The size of the button that opens the menu: sm, md, or lg.
-          * @default 'md'
-         */
-        "size"?: Size;
-        /**
-          * The look of the button that opens the menu: primary, secondary, or tertiary.
-          * @default 'secondary'
-         */
-        "variant"?: MenuButtonVariant;
     }
     /**
      * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
@@ -29380,11 +29244,6 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
-          * Shows an icon in place of the label. The label stays as the accessible name.
-          * @default false
-         */
-        "iconOnly"?: boolean;
-        /**
           * The entries to show, as a list.
           * @default [   { label: 'settings', value: 'settings' },   { label: 'signOut', value: 'sign-out', divider: true }, ]
          */
@@ -29945,7 +29804,7 @@ declare namespace LocalJSX {
     interface CfColumnChooserAttributes {
         "label": string;
         "align": MenuAlign;
-        "iconOnly": boolean;
+        "show": ButtonShow;
         "open": boolean;
     }
     interface CfComboButtonAttributes {
@@ -30288,8 +30147,9 @@ declare namespace LocalJSX {
         "variant": MenuButtonVariant;
         "size": Size;
         "align": MenuAlign;
-        "iconOnly": boolean;
         "disabled": boolean;
+        "show": ButtonShow;
+        "iconStart": IconName;
     }
     interface CfEchartAttributes {
         "heading": string;
@@ -30716,16 +30576,6 @@ declare namespace LocalJSX {
         "rowLabel": string;
         "emptyHeading": string;
         "emptyText": string;
-    }
-    interface CfMenuButtonAttributes {
-        "label": string;
-        "open": boolean;
-        "variant": MenuButtonVariant;
-        "size": Size;
-        "align": MenuAlign;
-        "iconOnly": boolean;
-        "disabled": boolean;
-        "leadingIcon": IconName;
     }
     interface CfMenubarAttributes {
         "label": string;
@@ -31755,7 +31605,6 @@ declare namespace LocalJSX {
         "label": string;
         "open": boolean;
         "size": Size;
-        "iconOnly": boolean;
         "disabled": boolean;
         "align": MenuAlign;
         "variant": MenuButtonVariant;
@@ -31925,7 +31774,6 @@ declare namespace LocalJSX {
         "cf-loading-state": Omit<CfLoadingState, keyof CfLoadingStateAttributes> & { [K in keyof CfLoadingState & keyof CfLoadingStateAttributes]?: CfLoadingState[K] } & { [K in keyof CfLoadingState & keyof CfLoadingStateAttributes as `attr:${K}`]?: CfLoadingStateAttributes[K] } & { [K in keyof CfLoadingState & keyof CfLoadingStateAttributes as `prop:${K}`]?: CfLoadingState[K] };
         "cf-masonry": Omit<CfMasonry, keyof CfMasonryAttributes> & { [K in keyof CfMasonry & keyof CfMasonryAttributes]?: CfMasonry[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `attr:${K}`]?: CfMasonryAttributes[K] } & { [K in keyof CfMasonry & keyof CfMasonryAttributes as `prop:${K}`]?: CfMasonry[K] };
         "cf-matrix-grid": Omit<CfMatrixGrid, keyof CfMatrixGridAttributes> & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes]?: CfMatrixGrid[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `attr:${K}`]?: CfMatrixGridAttributes[K] } & { [K in keyof CfMatrixGrid & keyof CfMatrixGridAttributes as `prop:${K}`]?: CfMatrixGrid[K] };
-        "cf-menu-button": Omit<CfMenuButton, keyof CfMenuButtonAttributes> & { [K in keyof CfMenuButton & keyof CfMenuButtonAttributes]?: CfMenuButton[K] } & { [K in keyof CfMenuButton & keyof CfMenuButtonAttributes as `attr:${K}`]?: CfMenuButtonAttributes[K] } & { [K in keyof CfMenuButton & keyof CfMenuButtonAttributes as `prop:${K}`]?: CfMenuButton[K] };
         "cf-menubar": Omit<CfMenubar, keyof CfMenubarAttributes> & { [K in keyof CfMenubar & keyof CfMenubarAttributes]?: CfMenubar[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `attr:${K}`]?: CfMenubarAttributes[K] } & { [K in keyof CfMenubar & keyof CfMenubarAttributes as `prop:${K}`]?: CfMenubar[K] };
         "cf-meter-and-progress-chart": Omit<CfMeterAndProgressChart, keyof CfMeterAndProgressChartAttributes> & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes]?: CfMeterAndProgressChart[K] } & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes as `attr:${K}`]?: CfMeterAndProgressChartAttributes[K] } & { [K in keyof CfMeterAndProgressChart & keyof CfMeterAndProgressChartAttributes as `prop:${K}`]?: CfMeterAndProgressChart[K] };
         "cf-meter-bar": Omit<CfMeterBar, keyof CfMeterBarAttributes> & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes]?: CfMeterBar[K] } & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes as `attr:${K}`]?: CfMeterBarAttributes[K] } & { [K in keyof CfMeterBar & keyof CfMeterBarAttributes as `prop:${K}`]?: CfMeterBar[K] };
@@ -32638,6 +32486,8 @@ declare module "@stencil/core" {
             "cf-drill-down": LocalJSX.IntrinsicElements["cf-drill-down"] & JSXBase.HTMLAttributes<HTMLCfDrillDownElement>;
             /**
              * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+             * The button shows its label and a chevron. `icon-start` puts an icon before the label, and `show="icon"` shows only the icon: 3 dots when there is no other.
+             * With `icon-start="menu"`, for the navigation of a narrow header, the button is named "Menu" and its icon becomes a cross while the menu is open.
              * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
              * submenu. `divider: true` draws a line above the item.
              * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
@@ -33058,16 +32908,6 @@ declare module "@stencil/core" {
              * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
              */
             "cf-matrix-grid": LocalJSX.IntrinsicElements["cf-matrix-grid"] & JSXBase.HTMLAttributes<HTMLCfMatrixGridElement>;
-            /**
-             * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring Practices and works like `cf-dropdown-menu`.
-             * Use it for the menu of a narrow header. Use `cf-dropdown-menu` for a group of actions on a page.
-             * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
-             * submenu.
-             * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
-             * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
-             * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
-             */
-            "cf-menu-button": LocalJSX.IntrinsicElements["cf-menu-button"] & JSXBase.HTMLAttributes<HTMLCfMenuButtonElement>;
             /**
              * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
              * Authoring Practices.

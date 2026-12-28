@@ -7,7 +7,7 @@
 
 - The actions are the only way to reach a function: a context menu is a shortcut and is never the only path. Add a visible control, such as `dropdown-menu` on the row.
 - The user is on a touch device with no right click: provide the visible control.
-- The menu is for the whole page: use `dropdown-menu` or `menu-button`.
+- The menu is for the whole page: use `dropdown-menu`.
 
 ## Content rules
 
@@ -31,6 +31,5 @@
 ## Related items
 
 - `dropdown-menu`: the visible control with the same actions.
-- `menu-button`: a menu opened by a button.
 - `data-table`: rows that open a context menu.
 - `confirmation-dialog`: confirms a destructive item.

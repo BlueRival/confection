@@ -8,6 +8,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
+import { ICON_PATHS } from '../../../shared/icon/icon-paths.ts';
 import { samples } from './dropdown-menu.samples.ts';
 
 describe('dropdown-menu', () => {
@@ -351,7 +352,7 @@ describe('what a screen reader is told by a dropdown menu', () => {
     expect([textsOf(host, '[part="trigger"]'), trigger.hasAttribute('aria-label')]).toEqual([['Actions'], false]);
     expect(allInside(host, '[role="separator"]')).toHaveLength(1);
     expect(inside(host, '.cf-dropdown-menu__item--warning').textContent).toBe('Delete');
-    const icon = await menu({ iconOnly: true });
+    const icon = await menu({ show: 'icon' });
     expect([icon.trigger.getAttribute('aria-label'), textsOf(icon.host, '[part="trigger"] span')]).toEqual(['Actions', []]);
   });
 });
@@ -453,6 +454,42 @@ describe('where a dropdown menu opens', () => {
       restore();
       vi.unstubAllGlobals();
     }
+  });
+});
+
+// The markup of an icon as the page holds it, so that the one drawn and the one expected are written the same way.
+const markup = (name: keyof typeof ICON_PATHS): string => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.innerHTML = ICON_PATHS[name];
+  return svg.innerHTML;
+};
+
+// The icons of the button by name, and its words.
+const shown = (host: HTMLElement): string => {
+  const names = (['menu', 'close', 'person', 'chevron-down', 'more-horizontal'] as const).map((name) => [name, markup(name)]);
+  const icons = allInside(host, '[part="trigger"] svg').map((svg) => names.find(([, drawn]) => drawn === svg.innerHTML)?.[0]);
+  return [...icons, ...textsOf(host, '[part="trigger"] span')].join(' ');
+};
+
+describe('the button of a dropdown menu', () => {
+  it('shows the icon, the label and the chevron, or only one of them', async () => {
+    const { host } = await menu({ iconStart: 'person', open: true });
+    const seen = [shown(host)];
+    for (const settings of [{ show: 'icon' }, { iconStart: undefined }, { show: 'label', iconStart: 'person' }]) {
+      Object.assign(host, settings);
+      await rendered();
+      seen.push(shown(host));
+    }
+    expect(seen).toEqual(['person chevron-down Actions', 'person', 'more-horizontal', 'Actions']);
+  });
+
+  it('with the menu icon is named Menu, and shows a cross while the menu is open', async () => {
+    const { host, trigger } = await menu({ iconStart: 'menu', label: undefined });
+    expect(shown(host)).toBe('menu Menu');
+    await click(trigger);
+    expect(shown(host)).toBe('close Menu');
+    await press(trigger, 'Escape');
+    expect(shown(host)).toBe('menu Menu');
   });
 });
 

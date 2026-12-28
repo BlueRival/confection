@@ -290,7 +290,6 @@ each spec file.
 | navigation/global-search                     | [elements/components/navigation/global-search.md](elements/components/navigation/global-search.md)                                         |
 | navigation/in-page-navigation                | [elements/components/navigation/in-page-navigation.md](elements/components/navigation/in-page-navigation.md)                               |
 | navigation/language-selector                 | [elements/components/navigation/language-selector.md](elements/components/navigation/language-selector.md)                                 |
-| navigation/menu-button                       | [elements/components/navigation/menu-button.md](elements/components/navigation/menu-button.md)                                             |
 | navigation/menubar                           | [elements/components/navigation/menubar.md](elements/components/navigation/menubar.md)                                                     |
 | navigation/pagination                        | [elements/components/navigation/pagination.md](elements/components/navigation/pagination.md)                                               |
 | navigation/previous-and-next-pager           | [elements/components/navigation/previous-and-next-pager.md](elements/components/navigation/previous-and-next-pager.md)                     |

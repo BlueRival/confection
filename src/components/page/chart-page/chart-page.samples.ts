@@ -68,7 +68,7 @@ const SEVERITIES: SampleValue = [
 const select = (name: string, label: string, hint = ''): string =>
   `<cf-select slot="filters" data-inner="${name}" label="${label}"${hint ? ` hint="${hint}"` : ''}></cf-select>`;
 const menu = (title: string, name: string): string =>
-  `<cf-dropdown-menu slot="actions" data-inner="${name}" icon-only variant="tertiary" size="sm" align="end" label="Actions for ${title}"></cf-dropdown-menu>`;
+  `<cf-dropdown-menu slot="actions" data-inner="${name}" show="icon" variant="tertiary" size="sm" align="end" label="Actions for ${title}"></cf-dropdown-menu>`;
 const ACTIONS: SampleValue = [
   { label: 'Download CSV', value: 'csv', icon: 'download' },
   { label: 'View full screen', value: 'fullscreen', icon: 'external' },

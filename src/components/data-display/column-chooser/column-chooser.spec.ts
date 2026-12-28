@@ -115,7 +115,7 @@ describe('column-chooser', () => {
   });
 
   it('shows only the icon with the label as its name, and has no columns without a list', async () => {
-    const { host, trigger } = await chooser({ iconOnly: true, label: 'Choose columns', columns: undefined });
+    const { host, trigger } = await chooser({ show: 'icon', label: 'Choose columns', columns: undefined });
     expect([trigger.getAttribute('aria-label'), textsOf(host, '[part="trigger"]')]).toEqual(['Choose columns', ['']]);
     expect(textsOf(host, '[role="status"]')).toEqual(['0 of 0 columns shown']);
   });
