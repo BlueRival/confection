@@ -6,6 +6,12 @@ and nothing upgrades from them.
 
 The release queue writes an entry here for every version it releases, from the change log section of the pull request.
 
+## 0.19.0 - 2026-12-28
+
+- Added: `cf-diagram-canvas` places the nodes of a diagram by itself, from the connectors between them, with the settings `label`, `direction`, `align` and `lanes`.
+- Added: `cf-diagram-group` frames the nodes that belong together, with the settings `label`, `detail`, `border` and `color`.
+- Changed: the network diagram, process flow, swimlane and org chart canvases, the boundary, the nested container, the swimlane and the architecture sheet are removed. To upgrade: write the nodes and connectors of a drawing in `<cf-diagram-canvas>`. An organization has `direction="down"`, and a process with lanes has `lanes` and one `cf-diagram-group` for each lane. A boundary is a `cf-diagram-group` with `border="dashed"`, and a nested container one with the default border. The architecture sheet is an example to copy.
+
 ## 0.18.1 - 2026-12-28
 
 - Internal: the speed test of the connector runs alone, with the same limit.
