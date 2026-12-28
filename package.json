@@ -209,6 +209,10 @@
   "overrides": {
     "@stencil/react-output-target": {
       "html-react-parser": "6.1.13"
+    },
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
     }
   }
 }
